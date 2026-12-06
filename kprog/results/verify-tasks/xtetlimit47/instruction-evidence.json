@@ -1,0 +1,110 @@
+{
+  "request": "post-13aOPX",
+  "source_commit": "3f2464af8db0bdde60722bbad361951baf3b89b2",
+  "diagnostic_capture": "/workspaces/kprog-raw/xtetlimit46/diagnostic/full-state.log.gz",
+  "capture_exit": 0,
+  "analysis_exit": 0,
+  "captured_visits": 462187,
+  "captured_distinct_instructions": 2153,
+  "window_note": "Counts cover the retained rolling capture window. Scalar identity numbers are removed for numeric comparisons.",
+  "hotspots": [
+    {
+      "instructions": "B39190-B39201",
+      "visits_each": 1749,
+      "native": "P0x1cfa: mov r9,QWORD PTR [rsp+0x8]",
+      "meaning": "fixed native frame reload and representative/lifetime dispatch"
+    },
+    {
+      "instructions": "B39262",
+      "native": "P0x1d08: mov r8,QWORD PTR [rsp+0x38]",
+      "meaning": "retained ordinary verdict processing-limit instruction"
+    },
+    {
+      "instructions": "B39361-B39362",
+      "native": "P0x1d1f: cmp edi,0x6",
+      "states": {
+        "instruction": "39361: (79) r1 = *(u64 *)(r10 -448)",
+        "visits": 1655,
+        "distinct_states": 3,
+        "common": [
+          [
+            "R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-448=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            1367
+          ],
+          [
+            "R1=5 R10=fp0 fp-448=5",
+            256
+          ],
+          [
+            "R1=6 R10=fp0 fp-448=6",
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "instructions": "B39382",
+      "native": "P0x1d29: or bpl,al",
+      "states": {
+        "instruction": "39382: (4f) r4 |= r1",
+        "visits": 1174,
+        "distinct_states": 5,
+        "common": [
+          [
+            "R1=1 R4=1",
+            434
+          ],
+          [
+            "R1=0 R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+            321
+          ],
+          [
+            "",
+            282
+          ],
+          [
+            "R1=0 R4=1",
+            112
+          ],
+          [
+            "R1=0 R4=0",
+            25
+          ]
+        ]
+      }
+    },
+    {
+      "instructions": "B39390-B39395",
+      "native": "P0x1d30: mov DWORD PTR [rsp+rbx*1+0x40],eax",
+      "offsets": [
+        32,
+        64,
+        96
+      ],
+      "states": {
+        "instruction": "39390: (61) r1 = *(u32 *)(r10 -328)",
+        "visits": 1491,
+        "distinct_states": 4,
+        "common": [
+          [
+            "R1=64 R10=fp0 fp-328=mmmm64",
+            639
+          ],
+          [
+            "R1=96 R10=fp0 fp-328=mmmm96",
+            547
+          ],
+          [
+            "R1=32 R10=fp0 fp-328=mmmm32",
+            208
+          ],
+          [
+            "R1=0 R10=fp0 fp-328=mmmm0",
+            97
+          ]
+        ]
+      }
+    }
+  ],
+  "lowering": "Propagate a single exact incoming native RSP alias into lifetime calculations for memory moves that leave RSP unchanged; unknown and disagreeing aliases keep the live offset."
+}

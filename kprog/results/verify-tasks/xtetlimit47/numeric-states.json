@@ -1,0 +1,1467 @@
+{
+  "39427": {
+    "instruction": "39427: (55) if r1 != 0x18 goto pc+13",
+    "visits": 847,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        847
+      ]
+    ]
+  },
+  "39441": {
+    "instruction": "39441: (55) if r1 != 0x20 goto pc+13",
+    "visits": 720,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        720
+      ]
+    ]
+  },
+  "39361": {
+    "instruction": "39361: (79) r1 = *(u64 *)(r10 -448)",
+    "visits": 1655,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-448=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        1367
+      ],
+      [
+        "R1=5 R10=fp0 fp-448=5",
+        256
+      ],
+      [
+        "R1=6 R10=fp0 fp-448=6",
+        32
+      ]
+    ]
+  },
+  "39362": {
+    "instruction": "39362: (bc) w1 = w1",
+    "visits": 1655,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        1367
+      ],
+      [
+        "R1=5",
+        256
+      ],
+      [
+        "R1=6",
+        32
+      ]
+    ]
+  },
+  "39363": {
+    "instruction": "39363: (54) w2 &= 255",
+    "visits": 1655,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R2=6",
+        772
+      ],
+      [
+        "R2=0",
+        617
+      ],
+      [
+        "",
+        266
+      ]
+    ]
+  },
+  "39364": {
+    "instruction": "39364: (56) if w2 != 0x4 goto pc+2",
+    "visits": 1389,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        1389
+      ]
+    ]
+  },
+  "39367": {
+    "instruction": "39367: (a4) w1 ^= 6",
+    "visits": 999,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        901
+      ],
+      [
+        "R1=3",
+        88
+      ],
+      [
+        "R1=0",
+        10
+      ]
+    ]
+  },
+  "39368": {
+    "instruction": "39368: (bf) r4 = r1",
+    "visits": 999,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        901
+      ],
+      [
+        "R1=3 R4=3",
+        88
+      ],
+      [
+        "R1=0 R4=0",
+        10
+      ]
+    ]
+  },
+  "39369": {
+    "instruction": "39369: (87) r4 = -r4",
+    "visits": 999,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R4=scalar(smin=0xffffffff00000001,smax=0)",
+        901
+      ],
+      [
+        "R4=-3",
+        88
+      ],
+      [
+        "R4=0",
+        10
+      ]
+    ]
+  },
+  "39370": {
+    "instruction": "39370: (4f) r4 |= r1",
+    "visits": 999,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar()",
+        901
+      ],
+      [
+        "R1=3 R4=-1",
+        88
+      ],
+      [
+        "R1=0 R4=0",
+        10
+      ]
+    ]
+  },
+  "39371": {
+    "instruction": "39371: (77) r4 >>= 63",
+    "visits": 999,
+    "distinct_states": 4,
+    "common": [
+      [
+        "R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+        819
+      ],
+      [
+        "",
+        88
+      ],
+      [
+        "R4=1",
+        82
+      ],
+      [
+        "R4=0",
+        10
+      ]
+    ]
+  },
+  "39372": {
+    "instruction": "39372: (16) if w2 == 0x0 goto pc+3",
+    "visits": 911,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        911
+      ]
+    ]
+  },
+  "39373": {
+    "instruction": "39373: (7b) *(u64 *)(r10 -8) = r9",
+    "visits": 610,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R9=map_value(map=execve_map,ks=4,vs=896) R10=fp0 fp-8=map_value(map=execve_map,ks=4,vs=896)",
+        209
+      ],
+      [
+        "R9=map_value_or_null(map=execve_map,ks=4,vs=896) R10=fp0 fp-8=map_value_or_null(map=execve_map,ks=4,vs=896)",
+        206
+      ],
+      [
+        "R9=0 R10=fp0 fp-8=0",
+        195
+      ]
+    ]
+  },
+  "39374": {
+    "instruction": "39374: (73) *(u8 *)(r10 -8) = r4",
+    "visits": 610,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R10=fp0 fp-8=mmmmmmmscalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+        610
+      ]
+    ]
+  },
+  "39375": {
+    "instruction": "39375: (79) r1 = *(u64 *)(r10 -8)",
+    "visits": 610,
+    "distinct_states": 2,
+    "common": [
+      [
+        "R1=scalar() R10=fp0 fp-8=mmmmmmmscalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+        586
+      ],
+      [
+        "",
+        24
+      ]
+    ]
+  },
+  "39376": {
+    "instruction": "39376: (bf) r1 = r8",
+    "visits": 863,
+    "distinct_states": 2,
+    "common": [
+      [
+        "R1=1 R8=1",
+        485
+      ],
+      [
+        "R1=0 R8=0",
+        378
+      ]
+    ]
+  },
+  "39377": {
+    "instruction": "39377: (57) r1 &= 255",
+    "visits": 863,
+    "distinct_states": 2,
+    "common": [
+      [
+        "R1=1",
+        485
+      ],
+      [
+        "R1=0",
+        378
+      ]
+    ]
+  },
+  "39378": {
+    "instruction": "39378: (57) r8 &= -256",
+    "visits": 863,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R8=0",
+        863
+      ]
+    ]
+  },
+  "39379": {
+    "instruction": "39379: (4f) r1 |= r8",
+    "visits": 863,
+    "distinct_states": 2,
+    "common": [
+      [
+        "R1=1 R8=0",
+        485
+      ],
+      [
+        "R1=0 R8=0",
+        378
+      ]
+    ]
+  },
+  "39380": {
+    "instruction": "39380: (a7) r1 ^= 1",
+    "visits": 863,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R1=0",
+        431
+      ],
+      [
+        "R1=1",
+        329
+      ],
+      [
+        "",
+        103
+      ]
+    ]
+  },
+  "39381": {
+    "instruction": "39381: (57) r4 &= 255",
+    "visits": 1174,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+        695
+      ],
+      [
+        "R4=1",
+        240
+      ],
+      [
+        "R4=0",
+        239
+      ]
+    ]
+  },
+  "39382": {
+    "instruction": "39382: (4f) r4 |= r1",
+    "visits": 1174,
+    "distinct_states": 5,
+    "common": [
+      [
+        "R1=1 R4=1",
+        434
+      ],
+      [
+        "R1=0 R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+        321
+      ],
+      [
+        "",
+        282
+      ],
+      [
+        "R1=0 R4=1",
+        112
+      ],
+      [
+        "R1=0 R4=0",
+        25
+      ]
+    ]
+  },
+  "39383": {
+    "instruction": "39383: (bf) r8 = r0",
+    "visits": 1491,
+    "distinct_states": 2,
+    "common": [
+      [
+        "R0=0 R8=0",
+        1321
+      ],
+      [
+        "R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        170
+      ]
+    ]
+  },
+  "39384": {
+    "instruction": "39384: (bf) r9 = r4",
+    "visits": 1491,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R4=0 R9=0",
+        624
+      ],
+      [
+        "R4=1 R9=1",
+        546
+      ],
+      [
+        "R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+        321
+      ]
+    ]
+  },
+  "39385": {
+    "instruction": "39385: (bc) w3 = w4",
+    "visits": 1491,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R3=0 R4=0",
+        624
+      ],
+      [
+        "R3=1 R4=1",
+        546
+      ],
+      [
+        "R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+        321
+      ]
+    ]
+  },
+  "39386": {
+    "instruction": "39386: (54) w3 &= 255",
+    "visits": 1491,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R3=0",
+        624
+      ],
+      [
+        "R3=1",
+        546
+      ],
+      [
+        "R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+        321
+      ]
+    ]
+  },
+  "39387": {
+    "instruction": "39387: (bc) w3 = w3",
+    "visits": 1491,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R3=0",
+        624
+      ],
+      [
+        "R3=1",
+        546
+      ],
+      [
+        "R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+        321
+      ]
+    ]
+  },
+  "39388": {
+    "instruction": "39388: (b7) r2 = 0",
+    "visits": 1491,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=0",
+        1491
+      ]
+    ]
+  },
+  "39389": {
+    "instruction": "39389: (b4) w5 = 0",
+    "visits": 1491,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R5=0",
+        1491
+      ]
+    ]
+  },
+  "39390": {
+    "instruction": "39390: (61) r1 = *(u32 *)(r10 -328)",
+    "visits": 1491,
+    "distinct_states": 4,
+    "common": [
+      [
+        "R1=64 R10=fp0 fp-328=mmmm64",
+        639
+      ],
+      [
+        "R1=96 R10=fp0 fp-328=mmmm96",
+        547
+      ],
+      [
+        "R1=32 R10=fp0 fp-328=mmmm32",
+        208
+      ],
+      [
+        "R1=0 R10=fp0 fp-328=mmmm0",
+        97
+      ]
+    ]
+  },
+  "39391": {
+    "instruction": "39391: (bc) w0 = w1",
+    "visits": 1491,
+    "distinct_states": 4,
+    "common": [
+      [
+        "R0=64 R1=64",
+        639
+      ],
+      [
+        "R0=96 R1=96",
+        547
+      ],
+      [
+        "R0=32 R1=32",
+        208
+      ],
+      [
+        "R0=0 R1=0",
+        97
+      ]
+    ]
+  },
+  "39392": {
+    "instruction": "39392: (54) w0 &= 32",
+    "visits": 1491,
+    "distinct_states": 2,
+    "common": [
+      [
+        "R0=32",
+        755
+      ],
+      [
+        "R0=0",
+        736
+      ]
+    ]
+  },
+  "39393": {
+    "instruction": "39393: (bf) r4 = r7",
+    "visits": 1491,
+    "distinct_states": 4,
+    "common": [
+      [
+        "R4=8 R7=8",
+        639
+      ],
+      [
+        "R4=12 R7=12",
+        547
+      ],
+      [
+        "R4=4 R7=4",
+        208
+      ],
+      [
+        "R4=0 R7=0",
+        97
+      ]
+    ]
+  },
+  "39394": {
+    "instruction": "39394: (07) r4 += 64",
+    "visits": 1491,
+    "distinct_states": 4,
+    "common": [
+      [
+        "R4=72",
+        639
+      ],
+      [
+        "R4=76",
+        547
+      ],
+      [
+        "R4=68",
+        208
+      ],
+      [
+        "R4=64",
+        97
+      ]
+    ]
+  },
+  "39395": {
+    "instruction": "39395: (bf) r1 = r4",
+    "visits": 1491,
+    "distinct_states": 4,
+    "common": [
+      [
+        "R1=72 R4=72",
+        639
+      ],
+      [
+        "R1=76 R4=76",
+        547
+      ],
+      [
+        "R1=68 R4=68",
+        208
+      ],
+      [
+        "R1=64 R4=64",
+        97
+      ]
+    ]
+  },
+  "39396": {
+    "instruction": "39396: (18) r6 = 0x7ffffffffffffff8",
+    "visits": 1491,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R6=0x7ffffffffffffff8",
+        1491
+      ]
+    ]
+  },
+  "39398": {
+    "instruction": "39398: (5f) r1 &= r6",
+    "visits": 1491,
+    "distinct_states": 3,
+    "common": [
+      [
+        "R1=72 R6=0x7ffffffffffffff8",
+        867
+      ],
+      [
+        "",
+        341
+      ],
+      [
+        "R1=64 R6=0x7ffffffffffffff8",
+        283
+      ]
+    ]
+  },
+  "39399": {
+    "instruction": "39399: (55) if r1 != 0x8 goto pc+13",
+    "visits": 1150,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        1150
+      ]
+    ]
+  },
+  "39413": {
+    "instruction": "39413: (55) if r1 != 0x10 goto pc+13",
+    "visits": 887,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        887
+      ]
+    ]
+  },
+  "39190": {
+    "instruction": "39190: (18) r1 = 0xffff8d5446288530",
+    "visits": 1749,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=map_value(map=.bss.kprog_stac,ks=4,vs=280)",
+        1749
+      ]
+    ]
+  },
+  "39192": {
+    "instruction": "39192: (07) r1 += 280",
+    "visits": 1749,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280)",
+        1749
+      ]
+    ]
+  },
+  "39193": {
+    "instruction": "39193: (b7) r2 = -272",
+    "visits": 1749,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=-272",
+        1749
+      ]
+    ]
+  },
+  "39194": {
+    "instruction": "39194: (0f) r1 += r2",
+    "visits": 1749,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        1749
+      ]
+    ]
+  },
+  "39195": {
+    "instruction": "39195: (b7) r5 = 0",
+    "visits": 1749,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R5=0",
+        1749
+      ]
+    ]
+  },
+  "39196": {
+    "instruction": "39196: (b4) w2 = 0",
+    "visits": 1749,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=0",
+        1749
+      ]
+    ]
+  },
+  "39197": {
+    "instruction": "39197: (79) r1 = *(u64 *)(r1 +0)",
+    "visits": 1749,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=scalar()",
+        1749
+      ]
+    ]
+  },
+  "39198": {
+    "instruction": "39198: (79) r3 = *(u64 *)(r10 -16)",
+    "visits": 1749,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R3=0x690069996969660 R10=fp0 fp-16=0x690069996969660",
+        1749
+      ]
+    ]
+  },
+  "39199": {
+    "instruction": "39199: (bc) w4 = w3",
+    "visits": 1749,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R3=0x690069996969660 R4=0x96969660",
+        1749
+      ]
+    ]
+  },
+  "39200": {
+    "instruction": "39200: (04) w4 += -16",
+    "visits": 1749,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R4=0x96969650",
+        1749
+      ]
+    ]
+  },
+  "39201": {
+    "instruction": "39201: (54) w4 &= 255",
+    "visits": 1749,
+    "distinct_states": 2,
+    "common": [
+      [
+        "",
+        1541
+      ],
+      [
+        "R4=80",
+        208
+      ]
+    ]
+  },
+  "39202": {
+    "instruction": "39202: (26) if w4 > 0x8f goto pc+4",
+    "visits": 208,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        208
+      ]
+    ]
+  },
+  "39203": {
+    "instruction": "39203: (79) r5 = *(u64 *)(r10 -40)",
+    "visits": 208,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R5=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-40=map_value(map=filter_map,ks=4,vs=4096)",
+        208
+      ]
+    ]
+  },
+  "39204": {
+    "instruction": "39204: (54) w3 &= 240",
+    "visits": 208,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R3=96",
+        208
+      ]
+    ]
+  },
+  "39205": {
+    "instruction": "39205: (74) w3 >>= 4",
+    "visits": 208,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R3=6",
+        208
+      ]
+    ]
+  },
+  "39206": {
+    "instruction": "39206: (bc) w2 = w3",
+    "visits": 208,
+    "distinct_states": 2,
+    "common": [
+      [
+        "R2=6 R3=6",
+        205
+      ],
+      [
+        "",
+        3
+      ]
+    ]
+  },
+  "39207": {
+    "instruction": "39207: (16) if w2 == 0x0 goto pc+5",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        205
+      ]
+    ]
+  },
+  "39208": {
+    "instruction": "39208: (b4) w1 = 0",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=0",
+        205
+      ]
+    ]
+  },
+  "39209": {
+    "instruction": "39209: (63) *(u32 *)(r10 -352) = r1",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=0 R10=fp0 fp-352=mmmm0",
+        205
+      ]
+    ]
+  },
+  "39210": {
+    "instruction": "39210: (16) if w2 == 0x9 goto pc+5",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        205
+      ]
+    ]
+  },
+  "39211": {
+    "instruction": "39211: (63) *(u32 *)(r10 -352) = r2",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=6 R10=fp0 fp-352=mmmm6",
+        205
+      ]
+    ]
+  },
+  "39212": {
+    "instruction": "39212: (05) goto pc+3",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        205
+      ]
+    ]
+  },
+  "39216": {
+    "instruction": "39216: (18) r2 = 0xffff8d5446288530",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=map_value(map=.bss.kprog_stac,ks=4,vs=280)",
+        205
+      ]
+    ]
+  },
+  "39218": {
+    "instruction": "39218: (07) r2 += 280",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280)",
+        205
+      ]
+    ]
+  },
+  "39219": {
+    "instruction": "39219: (b7) r1 = -256",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=-256",
+        205
+      ]
+    ]
+  },
+  "39220": {
+    "instruction": "39220: (0f) r2 += r1",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        205
+      ]
+    ]
+  },
+  "39221": {
+    "instruction": "39221: (b7) r1 = 0",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=0",
+        205
+      ]
+    ]
+  },
+  "39222": {
+    "instruction": "39222: (7b) *(u64 *)(r10 -496) = r1",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=0 R10=fp0 fp-496=0",
+        205
+      ]
+    ]
+  },
+  "39223": {
+    "instruction": "39223: (b4) w1 = 0",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=0",
+        205
+      ]
+    ]
+  },
+  "39224": {
+    "instruction": "39224: (79) r2 = *(u64 *)(r2 +0)",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=scalar()",
+        205
+      ]
+    ]
+  },
+  "39225": {
+    "instruction": "39225: (79) r3 = *(u64 *)(r10 -16)",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R3=0x690069996969660 R10=fp0 fp-16=0x690069996969660",
+        205
+      ]
+    ]
+  },
+  "39226": {
+    "instruction": "39226: (74) w3 >>= 12",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R3=0x96969",
+        205
+      ]
+    ]
+  },
+  "39227": {
+    "instruction": "39227: (54) w3 &= 15",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R3=9",
+        205
+      ]
+    ]
+  },
+  "39228": {
+    "instruction": "39228: (bc) w4 = w3",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R3=9 R4=9",
+        205
+      ]
+    ]
+  },
+  "39229": {
+    "instruction": "39229: (04) w4 += -1",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R4=8",
+        205
+      ]
+    ]
+  },
+  "39230": {
+    "instruction": "39230: (26) if w4 > 0x8 goto pc+3",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        205
+      ]
+    ]
+  },
+  "39231": {
+    "instruction": "39231: (79) r1 = *(u64 *)(r10 -56)",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=1031,var_off=(0x0; 0x7ff)) R10=fp0 fp-56=scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=1031,var_off=(0x0; 0x7ff))",
+        205
+      ]
+    ]
+  },
+  "39232": {
+    "instruction": "39232: (7b) *(u64 *)(r10 -496) = r1",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=1031,var_off=(0x0; 0x7ff)) R10=fp0 fp-496=scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=1031,var_off=(0x0; 0x7ff))",
+        205
+      ]
+    ]
+  },
+  "39233": {
+    "instruction": "39233: (bc) w1 = w3",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=9 R3=9",
+        205
+      ]
+    ]
+  },
+  "39234": {
+    "instruction": "39234: (16) if w1 == 0x0 goto pc+5",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        205
+      ]
+    ]
+  },
+  "39235": {
+    "instruction": "39235: (b4) w2 = 0",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=0",
+        205
+      ]
+    ]
+  },
+  "39236": {
+    "instruction": "39236: (16) if w1 == 0x9 goto pc+1",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        205
+      ]
+    ]
+  },
+  "39238": {
+    "instruction": "39238: (63) *(u32 *)(r10 -504) = r2",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=0 R10=fp0 fp-504=????0",
+        205
+      ]
+    ]
+  },
+  "39239": {
+    "instruction": "39239: (05) goto pc+3",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        205
+      ]
+    ]
+  },
+  "39243": {
+    "instruction": "39243: (18) r1 = 0xffff8d5446288530",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=map_value(map=.bss.kprog_stac,ks=4,vs=280)",
+        205
+      ]
+    ]
+  },
+  "39245": {
+    "instruction": "39245: (07) r1 += 280",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280)",
+        205
+      ]
+    ]
+  },
+  "39246": {
+    "instruction": "39246: (bf) r2 = r1",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280) R2=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280)",
+        205
+      ]
+    ]
+  },
+  "39247": {
+    "instruction": "39247: (b7) r3 = -276",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R3=-276",
+        205
+      ]
+    ]
+  },
+  "39248": {
+    "instruction": "39248: (0f) r2 += r3",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        205
+      ]
+    ]
+  },
+  "39249": {
+    "instruction": "39249: (61) r2 = *(u32 *)(r2 +0)",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        205
+      ]
+    ]
+  },
+  "39250": {
+    "instruction": "39250: (bc) w2 = w2",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        205
+      ]
+    ]
+  },
+  "39251": {
+    "instruction": "39251: (7b) *(u64 *)(r10 -448) = r2",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-448=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        205
+      ]
+    ]
+  },
+  "39252": {
+    "instruction": "39252: (b7) r2 = -224",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=-224",
+        205
+      ]
+    ]
+  },
+  "39253": {
+    "instruction": "39253: (0f) r1 += r2",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        205
+      ]
+    ]
+  },
+  "39254": {
+    "instruction": "39254: (b7) r2 = 0",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=0",
+        205
+      ]
+    ]
+  },
+  "39255": {
+    "instruction": "39255: (7b) *(u64 *)(r10 -344) = r2",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=0 R10=fp0 fp-344=0",
+        205
+      ]
+    ]
+  },
+  "39256": {
+    "instruction": "39256: (b4) w2 = 0",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=0",
+        205
+      ]
+    ]
+  },
+  "39257": {
+    "instruction": "39257: (79) r1 = *(u64 *)(r1 +0)",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=scalar()",
+        205
+      ]
+    ]
+  },
+  "39258": {
+    "instruction": "39258: (79) r3 = *(u64 *)(r10 -16)",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R3=0x690069996969660 R10=fp0 fp-16=0x690069996969660",
+        205
+      ]
+    ]
+  },
+  "39259": {
+    "instruction": "39259: (74) w3 >>= 28",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R3=9",
+        205
+      ]
+    ]
+  },
+  "39260": {
+    "instruction": "39260: (bc) w4 = w3",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R3=9 R4=9",
+        205
+      ]
+    ]
+  },
+  "39261": {
+    "instruction": "39261: (04) w4 += -1",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R4=8",
+        205
+      ]
+    ]
+  },
+  "39262": {
+    "instruction": "39262: (26) if w4 > 0x8 goto pc+3",
+    "visits": 205,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        205
+      ]
+    ]
+  },
+  "39263": {
+    "instruction": "39263: (79) r2 = *(u64 *)(r10 -88)",
+    "visits": 204,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-88=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        204
+      ]
+    ]
+  },
+  "39264": {
+    "instruction": "39264: (7b) *(u64 *)(r10 -344) = r2",
+    "visits": 204,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-344=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        204
+      ]
+    ]
+  },
+  "39265": {
+    "instruction": "39265: (bc) w2 = w3",
+    "visits": 204,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R2=9 R3=9",
+        204
+      ]
+    ]
+  },
+  "39266": {
+    "instruction": "39266: (16) if w2 == 0x0 goto pc+5",
+    "visits": 204,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        204
+      ]
+    ]
+  },
+  "39267": {
+    "instruction": "39267: (b4) w1 = 0",
+    "visits": 204,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=0",
+        204
+      ]
+    ]
+  },
+  "39268": {
+    "instruction": "39268: (63) *(u32 *)(r10 -384) = r1",
+    "visits": 204,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R1=0 R10=fp0 fp-384=mmmm0",
+        204
+      ]
+    ]
+  },
+  "39269": {
+    "instruction": "39269: (16) if w2 == 0x9 goto pc+5",
+    "visits": 204,
+    "distinct_states": 1,
+    "common": [
+      [
+        "",
+        204
+      ]
+    ]
+  },
+  "39359": {
+    "instruction": "39359: (bf) r9 = r0",
+    "visits": 204,
+    "distinct_states": 1,
+    "common": [
+      [
+        "R0=map_value(map=execve_map,ks=4,vs=896) R9=map_value(map=execve_map,ks=4,vs=896)",
+        204
+      ]
+    ]
+  },
+  "39360": {
+    "instruction": "39360: (bf) r0 = r6",
+    "visits": 204,
+    "distinct_states": 2,
+    "common": [
+      [
+        "R0=0 R6=0",
+        184
+      ],
+      [
+        "",
+        20
+      ]
+    ]
+  }
+}
