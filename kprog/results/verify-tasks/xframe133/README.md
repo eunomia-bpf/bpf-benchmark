@@ -26,11 +26,11 @@ retirement helper together account for 11,343,591 visits (67.613%).
 The helper's recorded lines 858–859 are its word loop and retired-word write.
 B446141–B446145 each receive 319,764 visits except B446145 with 364,465.
 The mapped epilogue is P0x1577 add-SP followed by P0x157b–P0x1585 pops/return.
-The unmatched generated region records deferred-pop and return-value-read
+The unmatched generated region records delayed-pop and return-value-read
 operations; it is kept separate from exact native attribution.
 
 Attribution gap: 8,299,498 visits (49.469%) have no exact native mapping.
-At B435174 the recorded generated line 5415 contains deferred pop RBX,
+At B435174 the recorded generated line 5415 contains delayed pop RBX,
 while reconstruction line 5415 contains a different operation; the identical
 recorded text occurs at reconstruction line 5413. B435117 and B435178
 have offsets of eight lines. Repeated pop operations make nearest-text matching
