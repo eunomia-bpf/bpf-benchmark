@@ -1,0 +1,17 @@
+# Tetragon pointer-cell selection intervals
+
+Task atetframe65 continues the atetframe63 worktree and records candidate `5d8324c98e` (unlanded): Retain pointer-cell selection intervals through spill lowering. The candidate restores the saved frame stages from `8630d60224` and retains the scalar control dependencies of pointer-cell stores in local spill storage. The source program and checker stay as recorded.
+
+The retained post-JJoagQ B at `8630d60224` was refused after 162,942 processed instructions, at B692728 (P0x3e0). This task has performed zero checker loads so far. Its verifier source commit is `c65d03ba6587a59916d4e33853e8757c12664b10`.
+
+The retained trace maps B458918 and B459021 to the paired store at generated line 14309. B458918 stores selector 16 in scalar storage at `.bss+336`. At B459021 the reload has scalar type without that interval; B459022 follows its <=15 branch. The intended pointer slot at fp-88 retains its initialized zero. The paired load at generated line 14869 reads that zero at B661039; the later store reaches a scalar address at B692728. The adjacent pointer slot at fp-96 receives the filter_map pointer at B460138. `selector-instruction-evidence.json` and `slot-write-trace.json` retain the instruction evidence.
+
+The externalized component is original slot 481 / component 3218910 / storage 1186, with one store and two reads. It was scalar with context_tag false in atetframe60's component receipt. The candidate marks it context_tag true. Rebuilding the complete retained machine input gives a 504-byte frame. The focused test distinguishes a pointer-cell selection from a fully initialized scalar-cell selection. The existing component splitting, initialization, constant reconstruction and storage checks pass.
+
+Acceptance counts for the named Tetragon request: 0/1 before, 0/1 recorded after, one new B pending. The named frame group remains 0/16 recorded acceptances. Other applications have zero generation and zero loads in this task. These are task-cohort counts, not application census totals.
+
+Generation runs from the committed candidate worktree with the 6 GiB limit on generation only. The detached driver compares against the retained atetframe61 B with bsame.py, then claims with vindex. Same or retained B keeps its verdict, busy B is deferred, and reserved changed B receives one Spark1 guest load. The package records source and verifier identities; collection checks member hashes and records the indexed verdict. No timings run.
+
+Pending jobs: generation PID 208973, finish driver PID 209293, HTTP server PID 209292 (port 19565). Raw outputs are `/workspaces/kprog-raw/atetframe63/`; expected completion about 2026-12-06T01:18Z. Read generate.rc, finish.log, finish.rc and load-results.json. Spark phase is atetframe65-001; detached Spark PIDs appear in the relay response. Worktree `/var/tmp/kprog-worktrees/kprog-atetframe63` was created at 00:50Z and expires by 03:50Z.
+
+Next: collect and inspect the candidate verdict and source identities. On a named acceptance gain, run `bash /workspaces/.agent-state/kprog-lanes/coordinator/wt.sh land atetframe63`, then generate the other fourteen named requests still without retained acceptance. On a refusal, retain its indexed verdict and trace the first refused instruction before saving/dropping the worktree. There is no infrastructure blocker recorded; candidate verification is pending.

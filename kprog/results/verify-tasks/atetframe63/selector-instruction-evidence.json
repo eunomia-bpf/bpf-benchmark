@@ -1,0 +1,107 @@
+{
+  "458918": {
+    "B": 458918,
+    "mapping_B": 458898,
+    "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X22, ARM64_X21, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+    "line": 14309,
+    "trace": [
+      [
+        "458915: (77) r3 >>= 3                 ; R3=16",
+        "458916: (18) r1 = 0xffff0000c1abd130          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=1048)",
+        "458918: (7b) *(u64 *)(r1 +336) = r3   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=1048) R3=16",
+        "458919: (55) if r9 != 0x0 goto pc+1   ; R9=0",
+        "458920: (05) goto pc+78"
+      ]
+    ]
+  },
+  "459004": {
+    "B": 459004,
+    "mapping_B": 458999,
+    "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X22, ARM64_X21, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+    "line": 14309,
+    "trace": [
+      [
+        "459001: (18) r2 = 0xffff0000c1abd428          ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=1048,off=760)",
+        "459003: (0f) r2 += r1                 ; R1=128 R2=map_value(map=.bss.kprog_stac,ks=4,vs=1048,off=888)",
+        "459004: (7b) *(u64 *)(r2 +0) = r7     ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=1048,off=888) R7=map_value(map=process_call_he,ks=4,vs=25632,off=24257)",
+        "459005: (bc) w2 = w4                  ; R2=6 R4=6",
+        "459006: (54) w2 &= 255                ; R2=6"
+      ]
+    ]
+  },
+  "459021": {
+    "B": 459021,
+    "mapping_B": 458999,
+    "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X22, ARM64_X21, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+    "line": 14309,
+    "trace": [
+      [
+        "459017: (56) if w3 != 0x0 goto pc+1   ; R3=64",
+        "459019: (18) r2 = 0xffff0000c1abd130          ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=1048)",
+        "459021: (79) r2 = *(u64 *)(r2 +336)   ; R2=scalar()",
+        "459022: (65) if r2 s> 0xf goto pc+5   ; R2=scalar(smax=15)",
+        "459023: (15) if r2 == 0xe goto pc+900         ; R2=scalar(smax=15)"
+      ]
+    ]
+  },
+  "459022": {
+    "B": 459022,
+    "mapping_B": 458999,
+    "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X22, ARM64_X21, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+    "line": 14309,
+    "trace": [
+      [
+        "459019: (18) r2 = 0xffff0000c1abd130          ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=1048)",
+        "459021: (79) r2 = *(u64 *)(r2 +336)   ; R2=scalar()",
+        "459022: (65) if r2 s> 0xf goto pc+5   ; R2=scalar(smax=15)",
+        "459023: (15) if r2 == 0xe goto pc+900         ; R2=scalar(smax=15)",
+        "459024: (15) if r2 == 0xf goto pc+1   ; R2=scalar(smax=14)"
+      ]
+    ]
+  },
+  "460138": {
+    "B": 460138,
+    "mapping_B": 460133,
+    "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X22, ARM64_X21, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+    "line": 14309,
+    "trace": [
+      [
+        "460134: (05) goto pc+1",
+        "460136: (15) if r7 == 0x11 goto pc+1          ; R7=17",
+        "460138: (7b) *(u64 *)(r10 -96) = r4   ; R4=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-96=map_value(map=filter_map,ks=4,vs=4096)",
+        "460139: (06) gotol pc+32850",
+        "492990: (79) r2 = *(u64 *)(r10 -200)          ; R2=6 R10=fp0 fp-200=6"
+      ]
+    ]
+  },
+  "661039": {
+    "B": 661039,
+    "mapping_B": 660945,
+    "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+    "line": 14869,
+    "trace": [
+      [
+        "661037: (15) if r5 == 0x78 goto pc+1          ; R5=128",
+        "661038: (bf) r3 = r2                  ; R2=0 R3=0",
+        "661039: (79) r2 = *(u64 *)(r10 -88)   ; R2=0 R10=fp0 fp-88=0",
+        "661040: (15) if r5 == 0x80 goto pc+1          ; R5=128",
+        "661042: (79) r3 = *(u64 *)(r10 -96)   ; R3=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-96=map_value(map=filter_map,ks=4,vs=4096)"
+      ]
+    ]
+  },
+  "692728": {
+    "B": 692728,
+    "mapping_B": 692727,
+    "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X22, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 63ULL);",
+    "line": 3346,
+    "trace": [
+      [
+        "692726: (79) r1 = *(u64 *)(r10 -240)          ; R1=0 R10=fp0 fp-240=0",
+        "692727: (07) r1 += 63                 ; R1=63",
+        "692728: (63) *(u32 *)(r1 +0) = r9",
+        "R1 invalid mem access 'scalar'",
+        "verification time 384243 usec"
+      ]
+    ]
+  }
+}
