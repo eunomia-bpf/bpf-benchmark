@@ -1,0 +1,31 @@
+{
+  "B_commit": "e58890358fcbe949b818c110dbb00b8bc674ba2f",
+  "verify_commit": "42fcceacadeccb063f960d8a1beeaca6b036c403",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "frame_bytes": 504,
+  "max_states_per_insn": 58,
+  "total_states": 831590,
+  "peak_states": 4538,
+  "first_stop_B": 37579,
+  "stop_instruction": "w9 = w9 (32-bit register move)",
+  "nearest_generated_B": 37578,
+  "native_P": "0x21a0",
+  "native_instruction": "test ebp, ebp",
+  "generated_operation": "reconstruct R10 low word from __x86_cursor_base + __x86_cursor_advance before the loop header",
+  "btf_generated_lines_verified": 2691,
+  "unmatched_generated_lines": 0,
+  "preceding_bounds": {
+    "B37578_R1_and_R9_unsigned": [
+      12,
+      1283
+    ],
+    "B37577_R4_unsigned": [
+      0,
+      248
+    ]
+  },
+  "attribution": "The processing limit is cumulative; this log locates its stop in cursor reconstruction and does not establish that the self move or this loop alone caused the state count. No semantic type or interval rejection is reported by this stop.",
+  "next_step": "Restore the saved chain 7d5a63c743, 0af564de45, bb27d4ece2, c1d120d677, e58890358f from /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit92-20261206T104036Z in a fresh wt.sh task worktree on current master. Obtain the single allowed full-state diagnostic for the retained post-13aOPX B using the xlsframe13 capture implementation, keeping the indexed refusal; histogram visits and scalar alternatives around B37573..37583 / P0x21a0 and its loop. Use the measured paths to derive the next semantics-preserving cursor-state lowering; retain all source control flow, 32-bit wraparound, tags and frame lifetime, and frame at most 512 bytes. Generate only the two still-refused representatives, compare against xtetlimit92 B with bsame.py, claim and first-load only changed unindexed B, then land on a named gain. The other twelve follow a named gain."
+}
