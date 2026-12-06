@@ -1,0 +1,4544 @@
+{
+  "source_commit": "601cb56ea4e4d62c816620b107dad5f2a95c57a5",
+  "B_sha256": "5f5cf145d30c4749bcf23273e1a9ad7acd4ead607ed0578982992ee9e00d7035",
+  "log": "/workspaces/kprog-raw/xtetlimit108/load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "first_stop_B": 43353,
+  "frame": 512,
+  "btf_generated_lines_verified": 2527,
+  "source_reconstruction": "in-memory rendering from retained proof object; source text aligned locally to BTF line records",
+  "line_offsets": {
+    "0": 2486,
+    "-1": 25,
+    "-4": 5,
+    "-5": 4,
+    "-3": 4,
+    "-2": 3
+  },
+  "unmatched_lines": [
+    {
+      "line": 14815,
+      "source": "\t  if (__index == 0U) X86_SIM_L_STACK_WRITE(-216, X86_WIDTH_32, __value);"
+    },
+    {
+      "line": 14815,
+      "source": "\t  else if (__index == 4U) X86_SIM_L_STACK_WRITE(-212, X86_WIDTH_32, __value);"
+    }
+  ],
+  "B_to_P": [
+    {
+      "B": 43165,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 120,
+      "source": "        asm volatile(\"*(u64 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");"
+    },
+    {
+      "B": 43167,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20087,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x26af, 0x289b, x86_l_289b);",
+      "rendered_line": 20087,
+      "candidate_lines": [
+        20087
+      ],
+      "P": "0x26af"
+    },
+    {
+      "B": 43168,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20087,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x26af, 0x289b, x86_l_289b);",
+      "rendered_line": 20087,
+      "candidate_lines": [
+        20087
+      ],
+      "P": "0x26af"
+    },
+    {
+      "B": 43169,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 82,
+      "source": "    return kprog_x86_mem_load((const void *)((unsigned long)base +"
+    },
+    {
+      "B": 43170,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 50,
+      "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");"
+    },
+    {
+      "B": 43171,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20096,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 76ULL);",
+      "rendered_line": 20096,
+      "candidate_lines": [
+        20096
+      ],
+      "P": "0x26b5"
+    },
+    {
+      "B": 43173,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20113,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x26ba, 0x27d1, x86_l_27d1);",
+      "rendered_line": 20113,
+      "candidate_lines": [
+        20113
+      ],
+      "P": "0x26ba"
+    },
+    {
+      "B": 43174,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 82,
+      "source": "    return kprog_x86_mem_load((const void *)((unsigned long)base +"
+    },
+    {
+      "B": 43176,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 50,
+      "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");"
+    },
+    {
+      "B": 43177,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20129,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x26c4, 0x289b, x86_l_289b);",
+      "rendered_line": 20129,
+      "candidate_lines": [
+        20129
+      ],
+      "P": "0x26c4"
+    },
+    {
+      "B": 43179,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/x86_sim.h",
+      "line": 269,
+      "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);"
+    },
+    {
+      "B": 43180,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20137,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RBX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_ADD, 12ULL);",
+      "rendered_line": 20137,
+      "candidate_lines": [
+        20137
+      ],
+      "P": "0x26ca"
+    },
+    {
+      "B": 43182,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20145,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 1ULL);",
+      "rendered_line": 20145,
+      "candidate_lines": [
+        20145
+      ],
+      "P": "0x26cd"
+    },
+    {
+      "B": 43337,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 120,
+      "source": "        asm volatile(\"*(u64 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");"
+    },
+    {
+      "B": 43339,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20153,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_RBX, X86_WIDTH_32, 0, 0);",
+      "rendered_line": 20153,
+      "candidate_lines": [
+        20153
+      ],
+      "P": "0x26d4"
+    },
+    {
+      "B": 43344,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20161,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RAX, X86_WIDTH_32, 0, 0);",
+      "rendered_line": 20161,
+      "candidate_lines": [
+        20161
+      ],
+      "P": "0x26d6"
+    },
+    {
+      "B": 43346,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/x86_sim.h",
+      "line": 269,
+      "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);"
+    },
+    {
+      "B": 43348,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20169,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 1023ULL);",
+      "rendered_line": 20169,
+      "candidate_lines": [
+        20169
+      ],
+      "P": "0x26d8"
+    },
+    {
+      "B": 43351,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20177,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, X86_MEM_AUX(X86_R9, 0), 4ULL);",
+      "rendered_line": 20177,
+      "candidate_lines": [
+        20177
+      ],
+      "P": "0x26de"
+    },
+    {
+      "B": 43373,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 50,
+      "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");"
+    },
+    {
+      "B": 43374,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 51,
+      "source": "        return (__u32)value;"
+    },
+    {
+      "B": 43376,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20177,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, X86_MEM_AUX(X86_R9, 0), 4ULL);",
+      "rendered_line": 20177,
+      "candidate_lines": [
+        20177
+      ],
+      "P": "0x26de"
+    },
+    {
+      "B": 43380,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20185,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x26e3, 0x270d, x86_l_270d);",
+      "rendered_line": 20185,
+      "candidate_lines": [
+        20185
+      ],
+      "P": "0x26e3"
+    },
+    {
+      "B": 43382,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 59,
+      "source": "        asm volatile(\"%0 = *(u64 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");"
+    },
+    {
+      "B": 43384,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20203,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RAX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 31ULL);",
+      "rendered_line": 20203,
+      "candidate_lines": [
+        20203
+      ],
+      "P": "0x26ec"
+    },
+    {
+      "B": 43386,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20211,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_RAX, 0), 104183021699073ULL);",
+      "rendered_line": 20211,
+      "candidate_lines": [
+        20211
+      ],
+      "P": "0x26ef"
+    },
+    {
+      "B": 43390,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 93,
+      "source": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");"
+    },
+    {
+      "B": 43391,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20219,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 104316165685249ULL);",
+      "rendered_line": 20219,
+      "candidate_lines": [
+        20219
+      ],
+      "P": "0x26f8"
+    },
+    {
+      "B": 43393,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 93,
+      "source": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");"
+    },
+    {
+      "B": 43394,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20227,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 104178726731777ULL);",
+      "rendered_line": 20227,
+      "candidate_lines": [
+        20227
+      ],
+      "P": "0x2700"
+    },
+    {
+      "B": 43396,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 93,
+      "source": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");"
+    },
+    {
+      "B": 43398,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/x86_sim.h",
+      "line": 269,
+      "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);"
+    },
+    {
+      "B": 43399,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20243,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RAX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_ADD, 4ULL);",
+      "rendered_line": 20243,
+      "candidate_lines": [
+        20243
+      ],
+      "P": "0x270d"
+    },
+    {
+      "B": 43400,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/x86_sim.h",
+      "line": 269,
+      "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);"
+    },
+    {
+      "B": 43401,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20251,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RAX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 1023ULL);",
+      "rendered_line": 20251,
+      "candidate_lines": [
+        20251
+      ],
+      "P": "0x2710"
+    },
+    {
+      "B": 43402,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20177,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, X86_MEM_AUX(X86_R9, 0), 4ULL);",
+      "rendered_line": 20177,
+      "candidate_lines": [
+        20177
+      ],
+      "P": "0x26de"
+    },
+    {
+      "B": 43405,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20259,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_R15, X86_RAX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R9, 0), x86_simm(0ULL))) {",
+      "rendered_line": 20259,
+      "candidate_lines": [
+        20259
+      ],
+      "P": "0x2715"
+    },
+    {
+      "B": 43420,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20269,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RBX, X86_RAX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R9, 0), x86_simm(4ULL))) {",
+      "rendered_line": 20269,
+      "candidate_lines": [
+        20269
+      ],
+      "P": "0x2719"
+    },
+    {
+      "B": 43436,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20177,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, X86_MEM_AUX(X86_R9, 0), 4ULL);",
+      "rendered_line": 20177,
+      "candidate_lines": [
+        20177
+      ],
+      "P": "0x26de"
+    },
+    {
+      "B": 43440,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20279,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RBP, X86_RAX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R9, 0), x86_simm(8ULL))) {",
+      "rendered_line": 20279,
+      "candidate_lines": [
+        20279
+      ],
+      "P": "0x271e"
+    },
+    {
+      "B": 43454,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20289,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_R12, X86_RAX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_R9, 0), x86_simm(12ULL))) {",
+      "rendered_line": 20289,
+      "candidate_lines": [
+        20289
+      ],
+      "P": "0x2723"
+    },
+    {
+      "B": 43466,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20299,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_get_current_pid_tgid);",
+      "rendered_line": 20299,
+      "candidate_lines": [
+        20299
+      ],
+      "P": "0x2728"
+    },
+    {
+      "B": 43469,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20315,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "rendered_line": 20315,
+      "candidate_lines": [
+        20315
+      ],
+      "P": "0x2731"
+    },
+    {
+      "B": 43472,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_shift_result.h",
+      "line": 20,
+      "source": "\treturn narrowed >> count;"
+    },
+    {
+      "B": 43475,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20315,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "rendered_line": 20315,
+      "candidate_lines": [
+        20315
+      ],
+      "P": "0x2731"
+    },
+    {
+      "B": 43498,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20341,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_map_lookup_elem);",
+      "rendered_line": 20341,
+      "candidate_lines": [
+        20341
+      ],
+      "P": "0x2741"
+    },
+    {
+      "B": 43504,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20357,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x2749, 0x289b, x86_l_289b);",
+      "rendered_line": 20357,
+      "candidate_lines": [
+        20357
+      ],
+      "P": "0x2749"
+    },
+    {
+      "B": 43505,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20373,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x2751, 0x2768, x86_l_2768);",
+      "rendered_line": 20373,
+      "candidate_lines": [
+        20373
+      ],
+      "P": "0x2751"
+    },
+    {
+      "B": 43506,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20392,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_A, 0x2757, 0x289b, x86_l_289b);",
+      "rendered_line": 20392,
+      "candidate_lines": [
+        20392
+      ],
+      "P": "0x2757"
+    },
+    {
+      "B": 43508,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 82,
+      "source": "    return kprog_x86_mem_load((const void *)((unsigned long)base +"
+    },
+    {
+      "B": 43510,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 50,
+      "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");"
+    },
+    {
+      "B": 43511,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 51,
+      "source": "        return (__u32)value;"
+    },
+    {
+      "B": 43512,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20408,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x2761, 0x2772, x86_l_2772);",
+      "rendered_line": 20408,
+      "candidate_lines": [
+        20408
+      ],
+      "P": "0x2761"
+    },
+    {
+      "B": 43514,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20435,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_A, 0x276c, 0x289b, x86_l_289b);",
+      "rendered_line": 20435,
+      "candidate_lines": [
+        20435
+      ],
+      "P": "0x276c"
+    },
+    {
+      "B": 43517,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20444,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_R15, 3), 80ULL);",
+      "rendered_line": 20444,
+      "candidate_lines": [
+        20444
+      ],
+      "P": "0x2772"
+    },
+    {
+      "B": 43521,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 59,
+      "source": "        asm volatile(\"%0 = *(u64 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");"
+    },
+    {
+      "B": 43522,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20454,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_R15, 3), 72ULL);",
+      "rendered_line": 20454,
+      "candidate_lines": [
+        20454
+      ],
+      "P": "0x2777"
+    },
+    {
+      "B": 43525,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 59,
+      "source": "        asm volatile(\"%0 = *(u64 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");"
+    },
+    {
+      "B": 43526,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/x86_sim.h",
+      "line": 269,
+      "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);"
+    },
+    {
+      "B": 43528,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20479,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RDX, X86_R12, X86_WIDTH_64, 0, 0);",
+      "rendered_line": 20479,
+      "candidate_lines": [
+        20479
+      ],
+      "P": "0x2782"
+    },
+    {
+      "B": 43529,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20487,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x2785, 0x2791, x86_l_2791);",
+      "rendered_line": 20487,
+      "candidate_lines": [
+        20487
+      ],
+      "P": "0x2785"
+    },
+    {
+      "B": 43530,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20506,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x278a, 0x27a3, x86_l_27a3);",
+      "rendered_line": 20506,
+      "candidate_lines": [
+        20506
+      ],
+      "P": "0x278a"
+    },
+    {
+      "B": 43533,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20533,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x2794, 0x289b, x86_l_289b);",
+      "rendered_line": 20533,
+      "candidate_lines": [
+        20533
+      ],
+      "P": "0x2794"
+    },
+    {
+      "B": 43537,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20560,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 104384885161985ULL);",
+      "rendered_line": 20560,
+      "candidate_lines": [
+        20560
+      ],
+      "P": "0x27a3"
+    },
+    {
+      "B": 43540,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit108/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 120,
+      "source": "        asm volatile(\"*(u64 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");"
+    },
+    {
+      "B": 43543,
+      "file": "/var/tmp/kprog-tmp/xtetlimit108/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-9df4be620013caf32e0675625569433f2af2d944200a24571cf47202b1db0ccc-piabzs0x/generated/trusted_x86.bpf.c",
+      "line": 20576,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 1ULL);",
+      "rendered_line": 20576,
+      "candidate_lines": [
+        20576
+      ],
+      "P": "0x27b3"
+    }
+  ],
+  "native": [
+    {
+      "P": "0x26a9",
+      "mnemonic": "test",
+      "operands": [
+        "ebp",
+        "0x200"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26af",
+      "mnemonic": "jne",
+      "operands": [
+        "289b <generic_kprobe_process_filter+0x289b>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26b5",
+      "mnemonic": "mov",
+      "operands": [
+        "eax",
+        "DWORD PTR [rax+0x4c]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26b8",
+      "mnemonic": "test",
+      "operands": [
+        "eax",
+        "eax"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26ba",
+      "mnemonic": "je",
+      "operands": [
+        "27d1 <generic_kprobe_process_filter+0x27d1>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26c0",
+      "mnemonic": "cmp",
+      "operands": [
+        "eax",
+        "DWORD PTR [r14+0x44]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26c4",
+      "mnemonic": "je",
+      "operands": [
+        "289b <generic_kprobe_process_filter+0x289b>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26ca",
+      "mnemonic": "add",
+      "operands": [
+        "ebx",
+        "0xc"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26cd",
+      "mnemonic": "mov",
+      "operands": [
+        "QWORD PTR [rcx]",
+        "0x1"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26d4",
+      "mnemonic": "mov",
+      "operands": [
+        "eax",
+        "ebx"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26d6",
+      "mnemonic": "mov",
+      "operands": [
+        "ecx",
+        "eax"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26d8",
+      "mnemonic": "and",
+      "operands": [
+        "ecx",
+        "0x3ff"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26de",
+      "mnemonic": "cmp",
+      "operands": [
+        "DWORD PTR [rcx+r9*1]",
+        "0x4"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26e3",
+      "mnemonic": "jne",
+      "operands": [
+        "270d <generic_kprobe_process_filter+0x270d>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26e5",
+      "mnemonic": "mov",
+      "operands": [
+        "rax",
+        "QWORD PTR [r14+0x5eb8]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26ec",
+      "mnemonic": "and",
+      "operands": [
+        "eax",
+        "0x1f"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26ef",
+      "mnemonic": "mov",
+      "operands": [
+        "BYTE PTR [r14+rax*1+0x5ec1]",
+        "0x1"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x26f8",
+      "mnemonic": "mov",
+      "operands": [
+        "BYTE PTR [r14+0x5ee0]",
+        "0x1"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2700",
+      "mnemonic": "mov",
+      "operands": [
+        "BYTE PTR [r14+0x5ec0]",
+        "0x1"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2708",
+      "mnemonic": "jmp",
+      "operands": [
+        "289b <generic_kprobe_process_filter+0x289b>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x270d",
+      "mnemonic": "add",
+      "operands": [
+        "eax",
+        "0x4"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2710",
+      "mnemonic": "and",
+      "operands": [
+        "eax",
+        "0x3ff"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2715",
+      "mnemonic": "mov",
+      "operands": [
+        "r15d",
+        "DWORD PTR [rax+r9*1]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2719",
+      "mnemonic": "mov",
+      "operands": [
+        "ebx",
+        "DWORD PTR [rax+r9*1+0x4]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x271e",
+      "mnemonic": "mov",
+      "operands": [
+        "ebp",
+        "DWORD PTR [rax+r9*1+0x8]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2723",
+      "mnemonic": "mov",
+      "operands": [
+        "r12",
+        "QWORD PTR [rax+r9*1+0xc]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2728",
+      "mnemonic": "call",
+      "operands": [
+        "7500 <cwd_read_v61+0x4bd8>"
+      ],
+      "reloc_symbol": "bpf_get_current_pid_tgid"
+    },
+    {
+      "P": "0x272d",
+      "mnemonic": "shr",
+      "operands": [
+        "rax",
+        "0x20"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2731",
+      "mnemonic": "mov",
+      "operands": [
+        "DWORD PTR [rsp+0x40]",
+        "eax"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2735",
+      "mnemonic": "mov",
+      "operands": [
+        "rdi",
+        "QWORD PTR [rip+0x4dd3]"
+      ],
+      "reloc_symbol": "execve_map"
+    },
+    {
+      "P": "0x273c",
+      "mnemonic": "lea",
+      "operands": [
+        "rsi",
+        "[rsp+0x40]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2741",
+      "mnemonic": "call",
+      "operands": [
+        "7519 <cwd_read_v61+0x4bf1>"
+      ],
+      "reloc_symbol": "bpf_map_lookup_elem"
+    },
+    {
+      "P": "0x2746",
+      "mnemonic": "test",
+      "operands": [
+        "rax",
+        "rax"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2749",
+      "mnemonic": "je",
+      "operands": [
+        "289b <generic_kprobe_process_filter+0x289b>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x274f",
+      "mnemonic": "test",
+      "operands": [
+        "ebp",
+        "ebp"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2751",
+      "mnemonic": "je",
+      "operands": [
+        "2768 <generic_kprobe_process_filter+0x2768>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2753",
+      "mnemonic": "cmp",
+      "operands": [
+        "r15d",
+        "0x2"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2757",
+      "mnemonic": "ja",
+      "operands": [
+        "289b <generic_kprobe_process_filter+0x289b>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x275d",
+      "mnemonic": "cmp",
+      "operands": [
+        "DWORD PTR [r14+0x44]",
+        "ebp"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2761",
+      "mnemonic": "jne",
+      "operands": [
+        "2772 <generic_kprobe_process_filter+0x2772>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2763",
+      "mnemonic": "jmp",
+      "operands": [
+        "289b <generic_kprobe_process_filter+0x289b>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2768",
+      "mnemonic": "cmp",
+      "operands": [
+        "r15d",
+        "0x2"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x276c",
+      "mnemonic": "ja",
+      "operands": [
+        "289b <generic_kprobe_process_filter+0x289b>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2772",
+      "mnemonic": "mov",
+      "operands": [
+        "rax",
+        "QWORD PTR [rax+r15*8+0x50]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2777",
+      "mnemonic": "mov",
+      "operands": [
+        "rcx",
+        "QWORD PTR [r14+r15*8+0x48]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x277c",
+      "mnemonic": "mov",
+      "operands": [
+        "rdx",
+        "rcx"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x277f",
+      "mnemonic": "xor",
+      "operands": [
+        "rdx",
+        "rax"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2782",
+      "mnemonic": "test",
+      "operands": [
+        "rdx",
+        "r12"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2785",
+      "mnemonic": "je",
+      "operands": [
+        "2791 <generic_kprobe_process_filter+0x2791>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2787",
+      "mnemonic": "cmp",
+      "operands": [
+        "ebx",
+        "0x5"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x278a",
+      "mnemonic": "je",
+      "operands": [
+        "27a3 <generic_kprobe_process_filter+0x27a3>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x278c",
+      "mnemonic": "jmp",
+      "operands": [
+        "289b <generic_kprobe_process_filter+0x289b>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2791",
+      "mnemonic": "cmp",
+      "operands": [
+        "rax",
+        "rcx"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2794",
+      "mnemonic": "je",
+      "operands": [
+        "289b <generic_kprobe_process_filter+0x289b>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x279a",
+      "mnemonic": "cmp",
+      "operands": [
+        "ebx",
+        "0x6"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x279d",
+      "mnemonic": "jne",
+      "operands": [
+        "289b <generic_kprobe_process_filter+0x289b>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x27a3",
+      "mnemonic": "mov",
+      "operands": [
+        "QWORD PTR [r14+0x5ef0]",
+        "0x1"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x27ae",
+      "mnemonic": "jmp",
+      "operands": [
+        "26e5 <generic_kprobe_process_filter+0x26e5>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x27b3",
+      "mnemonic": "mov",
+      "operands": [
+        "QWORD PTR [rcx]",
+        "0x1"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x27ba",
+      "mnemonic": "test",
+      "operands": [
+        "ebp",
+        "0x200"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x27c0",
+      "mnemonic": "je",
+      "operands": [
+        "289b <generic_kprobe_process_filter+0x289b>"
+      ],
+      "reloc_symbol": null
+    }
+  ],
+  "log_tail": [
+    "verification time 34312740 usec",
+    "stack depth 512",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 60 total_states 781740 peak_states 4860 mark_read 0",
+    ""
+  ],
+  "source_states_at_store": [
+    {
+      "context": "()",
+      "P": "0x26d6",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 67,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x26d8",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 67,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x26de",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 67,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x26e3",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 67,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x270d",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 67,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2710",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 67,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x26ec",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 67,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2715",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 67,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x26ef",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 67,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2719",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x26f8",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 67,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x271e",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2700",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 67,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2723",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2728",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2731",
+      "registers": {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2741",
+      "registers": {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 17,
+          "alias": "-216",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 481,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2749",
+      "registers": {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2751",
+      "registers": {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x276c",
+      "registers": {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2757",
+      "registers": {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2772",
+      "registers": {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2777",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2761",
+      "registers": {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x26ca",
+      "registers": {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x26cd",
+      "registers": {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2782",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x26d4",
+      "registers": {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2785",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x2794",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x278a",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x27a3",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x27b3",
+      "registers": {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x26af",
+      "registers": {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x26b5",
+      "registers": {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x26c4",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    },
+    {
+      "context": "()",
+      "P": "0x26ba",
+      "registers": {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RBX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RDX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RSP": {
+          "tag": 17,
+          "alias": "-280",
+          "constant": null
+        },
+        "X86_RBP": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RSI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RDI": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R8": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R9": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R10": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R11": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R12": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R14": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_XMM0": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        }
+      }
+    }
+  ]
+}

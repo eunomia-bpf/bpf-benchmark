@@ -1,0 +1,19 @@
+# Direct scalar comparisons: representative verdicts and instruction mapping
+
+Candidate 601cb56ea4 generated both named representatives successfully. Both differ from their retained xtetlimit107 B by bsame.py. post-13aOPX received one reserved first load and was refused after 16,777,217 processed instructions at B43353, with frame 512 bytes and 65,910 executable slots. post-1O5BCt reused the indexed refusal without a load; it also has 65,910 executable slots and frame 512 bytes. Generation, load driver and load pipeline exited zero. vlog.py summarized the actual load. The earlier verdicts stay with their generating commits.
+
+| Application | Before: retained landed acceptance | After |
+| --- | ---: | ---: |
+| Tetragon | 0/14 | 0/14 |
+
+Other applications were untouched. The other twelve requests were neither generated nor loaded because neither representative gained. No production change landed in this step.
+
+B43353 has its preceding generated instruction record at B43351, mapped to native P0x26de: a 32-bit memory comparison with four. The native sequence copies EAX into ECX at P0x26d6, masks ECX with 1023 at P0x26d8, and compares memory at RCX+R9 at P0x26de. The mapping reconstructs candidate source in memory and checks BTF source-line matches; 2,527 generated lines matched. instruction-evidence.json contains the focused records and source states. native-btf-map.json retains the complete BTF mapping and explicitly marks reconstructed source lines without a local match. The processing-limit stop alone does not identify the most frequently visited instruction.
+
+One permitted full-state diagnostic for this B is running under PID 98805 (QEMU 98843), started at 14:42:26Z, expected to finish around 14:55Z. It profiles instruction visits, retaining the indexed refusal. The driver uses the retained B and recorded maps in /workspaces/kprog-raw/xtetlimit108, the existing state_log.c diagnostic, a 16 GB guest on CPUs 12-15, and no generation memory limit. Raw output is /workspaces/kprog-raw/xtetlimit109/diagnostic/{driver.log,exit,analyze.exit,histogram.json,diagnostic-summary.json,full-state.log.gz}. Analysis maps the hottest instruction records using native-btf-map.json and compresses the full state log. The diagnostic adds no new acceptance. Its start, identity and PID are recorded in diagnostic-job.json.
+
+The candidate and both worktrees were saved and removed with wt.sh drop at 14:45Z. Candidate 601cb56ea4 remains in the shared object store and /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit108-20261206T144507Z. The empty xtetlimit109 worktree was also removed. Compiler scratch /var/tmp/kprog-tmp/xtetlimit108 was removed after generation ended; cleanup.json records its contents. Raw objects, logs and evidence remain on persistent storage.
+
+Exact next step: after PID 98805 exits, inspect diagnostic exit and analysis outputs. Summarize its diagnostic log once, use histogram.json plus native-btf-map.json to select the measured lowering site, and record that evidence. Restore candidate 601cb56ea4 into one fresh wt.sh task worktree on current master, preserving concurrent source changes and current freeze-open.tsv rows. Implement the next semantic-preserving lowering at the measured site, keeping native comparisons, modulo-2^32 arithmetic, stack lifetimes and frame at most 512 bytes. Commit the candidate with its design sentence and current evidence rows, generate only the two still-refused representatives under the generation-only 6 GB limit, compare each against xtetlimit108 using bsame.py, and claim/index-load only a reserved changed B once. A representative gain opens the remaining twelve requests and landing. Do not run the full-state diagnostic again for this B.
+
+Blockers: the instruction-visit profile is still being produced; the session ends under the no-wait rule. No external blocker. Production candidate 601cb56ea4 remains unlanded.
