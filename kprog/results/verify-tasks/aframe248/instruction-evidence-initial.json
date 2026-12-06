@@ -1,0 +1,44 @@
+{
+  "B": "/workspaces/kprog-raw/aframe246/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.bpf.o",
+  "source_commit": "de4b93ea1dbcb2986d3dead2c35a4d319871351e",
+  "main_slots": 35941,
+  "helper_slots": 72,
+  "mapping": [
+    {
+      "B": 71,
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe246/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "}",
+      "line": 75,
+      "absolute_B": 36012,
+      "section": ".text"
+    },
+    {
+      "B": 22635,
+      "file": "/var/tmp/kprog-tmp/aframe246/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4a1e0cac68c4e8168b0492c1d8c2eef99601087c3a29f6f66778226dcee70798-ng46rz07/generated/trusted_arm64.bpf.c",
+      "text": "            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;",
+      "line": 50285,
+      "absolute_B": 22635,
+      "section": "kprobe/trusted",
+      "source_exact": true,
+      "P": "arm64_l_3cc4:"
+    }
+  ],
+  "exact_generated_line_matches": 4383,
+  "generated_line_records": 4546,
+  "retained_verdict": "refused",
+  "processed": 16777217,
+  "first_refusal_instruction": 36012,
+  "terminal_kind": "copy-helper return",
+  "caller_instruction": 22635,
+  "native_copy_loop": {
+    "bound": "0x3cc0",
+    "head": "0x3cc4",
+    "read": "0x3cd0",
+    "write": "0x3cd8",
+    "backedge": "0x3ce0"
+  },
+  "frame_bytes": [
+    464,
+    40
+  ]
+}
