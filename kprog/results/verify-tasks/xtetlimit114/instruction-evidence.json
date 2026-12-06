@@ -1,0 +1,112 @@
+{
+  "source_commit": "cb25674383f4aa98b609baf8eb917d57eb417329",
+  "B_sha256": "a50b0a5812001cb46f468e0f3c3a337bbc6d422309f63100df2d9e24105b3870",
+  "log": "/workspaces/kprog-raw/xtetlimit113/load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "first_stop_B": 30564,
+  "frame": 504,
+  "btf_generated_lines_verified": 2625,
+  "source_reconstruction": "in-memory rendering from retained proof object; source text aligned locally to BTF line records",
+  "line_offsets": {
+    "0": 2581,
+    "-1": 27,
+    "-4": 7,
+    "-5": 4,
+    "-3": 3,
+    "-2": 3
+  },
+  "first_stop": {
+    "B": 30564,
+    "file": "/var/tmp/kprog-tmp/xtetlimit113/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-2e72a45b4c1bff5808ef2e9bf96c7e56b3638e65ab1906d28df8c98dace35a8c-qy0pbc0l/generated/trusted_x86.bpf.c",
+    "line": 14821,
+    "source": "\t  __asm__(\"%0 &= 15\" : \"+r\"(__x86_boolean_lanes));",
+    "rendered_line": 14821,
+    "candidate_lines": [
+      14821
+    ],
+    "P": "0x1d30"
+  },
+  "nearby_native": [
+    {
+      "P": "0x1d22",
+      "mnemonic": "setne",
+      "operands": [
+        "al"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d25",
+      "mnemonic": "xor",
+      "operands": [
+        "bpl",
+        "0x1"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d29",
+      "mnemonic": "or",
+      "operands": [
+        "bpl",
+        "al"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d2c",
+      "mnemonic": "movzx",
+      "operands": [
+        "eax",
+        "bpl"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d30",
+      "mnemonic": "mov",
+      "operands": [
+        "DWORD PTR [rsp+rbx*1+0x40]",
+        "eax"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d34",
+      "mnemonic": "add",
+      "operands": [
+        "rbx",
+        "0x4"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d38",
+      "mnemonic": "cmp",
+      "operands": [
+        "rcx",
+        "rbx"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d3b",
+      "mnemonic": "je",
+      "operands": [
+        "2137 <generic_kprobe_process_filter+0x2137>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d41",
+      "mnemonic": "lea",
+      "operands": [
+        "rax",
+        "[rsi+rbx*1]"
+      ],
+      "reloc_symbol": null
+    }
+  ]
+}

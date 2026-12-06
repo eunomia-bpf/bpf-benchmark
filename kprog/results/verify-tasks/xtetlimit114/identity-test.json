@@ -1,0 +1,20 @@
+{
+  "cases": 128,
+  "passed": true,
+  "old": "(lanes & ~(1 << lane)) | (value << lane)",
+  "new": "(lanes | (1 << lane)) ^ ((value ^ 1) << lane)",
+  "domains": {
+    "lanes": [
+      0,
+      15
+    ],
+    "lane": [
+      0,
+      3
+    ],
+    "value": [
+      0,
+      1
+    ]
+  }
+}
