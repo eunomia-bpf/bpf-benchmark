@@ -1,0 +1,13 @@
+Preserve arm64 tag intervals and shorten tag-update temporaries
+
+Use scalar comparison edges for saved-tag membership and normalization.
+Identity operations retain the comparison control flow through lowering.
+Select compact metadata words directly and form their bounded nibble masks
+inside each update instead of retaining four arithmetic selector masks.
+Architectural payloads and logical tag values remain unchanged.
+
+Nine targeted tests pass, including all 256 byte tag values, 15 storage
+capacities, sibling preservation and comparison lowering to bytecode.
+
+Design: kprog/docs/design.md step 2: simulator 在编译期针对这份数据做特化.
+The representation changes precede the standard static checker.
