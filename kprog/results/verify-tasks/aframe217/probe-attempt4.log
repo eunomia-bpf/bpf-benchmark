@@ -1,0 +1,33 @@
+region blocks=211041 instructions=839672 allocas=0 address_taken=0 outside_predecessors=0
+region before=4988405 selected=839672 caller=4112433 helper=908443 parameters=1
+LLVM ERROR: out of memory
+Allocation failed
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: /usr/bin/opt-18 -passes=function(simplifycfg),default<O2> /var/tmp/kprog-tmp/aframe217/split-two.bc -o /var/tmp/kprog-tmp/aframe217/optimized-two.bc
+Stack dump without symbol names (ensure you have llvm-symbolizer in your PATH or set the environment var `LLVM_SYMBOLIZER_PATH` to point to it):
+0  libLLVM.so.18.1 0x0000766fd7b573bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) + 63
+1  libLLVM.so.18.1 0x0000766fd7b554f9 llvm::sys::RunSignalHandlers() + 89
+2  libLLVM.so.18.1 0x0000766fd7b57b00
+3  libc.so.6       0x0000766fd6960330
+4  libc.so.6       0x0000766fd69b9bec pthread_kill + 284
+5  libc.so.6       0x0000766fd696027e gsignal + 30
+6  libc.so.6       0x0000766fd69438ff abort + 223
+7  libLLVM.so.18.1 0x0000766fd7aaf22d llvm::report_bad_alloc_error(char const*, bool) + 141
+8  libLLVM.so.18.1 0x0000766fd7aaf289
+9  libstdc++.so.6  0x0000766fd6be991f operator new(unsigned long) + 63
+10 libLLVM.so.18.1 0x0000766fd87b3f89
+11 libLLVM.so.18.1 0x0000766fd87b0ffa llvm::PromoteMemToReg(llvm::ArrayRef<llvm::AllocaInst*>, llvm::DominatorTree&, llvm::AssumptionCache*) + 554
+12 libLLVM.so.18.1 0x0000766fd8b6d499
+13 libLLVM.so.18.1 0x0000766fd8b6c30e llvm::SROAPass::run(llvm::Function&, llvm::AnalysisManager<llvm::Function>&) + 558
+14 libLLVM.so.18.1 0x0000766fdacf8096
+15 libLLVM.so.18.1 0x0000766fd7ce0551 llvm::PassManager<llvm::Function, llvm::AnalysisManager<llvm::Function>>::run(llvm::Function&, llvm::AnalysisManager<llvm::Function>&) + 305
+16 libLLVM.so.18.1 0x0000766fd9c44db6
+17 libLLVM.so.18.1 0x0000766fd7ce3d30 llvm::ModuleToFunctionPassAdaptor::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) + 336
+18 libLLVM.so.18.1 0x0000766fd9c44ba6
+19 libLLVM.so.18.1 0x0000766fd7cdf261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) + 401
+20 opt-18          0x000059614f4c8a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) + 13196
+21 opt-18          0x000059614f4d5411 main + 6257
+22 libc.so.6       0x0000766fd69451ca
+23 libc.so.6       0x0000766fd694528b __libc_start_main + 139
+24 opt-18          0x000059614f4c2705 _start + 37
