@@ -6,7 +6,7 @@ namespace KProgFormal.ClightRefinement.Arm64CiliumCallerWriterGuard
 open Arm64CiliumCallerUnit
 open Arm64CiliumCallerLink (procedure ge allocation token)
 
-noncomputable def tableWrites : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_1725
+noncomputable def tableWrites : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_1709
 noncomputable def afterStores : CC.Stmt := by
   run_tac do
     let value ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerWriterPrefix.guard)) none
@@ -15,8 +15,8 @@ noncomputable def afterStores : CC.Stmt := by
     Lean.Elab.Tactic.closeMainGoal `original_after_stores node.getAppArgs[1]!
 
 noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=
-  (((Arm64CiliumCallerWriterPrefix.temps le).set _t'1686 (.Vint (1#32))).set
-    _t'1687 (.Vint (1#32))).set _t'1685 (.Vint (1#32))
+  (((Arm64CiliumCallerWriterPrefix.temps le).set _t'1672 (.Vint (1#32))).set
+    _t'1673 (.Vint (1#32))).set _t'1671 (.Vint (1#32))
 
 /-- The actual reg30 guards take15 source steps to the original table stores.
 Only existing Clight arithmetic/control is used;memory is not inspected. -/
@@ -26,14 +26,14 @@ theorem execute_in (world : CC.CGenv) (m : CC.Mem) (e : CC.Env) (le : CC.TempEnv
         (Arm64CiliumCallerWriterPrefix.temps le) m)
       (.State procedure tableWrites (.Kseq afterStores k) e (temps le) m) := by
   let base := Arm64CiliumCallerWriterPrefix.temps le
-  let a := base.set _t'1686 (.Vint (1#32))
-  let b := a.set _t'1687 (.Vint (1#32))
-  let c := b.set _t'1685 (.Vint (1#32))
+  let a := base.set _t'1672 (.Vint (1#32))
+  let b := a.set _t'1673 (.Vint (1#32))
+  let c := b.set _t'1671 (.Vint (1#32))
   have regRead : base.get ___a64_l_reg__239 = some (.Vlong (30#64)) := by
     unfold base Arm64CiliumCallerWriterPrefix.temps
     rw [CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_l_next_tag ≠ ___a64_l_reg__239),
       CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_l_next_ptr ≠ ___a64_l_reg__239),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13552 ≠ ___a64_l_reg__239),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13476 ≠ ___a64_l_reg__239),
       CC.PTree.gss]
   have eq32 : CC.doEvalExpr world e base m
       (.Ebinop .Oeq (.Etempvar ___a64_l_reg__239 CC.tulong)
@@ -55,16 +55,16 @@ theorem execute_in (world : CC.CGenv) (m : CC.Mem) (e : CC.Env) (le : CC.TempEnv
         (.Econst_int (CC.Integers.Int.repr 255) CC.tuint) CC.tint) CC.tbool) = some (.Vint (1#32)) := by
     simp only [CC.doEvalExpr,regRead]
     rfl
-  have getA : CC.doEvalExpr world e a m (.Etempvar _t'1686 CC.tint) = some (.Vint (1#32)) := by
+  have getA : CC.doEvalExpr world e a m (.Etempvar _t'1672 CC.tint) = some (.Vint (1#32)) := by
     exact CC.PTree.gss _ _ _
   have one : CC.doEvalExpr world e a m
       (.Ecast (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tint) = some (.Vint (1#32)) := rfl
   have getB : CC.doEvalExpr world e b m
-      (.Ecast (.Ecast (.Etempvar _t'1687 CC.tint) CC.tuchar) CC.tbool) =
+      (.Ecast (.Ecast (.Etempvar _t'1673 CC.tint) CC.tuchar) CC.tbool) =
       some (.Vint (1#32)) := by
     simp only [CC.doEvalExpr,b,CC.PTree.gss]
     rfl
-  have getC : CC.doEvalExpr world e c m (.Etempvar _t'1685 CC.tint) = some (.Vint (1#32)) := by
+  have getC : CC.doEvalExpr world e c m (.Etempvar _t'1671 CC.tint) = some (.Vint (1#32)) := by
     exact CC.PTree.gss _ _ _
   have no : CC.Cop.boolVal (.Vint (0#32)) CC.tint m = some false := rfl
   have yes : CC.Cop.boolVal (.Vint (1#32)) CC.tint m = some true := rfl
@@ -73,12 +73,12 @@ theorem execute_in (world : CC.CGenv) (m : CC.Mem) (e : CC.Env) (le : CC.TempEnv
       (.State procedure Arm64CiliumCallerWriterPrefix.guard k e base m) =
       some (CC.E0,.State procedure tableWrites (.Kseq afterStores k) e c m) := by
     simp [steps,CC.doStep,CC.typeof,Arm64CiliumCallerWriterPrefix.guard,
-      s_trusted_arm64_arm64_sim_xdp_1724,CC.Eapp,CC.E0,tableWrites,afterStores,eq32,lt31,ne31,ne255,getA,one,getB,getC,no,yes]
+      s_trusted_arm64_arm64_sim_xdp_1708,CC.Eapp,CC.E0,tableWrites,afterStores,eq32,lt31,ne31,ne255,getA,one,getB,getC,no,yes]
     all_goals rfl
   have path : InternalPath world 15
       (.State procedure Arm64CiliumCallerWriterPrefix.guard k e base m) := by
     simp [InternalPath,InternalState,CC.doStep,CC.typeof,Arm64CiliumCallerWriterPrefix.guard,
-      s_trusted_arm64_arm64_sim_xdp_1724,CC.Eapp,CC.E0,tableWrites,afterStores,eq32,lt31,ne31,ne255,getA,one,getB,getC,no,yes] <;> trivial
+      s_trusted_arm64_arm64_sim_xdp_1708,CC.Eapp,CC.E0,tableWrites,afterStores,eq32,lt31,ne31,ne255,getA,one,getB,getC,no,yes] <;> trivial
   exact internalRun_of_steps path run
 
 /-- Preserve the caller-only API through the environment-parametric proof. -/
