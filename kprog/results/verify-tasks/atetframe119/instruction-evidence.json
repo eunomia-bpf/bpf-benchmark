@@ -2,7 +2,7 @@
   "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
   "retained_source_commit": "0641e38aac437e541c673a2c083c453ba7611c2c",
   "candidate_commit": "b9e5a73978",
-  "cause": "A neighboring 32-bit spill store causes the abstract interpreter to lose the exact value of the packed tag-shift spill. The packed tag word remains exact. A subsequent unknown tag permits the stack-payload route and reads its zero-initialized payload.",
+  "cause": "The tag-shift value 8 is stored in the upper 32-bit half at fp-412; the store log already renders that half as mmmm. An independent u32 is later stored at fp-416. The subsequent shift reload is unconstrained although the packed tag word remains exact. An unknown tag permits the stack-payload route and reads its zero-initialized payload.",
   "instructions": [
     "31562: (63) *(u32 *)(r10 -412) = r6   ; R6=8 R10=fp0 fp-416=mmmm????",
     "31609: (63) *(u32 *)(r10 -440) = r5   ; R5=12 R10=fp0 fp-440=????12",
