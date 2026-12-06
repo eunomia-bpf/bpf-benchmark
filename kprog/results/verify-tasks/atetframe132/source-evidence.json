@@ -1,0 +1,84 @@
+{
+  "0x13fc": {
+    "line": 14468,
+    "source": [
+      "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) M(12,6) M(14,8)",
+      "arm64_l_13fc:",
+      "\t__a64_sp = (__s64)((__u64)(-144LL) + (((__u64)__a64_sp - (__u64)(-144LL)) & 31ULL));",
+      "\t/* 0x13fc: str x30, [sp, #-48]! */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X30, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_PRE), 18446744073709551568ULL);",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+      "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+      "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT"
+    ]
+  },
+  "0x1400": {
+    "line": 14481,
+    "source": [
+      "arm64_l_1400:",
+      "\t__a64_sp = (__s64)((__u64)(-192LL) + (((__u64)__a64_sp - (__u64)(-192LL)) & 31ULL));",
+      "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X22)] = ARM64_SIM_TAG_MAP_VALUE;",
+      "\t/* 0x1400: stp x22, x21, [sp, #16] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X22, ARM64_X21, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+      "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+      "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT"
+    ]
+  },
+  "0x14b0": {
+    "line": 15038,
+    "source": [
+      "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X21, 0ULL, ARM64_WIDTH_64);",
+      "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X22, 0ULL, ARM64_WIDTH_64);",
+      "\t__a64_sp = (__s64)((__u64)(-192LL) + (((__u64)__a64_sp - (__u64)(-192LL)) & 31ULL));",
+      "\t/* 0x14b0: ldp x20, x19, [sp, #32] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 32ULL);",
+      "\tgoto arm64_l_14b4;",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+      "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 1"
+    ]
+  },
+  "0x14b4": {
+    "line": 15051,
+    "source": [
+      "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+      "arm64_l_14b4:",
+      "\t__a64_sp = (__s64)((__u64)(-192LL) + (((__u64)__a64_sp - (__u64)(-192LL)) & 31ULL));",
+      "\t/* 0x14b4: ldp x22, x21, [sp, #16] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+      "\tgoto arm64_l_14b8;",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+      "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 1"
+    ]
+  },
+  "0x14b8": {
+    "line": 15064,
+    "source": [
+      "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+      "arm64_l_14b8:",
+      "\t__a64_sp = (__s64)((__u64)(-192LL) + (((__u64)__a64_sp - (__u64)(-192LL)) & 31ULL));",
+      "\t/* 0x14b8: ldr x30, [sp], #48 */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X30, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 48ULL);",
+      "\tgoto arm64_l_14bc;",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+      "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+    ]
+  },
+  "0x3e0": {
+    "line": 3385,
+    "source": [
+      "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X22)] = ARM64_SIM_TAG_MAP_VALUE;",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X22",
+      "\t/* 0x3e0: stur w8, [x22, #63] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X22, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 63ULL);",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+    ]
+  },
+  "constants": [
+    "#define ARM64_SIM_STACK_BIAS 288LL",
+    "#define ARM64_SIM_STACK_BYTES 288U"
+  ]
+}

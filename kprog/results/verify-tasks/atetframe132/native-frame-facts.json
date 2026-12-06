@@ -1,0 +1,62 @@
+{
+  "request": "post-JJoagQ",
+  "function": "filter_char_buf_prefix",
+  "start": "0x13fc",
+  "end": "0x1518",
+  "save_dominates_restore": true,
+  "restore_dominators": [
+    "0x13fc",
+    "0x1400",
+    "0x1404",
+    "0x1408",
+    "0x140c",
+    "0x1410",
+    "0x1414",
+    "0x1418",
+    "0x141c",
+    "0x1420",
+    "0x1424",
+    "0x1428",
+    "0x142c",
+    "0x14b0",
+    "0x14b4"
+  ],
+  "direct_frame_operations": [
+    {
+      "P": "0x13fc",
+      "mnemonic": "str",
+      "operands": "x30, [sp, #-48]!"
+    },
+    {
+      "P": "0x1400",
+      "mnemonic": "stp",
+      "operands": "x22, x21, [sp, #16]"
+    },
+    {
+      "P": "0x1404",
+      "mnemonic": "stp",
+      "operands": "x20, x19, [sp, #32]"
+    },
+    {
+      "P": "0x1408",
+      "mnemonic": "stp",
+      "operands": "wzr, w0, [sp, #8]"
+    },
+    {
+      "P": "0x14b0",
+      "mnemonic": "ldp",
+      "operands": "x20, x19, [sp, #32]"
+    },
+    {
+      "P": "0x14b4",
+      "mnemonic": "ldp",
+      "operands": "x22, x21, [sp, #16]"
+    },
+    {
+      "P": "0x14b8",
+      "mnemonic": "ldr",
+      "operands": "x30, [sp], #48"
+    }
+  ],
+  "scope": "Intraprocedural control flow and direct SP-relative accesses; indirect stores retain their existing pointer-tag analysis."
+}

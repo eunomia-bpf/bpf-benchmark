@@ -1,0 +1,30 @@
+{
+  "request": "post-JJoagQ",
+  "baseline_commit": "63536c2c35acf48696f2ca874799ce6d477a45c9",
+  "store_P": "0x1400",
+  "intervening_store_P": "0x1404",
+  "load_P": "0x14b4",
+  "tag_clear_B": 108410,
+  "mask_selection_B": 108407,
+  "selector_reload_B": 108391,
+  "insert_shift_B": 108413,
+  "tag_store_B": 108417,
+  "observation": "B108391 reads a selector from scalar map storage at offset 136. The checker permits zero, selecting clear mask -16, while insertion shift is 8. The tag word changes from 102 to 1632, clearing the saved x22 nibble. P0x1404 writes x20 and x19 to adjacent native-frame cells; P0x1400 saves x22 with map-value tag 6.",
+  "evidence": [
+    "108378: (7b) *(u64 *)(r10 -144) = r5          ; R5=102 R10=fp0 fp-144=102",
+    "108389: (18) r7 = 0xffff0000c2e9b130          ; R7=map_value(map=.bss.kprog_stac,ks=4,vs=608)",
+    "108391: (79) r7 = *(u64 *)(r7 +136)   ; R7=scalar()",
+    "108406: (b7) r3 = -16                 ; R3=-16",
+    "108407: (15) if r7 == 0x0 goto pc+1 108409: R0=-1 R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=144 R3=-16 R4=0 R5=102 R6=-176 R7=0 R8=map_value(map=kprog_unspec,ks=4,vs=8) R9=map_value(map=kprog_unspec,ks=4,vs=8) R10=fp0 fp-8=0 fp-16=0 fp-24=0 fp-32=0 fp-40=0 fp-48=0 fp-56=0 fp-64=1288 fp-72=0 fp-80=map_value(map=process_call_he,ks=4,vs=25632,off=24257) fp-88=map_value(map=filter_map,ks=4,vs=4096) fp-96=map_value(map=process_call_he,ks=4,vs=25632) fp-104=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-112=ctx() fp",
+    "108409: (79) r4 = *(u64 *)(r10 -144)          ; R4=102 R10=fp0 fp-144=102",
+    "108410: (5f) r4 &= r3                 ; R3=-16 R4=96",
+    "108411: (bf) r0 = r6                  ; R0=-176 R6=-176",
+    "108412: (77) r0 >>= 1                 ; R0=0x7fffffffffffffa8",
+    "108413: (57) r0 &= 8                  ; R0=8",
+    "108414: (b7) r3 = 6                   ; R3=6",
+    "108415: (6f) r3 <<= r0                ; R0=8 R3=1536",
+    "108416: (4f) r4 |= r3                 ; R3=1536 R4=1632",
+    "108417: (7b) *(u64 *)(r10 -144) = r4          ; R4=1632 R10=fp0 fp-144=1632"
+  ],
+  "change": "Retain scalar spill facts controlling branch-selected constant nibble clear masks."
+}
