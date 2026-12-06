@@ -5,17 +5,26 @@
   "measurement_rc": null,
   "timing": {
     "generation": {
-      "peak_kib": null,
-      "elapsed": null
+      "peak_kib": 6115056,
+      "elapsed": "1:16.31"
     },
     "diagnostic-frontend": null,
     "state-simplify": null,
     "promotion": null
   },
   "last_pass": null,
-  "generation": [],
+  "generation": [
+    {
+      "post": "post-5VMIVk",
+      "status": "error",
+      "seconds": 75.9,
+      "source_commit": "fee79ceb0fea225cda7db3bdec83cc7f9c47ee5d"
+    }
+  ],
   "processes": [
-    "185380       1 Ss         01:15 bash /workspaces/kprog-raw/aframe192/start.sh"
+    "186549       1 Ss         00:12 bash /workspaces/kprog-raw/aframe192/diagnostic-start.sh",
+    "186609  186549 S          00:03 bash /workspaces/kprog-raw/aframe192/measure-candidate.sh",
+    "186610  186609 S          00:03 python3 /workspaces/kprog-raw/aframe192/measure-candidate.py"
   ],
   "expected_finish_utc": "2026-12-06T12:28:00Z"
 }
