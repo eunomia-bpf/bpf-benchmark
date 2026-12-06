@@ -13,6 +13,7 @@ open Arm64MemcpySource (handler)
 private structure Parts where
   setup : CC.Stmt
   test : CC.Stmt
+  controls : CC.Stmt
   assign : CC.Stmt
   write : CC.Stmt
 private def parts : Parts := by
@@ -27,17 +28,18 @@ private def parts : Parts := by
     unless branch.isAppOfArity ``CC.Stmt.Sifthenelse 3 do
       throwError "original memcpy action dispatch changed"
     Lean.Elab.Tactic.closeMainGoal `actual_memcpy_store_action
-      (← Lean.Meta.mkAppM ``Parts.mk #[root[0]!,root[1]!,setup[1]!,branch.getAppArgs[2]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[root[0]!,root[1]!,setup[0]!,setup[1]!,branch.getAppArgs[2]!])
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_memcpy_store_action_part
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
 private def setup : CC.Stmt := by run_tac cachePart (← `(parts.setup))
 private def test : CC.Stmt := by run_tac cachePart (← `(parts.test))
+private def controls : CC.Stmt := by run_tac cachePart (← `(parts.controls))
 private def assign : CC.Stmt := by run_tac cachePart (← `(parts.assign))
 def write : CC.Stmt := by run_tac cachePart (← `(parts.write))
 theorem source : Arm64MemcpyStoreMask.afterValue = .Ssequence setup test ∧
-    setup = .Ssequence Arm64Program.s_kprog_arm64_program_memcpy_34 assign := ⟨rfl,rfl⟩
+    setup = .Ssequence controls assign := ⟨rfl,rfl⟩
 
 def index (i : Fin 16) : BitVec 64 := BitVec.ofNat 64 (80+i.val)
 def action (i : Fin 16) : BitVec 32 := if i.val=0 ∨ i.val=8 then 1 else 2
@@ -63,7 +65,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : F
   rcases cases16 i with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   all_goals
     apply internalRun_of_steps
-    all_goals simp +decide [source.1,source.2,Arm64Program.s_kprog_arm64_program_memcpy_34,
+    all_goals simp +decide [source.1,source.2,controls,
       assign,test,write,InternalPath,InternalState,steps,temps,action,aligned,index,
       CC.doStep,CC.doEvalExpr,hwidth,hindex,CC.PTree.gss,CC.PTree.gso,
       CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.semBinarith,CC.Cop.semAnd,
