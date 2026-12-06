@@ -1,0 +1,136 @@
+{
+  "source_commit": "8d62330da1fda5dbdbb4a2f0ee1362c89b9320d2",
+  "B_sha256": "18207b66d5080fb508c32f05e92346797aee6e6ed7c06ec03cdf3a9e2b657293",
+  "log": "/workspaces/kprog-raw/xtetlimit87/load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "first_stop_B": 30631,
+  "frame": 512,
+  "btf_generated_lines_verified": 2693,
+  "source_reconstruction": "in-memory rendering from retained proof object; source text aligned locally to BTF line records",
+  "line_offsets": {
+    "0": 2608,
+    "-2": 8,
+    "-4": 6,
+    "-6": 2,
+    "5": 49,
+    "-1": 13,
+    "-3": 7
+  },
+  "unmatched_lines": [
+    {
+      "line": 11615,
+      "source": "\t\tX86_SIM_L_HELPER_REGISTER_CLOBBERS();"
+    },
+    {
+      "line": 12381,
+      "source": "\t\tX86_SIM_L_HELPER_REGISTER_CLOBBERS();"
+    }
+  ],
+  "B_to_P": [
+    {
+      "B": 30620,
+      "file": "/var/tmp/kprog-tmp/xtetlimit87/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-6fe1d175e05c47ee0466f15b1bdb9f739a63bb5cec93208ebe1428ba757ece2c-dw16absj/generated/trusted_x86.bpf.c",
+      "line": 16593,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R8, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 56ULL);",
+      "rendered_line": 16593,
+      "candidate_lines": [
+        16593
+      ],
+      "P": "0x210e"
+    },
+    {
+      "B": 30644,
+      "file": "/var/tmp/kprog-tmp/xtetlimit87/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-6fe1d175e05c47ee0466f15b1bdb9f739a63bb5cec93208ebe1428ba757ece2c-dw16absj/generated/trusted_x86.bpf.c",
+      "line": 16603,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 48ULL);",
+      "rendered_line": 16603,
+      "candidate_lines": [
+        16603
+      ],
+      "P": "0x2113"
+    }
+  ],
+  "native": [
+    {
+      "P": "0x2104",
+      "mnemonic": "mov",
+      "operands": [
+        "r9",
+        "QWORD PTR [rsp+0x8]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2109",
+      "mnemonic": "mov",
+      "operands": [
+        "r10",
+        "QWORD PTR [rsp+0x18]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x210e",
+      "mnemonic": "mov",
+      "operands": [
+        "r8",
+        "QWORD PTR [rsp+0x38]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2113",
+      "mnemonic": "mov",
+      "operands": [
+        "rdx",
+        "QWORD PTR [rsp+0x30]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2118",
+      "mnemonic": "mov",
+      "operands": [
+        "rsi",
+        "QWORD PTR [rsp+0x28]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x211d",
+      "mnemonic": "mov",
+      "operands": [
+        "r11",
+        "QWORD PTR [rsp+0x20]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x2122",
+      "mnemonic": "mov",
+      "operands": [
+        "rcx",
+        "r13"
+      ],
+      "reloc_symbol": null
+    }
+  ],
+  "log_tail": [
+    "verification time 31094227 usec",
+    "stack depth 512",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 53 total_states 866585 peak_states 4711 mark_read 0",
+    ""
+  ],
+  "source_states_at_restore": [
+    {
+      "context": "()",
+      "P": "0x210e",
+      "RSP_alias": "-280",
+      "R8_tag": 1,
+      "stack_cell_tag_224": 1,
+      "stack_cell_alias_224": "False"
+    }
+  ]
+}
