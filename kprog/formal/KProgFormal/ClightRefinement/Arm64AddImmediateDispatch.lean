@@ -84,15 +84,15 @@ private def widthCont (k : CC.Cont) : CC.Cont := .Kseq widthSet (.Kseq nopGate (
 def flags (narrow : Bool) : BitVec 8 := if narrow then 4 else 8
 
 def temps (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
-  (((((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2958 (.Vint 0)).set
-    Arm64Program._t'2957 (.Vint 0)).set Arm64Program._t'2954 (.Vint 1)).set
-    Arm64Program._t'2955 (.Vint 1)).set Arm64Program._t'2956 (.Vint 1)
+  (((((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2942 (.Vint 0)).set
+    Arm64Program._t'2941 (.Vint 0)).set Arm64Program._t'2938 (.Vint 1)).set
+    Arm64Program._t'2939 (.Vint 1)).set Arm64Program._t'2940 (.Vint 1)
 
 /-- Opcode7 follows the same original ALU gate with both earlier comparisons false. -/
 def registerTemps (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
-  (((((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2958 (.Vint 0)).set
-    Arm64Program._t'2957 (.Vint 0)).set Arm64Program._t'2954 (.Vint 0)).set
-    Arm64Program._t'2955 (.Vint 0)).set Arm64Program._t'2956 (.Vint 1)
+  (((((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2942 (.Vint 0)).set
+    Arm64Program._t'2941 (.Vint 0)).set Arm64Program._t'2938 (.Vint 0)).set
+    Arm64Program._t'2939 (.Vint 0)).set Arm64Program._t'2940 (.Vint 1)
 
 private theorem enter_width_bound (world : CC.CGenv) (widthBlock : CC.Block)
     (widthBinding : CC.Genv.findSymbol world.genv_genv Arm64Program._arm64_width_effective = some widthBlock ∧
