@@ -1,0 +1,46 @@
+{
+  "request": "post-LSEu4v",
+  "source_commit": "d9ad69347ac1f9a3b12aa9ae1f0840e83a9233bd",
+  "scope": "rotating state log suffix; counts do not cover the whole run",
+  "captured_instruction_visits": 460332,
+  "distinct_instructions": 23606,
+  "unmapped_visits": 54911,
+  "regions": [
+    {
+      "nearest_dominating_call": {
+        "P": "0x1654",
+        "block": "0x1640",
+        "target": "call   1659 <trace_security_task_prctl+0x1659>",
+        "reloc_symbol": "bpf_map_lookup_elem",
+        "block_visits": 1925
+      },
+      "visits": 234567
+    },
+    {
+      "nearest_dominating_call": {
+        "P": "0x3f34",
+        "block": "0x3f20",
+        "target": "call   3f39 <trace_security_task_prctl+0x3f39>",
+        "reloc_symbol": "bpf_map_lookup_elem",
+        "block_visits": 1419
+      },
+      "visits": 116254
+    },
+    {
+      "nearest_dominating_call": {
+        "P": "0x45dc",
+        "block": "0x45c6",
+        "target": "call   45e1 <trace_security_task_prctl+0x45e1>",
+        "reloc_symbol": "bpf_probe_read_user",
+        "block_visits": 11507
+      },
+      "visits": 20057
+    }
+  ],
+  "terminal": {
+    "processed": 16777217,
+    "first_refusal_B": 232421,
+    "frame_bytes": 504,
+    "rounded_chain_bytes": 512
+  }
+}
