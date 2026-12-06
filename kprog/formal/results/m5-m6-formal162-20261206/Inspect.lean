@@ -1,0 +1,7 @@
+import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigBytePrefix
+open KProgFormal.ClightRefinement
+open Arm64CiliumCallerUnit
+set_option pp.universes false
+#print s_trusted_arm64_arm64_sim_xdp_626
+#print s_trusted_arm64_arm64_sim_xdp_627
+#print Arm64CiliumCallerConfigBytePrefix.checks

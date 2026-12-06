@@ -1,0 +1,26 @@
+{
+  "statuses": {
+    "fault": 1,
+    "fault2": 1,
+    "fault3": 1,
+    "fault4": 0,
+    "input": 1,
+    "input2": 0,
+    "exit": 1,
+    "exit2": 1,
+    "exit3": 1,
+    "exit4": 1,
+    "exit5": 1,
+    "exit6": 1,
+    "exit7": 1,
+    "exit8": 0,
+    "closure162": 1,
+    "full162": null,
+    "check162": null
+  },
+  "first_errors": [
+    "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRoute.lean:54:118: Application type mismatch: The argument"
+  ],
+  "background": "No background jobs remain. Ordered confirmation PID 233035 exited with status 1 after closure; full build and make check were not started.",
+  "next_step": "Migrate KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRoute.lean:54:118: its source theorem still equates the extracted tag with Sloop (Ssequence s_trusted_arm64_arm64_sim_xdp_635 s_trusted_arm64_arm64_sim_xdp_636) Sbreak. Inspect the current tag extracted from ByteFaultExit.data, align that source equality and the dependent tag-loop proofs with the current source, and carry the (cell, word, target) state boundary through later byte-load proofs. Derive the GOT symbol weak pointer validity on stores.after when composing ByteInput.execute. Build and commit each focused proof step, then run closure, full lake build and make check in order under CPUs 16-19 with LEAN_NUM_THREADS=2."
+}
