@@ -1,0 +1,25 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "source_commit": "1a379a3ce081b0a13fb99e560e83b1e1b8ab7971",
+  "verification_tool_commit": "1a379a3ce081b0a13fb99e560e83b1e1b8ab7971",
+  "object_sha256": "1205e238077debd5d31d032b98ed66bdc576eae838d8045a30ecb2a1503f7351",
+  "source_sha256": "cdf7807f8c68994c0f3c1492650dede9fdf6599aa362fcc3e29d87a3654a4121",
+  "matching_BTF_source_records": 3407,
+  "mismatches": 0,
+  "first_refusal": {
+    "B": 14381,
+    "file": "/var/tmp/kprog-tmp/aframe129-specialized/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-f94e182fc8f14555024285392bcf6a5ea4f14875432cf14d7a9d551f672bcd46-gayfm7by/generated/trusted_arm64.bpf.c",
+    "text": "\t\t__u64 __a64_join_lhs = (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+    "line": 28184,
+    "P": "/* 0x21d0: cmp w13, #0x2 */",
+    "P_source_line": 28182,
+    "section": "kprobe/trusted",
+    "instruction_bytes": "79a150fe00000000",
+    "checker_instruction": "14381: (79) r1 = *(u64 *)(r10 -432)",
+    "checker_message": "BPF program is too large. Processed 16777217 insn"
+  },
+  "processed": 16777217,
+  "stack_bytes": 440,
+  "verdict": "refused",
+  "log": "/workspaces/kprog-raw/aframe129/result/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz"
+}
