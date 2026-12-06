@@ -1,0 +1,48 @@
+{
+  "source_commit": "f864fbce15ce4ee64089200a4486277c5e8db4d8",
+  "B_sha256": "63c13d580e67762fd9043cbd5dd73777fa5f171da819a997e1eb093f29b24752",
+  "log": "/workspaces/kprog-raw/copyhelper162/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "verdict": "refused",
+  "processed": 2734429,
+  "first_stop_B": 11608,
+  "frame": 496,
+  "btf_generated_lines_verified": 3975,
+  "source_reconstruction": "in-memory rendering from retained proof object; source text aligned locally to BTF line records",
+  "first_refusal": "R4 invalid mem access 'scalar'",
+  "nearest_line_record": {
+    "B": 11595,
+    "file": "/var/tmp/kprog-tmp/copyhelper162/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-eca17b204b7055cfcad24ac6caf12ca3eeb8c9e7cfa2a70cc419b14e4727d72b-jmfpe9gs/generated/trusted_x86.bpf.c",
+    "line": 3593,
+    "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R15, X86_WIDTH_64, X86_MEM_AUX(X86_RCX, 0), 0ULL);",
+    "rendered_line": 3593,
+    "candidate_lines": [
+      3593
+    ],
+    "P": "0x1138"
+  },
+  "refused_native_instruction": {
+    "P": "0x1138",
+    "mnemonic": "mov",
+    "operands": [
+      "rcx",
+      "QWORD PTR [r15+rcx*1]"
+    ],
+    "reloc_symbol": null
+  },
+  "native_cursor_transfer": {
+    "P": "0x10e4",
+    "mnemonic": "mov",
+    "operands": [
+      "r15",
+      "rcx"
+    ],
+    "reloc_symbol": null
+  },
+  "unmatched_btf_source_lines": 29,
+  "checker_address_definition": {
+    "B": 11594,
+    "source": "stack offset -336",
+    "type": "scalar"
+  },
+  "address_offset_at_load": 0
+}
