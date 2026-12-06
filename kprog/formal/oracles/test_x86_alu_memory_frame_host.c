@@ -46,11 +46,11 @@ static __attribute__((noinline,noclone)) void simulate(struct observation *out,u
  for(unsigned reg=0;reg<16;reg++)X86_SIM_L_WRITE_REG_WIDTH(reg,seed(reg),X86_WIDTH_64);
  /* This valid-access oracle owns the complete512-byte native frame. */
  __x86_rsp.ptr=(void *)(long)-512;
- X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDX,(void *)&__x86_stack_mem.b[160],X86_SIM_TAG_STACK);
+ X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDX,(void *)(long)(160-512),X86_SIM_TAG_STACK);
  X86_SIM_L_WRITE_REG_WIDTH(X86_R8,2,X86_WIDTH_64);
  unsigned base=profile==1?X86_RSP:X86_RDI;
  if(profile==0)X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI,&heap[256],X86_SIM_TAG_SCALAR);
- if(profile==2)X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI,(void *)&__x86_stack_mem.b[160],X86_SIM_TAG_STACK);
+ if(profile==2)X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI,(void *)(long)(160-512),X86_SIM_TAG_STACK);
  unsigned width=flags?flags:8,index=index_mode?X86_R8:X86_REG_NONE,scale=index_mode?index_mode-1:0;
  unsigned source=ri<VALUE_COUNT?X86_RAX:ri==VALUE_COUNT?X86_RSP:ri==VALUE_COUNT+1?X86_RDX:X86_RDI;
  __u64 right=ri<VALUE_COUNT?values[ri]:0;
