@@ -1,0 +1,16 @@
+748473c426282849dbf9d45e0e0f0f31e13cdb27	Reconstruct finite spill values along their defining branch paths
+83c6572e8fe711b3dff720e5436612c5a740198b	Check finite spill reconstruction across branches and loops
+8bcad3ccbde434bdf5d23d1700a39d6ada0d6fdf	Keep the machine-document terminator outside specialized blocks
+38c5d260712f26949b2deebd13387fc2097f3171	Preserve release predicate dependencies during arm64 frame lowering
+99dd7319e197c9310a28dd45e069965ecb974fb6	Retain code and outer-return tag spill dependencies
+b980ebad28c26152610f40878997d99184e5de2e	Preserve predicates selecting saved-return tag fallbacks
+e676c1e07cc3783c14bc984aae7fccfd3376cbb5	Integrate dependency-preserving arm64 spill component storage
+8551e5f0f35a2b244b1c937f8db4bdb69ab43bd7	Keep scalar comparison operands separate from pointer materialization
+4e2ce66738cae60e3391abe1faa4b5bb944c2611	Track immediate sources in physical spill provenance
+c61481178b37a23485050f628106ce0222578bc4	Preserve branch selectors for typed spill stores
+939841b1525e07c5f366b473bac10fc34952ac43	Reconstruct private masked spills from congruent frame roots
+7b0174ef8ad7b0b1c77b523c6660d8a449a06ad7	Bound masked spill origin tracing across machine joins
+5610de6d245c1f38d68928009f90eed5e0bd664a	Memoize masked spill origins and stop incongruent paths early
+f9d159626679ae839ce4cbefedc544816388aecb	Retain volatile cells and undefined machine operands during reconstruction
+f24d4d45e71180d9865499d8620f3f8f7bec8b8f	Carry arm64 map origin through source calls and exact spill cells
+105dae39dfff32c21900309f73d70ff837c4e291	Bind configured arm64 allocator ranges to source map predicates

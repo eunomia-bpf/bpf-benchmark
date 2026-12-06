@@ -1,0 +1,29 @@
+{
+  "lowered": [
+    "\t/* Nonnull lookup allocation and in-object ADDS preserve bit 63. */",
+    "\tARM64_SIM_L_WRITE_REG_PTR_TAG(ARM64_X2, KPROG_PTR_ADD64_BITS(ARM64_SIM_L_READ_REG_PTR(ARM64_X8), 8ULL), ARM64_SIM_TAG_MAP_VALUE);",
+    "\t__a64_n = 1; __a64_z = 0; __a64_c = 0; __a64_v = 0;"
+  ],
+  "boundary_checks": [
+    {
+      "address": "0xffff000000000090",
+      "result": "0xffff000000000098",
+      "flags": {
+        "n": 1,
+        "z": 0,
+        "c": 0,
+        "v": 0
+      }
+    },
+    {
+      "address": "0xffffffffc0001893",
+      "result": "0xffffffffc000189b",
+      "flags": {
+        "n": 1,
+        "z": 0,
+        "c": 0,
+        "v": 0
+      }
+    }
+  ]
+}
