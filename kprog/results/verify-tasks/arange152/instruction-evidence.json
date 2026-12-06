@@ -1,0 +1,106 @@
+{
+  "source_commit": "ffac362139579251c0146ea2e085df4b82ed36f9",
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+  "total_B_instructions": 69038,
+  "zero_visit_B_instructions": 61842,
+  "B_sha256": "75207e8f9894207eab0105e19a80bdf2b240209fc3c97f133afe40abe9ae0560",
+  "total_instruction_visits": 16777217,
+  "sequence_gaps": 0,
+  "distinct_instructions": 7196,
+  "unmapped_visits": 100183,
+  "native_groups": [
+    {
+      "instruction": "/* 0x16b4: bl 0 <bpf_probe_read_user> */",
+      "visits": 4955334
+    },
+    {
+      "instruction": "/* 0x1680: ldrb w9, [x2, w8, uxtw] */",
+      "visits": 1876737
+    },
+    {
+      "instruction": "/* 0x16d4: ldrh w9, [x2, w8, uxtw] */",
+      "visits": 995611
+    },
+    {
+      "instruction": "/* 0x1684: strb w9, [x0, w8, uxtw] */",
+      "visits": 929710
+    },
+    {
+      "instruction": "/* 0x1a74: cmp x8, x28 */",
+      "visits": 835654
+    },
+    {
+      "instruction": "/* 0x16d8: strh w9, [x0, w8, uxtw] */",
+      "visits": 568657
+    },
+    {
+      "instruction": "/* 0x16c4: ldr w9, [x2, w8, uxtw] */",
+      "visits": 513448
+    },
+    {
+      "instruction": "/* 0x1668: CMP across a flag-preserving MOV. */",
+      "visits": 355428
+    },
+    {
+      "instruction": "/* 0x714: ldrb w9, [x2, w8, uxtw] */",
+      "visits": 301225
+    },
+    {
+      "instruction": "/* 0x1658: ldr x8, [x2, w9, uxtw] */",
+      "visits": 291926
+    },
+    {
+      "instruction": "/* 0x1698: ldr x8, [sp, #232] */",
+      "visits": 248988
+    },
+    {
+      "instruction": "/* 0x1a68: str x8, [sp, #120] */",
+      "visits": 248438
+    },
+    {
+      "instruction": "/* 0x1a70: str x8, [sp, #128] */",
+      "visits": 234577
+    },
+    {
+      "instruction": "/* 0x1a6c: ldr x8, [x2, #8] */",
+      "visits": 207008
+    },
+    {
+      "instruction": "/* 0x1688: add x29, x24, x29 */",
+      "visits": 201876
+    }
+  ],
+  "top_instruction": {
+    "B": 52286,
+    "visits": 170642,
+    "section": "kprobe/trusted",
+    "source": {
+      "B": 52285,
+      "file": "/var/tmp/kprog-tmp/arange150/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-625553409995b4b9d5778ea84ec9282095a80ded3ab60943dc41bd5624c0b99d-d6zse67q/generated/trusted_arm64.bpf.c",
+      "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X0, ARM64_X9, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 18334
+    },
+    "source_line_matches": true,
+    "native_instruction": "/* 0x1684: strb w9, [x0, w8, uxtw] */",
+    "native_label": "arm64_l_1674:"
+  },
+  "first_refusal_B": 60562,
+  "frame_bytes": 472,
+  "collection_complete": true,
+  "local_collection_server_383720_exited": true,
+  "removed_source_temporaries": [
+    "__a64_tail_saved_q",
+    "__a64_tail_saved_tag",
+    "__a64_tail_raw",
+    "__a64_tail_pointer",
+    "__a64_tail_tag",
+    "__a64_tail_source",
+    "__a64_tail_read_cursor"
+  ],
+  "source_temporary_note": "Declarations removed; individual machine-frame slots were not retained by the predecessor.",
+  "candidate_commits": [
+    "26279d88d5",
+    "fbeb27cf07"
+  ],
+  "prior_frame_objects": "The predecessor retained BTF source/access mappings but removed LLVM/MIR products. Source-local declarations, rather than physical spill-slot attribution, name the removed values."
+}
