@@ -1,4 +1,4 @@
-Deferred affine cursor reconstruction
+Affine cursor reconstruction at the first native read
 
 xtetlimit95: candidate implemented; representative generation/load pipeline active.
 Production candidates (saved in the object store, not landed):
