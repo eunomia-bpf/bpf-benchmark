@@ -1,0 +1,85 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "07df671165e36695c526fcf72f7ea431db7dc52d",
+  "verdict": "refused",
+  "processed": 24784,
+  "processing_limit": 16777216,
+  "first_refusal_B": 332633,
+  "frame_bytes": "448+0",
+  "rounded_chain_bytes": 448,
+  "instruction_slots": 336021,
+  "index_add_exit": 0,
+  "index_record": {
+    "B_digest": "6d03a6c27ddb229ad79ffc087ac57c64b92d39189c106d0dc8b3e7545f48b3ea",
+    "added": true,
+    "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{\"addr4lpm_maps\":{\"key_size\":8,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"addr6lpm_maps\":{\"key_size\":20,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"argfilter_maps\":{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_0\":{\"key_size\":25,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_1\":{\"key_size\":49,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_10\":{\"key_size\":4098,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_2\":{\"key_size\":73,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_3\":{\"key_size\":97,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_4\":{\"key_size\":121,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_5\":{\"key_size\":145,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_6\":{\"key_size\":258,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_7\":{\"key_size\":514,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_8\":{\"key_size\":1026,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_9\":{\"key_size\":2050,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_postfix_maps\":{\"key_size\":132,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"string_prefix_maps\":{\"key_size\":260,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1}},\"maps\":[{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr4lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr6lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"argfilter_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"filter_map\",\"value_offset\":null,\"value_size\":4096},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"heap_ro_zero\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"process_call_heap\",\"value_offset\":null,\"value_size\":25632},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":13,\"name\":\"retkprobe_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"retprobe_map\",\"value_offset\":null,\"value_size\":24},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_0\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_1\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_10\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_2\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_3\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_4\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_5\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_6\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_7\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_8\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_9\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_maps_heap\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_postfix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_postfix_maps_heap\",\"value_offset\":null,\"value_size\":132},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_prefix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_prefix_maps_heap\",\"value_offset\":null,\"value_size\":260},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"substring_map\",\"value_offset\":null,\"value_size\":100}],\"prog_type\":2,\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-0s9h2j\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}",
+    "context_digest": "643bc8e29cc9b9a1926b123fbfc5120c42258697f3a82dac74b7d3dd3f059a4b",
+    "key": "68d571f123b45260c729eca15a620b9a8bb43f3f6fd8471554dac27f885dc470",
+    "log": "/workspaces/kprog-raw/xframe149/binding-fix/verdicts/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz",
+    "object": "/workspaces/kprog-raw/xframe149/binding-fix/gen/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.bpf.o",
+    "request": "x86_kvm_corpus_20261201_164031_677736-post-0s9h2j",
+    "task": "xframe150",
+    "time": "2026-12-06T23:01:19.765600+00:00",
+    "verdict": "refused"
+  },
+  "object": "/workspaces/kprog-raw/xframe149/binding-fix/gen/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.bpf.o",
+  "object_sha256": "503bea3d52ed3197c00cc6b555e86d28cb4ee8fb46352ce79c4270e72a1ee2f3",
+  "checker_log": "/workspaces/kprog-raw/xframe149/binding-fix/verdicts/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz",
+  "checker_log_sha256": "35866fff5b982169e12febdbda1a76dd277044e3faf14554873fb003b3ec802e",
+  "logged_instructions": [
+    "450: (79) r7 = *(u64 *)(r10 -280)     ; R7=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-280=map_value(map=process_call_he,ks=4,vs=25632)",
+    "451: (61) r8 = *(u32 *)(r10 -288)     ; R8=scalar(id=1544,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=256,var_off=(0x0; 0x1ff)) R10=fp0 fp-288=????scalar(id=1544,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=256,var_off=(0x0; 0x1ff))",
+    "332626: (bc) w2 = w8                  ; R2=scalar(id=1544,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=256,var_off=(0x0; 0x1ff)) R8=scalar(id=1544,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=256,var_off=(0x0; 0x1ff))",
+    "332627: (54) w2 &= 255                ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "332628: (bf) r1 = r7                  ; R1=map_value(map=process_call_he,ks=4,vs=25632) R7=map_value(map=process_call_he,ks=4,vs=25632)",
+    "332629: (56) if w2 != 0x4 goto pc+4   ; R2=4",
+    "332630: (18) r1 = 0xffff888c4715e130          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=248)",
+    "332632: (07) r1 += 248                ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=248,off=248)",
+    "332633: (0f) r1 += r7"
+  ],
+  "terminal": [
+    "R1 pointer += pointer prohibited\n",
+    "verification time 645211 usec\n",
+    "stack depth 448+0\n",
+    "processed 24784 insns (limit 16777216) max_states_per_insn 7 total_states 1697 peak_states 1280 mark_read 0\n",
+    "\n"
+  ],
+  "source_records": [
+    {
+      "target_B": 450,
+      "B": 447,
+      "section": "kprobe/trusted",
+      "file": "/var/tmp/kprog-tmp/xframe150/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-9ce3013d1b68b30eceab8f4fea492fdf1c62af6434d16f55a3e648ae85b3db7c-2q5seeqc/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R12, X86_REG_NONE, X86_WIDTH_32, 0, 1ULL);",
+      "line": 235
+    },
+    {
+      "target_B": 451,
+      "B": 447,
+      "section": "kprobe/trusted",
+      "file": "/var/tmp/kprog-tmp/xframe150/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-9ce3013d1b68b30eceab8f4fea492fdf1c62af6434d16f55a3e648ae85b3db7c-2q5seeqc/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R12, X86_REG_NONE, X86_WIDTH_32, 0, 1ULL);",
+      "line": 235
+    },
+    {
+      "target_B": 332626,
+      "B": 332626,
+      "section": "kprobe/trusted",
+      "file": "/var/tmp/kprog-tmp/xframe150/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-9ce3013d1b68b30eceab8f4fea492fdf1c62af6434d16f55a3e648ae85b3db7c-2q5seeqc/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_R14, X86_R12, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 24320ULL);",
+      "line": 836
+    },
+    {
+      "target_B": 332633,
+      "B": 332626,
+      "section": "kprobe/trusted",
+      "file": "/var/tmp/kprog-tmp/xframe150/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-9ce3013d1b68b30eceab8f4fea492fdf1c62af6434d16f55a3e648ae85b3db7c-2q5seeqc/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_R14, X86_R12, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 24320ULL);",
+      "line": 836
+    }
+  ],
+  "observation": "At B450 the map-backed value is restored from fp-280. At B451 the separate tag from fp-288 has interval 1..256. B332629 admits tag 4; B332630-B332633 add the arena top and the map pointer.",
+  "attribution_limit": "BTF identifies the generated native operation. The origin of the value/tag mismatch and its semantic reachability have not been established.",
+  "new_checker_loads": 0,
+  "new_claims": 0
+}
