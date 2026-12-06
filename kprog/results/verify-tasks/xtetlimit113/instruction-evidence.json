@@ -1,0 +1,175 @@
+{
+  "source_commit": "1b51c97f5c86f57970e2afd3a8276cc1517065ea",
+  "B_sha256": "39372e23aadeecc720dd5743a425d01a74b5dcc3e65d18b3ec1bb23777c2637a",
+  "log": "/workspaces/kprog-raw/xtetlimit112/load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "first_stop_B": 32263,
+  "frame": 504,
+  "btf_generated_lines_verified": 2541,
+  "first_stop_P": "0x1e04",
+  "first_stop_source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x1e04, 0x1cfa, x86_l_1cfa);",
+  "source_mapping_unmatched_records": 3,
+  "nearby_native": [
+    {
+      "P": "0x1df6",
+      "mnemonic": "test",
+      "operands": [
+        "rax",
+        "rax"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1df9",
+      "mnemonic": "je",
+      "operands": [
+        "20fb <generic_kprobe_process_filter+0x20fb>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1dff",
+      "mnemonic": "mov",
+      "operands": [
+        "ecx",
+        "DWORD PTR [rax]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1e01",
+      "mnemonic": "cmp",
+      "operands": [
+        "r12",
+        "rcx"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1e04",
+      "mnemonic": "je",
+      "operands": [
+        "1cfa <generic_kprobe_process_filter+0x1cfa>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1e0a",
+      "mnemonic": "mov",
+      "operands": [
+        "ecx",
+        "DWORD PTR [rax+0x10]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1e0d",
+      "mnemonic": "cmp",
+      "operands": [
+        "r12",
+        "rcx"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1e10",
+      "mnemonic": "je",
+      "operands": [
+        "1cfa <generic_kprobe_process_filter+0x1cfa>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1e16",
+      "mnemonic": "add",
+      "operands": [
+        "rax",
+        "0x10"
+      ],
+      "reloc_symbol": null
+    }
+  ],
+  "diagnostic_predecessor": {
+    "source_commit": "b56d1996ff92766e772fd5fcb4b37db1febd424c",
+    "log_bytes": 1073741823,
+    "captured_instruction_visits": 633968,
+    "distinct_instructions": 1712,
+    "hotspots": [
+      {
+        "B": 32888,
+        "visits": 3471,
+        "instruction": "32888: (18) r1 = 0xffff8ba604ef2d30",
+        "direct_native_P": "0x1cfa"
+      },
+      {
+        "B": 32890,
+        "visits": 3471,
+        "instruction": "32890: (07) r1 += 280",
+        "direct_native_P": "0x1cfa"
+      },
+      {
+        "B": 32891,
+        "visits": 3471,
+        "instruction": "32891: (b7) r2 = -272",
+        "direct_native_P": "0x1cfa"
+      },
+      {
+        "B": 32892,
+        "visits": 3471,
+        "instruction": "32892: (0f) r1 += r2",
+        "direct_native_P": "0x1cfa"
+      },
+      {
+        "B": 32893,
+        "visits": 3471,
+        "instruction": "32893: (b7) r2 = 0",
+        "direct_native_P": "0x1cfa"
+      },
+      {
+        "B": 32894,
+        "visits": 3471,
+        "instruction": "32894: (7b) *(u64 *)(r10 -336) = r2",
+        "direct_native_P": "0x1cfa"
+      },
+      {
+        "B": 32895,
+        "visits": 3471,
+        "instruction": "32895: (b4) w2 = 0",
+        "direct_native_P": "0x1cfa"
+      },
+      {
+        "B": 32896,
+        "visits": 3471,
+        "instruction": "32896: (79) r1 = *(u64 *)(r1 +0)",
+        "direct_native_P": "0x1cfa"
+      },
+      {
+        "B": 32897,
+        "visits": 3471,
+        "instruction": "32897: (79) r3 = *(u64 *)(r10 -16)",
+        "direct_native_P": "0x1cfa"
+      },
+      {
+        "B": 32898,
+        "visits": 3471,
+        "instruction": "32898: (bc) w4 = w3",
+        "direct_native_P": "0x1cfa"
+      },
+      {
+        "B": 32899,
+        "visits": 3471,
+        "instruction": "32899: (04) w4 += -16",
+        "direct_native_P": "0x1cfa"
+      },
+      {
+        "B": 32900,
+        "visits": 3471,
+        "instruction": "32900: (54) w4 &= 255",
+        "direct_native_P": "0x1cfa"
+      }
+    ]
+  },
+  "next_change": "Exact arithmetic zero flag for adjacent 64-bit scalar equality branches; ordered and 32-bit branch comparisons retain native interval relations."
+}
