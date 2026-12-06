@@ -11,7 +11,7 @@ with (D/'programs.tsv').open('w') as f:
  w=csv.writer(f,delimiter='\t');w.writerow(['request','application','source_commit','status','comparison','mode','B','previous_B','log'])
  for k in b['selected']:
   x=rec.get(k,{});w.writerow([k,rows[k][1],source,x.get('status','pending-generation'),x.get('comparison',''),x.get('mode',''),x.get('B',''),x.get('previous_B',b['previous'][k]['object']),x.get('log','')])
-for n in ('before.json','records.json','jobs.json','claims-at-selection.json','setup-check.json','source-commit.txt','verify-commit.txt','generate.sh','driver.py','load.py','server.py','report.py','cleanup-guard.py','launch.py','generate.log','driver.log','generate.rc','worktree-removal.log','relay-status.json'):
+for n in ('before.json','records.json','jobs.json','claims-at-selection.json','native-aliases.json','setup-check.json','source-commit.txt','verify-commit.txt','generate.sh','driver.py','load.py','server.py','report.py','cleanup-guard.py','launch.py','generate.log','driver.log','generate.rc','worktree-removal.log','relay-status.json'):
  if (R/n).is_file():(D/n).write_bytes((R/n).read_bytes())
 pids={p.stem:p.read_text().strip() for p in R.glob('*.pid')};(D/'processes.json').write_text(json.dumps(pids,indent=2)+'\n')
 for job in jobs:
