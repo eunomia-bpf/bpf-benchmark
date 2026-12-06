@@ -1,0 +1,100 @@
+{
+  "candidate": "bfd35e81f5f4fd62d6de1207cb27c87580531245",
+  "predecessor": "601cb56ea4e4d62c816620b107dad5f2a95c57a5",
+  "indexed_fold": {
+    "init": 5723,
+    "seed": 5733,
+    "mode": "X86_RDI",
+    "publication": 7472,
+    "publications": {
+      "7472": "X86_RAX"
+    },
+    "zero_call": null,
+    "loads": {
+      "8503": "X86_RSI",
+      "8507": "X86_RCX",
+      "8511": "X86_RAX",
+      "8515": "X86_RDX"
+    },
+    "result": 8503,
+    "after": 8540,
+    "live_instructions": 297,
+    "proof_states": 293,
+    "reduction_skips": [
+      8507,
+      8511,
+      8515,
+      8519,
+      8522,
+      8524,
+      8526,
+      8528,
+      8530,
+      8532,
+      8534,
+      8536
+    ],
+    "indexed_store_base": -216,
+    "deferred_result_stores": true
+  },
+  "unrolled_fold": {
+    "init": 8663,
+    "seed": 8669,
+    "mode": "X86_R13",
+    "publication": 8827,
+    "publications": {
+      "8827": "X86_RSI",
+      "8898": "X86_RSI",
+      "8970": "X86_RSI",
+      "9033": "X86_RAX"
+    },
+    "zero_call": 8740,
+    "loads": {
+      "9037": "X86_RSI",
+      "9041": "X86_RCX",
+      "9045": "X86_RAX",
+      "9049": "X86_RDX"
+    },
+    "result": 9037,
+    "after": 9075,
+    "live_instructions": 109,
+    "proof_states": 105,
+    "reduction_skips": [
+      9041,
+      9045,
+      9049,
+      9053,
+      9057,
+      9059,
+      9061,
+      9063,
+      9065,
+      9067,
+      9069,
+      9071
+    ],
+    "indexed_store_base": null,
+    "deferred_result_stores": false
+  },
+  "native_uses": {
+    "publication": "P0x1d30",
+    "producer": "P0x1d2c",
+    "final_loads": [
+      "P0x2137",
+      "P0x213b",
+      "P0x213f",
+      "P0x2143"
+    ],
+    "test": "P0x215a",
+    "later_key_store": "P0x2436",
+    "later_key_address": "P0x2441",
+    "later_map_lookup": "P0x2446"
+  },
+  "argument": "The existing closed region proves that no other native access observes the four lanes. The new guard excludes frame-address escape through other stores. All sixteen bytes are reconstructed at P0x2137; every later use therefore sees the native frame contents. No dead-byte premise is needed after the reduction.",
+  "preserved": [
+    "native comparisons",
+    "modulo-2^32 arithmetic",
+    "all sixteen native lane bytes",
+    "native stack lifetime"
+  ]
+}
