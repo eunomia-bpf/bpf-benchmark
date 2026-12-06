@@ -1,0 +1,155 @@
+{
+  "source_commit": "580f47ee1eb3bde640bacacd172e4c9047087ccd",
+  "verify_source_commit": "580f47ee1eb3bde640bacacd172e4c9047087ccd",
+  "requests": [
+    "post-fg2gAp",
+    "post-vGBOlO"
+  ],
+  "generation_exit": 0,
+  "load_exit": [
+    0,
+    0
+  ],
+  "B_digest": "d031e20d823e04573290734dc45c58fd146e7fcc4909fa10bc87749868452715",
+  "index_key": "16b57b638e59b6563830b2ce313ed0e71f851abe8ca2873abb67d95f2a96433c",
+  "indexed_verdict": "refused",
+  "index_time": "2026-12-06T02:10:28.421507+00:00",
+  "log": "/workspaces/kprog-raw/copyhelper101/candidate2/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "actual_loads": 1,
+  "cross_request_reuses": 1,
+  "bsame_against_retained": [
+    "different",
+    "different"
+  ],
+  "cross_request_bsame": "same",
+  "frames": {
+    ".text": 0,
+    "kprobe/trusted": 520
+  },
+  "frame_choices": [
+    {
+      "copy_tag_storage": false,
+      "tag_word_storage": false,
+      "frames": [
+        520
+      ]
+    },
+    {
+      "copy_tag_storage": true,
+      "tag_word_storage": false,
+      "frames": [
+        520
+      ]
+    },
+    {
+      "copy_tag_storage": false,
+      "tag_word_storage": true,
+      "frames": [
+        520
+      ]
+    }
+  ],
+  "first_refusal": {
+    "B": 475872,
+    "P": "0x4583",
+    "native_instruction": "cmp DWORD PTR [rsp],0x8",
+    "C_line": 13631,
+    "processed": 239624,
+    "message": "invalid write to stack R10 off=-520 size=8",
+    "checker_evidence": [
+      "475871: (b7) r3 = 0                   ; R3=0",
+      "475872: (7b) *(u64 *)(r10 -520) = r3",
+      "invalid write to stack R10 off=-520 size=8",
+      "verification time 520480 usec",
+      "stack depth 512",
+      "processed 239624 insns (limit 16777216) max_states_per_insn 4 total_states 16552 peak_states 479 mark_read 0"
+    ],
+    "source_excerpt": [
+      {
+        "line": 13627,
+        "text": "\t/* 0x4581: xor    eax,eax */"
+      },
+      {
+        "line": 13628,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RAX, X86_RAX, X86_WIDTH_32, X86_ALU_XOR, 0);"
+      },
+      {
+        "line": 13629,
+        "text": "x86_l_4583:"
+      },
+      {
+        "line": 13630,
+        "text": "\t/* 0x4583: cmp    DWORD PTR [rsp],0x8 */"
+      },
+      {
+        "line": 13631,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);"
+      },
+      {
+        "line": 13632,
+        "text": "x86_l_4587:"
+      },
+      {
+        "line": 13633,
+        "text": "\t/* 0x4587: jb     45a2 <generic_retkprobe_event+0x45a2> */"
+      },
+      {
+        "line": 13634,
+        "text": "\tX86_SIM_X86_JCC(X86_CC_B, 0x4587, 0x45a2, x86_l_45a2);"
+      }
+    ]
+  },
+  "counts_basis": "retained receipts; no census or additional requests loaded",
+  "counts": {
+    "named_x86_tetragon": {
+      "before": [
+        0,
+        2
+      ],
+      "after": [
+        0,
+        2
+      ]
+    },
+    "copy_fill_cohort": {
+      "before": [
+        33,
+        43
+      ],
+      "after": [
+        33,
+        43
+      ]
+    },
+    "x86_tracee": {
+      "before": [
+        7,
+        8
+      ],
+      "after": [
+        7,
+        8
+      ]
+    },
+    "arm64_tracee": {
+      "before": [
+        26,
+        31
+      ],
+      "after": [
+        26,
+        31
+      ]
+    },
+    "arm64_tetragon": {
+      "before": [
+        0,
+        2
+      ],
+      "after": [
+        0,
+        2
+      ]
+    }
+  }
+}
