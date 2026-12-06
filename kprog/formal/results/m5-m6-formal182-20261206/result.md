@@ -13,11 +13,10 @@ focused-addlink: exit 0.
 focused-addoperands: exit 0.
 focused-addresult: exit 0.
 focused-addwrite: exit 0.
-closure: running.
+closure: 1.
 full: not started.
 check: not started.
-Background driver PID 538846; current output /workspaces/kprog-raw/formal182/attempt1-closure.log.
-Expected finish: closure within minutes; full build and make check duration not measured.
-Exact next step: Read ordered-stage .rc files and log; the driver starts full lake build after closure passes, then make check after full build passes. Migrate the next first failing obligation, or record all three passes.
+First failing obligation: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean:42:104: Application type mismatch: The argument
+Exact next step: Migrate KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean:42:104 and its dependent proofs while preserving theorem names; focused-build and commit, then resume closure, full lake build and make check in order.
 Generated B 0; B comparisons 0; checker loads 0; timing runs 0.
 Raw evidence: /workspaces/kprog-raw/formal182.
