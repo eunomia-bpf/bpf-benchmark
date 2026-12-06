@@ -1,0 +1,919 @@
+{
+  "object": "/workspaces/kprog-raw/xframe105/gen/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.bpf.o",
+  "sha256": "3144c5578eb571551d9ba54bbc47c3a050df982cfd6a812a1a7caaa47840ba4f",
+  "generating_commit": "1dfb826b8813562e325b29f93be5c18d55f00f9a",
+  "sections": [
+    {
+      "section": ".text",
+      "slots": 2265
+    },
+    {
+      "section": "kprobe/trusted",
+      "slots": 672020
+    }
+  ],
+  "files": {
+    "/var/tmp/kprog-worktrees/kprog-xframe105/kprog/x86/x86_sim_local_bpf.h": 2265,
+    "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c": 668800,
+    "/var/tmp/kprog-worktrees/kprog-xframe105/kprog/x86/../formal/generated/x86_mem_access.h": 1859,
+    "/var/tmp/kprog-worktrees/kprog-xframe105/kprog/x86/x86_sim.h": 867,
+    "/var/tmp/kprog-worktrees/kprog-xframe105/kprog/x86/../formal/generated/x86_bitops.h": 165,
+    "/var/tmp/kprog-worktrees/kprog-xframe105/kprog/x86/../formal/generated/x86_signed.h": 319,
+    "/var/tmp/kprog-worktrees/kprog-xframe105/kprog/x86/../formal/generated/x86_shift_result.h": 10
+  },
+  "source_totals": [
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-xframe105/kprog/x86/x86_sim_local_bpf.h",
+      "line": 843,
+      "text": "    X86_SIM_L_RELEASE_STACK_BYTES(&__x86_sim_stack_arena, old_sp, new_sp);",
+      "slots": 2264
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5206,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R14, X86_WIDTH_32, X86_MEM_AUX(X86_RBX, 2), 16ULL);",
+      "slots": 2078
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5571,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R14, X86_WIDTH_32, X86_MEM_AUX(X86_RBX, 0), 0ULL);",
+      "slots": 2075
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5715,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_MEM_REG, X86_RDI, X86_RCX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 68719476736ULL);",
+      "slots": 1685
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5686,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RDI, X86_RDX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+      "slots": 1639
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 4940,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R9, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_R8, 0), 0ULL);",
+      "slots": 1610
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 4994,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R9, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_R8, 0), 0ULL);",
+      "slots": 1610
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 7708,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RDI, X86_RDX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+      "slots": 1604
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 8165,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RDI, X86_RSI, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+      "slots": 1596
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 7737,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_MEM_REG, X86_RDI, X86_RCX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 68719476736ULL);",
+      "slots": 1595
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 2536,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RDI, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+      "slots": 1587
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5877,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RDI, X86_RCX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+      "slots": 1584
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 7899,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RDI, X86_RCX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+      "slots": 1575
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 6323,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RDI, X86_RSI, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+      "slots": 1563
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 588,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RDI, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+      "slots": 1561
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 6143,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RDI, X86_RSI, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+      "slots": 1561
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5802,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RDI, X86_RCX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+      "slots": 1560
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 2742,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RDI, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+      "slots": 1553
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 7046,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_REG_MEM, X86_RCX, X86_RDI, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_32), 28ULL);",
+      "slots": 1548
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 6905,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_REG_MEM, X86_RCX, X86_RDI, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_32), 20ULL);",
+      "slots": 1547
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5962,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RDI, X86_RDX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 28ULL);",
+      "slots": 1543
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 8689,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSI, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "slots": 1542
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 6743,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_MEM_REG, X86_RDI, X86_RCX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 85899345920ULL);",
+      "slots": 1542
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 6078,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RDI, X86_RCX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 24ULL);",
+      "slots": 1541
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5744,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_MEM_REG, X86_RDI, X86_RCX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 103079215104ULL);",
+      "slots": 1541
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 6973,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_REG_MEM, X86_RDX, X86_RDI, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_32), 28ULL);",
+      "slots": 1540
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 6722,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RSI, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "slots": 1539
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5938,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RDI, X86_RDX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 20ULL);",
+      "slots": 1539
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5831,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RDI, X86_RCX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 24ULL);",
+      "slots": 1539
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 8345,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RDI, X86_RSI, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+      "slots": 1538
+    }
+  ],
+  "largest_spans": [
+    {
+      "section": "kprobe/trusted",
+      "start": 85677,
+      "stop": 86826,
+      "slots": 1149,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5193,
+      "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_E, 0x1697, 0x17f3, x86_l_17f3);",
+      "operation": "X86_SIM_X86_SUB_JCC"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 84537,
+      "stop": 85677,
+      "slots": 1140,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5372,
+      "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_E, 0x175e, 0x1834, x86_l_1834);",
+      "operation": "X86_SIM_X86_SUB_JCC"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 90034,
+      "stop": 91152,
+      "slots": 1118,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5206,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R14, X86_WIDTH_32, X86_MEM_AUX(X86_RBX, 2), 16ULL);",
+      "operation": "X86_OP_MOV_LOAD"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 93790,
+      "stop": 94908,
+      "slots": 1118,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5571,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R14, X86_WIDTH_32, X86_MEM_AUX(X86_RBX, 0), 0ULL);",
+      "operation": "X86_OP_MOV_LOAD"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 1233,
+      "stop": 2186,
+      "slots": 953,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 293,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_RBP, 2), 0ULL);",
+      "operation": "X86_OP_MOV_LOAD"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 629628,
+      "stop": 630579,
+      "slots": 951,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 1006,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+      "operation": "X86_OP_MOV_LOAD"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 630619,
+      "stop": 631570,
+      "slots": 951,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 1031,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+      "operation": "X86_OP_MOV_LOAD"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 631610,
+      "stop": 632561,
+      "slots": 951,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 1056,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+      "operation": "X86_OP_MOV_LOAD"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 633828,
+      "stop": 634779,
+      "slots": 951,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 1935,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+      "operation": "X86_OP_MOV_LOAD"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 636246,
+      "stop": 637197,
+      "slots": 951,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 2002,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+      "operation": "X86_OP_MOV_LOAD"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 628639,
+      "stop": 629587,
+      "slots": 948,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 974,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+      "operation": "X86_OP_MOV_LOAD"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 641128,
+      "stop": 642059,
+      "slots": 931,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 2345,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+      "operation": "X86_OP_MOV_LOAD"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 91200,
+      "stop": 92121,
+      "slots": 921,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5571,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R14, X86_WIDTH_32, X86_MEM_AUX(X86_RBX, 0), 0ULL);",
+      "operation": "X86_OP_MOV_LOAD"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 94960,
+      "stop": 95881,
+      "slots": 921,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5516,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R14, X86_WIDTH_32, X86_MEM_AUX(X86_RBX, 0), 0ULL);",
+      "operation": "X86_OP_MOV_LOAD"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 86885,
+      "stop": 87805,
+      "slots": 920,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5206,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R14, X86_WIDTH_32, X86_MEM_AUX(X86_RBX, 2), 16ULL);",
+      "operation": "X86_OP_MOV_LOAD"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 621078,
+      "stop": 621998,
+      "slots": 920,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5385,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R14, X86_WIDTH_32, X86_MEM_AUX(X86_RBX, 2), 16ULL);",
+      "operation": "X86_OP_MOV_LOAD"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 661657,
+      "stop": 662383,
+      "slots": 726,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 747,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_POP, X86_RBX, X86_REG_NONE, X86_WIDTH_64, 0, 0);",
+      "operation": "X86_OP_POP"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 576245,
+      "stop": 576914,
+      "slots": 669,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 8882,
+      "text": "\tX86_SIM_X86_SUB_RET(x86_sim_ret_dispatch_262e);",
+      "operation": "X86_SIM_X86_SUB_RET"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 474410,
+      "stop": 475074,
+      "slots": 664,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 6335,
+      "text": "\tX86_SIM_X86_SUB_RET(x86_sim_ret_dispatch_1bac);",
+      "operation": "X86_SIM_X86_SUB_RET"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 541368,
+      "stop": 542031,
+      "slots": 663,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 8357,
+      "text": "\tX86_SIM_X86_SUB_RET(x86_sim_ret_dispatch_244b);",
+      "operation": "X86_SIM_X86_SUB_RET"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 53730,
+      "stop": 54377,
+      "slots": 647,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 928,
+      "text": "\tX86_SIM_X86_SUB_RET(x86_sim_ret_dispatch_45f);",
+      "operation": "X86_SIM_X86_SUB_RET"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 340426,
+      "stop": 341067,
+      "slots": 641,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 4022,
+      "text": "\tX86_SIM_X86_SUB_RET(x86_sim_ret_dispatch_1190);",
+      "operation": "X86_SIM_X86_SUB_RET"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 304658,
+      "stop": 305298,
+      "slots": 640,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 6652,
+      "text": "\tX86_SIM_X86_SUB_RET(x86_sim_ret_dispatch_1cc3);",
+      "operation": "X86_SIM_X86_SUB_RET"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 197476,
+      "stop": 198115,
+      "slots": 639,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 6622,
+      "text": "\tX86_SIM_X86_SUB_RET(x86_sim_ret_dispatch_1cc3);",
+      "operation": "X86_SIM_X86_SUB_RET"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 627968,
+      "stop": 628607,
+      "slots": 639,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5635,
+      "text": "\tX86_SIM_X86_SUB_RET(x86_sim_ret_dispatch_1883);",
+      "operation": "X86_SIM_X86_SUB_RET"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 358095,
+      "stop": 358733,
+      "slots": 638,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 5701,
+      "text": "\tX86_SIM_X86_SUB_RET(x86_sim_ret_dispatch_18a9);",
+      "operation": "X86_SIM_X86_SUB_RET"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 261149,
+      "stop": 261779,
+      "slots": 630,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 8644,
+      "text": "\tX86_SIM_X86_SUB_RET(x86_sim_ret_dispatch_2562);",
+      "operation": "X86_SIM_X86_SUB_RET"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 594028,
+      "stop": 594658,
+      "slots": 630,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 6099,
+      "text": "\tX86_SIM_X86_SUB_RET(x86_sim_ret_dispatch_18a9);",
+      "operation": "X86_SIM_X86_SUB_RET"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 68534,
+      "stop": 69163,
+      "slots": 629,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 3430,
+      "text": "\tX86_SIM_X86_SUB_RET(x86_sim_ret_dispatch_f15);",
+      "operation": "X86_SIM_X86_SUB_RET"
+    },
+    {
+      "section": "kprobe/trusted",
+      "start": 147933,
+      "stop": 148561,
+      "slots": 628,
+      "file": "/var/tmp/kprog-tmp/xframe105/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-40524dcb95904513df0080bc538dd1e8ed75580813d99dffc8ad8eff1f0c7554-w_aw85v1/generated/trusted_x86.bpf.c",
+      "line": 7633,
+      "text": "\tX86_SIM_X86_SUB_RET(x86_sim_ret_dispatch_210e);",
+      "operation": "X86_SIM_X86_SUB_RET"
+    }
+  ],
+  "P0x3e7_window": [],
+  "opcodes": {
+    "0x15": 159696,
+    "0x79": 71098,
+    "0x5": 67732,
+    "0x6": 67523,
+    "0x65": 50504,
+    "0x18": 30089,
+    "0x0": 30089,
+    "0x5f": 19134,
+    "0xbf": 18711,
+    "0x7b": 15506,
+    "0x57": 15033,
+    "0x77": 14660,
+    "0x7": 14244,
+    "0x4f": 12507,
+    "0x67": 12234,
+    "0x7a": 11261,
+    "0xc5": 9522,
+    "0x54": 9103,
+    "0x55": 8827,
+    "0x1f": 4747,
+    "0xb4": 3035,
+    "0xbc": 2948,
+    "0x56": 2917,
+    "0x74": 2805,
+    "0x2d": 2780,
+    "0x61": 2243,
+    "0x25": 2195,
+    "0xf": 1454,
+    "0x71": 1183,
+    "0x73": 1001,
+    "0xb7": 964,
+    "0x16": 960,
+    "0x5d": 816,
+    "0x63": 745,
+    "0xc7": 604,
+    "0x47": 597,
+    "0xad": 572,
+    "0xcd": 546,
+    "0x26": 479,
+    "0x7d": 459,
+    "0x85": 432,
+    "0x72": 342,
+    "0xa5": 264,
+    "0xa6": 210,
+    "0xa4": 205,
+    "0xac": 199,
+    "0x4c": 161,
+    "0x5c": 141,
+    "0x4": 125,
+    "0x1e": 100,
+    "0x1c": 74,
+    "0xc6": 68,
+    "0xae": 64,
+    "0x1d": 54,
+    "0x5e": 49,
+    "0x64": 43,
+    "0x69": 42,
+    "0xaf": 33,
+    "0x7f": 27,
+    "0xdd": 24,
+    "0x6f": 21,
+    "0x66": 17,
+    "0x44": 12,
+    "0x6d": 11,
+    "0x62": 8,
+    "0x6b": 8,
+    "0xc": 5,
+    "0xa7": 4,
+    "0x2e": 4,
+    "0x95": 3,
+    "0x24": 3,
+    "0xbd": 3,
+    "0x3d": 2,
+    "0xbe": 2,
+    "0x3e": 1,
+    "0x6a": 1
+  },
+  "operations": [
+    {
+      "operation": "X86_OP_MOV_LOAD",
+      "slots": 178195,
+      "source_sites": 194,
+      "unspecified_references": 205,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_CMP_MEM_REG",
+      "slots": 160739,
+      "source_sites": 137,
+      "unspecified_references": 274,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_CMP_REG_MEM",
+      "slots": 69007,
+      "source_sites": 76,
+      "unspecified_references": 152,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_PUSH",
+      "slots": 51532,
+      "source_sites": 48,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_POP",
+      "slots": 43260,
+      "source_sites": 65,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_SIM_X86_CALL",
+      "slots": 41470,
+      "source_sites": 33,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_SIM_X86_SUB_RET",
+      "slots": 33212,
+      "source_sites": 53,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_MOV_STORE_REG",
+      "slots": 19884,
+      "source_sites": 60,
+      "unspecified_references": 10,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_TEST_MEM_REG",
+      "slots": 19231,
+      "source_sites": 16,
+      "unspecified_references": 32,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_CALL_HELPER",
+      "slots": 12952,
+      "source_sites": 36,
+      "unspecified_references": 22,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_MOV_STORE_IMM",
+      "slots": 10297,
+      "source_sites": 14,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_ALU_IMM",
+      "slots": 5313,
+      "source_sites": 92,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_CMP_MEM_IMM",
+      "slots": 4814,
+      "source_sites": 11,
+      "unspecified_references": 16,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_SIM_X86_SUB_JCC",
+      "slots": 4521,
+      "source_sites": 574,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "if ",
+      "slots": 4058,
+      "source_sites": 188,
+      "unspecified_references": 19,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_MOVSX_LOAD",
+      "slots": 2882,
+      "source_sites": 8,
+      "unspecified_references": 9,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_SIM_L_RELEASE_STACK_BYTES",
+      "slots": 2264,
+      "source_sites": 1,
+      "unspecified_references": 279,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_CMP_IMM",
+      "slots": 2056,
+      "source_sites": 257,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "return ",
+      "slots": 1092,
+      "source_sites": 8,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "",
+      "slots": 1035,
+      "source_sites": 2,
+      "unspecified_references": 1,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_ALU_MEM",
+      "slots": 976,
+      "source_sites": 1,
+      "unspecified_references": 1,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_CALL_MEMSET_REG",
+      "slots": 830,
+      "source_sites": 2,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "return KPROG_X86_APPLY_WIDTH",
+      "slots": 770,
+      "source_sites": 1,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "return kprog_x86_mem_load",
+      "slots": 700,
+      "source_sites": 1,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_SETCC",
+      "slots": 675,
+      "source_sites": 51,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "asm volatile",
+      "slots": 540,
+      "source_sites": 9,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_ANDN_MEM",
+      "slots": 451,
+      "source_sites": 1,
+      "unspecified_references": 2,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_TEST_REG",
+      "slots": 234,
+      "source_sites": 34,
+      "unspecified_references": 3,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_ALU_REG",
+      "slots": 233,
+      "source_sites": 28,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_LEA",
+      "slots": 199,
+      "source_sites": 45,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_MOV_REG",
+      "slots": 191,
+      "source_sites": 55,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_SIM_X86_JCC",
+      "slots": 147,
+      "source_sites": 60,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "KPROG_X86_ALU_RESULT_INTO",
+      "slots": 97,
+      "source_sites": 1,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "__u8 bit = ",
+      "slots": 91,
+      "source_sites": 1,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "switch ",
+      "slots": 79,
+      "source_sites": 25,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_MOVZX_REG",
+      "slots": 61,
+      "source_sites": 15,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_BT",
+      "slots": 51,
+      "source_sites": 12,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_TEST_IMM",
+      "slots": 49,
+      "source_sites": 15,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_SIM_ENTRY_RAW",
+      "slots": 43,
+      "source_sites": 4,
+      "unspecified_references": 2,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_CMP_REG",
+      "slots": 36,
+      "source_sites": 6,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_IMUL_IMM",
+      "slots": 5,
+      "source_sites": 2,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_SIM_X86_RET",
+      "slots": 4,
+      "source_sites": 1,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "}",
+      "slots": 3,
+      "source_sites": 2,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "return narrowed >> count;",
+      "slots": 2,
+      "source_sites": 1,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_SIM_X86_SUB_JMP",
+      "slots": 2,
+      "source_sites": 1,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "int trusted_x86_x86_sim_xdp",
+      "slots": 1,
+      "source_sites": 1,
+      "unspecified_references": 0,
+      "stack_references": 0
+    },
+    {
+      "operation": "X86_OP_RORX",
+      "slots": 1,
+      "source_sites": 1,
+      "unspecified_references": 0,
+      "stack_references": 0
+    }
+  ],
+  "btf_line_records": 15831
+}
