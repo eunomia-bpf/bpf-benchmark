@@ -1,0 +1,20 @@
+read: CC.Stmt.Scall (some Arm64CiliumCallerUnit._t'629)
+  (CC.Expr.Evar Arm64CiliumCallerUnit._kprog_arm64_program_pointer
+    (CC.Ty.Tfunction [CC.tptr (CC.Ty.Tstruct Arm64CiliumCallerUnit._kprog_arm64_entry CC.noattr), CC.tulong]
+      (CC.tptr CC.tvoid) CC.cc_default))
+  [(CC.Expr.Evar Arm64CiliumCallerUnit.___a64_entry
+          (CC.Ty.Tstruct Arm64CiliumCallerUnit._kprog_arm64_entry CC.noattr)).Eaddrof
+      (CC.tptr (CC.Ty.Tstruct Arm64CiliumCallerUnit._kprog_arm64_entry CC.noattr)),
+    CC.Expr.Econst_int (CC.Integers.Int.repr 8) CC.tuint]
+write: CC.Stmt.Scall none
+  (CC.Expr.Evar Arm64CiliumCallerUnit._kprog_arm64_program_write_pointer
+    (CC.Ty.Tfunction
+      [CC.tptr (CC.Ty.Tstruct Arm64CiliumCallerUnit._kprog_arm64_entry CC.noattr), CC.tulong, CC.tptr CC.tvoid,
+        CC.tuchar]
+      CC.tvoid CC.cc_default))
+  [(CC.Expr.Evar Arm64CiliumCallerUnit.___a64_entry
+          (CC.Ty.Tstruct Arm64CiliumCallerUnit._kprog_arm64_entry CC.noattr)).Eaddrof
+      (CC.tptr (CC.Ty.Tstruct Arm64CiliumCallerUnit._kprog_arm64_entry CC.noattr)),
+    CC.Expr.Econst_int (CC.Integers.Int.repr 8) CC.tuint,
+    CC.Expr.Etempvar Arm64CiliumCallerUnit._t'629 (CC.tptr CC.tvoid),
+    CC.Expr.Econst_int (CC.Integers.Int.repr 6) CC.tuint]
