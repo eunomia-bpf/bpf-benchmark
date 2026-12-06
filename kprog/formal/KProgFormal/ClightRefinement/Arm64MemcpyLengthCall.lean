@@ -41,7 +41,7 @@ theorem execute {initial beforeMem : CC.Mem} {entry : HeaderLocal initial}
     (bound : (Arm64Producer.allocation initial).2.nextblock.toNat ≤ beforeMem.nextblock.toNat)
     (le : CC.TempEnv) (k : CC.Cont) :
     ∃ written finalMem, Result storage written finalMem ∧
-      InternalRun world 208
+      InternalRun world 210
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryPointerWrites.afterThird k
           (Arm64ProgramEntryAllocation.allocation initial).1 le beforeMem)
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryOrdinaryMoves.afterThird k

@@ -80,7 +80,7 @@ theorem prepared (le : CC.TempEnv) (i : Fin 160) (tags : CC.Block) :
       CC.PTree.gso _ _ _ _ headerOther,CC.PTree.gss,(packing i).1]
 
 private theorem math_setup (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 160)
-    (index : le.get Arm64Program.___a64_stw_index = some (.Vlong (BitVec.ofNat 64 i.val))) :
+    (index : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong (BitVec.ofNat 64 i.val))) :
     InternalRun world 7 (.State handler Arm64MemsetTagWrite.loop k e le m)
       (.State handler address (continuation k) e (mathTemps le i) m) := by
   apply internalRun_of_steps
@@ -166,7 +166,7 @@ same original volatile tag statement, at every stack byte index. -/
 theorem to_rmw (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (entry tags : CC.Block) (i : Fin 160)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
-    (index : le.get Arm64Program.___a64_stw_index = some (.Vlong (BitVec.ofNat 64 i.val)))
+    (index : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong (BitVec.ofNat 64 i.val)))
     (read : CC.Mem.load CC.Mptr m entry 648 = some (.Vptr tags 0)) :
     InternalRun world 13 (.State handler Arm64MemsetTagWrite.loop k e le m)
       (.State handler Arm64MemsetTagWrite.statement (continuation k) e (preparedTemps le i tags) m) :=
@@ -177,7 +177,7 @@ and both real loop-exit transitions. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (entry tags : CC.Block) (i : Fin 160) (word : BitVec 64)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
-    (index : le.get Arm64Program.___a64_stw_index = some (.Vlong (BitVec.ofNat 64 i.val)))
+    (index : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong (BitVec.ofNat 64 i.val)))
     (read : CC.Mem.load CC.Mptr m entry 648 = some (.Vptr tags 0))
     (observed : CC.Mem.load .Mint64 m tags (Arm64MemsetTagWrite.offset (tagOf i)) = some (.Vlong word))
     (range : CC.Mem.rangePerm m tags 0 24 .Cur .Writable = true) :
@@ -206,7 +206,7 @@ theorem execute_local {initial : CC.Mem} (tags : Arm64Producer.StackTagLocal ini
     (i : Fin 160) (word : BitVec 64)
     (access : CC.PMap.get tags.block m.access = CC.PMap.get tags.block (Arm64Producer.allocation initial).2.access)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
-    (index : le.get Arm64Program.___a64_stw_index = some (.Vlong (BitVec.ofNat 64 i.val)))
+    (index : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong (BitVec.ofNat 64 i.val)))
     (read : CC.Mem.load CC.Mptr m entry 648 = some (.Vptr tags.block 0))
     (observed : CC.Mem.load .Mint64 m tags.block (Arm64MemsetTagWrite.offset (tagOf i)) = some (.Vlong word)) :
     ∃ after,
