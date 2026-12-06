@@ -1,0 +1,13 @@
+# xtetlimit57: indexed candidate verdict and source mapping
+
+Tetragon named group: accepted 0/14 before and 0/14 after; refused 14/14 before and 14/14 after. The group shares one B. Request x86_kvm_corpus_20261201_164031_677736-post-13aOPX supplied the completed first load. This session read the retained verdict and generated and loaded zero programs.
+
+B generated at candidate 21fa46ce4a935b831d8d7f92bf1d59d97e58191e is indexed as refused. Generation exited 0, bsame reports different executable relocations from retained B at 92dcc3c834, the initial claim was reserved, the first load completed, and add.json durably recorded refusal. The read-only lookup in indexed-verdict.json matches key ce7c9b278e215d9ae6211daad376cdcaa3c64f8164d1f4b3ae9011d53b1b7ec7. Verification source commit: c65d03ba6587a59916d4e33853e8757c12664b10.
+
+The checker processed 16,777,217 instructions and reported its processing limit at B38037. Stack depth is 504 bytes, rounded to 512 bytes. BTF line information maps B38037 to generated line 17923 and native P0x2361, the conditional branch to P0x236b. instruction-evidence.json records the instruction index, source marker and first-refusal excerpt. The exact generator source, object hashes and retained log paths are recorded beside the verdict. The earlier refusal at B32524/P0x20cb belongs to B at 92dcc3c834 and remains recorded with that B.
+
+The pipeline ended at 2026-12-06T02:51:28Z. Its PID 369323 has exited. The candidate has no named acceptance gain. The xtetlimit56 worktree was saved through wt.sh drop at /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit56-20261206T025747Z and removed. Production changes landed: none. Candidate commit 21fa46ce4a remains in the object store and saved patch series. Completed scratch compiler products were removed; 15 scratch record files were preserved under /workspaces/kprog-raw/xtetlimit57/scratch-records/. cleanup.json inventories the removal and preservation. Raw B, proof objects, checker logs and verdicts remain on persistent storage.
+
+Exact next step: inspect the interval and flag-state joins feeding B38037/P0x2361 in the retained candidate. If their distribution is needed, use the permitted single processing-limit diagnostic capture for that B, then select the next semantics-preserving lowering change from the measured instruction evidence. Retain the indexed ordinary verdict without another ordinary load. Start a fresh task worktree only for that next change.
+
+Blocker to landing: the named group has no acceptance gain; the measured result is the processing-limit refusal above. Background jobs for this step: none.

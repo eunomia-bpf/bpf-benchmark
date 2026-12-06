@@ -1,0 +1,191 @@
+{
+  "request": "x86_kvm_corpus_20261201_164031_677736-post-13aOPX",
+  "source_commit": "21fa46ce4a935b831d8d7f92bf1d59d97e58191e",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "verdict": "refused",
+  "processed": 16777217,
+  "first_refusal_B": 38037,
+  "stack_bytes": 504,
+  "rounded_stack_bytes": 512,
+  "log": "/workspaces/kprog-raw/xtetlimit56/load/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "refusal_excerpt": [
+    "38036: (79) r4 = *(u64 *)(r10 -328)   ; R4=6 R10=fp0 fp-328=6\n",
+    "38037: (56) if w4 != 0x6 goto pc+8    ; R4=6\n",
+    "BPF program is too large. Processed 16777217 insn\n",
+    "verification time 96786768 usec\n",
+    "stack depth 504\n"
+  ],
+  "mapping": [
+    {
+      "B": 38035,
+      "file": "/var/tmp/kprog-tmp/xtetlimit56/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-6c9c6abeb676aa16ebfa81e090fe00540ba3bfcb08c8a0c6f3104fa58adc3e84-62awp7ht/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 76ULL);",
+      "line": 17906,
+      "section": "kprobe/trusted",
+      "P_line": 17904,
+      "P": "/* 0x2359: mov    edx,DWORD PTR [rsp+0x4c] */",
+      "source_excerpt": [
+        {
+          "line": 17904,
+          "text": "\t/* 0x2359: mov    edx,DWORD PTR [rsp+0x4c] */"
+        },
+        {
+          "line": 17905,
+          "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RSP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(76ULL))) {"
+        },
+        {
+          "line": 17906,
+          "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 76ULL);"
+        },
+        {
+          "line": 17907,
+          "text": "\t}"
+        },
+        {
+          "line": 17908,
+          "text": "x86_l_235d:"
+        },
+        {
+          "line": 17909,
+          "text": "\t__x86_inline_bindings.scalar_first=0U;"
+        }
+      ]
+    },
+    {
+      "B": 38036,
+      "file": "/var/tmp/kprog-tmp/xtetlimit56/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-6c9c6abeb676aa16ebfa81e090fe00540ba3bfcb08c8a0c6f3104fa58adc3e84-62awp7ht/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x2361, 0x236b, x86_l_236b);",
+      "line": 17923,
+      "section": "kprobe/trusted",
+      "P_line": 17922,
+      "P": "/* 0x2361: jne    236b <generic_kprobe_process_filter+0x236b> */",
+      "source_excerpt": [
+        {
+          "line": 17922,
+          "text": "\t/* 0x2361: jne    236b <generic_kprobe_process_filter+0x236b> */"
+        },
+        {
+          "line": 17923,
+          "text": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x2361, 0x236b, x86_l_236b);"
+        },
+        {
+          "line": 17924,
+          "text": "x86_l_2363:"
+        },
+        {
+          "line": 17925,
+          "text": "\t__x86_inline_bindings.scalar_first=0U;"
+        },
+        {
+          "line": 17926,
+          "text": "\t__x86_inline_bindings.scalar_last=4294967295U;"
+        }
+      ]
+    },
+    {
+      "B": 38037,
+      "file": "/var/tmp/kprog-tmp/xtetlimit56/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-6c9c6abeb676aa16ebfa81e090fe00540ba3bfcb08c8a0c6f3104fa58adc3e84-62awp7ht/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x2361, 0x236b, x86_l_236b);",
+      "line": 17923,
+      "section": "kprobe/trusted",
+      "P_line": 17922,
+      "P": "/* 0x2361: jne    236b <generic_kprobe_process_filter+0x236b> */",
+      "source_excerpt": [
+        {
+          "line": 17922,
+          "text": "\t/* 0x2361: jne    236b <generic_kprobe_process_filter+0x236b> */"
+        },
+        {
+          "line": 17923,
+          "text": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x2361, 0x236b, x86_l_236b);"
+        },
+        {
+          "line": 17924,
+          "text": "x86_l_2363:"
+        },
+        {
+          "line": 17925,
+          "text": "\t__x86_inline_bindings.scalar_first=0U;"
+        },
+        {
+          "line": 17926,
+          "text": "\t__x86_inline_bindings.scalar_last=4294967295U;"
+        }
+      ]
+    },
+    {
+      "B": 38038,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit56/kprog/x86/x86_sim.h",
+      "text": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+      "line": 269,
+      "section": "kprobe/trusted",
+      "P_line": 265,
+      "P": "/* 0x57: mov    DWORD PTR [rsp+0x40],eax */",
+      "source_excerpt": [
+        {
+          "line": 265,
+          "text": "\t/* 0x57: mov    DWORD PTR [rsp+0x40],eax */"
+        },
+        {
+          "line": 266,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);"
+        },
+        {
+          "line": 267,
+          "text": "x86_l_5b:"
+        },
+        {
+          "line": 268,
+          "text": "\t__x86_inline_bindings.scalar_first=0U;"
+        },
+        {
+          "line": 269,
+          "text": "\t__x86_inline_bindings.scalar_last=4294967295U;"
+        },
+        {
+          "line": 270,
+          "text": "\t__x86_inline_bindings.fixed_stack_sp_known=1U;"
+        },
+        {
+          "line": 271,
+          "text": "\t__x86_inline_bindings.fixed_stack_sp=-280LL;"
+        },
+        {
+          "line": 272,
+          "text": "\t__x86_inline_bindings.scalar_word_known=0U;"
+        }
+      ]
+    },
+    {
+      "B": 38039,
+      "file": "/var/tmp/kprog-tmp/xtetlimit56/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-6c9c6abeb676aa16ebfa81e090fe00540ba3bfcb08c8a0c6f3104fa58adc3e84-62awp7ht/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RSI, X86_WIDTH_32, X86_ALU_AND, 0);",
+      "line": 17931,
+      "section": "kprobe/trusted",
+      "P_line": 17930,
+      "P": "/* 0x2363: and    ecx,esi */",
+      "source_excerpt": [
+        {
+          "line": 17930,
+          "text": "\t/* 0x2363: and    ecx,esi */"
+        },
+        {
+          "line": 17931,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RSI, X86_WIDTH_32, X86_ALU_AND, 0);"
+        },
+        {
+          "line": 17932,
+          "text": "x86_l_2365:"
+        },
+        {
+          "line": 17933,
+          "text": "\t__x86_inline_bindings.scalar_first=0U;"
+        },
+        {
+          "line": 17934,
+          "text": "\t__x86_inline_bindings.scalar_last=4294967295U;"
+        }
+      ]
+    }
+  ]
+}
