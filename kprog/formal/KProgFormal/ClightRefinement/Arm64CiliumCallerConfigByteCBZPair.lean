@@ -65,7 +65,7 @@ theorem execute {m before : CC.Mem} {wordCells : Cells false m} {tagCells : Cell
     (pc : Reference.AArch64.pc s = origin+24#64)
     (code : Arm64CiliumCallerNativeCode.UnaffectedCode origin s.machine)
     (noError : read_err s.machine = .None) :
-    InternalRun ge 125 (.State procedure (.Sgoto _arm64_l_18) k (allocation m).1 le effect.after)
+    InternalRun ge 127 (.State procedure (.Sgoto _arm64_l_18) k (allocation m).1 le effect.after)
       (.State procedure (if byte = 0#8 then .Sgoto _arm64_l_60 else .Sskip)
         (loopCont k) (allocation m).1 (resultEnv le byte) effect.after) ∧
     Reference.AArch64.step s = ⟨Arm64CiliumCallerNativeConfigCBZ.after s,[],none⟩ ∧
