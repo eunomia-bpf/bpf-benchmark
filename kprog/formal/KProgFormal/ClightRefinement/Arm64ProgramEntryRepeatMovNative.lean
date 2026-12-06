@@ -46,7 +46,7 @@ theorem execute {initial before pointerWritten : CC.Mem} {entry : Arm64Producer.
     (fetched : fetch_inst (read_pc (beforeNative origins s).machine) (beforeNative origins s).machine = some instruction.encoding) :
     ∃ written after, OrdinaryCall.Result effect.storage 1 (mark.setWidth 64) addresses origins (beforeNative origins s)
         (Arm64ProgramEntryOrdinaryMovePath.callCont initial le k mark) written after ∧
-      InternalRun world 211
+      InternalRun world 213
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryPointerWrites.afterFirst k
           (allocation initial).1 le pointerWritten)
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryOrdinaryMoves.afterFirst k
