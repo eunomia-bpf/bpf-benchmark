@@ -13,13 +13,13 @@ open Arm64CiliumCallerConfigHalfFaultRun (continuation resultEnv setFault setLoa
 def flag (answer : BitVec 64) : CC.Integers.Int := if answer = (0#64) then 0 else 1
 
 noncomputable def afterEnv (tagCell : CC.Block) (le : CC.TempEnv) (answer : BitVec 64) : CC.TempEnv :=
-  (((resultEnv tagCell le).set _t'1398 (CC.Val.Vlong answer)).set ___a64_fault_result__4
+  (((resultEnv tagCell le).set _t'1386 (CC.Val.Vlong answer)).set ___a64_fault_result__4
     (CC.Val.Vint (flag answer))).set ___a64_load_fault__2 (CC.Val.Vint (flag answer))
 
 private theorem double_not (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (answer : BitVec 64)
-    (read : le.get _t'1398 = some (CC.Val.Vlong answer)) :
+    (read : le.get _t'1386 = some (CC.Val.Vlong answer)) :
     CC.doEvalExpr world e le m
-      (.Eunop .Onotbool (.Eunop .Onotbool (.Etempvar _t'1398 CC.tulong) CC.tint) CC.tint) =
+      (.Eunop .Onotbool (.Eunop .Onotbool (.Etempvar _t'1386 CC.tulong) CC.tint) CC.tint) =
       some (CC.Val.Vint (flag answer)) := by
   by_cases zero : answer = (0#64)
   all_goals simp [flag,CC.doEvalExpr,read,CC.typeof,CC.typeconv,CC.removeAttributes,CC.tattr,CC.tulong,CC.tint,
@@ -34,7 +34,7 @@ theorem leave (e : CC.Env) (tagCell : CC.Block) (le : CC.TempEnv) (k : CC.Cont)
     ∃ n, InternalRun world n
       (.Returnstate (CC.Val.Vlong answer) (continuation e tagCell le k) supplied)
       (.State procedure .Sskip k e (afterEnv tagCell le answer) supplied) := by
-  have observed := double_not world e ((resultEnv tagCell le).set _t'1398 (CC.Val.Vlong answer)) supplied answer (CC.PTree.gss _ _ _)
+  have observed := double_not world e ((resultEnv tagCell le).set _t'1386 (CC.Val.Vlong answer)) supplied answer (CC.PTree.gss _ _ _)
   refine ⟨7,?_⟩
   run_tac do
     for i in [:7] do
