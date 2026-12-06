@@ -1,0 +1,97 @@
+{
+  "baseline": "ba518ad0212edc9fd6f2afe01d176b5777fc3faf",
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4798
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4798
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSource.lean": {
+      "before": [
+        "control_frame",
+        "dispatch_width",
+        "incoming_values",
+        "prefix_run",
+        "loop_exit",
+        "execute"
+      ],
+      "after": [
+        "control_frame",
+        "dispatch_width",
+        "incoming_values",
+        "prefix_run",
+        "loop_exit",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 6,
+  "added_theorems": 0,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 1,
+  "proof_lines_removed": 1,
+  "proof_commits": [
+    "2eb029a5c4b806165ddea1601635d988fcb57934"
+  ],
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Application refinement modules and anchored theorem declarations; Source compared with baseline. Scoped witness sources unchanged."
+}
