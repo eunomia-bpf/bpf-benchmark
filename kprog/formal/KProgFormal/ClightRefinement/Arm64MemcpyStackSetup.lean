@@ -66,42 +66,42 @@ private structure Parts where
 
 private def parts : Parts := by
   run_tac do
-    let peel (term : Lean.Expr) (ctor : Lean.Name) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
+    let peel (label : String) (term : Lean.Expr) (ctor : Lean.Name) : Lean.Elab.Tactic.TacticM (Array Lean.Expr) := do
       let actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless actual.isAppOfArity ctor 2 do
-        throwError "original memcpy offset setup changed"
+        throwError "original memcpy offset setup changed at {label}: expected {ctor}, found {actual.getAppFn.constName?}"
       pure actual.getAppArgs
-    let loop ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64MemcpyLoop.write)) none) ``CC.Stmt.Sloop
-    let body ← peel loop[0]! ``CC.Stmt.Ssequence
-    let offset ← peel body[0]! ``CC.Stmt.Sloop
-    let offsetParts ← peel offset[0]! ``CC.Stmt.Ssequence
-    let mathWrapper ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memcpy_14)) none) ``CC.Stmt.Ssequence
-    let mathLoop ← peel mathWrapper[0]! ``CC.Stmt.Sloop
-    let math0 ← peel mathLoop[0]! ``CC.Stmt.Ssequence
-    let math1 ← peel math0[1]! ``CC.Stmt.Ssequence
-    let math2 ← peel math1[1]! ``CC.Stmt.Ssequence
-    let math3 ← peel math2[1]! ``CC.Stmt.Ssequence
-    let address ← peel body[1]! ``CC.Stmt.Ssequence
-    let write ← peel address[1]! ``CC.Stmt.Sloop
-    let writeBody ← peel write[0]! ``CC.Stmt.Ssequence
-    let writeRest ← peel writeBody[1]! ``CC.Stmt.Ssequence
-    let tag ← peel writeRest[0]! ``CC.Stmt.Sloop
-    let tagBody ← peel tag[0]! ``CC.Stmt.Ssequence
-    let tagEnd ← peel tagBody[1]! ``CC.Stmt.Ssequence
+    let loop ← peel "loop" (← Lean.Elab.Term.elabTerm (← `(Arm64MemcpyLoop.write)) none) ``CC.Stmt.Sloop
+    let body ← peel "body" loop[0]! ``CC.Stmt.Ssequence
+    let offset ← peel "offset" body[0]! ``CC.Stmt.Sloop
+    let offsetParts ← peel "offsetParts" offset[0]! ``CC.Stmt.Ssequence
+    let address ← peel "address" body[1]! ``CC.Stmt.Ssequence
+    let write ← peel "write" address[1]! ``CC.Stmt.Sloop
+    let writeBody ← peel "writeBody" write[0]! ``CC.Stmt.Ssequence
+    let writeRest ← peel "writeRest" writeBody[1]! ``CC.Stmt.Ssequence
+    let tag ← peel "tag" writeRest[0]! ``CC.Stmt.Sloop
+    let tagBody ← peel "tagBody" tag[0]! ``CC.Stmt.Ssequence
+    let tagEnd ← peel "tagEnd" tagBody[1]! ``CC.Stmt.Ssequence
     let add ← Lean.Meta.withTransparency .all (Lean.Meta.whnf address[0]!)
-    let first ← peel offsetParts[0]! ``CC.Stmt.Ssequence
+    let first ← peel "first" offsetParts[0]! ``CC.Stmt.Ssequence
     let firstIf ← Lean.Meta.withTransparency .all (Lean.Meta.whnf first[0]!)
-    let afterChoice ← peel offsetParts[1]! ``CC.Stmt.Ssequence
-    let indexPair ← peel afterChoice[0]! ``CC.Stmt.Ssequence
+    let afterChoice ← peel "afterChoice" offsetParts[1]! ``CC.Stmt.Ssequence
+    let indexPair ← peel "indexPair" afterChoice[0]! ``CC.Stmt.Ssequence
     let indexIf ← Lean.Meta.withTransparency .all (Lean.Meta.whnf indexPair[0]!)
-    let afterIndex ← peel afterChoice[1]! ``CC.Stmt.Ssequence
-    let afterImm ← peel afterIndex[1]! ``CC.Stmt.Ssequence
-    let afterZero ← peel afterImm[1]! ``CC.Stmt.Ssequence
-    let tail ← peel math3[1]! ``CC.Stmt.Ssequence
-    let base ← peel tail[0]! ``CC.Stmt.Ssequence
+    let afterIndex ← peel "afterIndex" afterChoice[1]! ``CC.Stmt.Ssequence
+    let afterImm ← peel "afterImm" afterIndex[1]! ``CC.Stmt.Ssequence
+    let afterZero ← peel "afterZero" afterImm[1]! ``CC.Stmt.Ssequence
+    let mathWrapper ← peel "mathWrapper" afterZero[1]! ``CC.Stmt.Ssequence
+    let mathLoop ← peel "mathLoop" mathWrapper[0]! ``CC.Stmt.Sloop
+    let math0 ← peel "math0" mathLoop[0]! ``CC.Stmt.Ssequence
+    let math1 ← peel "math1" math0[1]! ``CC.Stmt.Ssequence
+    let math2 ← peel "math2" math1[1]! ``CC.Stmt.Ssequence
+    let math3 ← peel "math3" math2[1]! ``CC.Stmt.Ssequence
+    let tail ← peel "tail" math3[1]! ``CC.Stmt.Ssequence
+    let base ← peel "base" tail[0]! ``CC.Stmt.Ssequence
     let baseIf ← Lean.Meta.withTransparency .all (Lean.Meta.whnf base[0]!)
-    let result ← peel tail[1]! ``CC.Stmt.Ssequence
-    let final ← peel result[1]! ``CC.Stmt.Ssequence
+    let result ← peel "result" tail[1]! ``CC.Stmt.Ssequence
+    let final ← peel "final" result[1]! ``CC.Stmt.Ssequence
     Lean.Elab.Tactic.closeMainGoal `actual_memcpy_stack_setup
       (← Lean.Meta.mkAppM ``Parts.mk #[mathWrapper[0]!,mathLoop[0]!,mathLoop[1]!,mathWrapper[1]!,tagEnd[0]!,body[0]!,offset[0]!,body[1]!,loop[0]!,offsetParts[1]!,math1[1]!,math2[1]!,math3[1]!,
         math2[0]!,math3[0]!,address[1]!,write[0]!,writeRest[0]!,tag[0]!,writeRest[1]!,tagEnd[1]!,offsetParts[0]!,math0[0]!,math1[0]!,first[0]!,firstIf.getAppArgs[2]!,first[1]!,
