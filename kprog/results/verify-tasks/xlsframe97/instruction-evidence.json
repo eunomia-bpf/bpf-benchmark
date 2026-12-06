@@ -1,0 +1,41 @@
+{
+  "source": "d724e528c4",
+  "request": "post-LSEu4v",
+  "first_refusal": 300471,
+  "processed": 1442602,
+  "nearest_BTF": [
+    {
+      "B": 299910,
+      "file": "/var/tmp/kprog-tmp/xlsframe96/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-8bf9d54676c9e80de7d1eca6fe1b0f73fec9c2d6a1dc4e1478b120ce3b33ad23-a7dbqhr7/generated/trusted_x86.bpf.c",
+      "line": 16940,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBP, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);"
+    },
+    {
+      "B": 300171,
+      "file": "/var/tmp/kprog-tmp/xlsframe96/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-8bf9d54676c9e80de7d1eca6fe1b0f73fec9c2d6a1dc4e1478b120ce3b33ad23-a7dbqhr7/generated/trusted_x86.bpf.c",
+      "line": 16944,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);"
+    },
+    {
+      "B": 300471,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe96/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 120,
+      "source": "        asm volatile(\"*(u64 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");"
+    }
+  ],
+  "frame_bytes": {
+    "caller": 504,
+    "helper": 9
+  },
+  "rounded_chain": 544,
+  "text_symbols": [
+    "x86_sim_bpf_copy_scalar8_iter"
+  ],
+  "native_mapping": {
+    "P": "0x46a2",
+    "instruction": "mov QWORD PTR [rdi+rax*1],rcx",
+    "native_region_receipt": "/workspaces/kprog-raw/xlsframe94/native-region.json",
+    "BTF_store_source_B": 300171,
+    "BTF_source": "X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);"
+  }
+}
