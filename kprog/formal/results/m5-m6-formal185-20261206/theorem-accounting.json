@@ -1,0 +1,180 @@
+{
+  "Arm64CnegReadEntry": {
+    "before": [
+      "branch_source",
+      "body_source",
+      "op_source",
+      "read_source",
+      "reader_type",
+      "read_step",
+      "enter",
+      "value_source",
+      "returned",
+      "scalar",
+      "ready"
+    ],
+    "after": [
+      "branch_source",
+      "body_source",
+      "op_source",
+      "read_source",
+      "reader_type",
+      "read_step",
+      "enter",
+      "value_source",
+      "returned",
+      "scalar",
+      "ready"
+    ],
+    "preserved": true
+  },
+  "Arm64ProgramEntryAddRegisterCallRights": {
+    "before": [
+      "corresponds"
+    ],
+    "after": [
+      "corresponds"
+    ],
+    "preserved": true
+  },
+  "Arm64CompareRegisters": {
+    "before": [
+      "stored_operand",
+      "source_bits",
+      "keep_sp",
+      "keep_vector",
+      "keep_header",
+      "Result.gpr",
+      "Result.sp",
+      "Result.vector",
+      "Result.native_flags",
+      "Result.represents",
+      "Result.represents_at",
+      "execute_caller_corresponds",
+      "Result.pointers",
+      "Result.borrowed",
+      "Result.warm"
+    ],
+    "after": [
+      "stored_operand",
+      "source_bits",
+      "keep_sp",
+      "keep_vector",
+      "keep_header",
+      "Result.gpr",
+      "Result.sp",
+      "Result.vector",
+      "Result.native_flags",
+      "Result.represents",
+      "Result.represents_at",
+      "execute_caller_corresponds",
+      "Result.pointers",
+      "Result.borrowed",
+      "Result.warm"
+    ],
+    "preserved": true
+  },
+  "Arm64MulCall": {
+    "before": [
+      "unshadowed",
+      "width_not_local",
+      "read_not_local",
+      "writer_not_local",
+      "execute_rights",
+      "execute",
+      "all_behaviors"
+    ],
+    "after": [
+      "unshadowed",
+      "width_not_local",
+      "read_not_local",
+      "writer_not_local",
+      "execute_rights",
+      "execute",
+      "all_behaviors"
+    ],
+    "preserved": true
+  },
+  "Arm64SelectCondition": {
+    "before": [
+      "branch_source",
+      "four_cases",
+      "address",
+      "offset_unsigned",
+      "condition_binding",
+      "input_source",
+      "enter",
+      "after_result",
+      "execute",
+      "taken_value",
+      "temps_other"
+    ],
+    "after": [
+      "branch_source",
+      "four_cases",
+      "address",
+      "offset_unsigned",
+      "condition_binding",
+      "input_source",
+      "enter",
+      "after_result",
+      "execute",
+      "taken_value",
+      "temps_other"
+    ],
+    "preserved": true
+  },
+  "Arm64ProgramEntryReturnGuard": {
+    "before": [
+      "source",
+      "guard_source",
+      "read_source",
+      "perform_source",
+      "read_step",
+      "execute"
+    ],
+    "after": [
+      "source",
+      "guard_source",
+      "read_source",
+      "perform_source",
+      "read_step",
+      "execute"
+    ],
+    "preserved": true
+  },
+  "Arm64OrnPath": {
+    "before": [
+      "retained_input",
+      "slot_unsigned",
+      "rhs_storage",
+      "execute"
+    ],
+    "after": [
+      "retained_input",
+      "slot_unsigned",
+      "rhs_storage",
+      "execute"
+    ],
+    "preserved": true
+  },
+  "Arm64CiliumCallerXDPSelectedRead": {
+    "before": [
+      "allocated_unshadowed",
+      "entered_unshadowed",
+      "pointer_form",
+      "context_form",
+      "observations",
+      "execute"
+    ],
+    "after": [
+      "allocated_unshadowed",
+      "entered_unshadowed",
+      "pointer_form",
+      "context_form",
+      "observations",
+      "execute"
+    ],
+    "preserved": true
+  }
+}

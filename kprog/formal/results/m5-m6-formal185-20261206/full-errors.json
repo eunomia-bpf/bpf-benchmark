@@ -1,0 +1,78 @@
+[
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64MulNativeCall.lean:59:51: Application type mismatch: The argument",
+    "detail": "  run\nhas type\n  InternalRun world 440 (CC.State.Callstate (CC.FunDef.Internal Arm64Nop.handler) (arguments entry.block) k before)\n    (CC.State.Returnstate CC.Val.Vundef k after)\nbut is expected to have type\n  InternalRun world 437 (CC.State.Callstate (CC.FunDef.Internal Arm64Nop.handler) (arguments entry.block) k before)\n    (CC.State.Returnstate CC.Val.Vundef k after)\nin the application\n  And.intro run"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CnegCondition.lean:78:78: Type mismatch",
+    "detail": "  rfl\nhas type\n  ?m.13 = ?m.13\nbut is expected to have type\n  input =\n    (CC.Stmt.Sset Arm64Program._t'7194 (pointer 0)).Ssequence\n      ((CC.Stmt.Sset Arm64Program._t'7195 (pointer 1)).Ssequence\n        ((CC.Stmt.Sset Arm64Program._t'7196 (pointer 2)).Ssequence\n          ((CC.Stmt.Sset Arm64Program._t'7197 (pointer 3)).Ssequence callStmt)))"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CnegCondition.lean:74:16: Not a definitional equality: the left-hand side",
+    "detail": "  input\nis not definitionally equal to the right-hand side\n  (CC.Stmt.Sset Arm64Program._t'7194 (pointer 0)).Ssequence\n    ((CC.Stmt.Sset Arm64Program._t'7195 (pointer 1)).Ssequence\n      ((CC.Stmt.Sset Arm64Program._t'7196 (pointer 2)).Ssequence\n        ((CC.Stmt.Sset Arm64Program._t'7197 (pointer 3)).Ssequence callStmt)))"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerXDPReaderReturn.lean:17:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Arm64CiliumCallerXDPReadRoute.result', which is 'noncomputable'",
+    "detail": ""
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultRun.lean:109:2: Tactic `apply` failed: could not unify the conclusion of `fun f optid a al k e le m =>",
+    "detail": "  CC.Step.call f optid a al k e le m [CC.tuint] CC.tulong CC.cc_default (CC.Val.Vptr callee 0)`\n  CC.Step ?m.507 ?m.508 (CC.State.State ?f (CC.Stmt.Scall ?optid ?a ?al) ?k ?e ?le ?m) CC.E0\n    (CC.State.Callstate ?fd ?vargs (CC.Cont.Kcall ?optid ?f ?e ?le ?k) ?m)\nwith the goal\n  CC.Step2 world\n    (CC.State.State procedure (CC.Stmt.Sset _t'13695 ((CC.Expr.Etempvar _t'13694 (CC.tptr CC.tuchar)).Ederef CC.tuchar))\n      (CC.Cont.Kseq (CC.Stmt.Sset _t'1413 ((CC.Expr.Etempvar _t'13695 CC.tuchar).Ecast CC.tuint))\n        (CC.Cont.Kloop1 s_trusted_arm64_arm64_sim_xdp_1412 CC.Stmt.Sbreak k))\n      e le memory)\n    CC.E0 (CC.State.Callstate Arm64OriginCache.inputFunction [CC.Val.Vint 6] (continuation e tagCell le k) memory)\n\nNote: The full type of `fun f optid a al k e le m =>\n  CC.Step.call f optid a al k e le m [CC.tuint] CC.tulong CC.cc_default (CC.Val.Vptr callee 0)` is\n  \u2200 (f : CC.Function) (optid : Option CC.Ident) (a : CC.Expr) (al : List CC.Expr) (k : CC.Cont) (e : CC.Env)\n    (le : CC.TempEnv) (m : CC.Mem) (vargs : List CC.Val) (fd : CC.FunDef),\n    CC.Cop.classifyFun (CC.typeof a) = CC.Cop.FunCase.f [CC.tuint] CC.tulong CC.cc_default \u2192\n      CC.EvalExpr ?m.507 e le m a (CC.Val.Vptr callee 0) \u2192\n        CC.EvalExprlist ?m.507 e le m al [CC.tuint] vargs \u2192\n          (CC.CGenv.genv_genv ?m.507).findFunct (CC.Val.Vptr callee 0) = some fd \u2192\n            CC.typeOfFundef fd = CC.Ty.Tfunction [CC.tuint] CC.tulong CC.cc_default \u2192\n              CC.Step ?m.507 ?m.508 (CC.State.State f (CC.Stmt.Scall optid a al) k e le m) CC.E0\n                (CC.State.Callstate fd vargs (CC.Cont.Kcall optid f e le k) m)\n\ncase h.a.a\nworld : CC.CGenv\ncallee : CC.Block\nsymbol : world.genv_genv.findSymbol _native_lab_entry_input = some callee\nfound : world.genv_genv.findFunctPtr callee = some Arm64OriginCache.inputFunction\nargs : List CC.Val\ninitial heap : CC.Mem\ntemps : CC.TempEnv\ne : CC.Env\nentered : CC.FunctionEntry2 world procedure args initial e temps heap\nle : CC.TempEnv\nmemory : CC.Mem\ntagTable tagCell xdp : CC.Block\nk : CC.Cont\ntagBinding : CC.PTree.get ___a64_tag_cells e = some (tagTable, CC.tarray (CC.tptr CC.tuchar) 31)\ntagSlot : CC.Mem.load CC.Chunk.Mint64 memory tagTable 72 = some (CC.Val.Vptr tagCell 0)\ntag : CC.Mem.load CC.Chunk.Mint8unsigned memory tagCell 0 = some (CC.Val.Vint 2)\nxdpBinding : CC.PTree.get ___a64_sim_is_xdp e = some (xdp, CC.tuchar)\nxdpRead : CC.Mem.load CC.Chunk.Mint8unsigned memory xdp 0 = some (CC.Val.Vint 1)\nhidden : CC.PTree.get _native_lab_entry_input e = none\n\u22a2 CC.Step2 world\n    (CC.State.State procedure (CC.Stmt.Sset _t'13695 ((CC.Expr.Etempvar _t'13694 (CC.tptr CC.tuchar)).Ederef CC.tuchar))\n      (CC.Cont.Kseq (CC.Stmt.Sset _t'1413 ((CC.Expr.Etempvar _t'13695 CC.tuchar).Ecast CC.tuint))\n        (CC.Cont.Kloop1 s_trusted_arm64_arm64_sim_xdp_1412 CC.Stmt.Sbreak k))\n      e le memory)\n    CC.E0 (CC.State.Callstate Arm64OriginCache.inputFunction [CC.Val.Vint 6] (continuation e tagCell le k) memory)"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64KernelMemcpyProviderRegisters.lean:14:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'declaration', which is 'noncomputable'",
+    "detail": "warning: KProgFormal/ClightRefinement/Arm64KernelMemcpyProviderRegisters.lean:44:28: Variable name `current` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _current\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: KProgFormal/ClightRefinement/Arm64KernelMemcpyProviderRegisters.lean:69:28: Variable name `final` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _final\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: KProgFormal/ClightRefinement/Arm64KernelMemcpyProviderRegisters.lean:93:6: Variable name `final` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _final\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean:23:2: actual label2c branch changed",
+    "detail": ""
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean:50:46: Application type mismatch: The argument",
+    "detail": "  rfl\nhas type\n  ?m.13 = ?m.13\nbut is expected to have type\n  body = selector.Ssequence choice\nin the application\n  \u27e8?m.11, rfl\u27e9"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean:55:87: Type mismatch",
+    "detail": "  rfl\nhas type\n  ?m.5 = ?m.5\nbut is expected to have type\n  choice = CC.Stmt.Sifthenelse cond thenB (call.Ssequence decision)"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean:55:8: Not a definitional equality: the left-hand side",
+    "detail": "  choice\nis not definitionally equal to the right-hand side\n  CC.Stmt.Sifthenelse cond thenB (call.Ssequence decision)"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean:56:77: Type mismatch",
+    "detail": "  rfl\nhas type\n  ?m.5 = ?m.5\nbut is expected to have type\n  cond = (CC.Expr.Etempvar _t'1307 CC.tint).Ecast CC.tuchar"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean:56:8: Not a definitional equality: the left-hand side",
+    "detail": "  cond\nis not definitionally equal to the right-hand side\n  (CC.Expr.Etempvar _t'1307 CC.tint).Ecast CC.tuchar"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean:57:112: Type mismatch",
+    "detail": "  rfl\nhas type\n  ?m.6 = ?m.6\nbut is expected to have type\n  call = CC.Stmt.Scall (some _t'1306) (CC.Expr.Evar _kprog_arm64_program_condition conditionType) args"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean:57:8: Not a definitional equality: the left-hand side",
+    "detail": "  call\nis not definitionally equal to the right-hand side\n  CC.Stmt.Scall (some _t'1306) (CC.Expr.Evar _kprog_arm64_program_condition conditionType) args"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean:58:94: Type mismatch",
+    "detail": "  rfl\nhas type\n  ?m.5 = ?m.5\nbut is expected to have type\n  decision = CC.Stmt.Sifthenelse (CC.Expr.Etempvar _t'1306 CC.tint) taken CC.Stmt.Sskip"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean:58:8: Not a definitional equality: the left-hand side",
+    "detail": "  decision\nis not definitionally equal to the right-hand side\n  CC.Stmt.Sifthenelse (CC.Expr.Etempvar _t'1306 CC.tint) taken CC.Stmt.Sskip"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean:59:70: Type mismatch",
+    "detail": "  rfl\nhas type\n  ?m.5 = ?m.5\nbut is expected to have type\n  taken = (CC.Stmt.Sgoto _arm64_l_44).Sloop CC.Stmt.Sbreak"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean:59:8: Not a definitional equality: the left-hand side",
+    "detail": "  taken\nis not definitionally equal to the right-hand side\n  (CC.Stmt.Sgoto _arm64_l_44).Sloop CC.Stmt.Sbreak"
+  },
+  {
+    "header": "error: KProgFormal/ClightRefinement/Arm64ProgramEntryTerminalRead.lean:80:2: Type mismatch",
+    "detail": "  InternalRun.trans (InternalRun.trans enter helper) leave\nhas type\n  InternalRun world (1 + 74 + 1)\n    (CC.State.State Arm64ProgramFixture.f_arm64_execute_compile callRead k (allocation initial).fst le m)\n    (CC.State.State Arm64ProgramFixture.f_arm64_execute_compile CC.Stmt.Sskip k (allocation initial).fst\n      (temps le value) m)\nbut is expected to have type\n  InternalRun world 75\n    (CC.State.State Arm64ProgramFixture.f_arm64_execute_compile callRead k (allocation initial).fst le m)\n    (CC.State.State Arm64ProgramFixture.f_arm64_execute_compile CC.Stmt.Sskip k (allocation initial).fst\n      (temps le value) m)\nSome required targets logged failures:\n- KProgFormal.ClightRefinement.Arm64MulNativeCall\n- KProgFormal.ClightRefinement.Arm64CnegCondition\n- KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderReturn\n- KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfFaultRun\n- KProgFormal.ClightRefinement.Arm64KernelMemcpyProviderRegisters\n- KProgFormal.ClightRefinement.Arm64CiliumCallerConfigLdpJccParts\n- KProgFormal.ClightRefinement.Arm64ProgramEntryTerminalRead"
+  }
+]
