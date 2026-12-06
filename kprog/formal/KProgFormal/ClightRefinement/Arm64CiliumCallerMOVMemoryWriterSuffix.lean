@@ -67,20 +67,23 @@ theorem source_values {m : CC.Mem} (tagCells : Cells true m) (le : CC.TempEnv) (
 
 /-- All payload-loop temporaries are actual preceding path outputs. -/
 theorem payload_values {m : CC.Mem} (tagCells : Cells true m) (le : CC.TempEnv) (base : BitVec 64) :
-    (payloadEnv tagCells le base).get ___a64_stw_index = some (.Vlong (0#64)) ∧
+    (payloadEnv tagCells le base).get ___a64_stw_tag_index = some (.Vlong (0#64)) ∧
     (payloadEnv tagCells le base).get ___a64_stw_payload = some (.Vlong (0#64)) ∧
     (payloadEnv tagCells le base).get ___a64_stw_tag = some (.Vint (10#32)) ∧
     (payloadEnv tagCells le base).get ___a64_loss_off = some (.Vlong delta) := by
   refine ⟨?_,?_,?_,?_⟩
   · unfold payloadEnv
-    rw [Arm64CiliumCallerMOVMemoryWriterUnmaterialize.temp_frame _ base ___a64_stw_index
+    rw [Arm64CiliumCallerMOVMemoryWriterUnmaterialize.temp_frame _ base ___a64_stw_tag_index
       (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide +kernel)]
-    rw [Arm64CiliumCallerMOVMemoryWriterMask.temp_frame _ base ___a64_stw_index
+    rw [Arm64CiliumCallerMOVMemoryWriterMask.temp_frame _ base ___a64_stw_tag_index
       (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide +kernel)]
-    exact Arm64CiliumCallerMOVMemoryWriterAddress.index_zero (sourceEnv tagCells le) base
+    unfold addressEnv Arm64CiliumCallerMOVMemoryWriterAddress.resultEnv
+    rw [CC.PTree.gso ___a64_stw_width ___a64_stw_tag_index _ _ (by decide +kernel),
+      CC.PTree.gss]
+    rfl
   · exact (Arm64CiliumCallerMOVMemoryWriterUnmaterialize.values
       (Arm64CiliumCallerMOVMemoryWriterMask.resultEnv (addressEnv tagCells le base) base) base).1
   · simp +decide only [payloadEnv,Arm64CiliumCallerMOVMemoryWriterUnmaterialize.resultEnv,
@@ -96,7 +99,7 @@ theorem payload_values {m : CC.Mem} (tagCells : Cells true m) (le : CC.TempEnv) 
     exact (Arm64CiliumCallerMOVMemoryWriterAddress.values _ delta base).1
 
 /-- Original group/tag26 + writer source51 + address18 + mask/store/unmat79
-compose174 internal steps on the same cache and selected word-store witness. -/
+compose 171 internal steps on the same cache and selected word-store witness. -/
 theorem prefix_run {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     (cache : Arm64CiliumCallerReturnMemory.Store (supplied := supplied) locals base)
     (storage : Storage m) (scalars : Arm64CiliumCallerEntryScalars.Locals m)
@@ -110,7 +113,7 @@ theorem prefix_run {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     (zero : le.get ___a64_store_off = some (.Vlong (0#64)))
     (value : le.get ___a64_store_value = some (.Vlong base)) (k : CC.Cont) :
     ∃ word : Arm64CiliumCallerMemoryWriterWord.Store (before := cache.after) storage base,
-      InternalRun ge 168
+      InternalRun ge 171
         (.State procedure .Sskip (Arm64CiliumCallerMOVReturnEntry.groupCont k) (allocation m).1 le cache.after)
         (.State procedure Arm64CiliumCallerMOVMemoryWriterUnmaterialize.after
           (Arm64CiliumCallerMOVMemoryWriterUnmaterialize.continuation
@@ -138,7 +141,7 @@ theorem prefix_run {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
   have addressTag : (addressEnv tagCells le base).get ___a64_store_tag = some (.Vint (10#32)) :=
     (Arm64CiliumCallerMOVMemoryWriterAddress.temp_frame (sourceEnv tagCells le) delta base ___a64_store_tag
       (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by decide +kernel) (by decide +kernel)).trans tagRead
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)).trans tagRead
   have reached := Arm64CiliumCallerMOVMemoryWriterAddress.values (sourceEnv tagCells le) delta base
   obtain ⟨word,unmat⟩ := Arm64CiliumCallerMOVMemoryWriterUnmaterialize.from_mask cache storage rights
     (addressEnv tagCells le base) reached.2.2.1

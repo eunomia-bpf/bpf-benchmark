@@ -19,13 +19,13 @@ private noncomputable def cold : CC.Stmt := by
     unless guard.isAppOfArity ``CC.Stmt.Sifthenelse 3 do throwError "original loss-tail comparison changed"
     Lean.Elab.Tactic.closeMainGoal `actual_loss_cold guard.getAppArgs[1]!
 
-private noncomputable def readStmt : CC.Stmt := .Sset _t'14536 (.Evar ___a64_sp CC.tlong)
+private noncomputable def readStmt : CC.Stmt := .Sset _t'14460 (.Evar ___a64_sp CC.tlong)
 private noncomputable def guardStmt : CC.Stmt := .Sifthenelse
-  (.Ebinop .Olt (.Etempvar ___a64_loss_off CC.tlong) (.Etempvar _t'14536 CC.tlong) CC.tint) cold .Sskip
+  (.Ebinop .Olt (.Etempvar ___a64_loss_off CC.tlong) (.Etempvar _t'14460 CC.tlong) CC.tint) cold .Sskip
 
 theorem rest_source : Arm64CiliumCallerMOVMemoryWriterAddress.rest = .Ssequence readStmt guardStmt := rfl
-theorem break_source : s_trusted_arm64_arm64_sim_xdp_143 = .Sbreak := rfl
-noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv := le.set _t'14536 (.Vlong delta)
+theorem break_source : s_trusted_arm64_arm64_sim_xdp_162 = .Sbreak := rfl
+noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv := le.set _t'14460 (.Vlong delta)
 
 theorem sp_read {m supplied : CC.Mem} {locals : Arm64CiliumCallerDefaults.Locals m}
     {base original : BitVec 64}
@@ -87,7 +87,7 @@ private theorem read_step_bound (e : CC.Env) (block : CC.Block)
       some (CC.E0,.State procedure .Sskip k e (resultEnv le) before) := by
   simp only [readStmt,CC.doStep,CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
   change (match CC.Mem.load .Mint64 before block 0 with
-    | some v => some (CC.E0,CC.State.State procedure .Sskip k e (le.set _t'14536 v) before)
+    | some v => some (CC.E0,CC.State.State procedure .Sskip k e (le.set _t'14460 v) before)
     | none => none) = _
   rw [read]
   rfl
@@ -105,7 +105,7 @@ private theorem guard_step {m : CC.Mem} (le : CC.TempEnv) (before : CC.Mem)
       some (CC.E0,.State procedure .Sskip k (allocation m).1 (resultEnv le) before) := by
   have off : (resultEnv le).get ___a64_loss_off = some (.Vlong delta) := by
     simpa +decide only [resultEnv,CC.PTree.gso] using offset
-  have sp : (resultEnv le).get _t'14536 = some (.Vlong delta) := CC.PTree.gss _ _ _
+  have sp : (resultEnv le).get _t'14460 = some (.Vlong delta) := CC.PTree.gss _ _ _
   simp only [guardStmt,CC.doStep,CC.doEvalExpr,off,sp] <;> rfl
 
 /-- Consume the actual SP read and loss_off=SP comparison, skip its original
@@ -139,7 +139,7 @@ theorem advance {m before : CC.Mem} (header : Storage m)
     (scalars : Arm64CiliumCallerEntryScalars.Locals m) (le : CC.TempEnv) (original : BitVec 64)
     (payloadWritable : CC.Mem.validAccess before .Mint64 (header.block 1) 0 .Writable = true)
     (tagWritable : CC.Mem.validAccess before .Mint64 (header.block 2) 0 .Writable = true)
-    (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
+    (index : le.get ___a64_stw_tag_index = some (.Vlong (0#64)))
     (payloadValue : le.get ___a64_stw_payload = some (.Vlong (0#64)))
     (tag : le.get ___a64_stw_tag = some (.Vint (10#32)))
     (offset : le.get ___a64_loss_off = some (.Vlong delta))

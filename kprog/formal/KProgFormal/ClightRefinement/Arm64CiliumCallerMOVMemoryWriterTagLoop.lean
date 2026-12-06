@@ -10,7 +10,7 @@ open Arm64CiliumCallerHeaderTailValues (Storage)
 
 noncomputable def statement : CC.Stmt := Arm64CiliumCallerMOVMemoryWriterUnmaterialize.tags
 noncomputable def index : CC.Stmt := .Sset ___ti
-  (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_index CC.tulong) CC.tulong)
+  (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_tag_index CC.tulong) CC.tulong)
     (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong)
 noncomputable def shift : CC.Stmt := by
   run_tac do
@@ -42,7 +42,7 @@ theorem tag_frame (le : CC.TempEnv) :
   simp +decide only [inputEnv,indexEnv,CC.PTree.gso]
 
 private theorem index_step {m : CC.Mem} (le : CC.TempEnv) (before : CC.Mem)
-    (read : le.get ___a64_stw_index = some (.Vlong (0#64))) (k : CC.Cont) :
+    (read : le.get ___a64_stw_tag_index = some (.Vlong (0#64))) (k : CC.Cont) :
     CC.doStep ge (.State procedure index k (allocation m).1 le before) =
       some (CC.E0,.State procedure .Sskip k (allocation m).1 (indexEnv le) before) := by
   simp only [index,CC.doStep,CC.doEvalExpr,read] <;> rfl
@@ -56,7 +56,7 @@ private theorem shift_step {m : CC.Mem} (le : CC.TempEnv) (before : CC.Mem) (k :
 /-- The original tag-loop header derives ti0 and ts0 from the actual writer
 index, without introducing new temporary-value premises. -/
 theorem prepare {m : CC.Mem} (le : CC.TempEnv) (before : CC.Mem)
-    (read : le.get ___a64_stw_index = some (.Vlong (0#64))) (k : CC.Cont) :
+    (read : le.get ___a64_stw_tag_index = some (.Vlong (0#64))) (k : CC.Cont) :
     InternalRun ge 7 (.State procedure statement k (allocation m).1 le before)
       (.State procedure Arm64CiliumCallerMOVMemoryWriterTag.statement
         (.Kloop1 body .Sbreak k) (allocation m).1 (inputEnv le) before) := by
@@ -76,7 +76,7 @@ The numeric tag word remains an explicit current memory resource. -/
 theorem advance {m before : CC.Mem} (header : Storage m) (le : CC.TempEnv)
     (original : BitVec 64)
     (writable : CC.Mem.validAccess before .Mint64 (header.block 2) 0 .Writable = true)
-    (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
+    (index : le.get ___a64_stw_tag_index = some (.Vlong (0#64)))
     (tag : le.get ___a64_stw_tag = some (.Vint (10#32)))
     (read : CC.Mem.load .Mint64 before (header.block 2) 0 = some (.Vlong original)) (k : CC.Cont) :
     ∃ result : Arm64CiliumCallerMemoryWriterTag.Store (before := before) header original,
@@ -116,7 +116,7 @@ theorem from_payload {m before : CC.Mem} (header : Storage m) (le : CC.TempEnv)
     (original : BitVec 64)
     (payloadWritable : CC.Mem.validAccess before .Mint64 (header.block 1) 0 .Writable = true)
     (tagWritable : CC.Mem.validAccess before .Mint64 (header.block 2) 0 .Writable = true)
-    (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
+    (index : le.get ___a64_stw_tag_index = some (.Vlong (0#64)))
     (payloadValue : le.get ___a64_stw_payload = some (.Vlong (0#64)))
     (tag : le.get ___a64_stw_tag = some (.Vint (10#32)))
     (read : CC.Mem.load .Mint64 before (header.block 2) 0 = some (.Vlong original)) (k : CC.Cont) :
