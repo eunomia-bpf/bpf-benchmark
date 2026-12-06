@@ -1,6 +1,6 @@
 {
   "pipeline_pid": 191956,
-  "pipeline_finished": false,
+  "pipeline_finished": true,
   "expected_finish_utc": "2026-12-06T12:51:49.950456+00:00",
   "worktree": "/var/tmp/kprog-worktrees/kprog-xtetlimit100",
   "worktree_created_utc": "2026-12-06T12:19:00Z",
@@ -9,5 +9,23 @@
     "load-results-all.json",
     "finalization.json",
     "finalization.exit"
-  ]
+  ],
+  "finalization": {
+    "action": "drop",
+    "exit": 0,
+    "results": [
+      {
+        "request": "post-13aOPX",
+        "status": "refused",
+        "action": "first-load",
+        "guest_exit": 0,
+        "log": "/workspaces/kprog-raw/xtetlimit100/load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz"
+      },
+      {
+        "request": "post-1O5BCt",
+        "status": "refused",
+        "action": "retained"
+      }
+    ]
+  }
 }
