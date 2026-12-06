@@ -1,0 +1,86 @@
+{
+  "steps": [
+    {
+      "command": [
+        "clang-18",
+        "-target",
+        "bpf",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-fno-discard-value-names",
+        "-emit-llvm",
+        "-c",
+        "/var/tmp/kprog-tmp/aframe220/fixtures/automatic.c",
+        "-o",
+        "/var/tmp/kprog-tmp/aframe220/bpf.bc"
+      ],
+      "rc": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "/var/tmp/kprog-tmp/aframe220/optimizer-region",
+        "/var/tmp/kprog-tmp/aframe220/bpf.bc",
+        "/var/tmp/kprog-tmp/aframe220/bpf-split.bc",
+        "--auto",
+        "64"
+      ],
+      "rc": 0,
+      "log": "automatic region before=177 caller=161 helper=38 ssa_outputs=0\nautomatic region before=161 caller=143 helper=44 ssa_outputs=1\nautomatic region before=143 caller=132 helper=42 ssa_outputs=0\nautomatic region before=132 caller=121 helper=46 ssa_outputs=0\nautomatic region before=121 caller=110 helper=50 ssa_outputs=0\nautomatic region before=110 caller=89 helper=34 ssa_outputs=0\nautomatic region before=89 caller=68 helper=34 ssa_outputs=0\nautomatic region before=68 caller=64 helper=47 ssa_outputs=0\n"
+    },
+    {
+      "command": [
+        "opt-18",
+        "-passes=default<O2>",
+        "/var/tmp/kprog-tmp/aframe220/bpf-split.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/aframe220/bpf-O2.bc"
+      ],
+      "rc": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "/var/tmp/kprog-tmp/aframe220/optimizer-region",
+        "/var/tmp/kprog-tmp/aframe220/bpf-O2.bc",
+        "/var/tmp/kprog-tmp/aframe220/bpf-fold.bc",
+        "--fold",
+        "0"
+      ],
+      "rc": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "opt-18",
+        "-passes=always-inline,function(simplifycfg),globaldce",
+        "/var/tmp/kprog-tmp/aframe220/bpf-fold.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/aframe220/bpf-final.bc"
+      ],
+      "rc": 0,
+      "log": ""
+    },
+    {
+      "command": [
+        "clang-18",
+        "-target",
+        "bpf",
+        "-O2",
+        "-c",
+        "/var/tmp/kprog-tmp/aframe220/bpf-final.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/aframe220/bpf.o"
+      ],
+      "rc": 0,
+      "log": ""
+    }
+  ],
+  "frames": {
+    "f": 40,
+    "f.native_region.capture": 0
+  },
+  "combined_rounded_frame_bytes": 64,
+  "load_count": 0
+}

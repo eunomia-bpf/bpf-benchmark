@@ -1,0 +1,97 @@
+{
+  "automatic-selection": {
+    "command": [
+      "/var/tmp/kprog-tmp/aframe220/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe217/split-two.bc",
+      "/var/tmp/kprog-tmp/aframe220/automatic-large.bc",
+      "--auto",
+      "900000"
+    ],
+    "returncode": 0,
+    "seconds": 197.55015627099965,
+    "peak_rss_kib": 3905348
+  },
+  "bounded-O2": {
+    "command": [
+      "opt-18",
+      "-passes=function(simplifycfg),default<O2>",
+      "/var/tmp/kprog-tmp/aframe220/automatic-large.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe220/automatic-large-O2.bc"
+    ],
+    "returncode": 0,
+    "seconds": 290.698410082,
+    "peak_rss_kib": 3199972
+  },
+  "fold": {
+    "command": [
+      "/var/tmp/kprog-tmp/aframe220/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe220/automatic-large-O2.bc",
+      "/var/tmp/kprog-tmp/aframe220/automatic-large-fold.bc",
+      "--fold",
+      "0"
+    ],
+    "returncode": 0,
+    "seconds": 11.470483971000249,
+    "peak_rss_kib": 1733816
+  },
+  "final-inline": {
+    "command": [
+      "opt-18",
+      "-passes=always-inline,function(simplifycfg),globaldce",
+      "/var/tmp/kprog-tmp/aframe220/automatic-large-fold.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe220/automatic-large-final.bc"
+    ],
+    "returncode": 0,
+    "seconds": 34.60671157199977,
+    "peak_rss_kib": 4226596
+  },
+  "final_inventory": [
+    {
+      "function": "trusted_arm64_arm64_sim_xdp",
+      "instructions": 2547957,
+      "allocas": 68413
+    },
+    {
+      "function": "trusted_arm64_arm64_sim_xdp.native_region",
+      "instructions": 1191818,
+      "allocas": 364
+    }
+  ],
+  "candidate": "82eb8edd11",
+  "time": "2026-12-06T16:35:03.843907+00:00",
+  "phases": {
+    "backend-2": {
+      "command": [
+        "/var/tmp/kprog-worktrees/kprog-aframe221/runner/build-llvmbpf/native_loader/packet-bounds",
+        "/var/tmp/kprog-tmp/aframe220/automatic-large-final.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/aframe221/trusted_arm64.bpf.bounds.bc",
+        "--stack-arena",
+        "union.anon"
+      ],
+      "returncode": 0,
+      "seconds": 18.498920004999945,
+      "peak_rss_kib": 1730776
+    },
+    "backend-1": {
+      "command": [
+        "/var/tmp/kprog-worktrees/kprog-aframe221/.cache/qemu-arm64-root/usr/local/bin/native-link",
+        "--input",
+        "/var/tmp/kprog-tmp/aframe221/request.native.o",
+        "--symbol",
+        "trace_security_bprm_check",
+        "--mode",
+        "proof",
+        "--preserve-entry-abi",
+        "--output",
+        "/var/tmp/kprog-tmp/aframe221/trusted_arm64.proof.o"
+      ],
+      "returncode": 0,
+      "seconds": 0.05292059400017024,
+      "peak_rss_kib": 60748
+    }
+  },
+  "runtime_dependencies": "Python has imported the worktree modules; packet-bounds phase completed; current clang and final llc use shared/system executable paths and absolute scratch paths."
+}
