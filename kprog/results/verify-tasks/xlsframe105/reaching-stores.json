@@ -1,0 +1,68 @@
+[
+  {
+    "target": "0x74d6",
+    "cell": -264,
+    "method": "backward direct-CFG MOV-definition candidates; calls and indirect transfers listed separately",
+    "candidate_definitions": [
+      {
+        "P": "0x5025",
+        "operation": "mov",
+        "operands": [
+          "QWORD PTR [rsp]",
+          "rax"
+        ],
+        "slot": -264,
+        "width": 64,
+        "source_tags": 65
+      },
+      {
+        "P": "0x5076",
+        "operation": "mov",
+        "operands": [
+          "QWORD PTR [rsp]",
+          "rax"
+        ],
+        "slot": -264,
+        "width": 64,
+        "source_tags": 65
+      }
+    ],
+    "calls_before_definition": [],
+    "roots_without_mov_definition": [],
+    "indirect_transfers": [],
+    "nodes_visited": 1323
+  },
+  {
+    "target": "0x74da",
+    "cell": -256,
+    "method": "backward direct-CFG MOV-definition candidates; calls and indirect transfers listed separately",
+    "candidate_definitions": [
+      {
+        "P": "0x165c",
+        "operation": "mov",
+        "operands": [
+          "QWORD PTR [rsp+0x8]",
+          "r13"
+        ],
+        "slot": -256,
+        "width": 64,
+        "source_tags": 65
+      }
+    ],
+    "calls_before_definition": [
+      "0x1b2f",
+      "0x1b6b",
+      "0x36de",
+      "0x3723",
+      "0x379d",
+      "0x3800",
+      "0x388b",
+      "0x38ee",
+      "0x3d32",
+      "0x3f34"
+    ],
+    "roots_without_mov_definition": [],
+    "indirect_transfers": [],
+    "nodes_visited": 3739
+  }
+]

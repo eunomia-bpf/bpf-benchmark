@@ -1,0 +1,53 @@
+{
+  "request": "post-LSEu4v",
+  "application": "Tracee",
+  "source": "66ab8949cccc66107a51afd11b54959ec195cae8",
+  "verdict": "refused",
+  "processed": 16777217,
+  "stop_B": 304536,
+  "stop_source_record_B": 304530,
+  "stop_native_P": "0x49d5",
+  "native_operation": "add rdi,rax",
+  "preceding_operations": [
+    "P0x49ca MOV edi,r9d",
+    "P0x49cd NEG edi",
+    "P0x49cf AND edi,0x3fff"
+  ],
+  "caller_frame": 504,
+  "rounded_chain": 512,
+  "diagnostic": {
+    "indexed_verdict_unchanged": true,
+    "loads": 1,
+    "failed_runner_attempt_before_load": 1,
+    "log": "/workspaces/kprog-raw/xlsframe105/diagnostic/full-state.log.gz",
+    "captured_instruction_visits": 568403,
+    "distinct_instructions": 31581,
+    "hotspots": [
+      {
+        "B": 304597,
+        "visits": 978
+      },
+      {
+        "B": 304598,
+        "visits": 944
+      }
+    ],
+    "native_copy_entry": "0x49eb",
+    "definition_file": "kprog/formal/c/VerifierLoopShaping.h",
+    "definition_function": "x86_sim_bpf_copy_bytes"
+  },
+  "source_analysis": {
+    "slot_minus_264_definitions": [
+      "0x5025",
+      "0x5076"
+    ],
+    "slot_minus_256_definitions": [
+      "0x165c"
+    ],
+    "slot_minus_256_intervening_calls": 10,
+    "may_tag_mask": 65,
+    "tag_collapse": false
+  },
+  "candidate": "21032bca62e5d871790772e15996a89591f195b8",
+  "candidate_verdict": "pending"
+}

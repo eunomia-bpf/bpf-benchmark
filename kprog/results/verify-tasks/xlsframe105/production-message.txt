@@ -1,0 +1,5 @@
+Specialize allocation facts in fixed native stack reloads
+
+All incoming native RSP coordinates must agree. For aligned in-frame MOV loads at or above that coordinate, select the same saved cell with the original tag filter. The fixed effective address proves the existing allocation guard; retain the raw read order, saved payload, both tag alternatives and register writes. Unaligned cells and cells below RSP retain the general reader.
+
+Design: kprog/docs/design.md requires a faithful ISA interpreter specialized to P, with the same effective address for every memory access. Substitute the proven frame allocation fact before LLVM lowering. Five focused tests pass, including 96 comparisons with the original saved-cell reader and 156 register-value/tag comparisons.
