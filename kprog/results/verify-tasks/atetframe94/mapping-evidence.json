@@ -1,0 +1,35 @@
+{
+  "request": "post-JJoagQ",
+  "B_sha256": "bd711e3d32aba7f937485a7146b2f6fa14c540fa88c208489d8ba22b5892a778",
+  "source_commit": "5bf92eb91045bc314b24c0c92aa35f66d239cc0a",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "restored_commits": [
+    "456a264250",
+    "3fbca09a9b"
+  ],
+  "btf_mapped_lines": 1589,
+  "matching_lines": 1587,
+  "nonmatching_lines": {
+    "33401": {
+      "source_reconstructed_matches": false,
+      "P": 12252,
+      "native_instruction": "adds x2, x8, #0x8"
+    },
+    "33413": {
+      "source_reconstructed_matches": false,
+      "P": 12256,
+      "native_instruction": "b.pl 2ff8 <filter_file_type+0x38>"
+    }
+  },
+  "P0x1900": {
+    "17984": {
+      "source_reconstructed_matches": true,
+      "P": 6400,
+      "native_instruction": "bl 0 <bpf_map_lookup_elem>"
+    }
+  },
+  "focused_tests": {
+    "passed": 14,
+    "log": "/workspaces/kprog-raw/atetframe94/focused-tests-corrected.log"
+  }
+}
