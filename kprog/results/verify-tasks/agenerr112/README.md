@@ -1,0 +1,13 @@
+agenerr112: arm64 Tracee dead-tag normalization diagnostic
+
+Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
+B at e423aa906b remains refused in the indexed agenerr111 load: processed 16777217, first refusal B35067, stack 328 B, max_states_per_insn 60, total_states 935337, peak_states 16900. The indexed key ae6004f0ab is recorded; this session made zero generations and zero indexed loads.
+B35067 maps through the inlined arm64_sim_l_tag_set at verifier_range_shaping.h:228 to generated line 50294, native P0x3aa8: the 8-bit store through x10 + uxtw(x9). DWARF and BTF establish the mapping; the selected generated source line matches the retained BTF line.
+
+One permitted processing-limit diagnostic captured the existing B on Spark1 with the same Image and verify-b identities. It retained 943952 instruction visits in a 1073741823-byte rotating log. B20015 at native P0x2f5c (TBZ x9, bit 17) has 4115 instruction visits and 5584 complete state records, forming 2475 classes after numeric reference IDs are normalized. entry-classes.json lists the varying fields and bounded value samples.
+The normalization preceding the composed copy at P0x346c occupies sampled instructions B23980..B24076. B24080 and B24084 each have 34 captured instruction visits. The retained rotating segment has no complete state snapshot at that normalized entry, so its entry-class count is unavailable. The earlier 58 classes were observed at B20287/P0x3478 of 346e03caa9; the predecessor's 43 was a projection. Neither is an observed count for the new B. The diagnostic log has no final processing summary and leaves the indexed refusal unchanged.
+
+Production: restored cdf9f34076, 2127aa1446, e423aa906b as a02f494619, b546b01d37, 575623a2d5 for source reconstruction; saved and dropped task worktree agenerr111 without landing. No new production transformation was selected.
+Verification source: e423aa906b3ce2c2d47af569f6e58f40fd72100b. Raw data, scripts, indexed-log reference and diagnostic archive: /workspaces/kprog-raw/agenerr112/.
+Next: restore the saved chain in wt.sh task agenerr111. At measured B20015/P0x2f5c map the varying auxiliary fields fp-120, fp-136, fp-152 and the saved representatives to their native lifetimes; choose only a normalization proved dead before definition. Implement that measured lowering, generate within 6 GiB, compare against the retained agenerr111 B with bsame.py, claim and load a different B once, and land on a named-request gain. Analyze this capture without another diagnostic load of this B.
+Blockers: none for the next lifetime analysis. The after-normalization entry-class count is unmeasured in this capture. Background jobs: none; capture, upload and collection completed, server stopped, worktree removed.

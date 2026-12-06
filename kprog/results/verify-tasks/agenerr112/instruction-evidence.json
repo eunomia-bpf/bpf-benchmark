@@ -1,0 +1,60 @@
+{
+  "processed": 16777217,
+  "max_states_per_insn": 60,
+  "total_states": 935337,
+  "peak_states": 16900,
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "e423aa906b3ce2c2d47af569f6e58f40fd72100b",
+  "verify_commit": "e423aa906b3ce2c2d47af569f6e58f40fd72100b",
+  "B": "/workspaces/kprog-raw/agenerr111/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "B_sha256": "e2c4f93ca5ff8b2c39ab8ffab36d655e31667452172e1d1037e12ae00acf4660",
+  "log": "/workspaces/kprog-raw/agenerr111/results/agenerr111-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "verdict": "refused",
+  "first_refusal_B": 35067,
+  "first_refusal_instruction": {
+    "opcode": "0xbf",
+    "dst": 5,
+    "src": 8,
+    "offset": 0,
+    "immediate": 0
+  },
+  "mapping": {
+    "P": "0x3aa8",
+    "generated_line": 50294,
+    "operation": "ARM64_OP_STORE",
+    "width_bits": 8,
+    "base": "x10",
+    "value": "x8",
+    "offset_register": "x9",
+    "offset_extension": "uxtw",
+    "inlined_helper": "arm64_sim_l_tag_set",
+    "header_line": 228
+  },
+  "previous_entry": {
+    "source_commit": "346e03caa9320993b4d29ecdbb2cff0780bc786f",
+    "B": 20287,
+    "P": "0x3478",
+    "captured_records": 58,
+    "captured_classes": 58
+  },
+  "new_normalization_region": {
+    "P": "0x346c",
+    "first_sample_B": 23980,
+    "last_sample_B": 24076,
+    "after_B": 24080,
+    "copy_B": 24084
+  },
+  "diagnostic_state": "complete",
+  "new_generation_count": 0,
+  "new_indexed_load_count": 0,
+  "after_normalization_classes": null,
+  "after_normalization_instruction_visits": 34,
+  "hotspot": {
+    "B": 20015,
+    "P": "0x2f5c",
+    "operation": "TBZ x9, bit17",
+    "instruction_visits": 4115,
+    "full_state_records": 5584,
+    "normalized_full_state_classes": 2475
+  }
+}
