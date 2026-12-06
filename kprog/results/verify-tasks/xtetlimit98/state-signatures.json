@@ -1,0 +1,1004 @@
+{
+  "request": "post-13aOPX",
+  "source_commit": "c8ed5f5ae42a5b35d3a5b63eba54548422904bd7",
+  "B_sha256": "788e1dae90782ea47b67ca10ad54714c401d9a720c750677a6fae21db19082a4",
+  "B_digest": "ab4b81cb0313acdd92d2547f160e72781f565a8e421658909ed48fbcae85d72c",
+  "log_bytes": 1073741823,
+  "lines": 6154430,
+  "captured_instruction_visits": 829897,
+  "distinct_instructions": 3411,
+  "focus_states": [
+    {
+      "B": 37452,
+      "visits": 1485,
+      "unique_state_annotations": 1485,
+      "unique_state_annotations_without_ids": 75,
+      "opcode": 188,
+      "dst": 2,
+      "src": 2,
+      "offset": 0,
+      "immediate": 0,
+      "nearest_source": {
+        "B": 37452,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16934,
+        "source": "\t  __asm__(\"%0 += %1\" : \"+r\"(__cursor) : \"r\"((__u64)__x86_cursor_advance));",
+        "rendered_line": 16934,
+        "candidate_lines": [
+          16934
+        ],
+        "P": "0x21a4"
+      },
+      "nearest_native": {
+        "B": 37452,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16934,
+        "source": "\t  __asm__(\"%0 += %1\" : \"+r\"(__cursor) : \"r\"((__u64)__x86_cursor_advance));",
+        "rendered_line": 16934,
+        "candidate_lines": [
+          16934
+        ],
+        "P": "0x21a4"
+      },
+      "values": {
+        "R2": {
+          "distinct": 1485,
+          "most_common": [
+            [
+              "scalar(id=1180384,smin=smin32=0,smax=umax=smax32=umax32=96,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180435,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180491,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc))",
+              1
+            ],
+            [
+              "scalar(id=1180517,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180548,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180577,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc))",
+              1
+            ],
+            [
+              "scalar(id=1180599,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180617,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ]
+          ]
+        }
+      },
+      "sample_states": [
+        "R2=scalar(id=1180384,smin=smin32=0,smax=umax=smax32=umax32=96,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180435,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180491,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc))",
+        "R2=scalar(id=1180517,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180548,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180577,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc))",
+        "R2=scalar(id=1180599,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180617,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180627,smin=smin32=0,smax=umax=smax32=umax32=108,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180705,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180765,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180790,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))"
+      ]
+    },
+    {
+      "B": 37453,
+      "visits": 1485,
+      "unique_state_annotations": 1485,
+      "unique_state_annotations_without_ids": 2,
+      "opcode": 123,
+      "dst": 10,
+      "src": 3,
+      "offset": -488,
+      "immediate": 0,
+      "nearest_source": {
+        "B": 37452,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16934,
+        "source": "\t  __asm__(\"%0 += %1\" : \"+r\"(__cursor) : \"r\"((__u64)__x86_cursor_advance));",
+        "rendered_line": 16934,
+        "candidate_lines": [
+          16934
+        ],
+        "P": "0x21a4"
+      },
+      "nearest_native": {
+        "B": 37452,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16934,
+        "source": "\t  __asm__(\"%0 += %1\" : \"+r\"(__cursor) : \"r\"((__u64)__x86_cursor_advance));",
+        "rendered_line": 16934,
+        "candidate_lines": [
+          16934
+        ],
+        "P": "0x21a4"
+      },
+      "values": {
+        "R3": {
+          "distinct": 1485,
+          "most_common": [
+            [
+              "scalar(id=1180383,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180434,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180490,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180516,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180547,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180576,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180598,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180616,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ]
+          ]
+        },
+        "R10": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "fp0",
+              1485
+            ]
+          ]
+        },
+        "fp-488": {
+          "distinct": 1485,
+          "most_common": [
+            [
+              "scalar(id=1180383,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180434,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180490,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180516,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180547,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180576,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180598,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180616,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ]
+          ]
+        }
+      },
+      "sample_states": [
+        "R3=scalar(id=1180383,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R10=fp0 fp-488=scalar(id=1180383,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180434,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R10=fp0 fp-488=scalar(id=1180434,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180490,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R10=fp0 fp-488=scalar(id=1180490,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180516,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R10=fp0 fp-488=scalar(id=1180516,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180547,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R10=fp0 fp-488=scalar(id=1180547,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180576,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R10=fp0 fp-488=scalar(id=1180576,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180598,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R10=fp0 fp-488=scalar(id=1180598,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180616,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R10=fp0 fp-488=scalar(id=1180616,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180626,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R10=fp0 fp-488=scalar(id=1180626,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180704,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R10=fp0 fp-488=scalar(id=1180704,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180764,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R10=fp0 fp-488=scalar(id=1180764,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180789,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R10=fp0 fp-488=scalar(id=1180789,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))"
+      ]
+    },
+    {
+      "B": 37454,
+      "visits": 1485,
+      "unique_state_annotations": 1485,
+      "unique_state_annotations_without_ids": 2,
+      "opcode": 191,
+      "dst": 6,
+      "src": 3,
+      "offset": 0,
+      "immediate": 0,
+      "nearest_source": {
+        "B": 37454,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16934,
+        "source": "\t  __asm__(\"%0 += %1\" : \"+r\"(__cursor) : \"r\"((__u64)__x86_cursor_advance));",
+        "rendered_line": 16934,
+        "candidate_lines": [
+          16934
+        ],
+        "P": "0x21a4"
+      },
+      "nearest_native": {
+        "B": 37454,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16934,
+        "source": "\t  __asm__(\"%0 += %1\" : \"+r\"(__cursor) : \"r\"((__u64)__x86_cursor_advance));",
+        "rendered_line": 16934,
+        "candidate_lines": [
+          16934
+        ],
+        "P": "0x21a4"
+      },
+      "values": {
+        "R3": {
+          "distinct": 1485,
+          "most_common": [
+            [
+              "scalar(id=1180383,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180434,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180490,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180516,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180547,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180576,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180598,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180616,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ]
+          ]
+        },
+        "R6": {
+          "distinct": 1485,
+          "most_common": [
+            [
+              "scalar(id=1180383,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180434,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180490,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180516,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180547,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180576,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180598,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180616,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+              1
+            ]
+          ]
+        }
+      },
+      "sample_states": [
+        "R3=scalar(id=1180383,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R6=scalar(id=1180383,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180434,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R6=scalar(id=1180434,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180490,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R6=scalar(id=1180490,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180516,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R6=scalar(id=1180516,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180547,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R6=scalar(id=1180547,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180576,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R6=scalar(id=1180576,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180598,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R6=scalar(id=1180598,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180616,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R6=scalar(id=1180616,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180626,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R6=scalar(id=1180626,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180704,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R6=scalar(id=1180704,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180764,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R6=scalar(id=1180764,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))",
+        "R3=scalar(id=1180789,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R6=scalar(id=1180789,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))"
+      ]
+    },
+    {
+      "B": 37455,
+      "visits": 1485,
+      "unique_state_annotations": 1485,
+      "unique_state_annotations_without_ids": 75,
+      "opcode": 123,
+      "dst": 10,
+      "src": 2,
+      "offset": -376,
+      "immediate": 0,
+      "nearest_source": {
+        "B": 37454,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16934,
+        "source": "\t  __asm__(\"%0 += %1\" : \"+r\"(__cursor) : \"r\"((__u64)__x86_cursor_advance));",
+        "rendered_line": 16934,
+        "candidate_lines": [
+          16934
+        ],
+        "P": "0x21a4"
+      },
+      "nearest_native": {
+        "B": 37454,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16934,
+        "source": "\t  __asm__(\"%0 += %1\" : \"+r\"(__cursor) : \"r\"((__u64)__x86_cursor_advance));",
+        "rendered_line": 16934,
+        "candidate_lines": [
+          16934
+        ],
+        "P": "0x21a4"
+      },
+      "values": {
+        "R2": {
+          "distinct": 1485,
+          "most_common": [
+            [
+              "scalar(id=1180384,smin=smin32=0,smax=umax=smax32=umax32=96,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180435,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180491,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc))",
+              1
+            ],
+            [
+              "scalar(id=1180517,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180548,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180577,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc))",
+              1
+            ],
+            [
+              "scalar(id=1180599,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180617,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ]
+          ]
+        },
+        "R10": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "fp0",
+              1485
+            ]
+          ]
+        },
+        "fp-376": {
+          "distinct": 1485,
+          "most_common": [
+            [
+              "scalar(id=1180384,smin=smin32=0,smax=umax=smax32=umax32=96,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180435,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180491,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc))",
+              1
+            ],
+            [
+              "scalar(id=1180517,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180548,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180577,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc))",
+              1
+            ],
+            [
+              "scalar(id=1180599,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180617,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ]
+          ]
+        }
+      },
+      "sample_states": [
+        "R2=scalar(id=1180384,smin=smin32=0,smax=umax=smax32=umax32=96,var_off=(0x0; 0x7c)) R10=fp0 fp-376=scalar(id=1180384,smin=smin32=0,smax=umax=smax32=umax32=96,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180435,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R10=fp0 fp-376=scalar(id=1180435,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180491,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc)) R10=fp0 fp-376=scalar(id=1180491,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc))",
+        "R2=scalar(id=1180517,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R10=fp0 fp-376=scalar(id=1180517,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180548,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R10=fp0 fp-376=scalar(id=1180548,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180577,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc)) R10=fp0 fp-376=scalar(id=1180577,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc))",
+        "R2=scalar(id=1180599,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R10=fp0 fp-376=scalar(id=1180599,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180617,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R10=fp0 fp-376=scalar(id=1180617,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180627,smin=smin32=0,smax=umax=smax32=umax32=108,var_off=(0x0; 0x7c)) R10=fp0 fp-376=scalar(id=1180627,smin=smin32=0,smax=umax=smax32=umax32=108,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180705,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R10=fp0 fp-376=scalar(id=1180705,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180765,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R10=fp0 fp-376=scalar(id=1180765,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+        "R2=scalar(id=1180790,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R10=fp0 fp-376=scalar(id=1180790,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))"
+      ]
+    },
+    {
+      "B": 37456,
+      "visits": 1485,
+      "unique_state_annotations": 1485,
+      "unique_state_annotations_without_ids": 126,
+      "opcode": 15,
+      "dst": 6,
+      "src": 2,
+      "offset": 0,
+      "immediate": 0,
+      "nearest_source": {
+        "B": 37454,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16934,
+        "source": "\t  __asm__(\"%0 += %1\" : \"+r\"(__cursor) : \"r\"((__u64)__x86_cursor_advance));",
+        "rendered_line": 16934,
+        "candidate_lines": [
+          16934
+        ],
+        "P": "0x21a4"
+      },
+      "nearest_native": {
+        "B": 37454,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16934,
+        "source": "\t  __asm__(\"%0 += %1\" : \"+r\"(__cursor) : \"r\"((__u64)__x86_cursor_advance));",
+        "rendered_line": 16934,
+        "candidate_lines": [
+          16934
+        ],
+        "P": "0x21a4"
+      },
+      "values": {
+        "R2": {
+          "distinct": 1485,
+          "most_common": [
+            [
+              "scalar(id=1180384,smin=smin32=0,smax=umax=smax32=umax32=96,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180435,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180491,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc))",
+              1
+            ],
+            [
+              "scalar(id=1180517,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180548,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180577,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc))",
+              1
+            ],
+            [
+              "scalar(id=1180599,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ],
+            [
+              "scalar(id=1180617,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c))",
+              1
+            ]
+          ]
+        },
+        "R6": {
+          "distinct": 126,
+          "most_common": [
+            [
+              "scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1331,var_off=(0x0; 0x7ff))",
+              58
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1387,var_off=(0x0; 0x7ff))",
+              55
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1323,var_off=(0x0; 0x7ff))",
+              53
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=12,smax=umax=smax32=umax32=1275,var_off=(0x0; 0x7ff))",
+              51
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1403,var_off=(0x0; 0x7ff))",
+              50
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1283,var_off=(0x0; 0x7ff))",
+              46
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1347,var_off=(0x0; 0x7ff))",
+              43
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1267,var_off=(0x0; 0x7ff))",
+              41
+            ]
+          ]
+        }
+      },
+      "sample_states": [
+        "R2=scalar(id=1180384,smin=smin32=0,smax=umax=smax32=umax32=96,var_off=(0x0; 0x7c)) R6=scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1171,var_off=(0x0; 0x7ff))",
+        "R2=scalar(id=1180435,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R6=scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R2=scalar(id=1180491,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc)) R6=scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+        "R2=scalar(id=1180517,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R6=scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R2=scalar(id=1180548,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R6=scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R2=scalar(id=1180577,smin=smin32=0,smax=umax=smax32=umax32=132,var_off=(0x0; 0xfc)) R6=scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+        "R2=scalar(id=1180599,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R6=scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R2=scalar(id=1180617,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R6=scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R2=scalar(id=1180627,smin=smin32=0,smax=umax=smax32=umax32=108,var_off=(0x0; 0x7c)) R6=scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1183,var_off=(0x0; 0x7ff))",
+        "R2=scalar(id=1180705,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R6=scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R2=scalar(id=1180765,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R6=scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R2=scalar(id=1180790,smin=smin32=0,smax=umax=smax32=umax32=120,var_off=(0x0; 0x7c)) R6=scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))"
+      ]
+    },
+    {
+      "B": 37457,
+      "visits": 1485,
+      "unique_state_annotations": 1485,
+      "unique_state_annotations_without_ids": 126,
+      "opcode": 188,
+      "dst": 6,
+      "src": 6,
+      "offset": 0,
+      "immediate": 0,
+      "nearest_source": {
+        "B": 37457,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16939,
+        "source": "\t  X86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)__cursor, X86_WIDTH_32); }",
+        "rendered_line": 16938,
+        "candidate_lines": [
+          16938
+        ],
+        "P": "0x21a4"
+      },
+      "nearest_native": {
+        "B": 37457,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16939,
+        "source": "\t  X86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)__cursor, X86_WIDTH_32); }",
+        "rendered_line": 16938,
+        "candidate_lines": [
+          16938
+        ],
+        "P": "0x21a4"
+      },
+      "values": {
+        "R6": {
+          "distinct": 1485,
+          "most_common": [
+            [
+              "scalar(id=1180385,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1171,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180436,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180492,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180518,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180549,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180578,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180600,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180618,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ]
+          ]
+        }
+      },
+      "sample_states": [
+        "R6=scalar(id=1180385,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1171,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180436,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180492,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180518,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180549,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180578,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180600,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180618,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180628,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1183,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180706,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180766,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180791,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))"
+      ]
+    },
+    {
+      "B": 37458,
+      "visits": 1485,
+      "unique_state_annotations": 1485,
+      "unique_state_annotations_without_ids": 127,
+      "opcode": 123,
+      "dst": 10,
+      "src": 6,
+      "offset": -320,
+      "immediate": 0,
+      "nearest_source": {
+        "B": 37457,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16939,
+        "source": "\t  X86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)__cursor, X86_WIDTH_32); }",
+        "rendered_line": 16938,
+        "candidate_lines": [
+          16938
+        ],
+        "P": "0x21a4"
+      },
+      "nearest_native": {
+        "B": 37457,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16939,
+        "source": "\t  X86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)__cursor, X86_WIDTH_32); }",
+        "rendered_line": 16938,
+        "candidate_lines": [
+          16938
+        ],
+        "P": "0x21a4"
+      },
+      "values": {
+        "R6": {
+          "distinct": 1484,
+          "most_common": [
+            [
+              "scalar(id=1180385,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1171,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180436,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180492,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180518,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180549,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180578,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180600,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180618,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ]
+          ]
+        },
+        "R10": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "fp0",
+              1484
+            ]
+          ]
+        },
+        "fp-320": {
+          "distinct": 1484,
+          "most_common": [
+            [
+              "scalar(id=1180385,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1171,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180436,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180492,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180518,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180549,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180578,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180600,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180618,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ]
+          ]
+        }
+      },
+      "sample_states": [
+        "R6=scalar(id=1180385,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1171,var_off=(0x0; 0x7ff)) R10=fp0 fp-320=scalar(id=1180385,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1171,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180436,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff)) R10=fp0 fp-320=scalar(id=1180436,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180492,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff)) R10=fp0 fp-320=scalar(id=1180492,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180518,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff)) R10=fp0 fp-320=scalar(id=1180518,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180549,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff)) R10=fp0 fp-320=scalar(id=1180549,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180578,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff)) R10=fp0 fp-320=scalar(id=1180578,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180600,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff)) R10=fp0 fp-320=scalar(id=1180600,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180618,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff)) R10=fp0 fp-320=scalar(id=1180618,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180628,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1183,var_off=(0x0; 0x7ff)) R10=fp0 fp-320=scalar(id=1180628,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1183,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180706,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff)) R10=fp0 fp-320=scalar(id=1180706,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180766,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff)) R10=fp0 fp-320=scalar(id=1180766,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180791,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff)) R10=fp0 fp-320=scalar(id=1180791,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))"
+      ]
+    },
+    {
+      "B": 37459,
+      "visits": 1484,
+      "unique_state_annotations": 1484,
+      "unique_state_annotations_without_ids": 126,
+      "opcode": 188,
+      "dst": 6,
+      "src": 6,
+      "offset": 0,
+      "immediate": 0,
+      "nearest_source": {
+        "B": 37459,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16940,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_R10, X86_WIDTH_32, 0, 0);",
+        "rendered_line": 16940,
+        "candidate_lines": [
+          16940
+        ],
+        "P": "0x21a4"
+      },
+      "nearest_native": {
+        "B": 37459,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16940,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_R10, X86_WIDTH_32, 0, 0);",
+        "rendered_line": 16940,
+        "candidate_lines": [
+          16940
+        ],
+        "P": "0x21a4"
+      },
+      "values": {
+        "R6": {
+          "distinct": 1484,
+          "most_common": [
+            [
+              "scalar(id=1180385,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1171,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180436,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180492,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180518,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180549,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180578,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180600,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ],
+            [
+              "scalar(id=1180618,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+              1
+            ]
+          ]
+        }
+      },
+      "sample_states": [
+        "R6=scalar(id=1180385,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1171,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180436,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180492,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180518,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180549,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180578,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1207,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180600,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180618,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180628,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1183,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180706,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180766,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))",
+        "R6=scalar(id=1180791,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1195,var_off=(0x0; 0x7ff))"
+      ]
+    },
+    {
+      "B": 37460,
+      "visits": 1484,
+      "unique_state_annotations": 1,
+      "unique_state_annotations_without_ids": 1,
+      "opcode": 84,
+      "dst": 6,
+      "src": 0,
+      "offset": 0,
+      "immediate": 1023,
+      "nearest_source": {
+        "B": 37460,
+        "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit95/kprog/x86/x86_sim.h",
+        "line": 269,
+        "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);"
+      },
+      "nearest_native": {
+        "B": 37459,
+        "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+        "line": 16940,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_R10, X86_WIDTH_32, 0, 0);",
+        "rendered_line": 16940,
+        "candidate_lines": [
+          16940
+        ],
+        "P": "0x21a4"
+      },
+      "values": {
+        "R6": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              1484
+            ]
+          ]
+        }
+      },
+      "sample_states": [
+        "R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))"
+      ]
+    }
+  ],
+  "hotspots": [
+    [
+      37445,
+      2960
+    ],
+    [
+      37446,
+      2960
+    ],
+    [
+      37447,
+      2754
+    ],
+    [
+      37448,
+      2754
+    ],
+    [
+      37449,
+      2754
+    ],
+    [
+      39673,
+      2643
+    ],
+    [
+      39674,
+      2643
+    ],
+    [
+      39675,
+      2643
+    ],
+    [
+      39676,
+      2643
+    ],
+    [
+      39677,
+      2643
+    ],
+    [
+      39678,
+      2643
+    ],
+    [
+      39679,
+      2643
+    ]
+  ]
+}

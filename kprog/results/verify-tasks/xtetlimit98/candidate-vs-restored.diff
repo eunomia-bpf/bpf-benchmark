@@ -1,0 +1,71 @@
+diff --git a/kprog/x86/micro-prog/generate_micro_sim_proofs.py b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+index 720f797e3d..95477d92b5 100644
+--- a/kprog/x86/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+@@ -2064,12 +2064,16 @@ def render_program(name: str, insns: list[NativeInsn],
+             # R10's loop representation is base + advance. Keep the base
+             # here; reconstruct at the first observing native instruction.
+             lines.append('\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, __x86_cursor_base, X86_WIDTH_32);')
+-        if cursor_loop and insn.addr in (cursor_loop['materialize'],cursor_loop['after']):
++        if cursor_loop and insn.addr in (cursor_loop['materialize'],
++                cursor_loop['delayed_materialize'], cursor_loop['after']):
++            cursor_dst = 'X86_RAX' if insn.addr == cursor_loop['materialize'] else 'X86_R10'
+             lines.extend(['\t{ __u64 __cursor = __x86_cursor_base;',
+                           '#if defined(__bpf__) || defined(__BPF__)',
+                           '\t  __asm__("%0 += %1" : "+r"(__cursor) : "r"((__u64)__x86_cursor_advance));',
+                           '#else', '\t  __cursor += __x86_cursor_advance;', '#endif',
+-                          '\t  X86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)__cursor, X86_WIDTH_32); }'])
++                          f'\t  X86_SIM_L_WRITE_REG_WIDTH({cursor_dst}, (__u32)__cursor, X86_WIDTH_32); }}'])
++            if insn.addr == cursor_loop['materialize']:
++                continue
+         if cursor_loop and insn.addr == cursor_loop['advance']:
+             lines.extend(['\t{ __u64 __advance = __x86_cursor_advance;',
+                           '\t  __u64 __word = (__u32)X86_SIM_L_READ_REG(X86_RBX);',
+diff --git a/kprog/x86/micro-prog/x86_boolean_reduction.py b/kprog/x86/micro-prog/x86_boolean_reduction.py
+index c374a483a5..d5d42a04c8 100644
+--- a/kprog/x86/micro-prog/x86_boolean_reduction.py
++++ b/kprog/x86/micro-prog/x86_boolean_reduction.py
+@@ -483,6 +483,35 @@ def affine_cursor_loop(insns, source_states, *, isa):
+         if len(leads) != 1 or not match(leads[0],'lea','r15d','[r10+0xc]'):
+             continue
+         lea = leads[0]
++        # The first observer copies the cursor into EAX, then the native
++        # code masks that copy. Keep the affine representation in R10 until
++        # its next observer. Every intervening path must reach that observer
++        # without a call, a cursor access, or an external entry.
++        delayed_region = set()
++        pending = [F.get(materialize.addr)]
++        delayed_valid = True
++        while pending:
++            pc = pending.pop()
++            if pc == lea.addr:
++                continue
++            if pc in delayed_region:
++                continue
++            if pc not in region or not materialize.addr < pc < lea.addr:
++                delayed_valid = False; break
++            i = D[pc]
++            if (i.mnemonic == 'call' or
++                    dict(i.effects.reads).get('X86_R10', 0) or
++                    dict(i.effects.writes).get('X86_R10', 0)):
++                delayed_valid = False; break
++            children = successors[pc]
++            if not children or any(child is None or child <= pc for child in children):
++                delayed_valid = False; break
++            delayed_region.add(pc)
++            pending.extend(children)
++        allowed_entries = delayed_region | {materialize.addr}
++        if (not delayed_valid or
++                any(predecessors[pc] - allowed_entries for pc in delayed_region | {lea.addr})):
++            continue
+         writes_count = {pc for pc in region if dict(D[pc].effects.writes).get('X86_R12',0)}
+         if writes_count != {init.addr,dec.addr,tail[-1].addr}:
+             continue
+@@ -527,6 +556,6 @@ def affine_cursor_loop(insns, source_states, *, isa):
+         if not states or any(not s.tags or s.tags[regs.index('X86_R10')] != 1 for s in states):
+             continue
+         return dict(init=init.addr,header=header,after=after,advance=tail[3].addr,
+-                    materialize=materialize.addr,
++                    materialize=materialize.addr, delayed_materialize=lea.addr,
+                     iterations=10,max_advance=40,max_total=400,proof_states=len(seen))
+     return None
