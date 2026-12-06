@@ -1,0 +1,91 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "20573b5c321077f627b83b5e95b09da357fa9184",
+  "verify_commit": "20573b5c321077f627b83b5e95b09da357fa9184",
+  "verdict": "refused",
+  "processed": 16777217,
+  "frame_bytes": 272,
+  "refusal_reason": "BPF program is too large. Processed 16777217 insn",
+  "first_refusal_B": 22947,
+  "instruction": "22947: (63) *(u32 *)(r10 -72) = r2",
+  "instruction_bytes": "632ab8ff00000000",
+  "BTF": {
+    "B": 22943,
+    "file": "/var/tmp/kprog-tmp/agenerr73/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-3bedd357d1d5543b74c13a863c92e684f70e94744d2572f7c9c4e6a1336b24ea-na3l7y3q/generated/trusted_arm64.bpf.c",
+    "text": "\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(ARM64_X12), ARM64_SIM_L_READ_REG(ARM64_X8), ARM64_WIDTH_64);",
+    "line": 52111,
+    "col": 3
+  },
+  "neighbor_BTF_rows": [
+    {
+      "B": 22896,
+      "file": "/var/tmp/kprog-tmp/agenerr73/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-3bedd357d1d5543b74c13a863c92e684f70e94744d2572f7c9c4e6a1336b24ea-na3l7y3q/generated/trusted_arm64.bpf.c",
+      "text": "\t\tasm volatile(\"%0 |= 0\" : \"+r\"(__a64_join_value));",
+      "line": 52039,
+      "col": 3
+    },
+    {
+      "B": 22900,
+      "file": "/var/tmp/kprog-tmp/agenerr73/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-3bedd357d1d5543b74c13a863c92e684f70e94744d2572f7c9c4e6a1336b24ea-na3l7y3q/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X13, ARM64_X12, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 24ULL);",
+      "line": 52044,
+      "col": 2
+    },
+    {
+      "B": 22909,
+      "file": "/var/tmp/kprog-tmp/agenerr73/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-3bedd357d1d5543b74c13a863c92e684f70e94744d2572f7c9c4e6a1336b24ea-na3l7y3q/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X24, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "line": 52068,
+      "col": 2
+    },
+    {
+      "B": 22943,
+      "file": "/var/tmp/kprog-tmp/agenerr73/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-3bedd357d1d5543b74c13a863c92e684f70e94744d2572f7c9c4e6a1336b24ea-na3l7y3q/generated/trusted_arm64.bpf.c",
+      "text": "\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(ARM64_X12), ARM64_SIM_L_READ_REG(ARM64_X8), ARM64_WIDTH_64);",
+      "line": 52111,
+      "col": 3
+    },
+    {
+      "B": 22948,
+      "file": "/var/tmp/kprog-tmp/agenerr73/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-3bedd357d1d5543b74c13a863c92e684f70e94744d2572f7c9c4e6a1336b24ea-na3l7y3q/generated/trusted_arm64.bpf.c",
+      "text": "\t\tasm volatile(\"%0 |= 0\" : \"+r\"(__a64_join_z));",
+      "line": 52113,
+      "col": 3
+    },
+    {
+      "B": 22949,
+      "file": "/var/tmp/kprog-tmp/agenerr73/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-3bedd357d1d5543b74c13a863c92e684f70e94744d2572f7c9c4e6a1336b24ea-na3l7y3q/generated/trusted_arm64.bpf.c",
+      "text": "\t\tif (ARM64_SIM_L_EVAL_COND(ARM64_COND_EQ)) goto arm64_l_40a8;",
+      "line": 52115,
+      "col": 7
+    }
+  ],
+  "source_mapping": {
+    "P_offset": "0x4084",
+    "native": "cmp x12, x8",
+    "next_P_offset": "0x4088",
+    "next_native": "b.eq 0x40a8",
+    "marker": {
+      "line": 52107,
+      "text": "/* 0x4084: cmp x12, x8; 0x4088: b.eq 40a8 <trace_ret_vfs_writev_tail+0x40a8> */"
+    },
+    "method": "Retained reconstructed generated source; all six neighboring candidate BTF line texts match. Native proof object confirms cmp and branch operands."
+  },
+  "B_sha256": "95d2d75c469711eb1c4f3daa3ca780868a789565b1b7699e0bcffe335717c684",
+  "log_sha256": "4261a7b65d8694e079b856668bc5a0998d16e3278a79da223a2dfebf0b8fbda6",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_state": "reserved",
+  "index_key": "120a53f391015f1c9ac9f72a8610742f4ee4ff293b8872c4c167a827e776d721",
+  "index_added": true,
+  "pipeline_done": "complete",
+  "pipeline_exit": 0,
+  "drop": [
+    "saved /workspaces/kprog-raw/worktrees-saved/kprog-agenerr73-20261206T003102Z",
+    "removed /var/tmp/kprog-worktrees/kprog-agenerr73"
+  ],
+  "candidate_on_origin_master": false,
+  "loads_this_session": 0,
+  "generations_this_session": 0,
+  "captures_this_session": 0,
+  "next_step": "Run the one permitted rotating state diagnostic for retained B at 20573b5c32, histogram states around B22943-B22949/P+0x4084, and select a semantics-preserving lowering site from that evidence. Reuse the indexed refusal; do not regenerate B or repeat its ordinary load."
+}
