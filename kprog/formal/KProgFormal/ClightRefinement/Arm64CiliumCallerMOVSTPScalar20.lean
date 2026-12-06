@@ -24,11 +24,12 @@ private noncomputable def parts : Parts := by
     let loop ← peel outer[2]! ``CC.Stmt.Sloop 2
     let value ← peel loop[0]! ``CC.Stmt.Ssequence 2
     let tag ← peel value[1]! ``CC.Stmt.Ssequence 2
-    let tail ← peel tag[1]! ``CC.Stmt.Ssequence 2
+    let pair ← peel tag[1]! ``CC.Stmt.Ssequence 2
+    let tail ← peel pair[1]! ``CC.Stmt.Ssequence 2
     let choose ← peel tail[0]! ``CC.Stmt.Sifthenelse 3
-    let returned ← peel choose[2]! ``CC.Stmt.Sifthenelse 3
+    let alternatives ← peel choose[1]! ``CC.Stmt.Sifthenelse 3
     Lean.Elab.Tactic.closeMainGoal `actual_stp_scalar
-      (← Lean.Meta.mkAppM ``Parts.mk #[loop[0]!,choose[1]!,returned[1]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[loop[0]!,alternatives[1]!,alternatives[2]!])
 private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_stp_scalar_part (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
@@ -41,15 +42,22 @@ theorem source : Arm64CiliumCallerMOVSTPTag20.after = .Sifthenelse
       (.Eunop .Oneg (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tint) CC.tint)
     (.Sset ___a64_mwg_value (.Etempvar ___a64_read_value__10 CC.tulong))
     (.Sloop body .Sbreak) := rfl
+private noncomputable def pairExpr : CC.Expr :=
+  .Ebinop .Omul
+    (.Ebinop .Osub (.Ecast (.Etempvar ___a64_mat_tag__10 CC.tuchar) CC.tuint)
+      (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tuint)
+    (.Ebinop .Osub (.Ecast (.Etempvar ___a64_mat_tag__10 CC.tuchar) CC.tuint)
+      (.Econst_int (CC.Integers.Int.repr 10) CC.tuint) CC.tuint) CC.tuint
 private theorem body_source : body = .Ssequence
     (.Sset ___a64_mat_value__10 (.Etempvar ___a64_read_value__10 CC.tulong))
     (.Ssequence (.Sset ___a64_mat_tag__10 (.Ecast (.Etempvar ___a64_read_tag__10 CC.tuchar) CC.tuchar))
-      (.Ssequence (.Sifthenelse
-        (.Ebinop .Oeq (.Etempvar ___a64_mat_tag__10 CC.tuchar) (.Econst_int (4#32) CC.tuint) CC.tint)
-        sp (.Sifthenelse
-          (.Ebinop .Oeq (.Etempvar ___a64_mat_tag__10 CC.tuchar) (.Econst_int (10#32) CC.tuint) CC.tint)
-          returned .Sskip))
-        (.Sset ___a64_mwg_value (.Etempvar ___a64_mat_value__10 CC.tulong)))) := rfl
+      (.Ssequence (.Sset ___a64_mat_pair__10 pairExpr)
+        (.Ssequence (.Sifthenelse
+          (.Ebinop .Oeq (.Etempvar ___a64_mat_pair__10 CC.tuint) (.Econst_int (0#32) CC.tint) CC.tint)
+          (.Sifthenelse
+            (.Ebinop .Oeq (.Etempvar ___a64_mat_tag__10 CC.tuchar) (.Econst_int (4#32) CC.tuint) CC.tint)
+            sp returned) .Sskip)
+          (.Sset ___a64_mwg_value (.Etempvar ___a64_mat_value__10 CC.tulong))))) := rfl
 private theorem temp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (id : CC.Ident) (ty : CC.Ty) : CC.doEvalExpr ge e le memory (.Etempvar id ty) = le.get id := rfl
 private theorem temp_type (id : CC.Ident) (ty : CC.Ty) : CC.typeof (.Etempvar id ty) = ty := rfl
@@ -79,34 +87,49 @@ private theorem return_false (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
       some (.Vint (0#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
+private theorem pair_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
+    (read : le.get ___a64_mat_tag__10 = some (.Vint (0#32))) :
+    CC.doEvalExpr ge e le memory pairExpr = some (.Vint (40#32)) := by
+  simp only [pairExpr,CC.doEvalExpr,read]
+  rfl
+private theorem pair_false (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
+    (read : le.get ___a64_mat_pair__10 = some (.Vint (40#32))) :
+    CC.doEvalExpr ge e le memory
+      (.Ebinop .Oeq (.Etempvar ___a64_mat_pair__10 CC.tuint) (.Econst_int (0#32) CC.tint) CC.tint) =
+      some (.Vint (0#32)) := by
+  simp only [CC.doEvalExpr,read]
+  rfl
 private theorem bool_zero (memory : CC.Mem) :
     CC.Cop.boolVal (.Vint (0#32)) CC.tint memory = some false := rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) (value : BitVec 64) : CC.TempEnv :=
   CC.PTree.set ___a64_mwg_value (CC.Val.Vlong value)
-    (CC.PTree.set ___a64_mat_tag__10 (CC.Val.Vint (0#32))
-      (CC.PTree.set ___a64_mat_value__10 (CC.Val.Vlong value) le))
+    (CC.PTree.set ___a64_mat_pair__10 (CC.Val.Vint (40#32))
+      (CC.PTree.set ___a64_mat_tag__10 (CC.Val.Vint (0#32))
+        (CC.PTree.set ___a64_mat_value__10 (CC.Val.Vlong value) le)))
 
 /-- Actual reached scalar0 bypasses the original SP/RETURN alternatives;
 keep both branches intact. No callback, read or memory write is introduced. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (value : BitVec 64)
     (word : le.get ___a64_read_value__10 = some (.Vlong value))
     (tag : le.get ___a64_read_tag__10 = some (.Vint (0#32))) :
-    InternalRun ge 15 (.State procedure Arm64CiliumCallerMOVSTPTag20.after k e le memory)
+    InternalRun ge 17 (.State procedure Arm64CiliumCallerMOVSTPTag20.after k e le memory)
       (.State procedure .Sskip k e (resultEnv le value) memory) := by
   apply internalRun_of_steps
   all_goals
     simp +decide only [source,body_source,steps,InternalPath,InternalState,CC.doStep,
-      temp_value,temp_type,compare_type,selector_false,cast_zero,stack_false,return_false,bool_zero,
+      temp_value,temp_type,compare_type,selector_false,cast_zero,stack_false,return_false,pair_value,pair_false,bool_zero,
       CC.PTree.gss,CC.PTree.gso,word,tag,resultEnv,
       ite_true,ite_false,Bool.false_eq_true,true_and,and_true,CC.E0,CC.Eapp,List.nil_append]
 
-/-- Only the three actual numeric assignments change caller temporaries. -/
+/-- Only the four actual numeric assignments change caller temporaries. -/
 theorem temp_frame (le : CC.TempEnv) (value : BitVec 64) (id : CC.Ident)
-    (a : id ≠ ___a64_mat_value__10) (b : id ≠ ___a64_mat_tag__10) (c : id ≠ ___a64_mwg_value) :
+    (a : id ≠ ___a64_mat_value__10) (b : id ≠ ___a64_mat_tag__10) (c : id ≠ ___a64_mwg_value)
+    (d : id ≠ ___a64_mat_pair__10) :
     (resultEnv le value).get id = le.get id := by
   unfold resultEnv
   rw [CC.PTree.gso ___a64_mwg_value id _ _ (Ne.symm c),
+    CC.PTree.gso ___a64_mat_pair__10 id _ _ (Ne.symm d),
     CC.PTree.gso ___a64_mat_tag__10 id _ _ (Ne.symm b),
     CC.PTree.gso ___a64_mat_value__10 id _ _ (Ne.symm a)]
 
@@ -116,8 +139,10 @@ theorem values (le : CC.TempEnv) (value : BitVec 64) :
     (resultEnv le value).get ___a64_mat_value__10 = some (.Vlong value) := by
   unfold resultEnv
   refine ⟨CC.PTree.gss _ _ _,?_,?_⟩
-  · rw [CC.PTree.gso ___a64_mwg_value ___a64_mat_tag__10 _ _ (by decide +kernel),CC.PTree.gss]
+  · rw [CC.PTree.gso ___a64_mwg_value ___a64_mat_tag__10 _ _ (by decide +kernel),
+      CC.PTree.gso ___a64_mat_pair__10 ___a64_mat_tag__10 _ _ (by decide +kernel),CC.PTree.gss]
   · rw [CC.PTree.gso ___a64_mwg_value ___a64_mat_value__10 _ _ (by decide +kernel),
+      CC.PTree.gso ___a64_mat_pair__10 ___a64_mat_value__10 _ _ (by decide +kernel),
       CC.PTree.gso ___a64_mat_tag__10 ___a64_mat_value__10 _ _ (by decide +kernel),CC.PTree.gss]
 
 /-- Derive the original word/tag/materialization execution from actual reached
@@ -130,7 +155,7 @@ theorem from_readers {m memory : CC.Mem} (words : Table false m) (tags : Table t
     (tagSlot : CC.Mem.load .Mint64 memory tags.block 160 = some (.Vptr (tagCells.block ⟨20,by decide⟩) 0))
     (tag : CC.Mem.load .Mint8unsigned memory (tagCells.block ⟨20,by decide⟩) 0 = some (.Vint (0#32)))
     (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun ge 66
+    InternalRun ge 68
       (.State procedure Arm64CiliumCallerMOVSTPWord20.stage k (allocation m).1 le memory)
       (.State procedure Arm64CiliumCallerMOVSTPWord20.rest k (allocation m).1
         (resultEnv (Arm64CiliumCallerMOVSTPTag20.resultEnv tagCells (0#8)
