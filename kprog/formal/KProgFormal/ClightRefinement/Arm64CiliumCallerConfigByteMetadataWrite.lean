@@ -45,17 +45,17 @@ theorem execute {m memory : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
     (loaded : le.get ___a64_load_value = some (.Vlong (byte.setWidth 64))) :
     ∃ count reached, ∃ effect : Arm64CiliumCallerConfigByteWrite.Stores memory wordCells tagCells byte,
       InternalRun ge count
-        (.State procedure .Sskip (Arm64CiliumCallerConfigByteTagPrefix.afterRead k) (allocation m).1 le memory)
-        (.State procedure Arm64CiliumCallerConfigByteWriterReady.post k (allocation m).1
-          (Arm64CiliumCallerConfigByteWriterReady.resultEnv
+        (.State procedure .Sskip (Arm64CiliumCallerConfigByteTagPrefix.afterRead (Arm64CiliumCallerConfigByteFaultExit.continuation k)) (allocation m).1 le memory)
+        (.State procedure Arm64CiliumCallerConfigByteWriterCall.post (Arm64CiliumCallerConfigByteWriterCall.tail k) (allocation m).1
+          (Arm64CiliumCallerConfigByteWriterCall.resultEnv
             (Arm64CiliumCallerConfigByteResultTag.resultEnv reached (tagCells.block 8))) effect.after) := by
-  obtain ⟨count,reached,metadata,observed⟩ := Arm64CiliumCallerConfigByteTagPrefix.execute (allocation m).1 le memory k
+  obtain ⟨count,reached,metadata,observed⟩ := Arm64CiliumCallerConfigByteTagPrefix.execute (allocation m).1 le memory (Arm64CiliumCallerConfigByteFaultExit.continuation k)
   have currentWidth : reached.get ___a64_l_width__4 = some (.Vint (1#32)) :=
     (congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val => p.2.2) observed).trans width
   have currentValue : reached.get ___a64_load_value = some (.Vlong (byte.setWidth 64)) :=
     (congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val => p.2.1) observed).trans loaded
   have tagged := Arm64CiliumCallerConfigByteResultTag.execute (allocation m).1 memory tags.block (tagCells.block 8)
-    tags.binding (tagSlots 8) tag8 reached k
+    tags.binding (tagSlots 8) tag8 reached (Arm64CiliumCallerConfigByteFaultExit.continuation k)
   let ready := Arm64CiliumCallerConfigByteResultTag.resultEnv reached (tagCells.block 8)
   have liveWidth : ready.get ___a64_l_width__4 = some (.Vint (1#32)) :=
     (Arm64CiliumCallerConfigByteResultTag.frame reached (tagCells.block 8)).2.trans currentWidth

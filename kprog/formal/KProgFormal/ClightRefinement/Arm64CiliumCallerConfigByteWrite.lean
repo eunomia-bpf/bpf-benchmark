@@ -1,4 +1,5 @@
 import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWriter
+import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWriterCall
 import KProgFormal.ClightRefinement.Arm64CiliumCallerMOVWrite
 
 set_option Elab.async false
@@ -9,7 +10,7 @@ open Arm64CiliumCallerLink (procedure allocation)
 open Arm64CiliumCallerLinkedMOVProgram (ge)
 open Arm64CiliumCallerHeaderSource (Header)
 open Arm64CiliumCallerInitializers (Cells)
-open Arm64CiliumCallerConfigByteWriterReady (resultEnv)
+open Arm64CiliumCallerConfigByteWriterCall (resultEnv)
 
 /-- Exactly the actual W9 scalar and tag0 writes made by this invocation. -/
 structure Stores {m : CC.Mem} (before : CC.Mem) (words : Cells false m) (tags : Cells true m) (byte : BitVec 8) where
@@ -81,11 +82,11 @@ theorem helper (effect : Stores before words tags byte) (entry : Header m)
 /-- Return through the original non-result call continuation. -/
 theorem leave (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
     InternalRun ge 2
-      (.Returnstate .Vundef (Arm64CiliumCallerConfigByteWriterReady.continuation e le k) memory)
-      (.State procedure Arm64CiliumCallerConfigByteWriterReady.post k e (resultEnv le) memory) := by
+      (.Returnstate .Vundef (Arm64CiliumCallerConfigByteWriterCall.continuation e le k) memory)
+      (.State procedure Arm64CiliumCallerConfigByteWriterCall.post (Arm64CiliumCallerConfigByteWriterCall.tail k) e (resultEnv le) memory) := by
   apply internalRun_of_steps
   all_goals simp only [steps,InternalPath,InternalState,CC.doStep,
-    Arm64CiliumCallerConfigByteWriterReady.continuation,CC.setOpttemp,CC.E0,CC.Eapp,List.nil_append] <;> trivial
+    Arm64CiliumCallerConfigByteWriterCall.continuation,CC.setOpttemp,CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
 /-- Both final cell observations come from these actual stores. -/
 theorem readback (effect : Stores before words tags byte) :
@@ -117,13 +118,13 @@ theorem execute {args : List CC.Val} {initial heap : CC.Mem} {temps : CC.TempEnv
     (width : le.get Arm64CiliumCallerUnit.___a64_l_width__4 = some (.Vint (1#32)))
     (loaded : le.get Arm64CiliumCallerUnit.___a64_load_value = some (.Vlong (byte.setWidth 64))) :
     ∃ effect : Stores before words tags byte,
-      InternalRun ge 95
-        (.State procedure Arm64CiliumCallerConfigByteTagPrefix.writer k (allocation m).1 le before)
-        (.State procedure Arm64CiliumCallerConfigByteWriterReady.post k (allocation m).1 (resultEnv le) effect.after) := by
+      InternalRun ge 105
+        (.State procedure Arm64CiliumCallerConfigByteTagPrefix.writer (Arm64CiliumCallerConfigByteFaultExit.continuation k) (allocation m).1 le before)
+        (.State procedure Arm64CiliumCallerConfigByteWriterCall.post (Arm64CiliumCallerConfigByteWriterCall.tail k) (allocation m).1 (resultEnv le) effect.after) := by
   obtain ⟨effect⟩ := stores wordRight tagRight
-  have call := Arm64CiliumCallerConfigByteWriterReady.execute entered entry.block entry.binding le before k byte tag width loaded
+  have call := Arm64CiliumCallerConfigByteWriterCall.execute entered entry.block entry.binding le before k byte tag width loaded
   have run := helper effect entry wordTable tagTable sp oldSP spPointer spRead wordRoot wordSlot tagRoot tagSlot
-    (Arm64CiliumCallerConfigByteWriterReady.continuation (allocation m).1 le k) rfl
+    (Arm64CiliumCallerConfigByteWriterCall.continuation (allocation m).1 le k) rfl
   exact ⟨effect,call.trans (run.trans (leave (allocation m).1 le effect.after k))⟩
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteWrite
