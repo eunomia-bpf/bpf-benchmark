@@ -1,0 +1,447 @@
+{
+  "source_commit": "eaf526ff58727eeb7e8abb8d35c2873a2c442f69",
+  "request": "post-3JT6pR",
+  "P": "0xb64",
+  "retained_verdict": "refused",
+  "processed": 16777217,
+  "first_refusal_B": 149798,
+  "captured_instruction_visits": 470320,
+  "distinct_instructions": 1373,
+  "release_loop": [
+    {
+      "B": 149798,
+      "visits": 46878,
+      "instruction": "149798: (18) r2 = 0xffff0000c2c2cd30",
+      "dimensions": {
+        "R2": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=496)",
+              46877
+            ]
+          ],
+          "integer_min": null,
+          "integer_max": null
+        }
+      },
+      "sample_states": [
+        "R2=map_value(map=.bss.kprog_stac,ks=4,vs=496)"
+      ]
+    },
+    {
+      "B": 149800,
+      "visits": 46877,
+      "instruction": "149800: (0f) r2 += r1",
+      "dimensions": {},
+      "sample_states": []
+    },
+    {
+      "B": 149801,
+      "visits": 46877,
+      "instruction": "149801: (79) r3 = *(u64 *)(r4 +0)",
+      "dimensions": {
+        "R3": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "scalar()",
+              46877
+            ]
+          ],
+          "integer_min": null,
+          "integer_max": null
+        },
+        "R4": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "map_value(map=kprog_unspec,ks=4,vs=8)",
+              46877
+            ]
+          ],
+          "integer_min": null,
+          "integer_max": null
+        }
+      },
+      "sample_states": [
+        "R3=scalar() R4=map_value(map=kprog_unspec,ks=4,vs=8)"
+      ]
+    },
+    {
+      "B": 149802,
+      "visits": 46877,
+      "instruction": "149802: (73) *(u8 *)(r2 +0) = r3",
+      "dimensions": {
+        "R2": {
+          "distinct": 176,
+          "most_common": [
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=496)",
+              267
+            ],
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=496,off=1)",
+              267
+            ],
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=496,off=2)",
+              267
+            ],
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=496,off=3)",
+              267
+            ],
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=496,off=4)",
+              267
+            ],
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=496,off=5)",
+              267
+            ],
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=496,off=6)",
+              267
+            ],
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=496,off=7)",
+              267
+            ]
+          ],
+          "integer_min": null,
+          "integer_max": null
+        },
+        "R3": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "scalar()",
+              46877
+            ]
+          ],
+          "integer_min": null,
+          "integer_max": null
+        }
+      },
+      "sample_states": [
+        "R2=map_value(map=.bss.kprog_stac,ks=4,vs=496) R3=scalar()",
+        "R2=map_value(map=.bss.kprog_stac,ks=4,vs=496,off=1) R3=scalar()",
+        "R2=map_value(map=.bss.kprog_stac,ks=4,vs=496,off=2) R3=scalar()",
+        "R2=map_value(map=.bss.kprog_stac,ks=4,vs=496,off=3) R3=scalar()",
+        "R2=map_value(map=.bss.kprog_stac,ks=4,vs=496,off=4) R3=scalar()",
+        "R2=map_value(map=.bss.kprog_stac,ks=4,vs=496,off=5) R3=scalar()",
+        "R2=map_value(map=.bss.kprog_stac,ks=4,vs=496,off=6) R3=scalar()",
+        "R2=map_value(map=.bss.kprog_stac,ks=4,vs=496,off=7) R3=scalar()"
+      ]
+    },
+    {
+      "B": 149803,
+      "visits": 46877,
+      "instruction": "149803: (07) r1 += 1",
+      "dimensions": {
+        "R1": {
+          "distinct": 176,
+          "most_common": [
+            [
+              "1",
+              267
+            ],
+            [
+              "2",
+              267
+            ],
+            [
+              "3",
+              267
+            ],
+            [
+              "4",
+              267
+            ],
+            [
+              "5",
+              267
+            ],
+            [
+              "6",
+              267
+            ],
+            [
+              "7",
+              267
+            ],
+            [
+              "8",
+              267
+            ]
+          ],
+          "integer_min": 1,
+          "integer_max": 176
+        }
+      },
+      "sample_states": [
+        "R1=1",
+        "R1=2",
+        "R1=3",
+        "R1=4",
+        "R1=5",
+        "R1=6",
+        "R1=7",
+        "R1=8"
+      ]
+    },
+    {
+      "B": 149804,
+      "visits": 46877,
+      "instruction": "149804: (55) if r1 != 0xb0 goto pc-7",
+      "dimensions": {},
+      "sample_states": []
+    },
+    {
+      "B": 149791,
+      "visits": 267,
+      "instruction": "149791: (67) r2 <<= 32",
+      "dimensions": {
+        "R2": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "scalar(smin=smin32=0,smax=umax=0xff00000000,smax32=umax32=0,var_off=(0x0; 0xff00000000))",
+              267
+            ]
+          ],
+          "integer_min": null,
+          "integer_max": null
+        }
+      },
+      "sample_states": [
+        "R2=scalar(smin=smin32=0,smax=umax=0xff00000000,smax32=umax32=0,var_off=(0x0; 0xff00000000))"
+      ]
+    },
+    {
+      "B": 149792,
+      "visits": 267,
+      "instruction": "149792: (77) r2 >>= 32",
+      "dimensions": {
+        "R2": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              267
+            ]
+          ],
+          "integer_min": null,
+          "integer_max": null
+        }
+      },
+      "sample_states": [
+        "R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+      ]
+    },
+    {
+      "B": 149793,
+      "visits": 267,
+      "instruction": "149793: (bf) r3 = r4",
+      "dimensions": {
+        "R3": {
+          "distinct": 220,
+          "most_common": [
+            [
+              "0",
+              48
+            ],
+            [
+              "scalar(id=378951,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=379059,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=379086,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=379109,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=379136,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=379166,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=379194,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ]
+          ],
+          "integer_min": 0,
+          "integer_max": 0
+        },
+        "R4": {
+          "distinct": 220,
+          "most_common": [
+            [
+              "0",
+              48
+            ],
+            [
+              "scalar(id=378951,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=379059,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=379086,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=379109,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=379136,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=379166,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=379194,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ]
+          ],
+          "integer_min": 0,
+          "integer_max": 0
+        }
+      },
+      "sample_states": [
+        "R3=scalar(id=378951,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R4=scalar(id=378951,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+        "R3=scalar(id=379059,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R4=scalar(id=379059,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+        "R3=scalar(id=379086,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R4=scalar(id=379086,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+        "R3=scalar(id=379109,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R4=scalar(id=379109,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+        "R3=scalar(id=379136,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R4=scalar(id=379136,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+        "R3=scalar(id=379166,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R4=scalar(id=379166,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+        "R3=scalar(id=379194,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R4=scalar(id=379194,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+        "R3=scalar(id=379217,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R4=scalar(id=379217,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+      ]
+    },
+    {
+      "B": 149794,
+      "visits": 267,
+      "instruction": "149794: (85) call bpf_probe_read_user#112",
+      "dimensions": {},
+      "sample_states": []
+    },
+    {
+      "B": 149795,
+      "visits": 267,
+      "instruction": "149795: (b7) r1 = 0",
+      "dimensions": {
+        "R1": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "0",
+              267
+            ]
+          ],
+          "integer_min": 0,
+          "integer_max": 0
+        }
+      },
+      "sample_states": [
+        "R1=0"
+      ]
+    },
+    {
+      "B": 149796,
+      "visits": 267,
+      "instruction": "149796: (18) r4 = 0xffff0000c02c3b30",
+      "dimensions": {
+        "R4": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "map_value(map=kprog_unspec,ks=4,vs=8)",
+              267
+            ]
+          ],
+          "integer_min": null,
+          "integer_max": null
+        }
+      },
+      "sample_states": [
+        "R4=map_value(map=kprog_unspec,ks=4,vs=8)"
+      ]
+    },
+    {
+      "B": 149797,
+      "visits": 0,
+      "instruction": null,
+      "dimensions": {},
+      "sample_states": []
+    },
+    {
+      "B": 149799,
+      "visits": 0,
+      "instruction": null,
+      "dimensions": {},
+      "sample_states": []
+    },
+    {
+      "B": 149805,
+      "visits": 266,
+      "instruction": "149805: (79) r1 = *(u64 *)(r10 -216)",
+      "dimensions": {
+        "R1": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "0",
+              266
+            ]
+          ],
+          "integer_min": 0,
+          "integer_max": 0
+        },
+        "R10": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "fp0",
+              266
+            ]
+          ],
+          "integer_min": null,
+          "integer_max": null
+        },
+        "fp-216": {
+          "distinct": 1,
+          "most_common": [
+            [
+              "0",
+              266
+            ]
+          ],
+          "integer_min": 0,
+          "integer_max": 0
+        }
+      },
+      "sample_states": [
+        "R1=0 R10=fp0 fp-216=0"
+      ]
+    }
+  ],
+  "interpretation": "The capture records 176 concrete cursor values at B149803 and 176 destination offsets at B149802. The input read is scalar() at B149801. B149798 has 46878 visits; B149800-B149804 each have 46877 visits. This identifies repeated concrete cursor traversal in the released 176-byte interval. The grouped candidate preserves each independent input read and byte store, ascending order, and the following tag updates.",
+  "candidate_commit": "334bc791b2f8b8341658e5397dd199238af77f3f"
+}

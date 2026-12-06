@@ -1,0 +1,14 @@
+Group ordered arm64 release bytes across eight-byte cursor steps
+
+Preserve one independent environment read and store per byte, ascending
+order, arbitrary interval endpoints and subsequent tag updates. The
+measured release loop has 176 cursor and destination-offset states; eight
+ordered operations per cursor step reduce that loop dimension to 22.
+
+Follows kprog/docs/design.md: specialize a faithful target-ISA interpreter
+into bytecode for the stock checker, without inserting runtime checks.
+
+Validation: 66,732 differential interval cases with identical bytes, input
+sequence, tag values and tag order under undefined-behavior instrumentation.
+Evidence: /workspaces/kprog-raw/arange90/histogram.json and
+/workspaces/kprog-raw/arange91/semantic-check.json.
