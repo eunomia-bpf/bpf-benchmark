@@ -1,0 +1,13 @@
+{
+  "result": "passed",
+  "regions": [
+    {
+      "pc": "0xb94",
+      "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X11, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);\n__a64_copy_dest_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);\nARM64_SIM_L_REG_TAG_INTO(__a64_copy_source_tag, ARM64_X2);\nARM64_SIM_L_ADDRESS_OPACITY(__a64_copy_source_tag);\nKPROG_ARM64_MEM_READ_SRC_INTO(__a64_copy_source, 0, __a64_copy_source_tag, ARM64_WIDTH_64);"
+    },
+    {
+      "pc": "0xba0",
+      "text": "{\n    __u64 __a64_store_offset = __a64_copy_origin;\n    __a64_store_offset += ARM64_SIM_L_READ_REG(ARM64_X11);\n    ARM64_SIM_L_ADDRESS_OPACITY(__a64_store_offset);\n    if (__a64_store_offset > 4088ULL) __a64_store_offset = 4088ULL;\n    __u8 *__a64_store_base = __a64_copy_dest_base;\n    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_64, ARM64_SIM_L_READ_REG(ARM64_X12));\n}"
+    }
+  ]
+}
