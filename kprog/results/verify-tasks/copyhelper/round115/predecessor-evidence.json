@@ -1,0 +1,114 @@
+{
+  "predecessor_source": "ab3735743b43379d1df2343457a3fe86f00757dd",
+  "requests": [
+    {
+      "request": "post-fg2gAp",
+      "object": "/workspaces/kprog-raw/copyhelper114/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+      "object_sha256": "40dcf849f8fe2798431c2c770a79c6ab46e0bd50099ece13644a871af522c4ed",
+      "source": "ab3735743b43379d1df2343457a3fe86f00757dd",
+      "frames": {
+        ".text": 0,
+        "kprobe/trusted": 504
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "index_key": "0092a73e14f1755fb7adf2fb8f66d4addda42e8af7674d2e3e709daec915ff42",
+      "verdict": "refused",
+      "actual_loads": 1
+    },
+    {
+      "request": "post-vGBOlO",
+      "object": "/workspaces/kprog-raw/copyhelper114/gen/x86_kvm_corpus_20261201_164031_677736-post-vGBOlO/trusted_x86.bpf.o",
+      "object_sha256": "2689a64ad62aa3d6ddbef7fdf5f81010c9b26c3a09c14c3a023506fac2d013d1",
+      "source": "ab3735743b43379d1df2343457a3fe86f00757dd",
+      "frames": {
+        ".text": 0,
+        "kprobe/trusted": 504
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "index_key": "0092a73e14f1755fb7adf2fb8f66d4addda42e8af7674d2e3e709daec915ff42",
+      "verdict": "refused",
+      "actual_loads": 0
+    }
+  ],
+  "first_refusal": {
+    "B": 79128,
+    "processed": 16777217,
+    "reason": "processing limit",
+    "source_mapping": {
+      "B": 79126,
+      "file": "/var/tmp/kprog-tmp/copyhelper114/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-1e32e014769553b584545718d77a2b9fd63b7dbd93cdbd61cac9d37129fe3947-5xct_ik0/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x42fe, 0x6a9, x86_l_6a9);",
+      "line": 13128
+    }
+  },
+  "retained_byte_tail_measurement": {
+    "diagnostic_only": true,
+    "indexed_verdict_unchanged": true,
+    "request": "post-fg2gAp",
+    "source_commit": "ccd11b241ed56b12bc98f69ec2935882d81ae974",
+    "object_sha256": "f76d72eb5b624011a19a27f5bbf4b84513e1814031cb2c4101b5073a6f007c04",
+    "log_bytes": 1073741823,
+    "captured_instruction_visits": 499592,
+    "distinct_instructions": 1637,
+    "top_branch_counts": [
+      [
+        97152,
+        1090
+      ],
+      [
+        98152,
+        969
+      ],
+      [
+        104554,
+        969
+      ],
+      [
+        104571,
+        969
+      ],
+      [
+        104583,
+        969
+      ],
+      [
+        104919,
+        969
+      ],
+      [
+        104929,
+        969
+      ],
+      [
+        105195,
+        969
+      ],
+      [
+        105241,
+        969
+      ],
+      [
+        97168,
+        969
+      ],
+      [
+        97173,
+        969
+      ],
+      [
+        97175,
+        969
+      ]
+    ]
+  },
+  "byte_copy_native": [
+    {
+      "P": "0x4468",
+      "operation": "movzx ecx,BYTE PTR [rdx+rax*1]"
+    },
+    {
+      "P": "0x446c",
+      "operation": "mov BYTE PTR [rdi+rax*1],cl"
+    }
+  ]
+}
