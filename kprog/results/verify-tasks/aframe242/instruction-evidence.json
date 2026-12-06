@@ -1,0 +1,1738 @@
+{
+  "identity": {
+    "diagnostic": true,
+    "indexed_verdict_unchanged": true,
+    "source_commit": "141536d2258ca6e536d6f09480e259a016813ba7",
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+    "probe": "do_check+0xa4",
+    "total_instruction_visits": 16777217,
+    "status_ok": true,
+    "coverage_ok": true,
+    "image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "B_sha256": "5c44e7028854be8a0c063a0f3df097bb6104a1eb08526ca3c199c80a734ce694"
+  },
+  "full_run_coverage_validated": true,
+  "counted_visits": 16777217,
+  "distinct": 25350,
+  "instruction_slots": 36002,
+  "zero_visit_slots": 10652,
+  "sequence": {
+    "sequence_gaps": 0,
+    "first_sequence": 0,
+    "last_sequence": 16777216
+  },
+  "terminal_limit_entry": 28937,
+  "terminal_mapping": {
+    "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+    "line": 56759,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);"
+  },
+  "top": [
+    {
+      "B": 35990,
+      "visits": 145909,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 69,
+        "text": "            __u32 count = (!byte || full_count) ? cursor + 1U : 0;"
+      }
+    },
+    {
+      "B": 35950,
+      "visits": 142961,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 58,
+        "text": "    bpf_for(next, 0, 4095) {"
+      }
+    },
+    {
+      "B": 35951,
+      "visits": 122900,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 58,
+        "text": "    bpf_for(next, 0, 4095) {"
+      }
+    },
+    {
+      "B": 35952,
+      "visits": 122900,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 58,
+        "text": "    bpf_for(next, 0, 4095) {"
+      }
+    },
+    {
+      "B": 35953,
+      "visits": 122900,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 74,
+        "text": "    return result;"
+      }
+    },
+    {
+      "B": 35954,
+      "visits": 119023,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 74,
+        "text": "    return result;"
+      }
+    },
+    {
+      "B": 35986,
+      "visits": 94762,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 67,
+        "text": "        dest->byte[cursor] = byte;"
+      }
+    },
+    {
+      "B": 35987,
+      "visits": 94637,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 68,
+        "text": "        if (!byte || cursor + 1U == limit) {"
+      }
+    },
+    {
+      "B": 35991,
+      "visits": 71041,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 70,
+        "text": "            result = ((__u64)count << 8) | byte;"
+      }
+    },
+    {
+      "B": 35992,
+      "visits": 71041,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 70,
+        "text": "            result = ((__u64)count << 8) | byte;"
+      }
+    },
+    {
+      "B": 35993,
+      "visits": 71041,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 70,
+        "text": "            result = ((__u64)count << 8) | byte;"
+      }
+    },
+    {
+      "B": 35995,
+      "visits": 70916,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 70,
+        "text": "            result = ((__u64)count << 8) | byte;"
+      }
+    },
+    {
+      "B": 35996,
+      "visits": 70792,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 70,
+        "text": "            result = ((__u64)count << 8) | byte;"
+      }
+    },
+    {
+      "B": 35997,
+      "visits": 70792,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 70,
+        "text": "            result = ((__u64)count << 8) | byte;"
+      }
+    },
+    {
+      "B": 31531,
+      "visits": 60833,
+      "mapping": {
+        "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+        "line": 60402,
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X0, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 32ULL);"
+      }
+    },
+    {
+      "B": 35969,
+      "visits": 55285,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 67,
+        "text": "        dest->byte[cursor] = byte;"
+      }
+    },
+    {
+      "B": 35970,
+      "visits": 51396,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 67,
+        "text": "        dest->byte[cursor] = byte;"
+      }
+    },
+    {
+      "B": 35971,
+      "visits": 51396,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 67,
+        "text": "        dest->byte[cursor] = byte;"
+      }
+    },
+    {
+      "B": 35972,
+      "visits": 51396,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 67,
+        "text": "        dest->byte[cursor] = byte;"
+      }
+    },
+    {
+      "B": 35973,
+      "visits": 51396,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 67,
+        "text": "        dest->byte[cursor] = byte;"
+      }
+    },
+    {
+      "B": 35974,
+      "visits": 51396,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 67,
+        "text": "        dest->byte[cursor] = byte;"
+      }
+    },
+    {
+      "B": 35941,
+      "visits": 48635,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 58,
+        "text": "    bpf_for(next, 0, 4095) {"
+      }
+    },
+    {
+      "B": 35942,
+      "visits": 48413,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 58,
+        "text": "    bpf_for(next, 0, 4095) {"
+      }
+    },
+    {
+      "B": 35943,
+      "visits": 48413,
+      "mapping": {
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "line": 58,
+        "text": "    bpf_for(next, 0, 4095) {"
+      }
+    }
+  ],
+  "source_groups": [
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "line": 58,
+      "text": "    bpf_for(next, 0, 4095) {",
+      "visits": 1037444,
+      "sites": [
+        [
+          35950,
+          142961
+        ],
+        [
+          35951,
+          122900
+        ],
+        [
+          35952,
+          122900
+        ],
+        [
+          35941,
+          48635
+        ],
+        [
+          35942,
+          48413
+        ],
+        [
+          35943,
+          48413
+        ],
+        [
+          35955,
+          47704
+        ],
+        [
+          35956,
+          47657
+        ],
+        [
+          35946,
+          47381
+        ],
+        [
+          35947,
+          47381
+        ],
+        [
+          35948,
+          47381
+        ],
+        [
+          35949,
+          47360
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "line": 67,
+      "text": "        dest->byte[cursor] = byte;",
+      "visits": 786075,
+      "sites": [
+        [
+          35986,
+          94762
+        ],
+        [
+          35969,
+          55285
+        ],
+        [
+          35970,
+          51396
+        ],
+        [
+          35971,
+          51396
+        ],
+        [
+          35972,
+          51396
+        ],
+        [
+          35973,
+          51396
+        ],
+        [
+          35974,
+          51396
+        ],
+        [
+          35975,
+          47381
+        ],
+        [
+          35979,
+          47381
+        ],
+        [
+          35980,
+          47381
+        ],
+        [
+          35981,
+          47381
+        ],
+        [
+          35982,
+          47381
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "line": 70,
+      "text": "            result = ((__u64)count << 8) | byte;",
+      "visits": 661661,
+      "sites": [
+        [
+          35991,
+          71041
+        ],
+        [
+          35992,
+          71041
+        ],
+        [
+          35993,
+          71041
+        ],
+        [
+          35995,
+          70916
+        ],
+        [
+          35996,
+          70792
+        ],
+        [
+          35997,
+          70792
+        ],
+        [
+          35999,
+          47300
+        ],
+        [
+          36000,
+          47300
+        ],
+        [
+          36001,
+          47300
+        ],
+        [
+          35994,
+          47256
+        ],
+        [
+          35998,
+          46882
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 0,
+      "text": "",
+      "visits": 523719,
+      "sites": [
+        [
+          15395,
+          3415
+        ],
+        [
+          15396,
+          3083
+        ],
+        [
+          15397,
+          3083
+        ],
+        [
+          15398,
+          3083
+        ],
+        [
+          14454,
+          2875
+        ],
+        [
+          14038,
+          2747
+        ],
+        [
+          14039,
+          2705
+        ],
+        [
+          14040,
+          2705
+        ],
+        [
+          14041,
+          2705
+        ],
+        [
+          13348,
+          2627
+        ],
+        [
+          30154,
+          2549
+        ],
+        [
+          16251,
+          2539
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "line": 47,
+      "text": "static __attribute__((noinline)) __u64 arm64_sim_bpf_copy_scalar8(",
+      "visits": 462558,
+      "sites": [
+        [
+          35915,
+          24618
+        ],
+        [
+          35916,
+          24330
+        ],
+        [
+          35917,
+          24330
+        ],
+        [
+          35918,
+          24330
+        ],
+        [
+          35919,
+          24330
+        ],
+        [
+          35920,
+          24330
+        ],
+        [
+          35921,
+          24330
+        ],
+        [
+          35922,
+          24330
+        ],
+        [
+          35923,
+          24330
+        ],
+        [
+          35924,
+          24330
+        ],
+        [
+          35925,
+          24330
+        ],
+        [
+          35926,
+          24330
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "line": 74,
+      "text": "    return result;",
+      "visits": 241923,
+      "sites": [
+        [
+          35953,
+          122900
+        ],
+        [
+          35954,
+          119023
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "line": 63,
+      "text": "        if ((scalar_address && address < 4096ULL) || ARM64_SIM_L_UNSPECIFIED())",
+      "visits": 197470,
+      "sites": [
+        [
+          35963,
+          47402
+        ],
+        [
+          35965,
+          47402
+        ],
+        [
+          35967,
+          47381
+        ],
+        [
+          35968,
+          47381
+        ],
+        [
+          35964,
+          7904
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "line": 61,
+      "text": "        __u8 byte = 0;",
+      "visits": 189608,
+      "sites": [
+        [
+          35959,
+          47402
+        ],
+        [
+          35960,
+          47402
+        ],
+        [
+          35961,
+          47402
+        ],
+        [
+          35962,
+          47402
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "line": 68,
+      "text": "        if (!byte || cursor + 1U == limit) {",
+      "visits": 189150,
+      "sites": [
+        [
+          35987,
+          94637
+        ],
+        [
+          35989,
+          47381
+        ],
+        [
+          35988,
+          47132
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "line": 69,
+      "text": "            __u32 count = (!byte || full_count) ? cursor + 1U : 0;",
+      "visits": 145909,
+      "sites": [
+        [
+          35990,
+          145909
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "line": 66,
+      "text": "            bpf_probe_read_kernel(&byte, sizeof(byte), (const void *)(long)address);",
+      "visits": 142143,
+      "sites": [
+        [
+          35976,
+          47381
+        ],
+        [
+          35977,
+          47381
+        ],
+        [
+          35978,
+          47381
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "line": 62,
+      "text": "        __u64 address = source + cursor;",
+      "visits": 94804,
+      "sites": [
+        [
+          35957,
+          47402
+        ],
+        [
+          35958,
+          47402
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 60402,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X0, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 32ULL);",
+      "visits": 92995,
+      "sites": [
+        [
+          31531,
+          60833
+        ],
+        [
+          31532,
+          3763
+        ],
+        [
+          31533,
+          3763
+        ],
+        [
+          31534,
+          3763
+        ],
+        [
+          31535,
+          3763
+        ],
+        [
+          31536,
+          1325
+        ],
+        [
+          31537,
+          1325
+        ],
+        [
+          31538,
+          1325
+        ],
+        [
+          31539,
+          1325
+        ],
+        [
+          31540,
+          1325
+        ],
+        [
+          31542,
+          699
+        ],
+        [
+          31543,
+          699
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 66464,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X28, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 56ULL);",
+      "visits": 57125,
+      "sites": [
+        [
+          33365,
+          4113
+        ],
+        [
+          33366,
+          3656
+        ],
+        [
+          33367,
+          3656
+        ],
+        [
+          33368,
+          3656
+        ],
+        [
+          33369,
+          3656
+        ],
+        [
+          33370,
+          3656
+        ],
+        [
+          33371,
+          3656
+        ],
+        [
+          33372,
+          3656
+        ],
+        [
+          33373,
+          3656
+        ],
+        [
+          33375,
+          1828
+        ],
+        [
+          33376,
+          1828
+        ],
+        [
+          33377,
+          1828
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 57324,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X23, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "visits": 50700,
+      "sites": [
+        [
+          31782,
+          13093
+        ],
+        [
+          31783,
+          3720
+        ],
+        [
+          31784,
+          3720
+        ],
+        [
+          31785,
+          3720
+        ],
+        [
+          31786,
+          3229
+        ],
+        [
+          31787,
+          3229
+        ],
+        [
+          31788,
+          3229
+        ],
+        [
+          31789,
+          3229
+        ],
+        [
+          31791,
+          999
+        ],
+        [
+          31792,
+          999
+        ],
+        [
+          31793,
+          999
+        ],
+        [
+          31794,
+          999
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 64896,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "visits": 47528,
+      "sites": [
+        [
+          27023,
+          6398
+        ],
+        [
+          27013,
+          4570
+        ],
+        [
+          27015,
+          4570
+        ],
+        [
+          27016,
+          4570
+        ],
+        [
+          27017,
+          4570
+        ],
+        [
+          27018,
+          4570
+        ],
+        [
+          27019,
+          4570
+        ],
+        [
+          27020,
+          4570
+        ],
+        [
+          27021,
+          4570
+        ],
+        [
+          27022,
+          4570
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 66041,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X28, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 56ULL);",
+      "visits": 44329,
+      "sites": [
+        [
+          32637,
+          2285
+        ],
+        [
+          32638,
+          1828
+        ],
+        [
+          32639,
+          1828
+        ],
+        [
+          32640,
+          1828
+        ],
+        [
+          32641,
+          1828
+        ],
+        [
+          32642,
+          1828
+        ],
+        [
+          32643,
+          1828
+        ],
+        [
+          32644,
+          1828
+        ],
+        [
+          32645,
+          1828
+        ],
+        [
+          32647,
+          1828
+        ],
+        [
+          32648,
+          1828
+        ],
+        [
+          32649,
+          1828
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 20887,
+      "text": "\t\t__u64 __a64_join_lhs = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23);",
+      "visits": 42690,
+      "sites": [
+        [
+          10573,
+          37650
+        ],
+        [
+          10574,
+          2520
+        ],
+        [
+          10575,
+          2520
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 37851,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "visits": 42121,
+      "sites": [
+        [
+          15434,
+          2911
+        ],
+        [
+          15481,
+          2540
+        ],
+        [
+          15410,
+          1668
+        ],
+        [
+          15411,
+          1668
+        ],
+        [
+          15413,
+          1668
+        ],
+        [
+          15414,
+          1668
+        ],
+        [
+          15482,
+          1587
+        ],
+        [
+          15483,
+          1587
+        ],
+        [
+          15484,
+          1587
+        ],
+        [
+          15435,
+          1498
+        ],
+        [
+          15415,
+          1292
+        ],
+        [
+          15416,
+          1292
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe235/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1436,
+      "text": "            bpf_for(next, 0, limit)",
+      "visits": 40313,
+      "sites": [
+        [
+          7522,
+          4758
+        ],
+        [
+          7523,
+          2938
+        ],
+        [
+          7524,
+          2938
+        ],
+        [
+          7517,
+          1586
+        ],
+        [
+          7518,
+          1586
+        ],
+        [
+          7519,
+          1586
+        ],
+        [
+          7520,
+          1586
+        ],
+        [
+          7521,
+          1586
+        ],
+        [
+          7532,
+          1586
+        ],
+        [
+          7533,
+          1586
+        ],
+        [
+          7535,
+          990
+        ],
+        [
+          7509,
+          918
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 64730,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "visits": 40216,
+      "sites": [
+        [
+          26966,
+          3656
+        ],
+        [
+          26968,
+          3656
+        ],
+        [
+          26969,
+          3656
+        ],
+        [
+          26970,
+          3656
+        ],
+        [
+          26971,
+          3656
+        ],
+        [
+          26972,
+          3656
+        ],
+        [
+          26973,
+          3656
+        ],
+        [
+          26974,
+          3656
+        ],
+        [
+          26975,
+          3656
+        ],
+        [
+          26976,
+          3656
+        ],
+        [
+          26977,
+          1828
+        ],
+        [
+          26978,
+          1828
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 36119,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "visits": 36766,
+      "sites": [
+        [
+          14493,
+          2412
+        ],
+        [
+          14540,
+          2085
+        ],
+        [
+          14541,
+          1501
+        ],
+        [
+          14542,
+          1501
+        ],
+        [
+          14543,
+          1501
+        ],
+        [
+          14469,
+          1499
+        ],
+        [
+          14470,
+          1499
+        ],
+        [
+          14472,
+          1499
+        ],
+        [
+          14473,
+          1499
+        ],
+        [
+          14494,
+          1457
+        ],
+        [
+          14495,
+          1123
+        ],
+        [
+          14497,
+          1123
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 61238,
+      "text": "            bpf_for(__a64_copy_iter, 0, 4095) {",
+      "visits": 35726,
+      "sites": [
+        [
+          10153,
+          1824
+        ],
+        [
+          10143,
+          1368
+        ],
+        [
+          10144,
+          1368
+        ],
+        [
+          10145,
+          1368
+        ],
+        [
+          10146,
+          1368
+        ],
+        [
+          10154,
+          1368
+        ],
+        [
+          10155,
+          1368
+        ],
+        [
+          10156,
+          1368
+        ],
+        [
+          10157,
+          1368
+        ],
+        [
+          10085,
+          1124
+        ],
+        [
+          10063,
+          912
+        ],
+        [
+          10081,
+          912
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 33914,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X23, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "visits": 35543,
+      "sites": [
+        [
+          13796,
+          2251
+        ],
+        [
+          13797,
+          1586
+        ],
+        [
+          13798,
+          1586
+        ],
+        [
+          13799,
+          1586
+        ],
+        [
+          13800,
+          1586
+        ],
+        [
+          13801,
+          1586
+        ],
+        [
+          13802,
+          1586
+        ],
+        [
+          13803,
+          1586
+        ],
+        [
+          13805,
+          1585
+        ],
+        [
+          13806,
+          1585
+        ],
+        [
+          13807,
+          1585
+        ],
+        [
+          13808,
+          1585
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 68054,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 72ULL);",
+      "visits": 34930,
+      "sites": [
+        [
+          33113,
+          9520
+        ],
+        [
+          33114,
+          5305
+        ],
+        [
+          33115,
+          5305
+        ],
+        [
+          33116,
+          1090
+        ],
+        [
+          33117,
+          914
+        ],
+        [
+          33118,
+          914
+        ],
+        [
+          33119,
+          914
+        ],
+        [
+          33120,
+          914
+        ],
+        [
+          33122,
+          914
+        ],
+        [
+          33123,
+          914
+        ],
+        [
+          33124,
+          914
+        ],
+        [
+          33125,
+          914
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 29978,
+      "text": "bpf_for(__a64_path_iter, 0, 4095) {",
+      "visits": 34157,
+      "sites": [
+        [
+          13777,
+          4087
+        ],
+        [
+          13778,
+          4087
+        ],
+        [
+          13771,
+          3169
+        ],
+        [
+          13768,
+          2585
+        ],
+        [
+          13769,
+          2503
+        ],
+        [
+          13770,
+          2503
+        ],
+        [
+          13763,
+          1877
+        ],
+        [
+          13764,
+          1877
+        ],
+        [
+          13765,
+          1877
+        ],
+        [
+          13772,
+          1585
+        ],
+        [
+          13773,
+          1584
+        ],
+        [
+          13774,
+          1584
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 24348,
+      "text": "bpf_for(__a64_path_iter, 0, 4095) {",
+      "visits": 33357,
+      "sites": [
+        [
+          12790,
+          3585
+        ],
+        [
+          12791,
+          3585
+        ],
+        [
+          12792,
+          3585
+        ],
+        [
+          12784,
+          2669
+        ],
+        [
+          12781,
+          2169
+        ],
+        [
+          12782,
+          2169
+        ],
+        [
+          12783,
+          2169
+        ],
+        [
+          12776,
+          1750
+        ],
+        [
+          12777,
+          1750
+        ],
+        [
+          12778,
+          1750
+        ],
+        [
+          12785,
+          1335
+        ],
+        [
+          12786,
+          1334
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 29690,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "visits": 33351,
+      "sites": [
+        [
+          13384,
+          2579
+        ],
+        [
+          13429,
+          2249
+        ],
+        [
+          13430,
+          1628
+        ],
+        [
+          13360,
+          1502
+        ],
+        [
+          13361,
+          1502
+        ],
+        [
+          13363,
+          1502
+        ],
+        [
+          13364,
+          1502
+        ],
+        [
+          13365,
+          1249
+        ],
+        [
+          13366,
+          1249
+        ],
+        [
+          13367,
+          1249
+        ],
+        [
+          13368,
+          1249
+        ],
+        [
+          13377,
+          1043
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 39587,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "visits": 33067,
+      "sites": [
+        [
+          16290,
+          2243
+        ],
+        [
+          16337,
+          2001
+        ],
+        [
+          16266,
+          1334
+        ],
+        [
+          16267,
+          1334
+        ],
+        [
+          16269,
+          1334
+        ],
+        [
+          16270,
+          1334
+        ],
+        [
+          16338,
+          1293
+        ],
+        [
+          16339,
+          1293
+        ],
+        [
+          16340,
+          1293
+        ],
+        [
+          16291,
+          1168
+        ],
+        [
+          16271,
+          1043
+        ],
+        [
+          16272,
+          1043
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 34204,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "visits": 32473,
+      "sites": [
+        [
+          14076,
+          2660
+        ],
+        [
+          14131,
+          2168
+        ],
+        [
+          14132,
+          1623
+        ],
+        [
+          14133,
+          1623
+        ],
+        [
+          14052,
+          1579
+        ],
+        [
+          14053,
+          1579
+        ],
+        [
+          14055,
+          1579
+        ],
+        [
+          14056,
+          1579
+        ],
+        [
+          14057,
+          1127
+        ],
+        [
+          14058,
+          1127
+        ],
+        [
+          14059,
+          1127
+        ],
+        [
+          14060,
+          1043
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 29706,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 8ULL);",
+      "visits": 31507,
+      "sites": [
+        [
+          13710,
+          4293
+        ],
+        [
+          13431,
+          1628
+        ],
+        [
+          13435,
+          1628
+        ],
+        [
+          13437,
+          1546
+        ],
+        [
+          13438,
+          1546
+        ],
+        [
+          13439,
+          1546
+        ],
+        [
+          13440,
+          1546
+        ],
+        [
+          13441,
+          1546
+        ],
+        [
+          13442,
+          1001
+        ],
+        [
+          13451,
+          1001
+        ],
+        [
+          13452,
+          1001
+        ],
+        [
+          13453,
+          1001
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe235/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-8a566e7f76c5b882e0a6a888ca4eb840460948494f3de565028f01c0f3973c43-ixr605w5/generated/trusted_arm64.bpf.c",
+      "line": 38074,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 32ULL);",
+      "visits": 31237,
+      "sites": [
+        [
+          15579,
+          1334
+        ],
+        [
+          15580,
+          1334
+        ],
+        [
+          15581,
+          1334
+        ],
+        [
+          15582,
+          1334
+        ],
+        [
+          15583,
+          1334
+        ],
+        [
+          15584,
+          1293
+        ],
+        [
+          15585,
+          1293
+        ],
+        [
+          15586,
+          1293
+        ],
+        [
+          15587,
+          1293
+        ],
+        [
+          15588,
+          1293
+        ],
+        [
+          15590,
+          1293
+        ],
+        [
+          15591,
+          1293
+        ]
+      ]
+    }
+  ]
+}
