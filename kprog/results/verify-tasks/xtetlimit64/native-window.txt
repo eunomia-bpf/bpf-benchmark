@@ -1,0 +1,125 @@
+    1d34:	48 83 c3 04          	add    $0x4,%rbx
+    1d38:	48 39 d9             	cmp    %rbx,%rcx
+    1d3b:	0f 84 f6 03 00 00    	je     2137 <generic_kprobe_process_filter+0x2137>
+    1d41:	48 8d 04 1e          	lea    (%rsi,%rbx,1),%rax
+    1d45:	48 3d e8 03 00 00    	cmp    $0x3e8,%rax
+    1d4b:	0f 86 d2 01 00 00    	jbe    1f23 <generic_kprobe_process_filter+0x1f23>
+    1d51:	45 31 e4             	xor    %r12d,%r12d
+    1d54:	41 f6 c0 02          	test   $0x2,%r8b
+    1d58:	0f 84 d3 01 00 00    	je     1f31 <generic_kprobe_process_filter+0x1f31>
+    1d5e:	41 f6 c0 01          	test   $0x1,%r8b
+    1d62:	0f 85 eb 01 00 00    	jne    1f53 <generic_kprobe_process_filter+0x1f53>
+    1d68:	41 8b 07             	mov    (%r15),%eax
+    1d6b:	40 b5 01             	mov    $0x1,%bpl
+    1d6e:	49 39 c4             	cmp    %rax,%r12
+    1d71:	74 ac                	je     1d1f <generic_kprobe_process_filter+0x1d1f>
+    1d73:	41 8b 47 10          	mov    0x10(%r15),%eax
+    1d77:	49 39 c4             	cmp    %rax,%r12
+    1d7a:	74 a3                	je     1d1f <generic_kprobe_process_filter+0x1d1f>
+    1d7c:	48 8b 3d c1 4d 00 00 	mov    0x4dc1(%rip),%rdi        # 6b44 <cwd_read_v61+0x421c>
+    1d83:	48 8b b4 24 d8 00 00 	mov    0xd8(%rsp),%rsi
+    1d8a:	00 
+    1d8b:	e8 c1 4d 00 00       	call   6b51 <cwd_read_v61+0x4229>
+    1d90:	48 85 c0             	test   %rax,%rax
+    1d93:	0f 84 62 03 00 00    	je     20fb <generic_kprobe_process_filter+0x20fb>
+    1d99:	8b 08                	mov    (%rax),%ecx
+    1d9b:	49 39 cc             	cmp    %rcx,%r12
+    1d9e:	0f 84 56 ff ff ff    	je     1cfa <generic_kprobe_process_filter+0x1cfa>
+    1da4:	8b 48 10             	mov    0x10(%rax),%ecx
+    1da7:	49 39 cc             	cmp    %rcx,%r12
+    1daa:	0f 84 4a ff ff ff    	je     1cfa <generic_kprobe_process_filter+0x1cfa>
+    1db0:	48 83 c0 10          	add    $0x10,%rax
+    1db4:	48 8b 3d c1 4d 00 00 	mov    0x4dc1(%rip),%rdi        # 6b7c <cwd_read_v61+0x4254>
+    1dbb:	48 89 c6             	mov    %rax,%rsi
+    1dbe:	e8 c1 4d 00 00       	call   6b84 <cwd_read_v61+0x425c>
+    1dc3:	48 85 c0             	test   %rax,%rax
+    1dc6:	0f 84 2f 03 00 00    	je     20fb <generic_kprobe_process_filter+0x20fb>
+    1dcc:	8b 08                	mov    (%rax),%ecx
+    1dce:	49 39 cc             	cmp    %rcx,%r12
+    1dd1:	0f 84 23 ff ff ff    	je     1cfa <generic_kprobe_process_filter+0x1cfa>
+    1dd7:	8b 48 10             	mov    0x10(%rax),%ecx
+    1dda:	49 39 cc             	cmp    %rcx,%r12
+    1ddd:	0f 84 17 ff ff ff    	je     1cfa <generic_kprobe_process_filter+0x1cfa>
+    1de3:	48 83 c0 10          	add    $0x10,%rax
+    1de7:	48 8b 3d c1 4d 00 00 	mov    0x4dc1(%rip),%rdi        # 6baf <cwd_read_v61+0x4287>
+    1dee:	48 89 c6             	mov    %rax,%rsi
+    1df1:	e8 c1 4d 00 00       	call   6bb7 <cwd_read_v61+0x428f>
+    1df6:	48 85 c0             	test   %rax,%rax
+    1df9:	0f 84 fc 02 00 00    	je     20fb <generic_kprobe_process_filter+0x20fb>
+    1dff:	8b 08                	mov    (%rax),%ecx
+    1e01:	49 39 cc             	cmp    %rcx,%r12
+    1e04:	0f 84 f0 fe ff ff    	je     1cfa <generic_kprobe_process_filter+0x1cfa>
+    1e0a:	8b 48 10             	mov    0x10(%rax),%ecx
+    1e0d:	49 39 cc             	cmp    %rcx,%r12
+    1e10:	0f 84 e4 fe ff ff    	je     1cfa <generic_kprobe_process_filter+0x1cfa>
+    1e16:	48 83 c0 10          	add    $0x10,%rax
+    1e1a:	48 8b 3d c1 4d 00 00 	mov    0x4dc1(%rip),%rdi        # 6be2 <cwd_read_v61+0x42ba>
+    1e21:	48 89 c6             	mov    %rax,%rsi
+    1e24:	e8 c1 4d 00 00       	call   6bea <cwd_read_v61+0x42c2>
+    1e29:	48 85 c0             	test   %rax,%rax
+    1e2c:	0f 84 c9 02 00 00    	je     20fb <generic_kprobe_process_filter+0x20fb>
+    1e32:	8b 08                	mov    (%rax),%ecx
+    1e34:	49 39 cc             	cmp    %rcx,%r12
+    1e37:	0f 84 bd fe ff ff    	je     1cfa <generic_kprobe_process_filter+0x1cfa>
+    1e3d:	8b 48 10             	mov    0x10(%rax),%ecx
+    1e40:	49 39 cc             	cmp    %rcx,%r12
+    1e43:	0f 84 b1 fe ff ff    	je     1cfa <generic_kprobe_process_filter+0x1cfa>
+    1e49:	48 83 c0 10          	add    $0x10,%rax
+    1e4d:	48 8b 3d c1 4d 00 00 	mov    0x4dc1(%rip),%rdi        # 6c15 <cwd_read_v61+0x42ed>
+    1e54:	48 89 c6             	mov    %rax,%rsi
+    1e57:	e8 c1 4d 00 00       	call   6c1d <cwd_read_v61+0x42f5>
+    1e5c:	48 85 c0             	test   %rax,%rax
+    1e5f:	0f 84 96 02 00 00    	je     20fb <generic_kprobe_process_filter+0x20fb>
+    1e65:	8b 08                	mov    (%rax),%ecx
+    1e67:	49 39 cc             	cmp    %rcx,%r12
+    1e6a:	0f 84 8a fe ff ff    	je     1cfa <generic_kprobe_process_filter+0x1cfa>
+    1e70:	8b 48 10             	mov    0x10(%rax),%ecx
+    1e73:	49 39 cc             	cmp    %rcx,%r12
+    1e76:	0f 84 7e fe ff ff    	je     1cfa <generic_kprobe_process_filter+0x1cfa>
+    1e7c:	48 83 c0 10          	add    $0x10,%rax
+    1e80:	48 8b 3d c1 4d 00 00 	mov    0x4dc1(%rip),%rdi        # 6c48 <cwd_read_v61+0x4320>
+    1e87:	48 89 c6             	mov    %rax,%rsi
+    1e8a:	e8 c1 4d 00 00       	call   6c50 <cwd_read_v61+0x4328>
+    1e8f:	48 85 c0             	test   %rax,%rax
+    1e92:	0f 84 63 02 00 00    	je     20fb <generic_kprobe_process_filter+0x20fb>
+    1e98:	8b 08                	mov    (%rax),%ecx
+    1e9a:	49 39 cc             	cmp    %rcx,%r12
+    1e9d:	0f 84 52 fe ff ff    	je     1cf5 <generic_kprobe_process_filter+0x1cf5>
+    1ea3:	8b 48 10             	mov    0x10(%rax),%ecx
+    1ea6:	49 39 cc             	cmp    %rcx,%r12
+    1ea9:	0f 84 46 fe ff ff    	je     1cf5 <generic_kprobe_process_filter+0x1cf5>
+    1eaf:	48 83 c0 10          	add    $0x10,%rax
+    1eb3:	48 8b 3d c1 4d 00 00 	mov    0x4dc1(%rip),%rdi        # 6c7b <cwd_read_v61+0x4353>
+    1eba:	48 89 c6             	mov    %rax,%rsi
+    1ebd:	e8 c1 4d 00 00       	call   6c83 <cwd_read_v61+0x435b>
+    1ec2:	48 85 c0             	test   %rax,%rax
+    1ec5:	4c 8b 7c 24 10       	mov    0x10(%rsp),%r15
+    1eca:	0f 84 2b 02 00 00    	je     20fb <generic_kprobe_process_filter+0x20fb>
+    1ed0:	8b 08                	mov    (%rax),%ecx
+    1ed2:	49 39 cc             	cmp    %rcx,%r12
+    1ed5:	0f 84 1a fe ff ff    	je     1cf5 <generic_kprobe_process_filter+0x1cf5>
+    1edb:	8b 48 10             	mov    0x10(%rax),%ecx
+    1ede:	49 39 cc             	cmp    %rcx,%r12
+    1ee1:	0f 84 0e fe ff ff    	je     1cf5 <generic_kprobe_process_filter+0x1cf5>
+    1ee7:	48 83 c0 10          	add    $0x10,%rax
+    1eeb:	48 8b 3d c1 4d 00 00 	mov    0x4dc1(%rip),%rdi        # 6cb3 <cwd_read_v61+0x438b>
+    1ef2:	48 89 c6             	mov    %rax,%rsi
+    1ef5:	e8 c1 4d 00 00       	call   6cbb <cwd_read_v61+0x4393>
+    1efa:	48 85 c0             	test   %rax,%rax
+    1efd:	4c 8b 7c 24 10       	mov    0x10(%rsp),%r15
+    1f02:	0f 84 f3 01 00 00    	je     20fb <generic_kprobe_process_filter+0x20fb>
+    1f08:	8b 08                	mov    (%rax),%ecx
+    1f0a:	49 39 cc             	cmp    %rcx,%r12
+    1f0d:	0f 84 e2 fd ff ff    	je     1cf5 <generic_kprobe_process_filter+0x1cf5>
+    1f13:	8b 48 10             	mov    0x10(%rax),%ecx
+    1f16:	49 39 cc             	cmp    %rcx,%r12
+    1f19:	4c 8b 7c 24 10       	mov    0x10(%rsp),%r15
+    1f1e:	e9 95 01 00 00       	jmp    20b8 <generic_kprobe_process_filter+0x20b8>
+    1f23:	45 8b 24 1b          	mov    (%r11,%rbx,1),%r12d
+    1f27:	41 f6 c0 02          	test   $0x2,%r8b
+    1f2b:	0f 85 2d fe ff ff    	jne    1d5e <generic_kprobe_process_filter+0x1d5e>
+    1f31:	8b 02                	mov    (%rdx),%eax
+    1f33:	83 ff 05             	cmp    $0x5,%edi
+    1f36:	75 09                	jne    1f41 <generic_kprobe_process_filter+0x1f41>
+    1f38:	49 39 c4             	cmp    %rax,%r12
+    1f3b:	0f 85 ef 01 00 00    	jne    2130 <generic_kprobe_process_filter+0x2130>

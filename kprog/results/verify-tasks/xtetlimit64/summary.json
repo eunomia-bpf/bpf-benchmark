@@ -1,0 +1,104 @@
+{
+  "task": "xtetlimit64",
+  "application": "tetragon",
+  "named_request_count": 14,
+  "representative_request": "x86_kvm_corpus_20261201_164031_677736-post-13aOPX",
+  "counts": {
+    "accepted_before": 0,
+    "accepted_after": 0,
+    "refused_before": 14,
+    "refused_after": 14
+  },
+  "retained_B_commit": "3c17c36b197203ab2901e8c2cf3b1bc2caaa93e7",
+  "retained_B_sha256": "6c61a2b0e2a6f0b20eb4185dbcececcdf3360d8736ff3cb2e48488f1b50bef05",
+  "retained_verdict": "refused",
+  "retained_processed": 16777217,
+  "retained_first_refusal_B": 30518,
+  "retained_native_mapping": "0x1f31",
+  "frame_bytes": 504,
+  "rounded_frame_bytes": 512,
+  "ordinary_load_verify_commit": "e23312a465d151ebdc0558343476c13021930a47",
+  "diagnostic_capture_identity": {
+    "candidate_commit": "3c17c36b197203ab2901e8c2cf3b1bc2caaa93e7",
+    "diagnostic_guest_commit": "502c22ebc7c36908a626723f9733141edf60bde9",
+    "guest_files_sha256": {
+      "kprog/verify/verify_guest.py": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+      "kprog/verify/inner_shapes.py": "0547bd04cd35cf4493e6f7e6754d2be17abd25e090d7b29ba0a6c54ca7b4e508"
+    },
+    "B_sha256": "6c61a2b0e2a6f0b20eb4185dbcececcdf3360d8736ff3cb2e48488f1b50bef05",
+    "ordinary_loads": 0,
+    "diagnostic_captures_started": 1,
+    "retained_verdict": "refused",
+    "retained_processed": 16777217,
+    "retained_first_refusal_B": 30518,
+    "native_P": "0x1f31",
+    "frame_bytes": 504,
+    "rounded_frame_bytes": 512
+  },
+  "measured_local_growth": {
+    "loop_indices": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "cache_pair_shapes": [
+      2,
+      6,
+      18,
+      54
+    ],
+    "anchors": [
+      29998,
+      30037,
+      30468,
+      30494
+    ],
+    "packed_stack_tag_joint_shapes_per_anchor": 1,
+    "conclusion": "Each next result introduces three observed abstract alternatives in this prefix. The two packed Boolean cache words account for 54 joint shapes by index 12. This is local captured growth, not attribution of all processed states."
+  },
+  "metadata": {
+    "stack_tag_words": [
+      "0x690069996969660",
+      "0x9999600099100c60",
+      "2457"
+    ],
+    "incoming_register_spill_B30037": {
+      "fp-344": {
+        "mmmm0": 168,
+        "mmmm6": 5
+      },
+      "fp-416": {
+        "0": 168,
+        "map_ptr(ks=132,vs=1)": 5
+      }
+    },
+    "after_load_B30468": {
+      "fp-344": "mmmm0",
+      "records": 173
+    },
+    "joined_B30494": {
+      "fp-344": "mmmm0",
+      "records": 345
+    },
+    "interpretation": "The incoming r12 value/tag is overwritten by P0x1f23; its alternative tag is already absent after that load. The persistent cache alternatives are data values."
+  },
+  "native_prefix_path_counts": {
+    "0x2137": 1,
+    "0x1d5e": 2,
+    "0x1f31": 2
+  },
+  "production_delta": 0,
+  "generated_B": 0,
+  "bsame_comparisons": 0,
+  "ordinary_loads": 0,
+  "new_captures": 0,
+  "vindex_mutations": 0,
+  "landed_production_commits": [],
+  "restored_source_matches": "Seven restored source paths match xtetlimit59 identity; no new production delta.",
+  "worktree_saved": "/workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit64-20261206T041538Z",
+  "worktree_removed": true,
+  "background_jobs": [],
+  "blocker": "No source-equivalent duplicate representation was established at these joins. Distinct Boolean results and zero versus loaded r12 values cannot be merged as if equal. An observable-result reduction needs its own source-lifetime proof.",
+  "next_step": "On the retained native CFG and source lifetimes, prove an accumulator reduction for res[4]: the only reads before overwrite are P0x2137/P0x213b/P0x213f/P0x2143, combined by AND at P0x214c/P0x214e/P0x2150 for ty==6 or OR at P0x2154/P0x2156/P0x2158 otherwise, then zero-tested at P0x215a. Account for loop exit length and initialization, and retain every observable effect. If the proof supports it, implement the reduction in lowering with native P unchanged, rather than replacing distinct Boolean values or changing checker limits. Keep the rounded frame <=512 B. Generate only the still-refused representative post-13aOPX with the worktree generator, compare with bsame.py, and claim/add one first load of a different unrecorded B. The existing capture needs no second capture or ordinary load."
+}
