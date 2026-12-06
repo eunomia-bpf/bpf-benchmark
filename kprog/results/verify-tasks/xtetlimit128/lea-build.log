@@ -1,0 +1,7 @@
+/workspaces/kprog-raw/xtetlimit128/lea_cases.c: In function ‘main’:
+/workspaces/kprog-raw/xtetlimit128/lea_cases.c:19:1: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   19 | for(unsigned i=0;i<10;i++)for(unsigned j=0;j<10;j++)for(unsigned k=0;k<4;k++)for(int d=-8;d<=8;d+=8){uint64_t a=inputs[i],b=inputs[j];uint64_t expected=(uint32_t)((uint64_t)(int64_t)d+a+(b<<k));assert(native(a,b,k,d)==expected);cases++;}printf("LEA32 native comparison passed: %u cases\n",cases);}
+      | ^~~
+/workspaces/kprog-raw/xtetlimit128/lea_cases.c:19:238: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   19 | for(unsigned i=0;i<10;i++)for(unsigned j=0;j<10;j++)for(unsigned k=0;k<4;k++)for(int d=-8;d<=8;d+=8){uint64_t a=inputs[i],b=inputs[j];uint64_t expected=(uint32_t)((uint64_t)(int64_t)d+a+(b<<k));assert(native(a,b,k,d)==expected);cases++;}printf("LEA32 native comparison passed: %u cases\n",cases);}
+      |                                                                                                                                                                                                                                              ^~~~~~
