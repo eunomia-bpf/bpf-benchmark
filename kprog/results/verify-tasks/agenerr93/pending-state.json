@@ -1,0 +1,34 @@
+{
+  "observed_at": "2026-12-06T04:42:21.534740+00:00",
+  "source_commit": "7358d28a0d279cbc6fa29e53e778191aa635efad",
+  "verification_commit": "7358d28a0d279cbc6fa29e53e778191aa635efad",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "B_sha256": "9078034d520aedd6d02464ec08e2b594b8bb8b5b0fe648794fb8c6eff85be4bc",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_rc": 1,
+  "claim": {
+    "claimed": true,
+    "key": "629e20300c1a73fee000950803b5df9e599c69ae15ae7845fac1b1c78de8f805",
+    "match": false,
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+    "task": "agenerr92",
+    "time": "2026-12-06T03:26:21.441878+00:00"
+  },
+  "status": "claimed-for-first-load",
+  "completion_files": {
+    "pipeline.done": false,
+    "finalize.done": false,
+    "agenerr92-000-result.tar.gz": false
+  },
+  "processes": "    PID STAT     ELAPSED COMMAND\n 410694 Ss      01:19:57 python3 /workspaces/kprog-raw/agenerr92/loadserver.py\n 412739 Ss      01:18:45 bash /workspaces/kprog-raw/agenerr92/complete.sh\n",
+  "spark_worker_pid": 1826977,
+  "relay_requests": [
+    "agenerr93-1",
+    "agenerr93-2"
+  ],
+  "new_generations": 0,
+  "new_claims": 0,
+  "new_loads": 0,
+  "server_action": "Retained for the pending result upload; command line checked.",
+  "spark_worker_state": "ended: agenerr93-1 ps exit 1"
+}
