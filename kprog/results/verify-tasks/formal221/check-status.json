@@ -1,0 +1,34 @@
+{
+  "source_commit": "f19c3868c834090956163c3961097a090f5cd22d",
+  "previous_check": {
+    "task": "formal220",
+    "exit": 2,
+    "finished": "2026-12-06T15:45:28Z",
+    "action": "read completion; no repeat"
+  },
+  "focused_builds": {
+    "read": 0,
+    "mask2": 0,
+    "action2": 0,
+    "prefix2": 0
+  },
+  "full_check": {
+    "exit": 2,
+    "started": "2026-12-06T15:59:49Z",
+    "finished": "2026-12-06T16:00:09Z",
+    "pid": 47498,
+    "running": false,
+    "errors": [
+      "error: KProgFormal/ClightRefinement/Arm64MemcpyTagSetup.lean:88:2: Tactic `constructor` failed: target is not an inductive datatype",
+      "error: KProgFormal/ClightRefinement/Arm64MemcpyFlagMemory.lean:85:24: Application type mismatch: The argument"
+    ]
+  },
+  "environment": {
+    "PATH_prefix": "/usr/local/cargo/bin",
+    "RUSTUP_HOME": "/usr/local/rustup",
+    "CARGO_HOME": "/usr/local/cargo",
+    "LEAN_NUM_THREADS": 2,
+    "CPUs": "16-19"
+  },
+  "bytecode_generation_comparison_loads": "proof migration only; no per-program bytecode generated or loaded"
+}

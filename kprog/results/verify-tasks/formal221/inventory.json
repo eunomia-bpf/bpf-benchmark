@@ -1,0 +1,193 @@
+{
+  "baseline": "5a16165de39da2690037f44f9e3cdbefeb9a7605",
+  "source_commit": "f19c3868c834090956163c3961097a090f5cd22d",
+  "proof_commits": [
+    "020c51483f05e1e7549700a864aae0edd717b4d0",
+    "8fffab57d965fd5818ef738d07ac346fd511a24a",
+    "fcd24afb652745f4e5a99c62e0728dfc47dc9155",
+    "f19c3868c834090956163c3961097a090f5cd22d"
+  ],
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "Arm64MemcpyReadOffset.lean": {
+      "before": [
+        "offset_source",
+        "offsetBody_source",
+        "mathLoop_source",
+        "mathBody_source",
+        "mathRest_source",
+        "mathHas_source",
+        "firstChoice_source",
+        "afterChoice_source",
+        "indexPair_source",
+        "afterIndex_source",
+        "afterImm_source",
+        "afterIndexZero_source",
+        "afterGuard_source",
+        "mathTail_source",
+        "basePart_source",
+        "resultPart_source",
+        "resultEnd_source",
+        "metadata_first",
+        "metadata_last",
+        "math_copy",
+        "math_prepost",
+        "math_has",
+        "math_result",
+        "execute",
+        "kept",
+        "offset_zero",
+        "address_source",
+        "add_extra",
+        "to_tag",
+        "original"
+      ],
+      "after": [
+        "offset_source",
+        "offsetBody_source",
+        "mathLoop_source",
+        "mathBody_source",
+        "mathRest_source",
+        "mathHas_source",
+        "firstChoice_source",
+        "afterChoice_source",
+        "indexPair_source",
+        "afterIndex_source",
+        "afterImm_source",
+        "afterIndexZero_source",
+        "afterGuard_source",
+        "mathTail_source",
+        "basePart_source",
+        "resultPart_source",
+        "resultEnd_source",
+        "metadata_first",
+        "metadata_last",
+        "math_copy",
+        "math_prepost",
+        "math_has",
+        "math_result",
+        "execute",
+        "kept",
+        "offset_zero",
+        "address_source",
+        "add_extra",
+        "to_tag",
+        "original"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64MemcpyStoreAction.lean": {
+      "before": [
+        "source",
+        "cases16",
+        "execute",
+        "kept"
+      ],
+      "after": [
+        "source",
+        "cases16",
+        "execute",
+        "kept"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64MemcpyStoreMask.lean": {
+      "before": [
+        "source",
+        "execute",
+        "byte_mask",
+        "observations"
+      ],
+      "after": [
+        "source",
+        "execute",
+        "byte_mask",
+        "observations"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64MemcpyStorePrefix.lean": {
+      "before": [
+        "mask_kept",
+        "outputs",
+        "execute",
+        "kept"
+      ],
+      "after": [
+        "mask_kept",
+        "outputs",
+        "execute",
+        "kept"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 42,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 36,
+  "proof_lines_removed": 24,
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Recount tracked refinement modules and anchored theorem declarations at the check source commit; compare existing names per changed module with baseline. Scoped witness sources unchanged."
+}
