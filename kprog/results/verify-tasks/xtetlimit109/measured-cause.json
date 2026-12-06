@@ -14,5 +14,42 @@
   "preceding_mask": 1023,
   "stop_is_not_a_hotspot_measurement": true,
   "btf_generated_lines_verified": 2527,
-  "diagnostic": "one full-state capture started; indexed refusal unchanged"
+  "diagnostic": "completed: guest and analysis exited zero",
+  "diagnostic_captured_visits": 568012,
+  "diagnostic_distinct_instructions": 3759,
+  "diagnostic_log_bytes": 1073741823,
+  "measured_hotspot_B": [
+    33040,
+    33041,
+    33042,
+    33043,
+    33044,
+    33045,
+    33046
+  ],
+  "measured_hotspot_visits_each": 1981,
+  "measured_hotspot_native": [
+    "0x1d2c",
+    "0x1d30"
+  ],
+  "measured_hotspot_operations": [
+    "MOVZX EAX,BPL",
+    "32-bit store at RSP+RBX+64"
+  ],
+  "observed_boolean_R4_values": [
+    "0",
+    "1",
+    "interval 0..1 with distinct scalar ids"
+  ],
+  "observed_result_word_fp16": [
+    "0x690069996969660",
+    "0x690069096969660",
+    "0x690060096969660"
+  ],
+  "observed_cursor_fp328": [
+    0,
+    4,
+    8
+  ],
+  "next_measured_lowering": "factor Boolean result storage at native P0x1d2c/P0x1d30 into the existing reduction after proving result-array uses and preserving live stack bytes"
 }
