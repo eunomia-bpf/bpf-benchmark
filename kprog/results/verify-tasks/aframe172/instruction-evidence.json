@@ -1,0 +1,12 @@
+{
+  "request": "post-m1Ugyx",
+  "prior_source": "7f1174e557fec634688639460893bd22bb6fc3ac",
+  "verdict": "refused",
+  "B_instruction": 643,
+  "processed": 1478,
+  "P_instruction": "0xd4: ldrb w9, [x24, #9]",
+  "P_end": "0x48 data; 0x4c paired len/data_len; 0x50 u32 subtraction; 0x58 data+headlen; 0x60 compare; 0x64 b.ls",
+  "cause": "B186 compares packet+34 to packet+scalar headlen rather than the equivalent data_end ABI pointer; no packet range is established",
+  "frame_bytes": 200,
+  "log": "/workspaces/kprog-raw/aframe168/results/aframe168-000/arm64_qemu_corpus_19700101_000003_297251-post-m1Ugyx.log.gz"
+}
