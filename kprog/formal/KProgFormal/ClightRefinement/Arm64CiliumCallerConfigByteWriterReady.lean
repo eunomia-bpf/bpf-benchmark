@@ -40,19 +40,19 @@ private noncomputable def entryExpr : CC.Expr := .Eaddrof
 theorem source : Arm64CiliumCallerConfigByteTagPrefix.writer =
     .Ssequence preserveLoop (.Ssequence choice post) ∧
     choice = .Sifthenelse (.Etempvar ___a64_load_preserve CC.tulong) cold call ∧
-    call = .Sset _t'775 (.Ecast (.Ebinop .Oeq (.Etempvar ___a64_l_width__4 CC.tuchar)
+    call = .Sset _t'769 (.Ecast (.Ebinop .Oeq (.Etempvar ___a64_l_width__4 CC.tuchar)
       (.Econst_int (CC.Integers.Int.repr 8) CC.tuint) CC.tint) CC.tbool) ∧
-    ∃ preserve, post = .Sifthenelse (.Etempvar _t'775 CC.tint) preserve .Sskip := ⟨rfl,rfl,rfl,_,rfl⟩
+    ∃ preserve, post = .Sifthenelse (.Etempvar _t'769 CC.tint) preserve .Sskip := ⟨rfl,rfl,rfl,_,rfl⟩
 
 private noncomputable def preserveEnv (le : CC.TempEnv) : CC.TempEnv :=
   let a := le.set ___kprog_a64_lt_op (.Vlong (31#64))
   let b := a.set ___kprog_a64_lt_tag (.Vlong (0#64))
   let c := b.set ___kprog_a64_lt_width (.Vlong (1#64))
   let d := c.set ___kprog_a64_lt_preserve (.Vlong (0#64))
-  let f := d.set _t'755 (.Vint (0#32))
+  let f := d.set _t'749 (.Vint (0#32))
   (f.set ___kprog_a64_lt_preserve (.Vlong (0#64))).set ___a64_load_preserve (.Vlong (0#64))
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (preserveEnv le).set _t'775 (.Vint (0#32))
+  (preserveEnv le).set _t'769 (.Vint (0#32))
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall none procedure e (resultEnv le) (.Kseq post k)
 
@@ -76,8 +76,8 @@ private theorem width_eq (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
       (.Econst_int (CC.Integers.Int.repr 8) CC.tuint) CC.tint) = some (.Vint (0#32)) := by
   simp only [CC.doEvalExpr,read]; rfl
 private theorem bool_cast (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'755 = some (.Vint (0#32))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'755 CC.tint) CC.tulong) =
+    (read : le.get _t'749 = some (.Vint (0#32))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'749 CC.tint) CC.tulong) =
       some (.Vlong (0#64)) := by simp only [CC.doEvalExpr,read]; rfl
 private theorem temp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (id : CC.Ident) (ty : CC.Ty) :
     CC.doEvalExpr ge e le memory (.Etempvar id ty) = le.get id := rfl
@@ -98,7 +98,7 @@ theorem gate_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
   let tagEnv := opEnv.set ___kprog_a64_lt_tag (.Vlong (0#64))
   let widthEnv := tagEnv.set ___kprog_a64_lt_width (.Vlong (1#64))
   let initialEnv := widthEnv.set ___kprog_a64_lt_preserve (.Vlong (0#64))
-  let boolEnv := initialEnv.set _t'755 (.Vint (0#32))
+  let boolEnv := initialEnv.set _t'749 (.Vint (0#32))
   have tagRead : opEnv.get ___a64_load_tag = some (.Vint (0#32)) := by
     simpa only [opEnv,CC.PTree.gso _ _ _ _ (by decide +kernel : ___kprog_a64_lt_op ≠ ___a64_load_tag)] using tag
   have widthRead : tagEnv.get ___a64_l_width__4 = some (.Vint (1#32)) := by
@@ -114,7 +114,7 @@ theorem gate_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
       CC.PTree.gso _ _ _ _ (by decide +kernel : ___kprog_a64_lt_width ≠ ___kprog_a64_lt_op),
       CC.PTree.gso _ _ _ _ (by decide +kernel : ___kprog_a64_lt_tag ≠ ___kprog_a64_lt_op),CC.PTree.gss]
   simp only [initialEnv,widthEnv,tagEnv,opEnv] at opRead
-  have currentBool : boolEnv.get _t'755 = some (.Vint (0#32)) := CC.PTree.gss _ _ _
+  have currentBool : boolEnv.get _t'749 = some (.Vint (0#32)) := CC.PTree.gss _ _ _
   have tagEval := tag_value e opEnv memory tagRead
   have widthEval := width_value e tagEnv memory widthRead
   have widthEq := width_eq e initialEnv memory currentWidth
