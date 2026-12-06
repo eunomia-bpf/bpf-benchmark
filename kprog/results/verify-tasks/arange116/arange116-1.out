@@ -1,0 +1,13 @@
+driver.pid missing
+guest.pid 7
+1833322
+done missing
+driver.log 1222
+Traceback (most recent call last):
+  File "/home/yunwei37/kprog-verify/arange115/diagnose.py", line 35, in <module>
+    identity={'diagnostic':True,'indexed_verdict_unchanged':True,'source_commit':'9fc9765c33ca89d2139013baddb64037c1319e9e','request':key,'log_level':6,'capacity':1073741823,'Image_sha256':hashlib.sha256((W/'Image').read_bytes()).hexdigest(),'verify_b_sha256':hashlib.sha256((WS/'kprog-raw/verify-arm64-20261202/bin/verify-b').read_bytes()).hexdigest(),'log_bytes':(R/'full-state.log').stat().st_size,'input_archive_sha256':hashlib.sha256(a.read_bytes()).hexdigest(),'verified_members':len(manifest['files']),'B_sha256':manifest['files']['kprog-raw/arange113/gen/'+key+'/trusted_arm64.bpf.o']}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'read_bytes'
+
+guest.log 1016
+capture_bytes 1073741823
