@@ -1,0 +1,12 @@
+{
+  "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r": {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+    "post": "post-HZ4h1r",
+    "app": "tracee",
+    "source_commit": "fb54968fbceddd6d3dfb47aefdb4d3ec8d9e0237",
+    "verify_commit": "fb54968fbceddd6d3dfb47aefdb4d3ec8d9e0237",
+    "generation": "/workspaces/kprog-raw/aframe190/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/gen.json",
+    "status": "generation-error",
+    "error": "Traceback (most recent call last):\n  File \"/var/tmp/kprog-worktrees/kprog-aframe190/kprog/trusted_service.py\", line 425, in cached_post\n    adapter(arch).specialize(native, entry, context, generated, linker)\n  File \"/var/tmp/kprog-worktrees/kprog-aframe190/kprog/arm64/trusted_specializer.py\", line 95, in specialize\n    run(frontend_command)\n  File \"/var/tmp/kprog-worktrees/kprog-aframe190/kprog/arm64/trusted_specializer.py\", line 67, in run\n    result.check_returncode()\n  File \"/usr/lib/python3.12/subprocess.py\", line 502, in check_returncode\n    raise CalledProcessError(self.returncode, self.args, self.stdout,\nsubprocess.CalledProcessError: Command '['opt-18', '-passes=function(simplifycfg),default<O2>', '/var/tmp/kprog-tmp/aframe190/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4908014423e0703141aab01903b5b94a6b45e8a32dc2a810c789bc1759542df6-sq_j0ik3/generated/trusted_arm64.bpf.unoptimized.bc', '-o', '/var/tmp/kprog-tmp/aframe190/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4908014423e0703141aab01903b5b94a6b45e8a32dc2a810c789bc1759542df6-sq_j0ik3/generated/trusted_arm64.bpf.frontend.bc']' died with <Signals.SIGABRT: 6>.\n\ncommands.jsonl:\n{\"command\": [\"/var/tmp/kprog-worktrees/kprog-aframe190/.cache/qemu-arm64-root/usr/local/bin/native-link\", \"--input\", \"/var/tmp/kprog-tmp/aframe190/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4908014423e0703141aab01903b5b94a6b45e8a32dc2a810c789bc1759542df6-sq_j0ik3/generated/request.native.o\", \"--symbol\", \"trace_security_mmap_file\", \"--mode\", \"proof\", \"--preserve-entry-abi\", \"--output\", \"/var/tmp/kprog-tmp/aframe190/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4908014423e0703141aab01903b5b94a6b45e8a32dc2a810c789bc1759542df6-sq_j0ik3/generated/trusted_arm64.proof.o\"], \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"native-link: arm64 entry=trace_security_mmap_file (25516 bytes), 1 reachable symbol(s) total\\n  - trace_security_mmap_fi"
+  }
+}
