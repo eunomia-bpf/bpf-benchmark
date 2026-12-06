@@ -52,12 +52,12 @@ theorem source : Arm64CiliumCallerConfigByteSecondDataTag.rest = .Sloop body .Sb
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kseq setMemory (.Kloop1 body .Sbreak k)
 noncomputable def resultEnv (le : CC.TempEnv) (_xdp _abi : BitVec 8) : CC.TempEnv :=
-  ((((((le.set ___a64_mrd_tag__3 (.Vint 6)).set _t'870 (.Vint (0#32))).set _t'870 (.Vint (0#32))).set
-    _t'868 (.Vint (0#32))).set _t'869 (.Vint (0#32))).set
-    _t'866 (.Vint (0#32))).set _t'867 (.Vint (0#32))
+  ((((((le.set ___a64_mrd_tag__3 (.Vint 6)).set _t'864 (.Vint (0#32))).set _t'864 (.Vint (0#32))).set
+    _t'862 (.Vint (0#32))).set _t'863 (.Vint (0#32))).set
+    _t'860 (.Vint (0#32))).set _t'861 (.Vint (0#32))
 
 private noncomputable def afterXDP (le : CC.TempEnv) (xdp : BitVec 8) : CC.TempEnv :=
-  (le.set _t'13467 (.Vint (xdp.setWidth 32))).set _t'830 (.Vint (0#32))
+  (le.set _t'13391 (.Vint (xdp.setWidth 32))).set _t'824 (.Vint (0#32))
 private theorem byte_read (e : CC.Env) (memory : CC.Mem) (block : CC.Block) (id : CC.Ident) (value : BitVec 8)
     (binding : e.get id = some (block,CC.tuchar))
     (stored : CC.Mem.load .Mint8unsigned memory block 0 = some (.Vint (value.setWidth 32))) (le : CC.TempEnv) :
@@ -76,8 +76,8 @@ private theorem abi_values (memory : CC.Mem) : ∀ value : BitVec 8,
     some (CC.Val.Vint (if value == (1#8) then 1 else (0#32)))
   decide +kernel
 private theorem abi_compare (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (value : BitVec 8)
-    (read : le.get _t'13459 = some (.Vint (value.setWidth 32))) :
-    CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Etempvar _t'13459 CC.tuchar)
+    (read : le.get _t'13383 = some (.Vint (value.setWidth 32))) :
+    CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Etempvar _t'13383 CC.tuchar)
       (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint) =
       some (.Vint (if value == (1#8) then 1 else (0#32))) := by
   simp only [CC.doEvalExpr,read,CC.typeof]
