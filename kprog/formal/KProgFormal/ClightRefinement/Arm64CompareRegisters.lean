@@ -200,7 +200,7 @@ theorem execute_caller_corresponds {initial before : CC.Mem} {entry : HeaderLoca
     (le : CC.TempEnv) (k : CC.Cont) :
     ∃ written after, ∃ finalStorage : Storage initial after entry,
       Result storage lhs rhs (Arm64ProgramEntryCompareCall.callCont initial le k) written after finalStorage ∧
-      InternalRun Arm64ProgramEntryAllocation.world 417
+      InternalRun Arm64ProgramEntryAllocation.world 419
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryMulCall.afterMul k
           (Arm64ProgramEntryAllocation.allocation initial).1 le before)
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryCompareCall.afterCompare k

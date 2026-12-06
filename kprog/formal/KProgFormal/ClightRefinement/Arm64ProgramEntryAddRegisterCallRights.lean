@@ -33,7 +33,7 @@ theorem corresponds {initial before : CC.Mem} {entry : HeaderLocal initial}
     ∃ written after, ∃ finalStorage : Storage initial after entry,
       CC.Mem.load .Mint64 after ((finalStorage.tables false).cellBlock 3) 0 = some (.Vlong (lhs + (raw + origins.stack))) ∧
       CC.Mem.load .Mint8unsigned after ((finalStorage.tables true).cellBlock 3) 0 = some (.Vint 0) ∧
-      InternalRun world 473
+      InternalRun world 475
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryAddCall.afterAdd k
           (Arm64ProgramEntryAllocation.allocation initial).1 le before)
         (.State Arm64ProgramFixture.f_arm64_execute_compile afterRegister k

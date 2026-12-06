@@ -186,7 +186,7 @@ theorem scalar (origins : Reference.Provenance.AArch64.Origins)
     (entry : le.get Arm64Program._entry = some (.Vptr b ofs))
     (source : le.get Arm64Program._src = some (.Vlong (BitVec.ofNat 64 i.val)))
     (op : le.get Arm64Program._op = some (.Vint (65#32))) :
-    InternalRun Arm64ProgramEntryLinked.ge (if tag = 4 then 103 else 85)
+    InternalRun Arm64ProgramEntryLinked.ge (if tag = 4 then 104 else 86)
       (.State Arm64Nop.handler branch k e le m)
       (.State Arm64Nop.handler tail (tailCont k) e
         (valueTemps le (Reference.Provenance.AArch64.materialize origins raw tag)) m) := by
