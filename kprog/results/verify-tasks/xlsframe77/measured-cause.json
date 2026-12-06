@@ -1,0 +1,21 @@
+{
+  "request": "post-LSEu4v",
+  "application": "tracee",
+  "candidate": "1b4f1de6d78df3ea4219081eaaad07be1372a46a",
+  "verdict": "refused",
+  "first_refusal_instruction": 3,
+  "processed": 4,
+  "instruction": "*(u64 *)(r10 -520) = r0",
+  "entry_frame_bytes": 616,
+  "entry_frame_rounded": 640,
+  "helper_frame_bytes": 9,
+  "helper_frame_rounded": 32,
+  "rounded_call_chain": 672,
+  "source_mapping": "B0-B3 are entry-frame zero initialization before the first translated native instruction. B3 has no individual P instruction. The added protected discriminator storage increased the entry frame from 464 to 616 bytes.",
+  "protected_component": "Full-width low-byte discriminator components retained by scalar_payload_layout.py at candidate 1b4f1de6d7; the prior measured discriminator load is associated with P0x1d1d (mov rcx,[rax]).",
+  "load_log": "/workspaces/kprog-raw/xlsframe76/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz",
+  "previous_indexed_verdict_reused": true,
+  "additional_loads_of_previous_B": 0,
+  "next_candidate": "48f5d5b304e54b3cee2584f0d45a34e15fb26639",
+  "next_lowering": "Move full-width numeric spill components after a local definition proof for each store. Copy chains preserve proofs; unknown entries, calls, address definitions, frame reloads, mixed-width components, and discriminator components stay on the frame."
+}
