@@ -125,7 +125,7 @@ private theorem condition_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (abi 
 private def stack : CC.Stmt :=
   .Ssequence Arm64Program.s_kprog_arm64_program_memset_27
     (.Sifthenelse (.Etempvar Arm64Program._t'67 CC.tint)
-      Arm64Program.s_kprog_arm64_program_memset_115 Arm64Program.s_kprog_arm64_program_memset_116)
+      Arm64Program.s_kprog_arm64_program_memset_111 Arm64Program.s_kprog_arm64_program_memset_112)
 
 def temps (le : CC.TempEnv) (abi : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
   ((abiTemps le abi kind).set Arm64Program._t'67 (.Vint 1)).set Arm64Program._t'67 (.Vint 1)
@@ -134,7 +134,7 @@ set_option maxHeartbeats 2000000 in
 private theorem stack_select (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (tagged : le.get Arm64Program.___a64_mwr_tag = some (.Vint ((4#8).setWidth 32))) :
     InternalRun world 9 (.State handler stack k e le m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_115 k e
+      (.State handler Arm64Program.s_kprog_arm64_program_memset_111 k e
         ((le.set Arm64Program._t'67 (.Vint 1)).set Arm64Program._t'67 (.Vint 1)) m) := by
   unfold stack
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
@@ -144,7 +144,7 @@ private theorem stack_select (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC
   refine .step (mid := .State handler .Sskip (.Kseq (.Sset Arm64Program._t'67
       (.Ecast (.Etempvar Arm64Program._t'67 CC.tint) CC.tbool))
       (.Kseq (.Sifthenelse (.Etempvar Arm64Program._t'67 CC.tint)
-        Arm64Program.s_kprog_arm64_program_memset_115 Arm64Program.s_kprog_arm64_program_memset_116) k)) e (le.set Arm64Program._t'67 (.Vint 1)) m)
+        Arm64Program.s_kprog_arm64_program_memset_111 Arm64Program.s_kprog_arm64_program_memset_112) k)) e (le.set Arm64Program._t'67 (.Vint 1)) m)
     trivial (CC.doStep_sound _ _ _ _ ?_) ?_
   · simp only [CC.doStep, CC.doEvalExpr, tagged, CC.Cop.semCast, CC.Cop.classifyCast,
       CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp,
@@ -157,7 +157,7 @@ private theorem stack_select (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC
   refine .step trivial (CC.doStep_sound _ _ _ _ rfl) ?_
   refine .step (mid := .State handler .Sskip
     (.Kseq (.Sifthenelse (.Etempvar Arm64Program._t'67 CC.tint)
-      Arm64Program.s_kprog_arm64_program_memset_115 Arm64Program.s_kprog_arm64_program_memset_116) k) e
+      Arm64Program.s_kprog_arm64_program_memset_111 Arm64Program.s_kprog_arm64_program_memset_112) k) e
     ((le.set Arm64Program._t'67 (.Vint 1)).set Arm64Program._t'67 (.Vint 1)) m)
     trivial (CC.doStep_sound _ _ _ _ ?_) ?_
   · simp only [CC.doStep, CC.doEvalExpr, CC.PTree.gss]
@@ -175,7 +175,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry
     (header : CC.Mem.load CC.Mptr m entry 704 = some (.Vptr abi 0))
     (value : CC.Mem.load .Mint8unsigned m abi 0 = some (.Vint (kind.setWidth 32))) :
     InternalRun world 20 (.State handler Arm64MemsetArmSelect.abi k e le m)
-      (.State handler Arm64Program.s_kprog_arm64_program_memset_115 k e (temps le abi kind) m) := by
+      (.State handler Arm64Program.s_kprog_arm64_program_memset_111 k e (temps le abi kind) m) := by
   have carried : (readTemps le abi kind).get Arm64Program.___a64_mwr_tag = some (.Vint ((4#8).setWidth 32)) := by
     have byteOther : Arm64Program._t'175 ≠ Arm64Program.___a64_mwr_tag := by decide +kernel
     have rootOther : Arm64Program._t'174 ≠ Arm64Program.___a64_mwr_tag := by decide +kernel

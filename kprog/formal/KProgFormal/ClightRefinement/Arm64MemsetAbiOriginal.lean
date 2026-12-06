@@ -49,8 +49,8 @@ theorem original {initial before pointerWritten markWritten markAfter constantWr
       CC.Mem.load .Mint8unsigned constantAfter tagsLocal.block (i.val : Int) = some (.Vint 0))
     (k : CC.Cont) :
     ∃ current : Arm64ProducerRegisterStorage.Storage initial (Arm64MemsetSource.allocation constantAfter).2 entry,
-      InternalRun world 298 (.Callstate (.Internal handler) [.Vptr entry.block 0] k constantAfter)
-        (.State handler Arm64Program.s_kprog_arm64_program_memset_115
+      InternalRun world 302 (.Callstate (.Internal handler) [.Vptr entry.block 0] k constantAfter)
+        (.State handler Arm64Program.s_kprog_arm64_program_memset_111
           (Arm64MemsetTagRead.continuation
             (Arm64MemsetLoop.writeCont (.Kseq Arm64MemsetLoop.effects (Arm64MemsetSource.continuation k))))
           (Arm64MemsetSource.allocation constantAfter).1
