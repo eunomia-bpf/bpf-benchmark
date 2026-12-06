@@ -1,6 +1,7 @@
 import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigLdpMrtTag
 
 set_option Elab.async false
+set_option maxRecDepth 4096
 
 namespace KProgFormal.ClightRefinement.Arm64CiliumCallerConfigLdpMrtSecond
 open Arm64CiliumCallerUnit
@@ -17,7 +18,6 @@ private structure Parts where
   addr : CC.Stmt
   offAdd : CC.Stmt
   tagLoop : CC.Stmt
-  srcLoop : CC.Stmt
   switch : CC.Stmt
   setTag : CC.Stmt
 private noncomputable def parts : Parts := by
@@ -35,9 +35,8 @@ private noncomputable def parts : Parts := by
     let r2 ← peel b1[1]! ``CC.Stmt.Ssequence 2
     let r3 ← peel r2[1]! ``CC.Stmt.Ssequence 2
     let r4 ← peel r3[1]! ``CC.Stmt.Ssequence 2
-    let r5 ← peel r4[1]! ``CC.Stmt.Ssequence 2
     Lean.Elab.Tactic.closeMainGoal `actual_ldp_second_tag_parts
-      (← Lean.Meta.mkAppM ``Parts.mk #[a[0]!,r1[1]!,c[1]!,loop[0]!,b1[0]!,r2[0]!,r3[0]!,r4[0]!,r5[0]!,r5[1]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[a[0]!,r1[1]!,c[1]!,loop[0]!,b1[0]!,r2[0]!,r3[0]!,r4[0]!,r4[1]!])
 private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_ldp_second_tag_part (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
@@ -48,14 +47,15 @@ noncomputable def body : CC.Stmt := by run_tac cache (← `(parts.body))
 noncomputable def addr : CC.Stmt := by run_tac cache (← `(parts.addr))
 noncomputable def offAdd : CC.Stmt := by run_tac cache (← `(parts.offAdd))
 noncomputable def tagLoop : CC.Stmt := by run_tac cache (← `(parts.tagLoop))
-noncomputable def srcLoop : CC.Stmt := by run_tac cache (← `(parts.srcLoop))
+/-- The current source omits the separate data-source selection phase. -/
+noncomputable def srcLoop : CC.Stmt := .Sskip
 noncomputable def switch : CC.Stmt := by run_tac cache (← `(parts.switch))
 noncomputable def setTag : CC.Stmt := by run_tac cache (← `(parts.setTag))
 
-theorem source : body = .Ssequence addr (.Ssequence offAdd (.Ssequence tagLoop (.Ssequence srcLoop (.Ssequence switch setTag)))) := rfl
+theorem source : body = .Ssequence addr (.Ssequence offAdd (.Ssequence tagLoop (.Ssequence switch setTag))) := rfl
 
 noncomputable def afterSrc : CC.Stmt := .Ssequence switch setTag
-noncomputable def afterTag : CC.Stmt := .Ssequence srcLoop afterSrc
+noncomputable def afterTag : CC.Stmt := afterSrc
 noncomputable def afterOff : CC.Stmt := .Ssequence tagLoop afterTag
 noncomputable def afterAddr : CC.Stmt := .Ssequence offAdd afterOff
 /-- The continuation of the loop of the second value's tag computation. -/
@@ -94,17 +94,17 @@ theorem off_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
 private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_tag_cells = some (table,CC.tarray (CC.tptr CC.tuchar) 31))
     (slot : CC.Mem.load .Mint64 memory table 152 = some (CC.Val.Vptr cell 0))
-    (le : CC.TempEnv) (reg : le.get ___a64_l_reg__163 = some (CC.Val.Vlong 19)) :
+    (le : CC.TempEnv) (reg : le.get ___a64_l_reg__167 = some (CC.Val.Vlong 19)) :
     CC.doEvalExpr ge e le memory (.Ederef
   (.Ebinop .Oadd (.Evar ___a64_tag_cells (CC.tarray (CC.tptr CC.tuchar) 31))
-    (.Ecast (.Etempvar ___a64_l_reg__163 CC.tulong) CC.tuchar) (CC.tptr (CC.tptr CC.tuchar))) (CC.tptr CC.tuchar)) = some (CC.Val.Vptr cell 0) := by
+    (.Ecast (.Etempvar ___a64_l_reg__167 CC.tulong) CC.tuchar) (CC.tptr (CC.tptr CC.tuchar))) (CC.tptr CC.tuchar)) = some (CC.Val.Vptr cell 0) := by
   simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true,reg]
   change CC.Mem.load .Mint64 memory table 152 = _
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 1))
-    (le : CC.TempEnv) (read : le.get _t'13227 = some (CC.Val.Vptr cell 0)) :
-    CC.doEvalExpr ge e le memory (.Ederef (.Etempvar _t'13227 (CC.tptr CC.tuchar)) CC.tuchar) = some (CC.Val.Vint 1) := by
+    (le : CC.TempEnv) (read : le.get _t'13843 = some (CC.Val.Vptr cell 0)) :
+    CC.doEvalExpr ge e le memory (.Ederef (.Etempvar _t'13843 (CC.tptr CC.tuchar)) CC.tuchar) = some (CC.Val.Vint 1) := by
   simp only [CC.doEvalExpr,read]
   exact stored
 private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
@@ -112,8 +112,8 @@ private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
 
 /-- The temporaries of the first value's tag read (register 19, tag 1). -/
 noncomputable def tagEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
-  let a := (le.set ___a64_l_reg__163 (.Vlong 19)).set _t'13227 (.Vptr cell 0)
-  let b := ((a.set _t'13228 (.Vint 1)).set _t'1075 (.Vint 1)).set _t'1075 (.Vint 1)
+  let a := (le.set ___a64_l_reg__167 (.Vlong 19)).set _t'13843 (.Vptr cell 0)
+  let b := ((a.set _t'13844 (.Vint 1)).set _t'1137 (.Vint 1)).set _t'1137 (.Vint 1)
   b.set ___a64_mrt_tag__5 (.Vint 1)
 
 theorem tag_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (table cell : CC.Block) (k : CC.Cont)
@@ -126,8 +126,7 @@ theorem tag_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (table cell : C
       pointer_value e memory table cell tableBinding slot,
       tag_value e memory cell tag] []
 
-noncomputable def srcEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (((le.set _t'1078 (.Vint 0)).set _t'1077 (.Vint 1)).set ___kprog_a64_md_tag__5 (.Vint 1)).set ___a64_mrt_src__5 (.Vint 1)
+noncomputable def srcEnv (le : CC.TempEnv) : CC.TempEnv := le
 
 /-- Tag 1 with width 8 selects the ABI-context source of the value tag. -/
 theorem src_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
@@ -157,10 +156,10 @@ private theorem local_byte (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (id 
 private theorem cell_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_cells = some (table,CC.tarray (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)) 31))
     (slot : CC.Mem.load .Mint64 memory table 152 = some (.Vptr cell 0))
-    (le : CC.TempEnv) (reg : le.get ___a64_l_reg__165 = some (.Vlong 19)) :
+    (le : CC.TempEnv) (reg : le.get ___a64_l_reg__169 = some (.Vlong 19)) :
     CC.doEvalExpr ge e le memory (.Ederef
   (.Ebinop .Oadd (.Evar ___a64_cells (CC.tarray (CC.tptr (CC.Ty.Tunion _arm64_sim_gpr CC.noattr)) 31))
-    (.Ecast (.Etempvar ___a64_l_reg__165 CC.tulong) CC.tuchar)
+    (.Ecast (.Etempvar ___a64_l_reg__169 CC.tulong) CC.tuchar)
     (CC.tptr (CC.tptr (CC.Ty.Tunion _arm64_sim_gpr CC.noattr))))
   (CC.tptr (CC.Ty.Tunion _arm64_sim_gpr CC.noattr))) = some (CC.Val.Vptr cell 0) := by
   simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true,reg]
@@ -168,8 +167,8 @@ private theorem cell_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block
   exact slot
 private theorem ptr_value (e : CC.Env) (memory : CC.Mem) (cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs)
     (stored : CC.Mem.load .Mint64 memory cell 0 = some (.Vptr ctx ofs))
-    (le : CC.TempEnv) (read : le.get _t'13217 = some (.Vptr cell 0)) :
-    CC.doEvalExpr ge e le memory (.Efield (.Ederef (.Etempvar _t'13217 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
+    (le : CC.TempEnv) (read : le.get _t'13832 = some (.Vptr cell 0)) :
+    CC.doEvalExpr ge e le memory (.Efield (.Ederef (.Etempvar _t'13832 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
       (.Tunion _arm64_sim_gpr CC.noattr)) _ptr (CC.tptr CC.tvoid)) = some (.Vptr ctx ofs) := by
   simp only [CC.doEvalExpr,read,CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,cell_lookup,pointer_layout]
   change CC.Mem.load .Mint64 memory cell 0 = _
@@ -211,16 +210,16 @@ private noncomputable def swParts : SwParts := by
       unless node.isAppOfArity ctor arity do throwError "actual label20 value-tag switch changed"
       pure node.getAppArgs
     let original ← Lean.Elab.Term.elabTerm (← `(switch)) none
-    let sw ← peel original ``CC.Stmt.Sswitch 2
-    let l0 ← peel sw[1]! ``CC.LStmts.LScons 3
-    let l1 ← peel l0[2]! ``CC.LStmts.LScons 3
-    let c1 ← peel l1[1]! ``CC.Stmt.Ssequence 2
-    let aa ← peel c1[0]! ``CC.Stmt.Ssequence 2
+    let dispatch ← peel original ``CC.Stmt.Ssequence 2
+    let outer ← peel dispatch[1]! ``CC.Stmt.Sifthenelse 3
+    let fallback ← peel outer[2]! ``CC.Stmt.Ssequence 2
+    let tagged ← peel fallback[1]! ``CC.Stmt.Sifthenelse 3
+    let aa ← peel tagged[1]! ``CC.Stmt.Ssequence 2
     let ifk ← peel aa[1]! ``CC.Stmt.Sifthenelse 3
     let e ← peel ifk[2]! ``CC.Stmt.Ssequence 2
     let e2 ← peel e[1]! ``CC.Stmt.Ssequence 2
     Lean.Elab.Tactic.closeMainGoal `actual_ldp_switch_parts
-      (← Lean.Meta.mkAppM ``SwParts.mk #[sw[0]!,l1[2]!,l1[1]!,aa[0]!,aa[1]!,e[0]!,e2[0]!,e2[1]!])
+      (← Lean.Meta.mkAppM ``SwParts.mk #[outer[0]!,Lean.mkConst ``CC.LStmts.LSnil,tagged[1]!,aa[0]!,aa[1]!,e[0]!,e2[0]!,e2[1]!])
 noncomputable def labels2 : CC.LStmts := by run_tac cache (← `(swParts.labels2))
 noncomputable def case1 : CC.Stmt := by run_tac cache (← `(swParts.case1))
 noncomputable def setKind : CC.Stmt := by run_tac cache (← `(swParts.setKind))
@@ -231,18 +230,19 @@ noncomputable def abi : CC.Stmt := by run_tac cache (← `(swParts.abi))
 noncomputable def restSeq : CC.Stmt := CC.seqOfLabeledStatement labels2
 
 
-theorem sw_source : case1 = .Ssequence (.Ssequence setKind ifKind) .Sbreak := rfl
+theorem sw_source : case1 = .Ssequence setKind ifKind := rfl
 
-/-- The source switch selects the ABI-context case (source 1); the ABI kind is
-not 2, so the context offset is cleared and the context-pointer computation follows. -/
+/-- The tag and width dispatch selects the ABI-context case; ABI kind 0 clears
+    the context offset before the context-pointer computation. -/
 theorem sw_enter (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (abiB : CC.Block)
     (abiBinding : e.get ___a64_sim_abi_kind = some (abiB,CC.tuchar))
     (abiRead : CC.Mem.load .Mint8unsigned memory abiB 0 = some (.Vint 0))
-    (src : le.get ___a64_mrt_src__5 = some (.Vint 1)) :
+    (tag : le.get ___a64_mrt_tag__5 = some (.Vint 1))
+    (width : le.get ___a64_l_width__6 = some (.Vint 8)) :
     ∃ n, InternalRun ge n (.State procedure switch k e le memory)
-      (.State procedure context (.Kseq abi (.Kseq .Sbreak (.Kseq restSeq (.Kswitch k)))) e
-        ((le.set _t'13212 (.Vint 0)).set ___a64_mrt_context_off__5 (.Vlong (0#64))) memory) := by
-  ldp_walk [] [CC.PTree.gss,local_byte e _ memory _ abiB _ abiBinding abiRead] [src]
+      (.State procedure context (.Kseq abi k) e
+        (((((((le.set _t'1157 (.Vint 0)).set _t'1157 (.Vint 0)).set _t'1155 (.Vint 1)).set _t'1156 (.Vint 1)).set _t'13827 (.Vint 0)).set ___a64_mrt_context_off__5 (.Vlong (0#64)))) memory) := by
+  ldp_walk [] [CC.PTree.gss,local_byte e _ memory _ abiB _ abiBinding abiRead] [tag,width]
 
 /-- With the XDP program, the X19 context pointer minus the helper context is 0. -/
 theorem context_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
