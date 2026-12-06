@@ -18,6 +18,8 @@ private structure Parts where
   biasRead : CC.Stmt
   indexSet : CC.Stmt
   rest : CC.Stmt
+  tagIndexCopy : CC.Stmt
+  widthRest : CC.Stmt
   widthCopy : CC.Stmt
   valueAction : CC.Stmt
   maskSetup : CC.Stmt
@@ -39,12 +41,13 @@ private def parts : Parts := by
     let body ← peel loop.getAppArgs[0]!
     let index ← peel body[0]!
     let rest ← peel body[1]!
-    let valueAction ← peel rest[1]!
+    let widthRest ← peel rest[1]!
+    let valueAction ← peel widthRest[1]!
     let mask ← peel valueAction[0]!
     let actionRest ← peel valueAction[1]!
     let action ← peel actionRest[0]!
     Lean.Elab.Tactic.closeMainGoal `actual_memset_store_route
-      (← Lean.Meta.mkAppM ``Parts.mk #[loop.getAppArgs[0]!,body[0]!,index[0]!,index[1]!,body[1]!,rest[0]!,rest[1]!,valueAction[0]!,mask[0]!,mask[1]!,valueAction[1]!,actionRest[0]!,action[1]!,actionRest[1]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[loop.getAppArgs[0]!,body[0]!,index[0]!,index[1]!,body[1]!,rest[0]!,rest[1]!,widthRest[0]!,widthRest[1]!,valueAction[0]!,mask[0]!,mask[1]!,valueAction[1]!,actionRest[0]!,action[1]!,actionRest[1]!])
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
@@ -56,6 +59,8 @@ private def indexSetup : CC.Stmt := by run_tac cachePart (← `(parts.indexSetup
 private def biasRead : CC.Stmt := by run_tac cachePart (← `(parts.biasRead))
 private def indexSet : CC.Stmt := by run_tac cachePart (← `(parts.indexSet))
 private def rest : CC.Stmt := by run_tac cachePart (← `(parts.rest))
+private def tagIndexCopy : CC.Stmt := by run_tac cachePart (← `(parts.tagIndexCopy))
+private def widthRest : CC.Stmt := by run_tac cachePart (← `(parts.widthRest))
 private def widthCopy : CC.Stmt := by run_tac cachePart (← `(parts.widthCopy))
 private def valueAction : CC.Stmt := by run_tac cachePart (← `(parts.valueAction))
 private def maskSetup : CC.Stmt := by run_tac cachePart (← `(parts.maskSetup))
@@ -77,7 +82,8 @@ def storeBody : CC.Stmt := by
 private theorem source : Arm64MemsetLossSetup.store = .Sloop body .Sbreak := rfl
 private theorem body_source : body = .Ssequence indexSetup rest := rfl
 private theorem index_source : indexSetup = .Ssequence biasRead indexSet := rfl
-private theorem rest_source : rest = .Ssequence widthCopy valueAction := rfl
+private theorem rest_source : rest = .Ssequence tagIndexCopy widthRest := rfl
+private theorem width_rest_source : widthRest = .Ssequence widthCopy valueAction := rfl
 private theorem value_action_source : valueAction = .Ssequence maskSetup actionRest := rfl
 private theorem mask_source : maskSetup = .Ssequence maskChoice valueSet := rfl
 private theorem action_rest_source : actionRest = .Ssequence actionSetup guard := rfl
@@ -94,7 +100,8 @@ private theorem value_mask (byte : BitVec 8) : byte.setWidth 64 &&& (255#64) = b
 
 private def biasTemps (le : CC.TempEnv) : CC.TempEnv := le.set Arm64Program._t'153 (.Vlong 96)
 private def tailTemps (le : CC.TempEnv) (i : Fin 16) (byte : BitVec 8) : CC.TempEnv :=
-  (((le.set Arm64Program.___a64_stw_index (.Vlong (Arm64MemsetStackAction.index i))).set
+  ((((le.set Arm64Program.___a64_stw_index (.Vlong (Arm64MemsetStackAction.index i))).set
+    Arm64Program.___a64_stw_tag_index (.Vlong (Arm64MemsetStackAction.index i))).set
     Arm64Program.___a64_stw_width (.Vint 1)).set Arm64Program._t'25 (.Vlong 255)).set
     Arm64Program.___a64_stw_value (.Vlong (byte.setWidth 64))
 
@@ -124,11 +131,11 @@ private theorem tail (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (
     (hoff : le.get Arm64Program.___a64_loss_off = some (.Vlong (lossOffset i)))
     (hwidth : le.get Arm64Program.___a64_loss_width = some (.Vint 1))
     (hvalue : le.get Arm64Program.___a64_loss_value = some (.Vlong (byte.setWidth 64))) :
-    InternalRun world 14 (.State handler indexSet (.Kseq rest (continuation k)) e le m)
+    InternalRun world 17 (.State handler indexSet (.Kseq rest (continuation k)) e le m)
       (.State handler Arm64MemsetStackAction.source (actionCont k) e (tailTemps le i byte) m) := by
   apply internalRun_of_steps
-  · simp +decide [InternalPath,InternalState,steps,indexSet,rest_source,value_action_source,mask_source,action_rest_source,action_source,widthCopy,
-      maskChoice,valueSet,Arm64Program.s_kprog_arm64_program_memset_30,
+  · simp +decide [InternalPath,InternalState,steps,indexSet,rest_source,width_rest_source,tagIndexCopy,value_action_source,mask_source,action_rest_source,action_source,widthCopy,
+      maskChoice,valueSet,Arm64Program.s_kprog_arm64_program_memset_29,
       CC.doStep,CC.doEvalExpr,hbias,hoff,hwidth,hvalue,CC.PTree.gss,CC.PTree.gso,
       CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,
       CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semAnd,CC.Cop.semCast,CC.Cop.classifyCast,
@@ -138,8 +145,8 @@ private theorem tail (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (
       CC.Integers.Int64.add,CC.Integers.MI.add,CC.Integers.Int64.and,CC.Integers.MI.and,index_add,value_mask,
       CC.Integers.Int.repr,CC.Integers.Int64.repr,CC.Integers.MI.repr,CC.Integers.Int.zero_ext,
       CC.Integers.MI.zero_ext,CC.Integers.Int.cmpu,CC.Integers.MI.cmpu,CC.Integers.Int.unsigned,CC.Integers.MI.unsigned]
-  · simp +decide [steps,tailTemps,actionCont,continuation,CC.E0,CC.Eapp,indexSet,rest_source,value_action_source,mask_source,action_rest_source,action_source,widthCopy,
-      maskChoice,valueSet,Arm64Program.s_kprog_arm64_program_memset_30,
+  · simp +decide [steps,tailTemps,actionCont,continuation,CC.E0,CC.Eapp,indexSet,rest_source,width_rest_source,tagIndexCopy,value_action_source,mask_source,action_rest_source,action_source,widthCopy,
+      maskChoice,valueSet,Arm64Program.s_kprog_arm64_program_memset_29,
       CC.doStep,CC.doEvalExpr,hbias,hoff,hwidth,hvalue,CC.PTree.gss,CC.PTree.gso,
       CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,
       CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semAnd,CC.Cop.semCast,CC.Cop.classifyCast,
@@ -160,7 +167,7 @@ theorem prepare {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (hoff : le.get Arm64Program.___a64_loss_off = some (.Vlong (lossOffset i)))
     (hwidth : le.get Arm64Program.___a64_loss_width = some (.Vint 1))
     (hvalue : le.get Arm64Program.___a64_loss_value = some (.Vlong (byte.setWidth 64))) :
-    InternalRun world 19 (.State handler Arm64MemsetLossSetup.store k e le m)
+    InternalRun world 22 (.State handler Arm64MemsetLossSetup.store k e le m)
       (.State handler Arm64MemsetStackAction.source (actionCont k) e (preparedTemps le i byte) m) := by
   have off : (biasTemps le).get Arm64Program.___a64_loss_off = some (.Vlong (lossOffset i)) := by
     simpa +decide only [biasTemps,CC.PTree.gso] using hoff
@@ -223,7 +230,7 @@ theorem temps_loop (le : CC.TempEnv) (i : Fin 16) (byte : BitVec 8) :
     (temps le i byte).get Arm64Program.___a64_lib_byte = le.get Arm64Program.___a64_lib_byte := by
   refine ⟨?_,?_,?_⟩ <;> simp +decide only [temps,Arm64MemsetStackAction.temps,preparedTemps,tailTemps,biasTemps,CC.PTree.gso]
 
-/-- The original store loop reaches the real tag-word/byte store body in37
+/-- The original store loop reaches the real tag-word/byte store body in40
 transitions at every original offset, retaining its genuine bias read,
 index/value assignments, action selector/cast/guard and saved continuation. -/
 theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
@@ -233,7 +240,7 @@ theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (hoff : le.get Arm64Program.___a64_loss_off = some (.Vlong (lossOffset i)))
     (hwidth : le.get Arm64Program.___a64_loss_width = some (.Vint 1))
     (hvalue : le.get Arm64Program.___a64_loss_value = some (.Vlong (byte.setWidth 64))) :
-    InternalRun world 37 (.State handler Arm64MemsetLossSetup.store k e le m)
+    InternalRun world 40 (.State handler Arm64MemsetLossSetup.store k e le m)
       (.State handler storeBody (continuation k) e (temps le i byte) m) := by
   have prepared := prepare view e le k i byte hentry hoff hwidth hvalue
   have width : (preparedTemps le i byte).get Arm64Program.___a64_stw_width = some (.Vint 1) := by
