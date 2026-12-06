@@ -44,7 +44,7 @@ theorem execute_rights {initial before : CC.Mem} {entry : HeaderLocal initial}
     ∃ written after, ∃ finalStorage : Storage initial after entry,
       CC.Mem.load .Mint64 after ((finalStorage.tables false).cellBlock 3) 0 = some (.Vlong (lhs + (raw + origins.stack))) ∧
       CC.Mem.load .Mint8unsigned after ((finalStorage.tables true).cellBlock 3) 0 = some (.Vint 0) ∧
-      InternalRun world 471 (.Callstate (.Internal Arm64Nop.handler) (arguments entry.block) k before)
+      InternalRun world 477 (.Callstate (.Internal Arm64Nop.handler) (arguments entry.block) k before)
         (.Returnstate .Vundef k after) ∧
       Arm64Registers.Represents addresses origins (fun r => r.val) before.nextblock after (.Vptr entry.block 0)
         (Arm64RegisterWrite.nativeUpdate native 3 (lhs + (raw + origins.stack)) false) ∧
@@ -174,7 +174,7 @@ theorem execute {initial before : CC.Mem} {entry : HeaderLocal initial}
     ∃ written after, ∃ finalStorage : Storage initial after entry,
       CC.Mem.load .Mint64 after ((finalStorage.tables false).cellBlock 3) 0 = some (.Vlong (lhs + (raw + origins.stack))) ∧
       CC.Mem.load .Mint8unsigned after ((finalStorage.tables true).cellBlock 3) 0 = some (.Vint 0) ∧
-      InternalRun world 471 (.Callstate (.Internal Arm64Nop.handler) (arguments entry.block) k before)
+      InternalRun world 477 (.Callstate (.Internal Arm64Nop.handler) (arguments entry.block) k before)
         (.Returnstate .Vundef k after) ∧
       Arm64Registers.Represents addresses origins (fun r => r.val) before.nextblock after (.Vptr entry.block 0)
         (Arm64RegisterWrite.nativeUpdate native 3 (lhs + (raw + origins.stack)) false) ∧

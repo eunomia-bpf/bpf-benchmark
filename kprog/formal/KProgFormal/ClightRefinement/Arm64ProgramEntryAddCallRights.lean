@@ -29,7 +29,7 @@ theorem corresponds {initial before : CC.Mem} {entry : HeaderLocal initial}
       CC.Mem.load .Mint64 after ((finalStorage.tables false).cellBlock 2) 0 =
         some (.Vlong (storage.spValue + (16#64))) ∧
       CC.Mem.load .Mint8unsigned after ((finalStorage.tables true).cellBlock 2) 0 = some (.Vint (4#32)) ∧
-      InternalRun world 338
+      InternalRun world 342
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryMovCall.afterKeep k
           (Arm64ProgramEntryAllocation.allocation initial).1 le before)
         (.State Arm64ProgramFixture.f_arm64_execute_compile afterAdd k
