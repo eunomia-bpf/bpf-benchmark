@@ -1,0 +1,18 @@
+Arm64 source-cursor candidate verdicts
+
+Candidate a2d35892f683aa950233d4b6a1c27c6a12e8b985 (Carry arm64 scalar-tail kernel reads through a source cursor) remains unlanded. arange117 completed generation, comparison, two first loads, index additions and worktree cleanup. generation-exit.txt, comparison-exit.txt, submission-exit.txt and worktree-drop-exit.txt are all zero; cleanup.done is complete. Its saved candidate is /workspaces/kprog-raw/worktrees-saved/kprog-arange117-20261206T053837Z/. This receipt records the completed measured-refusal endpoint requested by arange118.
+
+Both B objects differ from their retained arange113 objects under bsame.py. Each original claim returned 1 (reserved), each B received one first load in a 16 GiB arm64 KVM guest, and each refusal was added to the shared index by arange117. Read-only index lookups in this session report retained refused with matching_loads=1 for both request contexts. arange118 generated zero programs and loaded zero programs. The load source is a2d35892f6, including kprog/verify; context files preserve verify-b SHA256 3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c, and Spark identity files preserve the guest and verification-file hashes.
+
+| Request id | Candidate verdict | Processed / limit | Endpoint B | Native P |
+| --- | --- | --- | --- | --- |
+| 3JT6pR | refused | 16,777,217 / 16,777,216 | 167668 | 0xc68 |
+| 7d0EC6 | refused | 16,777,217 / 16,777,216 | 167668 | 0xc68 |
+
+Both logs report the processing limit and stack depth 416+0. Generation records a 432-byte main frame, a 24-byte helper frame and a rounded combined frame of 480 bytes. The B instruction is r0 = *(u8 *)(r3 +346), with R3 a map value for .bss.kprog_stac (496 bytes). BTF line information assigns B167664 through B167684 to generated line 55139, the 32-bit load from architectural SP+168. The native-source mapping identifies P0xc68, ldr w8,[sp,#168]; disassembly of each candidate's retained proof object independently confirms encoding b940abe8 at that address. The endpoint is the instruction where processing stopped; the log alone does not identify the region responsible for most state visits. instruction-evidence.json retains the exact mapping, source line, disassembly, generation identities, log hashes and indexed verdict keys. assess.py reproduces the read-only assessment from retained files, and vlog.txt preserves the concise checker summaries.
+
+Counts for this named range cohort, before -> after: Tetragon 0/15 -> 0/15; Tracee 0/6 -> 0/6; representatives 0/2 -> 0/2. The nineteen other requests remain ungenerated because the representative landing condition is unmet. B at 9fc9765c33 keeps its earlier refusals at B165635 / P0xbf8; B at a2d35892f6 now has its own refusals at B167668 / P0xc68.
+
+Exact next step: run one full-state diagnostic for the retained 3JT6pR B at a2d35892f6 using the arm64 agenerr21 capture path, keeping its indexed refusal unchanged. Histogram state visits by B, map the leading instructions through retained BTF, and inspect B167664-B167684 (SP+168 byte assembly) alongside the measured leaders. Select the next lowering change from those state measurements while preserving native memory, register, tag, helper and fault effects. After a measured change, generate only 3JT6pR and 7d0EC6, compare with these retained objects, and claim/load/add only different B once. Land on a representative gain before generating the nineteen remaining requests.
+
+Blocker to landing: both candidate representatives remain refused at the processing limit. No arange118 background jobs or task worktree remain. No production files changed in this step.
