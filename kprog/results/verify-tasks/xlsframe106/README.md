@@ -1,10 +1,7 @@
-Tracee post-LSEu4v: before 0/1 accepted; after on landed source 0/1 accepted. Recorded x86 baseline 299/385; application totals belong to the census.
-Production candidates (unlanded):
-202aa3773d Restore measured Tracee lowering for byte-copy iteration analysis (saved predecessor chain 0f8f8de78e, 43d8952263, 6ae32bf723, 26f3953e05, 21032bca62).
-d9ad69347a Derive native byte-copy exits from the numeric iterator.
-Eleven focused tests pass. The 735 byte-copy comparisons check ordered reads and stores, counts, first-zero exits, recovered faults, zero/maximum bounds and overlapping buffers against a native-loop reference.
-Previous B at 21032bca62: refused at B304536, processed=16777217, frame=504 B, rounded chain=512 B; vlog summary retained; zero repeated loads.
-Current candidate: generation running. New verdict pending; no claim or load yet. The pipeline compares with xlsframe105 using bsame.py, checks the rounded chain <=512 B, then uses the shared verdict index. Same or retained B keeps its verdict; busy skips. A changed B claimed by this call gets one stock-checker load outside the generation process memory limit, followed by indexed verdict recording.
-Background: pipeline PID 607915; generation PID 607918. Started 2026-12-06T23:20:38Z. Prior generation took 910.7 seconds; generation expected around 23:36Z, complete pipeline approximately 23:45Z (duration may vary). Outputs: /workspaces/kprog-raw/xlsframe106/pipeline-status.json, gen/, bsame.log, frames.log, verdicts/, summary.log, land.log or drop.log. Automatic final receipt commit follows completion.
-Exact next step: After pipeline completion, read pipeline-status.json and summary.log without repeating a claim or load. Confirm landing on acceptance. On refusal map the new first stop to P and diagnose that B once if the processing limit persists. The pipeline saves and drops the worktree when there is no accepted gain.
-Blockers: current verdict pending; no landed acceptance gain.
+Tracee post-LSEu4v: before 0/1 accepted; after on landed source 0/1 accepted. Recorded x86 baseline 299/385; full application totals belong to the census.
+Candidate d9ad69347ac1f9a3b12aa9ae1f0840e83a9233bd: counted byte-copy iteration to the proven native bound, with count and last byte published at exits. Ordered recovered reads, writes, first-zero exit and native count remain. Eleven focused tests pass, including 735 byte-copy comparisons covering zero and maximum bounds, faults and overlap.
+Outcome: changed B refused; one load; indexed. Candidate verdict: refused. Frame: {'object': '/workspaces/kprog-raw/xlsframe106/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o', 'frames': {'.text': {'bytes': 0, 'rounded': 0}, 'kprobe/trusted': {'bytes': 504, 'rounded': 512}}, 'rounded_chain': 512}. Error: none. Production landed: False.
+Previous B at 21032bca62 remains refused at B304536, 16,777,217 processed instructions, frame 504 B, rounded chain 512 B. Its load is not repeated.
+Exact next step: Read summary.log and map this candidate first refusal to native P using its retained BTF and source. If at the processing limit, diagnose the newly generated B once and change only the measured instruction region. Do not repeat the indexed load.
+Blockers: no landed acceptance gain.
+Background: pipeline finished; no generation or load job remains. Raw evidence: /workspaces/kprog-raw/xlsframe106.
