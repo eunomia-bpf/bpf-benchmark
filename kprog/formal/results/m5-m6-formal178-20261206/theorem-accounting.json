@@ -1,0 +1,152 @@
+{
+  "changed_modules": {
+    "Arm64CiliumCallerConfigLdpReadHead": [
+      "source",
+      "body_source",
+      "enter",
+      "mbo_run",
+      "setOff_run",
+      "pointer_value",
+      "tag_value",
+      "reg_value",
+      "tag_run",
+      "tagEnv_memory_tag",
+      "tagEnv_frame",
+      "src_run",
+      "xdp_value",
+      "route_run",
+      "enterSeq",
+      "skipSeq",
+      "head"
+    ],
+    "Arm64CiliumCallerConfigLdpXdpPointer": [
+      "source",
+      "reg_value",
+      "eq32",
+      "lt31",
+      "cell_value",
+      "cell_lookup",
+      "pointer_layout",
+      "ptr_value",
+      "cast_pointer",
+      "pointer_run"
+    ],
+    "Arm64CiliumCallerConfigLdpXdpCall": [
+      "source",
+      "helper_value",
+      "offset_value",
+      "pointerEnv_ptr",
+      "pointerEnv_off",
+      "pointerEnv_width",
+      "offset_value",
+      "ge0",
+      "lt24",
+      "lt8",
+      "fits",
+      "reach",
+      "callEnv_ctx",
+      "call_ready",
+      "callEnv_width",
+      "finish",
+      "enterSeq",
+      "skipSeq",
+      "execute"
+    ]
+  },
+  "preserved": true,
+  "commits": [
+    {
+      "stage": "ldp-readhead",
+      "commit": "35766ec9a4864d434034f515d51e73c936d75d51",
+      "application_counts": {
+        "Cilium": {
+          "modules": 571,
+          "theorems": 4787
+        },
+        "BCC": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Katran": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "OTel": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tetragon": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tracee": {
+          "modules": 0,
+          "theorems": 0
+        }
+      },
+      "theorem_names_preserved": true
+    },
+    {
+      "stage": "ldp-xdp-pointer",
+      "commit": "d2a526bda85c140b76a0780d2f78b408194136f6",
+      "application_counts": {
+        "Cilium": {
+          "modules": 571,
+          "theorems": 4787
+        },
+        "BCC": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Katran": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "OTel": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tetragon": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tracee": {
+          "modules": 0,
+          "theorems": 0
+        }
+      },
+      "theorem_names_preserved": true
+    },
+    {
+      "stage": "ldp-xdp-call",
+      "commit": "184c7be4a6380a10e2f8877c0165d4774f48d6f7",
+      "application_counts": {
+        "Cilium": {
+          "modules": 571,
+          "theorems": 4787
+        },
+        "BCC": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Katran": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "OTel": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tetragon": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tracee": {
+          "modules": 0,
+          "theorems": 0
+        }
+      },
+      "theorem_names_preserved": true
+    }
+  ]
+}
