@@ -1,0 +1,51 @@
+{
+  "task": "xtetlimit96",
+  "request": "post-13aOPX",
+  "source_commit": "c8ed5f5ae42a5b35d3a5b63eba54548422904bd7",
+  "B_sha256": "788e1dae90782ea47b67ca10ad54714c401d9a720c750677a6fae21db19082a4",
+  "verdict": "refused",
+  "processed": 16777217,
+  "processing_limit": 16777216,
+  "frame_bytes": 504,
+  "first_stop_B": 37458,
+  "instruction": {
+    "opcode": 123,
+    "destination_register": 10,
+    "source_register": 6,
+    "offset": -320,
+    "immediate": 0,
+    "operation": "store reconstructed cursor to stack"
+  },
+  "native_P": "0x21a4",
+  "native_operation": "mov eax,r10d",
+  "btf_source_line": 16939,
+  "rendered_source_line": 16938,
+  "BTF_generated_lines_matched": 2706,
+  "BTF_unmatched_lines": 0,
+  "BTF_bracketing_records": [
+    {
+      "B": 37457,
+      "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+      "line": 16939,
+      "source": "\t  X86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)__cursor, X86_WIDTH_32); }",
+      "rendered_line": 16938,
+      "candidate_lines": [
+        16938
+      ],
+      "P": "0x21a4"
+    },
+    {
+      "B": 37459,
+      "file": "/var/tmp/kprog-tmp/xtetlimit95/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d06110862ade8dcbfda2c5b3c8e193a3d9f571673e1bbb91333d08d33ba5e708-2oh9mwnb/generated/trusted_x86.bpf.c",
+      "line": 16940,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_R10, X86_WIDTH_32, 0, 0);",
+      "rendered_line": 16940,
+      "candidate_lines": [
+        16940
+      ],
+      "P": "0x21a4"
+    }
+  ],
+  "interpretation": "The processing limit is reached at the reconstructed cursor store before the first native cursor read. The frame remains within 512 bytes. This stop location does not attribute cumulative processing work to one instruction.",
+  "next_step": "Use one state-log diagnostic for this indexed B, if no diagnostic already exists; count states at B37452-B37460 and map the measured signatures at P0x21a4 before selecting the next semantics-preserving lowering change. Keep all native comparisons, modulo-2^32 behavior and stack lifetime."
+}
