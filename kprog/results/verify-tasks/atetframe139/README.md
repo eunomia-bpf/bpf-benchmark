@@ -6,7 +6,7 @@ Generation completed on the task worktree with ARM64 target BTF, CPUs 8-19, two 
 
 Measured first candidate:
 - Tetragon post-BZEDvA: frame 672 -> 640 bytes, 228321 instructions. First direct access beyond 512 is B306 at -600. Its nearest BTF source is the native P load represented by ARM64_OP_LOAD, X23 from X22 + 63, matching the predecessor P0x4c record. Local objects: 19 / 176 bytes; spill objects: 58 / 460 bytes; four bytes of alignment padding. Relative to the predecessor, local storage falls by 32 bytes and spill count is unchanged. frame-evidence.json retains the exact source record and each object. Its first ordinary verdict is refused at B306 after 568 processed instructions.
-- Tracee post-TNNfTY: frame 448 -> 380 bytes, 35593 instructions; 19 local objects / 184 bytes and 25 spill objects / 196 bytes. The new B was refused at B34685 after 1582 processed instructions: invalid func unknown#-1. ELF evidence is an unrelocated call with immediate -1. Its retained accepted B remains accepted.
+- Tracee post-TNNfTY: frame 448 -> 380 bytes, 35593 instructions; 19 local objects / 184 bytes and 25 spill objects / 196 bytes. The new B was refused at B34685 after 1582 processed instructions: invalid func unknown#-1. ELF evidence is an unrelocated call with immediate -1, the existing ARM64_SIM_L_UNSUPPORTED_OPCODE path (arm64_sim_local_bpf.h:1881). The instruction and source records are retained; that path was not changed or removed. Its retained accepted B remains accepted.
 
 The next committed candidate, b02813f3c0, omits operand-provenance refinements on pure destinations that are overwritten by the same native instruction. The source analysis found 254 such writes, including 155 MOV, 35 LDP and 20 LDR destinations. Aliased input registers, memory bases/indexes, MOVK and BFI retain their input facts. Native instructions and their output tags are unchanged. This addresses the ordinary-array provenance lifetime contribution measured in atetframe136. Its frame and verdict remain pending generation.
 
@@ -16,7 +16,7 @@ Named landed counts, accepted/total: Tetragon 0/1 -> 0/1; Tracee 1/1 -> 1/1. BCC
 
 Generation and load state:
 - Generation 2: PID 747051; /workspaces/kprog-raw/atetframe139/generate2.log, generate2.rc and gen2/. Started 2026-12-06 08:27 UTC; expected finish approximately 08:35-08:40 UTC, using the first generation's 421-second measurement as an estimate.
-- HTTP server PID 746261, port 20139, log server.log. Its first-load archive was consumed and the result archive uploaded. The server can now be stopped.
+- HTTP server PID 746261, port 20139, log server.log. Its first-load archive was consumed and the result archive uploaded. The server was stopped after result collection.
 - Spark relay request /workspaces/.agent-state/kprog-lanes/coordinator/spark-relay/req/atetframe139-1.sh was consumed; inspect spark-relay/res/atetframe139-1.out and .rc for its worker PID. Its detached worker uses a 16 GiB guest, with no generation memory limit. Spark worker PID 1886920 completed and uploaded its results; the two first verdicts are now indexed.
 - Worktree /var/tmp/kprog-worktrees/kprog-atetframe139 is retained for the running generation. It must be landed or saved/dropped within its three-hour TTL.
 
