@@ -1,0 +1,51 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "0d9a8cf0b7638dea903e5a277610cc95119bb9c6",
+  "status": "refused",
+  "processed": 16777217,
+  "first_stop": 455848,
+  "source": {
+    "B": 455847,
+    "section": ".text",
+    "file": "/var/tmp/kprog-worktrees/kprog-xframe127/kprog/x86/x86_sim_local_bpf.h",
+    "text": "                __x86_sim_stack_arena.q[i / 8U] =",
+    "line": 865
+  },
+  "last_caller": {
+    "B": 67611,
+    "source": {
+      "B": 67611,
+      "section": "kprobe/trusted",
+      "file": "/var/tmp/kprog-tmp/xframe127/next/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-1dcb8966d57d071f7bca718a401ad50c34e09a8f8b7414e2aad9928d9a26c73d-yuqv3tei/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_POP, X86_R12, X86_REG_NONE, X86_WIDTH_64, 0, 0);",
+      "line": 5245
+    },
+    "log": "67611: (18) r1 = 0xffff8c9587934130   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=248)"
+  },
+  "resolved_caller": {
+    "P": "0x157c",
+    "instruction": "pop    r12",
+    "line": 5244
+  },
+  "source_line": 5245,
+  "source_text_matched": true,
+  "combined_rounded_frame": 480,
+  "ordinary_loads_this_task": 0,
+  "diagnostic_pid": 103260,
+  "pipeline_pid": 106275,
+  "candidate_commit": "d61770bca3",
+  "proposed_helper": [
+    {
+      "commit": "working",
+      "stack_bytes": 248,
+      "helper_slots": 1939,
+      "conditional_jumps": 5
+    },
+    {
+      "commit": "bitset",
+      "stack_bytes": 248,
+      "helper_slots": 1855,
+      "conditional_jumps": 5
+    }
+  ]
+}
