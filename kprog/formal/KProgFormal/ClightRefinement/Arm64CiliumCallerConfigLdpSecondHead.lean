@@ -69,7 +69,7 @@ theorem source : rest = .Ssequence setV1 afterV1 ∧ afterV1 = .Ssequence ifSeco
     secLoop = .Sloop body .Sbreak ∧
     body = .Ssequence mbo (.Ssequence setOff (.Ssequence tagLoop
       (.Ssequence (.Ssequence prep route) setV0))) ∧
-    route = .Sifthenelse (.Etempvar _t'1087 CC.tint) (.Sloop xdp .Sbreak) elseRoute := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+    route = .Sifthenelse (.Etempvar _t'1079 CC.tint) (.Sloop xdp .Sbreak) elseRoute := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 noncomputable def afterTag : CC.Stmt := .Ssequence (.Ssequence prep route) setV0
 noncomputable def afterOff : CC.Stmt := .Ssequence tagLoop afterTag
@@ -119,8 +119,8 @@ private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bl
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 1))
-    (le : CC.TempEnv) (read : le.get _t'13921 = some (CC.Val.Vptr cell 0)) :
-    CC.doEvalExpr ge e le memory (.Ederef (.Etempvar _t'13921 (CC.tptr CC.tuchar)) CC.tuchar) = some (CC.Val.Vint 1) := by
+    (le : CC.TempEnv) (read : le.get _t'13845 = some (CC.Val.Vptr cell 0)) :
+    CC.doEvalExpr ge e le memory (.Ederef (.Etempvar _t'13845 (CC.tptr CC.tuchar)) CC.tuchar) = some (CC.Val.Vint 1) := by
   simp only [CC.doEvalExpr,read]
   exact stored
 
@@ -129,8 +129,8 @@ private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
 
 /-- Register 19 (tag 1) read through the tag table sets the memory tag. -/
 noncomputable def tagEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
-  let a := (le.set ___a64_l_reg__152 (.Vlong 19)).set _t'13921 (.Vptr cell 0)
-  let b := ((a.set _t'13922 (.Vint 1)).set _t'1043 (.Vint 1)).set _t'1043 (.Vint 1)
+  let a := (le.set ___a64_l_reg__152 (.Vlong 19)).set _t'13845 (.Vptr cell 0)
+  let b := ((a.set _t'13846 (.Vint 1)).set _t'1035 (.Vint 1)).set _t'1035 (.Vint 1)
   b.set ___a64_memory_tag__5 (.Vint 1)
 
 /-- Register 19 reads its tag 1 through the tag table. -/
@@ -147,7 +147,7 @@ theorem tag_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (table cell : C
 theorem tagEnv_memory_tag (le : CC.TempEnv) (cell : CC.Block) :
     (tagEnv le cell).get ___a64_memory_tag__5 = some (.Vint 1) := CC.PTree.gss _ _ _
 theorem tagEnv_frame (le : CC.TempEnv) (cell : CC.Block) (id : CC.Ident)
-    (a : id ≠ ___a64_l_reg__152) (b : id ≠ _t'13921) (c : id ≠ _t'13922) (d : id ≠ _t'1043)
+    (a : id ≠ ___a64_l_reg__152) (b : id ≠ _t'13845) (c : id ≠ _t'13846) (d : id ≠ _t'1035)
     (f : id ≠ ___a64_memory_tag__5) : (tagEnv le cell).get id = le.get id := by
   simp only [tagEnv,CC.PTree.gso _ _ _ _ f.symm,CC.PTree.gso _ _ _ _ d.symm,CC.PTree.gso _ _ _ _ c.symm,
     CC.PTree.gso _ _ _ _ b.symm,CC.PTree.gso _ _ _ _ a.symm]
@@ -163,7 +163,7 @@ theorem src_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
   ldp_walk [] [CC.PTree.gss] [width,mtag]
 
 noncomputable def routeEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'13920 (.Vint 1)).set _t'1087 (.Vint 1)
+  (le.set _t'13844 (.Vint 1)).set _t'1079 (.Vint 1)
 
 private theorem xdp_value (e : CC.Env) (memory : CC.Mem) (block : CC.Block)
     (binding : e.get ___a64_sim_is_xdp = some (block,CC.tuchar))
