@@ -29,7 +29,7 @@ for row in rows:
  if claim.returncode==0:
   results.append({'request':short,'status':json.loads(claim.stdout)['verdict'],'action':'retained'});continue
  if claim.returncode==3:
-  results.append({'request':short,'status':'busy','action':'deferred'});continue
+  results.append({'request':short,'status':'busy','action':'skip-busy'});continue
  assert claim.returncode==1,claim.stdout+claim.stderr
  req=RAW/(short+'-request.tsv');req.write_text('\t'.join(row)+'\n');out=RAW/('load-'+short)
  env=dict(os.environ,REQ=str(req),INNER=str(RAW/'inner'))
