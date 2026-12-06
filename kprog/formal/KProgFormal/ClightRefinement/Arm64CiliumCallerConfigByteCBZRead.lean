@@ -96,7 +96,7 @@ theorem helper {m before : CC.Mem} {wordCells : Cells false m} {tagCells : Cells
     (wordSlots : ∀ i : Fin 31,CC.Mem.load .Mint64 before words.block (8*(i.val : Int)) = some (.Vptr (wordCells.block i) 0))
     (tagSlots : ∀ i : Fin 31,CC.Mem.load .Mint64 before tags.block (8*(i.val : Int)) = some (.Vptr (tagCells.block i) 0))
     (k : CC.Cont) :
-    InternalRun ge 74
+    InternalRun ge 76
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read) [.Vptr entry.block 0,.Vlong (9#64)] k effect.after)
       (.Returnstate (.Vlong (byte.setWidth 64)) (CC.callCont k) effect.after) :=
   Arm64RegisterReads.gpr_read_nonrelative_bound ge Arm64CiliumCallerMOVReaders.layout (fun _ => none)

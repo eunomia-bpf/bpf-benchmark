@@ -141,7 +141,7 @@ private theorem call_step (before memory : CC.Mem) (entry : CC.Block) (length : 
       CC.Integers.MI.eq,CC.Integers.MI.zero] using binding.2
   · rfl
 
-/-- Each original register call includes the real 74-step scalar reader and
+/-- Each original register call includes the real 76-step scalar reader and
 the return to its exact memset continuation; its heap remains unchanged. -/
 theorem scalar_read (before memory : CC.Mem) (entry frontier : CC.Block) (length : Bool)
     (le : CC.TempEnv) (k : CC.Cont) (value : BitVec 64)

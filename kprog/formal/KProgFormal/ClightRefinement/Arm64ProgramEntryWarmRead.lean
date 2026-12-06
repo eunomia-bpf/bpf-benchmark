@@ -14,7 +14,7 @@ theorem read (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Pr
     (native : Reference.AArch64.State)
     (represented : Arm64Registers.Represents addresses origins (fun r => r.val) frontier memory (.Vptr b ofs) native)
     (cache : Arm64RegisterReads.WarmEntryCache false frontier memory (.Vptr b ofs) origins.stack) :
-    InternalRun world 72
+    InternalRun world 76
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read) [.Vptr b ofs, .Vlong (32#64)] k memory)
       (.Returnstate (.Vlong (Reference.AArch64.sp native)) (CC.callCont k) memory) := by
   obtain ⟨offset, observed, bits⟩ := represented.sp
@@ -29,7 +29,7 @@ theorem all_behaviors (addresses : Arm64Registers.PointerOrigins) (origins : Ref
     (frontier b : CC.Block) (ofs : CC.Integers.Ptrofs) (memory : CC.Mem) (native : Reference.AArch64.State)
     (represented : Arm64Registers.Represents addresses origins (fun r => r.val) frontier memory (.Vptr b ofs) native)
     (cache : Arm64RegisterReads.WarmEntryCache false frontier memory (.Vptr b ofs) origins.stack) :
-    InternalRun world 72
+    InternalRun world 76
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read) [.Vptr b ofs, .Vlong (32#64)] .Kstop memory)
       (.Returnstate (.Vlong (Reference.AArch64.sp native)) .Kstop memory) ∧
     (∀ trace other, CC.Star (CC.Step2 world)

@@ -19,7 +19,7 @@ theorem read_nonrelative (addresses : Arm64Registers.PointerOrigins)
       some (value, .Vint (tag.setWidth 32)))
     (represented : Arm64Registers.ValueRep addresses value raw)
     (notStack : tag ≠ 4) (notReturn : tag ≠ 10) :
-    InternalRun Arm64NumericProgram.ge 74
+    InternalRun Arm64NumericProgram.ge 76
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
         [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k memory)
       (.Returnstate value (CC.callCont k) memory) :=
@@ -34,7 +34,7 @@ theorem read_scalar_bound (world : CC.CGenv) (layout : Arm64RegisterReads.GprLay
     (addresses : Arm64Registers.PointerOrigins) (i : Fin 31) (bits : BitVec 64) (k : CC.Cont)
     (word : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock i) 0 = some (.Vlong bits))
     (tag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint 0)) :
-    InternalRun world 74
+    InternalRun world 76
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
         [.Vptr entry.block 0, .Vlong (BitVec.ofNat 64 i.val)] k memory)
       (.Returnstate (.Vlong bits) (CC.callCont k) memory) := by
@@ -51,7 +51,7 @@ theorem read_scalar {m memory : CC.Mem} {entry : Arm64Producer.HeaderLocal m}
     (addresses : Arm64Registers.PointerOrigins) (i : Fin 31) (bits : BitVec 64) (k : CC.Cont)
     (word : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock i) 0 = some (.Vlong bits))
     (tag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint 0)) :
-    InternalRun Arm64NumericProgram.ge 74
+    InternalRun Arm64NumericProgram.ge 76
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
         [.Vptr entry.block 0, .Vlong (BitVec.ofNat 64 i.val)] k memory)
       (.Returnstate (.Vlong bits) (CC.callCont k) memory) :=
@@ -64,7 +64,7 @@ theorem read_after_write {m before after : CC.Mem} {entry : Arm64Producer.Header
     {i : Fin 31} {bits : BitVec 64} {narrow : Bool}
     (result : Arm64RegisterWrite.Result storage i bits narrow after)
     (addresses : Arm64Registers.PointerOrigins) (k : CC.Cont) :
-    InternalRun Arm64NumericProgram.ge 74
+    InternalRun Arm64NumericProgram.ge 76
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
         [.Vptr entry.block 0, .Vlong (BitVec.ofNat 64 i.val)] k after)
       (.Returnstate (.Vlong (Arm64RegisterWrite.written narrow bits)) (CC.callCont k) after) := by
@@ -98,7 +98,7 @@ theorem read_scalar_corresponds {m memory : CC.Mem} {entry : Arm64Producer.Heade
     (tag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint 0))
     (represented : Arm64Registers.Represents addresses origins (fun r => r.val)
       memory.nextblock memory (.Vptr entry.block 0) s) :
-    InternalRun Arm64NumericProgram.ge 74
+    InternalRun Arm64NumericProgram.ge 76
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
         [.Vptr entry.block 0, .Vlong (BitVec.ofNat 64 i.val)] k memory)
       (.Returnstate (.Vlong (Reference.AArch64.gpr s i)) (CC.callCont k) memory) := by

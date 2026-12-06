@@ -78,11 +78,11 @@ theorem read_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (m : CC.Me
     (addresses : Arm64Registers.PointerOrigins) (value : CC.Val) (raw : BitVec 64) (tag : BitVec 8)
     (observed : Arm64EntryMemory.gpr frontier m (.Vptr entry 0) 12 = some (value,.Vint (tag.setWidth 32)))
     (represented : Arm64Registers.ValueRep addresses value raw) (notStack : tag ≠ 4) (notReturn : tag ≠ 10) :
-    InternalRun ge (1 + 74 + 1) (.State procedure readCall k e le m)
+    InternalRun ge (1 + 76 + 1) (.State procedure readCall k e le m)
       (.State procedure .Sskip k e (le.set _t'1370 value) m) := by
   have body := Arm64RegisterReads.gpr_read_nonrelative_bound ge Arm64CiliumCallerMOVReaders.layout addresses frontier entry 0 12 m
     (.Kcall (some _t'1370) procedure e le k) value raw tag observed represented notStack notReturn
   rw [readCall_source]
-  exact call_into e le m k _ _ 74 value free Arm64CiliumCallerConfigLdpAddCalls.read_lookup rfl (args12 e le m entry entryBinding) body
+  exact call_into e le m k _ _ 76 value free Arm64CiliumCallerConfigLdpAddCalls.read_lookup rfl (args12 e le m entry entryBinding) body
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigLdpCmpCalls
