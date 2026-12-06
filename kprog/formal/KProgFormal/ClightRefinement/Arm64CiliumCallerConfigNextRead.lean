@@ -28,14 +28,14 @@ private noncomputable def entryExpr : CC.Expr := .Eaddrof
   (.Evar ___a64_entry (.Tstruct _kprog_arm64_entry CC.noattr)) (CC.tptr (.Tstruct _kprog_arm64_entry CC.noattr))
 
 theorem source : Arm64CiliumCallerConfigNextALU.lhs = .Ssequence call save ∧
-    call = .Scall (some _t'1530) (.Evar _kprog_arm64_program_read readerType)
+    call = .Scall (some _t'1516) (.Evar _kprog_arm64_program_read readerType)
       [entryExpr,.Econst_int (9#32) CC.tuint] ∧
-    save = .Sset ___a64_alu_lhs__1 (.Etempvar _t'1530 CC.tulong) := ⟨rfl,rfl,rfl⟩
+    save = .Sset ___a64_alu_lhs__1 (.Etempvar _t'1516 CC.tulong) := ⟨rfl,rfl,rfl⟩
 
 noncomputable def resultEnv (le : CC.TempEnv) (value : CC.Val) : CC.TempEnv :=
-  (le.set _t'1530 value).set ___a64_alu_lhs__1 value
+  (le.set _t'1516 value).set ___a64_alu_lhs__1 value
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'1530) procedure e le (.Kseq save k)
+  .Kcall (some _t'1516) procedure e le (.Kseq save k)
 
 /-- The original label34 read executes the actual complete support-unit reader.
 It retains either the observed scalar or the represented block pointer. -/
@@ -50,7 +50,7 @@ theorem execute (world : CC.CGenv) (layout : Arm64RegisterReads.GprLayout world)
     (observed : Arm64EntryMemory.gpr frontier memory (.Vptr entry 0) 9 = some (value,.Vint (tag.setWidth 32)))
     (represented : Arm64Registers.ValueRep addresses value raw)
     (notStack : tag ≠ 4) (notReturn : tag ≠ 10) :
-    InternalRun world 79 (.State procedure Arm64CiliumCallerConfigNextALU.lhs k e le memory)
+    InternalRun world 81 (.State procedure Arm64CiliumCallerConfigNextALU.lhs k e le memory)
       (.State procedure .Sskip k e (resultEnv le value) memory) := by
   have enter : InternalRun world 1
       (.State procedure Arm64CiliumCallerConfigNextALU.lhs k e le memory)

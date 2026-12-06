@@ -32,7 +32,7 @@ private noncomputable def selectorType : CC.Ty := .Tfunction [CC.tulong] CC.tuch
 
 theorem source : Arm64CiliumCallerConfigNextALU.rhs = .Sloop body .Sbreak ∧
     body = .Ssequence call choice ∧
-    call = .Scall (some _t'1536) (.Evar _kprog_arm64_alu_source selectorType)
+    call = .Scall (some _t'1522) (.Evar _kprog_arm64_alu_source selectorType)
       [.Econst_int (6#32) CC.tuint] := ⟨rfl,rfl,rfl⟩
 
 private theorem selector_executes (world : CC.CGenv) (m : CC.Mem) (k : CC.Cont) :
@@ -67,9 +67,9 @@ theorem selector (world : CC.CGenv) (m : CC.Mem) (k : CC.Cont) :
 
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'1536 (.Vint 1)).set ___a64_alu_rhs__1 (.Vlong 34)
+  (le.set _t'1522 (.Vint 1)).set ___a64_alu_rhs__1 (.Vlong 34)
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'1536) procedure e le (.Kseq choice (.Kloop1 body .Sbreak k))
+  .Kcall (some _t'1522) procedure e le (.Kseq choice (.Kloop1 body .Sbreak k))
 
 /-- The real opcode6 selector call returns1 and chooses the original immediate
 34 assignment. The unselected register/modifier path remains in the source. -/
