@@ -1,0 +1,587 @@
+[
+  {
+    "input": "routes-predecessor-checkpoint.json",
+    "routes": 217,
+    "last": {
+      "C_value": -224,
+      "iteration": 17,
+      "feasible_in_source": false,
+      "route_blocks": 301,
+      "visited": 599643,
+      "certificate_edges": [
+        [
+          56880,
+          57159
+        ],
+        [
+          57803,
+          59412
+        ],
+        [
+          59412,
+          59432
+        ],
+        [
+          59498,
+          59508
+        ],
+        [
+          59508,
+          59865
+        ],
+        [
+          59876,
+          59882
+        ]
+      ],
+      "core": [
+        {
+          "block": 59876,
+          "target": 59882,
+          "value": "%59877",
+          "truth": false,
+          "definition": "icmp eq i8 %59866, 4",
+          "expression": "False",
+          "dependencies": [
+            [
+              56880,
+              57159
+            ],
+            [
+              57803,
+              59412
+            ],
+            [
+              59412,
+              59432
+            ],
+            [
+              59498,
+              59508
+            ],
+            [
+              59508,
+              59865
+            ],
+            [
+              59876,
+              59882
+            ]
+          ]
+        }
+      ],
+      "phi_selections": [
+        {
+          "value": "%57168",
+          "block": 57159,
+          "parent": 56880,
+          "selected": "4"
+        },
+        {
+          "value": "%59421",
+          "block": 59412,
+          "parent": 57803,
+          "selected": "%57168"
+        },
+        {
+          "value": "%59441",
+          "block": 59432,
+          "parent": 59412,
+          "selected": "%59421"
+        },
+        {
+          "value": "%59509",
+          "block": 59508,
+          "parent": 59498,
+          "selected": "%59441"
+        },
+        {
+          "value": "%59866",
+          "block": 59865,
+          "parent": 59508,
+          "selected": "%59509"
+        }
+      ],
+      "independent_check": {
+        "block": 59876,
+        "condition": "%59877",
+        "actual": 1,
+        "required": 0,
+        "edges": [
+          [
+            56880,
+            57159
+          ],
+          [
+            57803,
+            59412
+          ],
+          [
+            59412,
+            59432
+          ],
+          [
+            59498,
+            59508
+          ],
+          [
+            59508,
+            59865
+          ],
+          [
+            59876,
+            59882
+          ]
+        ],
+        "definitions": [
+          "%57168",
+          "%59421",
+          "%59441",
+          "%59509",
+          "%59866",
+          "%59877"
+        ]
+      }
+    }
+  },
+  {
+    "input": "routes-residual--172.json",
+    "routes": 1,
+    "last": {
+      "C_value": -172,
+      "iteration": 1,
+      "feasible_in_source": false,
+      "route_blocks": 317,
+      "visited": 650808,
+      "certificate_edges": [
+        [
+          153577,
+          153579
+        ],
+        [
+          153622,
+          1452
+        ],
+        [
+          1835,
+          1846
+        ]
+      ],
+      "core": [
+        {
+          "block": 1835,
+          "target": 1846,
+          "value": "%1836",
+          "truth": false,
+          "definition": "icmp eq i8 %1455, 0",
+          "expression": "False",
+          "dependencies": [
+            [
+              153577,
+              153579
+            ],
+            [
+              153622,
+              1452
+            ],
+            [
+              1835,
+              1846
+            ]
+          ]
+        }
+      ],
+      "phi_selections": [
+        {
+          "value": "%1455",
+          "block": 1452,
+          "parent": 153622,
+          "selected": "%153580"
+        },
+        {
+          "value": "%153580",
+          "block": 153579,
+          "parent": 153577,
+          "selected": "0"
+        }
+      ],
+      "independent_check": {
+        "block": 1835,
+        "condition": "%1836",
+        "actual": 1,
+        "required": 0,
+        "edges": [
+          [
+            153577,
+            153579
+          ],
+          [
+            153622,
+            1452
+          ],
+          [
+            1835,
+            1846
+          ]
+        ],
+        "definitions": [
+          "%1455",
+          "%153580",
+          "%1836"
+        ]
+      }
+    }
+  },
+  {
+    "input": "routes-residual--192.json",
+    "routes": 1,
+    "last": {
+      "C_value": -192,
+      "iteration": 1,
+      "feasible_in_source": false,
+      "route_blocks": 317,
+      "visited": 649899,
+      "certificate_edges": [
+        [
+          153577,
+          153579
+        ],
+        [
+          153622,
+          1452
+        ],
+        [
+          1835,
+          1846
+        ]
+      ],
+      "core": [
+        {
+          "block": 1835,
+          "target": 1846,
+          "value": "%1836",
+          "truth": false,
+          "definition": "icmp eq i8 %1455, 0",
+          "expression": "False",
+          "dependencies": [
+            [
+              153577,
+              153579
+            ],
+            [
+              153622,
+              1452
+            ],
+            [
+              1835,
+              1846
+            ]
+          ]
+        }
+      ],
+      "phi_selections": [
+        {
+          "value": "%1455",
+          "block": 1452,
+          "parent": 153622,
+          "selected": "%153580"
+        },
+        {
+          "value": "%153580",
+          "block": 153579,
+          "parent": 153577,
+          "selected": "0"
+        }
+      ],
+      "independent_check": {
+        "block": 1835,
+        "condition": "%1836",
+        "actual": 1,
+        "required": 0,
+        "edges": [
+          [
+            153577,
+            153579
+          ],
+          [
+            153622,
+            1452
+          ],
+          [
+            1835,
+            1846
+          ]
+        ],
+        "definitions": [
+          "%1455",
+          "%153580",
+          "%1836"
+        ]
+      }
+    }
+  },
+  {
+    "input": "routes-residual--224.json",
+    "routes": 1,
+    "last": {
+      "C_value": -224,
+      "iteration": 1,
+      "feasible_in_source": false,
+      "route_blocks": 308,
+      "visited": 640669,
+      "certificate_edges": [
+        [
+          153577,
+          153579
+        ],
+        [
+          153622,
+          1452
+        ],
+        [
+          1835,
+          1846
+        ]
+      ],
+      "core": [
+        {
+          "block": 1835,
+          "target": 1846,
+          "value": "%1836",
+          "truth": false,
+          "definition": "icmp eq i8 %1455, 0",
+          "expression": "False",
+          "dependencies": [
+            [
+              153577,
+              153579
+            ],
+            [
+              153622,
+              1452
+            ],
+            [
+              1835,
+              1846
+            ]
+          ]
+        }
+      ],
+      "phi_selections": [
+        {
+          "value": "%1455",
+          "block": 1452,
+          "parent": 153622,
+          "selected": "%153580"
+        },
+        {
+          "value": "%153580",
+          "block": 153579,
+          "parent": 153577,
+          "selected": "0"
+        }
+      ],
+      "independent_check": {
+        "block": 1835,
+        "condition": "%1836",
+        "actual": 1,
+        "required": 0,
+        "edges": [
+          [
+            153577,
+            153579
+          ],
+          [
+            153622,
+            1452
+          ],
+          [
+            1835,
+            1846
+          ]
+        ],
+        "definitions": [
+          "%1455",
+          "%153580",
+          "%1836"
+        ]
+      }
+    }
+  },
+  {
+    "input": "routes-residual--80.json",
+    "routes": 1,
+    "last": {
+      "C_value": -80,
+      "iteration": 1,
+      "feasible_in_source": false,
+      "route_blocks": 308,
+      "visited": 640669,
+      "certificate_edges": [
+        [
+          153577,
+          153579
+        ],
+        [
+          153622,
+          1452
+        ],
+        [
+          1835,
+          1846
+        ]
+      ],
+      "core": [
+        {
+          "block": 1835,
+          "target": 1846,
+          "value": "%1836",
+          "truth": false,
+          "definition": "icmp eq i8 %1455, 0",
+          "expression": "False",
+          "dependencies": [
+            [
+              153577,
+              153579
+            ],
+            [
+              153622,
+              1452
+            ],
+            [
+              1835,
+              1846
+            ]
+          ]
+        }
+      ],
+      "phi_selections": [
+        {
+          "value": "%1455",
+          "block": 1452,
+          "parent": 153622,
+          "selected": "%153580"
+        },
+        {
+          "value": "%153580",
+          "block": 153579,
+          "parent": 153577,
+          "selected": "0"
+        }
+      ],
+      "independent_check": {
+        "block": 1835,
+        "condition": "%1836",
+        "actual": 1,
+        "required": 0,
+        "edges": [
+          [
+            153577,
+            153579
+          ],
+          [
+            153622,
+            1452
+          ],
+          [
+            1835,
+            1846
+          ]
+        ],
+        "definitions": [
+          "%1455",
+          "%153580",
+          "%1836"
+        ]
+      }
+    }
+  },
+  {
+    "input": "routes-residual--88.json",
+    "routes": 1,
+    "last": {
+      "C_value": -88,
+      "iteration": 1,
+      "feasible_in_source": false,
+      "route_blocks": 299,
+      "visited": 631371,
+      "certificate_edges": [
+        [
+          153577,
+          153579
+        ],
+        [
+          153622,
+          1452
+        ],
+        [
+          1835,
+          1846
+        ]
+      ],
+      "core": [
+        {
+          "block": 1835,
+          "target": 1846,
+          "value": "%1836",
+          "truth": false,
+          "definition": "icmp eq i8 %1455, 0",
+          "expression": "False",
+          "dependencies": [
+            [
+              153577,
+              153579
+            ],
+            [
+              153622,
+              1452
+            ],
+            [
+              1835,
+              1846
+            ]
+          ]
+        }
+      ],
+      "phi_selections": [
+        {
+          "value": "%1455",
+          "block": 1452,
+          "parent": 153622,
+          "selected": "%153580"
+        },
+        {
+          "value": "%153580",
+          "block": 153579,
+          "parent": 153577,
+          "selected": "0"
+        }
+      ],
+      "independent_check": {
+        "block": 1835,
+        "condition": "%1836",
+        "actual": 1,
+        "required": 0,
+        "edges": [
+          [
+            153577,
+            153579
+          ],
+          [
+            153622,
+            1452
+          ],
+          [
+            1835,
+            1846
+          ]
+        ],
+        "definitions": [
+          "%1455",
+          "%153580",
+          "%1836"
+        ]
+      }
+    }
+  }
+]
