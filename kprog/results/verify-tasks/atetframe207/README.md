@@ -1,0 +1,19 @@
+Ordinary array lookup provenance through native save/restore
+
+Task atetframe209 continues atetframe207 in its existing worktree. Candidate commits:
+- 694faf93df — restore saved d65c054b99 production and focused test changes.
+- 372c25c629 — include ordinary array lookup facts in arm64 provenance (one production-line change, regression and freeze evidence).
+
+Design basis: design.md step 2 specializes the faithful interpreter to P and compiles B for the standard checker. The change extends the existing source-relative must analysis from map type 6 to types 2 and 6. The independent allocator address contract remains restricted to type 6. An array-of-maps lookup remains excluded. Runtime guards and storage declarations are unchanged.
+
+Native trace: loop-carried %.11038924 and %.sroa.01024472.2 are the tag/value pair for x21. The initial value is filter_map lookup %836. filter_map has map type 2 and value_size 4096; the prior analysis excluded that type. The paired restore at generated line 6742 is native P0x8b8 (ldp x22, x21, [sp,#96]), and line 7540 is P0x9bc with the same restore. Their save is P0x5d4 (stp x22, x21, [sp,#96]), SP=-240. Generated line 15052 is P0x14b4 (ldp x22, x21, [sp,#16]), paired with P0x1400 save at SP in [-192,-161]. The new source exposes the proved x21 map-value tag at P0x1400 and P0x9bc. Unknown paths keep their variable tag; cell 393 is not assigned a universal constant. Native definitions and save sites are in evidence.json; full raw evidence stays in /workspaces/kprog-raw/atetframe207/.
+
+Validation: all 16 focused suites pass, 90 tests. The added case checks type 2 lookup null refinement, x21 paired save/restore, and type 12 exclusion. The pending compilation determines the candidate frame size; the pipeline requires at most 512 B before any load.
+
+Retained verdict: B at d65c054b99 equals the prior retained B and is refused at B102259 / P0x1400 after 3,938 processed instructions, frame 400 B (atetframe206 receipt 09e8bf4fd4). This task has no new checker verdict yet. Counts before -> current: Tetragon 0/1 -> 0/1; BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tracee 0/0 -> 0/0. Counts cover this task only. The other fourteen requests are contingent on landing a gain.
+
+Background generation PID 265852, pipeline PID 266271, started about 19:21 UTC on 2026-12-06; expected generation finish about 19:26 UTC and Spark result about 19:29 UTC. The generation alone has a 6 GiB limit. The Spark guest has 16 GiB, outside that limit. Generation output: /workspaces/kprog-raw/atetframe207/candidate209-gen/. Status: generate209.rc, pipeline-state.json, pipeline.done or pipeline.error. The pipeline compares with retained atetframe203 B using bsame.py, stops on same or retained/busy claims, and makes one load only after a newly reserved claim. Spark relay request: spark-relay/req/atetframe209-1.sh. Spark directory: /home/yunwei37/kprog-verify/atetframe209. Uploaded indexed results: /workspaces/kprog-raw/atetframe207/load-results.json and vlog.txt.
+
+Exact next step: read pipeline-state.json and generate209.rc. If the pipeline has an error, correct its stated cause without repeating a completed indexed load. On a completed refusal, retain the verdict, inspect the first instruction and processed count, save/drop atetframe207, and record the next source-preservation step. On acceptance, run wt.sh land atetframe207, then generate and compare only the other fourteen named Tetragon requests still lacking retained acceptance and load each newly reserved changed B once. Preserve verification source identities from gen.json and the load manifest. The worktree was created at 19:05 UTC and must be landed or saved/dropped before 22:05 UTC.
+
+Blocker to landing: the candidate generation and first-verdict pipeline are still running. No performance or paper work ran.

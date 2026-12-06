@@ -1,0 +1,229 @@
+{
+  "task": "atetframe209",
+  "worktree_task": "atetframe207",
+  "source_commits": [
+    "694faf93df",
+    "372c25c629"
+  ],
+  "named_requests": [
+    "post-JJoagQ"
+  ],
+  "prior_source": "d65c054b99",
+  "prior_verdict": {
+    "status": "refused",
+    "instruction": 102259,
+    "native_pc": "0x1400",
+    "processed": 3938,
+    "frame_bytes": 400
+  },
+  "native_restore_sites": [
+    {
+      "line": 691,
+      "label": "\t/* 0x80: mov x21, x0 */",
+      "context": [
+        "\t/* 0x80: mov x21, x0 */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X21, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+      ]
+    },
+    {
+      "line": 6742,
+      "label": "\t/* 0x8b8: ldp x22, x21, [sp, #96] */",
+      "context": [
+        "\t/* 0x8b8: ldp x22, x21, [sp, #96] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 96ULL);",
+        "\tgoto arm64_l_8bc;"
+      ]
+    },
+    {
+      "line": 7540,
+      "label": "\t/* 0x9bc: ldp x22, x21, [sp, #96] */",
+      "context": [
+        "\t/* 0x9bc: ldp x22, x21, [sp, #96] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 96ULL);",
+        "\tgoto arm64_l_9c0;"
+      ]
+    },
+    {
+      "line": 15052,
+      "label": "\t/* 0x14b4: ldp x22, x21, [sp, #16] */",
+      "context": [
+        "\t/* 0x14b4: ldp x22, x21, [sp, #16] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+        "\tgoto arm64_l_14b8;"
+      ]
+    }
+  ],
+  "native_save_sites": [
+    {
+      "line": 347,
+      "native": "/* 0x14: stp x22, x21, [sp, #80] */",
+      "context": [
+        "arm64_l_14:",
+        "\t__a64_sp = (__s64)((__u64)(-112LL) + (((__u64)__a64_sp - (__u64)(-112LL)) & 0ULL));",
+        "\t/* 0x14: stp x22, x21, [sp, #80] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X22, ARM64_X21, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 80ULL);"
+      ]
+    },
+    {
+      "line": 4780,
+      "native": "/* 0x5d4: stp x22, x21, [sp, #96] */",
+      "context": [
+        "\t__a64_sp = (__s64)((__u64)(-240LL) + (((__u64)__a64_sp - (__u64)(-240LL)) & 0ULL));",
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X22)] = ARM64_SIM_TAG_MAP_VALUE;",
+        "\t/* 0x5d4: stp x22, x21, [sp, #96] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X22, ARM64_X21, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 96ULL);"
+      ]
+    },
+    {
+      "line": 14482,
+      "native": "/* 0x1400: stp x22, x21, [sp, #16] */",
+      "context": [
+        "\t__a64_sp = (__s64)((__u64)(-192LL) + (((__u64)__a64_sp - (__u64)(-192LL)) & 31ULL));",
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X22)] = ARM64_SIM_TAG_MAP_VALUE;",
+        "\t/* 0x1400: stp x22, x21, [sp, #16] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X22, ARM64_X21, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);"
+      ]
+    },
+    {
+      "line": 15425,
+      "native": "/* 0x1524: stp x22, x21, [sp, #48] */",
+      "context": [
+        "\t__a64_sp = (__s64)((__u64)(-224LL) + (((__u64)__a64_sp - (__u64)(-224LL)) & 31ULL));",
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X22)] = ARM64_SIM_TAG_MAP_VALUE;",
+        "\t/* 0x1524: stp x22, x21, [sp, #48] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X22, ARM64_X21, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);"
+      ]
+    },
+    {
+      "line": 19607,
+      "native": "/* 0x1ac0: stp x22, x21, [sp, #48] */",
+      "context": [
+        "\t__a64_sp = (__s64)((__u64)(-208LL) + (((__u64)__a64_sp - (__u64)(-208LL)) & 0ULL));",
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X22)] = ARM64_SIM_TAG_MAP_VALUE;",
+        "\t/* 0x1ac0: stp x22, x21, [sp, #48] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X22, ARM64_X21, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);"
+      ]
+    }
+  ],
+  "new_native_tag_facts": [
+    {
+      "line": 6790,
+      "context": [
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_8b8:",
+        "\t__a64_sp = (__s64)((__u64)(-240LL) + (((__u64)__a64_sp - (__u64)(-240LL)) & 0ULL));",
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X22)] = ARM64_SIM_TAG_MAP_VALUE;",
+        "\t/* 0x8b8: ldp x22, x21, [sp, #96] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 96ULL);"
+      ]
+    },
+    {
+      "line": 7597,
+      "context": [
+        "arm64_l_9bc:",
+        "\t__a64_sp = (__s64)((__u64)(-240LL) + (((__u64)__a64_sp - (__u64)(-240LL)) & 0ULL));",
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X21)] = ARM64_SIM_TAG_MAP_VALUE;",
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X22)] = ARM64_SIM_TAG_MAP_VALUE;",
+        "\t/* 0x9bc: ldp x22, x21, [sp, #96] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 96ULL);"
+      ]
+    },
+    {
+      "line": 14683,
+      "context": [
+        "arm64_l_1400:",
+        "\t__a64_sp = (__s64)((__u64)(-192LL) + (((__u64)__a64_sp - (__u64)(-192LL)) & 31ULL));",
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X21)] = ARM64_SIM_TAG_MAP_VALUE;",
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X22)] = ARM64_SIM_TAG_MAP_VALUE;",
+        "\t/* 0x1400: stp x22, x21, [sp, #16] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X22, ARM64_X21, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);"
+      ]
+    }
+  ],
+  "focused_suites": [
+    {
+      "test": "test_ascii_case_select.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_ascii_case_select.log"
+    },
+    {
+      "test": "test_bounded_compare_induction.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_bounded_compare_induction.log"
+    },
+    {
+      "test": "test_constant_spill_intervals.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_constant_spill_intervals.log"
+    },
+    {
+      "test": "test_frame_index_spills.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_frame_index_spills.log"
+    },
+    {
+      "test": "test_map_value_provenance.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_map_value_provenance.log"
+    },
+    {
+      "test": "test_map_value_tags.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_map_value_tags.log"
+    },
+    {
+      "test": "test_sp_writeback_ranges.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_sp_writeback_ranges.log"
+    },
+    {
+      "test": "test_spill_half_storage.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_spill_half_storage.log"
+    },
+    {
+      "test": "test_spill_register_aliases.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_spill_register_aliases.log"
+    },
+    {
+      "test": "test_spill_tag_identity.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_spill_tag_identity.log"
+    },
+    {
+      "test": "test_stack_index_provenance.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_stack_index_provenance.log"
+    },
+    {
+      "test": "test_stack_release_lifetimes.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_stack_release_lifetimes.log"
+    },
+    {
+      "test": "test_stack_restore_decode.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_stack_restore_decode.log"
+    },
+    {
+      "test": "test_typed_restore_selector.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_typed_restore_selector.log"
+    },
+    {
+      "test": "test_word_copy_induction.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_word_copy_induction.log"
+    },
+    {
+      "test": "test_zero_spill_paths.py",
+      "rc": 0,
+      "log": "/workspaces/kprog-raw/atetframe207/focused-test_zero_spill_paths.log"
+    }
+  ],
+  "tests": 90,
+  "generation_pid": 265852,
+  "pipeline_pid": 266271
+}
