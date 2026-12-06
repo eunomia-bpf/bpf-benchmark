@@ -1,0 +1,113 @@
+{
+  "source_commit": "06793ca298",
+  "request": "x86_kvm_corpus_20261201_143829_608812-post-LSEu4v",
+  "first_refusal": 568275,
+  "processed": 16777217,
+  "reason": "instruction processing limit",
+  "mapping": [
+    {
+      "B": 568273,
+      "opcode": 5,
+      "dst": 0,
+      "src": 0,
+      "offset": -1512,
+      "imm": 0,
+      "source": {
+        "B": 567420,
+        "file": "/var/tmp/kprog-tmp/xlsframe92/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-2412ab9f77756a2cd3c3db741e5294ffe86130191894e29db257ddd480037827-ohvw5q8s/generated/trusted_x86.bpf.c",
+        "line": 16931,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);"
+      }
+    },
+    {
+      "B": 568274,
+      "opcode": 188,
+      "dst": 8,
+      "src": 9,
+      "offset": 0,
+      "imm": 0,
+      "source": {
+        "B": 568274,
+        "file": "/var/tmp/kprog-tmp/xlsframe92/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-2412ab9f77756a2cd3c3db741e5294ffe86130191894e29db257ddd480037827-ohvw5q8s/generated/trusted_x86.bpf.c",
+        "line": 17322,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RAX, X86_WIDTH_32, 0, 0);"
+      }
+    },
+    {
+      "B": 568275,
+      "opcode": 188,
+      "dst": 8,
+      "src": 8,
+      "offset": 0,
+      "imm": 0,
+      "source": {
+        "B": 568274,
+        "file": "/var/tmp/kprog-tmp/xlsframe92/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-2412ab9f77756a2cd3c3db741e5294ffe86130191894e29db257ddd480037827-ohvw5q8s/generated/trusted_x86.bpf.c",
+        "line": 17322,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RAX, X86_WIDTH_32, 0, 0);"
+      }
+    },
+    {
+      "B": 568276,
+      "opcode": 97,
+      "dst": 6,
+      "src": 10,
+      "offset": -240,
+      "imm": 0,
+      "source": {
+        "B": 568276,
+        "file": "/var/tmp/kprog-tmp/xlsframe92/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-2412ab9f77756a2cd3c3db741e5294ffe86130191894e29db257ddd480037827-ohvw5q8s/generated/trusted_x86.bpf.c",
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      }
+    },
+    {
+      "B": 568277,
+      "opcode": 84,
+      "dst": 6,
+      "src": 0,
+      "offset": 0,
+      "imm": 255,
+      "source": {
+        "B": 568276,
+        "file": "/var/tmp/kprog-tmp/xlsframe92/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-2412ab9f77756a2cd3c3db741e5294ffe86130191894e29db257ddd480037827-ohvw5q8s/generated/trusted_x86.bpf.c",
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      }
+    },
+    {
+      "B": 336433,
+      "opcode": 123,
+      "dst": 10,
+      "src": 2,
+      "offset": -504,
+      "imm": 0,
+      "source": {
+        "B": 336421,
+        "file": "/var/tmp/kprog-tmp/xlsframe92/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-2412ab9f77756a2cd3c3db741e5294ffe86130191894e29db257ddd480037827-ohvw5q8s/generated/trusted_x86.bpf.c",
+        "line": 19483,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R9, X86_R9, X86_WIDTH_64, 0, 0);"
+      }
+    }
+  ],
+  "P": "0x4831",
+  "instruction": "mov ecx,eax",
+  "native_mapping_evidence": "source-instruction.json: source recreated from retained proof with restored 651075a851 generator; BTF line 17322 exactly matches",
+  "frame": {
+    "object": "/workspaces/kprog-raw/xlsframe92/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+    "frames": {
+      ".text": {
+        "bytes": 9,
+        "rounded": 32
+      },
+      "kprobe/trusted": {
+        "bytes": 504,
+        "rounded": 512
+      }
+    },
+    "rounded_chain": 544
+  },
+  "candidate_disposition": "saved, no acceptance gain",
+  "diagnostic_pid": 111237,
+  "diagnostic_started_utc": "2026-12-06T14:55:43Z"
+}
