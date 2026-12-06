@@ -1,0 +1,67 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "source_commit": "03c2eab4edaabd1520184dd17b6b788063b6f37b",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "B_sha256": "b1d67153c554bc00bf0e18d321b982e1d1fcb9e5ae8f1d24bd8420e24a650d73",
+  "native_proof_sha256": "e32c7e96a80c4e19eaa0d91d4e869a70cfec2d629060b6e36ca767c2ec274734",
+  "verdict": "refused",
+  "processed": 1852,
+  "first_refusal_B": 97079,
+  "instructions": {
+    "97077": {
+      "opcode": 86,
+      "registers": 1,
+      "offset": -45,
+      "immediate": 7
+    },
+    "97078": {
+      "opcode": 191,
+      "registers": 54,
+      "offset": 0,
+      "immediate": 0
+    },
+    "97079": {
+      "opcode": 133,
+      "registers": 0,
+      "offset": 0,
+      "immediate": -1
+    }
+  },
+  "call_relocations": [],
+  "native_P": "0x3f8",
+  "native_operation": "3f8: f9403293     \tldr\tx19, [x20, #0x60]",
+  "native_origin_relocations": {
+    "0x24": "process_call_heap",
+    "0x2c": "process_call_heap",
+    "0x30": "bpf_map_lookup_elem"
+  },
+  "native_pointer_definition": "P0x3c: mov x20, x0 after P0x30 bpf_map_lookup_elem",
+  "source_mapping": {
+    "B": 97013,
+    "file": "/var/tmp/kprog-tmp/atetframe105/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-8f716c9939a172a96a7b87bcba6614ae0b2fc743cb6523cfe47e4c707421319b-fl3ze49f/generated/trusted_arm64.bpf.c",
+    "line": 3454,
+    "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X19, ARM64_X20, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 96ULL);"
+  },
+  "source_evidence": [
+    {
+      "path": "kprog/arm64/arm64_sim_local_bpf.h",
+      "first_line": 138,
+      "last_line": 142,
+      "text": "#define ARM64_SIM_TAG_RELOC_ADDR 7U\n#define ARM64_SIM_TAG_RODATA_ADDR 8U\n#define ARM64_SIM_TAG_CODE 9U\n#define ARM64_SIM_TAG_RETURN 10U\n#include \"../formal/generated/arm64_mem_write_arm.h\""
+    },
+    {
+      "path": "kprog/arm64/arm64_sim_local_bpf.h",
+      "first_line": 1399,
+      "last_line": 1402,
+      "text": "        } else if ((BASE) != ARM64_SP && __a64_mrd_tag == ARM64_SIM_TAG_RELOC_ADDR && (WIDTH) == ARM64_WIDTH_64) { \\\n            if ((OFF) != 0) ARM64_SIM_L_UNSUPPORTED_OPCODE(); \\\n            void *__a64_mrd_pointer; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_mrd_pointer, (BASE)); \\\n            __a64_mrd_value = (__u64)(long)__a64_mrd_pointer; \\"
+    },
+    {
+      "path": "kprog/arm64/arm64_sim_local_bpf.h",
+      "first_line": 1569,
+      "last_line": 1572,
+      "text": "        } else if ((BASE) != ARM64_SP && __a64_mrt_tag == ARM64_SIM_TAG_RELOC_ADDR && (WIDTH) == ARM64_WIDTH_64) { \\\n\t\t\tif (__a64_mrt_off != 0)                            \\\n\t\t\t\tARM64_SIM_L_UNSUPPORTED_OPCODE();          \\\n\t\t\t__a64_mrt_value_tag = ARM64_SIM_TAG_MAP_PTR;       \\"
+    }
+  ],
+  "interpretation": "B97077 falls through only for relocation-address tag 7; B97079 is the existing unsupported-operation call. At P0x3f8 the displacement is 96, which the relocation-address read path rejects. The origin of the explored tag 7 in x20 remains to be traced against the native map-lookup result.",
+  "next_step": "Restore the saved candidate chain in one task worktree; trace x20 tag and payload from P0x30/P0x3c through native calls and physical spills to P0x3f8. Establish the first mismatch with native map-value provenance before changing lowering. Keep existing semantic rejections and indexed verdicts. Generate only the changed post-JJoagQ B, compare with bsame.py, then claim and load only if different."
+}
