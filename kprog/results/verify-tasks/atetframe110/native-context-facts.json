@@ -1,0 +1,95 @@
+{
+  "native_entry": 0,
+  "source_commit": "c52bd2a3750e6e8b1a4934fed90d2091b406e658",
+  "instructions": [
+    {
+      "P": "0x0",
+      "mnemonic": "sub",
+      "operands": [
+        "sp",
+        "sp",
+        "#0x70"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X0": [
+          "context"
+        ]
+      }
+    },
+    {
+      "P": "0x438",
+      "mnemonic": "mov",
+      "operands": [
+        "x0",
+        "x19"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X19": [
+          "context"
+        ]
+      }
+    },
+    {
+      "P": "0x43c",
+      "mnemonic": "mov",
+      "operands": [
+        "w2",
+        "#0x3"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X19": [
+          "context"
+        ],
+        "ARM64_X0": [
+          "context"
+        ]
+      }
+    },
+    {
+      "P": "0x440",
+      "mnemonic": "ldr",
+      "operands": [
+        "x1",
+        "[x1]"
+      ],
+      "relocation": "kprobe_calls",
+      "facts": {
+        "ARM64_X19": [
+          "context"
+        ],
+        "ARM64_X0": [
+          "context"
+        ],
+        "ARM64_X2": [
+          "scalar",
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "P": "0x444",
+      "mnemonic": "bl",
+      "operands": [
+        "0 <bpf_tail_call>"
+      ],
+      "relocation": "bpf_tail_call",
+      "facts": {
+        "ARM64_X19": [
+          "context"
+        ],
+        "ARM64_X0": [
+          "context"
+        ],
+        "ARM64_X2": [
+          "scalar",
+          3,
+          3
+        ]
+      }
+    }
+  ]
+}
