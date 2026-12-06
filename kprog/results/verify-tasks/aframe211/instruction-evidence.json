@@ -1,0 +1,2666 @@
+{
+  "request": "post-5VMIVk",
+  "source_commit": "2555fc16fdc6113baf6531d879242a07aa5253b2",
+  "entry_instructions": 6752767,
+  "allocations": 367544,
+  "largest_named_group": {
+    "name": "__a64_l_next",
+    "count": 10415,
+    "header": "kprog/arm64/arm64_sim_local_bpf.h",
+    "header_line": 588,
+    "first_generated_source_sites": [
+      {
+        "name": "__a64_l_next",
+        "line": 376,
+        "count": 4
+      },
+      {
+        "name": "__a64_l_next",
+        "line": 387,
+        "count": 4
+      },
+      {
+        "name": "__a64_l_next",
+        "line": 398,
+        "count": 4
+      }
+    ]
+  },
+  "candidate_commit": "2fa51f740d",
+  "candidate": {
+    "allocations": 361622,
+    "instruction_count": 6717325,
+    "names": {
+      "__a64_read_value": 9977,
+      "__a64_read_tag": 9977,
+      "__a64_l_next_ptr": 9259,
+      "__a64_l_next_tag": 9259,
+      "__a64_mat_value": 9188,
+      "__a64_mat_tag": 9188,
+      "__a64_mat_base": 9188,
+      "__a64_read_result": 7645,
+      "__a64_mbo_has_index": 6000,
+      "__a64_mbo_imm": 6000,
+      "__a64_mbo_index": 6000,
+      "__kprog_a64_bl_lane": 5967,
+      "__kprog_a64_bl_value": 5967,
+      "__kprog_a64_bl_shift": 5967,
+      "__a64_l_width": 5962,
+      "__a64_tag_index": 5847,
+      "__a64_tag_value": 5847,
+      "__kprog_a64_lb_addr": 4917,
+      "__kprog_a64_lb_width": 4917,
+      "__kprog_a64_lb_value": 4917,
+      "__a64_l_pp": 4552,
+      "__a64_l_next": 4493,
+      "__a64_sv_at": 3371,
+      "__a64_sv_value": 3371,
+      "__a64_mrd_pointer": 3317,
+      "__kprog_a64_mod_value": 2754,
+      "__kprog_a64_mod": 2754,
+      "__kprog_a64_mod_shift": 2754,
+      "__kprog_a64_mod_amount": 2754,
+      "__kprog_numeric_bits": 2524,
+      "__kprog_numeric_scalar": 2524,
+      "__a64_skb_pointer": 2483,
+      "__kprog_a64_sb_addr": 2071,
+      "__kprog_a64_sb_width": 2071,
+      "__kprog_a64_sb_value": 2071,
+      "__a64_l_value": 2045,
+      "__kprog_alu64_res_out": 1889,
+      "__kprog_alu64_res": 1889,
+      "__kprog_a64_io_operand_out": 1614,
+      "__kprog_a64_io_operand": 1614,
+      "__kprog_a64_mov_op": 1584,
+      "__kprog_a64_mov_width": 1584,
+      "__kprog_a64_mov_path": 1584,
+      "__a64_alu_width": 1505,
+      "__a64_alu_lhs": 1505,
+      "__a64_alu_rhs": 1505,
+      "__kprog_a64_aso_select": 1505,
+      "__kprog_a64_mod_value_out": 1505,
+      "__a64_alu_op": 1505,
+      "__a64_alu_src_tag": 1505,
+      "__a64_alu_result": 1505,
+      "__a64_mwr_pointer": 1428,
+      "__a64_mrt_pointer": 1422,
+      "__a64_stw_index": 1326,
+      "__a64_stw_tag_index": 1326,
+      "__a64_stw_width": 1326,
+      "__a64_stw_value": 1326,
+      "__a64_stw_action": 1326,
+      "__a64_stw_tag": 1326,
+      "__a64_stw_last": 1326,
+      "__a64_unmat_base": 1288,
+      "__a64_memory_off": 1262,
+      "__a64_memory_tag": 1262,
+      "__a64_memory_value": 1262,
+      "__a64_xdp_pointer": 1262,
+      "__a64_xdp_off": 1262,
+      "__a64_xdp_ctx": 1262,
+      "__a64_xdp_value": 1262,
+      "__a64_sr_off": 1262,
+      "__a64_sr_ctx": 1262,
+      "__a64_sr_value": 1262,
+      "__a64_sr_lane": 1262,
+      "__a64_cbr_value": 1262,
+      "__a64_cbr_temp": 1262,
+      "__a64_cbr_addr": 1262,
+      "__a64_cbr_bytes_value": 1262,
+      "__a64_sr_pointer": 1262,
+      "__a64_memory_source": 1262,
+      "__kprog_a64_md_src": 1262,
+      "__a64_mra_pointer": 1262,
+      "__a64_mra_ctx_off": 1262,
+      "__a64_mrd_value": 1262,
+      "__a64_mrd_tag": 1262,
+      "__a64_mrt_off": 1261,
+      "__a64_mrt_tag": 1261,
+      "__a64_mrt_value_tag": 1261,
+      "__a64_mp_value": 1261,
+      "__a64_mp_tag": 1261,
+      "__a64_mp_base": 1261,
+      "__a64_mp_off": 1261,
+      "__a64_mp_at": 1261,
+      "__a64_modified_input": 1249,
+      "__a64_mwr_off": 1221,
+      "__a64_mwr_tag": 1221,
+      "__a64_sw_off": 1221,
+      "__a64_sw_value": 1221,
+      "__a64_sw_ctx_off": 1221,
+      "__a64_cbw_temp": 1221,
+      "__a64_cbw_addr": 1221,
+      "__a64_cbw_value": 1221,
+      "__a64_sw_pointer": 1221,
+      "__a64_fault_observation": 1193,
+      "__a64_fault_result": 1193,
+      "__a64_load_fault": 1123,
+      "__a64_load_value": 1123,
+      "__a64_load_preserve": 1123,
+      "__a64_load_tag": 1123,
+      "__kprog_a64_lt_op": 1123,
+      "__kprog_a64_lt_tag": 1123,
+      "__kprog_a64_lt_width": 1123,
+      "__kprog_a64_lt_preserve": 1123,
+      "__a64_store_value": 1083,
+      "__a64_store_tag": 1083,
+      "__a64_store_off": 1083,
+      "__a64_mrd_loaded": 1052,
+      "__a64_ptr_result": 1052,
+      "__a64_mrt_context_off": 1051,
+      "__kprog_abi_kind": 1051,
+      "__kprog_abi_offset": 1051,
+      "__kprog_abi_tag": 1051,
+      "__a64_mp_pointer": 1051,
+      "__a64_fault_tag": 995,
+      "__a64_fault_pointer": 995,
+      "__a64_fault_raw": 995,
+      "__a64_fault_off": 995,
+      "__ti": 934,
+      "__ts": 934,
+      "__a64_l_taken": 775,
+      "__kprog_a64_br_kind": 772,
+      "__kprog_a64_br_value": 772,
+      "__kprog_a64_br_bit": 772,
+      "__kprog_a64_br_taken": 772,
+      "__a64_so_value": 765,
+      "__a64_modified_result": 694,
+      "__kprog_a64_fo_rhs": 666,
+      "__kprog_a64_sub_mask": 666,
+      "__kprog_a64_sub_sign": 666,
+      "__kprog_a64_sub_lhs": 666,
+      "__kprog_a64_sub_rhs": 666,
+      "__kprog_a64_sub_res": 666,
+      "__a64_mwr_bsrc": 663,
+      "__a64_mwr_base": 663,
+      "__a64_loss_off": 663,
+      "__a64_loss_width": 663,
+      "__a64_loss_value": 663,
+      "__a64_loss_i": 663,
+      "__a64_stw_payload": 644,
+      "__a64_unmat_value": 644,
+      "__a64_unmat_tag": 644,
+      "__a64_sv_bound": 563,
+      "__a64_hap_tag": 551,
+      "__a64_hap_ptr": 551,
+      "__a64_hap_off": 551,
+      "__a64_sp_ptr_index": 551,
+      "__a64_sp_ptr_base": 551,
+      "__a64_hap_result": 549,
+      "__a64_l_lhs": 496,
+      "__a64_l_rhs": 496,
+      "__kprog_a64_cond": 453,
+      "__a64_mrd_base": 371,
+      "__a64_observed": 371,
+      "__a64_str_index": 371,
+      "__a64_str_width": 371,
+      "__a64_str_value": 371,
+      "__a64_str_tag": 371,
+      "__a64_mrt_bsrc": 371,
+      "__a64_mrt_base": 371,
+      "__a64_srt_index": 371,
+      "__a64_srt_width": 371,
+      "__a64_srt_source": 371,
+      "__a64_srt_tag": 371,
+      "__a64_srt_outside": 371,
+      "__kprog_a64_log_value": 310,
+      "__kprog_a64_log_sign": 310,
+      "__a64_release_old": 305,
+      "__a64_release_new": 305,
+      "__a64_release_i": 305,
+      "__a64_release_off": 305,
+      "__a64_release_w": 305,
+      "__a64_helper_result": 287,
+      "__a64_cmp_width": 255,
+      "__a64_cmp_lhs": 255,
+      "__a64_cmp_rhs": 255,
+      "__a64_hw_dst": 238,
+      "__a64_hw_dtag": 238,
+      "__a64_hw_len": 238,
+      "__a64_mt_dst": 238,
+      "__a64_mt_len": 238,
+      "__a64_mt_i": 238,
+      "__a64_mt_at": 238,
+      "__a64_mt_tag": 238,
+      "__a64_mt_step": 238,
+      "__a64_copy_count": 164,
+      "__a64_copy_byte": 162,
+      "__kprog_a64_add_mask": 159,
+      "__kprog_a64_add_sign": 159,
+      "__kprog_a64_add_lhs": 159,
+      "__kprog_a64_add_rhs": 159,
+      "__kprog_a64_add_res": 159,
+      "__a64_hw_src": 156,
+      "__a64_hw_stag": 156,
+      "__a64_mt_src": 156,
+      "__a64_mt_pointer": 156,
+      "__a64_mws_off": 138,
+      "__a64_l_result": 135,
+      "___it": 106,
+      "___p": 106,
+      "___t": 106,
+      "__a64_join_lhs": 100,
+      "__a64_copy_iter": 84,
+      "__a64_copy_result": 83,
+      "__a64_copy_index": 81,
+      "__a64_copy_src": 79,
+      "__a64_copy_dst": 79,
+      "__a64_pm_index": 69,
+      "__kprog_a64_pair_idx": 69,
+      "__a64_pm_access": 69,
+      "__a64_pm_load": 69,
+      "__a64_pm_slots": 69,
+      "__a64_pm_hi": 69,
+      "__a64_pm_fault": 69,
+      "__a64_pm_v0": 69,
+      "__a64_pm_v1": 69,
+      "__a64_pm_t0": 69,
+      "__a64_pm_t1": 69,
+      "__a64_pm_mask": 69,
+      "__kprog_a64_plt_op": 69,
+      "__kprog_a64_plt_lo": 69,
+      "__kprog_a64_plt_hi": 69,
+      "__kprog_a64_plt_width": 69,
+      "__kprog_a64_plt_mask": 69,
+      "__a64_join_value": 53,
+      "__a64_s32_tag": 36,
+      "__a64_l_amount": 30,
+      "__kprog_a64_shift_result_out": 30,
+      "__kprog_a64_shift_op": 30,
+      "__kprog_a64_shift_value": 30,
+      "__kprog_a64_shift_amount": 30,
+      "__kprog_a64_shift_width": 30,
+      "__kprog_a64_shift_32": 30,
+      "__kprog_a64_shift_wmask": 30,
+      "__kprog_a64_shift_k": 30,
+      "__kprog_a64_shift_result": 30,
+      "__a64_adrp_tag": 24,
+      "__kprog_a64_adrp_op": 24,
+      "__kprog_a64_adrp_tag": 24,
+      "__kprog_a64_un_result_out": 24,
+      "__kprog_a64_un_op": 24,
+      "__kprog_a64_un_value": 24,
+      "__kprog_a64_un_width": 24,
+      "__kprog_a64_un_wmask": 24,
+      "__kprog_a64_un_result": 24,
+      "__a64_join_z": 24,
+      "__a64_masked_offset": 19,
+      "__a64_word": 19,
+      "__a64_word_low": 19,
+      "__a64_word_high": 19,
+      "__a64_path_iter": 15,
+      "__a64_write_old_sp": 10,
+      "__a64_write_dynamic_reg": 10,
+      "__a64_write_base": 10,
+      "__a64_l_pp_pointer": 9,
+      "__a64_l_pp_tag": 9,
+      "__a64_write_value": 8,
+      "__a64_fill_byte": 8,
+      "__a64_fill_len": 8,
+      "__a64_fill_dst": 8,
+      "__a64_cmp_original": 8,
+      "__a64_fill_position": 6,
+      "__a64_fill_offset": 6,
+      "__a64_copy_bound": 5,
+      "__a64_or": 4,
+      "__kprog_a64_orn_op": 4,
+      "__kprog_a64_orn_lhs": 4,
+      "__kprog_a64_orn_rhs": 4,
+      "__kprog_a64_orn_width": 4,
+      "__kprog_a64_orn_wmask": 4,
+      "__kprog_a64_orn_result": 4,
+      "__a64_copy_handled": 4,
+      "__a64_ro_src": 4,
+      "__a64_ro_size": 4,
+      "__a64_ro_limit": 4,
+      "__a64_ro_count": 4,
+      "__a64_ro_byte": 4,
+      "__a64_ro_i": 4,
+      "__a64_ro_dst": 4,
+      "__a64_ro_prefix": 4,
+      "__kprog_a64_cp_op": 3,
+      "__kprog_a64_cp_width": 3,
+      "__kprog_a64_cp_path": 3,
+      "__kprog_a64_csel_result_out": 3,
+      "__kprog_a64_csel_op": 3,
+      "__kprog_a64_csel_src": 3,
+      "__kprog_a64_csel_src2": 3,
+      "__kprog_a64_csel_taken": 3,
+      "__kprog_a64_csel_result": 3,
+      "__a64_bf_result": 3,
+      "__kprog_a64_bf_result_out": 3,
+      "__kprog_a64_bf_src": 3,
+      "__kprog_a64_bf_dst": 3,
+      "__kprog_a64_bf_kind": 3,
+      "__kprog_a64_bf_lsb": 3,
+      "__kprog_a64_bf_bits": 3,
+      "__kprog_a64_bf_mask": 3,
+      "__kprog_a64_bf_src_r": 3,
+      "__kprog_a64_bf_src_l": 3,
+      "__kprog_a64_bf_field": 3,
+      "__kprog_a64_bf_sign": 3,
+      "__kprog_a64_bf_result": 3,
+      "__a64_fill_result": 2,
+      "__a64_copy_stag": 2,
+      "__a64_copy_dtag": 2,
+      "__a64_copy_limit": 2,
+      "__a64_copy_contract": 2,
+      "__a64_copy_dest": 2,
+      "__a64_copy_source": 2,
+      "__a64_header_offset": 2,
+      "__a64_header_tag": 2,
+      "__a64_hcp_result": 2,
+      "__a64_hcp_tag": 2,
+      "__a64_hcp_pointer": 2,
+      "__kprog_a64_movk_dst": 2,
+      "__kprog_a64_movk_imm": 2,
+      "__kprog_a64_movk_shift": 2,
+      "__kprog_a64_movk_mask": 2,
+      "__kprog_a64_movk_result": 2,
+      "ctx": 1,
+      "__a64_sim_abi": 1,
+      "__a64_sim_skb_ctx": 1,
+      "__a64_sim_abi_kind": 1,
+      "__a64_numeric_sp": 1,
+      "__a64_numeric_return": 1,
+      "__a64_numeric_sp_valid": 1,
+      "__a64_numeric_return_valid": 1,
+      "__a64_sim_is_xdp": 1,
+      "__a64_sim_helper_ctx": 1,
+      "__a64_sim_helper_abi_base": 1,
+      "__a64_x0": 1,
+      "__a64_x0_tag": 1,
+      "__a64_x1": 1,
+      "__a64_x1_tag": 1,
+      "__a64_x2": 1,
+      "__a64_x2_tag": 1,
+      "__a64_x3": 1,
+      "__a64_x3_tag": 1,
+      "__a64_x4": 1,
+      "__a64_x4_tag": 1,
+      "__a64_x5": 1,
+      "__a64_x5_tag": 1,
+      "__a64_x6": 1,
+      "__a64_x6_tag": 1,
+      "__a64_x7": 1,
+      "__a64_x7_tag": 1,
+      "__a64_x8": 1,
+      "__a64_x8_tag": 1,
+      "__a64_x9": 1,
+      "__a64_x9_tag": 1,
+      "__a64_x10": 1,
+      "__a64_x10_tag": 1,
+      "__a64_x11": 1,
+      "__a64_x11_tag": 1,
+      "__a64_x12": 1,
+      "__a64_x12_tag": 1,
+      "__a64_x13": 1,
+      "__a64_x13_tag": 1,
+      "__a64_x14": 1,
+      "__a64_x14_tag": 1,
+      "__a64_x15": 1,
+      "__a64_x15_tag": 1,
+      "__a64_x16": 1,
+      "__a64_x16_tag": 1,
+      "__a64_x17": 1,
+      "__a64_x17_tag": 1,
+      "__a64_x18": 1,
+      "__a64_x18_tag": 1,
+      "__a64_x19": 1,
+      "__a64_x19_tag": 1,
+      "__a64_x20": 1,
+      "__a64_x20_tag": 1,
+      "__a64_x21": 1,
+      "__a64_x21_tag": 1,
+      "__a64_x22": 1,
+      "__a64_x22_tag": 1,
+      "__a64_x23": 1,
+      "__a64_x23_tag": 1,
+      "__a64_x24": 1,
+      "__a64_x24_tag": 1,
+      "__a64_x25": 1,
+      "__a64_x25_tag": 1,
+      "__a64_x26": 1,
+      "__a64_x26_tag": 1,
+      "__a64_x27": 1,
+      "__a64_x27_tag": 1,
+      "__a64_x28": 1,
+      "__a64_x28_tag": 1,
+      "__a64_x29": 1,
+      "__a64_x29_tag": 1,
+      "__a64_x30": 1,
+      "__a64_x30_tag": 1,
+      "__a64_cells": 1,
+      "__a64_tag_cells": 1,
+      "__a64_n": 1,
+      "__a64_z": 1,
+      "__a64_c": 1,
+      "__a64_v": 1,
+      "__a64_lr": 1,
+      "__a64_vectors": 1,
+      "__a64_stack_pointer_0": 1,
+      "__a64_stack_pointer_1": 1,
+      "__a64_stack_pointer_2": 1,
+      "__a64_stack_pointer_3": 1,
+      "__a64_stack_pointer_4": 1,
+      "__a64_stack_pointer_5": 1,
+      "__a64_stack_pointer_6": 1,
+      "__a64_stack_pointer_7": 1,
+      "__a64_stack_pointer_8": 1,
+      "__a64_stack_payload": 1,
+      "__a64_stack_tag": 1,
+      "__a64_sp": 1,
+      "__a64_sx_fault": 1,
+      "__a64_sx_value": 1,
+      "__a64_sx_result": 1,
+      "__a64_sx_width": 1,
+      "__a64_sx_op": 1,
+      "__kprog_a64_ldrsx_op": 1,
+      "__kprog_a64_ldrsx_width": 1,
+      "__kprog_a64_ldrsx_sxop": 1,
+      "__kprog_a64_ldrsx_sx": 1,
+      "__kprog_a64_ext_op": 1,
+      "__kprog_a64_ext_src": 1,
+      "__kprog_a64_ext_src2": 1,
+      "__kprog_a64_ext_shift": 1,
+      "__kprog_a64_ext_width": 1,
+      "__kprog_a64_ext_bits": 1,
+      "__kprog_a64_ext_result": 1,
+      "__kprog_a64_ext_w32": 1,
+      "__a64_consumed": 1,
+      "__a64_remaining": 1
+    },
+    "first_instruction": {
+      "ctx": {
+        "ordinal": 2,
+        "instruction": "%3 = alloca ptr, align 8",
+        "source_line": 340
+      },
+      "__a64_sim_abi": {
+        "ordinal": 3,
+        "instruction": "%4 = alloca %struct.arm64_sim_skb_abi, align 8",
+        "source_line": 342
+      },
+      "__a64_sim_skb_ctx": {
+        "ordinal": 4,
+        "instruction": "%5 = alloca ptr, align 8",
+        "source_line": 342
+      },
+      "__a64_sim_abi_kind": {
+        "ordinal": 5,
+        "instruction": "%6 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_numeric_sp": {
+        "ordinal": 6,
+        "instruction": "%7 = alloca i64, align 8",
+        "source_line": 342
+      },
+      "__a64_numeric_return": {
+        "ordinal": 7,
+        "instruction": "%8 = alloca i64, align 8",
+        "source_line": 342
+      },
+      "__a64_numeric_sp_valid": {
+        "ordinal": 8,
+        "instruction": "%9 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_numeric_return_valid": {
+        "ordinal": 9,
+        "instruction": "%10 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_sim_is_xdp": {
+        "ordinal": 10,
+        "instruction": "%11 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_sim_helper_ctx": {
+        "ordinal": 11,
+        "instruction": "%12 = alloca ptr, align 8",
+        "source_line": 342
+      },
+      "__a64_sim_helper_abi_base": {
+        "ordinal": 12,
+        "instruction": "%13 = alloca ptr, align 8",
+        "source_line": 342
+      },
+      "__a64_x0": {
+        "ordinal": 13,
+        "instruction": "%14 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x0_tag": {
+        "ordinal": 14,
+        "instruction": "%15 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x1": {
+        "ordinal": 15,
+        "instruction": "%16 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x1_tag": {
+        "ordinal": 16,
+        "instruction": "%17 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x2": {
+        "ordinal": 17,
+        "instruction": "%18 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x2_tag": {
+        "ordinal": 18,
+        "instruction": "%19 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x3": {
+        "ordinal": 19,
+        "instruction": "%20 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x3_tag": {
+        "ordinal": 20,
+        "instruction": "%21 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x4": {
+        "ordinal": 21,
+        "instruction": "%22 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x4_tag": {
+        "ordinal": 22,
+        "instruction": "%23 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x5": {
+        "ordinal": 23,
+        "instruction": "%24 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x5_tag": {
+        "ordinal": 24,
+        "instruction": "%25 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x6": {
+        "ordinal": 25,
+        "instruction": "%26 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x6_tag": {
+        "ordinal": 26,
+        "instruction": "%27 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x7": {
+        "ordinal": 27,
+        "instruction": "%28 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x7_tag": {
+        "ordinal": 28,
+        "instruction": "%29 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x8": {
+        "ordinal": 29,
+        "instruction": "%30 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x8_tag": {
+        "ordinal": 30,
+        "instruction": "%31 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x9": {
+        "ordinal": 31,
+        "instruction": "%32 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x9_tag": {
+        "ordinal": 32,
+        "instruction": "%33 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x10": {
+        "ordinal": 33,
+        "instruction": "%34 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x10_tag": {
+        "ordinal": 34,
+        "instruction": "%35 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x11": {
+        "ordinal": 35,
+        "instruction": "%36 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x11_tag": {
+        "ordinal": 36,
+        "instruction": "%37 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x12": {
+        "ordinal": 37,
+        "instruction": "%38 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x12_tag": {
+        "ordinal": 38,
+        "instruction": "%39 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x13": {
+        "ordinal": 39,
+        "instruction": "%40 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x13_tag": {
+        "ordinal": 40,
+        "instruction": "%41 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x14": {
+        "ordinal": 41,
+        "instruction": "%42 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x14_tag": {
+        "ordinal": 42,
+        "instruction": "%43 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x15": {
+        "ordinal": 43,
+        "instruction": "%44 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x15_tag": {
+        "ordinal": 44,
+        "instruction": "%45 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x16": {
+        "ordinal": 45,
+        "instruction": "%46 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x16_tag": {
+        "ordinal": 46,
+        "instruction": "%47 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x17": {
+        "ordinal": 47,
+        "instruction": "%48 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x17_tag": {
+        "ordinal": 48,
+        "instruction": "%49 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x18": {
+        "ordinal": 49,
+        "instruction": "%50 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x18_tag": {
+        "ordinal": 50,
+        "instruction": "%51 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x19": {
+        "ordinal": 51,
+        "instruction": "%52 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x19_tag": {
+        "ordinal": 52,
+        "instruction": "%53 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x20": {
+        "ordinal": 53,
+        "instruction": "%54 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x20_tag": {
+        "ordinal": 54,
+        "instruction": "%55 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x21": {
+        "ordinal": 55,
+        "instruction": "%56 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x21_tag": {
+        "ordinal": 56,
+        "instruction": "%57 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x22": {
+        "ordinal": 57,
+        "instruction": "%58 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x22_tag": {
+        "ordinal": 58,
+        "instruction": "%59 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x23": {
+        "ordinal": 59,
+        "instruction": "%60 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x23_tag": {
+        "ordinal": 60,
+        "instruction": "%61 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x24": {
+        "ordinal": 61,
+        "instruction": "%62 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x24_tag": {
+        "ordinal": 62,
+        "instruction": "%63 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x25": {
+        "ordinal": 63,
+        "instruction": "%64 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x25_tag": {
+        "ordinal": 64,
+        "instruction": "%65 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x26": {
+        "ordinal": 65,
+        "instruction": "%66 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x26_tag": {
+        "ordinal": 66,
+        "instruction": "%67 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x27": {
+        "ordinal": 67,
+        "instruction": "%68 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x27_tag": {
+        "ordinal": 68,
+        "instruction": "%69 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x28": {
+        "ordinal": 69,
+        "instruction": "%70 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x28_tag": {
+        "ordinal": 70,
+        "instruction": "%71 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x29": {
+        "ordinal": 71,
+        "instruction": "%72 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x29_tag": {
+        "ordinal": 72,
+        "instruction": "%73 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_x30": {
+        "ordinal": 73,
+        "instruction": "%74 = alloca %union.arm64_sim_gpr, align 8",
+        "source_line": 342
+      },
+      "__a64_x30_tag": {
+        "ordinal": 74,
+        "instruction": "%75 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_cells": {
+        "ordinal": 75,
+        "instruction": "%76 = alloca [31 x ptr], align 8",
+        "source_line": 342
+      },
+      "__a64_tag_cells": {
+        "ordinal": 76,
+        "instruction": "%77 = alloca [31 x ptr], align 8",
+        "source_line": 342
+      },
+      "__a64_n": {
+        "ordinal": 77,
+        "instruction": "%78 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_z": {
+        "ordinal": 78,
+        "instruction": "%79 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_c": {
+        "ordinal": 79,
+        "instruction": "%80 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_v": {
+        "ordinal": 80,
+        "instruction": "%81 = alloca i8, align 1",
+        "source_line": 342
+      },
+      "__a64_lr": {
+        "ordinal": 81,
+        "instruction": "%82 = alloca i64, align 8",
+        "source_line": 342
+      },
+      "__a64_vectors": {
+        "ordinal": 82,
+        "instruction": "%83 = alloca [32 x %struct.anon], align 8",
+        "source_line": 342
+      },
+      "__a64_stack_pointer_0": {
+        "ordinal": 83,
+        "instruction": "%84 = alloca i64, align 8",
+        "source_line": 342
+      },
+      "__a64_stack_pointer_1": {
+        "ordinal": 84,
+        "instruction": "%85 = alloca i64, align 8",
+        "source_line": 342
+      },
+      "__a64_stack_pointer_2": {
+        "ordinal": 85,
+        "instruction": "%86 = alloca i64, align 8",
+        "source_line": 342
+      },
+      "__a64_stack_pointer_3": {
+        "ordinal": 86,
+        "instruction": "%87 = alloca i64, align 8",
+        "source_line": 342
+      },
+      "__a64_stack_pointer_4": {
+        "ordinal": 87,
+        "instruction": "%88 = alloca i64, align 8",
+        "source_line": 342
+      },
+      "__a64_stack_pointer_5": {
+        "ordinal": 88,
+        "instruction": "%89 = alloca i64, align 8",
+        "source_line": 342
+      },
+      "__a64_stack_pointer_6": {
+        "ordinal": 89,
+        "instruction": "%90 = alloca i64, align 8",
+        "source_line": 342
+      },
+      "__a64_stack_pointer_7": {
+        "ordinal": 90,
+        "instruction": "%91 = alloca i64, align 8",
+        "source_line": 342
+      },
+      "__a64_stack_pointer_8": {
+        "ordinal": 91,
+        "instruction": "%92 = alloca i64, align 8",
+        "source_line": 342
+      },
+      "__a64_stack_payload": {
+        "ordinal": 92,
+        "instruction": "%93 = alloca [1 x i64], align 8",
+        "source_line": 342
+      },
+      "__a64_stack_tag": {
+        "ordinal": 93,
+        "instruction": "%94 = alloca [56 x i8], align 8",
+        "source_line": 342
+      },
+      "__a64_sp": {
+        "ordinal": 94,
+        "instruction": "%95 = alloca i64, align 8",
+        "source_line": 342
+      },
+      "__a64_l_width": {
+        "ordinal": 95,
+        "instruction": "%96 = alloca i8, align 1",
+        "source_line": 354
+      },
+      "__a64_alu_width": {
+        "ordinal": 96,
+        "instruction": "%97 = alloca i8, align 1",
+        "source_line": 354
+      },
+      "__a64_alu_lhs": {
+        "ordinal": 97,
+        "instruction": "%98 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_read_result": {
+        "ordinal": 98,
+        "instruction": "%99 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_read_value": {
+        "ordinal": 99,
+        "instruction": "%100 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_read_tag": {
+        "ordinal": 100,
+        "instruction": "%101 = alloca i8, align 1",
+        "source_line": 354
+      },
+      "__a64_mat_value": {
+        "ordinal": 101,
+        "instruction": "%102 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_mat_tag": {
+        "ordinal": 102,
+        "instruction": "%103 = alloca i8, align 1",
+        "source_line": 354
+      },
+      "__a64_mat_base": {
+        "ordinal": 103,
+        "instruction": "%104 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_alu_rhs": {
+        "ordinal": 105,
+        "instruction": "%106 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__kprog_a64_aso_select": {
+        "ordinal": 106,
+        "instruction": "%107 = alloca i8, align 1",
+        "source_line": 354
+      },
+      "__kprog_a64_mod_value_out": {
+        "ordinal": 108,
+        "instruction": "%109 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__kprog_a64_mod_value": {
+        "ordinal": 109,
+        "instruction": "%110 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__kprog_a64_mod": {
+        "ordinal": 117,
+        "instruction": "%118 = alloca i8, align 1",
+        "source_line": 354
+      },
+      "__kprog_a64_mod_shift": {
+        "ordinal": 118,
+        "instruction": "%119 = alloca i8, align 1",
+        "source_line": 354
+      },
+      "__kprog_a64_mod_amount": {
+        "ordinal": 119,
+        "instruction": "%120 = alloca i8, align 1",
+        "source_line": 354
+      },
+      "__a64_alu_op": {
+        "ordinal": 121,
+        "instruction": "%122 = alloca i8, align 1",
+        "source_line": 354
+      },
+      "__a64_alu_src_tag": {
+        "ordinal": 122,
+        "instruction": "%123 = alloca i8, align 1",
+        "source_line": 354
+      },
+      "__a64_alu_result": {
+        "ordinal": 123,
+        "instruction": "%124 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__kprog_alu64_res_out": {
+        "ordinal": 124,
+        "instruction": "%125 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__kprog_alu64_res": {
+        "ordinal": 125,
+        "instruction": "%126 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_write_old_sp": {
+        "ordinal": 127,
+        "instruction": "%128 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_write_dynamic_reg": {
+        "ordinal": 128,
+        "instruction": "%129 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_l_next_ptr": {
+        "ordinal": 129,
+        "instruction": "%130 = alloca ptr, align 8",
+        "source_line": 354
+      },
+      "__a64_l_next_tag": {
+        "ordinal": 130,
+        "instruction": "%131 = alloca i8, align 1",
+        "source_line": 354
+      },
+      "__a64_write_value": {
+        "ordinal": 131,
+        "instruction": "%132 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_write_base": {
+        "ordinal": 132,
+        "instruction": "%133 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_release_old": {
+        "ordinal": 136,
+        "instruction": "%137 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_release_new": {
+        "ordinal": 137,
+        "instruction": "%138 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_release_i": {
+        "ordinal": 138,
+        "instruction": "%139 = alloca i32, align 4",
+        "source_line": 354
+      },
+      "__a64_release_off": {
+        "ordinal": 139,
+        "instruction": "%140 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_release_w": {
+        "ordinal": 140,
+        "instruction": "%141 = alloca i32, align 4",
+        "source_line": 354
+      },
+      "__a64_tag_index": {
+        "ordinal": 141,
+        "instruction": "%142 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_tag_value": {
+        "ordinal": 142,
+        "instruction": "%143 = alloca i8, align 1",
+        "source_line": 354
+      },
+      "__a64_l_next": {
+        "ordinal": 193,
+        "instruction": "%194 = alloca i64, align 8",
+        "source_line": 354
+      },
+      "__a64_l_pp": {
+        "ordinal": 203,
+        "instruction": "%204 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_store_value": {
+        "ordinal": 204,
+        "instruction": "%205 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_store_tag": {
+        "ordinal": 205,
+        "instruction": "%206 = alloca i8, align 1",
+        "source_line": 365
+      },
+      "__a64_store_off": {
+        "ordinal": 206,
+        "instruction": "%207 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_mbo_has_index": {
+        "ordinal": 207,
+        "instruction": "%208 = alloca i8, align 1",
+        "source_line": 365
+      },
+      "__a64_mbo_imm": {
+        "ordinal": 208,
+        "instruction": "%209 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_mbo_index": {
+        "ordinal": 209,
+        "instruction": "%210 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_mwr_off": {
+        "ordinal": 215,
+        "instruction": "%216 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_mwr_tag": {
+        "ordinal": 216,
+        "instruction": "%217 = alloca i8, align 1",
+        "source_line": 365
+      },
+      "__a64_sw_off": {
+        "ordinal": 217,
+        "instruction": "%218 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_skb_pointer": {
+        "ordinal": 218,
+        "instruction": "%219 = alloca ptr, align 8",
+        "source_line": 365
+      },
+      "__a64_sw_value": {
+        "ordinal": 219,
+        "instruction": "%220 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_sw_ctx_off": {
+        "ordinal": 220,
+        "instruction": "%221 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_cbw_temp": {
+        "ordinal": 221,
+        "instruction": "%222 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_cbw_addr": {
+        "ordinal": 222,
+        "instruction": "%223 = alloca ptr, align 8",
+        "source_line": 365
+      },
+      "__a64_cbw_value": {
+        "ordinal": 223,
+        "instruction": "%224 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_sw_pointer": {
+        "ordinal": 224,
+        "instruction": "%225 = alloca ptr, align 8",
+        "source_line": 365
+      },
+      "__kprog_a64_sb_addr": {
+        "ordinal": 225,
+        "instruction": "%226 = alloca ptr, align 8",
+        "source_line": 365
+      },
+      "__kprog_a64_sb_width": {
+        "ordinal": 226,
+        "instruction": "%227 = alloca i8, align 1",
+        "source_line": 365
+      },
+      "__kprog_a64_sb_value": {
+        "ordinal": 227,
+        "instruction": "%228 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_mwr_bsrc": {
+        "ordinal": 228,
+        "instruction": "%229 = alloca i8, align 1",
+        "source_line": 365
+      },
+      "__a64_mwr_base": {
+        "ordinal": 229,
+        "instruction": "%230 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_mwr_pointer": {
+        "ordinal": 230,
+        "instruction": "%231 = alloca ptr, align 8",
+        "source_line": 365
+      },
+      "__a64_loss_off": {
+        "ordinal": 231,
+        "instruction": "%232 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_loss_width": {
+        "ordinal": 232,
+        "instruction": "%233 = alloca i8, align 1",
+        "source_line": 365
+      },
+      "__a64_loss_value": {
+        "ordinal": 233,
+        "instruction": "%234 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_stw_index": {
+        "ordinal": 234,
+        "instruction": "%235 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_stw_tag_index": {
+        "ordinal": 235,
+        "instruction": "%236 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_stw_width": {
+        "ordinal": 236,
+        "instruction": "%237 = alloca i8, align 1",
+        "source_line": 365
+      },
+      "__a64_stw_value": {
+        "ordinal": 237,
+        "instruction": "%238 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_stw_action": {
+        "ordinal": 238,
+        "instruction": "%239 = alloca i8, align 1",
+        "source_line": 365
+      },
+      "__a64_stw_tag": {
+        "ordinal": 239,
+        "instruction": "%240 = alloca i8, align 1",
+        "source_line": 365
+      },
+      "__a64_sv_at": {
+        "ordinal": 240,
+        "instruction": "%241 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_sv_value": {
+        "ordinal": 241,
+        "instruction": "%242 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_stw_payload": {
+        "ordinal": 242,
+        "instruction": "%243 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_unmat_value": {
+        "ordinal": 243,
+        "instruction": "%244 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_unmat_tag": {
+        "ordinal": 244,
+        "instruction": "%245 = alloca i8, align 1",
+        "source_line": 365
+      },
+      "__a64_unmat_base": {
+        "ordinal": 245,
+        "instruction": "%246 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_stw_last": {
+        "ordinal": 251,
+        "instruction": "%252 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__kprog_a64_bl_lane": {
+        "ordinal": 254,
+        "instruction": "%255 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__kprog_a64_bl_value": {
+        "ordinal": 255,
+        "instruction": "%256 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__kprog_a64_bl_shift": {
+        "ordinal": 256,
+        "instruction": "%257 = alloca i64, align 8",
+        "source_line": 365
+      },
+      "__a64_loss_i": {
+        "ordinal": 282,
+        "instruction": "%283 = alloca i32, align 4",
+        "source_line": 365
+      },
+      "__a64_pm_index": {
+        "ordinal": 307,
+        "instruction": "%308 = alloca i32, align 4",
+        "source_line": 376
+      },
+      "__kprog_a64_pair_idx": {
+        "ordinal": 308,
+        "instruction": "%309 = alloca i32, align 4",
+        "source_line": 376
+      },
+      "__a64_pm_access": {
+        "ordinal": 309,
+        "instruction": "%310 = alloca i32, align 4",
+        "source_line": 376
+      },
+      "__a64_pm_load": {
+        "ordinal": 310,
+        "instruction": "%311 = alloca i32, align 4",
+        "source_line": 376
+      },
+      "__a64_pm_slots": {
+        "ordinal": 311,
+        "instruction": "%312 = alloca i32, align 4",
+        "source_line": 376
+      },
+      "__a64_pm_hi": {
+        "ordinal": 312,
+        "instruction": "%313 = alloca i32, align 4",
+        "source_line": 376
+      },
+      "__a64_pm_fault": {
+        "ordinal": 313,
+        "instruction": "%314 = alloca i32, align 4",
+        "source_line": 376
+      },
+      "__a64_fault_observation": {
+        "ordinal": 314,
+        "instruction": "%315 = alloca i32, align 4",
+        "source_line": 376
+      },
+      "__a64_fault_result": {
+        "ordinal": 315,
+        "instruction": "%316 = alloca i32, align 4",
+        "source_line": 376
+      },
+      "__a64_pm_v0": {
+        "ordinal": 319,
+        "instruction": "%320 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_memory_off": {
+        "ordinal": 320,
+        "instruction": "%321 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_memory_tag": {
+        "ordinal": 324,
+        "instruction": "%325 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__a64_memory_value": {
+        "ordinal": 325,
+        "instruction": "%326 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_xdp_pointer": {
+        "ordinal": 326,
+        "instruction": "%327 = alloca ptr, align 8",
+        "source_line": 376
+      },
+      "__a64_xdp_off": {
+        "ordinal": 327,
+        "instruction": "%328 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_xdp_ctx": {
+        "ordinal": 328,
+        "instruction": "%329 = alloca ptr, align 8",
+        "source_line": 376
+      },
+      "__a64_xdp_value": {
+        "ordinal": 329,
+        "instruction": "%330 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__kprog_numeric_bits": {
+        "ordinal": 330,
+        "instruction": "%331 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__kprog_numeric_scalar": {
+        "ordinal": 331,
+        "instruction": "%332 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__kprog_a64_lb_addr": {
+        "ordinal": 333,
+        "instruction": "%334 = alloca ptr, align 8",
+        "source_line": 376
+      },
+      "__kprog_a64_lb_width": {
+        "ordinal": 334,
+        "instruction": "%335 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__kprog_a64_lb_value": {
+        "ordinal": 335,
+        "instruction": "%336 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_sr_off": {
+        "ordinal": 336,
+        "instruction": "%337 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_sr_ctx": {
+        "ordinal": 338,
+        "instruction": "%339 = alloca ptr, align 8",
+        "source_line": 376
+      },
+      "__a64_sr_value": {
+        "ordinal": 339,
+        "instruction": "%340 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_sr_lane": {
+        "ordinal": 340,
+        "instruction": "%341 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_cbr_value": {
+        "ordinal": 344,
+        "instruction": "%345 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_cbr_temp": {
+        "ordinal": 345,
+        "instruction": "%346 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_cbr_addr": {
+        "ordinal": 346,
+        "instruction": "%347 = alloca ptr, align 8",
+        "source_line": 376
+      },
+      "__a64_cbr_bytes_value": {
+        "ordinal": 347,
+        "instruction": "%348 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_sr_pointer": {
+        "ordinal": 348,
+        "instruction": "%349 = alloca ptr, align 8",
+        "source_line": 376
+      },
+      "__a64_memory_source": {
+        "ordinal": 352,
+        "instruction": "%353 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__kprog_a64_md_src": {
+        "ordinal": 353,
+        "instruction": "%354 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__a64_mra_pointer": {
+        "ordinal": 354,
+        "instruction": "%355 = alloca ptr, align 8",
+        "source_line": 376
+      },
+      "__a64_mra_ctx_off": {
+        "ordinal": 355,
+        "instruction": "%356 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_mrd_value": {
+        "ordinal": 359,
+        "instruction": "%360 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_mrd_tag": {
+        "ordinal": 360,
+        "instruction": "%361 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__a64_mrd_base": {
+        "ordinal": 361,
+        "instruction": "%362 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_observed": {
+        "ordinal": 362,
+        "instruction": "%363 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_str_index": {
+        "ordinal": 363,
+        "instruction": "%364 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_str_width": {
+        "ordinal": 364,
+        "instruction": "%365 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__a64_str_value": {
+        "ordinal": 365,
+        "instruction": "%366 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_str_tag": {
+        "ordinal": 366,
+        "instruction": "%367 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__ti": {
+        "ordinal": 367,
+        "instruction": "%368 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__ts": {
+        "ordinal": 368,
+        "instruction": "%369 = alloca i32, align 4",
+        "source_line": 376
+      },
+      "__a64_sv_bound": {
+        "ordinal": 371,
+        "instruction": "%372 = alloca i32, align 4",
+        "source_line": 376
+      },
+      "__a64_pm_v1": {
+        "ordinal": 372,
+        "instruction": "%373 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_pm_t0": {
+        "ordinal": 425,
+        "instruction": "%426 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__a64_mrt_off": {
+        "ordinal": 426,
+        "instruction": "%427 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_mrt_tag": {
+        "ordinal": 430,
+        "instruction": "%431 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__a64_mrt_value_tag": {
+        "ordinal": 431,
+        "instruction": "%432 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__a64_mrt_bsrc": {
+        "ordinal": 432,
+        "instruction": "%433 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__a64_mrt_base": {
+        "ordinal": 433,
+        "instruction": "%434 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_mrt_pointer": {
+        "ordinal": 434,
+        "instruction": "%435 = alloca ptr, align 8",
+        "source_line": 376
+      },
+      "__a64_srt_index": {
+        "ordinal": 435,
+        "instruction": "%436 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_srt_width": {
+        "ordinal": 436,
+        "instruction": "%437 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__a64_srt_source": {
+        "ordinal": 437,
+        "instruction": "%438 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__a64_srt_tag": {
+        "ordinal": 438,
+        "instruction": "%439 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__a64_srt_outside": {
+        "ordinal": 441,
+        "instruction": "%442 = alloca i32, align 4",
+        "source_line": 376
+      },
+      "__a64_pm_t1": {
+        "ordinal": 442,
+        "instruction": "%443 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__a64_pm_mask": {
+        "ordinal": 459,
+        "instruction": "%460 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__kprog_a64_plt_op": {
+        "ordinal": 460,
+        "instruction": "%461 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__kprog_a64_plt_lo": {
+        "ordinal": 461,
+        "instruction": "%462 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__kprog_a64_plt_hi": {
+        "ordinal": 462,
+        "instruction": "%463 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__kprog_a64_plt_width": {
+        "ordinal": 463,
+        "instruction": "%464 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__kprog_a64_plt_mask": {
+        "ordinal": 464,
+        "instruction": "%465 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_mp_value": {
+        "ordinal": 465,
+        "instruction": "%466 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_mp_tag": {
+        "ordinal": 466,
+        "instruction": "%467 = alloca i8, align 1",
+        "source_line": 376
+      },
+      "__a64_mp_base": {
+        "ordinal": 467,
+        "instruction": "%468 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_mp_off": {
+        "ordinal": 468,
+        "instruction": "%469 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_mp_at": {
+        "ordinal": 472,
+        "instruction": "%473 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__a64_mws_off": {
+        "ordinal": 487,
+        "instruction": "%488 = alloca i64, align 8",
+        "source_line": 376
+      },
+      "__kprog_a64_mov_op": {
+        "ordinal": 2293,
+        "instruction": "%2294 = alloca i64, align 8",
+        "source_line": 431
+      },
+      "__kprog_a64_mov_width": {
+        "ordinal": 2294,
+        "instruction": "%2295 = alloca i64, align 8",
+        "source_line": 431
+      },
+      "__kprog_a64_mov_path": {
+        "ordinal": 2295,
+        "instruction": "%2296 = alloca i64, align 8",
+        "source_line": 431
+      },
+      "__a64_l_value": {
+        "ordinal": 2299,
+        "instruction": "%2300 = alloca i64, align 8",
+        "source_line": 431
+      },
+      "__kprog_a64_io_operand_out": {
+        "ordinal": 2300,
+        "instruction": "%2301 = alloca i64, align 8",
+        "source_line": 431
+      },
+      "__kprog_a64_io_operand": {
+        "ordinal": 2301,
+        "instruction": "%2302 = alloca i64, align 8",
+        "source_line": 431
+      },
+      "__a64_adrp_tag": {
+        "ordinal": 2416,
+        "instruction": "%2417 = alloca i8, align 1",
+        "source_line": 453
+      },
+      "__kprog_a64_adrp_op": {
+        "ordinal": 2417,
+        "instruction": "%2418 = alloca i8, align 1",
+        "source_line": 453
+      },
+      "__kprog_a64_adrp_tag": {
+        "ordinal": 2418,
+        "instruction": "%2419 = alloca i8, align 1",
+        "source_line": 453
+      },
+      "__a64_helper_result": {
+        "ordinal": 2466,
+        "instruction": "%2467 = alloca ptr, align 8",
+        "source_line": 491
+      },
+      "__a64_hap_result": {
+        "ordinal": 2467,
+        "instruction": "%2468 = alloca ptr, align 8",
+        "source_line": 491
+      },
+      "__a64_hap_tag": {
+        "ordinal": 2468,
+        "instruction": "%2469 = alloca i8, align 1",
+        "source_line": 491
+      },
+      "__a64_hap_ptr": {
+        "ordinal": 2469,
+        "instruction": "%2470 = alloca ptr, align 8",
+        "source_line": 491
+      },
+      "__a64_hap_off": {
+        "ordinal": 2470,
+        "instruction": "%2471 = alloca i64, align 8",
+        "source_line": 491
+      },
+      "__a64_sp_ptr_index": {
+        "ordinal": 2471,
+        "instruction": "%2472 = alloca i64, align 8",
+        "source_line": 491
+      },
+      "__a64_sp_ptr_base": {
+        "ordinal": 2472,
+        "instruction": "%2473 = alloca ptr, align 8",
+        "source_line": 491
+      },
+      "__a64_l_taken": {
+        "ordinal": 2498,
+        "instruction": "%2499 = alloca i32, align 4",
+        "source_line": 502
+      },
+      "__kprog_a64_br_kind": {
+        "ordinal": 2499,
+        "instruction": "%2500 = alloca i64, align 8",
+        "source_line": 502
+      },
+      "__kprog_a64_br_value": {
+        "ordinal": 2500,
+        "instruction": "%2501 = alloca i64, align 8",
+        "source_line": 502
+      },
+      "__kprog_a64_br_bit": {
+        "ordinal": 2501,
+        "instruction": "%2502 = alloca i64, align 8",
+        "source_line": 502
+      },
+      "__kprog_a64_br_taken": {
+        "ordinal": 2502,
+        "instruction": "%2503 = alloca i32, align 4",
+        "source_line": 502
+      },
+      "__a64_so_value": {
+        "ordinal": 2718,
+        "instruction": "%2719 = alloca i64, align 8",
+        "source_line": 619
+      },
+      "__a64_fault_tag": {
+        "ordinal": 2866,
+        "instruction": "%2867 = alloca i8, align 1",
+        "source_line": 675
+      },
+      "__a64_fault_pointer": {
+        "ordinal": 2867,
+        "instruction": "%2868 = alloca ptr, align 8",
+        "source_line": 675
+      },
+      "__a64_fault_raw": {
+        "ordinal": 2868,
+        "instruction": "%2869 = alloca i64, align 8",
+        "source_line": 675
+      },
+      "__a64_fault_off": {
+        "ordinal": 2869,
+        "instruction": "%2870 = alloca i64, align 8",
+        "source_line": 675
+      },
+      "__a64_mrd_pointer": {
+        "ordinal": 2917,
+        "instruction": "%2918 = alloca ptr, align 8",
+        "source_line": 675
+      },
+      "__a64_mrd_loaded": {
+        "ordinal": 2918,
+        "instruction": "%2919 = alloca ptr, align 8",
+        "source_line": 675
+      },
+      "__a64_ptr_result": {
+        "ordinal": 2919,
+        "instruction": "%2920 = alloca ptr, align 8",
+        "source_line": 675
+      },
+      "__a64_mrt_context_off": {
+        "ordinal": 2982,
+        "instruction": "%2983 = alloca i64, align 8",
+        "source_line": 675
+      },
+      "__kprog_abi_kind": {
+        "ordinal": 2984,
+        "instruction": "%2985 = alloca i8, align 1",
+        "source_line": 675
+      },
+      "__kprog_abi_offset": {
+        "ordinal": 2985,
+        "instruction": "%2986 = alloca i64, align 8",
+        "source_line": 675
+      },
+      "__kprog_abi_tag": {
+        "ordinal": 2986,
+        "instruction": "%2987 = alloca i8, align 1",
+        "source_line": 675
+      },
+      "__a64_mp_pointer": {
+        "ordinal": 3008,
+        "instruction": "%3009 = alloca ptr, align 8",
+        "source_line": 675
+      },
+      "__a64_l_pp_pointer": {
+        "ordinal": 4219,
+        "instruction": "%4220 = alloca ptr, align 8",
+        "source_line": 786
+      },
+      "__a64_l_pp_tag": {
+        "ordinal": 4220,
+        "instruction": "%4221 = alloca i8, align 1",
+        "source_line": 786
+      },
+      "__a64_l_amount": {
+        "ordinal": 5745,
+        "instruction": "%5746 = alloca i64, align 8",
+        "source_line": 895
+      },
+      "__a64_l_result": {
+        "ordinal": 5756,
+        "instruction": "%5757 = alloca i64, align 8",
+        "source_line": 895
+      },
+      "__kprog_a64_shift_result_out": {
+        "ordinal": 5757,
+        "instruction": "%5758 = alloca i64, align 8",
+        "source_line": 895
+      },
+      "__kprog_a64_shift_op": {
+        "ordinal": 5758,
+        "instruction": "%5759 = alloca i64, align 8",
+        "source_line": 895
+      },
+      "__kprog_a64_shift_value": {
+        "ordinal": 5759,
+        "instruction": "%5760 = alloca i64, align 8",
+        "source_line": 895
+      },
+      "__kprog_a64_shift_amount": {
+        "ordinal": 5767,
+        "instruction": "%5768 = alloca i64, align 8",
+        "source_line": 895
+      },
+      "__kprog_a64_shift_width": {
+        "ordinal": 5768,
+        "instruction": "%5769 = alloca i64, align 8",
+        "source_line": 895
+      },
+      "__kprog_a64_shift_32": {
+        "ordinal": 5769,
+        "instruction": "%5770 = alloca i32, align 4",
+        "source_line": 895
+      },
+      "__kprog_a64_shift_wmask": {
+        "ordinal": 5770,
+        "instruction": "%5771 = alloca i64, align 8",
+        "source_line": 895
+      },
+      "__kprog_a64_shift_k": {
+        "ordinal": 5771,
+        "instruction": "%5772 = alloca i64, align 8",
+        "source_line": 895
+      },
+      "__kprog_a64_shift_result": {
+        "ordinal": 5772,
+        "instruction": "%5773 = alloca i64, align 8",
+        "source_line": 895
+      },
+      "__a64_load_fault": {
+        "ordinal": 6155,
+        "instruction": "%6156 = alloca i32, align 4",
+        "source_line": 1074
+      },
+      "__a64_load_value": {
+        "ordinal": 6166,
+        "instruction": "%6167 = alloca i64, align 8",
+        "source_line": 1074
+      },
+      "__a64_load_preserve": {
+        "ordinal": 6167,
+        "instruction": "%6168 = alloca i64, align 8",
+        "source_line": 1074
+      },
+      "__a64_load_tag": {
+        "ordinal": 6168,
+        "instruction": "%6169 = alloca i8, align 1",
+        "source_line": 1074
+      },
+      "__kprog_a64_lt_op": {
+        "ordinal": 6230,
+        "instruction": "%6231 = alloca i64, align 8",
+        "source_line": 1074
+      },
+      "__kprog_a64_lt_tag": {
+        "ordinal": 6231,
+        "instruction": "%6232 = alloca i64, align 8",
+        "source_line": 1074
+      },
+      "__kprog_a64_lt_width": {
+        "ordinal": 6232,
+        "instruction": "%6233 = alloca i64, align 8",
+        "source_line": 1074
+      },
+      "__kprog_a64_lt_preserve": {
+        "ordinal": 6233,
+        "instruction": "%6234 = alloca i64, align 8",
+        "source_line": 1074
+      },
+      "__a64_s32_tag": {
+        "ordinal": 6843,
+        "instruction": "%6844 = alloca i8, align 1",
+        "source_line": 1315
+      },
+      "__a64_fill_byte": {
+        "ordinal": 8489,
+        "instruction": "%8490 = alloca i8, align 1",
+        "source_line": 1905
+      },
+      "__a64_fill_len": {
+        "ordinal": 8497,
+        "instruction": "%8498 = alloca i64, align 8",
+        "source_line": 1905
+      },
+      "__a64_fill_dst": {
+        "ordinal": 8505,
+        "instruction": "%8506 = alloca ptr, align 8",
+        "source_line": 1905
+      },
+      "__a64_fill_result": {
+        "ordinal": 8506,
+        "instruction": "%8507 = alloca i64, align 8",
+        "source_line": 1905
+      },
+      "__a64_join_value": {
+        "ordinal": 13170,
+        "instruction": "%13171 = alloca i64, align 8",
+        "source_line": 2629
+      },
+      "__a64_cmp_width": {
+        "ordinal": 16496,
+        "instruction": "%16497 = alloca i8, align 1",
+        "source_line": 4119
+      },
+      "__a64_cmp_lhs": {
+        "ordinal": 16497,
+        "instruction": "%16498 = alloca i64, align 8",
+        "source_line": 4119
+      },
+      "__a64_cmp_rhs": {
+        "ordinal": 16502,
+        "instruction": "%16503 = alloca i64, align 8",
+        "source_line": 4119
+      },
+      "__kprog_a64_fo_rhs": {
+        "ordinal": 16503,
+        "instruction": "%16504 = alloca i64, align 8",
+        "source_line": 4119
+      },
+      "__a64_modified_result": {
+        "ordinal": 16504,
+        "instruction": "%16505 = alloca i64, align 8",
+        "source_line": 4119
+      },
+      "__a64_modified_input": {
+        "ordinal": 16505,
+        "instruction": "%16506 = alloca i64, align 8",
+        "source_line": 4119
+      },
+      "__kprog_a64_sub_mask": {
+        "ordinal": 16517,
+        "instruction": "%16518 = alloca i64, align 8",
+        "source_line": 4119
+      },
+      "__kprog_a64_sub_sign": {
+        "ordinal": 16518,
+        "instruction": "%16519 = alloca i64, align 8",
+        "source_line": 4119
+      },
+      "__kprog_a64_sub_lhs": {
+        "ordinal": 16519,
+        "instruction": "%16520 = alloca i64, align 8",
+        "source_line": 4119
+      },
+      "__kprog_a64_sub_rhs": {
+        "ordinal": 16520,
+        "instruction": "%16521 = alloca i64, align 8",
+        "source_line": 4119
+      },
+      "__kprog_a64_sub_res": {
+        "ordinal": 16521,
+        "instruction": "%16522 = alloca i64, align 8",
+        "source_line": 4119
+      },
+      "__a64_or": {
+        "ordinal": 18609,
+        "instruction": "%18610 = alloca i64, align 8",
+        "source_line": 5060
+      },
+      "__a64_hw_dst": {
+        "ordinal": 18834,
+        "instruction": "%18835 = alloca i64, align 8",
+        "source_line": 5152
+      },
+      "__a64_hw_dtag": {
+        "ordinal": 18835,
+        "instruction": "%18836 = alloca i8, align 1",
+        "source_line": 5152
+      },
+      "__a64_hw_len": {
+        "ordinal": 18836,
+        "instruction": "%18837 = alloca i32, align 4",
+        "source_line": 5152
+      },
+      "__a64_mt_dst": {
+        "ordinal": 18866,
+        "instruction": "%18867 = alloca i64, align 8",
+        "source_line": 5152
+      },
+      "__a64_mt_len": {
+        "ordinal": 18867,
+        "instruction": "%18868 = alloca i64, align 8",
+        "source_line": 5152
+      },
+      "__a64_mt_i": {
+        "ordinal": 18868,
+        "instruction": "%18869 = alloca i64, align 8",
+        "source_line": 5152
+      },
+      "__a64_mt_at": {
+        "ordinal": 18869,
+        "instruction": "%18870 = alloca i64, align 8",
+        "source_line": 5152
+      },
+      "__a64_mt_tag": {
+        "ordinal": 18870,
+        "instruction": "%18871 = alloca i8, align 1",
+        "source_line": 5152
+      },
+      "__a64_mt_step": {
+        "ordinal": 18873,
+        "instruction": "%18874 = alloca i64, align 8",
+        "source_line": 5152
+      },
+      "__a64_l_lhs": {
+        "ordinal": 21167,
+        "instruction": "%21168 = alloca i64, align 8",
+        "source_line": 5618
+      },
+      "__a64_l_rhs": {
+        "ordinal": 21175,
+        "instruction": "%21176 = alloca i64, align 8",
+        "source_line": 5618
+      },
+      "__kprog_a64_log_value": {
+        "ordinal": 21194,
+        "instruction": "%21195 = alloca i64, align 8",
+        "source_line": 5618
+      },
+      "__kprog_a64_log_sign": {
+        "ordinal": 21195,
+        "instruction": "%21196 = alloca i64, align 8",
+        "source_line": 5618
+      },
+      "__kprog_a64_cond": {
+        "ordinal": 21305,
+        "instruction": "%21306 = alloca i32, align 4",
+        "source_line": 5640
+      },
+      "__kprog_a64_cp_op": {
+        "ordinal": 29709,
+        "instruction": "%29710 = alloca i64, align 8",
+        "source_line": 8069
+      },
+      "__kprog_a64_cp_width": {
+        "ordinal": 29710,
+        "instruction": "%29711 = alloca i64, align 8",
+        "source_line": 8069
+      },
+      "__kprog_a64_cp_path": {
+        "ordinal": 29711,
+        "instruction": "%29712 = alloca i64, align 8",
+        "source_line": 8069
+      },
+      "__kprog_a64_csel_result_out": {
+        "ordinal": 29718,
+        "instruction": "%29719 = alloca i64, align 8",
+        "source_line": 8069
+      },
+      "__kprog_a64_csel_op": {
+        "ordinal": 29719,
+        "instruction": "%29720 = alloca i64, align 8",
+        "source_line": 8069
+      },
+      "__kprog_a64_csel_src": {
+        "ordinal": 29720,
+        "instruction": "%29721 = alloca i64, align 8",
+        "source_line": 8069
+      },
+      "__kprog_a64_csel_src2": {
+        "ordinal": 29728,
+        "instruction": "%29729 = alloca i64, align 8",
+        "source_line": 8069
+      },
+      "__kprog_a64_csel_taken": {
+        "ordinal": 29736,
+        "instruction": "%29737 = alloca i32, align 4",
+        "source_line": 8069
+      },
+      "__kprog_a64_csel_result": {
+        "ordinal": 29737,
+        "instruction": "%29738 = alloca i64, align 8",
+        "source_line": 8069
+      },
+      "__kprog_a64_orn_op": {
+        "ordinal": 29742,
+        "instruction": "%29743 = alloca i64, align 8",
+        "source_line": 8080
+      },
+      "__kprog_a64_orn_lhs": {
+        "ordinal": 29743,
+        "instruction": "%29744 = alloca i64, align 8",
+        "source_line": 8080
+      },
+      "__kprog_a64_orn_rhs": {
+        "ordinal": 29751,
+        "instruction": "%29752 = alloca i64, align 8",
+        "source_line": 8080
+      },
+      "__kprog_a64_orn_width": {
+        "ordinal": 29764,
+        "instruction": "%29765 = alloca i64, align 8",
+        "source_line": 8080
+      },
+      "__kprog_a64_orn_wmask": {
+        "ordinal": 29765,
+        "instruction": "%29766 = alloca i64, align 8",
+        "source_line": 8080
+      },
+      "__kprog_a64_orn_result": {
+        "ordinal": 29766,
+        "instruction": "%29767 = alloca i64, align 8",
+        "source_line": 8080
+      },
+      "__kprog_a64_un_result_out": {
+        "ordinal": 30532,
+        "instruction": "%30533 = alloca i64, align 8",
+        "source_line": 8270
+      },
+      "__kprog_a64_un_op": {
+        "ordinal": 30533,
+        "instruction": "%30534 = alloca i64, align 8",
+        "source_line": 8270
+      },
+      "__kprog_a64_un_value": {
+        "ordinal": 30534,
+        "instruction": "%30535 = alloca i64, align 8",
+        "source_line": 8270
+      },
+      "__kprog_a64_un_width": {
+        "ordinal": 30547,
+        "instruction": "%30548 = alloca i64, align 8",
+        "source_line": 8270
+      },
+      "__kprog_a64_un_wmask": {
+        "ordinal": 30548,
+        "instruction": "%30549 = alloca i64, align 8",
+        "source_line": 8270
+      },
+      "__kprog_a64_un_result": {
+        "ordinal": 30549,
+        "instruction": "%30550 = alloca i64, align 8",
+        "source_line": 8270
+      },
+      "__a64_sx_fault": {
+        "ordinal": 30875,
+        "instruction": "%30876 = alloca i32, align 4",
+        "source_line": 8357
+      },
+      "__a64_sx_value": {
+        "ordinal": 30887,
+        "instruction": "%30888 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__a64_sx_result": {
+        "ordinal": 30888,
+        "instruction": "%30889 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__a64_sx_width": {
+        "ordinal": 30889,
+        "instruction": "%30890 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__a64_sx_op": {
+        "ordinal": 30890,
+        "instruction": "%30891 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__kprog_a64_ldrsx_op": {
+        "ordinal": 30891,
+        "instruction": "%30892 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__kprog_a64_ldrsx_width": {
+        "ordinal": 30892,
+        "instruction": "%30893 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__kprog_a64_ldrsx_sxop": {
+        "ordinal": 30942,
+        "instruction": "%30943 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__kprog_a64_ldrsx_sx": {
+        "ordinal": 30943,
+        "instruction": "%30944 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__kprog_a64_ext_op": {
+        "ordinal": 30944,
+        "instruction": "%30945 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__kprog_a64_ext_src": {
+        "ordinal": 30945,
+        "instruction": "%30946 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__kprog_a64_ext_src2": {
+        "ordinal": 30946,
+        "instruction": "%30947 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__kprog_a64_ext_shift": {
+        "ordinal": 30947,
+        "instruction": "%30948 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__kprog_a64_ext_width": {
+        "ordinal": 30948,
+        "instruction": "%30949 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__kprog_a64_ext_bits": {
+        "ordinal": 30949,
+        "instruction": "%30950 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__kprog_a64_ext_result": {
+        "ordinal": 30950,
+        "instruction": "%30951 = alloca i64, align 8",
+        "source_line": 8357
+      },
+      "__kprog_a64_ext_w32": {
+        "ordinal": 30951,
+        "instruction": "%30952 = alloca i32, align 4",
+        "source_line": 8357
+      },
+      "__kprog_a64_add_mask": {
+        "ordinal": 35770,
+        "instruction": "%35771 = alloca i64, align 8",
+        "source_line": 9742
+      },
+      "__kprog_a64_add_sign": {
+        "ordinal": 35771,
+        "instruction": "%35772 = alloca i64, align 8",
+        "source_line": 9742
+      },
+      "__kprog_a64_add_lhs": {
+        "ordinal": 35772,
+        "instruction": "%35773 = alloca i64, align 8",
+        "source_line": 9742
+      },
+      "__kprog_a64_add_rhs": {
+        "ordinal": 35773,
+        "instruction": "%35774 = alloca i64, align 8",
+        "source_line": 9742
+      },
+      "__kprog_a64_add_res": {
+        "ordinal": 35774,
+        "instruction": "%35775 = alloca i64, align 8",
+        "source_line": 9742
+      },
+      "__a64_copy_handled": {
+        "ordinal": 60336,
+        "instruction": "%60337 = alloca i32, align 4",
+        "source_line": 16199
+      },
+      "__a64_copy_result": {
+        "ordinal": 60337,
+        "instruction": "%60338 = alloca i64, align 8",
+        "source_line": 16200
+      },
+      "__a64_ro_src": {
+        "ordinal": 60338,
+        "instruction": "%60339 = alloca ptr, align 8",
+        "source_line": 16201
+      },
+      "__a64_ro_size": {
+        "ordinal": 60339,
+        "instruction": "%60340 = alloca i32, align 4",
+        "source_line": 16201
+      },
+      "__a64_ro_limit": {
+        "ordinal": 60340,
+        "instruction": "%60341 = alloca i64, align 8",
+        "source_line": 16201
+      },
+      "__a64_ro_count": {
+        "ordinal": 60341,
+        "instruction": "%60342 = alloca i32, align 4",
+        "source_line": 16201
+      },
+      "__a64_ro_byte": {
+        "ordinal": 60342,
+        "instruction": "%60343 = alloca i8, align 1",
+        "source_line": 16201
+      },
+      "__a64_ro_i": {
+        "ordinal": 60343,
+        "instruction": "%60344 = alloca i32, align 4",
+        "source_line": 16201
+      },
+      "__a64_ro_dst": {
+        "ordinal": 60344,
+        "instruction": "%60345 = alloca ptr, align 8",
+        "source_line": 16201
+      },
+      "__a64_ro_prefix": {
+        "ordinal": 60345,
+        "instruction": "%60346 = alloca i32, align 4",
+        "source_line": 16201
+      },
+      "__a64_copy_count": {
+        "ordinal": 60346,
+        "instruction": "%60347 = alloca i32, align 4",
+        "source_line": 16211
+      },
+      "__a64_copy_byte": {
+        "ordinal": 60347,
+        "instruction": "%60348 = alloca i64, align 8",
+        "source_line": 16212
+      },
+      "__a64_copy_iter": {
+        "ordinal": 60383,
+        "instruction": "%60384 = alloca i32, align 4",
+        "source_line": 16226
+      },
+      "___it": {
+        "ordinal": 60384,
+        "instruction": "%60385 = alloca %struct.bpf_iter_num, align 8",
+        "source_line": 16227
+      },
+      "___p": {
+        "ordinal": 60385,
+        "instruction": "%60386 = alloca ptr, align 8",
+        "source_line": 16227
+      },
+      "___t": {
+        "ordinal": 60386,
+        "instruction": "%60387 = alloca ptr, align 8",
+        "source_line": 16227
+      },
+      "__a64_masked_offset": {
+        "ordinal": 60997,
+        "instruction": "%60998 = alloca i64, align 8",
+        "source_line": 16346
+      },
+      "__a64_copy_stag": {
+        "ordinal": 61163,
+        "instruction": "%61164 = alloca i8, align 1",
+        "source_line": 16460
+      },
+      "__a64_copy_dtag": {
+        "ordinal": 61164,
+        "instruction": "%61165 = alloca i8, align 1",
+        "source_line": 16460
+      },
+      "__a64_copy_limit": {
+        "ordinal": 61165,
+        "instruction": "%61166 = alloca i64, align 8",
+        "source_line": 16460
+      },
+      "__a64_copy_contract": {
+        "ordinal": 61173,
+        "instruction": "%61174 = alloca i32, align 4",
+        "source_line": 16460
+      },
+      "__a64_copy_dest": {
+        "ordinal": 61182,
+        "instruction": "%61183 = alloca ptr, align 8",
+        "source_line": 16460
+      },
+      "__a64_copy_source": {
+        "ordinal": 61183,
+        "instruction": "%61184 = alloca i64, align 8",
+        "source_line": 16460
+      },
+      "__a64_copy_bound": {
+        "ordinal": 61248,
+        "instruction": "%61249 = alloca i64, align 8",
+        "source_line": 16485
+      },
+      "__a64_copy_index": {
+        "ordinal": 61256,
+        "instruction": "%61257 = alloca i64, align 8",
+        "source_line": 16486
+      },
+      "__a64_join_lhs": {
+        "ordinal": 61741,
+        "instruction": "%61742 = alloca i64, align 8",
+        "source_line": 16716
+      },
+      "__a64_consumed": {
+        "ordinal": 61749,
+        "instruction": "%61750 = alloca i32, align 4",
+        "source_line": 16718
+      },
+      "__a64_remaining": {
+        "ordinal": 61754,
+        "instruction": "%61755 = alloca i32, align 4",
+        "source_line": 16720
+      },
+      "__a64_fill_position": {
+        "ordinal": 62112,
+        "instruction": "%62113 = alloca i32, align 4",
+        "source_line": 16883
+      },
+      "__a64_fill_offset": {
+        "ordinal": 62117,
+        "instruction": "%62118 = alloca i64, align 8",
+        "source_line": 16883
+      },
+      "__a64_join_z": {
+        "ordinal": 63257,
+        "instruction": "%63258 = alloca i64, align 8",
+        "source_line": 17343
+      },
+      "__a64_word": {
+        "ordinal": 65381,
+        "instruction": "%65382 = alloca i32, align 4",
+        "source_line": 18285
+      },
+      "__a64_word_low": {
+        "ordinal": 65396,
+        "instruction": "%65397 = alloca i16, align 2",
+        "source_line": 18286
+      },
+      "__a64_word_high": {
+        "ordinal": 65397,
+        "instruction": "%65398 = alloca i16, align 2",
+        "source_line": 18287
+      },
+      "__a64_path_iter": {
+        "ordinal": 68865,
+        "instruction": "%68866 = alloca i32, align 4",
+        "source_line": 19661
+      },
+      "__a64_bf_result": {
+        "ordinal": 111976,
+        "instruction": "%111977 = alloca i64, align 8",
+        "source_line": 37880
+      },
+      "__kprog_a64_bf_result_out": {
+        "ordinal": 111977,
+        "instruction": "%111978 = alloca i64, align 8",
+        "source_line": 37880
+      },
+      "__kprog_a64_bf_src": {
+        "ordinal": 111978,
+        "instruction": "%111979 = alloca i64, align 8",
+        "source_line": 37880
+      },
+      "__kprog_a64_bf_dst": {
+        "ordinal": 111986,
+        "instruction": "%111987 = alloca i64, align 8",
+        "source_line": 37880
+      },
+      "__kprog_a64_bf_kind": {
+        "ordinal": 111994,
+        "instruction": "%111995 = alloca i8, align 1",
+        "source_line": 37880
+      },
+      "__kprog_a64_bf_lsb": {
+        "ordinal": 111995,
+        "instruction": "%111996 = alloca i8, align 1",
+        "source_line": 37880
+      },
+      "__kprog_a64_bf_bits": {
+        "ordinal": 111996,
+        "instruction": "%111997 = alloca i8, align 1",
+        "source_line": 37880
+      },
+      "__kprog_a64_bf_mask": {
+        "ordinal": 111997,
+        "instruction": "%111998 = alloca i64, align 8",
+        "source_line": 37880
+      },
+      "__kprog_a64_bf_src_r": {
+        "ordinal": 111998,
+        "instruction": "%111999 = alloca i64, align 8",
+        "source_line": 37880
+      },
+      "__kprog_a64_bf_src_l": {
+        "ordinal": 111999,
+        "instruction": "%112000 = alloca i64, align 8",
+        "source_line": 37880
+      },
+      "__kprog_a64_bf_field": {
+        "ordinal": 112000,
+        "instruction": "%112001 = alloca i64, align 8",
+        "source_line": 37880
+      },
+      "__kprog_a64_bf_sign": {
+        "ordinal": 112001,
+        "instruction": "%112002 = alloca i64, align 8",
+        "source_line": 37880
+      },
+      "__kprog_a64_bf_result": {
+        "ordinal": 112002,
+        "instruction": "%112003 = alloca i64, align 8",
+        "source_line": 37880
+      },
+      "__a64_cmp_original": {
+        "ordinal": 112017,
+        "instruction": "%112018 = alloca i32, align 4",
+        "source_line": 37891
+      },
+      "__a64_copy_src": {
+        "ordinal": 112695,
+        "instruction": "%112696 = alloca ptr, align 8",
+        "source_line": 38160
+      },
+      "__a64_copy_dst": {
+        "ordinal": 112696,
+        "instruction": "%112697 = alloca ptr, align 8",
+        "source_line": 38161
+      },
+      "__a64_header_offset": {
+        "ordinal": 114291,
+        "instruction": "%114292 = alloca i64, align 8",
+        "source_line": 38700
+      },
+      "__a64_header_tag": {
+        "ordinal": 114299,
+        "instruction": "%114300 = alloca i8, align 1",
+        "source_line": 38711
+      },
+      "__a64_hw_src": {
+        "ordinal": 114901,
+        "instruction": "%114902 = alloca i64, align 8",
+        "source_line": 38907
+      },
+      "__a64_hw_stag": {
+        "ordinal": 114902,
+        "instruction": "%114903 = alloca i8, align 1",
+        "source_line": 38907
+      },
+      "__a64_mt_src": {
+        "ordinal": 114944,
+        "instruction": "%114945 = alloca i64, align 8",
+        "source_line": 38907
+      },
+      "__a64_mt_pointer": {
+        "ordinal": 114947,
+        "instruction": "%114948 = alloca i64, align 8",
+        "source_line": 38907
+      },
+      "__a64_hcp_result": {
+        "ordinal": 139238,
+        "instruction": "%139239 = alloca ptr, align 8",
+        "source_line": 47075
+      },
+      "__a64_hcp_tag": {
+        "ordinal": 139239,
+        "instruction": "%139240 = alloca i8, align 1",
+        "source_line": 47075
+      },
+      "__a64_hcp_pointer": {
+        "ordinal": 139240,
+        "instruction": "%139241 = alloca ptr, align 8",
+        "source_line": 47075
+      },
+      "__kprog_a64_movk_dst": {
+        "ordinal": 355935,
+        "instruction": "%355936 = alloca i64, align 8",
+        "source_line": 116023
+      },
+      "__kprog_a64_movk_imm": {
+        "ordinal": 355943,
+        "instruction": "%355944 = alloca i64, align 8",
+        "source_line": 116023
+      },
+      "__kprog_a64_movk_shift": {
+        "ordinal": 355944,
+        "instruction": "%355945 = alloca i64, align 8",
+        "source_line": 116023
+      },
+      "__kprog_a64_movk_mask": {
+        "ordinal": 355945,
+        "instruction": "%355946 = alloca i64, align 8",
+        "source_line": 116023
+      },
+      "__kprog_a64_movk_result": {
+        "ordinal": 355946,
+        "instruction": "%355947 = alloca i64, align 8",
+        "source_line": 116023
+      }
+    }
+  }
+}
