@@ -1,0 +1,740 @@
+{
+  "diagnostic_source": "b6ed7bcda42aed3f0a809179c6ca0752e1bd0717",
+  "indexed_verdict_unchanged": true,
+  "identity": {
+    "diagnostic": true,
+    "indexed_verdict_unchanged": true,
+    "source_commit": "b6ed7bcda42aed3f0a809179c6ca0752e1bd0717",
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+    "log_level": 6,
+    "capacity": 1073741823,
+    "Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "log_bytes": 1073741823,
+    "B_sha256": "c3dfa7d4247ed4f6032e71b40599a8c57fcbc9060d15f9b11b94a5536032dfaa",
+    "verify_commit": "b6ed7bcda42aed3f0a809179c6ca0752e1bd0717"
+  },
+  "captured_instruction_visits": 456217,
+  "distinct_instructions": 16107,
+  "helper_visits": 111099,
+  "helper_share": 0.24352227119988953,
+  "caller_visits": 345118,
+  "groups": {
+    "helper_entry": 20414,
+    "copy_loop": 65419,
+    "cleanup_and_publication": 25266
+  },
+  "summary": [
+    "BPF program is too large. Processed 16777217 insn",
+    "stack depth 464+48",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 110 total_states 1503813 peak_states 36664 mark_read 0"
+  ],
+  "top": [
+    {
+      "B": 41962,
+      "visits": 3531,
+      "instruction": "41962: (7b) *(u64 *)(r6 +0) = r0"
+    },
+    {
+      "B": 41963,
+      "visits": 3531,
+      "instruction": "41963: (95) exit"
+    },
+    {
+      "B": 41957,
+      "visits": 3526,
+      "instruction": "41957: (bf) r1 = r10"
+    },
+    {
+      "B": 41958,
+      "visits": 3526,
+      "instruction": "41958: (07) r1 += -8"
+    },
+    {
+      "B": 41959,
+      "visits": 3526,
+      "instruction": "41959: (85) call bpf_iter_num_destroy#69612"
+    },
+    {
+      "B": 41960,
+      "visits": 3267,
+      "instruction": "41960: (79) r6 = *(u64 *)(r10 -32)"
+    },
+    {
+      "B": 41961,
+      "visits": 3267,
+      "instruction": "41961: (79) r0 = *(u64 *)(r10 -40)"
+    },
+    {
+      "B": 41816,
+      "visits": 2940,
+      "instruction": "41816: (b7) r0 = 0"
+    },
+    {
+      "B": 41817,
+      "visits": 2940,
+      "instruction": "41817: (7b) *(u64 *)(r10 -24) = r0"
+    },
+    {
+      "B": 41818,
+      "visits": 2940,
+      "instruction": "41818: (bf) r8 = r5"
+    },
+    {
+      "B": 41819,
+      "visits": 2940,
+      "instruction": "41819: (bf) r7 = r2"
+    },
+    {
+      "B": 41820,
+      "visits": 2940,
+      "instruction": "41820: (15) if r8 == 0x0 goto pc+31"
+    },
+    {
+      "B": 41852,
+      "visits": 2466,
+      "instruction": "41852: (0f) r7 += r3"
+    },
+    {
+      "B": 41853,
+      "visits": 2466,
+      "instruction": "41853: (56) if w4 != 0x8 goto pc+35"
+    },
+    {
+      "B": 41854,
+      "visits": 1988,
+      "instruction": "41854: (bf) r6 = r1"
+    },
+    {
+      "B": 41855,
+      "visits": 1988,
+      "instruction": "41855: (b7) r2 = 8"
+    },
+    {
+      "B": 41856,
+      "visits": 1988,
+      "instruction": "41856: (bf) r3 = r7"
+    },
+    {
+      "B": 41857,
+      "visits": 1988,
+      "instruction": "41857: (85) call bpf_probe_read_kernel#113"
+    },
+    {
+      "B": 41858,
+      "visits": 1871,
+      "instruction": "41858: (79) r0 = *(u64 *)(r6 +0)"
+    },
+    {
+      "B": 41859,
+      "visits": 1871,
+      "instruction": "41859: (05) goto pc+102"
+    },
+    {
+      "B": 41922,
+      "visits": 958,
+      "instruction": "41922: (0f) r8 += r6"
+    },
+    {
+      "B": 41923,
+      "visits": 958,
+      "instruction": "41923: (72) *(u8 *)(r8 +0) = 0"
+    },
+    {
+      "B": 41924,
+      "visits": 958,
+      "instruction": "41924: (04) w6 += 1"
+    },
+    {
+      "B": 41925,
+      "visits": 958,
+      "instruction": "41925: (05) goto pc+10"
+    }
+  ],
+  "source_groups": [
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1441,
+      "text": "        bpf_for(next, 0, limit) {",
+      "visits": 33570,
+      "top_sites": [
+        [
+          41957,
+          3526
+        ],
+        [
+          41958,
+          3526
+        ],
+        [
+          41959,
+          3526
+        ],
+        [
+          41960,
+          3267
+        ],
+        [
+          41961,
+          3267
+        ],
+        [
+          41876,
+          884
+        ],
+        [
+          41877,
+          884
+        ],
+        [
+          41878,
+          878
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1412,
+      "text": "        bpf_probe_read_kernel(value, sizeof(__u64), address);",
+      "visits": 18868,
+      "top_sites": [
+        [
+          41855,
+          1988
+        ],
+        [
+          41856,
+          1988
+        ],
+        [
+          41857,
+          1988
+        ],
+        [
+          21488,
+          59
+        ],
+        [
+          21489,
+          58
+        ],
+        [
+          20297,
+          58
+        ],
+        [
+          20298,
+          58
+        ],
+        [
+          32820,
+          54
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1426,
+      "text": "arm64_sim_bpf_probe_load_into(",
+      "visits": 11760,
+      "top_sites": [
+        [
+          41816,
+          2940
+        ],
+        [
+          41817,
+          2940
+        ],
+        [
+          41818,
+          2940
+        ],
+        [
+          41819,
+          2940
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1413,
+      "text": "        return *value;",
+      "visits": 7783,
+      "top_sites": [
+        [
+          41858,
+          1871
+        ],
+        [
+          41859,
+          1871
+        ],
+        [
+          41860,
+          449
+        ],
+        [
+          41861,
+          449
+        ],
+        [
+          41862,
+          449
+        ],
+        [
+          41863,
+          449
+        ],
+        [
+          41864,
+          449
+        ],
+        [
+          41865,
+          449
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 0,
+      "text": "",
+      "visits": 7151,
+      "top_sites": [
+        [
+          41962,
+          3531
+        ],
+        [
+          41924,
+          958
+        ],
+        [
+          41925,
+          958
+        ],
+        [
+          41926,
+          852
+        ],
+        [
+          41934,
+          852
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1449,
+      "text": "            dest->byte[cursor] = byte;",
+      "visits": 5324,
+      "top_sites": [
+        [
+          41922,
+          958
+        ],
+        [
+          41923,
+          958
+        ],
+        [
+          41930,
+          852
+        ],
+        [
+          41931,
+          852
+        ],
+        [
+          41932,
+          852
+        ],
+        [
+          41933,
+          852
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1465,
+      "text": "}",
+      "visits": 4623,
+      "top_sites": [
+        [
+          41963,
+          3531
+        ],
+        [
+          41964,
+          546
+        ],
+        [
+          41965,
+          546
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1411,
+      "text": "    if (width == ARM64_WIDTH_64) {",
+      "visits": 4454,
+      "top_sites": [
+        [
+          41853,
+          2466
+        ],
+        [
+          41854,
+          1988
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1410,
+      "text": "    const void *address = (const __u8 *)base + displacement;",
+      "visits": 4193,
+      "top_sites": [
+        [
+          41852,
+          2466
+        ],
+        [
+          15018,
+          38
+        ],
+        [
+          15019,
+          38
+        ],
+        [
+          15020,
+          38
+        ],
+        [
+          15021,
+          38
+        ],
+        [
+          17901,
+          35
+        ],
+        [
+          17902,
+          35
+        ],
+        [
+          17903,
+          35
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe204/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-64ff4aec07180bce12a64edd4d4961927f7d82273f95ac7cfd91f619c1f6efbd-ab65z0ch/generated/trusted_arm64.bpf.c",
+      "line": 0,
+      "text": "",
+      "visits": 3931,
+      "top_sites": [
+        [
+          17953,
+          47
+        ],
+        [
+          17954,
+          47
+        ],
+        [
+          17955,
+          47
+        ],
+        [
+          11977,
+          45
+        ],
+        [
+          17969,
+          44
+        ],
+        [
+          17970,
+          44
+        ],
+        [
+          16736,
+          42
+        ],
+        [
+          16737,
+          42
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1445,
+      "text": "            if (((width & 1U) && address < 4096ULL) || ARM64_SIM_L_UNSPECIFIED())",
+      "visits": 3620,
+      "top_sites": [
+        [
+          41916,
+          852
+        ],
+        [
+          41918,
+          852
+        ],
+        [
+          41920,
+          852
+        ],
+        [
+          41921,
+          852
+        ],
+        [
+          41917,
+          212
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1430,
+      "text": "    if (dest) {",
+      "visits": 3414,
+      "top_sites": [
+        [
+          41820,
+          2940
+        ],
+        [
+          41821,
+          474
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1443,
+      "text": "            __u8 byte = 0;",
+      "visits": 3408,
+      "top_sites": [
+        [
+          41912,
+          852
+        ],
+        [
+          41913,
+          852
+        ],
+        [
+          41914,
+          852
+        ],
+        [
+          41915,
+          852
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "line": 56,
+      "text": "    return arm64_sim_bpf_probe_load_into(&result, source,",
+      "visits": 3388,
+      "top_sites": [
+        [
+          17998,
+          89
+        ],
+        [
+          16781,
+          89
+        ],
+        [
+          20460,
+          86
+        ],
+        [
+          21708,
+          83
+        ],
+        [
+          19299,
+          80
+        ],
+        [
+          22929,
+          79
+        ],
+        [
+          24154,
+          77
+        ],
+        [
+          33001,
+          75
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1448,
+      "text": "                bpf_probe_read_kernel(&byte, sizeof(byte), (const void *)(long)address);",
+      "visits": 2556,
+      "top_sites": [
+        [
+          41927,
+          852
+        ],
+        [
+          41928,
+          852
+        ],
+        [
+          41929,
+          852
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1454,
+      "text": "            if (cursor + 1U == limit) {",
+      "visits": 2553,
+      "top_sites": [
+        [
+          41939,
+          851
+        ],
+        [
+          41940,
+          851
+        ],
+        [
+          41941,
+          851
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1451,
+      "text": "                result = (__u64)(cursor + 1U) << 8;",
+      "visits": 2277,
+      "top_sites": [
+        [
+          41936,
+          759
+        ],
+        [
+          41937,
+          759
+        ],
+        [
+          41938,
+          759
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe204/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-64ff4aec07180bce12a64edd4d4961927f7d82273f95ac7cfd91f619c1f6efbd-ab65z0ch/generated/trusted_arm64.bpf.c",
+      "line": 38478,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "visits": 1785,
+      "top_sites": [
+        [
+          17870,
+          110
+        ],
+        [
+          17871,
+          110
+        ],
+        [
+          17872,
+          110
+        ],
+        [
+          17873,
+          110
+        ],
+        [
+          17778,
+          88
+        ],
+        [
+          17779,
+          88
+        ],
+        [
+          17781,
+          88
+        ],
+        [
+          17782,
+          64
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe204/kprog/arm64/arm64_sim_local_bpf.h",
+      "line": 1444,
+      "text": "            __u64 address = base + cursor;",
+      "visits": 1704,
+      "top_sites": [
+        [
+          41910,
+          852
+        ],
+        [
+          41911,
+          852
+        ]
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/aframe204/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-64ff4aec07180bce12a64edd4d4961927f7d82273f95ac7cfd91f619c1f6efbd-ab65z0ch/generated/trusted_arm64.bpf.c",
+      "line": 67865,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X28, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 56ULL);",
+      "visits": 1596,
+      "top_sites": [
+        [
+          31405,
+          112
+        ],
+        [
+          31406,
+          112
+        ],
+        [
+          31407,
+          112
+        ],
+        [
+          31408,
+          84
+        ],
+        [
+          31409,
+          84
+        ],
+        [
+          31410,
+          84
+        ],
+        [
+          31411,
+          84
+        ],
+        [
+          31412,
+          84
+        ]
+      ]
+    }
+  ]
+}
