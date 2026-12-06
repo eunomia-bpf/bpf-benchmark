@@ -1,0 +1,34 @@
+{
+  "source_commit": "59329d12cf89af3282acf60d8b2910638c07f9f9",
+  "raw_evidence": "/workspaces/kprog-raw/formal223",
+  "proof_commits": [
+    "1713e6b081a59b5c240a54a8026600c5772991b7",
+    "59329d12cf89af3282acf60d8b2910638c07f9f9"
+  ],
+  "focused_builds": {
+    "table": 0,
+    "terminal_first": 1,
+    "terminal_after_composition": 0
+  },
+  "previous_full_check": {
+    "source_commit": "018d158645d6871131c67ae9b231e80ba3e3afa2",
+    "exit_code": 2,
+    "log": "/workspaces/kprog-raw/formal222/make-check.log",
+    "errors": [
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedTableWrites.lean:142:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedTableWrites.lean:149:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedTableWrites.lean:154:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedTableWrites.lean:162:8: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit",
+      "error: KProgFormal/ClightRefinement/Arm64ProgramEntryTerminalRead.lean:80:2: Type mismatch"
+    ]
+  },
+  "full_check": {
+    "exit_code": 2,
+    "pid": null,
+    "started": "2026-12-06T16:26:04Z",
+    "finished": "2026-12-06T16:26:39Z",
+    "first_obligation": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkExit.lean:102:4: Type mismatch",
+    "additional_obligations": [],
+    "latest_progress": "\u26a0 [2431/2433] Built KProgFormal.ClightRefinement.Arm64ProgramEntryResultStackControlEntry (2.0s)"
+  }
+}

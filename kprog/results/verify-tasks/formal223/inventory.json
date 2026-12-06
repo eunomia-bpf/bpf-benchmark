@@ -1,0 +1,156 @@
+{
+  "baseline": "7daeef5da3b07f36b4f6475b5cae0574684b47b3",
+  "source_commit": "59329d12cf89af3282acf60d8b2910638c07f9f9",
+  "proof_commits": [
+    "1713e6b081a59b5c240a54a8026600c5772991b7",
+    "59329d12cf89af3282acf60d8b2910638c07f9f9"
+  ],
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "Arm64CiliumCallerLinkedTableWrites.lean": {
+      "before": [
+        "pointer_location",
+        "execute_pair",
+        "cells_separate",
+        "guard_values",
+        "execute"
+      ],
+      "after": [
+        "pointer_location",
+        "execute_pair",
+        "cells_separate",
+        "guard_values",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64ProgramEntryPostMemoryReturnNative.lean": {
+      "before": [
+        "complete"
+      ],
+      "after": [
+        "complete"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64ProgramEntryTerminalComplete.lean": {
+      "before": [
+        "from_continuation",
+        "from_callee",
+        "from_memcpy"
+      ],
+      "after": [
+        "from_continuation",
+        "from_callee",
+        "from_memcpy"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64ProgramEntryTerminalFree.lean": {
+      "before": [
+        "free",
+        "return_type",
+        "cast_uint",
+        "return_step",
+        "invoke",
+        "execute"
+      ],
+      "after": [
+        "free",
+        "return_type",
+        "cast_uint",
+        "return_step",
+        "invoke",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64ProgramEntryTerminalRead.lean": {
+      "before": [
+        "call_source",
+        "unshadowed",
+        "eval_cons",
+        "call_step",
+        "invoke",
+        "execute"
+      ],
+      "after": [
+        "call_source",
+        "unshadowed",
+        "eval_cons",
+        "call_step",
+        "invoke",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 21,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 24,
+  "proof_lines_removed": 23,
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Count tracked refinement modules and anchored theorem declarations at the check source commit; compare every existing theorem name per changed module with baseline. Scoped witness sources unchanged."
+}
