@@ -1,0 +1,1903 @@
+{
+  "request": "post-0s9h2j",
+  "candidate": "99cccbcacd141ef0f8465af0db2c6f1e389c45cd",
+  "peak": {
+    "block": 189725,
+    "index": 7,
+    "cells": 85,
+    "slots": [
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      290,
+      291,
+      293,
+      295,
+      297,
+      298,
+      300,
+      301,
+      314
+    ]
+  },
+  "peak_instruction": {
+    "block": 189725,
+    "index": 7,
+    "label": "  bb.189725 (%ir-block.319305):",
+    "instructions": [
+      "    successors: %bb.189727(0x55555554), %bb.189726(0x2aaaaaac)",
+      "    liveins: $r0, $r5, $r9, $w1, $w8",
+      "",
+      "    $w2 = MOV_ri_32 0",
+      "    STW32 killed $w2, %stack.257, 0, debug-location !11519",
+      "    $r2 = LDD %stack.253, 0, debug-location !11519",
+      "    $r2 = ADD_ri killed $r2, 1, debug-location !11519",
+      "    STD killed $r2, %stack.253, 0, debug-location !11518",
+      "    $w2 = COPY $w1, debug-location !11518",
+      "    $w2 = ADD_ri_32 killed $w2, -1, debug-location !11518",
+      "    JULT_ri_32 killed $w2, 4, %bb.189727, debug-location !11518",
+      "    JMP %bb.189726, debug-location !11518",
+      ""
+    ]
+  },
+  "definitions": [
+    {
+      "slot": 212,
+      "storage": 212,
+      "definition_count": 5349,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 191,
+          "instructions": [
+            "    STD_imm 0, %stack.225, 0, debug-location !6702 :: (volatile store (s64) into %ir.227, !tbaa !6566)",
+            "    $r1 = LDD %stack.212, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r1 = AND_rr killed $r1, killed $r2, debug-location !6702",
+            "    STD killed $r1, %stack.212, 0, debug-location !6702 :: (volatile store (s64) into %ir.214, !tbaa !6624)"
+          ]
+        },
+        {
+          "block": 3764,
+          "index": 5,
+          "instructions": [
+            "  ",
+            "    $r3 = LDD %stack.212, 0, debug-location !6998 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r3 = AND_ri killed $r3, -3841, debug-location !6998",
+            "    STD killed $r3, %stack.212, 0, debug-location !6998 :: (volatile store (s64) into %ir.214, !tbaa !6624)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 213,
+      "storage": 213,
+      "definition_count": 5759,
+      "first_definitions": [
+        {
+          "block": 41,
+          "index": 15,
+          "instructions": [
+            "    $r4 = LDD %stack.213, 0, debug-location !6834 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+            "    $r4 = AND_ri killed $r4, -15728641, debug-location !6834",
+            "    $r4 = OR_ri killed $r4, 6291456, debug-location !6834",
+            "    STD killed $r4, %stack.213, 0, debug-location !6834 :: (volatile store (s64) into %ir.215, !tbaa !6624)"
+          ]
+        },
+        {
+          "block": 3816,
+          "index": 5,
+          "instructions": [
+            "  ",
+            "    $r3 = LDD %stack.213, 0, debug-location !6998 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+            "    $r3 = AND_ri killed $r3, -16, debug-location !6998",
+            "    STD killed $r3, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 214,
+      "storage": 214,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 141,
+          "instructions": [
+            "    $r1 = LDD %stack.212, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r1 = AND_ri killed $r1, -3841, debug-location !6702",
+            "    STD killed $r1, %stack.212, 0, debug-location !6702 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.214, 0, debug-location !6702 :: (volatile store (s64) into %ir.216, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3764,
+          "index": 6,
+          "instructions": [
+            "    $r3 = LDD %stack.212, 0, debug-location !6998 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r3 = AND_ri killed $r3, -3841, debug-location !6998",
+            "    STD killed $r3, %stack.212, 0, debug-location !6998 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.214, 0, debug-location !6998 :: (volatile store (s64) into %ir.216, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 215,
+      "storage": 215,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 145,
+          "instructions": [
+            "    $r1 = LDD %stack.212, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r1 = AND_ri killed $r1, -61441, debug-location !6702",
+            "    STD killed $r1, %stack.212, 0, debug-location !6702 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.215, 0, debug-location !6702 :: (volatile store (s64) into %ir.217, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3768,
+          "index": 6,
+          "instructions": [
+            "    $r3 = LDD %stack.212, 0, debug-location !6998 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r3 = AND_ri killed $r3, -61441, debug-location !6998",
+            "    STD killed $r3, %stack.212, 0, debug-location !6998 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.215, 0, debug-location !6998 :: (volatile store (s64) into %ir.217, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 216,
+      "storage": 216,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 149,
+          "instructions": [
+            "    $r1 = LDD %stack.212, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r1 = AND_ri killed $r1, -983041, debug-location !6702",
+            "    STD killed $r1, %stack.212, 0, debug-location !6702 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.216, 0, debug-location !6702 :: (volatile store (s64) into %ir.218, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3772,
+          "index": 6,
+          "instructions": [
+            "    $r3 = LDD %stack.212, 0, debug-location !6998 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r3 = AND_ri killed $r3, -983041, debug-location !6998",
+            "    STD killed $r3, %stack.212, 0, debug-location !6998 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.216, 0, debug-location !6998 :: (volatile store (s64) into %ir.218, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 217,
+      "storage": 217,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 153,
+          "instructions": [
+            "    $r1 = LDD %stack.212, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r1 = AND_ri killed $r1, -15728641, debug-location !6702",
+            "    STD killed $r1, %stack.212, 0, debug-location !6702 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.217, 0, debug-location !6702 :: (volatile store (s64) into %ir.219, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3776,
+          "index": 6,
+          "instructions": [
+            "    $r3 = LDD %stack.212, 0, debug-location !6998 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r3 = AND_ri killed $r3, -15728641, debug-location !6998",
+            "    STD killed $r3, %stack.212, 0, debug-location !6998 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.217, 0, debug-location !6998 :: (volatile store (s64) into %ir.219, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 218,
+      "storage": 218,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 157,
+          "instructions": [
+            "    $r1 = LDD %stack.212, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r1 = AND_ri killed $r1, -251658241, debug-location !6702",
+            "    STD killed $r1, %stack.212, 0, debug-location !6702 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.218, 0, debug-location !6702 :: (volatile store (s64) into %ir.220, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3780,
+          "index": 6,
+          "instructions": [
+            "    $r3 = LDD %stack.212, 0, debug-location !6998 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r3 = AND_ri killed $r3, -251658241, debug-location !6998",
+            "    STD killed $r3, %stack.212, 0, debug-location !6998 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.218, 0, debug-location !6998 :: (volatile store (s64) into %ir.220, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 219,
+      "storage": 219,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 162,
+          "instructions": [
+            "    $r8 = LD_imm64 -64424509441, debug-location !6702",
+            "    $r1 = AND_rr killed $r1, killed $r8, debug-location !6702",
+            "    STD killed $r1, %stack.212, 0, debug-location !6702 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.219, 0, debug-location !6702 :: (volatile store (s64) into %ir.221, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3784,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 -64424509441, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.212, 0, debug-location !6998 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.219, 0, debug-location !6998 :: (volatile store (s64) into %ir.221, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 220,
+      "storage": 220,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 167,
+          "instructions": [
+            "    $r8 = LD_imm64 -1030792151041, debug-location !6702",
+            "    $r1 = AND_rr killed $r1, killed $r8, debug-location !6702",
+            "    STD killed $r1, %stack.212, 0, debug-location !6702 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.220, 0, debug-location !6702 :: (volatile store (s64) into %ir.222, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3788,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 -1030792151041, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.212, 0, debug-location !6998 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.220, 0, debug-location !6998 :: (volatile store (s64) into %ir.222, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 221,
+      "storage": 221,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 171,
+          "instructions": [
+            "    $r1 = LDD %stack.212, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r1 = AND_rr killed $r1, killed $r5, debug-location !6702",
+            "    STD killed $r1, %stack.212, 0, debug-location !6702 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.221, 0, debug-location !6702 :: (volatile store (s64) into %ir.223, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3792,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 -16492674416641, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.212, 0, debug-location !6998 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.221, 0, debug-location !6998 :: (volatile store (s64) into %ir.223, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 222,
+      "storage": 222,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 175,
+          "instructions": [
+            "    $r1 = LDD %stack.212, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r1 = AND_rr killed $r1, killed $r4, debug-location !6702",
+            "    STD killed $r1, %stack.212, 0, debug-location !6702 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.222, 0, debug-location !6702 :: (volatile store (s64) into %ir.224, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3796,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 -263882790666241, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.212, 0, debug-location !6998 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.222, 0, debug-location !6998 :: (volatile store (s64) into %ir.224, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 223,
+      "storage": 223,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 179,
+          "instructions": [
+            "    $r1 = LDD %stack.212, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r1 = AND_rr killed $r1, killed $r3, debug-location !6702",
+            "    STD killed $r1, %stack.212, 0, debug-location !6702 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.223, 0, debug-location !6702 :: (volatile store (s64) into %ir.225, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3800,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 -4222124650659841, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.212, 0, debug-location !6998 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.223, 0, debug-location !6998 :: (volatile store (s64) into %ir.225, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 224,
+      "storage": 224,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 184,
+          "instructions": [
+            "    $r3 = LD_imm64 -67553994410557441, debug-location !6702",
+            "    $r1 = AND_rr killed $r1, killed $r3, debug-location !6702",
+            "    STD killed $r1, %stack.212, 0, debug-location !6702 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.224, 0, debug-location !6702 :: (volatile store (s64) into %ir.226, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3804,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 -67553994410557441, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.212, 0, debug-location !6998 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.224, 0, debug-location !6998 :: (volatile store (s64) into %ir.226, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 225,
+      "storage": 225,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 188,
+          "instructions": [
+            "    $r1 = LDD %stack.212, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r1 = AND_rr killed $r1, killed $r9, debug-location !6702",
+            "    STD killed $r1, %stack.212, 0, debug-location !6702 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.225, 0, debug-location !6702 :: (volatile store (s64) into %ir.227, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3808,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 -1080863910568919041, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.212, 0, debug-location !6998 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.225, 0, debug-location !6998 :: (volatile store (s64) into %ir.227, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 226,
+      "storage": 226,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 192,
+          "instructions": [
+            "    $r1 = LDD %stack.212, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.214, !tbaa !6624)",
+            "    $r1 = AND_rr killed $r1, killed $r2, debug-location !6702",
+            "    STD killed $r1, %stack.212, 0, debug-location !6702 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.226, 0, debug-location !6702 :: (volatile store (s64) into %ir.228, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3812,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 1152921504606846975, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.212, 0, debug-location !6998 :: (volatile store (s64) into %ir.214, !tbaa !6624)",
+            "    STD_imm 0, %stack.226, 0, debug-location !6998 :: (volatile store (s64) into %ir.228, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 227,
+      "storage": 227,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 196,
+          "instructions": [
+            "    $r1 = LDD %stack.213, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+            "    $r1 = AND_ri killed $r1, -16, debug-location !6702",
+            "    STD killed $r1, %stack.213, 0, debug-location !6702 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.227, 0, debug-location !6702 :: (volatile store (s64) into %ir.229, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3816,
+          "index": 6,
+          "instructions": [
+            "    $r3 = LDD %stack.213, 0, debug-location !6998 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+            "    $r3 = AND_ri killed $r3, -16, debug-location !6998",
+            "    STD killed $r3, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.227, 0, debug-location !6998 :: (volatile store (s64) into %ir.229, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 228,
+      "storage": 228,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 200,
+          "instructions": [
+            "    $r1 = LDD %stack.213, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+            "    $r1 = AND_ri killed $r1, -241, debug-location !6702",
+            "    STD killed $r1, %stack.213, 0, debug-location !6702 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.228, 0, debug-location !6702 :: (volatile store (s64) into %ir.230, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3820,
+          "index": 6,
+          "instructions": [
+            "    $r3 = LDD %stack.213, 0, debug-location !6998 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+            "    $r3 = AND_ri killed $r3, -241, debug-location !6998",
+            "    STD killed $r3, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.228, 0, debug-location !6998 :: (volatile store (s64) into %ir.230, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 229,
+      "storage": 229,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 204,
+          "instructions": [
+            "    $r1 = LDD %stack.213, 0, debug-location !6702 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+            "    $r1 = AND_ri killed $r1, -3841, debug-location !6702",
+            "    STD killed $r1, %stack.213, 0, debug-location !6702 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.229, 0, debug-location !6702 :: (volatile store (s64) into %ir.231, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3824,
+          "index": 6,
+          "instructions": [
+            "    $r3 = LDD %stack.213, 0, debug-location !6998 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+            "    $r3 = AND_ri killed $r3, -3841, debug-location !6998",
+            "    STD killed $r3, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.229, 0, debug-location !6998 :: (volatile store (s64) into %ir.231, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 230,
+      "storage": 230,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 1,
+          "index": 212,
+          "instructions": [
+            "    STW32 killed $w1, %stack.250, 0",
+            "    $r1 = MOV_ri -88",
+            "    STD killed $r1, %stack.241, 0, debug-location !6702",
+            "    STD_imm 0, %stack.230, 0, debug-location !6702 :: (volatile store (s64) into %ir.232, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3828,
+          "index": 6,
+          "instructions": [
+            "    $r3 = LDD %stack.213, 0, debug-location !6998 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+            "    $r3 = AND_ri killed $r3, -61441, debug-location !6998",
+            "    STD killed $r3, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.230, 0, debug-location !6998 :: (volatile store (s64) into %ir.232, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 231,
+      "storage": 231,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 41,
+          "index": 11,
+          "instructions": [
+            "    $r5 = LD_imm64 @__x86_sim_stack_arena, debug-location !6834",
+            "    STD $r4, killed $r5, 168, debug-location !6834 :: (store (s64) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 21)`, !tbaa !6646)",
+            "    STD_imm 0, %stack.231, 0, debug-location !6834 :: (volatile store (s64) into %ir.233, !tbaa !6566)",
+            "    STD killed $r4, %stack.231, 0, debug-location !6834 :: (volatile store (s64) into %ir.233, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3832,
+          "index": 6,
+          "instructions": [
+            "    $r3 = LDD %stack.213, 0, debug-location !6998 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+            "    $r3 = AND_ri killed $r3, -15728641, debug-location !6998",
+            "    STD killed $r3, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.231, 0, debug-location !6998 :: (volatile store (s64) into %ir.233, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 232,
+      "storage": 232,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 5,
+          "index": 25,
+          "instructions": [
+            "    $r4 = LD_imm64 @__x86_sim_stack_arena, debug-location !6761",
+            "    STD $r5, killed $r4, 176, debug-location !6761 :: (store (s64) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 22)`, !tbaa !6646)",
+            "    STD_imm 0, %stack.232, 0, debug-location !6761 :: (volatile store (s64) into %ir.234, !tbaa !6566)",
+            "    STD $r5, %stack.232, 0, debug-location !6761 :: (volatile store (s64) into %ir.234, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3836,
+          "index": 6,
+          "instructions": [
+            "    $r3 = LDD %stack.213, 0, debug-location !6998 :: (volatile dereferenceable load (s64) from %ir.215, !tbaa !6624)",
+            "    $r3 = AND_ri killed $r3, -251658241, debug-location !6998",
+            "    STD killed $r3, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.232, 0, debug-location !6998 :: (volatile store (s64) into %ir.234, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 233,
+      "storage": 233,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 0,
+          "index": 25,
+          "instructions": [
+            "    STD_imm 0, %stack.230, 0, debug-location !6601 :: (volatile store (s64) into %ir.232, !tbaa !6566)",
+            "    STD_imm 0, %stack.231, 0, debug-location !6603 :: (volatile store (s64) into %ir.233, !tbaa !6566)",
+            "    STD_imm 0, %stack.232, 0, debug-location !6605 :: (volatile store (s64) into %ir.234, !tbaa !6566)",
+            "    STD_imm 0, %stack.233, 0, debug-location !6607 :: (volatile store (s64) into %ir.235, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3840,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 -4026531841, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.233, 0, debug-location !6998 :: (volatile store (s64) into %ir.235, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 234,
+      "storage": 234,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 0,
+          "index": 26,
+          "instructions": [
+            "    STD_imm 0, %stack.231, 0, debug-location !6603 :: (volatile store (s64) into %ir.233, !tbaa !6566)",
+            "    STD_imm 0, %stack.232, 0, debug-location !6605 :: (volatile store (s64) into %ir.234, !tbaa !6566)",
+            "    STD_imm 0, %stack.233, 0, debug-location !6607 :: (volatile store (s64) into %ir.235, !tbaa !6566)",
+            "    STD_imm 0, %stack.234, 0, debug-location !6609 :: (volatile store (s64) into %ir.236, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3844,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 -64424509441, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.234, 0, debug-location !6998 :: (volatile store (s64) into %ir.236, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 235,
+      "storage": 235,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 0,
+          "index": 115,
+          "instructions": [
+            "    STD killed $r2, %stack.213, 0, debug-location !6656 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.235, 0, debug-location !6656 :: (volatile store (s64) into %ir.237, !tbaa !6566)",
+            "    STD $r1, $r8, 200, debug-location !6656 :: (store (s64) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 25)`, !tbaa !6646)",
+            "    STD killed $r1, %stack.235, 0, debug-location !6656 :: (volatile store (s64) into %ir.237, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3848,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 -1030792151041, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.235, 0, debug-location !6998 :: (volatile store (s64) into %ir.237, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 236,
+      "storage": 236,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 0,
+          "index": 102,
+          "instructions": [
+            "    STD killed $r3, %stack.213, 0, debug-location !6654 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.236, 0, debug-location !6654 :: (volatile store (s64) into %ir.238, !tbaa !6566)",
+            "    STD $r2, $r8, 208, debug-location !6654 :: (store (s64) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 26)`, !tbaa !6646)",
+            "    STD killed $r2, %stack.236, 0, debug-location !6654 :: (volatile store (s64) into %ir.238, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3852,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 -16492674416641, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.236, 0, debug-location !6998 :: (volatile store (s64) into %ir.238, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 237,
+      "storage": 237,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 0,
+          "index": 89,
+          "instructions": [
+            "    STD killed $r4, %stack.213, 0, debug-location !6652 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.237, 0, debug-location !6652 :: (volatile store (s64) into %ir.239, !tbaa !6566)",
+            "    STD $r3, $r8, 216, debug-location !6652 :: (store (s64) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 27)`, !tbaa !6646)",
+            "    STD killed $r3, %stack.237, 0, debug-location !6652 :: (volatile store (s64) into %ir.239, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3856,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 -263882790666241, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.237, 0, debug-location !6998 :: (volatile store (s64) into %ir.239, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 238,
+      "storage": 238,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 0,
+          "index": 76,
+          "instructions": [
+            "    STD killed $r5, %stack.213, 0, debug-location !6650 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.238, 0, debug-location !6650 :: (volatile store (s64) into %ir.240, !tbaa !6566)",
+            "    STD $r4, $r8, 224, debug-location !6650 :: (store (s64) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 28)`, !tbaa !6646)",
+            "    STD killed $r4, %stack.238, 0, debug-location !6650 :: (volatile store (s64) into %ir.240, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3860,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 -4222124650659841, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.238, 0, debug-location !6998 :: (volatile store (s64) into %ir.240, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 239,
+      "storage": 239,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 0,
+          "index": 63,
+          "instructions": [
+            "    STD killed $r0, %stack.213, 0, debug-location !6648 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.239, 0, debug-location !6648 :: (volatile store (s64) into %ir.241, !tbaa !6566)",
+            "    STD $r5, $r8, 232, debug-location !6648 :: (store (s64) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 29)`, !tbaa !6646)",
+            "    STD killed $r5, %stack.239, 0, debug-location !6648 :: (volatile store (s64) into %ir.241, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3864,
+          "index": 7,
+          "instructions": [
+            "    $r4 = LD_imm64 -67553994410557441, debug-location !6998",
+            "    $r3 = AND_rr killed $r3, killed $r4, debug-location !6998",
+            "    STD killed $r3, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.239, 0, debug-location !6998 :: (volatile store (s64) into %ir.241, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 240,
+      "storage": 240,
+      "definition_count": 429,
+      "first_definitions": [
+        {
+          "block": 0,
+          "index": 50,
+          "instructions": [
+            "    STD_imm 0, %stack.240, 0, debug-location !6645 :: (volatile store (s64) into %ir.242, !tbaa !6566)",
+            "    $r8 = LD_imm64 @__x86_sim_stack_arena, debug-location !6645",
+            "    STD $r0, $r8, 240, debug-location !6645 :: (store (s64) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 30)`, !tbaa !6646)",
+            "    STD killed $r0, %stack.240, 0, debug-location !6645 :: (volatile store (s64) into %ir.242, !tbaa !6566)"
+          ]
+        },
+        {
+          "block": 3868,
+          "index": 7,
+          "instructions": [
+            "    $r3 = LD_imm64 -1080863910568919041, debug-location !6998",
+            "    $r2 = AND_rr killed $r2, killed $r3, debug-location !6998",
+            "    STD killed $r2, %stack.213, 0, debug-location !6998 :: (volatile store (s64) into %ir.215, !tbaa !6624)",
+            "    STD_imm 0, %stack.240, 0, debug-location !6998 :: (volatile store (s64) into %ir.242, !tbaa !6566)"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 241,
+      "storage": 241,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 45,
+          "index": 5,
+          "instructions": [
+            "  ",
+            "    $r3 = LDD %stack.243, 0, debug-location !6786",
+            "    $r2 = LD_imm64 9223372036854775800, debug-location !6838",
+            "    STD $r3, %stack.241, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 242,
+      "storage": 242,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 17720,
+          "index": 6,
+          "instructions": [
+            "    STD killed $r1, %stack.253, 0",
+            "    $r1 = LDD %stack.243, 0, debug-location !6786",
+            "    $r1 = ADD_ri killed $r1, -16, debug-location !6786",
+            "    STD killed $r1, %stack.242, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 243,
+      "storage": 243,
+      "definition_count": 2,
+      "first_definitions": [
+        {
+          "block": 41,
+          "index": 19,
+          "instructions": [
+            "    $w4 = MOV_ri_32 6",
+            "    STW32 killed $w4, %stack.249, 0",
+            "    $r4 = MOV_ri -88",
+            "    STD killed $r4, %stack.243, 0"
+          ]
+        },
+        {
+          "block": 18795,
+          "index": 7,
+          "instructions": [
+            "    STW32 killed $w2, %stack.262, 0",
+            "    STD killed $r1, %stack.261, 0",
+            "    $r1 = LDD %stack.241, 0",
+            "    STD killed $r1, %stack.243, 0, debug-location !7303"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 244,
+      "storage": 244,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 101626,
+          "index": 15,
+          "instructions": [
+            "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w4, 2147483657 /* reguse tiedto:$0 */, $w4(tied-def 3), !6720, implicit killed $r4, implicit-def $r4, debug-location !8861",
+            "    DBG_LABEL !3795, debug-location !8863",
+            "    DBG_LABEL !3794, debug-location !8862",
+            "    STD killed $r4, %stack.244, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 245,
+      "storage": 245,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 1880,
+          "index": 4,
+          "instructions": [
+            "    liveins: $r3, $r6, $r7, $w9",
+            "  ",
+            "    $r3 = ADD_rr killed $r3, killed $r6, debug-location !6893",
+            "    STD killed $r3, %stack.245, 0, debug-location !6893"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 246,
+      "storage": 246,
+      "definition_count": 2,
+      "first_definitions": [
+        {
+          "block": 1876,
+          "index": 5,
+          "instructions": [
+            "  ",
+            "    $w2 = OR_rr_32 killed $w2, killed $w4, debug-location !6893",
+            "    $w3 = LDW32 %stack.258, 0",
+            "    STW32 killed $w3, %stack.246, 0, debug-location !6893"
+          ]
+        },
+        {
+          "block": 1877,
+          "index": 4,
+          "instructions": [
+            "    liveins: $r1, $r6, $r7, $w2, $w9",
+            "  ",
+            "    $w3 = MOV_ri_32 0",
+            "    STW32 killed $w3, %stack.246, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 247,
+      "storage": 247,
+      "definition_count": 2,
+      "first_definitions": [
+        {
+          "block": 189721,
+          "index": 7,
+          "instructions": [
+            "    DBG_LABEL !3825, debug-location !11511",
+            "    DBG_LABEL !3824, debug-location !11510",
+            "    DBG_LABEL !3823, debug-location !11509",
+            "    STD killed $r1, %stack.247, 0"
+          ]
+        },
+        {
+          "block": 189730,
+          "index": 7,
+          "instructions": [
+            "    $r1 = ADD_ri killed $r1, 1",
+            "    DBG_LABEL !3829, debug-location !11524",
+            "    DBG_LABEL !3828, debug-location !11522",
+            "    STD $r1, %stack.247, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 248,
+      "storage": 248,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 0,
+          "index": 43,
+          "instructions": [
+            "    $r5 = LDD $r6, 0, debug-location !6639 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !6624)",
+            "    $r7 = LDD $r6, 0, debug-location !6642 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !6624)",
+            "    DBG_LABEL !515, debug-location !6644",
+            "    STD killed $r7, %stack.248, 0, debug-location !6645"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 249,
+      "storage": 249,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 101626,
+          "index": 9,
+          "instructions": [
+            "    DBG_LABEL !3793, debug-location !8860",
+            "    DBG_LABEL !3792, debug-location !8859",
+            "    DBG_LABEL !3791, debug-location !8858",
+            "    STD killed $r3, %stack.249, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 250,
+      "storage": 250,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 189731,
+          "index": 4,
+          "instructions": [
+            "    liveins: $r0, $r9",
+            "  ",
+            "    $r1 = LDD %stack.253, 0, debug-location !6786",
+            "    STD killed $r1, %stack.250, 0, debug-location !6786"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 251,
+      "storage": 251,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 42,
+          "index": 10,
+          "instructions": [
+            "    $r0 = ADD_ri killed $r0, 8, debug-location !6838",
+            "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, $r0, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !6846, debug-location !6838",
+            "    $r1 = AND_ri killed $r1, 7, debug-location !6838",
+            "    STD $r1, %stack.251, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 252,
+      "storage": 252,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 189721,
+          "index": 12,
+          "instructions": [
+            "    STW32 killed $w1, %stack.257, 0",
+            "    $r1 = LDD %stack.270, 0",
+            "    STD killed $r1, %stack.253, 0",
+            "    STD $r0, %stack.252, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 253,
+      "storage": 253,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 189725,
+          "index": 7,
+          "instructions": [
+            "    STW32 killed $w2, %stack.257, 0, debug-location !11519",
+            "    $r2 = LDD %stack.253, 0, debug-location !11519",
+            "    $r2 = ADD_ri killed $r2, 1, debug-location !11519",
+            "    STD killed $r2, %stack.253, 0, debug-location !11518"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 254,
+      "storage": 254,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 99075,
+          "index": 7,
+          "instructions": [
+            "    $r3 = ADD_ri killed $r3, 184, debug-location !8849",
+            "    $r4 = COPY $r3, debug-location !8849",
+            "    $r4 = SRL_ri killed $r4, 3, debug-location !8849",
+            "    STD $r3, %stack.254, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 255,
+      "storage": 255,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 0,
+          "index": 3,
+          "instructions": [
+            "    successors: %bb.20649(0x30000000), %bb.1(0x50000000)",
+            "    liveins: $r1",
+            "  ",
+            "    STD $r1, %stack.255, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 256,
+      "storage": 256,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 17299,
+          "index": 7,
+          "instructions": [
+            "    $r2 = ADD_ri killed $r2, 216, debug-location !7271",
+            "    $r3 = COPY $r2, debug-location !7271",
+            "    $r3 = SRL_ri killed $r3, 3, debug-location !7271",
+            "    STD $r2, %stack.256, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 257,
+      "storage": 257,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 189725,
+          "index": 4,
+          "instructions": [
+            "    liveins: $r0, $r5, $r9, $w1, $w8",
+            "  ",
+            "    $w2 = MOV_ri_32 0",
+            "    STW32 killed $w2, %stack.257, 0, debug-location !11519"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 258,
+      "storage": 258,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 98541,
+          "index": 7,
+          "instructions": [
+            "    $r3 = ADD_ri killed $r3, 192, debug-location !8847",
+            "    $r4 = COPY $r3, debug-location !8847",
+            "    $r4 = SRL_ri killed $r4, 3, debug-location !8847",
+            "    STD $r3, %stack.258, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 259,
+      "storage": 259,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 101626,
+          "index": 18,
+          "instructions": [
+            "    STD killed $r4, %stack.244, 0",
+            "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w3, 2147483657 /* reguse tiedto:$0 */, $w3(tied-def 3), implicit killed $r3, implicit-def $r3, debug-location !6786",
+            "    $r1 = ADD_ri killed $r1, -76, debug-location !6786",
+            "    STD killed $r1, %stack.259, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 260,
+      "storage": 260,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 189723,
+          "index": 4,
+          "instructions": [
+            "    liveins: $r0, $r2, $r3, $r5, $r9, $w8",
+            "  ",
+            "    DBG_LABEL !3826, debug-location !11516",
+            "    STD killed $r3, %stack.260, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 261,
+      "storage": 261,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 99609,
+          "index": 5,
+          "instructions": [
+            "  ",
+            "    $r3 = LDD %stack.243, 0, debug-location !8851",
+            "    $r3 = ADD_ri killed $r3, 176, debug-location !8851",
+            "    STD $r3, %stack.261, 0, debug-location !8851"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 262,
+      "storage": 262,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 98007,
+          "index": 7,
+          "instructions": [
+            "    $r3 = ADD_ri killed $r3, 200, debug-location !8845",
+            "    $r4 = COPY $r3, debug-location !8845",
+            "    $r4 = SRL_ri killed $r4, 3, debug-location !8845",
+            "    STD $r3, %stack.262, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 263,
+      "storage": 263,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 189723,
+          "index": 5,
+          "instructions": [
+            "  ",
+            "    DBG_LABEL !3826, debug-location !11516",
+            "    STD killed $r3, %stack.260, 0",
+            "    STD killed $r2, %stack.263, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 264,
+      "storage": 264,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 97473,
+          "index": 7,
+          "instructions": [
+            "    $r1 = ADD_ri killed $r1, 208, debug-location !8842",
+            "    $r3 = COPY $r1, debug-location !8842",
+            "    $r3 = SRL_ri killed $r3, 3, debug-location !8842",
+            "    STD $r1, %stack.264, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 265,
+      "storage": 265,
+      "definition_count": 2,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 320,
+          "instructions": [
+            "    $w1 = LDW32 %stack.300, 0",
+            "    $w2 = OR_rr_32 killed $w2, killed $w1",
+            "    $r1 = MOV_ri 0",
+            "    STD killed $r1, %stack.265, 0"
+          ]
+        },
+        {
+          "block": 190436,
+          "index": 13,
+          "instructions": [
+            "    $r2 = nuw nsw ADD_ri killed $r2, 1, debug-location !11630",
+            "    DBG_LABEL !3921, debug-location !11633",
+            "    DBG_LABEL !3920, debug-location !11632",
+            "    STD $r2, %stack.265, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 267,
+      "storage": 267,
+      "definition_count": 2,
+      "first_definitions": [
+        {
+          "block": 188107,
+          "index": 7,
+          "instructions": [
+            "    DBG_LABEL !3809, debug-location !11489",
+            "    DBG_LABEL !3810, debug-location !11490",
+            "    $w2 = MOV_ri_32 0",
+            "    STW32 killed $w2, %stack.267, 0"
+          ]
+        },
+        {
+          "block": 190436,
+          "index": 8,
+          "instructions": [
+            "    $w2 = ADD_ri_32 killed $w2, 4, debug-location !11626",
+            "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w2, 2147483657 /* reguse tiedto:$0 */, killed $w2(tied-def 3), !6738, debug-location !11628",
+            "    DBG_LABEL !3919, debug-location !11629",
+            "    STW32 killed $w2, %stack.267, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 268,
+      "storage": 268,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 737,
+          "index": 11,
+          "instructions": [
+            "    STD $r4, %stack.271, 0",
+            "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r4, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !6866, debug-location !6864",
+            "    $r2 = AND_ri killed $r2, 3, debug-location !6864",
+            "    STD $r2, %stack.268, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 269,
+      "storage": 269,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 451,
+          "instructions": [
+            "    STW32 killed $w1, %stack.290, 0",
+            "    $w1 = LDW32 %stack.269, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.269, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 270,
+      "storage": 270,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 94619,
+          "index": 6,
+          "instructions": [
+            "    $r9 = ADD_rr killed $r9, killed $r6, debug-location !6786",
+            "    DBG_LABEL !1885, debug-location !8761",
+            "    DBG_LABEL !1884, debug-location !8760",
+            "    STD killed $r9, %stack.270, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 271,
+      "storage": 271,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 429,
+          "instructions": [
+            "    STW32 killed $w1, %stack.286, 0",
+            "    $w1 = LDW32 %stack.271, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.271, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 272,
+      "storage": 272,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 94046,
+          "index": 3,
+          "instructions": [
+            "    successors: %bb.94047(0x40000000), %bb.94048(0x40000000)",
+            "    liveins: $r0, $r1, $r6, $r7, $r9, $w2, $w8",
+            "  ",
+            "    STW32 killed $w8, %stack.272, 0, debug-location !8745"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 273,
+      "storage": 307,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 383,
+          "instructions": [
+            "    STW32 killed $w5, %stack.298, 0",
+            "    $w1 = LDW32 %stack.307, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.307, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 274,
+      "storage": 274,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 386,
+          "instructions": [
+            "    STW32 killed $w1, %stack.307, 0",
+            "    $w1 = LDW32 %stack.274, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.274, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 275,
+      "storage": 275,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 389,
+          "instructions": [
+            "    STW32 killed $w1, %stack.274, 0",
+            "    $w1 = LDW32 %stack.275, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.275, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 276,
+      "storage": 276,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 392,
+          "instructions": [
+            "    STW32 killed $w1, %stack.275, 0",
+            "    $w1 = LDW32 %stack.276, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.276, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 277,
+      "storage": 277,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 16765,
+          "index": 5,
+          "instructions": [
+            "  ",
+            "    $r2 = LDD %stack.243, 0, debug-location !7268",
+            "    $r2 = ADD_ri killed $r2, 224, debug-location !7268",
+            "    STD $r2, %stack.277, 0, debug-location !7268"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 278,
+      "storage": 278,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 445,
+          "instructions": [
+            "    $w2 = COPY $w1, implicit-def $r2",
+            "    $r2 = SLL_ri killed $r2, 32",
+            "    $r0 = OR_rr killed $r0, killed $r2",
+            "    STD killed $r0, %stack.278, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 279,
+      "storage": 279,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 405,
+          "instructions": [
+            "    STD killed $r0, %stack.278, 0",
+            "    $w1 = LDW32 %stack.279, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.279, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 280,
+      "storage": 280,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 408,
+          "instructions": [
+            "    STW32 killed $w1, %stack.279, 0",
+            "    $w1 = LDW32 %stack.280, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.280, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 281,
+      "storage": 281,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 411,
+          "instructions": [
+            "    STW32 killed $w1, %stack.280, 0",
+            "    $w1 = LDW32 %stack.281, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.281, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 282,
+      "storage": 282,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 414,
+          "instructions": [
+            "    STW32 killed $w1, %stack.281, 0",
+            "    $w1 = LDW32 %stack.282, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.282, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 283,
+      "storage": 283,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 417,
+          "instructions": [
+            "    STW32 killed $w1, %stack.282, 0",
+            "    $w1 = LDW32 %stack.283, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.283, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 284,
+      "storage": 284,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 420,
+          "instructions": [
+            "    STW32 killed $w1, %stack.283, 0",
+            "    $w1 = LDW32 %stack.284, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.284, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 285,
+      "storage": 285,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 423,
+          "instructions": [
+            "    STW32 killed $w1, %stack.284, 0",
+            "    $w1 = LDW32 %stack.285, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.285, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 286,
+      "storage": 286,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 426,
+          "instructions": [
+            "    STW32 killed $w1, %stack.285, 0",
+            "    $w1 = LDW32 %stack.286, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.286, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 287,
+      "storage": 287,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 432,
+          "instructions": [
+            "    STW32 killed $w1, %stack.271, 0",
+            "    $w1 = LDW32 %stack.287, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.287, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 288,
+      "storage": 288,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 435,
+          "instructions": [
+            "    STW32 killed $w1, %stack.287, 0",
+            "    $w1 = LDW32 %stack.288, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.288, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 290,
+      "storage": 290,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 448,
+          "instructions": [
+            "    STD killed $r0, %stack.278, 0",
+            "    $w1 = LDW32 %stack.290, 0",
+            "    $w1 = AND_ri_32 killed $w1, 1",
+            "    STW32 killed $w1, %stack.290, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 291,
+      "storage": 291,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 341,
+          "instructions": [
+            "    $w2 = COPY $w6, implicit-def $r2",
+            "    $r2 = SLL_ri killed $r2, 32",
+            "    $r1 = OR_rr killed $r1, killed $r2",
+            "    STD killed $r1, %stack.291, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 293,
+      "storage": 293,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 356,
+          "instructions": [
+            "    $w2 = COPY $w4, implicit-def $r2",
+            "    $r2 = SLL_ri killed $r2, 32",
+            "    $r1 = OR_rr killed $r1, killed $r2",
+            "    STD killed $r1, %stack.293, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 295,
+      "storage": 295,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 371,
+          "instructions": [
+            "    $w1 = COPY $w7, implicit-def $r1",
+            "    $r1 = SLL_ri killed $r1, 32",
+            "    $r0 = OR_rr killed $r0, killed $r1",
+            "    STD killed $r0, %stack.295, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 297,
+      "storage": 297,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 378,
+          "instructions": [
+            "    $r0 = SLL_ri killed $r0, 32",
+            "    $w1 = COPY $w9, implicit-def $r1",
+            "    $r0 = OR_rr killed $r0, killed $r1",
+            "    STD killed $r0, %stack.297, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 298,
+      "storage": 298,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 380,
+          "instructions": [
+            "    $r0 = OR_rr killed $r0, killed $r1",
+            "    STD killed $r0, %stack.297, 0",
+            "    $w5 = AND_ri_32 killed $w5, 1",
+            "    STW32 killed $w5, %stack.298, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 300,
+      "storage": 300,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 326,
+          "instructions": [
+            "    $r8 = ADD_ri killed $r8, 8",
+            "    STD killed $r8, %stack.301, 0",
+            "    $r1 = ADD_ri killed $r1, 16",
+            "    STD killed $r1, %stack.300, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 301,
+      "storage": 301,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188269,
+          "index": 324,
+          "instructions": [
+            "    $r1 = LDD %stack.245, 0",
+            "    $r8 = COPY $r1",
+            "    $r8 = ADD_ri killed $r8, 8",
+            "    STD killed $r8, %stack.301, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 314,
+      "storage": 310,
+      "definition_count": 1,
+      "first_definitions": [
+        {
+          "block": 188109,
+          "index": 5,
+          "instructions": [
+            "  ",
+            "    $r5 = LDD %stack.243, 0",
+            "    $r5 = ADD_ri killed $r5, 172",
+            "    STD $r5, %stack.310, 0"
+          ]
+        }
+      ]
+    }
+  ]
+}
