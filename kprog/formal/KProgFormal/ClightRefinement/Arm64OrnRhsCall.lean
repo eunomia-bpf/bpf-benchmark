@@ -163,7 +163,7 @@ theorem scalar (i : Fin 31) (b cb vb tb kb : CC.Block)
       (CC.Integers.Ptrofs.repr (8 * (i.val : CC.Z))))) = some (.Vptr kb ko))
     (cell : CC.Mem.loadv .Mint64 m (.Vptr vb vo) = some (.Vlong value))
     (kind : CC.Mem.loadv .Mint8unsigned m (.Vptr kb ko) = some (.Vint 0)) :
-    InternalRun Arm64ProgramEntryLinked.ge 127 (.State Arm64Nop.handler ReadEntry.rhs k e le m)
+    InternalRun Arm64ProgramEntryLinked.ge 129 (.State Arm64Nop.handler ReadEntry.rhs k e le m)
       (.State Arm64Nop.handler tail k e (temps le ((value <<< 1) &&& (4294967295#64))) m) := by
   have first := enter b ofs e le m k (BitVec.ofNat 64 i.val) unshadowed entry src aux effective
   have called := Arm64Modified.LslOne.execute Arm64ProgramEntryLinked.ge Arm64MovKeep.Linked.reader_layout
