@@ -1,0 +1,87 @@
+{
+  "recovered_archive": "/workspaces/kprog-raw/arange155/arange155-recovery-result.tar.gz",
+  "counter_total": 0,
+  "counter_sequence_gaps": 0,
+  "created_event": "arange154_insn",
+  "observer_event": "arange151_insn",
+  "observer_failure_before_syscall": "source-level attribution; per-request runtime log pending",
+  "failure_basis": "Observer writes its event filter and enable before real_call; write_file exits with status 124 on an absent event path. Recovered counters and trace stats contain zero events. Remaining per-request log collection pending.",
+  "guest_exit": "init shell printf I/O error while removing event; kernel reports attempted to kill init",
+  "retained_source_commit": "fbeb27cf070f87ec5023583e6be863286b239244",
+  "B_sha256": "529eabbdff141bbe7d00478f7200a8297a27a093e2cbbdef6574de3a018fbebd",
+  "image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+  "runner_sha256": "b0705a6ba380ac3213b1b202104d4e31148ef76c1a51abc5db371f090ef63ba4",
+  "observer_sha256": "a8dbae4314d81c87f81f5f85dc59d8e423e721079861ce87875a7266558a32e9",
+  "new_B_generation": 0,
+  "new_B_loads": 0,
+  "new_claims": 0,
+  "counts": {
+    "Tetragon_cohort": {
+      "before": [
+        0,
+        17
+      ],
+      "after": [
+        0,
+        17
+      ]
+    },
+    "Tracee_cohort": {
+      "before": [
+        1,
+        6
+      ],
+      "after": [
+        1,
+        6
+      ]
+    },
+    "arm64_supplied_census_reference": {
+      "before": [
+        264,
+        349
+      ],
+      "after": [
+        264,
+        349
+      ]
+    },
+    "named": {
+      "before": [
+        0,
+        4
+      ],
+      "after": [
+        0,
+        4
+      ]
+    }
+  },
+  "retained_instruction_evidence": {
+    "source_commit": "fbeb27cf070f87ec5023583e6be863286b239244",
+    "requests": [
+      "post-3JT6pR",
+      "post-7d0EC6"
+    ],
+    "first_refusal_B": 15418,
+    "native_sites": [
+      "0xafc",
+      "0xb00"
+    ],
+    "processed": 16777217,
+    "static_frame_bytes": 504,
+    "checker_log_stack_bytes": 480
+  },
+  "preceding_histogram": {
+    "source_commit": "ffac362139579251c0146ea2e085df4b82ed36f9",
+    "request": "post-fSeJSO",
+    "groups": {
+      "0x16b4": 4955334,
+      "0x1680": 1876737
+    },
+    "frame_bytes": 472
+  },
+  "recovery_server_643353_exited": true,
+  "collection_relay": "arange156-1",
+  "production_change": null
+}
