@@ -10,6 +10,7 @@ Previous B at e15887d196 remains refused at 16,777,217 processed instructions, w
 Worktree: /var/tmp/kprog-worktrees/kprog-atetframe214 (active).
 Raw outputs: /workspaces/kprog-raw/atetframe214.
 Processes recorded: {"driver": "300833", "generate": "297871"}.
+Expected finite pipeline finish: by approximately 20:40 UTC on 2026-12-06 (generation and return deadlines); failures remain in pipeline.error. Spark transfer uses the observed pod address 10.42.1.20, port 20214.
 Expected generation: generate.rc, gen/*/trusted_arm64.bpf.o; expected Spark return: atetframe214-001-result.tar.gz; final pipeline output: complete.json, receipt-final.log.
 
 Exact next step: Finite background driver follows generation with frame measurement, bsame against retained e15887d196 B, vindex claim/first Spark load/add, and an ordinary-log instruction histogram on refusal. It lands only a named acceptance, otherwise saves/drops the worktree, and commits the completed receipt. If pipeline.error exists, continue from pipeline-state.json without repeating an indexed load.
