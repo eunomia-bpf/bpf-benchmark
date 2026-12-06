@@ -1,0 +1,415 @@
+
+drivers/base/arch_numa.c:157-202
+157: void __init setup_per_cpu_areas(void)
+158: {
+159: 	unsigned long delta;
+160: 	unsigned int cpu;
+161: 	int rc = -EINVAL;
+162: 
+163: 	if (pcpu_chosen_fc != PCPU_FC_PAGE) {
+164: 		/*
+165: 		 * Always reserve area for module percpu variables.  That's
+166: 		 * what the legacy allocator did.
+167: 		 */
+168: 		rc = pcpu_embed_first_chunk(PERCPU_MODULE_RESERVE,
+169: 					    PERCPU_DYNAMIC_RESERVE, PAGE_SIZE,
+170: 					    pcpu_cpu_distance,
+171: 					    early_cpu_to_node);
+172: #ifdef CONFIG_NEED_PER_CPU_PAGE_FIRST_CHUNK
+173: 		if (rc < 0)
+174: 			pr_warn("PERCPU: %s allocator failed (%d), falling back to page size\n",
+175: 				   pcpu_fc_names[pcpu_chosen_fc], rc);
+176: #endif
+177: 	}
+178: 
+179: #ifdef CONFIG_NEED_PER_CPU_PAGE_FIRST_CHUNK
+180: 	if (rc < 0)
+181: 		rc = pcpu_page_first_chunk(PERCPU_MODULE_RESERVE, early_cpu_to_node);
+182: #endif
+183: 	if (rc < 0)
+184: 		panic("Failed to initialize percpu areas (err=%d).", rc);
+185: 
+186: 	delta = (unsigned long)pcpu_base_addr - (unsigned long)__per_cpu_start;
+187: 	for_each_possible_cpu(cpu)
+188: 		__per_cpu_offset[cpu] = delta + pcpu_unit_offsets[cpu];
+189: }
+190: #endif
+191: 
+192: /*
+193:  * Initialize NODE_DATA for a node on the local memory
+194:  */
+195: static void __init setup_node_data(int nid, u64 start_pfn, u64 end_pfn)
+196: {
+197: 	if (start_pfn >= end_pfn)
+198: 		pr_info("Initmem setup node %d [<memory-less node>]\n", nid);
+199: 
+200: 	alloc_node_data(nid);
+201: 
+202: 	NODE_DATA(nid)->node_id = nid;
+
+mm/percpu.c:112-125
+112: #ifdef CONFIG_SMP
+113: /* default addr <-> pcpu_ptr mapping, override in asm/percpu.h if necessary */
+114: #ifndef __addr_to_pcpu_ptr
+115: #define __addr_to_pcpu_ptr(addr)					\
+116: 	(void __percpu *)((unsigned long)(addr) -			\
+117: 			  (unsigned long)pcpu_base_addr	+		\
+118: 			  (unsigned long)__per_cpu_start)
+119: #endif
+120: #ifndef __pcpu_ptr_to_addr
+121: #define __pcpu_ptr_to_addr(ptr)						\
+122: 	(void __force *)((unsigned long)(ptr) +				\
+123: 			 (unsigned long)pcpu_base_addr -		\
+124: 			 (unsigned long)__per_cpu_start)
+125: #endif
+
+mm/percpu.c:2947-2976
+2947: static void * __init pcpu_fc_alloc(unsigned int cpu, size_t size, size_t align,
+2948: 				   pcpu_fc_cpu_to_node_fn_t cpu_to_nd_fn)
+2949: {
+2950: 	const unsigned long goal = __pa(MAX_DMA_ADDRESS);
+2951: #ifdef CONFIG_NUMA
+2952: 	int node = NUMA_NO_NODE;
+2953: 	void *ptr;
+2954: 
+2955: 	if (cpu_to_nd_fn)
+2956: 		node = cpu_to_nd_fn(cpu);
+2957: 
+2958: 	if (node == NUMA_NO_NODE || !node_online(node) || !NODE_DATA(node)) {
+2959: 		ptr = memblock_alloc_from(size, align, goal);
+2960: 		pr_info("cpu %d has no node %d or node-local memory\n",
+2961: 			cpu, node);
+2962: 		pr_debug("per cpu data for cpu%d %zu bytes at 0x%llx\n",
+2963: 			 cpu, size, (u64)__pa(ptr));
+2964: 	} else {
+2965: 		ptr = memblock_alloc_try_nid(size, align, goal,
+2966: 					     MEMBLOCK_ALLOC_ACCESSIBLE,
+2967: 					     node);
+2968: 
+2969: 		pr_debug("per cpu data for cpu%d %zu bytes on node%d at 0x%llx\n",
+2970: 			 cpu, size, node, (u64)__pa(ptr));
+2971: 	}
+2972: 	return ptr;
+2973: #else
+2974: 	return memblock_alloc_from(size, align, goal);
+2975: #endif
+2976: }
+
+mm/percpu.c:3050-3064
+3050: 			cpu = gi->cpu_map[i];
+3051: 		BUG_ON(cpu == NR_CPUS);
+3052: 
+3053: 		/* allocate space for the whole group */
+3054: 		ptr = pcpu_fc_alloc(cpu, gi->nr_units * ai->unit_size, atom_size, cpu_to_nd_fn);
+3055: 		if (!ptr) {
+3056: 			rc = -ENOMEM;
+3057: 			goto out_free_areas;
+3058: 		}
+3059: 		/* kmemleak tracks the percpu allocations separately */
+3060: 		kmemleak_ignore_phys(__pa(ptr));
+3061: 		areas[group] = ptr;
+3062: 
+3063: 		base = min(ptr, base);
+3064: 		if (ptr > areas[highest_group])
+
+mm/percpu.c:3194-3270
+3194: int __init pcpu_page_first_chunk(size_t reserved_size, pcpu_fc_cpu_to_node_fn_t cpu_to_nd_fn)
+3195: {
+3196: 	static struct vm_struct vm;
+3197: 	struct pcpu_alloc_info *ai;
+3198: 	char psize_str[16];
+3199: 	int unit_pages;
+3200: 	size_t pages_size;
+3201: 	struct page **pages;
+3202: 	int unit, i, j, rc = 0;
+3203: 	int upa;
+3204: 	int nr_g0_units;
+3205: 
+3206: 	snprintf(psize_str, sizeof(psize_str), "%luK", PAGE_SIZE >> 10);
+3207: 
+3208: 	ai = pcpu_build_alloc_info(reserved_size, 0, PAGE_SIZE, NULL);
+3209: 	if (IS_ERR(ai))
+3210: 		return PTR_ERR(ai);
+3211: 	BUG_ON(ai->nr_groups != 1);
+3212: 	upa = ai->alloc_size/ai->unit_size;
+3213: 	nr_g0_units = roundup(num_possible_cpus(), upa);
+3214: 	if (WARN_ON(ai->groups[0].nr_units != nr_g0_units)) {
+3215: 		pcpu_free_alloc_info(ai);
+3216: 		return -EINVAL;
+3217: 	}
+3218: 
+3219: 	unit_pages = ai->unit_size >> PAGE_SHIFT;
+3220: 
+3221: 	/* unaligned allocations can't be freed, round up to page size */
+3222: 	pages_size = PFN_ALIGN(unit_pages * num_possible_cpus() *
+3223: 			       sizeof(pages[0]));
+3224: 	pages = memblock_alloc_or_panic(pages_size, SMP_CACHE_BYTES);
+3225: 
+3226: 	/* allocate pages */
+3227: 	j = 0;
+3228: 	for (unit = 0; unit < num_possible_cpus(); unit++) {
+3229: 		unsigned int cpu = ai->groups[0].cpu_map[unit];
+3230: 		for (i = 0; i < unit_pages; i++) {
+3231: 			void *ptr;
+3232: 
+3233: 			ptr = pcpu_fc_alloc(cpu, PAGE_SIZE, PAGE_SIZE, cpu_to_nd_fn);
+3234: 			if (!ptr) {
+3235: 				pr_warn("failed to allocate %s page for cpu%u\n",
+3236: 						psize_str, cpu);
+3237: 				goto enomem;
+3238: 			}
+3239: 			/* kmemleak tracks the percpu allocations separately */
+3240: 			kmemleak_ignore_phys(__pa(ptr));
+3241: 			pages[j++] = virt_to_page(ptr);
+3242: 		}
+3243: 	}
+3244: 
+3245: 	/* allocate vm area, map the pages and copy static data */
+3246: 	vm.flags = VM_ALLOC;
+3247: 	vm.size = num_possible_cpus() * ai->unit_size;
+3248: 	vm_area_register_early(&vm, PAGE_SIZE);
+3249: 
+3250: 	for (unit = 0; unit < num_possible_cpus(); unit++) {
+3251: 		unsigned long unit_addr =
+3252: 			(unsigned long)vm.addr + unit * ai->unit_size;
+3253: 
+3254: 		for (i = 0; i < unit_pages; i++)
+3255: 			pcpu_populate_pte(unit_addr + (i << PAGE_SHIFT));
+3256: 
+3257: 		/* pte already populated, the following shouldn't fail */
+3258: 		rc = __pcpu_map_pages(unit_addr, &pages[unit * unit_pages],
+3259: 				      unit_pages);
+3260: 		if (rc < 0)
+3261: 			panic("failed to map percpu area, err=%d\n", rc);
+3262: 
+3263: 		flush_cache_vmap_early(unit_addr, unit_addr + ai->unit_size);
+3264: 
+3265: 		/* copy static data */
+3266: 		memcpy((void *)unit_addr, __per_cpu_start, ai->static_size);
+3267: 	}
+3268: 
+3269: 	/* we're ready, commit */
+3270: 	pr_info("%d %s pages/cpu s%zu r%zu d%zu\n",
+
+mm/percpu.c:1880-1905
+1880: 				pcpu_free_area(chunk, off);
+1881: 				err = "failed to populate";
+1882: 				goto fail_unlock;
+1883: 			}
+1884: 			pcpu_chunk_populated(chunk, rs, re);
+1885: 			spin_unlock_irqrestore(&pcpu_lock, flags);
+1886: 		}
+1887: 
+1888: 		mutex_unlock(&pcpu_alloc_mutex);
+1889: 	}
+1890: 
+1891: 	/* clear the areas and return address relative to base address */
+1892: 	for_each_possible_cpu(cpu)
+1893: 		memset((void *)pcpu_chunk_addr(chunk, cpu, 0) + off, 0, size);
+1894: 
+1895: 	ptr = __addr_to_pcpu_ptr(chunk->base_addr + off);
+1896: 	kmemleak_alloc_percpu(ptr, size, gfp);
+1897: 
+1898: 	trace_percpu_alloc_percpu(_RET_IP_, reserved, is_atomic, size, align,
+1899: 				  chunk->base_addr, off, ptr,
+1900: 				  pcpu_obj_full_size(size), gfp);
+1901: 
+1902: 	pcpu_memcg_post_alloc_hook(objcg, chunk, off, size);
+1903: 
+1904: 	pcpu_alloc_tag_alloc_hook(chunk, off, size);
+1905: 
+
+mm/percpu-vm.c:333-351
+333: static struct pcpu_chunk *pcpu_create_chunk(gfp_t gfp)
+334: {
+335: 	struct pcpu_chunk *chunk;
+336: 	struct vm_struct **vms;
+337: 
+338: 	chunk = pcpu_alloc_chunk(gfp);
+339: 	if (!chunk)
+340: 		return NULL;
+341: 
+342: 	vms = pcpu_get_vm_areas(pcpu_group_offsets, pcpu_group_sizes,
+343: 				pcpu_nr_groups, pcpu_atom_size);
+344: 	if (!vms) {
+345: 		pcpu_free_chunk(chunk);
+346: 		return NULL;
+347: 	}
+348: 
+349: 	chunk->data = vms;
+350: 	chunk->base_addr = vms[0]->addr - pcpu_group_offsets[0];
+351: 
+
+mm/vmalloc.c:4883-4892
+4883: struct vm_struct **pcpu_get_vm_areas(const unsigned long *offsets,
+4884: 				     const size_t *sizes, int nr_vms,
+4885: 				     size_t align)
+4886: {
+4887: 	const unsigned long vmalloc_start = ALIGN(VMALLOC_START, align);
+4888: 	const unsigned long vmalloc_end = VMALLOC_END & ~(align - 1);
+4889: 	struct vmap_area **vas, *va;
+4890: 	struct vm_struct **vms;
+4891: 	int area, area2, last_area, term_area;
+4892: 	unsigned long base, start, size, end, last_end, orig_start, orig_end;
+
+mm/vmalloc.c:4910-4925
+4910: 			unsigned long start2 = offsets[area2];
+4911: 			unsigned long end2 = start2 + sizes[area2];
+4912: 
+4913: 			BUG_ON(start2 < end && start < end2);
+4914: 		}
+4915: 	}
+4916: 	last_end = offsets[last_area] + sizes[last_area];
+4917: 
+4918: 	if (vmalloc_end - vmalloc_start < last_end) {
+4919: 		WARN_ON(true);
+4920: 		return NULL;
+4921: 	}
+4922: 
+4923: 	vms = kzalloc_objs(vms[0], nr_vms);
+4924: 	vas = kzalloc_objs(vas[0], nr_vms);
+4925: 	if (!vas || !vms)
+
+mm/vmalloc.c:5025-5045
+5025: 	for (area = 0; area < nr_vms; area++) {
+5026: 		struct vmap_node *vn = addr_to_node(vas[area]->va_start);
+5027: 
+5028: 		spin_lock(&vn->busy.lock);
+5029: 		insert_vmap_area(vas[area], &vn->busy.root, &vn->busy.head);
+5030: 		setup_vmalloc_vm(vms[area], vas[area], VM_ALLOC,
+5031: 				 pcpu_get_vm_areas);
+5032: 		spin_unlock(&vn->busy.lock);
+5033: 	}
+5034: 
+5035: 	/*
+5036: 	 * Mark allocated areas as accessible. Do it now as a best-effort
+5037: 	 * approach, as they can be mapped outside of vmalloc code.
+5038: 	 * With hardware tag-based KASAN, marking is skipped for
+5039: 	 * non-VM_ALLOC mappings, see __kasan_unpoison_vmalloc().
+5040: 	 */
+5041: 	kasan_unpoison_vmap_areas(vms, nr_vms, KASAN_VMALLOC_PROT_NORMAL);
+5042: 
+5043: 	kfree(vas);
+5044: 	return vms;
+5045: 
+
+include/linux/kasan.h:665-685
+665: 					 unsigned long end,
+666: 					 unsigned long free_region_start,
+667: 					 unsigned long free_region_end,
+668: 					 unsigned long flags) { }
+669: 
+670: static inline void *kasan_unpoison_vmalloc(const void *start,
+671: 					   unsigned long size,
+672: 					   kasan_vmalloc_flags_t flags)
+673: {
+674: 	return (void *)start;
+675: }
+676: static inline void kasan_poison_vmalloc(const void *start, unsigned long size)
+677: { }
+678: 
+679: static __always_inline void
+680: kasan_unpoison_vmap_areas(struct vm_struct **vms, int nr_vms,
+681: 			  kasan_vmalloc_flags_t flags)
+682: { }
+683: 
+684: static inline void kasan_vrealloc(const void *start, unsigned long old_size,
+685: 				unsigned long new_size) { }
+
+arch/arm64/include/asm/memory.h:43-68
+43: #define VA_BITS			(CONFIG_ARM64_VA_BITS)
+44: #define _PAGE_OFFSET(va)	(-(UL(1) << (va)))
+45: #define PAGE_OFFSET		(_PAGE_OFFSET(VA_BITS))
+46: #define KIMAGE_VADDR		(MODULES_END)
+47: #define MODULES_END		(MODULES_VADDR + MODULES_VSIZE)
+48: #define MODULES_VADDR		(_PAGE_END(VA_BITS_MIN))
+49: #define MODULES_VSIZE		(SZ_2G)
+50: #define VMEMMAP_START		(VMEMMAP_END - VMEMMAP_SIZE)
+51: #define VMEMMAP_END		(-UL(SZ_1G))
+52: #define PCI_IO_START		(VMEMMAP_END + SZ_8M)
+53: #define PCI_IO_END		(PCI_IO_START + PCI_IO_SIZE)
+54: #define FIXADDR_TOP		(-UL(SZ_8M))
+55: 
+56: #if VA_BITS > 48
+57: #ifdef CONFIG_ARM64_16K_PAGES
+58: #define VA_BITS_MIN		(47)
+59: #else
+60: #define VA_BITS_MIN		(48)
+61: #endif
+62: #else
+63: #define VA_BITS_MIN		(VA_BITS)
+64: #endif
+65: 
+66: #define _PAGE_END(va)		(-(UL(1) << ((va) - 1)))
+67: 
+68: #define KERNEL_START		_text
+
+arch/arm64/include/asm/memory.h:287-312
+287: #define __untagged_addr(addr)	\
+288: 	((__force __typeof__(addr))sign_extend64((__force u64)(addr), 55))
+289: 
+290: #define untagged_addr(addr)	({					\
+291: 	u64 __addr = (__force u64)(addr);					\
+292: 	__addr &= __untagged_addr(__addr);				\
+293: 	(__force __typeof__(addr))__addr;				\
+294: })
+295: 
+296: #if defined(CONFIG_KASAN_SW_TAGS) || defined(CONFIG_KASAN_HW_TAGS)
+297: #define __tag_shifted(tag)	((u64)(tag) << 56)
+298: #define __tag_reset(addr)	__untagged_addr(addr)
+299: #define __tag_get(addr)		(__u8)((u64)(addr) >> 56)
+300: #else
+301: #define __tag_shifted(tag)	0UL
+302: #define __tag_reset(addr)	(addr)
+303: #define __tag_get(addr)		0
+304: #endif /* CONFIG_KASAN_SW_TAGS || CONFIG_KASAN_HW_TAGS */
+305: 
+306: static inline const void *__tag_set(const void *addr, u8 tag)
+307: {
+308: 	u64 __addr = (u64)addr & ~__tag_shifted(0xff);
+309: 	return (const void *)(__addr | __tag_shifted(tag));
+310: }
+311: 
+312: #ifdef CONFIG_KASAN_HW_TAGS
+
+arch/arm64/include/asm/pgtable.h:18-29
+18:  * VMALLOC range.
+19:  *
+20:  * VMALLOC_START: beginning of the kernel vmalloc space
+21:  * VMALLOC_END: extends to the available space below vmemmap
+22:  */
+23: #define VMALLOC_START		(MODULES_END)
+24: #if VA_BITS == VA_BITS_MIN
+25: #define VMALLOC_END		(VMEMMAP_START - SZ_8M)
+26: #else
+27: #define VMEMMAP_UNUSED_NPAGES	((_PAGE_OFFSET(vabits_actual) - PAGE_OFFSET) >> PAGE_SHIFT)
+28: #define VMALLOC_END		(VMEMMAP_START + VMEMMAP_UNUSED_NPAGES * sizeof(struct page) - SZ_8M)
+29: #endif
+
+mm/vmalloc.c:3172-3197
+3172: void __init vm_area_register_early(struct vm_struct *vm, size_t align)
+3173: {
+3174: 	unsigned long addr = ALIGN(VMALLOC_START, align);
+3175: 	struct vm_struct *cur, **p;
+3176: 
+3177: 	BUG_ON(vmap_initialized);
+3178: 
+3179: 	for (p = &vmlist; (cur = *p) != NULL; p = &cur->next) {
+3180: 		if ((unsigned long)cur->addr - addr >= vm->size)
+3181: 			break;
+3182: 		addr = ALIGN((unsigned long)cur->addr + cur->size, align);
+3183: 	}
+3184: 
+3185: 	BUG_ON(addr > VMALLOC_END - vm->size);
+3186: 	vm->addr = (void *)addr;
+3187: 	vm->next = *p;
+3188: 	*p = vm;
+3189: 	kasan_populate_early_vm_area_shadow(vm->addr, vm->size);
+3190: }
+3191: 
+3192: static void clear_vm_uninitialized_flag(struct vm_struct *vm)
+3193: {
+3194: 	/*
+3195: 	 * Before removing VM_UNINITIALIZED,
+3196: 	 * we should make sure that vm has proper values.
+3197: 	 * Pair with smp_rmb() in vread_iter() and vmalloc_info_show().

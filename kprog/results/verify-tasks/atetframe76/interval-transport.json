@@ -1,0 +1,75 @@
+{
+  "source": "/var/tmp/kprog-worktrees/kprog-atetframe76",
+  "instruction_count": 3125,
+  "facts_at": {
+    "0x24": {},
+    "0x30": {
+      "ARM64_X0": [
+        "map",
+        "process_call_heap"
+      ]
+    },
+    "0x34": {
+      "ARM64_X0": [
+        "value",
+        48,
+        25632,
+        0,
+        0,
+        false
+      ]
+    },
+    "0x3c": {
+      "ARM64_X0": [
+        "value",
+        48,
+        25632,
+        0,
+        0,
+        true
+      ],
+      "ARM64_X8": [
+        "scalar",
+        24257,
+        24257
+      ]
+    },
+    "0x14c": {
+      "ARM64_X8": [
+        "scalar",
+        0,
+        2047
+      ]
+    },
+    "0x150": {},
+    "0x1ac": {},
+    "0x42c": {},
+    "0x4a4": {},
+    "0x2fc0": {},
+    "0x2fd8": {},
+    "0x2fdc": {},
+    "0x2fe0": {},
+    "0x2fe4": {}
+  },
+  "relevant_relocations": [
+    {
+      "pc": "0x24",
+      "relocation": "process_call_heap"
+    },
+    {
+      "pc": "0x28",
+      "relocation": null
+    },
+    {
+      "pc": "0x2c",
+      "relocation": "process_call_heap"
+    },
+    {
+      "pc": "0x30",
+      "relocation": "bpf_map_lookup_elem"
+    }
+  ],
+  "entry_roots": [
+    "0x4a4"
+  ]
+}

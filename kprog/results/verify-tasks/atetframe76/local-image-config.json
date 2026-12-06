@@ -1,0 +1,270 @@
+{
+  "image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+  "image_bytes": 42609152,
+  "config_sha256": "29ec41dbd9a2c91e46dfd8b2fd5ad649fa0710fcafa80c67593ed406ba64e680",
+  "ikconfig_start": -1,
+  "ikconfig_end": -1,
+  "selected_config": [
+    "# CONFIG_IKCONFIG is not set",
+    "CONFIG_SLAB_OBJ_EXT=y",
+    "CONFIG_SMP=y",
+    "# CONFIG_ARM64_VA_BITS_39 is not set",
+    "CONFIG_ARM64_VA_BITS_48=y",
+    "# CONFIG_ARM64_VA_BITS_52 is not set",
+    "CONFIG_ARM64_VA_BITS=48",
+    "CONFIG_SLUB=y",
+    "# CONFIG_SLUB_TINY is not set",
+    "CONFIG_SLAB_MERGE_DEFAULT=y",
+    "CONFIG_SLAB_FREELIST_RANDOM=y",
+    "CONFIG_SLAB_FREELIST_HARDENED=y",
+    "CONFIG_SLAB_BUCKETS=y",
+    "# CONFIG_SLUB_STATS is not set",
+    "CONFIG_SLUB_DEBUG=y",
+    "# CONFIG_SLUB_DEBUG_ON is not set",
+    "# CONFIG_KASAN is not set"
+  ],
+  "vmlinux_binary_sha256": "a169e3c5c10642df460be862cd3349271ff4a100fe8c7c5f75cd8ce6a8c0947a",
+  "vmlinux_matches_image": false,
+  "vmlinux_sha256": "32c51e4f8ac478eb497b0ac32732970cf76e19df02e41c03bd0ad6d6e3fcbe55",
+  "build_metadata_sha256": {
+    ".config": "29ec41dbd9a2c91e46dfd8b2fd5ad649fa0710fcafa80c67593ed406ba64e680",
+    "include/generated/autoconf.h": "0b49abc6af6e61ef51ff7748467b3ea47b9e9200f8cb98fe5ffd6ceb754cb4a4",
+    "include/config/auto.conf": "8d46fe1e62f0030fc2ebf75a9b78b4b9db2271735a82dbcfd1071ffe7802f68e",
+    "arch/arm64/boot/.Image.cmd": "5afc8f804eac31c52ccc695609a1811b909161ee03c615a4eaab8b582b056476",
+    "include/generated/utsrelease.h": "930719136329fe4b8fb00b0ed28b00e08e772c1475b90ea088de4f8753b7e7a5"
+  },
+  "vmlinux_binary_method": "Hash sorted SHF_ALLOC file sections, excluding .note/.note.gnu.build-id/.comment/SHT_NOBITS, with zero-filled address gaps; compare each section to Image.",
+  "vmlinux_binary_bytes": 42609152,
+  "section_comparisons": [
+    {
+      "section": ".head.text",
+      "offset": 0,
+      "size": 65536,
+      "matches_image": true
+    },
+    {
+      "section": ".text",
+      "offset": 65536,
+      "size": 15888384,
+      "matches_image": false
+    },
+    {
+      "section": ".rodata",
+      "offset": 15990784,
+      "size": 5077926,
+      "matches_image": false
+    },
+    {
+      "section": ".pci_fixup",
+      "offset": 21068720,
+      "size": 11856,
+      "matches_image": true
+    },
+    {
+      "section": "__ksymtab",
+      "offset": 21080576,
+      "size": 56724,
+      "matches_image": true
+    },
+    {
+      "section": "__ksymtab_gpl",
+      "offset": 21137300,
+      "size": 65352,
+      "matches_image": true
+    },
+    {
+      "section": "__kcrctab",
+      "offset": 21202652,
+      "size": 18908,
+      "matches_image": true
+    },
+    {
+      "section": "__kcrctab_gpl",
+      "offset": 21221560,
+      "size": 21784,
+      "matches_image": true
+    },
+    {
+      "section": "__ksymtab_strings",
+      "offset": 21243344,
+      "size": 200284,
+      "matches_image": true
+    },
+    {
+      "section": "__param",
+      "offset": 21443632,
+      "size": 12080,
+      "matches_image": true
+    },
+    {
+      "section": "__modver",
+      "offset": 21455712,
+      "size": 792,
+      "matches_image": true
+    },
+    {
+      "section": "__ex_table",
+      "offset": 21456504,
+      "size": 11916,
+      "matches_image": true
+    },
+    {
+      "section": ".notes",
+      "offset": 21468420,
+      "size": 116,
+      "matches_image": false
+    },
+    {
+      "section": ".BTF",
+      "offset": 21471232,
+      "size": 5456954,
+      "matches_image": true
+    },
+    {
+      "section": ".BTF_ids",
+      "offset": 26931200,
+      "size": 4816,
+      "matches_image": false
+    },
+    {
+      "section": ".hyp.rodata",
+      "offset": 26939392,
+      "size": 86016,
+      "matches_image": true
+    },
+    {
+      "section": ".got",
+      "offset": 27025408,
+      "size": 16,
+      "matches_image": true
+    },
+    {
+      "section": ".got.plt",
+      "offset": 27025424,
+      "size": 24,
+      "matches_image": true
+    },
+    {
+      "section": ".rodata.text",
+      "offset": 27027456,
+      "size": 22528,
+      "matches_image": true
+    },
+    {
+      "section": ".init.text",
+      "offset": 27066368,
+      "size": 532952,
+      "matches_image": false
+    },
+    {
+      "section": ".exit.text",
+      "offset": 27599320,
+      "size": 7404,
+      "matches_image": true
+    },
+    {
+      "section": ".altinstructions",
+      "offset": 27606724,
+      "size": 405228,
+      "matches_image": true
+    },
+    {
+      "section": ".init.data",
+      "offset": 28082176,
+      "size": 719607,
+      "matches_image": true
+    },
+    {
+      "section": "runtime_shift_d_hash_shift",
+      "offset": 28801784,
+      "size": 20,
+      "matches_image": true
+    },
+    {
+      "section": "runtime_ptr_dentry_hashtable",
+      "offset": 28801808,
+      "size": 20,
+      "matches_image": true
+    },
+    {
+      "section": "runtime_ptr___dentry_cache",
+      "offset": 28801832,
+      "size": 20,
+      "matches_image": true
+    },
+    {
+      "section": "runtime_ptr___names_cache",
+      "offset": 28801856,
+      "size": 20,
+      "matches_image": true
+    },
+    {
+      "section": ".data..percpu",
+      "offset": 28803072,
+      "size": 101400,
+      "matches_image": true
+    },
+    {
+      "section": ".hyp.data..percpu",
+      "offset": 28905472,
+      "size": 11344,
+      "matches_image": true
+    },
+    {
+      "section": ".hyp.reloc",
+      "offset": 28916816,
+      "size": 756,
+      "matches_image": true
+    },
+    {
+      "section": ".rela.dyn",
+      "offset": 28917576,
+      "size": 4212264,
+      "matches_image": true
+    },
+    {
+      "section": ".data",
+      "offset": 33161216,
+      "size": 9319912,
+      "matches_image": true
+    },
+    {
+      "section": "__bug_table",
+      "offset": 42481128,
+      "size": 123852,
+      "matches_image": true
+    },
+    {
+      "section": ".hyp.data",
+      "offset": 42604980,
+      "size": 1612,
+      "matches_image": true
+    },
+    {
+      "section": ".mmuoff.data.write",
+      "offset": 42606592,
+      "size": 8,
+      "matches_image": true
+    },
+    {
+      "section": ".mmuoff.data.read",
+      "offset": 42608640,
+      "size": 8,
+      "matches_image": true
+    },
+    {
+      "section": ".pecoff_edata_padding",
+      "offset": 42608648,
+      "size": 504,
+      "matches_image": true
+    }
+  ],
+  "allocator_symbols": {
+    "pcpu_embed_first_chunk": true,
+    "pcpu_create_chunk": true,
+    "kasan_unpoison_vmap_areas": false,
+    "__kasan_unpoison_vmap_areas": false,
+    "__kasan_unpoison_vmalloc": false,
+    "kasan_random_tag": false
+  }
+}

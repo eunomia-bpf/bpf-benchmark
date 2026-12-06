@@ -1,0 +1,2009 @@
+
+/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux:     file format elf64-littleaarch64
+
+
+Disassembly of section .head.text:
+
+Disassembly of section .text:
+
+ffff8000803c6f20 <pcpu_create_chunk>:
+ffff8000803c6f20:	d503201f 	nop
+ffff8000803c6f24:	d503201f 	nop
+ffff8000803c6f28:	d503233f 	paciasp
+ffff8000803c6f2c:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+ffff8000803c6f30:	910003fd 	mov	x29, sp
+ffff8000803c6f34:	a90153f3 	stp	x19, x20, [sp, #16]
+ffff8000803c6f38:	97fff4fe 	bl	ffff8000803c4330 <pcpu_alloc_chunk>
+ffff8000803c6f3c:	b4000e80 	cbz	x0, ffff8000803c710c <pcpu_create_chunk+0x1ec>
+ffff8000803c6f40:	d0007ff4 	adrp	x20, ffff8000813c4000 <rodata_full>
+ffff8000803c6f44:	9114e294 	add	x20, x20, #0x538
+ffff8000803c6f48:	aa0003f3 	mov	x19, x0
+ffff8000803c6f4c:	a9458281 	ldp	x1, x0, [x20, #88]
+ffff8000803c6f50:	b9805283 	ldrsw	x3, [x20, #80]
+ffff8000803c6f54:	b9404e82 	ldr	w2, [x20, #76]
+ffff8000803c6f58:	940135b8 	bl	ffff800080414638 <pcpu_get_vm_areas>
+ffff8000803c6f5c:	b4000c40 	cbz	x0, ffff8000803c70e4 <pcpu_create_chunk+0x1c4>
+ffff8000803c6f60:	f9004e60 	str	x0, [x19, #152]
+ffff8000803c6f64:	90013c41 	adrp	x1, ffff800082b4e000 <noop_backing_dev_info+0x220>
+ffff8000803c6f68:	f9403282 	ldr	x2, [x20, #96]
+ffff8000803c6f6c:	910b6034 	add	x20, x1, #0x2d8
+ffff8000803c6f70:	f9400001 	ldr	x1, [x0]
+ffff8000803c6f74:	91004294 	add	x20, x20, #0x10
+ffff8000803c6f78:	f9400042 	ldr	x2, [x2]
+ffff8000803c6f7c:	aa1403e0 	mov	x0, x20
+ffff8000803c6f80:	f9400421 	ldr	x1, [x1, #8]
+ffff8000803c6f84:	cb020021 	sub	x1, x1, x2
+ffff8000803c6f88:	f9004261 	str	x1, [x19, #128]
+ffff8000803c6f8c:	942d4a29 	bl	ffff800080f19830 <_raw_spin_lock_irqsave>
+ffff8000803c6f90:	aa0003e1 	mov	x1, x0
+ffff8000803c6f94:	90013d62 	adrp	x2, ffff800082b72000 <cma_areas+0x480>
+ffff8000803c6f98:	9122e042 	add	x2, x2, #0x8b8
+ffff8000803c6f9c:	aa1403e0 	mov	x0, x20
+ffff8000803c6fa0:	29441043 	ldp	w3, w4, [x2, #32]
+ffff8000803c6fa4:	11000463 	add	w3, w3, #0x1
+ffff8000803c6fa8:	6b03009f 	cmp	w4, w3
+ffff8000803c6fac:	1a832084 	csel	w4, w4, w3, cs	// cs = hs, nlast
+ffff8000803c6fb0:	29041043 	stp	w3, w4, [x2, #32]
+ffff8000803c6fb4:	942d490f 	bl	ffff800080f193f0 <_raw_spin_unlock_irqrestore>
+ffff8000803c6fb8:	d503201f 	nop
+ffff8000803c6fbc:	aa1303e0 	mov	x0, x19
+ffff8000803c6fc0:	a94153f3 	ldp	x19, x20, [sp, #16]
+ffff8000803c6fc4:	a8c47bfd 	ldp	x29, x30, [sp], #64
+ffff8000803c6fc8:	d50323bf 	autiasp
+ffff8000803c6fcc:	d65f03c0 	ret
+ffff8000803c6fd0:	d5384101 	mrs	x1, sp_el0
+ffff8000803c6fd4:	b9401822 	ldr	w2, [x1, #24]
+ffff8000803c6fd8:	d000df40 	adrp	x0, ffff800081fb0000 <id_aa64zfr0_override+0x8>
+ffff8000803c6fdc:	910a8000 	add	x0, x0, #0x2a0
+ffff8000803c6fe0:	53067c43 	lsr	w3, w2, #6
+ffff8000803c6fe4:	f8637800 	ldr	x0, [x0, x3, lsl #3]
+ffff8000803c6fe8:	9ac22400 	lsr	x0, x0, x2
+ffff8000803c6fec:	3607fe80 	tbz	w0, #0, ffff8000803c6fbc <pcpu_create_chunk+0x9c>
+ffff8000803c6ff0:	a9025bf5 	stp	x21, x22, [sp, #32]
+ffff8000803c6ff4:	f9001bf7 	str	x23, [sp, #48]
+ffff8000803c6ff8:	b0011b77 	adrp	x23, ffff800082733000 <userns_state_mutex+0x18>
+ffff8000803c6ffc:	f9434af5 	ldr	x21, [x23, #1680]
+ffff8000803c7000:	b9401020 	ldr	w0, [x1, #16]
+ffff8000803c7004:	f9404276 	ldr	x22, [x19, #128]
+ffff8000803c7008:	11000400 	add	w0, w0, #0x1
+ffff8000803c700c:	b9001020 	str	w0, [x1, #16]
+ffff8000803c7010:	d2800023 	mov	x3, #0x1                   	// #1
+ffff8000803c7014:	aa1503e0 	mov	x0, x21
+ffff8000803c7018:	d538d082 	mrs	x2, tpidr_el1
+ffff8000803c701c:	8b020000 	add	x0, x0, x2
+ffff8000803c7020:	c85f7c05 	ldxr	x5, [x0]
+ffff8000803c7024:	8b0300a5 	add	x5, x5, x3
+ffff8000803c7028:	c8047c05 	stxr	w4, x5, [x0]
+ffff8000803c702c:	35ffffa4 	cbnz	w4, ffff8000803c7020 <pcpu_create_chunk+0x100>
+ffff8000803c7030:	f9400820 	ldr	x0, [x1, #16]
+ffff8000803c7034:	d1000400 	sub	x0, x0, #0x1
+ffff8000803c7038:	b9001020 	str	w0, [x1, #16]
+ffff8000803c703c:	b4000500 	cbz	x0, ffff8000803c70dc <pcpu_create_chunk+0x1bc>
+ffff8000803c7040:	f9400820 	ldr	x0, [x1, #16]
+ffff8000803c7044:	b40004c0 	cbz	x0, ffff8000803c70dc <pcpu_create_chunk+0x1bc>
+ffff8000803c7048:	b0012400 	adrp	x0, ffff800082848000 <__tracepoint_mm_lru_activate+0x18>
+ffff8000803c704c:	91186000 	add	x0, x0, #0x618
+ffff8000803c7050:	f9408814 	ldr	x20, [x0, #272]
+ffff8000803c7054:	b40000f4 	cbz	x20, ffff8000803c7070 <pcpu_create_chunk+0x150>
+ffff8000803c7058:	f9400282 	ldr	x2, [x20]
+ffff8000803c705c:	aa1603e1 	mov	x1, x22
+ffff8000803c7060:	f9400680 	ldr	x0, [x20, #8]
+ffff8000803c7064:	d63f0040 	blr	x2
+ffff8000803c7068:	f8418e80 	ldr	x0, [x20, #24]!
+ffff8000803c706c:	b5ffff60 	cbnz	x0, ffff8000803c7058 <pcpu_create_chunk+0x138>
+ffff8000803c7070:	911a42f7 	add	x23, x23, #0x690
+ffff8000803c7074:	92820000 	mov	x0, #0xffffffffffffefff    	// #-4097
+ffff8000803c7078:	d10006f7 	sub	x23, x23, #0x1
+ffff8000803c707c:	eb0002ff 	cmp	x23, x0
+ffff8000803c7080:	540004a8 	b.hi	ffff8000803c7114 <pcpu_create_chunk+0x1f4>  // b.pmore
+ffff8000803c7084:	d5384101 	mrs	x1, sp_el0
+ffff8000803c7088:	b9401020 	ldr	w0, [x1, #16]
+ffff8000803c708c:	11000400 	add	w0, w0, #0x1
+ffff8000803c7090:	b9001020 	str	w0, [x1, #16]
+ffff8000803c7094:	d2800023 	mov	x3, #0x1                   	// #1
+ffff8000803c7098:	910022a0 	add	x0, x21, #0x8
+ffff8000803c709c:	d538d082 	mrs	x2, tpidr_el1
+ffff8000803c70a0:	8b020000 	add	x0, x0, x2
+ffff8000803c70a4:	c85f7c05 	ldxr	x5, [x0]
+ffff8000803c70a8:	8b0300a5 	add	x5, x5, x3
+ffff8000803c70ac:	c8047c05 	stxr	w4, x5, [x0]
+ffff8000803c70b0:	35ffffa4 	cbnz	w4, ffff8000803c70a4 <pcpu_create_chunk+0x184>
+ffff8000803c70b4:	f9400820 	ldr	x0, [x1, #16]
+ffff8000803c70b8:	d1000400 	sub	x0, x0, #0x1
+ffff8000803c70bc:	b9001020 	str	w0, [x1, #16]
+ffff8000803c70c0:	b4000060 	cbz	x0, ffff8000803c70cc <pcpu_create_chunk+0x1ac>
+ffff8000803c70c4:	f9400820 	ldr	x0, [x1, #16]
+ffff8000803c70c8:	b5000260 	cbnz	x0, ffff8000803c7114 <pcpu_create_chunk+0x1f4>
+ffff8000803c70cc:	942d2221 	bl	ffff800080f0f950 <preempt_schedule_notrace>
+ffff8000803c70d0:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ffff8000803c70d4:	f9401bf7 	ldr	x23, [sp, #48]
+ffff8000803c70d8:	17ffffb9 	b	ffff8000803c6fbc <pcpu_create_chunk+0x9c>
+ffff8000803c70dc:	942d221d 	bl	ffff800080f0f950 <preempt_schedule_notrace>
+ffff8000803c70e0:	17ffffda 	b	ffff8000803c7048 <pcpu_create_chunk+0x128>
+ffff8000803c70e4:	f9405a60 	ldr	x0, [x19, #176]
+ffff8000803c70e8:	9401d6b0 	bl	ffff80008043cba8 <kvfree>
+ffff8000803c70ec:	f9404a60 	ldr	x0, [x19, #144]
+ffff8000803c70f0:	9401d6ae 	bl	ffff80008043cba8 <kvfree>
+ffff8000803c70f4:	f9402660 	ldr	x0, [x19, #72]
+ffff8000803c70f8:	9401d6ac 	bl	ffff80008043cba8 <kvfree>
+ffff8000803c70fc:	f9404660 	ldr	x0, [x19, #136]
+ffff8000803c7100:	9401d6aa 	bl	ffff80008043cba8 <kvfree>
+ffff8000803c7104:	aa1303e0 	mov	x0, x19
+ffff8000803c7108:	9401d6a8 	bl	ffff80008043cba8 <kvfree>
+ffff8000803c710c:	d2800013 	mov	x19, #0x0                   	// #0
+ffff8000803c7110:	17ffffab 	b	ffff8000803c6fbc <pcpu_create_chunk+0x9c>
+ffff8000803c7114:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ffff8000803c7118:	f9401bf7 	ldr	x23, [sp, #48]
+ffff8000803c711c:	17ffffa8 	b	ffff8000803c6fbc <pcpu_create_chunk+0x9c>
+
+Disassembly of section .rodata.text:
+
+Disassembly of section .init.text:
+
+Disassembly of section .exit.text:
+
+/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux:     file format elf64-littleaarch64
+
+
+Disassembly of section .head.text:
+
+Disassembly of section .text:
+
+ffff800080414638 <pcpu_get_vm_areas>:
+ffff800080414638:	d503201f 	nop
+ffff80008041463c:	d503201f 	nop
+ffff800080414640:	d503233f 	paciasp
+ffff800080414644:	a9af7bfd 	stp	x29, x30, [sp, #-272]!
+ffff800080414648:	910003fd 	mov	x29, sp
+ffff80008041464c:	a90153f3 	stp	x19, x20, [sp, #16]
+ffff800080414650:	a9025bf5 	stp	x21, x22, [sp, #32]
+ffff800080414654:	a9046bf9 	stp	x25, x26, [sp, #64]
+ffff800080414658:	f2402c79 	ands	x25, x3, #0xfff
+ffff80008041465c:	54000701 	b.ne	ffff80008041473c <pcpu_get_vm_areas+0x104>  // b.any
+ffff800080414660:	d1000468 	sub	x8, x3, #0x1
+ffff800080414664:	aa0003f3 	mov	x19, x0
+ffff800080414668:	ca080060 	eor	x0, x3, x8
+ffff80008041466c:	eb00011f 	cmp	x8, x0
+ffff800080414670:	54000662 	b.cs	ffff80008041473c <pcpu_get_vm_areas+0x104>  // b.hs, b.nlast
+ffff800080414674:	a90573fb 	stp	x27, x28, [sp, #80]
+ffff800080414678:	aa0103f4 	mov	x20, x1
+ffff80008041467c:	2a0203f6 	mov	w22, w2
+ffff800080414680:	aa0103e9 	mov	x9, x1
+ffff800080414684:	aa1303ea 	mov	x10, x19
+ffff800080414688:	5280001c 	mov	w28, #0x0                   	// #0
+ffff80008041468c:	7100005f 	cmp	w2, #0x0
+ffff800080414690:	5400066d 	b.le	ffff80008041475c <pcpu_get_vm_areas+0x124>
+ffff800080414694:	d2800007 	mov	x7, #0x0                   	// #0
+ffff800080414698:	5100044a 	sub	w10, w2, #0x1
+ffff80008041469c:	5100084b 	sub	w11, w2, #0x2
+ffff8000804146a0:	d2800029 	mov	x9, #0x1                   	// #1
+ffff8000804146a4:	f8677a65 	ldr	x5, [x19, x7, lsl #3]
+ffff8000804146a8:	5280001c 	mov	w28, #0x0                   	// #0
+ffff8000804146ac:	f8677a80 	ldr	x0, [x20, x7, lsl #3]
+ffff8000804146b0:	8b050006 	add	x6, x0, x5
+ffff8000804146b4:	ea05011f 	tst	x8, x5
+ffff8000804146b8:	540003e1 	b.ne	ffff800080414734 <pcpu_get_vm_areas+0xfc>  // b.any
+ffff8000804146bc:	ea08001f 	tst	x0, x8
+ffff8000804146c0:	54000441 	b.ne	ffff800080414748 <pcpu_get_vm_areas+0x110>  // b.any
+ffff8000804146c4:	f87cda60 	ldr	x0, [x19, w28, sxtw #3]
+ffff8000804146c8:	eb05001f 	cmp	x0, x5
+ffff8000804146cc:	1a87239c 	csel	w28, w28, w7, cs	// cs = hs, nlast
+ffff8000804146d0:	eb07015f 	cmp	x10, x7
+ffff8000804146d4:	540003e0 	b.eq	ffff800080414750 <pcpu_get_vm_areas+0x118>  // b.none
+ffff8000804146d8:	4b070164 	sub	w4, w11, w7
+ffff8000804146dc:	d37df120 	lsl	x0, x9, #3
+ffff8000804146e0:	91000529 	add	x9, x9, #0x1
+ffff8000804146e4:	8b090084 	add	x4, x4, x9
+ffff8000804146e8:	d37df084 	lsl	x4, x4, #3
+ffff8000804146ec:	14000004 	b	ffff8000804146fc <pcpu_get_vm_areas+0xc4>
+ffff8000804146f0:	91002000 	add	x0, x0, #0x8
+ffff8000804146f4:	eb00009f 	cmp	x4, x0
+ffff8000804146f8:	54000120 	b.eq	ffff80008041471c <pcpu_get_vm_areas+0xe4>  // b.none
+ffff8000804146fc:	f8606a62 	ldr	x2, [x19, x0]
+ffff800080414700:	f8606a81 	ldr	x1, [x20, x0]
+ffff800080414704:	8b010041 	add	x1, x2, x1
+ffff800080414708:	eb0100bf 	cmp	x5, x1
+ffff80008041470c:	fa4230c0 	ccmp	x6, x2, #0x0, cc	// cc = lo, ul, last
+ffff800080414710:	54ffff09 	b.ls	ffff8000804146f0 <pcpu_get_vm_areas+0xb8>  // b.plast
+ffff800080414714:	a90363f7 	stp	x23, x24, [sp, #48]
+ffff800080414718:	d4210000 	brk	#0x800
+ffff80008041471c:	910004e7 	add	x7, x7, #0x1
+ffff800080414720:	f8677a65 	ldr	x5, [x19, x7, lsl #3]
+ffff800080414724:	f8677a80 	ldr	x0, [x20, x7, lsl #3]
+ffff800080414728:	8b050006 	add	x6, x0, x5
+ffff80008041472c:	ea05011f 	tst	x8, x5
+ffff800080414730:	54fffc60 	b.eq	ffff8000804146bc <pcpu_get_vm_areas+0x84>  // b.none
+ffff800080414734:	a90363f7 	stp	x23, x24, [sp, #48]
+ffff800080414738:	d4210000 	brk	#0x800
+ffff80008041473c:	a90363f7 	stp	x23, x24, [sp, #48]
+ffff800080414740:	a90573fb 	stp	x27, x28, [sp, #80]
+ffff800080414744:	d4210000 	brk	#0x800
+ffff800080414748:	a90363f7 	stp	x23, x24, [sp, #48]
+ffff80008041474c:	d4210000 	brk	#0x800
+ffff800080414750:	937d7f80 	sbfiz	x0, x28, #3, #32
+ffff800080414754:	8b00026a 	add	x10, x19, x0
+ffff800080414758:	8b000289 	add	x9, x20, x0
+ffff80008041475c:	f9400121 	ldr	x1, [x9]
+ffff800080414760:	d2b7f005 	mov	x5, #0xbf800000            	// #3212836864
+ffff800080414764:	f9400142 	ldr	x2, [x10]
+ffff800080414768:	cb0303f5 	neg	x21, x3
+ffff80008041476c:	b251bfe0 	mov	x0, #0xffff80007fffffff    	// #-140735340871681
+ffff800080414770:	f2dfbfe5 	movk	x5, #0xfdff, lsl #32
+ffff800080414774:	8b000060 	add	x0, x3, x0
+ffff800080414778:	f2ffffe5 	movk	x5, #0xffff, lsl #48
+ffff80008041477c:	8a150000 	and	x0, x0, x21
+ffff800080414780:	8a0502a5 	and	x5, x21, x5
+ffff800080414784:	8b010041 	add	x1, x2, x1
+ffff800080414788:	f9004be1 	str	x1, [sp, #144]
+ffff80008041478c:	f9005be0 	str	x0, [sp, #176]
+ffff800080414790:	cb0000a0 	sub	x0, x5, x0
+ffff800080414794:	eb01001f 	cmp	x0, x1
+ffff800080414798:	54004c83 	b.cc	ffff800080415128 <pcpu_get_vm_areas+0xaf0>  // b.lo, b.ul, b.last
+ffff80008041479c:	93407ec0 	sxtw	x0, w22
+ffff8000804147a0:	937d7eda 	sbfiz	x26, x22, #3, #32
+ffff8000804147a4:	a90363f7 	stp	x23, x24, [sp, #48]
+ffff8000804147a8:	5281b801 	mov	w1, #0xdc0                 	// #3520
+ffff8000804147ac:	eb40f7ff 	cmp	xzr, x0, lsr #61
+ffff8000804147b0:	da9f0357 	csinv	x23, x26, xzr, eq	// eq = none
+ffff8000804147b4:	a90727e5 	stp	x5, x9, [sp, #112]
+ffff8000804147b8:	a90803ea 	stp	x10, x0, [sp, #128]
+ffff8000804147bc:	aa1703e0 	mov	x0, x23
+ffff8000804147c0:	9400afe0 	bl	ffff800080440740 <__kmalloc_noprof>
+ffff8000804147c4:	5281b801 	mov	w1, #0xdc0                 	// #3520
+ffff8000804147c8:	aa0003fb 	mov	x27, x0
+ffff8000804147cc:	aa1703e0 	mov	x0, x23
+ffff8000804147d0:	f90037fb 	str	x27, [sp, #104]
+ffff8000804147d4:	9400afdb 	bl	ffff800080440740 <__kmalloc_noprof>
+ffff8000804147d8:	f100001f 	cmp	x0, #0x0
+ffff8000804147dc:	a94727e5 	ldp	x5, x9, [sp, #112]
+ffff8000804147e0:	aa0003f7 	mov	x23, x0
+ffff8000804147e4:	f94043ea 	ldr	x10, [sp, #128]
+ffff8000804147e8:	fa401b64 	ccmp	x27, #0x0, #0x4, ne	// ne = any
+ffff8000804147ec:	54000580 	b.eq	ffff80008041489c <pcpu_get_vm_areas+0x264>  // b.none
+ffff8000804147f0:	d00139c0 	adrp	x0, ffff800082b4e000 <noop_backing_dev_info+0x220>
+ffff8000804147f4:	710002df 	cmp	w22, #0x0
+ffff8000804147f8:	54006c0d 	b.le	ffff800080415578 <pcpu_get_vm_areas+0xf40>
+ffff8000804147fc:	90007d98 	adrp	x24, ffff8000813c4000 <rodata_full>
+ffff800080414800:	910f8000 	add	x0, x0, #0x3e0
+ffff800080414804:	9117431b 	add	x27, x24, #0x5d0
+ffff800080414808:	d2800018 	mov	x24, #0x0                   	// #0
+ffff80008041480c:	a90757e0 	stp	x0, x21, [sp, #112]
+ffff800080414810:	f94037f5 	ldr	x21, [sp, #104]
+ffff800080414814:	f90043e5 	str	x5, [sp, #128]
+ffff800080414818:	a909abe9 	stp	x9, x10, [sp, #152]
+ffff80008041481c:	f90057f3 	str	x19, [sp, #168]
+ffff800080414820:	aa1803f3 	mov	x19, x24
+ffff800080414824:	aa0003f8 	mov	x24, x0
+ffff800080414828:	14000004 	b	ffff800080414838 <pcpu_get_vm_areas+0x200>
+ffff80008041482c:	91002273 	add	x19, x19, #0x8
+ffff800080414830:	eb13035f 	cmp	x26, x19
+ffff800080414834:	54000500 	b.eq	ffff8000804148d4 <pcpu_get_vm_areas+0x29c>  // b.none
+ffff800080414838:	f9400b00 	ldr	x0, [x24, #16]
+ffff80008041483c:	5281b801 	mov	w1, #0xdc0                 	// #3520
+ffff800080414840:	9400b36a 	bl	ffff8000804415e8 <kmem_cache_alloc_noprof>
+ffff800080414844:	f8336ae0 	str	x0, [x23, x19]
+ffff800080414848:	f9400760 	ldr	x0, [x27, #8]
+ffff80008041484c:	5281b801 	mov	w1, #0xdc0                 	// #3520
+ffff800080414850:	d2800902 	mov	x2, #0x48                  	// #72
+ffff800080414854:	940099ed 	bl	ffff80008043b008 <__kmalloc_cache_noprof>
+ffff800080414858:	f8336aa0 	str	x0, [x21, x19]
+ffff80008041485c:	f8736ae1 	ldr	x1, [x23, x19]
+ffff800080414860:	f100003f 	cmp	x1, #0x0
+ffff800080414864:	fa401804 	ccmp	x0, #0x0, #0x4, ne	// ne = any
+ffff800080414868:	54fffe21 	b.ne	ffff80008041482c <pcpu_get_vm_areas+0x1f4>  // b.any
+ffff80008041486c:	f94047e0 	ldr	x0, [sp, #136]
+ffff800080414870:	a946d7f4 	ldp	x20, x21, [sp, #104]
+ffff800080414874:	d37df013 	lsl	x19, x0, #3
+ffff800080414878:	f8796ae1 	ldr	x1, [x23, x25]
+ffff80008041487c:	b4000061 	cbz	x1, ffff800080414888 <pcpu_get_vm_areas+0x250>
+ffff800080414880:	f9400aa0 	ldr	x0, [x21, #16]
+ffff800080414884:	9400aacf 	bl	ffff80008043f3c0 <kmem_cache_free>
+ffff800080414888:	f8796a80 	ldr	x0, [x20, x25]
+ffff80008041488c:	91002339 	add	x25, x25, #0x8
+ffff800080414890:	94009fc2 	bl	ffff80008043c798 <kfree>
+ffff800080414894:	eb19027f 	cmp	x19, x25
+ffff800080414898:	54ffff01 	b.ne	ffff800080414878 <pcpu_get_vm_areas+0x240>  // b.any
+ffff80008041489c:	aa1703e0 	mov	x0, x23
+ffff8000804148a0:	94009fbe 	bl	ffff80008043c798 <kfree>
+ffff8000804148a4:	f94037e0 	ldr	x0, [sp, #104]
+ffff8000804148a8:	94009fbc 	bl	ffff80008043c798 <kfree>
+ffff8000804148ac:	a94363f7 	ldp	x23, x24, [sp, #48]
+ffff8000804148b0:	f90037ff 	str	xzr, [sp, #104]
+ffff8000804148b4:	a94153f3 	ldp	x19, x20, [sp, #16]
+ffff8000804148b8:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ffff8000804148bc:	a9446bf9 	ldp	x25, x26, [sp, #64]
+ffff8000804148c0:	a94573fb 	ldp	x27, x28, [sp, #80]
+ffff8000804148c4:	f94037e0 	ldr	x0, [sp, #104]
+ffff8000804148c8:	a8d17bfd 	ldp	x29, x30, [sp], #272
+ffff8000804148cc:	d50323bf 	autiasp
+ffff8000804148d0:	d65f03c0 	ret
+ffff8000804148d4:	a94797f5 	ldp	x21, x5, [sp, #120]
+ffff8000804148d8:	a949abe9 	ldp	x9, x10, [sp, #152]
+ffff8000804148dc:	f94057f3 	ldr	x19, [sp, #168]
+ffff8000804148e0:	90011a20 	adrp	x0, ffff800082758000 <print_fmt_mm_migrate_pages+0x38>
+ffff8000804148e4:	f9403bf8 	ldr	x24, [sp, #112]
+ffff8000804148e8:	911e4000 	add	x0, x0, #0x790
+ffff8000804148ec:	b900a3f6 	str	w22, [sp, #160]
+ffff8000804148f0:	aa1903f6 	mov	x22, x25
+ffff8000804148f4:	f9404bf9 	ldr	x25, [sp, #144]
+ffff8000804148f8:	9100e006 	add	x6, x0, #0x38
+ffff8000804148fc:	aa0a03fb 	mov	x27, x10
+ffff800080414900:	a90b9bf5 	stp	x21, x6, [sp, #184]
+ffff800080414904:	2a1c03f5 	mov	w21, w28
+ffff800080414908:	f9003fe5 	str	x5, [sp, #120]
+ffff80008041490c:	a90ea7e0 	stp	x0, x9, [sp, #232]
+ffff800080414910:	52800040 	mov	w0, #0x2                   	// #2
+ffff800080414914:	b900abe0 	str	w0, [sp, #168]
+ffff800080414918:	91002300 	add	x0, x24, #0x8
+ffff80008041491c:	942c1365 	bl	ffff800080f196b0 <_raw_spin_lock>
+ffff800080414920:	f9407be1 	ldr	x1, [sp, #240]
+ffff800080414924:	d280000e 	mov	x14, #0x0                   	// #0
+ffff800080414928:	f9400300 	ldr	x0, [x24]
+ffff80008041492c:	f9400369 	ldr	x9, [x27]
+ffff800080414930:	f9400027 	ldr	x7, [x1]
+ffff800080414934:	8b070127 	add	x7, x9, x7
+ffff800080414938:	b4000cc0 	cbz	x0, ffff800080414ad0 <pcpu_get_vm_areas+0x498>
+ffff80008041493c:	f9403fea 	ldr	x10, [sp, #120]
+ffff800080414940:	d1004002 	sub	x2, x0, #0x10
+ffff800080414944:	f85f0001 	ldur	x1, [x0, #-16]
+ffff800080414948:	eb01015f 	cmp	x10, x1
+ffff80008041494c:	54000fe3 	b.cc	ffff800080414b48 <pcpu_get_vm_areas+0x510>  // b.lo, b.ul, b.last
+ffff800080414950:	f85f8001 	ldur	x1, [x0, #-8]
+ffff800080414954:	aa0203ee 	mov	x14, x2
+ffff800080414958:	eb01015f 	cmp	x10, x1
+ffff80008041495c:	54000069 	b.ls	ffff800080414968 <pcpu_get_vm_areas+0x330>  // b.plast
+ffff800080414960:	f9400400 	ldr	x0, [x0, #8]
+ffff800080414964:	b5fffee0 	cbnz	x0, ffff800080414940 <pcpu_get_vm_areas+0x308>
+ffff800080414968:	b4000b4e 	cbz	x14, ffff800080414ad0 <pcpu_get_vm_areas+0x498>
+ffff80008041496c:	f94063e8 	ldr	x8, [sp, #192]
+ffff800080414970:	9100a1c0 	add	x0, x14, #0x28
+ffff800080414974:	eb08001f 	cmp	x0, x8
+ffff800080414978:	540016a0 	b.eq	ffff800080414c4c <pcpu_get_vm_areas+0x614>  // b.none
+ffff80008041497c:	f9403fea 	ldr	x10, [sp, #120]
+ffff800080414980:	f9405fe6 	ldr	x6, [sp, #184]
+ffff800080414984:	14000005 	b	ffff800080414998 <pcpu_get_vm_areas+0x360>
+ffff800080414988:	f94019c0 	ldr	x0, [x14, #48]
+ffff80008041498c:	d100a00e 	sub	x14, x0, #0x28
+ffff800080414990:	eb08001f 	cmp	x0, x8
+ffff800080414994:	540015c0 	b.eq	ffff800080414c4c <pcpu_get_vm_areas+0x614>  // b.none
+ffff800080414998:	a94001c1 	ldp	x1, x0, [x14]
+ffff80008041499c:	8a0000c0 	and	x0, x6, x0
+ffff8000804149a0:	eb0a001f 	cmp	x0, x10
+ffff8000804149a4:	9a8a9000 	csel	x0, x0, x10, ls	// ls = plast
+ffff8000804149a8:	eb01001f 	cmp	x0, x1
+ffff8000804149ac:	54fffee9 	b.ls	ffff800080414988 <pcpu_get_vm_areas+0x350>  // b.plast
+ffff8000804149b0:	aa0003fa 	mov	x26, x0
+ffff8000804149b4:	f9405be1 	ldr	x1, [sp, #176]
+ffff8000804149b8:	cb07035a 	sub	x26, x26, x7
+ffff8000804149bc:	f10001df 	cmp	x14, #0x0
+ffff8000804149c0:	8b1a0320 	add	x0, x25, x26
+ffff8000804149c4:	8b19002b 	add	x11, x1, x25
+ffff8000804149c8:	fa401162 	ccmp	x11, x0, #0x2, ne	// ne = any
+ffff8000804149cc:	54000828 	b.hi	ffff800080414ad0 <pcpu_get_vm_areas+0x498>  // b.pmore
+ffff8000804149d0:	b940a3e5 	ldr	w5, [sp, #160]
+ffff8000804149d4:	2a1503ef 	mov	w15, w21
+ffff8000804149d8:	f9403ffc 	ldr	x28, [sp, #120]
+ffff8000804149dc:	aa1803e8 	mov	x8, x24
+ffff8000804149e0:	f9405ff8 	ldr	x24, [sp, #184]
+ffff8000804149e4:	f90073fb 	str	x27, [sp, #224]
+ffff8000804149e8:	aa1403fb 	mov	x27, x20
+ffff8000804149ec:	510004ac 	sub	w12, w5, #0x1
+ffff8000804149f0:	f94063f4 	ldr	x20, [sp, #192]
+ffff8000804149f4:	b900cbf5 	str	w21, [sp, #200]
+ffff8000804149f8:	aa1903f5 	mov	x21, x25
+ffff8000804149fc:	aa0903f9 	mov	x25, x9
+ffff800080414a00:	aa1a03e9 	mov	x9, x26
+ffff800080414a04:	2a0f03fa 	mov	w26, w15
+ffff800080414a08:	a90d5ff6 	stp	x22, x23, [sp, #208]
+ffff800080414a0c:	aa1303f7 	mov	x23, x19
+ffff800080414a10:	aa0b03f6 	mov	x22, x11
+ffff800080414a14:	aa0703f3 	mov	x19, x7
+ffff800080414a18:	f94005c0 	ldr	x0, [x14, #8]
+ffff800080414a1c:	8b090261 	add	x1, x19, x9
+ffff800080414a20:	eb00003f 	cmp	x1, x0
+ffff800080414a24:	54000988 	b.hi	ffff800080414b54 <pcpu_get_vm_areas+0x51c>  // b.pmore
+ffff800080414a28:	f94001c0 	ldr	x0, [x14]
+ffff800080414a2c:	8b090321 	add	x1, x25, x9
+ffff800080414a30:	eb00003f 	cmp	x1, x0
+ffff800080414a34:	54000b43 	b.cc	ffff800080414b9c <pcpu_get_vm_areas+0x564>  // b.lo, b.ul, b.last
+ffff800080414a38:	0b1a019a 	add	w26, w12, w26
+ffff800080414a3c:	1ac50f40 	sdiv	w0, w26, w5
+ffff800080414a40:	1b05e81a 	msub	w26, w0, w5, w26
+ffff800080414a44:	6b0f035f 	cmp	w26, w15
+ffff800080414a48:	540011a0 	b.eq	ffff800080414c7c <pcpu_get_vm_areas+0x644>  // b.none
+ffff800080414a4c:	93407f40 	sxtw	x0, w26
+ffff800080414a50:	f9400101 	ldr	x1, [x8]
+ffff800080414a54:	f8607af9 	ldr	x25, [x23, x0, lsl #3]
+ffff800080414a58:	f8607b73 	ldr	x19, [x27, x0, lsl #3]
+ffff800080414a5c:	8b130333 	add	x19, x25, x19
+ffff800080414a60:	8b090263 	add	x3, x19, x9
+ffff800080414a64:	b4000281 	cbz	x1, ffff800080414ab4 <pcpu_get_vm_areas+0x47c>
+ffff800080414a68:	d280000e 	mov	x14, #0x0                   	// #0
+ffff800080414a6c:	d503201f 	nop
+ffff800080414a70:	f85f0022 	ldur	x2, [x1, #-16]
+ffff800080414a74:	d1004020 	sub	x0, x1, #0x10
+ffff800080414a78:	eb02007f 	cmp	x3, x2
+ffff800080414a7c:	54000623 	b.cc	ffff800080414b40 <pcpu_get_vm_areas+0x508>  // b.lo, b.ul, b.last
+ffff800080414a80:	f85f8022 	ldur	x2, [x1, #-8]
+ffff800080414a84:	aa0003ee 	mov	x14, x0
+ffff800080414a88:	eb02007f 	cmp	x3, x2
+ffff800080414a8c:	54000069 	b.ls	ffff800080414a98 <pcpu_get_vm_areas+0x460>  // b.plast
+ffff800080414a90:	f9400421 	ldr	x1, [x1, #8]
+ffff800080414a94:	b5fffee1 	cbnz	x1, ffff800080414a70 <pcpu_get_vm_areas+0x438>
+ffff800080414a98:	8b0902a0 	add	x0, x21, x9
+ffff800080414a9c:	eb0002df 	cmp	x22, x0
+ffff800080414aa0:	1a9f97e0 	cset	w0, hi	// hi = pmore
+ffff800080414aa4:	f10001df 	cmp	x14, #0x0
+ffff800080414aa8:	1a9f17e1 	cset	w1, eq	// eq = none
+ffff800080414aac:	2a010000 	orr	w0, w0, w1
+ffff800080414ab0:	34fffb40 	cbz	w0, ffff800080414a18 <pcpu_get_vm_areas+0x3e0>
+ffff800080414ab4:	aa1703f3 	mov	x19, x23
+ffff800080414ab8:	aa1503f9 	mov	x25, x21
+ffff800080414abc:	a94d5ff6 	ldp	x22, x23, [sp, #208]
+ffff800080414ac0:	aa1b03f4 	mov	x20, x27
+ffff800080414ac4:	f94073fb 	ldr	x27, [sp, #224]
+ffff800080414ac8:	aa0803f8 	mov	x24, x8
+ffff800080414acc:	b940cbf5 	ldr	w21, [sp, #200]
+ffff800080414ad0:	91002300 	add	x0, x24, #0x8
+ffff800080414ad4:	942c11bf 	bl	ffff800080f191d0 <_raw_spin_unlock>
+ffff800080414ad8:	b940abe0 	ldr	w0, [sp, #168]
+ffff800080414adc:	7100041f 	cmp	w0, #0x1
+ffff800080414ae0:	54000c40 	b.eq	ffff800080414c68 <pcpu_get_vm_areas+0x630>  // b.none
+ffff800080414ae4:	97fffb8d 	bl	ffff800080413918 <reclaim_and_purge_vmap_areas>
+ffff800080414ae8:	b940a3e0 	ldr	w0, [sp, #160]
+ffff800080414aec:	7100001f 	cmp	w0, #0x0
+ffff800080414af0:	54000a8d 	b.le	ffff800080414c40 <pcpu_get_vm_areas+0x608>
+ffff800080414af4:	b940a3e0 	ldr	w0, [sp, #160]
+ffff800080414af8:	aa1303fc 	mov	x28, x19
+ffff800080414afc:	f90043f4 	str	x20, [sp, #128]
+ffff800080414b00:	aa1703f4 	mov	x20, x23
+ffff800080414b04:	8b20cee2 	add	x2, x23, w0, sxtw #3
+ffff800080414b08:	aa0203f3 	mov	x19, x2
+ffff800080414b0c:	14000004 	b	ffff800080414b1c <pcpu_get_vm_areas+0x4e4>
+ffff800080414b10:	91002294 	add	x20, x20, #0x8
+ffff800080414b14:	eb14027f 	cmp	x19, x20
+ffff800080414b18:	54000900 	b.eq	ffff800080414c38 <pcpu_get_vm_areas+0x600>  // b.none
+ffff800080414b1c:	f9400280 	ldr	x0, [x20]
+ffff800080414b20:	b5ffff80 	cbnz	x0, ffff800080414b10 <pcpu_get_vm_areas+0x4d8>
+ffff800080414b24:	f9400b00 	ldr	x0, [x24, #16]
+ffff800080414b28:	5281b801 	mov	w1, #0xdc0                 	// #3520
+ffff800080414b2c:	9400b2af 	bl	ffff8000804415e8 <kmem_cache_alloc_noprof>
+ffff800080414b30:	f9000280 	str	x0, [x20]
+ffff800080414b34:	b5fffee0 	cbnz	x0, ffff800080414b10 <pcpu_get_vm_areas+0x4d8>
+ffff800080414b38:	aa1603f9 	mov	x25, x22
+ffff800080414b3c:	17ffff4c 	b	ffff80008041486c <pcpu_get_vm_areas+0x234>
+ffff800080414b40:	f9400821 	ldr	x1, [x1, #16]
+ffff800080414b44:	17ffffd4 	b	ffff800080414a94 <pcpu_get_vm_areas+0x45c>
+ffff800080414b48:	f9400800 	ldr	x0, [x0, #16]
+ffff800080414b4c:	b5ffefa0 	cbnz	x0, ffff800080414940 <pcpu_get_vm_areas+0x308>
+ffff800080414b50:	17ffff86 	b	ffff800080414968 <pcpu_get_vm_areas+0x330>
+ffff800080414b54:	9100a1c1 	add	x1, x14, #0x28
+ffff800080414b58:	eb14003f 	cmp	x1, x20
+ffff800080414b5c:	540000e1 	b.ne	ffff800080414b78 <pcpu_get_vm_areas+0x540>  // b.any
+ffff800080414b60:	14000031 	b	ffff800080414c24 <pcpu_get_vm_areas+0x5ec>
+ffff800080414b64:	f94019c0 	ldr	x0, [x14, #48]
+ffff800080414b68:	d100a00e 	sub	x14, x0, #0x28
+ffff800080414b6c:	eb14001f 	cmp	x0, x20
+ffff800080414b70:	540005a0 	b.eq	ffff800080414c24 <pcpu_get_vm_areas+0x5ec>  // b.none
+ffff800080414b74:	f94005c0 	ldr	x0, [x14, #8]
+ffff800080414b78:	8a000300 	and	x0, x24, x0
+ffff800080414b7c:	f94001c1 	ldr	x1, [x14]
+ffff800080414b80:	eb1c001f 	cmp	x0, x28
+ffff800080414b84:	9a9c9000 	csel	x0, x0, x28, ls	// ls = plast
+ffff800080414b88:	eb01001f 	cmp	x0, x1
+ffff800080414b8c:	54fffec9 	b.ls	ffff800080414b64 <pcpu_get_vm_areas+0x52c>  // b.plast
+ffff800080414b90:	cb130009 	sub	x9, x0, x19
+ffff800080414b94:	2a1a03ef 	mov	w15, w26
+ffff800080414b98:	17ffffc0 	b	ffff800080414a98 <pcpu_get_vm_areas+0x460>
+ffff800080414b9c:	910041c0 	add	x0, x14, #0x10
+ffff800080414ba0:	f90043e8 	str	x8, [sp, #128]
+ffff800080414ba4:	b90093e5 	str	w5, [sp, #144]
+ffff800080414ba8:	b9009bec 	str	w12, [sp, #152]
+ffff800080414bac:	942b8d19 	bl	ffff800080ef8010 <rb_prev>
+ffff800080414bb0:	f94043e8 	ldr	x8, [sp, #128]
+ffff800080414bb4:	b4fff800 	cbz	x0, ffff800080414ab4 <pcpu_get_vm_areas+0x47c>
+ffff800080414bb8:	f100400e 	subs	x14, x0, #0x10
+ffff800080414bbc:	54fff7c0 	b.eq	ffff800080414ab4 <pcpu_get_vm_areas+0x47c>  // b.none
+ffff800080414bc0:	91006000 	add	x0, x0, #0x18
+ffff800080414bc4:	b94093e5 	ldr	w5, [sp, #144]
+ffff800080414bc8:	b9409bec 	ldr	w12, [sp, #152]
+ffff800080414bcc:	eb14001f 	cmp	x0, x20
+ffff800080414bd0:	540000c1 	b.ne	ffff800080414be8 <pcpu_get_vm_areas+0x5b0>  // b.any
+ffff800080414bd4:	1400025e 	b	ffff80008041554c <pcpu_get_vm_areas+0xf14>
+ffff800080414bd8:	f94019c0 	ldr	x0, [x14, #48]
+ffff800080414bdc:	d100a00e 	sub	x14, x0, #0x28
+ffff800080414be0:	eb14001f 	cmp	x0, x20
+ffff800080414be4:	54000240 	b.eq	ffff800080414c2c <pcpu_get_vm_areas+0x5f4>  // b.none
+ffff800080414be8:	a94001c1 	ldp	x1, x0, [x14]
+ffff800080414bec:	8a000300 	and	x0, x24, x0
+ffff800080414bf0:	eb1c001f 	cmp	x0, x28
+ffff800080414bf4:	9a9c9000 	csel	x0, x0, x28, ls	// ls = plast
+ffff800080414bf8:	eb01001f 	cmp	x0, x1
+ffff800080414bfc:	54fffee9 	b.ls	ffff800080414bd8 <pcpu_get_vm_areas+0x5a0>  // b.plast
+ffff800080414c00:	cb130009 	sub	x9, x0, x19
+ffff800080414c04:	8b0902a0 	add	x0, x21, x9
+ffff800080414c08:	eb0002df 	cmp	x22, x0
+ffff800080414c0c:	2a1a03ef 	mov	w15, w26
+ffff800080414c10:	1a9f97e0 	cset	w0, hi	// hi = pmore
+ffff800080414c14:	f10001df 	cmp	x14, #0x0
+ffff800080414c18:	1a9f17e1 	cset	w1, eq	// eq = none
+ffff800080414c1c:	2a010000 	orr	w0, w0, w1
+ffff800080414c20:	17ffffa4 	b	ffff800080414ab0 <pcpu_get_vm_areas+0x478>
+ffff800080414c24:	d2800000 	mov	x0, #0x0                   	// #0
+ffff800080414c28:	17ffffda 	b	ffff800080414b90 <pcpu_get_vm_areas+0x558>
+ffff800080414c2c:	cb1302a0 	sub	x0, x21, x19
+ffff800080414c30:	cb1303e9 	neg	x9, x19
+ffff800080414c34:	17fffff5 	b	ffff800080414c08 <pcpu_get_vm_areas+0x5d0>
+ffff800080414c38:	f94043f4 	ldr	x20, [sp, #128]
+ffff800080414c3c:	aa1c03f3 	mov	x19, x28
+ffff800080414c40:	52800020 	mov	w0, #0x1                   	// #1
+ffff800080414c44:	b900abe0 	str	w0, [sp, #168]
+ffff800080414c48:	17ffff34 	b	ffff800080414918 <pcpu_get_vm_areas+0x2e0>
+ffff800080414c4c:	d280001a 	mov	x26, #0x0                   	// #0
+ffff800080414c50:	17ffff59 	b	ffff8000804149b4 <pcpu_get_vm_areas+0x37c>
+ffff800080414c54:	91002300 	add	x0, x24, #0x8
+ffff800080414c58:	942c115e 	bl	ffff800080f191d0 <_raw_spin_unlock>
+ffff800080414c5c:	b940abe0 	ldr	w0, [sp, #168]
+ffff800080414c60:	7100041f 	cmp	w0, #0x1
+ffff800080414c64:	54002941 	b.ne	ffff80008041518c <pcpu_get_vm_areas+0xb54>  // b.any
+ffff800080414c68:	aa1603f9 	mov	x25, x22
+ffff800080414c6c:	b940a3f6 	ldr	w22, [sp, #160]
+ffff800080414c70:	710002df 	cmp	w22, #0x0
+ffff800080414c74:	54ffdfcc 	b.gt	ffff80008041486c <pcpu_get_vm_areas+0x234>
+ffff800080414c78:	17ffff09 	b	ffff80008041489c <pcpu_get_vm_areas+0x264>
+ffff800080414c7c:	b940a3e0 	ldr	w0, [sp, #160]
+ffff800080414c80:	aa1503f9 	mov	x25, x21
+ffff800080414c84:	aa1703f3 	mov	x19, x23
+ffff800080414c88:	aa1b03f4 	mov	x20, x27
+ffff800080414c8c:	a94d5ff6 	ldp	x22, x23, [sp, #208]
+ffff800080414c90:	aa0903fa 	mov	x26, x9
+ffff800080414c94:	f94073fb 	ldr	x27, [sp, #224]
+ffff800080414c98:	aa0803f8 	mov	x24, x8
+ffff800080414c9c:	b940cbf5 	ldr	w21, [sp, #200]
+ffff800080414ca0:	7100001f 	cmp	w0, #0x0
+ffff800080414ca4:	54004e8d 	b.le	ffff800080415674 <pcpu_get_vm_areas+0x103c>
+ffff800080414ca8:	f000bba3 	adrp	x3, ffff800081b8b000 <vm_event_states+0x370>
+ffff800080414cac:	910fe063 	add	x3, x3, #0x3f8
+ffff800080414cb0:	d2800004 	mov	x4, #0x0                   	// #0
+ffff800080414cb4:	9100a063 	add	x3, x3, #0x28
+ffff800080414cb8:	aa0303fc 	mov	x28, x3
+ffff800080414cbc:	f90043f6 	str	x22, [sp, #128]
+ffff800080414cc0:	aa1803f6 	mov	x22, x24
+ffff800080414cc4:	b90093f5 	str	w21, [sp, #144]
+ffff800080414cc8:	aa0403f5 	mov	x21, x4
+ffff800080414ccc:	f9004ff9 	str	x25, [sp, #152]
+ffff800080414cd0:	f90067fb 	str	x27, [sp, #200]
+ffff800080414cd4:	f94002c0 	ldr	x0, [x22]
+ffff800080414cd8:	f8757a65 	ldr	x5, [x19, x21, lsl #3]
+ffff800080414cdc:	f8757a87 	ldr	x7, [x20, x21, lsl #3]
+ffff800080414ce0:	8b050358 	add	x24, x26, x5
+ffff800080414ce4:	b4004240 	cbz	x0, ffff80008041552c <pcpu_get_vm_areas+0xef4>
+ffff800080414ce8:	d280001b 	mov	x27, #0x0                   	// #0
+ffff800080414cec:	d503201f 	nop
+ffff800080414cf0:	f85f0002 	ldur	x2, [x0, #-16]
+ffff800080414cf4:	d1004001 	sub	x1, x0, #0x10
+ffff800080414cf8:	eb02031f 	cmp	x24, x2
+ffff800080414cfc:	54000e43 	b.cc	ffff800080414ec4 <pcpu_get_vm_areas+0x88c>  // b.lo, b.ul, b.last
+ffff800080414d00:	f85f8002 	ldur	x2, [x0, #-8]
+ffff800080414d04:	aa0103fb 	mov	x27, x1
+ffff800080414d08:	eb02031f 	cmp	x24, x2
+ffff800080414d0c:	54000069 	b.ls	ffff800080414d18 <pcpu_get_vm_areas+0x6e0>  // b.plast
+ffff800080414d10:	f9400400 	ldr	x0, [x0, #8]
+ffff800080414d14:	b5fffee0 	cbnz	x0, ffff800080414cf0 <pcpu_get_vm_areas+0x6b8>
+ffff800080414d18:	b40040bb 	cbz	x27, ffff80008041552c <pcpu_get_vm_areas+0xef4>
+ffff800080414d1c:	f9400360 	ldr	x0, [x27]
+ffff800080414d20:	eb00031f 	cmp	x24, x0
+ffff800080414d24:	54000de3 	b.cc	ffff800080414ee0 <pcpu_get_vm_areas+0x8a8>  // b.lo, b.ul, b.last
+ffff800080414d28:	f9400761 	ldr	x1, [x27, #8]
+ffff800080414d2c:	8b070319 	add	x25, x24, x7
+ffff800080414d30:	eb01033f 	cmp	x25, x1
+ffff800080414d34:	54000d68 	b.hi	ffff800080414ee0 <pcpu_get_vm_areas+0x8a8>  // b.pmore
+ffff800080414d38:	eb00031f 	cmp	x24, x0
+ffff800080414d3c:	540022c0 	b.eq	ffff800080415194 <pcpu_get_vm_areas+0xb5c>  // b.none
+ffff800080414d40:	eb01033f 	cmp	x25, x1
+ffff800080414d44:	54001e80 	b.eq	ffff800080415114 <pcpu_get_vm_areas+0xadc>  // b.none
+ffff800080414d48:	d538d081 	mrs	x1, tpidr_el1
+ffff800080414d4c:	f8616b80 	ldr	x0, [x28, x1]
+ffff800080414d50:	f8216b9f 	str	xzr, [x28, x1]
+ffff800080414d54:	b4000be0 	cbz	x0, ffff800080414ed0 <pcpu_get_vm_areas+0x898>
+ffff800080414d58:	aa1b03e1 	mov	x1, x27
+ffff800080414d5c:	f9400362 	ldr	x2, [x27]
+ffff800080414d60:	a9006002 	stp	x2, x24, [x0]
+ffff800080414d64:	f8010439 	str	x25, [x1], #16
+ffff800080414d68:	b4000341 	cbz	x1, ffff800080414dd0 <pcpu_get_vm_areas+0x798>
+ffff800080414d6c:	aa0103e2 	mov	x2, x1
+ffff800080414d70:	14000006 	b	ffff800080414d88 <pcpu_get_vm_areas+0x750>
+ffff800080414d74:	f9400864 	ldr	x4, [x3, #16]
+ffff800080414d78:	f9001c62 	str	x2, [x3, #56]
+ffff800080414d7c:	927ef482 	and	x2, x4, #0xfffffffffffffffc
+ffff800080414d80:	f1000c9f 	cmp	x4, #0x3
+ffff800080414d84:	54000249 	b.ls	ffff800080414dcc <pcpu_get_vm_areas+0x794>  // b.plast
+ffff800080414d88:	d1004043 	sub	x3, x2, #0x10
+ffff800080414d8c:	f9401064 	ldr	x4, [x3, #32]
+ffff800080414d90:	f85f0045 	ldur	x5, [x2, #-16]
+ffff800080414d94:	f9400462 	ldr	x2, [x3, #8]
+ffff800080414d98:	cb050042 	sub	x2, x2, x5
+ffff800080414d9c:	b4000084 	cbz	x4, ffff800080414dac <pcpu_get_vm_areas+0x774>
+ffff800080414da0:	f9401484 	ldr	x4, [x4, #40]
+ffff800080414da4:	eb04005f 	cmp	x2, x4
+ffff800080414da8:	9a842042 	csel	x2, x2, x4, cs	// cs = hs, nlast
+ffff800080414dac:	f9400c64 	ldr	x4, [x3, #24]
+ffff800080414db0:	b4000084 	cbz	x4, ffff800080414dc0 <pcpu_get_vm_areas+0x788>
+ffff800080414db4:	f9401484 	ldr	x4, [x4, #40]
+ffff800080414db8:	eb04005f 	cmp	x2, x4
+ffff800080414dbc:	9a842042 	csel	x2, x2, x4, cs	// cs = hs, nlast
+ffff800080414dc0:	f9401c64 	ldr	x4, [x3, #56]
+ffff800080414dc4:	eb02009f 	cmp	x4, x2
+ffff800080414dc8:	54fffd61 	b.ne	ffff800080414d74 <pcpu_get_vm_areas+0x73c>  // b.any
+ffff800080414dcc:	b4000040 	cbz	x0, ffff800080414dd4 <pcpu_get_vm_areas+0x79c>
+ffff800080414dd0:	97ffef2e 	bl	ffff800080410a88 <insert_vmap_area_augment.constprop.0>
+ffff800080414dd4:	f8757ae0 	ldr	x0, [x23, x21, lsl #3]
+ffff800080414dd8:	910006b5 	add	x21, x21, #0x1
+ffff800080414ddc:	a9006418 	stp	x24, x25, [x0]
+ffff800080414de0:	f94047e0 	ldr	x0, [sp, #136]
+ffff800080414de4:	eb15001f 	cmp	x0, x21
+ffff800080414de8:	54fff761 	b.ne	ffff800080414cd4 <pcpu_get_vm_areas+0x69c>  // b.any
+ffff800080414dec:	f9403be0 	ldr	x0, [sp, #112]
+ffff800080414df0:	b000dcfa 	adrp	x26, ffff800081fb1000 <watchdog_cpumask+0xd0>
+ffff800080414df4:	f94043f9 	ldr	x25, [sp, #128]
+ffff800080414df8:	91002000 	add	x0, x0, #0x8
+ffff800080414dfc:	942c10f5 	bl	ffff800080f191d0 <_raw_spin_unlock>
+ffff800080414e00:	90000014 	adrp	x20, ffff800080414000 <alloc_vmap_area+0x4c8>
+ffff800080414e04:	f94047e0 	ldr	x0, [sp, #136]
+ffff800080414e08:	9124635a 	add	x26, x26, #0x918
+ffff800080414e0c:	9118e294 	add	x20, x20, #0x638
+ffff800080414e10:	d2830218 	mov	x24, #0x1810                	// #6160
+ffff800080414e14:	d2830116 	mov	x22, #0x1808                	// #6152
+ffff800080414e18:	d2800055 	mov	x21, #0x2                   	// #2
+ffff800080414e1c:	d37df005 	lsl	x5, x0, #3
+ffff800080414e20:	d2830404 	mov	x4, #0x1820                	// #6176
+ffff800080414e24:	aa0503fc 	mov	x28, x5
+ffff800080414e28:	f8796ae1 	ldr	x1, [x23, x25]
+ffff800080414e2c:	29400342 	ldp	w2, w0, [x26]
+ffff800080414e30:	f9400021 	ldr	x1, [x1]
+ffff800080414e34:	f94077e3 	ldr	x3, [sp, #232]
+ffff800080414e38:	9ac00821 	udiv	x1, x1, x0
+ffff800080414e3c:	f9400063 	ldr	x3, [x3]
+ffff800080414e40:	9ac20820 	udiv	x0, x1, x2
+ffff800080414e44:	9b028400 	msub	x0, x0, x2, x1
+ffff800080414e48:	8b000413 	add	x19, x0, x0, lsl #1
+ffff800080414e4c:	8b131013 	add	x19, x0, x19, lsl #4
+ffff800080414e50:	8b131c73 	add	x19, x3, x19, lsl #7
+ffff800080414e54:	8b04027b 	add	x27, x19, x4
+ffff800080414e58:	aa1b03e0 	mov	x0, x27
+ffff800080414e5c:	942c1215 	bl	ffff800080f196b0 <_raw_spin_lock>
+ffff800080414e60:	f8796ae0 	ldr	x0, [x23, x25]
+ffff800080414e64:	8b160261 	add	x1, x19, x22
+ffff800080414e68:	8b180262 	add	x2, x19, x24
+ffff800080414e6c:	97ffe8fb 	bl	ffff80008040f258 <insert_vmap_area>
+ffff800080414e70:	f94037e1 	ldr	x1, [sp, #104]
+ffff800080414e74:	aa1b03e0 	mov	x0, x27
+ffff800080414e78:	f8796ae2 	ldr	x2, [x23, x25]
+ffff800080414e7c:	f8796821 	ldr	x1, [x1, x25]
+ffff800080414e80:	91002339 	add	x25, x25, #0x8
+ffff800080414e84:	f9000c35 	str	x21, [x1, #24]
+ffff800080414e88:	f9400043 	ldr	x3, [x2]
+ffff800080414e8c:	f9000423 	str	x3, [x1, #8]
+ffff800080414e90:	a9400c46 	ldp	x6, x3, [x2]
+ffff800080414e94:	cb060063 	sub	x3, x3, x6
+ffff800080414e98:	f9000823 	str	x3, [x1, #16]
+ffff800080414e9c:	a9038c34 	stp	x20, x3, [x1, #56]
+ffff800080414ea0:	f9001c41 	str	x1, [x2, #56]
+ffff800080414ea4:	942c10cb 	bl	ffff800080f191d0 <_raw_spin_unlock>
+ffff800080414ea8:	eb19039f 	cmp	x28, x25
+ffff800080414eac:	d2830404 	mov	x4, #0x1820                	// #6176
+ffff800080414eb0:	54fffbc1 	b.ne	ffff800080414e28 <pcpu_get_vm_areas+0x7f0>  // b.any
+ffff800080414eb4:	aa1703e0 	mov	x0, x23
+ffff800080414eb8:	94009e38 	bl	ffff80008043c798 <kfree>
+ffff800080414ebc:	a94363f7 	ldp	x23, x24, [sp, #48]
+ffff800080414ec0:	17fffe7d 	b	ffff8000804148b4 <pcpu_get_vm_areas+0x27c>
+ffff800080414ec4:	f9400800 	ldr	x0, [x0, #16]
+ffff800080414ec8:	b5fff140 	cbnz	x0, ffff800080414cf0 <pcpu_get_vm_areas+0x6b8>
+ffff800080414ecc:	17ffff93 	b	ffff800080414d18 <pcpu_get_vm_areas+0x6e0>
+ffff800080414ed0:	f9400ac0 	ldr	x0, [x22, #16]
+ffff800080414ed4:	52850001 	mov	w1, #0x2800                	// #10240
+ffff800080414ed8:	9400b1c4 	bl	ffff8000804415e8 <kmem_cache_alloc_noprof>
+ffff800080414edc:	b5fff3e0 	cbnz	x0, ffff800080414d58 <pcpu_get_vm_areas+0x720>
+ffff800080414ee0:	f9404ff9 	ldr	x25, [sp, #152]
+ffff800080414ee4:	aa1503e4 	mov	x4, x21
+ffff800080414ee8:	f94067fb 	ldr	x27, [sp, #200]
+ffff800080414eec:	aa1603f8 	mov	x24, x22
+ffff800080414ef0:	f94043f6 	ldr	x22, [sp, #128]
+ffff800080414ef4:	b94093f5 	ldr	w21, [sp, #144]
+ffff800080414ef8:	d4210000 	brk	#0x800
+ffff800080414efc:	51000480 	sub	w0, w4, #0x1
+ffff800080414f00:	34ffeaa4 	cbz	w4, ffff800080414c54 <pcpu_get_vm_areas+0x61c>
+ffff800080414f04:	f94077e2 	ldr	x2, [sp, #232]
+ffff800080414f08:	93407c09 	sxtw	x9, w0
+ffff800080414f0c:	d100053a 	sub	x26, x9, #0x1
+ffff800080414f10:	b0ffffc1 	adrp	x1, ffff80008040d000 <folio_lock_anon_vma_read+0x80>
+ffff800080414f14:	912dc021 	add	x1, x1, #0xb70
+ffff800080414f18:	f9004fe1 	str	x1, [sp, #152]
+ffff800080414f1c:	cb204341 	sub	x1, x26, w0, uxtw
+ffff800080414f20:	9100e05c 	add	x28, x2, #0x38
+ffff800080414f24:	b900cbf5 	str	w21, [sp, #200]
+ffff800080414f28:	aa1703f5 	mov	x21, x23
+ffff800080414f2c:	aa1803f7 	mov	x23, x24
+ffff800080414f30:	aa1a03f8 	mov	x24, x26
+ffff800080414f34:	a90d67f6 	stp	x22, x25, [sp, #208]
+ffff800080414f38:	aa0903f6 	mov	x22, x9
+ffff800080414f3c:	f00076e0 	adrp	x0, ffff8000812f3000 <kallsyms_seqs_of_names+0x9bbd0>
+ffff800080414f40:	a90fd3f3 	stp	x19, x20, [sp, #248]
+ffff800080414f44:	aa0103f4 	mov	x20, x1
+ffff800080414f48:	91186000 	add	x0, x0, #0x618
+ffff800080414f4c:	f9004be0 	str	x0, [sp, #144]
+ffff800080414f50:	f90073fb 	str	x27, [sp, #224]
+ffff800080414f54:	f94002e0 	ldr	x0, [x23]
+ffff800080414f58:	f8767aba 	ldr	x26, [x21, x22, lsl #3]
+ffff800080414f5c:	b4000f80 	cbz	x0, ffff80008041514c <pcpu_get_vm_areas+0xb14>
+ffff800080414f60:	f85f0003 	ldur	x3, [x0, #-16]
+ffff800080414f64:	d1004004 	sub	x4, x0, #0x10
+ffff800080414f68:	f9400742 	ldr	x2, [x26, #8]
+ffff800080414f6c:	eb03005f 	cmp	x2, x3
+ffff800080414f70:	54000148 	b.hi	ffff800080414f98 <pcpu_get_vm_areas+0x960>  // b.pmore
+ffff800080414f74:	d503201f 	nop
+ffff800080414f78:	f9400801 	ldr	x1, [x0, #16]
+ffff800080414f7c:	91004003 	add	x3, x0, #0x10
+ffff800080414f80:	b40001a1 	cbz	x1, ffff800080414fb4 <pcpu_get_vm_areas+0x97c>
+ffff800080414f84:	f9400060 	ldr	x0, [x3]
+ffff800080414f88:	d1004004 	sub	x4, x0, #0x10
+ffff800080414f8c:	f85f0003 	ldur	x3, [x0, #-16]
+ffff800080414f90:	eb03005f 	cmp	x2, x3
+ffff800080414f94:	54ffff29 	b.ls	ffff800080414f78 <pcpu_get_vm_areas+0x940>  // b.plast
+ffff800080414f98:	f9400341 	ldr	x1, [x26]
+ffff800080414f9c:	f9400484 	ldr	x4, [x4, #8]
+ffff800080414fa0:	eb04003f 	cmp	x1, x4
+ffff800080414fa4:	54000a03 	b.cc	ffff8000804150e4 <pcpu_get_vm_areas+0xaac>  // b.lo, b.ul, b.last
+ffff800080414fa8:	f9400401 	ldr	x1, [x0, #8]
+ffff800080414fac:	91002003 	add	x3, x0, #0x8
+ffff800080414fb0:	17fffff4 	b	ffff800080414f80 <pcpu_get_vm_areas+0x948>
+ffff800080414fb4:	b40008c3 	cbz	x3, ffff8000804150cc <pcpu_get_vm_areas+0xa94>
+ffff800080414fb8:	b40031a0 	cbz	x0, ffff8000804155ec <pcpu_get_vm_areas+0xfb4>
+ffff800080414fbc:	91002001 	add	x1, x0, #0x8
+ffff800080414fc0:	91006013 	add	x19, x0, #0x18
+ffff800080414fc4:	eb01007f 	cmp	x3, x1
+ffff800080414fc8:	54000a00 	b.eq	ffff800080415108 <pcpu_get_vm_areas+0xad0>  // b.none
+ffff800080414fcc:	b4000253 	cbz	x19, ffff800080415014 <pcpu_get_vm_areas+0x9dc>
+ffff800080414fd0:	aa1303f9 	mov	x25, x19
+ffff800080414fd4:	eb1c033f 	cmp	x25, x28
+ffff800080414fd8:	540008e0 	b.eq	ffff8000804150f4 <pcpu_get_vm_areas+0xabc>  // b.none
+ffff800080414fdc:	f85d832a 	ldur	x10, [x25, #-40]
+ffff800080414fe0:	d100a33b 	sub	x27, x25, #0x28
+ffff800080414fe4:	eb0a005f 	cmp	x2, x10
+ffff800080414fe8:	540019a0 	b.eq	ffff80008041531c <pcpu_get_vm_areas+0xce4>  // b.none
+ffff800080414fec:	f940072a 	ldr	x10, [x25, #8]
+ffff800080414ff0:	eb1c015f 	cmp	x10, x28
+ffff800080414ff4:	540000c0 	b.eq	ffff80008041500c <pcpu_get_vm_areas+0x9d4>  // b.none
+ffff800080414ff8:	f85e014b 	ldur	x11, [x10, #-32]
+ffff800080414ffc:	d100a14a 	sub	x10, x10, #0x28
+ffff800080415000:	f9400344 	ldr	x4, [x26]
+ffff800080415004:	eb04017f 	cmp	x11, x4
+ffff800080415008:	54000940 	b.eq	ffff800080415130 <pcpu_get_vm_areas+0xaf8>  // b.none
+ffff80008041500c:	eb01007f 	cmp	x3, x1
+ffff800080415010:	54000040 	b.eq	ffff800080415018 <pcpu_get_vm_areas+0x9e0>  // b.none
+ffff800080415014:	f9401013 	ldr	x19, [x0, #32]
+ffff800080415018:	91004341 	add	x1, x26, #0x10
+ffff80008041501c:	f9000b40 	str	x0, [x26, #16]
+ffff800080415020:	aa0103e0 	mov	x0, x1
+ffff800080415024:	f9404fe2 	ldr	x2, [sp, #152]
+ffff800080415028:	aa1703e1 	mov	x1, x23
+ffff80008041502c:	a900fc1f 	stp	xzr, xzr, [x0, #8]
+ffff800080415030:	9100a359 	add	x25, x26, #0x28
+ffff800080415034:	f9000060 	str	x0, [x3]
+ffff800080415038:	942b8b76 	bl	ffff800080ef7e10 <__rb_insert_augmented>
+ffff80008041503c:	f9001f5f 	str	xzr, [x26, #56]
+ffff800080415040:	aa1303e1 	mov	x1, x19
+ffff800080415044:	aa1903e0 	mov	x0, x25
+ffff800080415048:	f940027b 	ldr	x27, [x19]
+ffff80008041504c:	aa1b03e2 	mov	x2, x27
+ffff800080415050:	941465e0 	bl	ffff80008092e7d0 <__list_add_valid_or_report>
+ffff800080415054:	36000080 	tbz	w0, #0, ffff800080415064 <pcpu_get_vm_areas+0xa2c>
+ffff800080415058:	f9000779 	str	x25, [x27, #8]
+ffff80008041505c:	a902cf5b 	stp	x27, x19, [x26, #40]
+ffff800080415060:	f9000279 	str	x25, [x19]
+ffff800080415064:	b400035a 	cbz	x26, ffff8000804150cc <pcpu_get_vm_areas+0xa94>
+ffff800080415068:	b1004340 	adds	x0, x26, #0x10
+ffff80008041506c:	540000e1 	b.ne	ffff800080415088 <pcpu_get_vm_areas+0xa50>  // b.any
+ffff800080415070:	14000017 	b	ffff8000804150cc <pcpu_get_vm_areas+0xa94>
+ffff800080415074:	f9400822 	ldr	x2, [x1, #16]
+ffff800080415078:	f9001c20 	str	x0, [x1, #56]
+ffff80008041507c:	927ef440 	and	x0, x2, #0xfffffffffffffffc
+ffff800080415080:	f1000c5f 	cmp	x2, #0x3
+ffff800080415084:	54000249 	b.ls	ffff8000804150cc <pcpu_get_vm_areas+0xa94>  // b.plast
+ffff800080415088:	d1004001 	sub	x1, x0, #0x10
+ffff80008041508c:	f9401022 	ldr	x2, [x1, #32]
+ffff800080415090:	f85f0003 	ldur	x3, [x0, #-16]
+ffff800080415094:	f9400420 	ldr	x0, [x1, #8]
+ffff800080415098:	cb030000 	sub	x0, x0, x3
+ffff80008041509c:	b4000082 	cbz	x2, ffff8000804150ac <pcpu_get_vm_areas+0xa74>
+ffff8000804150a0:	f9401442 	ldr	x2, [x2, #40]
+ffff8000804150a4:	eb02001f 	cmp	x0, x2
+ffff8000804150a8:	9a822000 	csel	x0, x0, x2, cs	// cs = hs, nlast
+ffff8000804150ac:	f9400c22 	ldr	x2, [x1, #24]
+ffff8000804150b0:	b4000082 	cbz	x2, ffff8000804150c0 <pcpu_get_vm_areas+0xa88>
+ffff8000804150b4:	f9401442 	ldr	x2, [x2, #40]
+ffff8000804150b8:	eb02001f 	cmp	x0, x2
+ffff8000804150bc:	9a822000 	csel	x0, x0, x2, cs	// cs = hs, nlast
+ffff8000804150c0:	f9401c22 	ldr	x2, [x1, #56]
+ffff8000804150c4:	eb00005f 	cmp	x2, x0
+ffff8000804150c8:	54fffd61 	b.ne	ffff800080415074 <pcpu_get_vm_areas+0xa3c>  // b.any
+ffff8000804150cc:	f8367abf 	str	xzr, [x21, x22, lsl #3]
+ffff8000804150d0:	aa1803f6 	mov	x22, x24
+ffff8000804150d4:	eb18029f 	cmp	x20, x24
+ffff8000804150d8:	54000440 	b.eq	ffff800080415160 <pcpu_get_vm_areas+0xb28>  // b.none
+ffff8000804150dc:	d1000718 	sub	x24, x24, #0x1
+ffff8000804150e0:	17ffff9d 	b	ffff800080414f54 <pcpu_get_vm_areas+0x91c>
+ffff8000804150e4:	f9404be0 	ldr	x0, [sp, #144]
+ffff8000804150e8:	97f2c8ce 	bl	ffff8000800c7420 <__warn_printk>
+ffff8000804150ec:	d4210000 	brk	#0x800
+ffff8000804150f0:	17fffff7 	b	ffff8000804150cc <pcpu_get_vm_areas+0xa94>
+ffff8000804150f4:	f94077e4 	ldr	x4, [sp, #232]
+ffff8000804150f8:	f940208a 	ldr	x10, [x4, #64]
+ffff8000804150fc:	eb1c015f 	cmp	x10, x28
+ffff800080415100:	54fff7c1 	b.ne	ffff800080414ff8 <pcpu_get_vm_areas+0x9c0>  // b.any
+ffff800080415104:	17ffffc2 	b	ffff80008041500c <pcpu_get_vm_areas+0x9d4>
+ffff800080415108:	f9400c19 	ldr	x25, [x0, #24]
+ffff80008041510c:	b5fff659 	cbnz	x25, ffff800080414fd4 <pcpu_get_vm_areas+0x99c>
+ffff800080415110:	17ffffc2 	b	ffff800080415018 <pcpu_get_vm_areas+0x9e0>
+ffff800080415114:	f9000778 	str	x24, [x27, #8]
+ffff800080415118:	b1004361 	adds	x1, x27, #0x10
+ffff80008041511c:	d2800000 	mov	x0, #0x0                   	// #0
+ffff800080415120:	54ffe261 	b.ne	ffff800080414d6c <pcpu_get_vm_areas+0x734>  // b.any
+ffff800080415124:	17ffff2c 	b	ffff800080414dd4 <pcpu_get_vm_areas+0x79c>
+ffff800080415128:	d4210000 	brk	#0x800
+ffff80008041512c:	17fffde1 	b	ffff8000804148b0 <pcpu_get_vm_areas+0x278>
+ffff800080415130:	f90043fa 	str	x26, [sp, #128]
+ffff800080415134:	aa0a03fa 	mov	x26, x10
+ffff800080415138:	f9400ae0 	ldr	x0, [x23, #16]
+ffff80008041513c:	f9000542 	str	x2, [x10, #8]
+ffff800080415140:	f94043e1 	ldr	x1, [sp, #128]
+ffff800080415144:	9400a89f 	bl	ffff80008043f3c0 <kmem_cache_free>
+ffff800080415148:	17ffffc7 	b	ffff800080415064 <pcpu_get_vm_areas+0xa2c>
+ffff80008041514c:	f94077e1 	ldr	x1, [sp, #232]
+ffff800080415150:	aa1703e3 	mov	x3, x23
+ffff800080415154:	d2800000 	mov	x0, #0x0                   	// #0
+ffff800080415158:	9100e033 	add	x19, x1, #0x38
+ffff80008041515c:	17ffffaf 	b	ffff800080415018 <pcpu_get_vm_areas+0x9e0>
+ffff800080415160:	aa1703f8 	mov	x24, x23
+ffff800080415164:	aa1503f7 	mov	x23, x21
+ffff800080415168:	91002300 	add	x0, x24, #0x8
+ffff80008041516c:	b940cbf5 	ldr	w21, [sp, #200]
+ffff800080415170:	a94d67f6 	ldp	x22, x25, [sp, #208]
+ffff800080415174:	f94073fb 	ldr	x27, [sp, #224]
+ffff800080415178:	a94fd3f3 	ldp	x19, x20, [sp, #248]
+ffff80008041517c:	942c1015 	bl	ffff800080f191d0 <_raw_spin_unlock>
+ffff800080415180:	b940abe0 	ldr	w0, [sp, #168]
+ffff800080415184:	7100041f 	cmp	w0, #0x1
+ffff800080415188:	54ffcd80 	b.eq	ffff800080414b38 <pcpu_get_vm_areas+0x500>  // b.none
+ffff80008041518c:	97fff9e3 	bl	ffff800080413918 <reclaim_and_purge_vmap_areas>
+ffff800080415190:	17fffe59 	b	ffff800080414af4 <pcpu_get_vm_areas+0x4bc>
+ffff800080415194:	eb01033f 	cmp	x25, x1
+ffff800080415198:	54001e61 	b.ne	ffff800080415564 <pcpu_get_vm_areas+0xf2c>  // b.any
+ffff80008041519c:	aa1b03e9 	mov	x9, x27
+ffff8000804151a0:	f8410d2a 	ldr	x10, [x9, #16]!
+ffff8000804151a4:	eb09015f 	cmp	x10, x9
+ffff8000804151a8:	54002aa0 	b.eq	ffff8000804156fc <pcpu_get_vm_areas+0x10c4>  // b.none
+ffff8000804151ac:	a9408128 	ldp	x8, x0, [x9, #8]
+ffff8000804151b0:	b40028c0 	cbz	x0, ffff8000804156c8 <pcpu_get_vm_areas+0x1090>
+ffff8000804151b4:	b4002748 	cbz	x8, ffff80008041569c <pcpu_get_vm_areas+0x1064>
+ffff8000804151b8:	f9400901 	ldr	x1, [x8, #16]
+ffff8000804151bc:	aa0803e0 	mov	x0, x8
+ffff8000804151c0:	b5000081 	cbnz	x1, ffff8000804151d0 <pcpu_get_vm_areas+0xb98>
+ffff8000804151c4:	14000114 	b	ffff800080415614 <pcpu_get_vm_areas+0xfdc>
+ffff8000804151c8:	aa0103e0 	mov	x0, x1
+ffff8000804151cc:	aa0203e1 	mov	x1, x2
+ffff8000804151d0:	f9400822 	ldr	x2, [x1, #16]
+ffff8000804151d4:	b5ffffa2 	cbnz	x2, ffff8000804151c8 <pcpu_get_vm_areas+0xb90>
+ffff8000804151d8:	f940042b 	ldr	x11, [x1, #8]
+ffff8000804151dc:	f900080b 	str	x11, [x0, #16]
+ffff8000804151e0:	f9000428 	str	x8, [x1, #8]
+ffff8000804151e4:	d1004022 	sub	x2, x1, #0x10
+ffff8000804151e8:	a90d07e2 	stp	x2, x1, [sp, #208]
+ffff8000804151ec:	f940010a 	ldr	x10, [x8]
+ffff8000804151f0:	f90073e0 	str	x0, [sp, #224]
+ffff8000804151f4:	a90fa7eb 	stp	x11, x9, [sp, #248]
+ffff8000804151f8:	9240014a 	and	x10, x10, #0x1
+ffff8000804151fc:	8b0a002a 	add	x10, x1, x10
+ffff800080415200:	f900010a 	str	x10, [x8]
+ffff800080415204:	f9401f68 	ldr	x8, [x27, #56]
+ffff800080415208:	f9001428 	str	x8, [x1, #40]
+ffff80008041520c:	97ffe623 	bl	ffff80008040ea98 <free_vmap_area_rb_augment_cb_propagate>
+ffff800080415210:	a94d07e2 	ldp	x2, x1, [sp, #208]
+ffff800080415214:	a94fa7eb 	ldp	x11, x9, [sp, #248]
+ffff800080415218:	f94073e0 	ldr	x0, [sp, #224]
+ffff80008041521c:	f940092a 	ldr	x10, [x9, #16]
+ffff800080415220:	f900082a 	str	x10, [x1, #16]
+ffff800080415224:	f9400148 	ldr	x8, [x10]
+ffff800080415228:	92400108 	and	x8, x8, #0x1
+ffff80008041522c:	8b080028 	add	x8, x1, x8
+ffff800080415230:	f9000148 	str	x8, [x10]
+ffff800080415234:	f9400128 	ldr	x8, [x9]
+ffff800080415238:	f1000d1f 	cmp	x8, #0x3
+ffff80008041523c:	54001e89 	b.ls	ffff80008041560c <pcpu_get_vm_areas+0xfd4>  // b.plast
+ffff800080415240:	927ef50a 	and	x10, x8, #0xfffffffffffffffc
+ffff800080415244:	f940094c 	ldr	x12, [x10, #16]
+ffff800080415248:	eb0c013f 	cmp	x9, x12
+ffff80008041524c:	54002020 	b.eq	ffff800080415650 <pcpu_get_vm_areas+0x1018>  // b.none
+ffff800080415250:	f9000541 	str	x1, [x10, #8]
+ffff800080415254:	b4001d4b 	cbz	x11, ffff8000804155fc <pcpu_get_vm_areas+0xfc4>
+ffff800080415258:	91000400 	add	x0, x0, #0x1
+ffff80008041525c:	f9000160 	str	x0, [x11]
+ffff800080415260:	d2800000 	mov	x0, #0x0                   	// #0
+ffff800080415264:	f9000028 	str	x8, [x1]
+ffff800080415268:	14000007 	b	ffff800080415284 <pcpu_get_vm_areas+0xc4c>
+ffff80008041526c:	f9400843 	ldr	x3, [x2, #16]
+ffff800080415270:	f9001c41 	str	x1, [x2, #56]
+ffff800080415274:	927ef462 	and	x2, x3, #0xfffffffffffffffc
+ffff800080415278:	f1000c7f 	cmp	x3, #0x3
+ffff80008041527c:	54000229 	b.ls	ffff8000804152c0 <pcpu_get_vm_areas+0xc88>  // b.plast
+ffff800080415280:	d1004042 	sub	x2, x2, #0x10
+ffff800080415284:	a9400444 	ldp	x4, x1, [x2]
+ffff800080415288:	f9401043 	ldr	x3, [x2, #32]
+ffff80008041528c:	cb040021 	sub	x1, x1, x4
+ffff800080415290:	b4000083 	cbz	x3, ffff8000804152a0 <pcpu_get_vm_areas+0xc68>
+ffff800080415294:	f9401463 	ldr	x3, [x3, #40]
+ffff800080415298:	eb03003f 	cmp	x1, x3
+ffff80008041529c:	9a832021 	csel	x1, x1, x3, cs	// cs = hs, nlast
+ffff8000804152a0:	f9400c43 	ldr	x3, [x2, #24]
+ffff8000804152a4:	b4000083 	cbz	x3, ffff8000804152b4 <pcpu_get_vm_areas+0xc7c>
+ffff8000804152a8:	f9401463 	ldr	x3, [x3, #40]
+ffff8000804152ac:	eb03003f 	cmp	x1, x3
+ffff8000804152b0:	9a832021 	csel	x1, x1, x3, cs	// cs = hs, nlast
+ffff8000804152b4:	f9401c43 	ldr	x3, [x2, #56]
+ffff8000804152b8:	eb01007f 	cmp	x3, x1
+ffff8000804152bc:	54fffd81 	b.ne	ffff80008041526c <pcpu_get_vm_areas+0xc34>  // b.any
+ffff8000804152c0:	b40000e0 	cbz	x0, ffff8000804152dc <pcpu_get_vm_areas+0xca4>
+ffff8000804152c4:	aa1603e1 	mov	x1, x22
+ffff8000804152c8:	90ffffc2 	adrp	x2, ffff80008040d000 <folio_lock_anon_vma_read+0x80>
+ffff8000804152cc:	912dc042 	add	x2, x2, #0xb70
+ffff8000804152d0:	f9006be9 	str	x9, [sp, #208]
+ffff8000804152d4:	942b8891 	bl	ffff800080ef7518 <__rb_erase_color>
+ffff8000804152d8:	f9406be9 	ldr	x9, [sp, #208]
+ffff8000804152dc:	9100a361 	add	x1, x27, #0x28
+ffff8000804152e0:	aa0103e0 	mov	x0, x1
+ffff8000804152e4:	a90d27e1 	stp	x1, x9, [sp, #208]
+ffff8000804152e8:	94146570 	bl	ffff80008092e8a8 <__list_del_entry_valid_or_report>
+ffff8000804152ec:	a94d27e1 	ldp	x1, x9, [sp, #208]
+ffff8000804152f0:	36000080 	tbz	w0, #0, ffff800080415300 <pcpu_get_vm_areas+0xcc8>
+ffff8000804152f4:	a9428362 	ldp	x2, x0, [x27, #40]
+ffff8000804152f8:	f9000440 	str	x0, [x2, #8]
+ffff8000804152fc:	f9000002 	str	x2, [x0]
+ffff800080415300:	f9001761 	str	x1, [x27, #40]
+ffff800080415304:	f9000b69 	str	x9, [x27, #16]
+ffff800080415308:	f9001b61 	str	x1, [x27, #48]
+ffff80008041530c:	f9400ac0 	ldr	x0, [x22, #16]
+ffff800080415310:	aa1b03e1 	mov	x1, x27
+ffff800080415314:	9400a82b 	bl	ffff80008043f3c0 <kmem_cache_free>
+ffff800080415318:	17fffeaf 	b	ffff800080414dd4 <pcpu_get_vm_areas+0x79c>
+ffff80008041531c:	f9400342 	ldr	x2, [x26]
+ffff800080415320:	f81d8322 	stur	x2, [x25, #-40]
+ffff800080415324:	f9400ae0 	ldr	x0, [x23, #16]
+ffff800080415328:	aa1a03e1 	mov	x1, x26
+ffff80008041532c:	f90043fb 	str	x27, [sp, #128]
+ffff800080415330:	aa1b03fa 	mov	x26, x27
+ffff800080415334:	9400a823 	bl	ffff80008043f3c0 <kmem_cache_free>
+ffff800080415338:	f940072a 	ldr	x10, [x25, #8]
+ffff80008041533c:	eb1c015f 	cmp	x10, x28
+ffff800080415340:	54ffe920 	b.eq	ffff800080415064 <pcpu_get_vm_areas+0xa2c>  // b.none
+ffff800080415344:	f85e0140 	ldur	x0, [x10, #-32]
+ffff800080415348:	d100a15a 	sub	x26, x10, #0x28
+ffff80008041534c:	f9400361 	ldr	x1, [x27]
+ffff800080415350:	aa1a03ea 	mov	x10, x26
+ffff800080415354:	eb00003f 	cmp	x1, x0
+ffff800080415358:	54000060 	b.eq	ffff800080415364 <pcpu_get_vm_areas+0xd2c>  // b.none
+ffff80008041535c:	aa1b03fa 	mov	x26, x27
+ffff800080415360:	17ffff41 	b	ffff800080415064 <pcpu_get_vm_areas+0xa2c>
+ffff800080415364:	f9400b62 	ldr	x2, [x27, #16]
+ffff800080415368:	d1006333 	sub	x19, x25, #0x18
+ffff80008041536c:	eb13005f 	cmp	x2, x19
+ffff800080415370:	540017c0 	b.eq	ffff800080415668 <pcpu_get_vm_areas+0x1030>  // b.none
+ffff800080415374:	a940826c 	ldp	x12, x0, [x19, #8]
+ffff800080415378:	b4001160 	cbz	x0, ffff8000804155a4 <pcpu_get_vm_areas+0xf6c>
+ffff80008041537c:	b400158c 	cbz	x12, ffff80008041562c <pcpu_get_vm_areas+0xff4>
+ffff800080415380:	f9400982 	ldr	x2, [x12, #16]
+ffff800080415384:	aa0c03e0 	mov	x0, x12
+ffff800080415388:	b5000082 	cbnz	x2, ffff800080415398 <pcpu_get_vm_areas+0xd60>
+ffff80008041538c:	14000090 	b	ffff8000804155cc <pcpu_get_vm_areas+0xf94>
+ffff800080415390:	aa0203e0 	mov	x0, x2
+ffff800080415394:	aa0303e2 	mov	x2, x3
+ffff800080415398:	f9400843 	ldr	x3, [x2, #16]
+ffff80008041539c:	aa0203e1 	mov	x1, x2
+ffff8000804153a0:	b5ffff83 	cbnz	x3, ffff800080415390 <pcpu_get_vm_areas+0xd58>
+ffff8000804153a4:	f940044d 	ldr	x13, [x2, #8]
+ffff8000804153a8:	f900080d 	str	x13, [x0, #16]
+ffff8000804153ac:	f900044c 	str	x12, [x2, #8]
+ffff8000804153b0:	aa0203ef 	mov	x15, x2
+ffff8000804153b4:	f940018e 	ldr	x14, [x12]
+ffff8000804153b8:	924001ce 	and	x14, x14, #0x1
+ffff8000804153bc:	8b0e004e 	add	x14, x2, x14
+ffff8000804153c0:	f900018e 	str	x14, [x12]
+ffff8000804153c4:	f9401f6c 	ldr	x12, [x27, #56]
+ffff8000804153c8:	f900144c 	str	x12, [x2, #40]
+ffff8000804153cc:	eb00005f 	cmp	x2, x0
+ffff8000804153d0:	54000320 	b.eq	ffff800080415434 <pcpu_get_vm_areas+0xdfc>  // b.none
+ffff8000804153d4:	aa0003ec 	mov	x12, x0
+ffff8000804153d8:	14000006 	b	ffff8000804153f0 <pcpu_get_vm_areas+0xdb8>
+ffff8000804153dc:	f940088c 	ldr	x12, [x4, #16]
+ffff8000804153e0:	f9001c83 	str	x3, [x4, #56]
+ffff8000804153e4:	927ef58c 	and	x12, x12, #0xfffffffffffffffc
+ffff8000804153e8:	eb0c005f 	cmp	x2, x12
+ffff8000804153ec:	54000fc0 	b.eq	ffff8000804155e4 <pcpu_get_vm_areas+0xfac>  // b.none
+ffff8000804153f0:	f9400985 	ldr	x5, [x12, #16]
+ffff8000804153f4:	d1004184 	sub	x4, x12, #0x10
+ffff8000804153f8:	f85f0186 	ldur	x6, [x12, #-16]
+ffff8000804153fc:	f9400483 	ldr	x3, [x4, #8]
+ffff800080415400:	cb060063 	sub	x3, x3, x6
+ffff800080415404:	b4000085 	cbz	x5, ffff800080415414 <pcpu_get_vm_areas+0xddc>
+ffff800080415408:	f94014a5 	ldr	x5, [x5, #40]
+ffff80008041540c:	eb05007f 	cmp	x3, x5
+ffff800080415410:	9a852063 	csel	x3, x3, x5, cs	// cs = hs, nlast
+ffff800080415414:	f9400c85 	ldr	x5, [x4, #24]
+ffff800080415418:	b4000085 	cbz	x5, ffff800080415428 <pcpu_get_vm_areas+0xdf0>
+ffff80008041541c:	f94014a5 	ldr	x5, [x5, #40]
+ffff800080415420:	eb05007f 	cmp	x3, x5
+ffff800080415424:	9a852063 	csel	x3, x3, x5, cs	// cs = hs, nlast
+ffff800080415428:	f9401c85 	ldr	x5, [x4, #56]
+ffff80008041542c:	eb0300bf 	cmp	x5, x3
+ffff800080415430:	54fffd61 	b.ne	ffff8000804153dc <pcpu_get_vm_areas+0xda4>  // b.any
+ffff800080415434:	f9400a6c 	ldr	x12, [x19, #16]
+ffff800080415438:	f900082c 	str	x12, [x1, #16]
+ffff80008041543c:	f9400182 	ldr	x2, [x12]
+ffff800080415440:	92400042 	and	x2, x2, #0x1
+ffff800080415444:	8b0f0042 	add	x2, x2, x15
+ffff800080415448:	f9000182 	str	x2, [x12]
+ffff80008041544c:	f9400262 	ldr	x2, [x19]
+ffff800080415450:	f1000c5f 	cmp	x2, #0x3
+ffff800080415454:	540009c9 	b.ls	ffff80008041558c <pcpu_get_vm_areas+0xf54>  // b.plast
+ffff800080415458:	927ef44c 	and	x12, x2, #0xfffffffffffffffc
+ffff80008041545c:	f940098e 	ldr	x14, [x12, #16]
+ffff800080415460:	eb0e027f 	cmp	x19, x14
+ffff800080415464:	54000900 	b.eq	ffff800080415584 <pcpu_get_vm_areas+0xf4c>  // b.none
+ffff800080415468:	f9000581 	str	x1, [x12, #8]
+ffff80008041546c:	b400094d 	cbz	x13, ffff800080415594 <pcpu_get_vm_areas+0xf5c>
+ffff800080415470:	91000400 	add	x0, x0, #0x1
+ffff800080415474:	f90001a0 	str	x0, [x13]
+ffff800080415478:	f9000022 	str	x2, [x1]
+ffff80008041547c:	d2800000 	mov	x0, #0x0                   	// #0
+ffff800080415480:	14000006 	b	ffff800080415498 <pcpu_get_vm_areas+0xe60>
+ffff800080415484:	f9400843 	ldr	x3, [x2, #16]
+ffff800080415488:	f9001c41 	str	x1, [x2, #56]
+ffff80008041548c:	927ef461 	and	x1, x3, #0xfffffffffffffffc
+ffff800080415490:	f1000c7f 	cmp	x3, #0x3
+ffff800080415494:	54000249 	b.ls	ffff8000804154dc <pcpu_get_vm_areas+0xea4>  // b.plast
+ffff800080415498:	d1004022 	sub	x2, x1, #0x10
+ffff80008041549c:	f9401043 	ldr	x3, [x2, #32]
+ffff8000804154a0:	f85f0024 	ldur	x4, [x1, #-16]
+ffff8000804154a4:	f9400441 	ldr	x1, [x2, #8]
+ffff8000804154a8:	cb040021 	sub	x1, x1, x4
+ffff8000804154ac:	b4000083 	cbz	x3, ffff8000804154bc <pcpu_get_vm_areas+0xe84>
+ffff8000804154b0:	f9401463 	ldr	x3, [x3, #40]
+ffff8000804154b4:	eb03003f 	cmp	x1, x3
+ffff8000804154b8:	9a832021 	csel	x1, x1, x3, cs	// cs = hs, nlast
+ffff8000804154bc:	f9400c43 	ldr	x3, [x2, #24]
+ffff8000804154c0:	b4000083 	cbz	x3, ffff8000804154d0 <pcpu_get_vm_areas+0xe98>
+ffff8000804154c4:	f9401463 	ldr	x3, [x3, #40]
+ffff8000804154c8:	eb03003f 	cmp	x1, x3
+ffff8000804154cc:	9a832021 	csel	x1, x1, x3, cs	// cs = hs, nlast
+ffff8000804154d0:	f9401c43 	ldr	x3, [x2, #56]
+ffff8000804154d4:	eb01007f 	cmp	x3, x1
+ffff8000804154d8:	54fffd61 	b.ne	ffff800080415484 <pcpu_get_vm_areas+0xe4c>  // b.any
+ffff8000804154dc:	b40000e0 	cbz	x0, ffff8000804154f8 <pcpu_get_vm_areas+0xec0>
+ffff8000804154e0:	aa1703e1 	mov	x1, x23
+ffff8000804154e4:	90ffffc2 	adrp	x2, ffff80008040d000 <folio_lock_anon_vma_read+0x80>
+ffff8000804154e8:	912dc042 	add	x2, x2, #0xb70
+ffff8000804154ec:	f90087ea 	str	x10, [sp, #264]
+ffff8000804154f0:	942b880a 	bl	ffff800080ef7518 <__rb_erase_color>
+ffff8000804154f4:	f94087ea 	ldr	x10, [sp, #264]
+ffff8000804154f8:	aa1903e0 	mov	x0, x25
+ffff8000804154fc:	f90087ea 	str	x10, [sp, #264]
+ffff800080415500:	941464ea 	bl	ffff80008092e8a8 <__list_del_entry_valid_or_report>
+ffff800080415504:	f94087ea 	ldr	x10, [sp, #264]
+ffff800080415508:	36000080 	tbz	w0, #0, ffff800080415518 <pcpu_get_vm_areas+0xee0>
+ffff80008041550c:	a9400321 	ldp	x1, x0, [x25]
+ffff800080415510:	f9000420 	str	x0, [x1, #8]
+ffff800080415514:	f9000001 	str	x1, [x0]
+ffff800080415518:	f9000339 	str	x25, [x25]
+ffff80008041551c:	f9000739 	str	x25, [x25, #8]
+ffff800080415520:	f9000b73 	str	x19, [x27, #16]
+ffff800080415524:	f9400762 	ldr	x2, [x27, #8]
+ffff800080415528:	17ffff04 	b	ffff800080415138 <pcpu_get_vm_areas+0xb00>
+ffff80008041552c:	f9404ff9 	ldr	x25, [sp, #152]
+ffff800080415530:	aa1503e4 	mov	x4, x21
+ffff800080415534:	f94067fb 	ldr	x27, [sp, #200]
+ffff800080415538:	aa1603f8 	mov	x24, x22
+ffff80008041553c:	f94043f6 	ldr	x22, [sp, #128]
+ffff800080415540:	b94093f5 	ldr	w21, [sp, #144]
+ffff800080415544:	d4210000 	brk	#0x800
+ffff800080415548:	17fffe6d 	b	ffff800080414efc <pcpu_get_vm_areas+0x8c4>
+ffff80008041554c:	cb1302a0 	sub	x0, x21, x19
+ffff800080415550:	cb1303e9 	neg	x9, x19
+ffff800080415554:	eb0002df 	cmp	x22, x0
+ffff800080415558:	2a1a03ef 	mov	w15, w26
+ffff80008041555c:	1a9f97e0 	cset	w0, hi	// hi = pmore
+ffff800080415560:	17fffd54 	b	ffff800080414ab0 <pcpu_get_vm_areas+0x478>
+ffff800080415564:	aa1b03e1 	mov	x1, x27
+ffff800080415568:	d2800000 	mov	x0, #0x0                   	// #0
+ffff80008041556c:	f8010439 	str	x25, [x1], #16
+ffff800080415570:	b5ffbfe1 	cbnz	x1, ffff800080414d6c <pcpu_get_vm_areas+0x734>
+ffff800080415574:	17fffe18 	b	ffff800080414dd4 <pcpu_get_vm_areas+0x79c>
+ffff800080415578:	910f8000 	add	x0, x0, #0x3e0
+ffff80008041557c:	f9003be0 	str	x0, [sp, #112]
+ffff800080415580:	17fffcd8 	b	ffff8000804148e0 <pcpu_get_vm_areas+0x2a8>
+ffff800080415584:	f9000981 	str	x1, [x12, #16]
+ffff800080415588:	17ffffb9 	b	ffff80008041546c <pcpu_get_vm_areas+0xe34>
+ffff80008041558c:	f90002e1 	str	x1, [x23]
+ffff800080415590:	17ffffb7 	b	ffff80008041546c <pcpu_get_vm_areas+0xe34>
+ffff800080415594:	f940002c 	ldr	x12, [x1]
+ffff800080415598:	3607f70c 	tbz	w12, #0, ffff800080415478 <pcpu_get_vm_areas+0xe40>
+ffff80008041559c:	f9000022 	str	x2, [x1]
+ffff8000804155a0:	17ffffbe 	b	ffff800080415498 <pcpu_get_vm_areas+0xe60>
+ffff8000804155a4:	f1000c5f 	cmp	x2, #0x3
+ffff8000804155a8:	54000729 	b.ls	ffff80008041568c <pcpu_get_vm_areas+0x1054>  // b.plast
+ffff8000804155ac:	927ef441 	and	x1, x2, #0xfffffffffffffffc
+ffff8000804155b0:	f940082d 	ldr	x13, [x1, #16]
+ffff8000804155b4:	eb0d027f 	cmp	x19, x13
+ffff8000804155b8:	54000660 	b.eq	ffff800080415684 <pcpu_get_vm_areas+0x104c>  // b.none
+ffff8000804155bc:	f900042c 	str	x12, [x1, #8]
+ffff8000804155c0:	b4000a2c 	cbz	x12, ffff800080415704 <pcpu_get_vm_areas+0x10cc>
+ffff8000804155c4:	f9000182 	str	x2, [x12]
+ffff8000804155c8:	17ffffb4 	b	ffff800080415498 <pcpu_get_vm_areas+0xe60>
+ffff8000804155cc:	f9401f61 	ldr	x1, [x27, #56]
+ffff8000804155d0:	aa0c03ef 	mov	x15, x12
+ffff8000804155d4:	f940058d 	ldr	x13, [x12, #8]
+ffff8000804155d8:	f9001581 	str	x1, [x12, #40]
+ffff8000804155dc:	aa0c03e1 	mov	x1, x12
+ffff8000804155e0:	17ffff95 	b	ffff800080415434 <pcpu_get_vm_areas+0xdfc>
+ffff8000804155e4:	aa0203ef 	mov	x15, x2
+ffff8000804155e8:	17ffff93 	b	ffff800080415434 <pcpu_get_vm_areas+0xdfc>
+ffff8000804155ec:	f94077e0 	ldr	x0, [sp, #232]
+ffff8000804155f0:	9100e013 	add	x19, x0, #0x38
+ffff8000804155f4:	d2800000 	mov	x0, #0x0                   	// #0
+ffff8000804155f8:	17fffe88 	b	ffff800080415018 <pcpu_get_vm_areas+0x9e0>
+ffff8000804155fc:	f940002a 	ldr	x10, [x1]
+ffff800080415600:	3607e30a 	tbz	w10, #0, ffff800080415260 <pcpu_get_vm_areas+0xc28>
+ffff800080415604:	f9000028 	str	x8, [x1]
+ffff800080415608:	17ffff1f 	b	ffff800080415284 <pcpu_get_vm_areas+0xc4c>
+ffff80008041560c:	f90002c1 	str	x1, [x22]
+ffff800080415610:	17ffff11 	b	ffff800080415254 <pcpu_get_vm_areas+0xc1c>
+ffff800080415614:	d1004102 	sub	x2, x8, #0x10
+ffff800080415618:	aa0803e1 	mov	x1, x8
+ffff80008041561c:	f9401f6a 	ldr	x10, [x27, #56]
+ffff800080415620:	f940050b 	ldr	x11, [x8, #8]
+ffff800080415624:	f9001c4a 	str	x10, [x2, #56]
+ffff800080415628:	17fffefd 	b	ffff80008041521c <pcpu_get_vm_areas+0xbe4>
+ffff80008041562c:	f9000002 	str	x2, [x0]
+ffff800080415630:	f1000c5f 	cmp	x2, #0x3
+ffff800080415634:	54000169 	b.ls	ffff800080415660 <pcpu_get_vm_areas+0x1028>  // b.plast
+ffff800080415638:	927ef441 	and	x1, x2, #0xfffffffffffffffc
+ffff80008041563c:	f9400822 	ldr	x2, [x1, #16]
+ffff800080415640:	eb02027f 	cmp	x19, x2
+ffff800080415644:	540000a0 	b.eq	ffff800080415658 <pcpu_get_vm_areas+0x1020>  // b.none
+ffff800080415648:	f9000420 	str	x0, [x1, #8]
+ffff80008041564c:	17ffff8c 	b	ffff80008041547c <pcpu_get_vm_areas+0xe44>
+ffff800080415650:	f9000941 	str	x1, [x10, #16]
+ffff800080415654:	17ffff00 	b	ffff800080415254 <pcpu_get_vm_areas+0xc1c>
+ffff800080415658:	f9000820 	str	x0, [x1, #16]
+ffff80008041565c:	17ffff88 	b	ffff80008041547c <pcpu_get_vm_areas+0xe44>
+ffff800080415660:	f90002e0 	str	x0, [x23]
+ffff800080415664:	17ffffa5 	b	ffff8000804154f8 <pcpu_get_vm_areas+0xec0>
+ffff800080415668:	d4210000 	brk	#0x800
+ffff80008041566c:	f9400762 	ldr	x2, [x27, #8]
+ffff800080415670:	17fffeb2 	b	ffff800080415138 <pcpu_get_vm_areas+0xb00>
+ffff800080415674:	f9403be0 	ldr	x0, [sp, #112]
+ffff800080415678:	91002000 	add	x0, x0, #0x8
+ffff80008041567c:	942c0ed5 	bl	ffff800080f191d0 <_raw_spin_unlock>
+ffff800080415680:	17fffe0d 	b	ffff800080414eb4 <pcpu_get_vm_areas+0x87c>
+ffff800080415684:	f900082c 	str	x12, [x1, #16]
+ffff800080415688:	17ffffce 	b	ffff8000804155c0 <pcpu_get_vm_areas+0xf88>
+ffff80008041568c:	f90002ec 	str	x12, [x23]
+ffff800080415690:	b4fff34c 	cbz	x12, ffff8000804154f8 <pcpu_get_vm_areas+0xec0>
+ffff800080415694:	f9000182 	str	x2, [x12]
+ffff800080415698:	17ffff98 	b	ffff8000804154f8 <pcpu_get_vm_areas+0xec0>
+ffff80008041569c:	f900000a 	str	x10, [x0]
+ffff8000804156a0:	f1000d5f 	cmp	x10, #0x3
+ffff8000804156a4:	54000369 	b.ls	ffff800080415710 <pcpu_get_vm_areas+0x10d8>  // b.plast
+ffff8000804156a8:	927ef541 	and	x1, x10, #0xfffffffffffffffc
+ffff8000804156ac:	f9400822 	ldr	x2, [x1, #16]
+ffff8000804156b0:	eb02013f 	cmp	x9, x2
+ffff8000804156b4:	54000200 	b.eq	ffff8000804156f4 <pcpu_get_vm_areas+0x10bc>  // b.none
+ffff8000804156b8:	f9000420 	str	x0, [x1, #8]
+ffff8000804156bc:	d1004022 	sub	x2, x1, #0x10
+ffff8000804156c0:	d2800000 	mov	x0, #0x0                   	// #0
+ffff8000804156c4:	17fffef0 	b	ffff800080415284 <pcpu_get_vm_areas+0xc4c>
+ffff8000804156c8:	f1000d5f 	cmp	x10, #0x3
+ffff8000804156cc:	540002a9 	b.ls	ffff800080415720 <pcpu_get_vm_areas+0x10e8>  // b.plast
+ffff8000804156d0:	927ef541 	and	x1, x10, #0xfffffffffffffffc
+ffff8000804156d4:	f9400822 	ldr	x2, [x1, #16]
+ffff8000804156d8:	eb02013f 	cmp	x9, x2
+ffff8000804156dc:	540001e0 	b.eq	ffff800080415718 <pcpu_get_vm_areas+0x10e0>  // b.none
+ffff8000804156e0:	f9000428 	str	x8, [x1, #8]
+ffff8000804156e4:	b4000268 	cbz	x8, ffff800080415730 <pcpu_get_vm_areas+0x10f8>
+ffff8000804156e8:	d1004022 	sub	x2, x1, #0x10
+ffff8000804156ec:	f900010a 	str	x10, [x8]
+ffff8000804156f0:	17fffee5 	b	ffff800080415284 <pcpu_get_vm_areas+0xc4c>
+ffff8000804156f4:	f9000820 	str	x0, [x1, #16]
+ffff8000804156f8:	17fffff1 	b	ffff8000804156bc <pcpu_get_vm_areas+0x1084>
+ffff8000804156fc:	d4210000 	brk	#0x800
+ffff800080415700:	17ffff03 	b	ffff80008041530c <pcpu_get_vm_areas+0xcd4>
+ffff800080415704:	f240005f 	tst	x2, #0x1
+ffff800080415708:	9a8103e0 	csel	x0, xzr, x1, eq	// eq = none
+ffff80008041570c:	17ffff63 	b	ffff800080415498 <pcpu_get_vm_areas+0xe60>
+ffff800080415710:	f90002c0 	str	x0, [x22]
+ffff800080415714:	17fffef2 	b	ffff8000804152dc <pcpu_get_vm_areas+0xca4>
+ffff800080415718:	f9000828 	str	x8, [x1, #16]
+ffff80008041571c:	17fffff2 	b	ffff8000804156e4 <pcpu_get_vm_areas+0x10ac>
+ffff800080415720:	f90002c8 	str	x8, [x22]
+ffff800080415724:	b4ffddc8 	cbz	x8, ffff8000804152dc <pcpu_get_vm_areas+0xca4>
+ffff800080415728:	f900010a 	str	x10, [x8]
+ffff80008041572c:	17fffeec 	b	ffff8000804152dc <pcpu_get_vm_areas+0xca4>
+ffff800080415730:	d1004022 	sub	x2, x1, #0x10
+ffff800080415734:	3607da8a 	tbz	w10, #0, ffff800080415284 <pcpu_get_vm_areas+0xc4c>
+ffff800080415738:	aa0103e0 	mov	x0, x1
+ffff80008041573c:	d1004022 	sub	x2, x1, #0x10
+ffff800080415740:	17fffed1 	b	ffff800080415284 <pcpu_get_vm_areas+0xc4c>
+
+Disassembly of section .rodata.text:
+
+Disassembly of section .init.text:
+
+Disassembly of section .exit.text:
+
+/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux:     file format elf64-littleaarch64
+
+
+Disassembly of section .head.text:
+
+Disassembly of section .text:
+
+Disassembly of section .rodata.text:
+
+Disassembly of section .init.text:
+
+ffff8000819fbab0 <pcpu_embed_first_chunk>:
+ffff8000819fbab0:	d503201f 	nop
+ffff8000819fbab4:	d503201f 	nop
+ffff8000819fbab8:	d503233f 	paciasp
+ffff8000819fbabc:	a9b97bfd 	stp	x29, x30, [sp, #-112]!
+ffff8000819fbac0:	910003fd 	mov	x29, sp
+ffff8000819fbac4:	a90153f3 	stp	x19, x20, [sp, #16]
+ffff8000819fbac8:	aa0403f4 	mov	x20, x4
+ffff8000819fbacc:	aa0203f3 	mov	x19, x2
+ffff8000819fbad0:	a90573fb 	stp	x27, x28, [sp, #80]
+ffff8000819fbad4:	97fffab1 	bl	ffff8000819fa598 <pcpu_build_alloc_info>
+ffff8000819fbad8:	aa0003fb 	mov	x27, x0
+ffff8000819fbadc:	b140041f 	cmn	x0, #0x1, lsl #12
+ffff8000819fbae0:	54001928 	b.hi	ffff8000819fbe04 <pcpu_embed_first_chunk+0x354>  // b.pmore
+ffff8000819fbae4:	a9025bf5 	stp	x21, x22, [sp, #32]
+ffff8000819fbae8:	d281ffe0 	mov	x0, #0xfff                 	// #4095
+ffff8000819fbaec:	12800004 	mov	w4, #0xffffffff            	// #-1
+ffff8000819fbaf0:	a90363f7 	stp	x23, x24, [sp, #48]
+ffff8000819fbaf4:	d2800003 	mov	x3, #0x0                   	// #0
+ffff8000819fbaf8:	d2800002 	mov	x2, #0x0                   	// #0
+ffff8000819fbafc:	a9046bf9 	stp	x25, x26, [sp, #64]
+ffff8000819fbb00:	b9403b79 	ldr	w25, [x27, #56]
+ffff8000819fbb04:	f9400b61 	ldr	x1, [x27, #16]
+ffff8000819fbb08:	8b39cc19 	add	x25, x0, w25, sxtw #3
+ffff8000819fbb0c:	a9400376 	ldp	x22, x0, [x27]
+ffff8000819fbb10:	9274cf39 	and	x25, x25, #0xfffffffffffff000
+ffff8000819fbb14:	a90607e0 	stp	x0, x1, [sp, #96]
+ffff8000819fbb18:	d2800801 	mov	x1, #0x40                  	// #64
+ffff8000819fbb1c:	aa1903e0 	mov	x0, x25
+ffff8000819fbb20:	94000aee 	bl	ffff8000819fe6d8 <memblock_alloc_try_nid>
+ffff8000819fbb24:	aa0003f7 	mov	x23, x0
+ffff8000819fbb28:	b4001260 	cbz	x0, ffff8000819fbd74 <pcpu_embed_first_chunk+0x2c4>
+ffff8000819fbb2c:	b9403b60 	ldr	w0, [x27, #56]
+ffff8000819fbb30:	d280001c 	mov	x28, #0x0                   	// #0
+ffff8000819fbb34:	5280001a 	mov	w26, #0x0                   	// #0
+ffff8000819fbb38:	92800018 	mov	x24, #0xffffffffffffffff    	// #-1
+ffff8000819fbb3c:	7100001f 	cmp	w0, #0x0
+ffff8000819fbb40:	5400180d 	b.le	ffff8000819fbe40 <pcpu_embed_first_chunk+0x390>
+ffff8000819fbb44:	d503201f 	nop
+ffff8000819fbb48:	937f7f80 	sbfiz	x0, x28, #1, #32
+ffff8000819fbb4c:	2a1c03f5 	mov	w21, w28
+ffff8000819fbb50:	8b3cc000 	add	x0, x0, w28, sxtw
+ffff8000819fbb54:	8b000f60 	add	x0, x27, x0, lsl #3
+ffff8000819fbb58:	b9404004 	ldr	w4, [x0, #64]
+ffff8000819fbb5c:	7100009f 	cmp	w4, #0x0
+ffff8000819fbb60:	5400108d 	b.le	ffff8000819fbd70 <pcpu_embed_first_chunk+0x2c0>
+ffff8000819fbb64:	f9402801 	ldr	x1, [x0, #80]
+ffff8000819fbb68:	d2800005 	mov	x5, #0x0                   	// #0
+ffff8000819fbb6c:	d503201f 	nop
+ffff8000819fbb70:	110004a2 	add	w2, w5, #0x1
+ffff8000819fbb74:	b8657820 	ldr	w0, [x1, x5, lsl #2]
+ffff8000819fbb78:	6b04005f 	cmp	w2, w4
+ffff8000819fbb7c:	910004a5 	add	x5, x5, #0x1
+ffff8000819fbb80:	1a9fa7e3 	cset	w3, lt	// lt = tstop
+ffff8000819fbb84:	7140041f 	cmp	w0, #0x1, lsl #12
+ffff8000819fbb88:	1a9f17e2 	cset	w2, eq	// eq = none
+ffff8000819fbb8c:	6a02007f 	tst	w3, w2
+ffff8000819fbb90:	54ffff01 	b.ne	ffff8000819fbb70 <pcpu_embed_first_chunk+0xc0>  // b.any
+ffff8000819fbb94:	7140041f 	cmp	w0, #0x1, lsl #12
+ffff8000819fbb98:	54000ec0 	b.eq	ffff8000819fbd70 <pcpu_embed_first_chunk+0x2c0>  // b.none
+ffff8000819fbb9c:	f9400f61 	ldr	x1, [x27, #24]
+ffff8000819fbba0:	93407c84 	sxtw	x4, w4
+ffff8000819fbba4:	aa1403e3 	mov	x3, x20
+ffff8000819fbba8:	aa1303e2 	mov	x2, x19
+ffff8000819fbbac:	9b017c81 	mul	x1, x4, x1
+ffff8000819fbbb0:	97fffbfa 	bl	ffff8000819fab98 <pcpu_fc_alloc>
+ffff8000819fbbb4:	b4000fa0 	cbz	x0, ffff8000819fbda8 <pcpu_embed_first_chunk+0x2f8>
+ffff8000819fbbb8:	f83c7ae0 	str	x0, [x23, x28, lsl #3]
+ffff8000819fbbbc:	eb00031f 	cmp	x24, x0
+ffff8000819fbbc0:	9a809318 	csel	x24, x24, x0, ls	// ls = plast
+ffff8000819fbbc4:	9100079c 	add	x28, x28, #0x1
+ffff8000819fbbc8:	f87adae1 	ldr	x1, [x23, w26, sxtw #3]
+ffff8000819fbbcc:	b9403b62 	ldr	w2, [x27, #56]
+ffff8000819fbbd0:	eb00003f 	cmp	x1, x0
+ffff8000819fbbd4:	1a95235a 	csel	w26, w26, w21, cs	// cs = hs, nlast
+ffff8000819fbbd8:	6b1c005f 	cmp	w2, w28
+ffff8000819fbbdc:	54fffb6c 	b.gt	ffff8000819fbb48 <pcpu_embed_first_chunk+0x98>
+ffff8000819fbbe0:	93407f46 	sxtw	x6, w26
+ffff8000819fbbe4:	d2adf404 	mov	x4, #0x6fa00000            	// #1872756736
+ffff8000819fbbe8:	f9400f61 	ldr	x1, [x27, #24]
+ffff8000819fbbec:	8b0604c0 	add	x0, x6, x6, lsl #1
+ffff8000819fbbf0:	f8667ae3 	ldr	x3, [x23, x6, lsl #3]
+ffff8000819fbbf4:	8b000f60 	add	x0, x27, x0, lsl #3
+ffff8000819fbbf8:	aa0103e5 	mov	x5, x1
+ffff8000819fbbfc:	f2cbcfe4 	movk	x4, #0x5e7f, lsl #32
+ffff8000819fbc00:	cb180063 	sub	x3, x3, x24
+ffff8000819fbc04:	b9804000 	ldrsw	x0, [x0, #64]
+ffff8000819fbc08:	9b010c00 	madd	x0, x0, x1, x3
+ffff8000819fbc0c:	eb04001f 	cmp	x0, x4
+ffff8000819fbc10:	54001088 	b.hi	ffff8000819fbe20 <pcpu_embed_first_chunk+0x370>  // b.pmore
+ffff8000819fbc14:	f94033e0 	ldr	x0, [sp, #96]
+ffff8000819fbc18:	d280001a 	mov	x26, #0x0                   	// #0
+ffff8000819fbc1c:	8b0002d6 	add	x22, x22, x0
+ffff8000819fbc20:	f94037e0 	ldr	x0, [sp, #104]
+ffff8000819fbc24:	8b0002d5 	add	x21, x22, x0
+ffff8000819fbc28:	7100005f 	cmp	w2, #0x0
+ffff8000819fbc2c:	5400070d 	b.le	ffff8000819fbd0c <pcpu_embed_first_chunk+0x25c>
+ffff8000819fbc30:	b0000bf6 	adrp	x22, ffff800081b78000 <this_cpu_vector>
+ffff8000819fbc34:	910002d6 	add	x22, x22, #0x0
+ffff8000819fbc38:	937f7f40 	sbfiz	x0, x26, #1, #32
+ffff8000819fbc3c:	93407f5c 	sxtw	x28, w26
+ffff8000819fbc40:	8b3ac000 	add	x0, x0, w26, sxtw
+ffff8000819fbc44:	d2800013 	mov	x19, #0x0                   	// #0
+ffff8000819fbc48:	f87a7af4 	ldr	x20, [x23, x26, lsl #3]
+ffff8000819fbc4c:	8b000f60 	add	x0, x27, x0, lsl #3
+ffff8000819fbc50:	b9404000 	ldr	w0, [x0, #64]
+ffff8000819fbc54:	7100001f 	cmp	w0, #0x0
+ffff8000819fbc58:	540003ed 	b.le	ffff8000819fbcd4 <pcpu_embed_first_chunk+0x224>
+ffff8000819fbc5c:	8b1c079c 	add	x28, x28, x28, lsl #1
+ffff8000819fbc60:	8b1c0f7c 	add	x28, x27, x28, lsl #3
+ffff8000819fbc64:	1400000f 	b	ffff8000819fbca0 <pcpu_embed_first_chunk+0x1f0>
+ffff8000819fbc68:	f9400362 	ldr	x2, [x27]
+ffff8000819fbc6c:	aa1603e1 	mov	x1, x22
+ffff8000819fbc70:	aa1403e0 	mov	x0, x20
+ffff8000819fbc74:	91000673 	add	x19, x19, #0x1
+ffff8000819fbc78:	97d37aaa 	bl	ffff800080eda720 <__memcpy>
+ffff8000819fbc7c:	f9400f61 	ldr	x1, [x27, #24]
+ffff8000819fbc80:	8b150280 	add	x0, x20, x21
+ffff8000819fbc84:	cb150021 	sub	x1, x1, x21
+ffff8000819fbc88:	97a8ce7e 	bl	ffff80008042f680 <memblock_free>
+ffff8000819fbc8c:	f9400f61 	ldr	x1, [x27, #24]
+ffff8000819fbc90:	b9404380 	ldr	w0, [x28, #64]
+ffff8000819fbc94:	8b010294 	add	x20, x20, x1
+ffff8000819fbc98:	6b13001f 	cmp	w0, w19
+ffff8000819fbc9c:	540001ad 	b.le	ffff8000819fbcd0 <pcpu_embed_first_chunk+0x220>
+ffff8000819fbca0:	f9402b80 	ldr	x0, [x28, #80]
+ffff8000819fbca4:	b8737800 	ldr	w0, [x0, x19, lsl #2]
+ffff8000819fbca8:	7140041f 	cmp	w0, #0x1, lsl #12
+ffff8000819fbcac:	54fffde1 	b.ne	ffff8000819fbc68 <pcpu_embed_first_chunk+0x1b8>  // b.any
+ffff8000819fbcb0:	aa1403e0 	mov	x0, x20
+ffff8000819fbcb4:	97a8ce73 	bl	ffff80008042f680 <memblock_free>
+ffff8000819fbcb8:	f9400f61 	ldr	x1, [x27, #24]
+ffff8000819fbcbc:	91000673 	add	x19, x19, #0x1
+ffff8000819fbcc0:	b9404380 	ldr	w0, [x28, #64]
+ffff8000819fbcc4:	8b010294 	add	x20, x20, x1
+ffff8000819fbcc8:	6b13001f 	cmp	w0, w19
+ffff8000819fbccc:	54fffeac 	b.gt	ffff8000819fbca0 <pcpu_embed_first_chunk+0x1f0>
+ffff8000819fbcd0:	b9403b62 	ldr	w2, [x27, #56]
+ffff8000819fbcd4:	9100075a 	add	x26, x26, #0x1
+ffff8000819fbcd8:	6b1a005f 	cmp	w2, w26
+ffff8000819fbcdc:	54fffaec 	b.gt	ffff8000819fbc38 <pcpu_embed_first_chunk+0x188>
+ffff8000819fbce0:	aa0103e5 	mov	x5, x1
+ffff8000819fbce4:	7100005f 	cmp	w2, #0x0
+ffff8000819fbce8:	5400012d 	b.le	ffff8000819fbd0c <pcpu_embed_first_chunk+0x25c>
+ffff8000819fbcec:	8b22cee2 	add	x2, x23, w2, sxtw #3
+ffff8000819fbcf0:	aa1703e1 	mov	x1, x23
+ffff8000819fbcf4:	91012363 	add	x3, x27, #0x48
+ffff8000819fbcf8:	f8408420 	ldr	x0, [x1], #8
+ffff8000819fbcfc:	cb180000 	sub	x0, x0, x24
+ffff8000819fbd00:	f8018460 	str	x0, [x3], #24
+ffff8000819fbd04:	eb01005f 	cmp	x2, x1
+ffff8000819fbd08:	54ffff81 	b.ne	ffff8000819fbcf8 <pcpu_embed_first_chunk+0x248>  // b.any
+ffff8000819fbd0c:	a9400f62 	ldp	x2, x3, [x27]
+ffff8000819fbd10:	d34cfea1 	lsr	x1, x21, #12
+ffff8000819fbd14:	f9400b64 	ldr	x4, [x27, #16]
+ffff8000819fbd18:	b0ffc7a0 	adrp	x0, ffff8000812f0000 <kallsyms_seqs_of_names+0x98bd0>
+ffff8000819fbd1c:	91286000 	add	x0, x0, #0xa18
+ffff8000819fbd20:	52800014 	mov	w20, #0x0                   	// #0
+ffff8000819fbd24:	979e0f4d 	bl	ffff80008017fa58 <_printk>
+ffff8000819fbd28:	aa1803e1 	mov	x1, x24
+ffff8000819fbd2c:	aa1b03e0 	mov	x0, x27
+ffff8000819fbd30:	97fffd28 	bl	ffff8000819fb1d0 <pcpu_setup_first_chunk>
+ffff8000819fbd34:	f9401b61 	ldr	x1, [x27, #48]
+ffff8000819fbd38:	aa1b03e0 	mov	x0, x27
+ffff8000819fbd3c:	97a8ce51 	bl	ffff80008042f680 <memblock_free>
+ffff8000819fbd40:	aa1903e1 	mov	x1, x25
+ffff8000819fbd44:	aa1703e0 	mov	x0, x23
+ffff8000819fbd48:	97a8ce4e 	bl	ffff80008042f680 <memblock_free>
+ffff8000819fbd4c:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ffff8000819fbd50:	2a1403e0 	mov	w0, w20
+ffff8000819fbd54:	a94153f3 	ldp	x19, x20, [sp, #16]
+ffff8000819fbd58:	a94363f7 	ldp	x23, x24, [sp, #48]
+ffff8000819fbd5c:	a9446bf9 	ldp	x25, x26, [sp, #64]
+ffff8000819fbd60:	a94573fb 	ldp	x27, x28, [sp, #80]
+ffff8000819fbd64:	a8c77bfd 	ldp	x29, x30, [sp], #112
+ffff8000819fbd68:	d50323bf 	autiasp
+ffff8000819fbd6c:	d65f03c0 	ret
+ffff8000819fbd70:	d4210000 	brk	#0x800
+ffff8000819fbd74:	f9401b61 	ldr	x1, [x27, #48]
+ffff8000819fbd78:	aa1b03e0 	mov	x0, x27
+ffff8000819fbd7c:	12800174 	mov	w20, #0xfffffff4            	// #-12
+ffff8000819fbd80:	97a8ce40 	bl	ffff80008042f680 <memblock_free>
+ffff8000819fbd84:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ffff8000819fbd88:	2a1403e0 	mov	w0, w20
+ffff8000819fbd8c:	a94153f3 	ldp	x19, x20, [sp, #16]
+ffff8000819fbd90:	a94363f7 	ldp	x23, x24, [sp, #48]
+ffff8000819fbd94:	a9446bf9 	ldp	x25, x26, [sp, #64]
+ffff8000819fbd98:	a94573fb 	ldp	x27, x28, [sp, #80]
+ffff8000819fbd9c:	a8c77bfd 	ldp	x29, x30, [sp], #112
+ffff8000819fbda0:	d50323bf 	autiasp
+ffff8000819fbda4:	d65f03c0 	ret
+ffff8000819fbda8:	12800174 	mov	w20, #0xfffffff4            	// #-12
+ffff8000819fbdac:	b9403b62 	ldr	w2, [x27, #56]
+ffff8000819fbdb0:	d2800013 	mov	x19, #0x0                   	// #0
+ffff8000819fbdb4:	7100005f 	cmp	w2, #0x0
+ffff8000819fbdb8:	540001ed 	b.le	ffff8000819fbdf4 <pcpu_embed_first_chunk+0x344>
+ffff8000819fbdbc:	d503201f 	nop
+ffff8000819fbdc0:	f8737ae0 	ldr	x0, [x23, x19, lsl #3]
+ffff8000819fbdc4:	b4000120 	cbz	x0, ffff8000819fbde8 <pcpu_embed_first_chunk+0x338>
+ffff8000819fbdc8:	937f7e61 	sbfiz	x1, x19, #1, #32
+ffff8000819fbdcc:	8b33c022 	add	x2, x1, w19, sxtw
+ffff8000819fbdd0:	f9400f61 	ldr	x1, [x27, #24]
+ffff8000819fbdd4:	8b020f62 	add	x2, x27, x2, lsl #3
+ffff8000819fbdd8:	b9804042 	ldrsw	x2, [x2, #64]
+ffff8000819fbddc:	9b017c41 	mul	x1, x2, x1
+ffff8000819fbde0:	97a8ce28 	bl	ffff80008042f680 <memblock_free>
+ffff8000819fbde4:	b9403b62 	ldr	w2, [x27, #56]
+ffff8000819fbde8:	91000673 	add	x19, x19, #0x1
+ffff8000819fbdec:	6b13005f 	cmp	w2, w19
+ffff8000819fbdf0:	54fffe8c 	b.gt	ffff8000819fbdc0 <pcpu_embed_first_chunk+0x310>
+ffff8000819fbdf4:	f9401b61 	ldr	x1, [x27, #48]
+ffff8000819fbdf8:	aa1b03e0 	mov	x0, x27
+ffff8000819fbdfc:	97a8ce21 	bl	ffff80008042f680 <memblock_free>
+ffff8000819fbe00:	17ffffd0 	b	ffff8000819fbd40 <pcpu_embed_first_chunk+0x290>
+ffff8000819fbe04:	2a0003f4 	mov	w20, w0
+ffff8000819fbe08:	a94573fb 	ldp	x27, x28, [sp, #80]
+ffff8000819fbe0c:	2a1403e0 	mov	w0, w20
+ffff8000819fbe10:	a94153f3 	ldp	x19, x20, [sp, #16]
+ffff8000819fbe14:	a8c77bfd 	ldp	x29, x30, [sp], #112
+ffff8000819fbe18:	d50323bf 	autiasp
+ffff8000819fbe1c:	d65f03c0 	ret
+ffff8000819fbe20:	d2a7f002 	mov	x2, #0x3f800000            	// #1065353216
+ffff8000819fbe24:	aa0003e1 	mov	x1, x0
+ffff8000819fbe28:	f2cfbfe2 	movk	x2, #0x7dff, lsl #32
+ffff8000819fbe2c:	b0ffc7a0 	adrp	x0, ffff8000812f0000 <kallsyms_seqs_of_names+0x98bd0>
+ffff8000819fbe30:	128002b4 	mov	w20, #0xffffffea            	// #-22
+ffff8000819fbe34:	91276000 	add	x0, x0, #0x9d8
+ffff8000819fbe38:	979e0f08 	bl	ffff80008017fa58 <_printk>
+ffff8000819fbe3c:	17ffffdc 	b	ffff8000819fbdac <pcpu_embed_first_chunk+0x2fc>
+ffff8000819fbe40:	f94002e1 	ldr	x1, [x23]
+ffff8000819fbe44:	d2adf402 	mov	x2, #0x6fa00000            	// #1872756736
+ffff8000819fbe48:	f9400f65 	ldr	x5, [x27, #24]
+ffff8000819fbe4c:	91000421 	add	x1, x1, #0x1
+ffff8000819fbe50:	b9804360 	ldrsw	x0, [x27, #64]
+ffff8000819fbe54:	f2cbcfe2 	movk	x2, #0x5e7f, lsl #32
+ffff8000819fbe58:	9b050400 	madd	x0, x0, x5, x1
+ffff8000819fbe5c:	eb02001f 	cmp	x0, x2
+ffff8000819fbe60:	54fffe08 	b.hi	ffff8000819fbe20 <pcpu_embed_first_chunk+0x370>  // b.pmore
+ffff8000819fbe64:	f94033e0 	ldr	x0, [sp, #96]
+ffff8000819fbe68:	8b0002d6 	add	x22, x22, x0
+ffff8000819fbe6c:	f94037e0 	ldr	x0, [sp, #104]
+ffff8000819fbe70:	8b0002d5 	add	x21, x22, x0
+ffff8000819fbe74:	17ffffa6 	b	ffff8000819fbd0c <pcpu_embed_first_chunk+0x25c>
+
+Disassembly of section .exit.text:
+
+/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux:     file format elf64-littleaarch64
+
+
+Disassembly of section .head.text:
+
+Disassembly of section .text:
+
+Disassembly of section .rodata.text:
+
+Disassembly of section .init.text:
+
+ffff8000819fc1d8 <pcpu_page_first_chunk>:
+ffff8000819fc1d8:	d503201f 	nop
+ffff8000819fc1dc:	d503201f 	nop
+ffff8000819fc1e0:	d503233f 	paciasp
+ffff8000819fc1e4:	d102c3ff 	sub	sp, sp, #0xb0
+ffff8000819fc1e8:	d5384102 	mrs	x2, sp_el0
+ffff8000819fc1ec:	d2800083 	mov	x3, #0x4                   	// #4
+ffff8000819fc1f0:	a9057bfd 	stp	x29, x30, [sp, #80]
+ffff8000819fc1f4:	910143fd 	add	x29, sp, #0x50
+ffff8000819fc1f8:	a90653f3 	stp	x19, x20, [sp, #96]
+ffff8000819fc1fc:	aa0003f3 	mov	x19, x0
+ffff8000819fc200:	a9075bf5 	stp	x21, x22, [sp, #112]
+ffff8000819fc204:	aa0103f5 	mov	x21, x1
+ffff8000819fc208:	d2800201 	mov	x1, #0x10                  	// #16
+ffff8000819fc20c:	a90863f7 	stp	x23, x24, [sp, #128]
+ffff8000819fc210:	f9446c40 	ldr	x0, [x2, #2264]
+ffff8000819fc214:	f90027e0 	str	x0, [sp, #72]
+ffff8000819fc218:	d2800000 	mov	x0, #0x0                   	// #0
+ffff8000819fc21c:	90ffc7a2 	adrp	x2, ffff8000812f0000 <kallsyms_seqs_of_names+0x98bd0>
+ffff8000819fc220:	9100e3e0 	add	x0, sp, #0x38
+ffff8000819fc224:	91294042 	add	x2, x2, #0xa50
+ffff8000819fc228:	97d41408 	bl	ffff800080f01248 <snprintf>
+ffff8000819fc22c:	aa1303e0 	mov	x0, x19
+ffff8000819fc230:	d2800003 	mov	x3, #0x0                   	// #0
+ffff8000819fc234:	d2820002 	mov	x2, #0x1000                	// #4096
+ffff8000819fc238:	d2800001 	mov	x1, #0x0                   	// #0
+ffff8000819fc23c:	97fff8d7 	bl	ffff8000819fa598 <pcpu_build_alloc_info>
+ffff8000819fc240:	aa0003f6 	mov	x22, x0
+ffff8000819fc244:	2a0003f7 	mov	w23, w0
+ffff8000819fc248:	b140041f 	cmn	x0, #0x1, lsl #12
+ffff8000819fc24c:	54000bc8 	b.hi	ffff8000819fc3c4 <pcpu_page_first_chunk+0x1ec>  // b.pmore
+ffff8000819fc250:	b9403801 	ldr	w1, [x0, #56]
+ffff8000819fc254:	7100043f 	cmp	w1, #0x1
+ffff8000819fc258:	54001781 	b.ne	ffff8000819fc548 <pcpu_page_first_chunk+0x370>  // b.any
+ffff8000819fc25c:	a90a73fb 	stp	x27, x28, [sp, #160]
+ffff8000819fc260:	90ffce5b 	adrp	x27, ffff8000813c4000 <rodata_full>
+ffff8000819fc264:	f9400c04 	ldr	x4, [x0, #24]
+ffff8000819fc268:	f9401402 	ldr	x2, [x0, #40]
+ffff8000819fc26c:	b942d763 	ldr	w3, [x27, #724]
+ffff8000819fc270:	b9404005 	ldr	w5, [x0, #64]
+ffff8000819fc274:	9ac40842 	udiv	x2, x2, x4
+ffff8000819fc278:	51000461 	sub	w1, w3, #0x1
+ffff8000819fc27c:	0b020021 	add	w1, w1, w2
+ffff8000819fc280:	1ac20821 	udiv	w1, w1, w2
+ffff8000819fc284:	1b027c21 	mul	w1, w1, w2
+ffff8000819fc288:	6b0100bf 	cmp	w5, w1
+ffff8000819fc28c:	54001641 	b.ne	ffff8000819fc554 <pcpu_page_first_chunk+0x37c>  // b.any
+ffff8000819fc290:	d34cfc81 	lsr	x1, x4, #12
+ffff8000819fc294:	d281ffe0 	mov	x0, #0xfff                 	// #4095
+ffff8000819fc298:	90ffac82 	adrp	x2, ffff800080f8c000 <vmstat_text+0x3e8>
+ffff8000819fc29c:	91224042 	add	x2, x2, #0x890
+ffff8000819fc2a0:	910b2042 	add	x2, x2, #0x2c8
+ffff8000819fc2a4:	2a0103f3 	mov	w19, w1
+ffff8000819fc2a8:	1b017c63 	mul	w3, w3, w1
+ffff8000819fc2ac:	b90007e1 	str	w1, [sp, #4]
+ffff8000819fc2b0:	a9096bf9 	stp	x25, x26, [sp, #144]
+ffff8000819fc2b4:	b26287f9 	mov	x25, #0xffffffffc0000000    	// #-1073741824
+ffff8000819fc2b8:	5280001c 	mov	w28, #0x0                   	// #0
+ffff8000819fc2bc:	8b234c03 	add	x3, x0, w3, uxtw #3
+ffff8000819fc2c0:	d2e0003a 	mov	x26, #0x1000000000000       	// #281474976710656
+ffff8000819fc2c4:	9274cc60 	and	x0, x3, #0xfffffffffffff000
+ffff8000819fc2c8:	a90207e0 	stp	x0, x1, [sp, #32]
+ffff8000819fc2cc:	d2800801 	mov	x1, #0x40                  	// #64
+ffff8000819fc2d0:	94000930 	bl	ffff8000819fe790 <__memblock_alloc_or_panic>
+ffff8000819fc2d4:	b9000bff 	str	wzr, [sp, #8]
+ffff8000819fc2d8:	b942d761 	ldr	w1, [x27, #724]
+ffff8000819fc2dc:	aa0003f4 	mov	x20, x0
+ffff8000819fc2e0:	f2dfbff9 	movk	x25, #0xfdff, lsl #32
+ffff8000819fc2e4:	d2800002 	mov	x2, #0x0                   	// #0
+ffff8000819fc2e8:	340009a1 	cbz	w1, ffff8000819fc41c <pcpu_page_first_chunk+0x244>
+ffff8000819fc2ec:	f9402ac0 	ldr	x0, [x22, #80]
+ffff8000819fc2f0:	b9400be1 	ldr	w1, [sp, #8]
+ffff8000819fc2f4:	b861d817 	ldr	w23, [x0, w1, sxtw #2]
+ffff8000819fc2f8:	7100027f 	cmp	w19, #0x0
+ffff8000819fc2fc:	5400082d 	b.le	ffff8000819fc400 <pcpu_page_first_chunk+0x228>
+ffff8000819fc300:	b94007e0 	ldr	w0, [sp, #4]
+ffff8000819fc304:	0b000398 	add	w24, w28, w0
+ffff8000819fc308:	14000009 	b	ffff8000819fc32c <pcpu_page_first_chunk+0x154>
+ffff8000819fc30c:	8b1a0000 	add	x0, x0, x26
+ffff8000819fc310:	11000781 	add	w1, w28, #0x1
+ffff8000819fc314:	d34cfc00 	lsr	x0, x0, #12
+ffff8000819fc318:	8b001b20 	add	x0, x25, x0, lsl #6
+ffff8000819fc31c:	f83cda80 	str	x0, [x20, w28, sxtw #3]
+ffff8000819fc320:	6b01031f 	cmp	w24, w1
+ffff8000819fc324:	540006c0 	b.eq	ffff8000819fc3fc <pcpu_page_first_chunk+0x224>  // b.none
+ffff8000819fc328:	2a0103fc 	mov	w28, w1
+ffff8000819fc32c:	d2820002 	mov	x2, #0x1000                	// #4096
+ffff8000819fc330:	aa1503e3 	mov	x3, x21
+ffff8000819fc334:	aa0203e1 	mov	x1, x2
+ffff8000819fc338:	2a1703e0 	mov	w0, w23
+ffff8000819fc33c:	97fffa17 	bl	ffff8000819fab98 <pcpu_fc_alloc>
+ffff8000819fc340:	b5fffe60 	cbnz	x0, ffff8000819fc30c <pcpu_page_first_chunk+0x134>
+ffff8000819fc344:	2a1703e2 	mov	w2, w23
+ffff8000819fc348:	9100e3e1 	add	x1, sp, #0x38
+ffff8000819fc34c:	90ffc7a0 	adrp	x0, ffff8000812f0000 <kallsyms_seqs_of_names+0x98bd0>
+ffff8000819fc350:	91296000 	add	x0, x0, #0xa58
+ffff8000819fc354:	979e0dc1 	bl	ffff80008017fa58 <_printk>
+ffff8000819fc358:	71000784 	subs	w4, w28, #0x1
+ffff8000819fc35c:	54000224 	b.mi	ffff8000819fc3a0 <pcpu_page_first_chunk+0x1c8>  // b.first
+ffff8000819fc360:	937d7c95 	sbfiz	x21, x4, #3, #32
+ffff8000819fc364:	d1002280 	sub	x0, x20, #0x8
+ffff8000819fc368:	cb244ea4 	sub	x4, x21, w4, uxtw #3
+ffff8000819fc36c:	d2a80018 	mov	x24, #0x40000000            	// #1073741824
+ffff8000819fc370:	8b150295 	add	x21, x20, x21
+ffff8000819fc374:	8b000093 	add	x19, x4, x0
+ffff8000819fc378:	f2c04018 	movk	x24, #0x200, lsl #32
+ffff8000819fc37c:	d2fffff7 	mov	x23, #0xffff000000000000    	// #-281474976710656
+ffff8000819fc380:	f85f86a0 	ldr	x0, [x21], #-8
+ffff8000819fc384:	d2820001 	mov	x1, #0x1000                	// #4096
+ffff8000819fc388:	8b180000 	add	x0, x0, x24
+ffff8000819fc38c:	d346fc00 	lsr	x0, x0, #6
+ffff8000819fc390:	8b0032e0 	add	x0, x23, x0, lsl #12
+ffff8000819fc394:	97a8ccbb 	bl	ffff80008042f680 <memblock_free>
+ffff8000819fc398:	eb15027f 	cmp	x19, x21
+ffff8000819fc39c:	54ffff21 	b.ne	ffff8000819fc380 <pcpu_page_first_chunk+0x1a8>  // b.any
+ffff8000819fc3a0:	12800177 	mov	w23, #0xfffffff4            	// #-12
+ffff8000819fc3a4:	f94013e1 	ldr	x1, [sp, #32]
+ffff8000819fc3a8:	aa1403e0 	mov	x0, x20
+ffff8000819fc3ac:	97a8ccb5 	bl	ffff80008042f680 <memblock_free>
+ffff8000819fc3b0:	f9401ac1 	ldr	x1, [x22, #48]
+ffff8000819fc3b4:	aa1603e0 	mov	x0, x22
+ffff8000819fc3b8:	97a8ccb2 	bl	ffff80008042f680 <memblock_free>
+ffff8000819fc3bc:	a9496bf9 	ldp	x25, x26, [sp, #144]
+ffff8000819fc3c0:	a94a73fb 	ldp	x27, x28, [sp, #160]
+ffff8000819fc3c4:	d5384100 	mrs	x0, sp_el0
+ffff8000819fc3c8:	f94027e2 	ldr	x2, [sp, #72]
+ffff8000819fc3cc:	f9446c01 	ldr	x1, [x0, #2264]
+ffff8000819fc3d0:	eb010042 	subs	x2, x2, x1
+ffff8000819fc3d4:	d2800001 	mov	x1, #0x0                   	// #0
+ffff8000819fc3d8:	54000ce1 	b.ne	ffff8000819fc574 <pcpu_page_first_chunk+0x39c>  // b.any
+ffff8000819fc3dc:	a9457bfd 	ldp	x29, x30, [sp, #80]
+ffff8000819fc3e0:	2a1703e0 	mov	w0, w23
+ffff8000819fc3e4:	a94653f3 	ldp	x19, x20, [sp, #96]
+ffff8000819fc3e8:	a9475bf5 	ldp	x21, x22, [sp, #112]
+ffff8000819fc3ec:	a94863f7 	ldp	x23, x24, [sp, #128]
+ffff8000819fc3f0:	9102c3ff 	add	sp, sp, #0xb0
+ffff8000819fc3f4:	d50323bf 	autiasp
+ffff8000819fc3f8:	d65f03c0 	ret
+ffff8000819fc3fc:	2a1803fc 	mov	w28, w24
+ffff8000819fc400:	b9400be1 	ldr	w1, [sp, #8]
+ffff8000819fc404:	b942d760 	ldr	w0, [x27, #724]
+ffff8000819fc408:	11000421 	add	w1, w1, #0x1
+ffff8000819fc40c:	b9000be1 	str	w1, [sp, #8]
+ffff8000819fc410:	6b00003f 	cmp	w1, w0
+ffff8000819fc414:	54fff6c3 	b.cc	ffff8000819fc2ec <pcpu_page_first_chunk+0x114>  // b.lo, b.ul, b.last
+ffff8000819fc418:	2a0003e2 	mov	w2, w0
+ffff8000819fc41c:	d0008a9a 	adrp	x26, ffff800082b4e000 <noop_backing_dev_info+0x220>
+ffff8000819fc420:	910b635a 	add	x26, x26, #0x2d8
+ffff8000819fc424:	9100a340 	add	x0, x26, #0x28
+ffff8000819fc428:	d2800043 	mov	x3, #0x2                   	// #2
+ffff8000819fc42c:	d2820001 	mov	x1, #0x1000                	// #4096
+ffff8000819fc430:	f9000c03 	str	x3, [x0, #24]
+ffff8000819fc434:	f9400ec3 	ldr	x3, [x22, #24]
+ffff8000819fc438:	9b027c62 	mul	x2, x3, x2
+ffff8000819fc43c:	f9000802 	str	x2, [x0, #16]
+ffff8000819fc440:	940004dc 	bl	ffff8000819fd7b0 <vm_area_register_early>
+ffff8000819fc444:	b942d760 	ldr	w0, [x27, #724]
+ffff8000819fc448:	34000920 	cbz	w0, ffff8000819fc56c <pcpu_page_first_chunk+0x394>
+ffff8000819fc44c:	f94017e1 	ldr	x1, [sp, #40]
+ffff8000819fc450:	90002da0 	adrp	x0, ffff800081fb0000 <id_aa64zfr0_override+0x8>
+ffff8000819fc454:	d280e07c 	mov	x28, #0x703                 	// #1795
+ffff8000819fc458:	91016000 	add	x0, x0, #0x58
+ffff8000819fc45c:	f2e01d1c 	movk	x28, #0xe8, lsl #48
+ffff8000819fc460:	52800019 	mov	w25, #0x0                   	// #0
+ffff8000819fc464:	93744c21 	sbfiz	x1, x1, #12, #20
+ffff8000819fc468:	52800018 	mov	w24, #0x0                   	// #0
+ffff8000819fc46c:	a90083e1 	stp	x1, x0, [sp, #8]
+ffff8000819fc470:	90000be0 	adrp	x0, ffff800081b78000 <this_cpu_vector>
+ffff8000819fc474:	91000000 	add	x0, x0, #0x0
+ffff8000819fc478:	f9000fe0 	str	x0, [sp, #24]
+ffff8000819fc47c:	d503201f 	nop
+ffff8000819fc480:	f9400ec1 	ldr	x1, [x22, #24]
+ffff8000819fc484:	93407f15 	sxtw	x21, w24
+ffff8000819fc488:	f9401b40 	ldr	x0, [x26, #48]
+ffff8000819fc48c:	52800017 	mov	w23, #0x0                   	// #0
+ffff8000819fc490:	9b0102b5 	madd	x21, x21, x1, x0
+ffff8000819fc494:	7100027f 	cmp	w19, #0x0
+ffff8000819fc498:	5400010d 	b.le	ffff8000819fc4b8 <pcpu_page_first_chunk+0x2e0>
+ffff8000819fc49c:	d503201f 	nop
+ffff8000819fc4a0:	53144ee0 	lsl	w0, w23, #12
+ffff8000819fc4a4:	110006f7 	add	w23, w23, #0x1
+ffff8000819fc4a8:	8b20c2a0 	add	x0, x21, w0, sxtw
+ffff8000819fc4ac:	97fffe75 	bl	ffff8000819fbe80 <pcpu_populate_pte>
+ffff8000819fc4b0:	6b17027f 	cmp	w19, w23
+ffff8000819fc4b4:	54ffff61 	b.ne	ffff8000819fc4a0 <pcpu_page_first_chunk+0x2c8>  // b.any
+ffff8000819fc4b8:	f9400be0 	ldr	x0, [sp, #16]
+ffff8000819fc4bc:	8b39ce83 	add	x3, x20, w25, sxtw #3
+ffff8000819fc4c0:	52819805 	mov	w5, #0xcc0                 	// #3264
+ffff8000819fc4c4:	52800184 	mov	w4, #0xc                   	// #12
+ffff8000819fc4c8:	39400002 	ldrb	w2, [x0]
+ffff8000819fc4cc:	f94007e0 	ldr	x0, [sp, #8]
+ffff8000819fc4d0:	f240005f 	tst	x2, #0x1
+ffff8000819fc4d4:	d281e062 	mov	x2, #0xf03                 	// #3843
+ffff8000819fc4d8:	8b0002a1 	add	x1, x21, x0
+ffff8000819fc4dc:	f2e01d02 	movk	x2, #0xe8, lsl #48
+ffff8000819fc4e0:	aa1503e0 	mov	x0, x21
+ffff8000819fc4e4:	9a820382 	csel	x2, x28, x2, eq	// eq = none
+ffff8000819fc4e8:	97a8666c 	bl	ffff800080415e98 <vmap_pages_range_noflush>
+ffff8000819fc4ec:	2a0003f7 	mov	w23, w0
+ffff8000819fc4f0:	37f80480 	tbnz	w0, #31, ffff8000819fc580 <pcpu_page_first_chunk+0x3a8>
+ffff8000819fc4f4:	f9400fe1 	ldr	x1, [sp, #24]
+ffff8000819fc4f8:	aa1503e0 	mov	x0, x21
+ffff8000819fc4fc:	f94002c2 	ldr	x2, [x22]
+ffff8000819fc500:	97d37888 	bl	ffff800080eda720 <__memcpy>
+ffff8000819fc504:	b94007e1 	ldr	w1, [sp, #4]
+ffff8000819fc508:	b942d760 	ldr	w0, [x27, #724]
+ffff8000819fc50c:	11000718 	add	w24, w24, #0x1
+ffff8000819fc510:	0b010339 	add	w25, w25, w1
+ffff8000819fc514:	6b00031f 	cmp	w24, w0
+ffff8000819fc518:	54fffb43 	b.cc	ffff8000819fc480 <pcpu_page_first_chunk+0x2a8>  // b.lo, b.ul, b.last
+ffff8000819fc51c:	a94012c3 	ldp	x3, x4, [x22]
+ffff8000819fc520:	9100e3e2 	add	x2, sp, #0x38
+ffff8000819fc524:	f9400ac5 	ldr	x5, [x22, #16]
+ffff8000819fc528:	90ffc7a0 	adrp	x0, ffff8000812f0000 <kallsyms_seqs_of_names+0x98bd0>
+ffff8000819fc52c:	b9402be1 	ldr	w1, [sp, #40]
+ffff8000819fc530:	912ac000 	add	x0, x0, #0xab0
+ffff8000819fc534:	979e0d49 	bl	ffff80008017fa58 <_printk>
+ffff8000819fc538:	f9401b41 	ldr	x1, [x26, #48]
+ffff8000819fc53c:	aa1603e0 	mov	x0, x22
+ffff8000819fc540:	97fffb24 	bl	ffff8000819fb1d0 <pcpu_setup_first_chunk>
+ffff8000819fc544:	17ffff98 	b	ffff8000819fc3a4 <pcpu_page_first_chunk+0x1cc>
+ffff8000819fc548:	a9096bf9 	stp	x25, x26, [sp, #144]
+ffff8000819fc54c:	a90a73fb 	stp	x27, x28, [sp, #160]
+ffff8000819fc550:	d4210000 	brk	#0x800
+ffff8000819fc554:	d4210000 	brk	#0x800
+ffff8000819fc558:	f9401801 	ldr	x1, [x0, #48]
+ffff8000819fc55c:	128002b7 	mov	w23, #0xffffffea            	// #-22
+ffff8000819fc560:	97a8cc48 	bl	ffff80008042f680 <memblock_free>
+ffff8000819fc564:	a94a73fb 	ldp	x27, x28, [sp, #160]
+ffff8000819fc568:	17ffff97 	b	ffff8000819fc3c4 <pcpu_page_first_chunk+0x1ec>
+ffff8000819fc56c:	52800017 	mov	w23, #0x0                   	// #0
+ffff8000819fc570:	17ffffeb 	b	ffff8000819fc51c <pcpu_page_first_chunk+0x344>
+ffff8000819fc574:	a9096bf9 	stp	x25, x26, [sp, #144]
+ffff8000819fc578:	a90a73fb 	stp	x27, x28, [sp, #160]
+ffff8000819fc57c:	97d43945 	bl	ffff800080f0aa90 <__stack_chk_fail>
+ffff8000819fc580:	2a0003e1 	mov	w1, w0
+ffff8000819fc584:	90ffc7a0 	adrp	x0, ffff8000812f0000 <kallsyms_seqs_of_names+0x98bd0>
+ffff8000819fc588:	912a2000 	add	x0, x0, #0xa88
+ffff8000819fc58c:	979b2d89 	bl	ffff8000800c7bb0 <panic>
+
+Disassembly of section .exit.text:
+
+/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux:     file format elf64-littleaarch64
+
+
+Disassembly of section .head.text:
+
+Disassembly of section .text:
+
+Disassembly of section .rodata.text:
+
+Disassembly of section .init.text:
+
+ffff8000819fab98 <pcpu_fc_alloc>:
+ffff8000819fab98:	d503201f 	nop
+ffff8000819fab9c:	d503201f 	nop
+ffff8000819faba0:	d503233f 	paciasp
+ffff8000819faba4:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+ffff8000819faba8:	910003fd 	mov	x29, sp
+ffff8000819fabac:	a90153f3 	stp	x19, x20, [sp, #16]
+ffff8000819fabb0:	aa0203f4 	mov	x20, x2
+ffff8000819fabb4:	a9025bf5 	stp	x21, x22, [sp, #32]
+ffff8000819fabb8:	aa0103f5 	mov	x21, x1
+ffff8000819fabbc:	2a0003f6 	mov	w22, w0
+ffff8000819fabc0:	a90363f7 	stp	x23, x24, [sp, #48]
+ffff8000819fabc4:	d0ffce17 	adrp	x23, ffff8000813bc000 <cpu_ops+0x7ae0>
+ffff8000819fabc8:	f9449ef8 	ldr	x24, [x23, #2360]
+ffff8000819fabcc:	b40003e3 	cbz	x3, ffff8000819fac48 <pcpu_fc_alloc+0xb0>
+ffff8000819fabd0:	d63f0060 	blr	x3
+ffff8000819fabd4:	2a0003f3 	mov	w19, w0
+ffff8000819fabd8:	3100041f 	cmn	w0, #0x1
+ffff8000819fabdc:	54000360 	b.eq	ffff8000819fac48 <pcpu_fc_alloc+0xb0>  // b.none
+ffff8000819fabe0:	93407c01 	sxtw	x1, w0
+ffff8000819fabe4:	f0002da0 	adrp	x0, ffff800081fb1000 <watchdog_cpumask+0xd0>
+ffff8000819fabe8:	9124e000 	add	x0, x0, #0x938
+ffff8000819fabec:	d346fc22 	lsr	x2, x1, #6
+ffff8000819fabf0:	f8627800 	ldr	x0, [x0, x2, lsl #3]
+ffff8000819fabf4:	9ad32400 	lsr	x0, x0, x19
+ffff8000819fabf8:	360002a0 	tbz	w0, #0, ffff8000819fac4c <pcpu_fc_alloc+0xb4>
+ffff8000819fabfc:	90008bc0 	adrp	x0, ffff800082b72000 <cma_areas+0x480>
+ffff8000819fac00:	9112c000 	add	x0, x0, #0x4b0
+ffff8000819fac04:	f8617800 	ldr	x0, [x0, x1, lsl #3]
+ffff8000819fac08:	b4000220 	cbz	x0, ffff8000819fac4c <pcpu_fc_alloc+0xb4>
+ffff8000819fac0c:	aa1403e1 	mov	x1, x20
+ffff8000819fac10:	aa1803e2 	mov	x2, x24
+ffff8000819fac14:	2a1303e4 	mov	w4, w19
+ffff8000819fac18:	aa1503e0 	mov	x0, x21
+ffff8000819fac1c:	d2800003 	mov	x3, #0x0                   	// #0
+ffff8000819fac20:	94000eae 	bl	ffff8000819fe6d8 <memblock_alloc_try_nid>
+ffff8000819fac24:	aa0003f4 	mov	x20, x0
+ffff8000819fac28:	d503201f 	nop
+ffff8000819fac2c:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ffff8000819fac30:	aa1403e0 	mov	x0, x20
+ffff8000819fac34:	a94153f3 	ldp	x19, x20, [sp, #16]
+ffff8000819fac38:	a94363f7 	ldp	x23, x24, [sp, #48]
+ffff8000819fac3c:	a8c47bfd 	ldp	x29, x30, [sp], #64
+ffff8000819fac40:	d50323bf 	autiasp
+ffff8000819fac44:	d65f03c0 	ret
+ffff8000819fac48:	12800013 	mov	w19, #0xffffffff            	// #-1
+ffff8000819fac4c:	12800004 	mov	w4, #0xffffffff            	// #-1
+ffff8000819fac50:	d2800003 	mov	x3, #0x0                   	// #0
+ffff8000819fac54:	aa1803e2 	mov	x2, x24
+ffff8000819fac58:	aa1403e1 	mov	x1, x20
+ffff8000819fac5c:	aa1503e0 	mov	x0, x21
+ffff8000819fac60:	94000e9e 	bl	ffff8000819fe6d8 <memblock_alloc_try_nid>
+ffff8000819fac64:	2a1303e2 	mov	w2, w19
+ffff8000819fac68:	aa0003f4 	mov	x20, x0
+ffff8000819fac6c:	2a1603e1 	mov	w1, w22
+ffff8000819fac70:	d0ffc7a0 	adrp	x0, ffff8000812f0000 <kallsyms_seqs_of_names+0x98bd0>
+ffff8000819fac74:	91130000 	add	x0, x0, #0x4c0
+ffff8000819fac78:	979e1378 	bl	ffff80008017fa58 <_printk>
+ffff8000819fac7c:	d503201f 	nop
+ffff8000819fac80:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ffff8000819fac84:	aa1403e0 	mov	x0, x20
+ffff8000819fac88:	a94153f3 	ldp	x19, x20, [sp, #16]
+ffff8000819fac8c:	a94363f7 	ldp	x23, x24, [sp, #48]
+ffff8000819fac90:	a8c47bfd 	ldp	x29, x30, [sp], #64
+ffff8000819fac94:	d50323bf 	autiasp
+ffff8000819fac98:	d65f03c0 	ret
+ffff8000819fac9c:	d2e00020 	mov	x0, #0x1000000000000       	// #281474976710656
+ffff8000819faca0:	8b000282 	add	x2, x20, x0
+ffff8000819faca4:	b240bbe1 	mov	x1, #0x7fffffffffff        	// #140737488355327
+ffff8000819faca8:	eb01005f 	cmp	x2, x1
+ffff8000819facac:	540002c8 	b.hi	ffff8000819fad04 <pcpu_fc_alloc+0x16c>  // b.pmore
+ffff8000819facb0:	f9449ee4 	ldr	x4, [x23, #2360]
+ffff8000819facb4:	8b000084 	add	x4, x4, x0
+ffff8000819facb8:	8b140084 	add	x4, x4, x20
+ffff8000819facbc:	b0007333 	adrp	x19, ffff80008285f000 <__UNIQUE_ID_ddebug_634.20+0x30>
+ffff8000819facc0:	912a2273 	add	x19, x19, #0xa88
+ffff8000819facc4:	aa1303e0 	mov	x0, x19
+ffff8000819facc8:	aa1503e3 	mov	x3, x21
+ffff8000819faccc:	2a1603e2 	mov	w2, w22
+ffff8000819facd0:	d0ffc7a1 	adrp	x1, ffff8000812f0000 <kallsyms_seqs_of_names+0x98bd0>
+ffff8000819facd4:	9113e021 	add	x1, x1, #0x4f8
+ffff8000819facd8:	97bd49fc 	bl	ffff80008094d4c8 <__dynamic_pr_debug>
+ffff8000819facdc:	39408e60 	ldrb	w0, [x19, #35]
+ffff8000819face0:	3637fa60 	tbz	w0, #6, ffff8000819fac2c <pcpu_fc_alloc+0x94>
+ffff8000819face4:	97d38839 	bl	ffff800080edcdc8 <dump_stack>
+ffff8000819face8:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ffff8000819facec:	aa1403e0 	mov	x0, x20
+ffff8000819facf0:	a94153f3 	ldp	x19, x20, [sp, #16]
+ffff8000819facf4:	a94363f7 	ldp	x23, x24, [sp, #48]
+ffff8000819facf8:	a8c47bfd 	ldp	x29, x30, [sp], #64
+ffff8000819facfc:	d50323bf 	autiasp
+ffff8000819fad00:	d65f03c0 	ret
+ffff8000819fad04:	f0ffce00 	adrp	x0, ffff8000813bd000 <kimage_voffset>
+ffff8000819fad08:	f9400004 	ldr	x4, [x0]
+ffff8000819fad0c:	cb040284 	sub	x4, x20, x4
+ffff8000819fad10:	17ffffeb 	b	ffff8000819facbc <pcpu_fc_alloc+0x124>
+ffff8000819fad14:	d2e00020 	mov	x0, #0x1000000000000       	// #281474976710656
+ffff8000819fad18:	8b000282 	add	x2, x20, x0
+ffff8000819fad1c:	b240bbe1 	mov	x1, #0x7fffffffffff        	// #140737488355327
+ffff8000819fad20:	eb01005f 	cmp	x2, x1
+ffff8000819fad24:	54000229 	b.ls	ffff8000819fad68 <pcpu_fc_alloc+0x1d0>  // b.plast
+ffff8000819fad28:	f0ffce00 	adrp	x0, ffff8000813bd000 <kimage_voffset>
+ffff8000819fad2c:	f9400005 	ldr	x5, [x0]
+ffff8000819fad30:	cb050285 	sub	x5, x20, x5
+ffff8000819fad34:	b0007337 	adrp	x23, ffff80008285f000 <__UNIQUE_ID_ddebug_634.20+0x30>
+ffff8000819fad38:	912a22f7 	add	x23, x23, #0xa88
+ffff8000819fad3c:	9100e2f7 	add	x23, x23, #0x38
+ffff8000819fad40:	2a1303e4 	mov	w4, w19
+ffff8000819fad44:	aa1703e0 	mov	x0, x23
+ffff8000819fad48:	aa1503e3 	mov	x3, x21
+ffff8000819fad4c:	2a1603e2 	mov	w2, w22
+ffff8000819fad50:	d0ffc7a1 	adrp	x1, ffff8000812f0000 <kallsyms_seqs_of_names+0x98bd0>
+ffff8000819fad54:	9114c021 	add	x1, x1, #0x530
+ffff8000819fad58:	97bd49dc 	bl	ffff80008094d4c8 <__dynamic_pr_debug>
+ffff8000819fad5c:	39408ee0 	ldrb	w0, [x23, #35]
+ffff8000819fad60:	3637f660 	tbz	w0, #6, ffff8000819fac2c <pcpu_fc_alloc+0x94>
+ffff8000819fad64:	17ffffe0 	b	ffff8000819face4 <pcpu_fc_alloc+0x14c>
+ffff8000819fad68:	f9449ee5 	ldr	x5, [x23, #2360]
+ffff8000819fad6c:	8b0000a5 	add	x5, x5, x0
+ffff8000819fad70:	8b1400a5 	add	x5, x5, x20
+ffff8000819fad74:	17fffff0 	b	ffff8000819fad34 <pcpu_fc_alloc+0x19c>
+
+Disassembly of section .exit.text:
+
+/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux:     file format elf64-littleaarch64
+
+
+Disassembly of section .head.text:
+
+Disassembly of section .text:
+
+Disassembly of section .rodata.text:
+
+Disassembly of section .init.text:
+
+ffff800081a32370 <setup_per_cpu_areas>:
+ffff800081a32370:	d503201f 	nop
+ffff800081a32374:	d503201f 	nop
+ffff800081a32378:	d503233f 	paciasp
+ffff800081a3237c:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+ffff800081a32380:	910003fd 	mov	x29, sp
+ffff800081a32384:	a90153f3 	stp	x19, x20, [sp, #16]
+ffff800081a32388:	b0000554 	adrp	x20, ffff800081adb000 <str_dup+0xbf8>
+ffff800081a3238c:	b0ff8833 	adrp	x19, ffff800080b37000 <topology_set_scale_freq_source+0x100>
+ffff800081a32390:	b946b280 	ldr	w0, [x20, #1712]
+ffff800081a32394:	913b0273 	add	x19, x19, #0xec0
+ffff800081a32398:	a9025bf5 	stp	x21, x22, [sp, #32]
+ffff800081a3239c:	f9001bf7 	str	x23, [sp, #48]
+ffff800081a323a0:	7100081f 	cmp	w0, #0x2
+ffff800081a323a4:	54000620 	b.eq	ffff800081a32468 <setup_per_cpu_areas+0xf8>  // b.none
+ffff800081a323a8:	90000003 	adrp	x3, ffff800081a32000 <numa_register_nodes+0x160>
+ffff800081a323ac:	aa1303e4 	mov	x4, x19
+ffff800081a323b0:	91090063 	add	x3, x3, #0x240
+ffff800081a323b4:	d2820002 	mov	x2, #0x1000                	// #4096
+ffff800081a323b8:	d28e0001 	mov	x1, #0x7000                	// #28672
+ffff800081a323bc:	d2840000 	mov	x0, #0x2000                	// #8192
+ffff800081a323c0:	97ff25bc 	bl	ffff8000819fbab0 <pcpu_embed_first_chunk>
+ffff800081a323c4:	37f80420 	tbnz	w0, #31, ffff800081a32448 <setup_per_cpu_areas+0xd8>
+ffff800081a323c8:	d0ffcc82 	adrp	x2, ffff8000813c4000 <rodata_full>
+ffff800081a323cc:	d0002be1 	adrp	x1, ffff800081fb0000 <id_aa64zfr0_override+0x8>
+ffff800081a323d0:	d0000a20 	adrp	x0, ffff800081b78000 <this_cpu_vector>
+ffff800081a323d4:	91000000 	add	x0, x0, #0x0
+ffff800081a323d8:	f942d055 	ldr	x21, [x2, #1440]
+ffff800081a323dc:	91328036 	add	x22, x1, #0xca0
+ffff800081a323e0:	d0ffcc93 	adrp	x19, ffff8000813c4000 <rodata_full>
+ffff800081a323e4:	d0002c14 	adrp	x20, ffff800081fb4000 <gic_data+0x198>
+ffff800081a323e8:	b94ca021 	ldr	w1, [x1, #3232]
+ffff800081a323ec:	cb0002b5 	sub	x21, x21, x0
+ffff800081a323f0:	91030273 	add	x19, x19, #0xc0
+ffff800081a323f4:	9124c294 	add	x20, x20, #0x930
+ffff800081a323f8:	d2800002 	mov	x2, #0x0                   	// #0
+ffff800081a323fc:	d0ffcc97 	adrp	x23, ffff8000813c4000 <rodata_full>
+ffff800081a32400:	14000006 	b	ffff800081a32418 <setup_per_cpu_areas+0xa8>
+ffff800081a32404:	f9429ee3 	ldr	x3, [x23, #1336]
+ffff800081a32408:	11000402 	add	w2, w0, #0x1
+ffff800081a3240c:	f8605863 	ldr	x3, [x3, w0, uxtw #3]
+ffff800081a32410:	8b150063 	add	x3, x3, x21
+ffff800081a32414:	f8205a83 	str	x3, [x20, w0, uxtw #3]
+ffff800081a32418:	2a0103e1 	mov	w1, w1
+ffff800081a3241c:	aa1303e0 	mov	x0, x19
+ffff800081a32420:	97bb76b4 	bl	ffff80008090fef0 <_find_next_bit>
+ffff800081a32424:	b94002c1 	ldr	w1, [x22]
+ffff800081a32428:	6b00003f 	cmp	w1, w0
+ffff800081a3242c:	54fffec8 	b.hi	ffff800081a32404 <setup_per_cpu_areas+0x94>  // b.pmore
+ffff800081a32430:	a94153f3 	ldp	x19, x20, [sp, #16]
+ffff800081a32434:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ffff800081a32438:	f9401bf7 	ldr	x23, [sp, #48]
+ffff800081a3243c:	a8c47bfd 	ldp	x29, x30, [sp], #64
+ffff800081a32440:	d50323bf 	autiasp
+ffff800081a32444:	d65f03c0 	ret
+ffff800081a32448:	b946b283 	ldr	w3, [x20, #1712]
+ffff800081a3244c:	b0000961 	adrp	x1, ffff800081b5f000 <encoding_to_cgt+0x3560>
+ffff800081a32450:	91370021 	add	x1, x1, #0xdc0
+ffff800081a32454:	2a0003e2 	mov	w2, w0
+ffff800081a32458:	d0ffc9a0 	adrp	x0, ffff800081368000 <kallsyms_seqs_of_names+0x110bd0>
+ffff800081a3245c:	9110e000 	add	x0, x0, #0x438
+ffff800081a32460:	f8637821 	ldr	x1, [x1, x3, lsl #3]
+ffff800081a32464:	979d357d 	bl	ffff80008017fa58 <_printk>
+ffff800081a32468:	aa1303e1 	mov	x1, x19
+ffff800081a3246c:	d2840000 	mov	x0, #0x2000                	// #8192
+ffff800081a32470:	97ff275a 	bl	ffff8000819fc1d8 <pcpu_page_first_chunk>
+ffff800081a32474:	36fffaa0 	tbz	w0, #31, ffff800081a323c8 <setup_per_cpu_areas+0x58>
+ffff800081a32478:	2a0003e1 	mov	w1, w0
+ffff800081a3247c:	d0ffc9a0 	adrp	x0, ffff800081368000 <kallsyms_seqs_of_names+0x110bd0>
+ffff800081a32480:	91120000 	add	x0, x0, #0x480
+ffff800081a32484:	979a55cb 	bl	ffff8000800c7bb0 <panic>
+
+Disassembly of section .exit.text:
+
+/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux:     file format elf64-littleaarch64
+
+
+Disassembly of section .head.text:
+
+Disassembly of section .text:
+
+ffff800080308dd8 <percpu_array_map_lookup_elem>:
+ffff800080308dd8:	d503201f 	nop
+ffff800080308ddc:	d503201f 	nop
+ffff800080308de0:	b9404402 	ldr	w2, [x0, #68]
+ffff800080308de4:	b9400021 	ldr	w1, [x1]
+ffff800080308de8:	6b01005f 	cmp	w2, w1
+ffff800080308dec:	54000109 	b.ls	ffff800080308e0c <percpu_array_map_lookup_elem+0x34>  // b.plast
+ffff800080308df0:	b9412403 	ldr	w3, [x0, #292]
+ffff800080308df4:	d538d082 	mrs	x2, tpidr_el1
+ffff800080308df8:	0a030021 	and	w1, w1, w3
+ffff800080308dfc:	91009821 	add	x1, x1, #0x26
+ffff800080308e00:	f8617800 	ldr	x0, [x0, x1, lsl #3]
+ffff800080308e04:	8b020000 	add	x0, x0, x2
+ffff800080308e08:	d65f03c0 	ret
+ffff800080308e0c:	d2800000 	mov	x0, #0x0                   	// #0
+ffff800080308e10:	d65f03c0 	ret
+
+Disassembly of section .rodata.text:
+
+Disassembly of section .init.text:
+
+Disassembly of section .exit.text:

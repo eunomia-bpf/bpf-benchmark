@@ -1,0 +1,64 @@
+
+/workspaces/kprog-raw/atetframe63/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000000042c <filter_file_buf>:
+     42c:      	stp	x30, x19, [sp, #-0x10]!
+     430:      	ldr	w2, [x1]
+     434:      	ldr	w8, [x0, #0x4]
+     438:      	mov	x19, x0
+     43c:      	cbnz	w2, 0x458 <filter_file_buf+0x2c>
+     440:      	and	w9, w8, #0xfffffffe
+     444:      	cmp	w9, #0x24
+     448:      	b.eq	0x458 <filter_file_buf+0x2c>
+     44c:      	mov	x0, xzr
+     450:      	ldp	x30, x19, [sp], #0x10
+     454:      	ret
+     458:      	cmp	w8, #0x25
+     45c:      	b.hi	0x4b8 <filter_file_buf+0x8c>
+     460:      	mov	w9, #0x1                // =1
+     464:      	mov	w10, #0x100             // =256
+     468:      	lsl	x9, x9, x8
+     46c:      	movk	w10, #0x400, lsl #16
+     470:      	tst	x9, x10
+     474:      	b.ne	0x4fc <filter_file_buf+0xd0>
+     478:      	mov	w9, #0x1                // =1
+     47c:      	mov	w10, #0x200             // =512
+     480:      	lsl	x9, x9, x8
+     484:      	movk	w10, #0x800, lsl #16
+     488:      	tst	x9, x10
+     48c:      	b.ne	0x4e0 <filter_file_buf+0xb4>
+     490:      	mov	w9, #0x1                // =1
+     494:      	lsl	x9, x9, x8
+     498:      	tst	x9, #0x3000000000
+     49c:      	b.eq	0x4b8 <filter_file_buf+0x8c>
+     4a0:      	mov	x0, x19
+     4a4:      	bl	0x2fc0 <filter_file_type>
+     4a8:      	ldr	w8, [x19, #0x4]
+     4ac:      	cmp	w8, #0x25
+     4b0:      	b.ls	0x524 <filter_file_buf+0xf8>
+     4b4:      	b	0x548 <filter_file_buf+0x11c>
+     4b8:      	sub	w9, w8, #0x3
+     4bc:      	cmp	w9, #0x2
+     4c0:      	b.hs	0x518 <filter_file_buf+0xec>
+     4c4:      	add	x1, x1, #0x4
+     4c8:      	mov	x0, x19
+     4cc:      	bl	0x1518 <filter_char_buf_equal>
+     4d0:      	ldr	w8, [x19, #0x4]
+     4d4:      	cmp	w8, #0x25
+     4d8:      	b.ls	0x524 <filter_file_buf+0xf8>
+     4dc:      	b	0x548 <filter_file_buf+0x11c>
+     4e0:      	ldr	w0, [x19, #0x10]
+     4e4:      	add	x1, x1, #0x4
+     4e8:      	bl	0x1334 <filter_char_buf_postfix>
+     4ec:      	ldr	w8, [x19, #0x4]
+     4f0:      	cmp	w8, #0x25
+     4f4:      	b.ls	0x524 <filter_file_buf+0xf8>
+     4f8:      	b	0x548 <filter_file_buf+0x11c>
+     4fc:      	ldr	w0, [x19, #0x10]
+     500:      	add	x1, x1, #0x4
+     504:      	bl	0x13fc <filter_char_buf_prefix>
+     508:      	ldr	w8, [x19, #0x4]
+     50c:      	cmp	w8, #0x25
+     510:      	b.ls	0x524 <filter_file_buf+0xf8>
