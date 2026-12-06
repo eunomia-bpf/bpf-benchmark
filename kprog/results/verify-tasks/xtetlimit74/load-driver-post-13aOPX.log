@@ -1,0 +1,7 @@
+x86_kvm_corpus_20261201_164031_677736-post-13aOPX: missing recorded inner shape for map string_postfix_maps
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/xtetlimit74/load_once.py", line 9, in <module>
+    subprocess.run(['python3',str(ROOT/'kprog/verify/inner_shapes.py'),str(RAW/'requests.tsv'),str(RAW/'inner')],check=True,stdin=subprocess.DEVNULL)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '/var/tmp/kprog-worktrees/kprog-xtetlimit74/kprog/verify/inner_shapes.py', '/workspaces/kprog-raw/xtetlimit74/requests.tsv', '/workspaces/kprog-raw/xtetlimit74/inner']' returned non-zero exit status 1.
