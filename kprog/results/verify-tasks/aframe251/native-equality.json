@@ -1,0 +1,169 @@
+{
+  "relation": "X10 == (X9 + 16) modulo 2**64",
+  "true_at_loop_entry": true,
+  "rounds": 4,
+  "native_instruction_count": 6381,
+  "establishing_instructions": [
+    {
+      "P": "0x15b8",
+      "instruction": "sub x9, x10, #0x10"
+    },
+    {
+      "P": "0x16a0",
+      "instruction": "sub x9, x10, #0x10"
+    },
+    {
+      "P": "0x182c",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x19f8",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x1b88",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x1bbc",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x1ce8",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x203c",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x2368",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x2734",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x289c",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x29e0",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x2b04",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x2c20",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x2d44",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x2e60",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x2f84",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x30a0",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x31c4",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x32e0",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x3404",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x3520",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x3644",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x3760",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x3884",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x39a0",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x3ac4",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x3be0",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x3d04",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x3e20",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x3f44",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x4060",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x4184",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x42a0",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x43c4",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x44e0",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x4618",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x4740",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x4864",
+      "instruction": "add x10, x9, #0x10"
+    },
+    {
+      "P": "0x4988",
+      "instruction": "add x10, x9, #0x10"
+    }
+  ],
+  "method": "Conservative forward must analysis; conjunction across all CFG predecessors; entry false; unknown register writes and every BL/BLR invalidate; ADD X10,X9,#16 and SUB X9,X10,#16 establish the bit equality. The equality does not establish matching pointer tags or widths."
+}

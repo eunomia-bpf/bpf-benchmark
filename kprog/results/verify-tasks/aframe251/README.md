@@ -1,0 +1,28 @@
+Tracee caller-state liveness and native equality
+
+Request: arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r.
+Inspection worktree base: 39b266cc2d. Retained B and verification source: de4b93ea1dbcb2986d3dead2c35a4d319871351e. Saved candidate B, its native proof object, BTF records, reconstructed source and aframe249's retained return groups were inspected. Production changes: zero lines. The inspection worktree was dropped after analysis; no background jobs or claims remain.
+
+Retained verdict: refused, processing limit at B36012, processed 16777217, caller/helper frames 464+40 B. Read-only vindex lookup reports one matching indexed load; vlog.py agrees. No regeneration, changed B, bsame comparison, claim, load or diagnostic rerun. Existing verdicts remain attached to their B and source commits.
+
+The complete executable CFG includes 64-bit and 32-bit jumps, with JMP32 unconditional displacement read from its immediate, and treats wide-immediate continuation slots as data. Every edge targets an instruction start. Direct R10-relative accesses are tracked by byte, stopping each forward path at its first read or complete overwrite and each reverse path at reaching writes. These are syntactic paths, not feasibility or dominance proofs. Aliased memory accesses and call memory effects are not included; absence of a direct read does not establish deadness. All 4,383 positive generated-C line records match the reconstructed source; 163 generated-C records have line zero and 26 records name a header.
+
+The 15 normalized incoming caller shapes vary in 13 fields, including fp-192. Exhaustive subsets give 36 minimum distinguishing sets of four fields. One is R8, fp-360, fp-408, fp-416. fp-408 has four value shapes; fp-416 five. fp-360 and fp-376 encode the same two-way grouping, while R8 and fp-192 encode the same grouping in this captured sample. fp-424 and fp-440 have no direct read before overwrite on the analyzed successors. Removing both still leaves all 15 shapes distinct. Thus these two fields alone cannot remove the observed multiplicity. This measures complete captured caller states; it does not establish which fields the checker marks live or precise at a pruning point.
+
+Instruction evidence for live continuations:
+- fp-408 is directly read at B22985, with BTF attribution to the X11 load at native 0x3d10; B22986 tests its sign and B22990..22991 use it again. The nearby B22527 store is not a reaching definition of this slot at B22635. Its 21 reaching writes span earlier native copy rounds, with the last attributed to ADD X10,X9,#16 at 0x3ac4. Shared lowering blocks mean a BTF native label is source attribution, not a unique native execution path.
+- fp-416 is directly read at B22927, then written to fp-376 at B22928. fp-360, fp-376 and fp-312 are read at B22930, B22925 and B22923, respectively. These records are attributed to the store at native 0x3e5c. They transfer retained state across the copy continuation rather than proving disposable temporaries.
+- fp-432 is the helper destination loaded at B22632 and remains live at B22868 before the terminating-byte store. Its 0..16383 and 12288..16383 offsets remain distinct native destination cases.
+
+Native GPR analysis finds only X0, X21 and X23 dead at 0x3cc4; the retained generated source already clears all three. X10 has a real subsequent use at 0x3e60 (MOV X8,X10), X9 at 0x3eb4 (CMP X9,X11), and X27 at 0x3e74 (ADD X12,X27,#24). The analysis conservatively treats every register as used at calls and return and retains unknown explicit operands. It makes no dead-memory or dead-flags claim.
+
+A separate forward must analysis proves X10 == X9 + 16 modulo 2**64 at native 0x3cc4, reaching a fixed point in four rounds. ADD X10,X9,#16 and SUB X9,X10,#16 establish the relation; calls, writes to either operand and unknown operations mentioning either operand invalidate it; predecessor facts meet by conjunction. Earlier initial X10 definitions at 0x1564/0x1590 are paired with SUB X9,X10,#16 at 0x15b8, so the equality is not restricted to the later ADD sites. This establishes a concrete value-rematerialization candidate. The proof covers native bits, not the simulator's pointer tags or register widths; no lowering rewrite is justified yet.
+
+Validation: CFG boundary assertions, complete parent-shape enumeration, exhaustive distinguishing subsets, explicit first-read/reaching-write assertions, reconstructed positive-line matching and the conservative native equality fixed point pass. Scripts and full evidence are retained under /workspaces/kprog-raw/aframe251. native_liveness.py accepts KPROG_WORKTREE for a continuation's parser source.
+
+Counts before -> after (supplied census plus zero landed gains):
+bcc 23/23 -> 23/23; cilium 28/28 -> 28/28; katran 1/1 -> 1/1;
+otel 6/13 -> 6/13; tetragon 66/115 -> 66/115; tracee 139/169 -> 139/169;
+arm64 total 263/349 -> 263/349; named Tracee 0/1 -> 0/1.
+
+Exact next step: restore the de4b93ea1d copy representation in a fresh task worktree while retaining current master changes. Trace the payload, tag and width of native X9/X10 through the shared B22923..23008 continuation and prove when native-bit rematerialization preserves all three. On precisely those paths, canonicalize X10 from X9+16 instead of retaining independent scalar expressions; preserve every native access, fault choice, count, flag and exit. Check rounded caller/helper frames at most 512 B, generate only the named still-refused request, compare with bsame.py, and claim/load each changed B once in a 16 GiB guest. Land only a named gain. The measured-cause endpoint is complete; that tag/width proof and production change remain. External blockers: none. Pending PIDs: none.
