@@ -1,0 +1,634 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 26a1df7b95..aa98de32e4 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -399,10 +399,6 @@ do { \
+ do { \
+     __u64 __a64_mat_value = (VALUE); \
+     __u8 __a64_mat_tag = (TAG); \
+-    /* Group coordinate tags before selecting the numeric base. */ \
+-    __u32 __a64_mat_pair = ((__u32)__a64_mat_tag - ARM64_SIM_TAG_STACK) * \
+-        ((__u32)__a64_mat_tag - ARM64_SIM_TAG_RETURN); \
+-    if (__a64_mat_pair == 0) { \
+     if (__a64_mat_tag == ARM64_SIM_TAG_STACK) { \
+         __u64 __a64_mat_base; \
+         ARM64_SIM_L_STACK_BASE_INTO(__a64_mat_base); \
+@@ -412,7 +408,6 @@ do { \
+         ARM64_SIM_L_RETURN_BASE_INTO(__a64_mat_base); \
+         __a64_mat_value += __a64_mat_base; \
+     } \
+-    } \
+     (OUTPUT) = __a64_mat_value; \
+ } while (0)
+ 
+@@ -915,10 +910,7 @@ do { \
+ 			ARM64_SIM_L_TAG_GET_INTO(__a64_srt_tag,                    \
+ 				KPROG_ARM64_STACK_WORD_INDEX(__a64_srt_index));\
+ 		}                                                          \
+-		/* Both saved scalar tags normalize to zero; keep other byte tags verbatim. */ \
+-        __u32 __a64_srt_outside = ((__u32)__a64_srt_tag - ARM64_SIM_STACK_SAVED_SCALAR) | \
+-            (ARM64_SIM_STACK_SAVED_SCALAR32 - (__u32)__a64_srt_tag); \
+-        (OUTPUT) = __a64_srt_tag * (__a64_srt_outside >> 31);                                             \
++		(OUTPUT) = (__a64_srt_tag == ARM64_SIM_STACK_SAVED_SCALAR || __a64_srt_tag == ARM64_SIM_STACK_SAVED_SCALAR32) ? ARM64_SIM_TAG_SCALAR : __a64_srt_tag;                                             \
+ 	} while (0)
+ 
+ #define ARM64_SIM_L_STACK_READ_TAG(OFF, WIDTH) \
+@@ -939,7 +931,6 @@ do { \
+ #define ARM64_SIM_L_STACK_WRITE_OWNED(OFF, WIDTH, VALUE, TAG)                  \
+ 	do {                                                               \
+ 		__u64 __a64_stw_index = ARM64_SIM_L_STACK_INDEX(OFF);     \
+-		const __u64 __a64_stw_tag_index = __a64_stw_index;         \
+ 		ARM64_SIM_L_STACK_INDEX_OPACITY(__a64_stw_index, (WIDTH));     \
+ 		const __u8 __a64_stw_width = (WIDTH);                           \
+ 		__u64 __a64_stw_value = KPROG_ARM64_APPLY_WIDTH((VALUE), __a64_stw_width);\
+@@ -951,17 +942,17 @@ do { \
+ 			__a64_stack.q[KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index)] = __a64_stw_value;\
+ 			const __u8 __a64_stw_tag = (TAG) == ARM64_SIM_TAG_SCALAR ? ARM64_SIM_STACK_SAVED_SCALAR : (TAG); \
+ 			if (ARM64_SIM_L_STACK_POINTER_TAG(__a64_stw_tag)) \
+-				ARM64_SIM_L_STACK_POINTER_SAVE(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index), __a64_stw_value); \
++				ARM64_SIM_L_STACK_POINTER_SAVE(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index), __a64_stw_value); \
+ 			if ((TAG) == ARM64_SIM_TAG_STACK || (TAG) == ARM64_SIM_TAG_RETURN) { \
+ 				__u64 __a64_stw_payload; \
+ 				ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
+-				ARM64_SIM_L_STACK_PAYLOAD_STORE(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index), __a64_stw_payload); \
++				ARM64_SIM_L_STACK_PAYLOAD_STORE(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index), __a64_stw_payload); \
+ 			}\
+-			ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index), __a64_stw_tag);\
++			ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index), __a64_stw_tag);\
+ 		} else {                                                   \
+-			ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index), (ARM64_SIM_TAG_SCALAR));\
+-			__u64 __a64_stw_last = __a64_stw_tag_index + KPROG_ARM64_STACK_WRITE_LANE_COUNT(__a64_stw_width) - 1U; \
+-			if (KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_last) != KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index)) \
++			ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index), (ARM64_SIM_TAG_SCALAR));\
++			__u64 __a64_stw_last = __a64_stw_index + KPROG_ARM64_STACK_WRITE_LANE_COUNT(__a64_stw_width) - 1U; \
++			if (KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_last) != KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index)) \
+ 				ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_last), (ARM64_SIM_TAG_SCALAR)); \
+ 			KPROG_ARM64_BYTE_AT_INTO(__a64_stack.b[__a64_stw_index], \
+ 				0, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE()); \
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index 1b1414abec..c4fc8f5b33 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -850,8 +850,6 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+             if uses_stack:
+                 # Keep auxiliary stores only for values used by this operation or its successors.
+                 covered = {insn.addr} | (fused - already_fused)
+-                if isinstance(item, tuple) and len(item) > 3:
+-                    covered |= item[3]
+                 reads = set().union(*(stack_accesses.get(pc, dict(reads={None}))['reads']
+                                       for pc in covered))
+                 live_reads = read_offsets if None in reads else reads
+diff --git a/kprog/arm64_map_value_provenance.py b/kprog/arm64_map_value_provenance.py
+index 800ce79d8b..5d3df56940 100644
+--- a/kprog/arm64_map_value_provenance.py
++++ b/kprog/arm64_map_value_provenance.py
+@@ -7,7 +7,7 @@ from collections import deque
+ 
+ def map_value_intervals(isa, insns, bindings, indirect=None, *, context_states=None, entry_pc=None, entry_context=False):
+     shapes = {m['native_symbol']: m['value_size'] for m in bindings
+-              if m.get('map_type') in {2, 6} and m.get('value_offset') is None
++              if m.get('map_type') == 6 and m.get('value_offset') is None
+               and 0 < m.get('value_size', 0) < (1 << 63)}
+     if not insns or not shapes and not entry_context:
+         return {}
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index f5aaa06386..469e817188 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -138,66 +138,15 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+ #define KPROG_ARM64_RANGE_SHAPING_H
+ 
+ #if defined(__bpf__) || defined(__BPF__)
+-/* Keep the saved return and word-9 tags independent; group the other tags in eight-slot words.
+- * The map-value spill in word 9 updates independently of copy-buffer tags.
+- * Slots 16..19 and 20..23 use independent four-slot words. */
++/* Sixteen complete four-bit stack tags share each metadata word. */
+ #undef ARM64_SIM_TAG_STORAGE_BYTES
+ #undef ARM64_SIM_L_TAG_WORD_PTR
+ #undef ARM64_SIM_L_TAG_GET_INTO
+ #undef ARM64_SIM_L_TAG_SET
+-#define ARM64_SIM_L_TAG_EXTRA_WORD(CAPACITY) (2U+(KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)+7U)/8U)
+-#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) ((ARM64_SIM_L_TAG_EXTRA_WORD(CAPACITY)+(KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)>20U))*8U)
+-#define ARM64_SIM_L_TAG_WORD_NUMBER(INDEX) ((__u64)(INDEX)==24ULL ? 0ULL : (__u64)(INDEX)==9ULL ? 1ULL : ((__u64)(INDEX)>>2)==5ULL ? ARM64_SIM_L_TAG_EXTRA_WORD(ARM64_SIM_STACK_BYTES) : 2ULL+((__u64)(INDEX)>>3))
+-#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[ARM64_SIM_L_TAG_WORD_NUMBER(INDEX)*8U])
+-#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); __u32 __ts=(__ti==24ULL || __ti==9ULL) ? 0U : (__ti & ((__ti>>3)==2ULL ? 3U : 7U))*4U; (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti)>>__ts)&15U); } while (0)
+-/* Constant tag-word indexes use one fixed access. Dynamic indexes select
+- * one fixed-offset word before reading it; unrelated words are untouched.
+- * Each update preserves every sibling nibble, including the return tag. */
+-/* Emit the completed zero mask as unsigned arithmetic. Keeping both final
+- * operations together retains their value through backend selection. */
+-#define ARM64_SIM_L_TAG_ZERO_MASK(VALUE) \
+-    (__builtin_constant_p((__u64)(VALUE) == 0ULL) ? \
+-     ((__u64)(VALUE) == 0ULL ? ~0ULL : 0ULL) : \
+-     ({ __u64 __tz=(VALUE); __u64 __to=__tz | (0ULL-__tz); \
+-        asm volatile("%0 >>= 63\n\t%0 += -1" : "+r"(__to)); __to; }))
+-/* Form the selected nibble with fixed-position arithmetic. Partial scalar
+- * stores therefore keep their byte-copy index out of a variable shift. */
+-#define ARM64_SIM_L_TAG_LANE_FACTOR(BIT, SCALE) \
+-    ({ __u64 __lf=1ULL+(SCALE)*(BIT); \
+-       asm volatile("" : "+r"(__lf)); __lf; })
+-#define ARM64_SIM_L_TAG_LANE_MASK(INDEX) \
+-    (15ULL * ARM64_SIM_L_TAG_LANE_FACTOR((((__u64)(INDEX))&1ULL), 15ULL) * \
+-     ARM64_SIM_L_TAG_LANE_FACTOR(((((__u64)(INDEX))>>1)&1ULL), 255ULL) * \
+-     ARM64_SIM_L_TAG_LANE_FACTOR(((((__u64)(INDEX))>>2)&1ULL), 65535ULL))
+-#define ARM64_SIM_L_TAG_SET(INDEX, TAG) \
+-    do { __u64 __ti=(INDEX); \
+-         __u64 __t9=ARM64_SIM_L_TAG_ZERO_MASK(__ti ^ 9ULL); \
+-         __u64 __tr=ARM64_SIM_L_TAG_ZERO_MASK(__ti ^ 24ULL) | __t9; \
+-         __u64 __tg=ARM64_SIM_L_TAG_ZERO_MASK((__ti>>3) ^ 2ULL); \
+-         __u64 __tl=(__ti & 7ULL) & ~(__tg & 4ULL) & ~__tr; \
+-         __u32 __ts=__tl*4U; \
+-         __u64 __tf=ARM64_SIM_L_TAG_ZERO_MASK((__ti>>2) ^ 5ULL); \
+-         __u64 __tn=(((2ULL+(__ti>>3)) & ~__tf) | \
+-             (ARM64_SIM_L_TAG_EXTRA_WORD(ARM64_SIM_STACK_BYTES) & __tf)) & ~__tr; \
+-         __tn |= __t9 & 1ULL; \
+-         __u64 __tb=(__u64)(__u8)(TAG)<<__ts; \
+-         __u64 __tc=ARM64_SIM_L_TAG_LANE_MASK(__tl); \
+-         if (__builtin_constant_p(__tn) && \
+-             __tn < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)/8U) { \
+-             volatile arm64_sim_tag_word *__tp=(arm64_sim_tag_word *)(void *)&__a64_stack_tag[__tn*8U]; \
+-             __u64 __tv=*__tp; \
+-             *__tp=(__tv & ~__tc) | __tb; \
+-         } else { \
+-         _Pragma("unroll") \
+-         for (__u32 __tw=0; __tw<ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)/8U; ++__tw) { \
+-             if (__tn == __tw) { \
+-                 volatile arm64_sim_tag_word *__tp=(arm64_sim_tag_word *)(void *)&__a64_stack_tag[__tw*8U]; \
+-                 __u64 __tv=*__tp; \
+-                 *__tp=(__tv & ~__tc) | __tb; \
+-             } \
+-         } \
+-         } \
+-    } while (0)
++#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) (((KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)+15U)/16U)*8U)
++#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[((__u64)(INDEX)>>4)*8U])
++#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); __u32 __ts=(__ti&15U)*4U; (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti)>>__ts)&15U); } while (0)
++#define ARM64_SIM_L_TAG_SET(INDEX, TAG) do { __u64 __ti=(INDEX); volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(__ti); __u32 __ts=(__ti&15U)*4U; __u64 __tv=*__tp; *__tp=(__tv&~(15ULL<<__ts))|((__u64)(__u8)(TAG)<<__ts); } while (0)
+ /* Architectural bytes live in a private verification map. Typed pointer
+  * representatives remain local so the stock verifier retains their types.
+  * Code addresses (saved link registers) keep a local representative too, so
+@@ -423,7 +372,6 @@ static volatile union {
+ #define ARM64_SIM_L_NONSTACK_GROUPED_MEMSET() \
+     do { \
+         __u8 __a64_fill_byte = (__u8)ARM64_SIM_L_READ_REG(ARM64_X1); \
+-        __u64 __a64_fill_word = (__u64)__a64_fill_byte * 0x0101010101010101ULL; \
+         __u64 __a64_fill_len = ARM64_SIM_L_READ_REG(ARM64_X2); \
+         __u8 *__a64_fill_dst = ARM64_SIM_L_READ_REG_PTR(ARM64_X0); \
+         __u64 __a64_fill_i = 0, __a64_fill_bulk = __a64_fill_len & ~7ULL; \
+@@ -432,14 +380,10 @@ static volatile union {
+             for (__u64 __a64_fill_j = 0; __a64_fill_j < 64; __a64_fill_j += 8) \
+                 ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + __a64_fill_i + __a64_fill_j, ARM64_WIDTH_64, __a64_fill_word); \
+         } \
+-        _Pragma("unroll") \
+-        for (__u64 __a64_fill_j = 0; __a64_fill_j < 56; __a64_fill_j += 8) \
+-            if (__a64_fill_j < (__a64_fill_len & 56ULL)) \
+-                ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + (__a64_fill_len & ~63ULL) + __a64_fill_j, ARM64_WIDTH_64, __a64_fill_word); \
+-        _Pragma("unroll") \
+-        for (__a64_fill_i = 0; __a64_fill_i < 7; ++__a64_fill_i) \
+-            if (__a64_fill_i < (__a64_fill_len & 7ULL)) \
+-                ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + __a64_fill_bulk + __a64_fill_i, ARM64_WIDTH_8, __a64_fill_byte); \
++        for (__u64 __a64_fill_j = 0; __a64_fill_j < (__a64_fill_len & 56ULL); __a64_fill_j += 8) \
++            ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + (__a64_fill_len & ~63ULL) + __a64_fill_j, ARM64_WIDTH_64, __a64_fill_word); \
++        for (__a64_fill_i = 0; __a64_fill_i < (__a64_fill_len & 7ULL); ++__a64_fill_i) \
++            ARM64_SIM_L_STORE_ADDR(__a64_fill_dst + __a64_fill_bulk + __a64_fill_i, ARM64_WIDTH_8, __a64_fill_byte); \
+         ARM64_SIM_L_HELPER_CLOBBERS(); \
+     } while (0)
+ 
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 08368fd822..7d5ff43526 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1250,14 +1250,13 @@ def rematerialize_frame_values(document):
+         uses = refs[slot]
+         stores = [(n, i, l) for n, i, l in uses if store.fullmatch(l)]
+         loads = [(n, i, l) for n, i, l in uses if load.fullmatch(l)]
+-        if not stores or not loads or len(stores) + len(loads) != len(uses):
++        if len(stores) != 1 or not loads or len(stores) + len(loads) != len(uses):
+             continue
+-        expressions = {trace(n, i, int(store.fullmatch(line)[1]), set())
+-                       for n, i, line in stores}
+-        if None in expressions or len(expressions) != 1:
++        n, i, line = stores[0]
++        expression = trace(n, i, int(store.fullmatch(line)[1]), set())
++        if not expression:
+             continue
+-        root, offset, bits = expressions.pop()
+-        store_points = {(n, i) for n, i, _ in stores}
++        root, offset, bits = expression
+         if root == slot or not -(1 << 31) <= offset < (1 << 31):
+             continue
+         # Every path to a reload must pass the spill and retain its frame root.
+@@ -1270,7 +1269,7 @@ def rematerialize_frame_values(document):
+                 continue
+             seen.add((block, state))
+             for j, text in enumerate(blocks[block]['lines']):
+-                if (block, j) in store_points:
++                if (block, j) == (n, i):
+                     state = 1
+                 elif text.lstrip().startswith('ST') and re.search(r'%stack\.' + str(root) + r'(?!\d)', text):
+                     if state:
+@@ -1281,7 +1280,7 @@ def rematerialize_frame_values(document):
+             queue.extend((target, state) for target in blocks[block]['successors'])
+         if not valid:
+             continue
+-        removed.update(store_points)
++        removed.add((n, i))
+         for block, j, text in loads:
+             reg = load.fullmatch(text)[1]
+             debug = re.search(r', debug-location !\d+', text)
+@@ -3007,24 +3006,6 @@ class Arm64RangeProvenance:
+ 
+     def append_access_range(self, lines, index, fused):
+         insn = self.insns[index]
+-        # A native bit test consumes the existing numeric bits. A must-nonstack,
+-        # non-return value has no coordinate base to materialize; retain the
+-        # original TBZ/TBNZ handler and its complete pair of branch outcomes.
+-        if insn.mnemonic in {'tbz', 'tbnz'} and len(insn.operands) == 3:
+-            state = self.nonstack_states.get(insn.addr)
+-            register = self.isa.target_register(insn.operands[0])
+-            if (state is not None and register is not None and
+-                    state.aliases[register] is False and not state.ghost[register]):
+-                base = self.isa.reg_const(insn.operands[0])
+-                lines.extend(['#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE',
+-                              f'#define ARM64_SIM_L_KNOWN_NONSTACK_BASE {base}'])
+-                self.isa.calls.append_insn(lines, insn, self.all_addrs,
+-                            self.next_by_addr.get(insn.addr),
+-                            self.targets_by_addr.get(insn.addr),
+-                            self.rodata_idents, self.reloc_idents)
+-                lines.extend(['#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE',
+-                              '#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)'])
+-                return True
+         if (insn.mnemonic == "bl" and insn.reloc_symbol == "memset"
+                 and insn.addr in self.nonstack_fills):
+             lines.extend([f"	ARM64_SIM_A64_LINK(0x{insn.addr + 4:x}ULL);",
+@@ -5474,7 +5455,7 @@ class Arm64CallReturnShaping:
+             lines.append(f"\tgoto {self.isa.label(insn.addr + 4)};")
+ 
+ 
+-def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reverse=False, _skip_byte=False, _word_copy=True):
++def arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _word_copy=True):
+     """Structure a single-entry native counting loop with its exact induction values."""
+     successors = {i.addr: set() for i in insns}
+     by_addr = {i.addr: n for n, i in enumerate(insns)}
+@@ -5689,8 +5670,7 @@ def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reve
+     # Keep a zero-based byte-copy induction in the numeric iterator. The
+     # dominating masked, nonzero length proves the terminal comparison fits.
+     order, cursor = [], 0
+-    byte_rewrites = []
+-    for n in (() if _skip_byte else range(2, len(insns) - 7)):
++    for n in range(2, len(insns) - 7):
+         if n < cursor:
+             continue
+         body = insns[n:n + 8]
+@@ -5733,7 +5713,6 @@ def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reve
+         # This straight-line predecessor region has no alternate entrances.
+         # Other conditional edges leave it; its CBZ excludes zero before SUB.
+         mask, zero, initialized = None, False, False
+-        nonzero = set()
+         for earlier in reversed(insns[:n - 1]):
+             if earlier.mnemonic == 'mov' and earlier.operands == (counter, 'xzr'):
+                 initialized = True
+@@ -5743,23 +5722,7 @@ def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reve
+                     isa.branch_target(earlier.operands[1]) not in nodes and
+                     isa.branch_target(earlier.operands[1]) <= earlier.addr):
+                 zero = True
+-            nonzero = {r for r in nonzero if not writes_reg(earlier, isa.reg_const(r))}
+-            if (earlier.mnemonic == 'cbz' and
+-                    not earlier.addr < isa.branch_target(earlier.operands[1]) <= bounddef.addr):
+-                nonzero.add(earlier.operands[0])
+             if writes_reg(earlier, isa.reg_const(length)):
+-                if earlier.mnemonic == 'csel' and len(earlier.operands) == 4:
+-                    k = by_addr[earlier.addr]
+-                    literal, comparison = insns[k - 2:k] if k >= 2 else (None, None)
+-                    src, cap, condition = earlier.operands[1:]
+-                    if (literal is not None and condition in {'lo', 'cc'} and src in nonzero and src != cap and
+-                            literal.mnemonic == 'mov' and literal.operands[0] == cap and
+-                            literal.operands[1].startswith('#') and
+-                            comparison.mnemonic == 'cmp' and
+-                            comparison.operands == (src, literal.operands[1]) and
+-                            comparison.addr not in incoming and earlier.addr not in incoming):
+-                        mask = isa.parse_imm(literal.operands[1])
+-                        zero = True
+                 if (earlier.mnemonic == 'and' and len(earlier.operands) == 3 and
+                         earlier.operands[0] == length and earlier.operands[2].startswith('#')):
+                     mask = isa.parse_imm(earlier.operands[2])
+@@ -5772,7 +5735,6 @@ def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reve
+             continue
+         enc = isa.encode(compare, {}, {})
+         order.extend(range(cursor, n))
+-        rewrite_start = len(order)
+         order.extend(['#if defined(__bpf__) || defined(__BPF__)',
+                       '{ int __a64_path_iter;',
+                       f'bpf_for(__a64_path_iter, 0, {mask}) {{'])
+@@ -5787,211 +5749,9 @@ def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reve
+         order.extend(['}', f'goto {isa.label(exit_pc)};', '}', '#else'])
+         order.extend(range(n, n + 8))
+         order.append('#endif')
+-        byte_rewrites.append((n, n + 8, order[rewrite_start:]))
+         cursor = n + 8
+     if order:
+-        # Independent native loops keep their own exact induction plans.
+-        # Replace only an untouched contiguous native region in that plan;
+-        # overlapping representations retain the existing byte-copy plan.
+         order.extend(range(cursor, len(insns)))
+-        prior = arm64_counted_region_plan(
+-            insns, isa=isa, incoming=incoming, predecessors=predecessors,
+-            _skip_reverse=_skip_reverse, _skip_byte=True)
+-        for begin, end, replacement in byte_rewrites:
+-            original = list(range(begin, end))
+-            matches = [k for k in range(len(prior) - len(original) + 1)
+-                       if prior[k:k + len(original)] == original]
+-            if len(matches) != 1:
+-                return order
+-            k = matches[0]
+-            prior[k:k + len(original)] = replacement
+-        return prior
+-
+-    # Derive both indices of a reverse byte copy from the numeric iterator.
+-    # The native ANDS supplies the exact nonzero byte count on this path.
+-    for n in (() if _skip_reverse else range(len(insns) - 14)):
+-        body = insns[n:n + 15]
+-        if [i.mnemonic for i in body] != [
+-                'ands', 'b.eq', 'add', 'mov', 'mov', 'sub', 'lsr', 'cmp',
+-                'b.hi', 'ldrb', 'sub', 'strb', 'add', 'cmp', 'b.ne']:
+-            continue
+-        mask, zero, base, init, count, pre, shift, guard, fail, load, dec, store, step, compare, back = body
+-        value, index, counter, bound = mask.operands[0], pre.operands[0], init.operands[0], count.operands[0]
+-        if (not value.startswith('w') or not index.startswith('w') or
+-                not counter.startswith('x') or not bound.startswith('w') or
+-                mask.operands[2:] != ('#0xff',) or
+-                base.operands != (index, index, value) or
+-                init.operands != (counter, 'xzr') or count.operands != (bound, value) or
+-                pre.operands != (index, index, '#0x1') or
+-                shift.operands != (value, index, '#8') or
+-                guard.operands != (value, '#0x7c') or
+-                dec.operands != pre.operands or
+-                step.operands != (counter, counter, '#0x1') or
+-                compare.operands != ('x' + bound[1:], counter) or
+-                isa.branch_target(back.operands[0]) != shift.addr or
+-                isa.branch_target(zero.operands[0]) in {i.addr for i in body[2:]} or
+-                any(b.addr != a.addr + 4 for a, b in zip(body, body[1:]))):
+-            continue
+-        src = re.fullmatch(r'\[(x\d+), ' + re.escape(index) + r', uxtw\]', load.operands[1])
+-        dst = re.fullmatch(r'\[(x\d+), ' + re.escape(counter) + r'\]', store.operands[1])
+-        regs = {isa.reg_const(r) for r in (value, index, counter, bound)}
+-        if (len(regs) != 4 or not src or not dst or
+-                load.operands[0] != value or store.operands[0] != value or
+-                any(isa.reg_const(m.group(1)) in regs for m in (src, dst)) or
+-                isa.branch_target(fail.operands[0]) in {i.addr for i in body[2:]}):
+-            continue
+-        entries = reverse[base.addr] & live
+-        valid_entries = {zero.addr}
+-        for pc in entries - valid_entries:
+-            k = by_addr[pc]
+-            edge, literal = insns[k], insns[k - 1]
+-            if (edge.mnemonic == 'b' and isa.branch_target(edge.operands[0]) == base.addr and
+-                    literal.mnemonic == 'mov' and literal.operands == (value, '#0xff') and
+-                    literal.addr + 4 == edge.addr and (reverse[pc] & live) == {literal.addr} and
+-                    pc not in incoming):
+-                valid_entries.add(pc)
+-        if (entries != valid_entries or
+-                predecessors.get(base.addr, set()) - valid_entries):
+-            continue
+-        if any((reverse[i.addr] & live) !=
+-               ({pre.addr, back.addr} if i == shift else {body[k - 1].addr}) or
+-                predecessors.get(i.addr, set()) -
+-                ({pre.addr, back.addr} if i == shift else {body[k - 1].addr})
+-               for k, i in enumerate(body[3:], 3)):
+-            continue
+-        enc = isa.encode(compare, {}, {})
+-        order = []
+-        order.extend(['#if defined(__bpf__) || defined(__BPF__)',
+-                      '{ __u32 __a64_reverse_start = (__u32)ARM64_SIM_L_READ_REG(' + isa.reg_const(index) + ');',
+-                      'int __a64_reverse_iter;',
+-                      'bpf_for(__a64_reverse_iter, 0, (__u32)ARM64_SIM_L_READ_REG(' + isa.reg_const(bound) + ')) {'])
+-        order.append(('header', n + 6,
+-                      f'ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(index)}, (__u32)(__a64_reverse_start - (__u32)__a64_reverse_iter), ARM64_WIDTH_32); '
+-                      f'ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, (__u32)__a64_reverse_iter, ARM64_WIDTH_64);'))
+-        order.extend(range(n + 7, n + 13))
+-        order.append(('branch', n + 13,
+-                      f'ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});'))
+-        order.append(('branch', n + 14,
+-                      f'if (!ARM64_SIM_L_EVAL_COND(ARM64_COND_NE)) goto {isa.label(back.addr + 4)};'))
+-        order.extend(['}', f'goto {isa.label(back.addr + 4)};', '}', '#else'])
+-        order.extend(range(n + 6, n + 15))
+-        order.append('#endif')
+-        prior = arm64_counted_region_plan(insns, isa=isa, incoming=incoming,
+-                                          predecessors=predecessors, _skip_reverse=True,
+-                                           _skip_byte=_skip_byte)
+-        original = list(range(n + 6, n + 15))
+-        for k in range(len(prior) - len(original) + 1):
+-            if prior[k:k + len(original)] == original:
+-                return prior[:k] + order + prior[k + len(original):]
+-
+-    # The compact memcpy loop advances X by eight and compares its next
+-    # W position. A native clamp proves the W comparison cannot wrap.
+-    for n in range(len(insns) - 6):
+-        init, load, store, step, temp, compare, back = insns[n:n + 7]
+-        if ([i.mnemonic for i in insns[n:n + 7]] !=
+-                ['mov', 'ldr', 'str', 'add', 'add', 'cmp', 'b.ls']):
+-            continue
+-        counter, value = init.operands[0], load.operands[0]
+-        reg = isa.reg_const(counter)
+-        if (not counter.startswith('x') or init.operands != (counter, 'xzr')
+-                or len(load.operands) != 2 or len(store.operands) != 2
+-                or not value.startswith('x') or store.operands[0] != value
+-                or step.operands != (counter, counter, '#0x8')
+-                or len(temp.operands) != 3 or not temp.operands[0].startswith('w')
+-                or isa.reg_const(temp.operands[0]) != isa.reg_const(value)
+-                or not temp.operands[1].startswith('w')
+-                or isa.reg_const(temp.operands[1]) != reg
+-                or temp.operands[2] != '#0x8'
+-                or len(compare.operands) != 2
+-                or compare.operands[0] != temp.operands[0]
+-                or not compare.operands[1].startswith('w')
+-                or isa.branch_target(back.operands[0]) != load.addr
+-                or any(b.addr != a.addr + 4 for a, b in zip(insns[n:n + 6], insns[n + 1:n + 7]))):
+-            continue
+-        bound_reg = isa.reg_const(compare.operands[1])
+-        if bound_reg in {reg, isa.reg_const(value)}:
+-            continue
+-        memory_ok = True
+-        for op in (load, store):
+-            mem = re.fullmatch(r'\[(x\d+), ' + re.escape(counter) + r'\]', op.operands[1])
+-            if (not mem or isa.reg_const(mem.group(1)) in
+-                    {reg, isa.reg_const(value), bound_reg}):
+-                memory_ok = False
+-        body = {i.addr for i in insns[n + 1:n + 7]}
+-        if (not memory_ok or any((reverse[pc] & live) - body - {init.addr} for pc in body)
+-                or any(pc in incoming for pc in body if pc != load.addr)):
+-            continue
+-        upper = 4095
+-        seen, pending, valid = set(), [init.addr], True
+-        while pending and valid:
+-            pc = pending.pop()
+-            if pc in seen:
+-                continue
+-            seen.add(pc)
+-            preds = reverse[pc] & live
+-            if not preds or pc == insns[0].addr:
+-                valid = False
+-                break
+-            for pred in preds:
+-                i = insns[by_addr[pred]]
+-                if (i.mnemonic == 'mov' and len(i.operands) == 2
+-                        and i.operands[0] == compare.operands[1]
+-                        and i.operands[1].startswith('#')
+-                        and 0 <= isa.parse_imm(i.operands[1]) <= upper):
+-                    continue
+-                if (i.mnemonic in {'b.lo', 'b.cc'} and by_addr[pred]
+-                        and isa.branch_target(i.operands[0]) == pc):
+-                    test = insns[by_addr[pred] - 1]
+-                    if (test.mnemonic == 'cmp' and len(test.operands) in {2, 3}
+-                            and test.operands[0] == compare.operands[1]
+-                            and test.operands[1].startswith('#')
+-                            and 0 < isa.parse_shifted_imm(test.operands, 1) <= upper + 1
+-                            and reverse[pred] & live == {test.addr}
+-                            and pred not in incoming):
+-                        continue
+-                if writes_reg(i, bound_reg):
+-                    valid = False
+-                    break
+-                pending.append(pred)
+-        if not valid:
+-            continue
+-        order = list(range(n + 1))
+-        order.extend(['#if defined(__bpf__) || defined(__BPF__)', '{'])
+-        # Peel sixteen native iterations at their exact byte offsets. Each
+-        # iteration retains load-before-store ordering, both register updates,
+-        # the 32-bit CMP flags and the original stopping condition. No length
+-        # restriction is added: longer copies continue in the numeric iterator.
+-        from dataclasses import replace
+-        for offset in range(0, 128, 8):
+-            for native in (load, store, step, temp, compare):
+-                if native in (load, store):
+-                    base = native.operands[1][1:].split(',')[0]
+-                    native = replace(native, operands=(native.operands[0],
+-                                                       f'[{base}, #{offset}]'))
+-                enc = isa.encode(native, {}, {})
+-                order.append(
+-                    f'ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, '
+-                    f'{enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});')
+-            order.append(
+-                f'if (!ARM64_SIM_L_EVAL_COND(ARM64_COND_LS)) goto {isa.label(back.addr + 4)};')
+-        order.extend(['int __a64_path_iter;',
+-                      f'__u32 __a64_copy_length = (__u32)ARM64_SIM_L_READ_REG({bound_reg});',
+-                      '__u32 __a64_copy_iterations = __a64_copy_length >> 3;',
+-                      'bpf_for(__a64_path_iter, 16, __a64_copy_iterations) {'])
+-        # The body copies at 0,8,...,8*(max(1,length/8)-1).
+-        # Keep the native comparison and its final register/flag state.
+-        order.append(('header', n + 1,
+-                      f'ARM64_SIM_L_WRITE_REG_WIDTH({reg}, (__u64)__a64_path_iter * 8ULL, ARM64_WIDTH_64);'))
+-        order.extend(range(n + 2, n + 5))
+-        enc = isa.encode(compare, {}, {})
+-        order.append(('branch', n + 5,
+-                      f'ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});'))
+-        order.append(('branch', n + 6,
+-                      f'if (!ARM64_SIM_L_EVAL_COND(ARM64_COND_LS)) goto {isa.label(back.addr + 4)};'))
+-        order.extend(['}', f'goto {isa.label(back.addr + 4)};', '}', '#else'])
+-        order.extend(range(n + 1, n + 7))
+-        order.append('#endif')
+-        order.extend(range(n + 7, len(insns)))
+         return order
+ 
+     # A native stride-eight copy can use the existing numeric iterator when
+@@ -6207,99 +5967,6 @@ def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reve
+     return list(range(len(insns)))
+ 
+ 
+-def arm64_copy_tail_entries(insns, *, isa, incoming, predecessors):
+-    """Select the exact native 4/2/1-byte tail sequence once per entry."""
+-    rewrites = {}
+-    for n in range(1, len(insns) - 17):
+-        body = insns[n:n + 18]
+-        if [i.mnemonic for i in body] != [
+-                'tbnz', 'tbnz', 'tbz', 'b', 'add', 'ldr', 'str', 'orr',
+-                'tbz', 'add', 'ldrh', 'strh', 'add', 'tbz', 'add',
+-                'ldrb', 'strb', 'b']:
+-            continue
+-        if any(i.reloc_symbol or i.source_pointer for i in body):
+-            continue
+-        exit_pc = isa.branch_target(body[17].operands[0])
+-        target = lambda k: body[k].operands[-1]
+-        expected = [
+-            ('w8', '#0x2', target(0)), ('w8', '#0x1', target(1)),
+-            ('w8', '#0x0', target(2)), (target(3),),
+-            ('x11', 'sp', '#0x68'), ('w10', '[x2, w9, uxtw]'),
+-            ('w10', '[x11, w9, uxtw]'), ('w9', 'w9', '#0x4'),
+-            ('w8', '#0x1', target(8)), ('x11', 'sp', '#0x68'),
+-            ('w10', '[x2, w9, uxtw]'), ('w10', '[x11, w9, uxtw]'),
+-            ('w9', 'w9', '#0x2'), ('w8', '#0x0', target(13)),
+-            ('x10', 'sp', '#0x68'), ('w8', '[x2, w9, uxtw]'),
+-            ('w8', '[x10, w9, uxtw]'), (target(17),)]
+-        def same_operands(actual, wanted):
+-            return len(actual) == len(wanted) and all(
+-                isa.parse_imm(a) == isa.parse_imm(b)
+-                if a.startswith('#') and b.startswith('#') else a == b
+-                for a, b in zip(actual, wanted))
+-        if any(not same_operands(i.operands, ops) for i, ops in zip(body, expected)):
+-            continue
+-        if (any(b.addr != a.addr + 4 for a, b in zip(body, body[1:])) or
+-                [isa.branch_target(target(k)) for k in (0, 1, 2, 3, 8, 13)] !=
+-                [body[4].addr, body[9].addr, exit_pc, body[14].addr,
+-                 body[2].addr, exit_pc]):
+-            continue
+-        nodes = {i.addr for i in body}
+-        if exit_pc in nodes or any(
+-                predecessors.get(i.addr, set()) - nodes for i in body[1:]):
+-            continue
+-        # Dispatch only on the native residual bits. Keep the incoming index
+-        # in its bounded register instead of cloning the tail for every index.
+-        # Each selected sequence performs exactly the native 4/2/1-byte accesses
+-        # and retains every architectural register update.
+-        lines = ['{', 'switch ((__u32)ARM64_SIM_L_READ_REG(ARM64_X8) & 7U) {']
+-        def emit(i):
+-            if i.mnemonic in {'ldr', 'ldrh', 'ldrb'}:
+-                # The embedded load continues at its adjacent selected store.
+-                enc = isa.encode(i, {}, {})
+-                lines.extend([
+-                    f'\t/* 0x{i.addr:x}: {isa.c_comment(i.raw)} */',
+-                    f'\tARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, '
+-                    f'{enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});',
+-                ])
+-            elif i.mnemonic in {'str', 'strh', 'strb'}:
+-                # The matched block sets the destination to SP + 0x68 immediately
+-                # before its load/store pair. Lower that known stack coordinate
+-                # directly; do not redispatch the destination's register tag.
+-                # UXTW and the current architectural W9 retain the native index,
+-                # including ORR's behavior for an arbitrary incoming index.
+-                width = {'str': 4, 'strh': 2, 'strb': 1}[i.mnemonic]
+-                value_reg = 'ARM64_X8' if width == 1 else 'ARM64_X10'
+-                lines.extend([
+-                    f'\t/* 0x{i.addr:x}: {isa.c_comment(i.raw)} */',
+-                    '\tARM64_SIM_L_STACK_WRITE(__a64_sp + 0x68 + '
+-                    '(__u32)ARM64_SIM_L_READ_REG(ARM64_X9), '
+-                    f'{width}, ARM64_SIM_L_READ_REG({value_reg}));',
+-                ])
+-            else:
+-                isa.calls.append_insn(lines, i, nodes | {exit_pc}, None, None, {}, {})
+-        for bits in range(8):
+-            lines.append(f'case {bits}U: {{')
+-            for mask, block, count in ((4, 4, 4), (2, 9, 4), (1, 14, 3)):
+-                if bits & mask:
+-                    for i in body[block:block + count]:
+-                        emit(i)
+-            lines.extend([f'goto {isa.label(exit_pc)};', '}'])
+-        lines.extend(['}', '}'])
+-        emit(body[0])
+-        rewrites[n] = ('branch', n, '\n'.join(lines), nodes)
+-    return rewrites
+-
+-
+-def arm64_counted_region_plan(insns, *, isa, incoming, predecessors,
+-                              _skip_reverse=False, _skip_byte=False, _word_copy=True):
+-    plan = _arm64_counted_region_plan(
+-        insns, isa=isa, incoming=incoming, predecessors=predecessors,
+-        _skip_reverse=_skip_reverse, _skip_byte=_skip_byte, _word_copy=_word_copy)
+-    entries = arm64_copy_tail_entries(insns, isa=isa, incoming=incoming,
+-                                     predecessors=predecessors)
+-    return [entries.get(item, item) if isinstance(item, int) else item for item in plan]
+-
+-
+ def machine_control_dependencies(blocks):
+     """Find branch controls with the immediate postdominator tree."""
+     exit_node = object()

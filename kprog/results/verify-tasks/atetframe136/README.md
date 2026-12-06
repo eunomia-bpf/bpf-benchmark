@@ -1,0 +1,25 @@
+Arm64 Tetragon post-BZEDvA: source frame growth measurement.
+
+The retained c78eb7d4bd B remains refused at B316 after 575 processed instructions. The direct frame access is -632 and the frame is 672 bytes. The retained 7f38dc1d02 B has a 472-byte frame. No retained B was loaded again and this task made no new checker load or claim.
+
+0f7d290a8f is the only generation commit in the master interval from 7f38dc1d02 to the task start. On the restored chain, omitting its generation changes reduces the frame from 672 to 576 bytes: local storage decreases by 40 bytes and seven 8-byte spill cells account for 56 bytes. This commit contributes 96 bytes in that controlled comparison. With those changes absent, omitting a9344e35ea ordinary-array facts while retaining c78eb7d4bd address reconstruction yields 464 bytes. Adding ordinary-array facts contributes 112 frame bytes. The reconstruction-only frame differs from the retained 472-byte baseline by -8 bytes. The measured chain therefore accounts for the entire 200-byte net change. The ordinary-array comparison adds fourteen spill cells: nominal spill object bytes rise from 290 to 408, while alignment padding falls from six bytes to zero, giving the 112-byte frame difference. The master change adds seven more 8-byte spill cells and 40 local metadata bytes. Relative to the retained baseline, reconstruction saves eight bytes, ordinary-array facts add 112, and the master change adds 96.
+
+| Source measurement | Frame bytes | Instructions | Local cells | Spill cells |
+|---|---:|---:|---:|---:|
+| retained_base | 472 | 236090 | retained object | retained object |
+| retained_current_chain | 672 | 191934 | 19 | 58 |
+| tag_block_only | 592 | 176244 | 19 | 53 |
+| without_base_delta | 576 | 151770 | 19 | 51 |
+| without_array_facts | 464 | 236140 | 19 | 37 |
+
+Replacing only the packed-tag representation block with the earlier block reduces the frame from 672 to 592 bytes: local cells retain their count of 19 while their bytes decrease from 208 to 168; spill cells decrease from 58 (464 bytes) to 53 (424 bytes). Iteration plans are identical across the source interval, and the new noncoordinate bit-test rule has zero eligible instructions in this request. These are frame measurements, with no new checker verdict. A same-B comparison retains its existing indexed verdict.
+
+The nearest emitted source record at B314/B316 is P0x4c, ldur w23, [x22, #63]. MIR label evidence for the first store also includes arm64_l_58, and the ordinary-array provenance identifies the map lookup at P0x58. Its payload component is storage 112: 94 stores and 38 reads. The existing frame-root tracer recognizes ten stores (six from root 13, four from root 15), and leaves 84 without that proof. The 20 current objects below -512 include ten components without a scalar-only proof; current-deep-components.json records their counts; deep-component-origins.json adds nearby native labels. The added ordinary-array facts cover 9,562 pointer facts at 3,039 instructions; array-fact-diff.json records the P0x558 saved cells and X19 origin. Native proof objects of the retained base, retained current chain and all completed diagnostics have identical SHA-256 values.
+
+Generation used this task worktree, ARM64 target BTF, CPUs 8-19 and a generation-only 6 GiB memory limit. Source patches identify both diagnostic configurations. Executable comparison is recorded with bsame.py. Raw logs, objects, identities, captures and measurements remain under /workspaces/kprog-raw/atetframe136 and /var/tmp/kprog-tmp/atetframe136; raw outputs are on the PVC. Captured MIR is a compiler intermediate.
+
+The exact historical source probe was stopped after the changed-source measurements completed; its retained 472-byte B supplies that baseline without another load. Its process list and reason are recorded in stopped-exact-source-probe.json. The restored candidate chain was saved and dropped without landing. Production commits in this task worktree: 648cc1059d Restore compact arm64 provenance lowering on current source; 4e0d9df475 Carry ordinary array pointer facts through arm64 save and restore; 68d79ac610 Reconstruct equivalent arm64 address spills across reaching stores. The candidates follow the design sentence describing faithful ISA interpreter specialization followed by the standard static checker. No production change was landed by this task.
+
+Named counts: Tetragon 0/1 -> 0/1. BCC, Cilium, Katran, OTel, Tracee each 0/0 -> 0/0. Conditional fifteen unchanged.
+
+Exact next step: Implement compact destination-local tag storage and allocate the ordinary-array provenance spill components within 512 bytes on current master with the restored chain. Keep all tag values, sibling nibbles and native payloads unchanged. Use frame-comparison.json and current-deep-components.json to remove the measured excess; generate only post-BZEDvA, compare with retained B, and claim and load each changed B once on a 16 GiB guest. Land only when the named request gains. Conditional fifteen remain unchanged.
