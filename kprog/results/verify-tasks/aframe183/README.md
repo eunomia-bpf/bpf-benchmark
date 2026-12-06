@@ -1,0 +1,17 @@
+Arm64 refused-request collection aframe183
+
+Collected the completed aframe180 refresh of 18 Tracee requests at landed source and verification commit aa16b20cc85dd01d59865685080d5d5ba25441ab. The predecessor receipt commits are 94fe163b2d, 36e0d6534f, 1f88424f07 and 795a87476e. All 14 batches returned. The final cohort has 17 refusals and one generation error: 15 first loads and two retained indexed refusals. This session performed zero B generations, claims or loads and made no production change.
+
+The census is the aframe180 before set plus acceptances from this cohort: 261/349 before and 261/349 after. counts.tsv records every application. This is a pinned cohort update, with acceptance provenance retained in aframe180/before.json; it does not claim a new all-source census.
+
+vlog-summary.tsv records each unique first load. instruction-evidence.json binds every refusal to its B hash, canonical index key, source/verification commit, checker log, processed count, instruction context and P identity. programs.tsv gives the request-level lookup. Fifteen requests report interval bounds; two report the processing limit. post-XNsb6b reuses post-NgKbN3's indexed refusal, and post-dAr0f5 reuses post-X3O2c5's indexed refusal. These two requests were not loaded again.
+
+source-map.json maps all 17 refusal locations to their retained BTF source anchors, including native object hashes and entries. The mapper reconstructs source text from the retained proof and original native request, without compiling B; the render sources match the pinned source. All 17 named source lines match exactly. The full source-line match counts are retained as measured. These are BTF source anchors, not a determination that P has a semantic defect. For the two processing-limit verdicts, the recorded index is the final visited instruction. The mapping script initially stopped on an absent metadata section field; the completed script reads the program section from retained B. Both mapping logs remain.
+
+post-Lm0pa5 produced no completed B. Its generation log records LLVM ERROR: out of memory / Allocation failed, opt-18 -passes=function(simplifycfg),default<O2>, process return -6. Its P entry is syscall__execve_enter. The generation-only bound was 6 GiB; no new generation attempt was made here.
+
+Completed work: collection, log summaries, input identity checks, B/P source anchors and census update. No verification jobs remain. Predecessor HTTP listener PID 108476 was still present at collection; it belongs to aframe180 and has no scheduled completion, so it was left for its owner. Mapping process 137912 exited after all 17 mappings.
+
+Exact next step: Use instruction-evidence.json and source-map.json to assign the 15 interval-bound refusals to their recorded BTF source anchors; investigate processing-state growth for post-HZ4h1r at B22095 / P0x3840 and post-t69qvy at B7581 / P0x1a34. Continue bounded frontend allocation work for post-Lm0pa5: opt-18 function(simplifycfg),default<O2> reported out of memory under the generation-only 6 GiB bound. Make each compiler change in a fresh task worktree, generate only named requests without retained acceptance, compare with the recorded B, and load a different, newly reserved B once. post-xKDiTz remains outside this cohort under agenerr12.
+
+Blockers: no collection blocker. post-Lm0pa5 needs a frontend memory change before it can produce B. post-xKDiTz is excluded under its existing reservation.
