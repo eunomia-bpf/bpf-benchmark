@@ -1,0 +1,18 @@
+diff --git a/kprog/formal/oracles/test_x86_imul_memory_frame_host.c b/kprog/formal/oracles/test_x86_imul_memory_frame_host.c
+index f50a38622e..07294e8823 100644
+--- a/kprog/formal/oracles/test_x86_imul_memory_frame_host.c
++++ b/kprog/formal/oracles/test_x86_imul_memory_frame_host.c
+@@ -41,11 +41,11 @@ static __attribute__((noinline,noclone)) void simulate(struct observation *out,u
+  __x86_native_stack_base=(__u64)(long)&native_stack[512];
+  for(unsigned reg=0;reg<16;reg++)X86_SIM_L_WRITE_REG_WIDTH(reg,seed(reg),X86_WIDTH_64);
+  __x86_rsp.ptr=(void *)(long)-512;
+- X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDX,(void *)&__x86_stack_mem.b[160],X86_SIM_TAG_STACK);
++ X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDX,(void *)(long)(160-512),X86_SIM_TAG_STACK);
+  X86_SIM_L_WRITE_REG_WIDTH(X86_R8,2,X86_WIDTH_64);
+  unsigned base=profile==1?X86_RSP:X86_RDI;
+  if(profile==0)X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI,&heap[256],X86_SIM_TAG_SCALAR);
+- if(profile==2)X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI,(void *)&__x86_stack_mem.b[160],X86_SIM_TAG_STACK);
++ if(profile==2)X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI,(void *)(long)(160-512),X86_SIM_TAG_STACK);
+  if(dst!=X86_RSP&&dst!=X86_RDX&&dst!=base&&dst!=X86_R8)X86_SIM_L_WRITE_REG_WIDTH(dst,left,X86_WIDTH_64);
+  unsigned width=flags?flags:8,index=index_mode?X86_R8:X86_REG_NONE,scale=index_mode?index_mode-1:0;
+  unsigned offset=(profile==0?256:profile==1?0:160)+displacement+(index_mode?(2U<<scale):0);
