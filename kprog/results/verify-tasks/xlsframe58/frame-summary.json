@@ -1,0 +1,90 @@
+{
+  "request": "post-LSEu4v",
+  "object": "/workspaces/kprog-raw/xlsframe43/packed-tags/LSEu4v.map-ext.bpf.o",
+  "object_sha256": "3d3aea858e6704bbb17f26909b4a349551828f8e46c76948855b022c41d3d42a",
+  "verification_source": "7a8d11b55502d451e10b9d29558e1a1c09f3d059",
+  "functions": [
+    {
+      "function": "x86_sim_bpf_copy_scalar8_iter",
+      "section": ".text",
+      "instructions": 44,
+      "frame_bytes": 16,
+      "rounded": 32,
+      "direct_offsets": 2,
+      "deepest_offsets": [
+        {
+          "offset": -16,
+          "stores": 2,
+          "loads": 1,
+          "kinds": {
+            "unknown": 2
+          }
+        },
+        {
+          "offset": -9,
+          "stores": 1,
+          "loads": 2,
+          "kinds": {
+            "constant": 1
+          }
+        }
+      ],
+      "one_local_expression_offsets": [
+        -9
+      ],
+      "frame_address_definitions": 8
+    },
+    {
+      "function": "trusted_x86_x86_sim_xdp",
+      "section": "kprobe/trusted",
+      "instructions": 728095,
+      "frame_bytes": 464,
+      "rounded": 480,
+      "direct_offsets": 57,
+      "deepest_offsets": [
+        {
+          "offset": -464,
+          "stores": 5,
+          "loads": 5,
+          "kinds": {
+            "unknown": 5
+          }
+        },
+        {
+          "offset": -448,
+          "stores": 2791,
+          "loads": 6338,
+          "kinds": {
+            "constant": 1,
+            "unknown": 2790
+          }
+        },
+        {
+          "offset": -440,
+          "stores": 49,
+          "loads": 64,
+          "kinds": {
+            "constant": 20,
+            "slot": 8,
+            "unknown": 21
+          }
+        },
+        {
+          "offset": -432,
+          "stores": 291,
+          "loads": 261,
+          "kinds": {
+            "unknown": 125,
+            "constant": 60,
+            "slot": 106
+          }
+        }
+      ],
+      "one_local_expression_offsets": [],
+      "frame_address_definitions": 2388
+    }
+  ],
+  "rounded_combined_frame": 512,
+  "rewrite_applied": false,
+  "limitation": "Final MIR and its predecessor MIR were removed. ELF observations do not establish frame alias or lifetime safety for a source transformation."
+}

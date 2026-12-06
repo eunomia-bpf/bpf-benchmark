@@ -1,0 +1,50 @@
+{
+  "request": "post-LSEu4v",
+  "cases": [
+    {
+      "byte": 0,
+      "shift": 0,
+      "inequivalence": "unsat"
+    },
+    {
+      "byte": 1,
+      "shift": 8,
+      "inequivalence": "unsat"
+    },
+    {
+      "byte": 2,
+      "shift": 16,
+      "inequivalence": "unsat"
+    },
+    {
+      "byte": 3,
+      "shift": 24,
+      "inequivalence": "unsat"
+    },
+    {
+      "byte": 4,
+      "shift": 32,
+      "inequivalence": "unsat"
+    },
+    {
+      "byte": 5,
+      "shift": 40,
+      "inequivalence": "unsat"
+    },
+    {
+      "byte": 6,
+      "shift": 48,
+      "inequivalence": "unsat"
+    },
+    {
+      "byte": 7,
+      "shift": 56,
+      "inequivalence": "unsat"
+    }
+  ],
+  "equivalent_for_all_words_and_source_w": true,
+  "byte_order": "little endian",
+  "volatile_observations_changed": false,
+  "production_rewrite_applied": false,
+  "remaining": "Restore or regenerate final MIR; replace each packed-word read/modify/write with a byte store at its byte offset; retain initialization and original reads; measure allocated frame and obtain a first indexed verdict for each changed B."
+}
