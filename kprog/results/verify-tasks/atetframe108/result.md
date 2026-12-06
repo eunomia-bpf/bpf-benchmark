@@ -1,4 +1,4 @@
-Arm64 post-JJoagQ: pending.
+Arm64 post-JJoagQ: completed.
 
 Tetragon named cohort: 0/1 accepted before; 0/1 after at landed source. BCC, Cilium, Katran, OTel and Tracee: 0 named requests each before and after. Fourteen other requests remain for generation after a gained post-JJoagQ verdict lands.
 
@@ -16,7 +16,21 @@ Native P0x30 returns process_call_heap (25632-byte value); P0x3c copies x0 to x2
 
 The candidate retains the map-value tag at a memory base only when the whole-program native must fact proves a nonnull lookup value. The payload and native operation remain unchanged; unknown, nullable and conflicting origins emit no assignment. Design: kprog/docs/design.md specifies specialization of a faithful interpreter followed by ordinary static checking. Thirty-three focused arm64 tests passed, including five tag tests and ten provenance tests.
 
-Current verdict: pending.
-Next step: Read pipeline-state.json and load-results.json; the running driver compares against atetframe105 B, claims a different B once, and indexes its sole Spark load. The finalizer lands on a named gain or saves and drops the candidate.
+comparison.txt: different: btf rel .relkprobe/trusted sec kprobe/trusted
 
-Background PIDs: {"generate": "548820", "pipeline": "549188", "finalizer": "551957"}. Generation started at about 05:34 UTC; generation and the subsequent Spark first load are expected by about 05:45 UTC. Outputs: /workspaces/kprog-raw/atetframe108/pipeline-state.json, /workspaces/kprog-raw/atetframe108/load-results.json. Worktree remains /var/tmp/kprog-worktrees/kprog-atetframe108 until the finalizer lands it or saves and drops it.
+vlog.txt: /workspaces/kprog-raw/atetframe108/results/atetframe108-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz	refused	B874	math between map_value pointer and register with unbounded min value is not allowed	processed=3700	stack=408
+
+emitted-frame.json: {
+  "sections": {
+    ".text": {
+      "deepest_direct_access": 0
+    },
+    "kprobe/trusted": {
+      "deepest_direct_access": -412
+    }
+  },
+  "below_fp512": []
+}
+
+Current verdict: refused.
+Next step: Read new-refusal-evidence.json, emitted-frame.json, pipeline-state.json and saved candidate chain; address the newly measured first refusal without reloading this indexed B.
