@@ -1,12 +1,8 @@
-Production candidates committed in the task worktree; landing awaits the named verdict:
-cdf9f3407605aacf38b42839f49b9be63a1eb210 Normalize dead arm64 saved tags before numeric iterators
-2127aa14463eaaaf372c1f9b01bdc8f80a75a49c Normalize dead arm64 tags at emitted byte-copy operation entries
-e423aa906b3ce2c2d47af569f6e58f40fd72100b Identify composed arm64 copy operations directly during tag normalization
-Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1, with the changed B awaiting its first verdict.
-Before: 58 captured iterator entry classes at B20287, source 346e03caa9. Projecting away the three dead packed tag fields leaves 43 classes. This is a projection; the changed B has no observed after-entry class count.
-Native liveness and an independent successor-path traversal keep tag slots 3,4,5,26 at P0x346c. Emitted normalization clears the other 32 tags and preserves architectural bytes. The twelve saved fields are documented in entry-class-projection.json; fp-88 remains preserved pending a complete mapping of its shared representative lifetime.
-Validation already completed: 307200 independent packed-tag model updates across 512 capacities, BPF compilation, and named-entry emission check. One candidate generation completed under the 6 GiB generation limit. bsame reports different executable content. vindex claim exit 1 reserved key ae6004f0abf6a8c8186f105a214e0f0527ec81e646f9347bb2d23e42db4a651c for agenerr111. No new load has completed. Source and verification commit: e423aa906b3ce2c2d47af569f6e58f40fd72100b.
-Raw outputs and context: /workspaces/kprog-raw/agenerr111/records.json, contexts/, candidate/, and agenerr111-000-input.tar.gz.
-Active jobs at 2026-12-06T10:39Z: pipeline PID 64919, transfer server PID 60589 on port 36345. Generation PID 63914 has exited successfully. Relay request spark-relay/req/agenerr111-11.sh is queued for Spark1; no Spark worker PID has returned. Expected finish is after relay execution and one 16 GiB guest load; pipeline deadline approximately 10:53Z.
-Exact next step: the existing pipeline collects agenerr111-000-result.tar.gz, checks identities, adds the first verdict under the existing claim, then finalize.py lands on acceptance or saves/drops otherwise and commits the final receipt. Inspect pipeline.done, pipeline.error, records.json, receipt-commit.txt, and result.md. If the pipeline exits before relay delivery, resume collection for this existing claim without another claim or repeated load. A processing-limit refusal needs one diagnostic capture to measure the changed B entry classes; 43 must remain labeled a projection until then.
-Pending dependency: Spark relay delivery and the first guest verdict. The task worktree remains available to the existing pipeline, with landing or saving/removal scheduled by finalize.py. No additional generation or load was started by this continuation.
+Candidate source e423aa906b (chain cdf9f34076, 2127aa1446, e423aa906b); drop completed.
+Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
+post-xKDiTz verdict: refused; mode one-changed-B-load.
+Before: 58 captured B20287 entry records/classes at 346e03caa9. Projecting away fp-120/fp-144/fp-152 gives 43 classes. The changed B has no after-entry capture; 43 is a projection, not an observed count.
+Native auxiliary liveness at P0x346c keeps slots 3,4,5,26; all 32 other tags are normalized before composed byte-copy emission. Architectural bytes and live values/tags are preserved. The independent packed-tag model passed 307200 updates across 512 capacities; actual BPF operations compiled. Source emission check passed at the named entry.
+Evidence and all raw logs: /workspaces/kprog-raw/agenerr111/. Verification source: e423aa906b3ce2c2d47af569f6e58f40fd72100b.
+Next: If the new B is at the processing limit, capture its entry states once and map the current entry to P0x346c. Normalize dead saved representatives only after mapping every shared cell lifetime; generate, compare and claim a changed B before its first load.
+Blockers: none. Background jobs: none after pipeline completion.
