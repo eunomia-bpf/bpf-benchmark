@@ -1,0 +1,30 @@
+{
+  "51004": [
+    {
+      "block": 10582,
+      "instruction": "%51004:gpr = COPY %50649, debug-location !13223"
+    },
+    {
+      "block": 10582,
+      "instruction": "%51004:gpr = nuw nsw SLL_ri %51004, 2, debug-location !13223"
+    }
+  ],
+  "50649": [
+    {
+      "block": 10571,
+      "instruction": "%50649:gpr = LDD %stack.235, 0"
+    },
+    {
+      "block": 10571,
+      "instruction": "%50649:gpr = nsw ADD_ri %50649, -1, debug-location !17073"
+    },
+    {
+      "block": 10572,
+      "instruction": "%50649:gpr = MOV_ri 3"
+    },
+    {
+      "block": 10580,
+      "instruction": "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def %50649.sub_32, 2147483657 /* reguse tiedto:$0 */, %50649.sub_32(tied-def 3), !14726, debug-location !17103"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "slot246": [
+    {
+      "block": 10582,
+      "instruction": "STD %51004, %stack.246, 0"
+    },
+    {
+      "block": 10584,
+      "instruction": "%50651:gpr = LDD %stack.246, 0, debug-location !13223"
+    },
+    {
+      "block": 14896,
+      "instruction": "%51005:gpr = LDD %stack.246, 0, debug-location !18446"
+    }
+  ],
+  "blocks": {
+    "10547": [
+      "successors: %bb.10548(0x40000000), %bb.10551(0x40000000)",
+      "",
+      "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def %50650.sub_32, 2147483657 /* reguse tiedto:$0 */, %50650.sub_32(tied-def 3), !16994, debug-location !16993",
+      "STD %50650, %stack.235, 0",
+      "%51557:gpr = LDD %stack.258, 0",
+      "%36735:gpr32 = COPY %51557.sub_32, debug-location !16998",
+      "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def %36735, 2147483657 /* reguse tiedto:$0 */, %36735(tied-def 3), debug-location !16998",
+      "%36755:gpr = LDD %stack.134, 0, debug-location !17000 :: (dereferenceable load (s64) from %ir.136, !tbaa !13160)",
+      "%36755.sub_32:gpr = SRL_ri_32 %36755.sub_32, 8, debug-location !17001",
+      "%36755.sub_32:gpr = AND_ri_32 %36755.sub_32, 15, debug-location !17001",
+      "%36758:gpr32 = COPY %36755.sub_32, debug-location !17002",
+      "%36758:gpr32 = nsw ADD_ri_32 %36758, -1, debug-location !17002",
+      "%49554:gpr = LDD %stack.196, 0",
+      "JUGT_ri_32 %36758, 8, %bb.10551, debug-location !17002",
+      "JMP %bb.10548, debug-location !17002",
+      ""
+    ],
+    "10571": [
+      "successors: %bb.10572(0x40000000), %bb.10573(0x40000000)",
+      "",
+      "%50991:gpr32 = COPY %50992",
+      "%49976.sub_32:gpr = SLL_ri_32 %49976.sub_32, 2, debug-location !16479",
+      "%49976.sub_32:gpr = ADD_rr_32 %49976.sub_32, %46270.sub_32, debug-location !16479",
+      "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def %49976.sub_32, 2147483657 /* reguse tiedto:$0 */, %49976.sub_32(tied-def 3), !14102, debug-location !16479",
+      "%50649:gpr = LDD %stack.235, 0",
+      "%50649:gpr = nsw ADD_ri %50649, -1, debug-location !17073",
+      "JULT_ri %50649, 3, %bb.10573, debug-location !17077",
+      ""
+    ],
+    "10584": [
+      "successors: %bb.14897(0x80000000)",
+      "",
+      "%50651:gpr = LDD %stack.246, 0, debug-location !13223",
+      "%50651:gpr = nuw nsw ADD_ri %50651, 4, debug-location !13223",
+      "STD %50651, %stack.235, 0",
+      "%51027:gpr = LD_imm64 @__x86_sim_stack_arena, debug-location !17119",
+      "STD %46300, %51027, 32, debug-location !17119 :: (store (s64) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 4)`, !tbaa !13182)",
+      "%36901:gpr = LDD %stack.134, 0, debug-location !17119 :: (volatile dereferenceable load (s64) from %ir.136, !tbaa !13160)",
+      "%36901:gpr = AND_ri %36901, -983041, debug-location !17119",
+      "STD %36901, %stack.134, 0, debug-location !17119 :: (volatile store (s64) into %ir.136, !tbaa !13160)",
+      "%36902:gpr32 = LDW32 %stack.273, 0, debug-location !17119",
+      "%36902:gpr32 = AND_ri_32 %36902, 15, debug-location !17119",
+      "%36908.sub_32:gpr = ADD_ri_32 %36908.sub_32, -1, debug-location !17119",
+      "%36908.sub_32:gpr = SRL_ri_32 %36908.sub_32, 8, debug-location !17119",
+      "%36908.sub_32:gpr = AND_ri_32 %36908.sub_32, 9, debug-location !17119",
+      "%36908.sub_32:gpr = OR_rr_32 %36908.sub_32, %36902, debug-location !17119",
+      "STD_imm 0, %stack.140, 0, debug-location !17119 :: (volatile store (s64) into %ir.142, !tbaa !13090)",
+      "STD %51621, %stack.140, 0, debug-location !17119 :: (volatile store (s64) into %ir.142, !tbaa !13090)",
+      "%36908:gpr = nuw nsw SLL_ri %36908, 16, debug-location !17119",
+      "%36912:gpr = LDD %stack.134, 0, debug-location !17119 :: (volatile dereferenceable load (s64) from %ir.136, !tbaa !13160)",
+      "%36912:gpr = AND_ri %36912, -983041, debug-location !17119",
+      "%36912:gpr = OR_rr %36912, %36908, debug-location !17119",
+      "STD %36912, %stack.134, 0, debug-location !17119 :: (volatile store (s64) into %ir.136, !tbaa !13160)",
+      "%51280:gpr32 = MOV_ri_32 0",
+      "STW32 %51280, %stack.252, 0",
+      "%47869:gpr = MOV_ri 0",
+      "%49554:gpr = COPY %49976",
+      "%51574:gpr32 = MOV_ri_32 0",
+      "STW32 %51574, %stack.271, 0",
+      "%51362:gpr32 = MOV_ri_32 0",
+      "STW32 %51362, %stack.262, 0",
+      "STW32 %50991, %stack.249, 0",
+      "dead %51561:gpr = LDD %stack.258, 0",
+      "JMP %bb.14897, debug-location !17122",
+      ""
+    ],
+    "15583": [
+      "successors: %bb.15584(0x30000000), %bb.15589(0x50000000)",
+      "",
+      "%48288.sub_32:gpr = ADD_ri_32 %48288.sub_32, 20, debug-location !19720",
+      "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def %48288.sub_32, 2147483657 /* reguse tiedto:$0 */, %48288.sub_32(tied-def 3), !13508, debug-location !19720",
+      "%48291:gpr32 = MOV_ri_32 1",
+      "%38438:gpr32 = LDW32 %stack.209, 0, debug-location !19722",
+      "%38438:gpr32 = AND_ri_32 %38438, 255, debug-location !19722",
+      "%50285:gpr = LDD %stack.207, 0",
+      "%50652:gpr = LDD %stack.235, 0",
+      "%51357:gpr32 = LDW32 %stack.262, 0",
+      "JNE_ri_32 %38438, 0, %bb.15589, debug-location !19722",
+      "JMP %bb.15584, debug-location !19722",
+      ""
+    ]
+  }
+}

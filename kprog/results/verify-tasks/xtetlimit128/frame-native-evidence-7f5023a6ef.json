@@ -1,0 +1,81 @@
+{
+  "candidate": "7f5023a6ef",
+  "kind": "frame_precheck",
+  "frame_bytes": 520,
+  "ordinary_loads": 0,
+  "deep_frame_references": [
+    {
+      "B": 25025,
+      "offset": -520,
+      "opcode": 123,
+      "source_file": "/var/tmp/kprog-tmp/xtetlimit128/lea-generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-4039d72e3b59291452cc79da5ae59b2c91d0828b99dee82d9f448b7c6051cc7b-j3usk1w3/generated/trusted_x86.bpf.c",
+      "line": 11319,
+      "source": "\t  X86_SIM_L_WRITE_REG_WIDTH(X86_RCX, __value, X86_WIDTH_32); }",
+      "P": "0x1658"
+    },
+    {
+      "B": 28837,
+      "offset": -520,
+      "opcode": 121,
+      "source_file": "/var/tmp/kprog-tmp/xtetlimit128/lea-generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-4039d72e3b59291452cc79da5ae59b2c91d0828b99dee82d9f448b7c6051cc7b-j3usk1w3/generated/trusted_x86.bpf.c",
+      "line": 11455,
+      "source": "\tX86_SIM_L_WRITE_REG_WIDTH(X86_RSI, (__u32)(0ULL + (__u64)(long)X86_SIM_L_REG_VALUE(X86_RAX) + (((__u64)(long)X86_SIM_L_REG_VALUE(X86_RBX)) << 2)), X86_WIDTH_32);",
+      "P": "0x169e"
+    },
+    {
+      "B": 28976,
+      "offset": -520,
+      "opcode": 123,
+      "source_file": "/var/tmp/kprog-tmp/xtetlimit128/lea-generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-4039d72e3b59291452cc79da5ae59b2c91d0828b99dee82d9f448b7c6051cc7b-j3usk1w3/generated/trusted_x86.bpf.c",
+      "line": 0,
+      "source": ""
+    },
+    {
+      "B": 29568,
+      "offset": -512,
+      "opcode": 123,
+      "source_file": "/var/tmp/kprog-tmp/xtetlimit128/lea-generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-4039d72e3b59291452cc79da5ae59b2c91d0828b99dee82d9f448b7c6051cc7b-j3usk1w3/generated/trusted_x86.bpf.c",
+      "line": 16111,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RAX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+      "P": "0x1f5b"
+    },
+    {
+      "B": 29574,
+      "offset": -512,
+      "opcode": 121,
+      "source_file": "/var/tmp/kprog-tmp/xtetlimit128/lea-generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-4039d72e3b59291452cc79da5ae59b2c91d0828b99dee82d9f448b7c6051cc7b-j3usk1w3/generated/trusted_x86.bpf.c",
+      "line": 16111,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RAX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+      "P": "0x1f5b"
+    },
+    {
+      "B": 29940,
+      "offset": -512,
+      "opcode": 123,
+      "source_file": "/var/tmp/kprog-tmp/xtetlimit128/lea-generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-4039d72e3b59291452cc79da5ae59b2c91d0828b99dee82d9f448b7c6051cc7b-j3usk1w3/generated/trusted_x86.bpf.c",
+      "line": 15027,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_R15, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(16ULL))) {",
+      "P": "0x1d73"
+    },
+    {
+      "B": 29948,
+      "offset": -512,
+      "opcode": 121,
+      "source_file": "/var/tmp/kprog-tmp/xtetlimit128/lea-generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-4039d72e3b59291452cc79da5ae59b2c91d0828b99dee82d9f448b7c6051cc7b-j3usk1w3/generated/trusted_x86.bpf.c",
+      "line": 15027,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_R15, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(16ULL))) {",
+      "P": "0x1d73"
+    },
+    {
+      "B": 31775,
+      "offset": -520,
+      "opcode": 121,
+      "source_file": "/var/tmp/kprog-tmp/xtetlimit128/lea-generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-4039d72e3b59291452cc79da5ae59b2c91d0828b99dee82d9f448b7c6051cc7b-j3usk1w3/generated/trusted_x86.bpf.c",
+      "line": 17180,
+      "source": "\tdo { if (X86_SIM_L_READ_RECOVERY_MEM(X86_R9, X86_RCX, X86_MEM_AUX(X86_R10, 0), 8ULL)) break;",
+      "P": "0x216d"
+    }
+  ],
+  "btf_matched_records": 2910,
+  "bsame": "different from e8870bbebe"
+}

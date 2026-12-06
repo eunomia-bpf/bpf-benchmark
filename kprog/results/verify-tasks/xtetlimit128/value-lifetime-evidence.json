@@ -1,0 +1,67 @@
+{
+  "request": "post-13aOPX",
+  "source_commit": "ee3a18ebc8b74690a23d3761d6d25c40119ee0c9",
+  "frame_bytes": [
+    520
+  ],
+  "colored_slot": 203,
+  "frame_slot": 64,
+  "greedy_slot": 235,
+  "definitions": 2,
+  "loads": [
+    {
+      "load": {
+        "block": 10571,
+        "index": 8,
+        "instruction": "$r6 = LDD %stack.203, 0",
+        "label": "bb.10571 (%ir-block.29240):"
+      },
+      "reaching_stores": [
+        {
+          "block": 10547,
+          "index": 5,
+          "instruction": "STD killed $r1, %stack.203, 0",
+          "label": "bb.10547 (%ir-block.29145):"
+        }
+      ]
+    },
+    {
+      "load": {
+        "block": 15583,
+        "index": 11,
+        "instruction": "$r6 = LDD %stack.203, 0",
+        "label": "bb.15583 (%ir-block.43075):"
+      },
+      "reaching_stores": [
+        {
+          "block": 10547,
+          "index": 5,
+          "instruction": "STD killed $r1, %stack.203, 0",
+          "label": "bb.10547 (%ir-block.29145):"
+        },
+        {
+          "block": 10584,
+          "index": 5,
+          "instruction": "STD killed $r4, %stack.203, 0",
+          "label": "bb.10584 (%ir-block.29332):"
+        }
+      ]
+    }
+  ],
+  "ir_value_expressions": [
+    "%29995 = phi i8 [ %29984, %29983 ], [ %29990, %29993 ], [ %29984, %29987 ], !dbg !17222",
+    "%29996 = phi ptr [ %29985, %29983 ], [ %.0..0..0..0.1160, %29993 ], [ %29985, %29987 ], !dbg !17222",
+    "%29997 = icmp eq i64 %29804, 152, !dbg !17222",
+    "%30002 = add nsw i8 %30001, -1, !dbg !17222",
+    "%30003 = icmp ult i8 %30002, 9, !dbg !17222",
+    "%44799 = and i64 %.0..0..0..0.5179, -983041, !dbg !20710",
+    "%44800 = and i64 %.0..0..0..0.5180, -15728641, !dbg !20710",
+    "%44801 = and i64 %.0..0..0..0.5181, -251658241, !dbg !20710",
+    "%44802 = and i64 %.0..0..0..0.5182, -4026531841, !dbg !20710",
+    "%44832 = add i64 %44831, 48, !dbg !20731",
+    "%45111 = trunc i64 %44283 to i32",
+    "%45113 = icmp eq i32 %45112, 0, !dbg !20867",
+    "%45117 = inttoptr i64 %45116 to ptr, !dbg !20876"
+  ],
+  "identity_note": "Frame object order maps frame slot 64 to colored slot 203; store ordinal maps colored slot 203 to greedy slot 235."
+}
