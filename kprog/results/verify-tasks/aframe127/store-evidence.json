@@ -1,0 +1,20 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "app": "tracee",
+  "retained_source_commit": "9ec6108c4eaf1d93e50cebba79b22375395a1ea1",
+  "B_sha256": "a3fd983dca5cff1e342a71feb6acdeb5dbe0b3a33217c74d6de2c09a021faf3a",
+  "B_range": [
+    26398,
+    26418
+  ],
+  "native_address": "0x2ed4",
+  "native_instruction": "str x9, [sp, #112]",
+  "lowering": {
+    "B26398": "write store value at fp-120",
+    "B26399_B26400": "read/write unchanged word at fp-208",
+    "B26401_B26409": "replace selected tag nibble at fp-200",
+    "B26410_B26415": "read/write unchanged words at fp-192, fp-184, fp-176"
+  },
+  "observation": "Instruction structure only; visit counts require the in-progress diagnostic.",
+  "diagnostic_ordinary_verdict_unchanged": true
+}

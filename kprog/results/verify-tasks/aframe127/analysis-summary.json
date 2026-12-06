@@ -1,0 +1,316 @@
+{
+  "captured_instruction_visits": 751900,
+  "distinct_instructions": 14231,
+  "source_commit": "9ec6108c4eaf1d93e50cebba79b22375395a1ea1",
+  "top": [
+    {
+      "B": 25860,
+      "visits": 1099,
+      "instruction": "25860: (79) r1 = *(u64 *)(r10 -232)"
+    },
+    {
+      "B": 25861,
+      "visits": 1099,
+      "instruction": "25861: (67) r1 <<= 32"
+    },
+    {
+      "B": 25862,
+      "visits": 1099,
+      "instruction": "25862: (77) r1 >>= 32"
+    },
+    {
+      "B": 25863,
+      "visits": 1099,
+      "instruction": "25863: (7b) *(u64 *)(r10 -280) = r1"
+    },
+    {
+      "B": 25864,
+      "visits": 1099,
+      "instruction": "25864: (bf) r3 = r1"
+    },
+    {
+      "B": 25865,
+      "visits": 1099,
+      "instruction": "25865: (07) r3 += 104"
+    },
+    {
+      "B": 25866,
+      "visits": 1099,
+      "instruction": "25866: (bf) r4 = r3"
+    },
+    {
+      "B": 25867,
+      "visits": 1099,
+      "instruction": "25867: (77) r4 >>= 3"
+    },
+    {
+      "B": 25868,
+      "visits": 1099,
+      "instruction": "25868: (bf) r5 = r4"
+    },
+    {
+      "B": 25869,
+      "visits": 1099,
+      "instruction": "25869: (a7) r5 ^= 24"
+    },
+    {
+      "B": 25870,
+      "visits": 1099,
+      "instruction": "25870: (bf) r1 = r5"
+    },
+    {
+      "B": 25871,
+      "visits": 1099,
+      "instruction": "25871: (87) r1 = -r1"
+    }
+  ],
+  "store_range": [
+    {
+      "B": 26398,
+      "visits": 307,
+      "instruction": "26398: (7b) *(u64 *)(r10 -120) = r7"
+    },
+    {
+      "B": 26399,
+      "visits": 307,
+      "instruction": "26399: (79) r2 = *(u64 *)(r10 -208)"
+    },
+    {
+      "B": 26400,
+      "visits": 307,
+      "instruction": "26400: (7b) *(u64 *)(r10 -208) = r2"
+    },
+    {
+      "B": 26401,
+      "visits": 306,
+      "instruction": "26401: (18) r2 = 0xf00000000000000"
+    },
+    {
+      "B": 26402,
+      "visits": 0,
+      "instruction": "not captured"
+    },
+    {
+      "B": 26403,
+      "visits": 306,
+      "instruction": "26403: (5f) r9 &= r2"
+    },
+    {
+      "B": 26404,
+      "visits": 306,
+      "instruction": "26404: (18) r2 = 0xf0ffffffffffffff"
+    },
+    {
+      "B": 26405,
+      "visits": 0,
+      "instruction": "not captured"
+    },
+    {
+      "B": 26406,
+      "visits": 306,
+      "instruction": "26406: (79) r3 = *(u64 *)(r10 -200)"
+    },
+    {
+      "B": 26407,
+      "visits": 306,
+      "instruction": "26407: (5f) r3 &= r2"
+    },
+    {
+      "B": 26408,
+      "visits": 306,
+      "instruction": "26408: (4f) r3 |= r9"
+    },
+    {
+      "B": 26409,
+      "visits": 306,
+      "instruction": "26409: (7b) *(u64 *)(r10 -200) = r3"
+    },
+    {
+      "B": 26410,
+      "visits": 306,
+      "instruction": "26410: (79) r2 = *(u64 *)(r10 -192)"
+    },
+    {
+      "B": 26411,
+      "visits": 306,
+      "instruction": "26411: (7b) *(u64 *)(r10 -192) = r2"
+    },
+    {
+      "B": 26412,
+      "visits": 306,
+      "instruction": "26412: (79) r2 = *(u64 *)(r10 -184)"
+    },
+    {
+      "B": 26413,
+      "visits": 306,
+      "instruction": "26413: (7b) *(u64 *)(r10 -184) = r2"
+    },
+    {
+      "B": 26414,
+      "visits": 306,
+      "instruction": "26414: (79) r2 = *(u64 *)(r10 -176)"
+    },
+    {
+      "B": 26415,
+      "visits": 306,
+      "instruction": "26415: (7b) *(u64 *)(r10 -176) = r2"
+    },
+    {
+      "B": 26416,
+      "visits": 306,
+      "instruction": "26416: (b7) r7 = 16"
+    },
+    {
+      "B": 26417,
+      "visits": 306,
+      "instruction": "26417: (79) r4 = *(u64 *)(r10 -256)"
+    },
+    {
+      "B": 26418,
+      "visits": 306,
+      "instruction": "26418: (79) r0 = *(u64 *)(r10 -240)"
+    }
+  ],
+  "target_states": {
+    "25860": {
+      "visits": 1099,
+      "distinct_logged_states": 10,
+      "most_common": [
+        [
+          "R1=32 R10=fp0 fp-232=32",
+          174
+        ],
+        [
+          "R1=24 R10=fp0 fp-232=24",
+          157
+        ],
+        [
+          "R1=36 R10=fp0 fp-232=36",
+          138
+        ],
+        [
+          "R1=16 R10=fp0 fp-232=16",
+          133
+        ],
+        [
+          "R1=28 R10=fp0 fp-232=28",
+          115
+        ],
+        [
+          "R1=8 R10=fp0 fp-232=8",
+          94
+        ],
+        [
+          "R1=20 R10=fp0 fp-232=20",
+          92
+        ],
+        [
+          "R1=4 R10=fp0 fp-232=4",
+          66
+        ],
+        [
+          "R1=12 R10=fp0 fp-232=12",
+          66
+        ],
+        [
+          "R1=0 R10=fp0 fp-232=0",
+          64
+        ]
+      ]
+    },
+    "26398": {
+      "visits": 307,
+      "distinct_logged_states": 91,
+      "most_common": [
+        [
+          "R7=0 R10=fp0 fp-120=0",
+          217
+        ],
+        [
+          "R7=scalar(id=668527) R10=fp0 fp-120=scalar(id=668527)",
+          1
+        ],
+        [
+          "R7=scalar(id=668529) R10=fp0 fp-120=scalar(id=668529)",
+          1
+        ],
+        [
+          "R7=scalar(id=670105) R10=fp0 fp-120=scalar(id=670105)",
+          1
+        ],
+        [
+          "R7=scalar(id=670107) R10=fp0 fp-120=scalar(id=670107)",
+          1
+        ],
+        [
+          "R7=scalar(id=671218) R10=fp0 fp-120=scalar(id=671218)",
+          1
+        ],
+        [
+          "R7=scalar(id=671219) R10=fp0 fp-120=scalar(id=671219)",
+          1
+        ],
+        [
+          "R7=scalar(id=672484) R10=fp0 fp-120=scalar(id=672484)",
+          1
+        ],
+        [
+          "R7=scalar(id=672486) R10=fp0 fp-120=scalar(id=672486)",
+          1
+        ],
+        [
+          "R7=scalar(id=672924) R10=fp0 fp-120=scalar(id=672924)",
+          1
+        ],
+        [
+          "R7=scalar(id=672925) R10=fp0 fp-120=scalar(id=672925)",
+          1
+        ],
+        [
+          "R7=scalar(id=673055) R10=fp0 fp-120=scalar(id=673055)",
+          1
+        ],
+        [
+          "R7=scalar(id=673057) R10=fp0 fp-120=scalar(id=673057)",
+          1
+        ],
+        [
+          "R7=scalar(id=673133) R10=fp0 fp-120=scalar(id=673133)",
+          1
+        ],
+        [
+          "R7=scalar(id=673134) R10=fp0 fp-120=scalar(id=673134)",
+          1
+        ]
+      ]
+    },
+    "26400": {
+      "visits": 307,
+      "distinct_logged_states": 2,
+      "most_common": [
+        [
+          "R2=11 R10=fp0 fp-208=11",
+          306
+        ],
+        [
+          "",
+          1
+        ]
+      ]
+    },
+    "26409": {
+      "visits": 306,
+      "distinct_logged_states": 2,
+      "most_common": [
+        [
+          "R3=0xbbb666b166b60000 R10=fp0 fp-200=0xbbb666b166b60000",
+          153
+        ],
+        [
+          "R3=0xbbb666b166b60b00 R10=fp0 fp-200=0xbbb666b166b60b00",
+          153
+        ]
+      ]
+    }
+  }
+}
