@@ -22,7 +22,7 @@ Production candidate {candidate[:10]} Encode saved scalar tags with equivalent b
 Tetragon retained landed acceptances 0/14 -> {count}/14; representatives 0/2 -> {accepted if landed else 0}/2. Other applications were not generated or loaded.
 One diagnostic of prior B digest 5db4cac083ad1e12c230f9a6489af2ec5de03a0a351c081d53bf686fdefb042b completed. B30414/P0x16c0 has 13 pre-instruction records, all R4=6. P0x21a4/B37452 has 889 normalized pre-state signatures and 74 cursor annotations before the mask; B37460 has one after the mask. Full raw capture is retained compressed under /workspaces/kprog-raw/xtetlimit99/diagnostic/.
 The candidate preserves all 256 byte tags; exact emitted statements compile to six bytecode instructions without conditional branches. Restored cursor recognition checks: 17 cases, 106938 advance steps. Native comparisons, modulo-2^32 arithmetic and stack lifetimes remain.
-Representative results: {json.dumps(results) if results else 'generation and indexed first-load pipeline active'}.
+Representative results: {json.dumps(results) if results else 'indexed first-load pipeline active'}. Generation completed for both requests; frames are 504 B and each B has 66523 instruction slots. Both bsame comparisons differ from their xtetlimit98 B.
 Next: {nextstep}
 """
 if phase!='complete':text+=f"Active pipeline PID {active['pipeline_pid']}; expected finish {active['expected_finish_utc']}. It writes load-results-all.json and runs finalize.py to land on a named acceptance or save/drop on refusals, then commits the completion receipt. Worktree {active['worktree']} was created at {active['worktree_created_utc']}; TTL is three hours.\n"
@@ -36,7 +36,8 @@ for p in R.iterdir():
 for name in ['identity.json','histogram.json','analyze.py','run.sh','visits.json','start.utc','end.utc','exit','analyze.exit']:
  p=R/'diagnostic'/name
  if p.exists():shutil.copy2(p,D/('diagnostic-'+name))
-for p in R.glob('*-vlog.txt'):shutil.copy2(p,D/p.name)
+for pattern in ['*-vlog.txt','*-comparison.txt']:
+ for p in R.glob(pattern):shutil.copy2(p,D/p.name)
 message=R/(phase+'-receipt-message.txt');message.write_text('Record saved-cell '+('diagnostic and candidate checks' if phase!='complete' else 'representative verdicts and task disposition')+'\n')
 paths=[str(p.relative_to('/workspaces/repository')) for p in D.iterdir() if p.is_file()]
 with (R/(phase+'-receipt-commit.log')).open('w') as log:
