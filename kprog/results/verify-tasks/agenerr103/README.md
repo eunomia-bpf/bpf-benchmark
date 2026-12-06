@@ -6,4 +6,6 @@ The candidate restores f495167f06's source-proven byte-copy plan and stores slot
 
 Generation uses the task worktree source and 6 GiB for the named request only. The following comparison and indexed load keep every retained verdict with its original B. Logs and executable identity records remain in /workspaces/kprog-raw/agenerr103/.
 
-Candidate source: 8484f02b56753d1d219b9c0430cfa3c3ca9417b4. Generation and first-verdict pipeline are running; current recorded counts remain Tracee 2/3 and post-xKDiTz 0/1.
+B at 8484f02b56753d1d219b9c0430cfa3c3ca9417b4: refused; processed=4589484; first refusal=B2949. Comparison: different: rel .relkprobe/trusted sec kprobe/trusted; claim exit=1; mode=one-changed-B-load. Verification source: 8484f02b56753d1d219b9c0430cfa3c3ca9417b4. Tracee 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
+
+Next: Restore candidate 8484f02b56753d1d219b9c0430cfa3c3ca9417b4, map refusal B2949 to P and inspect its measured source facts; preserve this verdict and generate only a changed B. No duplicate ordinary load or second capture of the retained B.
