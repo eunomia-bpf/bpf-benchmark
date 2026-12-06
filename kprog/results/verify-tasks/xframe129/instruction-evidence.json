@@ -1,0 +1,46 @@
+{
+  "B": 455765,
+  "source": {
+    "B": 455765,
+    "section": ".text",
+    "file": "/var/tmp/kprog-worktrees/kprog-xframe128/kprog/x86/x86_sim_local_bpf.h",
+    "text": "                __u64 observed = X86_SIM_L_UNSPECIFIED();",
+    "line": 863
+  },
+  "native_sites": [
+    {
+      "source_line": 2020,
+      "native": "/* 0x8d1: add    rsp,0x10 */"
+    },
+    {
+      "source_line": 5202,
+      "native": "/* 0x1553: call   3147 <filter_file_type+0xbc9> */"
+    },
+    {
+      "source_line": 5217,
+      "native": "/* 0x1563: call   3157 <filter_file_type+0xbd9> */"
+    },
+    {
+      "source_line": 5238,
+      "native": "/* 0x1577: add    rsp,0x8 */"
+    },
+    {
+      "source_line": 5241,
+      "native": "/* 0x157b: pop    rbx */"
+    },
+    {
+      "source_line": 5244,
+      "native": "/* 0x157c: pop    r12 */"
+    },
+    {
+      "source_line": 5247,
+      "native": "/* 0x157e: pop    r13 */"
+    }
+  ],
+  "last_caller_B": 100252,
+  "last_caller_P": "0x8d1",
+  "last_caller_native": "add rsp,0x10",
+  "helper_visits": 409975,
+  "captured_visits": 524106,
+  "source_commit": "d61770bca313d63d283ae38e0c674862a3f52d9a"
+}

@@ -1,0 +1,31 @@
+............................................................................................................................................................................E...........E
+======================================================================
+ERROR: test_local_word_lifetimes (unittest.loader._FailedTest.test_local_word_lifetimes)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_local_word_lifetimes
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-xframe129/kprog/verify/test_local_word_lifetimes.py", line 4, in <module>
+    from test_frame_storage_reuse import program, evaluate
+ModuleNotFoundError: No module named 'test_frame_storage_reuse'
+
+
+======================================================================
+ERROR: test_word_lifetime_webs (unittest.loader._FailedTest.test_word_lifetime_webs)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_word_lifetime_webs
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-xframe129/kprog/verify/test_word_lifetime_webs.py", line 4, in <module>
+    from test_frame_storage_reuse import program, evaluate
+ModuleNotFoundError: No module named 'test_frame_storage_reuse'
+
+
+----------------------------------------------------------------------
+Ran 185 tests in 3.295s
+
+FAILED (errors=2)

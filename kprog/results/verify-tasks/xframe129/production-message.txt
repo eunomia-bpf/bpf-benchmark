@@ -1,0 +1,9 @@
+Visit aligned native stack release words directly
+
+Recover the unlanded stack-lifetime candidate chain through d61770bca3.
+Captured post-0s9h2j visits spend 409975 of 524106 instructions in the
+release helper. Iterate over its clamped aligned retired-word interval,
+preserving partial-byte releases and independent environment values.
+
+Follows kprog/docs/design.md: 忠实解释器 I 与目标 ISA 真实语义的等价
+(I 不插任何检查、逐条忠实翻译).
