@@ -1,0 +1,26 @@
+{
+  "native_relation": "R=W24, L=W21, N=min(R,L); origin=R-N; each store offset=origin+i",
+  "definition": "P0xb00-P0xb0c",
+  "store_P": [
+    "0xba0",
+    "0xbec",
+    "0xbfc",
+    "0xc0c"
+  ],
+  "reaching_definitions": {
+    "W24": "unchanged from P0xb00 to all stores",
+    "W9": "P0xb04 sole definition; unchanged through bulk backedge and tails"
+  },
+  "lowering": "origin=0 when R<=L, otherwise uint32(R-L); unsigned subtraction cannot underflow in the latter branch",
+  "observed_B": {
+    "copy": "44acc5696b",
+    "instructions": [
+      152606,
+      152607,
+      152608
+    ],
+    "captured_shared_ids": 783,
+    "captured_distinct_ids": 1622
+  },
+  "effects": "All native register writes, tags, NZCV, ordered memory accesses, helpers and faults remain; only synthetic store-address arithmetic is factored."
+}
