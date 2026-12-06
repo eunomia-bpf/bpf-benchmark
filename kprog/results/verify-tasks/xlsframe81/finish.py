@@ -119,7 +119,7 @@ next_step = ('Continue the census on landed source.' if landed else
 text = f'''Candidate {source}: restored numeric spill proof propagation from 0ea82ca30a after interrupted generation.
 Tracee post-LSEu4v: before 0 accepted / 1 refused; after {int(landed)} accepted / {int(not landed)} refused (named cohort; application totals belong to census).
 Outcome: {outcome or 'incomplete'}.
-Frames: {json.dumps(frame)}. New load processed count: {processed}.
+Frames: {json.dumps(frame)}. Verdict processed count: {processed}.
 Inherited production layout measurement at 0ea82ca30a: {promoted} components moved from baseline array storage into full-width frame snapshots; evidence /workspaces/kprog-raw/xlsframe79/measured-components.json. This measurement is not a new frame measurement.
 Inherited refusal: B3; processed 4; generated entry-frame initialization at offset -528 before P begins; no individual P instruction. This inherited evidence applies to the new B only when bsame reports same.
 Production landed: {landed}. Raw evidence: {root}.
