@@ -1,0 +1,839 @@
+{
+  "input": "/var/tmp/kprog-tmp/aframe138/input.bc",
+  "functions": [
+    {
+      "name": "trusted_arm64_arm64_sim_xdp",
+      "instructions": 6688436,
+      "blocks": 592105,
+      "types": [
+        [
+          "i64",
+          409031
+        ],
+        [
+          "i8",
+          76457
+        ],
+        [
+          "ptr",
+          60769
+        ],
+        [
+          "i32",
+          42651
+        ],
+        [
+          "i16",
+          38
+        ],
+        [
+          "%union.arm64_sim_gpr",
+          31
+        ],
+        [
+          "%struct.bpf_iter_num",
+          30
+        ],
+        [
+          "[31 x ptr]",
+          2
+        ],
+        [
+          "%struct.arm64_sim_skb_abi",
+          1
+        ],
+        [
+          "[32 x %struct.anon]",
+          1
+        ],
+        [
+          "[1 x i64]",
+          1
+        ],
+        [
+          "[40 x i8]",
+          1
+        ]
+      ],
+      "alloca_count": 589013,
+      "alloca_names": [
+        [
+          "i64",
+          101025
+        ],
+        [
+          "__a64_l_reg",
+          49310
+        ],
+        [
+          "ptr",
+          18230
+        ],
+        [
+          "__lf",
+          16164
+        ],
+        [
+          "__a64_mat_base",
+          12186
+        ],
+        [
+          "__a64_write_old_sp",
+          10314
+        ],
+        [
+          "__tz",
+          8082
+        ],
+        [
+          "__to",
+          8082
+        ],
+        [
+          "__tp",
+          8082
+        ],
+        [
+          "__tv",
+          8082
+        ],
+        [
+          "__a64_l_next",
+          7147
+        ],
+        [
+          "i32",
+          6588
+        ],
+        [
+          "__a64_read_value",
+          6195
+        ],
+        [
+          "__a64_read_tag",
+          6195
+        ],
+        [
+          "__a64_mat_value",
+          6093
+        ],
+        [
+          "__a64_mat_tag",
+          6093
+        ],
+        [
+          "__a64_mat_pair",
+          6093
+        ],
+        [
+          "__kprog_a64_bl_lane",
+          5796
+        ],
+        [
+          "__kprog_a64_bl_value",
+          5796
+        ],
+        [
+          "__kprog_a64_bl_shift",
+          5796
+        ],
+        [
+          "__a64_mbo_has_index",
+          5528
+        ],
+        [
+          "__a64_mbo_isrc",
+          5528
+        ],
+        [
+          "__a64_mbo_imm",
+          5528
+        ],
+        [
+          "__a64_mbo_index",
+          5528
+        ],
+        [
+          "__a64_mbo_result",
+          5528
+        ],
+        [
+          "__kprog_a64_mbo_imm",
+          5528
+        ],
+        [
+          "__kprog_a64_mbo_index",
+          5528
+        ],
+        [
+          "__kprog_a64_mbo_prepost",
+          5528
+        ],
+        [
+          "__kprog_a64_mbo_has_index",
+          5528
+        ],
+        [
+          "__kprog_a64_mbo_base",
+          5528
+        ]
+      ],
+      "highest_use_allocas": [
+        {
+          "value": "%106",
+          "type": "[31 x ptr]",
+          "uses": 33683,
+          "name": "__a64_cells"
+        },
+        {
+          "value": "%107",
+          "type": "[31 x ptr]",
+          "uses": 19799,
+          "name": "__a64_tag_cells"
+        },
+        {
+          "value": "%205",
+          "type": "i64",
+          "uses": 16423,
+          "name": "__a64_sp"
+        },
+        {
+          "value": "%12",
+          "type": "ptr",
+          "uses": 13914,
+          "name": "__a64_sim_helper_ctx"
+        },
+        {
+          "value": "%7",
+          "type": "i64",
+          "uses": 13484,
+          "name": "__a64_numeric_sp"
+        },
+        {
+          "value": "%9",
+          "type": "i8",
+          "uses": 13484,
+          "name": "__a64_numeric_sp_valid"
+        },
+        {
+          "value": "%8",
+          "type": "i64",
+          "uses": 13476,
+          "name": "__a64_numeric_return"
+        },
+        {
+          "value": "%10",
+          "type": "i8",
+          "uses": 13476,
+          "name": "__a64_numeric_return_valid"
+        },
+        {
+          "value": "%204",
+          "type": "[40 x i8]",
+          "uses": 9393,
+          "name": "__a64_stack_tag"
+        },
+        {
+          "value": "%276",
+          "type": "i32",
+          "uses": 8359,
+          "name": null
+        },
+        {
+          "value": "%6",
+          "type": "i8",
+          "uses": 7609,
+          "name": "__a64_sim_abi_kind"
+        },
+        {
+          "value": "%117",
+          "type": "[32 x %struct.anon]",
+          "uses": 5380,
+          "name": "__a64_vectors"
+        },
+        {
+          "value": "%11",
+          "type": "i8",
+          "uses": 4354,
+          "name": "__a64_sim_is_xdp"
+        },
+        {
+          "value": "%13",
+          "type": "ptr",
+          "uses": 3259,
+          "name": "__a64_sim_helper_abi_base"
+        },
+        {
+          "value": "%203",
+          "type": "[1 x i64]",
+          "uses": 1836,
+          "name": "__a64_stack_payload"
+        },
+        {
+          "value": "%110",
+          "type": "i8",
+          "uses": 587,
+          "name": "__a64_z"
+        },
+        {
+          "value": "%112",
+          "type": "i8",
+          "uses": 438,
+          "name": "__a64_c"
+        },
+        {
+          "value": "%108",
+          "type": "i8",
+          "uses": 435,
+          "name": "__a64_n"
+        },
+        {
+          "value": "%114",
+          "type": "i8",
+          "uses": 432,
+          "name": "__a64_v"
+        },
+        {
+          "value": "%116",
+          "type": "i64",
+          "uses": 172,
+          "name": "__a64_lr"
+        }
+      ]
+    },
+    {
+      "name": "arm64_width_effective",
+      "instructions": 11,
+      "blocks": 0,
+      "types": [
+        [
+          "i8",
+          1
+        ]
+      ],
+      "alloca_count": 1,
+      "alloca_names": [
+        [
+          "code",
+          1
+        ]
+      ],
+      "highest_use_allocas": [
+        {
+          "value": "%2",
+          "type": "i8",
+          "uses": 4,
+          "name": "code"
+        }
+      ]
+    },
+    {
+      "name": "arm64_sim_bpf_probe_read_into",
+      "instructions": 71,
+      "blocks": 7,
+      "types": [
+        [
+          "ptr",
+          3
+        ],
+        [
+          "i64",
+          2
+        ],
+        [
+          "i8",
+          1
+        ],
+        [
+          "i32",
+          1
+        ]
+      ],
+      "alloca_count": 7,
+      "alloca_names": [
+        [
+          "i64",
+          1
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "base",
+          1
+        ],
+        [
+          "displacement",
+          1
+        ],
+        [
+          "width",
+          1
+        ],
+        [
+          "address",
+          1
+        ],
+        [
+          "i32",
+          1
+        ]
+      ],
+      "highest_use_allocas": [
+        {
+          "value": "%6",
+          "type": "ptr",
+          "uses": 10,
+          "name": "value"
+        },
+        {
+          "value": "%10",
+          "type": "ptr",
+          "uses": 8,
+          "name": "address"
+        },
+        {
+          "value": "%5",
+          "type": "i64",
+          "uses": 5,
+          "name": null
+        },
+        {
+          "value": "%9",
+          "type": "i8",
+          "uses": 5,
+          "name": "width"
+        },
+        {
+          "value": "%11",
+          "type": "i32",
+          "uses": 4,
+          "name": null
+        },
+        {
+          "value": "%7",
+          "type": "ptr",
+          "uses": 3,
+          "name": "base"
+        },
+        {
+          "value": "%8",
+          "type": "i64",
+          "uses": 3,
+          "name": "displacement"
+        }
+      ]
+    },
+    {
+      "name": "arm64_sim_bpf_probe_load_into",
+      "instructions": 243,
+      "blocks": 29,
+      "types": [
+        [
+          "i64",
+          6
+        ],
+        [
+          "ptr",
+          6
+        ],
+        [
+          "i32",
+          6
+        ],
+        [
+          "i8",
+          2
+        ],
+        [
+          "%struct.bpf_iter_num",
+          2
+        ]
+      ],
+      "alloca_count": 22,
+      "alloca_names": [
+        [
+          "i32",
+          3
+        ],
+        [
+          "i64",
+          2
+        ],
+        [
+          "___it",
+          2
+        ],
+        [
+          "___p",
+          2
+        ],
+        [
+          "___t",
+          2
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "base",
+          1
+        ],
+        [
+          "displacement",
+          1
+        ],
+        [
+          "width",
+          1
+        ],
+        [
+          "dest",
+          1
+        ],
+        [
+          "limit",
+          1
+        ],
+        [
+          "result",
+          1
+        ],
+        [
+          "next",
+          1
+        ],
+        [
+          "cursor",
+          1
+        ],
+        [
+          "byte",
+          1
+        ],
+        [
+          "address",
+          1
+        ]
+      ],
+      "highest_use_allocas": [
+        {
+          "value": "%14",
+          "type": "i32",
+          "uses": 11,
+          "name": "next"
+        },
+        {
+          "value": "%12",
+          "type": "i32",
+          "uses": 10,
+          "name": "limit"
+        },
+        {
+          "value": "%25",
+          "type": "i8",
+          "uses": 10,
+          "name": "byte"
+        },
+        {
+          "value": "%13",
+          "type": "i64",
+          "uses": 8,
+          "name": "result"
+        },
+        {
+          "value": "%24",
+          "type": "i32",
+          "uses": 8,
+          "name": "cursor"
+        },
+        {
+          "value": "%7",
+          "type": "ptr",
+          "uses": 7,
+          "name": "value"
+        },
+        {
+          "value": "%19",
+          "type": "i32",
+          "uses": 7,
+          "name": null
+        },
+        {
+          "value": "%10",
+          "type": "i8",
+          "uses": 6,
+          "name": "width"
+        },
+        {
+          "value": "%15",
+          "type": "%struct.bpf_iter_num",
+          "uses": 6,
+          "name": "___it"
+        },
+        {
+          "value": "%17",
+          "type": "ptr",
+          "uses": 6,
+          "name": "___t"
+        },
+        {
+          "value": "%20",
+          "type": "%struct.bpf_iter_num",
+          "uses": 6,
+          "name": "___it"
+        },
+        {
+          "value": "%22",
+          "type": "ptr",
+          "uses": 6,
+          "name": "___t"
+        },
+        {
+          "value": "%26",
+          "type": "i64",
+          "uses": 6,
+          "name": "address"
+        },
+        {
+          "value": "%8",
+          "type": "i64",
+          "uses": 5,
+          "name": "base"
+        },
+        {
+          "value": "%11",
+          "type": "ptr",
+          "uses": 5,
+          "name": "dest"
+        },
+        {
+          "value": "%6",
+          "type": "i64",
+          "uses": 4,
+          "name": null
+        },
+        {
+          "value": "%9",
+          "type": "i64",
+          "uses": 4,
+          "name": "displacement"
+        },
+        {
+          "value": "%16",
+          "type": "ptr",
+          "uses": 4,
+          "name": "___p"
+        },
+        {
+          "value": "%21",
+          "type": "ptr",
+          "uses": 4,
+          "name": "___p"
+        },
+        {
+          "value": "%18",
+          "type": "i32",
+          "uses": 2,
+          "name": null
+        }
+      ]
+    },
+    {
+      "name": "arm64_sim_bpf_copy_scalar8",
+      "instructions": 155,
+      "blocks": 17,
+      "types": [
+        [
+          "i32",
+          8
+        ],
+        [
+          "i64",
+          4
+        ],
+        [
+          "ptr",
+          3
+        ],
+        [
+          "%struct.bpf_iter_num",
+          1
+        ],
+        [
+          "i8",
+          1
+        ]
+      ],
+      "alloca_count": 17,
+      "alloca_names": [
+        [
+          "i64",
+          2
+        ],
+        [
+          "i32",
+          2
+        ],
+        [
+          "dest",
+          1
+        ],
+        [
+          "source",
+          1
+        ],
+        [
+          "bound",
+          1
+        ],
+        [
+          "scalar_address",
+          1
+        ],
+        [
+          "full_count",
+          1
+        ],
+        [
+          "limit",
+          1
+        ],
+        [
+          "next",
+          1
+        ],
+        [
+          "___it",
+          1
+        ],
+        [
+          "___p",
+          1
+        ],
+        [
+          "___t",
+          1
+        ],
+        [
+          "cursor",
+          1
+        ],
+        [
+          "value",
+          1
+        ],
+        [
+          "count",
+          1
+        ]
+      ],
+      "highest_use_allocas": [
+        {
+          "value": "%20",
+          "type": "i8",
+          "uses": 10,
+          "name": "value"
+        },
+        {
+          "value": "%19",
+          "type": "i32",
+          "uses": 9,
+          "name": "cursor"
+        },
+        {
+          "value": "%12",
+          "type": "i32",
+          "uses": 7,
+          "name": "limit"
+        },
+        {
+          "value": "%13",
+          "type": "i32",
+          "uses": 7,
+          "name": "next"
+        },
+        {
+          "value": "%14",
+          "type": "%struct.bpf_iter_num",
+          "uses": 6,
+          "name": "___it"
+        },
+        {
+          "value": "%16",
+          "type": "ptr",
+          "uses": 6,
+          "name": "___t"
+        },
+        {
+          "value": "%18",
+          "type": "i32",
+          "uses": 6,
+          "name": null
+        },
+        {
+          "value": "%22",
+          "type": "i32",
+          "uses": 5,
+          "name": "count"
+        },
+        {
+          "value": "%8",
+          "type": "i64",
+          "uses": 4,
+          "name": "source"
+        },
+        {
+          "value": "%15",
+          "type": "ptr",
+          "uses": 4,
+          "name": "___p"
+        },
+        {
+          "value": "%6",
+          "type": "i64",
+          "uses": 3,
+          "name": null
+        },
+        {
+          "value": "%7",
+          "type": "ptr",
+          "uses": 3,
+          "name": "dest"
+        },
+        {
+          "value": "%9",
+          "type": "i64",
+          "uses": 3,
+          "name": "bound"
+        },
+        {
+          "value": "%10",
+          "type": "i32",
+          "uses": 3,
+          "name": "scalar_address"
+        },
+        {
+          "value": "%11",
+          "type": "i32",
+          "uses": 3,
+          "name": "full_count"
+        },
+        {
+          "value": "%17",
+          "type": "i32",
+          "uses": 2,
+          "name": null
+        },
+        {
+          "value": "%21",
+          "type": "i64",
+          "uses": 2,
+          "name": null
+        }
+      ]
+    }
+  ]
+}

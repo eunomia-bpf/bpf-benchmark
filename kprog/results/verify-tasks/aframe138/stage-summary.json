@@ -1,0 +1,37 @@
+{
+  "time_utc": "2026-12-06T03:45:34.685820+00:00",
+  "source_commit": "19b254f6300e81ba1061889d2c7f7429c20edb99",
+  "jobs": [
+    {
+      "name": "baseline",
+      "pid": 431072,
+      "status": "running",
+      "output": "/workspaces/kprog-raw/aframe138/baseline.json",
+      "log": "/workspaces/kprog-raw/aframe138/baseline.log",
+      "last_pass": "Running pass: SROAPass on trusted_arm64_arm64_sim_xdp (6168587 instructions)"
+    },
+    {
+      "name": "scalar-first",
+      "pid": 431073,
+      "status": "running",
+      "output": "/workspaces/kprog-raw/aframe138/scalar-first.json",
+      "log": "/workspaces/kprog-raw/aframe138/scalar-first.log",
+      "last_pass": "Running pass: PromotePass on trusted_arm64_arm64_sim_xdp (6168587 instructions)"
+    },
+    {
+      "name": "local-first",
+      "pid": 433122,
+      "status": "running",
+      "output": "/workspaces/kprog-raw/aframe138/local-first.json",
+      "log": "/workspaces/kprog-raw/aframe138/local-first.log",
+      "last_pass": "Running pass: SROAPass on trusted_arm64_arm64_sim_xdp (5315548 instructions)"
+    }
+  ],
+  "input_bc": "/var/tmp/kprog-tmp/aframe138/input.bc",
+  "input_c": "/var/tmp/kprog-tmp/aframe138/input.c",
+  "expected_finish_utc": "2026-12-06T03:55:34.685820+00:00",
+  "generation_wrapper_failure": "Initial wrapper could not invoke absent /usr/bin/time; generation exit 1. The captured input is replayed by run_opt.py using resource.getrusage.",
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-aframe138-20261206T034454Z",
+  "new_B": 0,
+  "loads": 0
+}
