@@ -1,0 +1,108 @@
+{
+  "B": "/workspaces/kprog-raw/atetframe100/half/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+  "source_commit": "de40d0527323eb721fa94d408d7bf6a749027572",
+  "verdict": "refused",
+  "instruction_index": 221951,
+  "processed": 1441,
+  "checker_stack_depth": 512,
+  "reason": "R2 pointer += pointer prohibited",
+  "location": {
+    "B": 221945,
+    "file": "/var/tmp/kprog-tmp/atetframe100/half-gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-2acc371168136a2450696c086d1f6d696132d457843339e03690b66ca22a9620-s40_q6v5/generated/trusted_arm64.bpf.c",
+    "text": "\tARM64_SIM_BPF_CALL_bpf_tail_call();",
+    "line": 3805,
+    "column": 2
+  },
+  "instructions": [
+    {
+      "B": 221948,
+      "code": 7,
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 288
+    },
+    {
+      "B": 221949,
+      "code": 24,
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "immediate": 480
+    },
+    {
+      "B": 221950,
+      "code": 0,
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 221951,
+      "code": 15,
+      "dst": 2,
+      "src": 1,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 221952,
+      "code": 191,
+      "dst": 1,
+      "src": 2,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 221953,
+      "code": 5,
+      "dst": 0,
+      "src": 0,
+      "offset": 349,
+      "immediate": 0
+    },
+    {
+      "B": 221954,
+      "code": 180,
+      "dst": 7,
+      "src": 0,
+      "offset": 0,
+      "immediate": 1
+    }
+  ],
+  "native_tail_call_relocations": [
+    {
+      "section": ".text",
+      "P": "0x398",
+      "type": 283
+    },
+    {
+      "section": ".text",
+      "P": "0x3ac",
+      "type": 283
+    },
+    {
+      "section": ".text",
+      "P": "0x444",
+      "type": 283
+    }
+  ],
+  "preceding_native_labels": [
+    {
+      "metadata": "31363",
+      "label": "arm64_l_43c",
+      "line": 3776
+    },
+    {
+      "metadata": "31415",
+      "label": "arm64_l_440",
+      "line": 3787
+    },
+    {
+      "metadata": "31425",
+      "label": "arm64_l_444",
+      "line": 3802
+    }
+  ]
+}
