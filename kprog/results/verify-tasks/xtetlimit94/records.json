@@ -26,5 +26,36 @@
   "analysis_pid": 88356,
   "expected_output": "/workspaces/kprog-raw/xtetlimit94/diagnostic/histogram.json",
   "expected_finish_utc": "2026-12-06T11:00:00Z",
-  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit94-20261206T105353Z"
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit94-20261206T105353Z",
+  "diagnostic_complete": true,
+  "analysis_complete": true,
+  "background_jobs": [],
+  "diagnostic_finished": "2026-12-06T10:53:56Z",
+  "analysis_finished": "2026-12-06T10:54:06Z",
+  "measured_cause": {
+    "task": "xtetlimit94",
+    "request": "post-13aOPX",
+    "B_commit": "e58890358fcbe949b818c110dbb00b8bc674ba2f",
+    "B_sha256": "98e16706945186d7e7e524582f3259fffd7ee5a5e41f1e0eef2dece86129917a",
+    "indexed_verdict": "refused",
+    "diagnostic_verdict": "refused",
+    "processed": 16777217,
+    "limit": 16777216,
+    "frame_bytes": 504,
+    "full_capture_bytes": 1073741823,
+    "captured_instruction_visits": 822143,
+    "distinct_instructions": 4499,
+    "loop_B_range": [
+      37572,
+      39818
+    ],
+    "loop_captured_visits": 538893,
+    "B37579_visits": 2292,
+    "B37576_R1_numeric_alternatives": 1,
+    "B37578_R9_numeric_alternatives": 75,
+    "B37579_R9_numeric_alternatives": 75,
+    "analysis_finished": "2026-12-06T10:54:06Z",
+    "interpretation": "The captured loop contains 538893 visits; cursor reconstruction expands one numeric base signature into 75 numeric cursor signatures. Fresh scalar IDs are counted separately. This is measured state diversity, without attribution of all cumulative work to one instruction.",
+    "next_step": "Derive a semantics-preserving cursor representation from the 75 measured advance/result signatures while preserving the full source comparisons, modulo-2^32 arithmetic, tags and frame lifetime; then generate the two representatives and compare/load changed B once. Retain frame at most 512 bytes."
+  }
 }
