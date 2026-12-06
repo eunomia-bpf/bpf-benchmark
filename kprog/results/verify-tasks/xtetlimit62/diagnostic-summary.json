@@ -1,0 +1,222 @@
+{
+  "task": "xtetlimit62",
+  "request": "x86_kvm_corpus_20261201_164031_677736-post-13aOPX",
+  "application": "tetragon",
+  "named_request_count": 14,
+  "candidate_commit": "3c17c36b197203ab2901e8c2cf3b1bc2caaa93e7",
+  "counts": {
+    "accepted_before": 0,
+    "accepted_after": 0,
+    "refused_before": 14,
+    "refused_after": 14
+  },
+  "retained_verdict": "refused",
+  "retained_processed": 16777217,
+  "first_refusal_B": 30518,
+  "native_P": "0x1f31",
+  "frame_bytes": 504,
+  "rounded_frame_bytes": 512,
+  "capture_exit": 0,
+  "analysis_exit": 0,
+  "captured_instruction_visits": 450553,
+  "distinct_instructions": 2059,
+  "target_measurements": {
+    "30516": {
+      "visits": 343,
+      "states": {
+        "R1": {
+          "distinct": 1,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              343
+            ]
+          ]
+        },
+        "R2": {
+          "distinct": 2,
+          "values": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632,off=24372)",
+              182
+            ],
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632,off=24336)",
+              161
+            ]
+          ]
+        }
+      },
+      "source": {
+        "B": 30516,
+        "line": 50,
+        "text": "asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit59/kprog/x86/../formal/generated/x86_mem_access.h"
+      }
+    },
+    "30517": {
+      "visits": 343,
+      "states": {
+        "R1": {
+          "distinct": 1,
+          "values": [
+            [
+              "scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))",
+              343
+            ]
+          ]
+        }
+      },
+      "source": {
+        "B": 30517,
+        "line": 51,
+        "text": "return (__u32)value;",
+        "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit59/kprog/x86/../formal/generated/x86_mem_access.h"
+      }
+    },
+    "30518": {
+      "visits": 343,
+      "states": {
+        "R1": {
+          "distinct": 1,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              342
+            ]
+          ]
+        }
+      },
+      "source": {
+        "B": 30517,
+        "line": 51,
+        "text": "return (__u32)value;",
+        "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit59/kprog/x86/../formal/generated/x86_mem_access.h"
+      }
+    },
+    "30519": {
+      "visits": 342,
+      "states": {
+        "R4": {
+          "distinct": 1,
+          "values": [
+            [
+              "6",
+              342
+            ]
+          ]
+        },
+        "R10": {
+          "distinct": 1,
+          "values": [
+            [
+              "fp0",
+              342
+            ]
+          ]
+        },
+        "fp-448": {
+          "distinct": 1,
+          "values": [
+            [
+              "mmmm6",
+              342
+            ]
+          ]
+        }
+      },
+      "source": {
+        "B": 30519,
+        "line": 15632,
+        "text": "X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RDX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "file": "/var/tmp/kprog-tmp/xtetlimit59/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-2efb01e9c44c72f231696953c377f9c8ecef4340aaf75ab5f82c42b95a15b45c-wzjaqhw4/generated/trusted_x86.bpf.c"
+      }
+    },
+    "30520": {
+      "visits": 342,
+      "states": {
+        "R4": {
+          "distinct": 1,
+          "values": [
+            [
+              "6",
+              342
+            ]
+          ]
+        }
+      },
+      "source": {
+        "B": 30519,
+        "line": 15632,
+        "text": "X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RDX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "file": "/var/tmp/kprog-tmp/xtetlimit59/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-2efb01e9c44c72f231696953c377f9c8ecef4340aaf75ab5f82c42b95a15b45c-wzjaqhw4/generated/trusted_x86.bpf.c"
+      }
+    },
+    "30521": {
+      "visits": 342,
+      "states": {
+        "R4": {
+          "distinct": 1,
+          "values": [
+            [
+              "6",
+              342
+            ]
+          ]
+        }
+      },
+      "source": {
+        "B": 30519,
+        "line": 15632,
+        "text": "X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RDX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "file": "/var/tmp/kprog-tmp/xtetlimit59/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-2efb01e9c44c72f231696953c377f9c8ecef4340aaf75ab5f82c42b95a15b45c-wzjaqhw4/generated/trusted_x86.bpf.c"
+      }
+    }
+  },
+  "hotspot_measurements": {
+    "B33214_B33225": {
+      "visits_per_listed_instruction": 1499,
+      "instructions": [
+        33214,
+        33215,
+        33216,
+        33217,
+        33218,
+        33219,
+        33220,
+        33221,
+        33222,
+        33223,
+        33225
+      ]
+    },
+    "B33215_R4": {
+      "0": 687,
+      "1": 571,
+      "scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))": 241
+    },
+    "B33220_R8": {
+      "8": 459,
+      "12": 862,
+      "4": 133,
+      "0": 45
+    },
+    "B33197_low_byte_metadata_values": [
+      "0",
+      "6"
+    ],
+    "B33197_state_sample_scope": "Observed discriminator values; complete-state and inline records may overlap, so frequencies are not added.",
+    "B33215_B33220_state_sample_scope": "The selected register histograms each total 1499, matching the instruction visits."
+  },
+  "scope": "This is the retained diagnostic buffer, not a histogram of all 16777217 processed instructions.",
+  "conclusion": "The recorded refusal is the processing limit. The target has full u32 range and constant tag 6; the sampled Boolean result has range [0,1]. These samples do not establish an avoidable interval or metadata join at the target or a dominant source of global state growth.",
+  "generated_B": 0,
+  "bsame_comparisons": 0,
+  "ordinary_loads": 0,
+  "new_diagnostic_captures": 0,
+  "production_changes": 0,
+  "restored_candidate_source_hashes": "All eight paths match xtetlimit59/identity.json. No source delta was introduced.",
+  "worktree_saved": "/workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit62-20261206T034851Z",
+  "background_jobs_started": [],
+  "next_step": "Using the existing capture and retained proof object, trace the four indexed Boolean stores at P0x1d30 and the source loop at P0x1d34/P0x1d38 to their subsequent reads. Compare cache metadata and value intervals across those joins. Implement a source-faithful lowering change only if that trace identifies an avoidable split; keep native bytes and rounded frames <=512 B. Then generate the representative refused request in a fresh task worktree, compare against retained B with bsame.py, and claim/add one first load only for a different unrecorded B. No recapture or ordinary reload of 3c17c36b19 is needed."
+}

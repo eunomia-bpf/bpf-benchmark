@@ -1,0 +1,11 @@
+Production commits: none. Receipt commit: supplied in the final handoff.
+Tetragon named shared-B group: accepted 0/14 -> 0/14; refused 14/14 -> 14/14.
+Retained B at 3c17c36b19: refused, processed 16,777,217, B30518/P0x1f31, frame 504 B rounded 512 B.
+The predecessor diagnostic and analysis completed, both exit 0; full-state.log.gz and histogram.json remain under /workspaces/kprog-raw/xtetlimit61/diagnostic/.
+Measured B30516-B30518: 343 visits each, full u32 interval before and after the zero-extension shifts. B30519: 342 visits and constant fp-448 tag 6. No varying target tag was recorded.
+Sampled hotspots B33214-B33223/B33225: 1,499 visits each. Retained proof mapping: compare P0x1d1f; setne P0x1d22; byte xor/or P0x1d25/P0x1d29; movzx P0x1d2c; indexed Boolean store P0x1d30. The original request object's offsets differ.
+B33215 Boolean samples: 0=687, 1=571, [0,1]=241. B33220 loop indices: 0=45, 4=133, 8=459, 12=862.
+Restored candidate source hashes match all eight xtetlimit59 identity paths. No source delta was introduced. wt.sh drop saved /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit62-20261206T034851Z and removed the worktree.
+This task: zero generations, zero bsame comparisons, zero ordinary loads, zero new diagnostic captures, zero index changes. No background job was started; no PID remains to hand off.
+Evidence boundary: the measured cause of the recorded refusal is the processing limit. The captured target and Boolean samples do not establish an avoidable interval/tag split or a dominant cause of global state growth. A justified lowering change remains to be identified.
+Exact next step: use the existing compressed capture and retained proof object to trace the four indexed stores at P0x1d30 through loop P0x1d34/P0x1d38 and their later reads, measuring scalar-cache tag/interval joins. If an avoidable source-faithful split is established, restore 3c17c36b19 in a fresh wt.sh task worktree, implement it with native bytes preserved and rounded frame <=512 B, generate only post-13aOPX, compare with retained B through bsame.py, and use vindex claim/add for one first load of a different unrecorded B. Land on a named acceptance gain. No second capture or ordinary reload of retained 3c17c36b19 B.

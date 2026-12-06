@@ -1,0 +1,191 @@
+{
+  "native_symbol": "generic_kprobe_process_filter",
+  "native_symbol_address": "0x0",
+  "native_proof_object": "/workspaces/kprog-raw/xtetlimit59/gen/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/trusted_x86.proof.o",
+  "native_proof_sha256": "25010daa39f5700e68cb87d651ddf9d261be33e82f0b63cc4403ec98bcd940f5",
+  "source_range": [
+    "0x1d1f",
+    "0x1d38"
+  ],
+  "native_effects": [
+    {
+      "bytes": [
+        131,
+        255,
+        6
+      ],
+      "flags_read": 0,
+      "flags_written": 63,
+      "offset": 7455,
+      "reads": {
+        "X86_RDI": 4294967295
+      },
+      "writes": {}
+    },
+    {
+      "bytes": [
+        15,
+        149,
+        192
+      ],
+      "flags_read": 4,
+      "flags_written": 0,
+      "offset": 7458,
+      "reads": {},
+      "writes": {
+        "X86_RAX": 255
+      }
+    },
+    {
+      "bytes": [
+        64,
+        128,
+        245,
+        1
+      ],
+      "flags_read": 0,
+      "flags_written": 63,
+      "offset": 7461,
+      "reads": {
+        "X86_RBP": 255
+      },
+      "writes": {
+        "X86_RBP": 255
+      }
+    },
+    {
+      "bytes": [
+        64,
+        8,
+        197
+      ],
+      "flags_read": 0,
+      "flags_written": 63,
+      "offset": 7465,
+      "reads": {
+        "X86_RAX": 255,
+        "X86_RBP": 255
+      },
+      "writes": {
+        "X86_RBP": 255
+      }
+    },
+    {
+      "bytes": [
+        64,
+        15,
+        182,
+        197
+      ],
+      "flags_read": 0,
+      "flags_written": 0,
+      "offset": 7468,
+      "reads": {
+        "X86_RBP": 255
+      },
+      "writes": {
+        "X86_RAX": 18446744073709551615
+      }
+    },
+    {
+      "bytes": [
+        137,
+        68,
+        28,
+        64
+      ],
+      "flags_read": 0,
+      "flags_written": 0,
+      "offset": 7472,
+      "reads": {
+        "X86_RAX": 4294967295,
+        "X86_RBX": 18446744073709551615,
+        "X86_RSP": 18446744073709551615
+      },
+      "writes": {}
+    },
+    {
+      "bytes": [
+        72,
+        131,
+        195,
+        4
+      ],
+      "flags_read": 0,
+      "flags_written": 63,
+      "offset": 7476,
+      "reads": {
+        "X86_RBX": 18446744073709551615
+      },
+      "writes": {
+        "X86_RBX": 18446744073709551615
+      }
+    },
+    {
+      "bytes": [
+        72,
+        57,
+        217
+      ],
+      "flags_read": 0,
+      "flags_written": 63,
+      "offset": 7480,
+      "reads": {
+        "X86_RBX": 18446744073709551615,
+        "X86_RCX": 18446744073709551615
+      },
+      "writes": {}
+    },
+    {
+      "bytes": [
+        139,
+        2
+      ],
+      "flags_read": 0,
+      "flags_written": 0,
+      "offset": 7985,
+      "reads": {
+        "X86_RDX": 18446744073709551615
+      },
+      "writes": {
+        "X86_RAX": 18446744073709551615
+      }
+    }
+  ],
+  "disassembly": "\n/workspaces/kprog-raw/xtetlimit59/gen/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/trusted_x86.proof.o:\tfile format elf64-x86-64\n\nDisassembly of section .text:\n\n0000000000000000 <generic_kprobe_process_filter>:\n    1d1f:      \tcmpl\t$0x6, %edi\n    1d22:      \tsetne\t%al\n    1d25:      \txorb\t$0x1, %bpl\n    1d29:      \torb\t%al, %bpl\n    1d2c:      \tmovzbl\t%bpl, %eax\n    1d30:      \tmovl\t%eax, 0x40(%rsp,%rbx)\n    1d34:      \taddq\t$0x4, %rbx\n    1d38:      \tcmpq\t%rbx, %rcx\n",
+  "mapping": [
+    {
+      "B": 33195,
+      "P": "0x1d1f",
+      "operation": "32-bit compare of edi with 6",
+      "basis": "BTF generated line 14568 and retained proof sequence"
+    },
+    {
+      "B": 33197,
+      "P": "0x1d22",
+      "operation": "setne al",
+      "basis": "BTF generated line 14576 and retained proof sequence"
+    },
+    {
+      "B": 33214,
+      "P": [
+        "0x1d25",
+        "0x1d29"
+      ],
+      "operation": "low-byte xor/or Boolean combination",
+      "basis": "BTF ALU header and neighboring MOVZX source record; range mapping"
+    },
+    {
+      "B": 33215,
+      "P": "0x1d2c",
+      "operation": "movzx eax,bpl",
+      "basis": "BTF generated line 14602 and retained proof sequence"
+    },
+    {
+      "B": 33220,
+      "P": "0x1d30",
+      "operation": "store eax to rsp+rbx+64",
+      "basis": "BTF generated line 14610 and retained proof sequence"
+    }
+  ]
+}
