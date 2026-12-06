@@ -127,6 +127,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (entry tags stack : CC.Block) (i : Fin 160) (word : BitVec 64) (value : BitVec 8)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong (BitVec.ofNat 64 i.val)))
+    (htagIndex : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong (BitVec.ofNat 64 i.val)))
     (hwidth : le.get Arm64Program.___a64_stw_width = some (.Vint 1))
     (hvalue : le.get Arm64Program.___a64_stw_value = some (.Vlong (value.setWidth 64)))
     (tagPointer : CC.Mem.load CC.Mptr m entry 648 = some (.Vptr tags 0))
@@ -166,7 +167,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
       (∀ (chunk : CC.Chunk) (block : CC.Block) (offset : Int), block ≠ tags → block ≠ stack →
         CC.Mem.load chunk after block offset = CC.Mem.load chunk m block offset) := by
   obtain ⟨tagged,after,run,tagStored,byteStored,byteRead,tagRead,access,next,kept⟩ :=
-    Arm64MemsetStackWrite.execute e le m k entry tags stack i word value hentry hindex hwidth hvalue
+    Arm64MemsetStackWrite.execute e le m k entry tags stack i word value hentry hindex htagIndex hwidth hvalue
       tagPointer stackPointer observed tagRange stackRange entrySeparate stackSeparate
   obtain ⟨profileAfter,nativeAfter,step,mapped,pc,extra,fields,bytes,history,program,exclusive,atomic,thread,
     readable,writable,initialized,initializedOther⟩ := pair_stores i value _ _ tagStored byteStored stackSeparate

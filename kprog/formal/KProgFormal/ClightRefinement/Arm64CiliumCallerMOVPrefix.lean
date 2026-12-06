@@ -79,14 +79,14 @@ private theorem readers_source : readers = .Ssequence pointer tag := rfl
 private noncomputable def outer (k : CC.Cont) : CC.Cont :=
   .Kloop1 loopBody loopIncrement k
 private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'624) procedure e le (.Kseq setWidth (.Kseq rest (outer k)))
+  .Kcall (some _t'620) procedure e le (.Kseq setWidth (.Kseq rest (outer k)))
 private noncomputable def widthTemps (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'624 (.Vint (8#32))).set ___a64_l_width__3 (.Vint (8#32))
+  (le.set _t'620 (.Vint (8#32))).set ___a64_l_width__3 (.Vint (8#32))
 private noncomputable def pathCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'628) procedure e (widthTemps le) (.Kseq branch (outer k))
-noncomputable def temps (le : CC.TempEnv) : CC.TempEnv := (widthTemps le).set _t'628 (.Vlong 1)
+  .Kcall (some _t'624) procedure e (widthTemps le) (.Kseq branch (outer k))
+noncomputable def temps (le : CC.TempEnv) : CC.TempEnv := (widthTemps le).set _t'624 (.Vlong 1)
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'625) procedure e (temps le) (.Kseq tag (.Kseq writer (outer k)))
+  .Kcall (some _t'621) procedure e (temps le) (.Kseq tag (.Kseq writer (outer k)))
 
 private theorem unshadowed {world : CC.CGenv} {args : List CC.Val} {before allocated : CC.Mem}
     {e : CC.Env} {le : CC.TempEnv}
