@@ -1,0 +1,58 @@
+[
+  {
+    "stage": "repack-v2",
+    "returncode": 0,
+    "seconds": 7.97427305400015,
+    "peak_rss_kib": 978112,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe228/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe228/promoted.bc",
+      "/var/tmp/kprog-tmp/aframe228/repacked-v2.bc",
+      "--repack",
+      "0"
+    ]
+  },
+  {
+    "stage": "promote-private-v2",
+    "returncode": 0,
+    "seconds": 9.088193608999063,
+    "peak_rss_kib": 983928,
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg),globaldce",
+      "/var/tmp/kprog-tmp/aframe228/repacked-v2.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe228/compact-v2.bc"
+    ]
+  },
+  {
+    "stage": "capture-uses-v2",
+    "returncode": 0,
+    "seconds": 4.662095747000421,
+    "peak_rss_kib": 863172,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe228/capture-uses",
+      "/var/tmp/kprog-tmp/aframe228/compact-v2.bc"
+    ]
+  },
+  {
+    "stage": "capture-fields-v2",
+    "returncode": 0,
+    "seconds": 4.68712155799949,
+    "peak_rss_kib": 862836,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe228/capture-fields",
+      "/var/tmp/kprog-tmp/aframe228/compact-v2.bc"
+    ]
+  },
+  {
+    "stage": "inventory-v2",
+    "returncode": 0,
+    "seconds": 5.034415652000462,
+    "peak_rss_kib": 863100,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe225/count-names",
+      "/var/tmp/kprog-tmp/aframe228/compact-v2.bc"
+    ]
+  }
+]

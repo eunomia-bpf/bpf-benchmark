@@ -1,0 +1,84 @@
+[
+  {
+    "stage": "reconstruct",
+    "returncode": 0,
+    "seconds": 10.90324426100051,
+    "peak_rss_kib": 1289532,
+    "command": [
+      "llvm-link-18",
+      "/var/tmp/kprog-tmp/aframe224/entry.bc",
+      "/var/tmp/kprog-tmp/aframe224/helper.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe228/reconstructed.bc"
+    ]
+  },
+  {
+    "stage": "promote-folded",
+    "returncode": 0,
+    "seconds": 11.794923003000804,
+    "peak_rss_kib": 1191924,
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg),globaldce",
+      "/var/tmp/kprog-tmp/aframe228/reconstructed.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe228/promoted.bc"
+    ]
+  },
+  {
+    "stage": "repack",
+    "returncode": 0,
+    "seconds": 7.209862636000253,
+    "peak_rss_kib": 989104,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe228/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe228/promoted.bc",
+      "/var/tmp/kprog-tmp/aframe228/repacked.bc",
+      "--repack",
+      "0"
+    ]
+  },
+  {
+    "stage": "promote-private",
+    "returncode": 0,
+    "seconds": 8.977228813999318,
+    "peak_rss_kib": 1052716,
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg),globaldce",
+      "/var/tmp/kprog-tmp/aframe228/repacked.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe228/compact.bc"
+    ]
+  },
+  {
+    "stage": "capture-uses",
+    "returncode": 0,
+    "seconds": 4.69656784900144,
+    "peak_rss_kib": 904676,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe228/capture-uses",
+      "/var/tmp/kprog-tmp/aframe228/compact.bc"
+    ]
+  },
+  {
+    "stage": "capture-fields",
+    "returncode": 0,
+    "seconds": 4.769698690000951,
+    "peak_rss_kib": 905776,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe228/capture-fields",
+      "/var/tmp/kprog-tmp/aframe228/compact.bc"
+    ]
+  },
+  {
+    "stage": "inventory",
+    "returncode": 0,
+    "seconds": 5.070119268000781,
+    "peak_rss_kib": 904904,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe225/count-names",
+      "/var/tmp/kprog-tmp/aframe228/compact.bc"
+    ]
+  }
+]

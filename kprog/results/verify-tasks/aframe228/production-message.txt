@@ -1,0 +1,7 @@
+Compact scalar storage at native-region boundaries
+
+Follow design.md: 把目标程序切成更小的、对 verifier 可处理的 region,并在它们之间 emit 边界 materialization.
+
+Continue a70b0cd334 bounded-optimizer candidate. Promote folded captures and keep call-private scalar allocations inside extracted helpers when each load is initialized there. Repack the remaining single helper from its uniquely initialized capture fields.
+
+Focused SSA, boundary, private-storage and cross-invocation tests agree for 65536 inputs at O0/O2. On reconstructed retained typed input, folded 539736/312208-byte captures disappear and the surviving helper capture shrinks 199328 to 472 bytes. Final allocation and stock verdicts remain separate measurements.

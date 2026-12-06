@@ -1,0 +1,73 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk",
+  "candidate": "8a5508bf04b674dffd95c00fc10718ac4f170f3c",
+  "landed": false,
+  "predecessor_frame_diagnostic": {
+    "returncode": -6,
+    "seconds": 311.90694784900006,
+    "peak_rss_kib": 6089920,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe225/measure-frames",
+      "/workspaces/kprog-raw/aframe222/trusted_arm64.bpf.bounds.bc",
+      "-stop-before=prologepilog",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  },
+  "source_construct": "optimizer_region.cpp packArguments: one pointer capture field per scalar extractor argument, including allocation temporaries private to the extracted call; folded aggregates promoted after inlining",
+  "original_ir_instructions": 2687640,
+  "after_folded_sroa_instructions": 1786074,
+  "after_capture_compaction_instructions": 1612456,
+  "eliminated_folded_capture_bytes": [
+    539736,
+    312208
+  ],
+  "helper_capture_before": {
+    "bytes": 199328,
+    "fields": 24916,
+    "tmp_allocation_pointer_fields": 24856
+  },
+  "helper_capture_after": {
+    "bytes": 472,
+    "fields": 59
+  },
+  "removed_capture_fields": 24857,
+  "frames": [
+    {
+      "function": "entry",
+      "bytes": 2448,
+      "rounded_bytes": 2464,
+      "objects": 125,
+      "object_bytes": 2172,
+      "largest_object": 512
+    },
+    {
+      "function": "helper",
+      "bytes": 864,
+      "rounded_bytes": 864,
+      "objects": 108,
+      "object_bytes": 837,
+      "largest_object": 8
+    }
+  ],
+  "rounded_call_chain_bytes": 3328,
+  "backend": {
+    "returncode": 0,
+    "seconds": 60.820285206000335,
+    "peak_rss_kib": 2286520,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe228/measure-final-frames",
+      "/var/tmp/kprog-tmp/aframe228/compact-v2.bc",
+      "-stop-after=prologepilog",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  },
+  "complete_B": false,
+  "canonical_BTF": false,
+  "comparisons": 0,
+  "claims": 0,
+  "loads": 0,
+  "verdicts": 0,
+  "active_jobs": []
+}
