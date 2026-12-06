@@ -1,7 +1,7 @@
 from pathlib import Path
 import subprocess,json,bisect,datetime,collections
 R=Path('/workspaces/kprog-raw/arange103')
-with (R/'analysis.log').open('xb') as f:
+with (R/'analysis-repaired.log').open('xb') as f:
  subprocess.run(['python3',str(R/'analyze.py')],stdout=f,stderr=subprocess.STDOUT,check=True,stdin=subprocess.DEVNULL)
 h=json.loads((R/'histogram.json').read_text());m=json.loads((R/'btf-map.json').read_text());base=m['main_instructions']
 rows={s:[r for r in rr if r['line']] for s,rr in m['sections'].items()}

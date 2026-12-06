@@ -4,7 +4,7 @@ R=Path('/workspaces/kprog-raw/arange103');A=R/'arange103-diagnostic-result.tar.g
 with tarfile.open(A) as t:
  for m in t:
   assert m.isfile() and '/' not in m.name
-  (out/m.name).write_bytes(t.extractfile(m).read())
+  if not (out/m.name).exists(): (out/m.name).write_bytes(t.extractfile(m).read())
 p=out/'full-state.log.gz';counts=collections.Counter();inst={};pat=re.compile(r'^(\d+): \(([a-f0-9]{2})\) (.*)')
 with gzip.open(p,'rt',errors='replace') as f:
  for l in f:
@@ -25,7 +25,7 @@ for n,c in top:
   matches=list(tokens.finditer(state))
   for i,m in enumerate(matches):values[m[1]].add(state[m.end():matches[i+1].start() if i+1<len(matches) else len(state)].strip())
  differing={k:sorted(v) for k,v in values.items() if len(v)>1}
- report['top'].append({'B':n,'visits':c,'instruction':inst[n],'sample_states':samples[n],'differing':differing})
+ report['top'].append({'B':n,'visits':c,'instruction':inst.get(n, 'not present in captured log'),'sample_states':samples[n],'differing':differing})
 (R/'histogram.json').write_text(json.dumps(report,indent=2)+'\n')
 bins=collections.Counter()
 for n,c in counts.items(): bins[n//64*64]+=c

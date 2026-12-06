@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/arange103/postprocess.py", line 5, in <module>
+    subprocess.run(['python3',str(R/'analyze.py')],stdout=f,stderr=subprocess.STDOUT,check=True,stdin=subprocess.DEVNULL)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/arange103/analyze.py']' returned non-zero exit status 1.
