@@ -1,0 +1,11 @@
+166849: (bf) r4 = r0                  ; R0=scalar(id=771750,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R4=scalar(id=771750,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+166850: (0f) r4 += r1                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8)) R4=scalar(smax=247)
+166851: (bf) r1 = r10                 ; R1=fp0 R10=fp0
+166852: (07) r1 += -232               ; R1=fp-232
+166853: (b7) r2 = 4                   ; R2=4
+166854: (7b) *(u64 *)(r10 -264) = r0          ; R0=scalar(id=771750,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-264=scalar(id=771750,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+166855: (61) r0 = *(u32 *)(r10 -328)          ; R0=6 R10=fp0 fp-328=mmmm6
+166856: (7b) *(u64 *)(r10 -136) = r3          ; R3=map_value(map=buffer_heap_map,ks=4,vs=4352) R10=fp0 fp-136=map_value(map=buffer_heap_map,ks=4,vs=4352)
+166857: (bf) r3 = r4
+BPF program is too large. Processed 16777217 insn
+verification time 18748611 usec
