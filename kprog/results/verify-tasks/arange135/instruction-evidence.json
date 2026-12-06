@@ -1,0 +1,143 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "phase": "arange135-001",
+    "candidate_commit": "21f5b3be1ed23485c2a8cd3fc0dc358d9120449e",
+    "vlog": "/workspaces/kprog-raw/arange135/results/arange135-001/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz\trefused\tB19722\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=488",
+    "mapping": {
+      "P": "0xb98",
+      "section": "kprobe/trusted",
+      "section_instruction": 19722,
+      "BTF": {
+        "offset": 157752,
+        "file": "/var/tmp/kprog-tmp/arange134/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-11fa9073f3180e36ec27992627a126f235569f178dffc31389239c68cb9e93bc-pb442ii8/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X10, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_AND, ARM64_MOD_NONE, 0), 248ULL);",
+        "line": 8648
+      },
+      "native_BTF": {
+        "offset": 157752,
+        "file": "/var/tmp/kprog-tmp/arange134/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-11fa9073f3180e36ec27992627a126f235569f178dffc31389239c68cb9e93bc-pb442ii8/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X10, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_AND, ARM64_MOD_NONE, 0), 248ULL);",
+        "line": 8648
+      },
+      "label_line": 8646,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label"
+    },
+    "logged_instruction_visits": 1,
+    "final_instruction_segment": [
+      "19718: (79) r3 = *(u64 *)(r10 -384)   ; R3=scalar(id=806612,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-384=scalar(id=806612,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "19719: (bf) r7 = r3                   ; R3=scalar(id=806612,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(id=806612,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "19720: (57) r7 &= 248                 ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+      "19721: (79) r1 = *(u64 *)(r10 -320)   ; R1=scalar(id=807160,smin=umin=smin32=umin32=3920,smax=umax=smax32=umax32=3927,var_off=(0xf50; 0x7)) R10=fp0 fp-320=scalar(id=807160,smin=umin=smin32=umin32=3920,smax=umax=smax32=umax32=3927,var_off=(0xf50; 0x7))",
+      "19722: (79) r5 = *(u64 *)(r10 -152)",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 22211310 usec"
+    ],
+    "native_instructions": [
+      "52a8:\t121d112a \tand\tw10, w9, #0xf8",
+      "52ac:\tf86b684c \tldr\tx12, [x2, x11]",
+      "52b0:\tf82b680c \tstr\tx12, [x0, x11]",
+      "52b4:\t9100416c \tadd\tx12, x11, #0x10"
+    ],
+    "native_symbol": {
+      "name": "generic_kprobe_process_event",
+      "section": ".text",
+      "value": 18192
+    }
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "phase": "arange135-002",
+    "candidate_commit": "21f5b3be1ed23485c2a8cd3fc0dc358d9120449e",
+    "vlog": "/workspaces/kprog-raw/arange135/results/arange135-002/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz\trefused\tB19722\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=488",
+    "mapping": {
+      "P": "0xb98",
+      "section": "kprobe/trusted",
+      "section_instruction": 19722,
+      "BTF": {
+        "offset": 157752,
+        "file": "/var/tmp/kprog-tmp/arange134/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-d455990decdb905e8d1699270a29520dfd1016787a250058ab15e358dcf8bfa7-hnpt5knn/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X10, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_AND, ARM64_MOD_NONE, 0), 248ULL);",
+        "line": 8648
+      },
+      "native_BTF": {
+        "offset": 157752,
+        "file": "/var/tmp/kprog-tmp/arange134/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-d455990decdb905e8d1699270a29520dfd1016787a250058ab15e358dcf8bfa7-hnpt5knn/generated/trusted_arm64.bpf.c",
+        "code": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X10, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_AND, ARM64_MOD_NONE, 0), 248ULL);",
+        "line": 8648
+      },
+      "label_line": 8646,
+      "line_distance": 2,
+      "method": "BTF instruction source line followed by preceding DWARF native label"
+    },
+    "logged_instruction_visits": 1,
+    "final_instruction_segment": [
+      "19718: (79) r3 = *(u64 *)(r10 -384)   ; R3=scalar(id=806612,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-384=scalar(id=806612,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "19719: (bf) r7 = r3                   ; R3=scalar(id=806612,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(id=806612,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "19720: (57) r7 &= 248                 ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))",
+      "19721: (79) r1 = *(u64 *)(r10 -320)   ; R1=scalar(id=807160,smin=umin=smin32=umin32=3920,smax=umax=smax32=umax32=3927,var_off=(0xf50; 0x7)) R10=fp0 fp-320=scalar(id=807160,smin=umin=smin32=umin32=3920,smax=umax=smax32=umax32=3927,var_off=(0xf50; 0x7))",
+      "19722: (79) r5 = *(u64 *)(r10 -152)",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 22651427 usec"
+    ],
+    "native_instructions": [
+      "52a8:\t121d112a \tand\tw10, w9, #0xf8",
+      "52ac:\tf86b684c \tldr\tx12, [x2, x11]",
+      "52b0:\tf82b680c \tstr\tx12, [x0, x11]",
+      "52b4:\t9100416c \tadd\tx12, x11, #0x10"
+    ],
+    "native_symbol": {
+      "name": "generic_kprobe_process_event",
+      "section": ".text",
+      "value": 18192
+    }
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+    "phase": "arange135-003",
+    "candidate_commit": "21f5b3be1ed23485c2a8cd3fc0dc358d9120449e",
+    "vlog": "/workspaces/kprog-raw/arange135/results/arange135-003/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO.log.gz\trefused\tB37661\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=424",
+    "mapping": {
+      "P": "0x352c",
+      "section": "kprobe/trusted",
+      "section_instruction": 37661,
+      "BTF": {
+        "offset": 301288,
+        "file": "/var/tmp/kprog-tmp/arange134/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-f35799f559ec57de0f48a998f54bf0b1834bf076d4c25904608a7f5102b10e3e-aq0i_tzj/generated/trusted_arm64.bpf.c",
+        "code": "\tif (ARM64_SIM_L_REG_TAG(ARM64_X24) == ARM64_SIM_TAG_SCALAR &&",
+        "line": 43363
+      },
+      "native_BTF": {
+        "offset": 301288,
+        "file": "/var/tmp/kprog-tmp/arange134/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-f35799f559ec57de0f48a998f54bf0b1834bf076d4c25904608a7f5102b10e3e-aq0i_tzj/generated/trusted_arm64.bpf.c",
+        "code": "\tif (ARM64_SIM_L_REG_TAG(ARM64_X24) == ARM64_SIM_TAG_SCALAR &&",
+        "line": 43363
+      },
+      "label_line": 43358,
+      "line_distance": 5,
+      "method": "BTF instruction source line followed by preceding DWARF native label"
+    },
+    "logged_instruction_visits": 1,
+    "final_instruction_segment": [
+      "37554: (0f) r1 += r8                  ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=4080,smin=smin32=0,smax=umax=smax32=umax32=12303,var_off=(0x0; 0x3fff)) R8=3936",
+      "37555: (57) r2 &= 255                 ; R2=0",
+      "37556: (73) *(u8 *)(r1 +0) = r2       ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=4080,smin=smin32=0,smax=umax=smax32=umax32=12303,var_off=(0x0; 0x3fff)) R2=0",
+      "37557: (05) goto pc+103",
+      "37661: (61) r1 = *(u32 *)(r10 -352)",
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 20893302 usec"
+    ],
+    "native_instructions": [
+      "770c:\t8b1d031d \tadd\tx29, x24, x29",
+      "7710:\tb400009c \tcbz\tx28, 7720 <generic_retkprobe_event+0x3540>",
+      "7714:\tf94017e8 \tldr\tx8, [sp, #40]",
+      "7718:\teb08039c \tsubs\tx28, x28, x8"
+    ],
+    "native_symbol": {
+      "name": "generic_retkprobe_event",
+      "section": ".text",
+      "value": 16864
+    }
+  }
+]
