@@ -1,0 +1,61 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "source_commit": "28e3028c61fbb97a17d61fb56b2c6f1111f105bb",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "verdict": "refused",
+  "B_sha256": "ef66a113024500502d899c6da2f696c91779409a2efa2776305156d49701d944",
+  "log": "/workspaces/kprog-raw/atetframe146/results/atetframe146-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+  "vlog": "/workspaces/kprog-raw/atetframe146/results/atetframe146-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz\trefused\tB10168\tThe sequence of 65537 jumps is too complex.\tprocessed=6436493\tstack=400",
+  "frame": {
+    "frame_bytes": 400,
+    "method": "maximum direct r10 offset in emitted B"
+  },
+  "instruction": 10168,
+  "BTF_source_at_or_before": {
+    "section": "kprobe/trusted",
+    "instruction": 10163,
+    "file": "/var/tmp/kprog-tmp/atetframe146/candidate-gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-6c8750afe1c1542e93b8a009f9ef86d078f6e866d2a3d9f7daa3d150d22bebfa-llnyyu3d/generated/trusted_arm64.bpf.c",
+    "source": "bpf_for(__a64_compare_iter, 0, 100) {",
+    "line": 19929,
+    "column": 1
+  },
+  "native_pc_at_source_line": "0x1b30",
+  "B_instructions": [
+    "10160:\t1d 12 3d 00 00 00 00 00\tif r2 == r1 goto +0x3d <LBB_END0_2225>",
+    "10161:\tbf a8 00 00 00 00 00 00\tr8 = r10",
+    "10162:\t07 08 00 00 48 ff ff ff\tr8 += -0xb8",
+    "10163:\tbf 81 00 00 00 00 00 00\tr1 = r8",
+    "10164:\tb4 02 00 00 00 00 00 00\tw2 = 0x0",
+    "10165:\tb4 03 00 00 64 00 00 00\tw3 = 0x64",
+    "10166:\t85 10 00 00 ff ff ff ff\tcall -0x1",
+    "10167:\tbf 81 00 00 00 00 00 00\tr1 = r8",
+    "10168:\t85 10 00 00 ff ff ff ff\tcall -0x1",
+    "10169:\t55 00 05 00 00 00 00 00\tif r0 != 0x0 goto +0x5 <LBB_END0_2216>",
+    "10170:\t05 00 26 00 00 00 00 00\tgoto +0x26 <LBB_END0_2223>",
+    "10171:\tbf a1 00 00 00 00 00 00\tr1 = r10",
+    "10172:\t07 01 00 00 48 ff ff ff\tr1 += -0xb8",
+    "10173:\t85 10 00 00 ff ff ff ff\tcall -0x1",
+    "10174:\t15 00 22 00 00 00 00 00\tif r0 == 0x0 goto +0x22 <LBB_END0_2223>",
+    "10175:\t61 03 00 00 00 00 00 00\tr3 = *(u32 *)(r0 + 0x0)",
+    "10176:\t26 03 20 00 63 00 00 00\tif w3 > 0x63 goto +0x20 <LBB_END0_2223>"
+  ],
+  "P_instructions": [
+    "1b10:\taa1403e9 \tmov\tx9, x20",
+    "1b14:\taa1803ea \tmov\tx10, x24",
+    "1b18:\t14000006 \tb\t1b30 <filter_char_substring+0x7c>",
+    "1b1c:\t91000508 \tadd\tx8, x8, #0x1",
+    "1b20:\td100054a \tsub\tx10, x10, #0x1",
+    "1b24:\t91000529 \tadd\tx9, x9, #0x1",
+    "1b28:\teb18011f \tcmp\tx8, x24",
+    "1b2c:\t540002c0 \tb.eq\t1b84 <filter_char_substring+0xd0>  // b.none",
+    "1b30:\taa1f03eb \tmov\tx11, xzr",
+    "1b34:\teb0b015f \tcmp\tx10, x11",
+    "1b38:\t54ffff20 \tb.eq\t1b1c <filter_char_substring+0x68>  // b.none",
+    "1b3c:\t386b680c \tldrb\tw12, [x0, x11]",
+    "1b40:\t3400020c \tcbz\tw12, 1b80 <filter_char_substring+0xcc>",
+    "1b44:\t386b692d \tldrb\tw13, [x9, x11]",
+    "1b48:\t510105ae \tsub\tw14, w13, #0x41",
+    "1b4c:\t321b01af \torr\tw15, w13, #0x20",
+    "1b50:\t710069df \tcmp\tw14, #0x1a"
+  ]
+}
