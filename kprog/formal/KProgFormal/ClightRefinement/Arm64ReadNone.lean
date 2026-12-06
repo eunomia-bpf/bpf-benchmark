@@ -7,12 +7,12 @@ set_option Elab.async false
 namespace KProgFormal.ClightRefinement.Arm64MovImmediate
 
 /-- The actual eager read of NONE (255) returns zero without loading the entry
-or changing memory. All 56 transitions use the imported internal semantics. -/
+or changing memory. All 58 transitions use the imported internal semantics. -/
 theorem read_none (world : CC.CGenv) (entry : CC.Val) (m : CC.Mem) (k : CC.Cont) :
-    InternalRun world 56 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
+    InternalRun world 58 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
       [entry, .Vlong 255] k m) (.Returnstate (.Vlong 0) (CC.callCont k) m) := by
   run_tac do
-    for _ in [:56] do
+    for _ in [:58] do
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
       Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
