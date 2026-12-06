@@ -1,0 +1,5 @@
+Derive native byte-copy exits from the numeric iterator
+
+Design: the faithful interpreter maps native semantics to the pointer types checked by the standard checker, without sanitization. Retain each ordered recovered byte read and store, the first-zero exit and the completed count. Iterate to the proven bound and publish count and byte only at an exit.
+
+Eleven focused tests pass, including 735 byte-copy comparisons for bounds, zero positions, recovered faults and overlapping buffers.
