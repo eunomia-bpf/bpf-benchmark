@@ -19,6 +19,9 @@ if checks['prefix']['exit_status'] is None and running: active='prefix'
 first=next((checks[n]['first_error'] for n in ['prefix',*stages] if checks[n]['exit_status'] not in [None,0]),None)
 next_step=(f'Read {raw}/{active}.rc and its log; migrate the first failing proof, focused-build and commit it, then continue closure, full lake build and make check in order.' if active else f'Migrate {first}; focused-build and commit it, then restart closure, full lake build and make check in order.' if first else 'Record the passing closure, full lake build and make check inventory.')
 confirmation={'statuses':stages,'first_failing_obligation':first,'driver_pid':pid,'running':running,'active_stage':active,'expected_finish':(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(minutes=15)).isoformat() if running else None,'next_step':next_step,'logs':str(raw)}
+if first and 'Arm64CiliumCallerConfigByteCopy.lean:17:2' in first:
+ next_step='Migrate Arm64CiliumCallerConfigByteCopy.parts: current byte-copy loop is nested in s_trusted_arm64_arm64_sim_xdp_698, whereas the proof extracts a conditional from _671. Preserve the builtin arguments (load_value__38, lb_addr__8, memory_off__2). Focused-build and commit ByteCopy, then migrate ByteFault (closure160 also reports lines 15, 147 and 169) and restart closure, full lake build and make check in order.'
+ confirmation['next_step']=next_step
 (out/'ordered-confirmation.json').write_text(json.dumps(confirmation,indent=2)+'\n')
 added=removed=0
 for c in commits:
