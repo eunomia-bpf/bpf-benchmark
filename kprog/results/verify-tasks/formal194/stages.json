@@ -1,0 +1,137 @@
+{
+  "recorded_utc": "2026-12-06T08:42:49.090516+00:00",
+  "proof_commits": [
+    "ebf1b9a0bb5b12978116290de7c93bd4d9bd23fb",
+    "77d63163193b7d42344bd9775a3713f3f7826946",
+    "40646a6b866864e6488d4d3f6385f34c2ad4d15c",
+    "5f393c0b0644c9811cb474c2e8171e70fee58bc4",
+    "37e892b34b448d2f1def402c590cc32a52736d3a",
+    "9c944c83a0dd9c0952c10c6a1592d0eb3aef4495"
+  ],
+  "production_lines_changed": 0,
+  "proof_modules_changed": 7,
+  "theorem_names_preserved": 67,
+  "checks": {
+    "mov": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal194/mov.log",
+      "errors": []
+    },
+    "group": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal194/group.log",
+      "errors": [
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.lean:32:8: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadHead.lean:76:2: Tactic `rfl` failed: The left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadHead.lean:73:8: (kernel) declaration has metavariables 'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfReadHead.mbo_run'",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadHead.lean:122:2: Tactic `rfl` failed: The left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadHead.lean:116:8: (kernel) declaration has metavariables 'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfReadHead.tag_run'",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadHead.lean:133:2: Tactic `rfl` failed: The left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadHead.lean:129:8: (kernel) declaration has metavariables 'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfReadHead.src_run'",
+        "error: build failed"
+      ]
+    },
+    "caller": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal194/caller.log",
+      "errors": []
+    },
+    "suffix": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal194/suffix.log",
+      "errors": [
+        "error: KProgFormal/ClightRefinement/Arm64MovImmediateSuffix.lean:252:24: Application type mismatch: The argument",
+        "error: KProgFormal/ClightRefinement/Arm64MovImmediateSuffix.lean:275:2: Type mismatch",
+        "error: build failed"
+      ]
+    },
+    "suffix-final": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal194/suffix-final.log",
+      "errors": []
+    },
+    "make-check": {
+      "exit": 2,
+      "log": "/workspaces/kprog-raw/formal194/make-check.log",
+      "errors": [
+        "error: KProgFormal/ClightRefinement/Arm64MovImmediateSuffix.lean:189:2: Type mismatch: After simplification, term",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataSelect.lean:68:100: Application type mismatch: The argument",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataSelect.lean:144:4: Tactic `rfl` failed: The left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CntReadEntry.lean:29:18: Tactic `rfl` failed: The left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextTag.lean:33:99: Application type mismatch: The argument",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextRead.lean:33:77: Application type mismatch: The argument",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextRead.lean:86:2: Type mismatch: After simplification, term",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextImmediate.lean:36:48: Application type mismatch: The argument",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextImmediate.lean:117:66: Tactic `rfl` failed: The left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean:36:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean:77:14: Tactic `rfl` failed: The left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean:81:131: Tactic `assumption` failed",
+        "error: build failed"
+      ]
+    },
+    "make-check-final": {
+      "exit": 2,
+      "log": "/workspaces/kprog-raw/formal194/make-check-final.log",
+      "errors": [
+        "error: KProgFormal/ClightRefinement/Arm64MovImmediateCall.lean:114:33: Application type mismatch: The argument",
+        "error: KProgFormal/ClightRefinement/Arm64MovImmediateCall.lean:150:16: Application type mismatch: The argument",
+        "error: KProgFormal/ClightRefinement/Arm64UaddlvHigh.lean:20:116: Type mismatch",
+        "error: KProgFormal/ClightRefinement/Arm64UaddlvHigh.lean:18:8: Not a definitional equality: the left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64UaddlvHigh.lean:96:34: Application type mismatch: The argument",
+        "error: KProgFormal/ClightRefinement/Arm64MovKeepSuffix.lean:132:2: Type mismatch",
+        "error: KProgFormal/ClightRefinement/Arm64CntHigh.lean:20:116: Type mismatch",
+        "error: KProgFormal/ClightRefinement/Arm64CntHigh.lean:18:8: Not a definitional equality: the left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CntHigh.lean:96:34: Application type mismatch: The argument",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataSelect.lean:68:100: Application type mismatch: The argument",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataSelect.lean:144:4: Tactic `rfl` failed: The left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CntVectorWrite.lean:67:8: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextTag.lean:33:99: Application type mismatch: The argument",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextRead.lean:33:77: Application type mismatch: The argument",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextRead.lean:86:2: Type mismatch: After simplification, term",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean:36:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean:77:14: Tactic `rfl` failed: The left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean:81:131: Tactic `assumption` failed",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextImmediate.lean:36:48: Application type mismatch: The argument",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextImmediate.lean:117:66: Tactic `rfl` failed: The left-hand side",
+        "error: build failed"
+      ]
+    },
+    "predecessor-dependents": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal193/dependents.log",
+      "errors": [
+        "error: KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean:142:4: Type mismatch",
+        "error: KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean:320:4: Type mismatch",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.lean:31:8: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit",
+        "error: build failed"
+      ]
+    },
+    "predecessor-make-check": {
+      "exit": 2,
+      "log": "/workspaces/kprog-raw/formal193/make-check.log",
+      "errors": [
+        "error: KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean:142:4: Type mismatch",
+        "error: KProgFormal/ClightRefinement/Arm64MovImmediateDispatch.lean:320:4: Type mismatch",
+        "error: KProgFormal/ClightRefinement/Arm64CntReductionSite.lean:58:18: Tactic `rfl` failed: The left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadHead.lean:74:2: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadHead.lean:120:2: Tactic `rfl` failed: The left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadHead.lean:114:8: (kernel) declaration has metavariables 'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfReadHead.tag_run'",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadHead.lean:131:2: Tactic `rfl` failed: The left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadHead.lean:127:8: (kernel) declaration has metavariables 'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfReadHead.src_run'",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextALU.lean:24:2: actual label34 ALU source changed",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextALU.lean:61:78: Type mismatch",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextALU.lean:59:8: Not a definitional equality: the left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextALU.lean:65:60: Type mismatch",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextALU.lean:63:8: Not a definitional equality: the left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextALU.lean:76:2: Tactic `assumption` failed",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.lean:31:8: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit",
+        "error: build failed"
+      ]
+    }
+  },
+  "full_check_driver_pid": null,
+  "cpu_affinity": "16-19",
+  "LEAN_NUM_THREADS": 2,
+  "RUSTUP_HOME": "/usr/local/rustup",
+  "CARGO_HOME": "/usr/local/cargo"
+}
