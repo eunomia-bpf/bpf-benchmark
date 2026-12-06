@@ -1,0 +1,158 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-5BycZy",
+    "B": "/workspaces/kprog-raw/aframe187/gen/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy/trusted_arm64.bpf.o",
+    "source_commit": "a10c85ee82557d40be4e3841cdffb68cd3b48d9d",
+    "log": "/workspaces/kprog-raw/aframe187/results/aframe187-000/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy.log.gz",
+    "B_instruction": 14050,
+    "anchor": {
+      "offset": 14036,
+      "file": "/var/tmp/kprog-tmp/aframe187/build/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy/cache/.build-2a49543b16fdd6259b3731f540e8cefde04d8bc3e26bd0728bdb5fe7e3c625ec-dtippfkd/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 27995,
+      "matches": true,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */"
+    },
+    "instruction_context": [
+      "14044: (79) r1 = *(u64 *)(r10 -360)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-360=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14045: (b7) r6 = 0                    ; R6=0",
+      "14046: (b4) w7 = 0                    ; R7=0",
+      "14047: (15) if r1 == 0x0 goto pc+274          ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14048: (79) r1 = *(u64 *)(r10 -360)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-360=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14049: (0f) r1 += r9                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=200) R9=48",
+      "14050: (79) r4 = *(u64 *)(r1 +0)",
+      "invalid access to map value, value_size=200 off=200 size=8",
+      "R1 min value is outside of the allowed memory range"
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s",
+    "B": "/workspaces/kprog-raw/aframe187/gen/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s/trusted_arm64.bpf.o",
+    "source_commit": "a10c85ee82557d40be4e3841cdffb68cd3b48d9d",
+    "log": "/workspaces/kprog-raw/aframe187/results/aframe187-000/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s.log.gz",
+    "B_instruction": 14050,
+    "anchor": {
+      "offset": 14036,
+      "file": "/var/tmp/kprog-tmp/aframe187/build/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s/cache/.build-84f92cea77d79983f6db0553701749b7e3abb31708baf52ddfb2787469f8b84d-_gpvp5fc/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 27995,
+      "matches": true,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */"
+    },
+    "instruction_context": [
+      "14044: (79) r1 = *(u64 *)(r10 -360)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-360=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14045: (b7) r6 = 0                    ; R6=0",
+      "14046: (b4) w7 = 0                    ; R7=0",
+      "14047: (15) if r1 == 0x0 goto pc+274          ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14048: (79) r1 = *(u64 *)(r10 -360)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-360=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14049: (0f) r1 += r9                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=200) R9=48",
+      "14050: (79) r4 = *(u64 *)(r1 +0)",
+      "invalid access to map value, value_size=200 off=200 size=8",
+      "R1 min value is outside of the allowed memory range"
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ",
+    "B": "/workspaces/kprog-raw/aframe187/gen/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/trusted_arm64.bpf.o",
+    "source_commit": "a10c85ee82557d40be4e3841cdffb68cd3b48d9d",
+    "log": "/workspaces/kprog-raw/aframe187/results/aframe187-000/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ.log.gz",
+    "B_instruction": 14050,
+    "anchor": {
+      "offset": 14036,
+      "file": "/var/tmp/kprog-tmp/aframe187/build/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/cache/.build-e6bf2d233bd7672471e593d49c3887c365d399dd1b07e6e65bb5faf844d568ba-saajqzjx/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 27995,
+      "matches": true,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */"
+    },
+    "instruction_context": [
+      "14044: (79) r1 = *(u64 *)(r10 -360)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-360=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14045: (b7) r6 = 0                    ; R6=0",
+      "14046: (b4) w7 = 0                    ; R7=0",
+      "14047: (15) if r1 == 0x0 goto pc+274          ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14048: (79) r1 = *(u64 *)(r10 -360)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-360=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14049: (0f) r1 += r9                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=200) R9=48",
+      "14050: (79) r4 = *(u64 *)(r1 +0)",
+      "invalid access to map value, value_size=200 off=200 size=8",
+      "R1 min value is outside of the allowed memory range"
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3",
+    "B": "/workspaces/kprog-raw/aframe187/gen/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3/trusted_arm64.bpf.o",
+    "source_commit": "a10c85ee82557d40be4e3841cdffb68cd3b48d9d",
+    "log": "/workspaces/kprog-raw/aframe187/results/aframe187-001/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3.log.gz",
+    "B_instruction": 14050,
+    "anchor": {
+      "offset": 14036,
+      "file": "/var/tmp/kprog-tmp/aframe187/build/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3/cache/.build-0fdc078bcbf262826cea5f819a1e7111fd5bbeedb3b9416504bee487dedb50c6-n8u985vj/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 27995,
+      "matches": true,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */"
+    },
+    "instruction_context": [
+      "14044: (79) r1 = *(u64 *)(r10 -360)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-360=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14045: (b7) r6 = 0                    ; R6=0",
+      "14046: (b4) w7 = 0                    ; R7=0",
+      "14047: (15) if r1 == 0x0 goto pc+274          ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14048: (79) r1 = *(u64 *)(r10 -360)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-360=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14049: (0f) r1 += r9                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=200) R9=48",
+      "14050: (79) r4 = *(u64 *)(r1 +0)",
+      "invalid access to map value, value_size=200 off=200 size=8",
+      "R1 min value is outside of the allowed memory range"
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv",
+    "B": "/workspaces/kprog-raw/aframe187/gen/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv/trusted_arm64.bpf.o",
+    "source_commit": "a10c85ee82557d40be4e3841cdffb68cd3b48d9d",
+    "log": "/workspaces/kprog-raw/aframe187/results/aframe187-001/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv.log.gz",
+    "B_instruction": 14050,
+    "anchor": {
+      "offset": 14036,
+      "file": "/var/tmp/kprog-tmp/aframe187/build/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv/cache/.build-c0f6c737f475f9c851e41e91ffccbb2d0ce7c45985e002aa3acc11d9165e07f1-i5ydy99d/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X24, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 27995,
+      "matches": true,
+      "P": "/* 0x1f80: ldr x8, [x24, w9, uxtw] */"
+    },
+    "instruction_context": [
+      "14044: (79) r1 = *(u64 *)(r10 -360)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-360=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14045: (b7) r6 = 0                    ; R6=0",
+      "14046: (b4) w7 = 0                    ; R7=0",
+      "14047: (15) if r1 == 0x0 goto pc+274          ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14048: (79) r1 = *(u64 *)(r10 -360)   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-360=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "14049: (0f) r1 += r9                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=200) R9=48",
+      "14050: (79) r4 = *(u64 *)(r1 +0)",
+      "invalid access to map value, value_size=200 off=200 size=8",
+      "R1 min value is outside of the allowed memory range"
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-zxouP5",
+    "B": "/workspaces/kprog-raw/aframe187/gen/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/trusted_arm64.bpf.o",
+    "source_commit": "a10c85ee82557d40be4e3841cdffb68cd3b48d9d",
+    "log": "/workspaces/kprog-raw/aframe187/results/aframe187-002/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5.log.gz",
+    "B_instruction": 15322,
+    "anchor": {
+      "offset": 15307,
+      "file": "/var/tmp/kprog-tmp/aframe187/build/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/cache/.build-84702e245d9e847c6daab8dc145e2109e635e94595a3d752b523d5c556796ce2-qmygto07/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X23, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 27000,
+      "matches": true,
+      "P": "/* 0x1e44: ldr x8, [x23, w9, uxtw] */"
+    },
+    "instruction_context": [
+      "15316: (b7) r6 = 0                    ; R6=0",
+      "15317: (b4) w9 = 0                    ; R9=0",
+      "15318: (15) if r1 == 0x0 goto pc+285          ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "15319: (bf) r1 = r8                   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=152) R8=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "15320: (79) r2 = *(u64 *)(r10 -336)   ; R2=48 R10=fp0 fp-336=48",
+      "15321: (0f) r1 += r2                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=200) R2=48",
+      "15322: (79) r4 = *(u64 *)(r1 +0)",
+      "invalid access to map value, value_size=200 off=200 size=8",
+      "R1 min value is outside of the allowed memory range"
+    ]
+  }
+]
