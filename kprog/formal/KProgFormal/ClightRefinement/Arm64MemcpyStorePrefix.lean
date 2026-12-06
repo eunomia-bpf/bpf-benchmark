@@ -44,6 +44,29 @@ theorem outputs (le : CC.TempEnv) (byte : BitVec 8) (i : Fin 16) :
   · exact (Arm64MemcpyStoreAction.kept masked i _ (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide +kernel)).trans observed.2
 
+/-- The exported tag-index assignment retains the current physical byte index. -/
+theorem tag_index (le : CC.TempEnv) (byte : BitVec 8) (i : Fin 16) :
+    (temps le byte i).get Arm64Program.___a64_stw_tag_index =
+      some (.Vlong (BitVec.ofNat 64 (80+i.val))) := by
+  have indexRead : (Arm64MemcpyStoreIndex.temps le (offset i)).get Arm64Program.___a64_stw_index =
+      some (.Vlong (BitVec.ofNat 64 (80+i.val))) := by
+    have actual : (Arm64MemcpyStoreIndex.temps le (offset i)).get Arm64Program.___a64_stw_index =
+        some (.Vlong ((96#64)+offset i)) := CC.PTree.gss _ _ _
+    simpa only [offset,Arm64MemcpyStoreIndex.physical_index i] using actual
+  let indexed := Arm64MemcpyStoreIndex.temps le (offset i)
+  let masked := Arm64MemcpyStoreMask.temps indexed (byte.setWidth 64)
+  have tagRead : masked.get Arm64Program.___a64_stw_tag_index =
+      some (.Vlong (BitVec.ofNat 64 (80+i.val))) := by
+    simp only [masked,Arm64MemcpyStoreMask.temps,
+      CC.PTree.gso _ _ _ _ (show Arm64Program.___a64_stw_value ≠ Arm64Program.___a64_stw_tag_index by decide +kernel),
+      CC.PTree.gso _ _ _ _ (show Arm64Program._t'28 ≠ Arm64Program.___a64_stw_tag_index by decide +kernel),
+      CC.PTree.gso _ _ _ _ (show Arm64Program.___a64_stw_width ≠ Arm64Program.___a64_stw_tag_index by decide +kernel),
+      CC.PTree.gss]
+    rw [indexRead]
+    rfl
+  exact (Arm64MemcpyStoreAction.kept masked i _ (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel)).trans tagRead
+
 /-- The same original store executes real bias/index, width/mask/value and
 alignment/action controls, retaining the true exported store continuation. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)

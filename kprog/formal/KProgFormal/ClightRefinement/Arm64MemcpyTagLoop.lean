@@ -18,7 +18,7 @@ both volatile builtins and all real loop/sequence exits to the byte suffix. -/
 theorem execute {initial : CC.Mem} (tags : Arm64Producer.StackTagLocal initial)
     (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry : CC.Block) (i : Fin 16)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
-    (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong (BitVec.ofNat 64 (80+i.val))))
+    (hindex : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong (BitVec.ofNat 64 (80+i.val))))
     (header : CC.Mem.load CC.Mptr m entry 648 = some (.Vptr tags.block 0))
     (range : CC.Mem.rangePerm m tags.block 0 24 .Cur .Writable = true)
     (zero : ∀ j : Fin 24, CC.Mem.load .Mint8unsigned m tags.block (j.val : Int) = some (.Vint 0)) :
@@ -89,7 +89,7 @@ theorem current {initial seed calleeBefore before : CC.Mem} {entry : Arm64Produc
     (prior : Arm64MemcpyLoopState.Invariant base abi byte gprs flags values calleeBefore i.val before le)
     (producerBound : (Arm64Producer.allocation initial).2.nextblock.toNat ≤ before.nextblock.toNat)
     (callerBound : (Arm64MemcpySource.allocation calleeBefore).2.nextblock.toNat ≤ before.nextblock.toNat)
-    (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong (BitVec.ofNat 64 (80+i.val))))
+    (hindex : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong (BitVec.ofNat 64 (80+i.val))))
     (cell : Arm64Producer.TailLocal initial 5) (flagValue : BitVec 8)
     (flag : Arm64MemcpyReadCurrent.Flag entry cell flagValue before) :
     ∃ after, ∃ _next : Arm64MemcpyLoopState.Invariant base abi byte gprs flags values calleeBefore i.val after
