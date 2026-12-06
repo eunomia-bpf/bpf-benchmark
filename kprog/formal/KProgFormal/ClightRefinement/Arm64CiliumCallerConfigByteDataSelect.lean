@@ -52,9 +52,9 @@ theorem source : Arm64CiliumCallerConfigByteDataTag.rest = .Sloop body .Sbreak â
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kseq setMemory (.Kloop1 body .Sbreak k)
 noncomputable def resultEnv (le : CC.TempEnv) (_xdp _abi : BitVec 8) : CC.TempEnv :=
-  ((((((le.set ___a64_mrd_tag__2 (.Vint 6)).set _t'717 (.Vint (0#32))).set _t'717 (.Vint (0#32))).set
-    _t'715 (.Vint (0#32))).set _t'716 (.Vint (0#32))).set
-    _t'713 (.Vint (0#32))).set _t'714 (.Vint (0#32))
+  ((((((le.set ___a64_mrd_tag__2 (.Vint 6)).set _t'713 (.Vint (0#32))).set _t'713 (.Vint (0#32))).set
+    _t'711 (.Vint (0#32))).set _t'712 (.Vint (0#32))).set
+    _t'709 (.Vint (0#32))).set _t'710 (.Vint (0#32))
 
 private noncomputable def afterXDP (le : CC.TempEnv) (xdp : BitVec 8) : CC.TempEnv :=
   (le.set _t'13580 (.Vint (xdp.setWidth 32))).set _t'690 (.Vint (0#32))
