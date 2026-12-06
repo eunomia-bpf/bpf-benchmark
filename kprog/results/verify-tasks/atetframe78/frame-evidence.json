@@ -1,0 +1,60 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "43acc8c4c95de9cb876806f7753a85e249cc73fd",
+  "object_count": 64,
+  "total_bytes": 528,
+  "fixed_objects": [
+    {
+      "source_id": 17,
+      "size": 8,
+      "offset": -136,
+      "type": "default"
+    },
+    {
+      "source_id": 18,
+      "size": 24,
+      "offset": -160,
+      "type": "default"
+    },
+    {
+      "source_id": 19,
+      "size": 8,
+      "offset": -168,
+      "type": "default"
+    }
+  ],
+  "deep_objects": [
+    {
+      "id": 62,
+      "name": "''",
+      "type": "spill-slot",
+      "offset": -520,
+      "size": 8,
+      "alignment": 8,
+      "source_id": 1334,
+      "accesses": 1567,
+      "first_instruction": 153718,
+      "last_instruction": 865676
+    },
+    {
+      "id": 63,
+      "name": "''",
+      "type": "spill-slot",
+      "offset": -528,
+      "size": 8,
+      "alignment": 8,
+      "source_id": 2148,
+      "accesses": 11,
+      "first_instruction": 155366,
+      "last_instruction": 155934
+    }
+  ],
+  "notes": "First/last instruction are reference ranges, not proven liveness endpoints.",
+  "retained_verdict": {
+    "verdict": "refused",
+    "instruction": 290402,
+    "native_pc": "0x1470",
+    "offset": -520,
+    "processed": 56311
+  }
+}

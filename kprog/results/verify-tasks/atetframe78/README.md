@@ -1,0 +1,11 @@
+# atetframe78: measured frame interference exceeds the allocation budget
+
+Inspection of post-BZEDvA at restored candidate `43acc8c4c9` completed successfully. `frame-evidence.json` identifies the actual objects: source slot 1334 is eight bytes at fp-520 and source slot 2148 is eight bytes at fp-528. Their reference ranges are recorded without interpreting first/last references as lifetime endpoints. The 64 placed objects occupy exactly 528 bytes; there is no placement padding to remove.
+
+The pre-coalescing graph has 774 eligible objects. `clique-lower-bound.json` records a 61-object clique and validates all 1,830 pairwise interference edges. Those objects require 484 bytes, including one four-byte object. Objects 17 (8 bytes), 18 (24 bytes) and 19 (8 bytes) remain outside the allocator's eligibility. Thus this allocator's existing interference and eligibility impose a 524-byte lower bound before alignment. Two-color component exchanges preserve every edge but keep 61 colors. The placed allocation uses 61 eight-byte representatives plus the excluded 40 bytes, totaling 528 bytes. These findings concern the current representation and allocation analysis.
+
+The already-coalesced graph is also a 61-object clique. Its uninitialized-read exclusion set is empty. Normalizing slot 17's named references makes it eligible but gives zero additional merges in that graph. Neither experiment changes production code or emits a new B.
+
+`bsame.txt` records that the inspection B equals the earlier retained B. Its refusal remains attached to candidate `704b3db24c`: B290402 stores at fp-520 at native P0x1470 after 56,311 processed instructions. There are zero new claims and zero loads. No production changes were made or landed. Tetragon named acceptance remains 0/1 and its frame group remains 0/16; other applications received no generation or loads.
+
+Raw graphs, deep-access instruction evidence, diagnostic scripts and logs remain in `/workspaces/kprog-raw/atetframe78/`. The pre-coalescing MIR remains in `/var/tmp/kprog-tmp/atetframe78/preplacement.mir`. The inherited worktree was saved and dropped; `result.md` records its saved commits and the exact next lifetime/value-reconstruction step. No background jobs remain.
