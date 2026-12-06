@@ -33,7 +33,7 @@ noncomputable def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
 
 theorem source : stage = .Sloop body .Sbreak := rfl
 theorem body_source : body = .Ssequence
-    (.Sset ___ti__10 (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_index__2 CC.tulong) CC.tulong)
+    (.Sset ___ti__10 (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_tag_index__2 CC.tulong) CC.tulong)
       (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong))
     (.Ssequence (.Sset ___ts__6 (.Ecast
       (.Ebinop .Omul (.Ebinop .Oand (.Etempvar ___ti__10 CC.tulong)
@@ -42,8 +42,8 @@ theorem body_source : body = .Ssequence
 theorem after_source : after = .Ssequence parts.pointer parts.tail := rfl
 
 private theorem index_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (index : le.get ___a64_stw_index__2 = some (.Vlong (16#64))) :
-    CC.doEvalExpr ge e le memory (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_index__2 CC.tulong) CC.tulong)
+    (index : le.get ___a64_stw_tag_index__2 = some (.Vlong (16#64))) :
+    CC.doEvalExpr ge e le memory (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_tag_index__2 CC.tulong) CC.tulong)
       (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong) = some (.Vlong (2#64)) := by
   simp only [CC.doEvalExpr,index]
   rfl
@@ -62,7 +62,7 @@ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
 /-- The original index16 computes tag-word index2 and byte shift16 in seven
 internal steps, preserving the whole heap and the exact loop continuation. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (index : le.get ___a64_stw_index__2 = some (.Vlong (16#64))) (k : CC.Cont) :
+    (index : le.get ___a64_stw_tag_index__2 = some (.Vlong (16#64))) (k : CC.Cont) :
     InternalRun ge 7 (.State procedure stage k e le memory)
       (.State procedure after (continuation k) e (resultEnv le) memory) := by
   apply internalRun_of_steps
@@ -88,12 +88,12 @@ theorem values (le : CC.TempEnv) :
 heap, retaining the complete tagged branch and all real tag-store source. -/
 theorem from_scalar (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (tag : le.get ___a64_mwg_tag = some (.Vint (0#32)))
-    (index : le.get ___a64_stw_index__2 = some (.Vlong (16#64))) (k : CC.Cont) :
+    (index : le.get ___a64_stw_tag_index__2 = some (.Vlong (16#64))) (k : CC.Cont) :
     InternalRun ge 24
       (.State procedure Arm64CiliumCallerMOVSTPWriterScalar20.stage k e le memory)
       (.State procedure after (continuation k) e
         (resultEnv (Arm64CiliumCallerMOVSTPWriterScalar20.resultEnv le)) memory) := by
-  have reached := (Arm64CiliumCallerMOVSTPWriterScalar20.temp_frame le ___a64_stw_index__2
+  have reached := (Arm64CiliumCallerMOVSTPWriterScalar20.temp_frame le ___a64_stw_tag_index__2
     (by decide +kernel) (by decide +kernel) (by decide +kernel)).trans index
   exact (Arm64CiliumCallerMOVSTPWriterScalar20.execute e le memory tag k).trans
     (execute e _ memory reached k)
