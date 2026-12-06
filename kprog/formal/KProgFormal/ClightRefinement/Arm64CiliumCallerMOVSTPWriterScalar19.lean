@@ -33,20 +33,20 @@ theorem source : stage = .Ssequence
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_mwg_tag__1 CC.tuchar)
           (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint)
-        (.Sset _t'580 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tuint))
-        (.Sset _t'580 (.Ecast (.Etempvar ___a64_mwg_tag__1 CC.tuchar) CC.tuint)))
-      (.Sset ___a64_stw_tag__4 (.Ecast (.Etempvar _t'580 CC.tuint) CC.tuchar)))
+        (.Sset _t'576 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tuint))
+        (.Sset _t'576 (.Ecast (.Etempvar ___a64_mwg_tag__1 CC.tuchar) CC.tuint)))
+      (.Sset ___a64_stw_tag__4 (.Ecast (.Etempvar _t'576 CC.tuint) CC.tuchar)))
     (.Ssequence
     (.Sifthenelse (.Econst_int (CC.Integers.Int.repr 0) CC.tint) .Sskip .Sskip)
     (.Ssequence
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_mwg_tag__1 CC.tuchar)
         (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint)
-        (.Sset _t'583 (.Econst_int (CC.Integers.Int.repr 1) CC.tint))
-        (.Sset _t'583 (.Ecast
+        (.Sset _t'579 (.Econst_int (CC.Integers.Int.repr 1) CC.tint))
+        (.Sset _t'579 (.Ecast
           (.Ebinop .Oeq (.Etempvar ___a64_mwg_tag__1 CC.tuchar)
             (.Econst_int (CC.Integers.Int.repr 10) CC.tuint) CC.tint) CC.tbool)))
-      (.Sifthenelse (.Etempvar _t'583 CC.tint) parts.tagged .Sskip)) after)) := rfl
+      (.Sifthenelse (.Etempvar _t'579 CC.tint) parts.tagged .Sskip)) after)) := rfl
 
 private theorem tag0 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (tag : le.get ___a64_mwg_tag__1 = some (.Vint (0#32))) :
@@ -58,8 +58,8 @@ private theorem uint_zero (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tuint) =
       some (.Vint (0#32)) := rfl
 private theorem byte_zero (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'580 = some (.Vint (0#32))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'580 CC.tuint) CC.tuchar) =
+    (read : le.get _t'576 = some (.Vint (0#32))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'576 CC.tuint) CC.tuchar) =
       some (.Vint (0#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
@@ -95,8 +95,8 @@ private theorem temp_type (id : CC.Ident) (ty : CC.Ty) :
 private theorem false_value (memory : CC.Mem) :
     CC.Cop.boolVal (.Vint (0#32)) CC.tint memory = some false := rfl
 
-noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv := CC.PTree.set _t'583 (CC.Val.Vint (0#32))
-    (CC.PTree.set ___a64_stw_tag__4 (CC.Val.Vint (0#32)) (CC.PTree.set _t'580 (CC.Val.Vint (0#32)) le))
+noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv := CC.PTree.set _t'579 (CC.Val.Vint (0#32))
+    (CC.PTree.set ___a64_stw_tag__4 (CC.Val.Vint (0#32)) (CC.PTree.set _t'576 (CC.Val.Vint (0#32)) le))
 
 /-- A reached scalar tag0 skips the complete original tagged unmaterialization
 AND payload-write branch. The three scalar temporaries change; the whole heap is preserved. -/
@@ -109,13 +109,13 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     simp +decide only [source,steps,InternalPath,InternalState,CC.doStep,tag0,uint_zero,byte_zero,true_value,zero_value,zero_type,tag4,tag10,temp_value,
       tag,CC.PTree.gss,CC.PTree.gso,binop_type,temp_type,false_value,ite_true,ite_false,Bool.false_eq_true,resultEnv,eq_self,true_and,and_true,CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
-theorem temp_frame (le : CC.TempEnv) (id : CC.Ident) (different : id ≠ _t'583)
-    (normal : id ≠ ___a64_stw_tag__4) (temporary : id ≠ _t'580) :
+theorem temp_frame (le : CC.TempEnv) (id : CC.Ident) (different : id ≠ _t'579)
+    (normal : id ≠ ___a64_stw_tag__4) (temporary : id ≠ _t'576) :
     (resultEnv le).get id = le.get id := by
   unfold resultEnv
-  rw [CC.PTree.gso _t'583 id _ _ (Ne.symm different),
+  rw [CC.PTree.gso _t'579 id _ _ (Ne.symm different),
     CC.PTree.gso ___a64_stw_tag__4 id _ _ (Ne.symm normal),
-    CC.PTree.gso _t'580 id _ _ (Ne.symm temporary)]
+    CC.PTree.gso _t'576 id _ _ (Ne.symm temporary)]
 
 /-- The same selected word store and original mask/action compose with the
 actual scalar skip, without a payload store, callback purity or final-state premise. -/
