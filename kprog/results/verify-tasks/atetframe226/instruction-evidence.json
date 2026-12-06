@@ -1,0 +1,140 @@
+{
+  "retained": {
+    "object": "/workspaces/kprog-raw/atetframe226/retained.bpf.o",
+    "sha256": "8255742fd212a12cc45ad9f8b58c422f1a5173bec2e1957f6ad805f091f08d50",
+    "functions": {
+      "trusted_arm64_arm64_sim_xdp": {
+        "instructions": 77317,
+        "max_direct_stack_bytes": 376,
+        "deepest_stack_sites": [
+          {
+            "B": 8404,
+            "instruction": "*(u64 *)(r10 - 0x178) = r5"
+          },
+          {
+            "B": 8414,
+            "instruction": "r4 = *(u64 *)(r10 - 0x178)"
+          },
+          {
+            "B": 8433,
+            "instruction": "r7 = *(u64 *)(r10 - 0x178)"
+          },
+          {
+            "B": 10310,
+            "instruction": "r5 = *(u64 *)(r10 - 0x178)"
+          },
+          {
+            "B": 17682,
+            "instruction": "*(u64 *)(r10 - 0x178) = r5"
+          },
+          {
+            "B": 17692,
+            "instruction": "r4 = *(u64 *)(r10 - 0x178)"
+          },
+          {
+            "B": 17711,
+            "instruction": "r7 = *(u64 *)(r10 - 0x178)"
+          },
+          {
+            "B": 43472,
+            "instruction": "*(u64 *)(r10 - 0x178) = r5"
+          },
+          {
+            "B": 43482,
+            "instruction": "r4 = *(u64 *)(r10 - 0x178)"
+          },
+          {
+            "B": 43501,
+            "instruction": "r7 = *(u64 *)(r10 - 0x178)"
+          },
+          {
+            "B": 45368,
+            "instruction": "r5 = *(u64 *)(r10 - 0x178)"
+          },
+          {
+            "B": 52569,
+            "instruction": "*(u64 *)(r10 - 0x178) = r5"
+          },
+          {
+            "B": 52579,
+            "instruction": "r4 = *(u64 *)(r10 - 0x178)"
+          },
+          {
+            "B": 52598,
+            "instruction": "r7 = *(u64 *)(r10 - 0x178)"
+          }
+        ],
+        "stack_accesses": 9882
+      }
+    }
+  },
+  "candidate": {
+    "object": "/workspaces/kprog-raw/atetframe225/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "sha256": "f8ec833c1495aa8a83fe33046294e5209edf97305ea6ac8dd06da4e36328188e",
+    "functions": {
+      "trusted_arm64_arm64_sim_xdp": {
+        "instructions": 54766,
+        "max_direct_stack_bytes": 412,
+        "deepest_stack_sites": [
+          {
+            "B": 1576,
+            "instruction": "*(u32 *)(r10 - 0x19c) = r1"
+          },
+          {
+            "B": 2868,
+            "instruction": "*(u32 *)(r10 - 0x19c) = r0"
+          },
+          {
+            "B": 8308,
+            "instruction": "*(u32 *)(r10 - 0x19c) = r1"
+          },
+          {
+            "B": 9860,
+            "instruction": "*(u32 *)(r10 - 0x19c) = r1"
+          },
+          {
+            "B": 10570,
+            "instruction": "*(u32 *)(r10 - 0x19c) = r1"
+          },
+          {
+            "B": 13778,
+            "instruction": "*(u32 *)(r10 - 0x19c) = r1"
+          },
+          {
+            "B": 16069,
+            "instruction": "r1 = *(u32 *)(r10 - 0x19c)"
+          },
+          {
+            "B": 18750,
+            "instruction": "*(u32 *)(r10 - 0x19c) = r0"
+          },
+          {
+            "B": 23385,
+            "instruction": "*(u32 *)(r10 - 0x19c) = r1"
+          },
+          {
+            "B": 23832,
+            "instruction": "*(u32 *)(r10 - 0x19c) = r1"
+          },
+          {
+            "B": 29489,
+            "instruction": "*(u32 *)(r10 - 0x19c) = r1"
+          },
+          {
+            "B": 37785,
+            "instruction": "*(u32 *)(r10 - 0x19c) = r1"
+          },
+          {
+            "B": 43105,
+            "instruction": "*(u32 *)(r10 - 0x19c) = r1"
+          },
+          {
+            "B": 45082,
+            "instruction": "*(u32 *)(r10 - 0x19c) = r1"
+          }
+        ],
+        "stack_accesses": 7164
+      }
+    }
+  }
+}
