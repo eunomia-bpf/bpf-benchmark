@@ -1,0 +1,73 @@
+{
+  "B": 2228,
+  "processed": 1052,
+  "status": "refused",
+  "message": "math between map_value pointer and register with unbounded min value is not allowed",
+  "category_flags": {
+    "unbounded": true,
+    "invalid": false,
+    "scalar": false,
+    "pointer": true,
+    "stack": false,
+    "bounds": false,
+    "math": true,
+    "type": false,
+    "offset": false,
+    "expected": false,
+    "range": false,
+    "negative": false,
+    "read": false,
+    "write": false,
+    "arithmetic": false
+  },
+  "instructions": [
+    {
+      "B": 2224,
+      "opcode": "0x54",
+      "dst": 5,
+      "src": 0,
+      "offset": 0,
+      "imm": 255
+    },
+    {
+      "B": 2225,
+      "opcode": "0xbf",
+      "dst": 3,
+      "src": 1,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "B": 2226,
+      "opcode": "0x56",
+      "dst": 5,
+      "src": 0,
+      "offset": 2,
+      "imm": 4
+    },
+    {
+      "B": 2227,
+      "opcode": "0xbf",
+      "dst": 3,
+      "src": 1,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "B": 2228,
+      "opcode": "0xf",
+      "dst": 3,
+      "src": 8,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "B": 2229,
+      "opcode": "0x7b",
+      "dst": 10,
+      "src": 0,
+      "offset": -376,
+      "imm": 0
+    }
+  ]
+}

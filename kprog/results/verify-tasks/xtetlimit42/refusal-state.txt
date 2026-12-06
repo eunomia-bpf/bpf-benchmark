@@ -1,0 +1,6 @@
+2224: (54) w5 &= 255                  ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))
+2225: (bf) r3 = r1                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R3=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)
+2226: (56) if w5 != 0x4 goto pc+2     ; R5=4
+2227: (bf) r3 = r1                    ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R3=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)
+2228: (0f) r3 += r8
+math between map_value pointer and register with unbounded min value is not allowed

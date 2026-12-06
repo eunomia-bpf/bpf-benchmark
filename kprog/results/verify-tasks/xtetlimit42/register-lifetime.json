@@ -1,0 +1,33 @@
+{
+  "slot": 216,
+  "register_conflicts": {
+    "0": 10260,
+    "1": 13005,
+    "2": 12666,
+    "3": 11228,
+    "4": 8233,
+    "5": 5550,
+    "6": 3219,
+    "7": 10173,
+    "8": 13133,
+    "9": 9640
+  },
+  "all_registers_live_examples": [
+    {
+      "block": 18549,
+      "index": 6,
+      "instruction": "$r7 = LD_imm64 2415919104, debug-location !12336"
+    },
+    {
+      "block": 18549,
+      "index": 4,
+      "instruction": "$r7 = LD_imm64 4026531840, debug-location !12336"
+    },
+    {
+      "block": 18594,
+      "index": 6,
+      "instruction": "$r7 = LD_imm64 2415919104, debug-location !12336"
+    }
+  ],
+  "interpretation": "Each physical register is used or defined while slot 216 is live; a fixed-register replacement is unavailable. This count does not test register splitting."
+}
