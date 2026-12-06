@@ -1,0 +1,38 @@
+{
+  "cases": 1632,
+  "tail_bases": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64,
+    72,
+    80,
+    88,
+    96,
+    104,
+    112,
+    120,
+    128
+  ],
+  "checks": [
+    "ordered reads and writes",
+    "overlapping memory",
+    "all registers",
+    "NZCV",
+    "upper X9 bits",
+    "generic fallback",
+    "irregular-shape fallback"
+  ],
+  "original_cfg_entries": [
+    "0x2dd0",
+    "0x2eb0",
+    "0x2ee0",
+    "0x2f08",
+    "0x32e8 fallthrough"
+  ]
+}
