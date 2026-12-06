@@ -9,6 +9,7 @@ open Arm64CiliumCallerLink (procedure)
 open Arm64CiliumCallerLinkedMOVProgram (ge)
 
 private structure Parts where
+  selection : CC.Stmt
   one : CC.Stmt
   copy : CC.Stmt
   tail : CC.Stmt
@@ -34,10 +35,11 @@ private noncomputable def parts : Parts := by
     let body ← peel loop[0]! ``CC.Stmt.Ssequence 2
     let copy ← peel body[0]! ``CC.Stmt.Sbuiltin 4
     Lean.Elab.Tactic.closeMainGoal `actual_byte_copy_parts
-      (← Lean.Meta.mkAppM ``Parts.mk #[choice[2]!,body[0]!,body[1]!,copy[3]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[Lean.mkAppN (Lean.mkConst ``CC.Stmt.Sifthenelse) choice,choice[2]!,body[0]!,body[1]!,copy[3]!])
 private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_byte_copy_part (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
+noncomputable def selection : CC.Stmt := by run_tac cache (← `(parts.selection))
 noncomputable def one : CC.Stmt := by run_tac cache (← `(parts.one))
 noncomputable def copy : CC.Stmt := by run_tac cache (← `(parts.copy))
 noncomputable def tail : CC.Stmt := by run_tac cache (← `(parts.tail))
