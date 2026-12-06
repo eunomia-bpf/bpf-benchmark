@@ -1,0 +1,28 @@
+{
+  "source_commit": "ccd11b241ed56b12bc98f69ec2935882d81ae974",
+  "frame_bytes": 512,
+  "last_logged_instruction": 103308,
+  "instruction": "r0 <<= 32",
+  "instruction_bytes": "6700000020000000",
+  "processed": 16777217,
+  "verdict": "refused",
+  "reason": "BPF program is too large",
+  "mapping": {
+    "B": 103300,
+    "C_line": 13490,
+    "P": "0x44d1",
+    "operation": "64-bit stack store from RAX to [RSP]"
+  },
+  "checker_evidence": [
+    "103304: (79) r8 = *(u64 *)(r10 -376)          ; R8=0x99990009 R10=fp0 fp-376=0x99990009",
+    "103305: (5f) r8 &= r1                 ; R1=0xffffffff00fffff0 R8=0x990000",
+    "103306: (b4) w1 = 0                   ; R1=0",
+    "103307: (79) r0 = *(u64 *)(r10 -360)          ; R0=0xffffffff R10=fp0 fp-360=0xffffffff",
+    "103308: (67) r0 <<= 32",
+    "BPF program is too large. Processed 16777217 insn",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 28 total_states 1235385 peak_states 2658 mark_read 0"
+  ],
+  "source_log": "/workspaces/kprog-raw/copyhelper107/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "previous_frame_bytes": 520,
+  "previous_first_refusal_B": 364
+}
