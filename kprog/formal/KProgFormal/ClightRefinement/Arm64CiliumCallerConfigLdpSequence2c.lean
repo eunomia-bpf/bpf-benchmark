@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigLdpSequence28
 import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigLdpJccFlags
 
 set_option Elab.async false
+set_option maxRecDepth 10000
+set_option maxHeartbeats 800000
 
 namespace KProgFormal.ClightRefinement.Arm64CiliumCallerConfigLdpSequence2c
 open Arm64CiliumCallerUnit
@@ -95,15 +97,17 @@ theorem labels_20_2c {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {
         (.State procedure Arm64CiliumCallerConfigByteSecondLabel20.landed
           (Arm64CiliumCallerConfigByteSecondLabel20.landing K) e le memory)
         (CC.Eapp trace1 trace2)
-        (.State procedure (.Sgoto _arm64_l_44) (.Kloop1 (.Sgoto _arm64_l_44) .Sbreak
-          (.Kloop1 Arm64CiliumCallerConfigLdpJccParts.body .Sbreak (Arm64CiliumCallerConfigLdpLabel2c.landing K')))
+        (.State procedure (.Sgoto _arm64_l_44)
+          (.Kseq (.Slabel ___a64_sim_jcc_fallthrough_70_forward .Sskip)
+            (.Kloop1 Arm64CiliumCallerConfigLdpJccRun.forwardBody .Sbreak
+              (.Kloop1 Arm64CiliumCallerConfigLdpJccParts.body .Sbreak (Arm64CiliumCallerConfigLdpLabel2c.landing K'))))
           e le' S.after)) ∧
     (ConditionHolds (8#4) (Arm64CiliumCallerNativeConfigCmp.after s0).machine = false →
       ∃ le', CC.Star (CC.Step2 ge)
         (.State procedure Arm64CiliumCallerConfigByteSecondLabel20.landed
           (Arm64CiliumCallerConfigByteSecondLabel20.landing K) e le memory)
         (CC.Eapp trace1 trace2)
-        (.State procedure .Sskip (Arm64CiliumCallerConfigLdpLabel2c.landing K') e le' S.after)) := by
+        (.State procedure .Sskip (Arm64CiliumCallerConfigLdpLabel2c.landing (CC.callCont K')) e le' S.after)) := by
   have h28 := Arm64CiliumCallerConfigLdpSequence28.labels_20_28 entered le memory
     supplied1 supplied2 K tagTable tagCell xdpBlock abiB cellsTable regCell hb ctx result1 result2 ofs trace1 trace2
     tagBinding xdpBinding abiBinding cellsBinding helperBinding unshadowed f0 f1 f2 outcome1 outcome2
@@ -134,7 +138,19 @@ theorem labels_20_2c {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {
   · intro fails
     obtain ⟨count,le',run⟩ := skipped fails
     refine ⟨le',?_⟩
-    have all := star_trans run28 (star_trans fall.sound run.sound)
+    have finish : InternalRun ge 5
+        (.State procedure (.Sgoto ___a64_sim_jcc_fallthrough_70_forward)
+          (.Kseq Arm64CiliumCallerConfigLdpJccRun.forwardRest
+            (.Kloop1 Arm64CiliumCallerConfigLdpJccRun.forwardBody .Sbreak
+              (.Kloop1 Arm64CiliumCallerConfigLdpJccParts.body .Sbreak (Arm64CiliumCallerConfigLdpLabel2c.landing K'))))
+          e le' S.after)
+        (.State procedure .Sskip (Arm64CiliumCallerConfigLdpLabel2c.landing (CC.callCont K')) e le' S.after) := by
+      exact .step trivial (CC.doStep_sound _ _ _ _ rfl)
+        (.step trivial (CC.doStep_sound _ _ _ _ rfl)
+          (.step trivial (CC.doStep_sound _ _ _ _ rfl)
+            (.step trivial (CC.doStep_sound _ _ _ _ rfl)
+              (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)))))
+    have all := star_trans run28 (star_trans fall.sound (run.trans finish).sound)
     simpa only [CC.E0,CC.Eapp,List.nil_append,List.append_nil] using all
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigLdpSequence2c
