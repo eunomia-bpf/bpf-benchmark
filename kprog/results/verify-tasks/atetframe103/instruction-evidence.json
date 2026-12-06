@@ -1,0 +1,66 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "source_commit": "6a8eac8566484e6f82d265c982e898910595a309",
+  "B_digest": "5a26bb549aaea3dd8c16e8f9777054aea06dc3ed0b8f69ba2c99e47861a9afc1",
+  "section": "kprobe/trusted",
+  "first_refusal_B": 12233,
+  "processed": 8739,
+  "instruction": {
+    "opcode": 15,
+    "dst": 1,
+    "src": 2,
+    "offset": 0,
+    "immediate": 0,
+    "bytes": "0f21000000000000"
+  },
+  "line_record": {
+    "B": 12220,
+    "file": "/var/tmp/kprog-tmp/atetframe103/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-4690013455eca00355127594dfb543177e73486309c8b1e615fcb6d3663d217f-_2uyas8k/generated/trusted_arm64.bpf.c",
+    "line": 14309,
+    "column": 2,
+    "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X22, ARM64_X21, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);"
+  },
+  "nearby_line_records": [],
+  "mapping_method": "BTF.ext line_info in kprobe/trusted, offset in eight-byte instructions",
+  "nearest_native_label": [
+    14307,
+    "arm64_l_1400"
+  ],
+  "verdict": "refused",
+  "reason": "math between map_value pointer and register with unbounded min value",
+  "native_instruction": "0x1400: stp x22, x21, [sp, #16]",
+  "next_step": "Track the native SP source and its preserved interval at P0x1400 across incoming edges before the map-value pointer addition B12233. Preserve the signed source offset and store bytes; add no new range predicate. If P admits an actual out-of-range address, retain the semantic refusal.",
+  "native_symbols": [
+    {
+      "name": "filter_char_buf_prefix",
+      "start": "0x13fc",
+      "size": 284
+    }
+  ],
+  "native_prologue": [
+    {
+      "P": "0x13fc",
+      "operation": "str\tx30, [sp, #-0x30]!"
+    },
+    {
+      "P": "0x1400",
+      "operation": "stp\tx22, x21, [sp, #0x10]"
+    },
+    {
+      "P": "0x1404",
+      "operation": "stp\tx20, x19, [sp, #0x20]"
+    },
+    {
+      "P": "0x1408",
+      "operation": "stp\twzr, w0, [sp, #0x8]"
+    },
+    {
+      "P": "0x140c",
+      "operation": "adrp\tx0, 0x1000 <filter_64ty_selector_val+0x2ec>"
+    },
+    {
+      "P": "0x1410",
+      "operation": "mov\tx19, x1"
+    }
+  ]
+}
