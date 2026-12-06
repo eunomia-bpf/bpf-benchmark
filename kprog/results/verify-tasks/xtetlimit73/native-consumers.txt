@@ -1,0 +1,30 @@
+
+/workspaces/kprog-raw/xtetlimit72/gen/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000000234d <generic_kprobe_process_filter+0x234d>:
+    234d:	8b 74 24 40          	mov    esi,DWORD PTR [rsp+0x40]
+    2351:	8b 4c 24 44          	mov    ecx,DWORD PTR [rsp+0x44]
+    2355:	8b 44 24 48          	mov    eax,DWORD PTR [rsp+0x48]
+    2359:	8b 54 24 4c          	mov    edx,DWORD PTR [rsp+0x4c]
+    235d:	41 83 fd 06          	cmp    r13d,0x6
+    2361:	75 08                	jne    236b <generic_kprobe_process_filter+0x236b>
+    2363:	21 f1                	and    ecx,esi
+    2365:	21 d0                	and    eax,edx
+    2367:	21 c8                	and    eax,ecx
+    2369:	eb 06                	jmp    2371 <generic_kprobe_process_filter+0x2371>
+    236b:	09 f1                	or     ecx,esi
+    236d:	09 d0                	or     eax,edx
+    236f:	09 c8                	or     eax,ecx
+    2371:	85 c0                	test   eax,eax
+    2373:	0f 84 22 05 00 00    	je     289b <generic_kprobe_process_filter+0x289b>
+    2379:	c1 e3 02             	shl    ebx,0x2
+    237c:	29 dd                	sub    ebp,ebx
+    237e:	83 e3 1c             	and    ebx,0x1c
+    2381:	44 01 fb             	add    ebx,r15d
+    2384:	83 c5 f4             	add    ebp,0xfffffff4
+    2387:	41 89 da             	mov    r10d,ebx
+    238a:	49 ff cc             	dec    r12
+    238d:	0f 85 0d fe ff ff    	jne    21a0 <generic_kprobe_process_filter+0x21a0>

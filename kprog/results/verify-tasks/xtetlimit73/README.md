@@ -1,0 +1,20 @@
+xtetlimit73: source-count split at B36454
+
+Restoration d8ec883ddd applies indexed candidate 9bf06ba4e8 through a three-way patch, retaining intervening changes. It follows design.md compilation pipeline step 2: specialize the faithful interpreter I to P before standard static checking. This session completes the task's measured-cause endpoint. There is no new lowering candidate and no production landing.
+
+The one diagnostic of B at 9bf06ba4e8 completed with a 512-byte frame and 16,777,217 processed instructions. Its last instruction is B36454. The capture retains 899,276 instruction visits across 1,342 instruction indices. B36453 and B36454 each have 3,302 visits; the terminal shift has no post-instruction state. The diagnostic keeps the indexed refusal unchanged. There were zero ordinary loads and zero regenerations. The verifier file hashes match the preceding receipt's identity; diagnostic-identity.json records the source observations and object hash.
+
+B36453 reloads fp-376 into R6. Its recorded input classes are 0 (229 visits), 1 (854), 2 (840), 3 (722), and the unsigned interval 4..0xffffffff (657). B36454 executes a 32-bit left shift by two. Its recorded post-instruction classes are 0 (229), 4 (854), 8 (840), 12 (721), and an interval ending at 0xfffffffc with two known zero low bits (657). The shift preserves five input classes; it does not create a new split. The full transitions and normalized operand states are in state-split.json.
+
+P0x21b5 loads EBX from a 32-bit source-map value. P0x21cc..P0x21d4 computes min(EBX,4) in EAX and leaves EBX unchanged. B34169 spills that original EBX into fp-376. P0x2379 shifts EBX, P0x237c subtracts the complete shifted value from EBP, P0x237e masks EBX with 28, and P0x2381 adds R15D to the masked value. P0x2384 then subtracts 12 from EBP and P0x2387 copies EBX into R10D. The producer and consumers are retained as native disassembly and instruction-evidence.json. Replacing the original EBX with the four-element cap changes the source subtraction: count 5 yields a shifted value of 20, whereas its cap yields 16.
+
+An arithmetic check covers 863,040 width/count/value combinations for ((x & mask) << c) & mask == (x & (mask >> c)) << c, including full-width boundary and individual-bit values. The identity preserves the four recorded constants as well as the broad class. It establishes a valid bound before the shift, but does not establish the requested single state class. No candidate based on that identity was generated or loaded.
+
+Tetragon accepted 0/14 -> 0/14; refused 14/14 -> 14/14. B at 9bf06ba4e8 keeps its indexed refusal. The restored source is saved without landing because there is no acceptance gain. The compressed full capture remains at /workspaces/kprog-raw/xtetlimit73/diagnostic/full-state.log.gz; diagnostic-manifest.json retains its size and hash. All capture and analysis processes have finished. No compiler scratch was produced.
+
+Exact next step: restore d8ec883ddd or 9bf06ba4e8. Recognize the adjacent P0x2379..P0x2387 source operations and fold the full shift into its EBP subtraction while computing the masked R10D advance separately. Prove incoming-edge, register-liveness and flag-liveness conditions first; preserve the original count in the subtraction and the modulo-32-bit results. Generate the two named representatives only after an actual source change, compare each against its retained B with bsame.py, and use vindex claim/lookup/add for each changed B's first ordinary load. Land on a named acceptance gain, then cover the remaining twelve. B at 9bf06ba4e8 has already had its diagnostic and retains its refusal.
+
+Landing blocker: the named group's processing-limit refusal. The measured five-class source-count partition is recorded; a cap of the original count is not semantics preserving.
+
+Worktree record: f9ab6dab91 Record original-count classes at the shift consumer.
+Saved stack: /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit73-20261206T063631Z. Worktree removal completed.

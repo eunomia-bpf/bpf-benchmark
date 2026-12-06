@@ -1,0 +1,27 @@
+
+/workspaces/kprog-raw/xtetlimit72/gen/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000021a0 <generic_kprobe_process_filter+0x21a0>:
+    21a0:	85 ed                	test   ebp,ebp
+    21a2:	74 f1                	je     2195 <generic_kprobe_process_filter+0x2195>
+    21a4:	44 89 d0             	mov    eax,r10d
+    21a7:	25 ff 03 00 00       	and    eax,0x3ff
+    21ac:	42 8b 0c 08          	mov    ecx,DWORD PTR [rax+r9*1]
+    21b0:	46 8b 6c 08 04       	mov    r13d,DWORD PTR [rax+r9*1+0x4]
+    21b5:	42 8b 5c 08 08       	mov    ebx,DWORD PTR [rax+r9*1+0x8]
+    21ba:	48 c7 44 24 48 00 00 	mov    QWORD PTR [rsp+0x48],0x0
+    21c1:	00 00 
+    21c3:	48 c7 44 24 40 00 00 	mov    QWORD PTR [rsp+0x40],0x0
+    21ca:	00 00 
+    21cc:	83 fb 04             	cmp    ebx,0x4
+    21cf:	b8 04 00 00 00       	mov    eax,0x4
+    21d4:	0f 42 c3             	cmovb  eax,ebx
+    21d7:	41 83 fd 06          	cmp    r13d,0x6
+    21db:	75 14                	jne    21f1 <generic_kprobe_process_filter+0x21f1>
+    21dd:	48 ba 01 00 00 00 01 	movabs rdx,0x100000001
+    21e4:	00 00 00 
+    21e7:	48 89 54 24 40       	mov    QWORD PTR [rsp+0x40],rdx
+    21ec:	48 89 54 24 48       	mov    QWORD PTR [rsp+0x48],rdx
