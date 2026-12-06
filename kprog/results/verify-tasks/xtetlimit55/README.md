@@ -1,0 +1,23 @@
+# xtetlimit55: measured reload and partial-byte state distinctions
+
+Tetragon accepted 0/14 before and after; refused 14/14 before and after. The named requests share retained B at 92dcc3c834d4920558759e2a31a57567db93ff17. Its indexed ordinary verdict remains refused at B32524/P0x20cb after 16,777,217 processed instructions, with a 504-byte frame rounded to 512 bytes. This task generated no B and made no ordinary or diagnostic load, comparison, claim, or production change.
+
+The single diagnostic started by xtetlimit54 completed: capture exit 0, analysis exit 0, compressed state log retained under /workspaces/kprog-raw/xtetlimit54/diagnostic/. Its verification source identity is 14495ecbd7005f6b5cbadb647c8279f1217ea8c4. The diagnostic JSON reports refused; the original indexed ordinary verdict supplies the processing count and first refusal index above. Instruction-evidence.json counts all 474,714 captured instruction visits from that existing log. Instruction annotations contain changed fields, rather than complete states: absent fields cannot establish equivalence of the full checker states. Numeric identity labels are removed only when grouping the recorded field values.
+
+## Reload distinctions and source origins
+
+B32524 loads the numeric payload for P0x20cb, the native reload from offset -232. It has 180 visits; 179 annotations report R2=scalar(), and one has no changed-field annotation. This is one recorded scalar shape, rather than a measured scalar-versus-map-value distinction at that instruction.
+
+B32531 reloads the corresponding saved pointer from fp-80, and B32532 stores it at fp-464. Both have 169 visits: 88 report map-value offset 24372, and 81 report offset 24336, with value size 25632. These differ by 36 bytes, matching the source selection: P0x168d selects R15, P0x1681 derives R15+36, P0x1685 saves the derived value, and P0x1690/P0x1694 select according to R8 bit 0, with P0x1696 retrieving the derived alternative. P0x16ed stores the selection at native offset -232. The source tag-mask 65 records scalar or map-value possibilities; this capture's saved-pointer annotations show two map-value offsets. The source alternatives and measured annotations are recorded separately.
+
+## Repeated partial-byte state distinctions
+
+The most visited instructions include B33219 through B33223, each with 1,616 visits. B33219 stores the full RBP scalar representation at fp-392 for P0x1d29 (`or bpl,al`). Its nine normalized recorded scalar shapes divide into: exact 0 (648), exact 1 (672), interval 0..1 (73), three shapes with bit 31 set (51, 88, 33), interval 0x18600..0x18601 (17), exact 0x18601 (24), and exact 0x18600 (10). These are wider-register distinctions retained across the byte write.
+
+B33220 copies the low 32 bits for P0x1d2c (`movzx eax,bpl`). B33221 masks with 255: its 1,616 annotations have exact 0 (691), exact 1 (784), and interval 0..1 (141). P0x1d22 sets AL from the comparison at P0x1d1f; P0x1d25 toggles BPL bit 0 before the OR. P0x1d30 stores the zero-extended result through the native indexed frame address. Native-byte-trace.json and native-rbp-trace.json preserve the relevant instructions and wider-register definitions, including countdown initializations at P0x181a/P0x19ac and the RAX copy at P0x18ac. The capture establishes the nine-to-three shape reduction; it does not identify a unique reaching definition for every wider scalar shape or attribute the entire processing count to that instruction.
+
+## Disposition and exact next step
+
+The predecessor's twelve-commit candidate stack was restored with no conflicts, inspected, then saved and dropped at /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit55-20261206T023757Z. No candidate landed. The task worktree is removed and no background process remains. The recorded frame and verdict continue to belong to the retained B.
+
+The measured reload distinguishes two map-value offsets, while the hot byte write retains nine wider scalar shapes before the zero extension produces three. A change that removes upper RBP bits needs path-sensitive byte-liveness evidence: wider EBP reads exist at P0x2b27/P0x2b3a and later comparisons. Next, build the backward byte-liveness/reaching-definition ledger on the restored candidate CFG from P0x1d25/P0x1d29 through those wider reads. If upper bits are dead on the measured paths, emit the byte-lane representation there while preserving all live wider reads and the 512-byte combined frame. Otherwise retain those bits and record the live source paths before selecting another lowering. Then generate only this cohort's shared B, compare against retained B, claim and load a changed B once, and land on named gain. No second capture of the retained B is needed.

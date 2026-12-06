@@ -1,0 +1,296 @@
+[
+  {
+    "P": "0x1cb2",
+    "op": "mov",
+    "args": [
+      "ecx",
+      "DWORD PTR [r13+0x0]"
+    ]
+  },
+  {
+    "P": "0x1cb6",
+    "op": "cmp",
+    "args": [
+      "rcx",
+      "0x25"
+    ]
+  },
+  {
+    "P": "0x1cba",
+    "op": "mov",
+    "args": [
+      "r9",
+      "QWORD PTR [rsp+0x8]"
+    ]
+  },
+  {
+    "P": "0x1cbf",
+    "op": "mov",
+    "args": [
+      "rbx",
+      "QWORD PTR [rsp+0x88]"
+    ]
+  },
+  {
+    "P": "0x1cc7",
+    "op": "ja",
+    "args": [
+      "1ce7 <generic_kprobe_process_filter+0x1ce7>"
+    ]
+  },
+  {
+    "P": "0x1cc9",
+    "op": "movabs",
+    "args": [
+      "rdx",
+      "0x200c000050"
+    ]
+  },
+  {
+    "P": "0x1cd3",
+    "op": "bt",
+    "args": [
+      "rdx",
+      "rcx"
+    ]
+  },
+  {
+    "P": "0x1cd7",
+    "op": "jae",
+    "args": [
+      "1ce7 <generic_kprobe_process_filter+0x1ce7>"
+    ]
+  },
+  {
+    "P": "0x1cd9",
+    "op": "test",
+    "args": [
+      "rax",
+      "rax"
+    ]
+  },
+  {
+    "P": "0x1cdc",
+    "op": "jne",
+    "args": [
+      "289b <generic_kprobe_process_filter+0x289b>"
+    ]
+  },
+  {
+    "P": "0x1ce2",
+    "op": "jmp",
+    "args": [
+      "1355 <generic_kprobe_process_filter+0x1355>"
+    ]
+  },
+  {
+    "P": "0x1ce7",
+    "op": "test",
+    "args": [
+      "rax",
+      "rax"
+    ]
+  },
+  {
+    "P": "0x1cea",
+    "op": "jne",
+    "args": [
+      "1355 <generic_kprobe_process_filter+0x1355>"
+    ]
+  },
+  {
+    "P": "0x1cf0",
+    "op": "jmp",
+    "args": [
+      "289b <generic_kprobe_process_filter+0x289b>"
+    ]
+  },
+  {
+    "P": "0x1cf5",
+    "op": "mov",
+    "args": [
+      "r15",
+      "QWORD PTR [rsp+0x10]"
+    ]
+  },
+  {
+    "P": "0x1cfa",
+    "op": "mov",
+    "args": [
+      "r9",
+      "QWORD PTR [rsp+0x8]"
+    ]
+  },
+  {
+    "P": "0x1cff",
+    "op": "mov",
+    "args": [
+      "r10",
+      "QWORD PTR [rsp+0x18]"
+    ]
+  },
+  {
+    "P": "0x1d04",
+    "op": "mov",
+    "args": [
+      "edi",
+      "DWORD PTR [rsp+0x4]"
+    ]
+  },
+  {
+    "P": "0x1d08",
+    "op": "mov",
+    "args": [
+      "r8",
+      "QWORD PTR [rsp+0x38]"
+    ]
+  },
+  {
+    "P": "0x1d0d",
+    "op": "mov",
+    "args": [
+      "rdx",
+      "QWORD PTR [rsp+0x30]"
+    ]
+  },
+  {
+    "P": "0x1d12",
+    "op": "mov",
+    "args": [
+      "rsi",
+      "QWORD PTR [rsp+0x28]"
+    ]
+  },
+  {
+    "P": "0x1d17",
+    "op": "mov",
+    "args": [
+      "r11",
+      "QWORD PTR [rsp+0x20]"
+    ]
+  },
+  {
+    "P": "0x1d1c",
+    "op": "mov",
+    "args": [
+      "rcx",
+      "r13"
+    ]
+  },
+  {
+    "P": "0x1d1f",
+    "op": "cmp",
+    "args": [
+      "edi",
+      "0x6"
+    ]
+  },
+  {
+    "P": "0x1d22",
+    "op": "setne",
+    "args": [
+      "al"
+    ]
+  },
+  {
+    "P": "0x1d25",
+    "op": "xor",
+    "args": [
+      "bpl",
+      "0x1"
+    ]
+  },
+  {
+    "P": "0x1d29",
+    "op": "or",
+    "args": [
+      "bpl",
+      "al"
+    ]
+  },
+  {
+    "P": "0x1d2c",
+    "op": "movzx",
+    "args": [
+      "eax",
+      "bpl"
+    ]
+  },
+  {
+    "P": "0x1d30",
+    "op": "mov",
+    "args": [
+      "DWORD PTR [rsp+rbx*1+0x40]",
+      "eax"
+    ]
+  },
+  {
+    "P": "0x1d34",
+    "op": "add",
+    "args": [
+      "rbx",
+      "0x4"
+    ]
+  },
+  {
+    "P": "0x1d38",
+    "op": "cmp",
+    "args": [
+      "rcx",
+      "rbx"
+    ]
+  },
+  {
+    "P": "0x1d3b",
+    "op": "je",
+    "args": [
+      "2137 <generic_kprobe_process_filter+0x2137>"
+    ]
+  },
+  {
+    "P": "0x1d41",
+    "op": "lea",
+    "args": [
+      "rax",
+      "[rsi+rbx*1]"
+    ]
+  },
+  {
+    "P": "0x1d45",
+    "op": "cmp",
+    "args": [
+      "rax",
+      "0x3e8"
+    ]
+  },
+  {
+    "P": "0x1d4b",
+    "op": "jbe",
+    "args": [
+      "1f23 <generic_kprobe_process_filter+0x1f23>"
+    ]
+  },
+  {
+    "P": "0x1d6b",
+    "op": "mov",
+    "args": [
+      "bpl",
+      "0x1"
+    ]
+  },
+  {
+    "P": "0x1f4a",
+    "op": "setne",
+    "args": [
+      "bpl"
+    ]
+  },
+  {
+    "P": "0x1f66",
+    "op": "mov",
+    "args": [
+      "bpl",
+      "0x1"
+    ]
+  }
+]
