@@ -1,0 +1,12 @@
+92407: (07) r3 += 2                   ; R3=3
+92408: (18) r0 = 0xfffffffc           ; R0=0xfffffffc
+92410: (5f) r7 &= r0                  ; R0=0xfffffffc R7=20
+92411: (67) r3 <<= 3                  ; R3=24
+92412: (bf) r8 = r10                  ; R8=fp0 R10=fp0
+92413: (07) r8 += -176                ; R8=fp-176
+92414: (0f) r8 += r3
+BPF program is too large. Processed 16777217 insn
+verification time 13867755 usec
+stack depth 376
+processed 16777217 insns (limit 16777216) max_states_per_insn 28 total_states 1140864 peak_states 1200127 mark_read 0
+

@@ -1,0 +1,19 @@
+{
+  "source_commit": "3b9a341dddc268ead07b0f213b6ef3adf4cee411",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "verdict": "refused",
+  "log": "/workspaces/kprog-raw/atetframe179/results/atetframe177-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+  "summary": "/workspaces/kprog-raw/atetframe179/results/atetframe177-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz\trefused\tB92414\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=376",
+  "loads": 1,
+  "generated": 0,
+  "first_instruction": 92414,
+  "source": {
+    "section": "kprobe/trusted",
+    "instruction": 92172,
+    "file": "/var/tmp/kprog-tmp/atetframe177/candidate-gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-860aaf5181eb33944819ccad205eecda5da32cc513ce36422a13d7055a12df34-9sfxuz6j/generated/trusted_arm64.bpf.c",
+    "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X25, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+    "line": 18304,
+    "column": 2,
+    "native_pc": "0x1924"
+  }
+}
