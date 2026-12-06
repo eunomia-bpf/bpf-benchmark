@@ -1560,6 +1560,7 @@ class Arm64RangeProvenance:
         self.all_addrs, self.next_by_addr = all_addrs, next_by_addr
         self.targets_by_addr = targets_by_addr
         self.rodata_idents, self.reloc_idents = rodata_idents, reloc_idents
+        self.skb_ends = {}
         headlen = self.entry_skb_headlen_branch(insns, headlen_incoming) if packet else None
         guards = self.skb_headlen_guards(insns, headlen_incoming, targets_by_addr) if packet else []
         if headlen is not None:
@@ -1962,8 +1963,9 @@ class Arm64RangeProvenance:
                 if left and right and left[:2] == ("len", right[1]) and right[0] == "data_len":
                     after[self.isa.reg_const(args[0])] = ("headlen", left[1], 0)
             elif op == "mov" and len(args) == 2 and args[0][0] == args[1][0] and args[1][0] in "wx":
-                if self.isa.reg_const(args[1]) in before:
-                    after[self.isa.reg_const(args[0])] = before[self.isa.reg_const(args[1])]
+                value = before.get(self.isa.reg_const(args[1]))
+                if value and (args[0].startswith("x") or value[0] != "data"):
+                    after[self.isa.reg_const(args[0])] = value
             compare = by_addr.get(addr - 4)
             for dest in successors_by_addr.get(addr, ()):
                 edge = dict(after)
@@ -1994,6 +1996,15 @@ class Arm64RangeProvenance:
                     queue.append(dest)
         candidates = []
         for i in insns:
+            # skb_headlen is len - data_len, so adding the same skb's data
+            # yields its linear data_end. Keep that ABI pointer identity in B.
+            # The must facts above are erased by calls and packet-shape stores.
+            if (i.mnemonic == "add" and len(i.operands) == 3 and
+                    all(re.fullmatch(r"x(?:[0-9]|[12][0-9]|30)", r) for r in i.operands)):
+                state = facts.get(i.addr, {})
+                left, right = (state.get(self.isa.reg_const(r)) for r in i.operands[1:])
+                if left and right and left[0] == "data" and right[0] == "headlen":
+                    self.skb_ends[i.addr] = self.isa.reg_const(i.operands[0])
             compare = by_addr.get(i.addr - 4)
             if (i.mnemonic not in {"b.hi", "b.cs", "b.hs", "b.eq", "b.ne"} or incoming.get(i.addr) or
                     compare is None or compare.mnemonic != "cmp" or len(compare.operands) != 2 or
@@ -2135,6 +2146,15 @@ class Arm64RangeProvenance:
 
     def append_access_range(self, lines, index, fused):
         insn = self.insns[index]
+        if insn.addr in self.skb_ends:
+            lines.extend([
+                "\t/* Native skb data + (len - data_len) is linear data_end. */",
+                "\t{ __u64 __a64_linear_end;",
+                "\t  ARM64_SIM_L_SKB_FIELD_INTO(__a64_linear_end, ctx, data_end);",
+                f"\t  ARM64_SIM_L_WRITE_REG_PTR_TAG({self.skb_ends[insn.addr]}, "
+                "(void *)(long)__a64_linear_end, ARM64_SIM_TAG_PACKET); }",
+            ])
+            return True
         # A native bit test consumes the existing numeric bits. A must-nonstack,
         # non-return value has no coordinate base to materialize; retain the
         # original TBZ/TBNZ handler and its complete pair of branch outcomes.

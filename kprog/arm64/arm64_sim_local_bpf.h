@@ -212,6 +212,8 @@ _Static_assert(__builtin_offsetof(struct arm64_sim_skb_abi, data_end) ==
             if (__a64_fault_tag == ARM64_SIM_TAG_MAP_VALUE) { \
                 void *__a64_fault_pointer; \
                 ARM64_SIM_L_READ_REG_PTR_INTO(__a64_fault_pointer, (BASE)); \
+                /* Observe the computed pointer before LLVM reassociates a null test. */ \
+                ARM64_SIM_L_ADDRESS_OPACITY(__a64_fault_pointer); \
                 __a64_fault_result = __a64_fault_pointer == (void *)0; \
             } else if (((BASE) == ARM64_SIM_L_KNOWN_NONSTACK_BASE || __a64_fault_tag != ARM64_SIM_TAG_STACK) && \
                 __a64_fault_tag != ARM64_SIM_TAG_RELOC_ADDR && \
