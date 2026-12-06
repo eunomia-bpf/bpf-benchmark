@@ -1,0 +1,2105 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 1d156e8097..e394da04ef 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -315,3 +315,35 @@ kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/xlimit45/wordguard/in
+ kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/cparm15/instruction-evidence.json: measured byte-copy induction and exact source bound	cparm15
+ kprog/verifier_range_shaping.h	2026-12-06	/workspaces/kprog-raw/cparm15/instruction-evidence.json: measured byte-copy induction and exact source bound	cparm15
+ kprog/arm64/arm64_sim_local_bpf.h	2026-12-06	/workspaces/kprog-raw/cparm15/instruction-evidence.json: measured byte-copy induction and exact source bound	cparm15
++kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/xframe70/reaching.json: unique shifted scalar definition at each comparison and reload; distinct reaching stores for cells338/339	xframe70
++kprog/verify/test_comparison_rematerialize.py	2026-12-06	/workspaces/kprog-raw/xframe70/reaching.json: focused operand-lifetime and exact predicate representation tests	xframe70
++kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/xframe73/comparison-root-proofs-v2.json: cells314/319 retain exact snapshots310/314 across each predicate lifetime, including partial writes	xframe73
++kprog/verify/test_comparison_rematerialize.py	2026-12-06	/workspaces/kprog-raw/xframe73/comparison-root-proofs-v2.json: frame-snapshot lifetime, wider-read and partial-write unit cases	xframe73
++kprog/verifier_shaping.py	2026-12-07	/workspaces/kprog-raw/xframe75/lifetime-proofs.json: cells319/314 full-width snapshots equal private cell243 plus172 with unchanged roots at all reads	xframe75
++kprog/verify/test_frame_lifetimes.py	2026-12-07	/workspaces/kprog-raw/xframe75/lifetime-tests.log: byte-reaching definitions, partial writes, joins and loop-root changes	xframe75
++kprog/verifier_shaping.py	2026-12-07	/workspaces/kprog-raw/xframe77/half-tests.log: half-specific liveness through joins and loops; complete-word initialization before generated reloads	xframe77
++kprog/verify/test_packed_half_lifetimes.py	2026-12-07	/workspaces/kprog-raw/xframe77/half-tests.log: seven focused half-lifetime and initialization cases	xframe77
++kprog/verifier_shaping.py	2026-12-07	/workspaces/kprog-raw/xframe77/half-lifetimes.json: cells334/321/318/316 have no source-half read before a complete store after dead preserve reads are removed	xframe77
++kprog/verify/test_packed_half_lifetimes.py	2026-12-07	/workspaces/kprog-raw/xframe77/half-value-tests.log: eight tests include 32 exact scalar-value comparisons across both join paths	xframe77
++kprog/verifier_shaping.py	2026-12-07	/workspaces/kprog-raw/xframe78/reuse-tests.log: post-packing private-word lifetime allocation	xframe78
++kprog/verify/test_frame_storage_reuse.py	2026-12-07	/workspaces/kprog-raw/xframe78/reuse-tests.log: eight frame coloring cases: joins, loops, partial stores, missing definitions and value comparisons	xframe78
++kprog/verifier_shaping.py	2026-12-07	/workspaces/kprog-raw/xframe78/allocation-evidence.json: cell246 LDW32 bb732 index4 and cell264 require observed-half initialization and liveness	xframe79
++kprog/verify/test_frame_storage_reuse.py	2026-12-07	/workspaces/kprog-raw/xframe79/reuse-tests.log: fourteen cases including separate-half initialization, partial stores and exact values	xframe79
++kprog/verifier_shaping.py	2026-12-07	/workspaces/kprog-raw/xframe80/lifetime-evidence.json: 256 private stores with no observed written half before the next definition	xframe80
++kprog/verify/test_frame_storage_reuse.py	2026-12-07	/workspaces/kprog-raw/xframe80/focused-tests.log: 49 cases including dead whole/partial stores, successor reads and scalar values	xframe80
++kprog/verifier_shaping.py	2026-12-06T05:00:00Z	xframe81: post-0s9h2j cell277 reaches peak from frame243+224; reconstruct ordinary independent full-width lifetimes with unchanged-root proof	coordinator
++kprog/verify/test_frame_lifetimes.py	2026-12-06T05:00:00Z	xframe81: independent full-width lifetime and observable-access cases	coordinator
++kprog/verifier_shaping.py	2026-12-06T05:00:00Z	/workspaces/kprog-raw/xframe82/diagnose.log: repeated instruction scans in definitions at line1552 after45s; xframe81 measurement exit124 after780s	xframe82
++kprog/verify/test_frame_lifetimes.py	2026-12-06T05:00:00Z	/workspaces/kprog-raw/xframe82/lifetime-tests.log: direct-store index boundaries preserve root and reaching lifetimes	xframe82
++kprog/verifier_shaping.py	2026-12-06T05:00:00Z	/workspaces/kprog-raw/xframe83/diagnose.log: repeated predecessor traversal after indexed measurement exit124; shared byte-lane boundary definitions	xframe83
++kprog/verify/test_frame_lifetimes.py	2026-12-06T05:00:00Z	/workspaces/kprog-raw/xframe83/diagnose.log: repeated predecessor traversal after indexed measurement exit124; shared byte-lane boundary definitions	xframe83
++kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/xframe84/byte-classification.json.gz: post-0s9h2j cells251/268 store root243 masked by7/3; reconstruct only with unchanged root.	xframe84
++kprog/verify/test_frame_lifetimes.py	2026-12-06	/workspaces/kprog-raw/xframe84/byte-classification.json.gz: post-0s9h2j cells251/268 store root243 masked by7/3; reconstruct only with unchanged root.	xframe84
++kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/xframe85/cell251-root-diagnostic.json: bb105293 self-update -24 preserves root243 low three bits used by cell251.	xframe85
++kprog/verify/test_frame_lifetimes.py	2026-12-06	/workspaces/kprog-raw/xframe85/cell251-root-diagnostic.json: bb105293 self-update -24 preserves root243 low three bits used by cell251.	xframe85
++kprog/verifier_shaping.py	2026-12-06T06:00:00Z	/workspaces/kprog-raw/xframe86/original-blocks.json: bb192839/192840 spill predicate before branch and overwrite on false edge; retained operand in root319.	xframe86
++kprog/verify/test_comparison_rematerialize.py	2026-12-06T06:00:00Z	/workspaces/kprog-raw/xframe86/original-blocks.json: bb192839/192840 spill predicate before branch and overwrite on false edge; retained operand in root319.	xframe86
++kprog/verifier_shaping.py	2026-12-06T06:30:00Z	/workspaces/kprog-raw/xframe87/instruction-evidence.json: post-0s9h2j signed greater-than predicate from saved root243 plus176; replay exact operand with sign correction and a dead scratch register.	xframe87
++kprog/verify/test_comparison_rematerialize.py	2026-12-06T06:30:00Z	/workspaces/kprog-raw/xframe87/instruction-evidence.json: post-0s9h2j signed greater-than predicate from saved root243 plus176; replay exact operand with sign correction and a dead scratch register.	xframe87
++kprog/verifier_shaping.py	2026-12-06T06:30:00Z	/workspaces/kprog-raw/xframe88/target-blocks.json and operand-evidence.json: post-0s9h2j bb192913/192914 equality lifetime in cell273 from unchanged root243 plus172 shifted3; preserve unrelated stores.	xframe88
++kprog/verify/test_comparison_rematerialize.py	2026-12-06T06:30:00Z	/workspaces/kprog-raw/xframe88/target-blocks.json and operand-evidence.json: post-0s9h2j bb192913/192914 equality lifetime in cell273 from unchanged root243 plus172 shifted3; preserve unrelated stores.	xframe88
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 2cae20d7f7..1acb70b09e 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -637,6 +637,82 @@ def lower(path, low, high):
+     return lower_text(path.read_text(), low, high)
+ 
+ 
++def packed_half_lifetimes(blocks, accesses, low, high):
++    """Prove live halves and whole-word initialization from scalar accesses.
++
++    An access is (is_store, original_slot). A store need not preserve a half
++    that no subsequent source load observes before its next definition.
++    """
++    parents = {n: set() for n in blocks}
++    effects, generated, killed, stores = {}, {}, {}, {}
++    for n, block in blocks.items():
++        for target in block['successors']:
++            parents[target].add(n)
++        generated[n] = killed[n] = 0
++        stores[n] = False
++        effects[n] = []
++        for i in range(len(block['lines'])):
++            if (n, i) not in accesses:
++                continue
++            write, slot = accesses[n, i]
++            bit = 1 if slot == low else 2
++            effects[n].append((i, write, bit))
++            if write:
++                killed[n] |= bit
++                stores[n] = True
++            else:
++                generated[n] |= bit & ~killed[n]
++    live = dict.fromkeys(blocks, 0)
++    queue, queued = deque(blocks), set(blocks)
++    while queue:
++        n = queue.popleft()
++        queued.remove(n)
++        outgoing = 0
++        for target in blocks[n]['successors']:
++            outgoing |= live[target]
++        incoming = generated[n] | (outgoing & ~killed[n])
++        if incoming != live[n]:
++            live[n] = incoming
++            for parent in parents[n] - queued:
++                queue.append(parent)
++                queued.add(parent)
++    preserve = {}
++    for n, block in blocks.items():
++        current = 0
++        for target in block['successors']:
++            current |= live[target]
++        for i, write, bit in reversed(effects[n]):
++            if write:
++                preserve[n, i] = bool(current & (3 ^ bit))
++                current &= ~bit
++            else:
++                current |= bit
++
++    # Each packed STD defines the complete physical word. Keep the entry
++    # initializer whenever a generated LDD could precede the first such STD.
++    entry = next(iter(blocks))
++    initialized = dict.fromkeys(blocks, True)
++    queue, queued = deque(blocks), set(blocks)
++    while queue:
++        n = queue.popleft()
++        queued.remove(n)
++        incoming = n != entry and bool(parents[n]) and all(initialized[p] for p in parents[n])
++        outgoing = incoming or stores[n]
++        if outgoing != initialized[n]:
++            initialized[n] = outgoing
++            for target in set(blocks[n]['successors']) - queued:
++                queue.append(target)
++                queued.add(target)
++    needs_entry = False
++    for n in blocks:
++        current = n != entry and bool(parents[n]) and all(initialized[p] for p in parents[n])
++        for i, write, _ in effects[n]:
++            if (not write or preserve[n, i]) and not current:
++                needs_entry = True
++            current |= write
++    return preserve, needs_entry
++
++
+ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False, save_live_scratch=False):
+     head, body = text.split('body:             |', 1)
+     slots = {int(i): (int(n), int(a)) for i, n, a in re.findall(
+@@ -659,11 +735,24 @@ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False,
+             scratch_slots[number] = slot
+         return scratch_slots[number]
+     blocks = machine_blocks(body)
++    access_pattern = r'\s*(?:STW32 (?:killed )?\$w\d+, |(?:dead )?\$w\d+ = LDW32 )%stack\.(\d+), 0(?:, debug-location !(?:\d+|DILocation\([^\n]*\)))?'
++    accesses = {}
++    for n, block in blocks.items():
++        for i, line in enumerate(block['lines']):
++            selected = set(map(int, re.findall(r'%stack\.(\d+)', line))) & {low, high}
++            if not selected:
++                continue
++            match = re.fullmatch(access_pattern, line)
++            if not match or len(selected) != 1:
++                raise ValueError(f'Unsupported selected spill access: {line}')
++            accesses[n, i] = line.lstrip().startswith('ST'), int(match[1])
++    preserve, needs_entry = packed_half_lifetimes(blocks, accesses, low, high)
+     changes = []
+     for block, data in blocks.items():
+         live = set().union(*(blocks[n]['liveins'] for n in data['successors']))
+         rewritten = []
+-        for line in reversed(data['lines']):
++        for index in range(len(data['lines']) - 1, -1, -1):
++            line = data['lines'][index]
+             if line.lstrip().startswith(('DBG_', 'liveins:', 'successors:')):
+                 if not re.search(r'%stack\.(' + str(low) + '|' + str(high) + r')(?!\d)', line):
+                     rewritten.append(line)
+@@ -697,7 +786,10 @@ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False,
+                     raise ValueError(f'No two dead scratch registers at bb.{block}: {line}')
+                 first, second = (scratch[0], source) if reuse else scratch
+                 replacement += [f'STD killed $r{reg}, %stack.{slot_id}, 0' for reg, slot_id in saved]
+-                replacement.append(f'$r{first} = LDD %stack.{low}, 0')
++                if preserve[block, index]:
++                    replacement.append(f'$r{first} = LDD %stack.{low}, 0')
++                else:
++                    replacement.append(f'$r{first} = MOV_ri 0')
+                 if slot == low:
+                     replacement += [f'$r{first} = SRL_ri killed $r{first}, 32',
+                                     f'$r{first} = SLL_ri killed $r{first}, 32']
+@@ -716,7 +808,9 @@ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False,
+                 replacement += [f'$r{first} = OR_rr killed $r{first}, killed $r{second}',
+                                 f'STD killed $r{first}, %stack.{low}, 0']
+                 replacement += [f'$r{reg} = LDD %stack.{slot_id}, 0' for reg, slot_id in reversed(saved)]
+-                record = dict(block=block, original=line.strip(), scratch=[first, second])
++                record = dict(block=block, original=line.strip(), scratch=[first, second],
++                              preserves_other_half=preserve[block, index],
++                              entry_initializer=needs_entry)
+                 if reuse:
+                     record['reuses_dead_source'] = True
+                 if saved:
+@@ -733,16 +827,15 @@ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False,
+                 changes.append(dict(block=block, original=line.strip()))
+             rewritten.extend(reversed(['    ' + instruction for instruction in replacement]))
+         data['lines'] = list(reversed(rewritten))
+-    entry = blocks[next(iter(blocks))]
+-    free = sorted(set(range(10)) - entry['liveins'])
+-    if not free:
+-        raise ValueError('No dead entry register for initializing private packed word')
+-    # No selected address escapes, so initializing the other, unread half has
+-    # no externally observable effect. Initialization makes whole-word reads valid.
+-    index = next(i for i, line in enumerate(entry['lines']) if line.strip() and
+-                 not line.strip().startswith(('liveins:', 'successors:')))
+-    entry['lines'][index:index] = [f'    $r{free[0]} = MOV_ri 0',
+-                                  f'    STD killed $r{free[0]}, %stack.{low}, 0']
++    if needs_entry:
++        entry = blocks[next(iter(blocks))]
++        free = sorted(set(range(10)) - entry['liveins'])
++        if not free:
++            raise ValueError('No dead entry register for initializing private packed word')
++        index = next(i for i, line in enumerate(entry['lines']) if line.strip() and
++                     not line.strip().startswith(('liveins:', 'successors:')))
++        entry['lines'][index:index] = [f'    $r{free[0]} = MOV_ri 0',
++                                      f'    STD killed $r{free[0]}, %stack.{low}, 0']
+     pattern = r'(  - \{ id: ' + str(low) + r',[^\n]*type: spill-slot,[^\n]*size:) 4,'
+     head, count = re.subn(pattern, r'\g<1> 8,', head)
+     if count != 1:
+@@ -973,11 +1066,11 @@ def fold_zero_frame_storage(document):
+ 
+ 
+ def reuse_frame_storage(document):
+-    """Reuse direct private frame cells across disjoint machine lifetimes."""
++    """Reuse private storage with separate low/high initialization and liveness."""
+     head, body = document.split('body:             |', 1)
+     declarations = {int(m[1]): m[0] for m in re.finditer(
+         r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: [48], alignment: [48],[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n',head,re.M)}
+-    access = re.compile(r'\s*(?:(?:(?:STD|STW32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm) -?\d+), %stack\.(\d+), 0|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32) %stack\.(\d+), 0)(?:, debug-location !\d+)?(?: :: .*)?')
++    access = re.compile(r'\s*(?:(?:(?:STD|STW32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm) -?\d+), %stack\.(\d+), ([04])|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32) %stack\.(\d+), ([04]))(?:, debug-location !\d+)?(?: :: .*)?')
+     eligible = set(declarations)
+     observed = set()
+     sizes={slot:int(re.search(r'size: (\d+)',declaration)[1]) for slot,declaration in declarations.items()}
+@@ -985,25 +1078,32 @@ def reuse_frame_storage(document):
+         refs = set(map(int,re.findall(r'%stack\.(\d+)',line)))
+         if not refs:continue
+         match = access.fullmatch(line)
+-        if match and all(sizes.get(slot, 0) >= (8 if re.search(r'\b(?:STD|STD_imm|LDD)\b',line) else 4) for slot in refs):observed |= refs
++        width = 8 if re.search(r'\b(?:STD|STD_imm|LDD)\b',line) else 4
++        offset = int(match[2] or match[4]) if match else 0
++        if match and offset % width == 0 and all(sizes.get(slot, 0) >= offset + width for slot in refs):observed |= refs
+         else:eligible -= refs
+     slots = sorted(eligible & observed)
+-    if len(slots)<2:return document,[]
++    if not slots:return document,[]
+     bits={slot:1<<i for i,slot in enumerate(slots)}
++    half_count=len(slots)
++    cell_mask=(1<<half_count)-1
+     blocks=machine_blocks(body)
+-    effects={};uses={};kills={};parents={n:set() for n in blocks}
++    effects={};positions={};uses={};kills={};parents={n:set() for n in blocks}
+     for number,b in blocks.items():
+-        sequence=[];read=written=0
+-        for line in b['lines']:
++        sequence=[];positions[number]=[];read=written=0
++        for index,line in enumerate(b['lines']):
+             match=access.fullmatch(line)
+             if not match:continue
+-            slot=int(match[1] or match[2]);bit=bits.get(slot,0)
++            slot=int(match[1] or match[3]);bit=bits.get(slot,0)
+             if not bit:continue
+             store=match[1] is not None
+-            full = store and (sizes[slot]==4 or line.lstrip().startswith(('STD ','STD_imm ')))
+-            sequence.append((store,full,bit))
+-            if full:written|=bit
+-            elif not store:read|=bit & ~written
++            width = 8 if re.search(r'\b(?:STD|STD_imm|LDD)\b',line) else 4
++            offset = int(match[2] or match[4])
++            halves = (bit | (bit << half_count)) if width == 8 else bit << (half_count if offset else 0)
++            sequence.append((store,halves,bit))
++            positions[number].append(index)
++            if store:written|=halves
++            else:read|=halves & ~written
+         effects[number]=sequence;uses[number]=read;kills[number]=written
+         for target in b['successors']:parents[target].add(number)
+     before=dict.fromkeys(blocks,0);after=dict(before);queue=deque(blocks);queued=set(queue)
+@@ -1021,13 +1121,27 @@ def reuse_frame_storage(document):
+         while others:
+             other=others & -others;others-=other
+             neighbors[other.bit_length()-1]|=bit
++    dead_stores=[]
+     for number,sequence in effects.items():
+         live=after[number]
+-        for store,full,bit in reversed(sequence):
+-            connect(bit,live)
+-            live=(live & ~bit) if full else live if store else (live|bit)
+-    # A read without a full reaching definition keeps its original private slot.
+-    full_mask=(1<<len(slots))-1
++        for operation,(store,halves,bit) in reversed(list(enumerate(sequence))):
++            # Only accesses to overlapping halves can clobber an observed value.
++            overlapping = 0
++            if halves & cell_mask:overlapping |= live & cell_mask
++            if halves >> half_count:overlapping |= live >> half_count
++            index=positions[number][operation]
++            observable=re.search(r'::.*\b(?:volatile|atomic)\b',blocks[number]['lines'][index])
++            if store and not halves & live and not observable:
++                # A private store with no observed written half contributes
++                # neither a value nor an interference edge.
++                dead_stores.append(dict(slot=slots[bit.bit_length()-1],
++                                        removed_store=dict(block=number,index=index)))
++                blocks[number]['lines'][index]=''
++            else:
++                connect(bit,overlapping)
++            live=(live & ~halves) if store else (live|halves)
++    # Each observed half needs its own reaching definition on every path.
++    full_mask=(1<<(2*half_count))-1
+     initialized=dict.fromkeys(blocks,full_mask)
+     queue=deque(blocks);queued=set(queue)
+     entry=next(iter(blocks))
+@@ -1043,11 +1157,11 @@ def reuse_frame_storage(document):
+     for number,sequence in effects.items():
+         current=full_mask if parents[number] and number!=entry else 0
+         for parent in parents[number]:current &= initialized[parent]
+-        for store,full,bit in sequence:
+-            if full:current|=bit
+-            elif not store and not current & bit:unknown|=bit
++        for store,halves,bit in sequence:
++            if store:current|=halves
++            elif halves & ~current:unknown|=bit
+     while unknown:
+-        bit=unknown & -unknown;unknown-=bit;connect(bit,full_mask)
++        bit=unknown & -unknown;unknown-=bit;connect(bit,cell_mask)
+     colors={}
+     for i in sorted(range(len(slots)),key=lambda i:(-neighbors[i].bit_count(),i)):
+         unavailable={colors[j] for j in colors if neighbors[i] & (1<<j)}
+@@ -1059,8 +1173,13 @@ def reuse_frame_storage(document):
+         slot=slots[i];mapping[slot]=representatives.setdefault(colors[i],slot)
+     changed=[dict(slot=slot,storage=target) for slot,target in mapping.items() if slot!=target]
+     for change in changed:head=head.replace(declarations[change['slot']],'',1)
++    if dead_stores:
++        body='\n'+'\n'.join(b['label']+'\n'+'\n'.join(b['lines']) for b in blocks.values())+'\n'
+     body=re.sub(r'%stack\.(\d+)',lambda m:'%stack.'+str(mapping.get(int(m[1]),int(m[1]))),body)
+-    return head+'body:             |'+body,changed
++    referenced=set(map(int,re.findall(r'%stack\.(\d+)',body)))
++    for slot,declaration in declarations.items():
++        if slot not in referenced:head=head.replace(declaration,'',1)
++    return head+'body:             |'+body,changed+dead_stores
+ 
+ 
+ def pack_byte_frame_storage(document):
+@@ -1111,7 +1230,7 @@ def pack_byte_frame_storage(document):
+     return document,[]
+ 
+ 
+-def automatic(path, normalizations=None):
++def automatic(path, normalizations=None, *, comparison_spills=False):
+     documents = path.read_text().split('\n---\n')
+     records = []
+     for index, document in enumerate(documents):
+@@ -1126,6 +1245,17 @@ def automatic(path, normalizations=None):
+         document, narrowed = narrow_scalar_storage(document)
+         if normalizations is not None and narrowed:
+             normalizations.append(dict(document=index, slots=narrowed))
++        if comparison_spills:
++            document, comparisons = rematerialize_comparison_spills(document)
++            if normalizations is not None and comparisons:
++                normalizations.append(dict(document=index, comparison_spills=comparisons))
++            document, lifetimes = rematerialize_frame_values(document, lifetimes=True)
++            if normalizations is not None and lifetimes:
++                normalizations.append(dict(document=index, frame_lifetimes=lifetimes))
++            if lifetimes:
++                document, narrowed = narrow_scalar_storage(document)
++                if normalizations is not None and narrowed:
++                    normalizations.append(dict(document=index, reconstructed_scalar_slots=narrowed))
+         head = document.split('body:             |', 1)[0]
+         slots = {int(i): (int(n), int(a)) for i, n, a in re.findall(
+             r'  - \{ id: (\d+),[^\n]*type: spill-slot,[^\n]*size: (\d+), alignment: (\d+),', head)}
+@@ -1134,11 +1264,646 @@ def automatic(path, normalizations=None):
+             document, changes = lower_text(document, low, high, require_final=False,
+                                           reuse_dead_source=True, save_live_scratch=True)
+             records.append(dict(document=index, low=low, high=high, changes=changes))
++        if comparison_spills:
++            # Packing has now exposed complete-word definitions for the proved
++            # half lifetimes. Allocate those words with the other private cells
++            # before PEI assigns concrete stack offsets.
++            document, reused = reuse_frame_storage(document)
++            if normalizations is not None and reused:
++                normalizations.append(dict(document=index, reused_frame_cells=reused))
+         documents[index] = document
+     return '\n---\n'.join(documents), records
+ 
+ 
+-def rematerialize_frame_values(document):
++def rematerialize_comparison_spills(document):
++    """Rebuild signed predicates from their unchanged, shifted scalar operand."""
++    head, body = document.split('body:             |', 1)
++    blocks = machine_blocks(body)
++    parents = {n: set() for n in blocks}
++    refs = {}
++    for n, block in blocks.items():
++        for target in block['successors']:
++            parents[target].add(n)
++        for i, line in enumerate(block['lines']):
++            for slot in map(int, re.findall(r'%stack\.(\d+)', line)):
++                refs.setdefault(slot, []).append((n, i, line))
++    load = re.compile(r'\s*\$w(\d+) = LDW32 %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
++    store = re.compile(r'\s*STW32 (?:killed )?\$w(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
++
++    @cache
++    def reaching(n, end, kind, value):
++        queue, seen, definitions = [(n, end)], set(), set()
++        while queue:
++            block, stop = queue.pop()
++            if (block, stop) in seen:
++                continue
++            seen.add((block, stop))
++            for i in range(stop - 1, -1, -1):
++                text = blocks[block]['lines'][i]
++                if kind == 'reg':
++                    writes = value in register_effects(text)[1]
++                    # Calls may carry a register mask instead of explicit defs.
++                    writes |= value <= 5 and bool(re.search(r'\b(?:CALL|JAL)\w*\b', text))
++                else:
++                    writes = text.lstrip().startswith('ST') and bool(re.search(
++                        r'%stack\.' + str(value) + r'(?!\d)', text))
++                if writes:
++                    definitions.add((block, i))
++                    break
++            else:
++                if not parents[block]:
++                    definitions.add((block, -1))
++                queue.extend((p, len(blocks[p]['lines'])) for p in parents[block])
++        return frozenset(definitions), frozenset(seen)
++
++    def instructions(n):
++        return [(i, l.strip()) for i, l in enumerate(blocks[n]['lines'])
++                if l.strip() and not l.strip().startswith(('liveins:', 'successors:'))]
++
++    direct = re.compile(r'\s*(?:(?:dead )?\$[rw]\d+ = LD\w+ |ST\w+ (?:killed )?(?:\$[rw]\d+|-?\d+), )%stack\.\d+, 0(?:, debug-location !\d+)?(?: :: .*)?')
++    private = {s for s, uses in refs.items()
++               if all(direct.fullmatch(line) and not re.search(r'\b(?:volatile|atomic)\b', line)
++                      for _, _, line in uses)}
++
++    def memory_unchanged(n, end, slot, definition):
++        queue, seen = [(n, end)], set()
++        while queue:
++            block, stop = queue.pop()
++            if (block, stop) in seen:
++                continue
++            seen.add((block, stop))
++            for j in range(stop - 1, -1, -1):
++                if (block, j) == definition:
++                    break
++                text = blocks[block]['lines'][j]
++                # Every direct write, including partial-width stores, changes
++                # the saved eight-byte operand for this proof.
++                if text.lstrip().startswith('ST') and re.search(r'%stack\.' + str(slot) + r'(?!\d)', text):
++                    return False
++            else:
++                if not parents[block]:
++                    return False
++                queue.extend((p, len(blocks[p]['lines'])) for p in parents[block])
++        return True
++
++    def snapshot(root, index, reg):
++        for j in range(index - 1, -1, -1):
++            text = blocks[root]['lines'][j]
++            match = re.fullmatch(r'\s*STD (?:killed )?\$r' + str(reg) + r', %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?', text)
++            if (match and int(match[1]) in private and
++                    not any(re.search(r'\b(?:volatile|atomic)\b', line)
++                            for _, _, line in refs[int(match[1])])):
++                return int(match[1]), (root, j)
++            if (reg in register_effects(text)[1] or
++                re.search(r'\b(?:CALL|JAL)\w*\b', text)):
++                break
++        return None
++
++    def loaded_snapshot(n, end, reg, seen=frozenset()):
++        """Recover the exact scalar recipe rooted in a private word load."""
++        key = n, end, reg
++        if key in seen:
++            return None
++        origins, _ = reaching(n, end, 'reg', reg)
++        if len(origins) != 1:
++            return None
++        block, index = next(iter(origins))
++        if index < 0:
++            return None
++        text = blocks[block]['lines'][index]
++        match = re.fullmatch(r'\s*\$r' + str(reg) + r' = LDD %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?', text)
++        if (match and int(match[1]) in private and
++                not any(re.search(r'\b(?:volatile|atomic)\b', line)
++                        for _, _, line in refs[int(match[1])])):
++            result = int(match[1]), (block, index), ()
++        else:
++            add = re.fullmatch(r'\s*\$r' + str(reg) + r' = ADD_ri (?:killed )?\$r(\d+), (-?\d+)(?:, debug-location !\d+)?', text)
++            if not add:
++                return None
++            result = loaded_snapshot(block, index, int(add[1]), seen | {key})
++            if result:
++                result = result[0], result[1], (*result[2], ('ADD_ri', int(add[2])))
++        if result and memory_unchanged(n, end, result[0], result[1]):
++            return result
++        return None
++
++    def predicate(n, i, reg):
++        # The boolean can travel through several blocks before its spill.
++        # Find both defining constants rather than assuming an adjacent join.
++        values, _ = reaching(n, i, 'reg', reg)
++        if len(values) != 2 or any(index < 0 for _, index in values):
++            return None
++        for branch, one_index in values:
++            false, zero_index = next(iter(values - {(branch, one_index)}))
++            code, zero = instructions(branch), instructions(false)
++            if not code or len(zero) != 1 or parents[false] != {branch}:
++                continue
++            if zero[0][1] != f'$w{reg} = MOV_ri_32 0':
++                continue
++            test = re.fullmatch(r'JSLT_ri (?:killed )?\$r(\d+), (-?\d+), %bb\.(\d+)', code[-1][1])
++            if not test:
++                continue
++            join = int(test[3])
++            if (set(blocks[branch]['successors']) != {join, false} or
++                blocks[false]['successors'] != [join] or parents[join] != {branch, false}):
++                continue
++            definitions = [(j, text) for j, text in code[:-1] if reg in register_effects(text)[1]]
++            if (not definitions or definitions[-1] != (one_index, f'$w{reg} = MOV_ri_32 1') or
++                zero[0][0] != zero_index):
++                continue
++            source, bound = int(test[1]), int(test[2])
++            if source == reg:
++                continue
++            origin, _ = reaching(branch, code[-1][0], 'reg', source)
++            if len(origin) != 1:
++                continue
++            root, index = next(iter(origin))
++            if index < 0:
++                continue
++            shift = re.fullmatch(r'\s*\$r' + str(source) + r' = SRA_ri (?:killed )?\$r(\d+), (\d+)(?:, debug-location !\d+)?', blocks[root]['lines'][index])
++            if not shift or not 1 <= int(shift[2]) <= 63:
++                continue
++            # A signed right shift bounds x by [-2**(63-k),2**(63-k)-1].
++            # These limits prove x-bound cannot overflow signed subtraction.
++            limit = 1 << (63 - int(shift[2]))
++            if not -(1 << 31) <= -bound < (1 << 31):
++                continue
++            if not -(1 << 63) <= -limit - bound or limit - 1 - bound >= (1 << 63):
++                continue
++            saved = snapshot(root, index, int(shift[1]))
++            if saved:
++                saved = *saved, (('SRA_ri', int(shift[2])),)
++            else:
++                saved = loaded_snapshot(root, index, int(shift[1]))
++                if saved:
++                    saved = saved[0], saved[1], (*saved[2], ('SRA_ri', int(shift[2])))
++            if saved and (not memory_unchanged(branch, code[-1][0], saved[0], saved[1]) or
++                          not memory_unchanged(n, i, saved[0], (branch, code[-1][0]))):
++                saved = None
++            register_valid = unchanged(n, i, source, (branch, code[-1][0]))
++            if register_valid or saved:
++                return source, bound, origin, saved, register_valid
++        return None
++
++    def unchanged(n, end, source, definition):
++        # Check the interval from the selected store to this reload directly.
++        # Matching static reaching definitions alone does not distinguish
++        # executions of the same definition on different loop iterations.
++        queue, seen = [(n, end)], set()
++        while queue:
++            block, stop = queue.pop()
++            if (block, stop) in seen:
++                continue
++            seen.add((block, stop))
++            for i in range(stop - 1, -1, -1):
++                if (block, i) == definition:
++                    break
++                text = blocks[block]['lines'][i]
++                if (source in register_effects(text)[1] or
++                    (source <= 5 and re.search(r'\b(?:CALL|JAL)\w*\b', text))):
++                    return False
++            else:
++                if not parents[block]:
++                    return False
++                queue.extend((p, len(blocks[p]['lines'])) for p in parents[block])
++        return True
++
++    changes, replacements, removed, extended = [], {}, set(), {}
++    for slot, uses in sorted(refs.items()):
++        loads = [(n, i, l) for n, i, l in uses if load.fullmatch(l)]
++        stores = [(n, i, l) for n, i, l in uses if store.fullmatch(l)]
++        if not loads or not stores or len(loads) + len(stores) != len(uses):
++            continue
++        expressions = {(n, i): predicate(n, i, int(store.fullmatch(l)[1])) for n, i, l in stores}
++        if not all(expressions.values()):
++            continue
++        pending = []
++        for n, i, line in loads:
++            definitions, _ = reaching(n, i, 'slot', slot)
++            if len(definitions) != 1 or next(iter(definitions)) not in expressions:
++                break
++            source, bound, origin, saved, register_valid = expressions[next(iter(definitions))]
++            actual, paths = reaching(n, i, 'reg', source)
++            destination = int(load.fullmatch(line)[1])
++            if (not register_valid or actual != origin or destination == source or
++                not unchanged(n, i, source, next(iter(definitions)))):
++                break
++            pending.append((n, i, destination, source, bound, paths))
++        else:
++            for n, i, destination, source, bound, paths in pending:
++                replacements[n, i] = '\n'.join([
++                    f'    $r{destination} = MOV_rr $r{source}',
++                    f'    $r{destination} = ADD_ri killed $r{destination}, {-bound}',
++                    f'    $r{destination} = SRA_ri killed $r{destination}, 63',
++                    f'    $w{destination} = AND_ri_32 killed $w{destination}, 1'])
++                for block, stop in paths:
++                    if not any(source in register_effects(text)[1]
++                               for text in blocks[block]['lines'][:stop]):
++                        extended.setdefault(block, set()).add(source)
++            removed.update((n, i) for n, i, _ in stores)
++            changes.append(dict(slot=slot, reloads=[dict(block=n, index=i, source=source, bound=bound)
++                                                   for n, i, _, source, bound, _ in pending]))
++    # Mixed-width frame cells may hold a scalar comparison for one lifetime.
++    # Rewrite only that lifetime; other values and wider reads keep the cell.
++    for slot, uses in sorted(refs.items()):
++        if slot not in private:
++            continue
++        for n, i, text in uses:
++            match = store.fullmatch(text)
++            if not match or (n, i) in removed:
++                continue
++            expression = predicate(n, i, int(match[1]))
++            if not expression or not expression[3]:
++                continue
++            _, bound, origin, saved, _ = expression
++            root, definition, recipe = saved
++            if root == slot:
++                continue
++            pending = []
++            for a, b, line in uses:
++                if line.lstrip().startswith('ST'):
++                    continue
++                definitions, _ = reaching(a, b, 'slot', slot)
++                if (n, i) not in definitions:
++                    continue
++                reload = load.fullmatch(line)
++                if (definitions != frozenset({(n, i)}) or not reload or
++                    not memory_unchanged(a, b, root, (n, i))):
++                    break
++                pending.append((a, b, int(reload[1])))
++            else:
++                if not pending:
++                    continue
++                for a, b, destination in pending:
++                    replacements[a, b] = '\n'.join([
++                        f'    $r{destination} = LDD %stack.{root}, 0',
++                        *(f'    $r{destination} = {opcode} killed $r{destination}, {amount}'
++                          for opcode, amount in recipe),
++                        f'    $r{destination} = ADD_ri killed $r{destination}, {-bound}',
++                        f'    $r{destination} = SRA_ri killed $r{destination}, 63',
++                        f'    $w{destination} = AND_ri_32 killed $w{destination}, 1'])
++                removed.add((n, i))
++                changes.append(dict(slot=slot, snapshot_root=root, store=dict(block=n, index=i),
++                                    reloads=[dict(block=a, index=b, bound=bound) for a, b, _ in pending]))
++    # A branch may spill its provisional true value before testing, then
++    # overwrite it on the false edge. Rebuild only reads reached by both
++    # members of this complete diamond, after checking the operand snapshot.
++    for slot, uses in sorted(refs.items()):
++        if slot not in private or any(re.search(r'\b(?:volatile|atomic)\b', line)
++                                      for _, _, line in uses):
++            continue
++        stores = [(n, i, l) for n, i, l in uses if store.fullmatch(l)]
++        loads = [(n, i, l) for n, i, l in uses if load.fullmatch(l)]
++        if not loads or len(stores) + len(loads) != len(uses):
++            continue
++        for branch, index, text in stores:
++            if (branch, index) in removed:
++                continue
++            code = instructions(branch)
++            test = re.fullmatch(r'(JSLT|JSGT|JEQ)_ri (?:killed )?\$r(\d+), (-?\d+), %bb\.(\d+)', code[-1][1])
++            if not test or len(code) < 3 or code[-2][0] != index:
++                continue
++            reg = int(store.fullmatch(text)[1])
++            if code[-3][1] != f'$w{reg} = MOV_ri_32 1':
++                continue
++            alternatives = [x for x in stores if x[0] in blocks[branch]['successors']
++                            and x[0] != int(test[4]) and x[:2] not in removed]
++            if len(alternatives) != 1:
++                continue
++            false, false_index, false_text = alternatives[0]
++            zero = instructions(false)
++            join = int(test[4])
++            if (len(zero) != 2 or zero[0][1] != f'$w{reg} = MOV_ri_32 0' or
++                    zero[1][0] != false_index or int(store.fullmatch(false_text)[1]) != reg or
++                    parents[false] != {branch} or blocks[false]['successors'] != [join] or
++                    set(blocks[branch]['successors']) != {false, join} or
++                    parents[join] != {branch, false}):
++                continue
++            comparison, source, bound = test[1], int(test[2]), int(test[3])
++            origins, _ = reaching(branch, code[-1][0], 'reg', source)
++            if len(origins) != 1 or source == reg:
++                continue
++            block, shift_index = next(iter(origins))
++            if shift_index < 0:
++                continue
++            if comparison == 'JSGT':
++                # Replay the exact operand, including wrapping immediate adds.
++                # The sign of the original operand corrects subtraction overflow.
++                if not -(1 << 31) <= bound < (1 << 31):
++                    continue
++                saved = loaded_snapshot(branch, code[-1][0], source)
++                if not saved or saved[0] == slot:
++                    continue
++                root, definition, recipe = saved
++            else:
++                shift = re.fullmatch(r'\s*\$r' + str(source) + r' = SRA_ri (?:killed )?\$r(\d+), (\d+)(?:, debug-location !\d+)?', blocks[block]['lines'][shift_index])
++                if not shift or not 1 <= int(shift[2]) <= 63:
++                    continue
++                limit = 1 << (63 - int(shift[2]))
++                if (not -(1 << 31) <= -bound < (1 << 31) or
++                        not -(1 << 63) <= -limit - bound or limit - 1 - bound >= (1 << 63)):
++                    continue
++                saved = snapshot(block, shift_index, int(shift[1]))
++                if saved:
++                    saved = *saved, ()
++                else:
++                    saved = loaded_snapshot(block, shift_index, int(shift[1]))
++                if not saved or saved[0] == slot:
++                    continue
++                root, definition, recipe = saved
++                recipe = *recipe, ('SRA_ri', int(shift[2]))
++            barrier = branch, code[-1][0]
++            if not memory_unchanged(branch, barrier[1], root, definition):
++                continue
++            sites = frozenset({(branch, index), (false, false_index)})
++            pending = []
++            for n, i, line in loads:
++                definitions, _ = reaching(n, i, 'slot', slot)
++                if not definitions & sites:
++                    continue
++                if definitions != sites or not memory_unchanged(n, i, root, barrier):
++                    break
++                destination = int(load.fullmatch(line)[1])
++                lines = [f'    $r{destination} = LDD %stack.{root}, 0']
++                lines.extend(f'    $r{destination} = {opcode} killed $r{destination}, {amount}'
++                             for opcode, amount in recipe)
++                if comparison in {'JSGT', 'JEQ'}:
++                    # Successor live-ins and the local suffix conservatively
++                    # bound every register whose value the new instructions use.
++                    live = set().union(*(blocks[t]['liveins'] for t in blocks[n]['successors']))
++                    for suffix in reversed(blocks[n]['lines'][i + 1:]):
++                        if suffix.lstrip().startswith(('liveins:', 'successors:', 'DBG_')):
++                            continue
++                        reads, writes = register_effects(suffix)
++                        live = (live - writes) | reads
++                    free = sorted(set(range(10)) - live - {destination} -
++                                  set().union(*extended.values()))
++                    if not free:
++                        break
++                    scratch = free[0]
++                    if comparison == 'JEQ':
++                        # x-bound is zero exactly when the full-width values
++                        # agree, including wraparound. x|-x has its sign bit
++                        # set for every nonzero two's-complement word.
++                        lines.extend([
++                            f'    $r{destination} = ADD_ri killed $r{destination}, {-bound}',
++                            f'    $r{scratch} = MOV_ri 0',
++                            f'    $r{scratch} = SUB_rr killed $r{scratch}, $r{destination}',
++                            f'    $r{destination} = OR_rr killed $r{destination}, killed $r{scratch}',
++                            f'    $r{destination} = SRA_ri killed $r{destination}, 63',
++                            f'    $w{destination} = AND_ri_32 killed $w{destination}, 1',
++                            f'    $w{destination} = XOR_ri_32 killed $w{destination}, 1'])
++                    else:
++                        combine = 'OR_rr' if bound >= 0 else 'AND_rr'
++                        lines.extend([
++                            f'    $r{scratch} = MOV_rr $r{destination}',
++                            f'    $r{scratch} = SRA_ri killed $r{scratch}, 63',
++                            f'    $r{destination} = ADD_ri killed $r{destination}, {-bound - 1}',
++                            f'    $r{destination} = SRA_ri killed $r{destination}, 63',
++                            f'    $r{destination} = {combine} killed $r{destination}, killed $r{scratch}',
++                            f'    $w{destination} = AND_ri_32 killed $w{destination}, 1',
++                            f'    $w{destination} = XOR_ri_32 killed $w{destination}, 1'])
++                else:
++                    lines.extend([f'    $r{destination} = ADD_ri killed $r{destination}, {-bound}',
++                                  f'    $r{destination} = SRA_ri killed $r{destination}, 63',
++                                  f'    $w{destination} = AND_ri_32 killed $w{destination}, 1'])
++                pending.append((n, i, '\n'.join(lines)))
++            else:
++                if not pending:
++                    continue
++                replacements.update({(n, i): line for n, i, line in pending})
++                removed.update(sites)
++                changes.append(dict(slot=slot, snapshot_root=root, split_stores=True, comparison=comparison,
++                                    reloads=[dict(block=n, index=i, bound=bound)
++                                             for n, i, _ in pending]))
++    if not changes:
++        return document, []
++    for n, block in blocks.items():
++        for i, line in enumerate(block['lines']):
++            if (n, i) in removed:
++                line = ''
++            elif (n, i) in replacements:
++                line = replacements[n, i]
++            for source in extended.get(n, ()):
++                line = re.sub(r'killed (\$[rw]' + str(source) + r')(?!\d)', r'\1', line)
++            if line.strip().startswith('liveins:'):
++                missing = extended.get(n, set()) - registers(line)
++                line += ''.join(f', $r{reg}' for reg in sorted(missing))
++            block['lines'][i] = line
++    for change in changes:
++        if not all((n, i) in removed or (n, i) in replacements for n, i, _ in refs[change['slot']]):
++            continue
++        head = re.sub(r'^  - \{ id: ' + str(change['slot']) + r',.*?\}\n', '', head, flags=re.M | re.S)
++    body = '\n'.join(b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values())
++    return head + 'body:             |\n' + body + '\n', changes
++
++
++
++def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, store):
++    """Reconstruct full-width lifetimes without changing other cell contents."""
++    parents = {n: set() for n in blocks}
++    for n, block in blocks.items():
++        for target in block['successors']:
++            parents[target].add(n)
++
++    # Frame references already identify each cell's direct accesses. Reuse
++    # that index when walking predecessors instead of rescanning instructions.
++    writes = {}
++    for slot, uses in refs.items():
++        indexed = {}
++        for n, i, line in uses:
++            match = re.match(r'\s*ST([DWHB])', line)
++            if line.lstrip().startswith('ST'):
++                mask = (1 << {'D': 8, 'W': 4, 'H': 2, 'B': 1}[match[1]]) - 1 if match else 0
++                indexed.setdefault(n, []).append((i, mask))
++        writes[slot] = indexed
++
++    @cache
++    def definition_index(slot):
++        sites = sorted({(n, i) for n, seq in writes[slot].items() for i, _ in seq} |
++                       {(n, -1) for n in blocks if not parents[n]})
++        return sites, {site: 1 << i for i, site in enumerate(sites)}
++
++    @cache
++    def boundary_definitions(slot, lane):
++        # All queries for a byte lane share the same block-end fixed point.
++        # A direct write kills incoming definitions only for the lanes it sets.
++        _, bits = definition_index(slot)
++        fixed = {}
++        for n, seq in writes[slot].items():
++            for i, mask in reversed(seq):
++                if mask & lane:
++                    fixed[n] = bits[n, i]
++                    break
++        for n in blocks:
++            if not parents[n] and n not in fixed:
++                fixed[n] = bits[n, -1]
++        outgoing = dict(fixed)
++
++        def boundary(n):
++            # Resolve predecessor components once. A cycle has the union of
++            # its external definitions, including the empty rootless case.
++            if n in outgoing:
++                return outgoing[n]
++            indices, low, values = {n: 0}, {n: 0}, {n: 0}
++            active, members = [n], {n}
++            stack = [(n, iter(parents[n]))]
++            while stack:
++                block, predecessors = stack[-1]
++                parent = next(predecessors, None)
++                if parent is not None:
++                    if parent in outgoing:
++                        values[block] |= outgoing[parent]
++                    elif parent not in indices:
++                        indices[parent] = low[parent] = len(indices)
++                        values[parent] = 0
++                        active.append(parent)
++                        members.add(parent)
++                        stack.append((parent, iter(parents[parent])))
++                    elif parent in members:
++                        low[block] = min(low[block], indices[parent])
++                    continue
++                stack.pop()
++                if low[block] == indices[block]:
++                    component, value = [], 0
++                    while True:
++                        member = active.pop()
++                        members.remove(member)
++                        component.append(member)
++                        value |= values[member]
++                        if member == block:
++                            break
++                    outgoing.update((member, value) for member in component)
++                if stack:
++                    caller = stack[-1][0]
++                    if block in outgoing:
++                        values[caller] |= outgoing[block]
++                    else:
++                        low[caller] = min(low[caller], low[block])
++            return outgoing[n]
++
++        return boundary
++
++    @cache
++    def definitions(n, end, slot, mask):
++        sites, bits = definition_index(slot)
++        result = 0
++        # Direct stores cover prefixes of 1, 2, 4 or 8 bytes, so lanes
++        # 2..3 and 4..7 respectively have identical reaching definitions.
++        for lane in (1, 2, 4, 16):
++            if not mask & lane:
++                continue
++            for j, written in reversed(writes[slot].get(n, ())):
++                if j < end and written & lane:
++                    result |= bits[n, j]
++                    break
++            else:
++                outgoing = boundary_definitions(slot, lane)
++                if not parents[n]:
++                    result |= bits[n, -1]
++                for parent in parents[n]:
++                    result |= outgoing(parent)
++        return frozenset(sites[i] for i in range(result.bit_length()) if result & (1 << i))
++
++    def unchanged(n, end, root, definition, mask=None):
++        def preserves(block, index):
++            # Adding a multiple of 2**k preserves every selected bit below k,
++            # including across unsigned wraparound and repeated loop updates.
++            if mask is None or mask < 0:
++                return False
++            match = store.fullmatch(blocks[block]['lines'][index])
++            value = trace(block, index, int(match[1]), set()) if match else None
++            return (value is not None and len(value) == 3 and
++                    value[0] == root and value[2] == 64 and
++                    value[1] & ((1 << mask.bit_length()) - 1) == 0)
++
++        queue, seen = [(n, end)], set()
++        while queue:
++            block, stop = queue.pop()
++            if (block, stop) in seen:
++                continue
++            seen.add((block, stop))
++            boundary = definition[1] if block == definition[0] and definition[1] < stop else -1
++            if any(boundary < j < stop and not preserves(block, j)
++                   for j, _ in writes[root].get(block, ())):
++                return False
++            if boundary < 0:
++                if not parents[block]:
++                    return False
++                queue.extend((p, len(blocks[p]['lines'])) for p in parents[block])
++        return True
++
++    changes, replacements, removed = [], {}, set()
++    for slot in sorted(private):
++        # Every cell is handled once; boundary summaries are shared within
++        # that cell and released before analyzing the next one.
++        definitions.cache_clear()
++        boundary_definitions.cache_clear()
++        definition_index.cache_clear()
++        uses = refs[slot]
++        if any(l.lstrip().startswith('ST') and not re.match(r'\s*ST[DWHB]', l)
++               for _, _, l in uses):
++            continue
++        # Ordinary full-width spills may have several independent lifetimes,
++        # just like mixed-width cells. Keep every observable access in place.
++        if any(re.search(r'\b(?:volatile|atomic)\b', l) for _, _, l in uses):
++            continue
++        reads = [(n, i, l) for n, i, l in uses if not l.lstrip().startswith('ST')]
++        for n, i, line in uses:
++            match = store.fullmatch(line)
++            if not match:
++                continue
++            expression = trace(n, i, int(match[1]), set())
++            if not expression:
++                continue
++            root, offset, bits = expression[:3]
++            expression_mask = expression[3] if len(expression) == 4 else None
++            if root == slot or not -(1 << 31) <= offset < (1 << 31):
++                continue
++            pending = []
++            for a, b, text in reads:
++                width = re.search(r'= LD([DWHB])', text)
++                if not width:
++                    break
++                mask = (1 << {'D': 8, 'W': 4, 'H': 2, 'B': 1}[width[1]]) - 1
++                reaching = definitions(a, b, slot, mask)
++                if (n, i) not in reaching:
++                    continue
++                reload = load.fullmatch(text)
++                if (reaching != frozenset({(n, i)}) or not reload or
++                        not unchanged(a, b, root, (n, i), expression_mask)):
++                    break
++                reg = reload[1]
++                debug = re.search(r', debug-location !\d+', text)
++                suffix = debug[0] if debug else ''
++                lane, opcode = ('w', 'LDW32') if bits == 32 else ('r', 'LDD')
++                lines = [f'    ${lane}{reg} = {opcode} %stack.{root}, 0{suffix}']
++                if offset:
++                    opcode = 'ADD_ri_32' if bits == 32 else 'ADD_ri'
++                    lines.append(f'    ${lane}{reg} = {opcode} killed ${lane}{reg}, {offset}{suffix}')
++                if expression_mask is not None:
++                    opcode = 'AND_ri_32' if bits == 32 else 'AND_ri'
++                    immediate = (expression_mask + (1 << 31)) % (1 << 32) - (1 << 31) if bits == 32 else expression_mask
++                    lines.append(f'    ${lane}{reg} = {opcode} killed ${lane}{reg}, {immediate}{suffix}')
++                pending.append((a, b, '\n'.join(lines)))
++            else:
++                if pending:
++                    removed.add((n, i))
++                    replacements.update({(a, b): text for a, b, text in pending})
++                    changes.append(dict(slot=slot, root=root, offset=offset, bits=bits,
++                                        store=dict(block=n, index=i), reloads=len(pending),
++                                        **({"mask": expression_mask} if expression_mask is not None else {})))
++    if {c['root'] for c in changes} & {c['slot'] for c in changes}:
++        changes, replacements, removed = [], {}, set()
++    for n, block in blocks.items():
++        for i, line in enumerate(block['lines']):
++            block['lines'][i] = '' if (n, i) in removed else replacements.get((n, i), line)
++    # Mixed-width cells retain declarations and all unrelated lifetimes.
++    body = '\n'.join(b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values())
++    return head + 'body:             |\n' + body + '\n', changes
++
++
++def rematerialize_frame_values(document, *, lifetimes=False):
+     """Rebuild a private spill from an unchanged frame root and an immediate."""
+     head, body = document.split('body:             |', 1)
+     blocks = machine_blocks(body)
+@@ -1166,24 +1931,36 @@ def rematerialize_frame_values(document):
+             line = blocks[n]['lines'][i]
+             if line.lstrip().startswith('ST'):
+                 writes.update(map(int, re.findall(r'%stack\.(\d+)', line)))
++            if reg <= 5 and re.search(r'\b(?:CALL|JAL)\w*\b', line):
++                return None
+             if reg not in register_effects(line)[1]:
+                 continue
+             match = load.fullmatch(line)
+             copy = re.match(r'\s*\$([rw])(\d+) = (?:COPY|MOV_rr) (?:killed )?\$([rw])(\d+)\b', line)
+             add = re.fullmatch(r'\s*\$([rw])(\d+) = ADD_ri(_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:, debug-location !\d+)?', line)
++            masked = re.fullmatch(r'\s*\$([rw])(\d+) = AND_ri(_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:, debug-location !\d+)?', line)
+             if match and int(match[2]) in private:
+                 result = int(match[2]), 0, 64
+             elif copy:
+                 result = trace(n, i, int(copy[4]), seen)
+                 if result and (copy[1] == 'w' or copy[3] == 'w'):
+-                    result = *result[:2], 32
++                    result = *result[:2], 32, *result[3:]
+             elif add:
+                 result = trace(n, i, int(add[4]), seen)
+-                if result and (add[3] or result[2] == 64):
++                if result and len(result) == 3 and (add[3] or result[2] == 64):
+                     root, offset, bits = result
+                     result = root, offset + int(add[5]), 32 if add[3] else bits
+                 else:
+                     result = None
++            elif lifetimes and masked:
++                result = trace(n, i, int(masked[4]), seen)
++                if result:
++                    root, offset, bits = result[:3]
++                    bits = 32 if masked[3] else bits
++                    mask = int(masked[5])
++                    if len(result) == 4:
++                        mask &= result[3]
++                    result = root, offset, bits, mask
+             elif ('INLINEASM &"$0 = $0"' in line and
+                   register_effects(line)[1] == {reg}):
+                 result = trace(n, i, reg, seen)
+@@ -1196,6 +1973,9 @@ def rematerialize_frame_values(document):
+                 result = trace(parent, len(blocks[parent]['lines']), reg, seen)
+         return result if result and result[0] not in writes else None
+ 
++    if lifetimes:
++        return rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, store)
++
+     changes, replacements, removed = [], {}, set()
+     for slot in sorted(private):
+         uses = refs[slot]
+@@ -1349,7 +2129,7 @@ if __name__ == '__main__':
+         parser.error('--low and --high are supplied together')
+     normalizations = []
+     if args.low is None:
+-        output, changes = automatic(args.mir, normalizations)
++        output, changes = automatic(args.mir, normalizations, comparison_spills=True)
+     else:
+         output, changes = lower(args.mir, args.low, args.high)
+     args.output.write_text(output)
+diff --git a/kprog/verify/test_comparison_rematerialize.py b/kprog/verify/test_comparison_rematerialize.py
+new file mode 100644
+index 0000000000..1318f93c29
+--- /dev/null
++++ b/kprog/verify/test_comparison_rematerialize.py
+@@ -0,0 +1,328 @@
++"""Focused tests for physical-register comparison spill reconstruction."""
++import unittest
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++
++from verifier_shaping import rematerialize_comparison_spills
++
++
++def example():
++    return '''---
++name: predicate
++stack:
++  - { id: 0, type: spill-slot, size: 4, alignment: 8 }
++body:             |
++  bb.0:
++    successors: %bb.1, %bb.2
++    liveins: $r5
++    $r5 = SRA_ri killed $r5, 3
++    $w1 = MOV_ri_32 1
++    JSLT_ri $r5, 17, %bb.2
++  bb.1:
++    successors: %bb.2
++    liveins: $r5
++    $w1 = MOV_ri_32 0
++  bb.2:
++    successors: %bb.3
++    liveins: $r5, $w1
++    STW32 killed $w1, %stack.0, 0
++  bb.3:
++    liveins: $r5
++    $w3 = LDW32 %stack.0, 0
++    $w0 = MOV_rr_32 killed $w3
++    RET implicit $w0
++'''
++
++
++def snapshot_example():
++    text = example().replace('size: 4', 'size: 8')
++    text = text.replace('body:             |',
++                        '  - { id: 1, type: spill-slot, size: 8, alignment: 8 }\nbody:             |')
++    text = text.replace('$r5 = SRA_ri', 'STD $r5, %stack.1, 0\n    $r5 = SRA_ri')
++    text = text.replace('$w3 = LDW32', '$r5 = MOV_ri 99\n    $w3 = LDW32')
++    return text.replace('RET implicit $w0',
++                        '$r2 = MOV_ri 7\n    STD $r2, %stack.0, 0\n    $r2 = LDD %stack.0, 0\n    RET implicit $w0')
++
++
++def split_example():
++    text = snapshot_example().replace('    JSLT_ri $r5, 17, %bb.2',
++        '    STW32 killed $w1, %stack.0, 0\n    JSLT_ri $r5, 17, %bb.2')
++    text = text.replace('    $w1 = MOV_ri_32 0',
++        '    $w1 = MOV_ri_32 0\n    STW32 killed $w1, %stack.0, 0')
++    text = text.replace('    STW32 killed $w1, %stack.0, 0\n  bb.3:', '  bb.3:')
++    # Use a single four-byte lifetime, independent of the wider example.
++    text = text.replace('    $r2 = MOV_ri 7\n    STD $r2, %stack.0, 0\n'
++                        '    $r2 = LDD %stack.0, 0\n', '')
++    return text
++
++
++def greater_example(bound=200, offset=176):
++    return split_example().replace('STD $r5, %stack.1, 0',
++        f'$r5 = LDD %stack.1, 0\n    $r5 = ADD_ri killed $r5, {offset}').replace(
++        '    $r5 = SRA_ri killed $r5, 3\n', '').replace(
++        'JSLT_ri $r5, 17,', f'JSGT_ri $r5, {bound},')
++
++
++class ComparisonSpills(unittest.TestCase):
++    def test_split_two_lifetimes_of_one_cell(self):
++        text = split_example().replace('    RET implicit $w0',
++            '    successors: %bb.4\n    JAL %bb.4\n'
++            '  bb.4:\n    successors: %bb.5, %bb.6\n'
++            '    $r5 = LDD %stack.1, 0\n'
++            '    $r5 = SRA_ri killed $r5, 3\n'
++            '    $w1 = MOV_ri_32 1\n'
++            '    STW32 killed $w1, %stack.0, 0\n'
++            '    JEQ_ri $r5, 22, %bb.6\n'
++            '  bb.5:\n    successors: %bb.6\n'
++            '    $w1 = MOV_ri_32 0\n'
++            '    STW32 killed $w1, %stack.0, 0\n'
++            '  bb.6:\n    $w3 = LDW32 %stack.0, 0\n'
++            '    $w0 = MOV_rr_32 killed $w3\n    RET implicit $w0')
++        output, changes = rematerialize_comparison_spills(text)
++        self.assertEqual(len(changes), 2)
++        self.assertNotIn('%stack.0', output)
++        self.assertEqual({r['comparison'] for r in changes}, {'JSLT', 'JEQ'})
++
++    def test_split_equality_replays_shifted_operand(self):
++        text = split_example().replace('JSLT_ri $r5, 17,', 'JEQ_ri $r5, 17,')
++        output, changes = rematerialize_comparison_spills(text)
++        self.assertEqual(changes[0]['comparison'], 'JEQ')
++        self.assertNotIn('%stack.0', output)
++        self.assertIn('$r3 = SRA_ri killed $r3, 3', output)
++        self.assertIn('$r3 = ADD_ri killed $r3, -17', output)
++        self.assertIn('SUB_rr', output)
++
++    def test_split_lifetime_keeps_unrelated_stores(self):
++        text = split_example().replace('    RET implicit $w0',
++            '    STW32 $w0, %stack.0, 0\n    $w2 = LDW32 %stack.0, 0\n    RET implicit $w0')
++        output, changes = rematerialize_comparison_spills(text)
++        self.assertEqual(len(changes), 1)
++        self.assertNotIn('STW32 killed $w1, %stack.0', output)
++        self.assertIn('STW32 $w0, %stack.0', output)
++        self.assertIn('$w2 = LDW32 %stack.0', output)
++        self.assertIn('id: 0,', output)
++
++    def test_split_lifetime_ambiguous_reload_keeps_stores(self):
++        text = split_example().replace('    successors: %bb.3',
++            '    successors: %bb.3, %bb.4').replace('  bb.3:',
++            '  bb.4:\n    successors: %bb.3\n    STW32 $w2, %stack.0, 0\n  bb.3:')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_split_equality_preserves_live_registers(self):
++        text = split_example().replace('JSLT_ri $r5, 17,', 'JEQ_ri $r5, 17,')
++        text = text.replace('$w0 = MOV_rr_32 killed $w3',
++            'CALL @opaque, ' + ', '.join(f'implicit $r{i}' for i in range(10)) +
++            '\n    $w0 = MOV_rr_32 killed $w3')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_split_equality_changed_snapshot_keeps_stores(self):
++        text = split_example().replace('JSLT_ri $r5, 17,', 'JEQ_ri $r5, 17,')
++        text = text.replace('$w3 = LDW32', 'STW32 $w2, %stack.1, 0\n    $w3 = LDW32')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_split_greater_wrapping_operand(self):
++        output, changes = rematerialize_comparison_spills(greater_example())
++        self.assertEqual(changes[0]['comparison'], 'JSGT')
++        self.assertNotIn('%stack.0', output)
++        self.assertIn('$r3 = ADD_ri killed $r3, 176', output)
++        self.assertIn('$r3 = ADD_ri killed $r3, -201', output)
++        self.assertIn('OR_rr', output)
++        self.assertIn('XOR_ri_32', output)
++
++    def test_split_greater_negative_bound(self):
++        output, changes = rematerialize_comparison_spills(greater_example(-17))
++        self.assertTrue(changes)
++        self.assertIn('AND_rr', output)
++        self.assertIn('$r3 = ADD_ri killed $r3, 16', output)
++
++    def test_split_greater_immediate_boundaries(self):
++        for bound in (-2147483648, 2147483647):
++            output, changes = rematerialize_comparison_spills(greater_example(bound))
++            self.assertTrue(changes)
++            self.assertIn(f'$r3 = ADD_ri killed $r3, {-bound - 1}', output)
++        text = greater_example(2147483648)
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_split_greater_no_dead_register(self):
++        text = greater_example().replace('$w0 = MOV_rr_32 killed $w3',
++            'CALL @opaque, ' + ', '.join(f'implicit $r{i}' for i in range(10)) +
++            '\n    $w0 = MOV_rr_32 killed $w3')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_split_greater_snapshot_change(self):
++        for addition in ('STW32 $w2, %stack.1, 0',
++                         'STD $r2, %stack.1, 0'):
++            text = greater_example().replace('$w3 = LDW32', addition + '\n    $w3 = LDW32')
++            self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_split_greater_successor_live_registers(self):
++        text = greater_example().replace('    RET implicit $w0',
++            '    JAL %bb.4\n  bb.4:\n    liveins: ' +
++            ', '.join(f'$r{i}' for i in range(10)) + '\n    RET implicit $w0')
++        text = text.replace('  bb.3:\n', '  bb.3:\n    successors: %bb.4\n')
++        text = text.replace('    $w0 = MOV_rr_32 killed $w3\n', '')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_snapshot_survives_register_clobber(self):
++        output, changes = rematerialize_comparison_spills(snapshot_example())
++        self.assertEqual(changes[0]['snapshot_root'], 1)
++        self.assertIn('$r3 = LDD %stack.1, 0', output)
++        self.assertNotIn('STW32 killed $w1, %stack.0', output)
++        self.assertIn('STD $r2, %stack.0', output)
++        self.assertIn('id: 0,', output)
++
++    def test_loaded_shift_operand_recipe(self):
++        text = snapshot_example().replace('STD $r5, %stack.1, 0',
++            '$r5 = LDD %stack.1, 0\n    $r5 = ADD_ri killed $r5, 172')
++        output, changes = rematerialize_comparison_spills(text)
++        self.assertEqual(changes[0]['snapshot_root'], 1)
++        self.assertIn('$r3 = LDD %stack.1, 0\n    $r3 = ADD_ri killed $r3, 172\n'
++                      '    $r3 = SRA_ri killed $r3, 3', output)
++        self.assertNotIn('STW32 killed $w1, %stack.0', output)
++
++    def test_loaded_operand_changed_before_shift(self):
++        text = snapshot_example().replace('STD $r5, %stack.1, 0',
++            '$r5 = LDD %stack.1, 0\n    STW32 $w2, %stack.1, 0')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_loaded_operand_changed_after_shift(self):
++        text = snapshot_example().replace('STD $r5, %stack.1, 0',
++            '$r5 = LDD %stack.1, 0\n    $r5 = ADD_ri killed $r5, 172')
++        text = text.replace('$w1 = MOV_ri_32 1',
++                            'STW32 $w2, %stack.1, 0\n    $w1 = MOV_ri_32 1')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_split_stores(self):
++        text = split_example()
++        output, changes = rematerialize_comparison_spills(text)
++        self.assertTrue(changes[0]['split_stores'])
++        self.assertNotIn('%stack.0', output)
++        self.assertIn('$r3 = LDD %stack.1, 0', output)
++        for change in ('    STW32 $w2, %stack.1, 0\n',
++                       '    $r2 = LDD %stack.0, 0\n'):
++            modified = text.replace('    $w3 = LDW32', change + '    $w3 = LDW32')
++            self.assertEqual(rematerialize_comparison_spills(modified), (modified, []))
++
++    def test_split_missing_store(self):
++        text = split_example().replace('    STW32 killed $w1, %stack.0, 0', '', 1)
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_split_extra_predecessor(self):
++        text = split_example().replace('successors: %bb.1, %bb.2',
++                                       'successors: %bb.1, %bb.2, %bb.3')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_split_partial_snapshot_change_on_false_edge(self):
++        text = split_example().replace('    $w1 = MOV_ri_32 0',
++                            '    STW32 $w2, %stack.1, 0\n    $w1 = MOV_ri_32 0')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_split_loaded_add_operand(self):
++        text = split_example().replace('STD $r5, %stack.1, 0',
++            '$r5 = LDD %stack.1, 0\n    $r5 = ADD_ri killed $r5, 172')
++        output, changes = rematerialize_comparison_spills(text)
++        self.assertTrue(changes[0]['split_stores'])
++        self.assertIn('$r3 = ADD_ri killed $r3, 172', output)
++
++    def test_split_volatile_cell(self):
++        text = split_example().replace('STW32 killed $w1, %stack.0, 0',
++                       'STW32 killed $w1, %stack.0, 0 :: (volatile store (s32))')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_split_volatile_snapshot(self):
++        text = split_example().replace('STD $r5, %stack.1, 0',
++                       'STD $r5, %stack.1, 0 :: (volatile store (s64))')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_loaded_recipe_volatile_destination(self):
++        text = snapshot_example().replace('STD $r5, %stack.1, 0',
++            '$r5 = LDD %stack.1, 0\n    $r5 = ADD_ri killed $r5, 172')
++        text = text.replace('STW32 killed $w1, %stack.0, 0',
++                       'STW32 killed $w1, %stack.0, 0 :: (volatile store (s32))')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_snapshot_partial_write(self):
++        for opcode, reg in [('STW32', '$w2'), ('STH32', '$w2'), ('STB32', '$w2'), ('STD', '$r2')]:
++            text = snapshot_example().replace('$w3 = LDW32',
++                       f'{opcode} {reg}, %stack.1, 0\n    $w3 = LDW32')
++            self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_snapshot_write_before_spill(self):
++        text = snapshot_example().replace('STW32 killed $w1',
++                    'STW32 $w2, %stack.1, 0\n    STW32 killed $w1')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_snapshot_wider_dependent_read(self):
++        text = snapshot_example().replace('$w3 = LDW32 %stack.0, 0',
++                    '$r3 = LDD %stack.0, 0\n    $w3 = LDW32 %stack.0, 0')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_snapshot_address_escape(self):
++        text = snapshot_example().replace('$r5 = MOV_ri 99',
++                    '$r2 = FI_ri %stack.1, 0\n    $r5 = MOV_ri 99')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_exact_predicate(self):
++        output, changes = rematerialize_comparison_spills(example())
++        self.assertEqual(changes[0]['reloads'][0]['bound'], 17)
++        self.assertNotIn('%stack.0', output)
++        self.assertIn('$r3 = ADD_ri killed $r3, -17', output)
++        self.assertIn('$w3 = AND_ri_32 killed $w3, 1', output)
++        for shift in (1, 3, 63):
++            limit = 1 << (63 - shift)
++            for x in (-limit, -1, 0, min(16, limit - 1), min(17, limit - 1), limit - 1):
++                self.assertEqual(((x - 17) >> 63) & 1, int(x < 17))
++
++    def test_changed_operand(self):
++        text = example().replace('$w3 = LDW32', '$r5 = MOV_ri 99\n    $w3 = LDW32')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_unbounded_operand(self):
++        text = example().replace('SRA_ri killed $r5, 3', 'MOV_rr $r4')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_uninitialized_path(self):
++        text = example().replace('successors: %bb.1, %bb.2', 'successors: %bb.1, %bb.2, %bb.3')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_address_use(self):
++        text = example().replace('$w3 = LDW32', '$r4 = MOV_rr %stack.0\n    $w3 = LDW32')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_call_clobber(self):
++        text = example().replace('$w3 = LDW32', 'CALL 1\n    $w3 = LDW32')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_delayed_spill(self):
++        text = example().replace('    STW32 killed $w1, %stack.0, 0', '''  bb.4:
++    successors: %bb.3
++    liveins: $r5, $w1
++    STW32 killed $w1, %stack.0, 0''').replace('  bb.2:\n    successors: %bb.3', '  bb.2:\n    successors: %bb.4')
++        output, changes = rematerialize_comparison_spills(text)
++        self.assertEqual(changes[0]['slot'], 0)
++        self.assertNotIn('%stack.0', output)
++
++    def test_operand_change_before_delayed_spill(self):
++        text = example().replace('    STW32 killed $w1', '    $r5 = MOV_ri 99\n    STW32 killed $w1')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_distinct_lifetimes(self):
++        text = example().replace('RET implicit $w0', '''$r5 = SRA_ri killed $r4, 3
++    $w1 = MOV_ri_32 1
++    JSLT_ri $r5, 24, %bb.5
++  bb.4:
++    successors: %bb.5
++    $w1 = MOV_ri_32 0
++  bb.5:
++    STW32 killed $w1, %stack.0, 0
++    $w3 = LDW32 %stack.0, 0
++    RET implicit $w3''').replace('  bb.3:\n', '  bb.3:\n    successors: %bb.4, %bb.5\n')
++        output, changes = rematerialize_comparison_spills(text)
++        self.assertEqual([r['bound'] for r in changes[0]['reloads']], [17, 24])
++        self.assertNotIn('%stack.0', output)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/kprog/verify/test_frame_lifetimes.py b/kprog/verify/test_frame_lifetimes.py
+new file mode 100644
+index 0000000000..237a7eb868
+--- /dev/null
++++ b/kprog/verify/test_frame_lifetimes.py
+@@ -0,0 +1,259 @@
++"""Value and byte-width boundaries for frame lifetime reconstruction."""
++import sys
++import unittest
++from pathlib import Path
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from verifier_shaping import rematerialize_frame_values, automatic
++
++
++def example():
++    return '''---
++name: frame
++stack:
++  - { id: 0, type: spill-slot, size: 8, alignment: 8, stack-id: default }
++  - { id: 1, type: spill-slot, size: 8, alignment: 8, stack-id: default }
++body:             |
++  bb.0:
++    successors: %bb.1
++    liveins: $r1
++    STD $r1, %stack.0, 0
++    $r5 = LDD %stack.0, 0
++    $r5 = ADD_ri killed $r5, 172
++    STD $r5, %stack.1, 0
++    JMP %bb.1
++  bb.1:
++    $r2 = LDD %stack.1, 0
++    $w5 = MOV_ri_32 1
++    STW32 killed $w5, %stack.1, 0
++    $w3 = LDW32 %stack.1, 0
++    RET
++'''
++
++
++def transform(text):
++    return rematerialize_frame_values(text, lifetimes=True)
++
++
++class FrameLifetimes(unittest.TestCase):
++    def masked_update(self, update, mask=7):
++        return example().replace('$r5 = ADD_ri killed $r5, 172',
++                                 f'$r5 = AND_ri killed $r5, {mask}').replace(
++            '    $r2 = LDD', update + '\n    $r2 = LDD')
++
++    def test_masked_root_aligned_self_updates(self):
++        for delta in (-24, 0, 8, 24):
++            with self.subTest(delta=delta):
++                update = ('    $r6 = LDD %stack.0, 0\n'
++                          f'    $r6 = ADD_ri killed $r6, {delta}\n'
++                          '    STD $r6, %stack.0, 0')
++                text, changes = transform(self.masked_update(update))
++                self.assertEqual(len(changes), 1)
++                self.assertIn('$r2 = AND_ri killed $r2, 7', text)
++                self.assertNotIn('STD $r5, %stack.1', text)
++
++    def test_masked_root_nonpreserving_updates_keep_store(self):
++        for update in (
++            '    $r6 = LDD %stack.0, 0\n    $r6 = ADD_ri killed $r6, 4\n    STD $r6, %stack.0, 0',
++            '    STD $r1, %stack.0, 0',
++            '    STW32 $w1, %stack.0, 0',
++            '    $w6 = LDW32 %stack.0, 0\n    STD $r6, %stack.0, 0',
++        ):
++            with self.subTest(update=update):
++                self.assertEqual(transform(self.masked_update(update))[1], [])
++
++    def test_sparse_mask_uses_highest_selected_bit(self):
++        for delta, count in ((2, 0), (4, 0), (8, 1)):
++            update = ('    $r6 = LDD %stack.0, 0\n'
++                      f'    $r6 = ADD_ri killed $r6, {delta}\n'
++                      '    STD $r6, %stack.0, 0')
++            self.assertEqual(len(transform(self.masked_update(update, 5))[1]), count)
++
++    def test_masked_root_loop_updates_preserve_selected_bits(self):
++        update = ('    $r6 = LDD %stack.0, 0\n'
++                  '    $r6 = ADD_ri killed $r6, -24\n'
++                  '    STD $r6, %stack.0, 0')
++        source = self.masked_update(update).replace('  bb.1:\n',
++                                                  '  bb.1:\n    successors: %bb.1\n')
++        source = source.replace('    STW32 killed $w5, %stack.1, 0\n'
++                                '    $w3 = LDW32 %stack.1, 0\n', '')
++        self.assertEqual(len(transform(source)[1]), 1)
++
++    def test_unmasked_root_aligned_update_keeps_store(self):
++        source = example().replace('    $r2 = LDD',
++            '    $r6 = LDD %stack.0, 0\n    $r6 = ADD_ri killed $r6, -24\n'
++            '    STD $r6, %stack.0, 0\n    $r2 = LDD')
++        self.assertEqual(transform(source)[1], [])
++
++    def test_mixed_lifetimes_keep_narrow_value(self):
++        text, changes = transform(example())
++        self.assertEqual(len(changes), 1)
++        self.assertNotIn('STD $r5, %stack.1', text)
++        self.assertIn('$r2 = LDD %stack.0, 0\n    $r2 = ADD_ri killed $r2, 172', text)
++        self.assertIn('STW32 killed $w5, %stack.1', text)
++        self.assertIn('$w3 = LDW32 %stack.1', text)
++        self.assertIn('id: 1, type: spill-slot', text)
++
++    def test_reconstructed_cell_exposes_narrow_storage(self):
++        import tempfile
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory) / 'input.mir'
++            path.write_text(example())
++            text, _ = automatic(path, comparison_spills=True)
++        self.assertIn('id: 1, type: spill-slot, size: 4, alignment: 8', text)
++        self.assertIn('$w3 = LDW32 %stack.1, 0', text)
++
++    def test_partial_store_preserves_high_bytes_for_wide_read(self):
++        source = example().replace('$w3 = LDW32', '$r3 = LDD')
++        text, changes = transform(source)
++        self.assertEqual(changes, [])
++        self.assertIn('STD $r5, %stack.1', text)
++
++    def test_call_clobbered_source_keeps_store(self):
++        source = example().replace('    STD $r5, %stack.1', '    CALL @external\n    STD $r5, %stack.1')
++        self.assertEqual(transform(source)[1], [])
++
++    def test_root_partial_write_blocks_reconstruction(self):
++        source = example().replace('    $r2 = LDD', '    STW32 $w1, %stack.0, 0\n    $r2 = LDD')
++        self.assertEqual(transform(source)[1], [])
++
++    def test_narrow_read_of_full_lifetime_keeps_store(self):
++        source = example().replace('$r2 = LDD', '$w2 = LDW32')
++        self.assertEqual(transform(source)[1], [])
++
++    def test_two_full_lifetimes_reconstruct_separately(self):
++        source = example().replace('    $w5 = MOV_ri_32 1', '    $r6 = LDD %stack.0, 0\n    $r6 = ADD_ri killed $r6, 8\n    STD $r6, %stack.1, 0\n    $r4 = LDD %stack.1, 0\n    $w5 = MOV_ri_32 1')
++        text, changes = transform(source)
++        self.assertEqual([c['offset'] for c in changes], [172, 8])
++        self.assertIn('$r4 = ADD_ri killed $r4, 8', text)
++
++    def test_independent_full_width_lifetimes(self):
++        source = example().replace(
++            '    $w5 = MOV_ri_32 1\n    STW32 killed $w5, %stack.1, 0\n    $w3 = LDW32 %stack.1, 0',
++            '    $r6 = LDD %stack.0, 0\n    $r6 = ADD_ri killed $r6, 8\n    STD $r6, %stack.1, 0\n    $r3 = LDD %stack.1, 0')
++        text, changes = transform(source)
++        self.assertEqual([c['offset'] for c in changes], [172, 8])
++        self.assertNotIn('STD $r5, %stack.1', text)
++        self.assertNotIn('STD $r6, %stack.1', text)
++        self.assertIn('$r3 = ADD_ri killed $r3, 8', text)
++
++    def test_observable_lifetime_stays_in_place(self):
++        for access in ('STD $r5, %stack.1, 0', '$r2 = LDD %stack.1, 0'):
++            with self.subTest(access=access):
++                source = example().replace(access, access + ' :: (volatile load store (s64))')
++                self.assertEqual(transform(source)[1], [])
++
++    def test_root_address_escape_keeps_store(self):
++        source = example().replace('    RET', '    $r7 = MOV_rr %stack.0\n    RET')
++        self.assertEqual(transform(source)[1], [])
++
++    def test_join_of_distinct_values_keeps_store(self):
++        source = example().replace('successors: %bb.1', 'successors: %bb.1, %bb.2')
++        source = source.replace('  bb.1:', '  bb.2:\n    successors: %bb.1\n    STD $r1, %stack.1, 0\n    JMP %bb.1\n  bb.1:')
++        self.assertEqual(transform(source)[1], [])
++
++    def test_loop_root_change_blocks_reconstruction(self):
++        source = example().replace('  bb.1:\n', '  bb.1:\n    successors: %bb.1\n')
++        source = source.replace('    $w5 = MOV_ri_32 1', '    STD $r1, %stack.0, 0')
++        source = source.replace('    STW32 killed $w5, %stack.1, 0\n    $w3 = LDW32 %stack.1, 0\n', '')
++        self.assertEqual(transform(source)[1], [])
++
++
++    def test_root_writes_before_and_after_lifetime_are_excluded(self):
++        source = example().replace('    $w5 = MOV_ri_32 1',
++                                   '    STD $r1, %stack.0, 0\n    $w5 = MOV_ri_32 1')
++        text, changes = transform(source)
++        self.assertEqual(len(changes), 1)
++        self.assertEqual(text.count('STD $r1, %stack.0, 0'), 2)
++
++    def test_future_definition_is_excluded_from_reaching_query(self):
++        source = example().replace('    $w5 = MOV_ri_32 1',
++                                   '    STD $r1, %stack.1, 0\n    $w5 = MOV_ri_32 1')
++        text, changes = transform(source)
++        self.assertEqual(len(changes), 1)
++        self.assertIn('STD $r1, %stack.1, 0', text)
++
++    def test_unrelated_cell_with_same_decimal_prefix_is_excluded(self):
++        source = example().replace('    $r2 = LDD',
++                                   '    STD $r1, %stack.10, 0\n    $r2 = LDD')
++        text, changes = transform(source)
++        self.assertEqual(len(changes), 1)
++        self.assertIn('STD $r1, %stack.10, 0', text)
++
++
++    def test_unclassified_root_store_keeps_lifetime(self):
++        source = example().replace('    $r2 = LDD',
++                                   '    STX $r1, %stack.0, 0\n    $r2 = LDD')
++        self.assertEqual(transform(source)[1], [])
++
++    def test_partial_writes_on_join_keep_full_lifetime(self):
++        for opcode, reg in [('STB', '$w1'), ('STH', '$w1'), ('STW32', '$w1')]:
++            with self.subTest(opcode=opcode):
++                source = example().replace('successors: %bb.1', 'successors: %bb.1, %bb.2')
++                source = source.replace('  bb.1:',
++                    '  bb.2:\n    successors: %bb.1\n    ' + opcode + ' ' + reg +
++                    ', %stack.1, 0\n    JMP %bb.1\n  bb.1:')
++                self.assertEqual(transform(source)[1], [])
++
++    def test_join_with_undefined_entry_keeps_full_lifetime(self):
++        source = example().replace('  bb.1:',
++            '  bb.2:\n    successors: %bb.1\n    JMP %bb.1\n  bb.1:')
++        self.assertEqual(transform(source)[1], [])
++
++
++    def test_masked_root_reconstruction(self):
++        source = example().replace('ADD_ri killed $r5, 172', 'AND_ri killed $r5, 7')
++        text, changes = transform(source)
++        self.assertEqual(changes[0]['mask'], 7)
++        self.assertNotIn('STD $r5, %stack.1', text)
++        self.assertIn('$r2 = AND_ri killed $r2, 7', text)
++
++    def test_masked_root_write_keeps_store(self):
++        source = example().replace('ADD_ri killed $r5, 172', 'AND_ri killed $r5, 3')
++        source = source.replace('    $r2 = LDD', '    STD $r1, %stack.0, 0\n    $r2 = LDD')
++        self.assertEqual(transform(source)[1], [])
++
++    def test_addition_after_mask_keeps_store(self):
++        source = example().replace('ADD_ri killed $r5, 172',
++            'AND_ri killed $r5, 7\n    $r5 = ADD_ri killed $r5, 172')
++        self.assertEqual(transform(source)[1], [])
++
++    def test_addition_before_mask_and_nested_masks(self):
++        source = example().replace('    STD $r5, %stack.1',
++            '    $r5 = AND_ri killed $r5, -2\n    $r5 = AND_ri killed $r5, 7\n    STD $r5, %stack.1')
++        text, changes = transform(source)
++        self.assertEqual((changes[0]['offset'], changes[0]['mask']), (172, 6))
++        self.assertIn('$r2 = ADD_ri killed $r2, 172\n    $r2 = AND_ri killed $r2, 6', text)
++
++    def test_masked_word_values_and_sign_bit(self):
++        for word in (False, True):
++            for mask in (0, 3, -1, -2147483648):
++                with self.subTest(word=word, mask=mask):
++                    opcode = 'AND_ri_32 killed $w5' if word else 'AND_ri killed $r5'
++                    source = example().replace('ADD_ri killed $r5, 172', opcode + ', ' + str(mask))
++                    if word:
++                        source = source.replace('$r5 = AND_ri_32', '$w5 = AND_ri_32')
++                    text, changes = transform(source)
++                    self.assertEqual(len(changes), 1)
++                    lane, operation = ('w', 'AND_ri_32') if word else ('r', 'AND_ri')
++                    self.assertIn(f'${lane}2 = {operation} killed ${lane}2, {mask}', text)
++                    # Evaluate the emitted load/mask pair across truncation and sign boundaries.
++                    width = 32 if word else 64
++                    for value in (0, 1, 7, 0x80000000, 0xffffffff, 0x100000003, 0xffffffffffffffff):
++                        loaded = value & ((1 << width) - 1)
++                        reconstructed = loaded & (mask & ((1 << width) - 1))
++                        original = (value & mask) & ((1 << width) - 1)
++                        self.assertEqual(reconstructed, original)
++
++    def test_masked_copy_truncation_and_observable_store(self):
++        source = example().replace('ADD_ri killed $r5, 172',
++            'AND_ri killed $r5, -2\n    $w5 = COPY $w5')
++        text, changes = transform(source)
++        self.assertEqual(changes[0]['bits'], 32)
++        self.assertIn('$w2 = AND_ri_32 killed $w2, -2', text)
++        source = source.replace('STD $r5, %stack.1, 0',
++            'STD $r5, %stack.1, 0 :: (volatile store (s64))')
++        self.assertEqual(transform(source)[1], [])
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/kprog/verify/test_frame_storage_reuse.py b/kprog/verify/test_frame_storage_reuse.py
+new file mode 100644
+index 0000000000..fb20c6d233
+--- /dev/null
++++ b/kprog/verify/test_frame_storage_reuse.py
+@@ -0,0 +1,303 @@
++"""Private frame coloring preserves values across control-flow lifetimes."""
++import re
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from verifier_shaping import automatic, machine_blocks, reuse_frame_storage
++
++
++def program(body, sizes=(8, 8)):
++    return ('---\nname: reuse\nstack:\n' + ''.join(
++        f"  - {{ id: {i}, type: spill-slot, offset: 0, size: {size}, alignment: 8,\n"
++        "      debug-info-location: '' }\n" for i, size in enumerate(sizes)) +
++        'body:             |\n' + body)
++
++
++def evaluate(text, path, values):
++    blocks = machine_blocks(text.split('body:             |', 1)[1])
++    regs = dict.fromkeys(range(11), 0); regs.update(values)
++    memory = {}
++    for number in path:
++        for line in blocks[number]['lines']:
++            st = re.fullmatch(r'\s*(STD|STW32) (?:killed )?\$[rw](\d+), %stack\.(\d+), ([04])', line)
++            if st:
++                op, reg, slot, offset = st.groups(); slot = int(slot); shift = int(offset)*8
++                mask = ((1 << (64 if op == 'STD' else 32)) - 1) << shift
++                memory[slot] = (memory.get(slot, 0) & ~mask) | ((regs[int(reg)] << shift) & mask)
++                continue
++            st = re.fullmatch(r'\s*STD_imm (-?\d+), %stack\.(\d+), 0', line)
++            if st:
++                memory[int(st[2])] = int(st[1]); continue
++            m = re.match(r'\s*\$([rw])(\d+) = (\w+) (.*)', line)
++            if not m: continue
++            lane, reg, op, args = m.groups()
++            operands = re.findall(r'\$([rw])(\d+)', args)
++            source = [regs[int(n)] & ((1 << (32 if l == 'w' else 64)) - 1) for l, n in operands]
++            if op in ('LDD', 'LDW32'):
++                result = memory[int(re.search(r'%stack\.(\d+)', args)[1])]
++                if op == 'LDW32': result = (result >> (int(args.rsplit(', ', 1)[1])*8)) & 0xffffffff
++            elif op in ('MOV_ri', 'MOV_ri_32'): result = int(args)
++            elif op == 'COPY': result = source[0]
++            elif op == 'SLL_ri': result = source[0] << int(args.rsplit(', ', 1)[1])
++            elif op == 'SRL_ri': result = source[0] >> int(args.rsplit(', ', 1)[1])
++            elif op == 'OR_rr': result = source[0] | source[1]
++            else: raise AssertionError(op)
++            regs[int(reg)] = result & ((1 << (32 if lane == 'w' else 64)) - 1)
++    return tuple(regs[n] for n in (5, 6, 7, 8))
++
++
++class FrameStorageReuse(unittest.TestCase):
++    def test_disjoint_complete_words_share_storage(self):
++        source = program('''  bb.0:
++    STD $r1, %stack.0, 0
++    $r5 = LDD %stack.0, 0
++    STD $r2, %stack.1, 0
++    $r6 = LDD %stack.1, 0
++    RET
++''')
++        text, changes = reuse_frame_storage(source)
++        self.assertEqual(len(changes), 1)
++        for a, b in ((0, 1), (0xffffffffffffffff, 0x123456789abcdef0)):
++            self.assertEqual(evaluate(source, (0,), {1:a, 2:b}), evaluate(text, (0,), {1:a, 2:b}))
++
++    def test_live_words_keep_separate_storage(self):
++        source = program('''  bb.0:
++    STD $r1, %stack.0, 0
++    STD $r2, %stack.1, 0
++    $r5 = LDD %stack.0, 0
++    $r6 = LDD %stack.1, 0
++    RET
++''')
++        self.assertEqual(reuse_frame_storage(source)[1], [])
++
++    def test_dead_store_is_removed_before_sharing_live_word(self):
++        source = program('''  bb.0:
++    STD $r1, %stack.0, 0
++    STD $r2, %stack.1, 0
++    $r5 = LDD %stack.0, 0
++    RET
++''')
++        text, changes = reuse_frame_storage(source)
++        self.assertTrue(any('removed_store' in change for change in changes))
++        self.assertNotIn('STD $r2', text)
++        self.check_values(source)
++
++    def test_loop_carried_word_remains_live(self):
++        source = program('''  bb.0:
++    successors: %bb.1
++    STD $r1, %stack.0, 0
++  bb.1:
++    successors: %bb.1, %bb.2
++    $r5 = LDD %stack.0, 0
++    STD $r2, %stack.1, 0
++    $r6 = LDD %stack.1, 0
++  bb.2:
++    RET
++''')
++        self.assertEqual(reuse_frame_storage(source)[1], [])
++
++    def test_partial_store_does_not_end_word_lifetime(self):
++        source = program('''  bb.0:
++    STD $r1, %stack.0, 0
++    STD $r2, %stack.1, 0
++    STW32 $w3, %stack.0, 0
++    $r5 = LDD %stack.0, 0
++    RET
++''')
++        text, _ = reuse_frame_storage(source)
++        self.assertIn('STD $r1', text)
++        self.assertIn('STW32 $w3', text)
++        self.check_values(source)
++
++    def test_unobserved_partial_store_preserves_live_other_half(self):
++        source = program('''  bb.0:
++    STD $r1, %stack.0, 0
++    STW32 $w2, %stack.0, 0
++    $w5 = LDW32 %stack.0, 4
++    RET
++''')
++        text, changes = reuse_frame_storage(source)
++        self.assertIn('STD $r1', text)
++        self.assertNotIn('STW32 $w2', text)
++        self.assertTrue(any('removed_store' in change for change in changes))
++        self.check_values(source)
++
++    def test_successor_read_keeps_store_on_branch(self):
++        source = program('''  bb.0:
++    successors: %bb.1, %bb.2
++    STD $r1, %stack.0, 0
++  bb.1:
++    $r5 = LDD %stack.0, 0
++    RET
++  bb.2:
++    RET
++''')
++        text, changes = reuse_frame_storage(source)
++        self.assertIn('STD $r1', text)
++        self.assertFalse(any('removed_store' in change for change in changes))
++        self.check_values(source, ((0, 1), (0, 2)))
++
++    def test_all_dead_accesses_remove_unused_declaration(self):
++        source = program('''  bb.0:
++    STD $r1, %stack.0, 0
++    STD $r2, %stack.1, 0
++    RET
++''')
++        text, changes = reuse_frame_storage(source)
++        self.assertEqual(sum('removed_store' in change for change in changes), 2)
++        self.assertNotIn('type: spill-slot', text)
++        self.check_values(source)
++
++    def test_volatile_private_store_is_observed_without_reload(self):
++        source = program('''  bb.0:
++    STD $r1, %stack.0, 0 :: (volatile store (s64))
++    STD $r2, %stack.1, 0
++    $r5 = LDD %stack.1, 0
++    RET
++''')
++        text, changes = reuse_frame_storage(source)
++        self.assertIn(':: (volatile store (s64))', text)
++        self.assertFalse(any('removed_store' in change for change in changes))
++
++    def test_missing_definition_on_join_keeps_private_storage(self):
++        source = program('''  bb.0:
++    successors: %bb.1, %bb.2
++    STD $r1, %stack.0, 0
++    $r5 = LDD %stack.0, 0
++  bb.1:
++    successors: %bb.3
++    STD $r2, %stack.1, 0
++  bb.2:
++    successors: %bb.3
++  bb.3:
++    $r6 = LDD %stack.1, 0
++    RET
++''')
++        self.assertEqual(reuse_frame_storage(source)[1], [])
++
++    def test_address_taking_keeps_private_storage(self):
++        source = program('''  bb.0:
++    STD $r1, %stack.0, 0
++    $r5 = LDD %stack.0, 0
++    $r3 = MOV_rr %stack.0
++    STD $r2, %stack.1, 0
++    $r6 = LDD %stack.1, 0
++    RET
++''')
++        self.assertEqual(reuse_frame_storage(source)[1], [])
++
++    def check_values(self, source, paths=((0,),)):
++        text, changes = reuse_frame_storage(source)
++        for path in paths:
++            for values in ({1:0x12345678abcdef01, 2:0xfedcba9876543210, 3:17},
++                           {1:0xffffffffffffffff, 2:0, 3:0xffffffff}):
++                self.assertEqual(evaluate(source, path, values), evaluate(text, path, values))
++        return changes
++
++    def test_low_half_definition_satisfies_low_half_read(self):
++        source = program('''  bb.0:
++    STW32 $w1, %stack.0, 0
++    $w5 = LDW32 %stack.0, 0
++    STW32 $w2, %stack.1, 0
++    $w6 = LDW32 %stack.1, 0
++    RET
++''')
++        self.assertEqual(len(self.check_values(source)), 1)
++
++    def test_disjoint_low_and_high_halves_can_overlap(self):
++        source = program('''  bb.0:
++    STW32 $w1, %stack.0, 0
++    STW32 $w2, %stack.1, 4
++    $w5 = LDW32 %stack.0, 0
++    $w6 = LDW32 %stack.1, 4
++    RET
++''')
++        self.assertEqual(len(self.check_values(source)), 1)
++
++    def test_low_store_preserves_live_high_half(self):
++        source = program('''  bb.0:
++    STD $r1, %stack.0, 0
++    STW32 $w2, %stack.1, 0
++    $w5 = LDW32 %stack.0, 4
++    $w6 = LDW32 %stack.1, 0
++    RET
++''')
++        self.assertEqual(len(self.check_values(source)), 1)
++
++    def test_low_definition_does_not_initialize_high_read(self):
++        source = program('''  bb.0:
++    STW32 $w1, %stack.0, 0
++    $w5 = LDW32 %stack.0, 4
++    STD $r2, %stack.1, 0
++    $r6 = LDD %stack.1, 0
++    RET
++''')
++        text, changes = reuse_frame_storage(source)
++        self.assertFalse(any('storage' in change for change in changes))
++        self.assertIn('$w5 = LDW32 %stack.0, 4', text)
++
++    def test_join_needs_both_halves_on_each_path(self):
++        source = program('''  bb.0:
++    successors: %bb.1, %bb.2
++  bb.1:
++    successors: %bb.3
++    STD $r1, %stack.0, 0
++  bb.2:
++    successors: %bb.3
++    STW32 $w1, %stack.0, 0
++  bb.3:
++    $r5 = LDD %stack.0, 0
++    STD $r2, %stack.1, 0
++    $r6 = LDD %stack.1, 0
++    RET
++''')
++        self.assertEqual(reuse_frame_storage(source)[1], [])
++
++    def test_partial_definitions_cover_full_word_read(self):
++        source = program('''  bb.0:
++    STW32 $w1, %stack.0, 0
++    STW32 $w2, %stack.0, 4
++    $r5 = LDD %stack.0, 0
++    STD $r3, %stack.1, 0
++    $r6 = LDD %stack.1, 0
++    RET
++''')
++        self.assertEqual(len(self.check_values(source)), 1)
++
++    def test_packed_half_lifetimes_reach_allocator_after_join(self):
++        source = program('''  bb.0:
++    successors: %bb.1, %bb.2
++    liveins: $r1, $r2, $r3, $r4
++    STW32 $w1, %stack.3, 0
++    STW32 $w2, %stack.2, 0
++  bb.1:
++    successors: %bb.3
++    liveins: $r3, $r4
++    $w7 = LDW32 %stack.2, 0
++    $w8 = LDW32 %stack.3, 0
++  bb.2:
++    successors: %bb.3
++    liveins: $r3, $r4
++    $w7 = LDW32 %stack.2, 0
++    $w8 = LDW32 %stack.3, 0
++  bb.3:
++    liveins: $r3, $r4, $r7, $r8
++    STW32 $w3, %stack.1, 0
++    STW32 $w4, %stack.0, 0
++    $w5 = LDW32 %stack.0, 0
++    $w6 = LDW32 %stack.1, 0
++    RET
++''', (4, 4, 4, 4))
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory)/'source.mir'; path.write_text(source)
++            normal = []; text, _ = automatic(path, normal, comparison_spills=True)
++        self.assertEqual(len(re.findall(r'^  - \{ id:', text, re.M)), 1)
++        self.assertTrue(any(x.get('reused_frame_cells') for x in normal))
++        for branch in (1, 2):
++            for values in ({1:0, 2:1, 3:0xffffffff, 4:0x87654321},
++                           {1:0x123456789abcdef0, 2:0xffffffffffffffff, 3:0, 4:17}):
++                self.assertEqual(evaluate(source, (0,branch,3), values), evaluate(text, (0,branch,3), values))
++
++if __name__ == '__main__': unittest.main()
+diff --git a/kprog/verify/test_packed_half_lifetimes.py b/kprog/verify/test_packed_half_lifetimes.py
+new file mode 100644
+index 0000000000..7d8fce0225
+--- /dev/null
++++ b/kprog/verify/test_packed_half_lifetimes.py
+@@ -0,0 +1,135 @@
++"""Packed scalar lifetimes retain every observed half across control flow."""
++import sys
++import unittest
++from pathlib import Path
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from verifier_shaping import machine_blocks, packed_half_lifetimes, lower_text
++
++
++def graph(successors, events):
++    blocks = {n: dict(lines=[''] * len(events[n]), successors=targets)
++              for n, targets in successors.items()}
++    accesses = {(n, i): event for n in events for i, event in enumerate(events[n])}
++    return packed_half_lifetimes(blocks, accesses, 0, 1)
++
++
++class PackedHalves(unittest.TestCase):
++    def test_independent_halves_start_at_their_own_store(self):
++        preserve, entry = graph({0: [1], 1: []},
++                                {0: [(True, 1)], 1: [(False, 1), (True, 0), (False, 0)]})
++        self.assertFalse(entry)
++        self.assertFalse(preserve[0, 0])
++        self.assertFalse(preserve[1, 1])
++
++    def test_live_other_half_is_retained(self):
++        preserve, entry = graph({0: []}, {0: [(True, 0), (True, 1), (False, 0), (False, 1)]})
++        self.assertFalse(entry)
++        self.assertFalse(preserve[0, 0])
++        self.assertTrue(preserve[0, 1])
++
++    def test_join_retains_half_read_on_either_branch(self):
++        preserve, entry = graph({0: [1, 2], 1: [3], 2: [3], 3: []},
++                                {0: [(True, 0)], 1: [(True, 1)], 2: [], 3: [(False, 0)]})
++        self.assertFalse(entry)
++        self.assertTrue(preserve[1, 0])
++
++    def test_join_read_before_any_store_keeps_initializer(self):
++        _, entry = graph({0: [1, 2], 1: [3], 2: [3], 3: []},
++                         {0: [], 1: [(True, 0)], 2: [], 3: [(False, 0)]})
++        self.assertTrue(entry)
++
++    def test_loop_carried_observation_retains_other_half(self):
++        preserve, entry = graph({0: [1], 1: [1, 2], 2: []},
++                                {0: [(True, 0)], 1: [(False, 0), (True, 1)], 2: []})
++        self.assertTrue(preserve[1, 1])
++        self.assertFalse(entry)
++
++    def test_loop_store_does_not_define_first_iteration(self):
++        _, entry = graph({0: [1], 1: [1]}, {0: [], 1: [(False, 0), (True, 0)]})
++        self.assertTrue(entry)
++
++    def test_lowering_removes_unobserved_entry_lifetime(self):
++        source = '''---
++name: halves
++stack:
++  - { id: 0, type: spill-slot, size: 4, alignment: 8,
++      debug-info-location: '' }
++  - { id: 1, type: spill-slot, size: 4, alignment: 8,
++      debug-info-location: '' }
++body:             |
++  bb.0:
++    liveins: $r1
++    STW32 $w1, %stack.1, 0
++    $w2 = LDW32 %stack.1, 0
++    STW32 $w1, %stack.0, 0
++    $w2 = LDW32 %stack.0, 0
++    RET
++'''
++        text, changes = lower_text(source, 0, 1)
++        stores = [c for c in changes if 'scratch' in c]
++        self.assertTrue(stores)
++        self.assertTrue(all(not c['entry_initializer'] for c in stores))
++        self.assertEqual(text.count('STD killed'), 2)
++        self.assertTrue(all(not c['preserves_other_half'] for c in stores))
++        self.assertNotIn('%stack.1', text)
++
++
++    def test_lowered_values_match_both_join_paths(self):
++        import re
++        source = """---
++name: halves
++stack:
++  - { id: 0, type: spill-slot, size: 4, alignment: 8,
++      debug-info-location: '' }
++  - { id: 1, type: spill-slot, size: 4, alignment: 8,
++      debug-info-location: '' }
++body:             |
++  bb.0:
++    successors: %bb.1, %bb.2
++    liveins: $r1, $r2, $r3
++    STW32 $w1, %stack.1, 0
++  bb.1:
++    successors: %bb.3
++    liveins: $r2
++    STW32 $w2, %stack.0, 0
++  bb.2:
++    successors: %bb.3
++    liveins: $r3
++    STW32 $w3, %stack.0, 0
++  bb.3:
++    $w5 = LDW32 %stack.1, 0
++    $w6 = LDW32 %stack.0, 0
++    RET
++"""
++        lowered, _ = lower_text(source, 0, 1)
++        blocks = machine_blocks(lowered.split('body:             |', 1)[1])
++        def evaluate(path, values):
++            regs = dict(enumerate([0] * 11)); regs.update(values); memory = {}
++            def value(lane, reg):
++                return regs[int(reg)] & ((1 << (32 if lane == 'w' else 64)) - 1)
++            for number in path:
++                for line in blocks[number]['lines']:
++                    store = re.fullmatch(r'\s*STD killed \$r(\d+), %stack.(\d+), 0', line)
++                    if store:
++                        memory[int(store[2])] = regs[int(store[1])]; continue
++                    assignment = re.match(r'\s*\$([rw])(\d+) = (\w+) (.*)', line)
++                    if not assignment: continue
++                    lane, destination, op, args = assignment.groups()
++                    operands = re.findall(r'\$([rw])(\d+)', args)
++                    if op == 'LDD': result = memory[int(re.search(r'%stack.(\d+)', args)[1])]
++                    elif op == 'MOV_ri': result = int(args)
++                    elif op == 'COPY': result = value(*operands[0])
++                    elif op == 'OR_rr': result = value(*operands[0]) | value(*operands[1])
++                    elif op == 'SLL_ri': result = value(*operands[0]) << int(args.rsplit(', ', 1)[1])
++                    elif op == 'SRL_ri': result = value(*operands[0]) >> int(args.rsplit(', ', 1)[1])
++                    else: self.fail(op)
++                    regs[int(destination)] = result & ((1 << (32 if lane == 'w' else 64)) - 1)
++            return regs[5], regs[6]
++        for high in (0, 1, 0xffffffff, 0x1234567887654321):
++            for low in (0, 17, 0xffffffff, 0xffffffffffffffff):
++                for branch in (1, 2):
++                    self.assertEqual(evaluate((0, branch, 3), {1: high, 2: low, 3: low}),
++                                     (high & 0xffffffff, low & 0xffffffff))
++
++if __name__ == '__main__':
++    unittest.main()

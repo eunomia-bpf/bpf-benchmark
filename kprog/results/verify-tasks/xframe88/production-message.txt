@@ -1,0 +1,10 @@
+Reconstruct equality spills within individual frame lifetimes
+
+Select complete store diamonds using reaching definitions per reload, retaining
+other uses of reused cells. Rebuild equality from unchanged shifted operands
+with modular subtraction and a dead scratch register.
+
+Design: 用 eBPF C 写一个目标 ISA 的忠实解释器 (kprog/docs/design.md).
+
+Validation: 37 comparison, 29 frame lifetime and 18 storage reuse tests;
+2,400 CFGs and 45,600 scalar executions with zero differences.
