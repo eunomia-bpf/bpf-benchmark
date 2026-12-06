@@ -1,0 +1,359 @@
+{
+  "request": "post-JJoagQ",
+  "source_commit": "914354917c38606ecc52cc1a4c42d21f961f94c8",
+  "B_sha256": "3d309150c3ee0645b6e34a222a8d109ab93bc84b49844a3b68900e1aee0af928",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "captured_bytes": 1073741823,
+  "captured_instruction_visits": 1461443,
+  "distinct_instructions": 1929,
+  "coverage": "rotating allocated log buffer; not a complete chronological trace",
+  "measured_sites": [
+    {
+      "native_pc": "0x1900",
+      "visits": 472234,
+      "instruction_range": [
+        13200,
+        13447
+      ],
+      "top": [
+        {
+          "B": 13441,
+          "visits": 3031,
+          "instruction": "w1 = 6",
+          "samples": [
+            "R1=6"
+          ],
+          "line": 18195,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x1900"
+        },
+        {
+          "B": 13442,
+          "visits": 3031,
+          "instruction": "w2 = w1",
+          "samples": [
+            "R1=6 R2=6"
+          ],
+          "line": 18195,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x1900"
+        },
+        {
+          "B": 13443,
+          "visits": 3031,
+          "instruction": "*(u64 *)(r10 -320) = r2",
+          "samples": [
+            "R2=6 R10=fp0 fp-320=6"
+          ],
+          "line": 18195,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x1900"
+        },
+        {
+          "B": 13444,
+          "visits": 3031,
+          "instruction": "r6 = *(u64 *)(r10 -240)",
+          "samples": [
+            "R6=128 R10=fp0 fp-240=128"
+          ],
+          "line": 18195,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x1900"
+        },
+        {
+          "B": 13445,
+          "visits": 3031,
+          "instruction": "if r0 == 0x0 goto pc+1",
+          "samples": [
+            "R0=map_ptr(ks=514,vs=1)",
+            "R0=map_ptr(ks=258,vs=1)",
+            "R0=map_ptr(ks=4098,vs=1)",
+            "R0=map_ptr(ks=2050,vs=1)"
+          ],
+          "line": 18195,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x1900"
+        },
+        {
+          "B": 13446,
+          "visits": 3031,
+          "instruction": "goto pc+1",
+          "samples": [],
+          "line": 18195,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x1900"
+        },
+        {
+          "B": 13200,
+          "visits": 2194,
+          "instruction": "r3 += 288",
+          "samples": [
+            "R3=92"
+          ],
+          "line": 18195,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x1900"
+        },
+        {
+          "B": 13201,
+          "visits": 2194,
+          "instruction": "r2 = 0xffff0000c2a2de20",
+          "samples": [
+            "R2=map_value(map=.bss.kprog_stac,ks=4,vs=528,off=240)"
+          ],
+          "line": 18195,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x1900"
+        }
+      ],
+      "native_instructions": [
+        "Disassembly of section .text:",
+        "0000000000001900 <filter_char_buf_equal+0x3e8>:",
+        "1900:\t94000000 \tbl\t0 <bpf_map_lookup_elem>",
+        "1900: R_AARCH64_CALL26\tbpf_map_lookup_elem",
+        "1904:\tb4ffe1c0 \tcbz\tx0, 153c <filter_char_buf_equal+0x24>",
+        "1908:\taa1303e1 \tmov\tx1, x19",
+        "190c:\t94000000 \tbl\t0 <bpf_map_lookup_elem>",
+        "190c: R_AARCH64_CALL26\tbpf_map_lookup_elem",
+        "1910:\tf100001f \tcmp\tx0, #0x0",
+        "1914:\t1a9f07e0 \tcset\tw0, ne\t// ne = any",
+        "1918:\ta9444ff4 \tldp\tx20, x19, [sp, #64]"
+      ]
+    },
+    {
+      "native_pc": "0x190c",
+      "visits": 372011,
+      "instruction_range": [
+        13448,
+        13691
+      ],
+      "top": [
+        {
+          "B": 13448,
+          "visits": 2193,
+          "instruction": "r1 = r0",
+          "samples": [
+            "R0=map_ptr(ks=514,vs=1) R1=map_ptr(ks=514,vs=1)",
+            "R0=map_ptr(ks=258,vs=1) R1=map_ptr(ks=258,vs=1)",
+            "R0=map_ptr(ks=4098,vs=1) R1=map_ptr(ks=4098,vs=1)",
+            "R0=map_ptr(ks=2050,vs=1) R1=map_ptr(ks=2050,vs=1)"
+          ],
+          "line": 18230,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x190c"
+        },
+        {
+          "B": 13449,
+          "visits": 2193,
+          "instruction": "r2 = *(u64 *)(r10 -400)",
+          "samples": [
+            "R2=map_value(map=string_maps_hea,ks=4,vs=16384) R10=fp0 fp-400=map_value(map=string_maps_hea,ks=4,vs=16384)"
+          ],
+          "line": 18230,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x190c"
+        },
+        {
+          "B": 13450,
+          "visits": 2193,
+          "instruction": "call bpf_map_lookup_elem#1",
+          "samples": [
+            "R0=map_value_or_null(id=133568,ks=514,vs=1)",
+            "R0=map_value_or_null(id=133570,ks=258,vs=1)",
+            "R0=map_value_or_null(id=133574,ks=4098,vs=1)",
+            "R0=map_value_or_null(id=133576,ks=2050,vs=1)"
+          ],
+          "line": 18230,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x190c"
+        },
+        {
+          "B": 13451,
+          "visits": 2193,
+          "instruction": "*(u64 *)(r10 -264) = r0",
+          "samples": [
+            "R0=map_value_or_null(id=133568,ks=514,vs=1) R10=fp0 fp-264=map_value_or_null(id=133568,ks=514,vs=1)",
+            "R0=map_value_or_null(id=133570,ks=258,vs=1) R10=fp0 fp-264=map_value_or_null(id=133570,ks=258,vs=1)",
+            "R0=map_value_or_null(id=133574,ks=4098,vs=1) R10=fp0 fp-264=map_value_or_null(id=133574,ks=4098,vs=1)",
+            "R0=map_value_or_null(id=133576,ks=2050,vs=1) R10=fp0 fp-264=map_value_or_null(id=133576,ks=2050,vs=1)"
+          ],
+          "line": 18230,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x190c"
+        },
+        {
+          "B": 13452,
+          "visits": 2193,
+          "instruction": "r2 = 0xffff0000c202c930",
+          "samples": [
+            "R2=map_value(map=kprog_unspec,ks=4,vs=8)"
+          ],
+          "line": 18230,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x190c"
+        },
+        {
+          "B": 13454,
+          "visits": 2193,
+          "instruction": "r1 = *(u64 *)(r2 +0)",
+          "samples": [
+            "R1=scalar() R2=map_value(map=kprog_unspec,ks=4,vs=8)"
+          ],
+          "line": 18230,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x190c"
+        },
+        {
+          "B": 13455,
+          "visits": 2193,
+          "instruction": "r3 = 0xffff0000c2a2de20",
+          "samples": [
+            "R3=map_value(map=.bss.kprog_stac,ks=4,vs=528,off=240)"
+          ],
+          "line": 18230,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x190c"
+        },
+        {
+          "B": 13457,
+          "visits": 2193,
+          "instruction": "*(u8 *)(r3 +0) = r1",
+          "samples": [
+            "R1=scalar() R3=map_value(map=.bss.kprog_stac,ks=4,vs=528,off=240)"
+          ],
+          "line": 18230,
+          "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "native_pc": "0x190c"
+        }
+      ],
+      "native_instructions": [
+        "Disassembly of section .text:",
+        "000000000000190c <filter_char_buf_equal+0x3f4>:",
+        "190c:\t94000000 \tbl\t0 <bpf_map_lookup_elem>",
+        "190c: R_AARCH64_CALL26\tbpf_map_lookup_elem",
+        "1910:\tf100001f \tcmp\tx0, #0x0",
+        "1914:\t1a9f07e0 \tcset\tw0, ne\t// ne = any",
+        "1918:\ta9444ff4 \tldp\tx20, x19, [sp, #64]",
+        "191c:\ta94357f6 \tldp\tx22, x21, [sp, #48]",
+        "1920:\ta9425ff8 \tldp\tx24, x23, [sp, #32]",
+        "1924:\ta94167fe \tldp\tx30, x25, [sp, #16]"
+      ]
+    },
+    {
+      "native_pc": "0x153c",
+      "visits": 270001,
+      "instruction_range": [
+        83416,
+        83557
+      ],
+      "top": [
+        {
+          "B": 83416,
+          "visits": 2195,
+          "instruction": "r4 = r9",
+          "samples": [
+            "R4=144 R9=144"
+          ],
+          "line": 15502,
+          "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+          "native_pc": "0x153c"
+        },
+        {
+          "B": 83417,
+          "visits": 2195,
+          "instruction": "r8 = *(u64 *)(r10 -224)",
+          "samples": [
+            "R8=16 R10=fp0 fp-224=16"
+          ],
+          "line": 15502,
+          "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+          "native_pc": "0x153c"
+        },
+        {
+          "B": 83418,
+          "visits": 2195,
+          "instruction": "r7 = r8",
+          "samples": [
+            "R7=16 R8=16"
+          ],
+          "line": 15502,
+          "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+          "native_pc": "0x153c"
+        },
+        {
+          "B": 83419,
+          "visits": 2195,
+          "instruction": "r7 |= 136",
+          "samples": [
+            "R7=152"
+          ],
+          "line": 15502,
+          "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+          "native_pc": "0x153c"
+        },
+        {
+          "B": 83420,
+          "visits": 2195,
+          "instruction": "r0 = r7",
+          "samples": [
+            "R0=152 R7=152"
+          ],
+          "line": 15502,
+          "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+          "native_pc": "0x153c"
+        },
+        {
+          "B": 83421,
+          "visits": 2195,
+          "instruction": "r1 = r4",
+          "samples": [
+            "R1=144 R4=144"
+          ],
+          "line": 15502,
+          "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+          "native_pc": "0x153c"
+        },
+        {
+          "B": 83422,
+          "visits": 2195,
+          "instruction": "r1 &= 7",
+          "samples": [
+            "R1=0"
+          ],
+          "line": 15502,
+          "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+          "native_pc": "0x153c"
+        },
+        {
+          "B": 83423,
+          "visits": 2195,
+          "instruction": "r3 = r0",
+          "samples": [
+            "R0=152 R3=152"
+          ],
+          "line": 15502,
+          "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+          "native_pc": "0x153c"
+        }
+      ],
+      "native_instructions": [
+        "Disassembly of section .text:",
+        "000000000000153c <filter_char_buf_equal+0x24>:",
+        "153c:\ta9444ff4 \tldp\tx20, x19, [sp, #64]",
+        "1540:\ta94357f6 \tldp\tx22, x21, [sp, #48]",
+        "1544:\ta9425ff8 \tldp\tx24, x23, [sp, #32]",
+        "1548:\ta94167fe \tldp\tx30, x25, [sp, #16]",
+        "154c:\t910143ff \tadd\tsp, sp, #0x50",
+        "1550:\td65f03c0 \tret",
+        "1554:\t12003c49 \tand\tw9, w2, #0xffff"
+      ]
+    }
+  ],
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "frame_bytes": 416,
+  "recorded_refusal_instruction": 13299,
+  "recorded_processed": 16777217,
+  "additional_verdict_loads": 0,
+  "diagnostic_loads": 1
+}
