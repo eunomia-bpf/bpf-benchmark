@@ -108,7 +108,7 @@ private theorem width_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
   rfl
 
 private theorem last_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (index : BitVec 64)
-    (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong index)) :
+    (hindex : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong index)) :
     CC.doEvalExpr world e (le.set Arm64Program._t'35 (.Vint 1)) m lastValue = some (.Vlong index) := by
   simp +decide [lastValue,CC.doEvalExpr,hindex,CC.PTree.gss,CC.PTree.gso,
     CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semSub,CC.Cop.classifySub,
@@ -122,7 +122,7 @@ private theorem last_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (index : B
 
 private theorem math_setup (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (index : BitVec 64)
     (hwidth : le.get Arm64Program.___a64_stw_width = some (.Vint 1))
-    (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong index)) :
+    (hindex : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong index)) :
     InternalRun world 7 (.State handler afterTag k e le m)
       (.State handler afterMath k e (temps le index) m) := by
   rw [gates_source]
@@ -150,7 +150,7 @@ private theorem math_setup (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.C
 
 
 private theorem crossing_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (index : BitVec 64)
-    (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong index)) :
+    (hindex : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong index)) :
     CC.doEvalExpr world e (temps le index) m crossingTest = some (.Vint 0) := by
   simp +decide [crossingTest,temps,CC.doEvalExpr,hindex,CC.PTree.gss,CC.PTree.gso,
       CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Cop.semBinarith,
@@ -167,7 +167,7 @@ private theorem crossing_eval (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (index
 byte loop in eleven transitions, retaining the complete source continuation. -/
 theorem to_byte (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (index : BitVec 64)
     (hwidth : le.get Arm64Program.___a64_stw_width = some (.Vint 1))
-    (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong index)) :
+    (hindex : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong index)) :
     InternalRun world 11 (.State handler afterTag k e le m)
       (.State handler Arm64MemsetByteWrite.byteLoop (.Kseq afterByte k) e (temps le index) m) := by
   have finish : InternalRun world 4 (.State handler afterMath k e (temps le index) m)
