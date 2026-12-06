@@ -1,0 +1,266 @@
+{
+  "changed_modules": {
+    "Arm64CiliumCallerConfigLdpAddCalls": [
+      "read_resolved",
+      "read_lookup",
+      "call_into",
+      "source",
+      "enterSeq",
+      "skipSeq",
+      "seq_run",
+      "setWidth_run",
+      "readCall_source",
+      "setLhs_source",
+      "tagCall_source",
+      "setTag_source",
+      "args9",
+      "read_run",
+      "pointer_layout",
+      "tag_run"
+    ],
+    "Arm64CiliumCallerConfigLdpAddOperands": [
+      "selector6_executes",
+      "source_resolved",
+      "source_lookup",
+      "selector6",
+      "source",
+      "loopExit",
+      "rhs_run",
+      "setLhs_run",
+      "setTag_run",
+      "setOp_run",
+      "operands_run"
+    ],
+    "Arm64CiliumCallerConfigLdpAddResult": [
+      "alu_run",
+      "gates_run"
+    ],
+    "Arm64CiliumCallerConfigLdpAddWrite": [
+      "source",
+      "pointer_layout",
+      "pointer_write_run"
+    ],
+    "Arm64CiliumCallerConfigLdpAddLink": [
+      "post_gpr12",
+      "register12",
+      "native9",
+      "instruction_run"
+    ]
+  },
+  "theorem_names_preserved": true,
+  "proof_commits": {
+    "addcalls": "bc2debf0fc2f44f32081825eec3ce03375609d6d",
+    "addoperands": "8c00c91373399aae7638d424ea249885a0df6ad5",
+    "addresult": "565b5dee4fe7badec6c03182657b026acb5e76e4",
+    "addwrite": "c2b498340927332dafacc2687f7c1544e6f1b8c0",
+    "addlink": "e0688158de44ed5bf19da84e820d59dee3c7653e"
+  },
+  "after_each_proof_commit": {
+    "addcalls": {
+      "step": "addcalls",
+      "theorem_names_preserved": true,
+      "modules": {
+        "Arm64CiliumCallerConfigLdpAddCalls": [
+          "read_resolved",
+          "read_lookup",
+          "call_into",
+          "source",
+          "enterSeq",
+          "skipSeq",
+          "seq_run",
+          "setWidth_run",
+          "readCall_source",
+          "setLhs_source",
+          "tagCall_source",
+          "setTag_source",
+          "args9",
+          "read_run",
+          "pointer_layout",
+          "tag_run"
+        ]
+      },
+      "application_counts": {
+        "Cilium": {
+          "modules": 571,
+          "theorems": 4787
+        },
+        "BCC": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Katran": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "OTel": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tetragon": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tracee": {
+          "modules": 0,
+          "theorems": 0
+        }
+      }
+    },
+    "addoperands": {
+      "step": "addoperands",
+      "theorem_names_preserved": true,
+      "modules": {
+        "Arm64CiliumCallerConfigLdpAddOperands": [
+          "selector6_executes",
+          "source_resolved",
+          "source_lookup",
+          "selector6",
+          "source",
+          "loopExit",
+          "rhs_run",
+          "setLhs_run",
+          "setTag_run",
+          "setOp_run",
+          "operands_run"
+        ]
+      },
+      "application_counts": {
+        "Cilium": {
+          "modules": 571,
+          "theorems": 4787
+        },
+        "BCC": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Katran": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "OTel": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tetragon": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tracee": {
+          "modules": 0,
+          "theorems": 0
+        }
+      }
+    },
+    "addresult": {
+      "step": "addresult",
+      "theorem_names_preserved": true,
+      "modules": {
+        "Arm64CiliumCallerConfigLdpAddResult": [
+          "alu_run",
+          "gates_run"
+        ]
+      },
+      "application_counts": {
+        "Cilium": {
+          "modules": 571,
+          "theorems": 4787
+        },
+        "BCC": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Katran": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "OTel": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tetragon": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tracee": {
+          "modules": 0,
+          "theorems": 0
+        }
+      }
+    },
+    "addwrite": {
+      "step": "addwrite",
+      "theorem_names_preserved": true,
+      "modules": {
+        "Arm64CiliumCallerConfigLdpAddWrite": [
+          "source",
+          "pointer_layout",
+          "pointer_write_run"
+        ]
+      },
+      "application_counts": {
+        "Cilium": {
+          "modules": 571,
+          "theorems": 4787
+        },
+        "BCC": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Katran": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "OTel": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tetragon": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tracee": {
+          "modules": 0,
+          "theorems": 0
+        }
+      }
+    },
+    "addlink": {
+      "step": "addlink",
+      "theorem_names_preserved": true,
+      "modules": {
+        "Arm64CiliumCallerConfigLdpAddLink": [
+          "post_gpr12",
+          "register12",
+          "native9",
+          "instruction_run"
+        ]
+      },
+      "application_counts": {
+        "Cilium": {
+          "modules": 571,
+          "theorems": 4787
+        },
+        "BCC": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Katran": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "OTel": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tetragon": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tracee": {
+          "modules": 0,
+          "theorems": 0
+        }
+      }
+    }
+  }
+}
