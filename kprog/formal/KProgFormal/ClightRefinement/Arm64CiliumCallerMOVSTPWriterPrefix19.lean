@@ -52,8 +52,8 @@ theorem tag_source : tagBody = .Ssequence
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_l_reg__72 CC.tulong)
           (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint)
-        (.Sset _t'568 (.Ecast (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tuint)) parts.otherTag)
-      (.Sset ___a64_mwr_tag__2 (.Ecast (.Etempvar _t'568 CC.tuint) CC.tuchar))) := rfl
+        (.Sset _t'564 (.Ecast (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tuint)) parts.otherTag)
+      (.Sset ___a64_mwr_tag__2 (.Ecast (.Etempvar _t'564 CC.tuint) CC.tuchar))) := rfl
 private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory
       (.Ecast (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tulong) = some (.Vlong (32#64)) := rfl
@@ -68,8 +68,8 @@ private theorem four_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory
       (.Ecast (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tuint) = some (.Vint (4#32)) := rfl
 private theorem tag_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'568 = some (.Vint (4#32))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'568 CC.tuint) CC.tuchar) = some (.Vint (4#32)) := by
+    (read : le.get _t'564 = some (.Vint (4#32))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'564 CC.tuint) CC.tuchar) = some (.Vint (4#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem temp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (id : CC.Ident) (ty : CC.Ty) :
@@ -83,7 +83,7 @@ private theorem bool_true (memory : CC.Mem) :
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
   CC.PTree.set ___a64_mwr_tag__2 (CC.Val.Vint (4#32))
-    (CC.PTree.set _t'568 (CC.Val.Vint (4#32))
+    (CC.PTree.set _t'564 (CC.Val.Vint (4#32))
       (CC.PTree.set ___a64_l_reg__72 (CC.Val.Vlong (32#64))
         (CC.PTree.set ___a64_mwr_off__2 (CC.Val.Vlong (24#64)) le)))
 
@@ -102,11 +102,11 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
 
 theorem temp_frame (le : CC.TempEnv) (id : CC.Ident)
     (h0 : id ≠ ___a64_mwr_off__2) (h1 : id ≠ ___a64_l_reg__72)
-    (h2 : id ≠ _t'568) (h3 : id ≠ ___a64_mwr_tag__2) :
+    (h2 : id ≠ _t'564) (h3 : id ≠ ___a64_mwr_tag__2) :
     (resultEnv le).get id = le.get id := by
   unfold resultEnv
   rw [CC.PTree.gso ___a64_mwr_tag__2 id _ _ (Ne.symm h3),
-    CC.PTree.gso _t'568 id _ _ (Ne.symm h2),
+    CC.PTree.gso _t'564 id _ _ (Ne.symm h2),
     CC.PTree.gso ___a64_l_reg__72 id _ _ (Ne.symm h1),
     CC.PTree.gso ___a64_mwr_off__2 id _ _ (Ne.symm h0)]
 
@@ -116,7 +116,7 @@ theorem values (le : CC.TempEnv) :
   constructor
   · unfold resultEnv
     rw [CC.PTree.gso ___a64_mwr_tag__2 ___a64_mwr_off__2 _ _ (by decide +kernel),
-      CC.PTree.gso _t'568 ___a64_mwr_off__2 _ _ (by decide +kernel),
+      CC.PTree.gso _t'564 ___a64_mwr_off__2 _ _ (by decide +kernel),
       CC.PTree.gso ___a64_l_reg__72 ___a64_mwr_off__2 _ _ (by decide +kernel)]
     exact CC.PTree.gss _ _ _
   · unfold resultEnv
