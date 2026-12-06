@@ -1,0 +1,437 @@
+
+vendor/linux-framework/kernel/bpf/arraymap.c:33-46
+33: static int bpf_array_alloc_percpu(struct bpf_array *array)
+34: {
+35: 	void __percpu *ptr;
+36: 	int i;
+37: 
+38: 	for (i = 0; i < array->map.max_entries; i++) {
+39: 		ptr = bpf_map_alloc_percpu(&array->map, array->elem_size, 8,
+40: 					   GFP_USER | __GFP_NOWARN);
+41: 		if (!ptr) {
+42: 			bpf_array_free_percpu(array);
+43: 			return -ENOMEM;
+44: 		}
+45: 		array->pptrs[i] = ptr;
+46: 		cond_resched();
+
+vendor/linux-framework/kernel/bpf/arraymap.c:253-262
+253: static void *percpu_array_map_lookup_elem(struct bpf_map *map, void *key)
+254: {
+255: 	struct bpf_array *array = container_of(map, struct bpf_array, map);
+256: 	u32 index = *(u32 *)key;
+257: 
+258: 	if (unlikely(index >= array->map.max_entries))
+259: 		return NULL;
+260: 
+261: 	return this_cpu_ptr(array->pptrs[index & array->index_mask]);
+262: }
+
+vendor/linux-framework/kernel/bpf/syscall.c:577-588
+577: void __percpu *bpf_map_alloc_percpu(const struct bpf_map *map, size_t size,
+578: 				    size_t align, gfp_t flags)
+579: {
+580: 	struct mem_cgroup *memcg, *old_memcg;
+581: 	void __percpu *ptr;
+582: 
+583: 	bpf_map_memcg_enter(map, &old_memcg, &memcg);
+584: 	ptr = __alloc_percpu_gfp(size, align, flags | __GFP_ACCOUNT);
+585: 	bpf_map_memcg_exit(old_memcg, memcg);
+586: 
+587: 	return ptr;
+588: }
+
+vendor/linux-framework/mm/percpu.c:112-129
+112: #ifdef CONFIG_SMP
+113: /* default addr <-> pcpu_ptr mapping, override in asm/percpu.h if necessary */
+114: #ifndef __addr_to_pcpu_ptr
+115: #define __addr_to_pcpu_ptr(addr)					\
+116: 	(void __percpu *)((unsigned long)(addr) -			\
+117: 			  (unsigned long)pcpu_base_addr	+		\
+118: 			  (unsigned long)__per_cpu_start)
+119: #endif
+120: #ifndef __pcpu_ptr_to_addr
+121: #define __pcpu_ptr_to_addr(ptr)						\
+122: 	(void __force *)((unsigned long)(ptr) +				\
+123: 			 (unsigned long)pcpu_base_addr -		\
+124: 			 (unsigned long)__per_cpu_start)
+125: #endif
+126: #else	/* CONFIG_SMP */
+127: /* on UP, it's always identity mapped */
+128: #define __addr_to_pcpu_ptr(addr)	(void __percpu *)(addr)
+129: #define __pcpu_ptr_to_addr(ptr)		(void __force *)(ptr)
+
+vendor/linux-framework/mm/percpu.c:1891-1906
+1891: 	/* clear the areas and return address relative to base address */
+1892: 	for_each_possible_cpu(cpu)
+1893: 		memset((void *)pcpu_chunk_addr(chunk, cpu, 0) + off, 0, size);
+1894: 
+1895: 	ptr = __addr_to_pcpu_ptr(chunk->base_addr + off);
+1896: 	kmemleak_alloc_percpu(ptr, size, gfp);
+1897: 
+1898: 	trace_percpu_alloc_percpu(_RET_IP_, reserved, is_atomic, size, align,
+1899: 				  chunk->base_addr, off, ptr,
+1900: 				  pcpu_obj_full_size(size), gfp);
+1901: 
+1902: 	pcpu_memcg_post_alloc_hook(objcg, chunk, off, size);
+1903: 
+1904: 	pcpu_alloc_tag_alloc_hook(chunk, off, size);
+1905: 
+1906: 	return ptr;
+
+vendor/linux-framework/mm/percpu.c:3314-3322
+3314: 	rc = pcpu_embed_first_chunk(PERCPU_MODULE_RESERVE, PERCPU_DYNAMIC_RESERVE,
+3315: 				    PAGE_SIZE, NULL, NULL);
+3316: 	if (rc < 0)
+3317: 		panic("Failed to initialize percpu areas.");
+3318: 
+3319: 	delta = (unsigned long)pcpu_base_addr - (unsigned long)__per_cpu_start;
+3320: 	for_each_possible_cpu(cpu)
+3321: 		__per_cpu_offset[cpu] = delta + pcpu_unit_offsets[cpu];
+3322: }
+
+vendor/linux-framework/include/linux/percpu-defs.h:230-256
+230: /*
+231:  * Add an offset to a pointer.  Use RELOC_HIDE() to prevent the compiler
+232:  * from making incorrect assumptions about the pointer value.
+233:  */
+234: #define SHIFT_PERCPU_PTR(__p, __offset)					\
+235: 	RELOC_HIDE(PERCPU_PTR(__p), (__offset))
+236: 
+237: #define per_cpu_ptr(ptr, cpu)						\
+238: ({									\
+239: 	__verify_pcpu_ptr(ptr);						\
+240: 	SHIFT_PERCPU_PTR((ptr), per_cpu_offset((cpu)));			\
+241: })
+242: 
+243: #define raw_cpu_ptr(ptr)						\
+244: ({									\
+245: 	__verify_pcpu_ptr(ptr);						\
+246: 	arch_raw_cpu_ptr(ptr);						\
+247: })
+248: 
+249: #ifdef CONFIG_DEBUG_PREEMPT
+250: #define this_cpu_ptr(ptr)						\
+251: ({									\
+252: 	__verify_pcpu_ptr(ptr);						\
+253: 	SHIFT_PERCPU_PTR(ptr, my_cpu_offset);				\
+254: })
+255: #else
+256: #define this_cpu_ptr(ptr) raw_cpu_ptr(ptr)
+
+vendor/linux-framework/mm/percpu-vm.c:333-355
+333: static struct pcpu_chunk *pcpu_create_chunk(gfp_t gfp)
+334: {
+335: 	struct pcpu_chunk *chunk;
+336: 	struct vm_struct **vms;
+337: 
+338: 	chunk = pcpu_alloc_chunk(gfp);
+339: 	if (!chunk)
+340: 		return NULL;
+341: 
+342: 	vms = pcpu_get_vm_areas(pcpu_group_offsets, pcpu_group_sizes,
+343: 				pcpu_nr_groups, pcpu_atom_size);
+344: 	if (!vms) {
+345: 		pcpu_free_chunk(chunk);
+346: 		return NULL;
+347: 	}
+348: 
+349: 	chunk->data = vms;
+350: 	chunk->base_addr = vms[0]->addr - pcpu_group_offsets[0];
+351: 
+352: 	pcpu_stats_chunk_alloc();
+353: 	trace_percpu_create_chunk(chunk->base_addr);
+354: 
+355: 	return chunk;
+
+vendor/linux-framework/mm/vmalloc.c:4883-4888
+4883: struct vm_struct **pcpu_get_vm_areas(const unsigned long *offsets,
+4884: 				     const size_t *sizes, int nr_vms,
+4885: 				     size_t align)
+4886: {
+4887: 	const unsigned long vmalloc_start = ALIGN(VMALLOC_START, align);
+4888: 	const unsigned long vmalloc_end = VMALLOC_END & ~(align - 1);
+
+vendor/linux-framework/mm/vmalloc.c:5024-5044
+5024: 	/* insert all vm's */
+5025: 	for (area = 0; area < nr_vms; area++) {
+5026: 		struct vmap_node *vn = addr_to_node(vas[area]->va_start);
+5027: 
+5028: 		spin_lock(&vn->busy.lock);
+5029: 		insert_vmap_area(vas[area], &vn->busy.root, &vn->busy.head);
+5030: 		setup_vmalloc_vm(vms[area], vas[area], VM_ALLOC,
+5031: 				 pcpu_get_vm_areas);
+5032: 		spin_unlock(&vn->busy.lock);
+5033: 	}
+5034: 
+5035: 	/*
+5036: 	 * Mark allocated areas as accessible. Do it now as a best-effort
+5037: 	 * approach, as they can be mapped outside of vmalloc code.
+5038: 	 * With hardware tag-based KASAN, marking is skipped for
+5039: 	 * non-VM_ALLOC mappings, see __kasan_unpoison_vmalloc().
+5040: 	 */
+5041: 	kasan_unpoison_vmap_areas(vms, nr_vms, KASAN_VMALLOC_PROT_NORMAL);
+5042: 
+5043: 	kfree(vas);
+5044: 	return vms;
+
+vendor/linux-framework/mm/kasan/common.c:581-607
+581: void __kasan_unpoison_vmap_areas(struct vm_struct **vms, int nr_vms,
+582: 				 kasan_vmalloc_flags_t flags)
+583: {
+584: 	unsigned long size;
+585: 	void *addr;
+586: 	int area;
+587: 	u8 tag;
+588: 
+589: 	/*
+590: 	 * If KASAN_VMALLOC_KEEP_TAG was set at this point, all vms[] pointers
+591: 	 * would be unpoisoned with the KASAN_TAG_KERNEL which would disable
+592: 	 * KASAN checks down the line.
+593: 	 */
+594: 	if (WARN_ON_ONCE(flags & KASAN_VMALLOC_KEEP_TAG))
+595: 		return;
+596: 
+597: 	size = vms[0]->size;
+598: 	addr = vms[0]->addr;
+599: 	vms[0]->addr = __kasan_unpoison_vmalloc(addr, size, flags);
+600: 	tag = get_tag(vms[0]->addr);
+601: 
+602: 	for (area = 1 ; area < nr_vms ; area++) {
+603: 		size = vms[area]->size;
+604: 		addr = set_tag(vms[area]->addr, tag);
+605: 		vms[area]->addr =
+606: 			__kasan_unpoison_vmalloc(addr, size, flags | KASAN_VMALLOC_KEEP_TAG);
+607: 	}
+
+vendor/linux-framework/mm/kasan/shadow.c:613-639
+613: void *__kasan_unpoison_vmalloc(const void *start, unsigned long size,
+614: 			       kasan_vmalloc_flags_t flags)
+615: {
+616: 	/*
+617: 	 * Software KASAN modes unpoison both VM_ALLOC and non-VM_ALLOC
+618: 	 * mappings, so the KASAN_VMALLOC_VM_ALLOC flag is ignored.
+619: 	 * Software KASAN modes can't optimize zeroing memory by combining it
+620: 	 * with setting memory tags, so the KASAN_VMALLOC_INIT flag is ignored.
+621: 	 */
+622: 
+623: 	if (!is_vmalloc_or_module_addr(start))
+624: 		return (void *)start;
+625: 
+626: 	/*
+627: 	 * Don't tag executable memory with the tag-based mode.
+628: 	 * The kernel doesn't tolerate having the PC register tagged.
+629: 	 */
+630: 	if (IS_ENABLED(CONFIG_KASAN_SW_TAGS) &&
+631: 	    !(flags & KASAN_VMALLOC_PROT_NORMAL))
+632: 		return (void *)start;
+633: 
+634: 	if (unlikely(!(flags & KASAN_VMALLOC_KEEP_TAG)))
+635: 		start = set_tag(start, kasan_random_tag());
+636: 
+637: 	kasan_unpoison(start, size, false);
+638: 	return (void *)start;
+639: }
+
+vendor/linux-framework/mm/kasan/sw_tags.c:65-73
+65: u8 kasan_random_tag(void)
+66: {
+67: 	u32 state = this_cpu_read(prng_state);
+68: 
+69: 	state = 1664525 * state + 1013904223;
+70: 	this_cpu_write(prng_state, state);
+71: 
+72: 	return (u8)(state % (KASAN_TAG_MAX + 1));
+73: }
+
+vendor/linux-framework/mm/kasan/hw_tags.c:325-353
+325: 	if (!kasan_vmalloc_enabled()) {
+326: 		if (flags & KASAN_VMALLOC_INIT)
+327: 			init_vmalloc_pages(start, size);
+328: 		return (void *)start;
+329: 	}
+330: 
+331: 	/*
+332: 	 * Don't tag non-VM_ALLOC mappings, as:
+333: 	 *
+334: 	 * 1. Unlike the software KASAN modes, hardware tag-based KASAN only
+335: 	 *    supports tagging physical memory. Therefore, it can only tag a
+336: 	 *    single mapping of normal physical pages.
+337: 	 * 2. Hardware tag-based KASAN can only tag memory mapped with special
+338: 	 *    mapping protection bits, see arch_vmap_pgprot_tagged().
+339: 	 *    As non-VM_ALLOC mappings can be mapped outside of vmalloc code,
+340: 	 *    providing these bits would require tracking all non-VM_ALLOC
+341: 	 *    mappers.
+342: 	 *
+343: 	 * Thus, for VM_ALLOC mappings, hardware tag-based KASAN only tags
+344: 	 * the first virtual mapping, which is created by vmalloc().
+345: 	 * Tagging the page_alloc memory backing that vmalloc() allocation is
+346: 	 * skipped, see ___GFP_SKIP_KASAN.
+347: 	 *
+348: 	 * For non-VM_ALLOC allocations, page_alloc memory is tagged as usual.
+349: 	 */
+350: 	if (!(flags & KASAN_VMALLOC_VM_ALLOC)) {
+351: 		WARN_ON(flags & KASAN_VMALLOC_INIT);
+352: 		return (void *)start;
+353: 	}
+
+vendor/linux-framework/include/linux/kasan.h:615-642
+615: void *__kasan_unpoison_vmalloc(const void *start, unsigned long size,
+616: 			       kasan_vmalloc_flags_t flags);
+617: static __always_inline void *kasan_unpoison_vmalloc(const void *start,
+618: 						unsigned long size,
+619: 						kasan_vmalloc_flags_t flags)
+620: {
+621: 	if (kasan_enabled())
+622: 		return __kasan_unpoison_vmalloc(start, size, flags);
+623: 	return (void *)start;
+624: }
+625: 
+626: void __kasan_poison_vmalloc(const void *start, unsigned long size);
+627: static __always_inline void kasan_poison_vmalloc(const void *start,
+628: 						 unsigned long size)
+629: {
+630: 	if (kasan_enabled())
+631: 		__kasan_poison_vmalloc(start, size);
+632: }
+633: 
+634: void __kasan_unpoison_vmap_areas(struct vm_struct **vms, int nr_vms,
+635: 				 kasan_vmalloc_flags_t flags);
+636: static __always_inline void
+637: kasan_unpoison_vmap_areas(struct vm_struct **vms, int nr_vms,
+638: 			  kasan_vmalloc_flags_t flags)
+639: {
+640: 	if (kasan_enabled())
+641: 		__kasan_unpoison_vmap_areas(vms, nr_vms, flags);
+642: }
+
+vendor/linux-framework/include/linux/kasan-tags.h:5-13
+5: #define KASAN_TAG_KERNEL	0xFF /* native kernel pointers tag */
+6: #define KASAN_TAG_INVALID	0xFE /* inaccessible memory tag */
+7: #define KASAN_TAG_MAX		0xFD /* maximum value for random tags */
+8: 
+9: #ifdef CONFIG_KASAN_HW_TAGS
+10: #define KASAN_TAG_MIN		0xF0 /* minimum value for random tags */
+11: #else
+12: #define KASAN_TAG_MIN		0x00 /* minimum value for random tags */
+13: #endif
+
+vendor/linux-framework/arch/arm64/include/asm/memory.h:287-310
+287: #define __untagged_addr(addr)	\
+288: 	((__force __typeof__(addr))sign_extend64((__force u64)(addr), 55))
+289: 
+290: #define untagged_addr(addr)	({					\
+291: 	u64 __addr = (__force u64)(addr);					\
+292: 	__addr &= __untagged_addr(__addr);				\
+293: 	(__force __typeof__(addr))__addr;				\
+294: })
+295: 
+296: #if defined(CONFIG_KASAN_SW_TAGS) || defined(CONFIG_KASAN_HW_TAGS)
+297: #define __tag_shifted(tag)	((u64)(tag) << 56)
+298: #define __tag_reset(addr)	__untagged_addr(addr)
+299: #define __tag_get(addr)		(__u8)((u64)(addr) >> 56)
+300: #else
+301: #define __tag_shifted(tag)	0UL
+302: #define __tag_reset(addr)	(addr)
+303: #define __tag_get(addr)		0
+304: #endif /* CONFIG_KASAN_SW_TAGS || CONFIG_KASAN_HW_TAGS */
+305: 
+306: static inline const void *__tag_set(const void *addr, u8 tag)
+307: {
+308: 	u64 __addr = (u64)addr & ~__tag_shifted(0xff);
+309: 	return (const void *)(__addr | __tag_shifted(tag));
+310: }
+
+vendor/linux-framework/arch/arm64/include/asm/pgtable.h:20-29
+20:  * VMALLOC_START: beginning of the kernel vmalloc space
+21:  * VMALLOC_END: extends to the available space below vmemmap
+22:  */
+23: #define VMALLOC_START		(MODULES_END)
+24: #if VA_BITS == VA_BITS_MIN
+25: #define VMALLOC_END		(VMEMMAP_START - SZ_8M)
+26: #else
+27: #define VMEMMAP_UNUSED_NPAGES	((_PAGE_OFFSET(vabits_actual) - PAGE_OFFSET) >> PAGE_SHIFT)
+28: #define VMALLOC_END		(VMEMMAP_START + VMEMMAP_UNUSED_NPAGES * sizeof(struct page) - SZ_8M)
+29: #endif
+
+kprog/verify/gen.py:4-6
+4: usage: [ARCH=arm64 KERNEL_BTF=file] gen.py REQUESTS.tsv OUT_DIR SCRATCH_DIR WORKERS
+5: ARCH=arm64: the arm64 specializer with the arm64 root's native-link and sysroot (.cache/qemu-arm64-root, run by binfmt qemu-user),
+6: the host's llvm-18 clang, and KERNEL_BTF (the BTF of the arm64 kernel) as the target BTF.
+
+kprog/verify/gen.py:15-22
+15: from pathlib import Path
+16: ROOT = Path(__file__).resolve().parents[2]  # /workspaces/repository or a task worktree
+17: ARM = os.environ.get('ARCH') == 'arm64'
+18: QROOT = ROOT / '.cache/qemu-arm64-root'
+19: LINK = QROOT / 'usr/local/bin/native-link' if ARM else ROOT / 'kprog/x86/native_lab/native_link/target/release/native-link'
+20: ARM_ENV = dict(QEMU_LD_PREFIX=str(QROOT), QEMU_SET_ENV='LD_LIBRARY_PATH=/usr/lib/llvm-18/lib:/usr/lib/aarch64-linux-gnu',
+21:                KPROG_ARM64_SYSROOT=str(QROOT), KPROG_KERNEL_BTF=os.environ.get('KERNEL_BTF', ''),
+22:                KPROG_REAL_CLANG='/usr/lib/llvm-18/bin/clang') if ARM else {}
+
+kprog/arm64/trusted_specializer.py:69-76
+69:     run([native_link, "--input", native, "--symbol", entry_symbol,
+70:          "--mode", "proof", "--preserve-entry-abi", "--output", native_proof])
+71:     functions, rodata = gen.parse_native_linked_program(gen.Bench(name, entry_symbol, "raw"), output_dir)
+72:     functions = arm64_section_map_relocations(functions, native, metadata["maps"], isa=gen)
+73:     source = output_dir / (name + ".bpf.c")
+74:     text = gen.render_program(name, entry_symbol, functions, kind, rodata16=rodata,
+75:         linked_exit=True, program_section=metadata["section"],
+76:         trusted_map_bindings=[dict(native_symbol=m["name"], value_offset=m.get("value_offset"), map_type=m["map_type"], value_size=m["value_size"]) for m in metadata["maps"]])
+
+kprog/verifier_shaping.py:2662-2672
+2662:     def map_value_intervals(self, insns, bindings, indirect=None):
+2663:         """Must facts for nonnull per-CPU array values and in-object offsets.
+2664: 
+2665:         Linux arm64 kernel allocations have bit 63 set. A value's entire allocation
+2666:         lies below address wrap, so offsets inside value_size keep that bit and
+2667:         cannot carry. Keep the lookup identity separate from generic pointer tags.
+2668:         """
+2669:         from collections import deque
+2670:         shapes = {m["native_symbol"]: m["value_size"] for m in bindings
+2671:                   if m.get("map_type") == 6 and m.get("value_offset") is None
+2672:                   and 0 < m.get("value_size", 0) < (1 << 63)}
+
+kprog/verifier_shaping.py:2715-2722
+2715:             if op in {"bl", "blr"}:
+2716:                 lookup = before.get("ARM64_X0")
+2717:                 if op == "bl" and i.reloc_symbol:
+2718:                     for n in (*range(19), 30):
+2719:                         after.pop(f"ARM64_X{n}", None)
+2720:                     if i.reloc_symbol == "bpf_map_lookup_elem" and lookup and lookup[0] == "map":
+2721:                         after["ARM64_X0"] = ("value", addr, shapes[lookup[1]], 0, 0, False)
+2722:                 else:
+
+kprog/verifier_shaping.py:2775-2785
+2775:         state = self.intervals.get(insn.addr, {})
+2776:         if insn.mnemonic == "adds" and len(insn.operands) == 3 and insn.operands[2].startswith("#"):
+2777:             dst, src = map(self.isa.reg_const, insn.operands[:2])
+2778:             value = state.get(src)
+2779:             amount = self.isa.parse_imm(insn.operands[2])
+2780:             if (insn.operands[0].startswith("x") and value and value[0] == "value"
+2781:                     and value[-1] and 0 <= amount and value[4] + amount < value[2]):
+2782:                 lines.extend([
+2783:                     "\t/* Nonnull lookup allocation and in-object ADDS preserve bit 63. */",
+2784:                     f"\tARM64_SIM_L_WRITE_REG_PTR_TAG({dst}, KPROG_PTR_ADD64_BITS(ARM64_SIM_L_READ_REG_PTR({src}), {amount}ULL), ARM64_SIM_TAG_MAP_VALUE);",
+2785:                     "\t__a64_n = 1; __a64_z = 0; __a64_c = 0; __a64_v = 0;",
+
+kprog/formal/KProgFormal/ClightRefinement/Arm64Registers.lean:6-9
+6: /-- Physical origins for abstract Clight pointer blocks. None means unbound,
+7: not address zero. Establishing the map from a producer/native invocation and
+8: relating its ranges/permissions to native memory are separate obligations. -/
+9: abbrev PointerOrigins := CC.Block → Option (BitVec 64)
+
+kprog/formal/KProgFormal/ClightRefinement/Arm64Registers.lean:24-28
+24: def ValueRep (addresses : PointerOrigins) : CC.Val → BitVec 64 → Prop
+25:   | .Vlong bits, word => word = bits
+26:   | .Vptr block offset, word =>
+27:     ∃ base, addresses block = some base ∧ word = base + offset.setWidth 64
+28:   | _, _ => False
+
+kprog/formal/KProgFormal/Reference/Provenance.lean:25-30
+25: /-- ARM64_SIM_L_MATERIALIZE: STACK4 and RETURN10 use distinct origins. Other
+26: byte tags already carry their numeric bits. PC/labels are bound separately. -/
+27: def materialize (origins : Origins) (word : Word) (tag : Byte) : Word :=
+28:   if tag = 4 then word + origins.stack
+29:   else if tag = 10 then word + origins.returnAddress else word
+30: 

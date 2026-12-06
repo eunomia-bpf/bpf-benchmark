@@ -1,0 +1,2115 @@
+{
+  "request": "post-JJoagQ",
+  "source_commit": "7d1ffa7e5d87fea65775b2532edcb5900636adaf",
+  "shared_source_commit": "c0819fc9601914b48d78845b0b824ec3f540003f",
+  "kernel_source_commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+  "restored_candidate": "7d1ffa7e5d",
+  "retained_source": "5d8324c98e049a00ae456673f9b3b2c090f46cec",
+  "verify_source": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "P_sha256": "e32c7e96a80c4e19eaa0d91d4e869a70cfec2d629060b6e36ca767c2ec274734",
+  "B_sha256": "ae2a8e0346e3add0e60210a6f2b8a7f0eb1848b21d0f9eb5d5e600efc886e22d",
+  "shape": {
+    "name": "process_call_heap",
+    "map_type": 6,
+    "key_size": 4,
+    "value_size": 25632,
+    "max_entries": 1,
+    "map_flags": 0,
+    "value_offset": null
+  },
+  "relative_interval": [
+    152,
+    6299
+  ],
+  "P_result": "x2 = (H + 152 + delta + d + length) mod 2^64; d in [0,2047], length in [0,4096]",
+  "predicates": "PL = (bit63(x2) == 0); TBZ at P0x2fe4 tests the identical bit without an intervening x2 write",
+  "spill_instruction": 33792,
+  "first_refusal_instruction": 33804,
+  "sources": [
+    {
+      "path": "vendor/linux-framework/kernel/bpf/arraymap.c",
+      "source": "/workspaces/repository/vendor/linux-framework/kernel/bpf/arraymap.c",
+      "sha256": "5db997dc9c39b80d6f84ec6879048f00c54eb1f3f4faa83131d6abecc890d517",
+      "ranges": [
+        [
+          33,
+          46
+        ],
+        [
+          253,
+          262
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/kernel/bpf/syscall.c",
+      "source": "/workspaces/repository/vendor/linux-framework/kernel/bpf/syscall.c",
+      "sha256": "df4d48544144fe49d94cb42067fda80ddd3fc90916a2ee4eadf64d68a5b574cf",
+      "ranges": [
+        [
+          577,
+          588
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/mm/percpu.c",
+      "source": "/workspaces/repository/vendor/linux-framework/mm/percpu.c",
+      "sha256": "74f9accbf557ea5a759aa43afdc65aa2c4d74491bd951351975ffcba41dfb303",
+      "ranges": [
+        [
+          112,
+          129
+        ],
+        [
+          1891,
+          1906
+        ],
+        [
+          3314,
+          3322
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/include/linux/percpu-defs.h",
+      "source": "/workspaces/repository/vendor/linux-framework/include/linux/percpu-defs.h",
+      "sha256": "409b36b90d949956583fc786b55367eca4ae0d4078fe2f79418732fa133f3195",
+      "ranges": [
+        [
+          230,
+          256
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/mm/percpu-vm.c",
+      "source": "/workspaces/repository/vendor/linux-framework/mm/percpu-vm.c",
+      "sha256": "0347d692d6f04e218609b6f7b2887d2d38b602969cba9eb83f903644d4ddd75a",
+      "ranges": [
+        [
+          333,
+          355
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/mm/vmalloc.c",
+      "source": "/workspaces/repository/vendor/linux-framework/mm/vmalloc.c",
+      "sha256": "14d568ea5f12976fedadc341e0ca3eb2163c7952a6e8afbecba2ed5d8d5b835b",
+      "ranges": [
+        [
+          4883,
+          4888
+        ],
+        [
+          5024,
+          5044
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/mm/kasan/common.c",
+      "source": "/workspaces/repository/vendor/linux-framework/mm/kasan/common.c",
+      "sha256": "8fa966242e6122e42d53bdd95b70a58319d36643a85026a55ec88f938883fb37",
+      "ranges": [
+        [
+          581,
+          607
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/mm/kasan/shadow.c",
+      "source": "/workspaces/repository/vendor/linux-framework/mm/kasan/shadow.c",
+      "sha256": "bc807a77c08e67b87e7a4eb1247b1132a28ade2df6d66ac1c640625d7f00e4cb",
+      "ranges": [
+        [
+          613,
+          639
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/mm/kasan/sw_tags.c",
+      "source": "/workspaces/repository/vendor/linux-framework/mm/kasan/sw_tags.c",
+      "sha256": "3dc2dacb6dddf3be94da5aa71b63a70cf1187b59ecfa346180984b6b7a8c5b69",
+      "ranges": [
+        [
+          65,
+          73
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/mm/kasan/hw_tags.c",
+      "source": "/workspaces/repository/vendor/linux-framework/mm/kasan/hw_tags.c",
+      "sha256": "ca6cdb5d9b06350f9b95b56babe03de7cfc150cd19a0ae5c4a6c74c601332ec7",
+      "ranges": [
+        [
+          325,
+          353
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/include/linux/kasan.h",
+      "source": "/workspaces/repository/vendor/linux-framework/include/linux/kasan.h",
+      "sha256": "7fd25c8deada07bfba38efb85a68b32a7c2ba0d4ac279d91c241fabc427d55fe",
+      "ranges": [
+        [
+          615,
+          642
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/include/linux/kasan-tags.h",
+      "source": "/workspaces/repository/vendor/linux-framework/include/linux/kasan-tags.h",
+      "sha256": "bf08ef46a05060f9663849cfaee0de419d505e38c90da29c444893b02e5e2844",
+      "ranges": [
+        [
+          5,
+          13
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/arch/arm64/include/asm/memory.h",
+      "source": "/workspaces/repository/vendor/linux-framework/arch/arm64/include/asm/memory.h",
+      "sha256": "b93645d20a4c4aea25b6f0625ccd00a8827b01e65cf6f807abd0dc902b743474",
+      "ranges": [
+        [
+          287,
+          310
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/arch/arm64/include/asm/pgtable.h",
+      "source": "/workspaces/repository/vendor/linux-framework/arch/arm64/include/asm/pgtable.h",
+      "sha256": "8a7bffc5ba4cb165073360dfe81cf44e0ffd5ae4a1f2c4297da9164dec0d3c5e",
+      "ranges": [
+        [
+          20,
+          29
+        ]
+      ]
+    },
+    {
+      "path": "kprog/verify/gen.py",
+      "source": "/workspaces/repository/kprog/verify/gen.py",
+      "sha256": "278706d8c042ab456b2ecf29f18b219445ca98f879cb246adee20ab659d9b2f2",
+      "ranges": [
+        [
+          4,
+          6
+        ],
+        [
+          15,
+          22
+        ]
+      ]
+    },
+    {
+      "path": "kprog/arm64/trusted_specializer.py",
+      "source": "/workspaces/repository/kprog/arm64/trusted_specializer.py",
+      "sha256": "b58593dbf3b28f1f6e691c24daf0b31e4859c026ea39a2d01201b3cf76ec4e31",
+      "ranges": [
+        [
+          69,
+          76
+        ]
+      ]
+    },
+    {
+      "path": "kprog/verifier_shaping.py",
+      "source": "/var/tmp/kprog-worktrees/kprog-atetframe74/kprog/verifier_shaping.py",
+      "sha256": "b239725d13bb79e76061106bf0cb6d9ba8e84146c060f0ec3e078ba251233ce5",
+      "ranges": [
+        [
+          2662,
+          2672
+        ],
+        [
+          2715,
+          2722
+        ],
+        [
+          2775,
+          2785
+        ]
+      ]
+    },
+    {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64Registers.lean",
+      "source": "/workspaces/repository/kprog/formal/KProgFormal/ClightRefinement/Arm64Registers.lean",
+      "sha256": "b49fc2a167dcb24a1989f55179468210f90d6790553c40dc647cd436294fd212",
+      "ranges": [
+        [
+          6,
+          9
+        ],
+        [
+          24,
+          28
+        ]
+      ]
+    },
+    {
+      "path": "kprog/formal/KProgFormal/Reference/Provenance.lean",
+      "source": "/workspaces/repository/kprog/formal/KProgFormal/Reference/Provenance.lean",
+      "sha256": "c36e85defe3dd5a8969039954d64eb9b0a679c4a249adeac49fb95154032eed0",
+      "ranges": [
+        [
+          25,
+          30
+        ]
+      ]
+    }
+  ],
+  "context_sha256": "dd7ba333b763ede3d7a245a540488f82e18dd328ab7997d6ca9567bc581c6aea",
+  "context_keys": [
+    "app",
+    "attach_btf_id",
+    "expected_attach_type",
+    "globals",
+    "inner_shapes",
+    "maps",
+    "prog_type",
+    "request",
+    "simulator_program",
+    "verify_b_sha256"
+  ],
+  "target_binding_fields": [
+    "native_symbol",
+    "value_offset",
+    "map_type",
+    "value_size"
+  ],
+  "local_config": {
+    "path": "/workspaces/.agent-state/kprog-ck/build-arm64/.config",
+    "sha256": "29ec41dbd9a2c91e46dfd8b2fd5ad649fa0710fcafa80c67593ed406ba64e680",
+    "selected": [
+      "CONFIG_SMP=y",
+      "# CONFIG_ARM64_VA_BITS_39 is not set",
+      "CONFIG_ARM64_VA_BITS_48=y",
+      "# CONFIG_ARM64_VA_BITS_52 is not set",
+      "CONFIG_ARM64_VA_BITS=48",
+      "# CONFIG_KASAN is not set"
+    ],
+    "scope": "Local build configuration; not an authenticated configuration binding for this P invocation or the retained Spark load."
+  },
+  "conditional_high_bit_interval": [
+    "0x8000000000000000",
+    "0xffffffffffff9be0"
+  ],
+  "tag_domain": {
+    "min": 0,
+    "max": 253,
+    "bit63_zero_tags": 128,
+    "bit63_one_tags": 126
+  },
+  "tag_offset_checks": 1561592,
+  "coordinate_checks": 30,
+  "witnesses": [
+    {
+      "tag": 0,
+      "origin": "0xff800000000000",
+      "bit63": 0,
+      "first": "0xff800000000098",
+      "last": "0xff80000000189b"
+    },
+    {
+      "tag": 1,
+      "origin": "0x1ff800000000000",
+      "bit63": 0,
+      "first": "0x1ff800000000098",
+      "last": "0x1ff80000000189b"
+    },
+    {
+      "tag": 2,
+      "origin": "0x2ff800000000000",
+      "bit63": 0,
+      "first": "0x2ff800000000098",
+      "last": "0x2ff80000000189b"
+    },
+    {
+      "tag": 3,
+      "origin": "0x3ff800000000000",
+      "bit63": 0,
+      "first": "0x3ff800000000098",
+      "last": "0x3ff80000000189b"
+    },
+    {
+      "tag": 4,
+      "origin": "0x4ff800000000000",
+      "bit63": 0,
+      "first": "0x4ff800000000098",
+      "last": "0x4ff80000000189b"
+    },
+    {
+      "tag": 5,
+      "origin": "0x5ff800000000000",
+      "bit63": 0,
+      "first": "0x5ff800000000098",
+      "last": "0x5ff80000000189b"
+    },
+    {
+      "tag": 6,
+      "origin": "0x6ff800000000000",
+      "bit63": 0,
+      "first": "0x6ff800000000098",
+      "last": "0x6ff80000000189b"
+    },
+    {
+      "tag": 7,
+      "origin": "0x7ff800000000000",
+      "bit63": 0,
+      "first": "0x7ff800000000098",
+      "last": "0x7ff80000000189b"
+    },
+    {
+      "tag": 8,
+      "origin": "0x8ff800000000000",
+      "bit63": 0,
+      "first": "0x8ff800000000098",
+      "last": "0x8ff80000000189b"
+    },
+    {
+      "tag": 9,
+      "origin": "0x9ff800000000000",
+      "bit63": 0,
+      "first": "0x9ff800000000098",
+      "last": "0x9ff80000000189b"
+    },
+    {
+      "tag": 10,
+      "origin": "0xaff800000000000",
+      "bit63": 0,
+      "first": "0xaff800000000098",
+      "last": "0xaff80000000189b"
+    },
+    {
+      "tag": 11,
+      "origin": "0xbff800000000000",
+      "bit63": 0,
+      "first": "0xbff800000000098",
+      "last": "0xbff80000000189b"
+    },
+    {
+      "tag": 12,
+      "origin": "0xcff800000000000",
+      "bit63": 0,
+      "first": "0xcff800000000098",
+      "last": "0xcff80000000189b"
+    },
+    {
+      "tag": 13,
+      "origin": "0xdff800000000000",
+      "bit63": 0,
+      "first": "0xdff800000000098",
+      "last": "0xdff80000000189b"
+    },
+    {
+      "tag": 14,
+      "origin": "0xeff800000000000",
+      "bit63": 0,
+      "first": "0xeff800000000098",
+      "last": "0xeff80000000189b"
+    },
+    {
+      "tag": 15,
+      "origin": "0xfff800000000000",
+      "bit63": 0,
+      "first": "0xfff800000000098",
+      "last": "0xfff80000000189b"
+    },
+    {
+      "tag": 16,
+      "origin": "0x10ff800000000000",
+      "bit63": 0,
+      "first": "0x10ff800000000098",
+      "last": "0x10ff80000000189b"
+    },
+    {
+      "tag": 17,
+      "origin": "0x11ff800000000000",
+      "bit63": 0,
+      "first": "0x11ff800000000098",
+      "last": "0x11ff80000000189b"
+    },
+    {
+      "tag": 18,
+      "origin": "0x12ff800000000000",
+      "bit63": 0,
+      "first": "0x12ff800000000098",
+      "last": "0x12ff80000000189b"
+    },
+    {
+      "tag": 19,
+      "origin": "0x13ff800000000000",
+      "bit63": 0,
+      "first": "0x13ff800000000098",
+      "last": "0x13ff80000000189b"
+    },
+    {
+      "tag": 20,
+      "origin": "0x14ff800000000000",
+      "bit63": 0,
+      "first": "0x14ff800000000098",
+      "last": "0x14ff80000000189b"
+    },
+    {
+      "tag": 21,
+      "origin": "0x15ff800000000000",
+      "bit63": 0,
+      "first": "0x15ff800000000098",
+      "last": "0x15ff80000000189b"
+    },
+    {
+      "tag": 22,
+      "origin": "0x16ff800000000000",
+      "bit63": 0,
+      "first": "0x16ff800000000098",
+      "last": "0x16ff80000000189b"
+    },
+    {
+      "tag": 23,
+      "origin": "0x17ff800000000000",
+      "bit63": 0,
+      "first": "0x17ff800000000098",
+      "last": "0x17ff80000000189b"
+    },
+    {
+      "tag": 24,
+      "origin": "0x18ff800000000000",
+      "bit63": 0,
+      "first": "0x18ff800000000098",
+      "last": "0x18ff80000000189b"
+    },
+    {
+      "tag": 25,
+      "origin": "0x19ff800000000000",
+      "bit63": 0,
+      "first": "0x19ff800000000098",
+      "last": "0x19ff80000000189b"
+    },
+    {
+      "tag": 26,
+      "origin": "0x1aff800000000000",
+      "bit63": 0,
+      "first": "0x1aff800000000098",
+      "last": "0x1aff80000000189b"
+    },
+    {
+      "tag": 27,
+      "origin": "0x1bff800000000000",
+      "bit63": 0,
+      "first": "0x1bff800000000098",
+      "last": "0x1bff80000000189b"
+    },
+    {
+      "tag": 28,
+      "origin": "0x1cff800000000000",
+      "bit63": 0,
+      "first": "0x1cff800000000098",
+      "last": "0x1cff80000000189b"
+    },
+    {
+      "tag": 29,
+      "origin": "0x1dff800000000000",
+      "bit63": 0,
+      "first": "0x1dff800000000098",
+      "last": "0x1dff80000000189b"
+    },
+    {
+      "tag": 30,
+      "origin": "0x1eff800000000000",
+      "bit63": 0,
+      "first": "0x1eff800000000098",
+      "last": "0x1eff80000000189b"
+    },
+    {
+      "tag": 31,
+      "origin": "0x1fff800000000000",
+      "bit63": 0,
+      "first": "0x1fff800000000098",
+      "last": "0x1fff80000000189b"
+    },
+    {
+      "tag": 32,
+      "origin": "0x20ff800000000000",
+      "bit63": 0,
+      "first": "0x20ff800000000098",
+      "last": "0x20ff80000000189b"
+    },
+    {
+      "tag": 33,
+      "origin": "0x21ff800000000000",
+      "bit63": 0,
+      "first": "0x21ff800000000098",
+      "last": "0x21ff80000000189b"
+    },
+    {
+      "tag": 34,
+      "origin": "0x22ff800000000000",
+      "bit63": 0,
+      "first": "0x22ff800000000098",
+      "last": "0x22ff80000000189b"
+    },
+    {
+      "tag": 35,
+      "origin": "0x23ff800000000000",
+      "bit63": 0,
+      "first": "0x23ff800000000098",
+      "last": "0x23ff80000000189b"
+    },
+    {
+      "tag": 36,
+      "origin": "0x24ff800000000000",
+      "bit63": 0,
+      "first": "0x24ff800000000098",
+      "last": "0x24ff80000000189b"
+    },
+    {
+      "tag": 37,
+      "origin": "0x25ff800000000000",
+      "bit63": 0,
+      "first": "0x25ff800000000098",
+      "last": "0x25ff80000000189b"
+    },
+    {
+      "tag": 38,
+      "origin": "0x26ff800000000000",
+      "bit63": 0,
+      "first": "0x26ff800000000098",
+      "last": "0x26ff80000000189b"
+    },
+    {
+      "tag": 39,
+      "origin": "0x27ff800000000000",
+      "bit63": 0,
+      "first": "0x27ff800000000098",
+      "last": "0x27ff80000000189b"
+    },
+    {
+      "tag": 40,
+      "origin": "0x28ff800000000000",
+      "bit63": 0,
+      "first": "0x28ff800000000098",
+      "last": "0x28ff80000000189b"
+    },
+    {
+      "tag": 41,
+      "origin": "0x29ff800000000000",
+      "bit63": 0,
+      "first": "0x29ff800000000098",
+      "last": "0x29ff80000000189b"
+    },
+    {
+      "tag": 42,
+      "origin": "0x2aff800000000000",
+      "bit63": 0,
+      "first": "0x2aff800000000098",
+      "last": "0x2aff80000000189b"
+    },
+    {
+      "tag": 43,
+      "origin": "0x2bff800000000000",
+      "bit63": 0,
+      "first": "0x2bff800000000098",
+      "last": "0x2bff80000000189b"
+    },
+    {
+      "tag": 44,
+      "origin": "0x2cff800000000000",
+      "bit63": 0,
+      "first": "0x2cff800000000098",
+      "last": "0x2cff80000000189b"
+    },
+    {
+      "tag": 45,
+      "origin": "0x2dff800000000000",
+      "bit63": 0,
+      "first": "0x2dff800000000098",
+      "last": "0x2dff80000000189b"
+    },
+    {
+      "tag": 46,
+      "origin": "0x2eff800000000000",
+      "bit63": 0,
+      "first": "0x2eff800000000098",
+      "last": "0x2eff80000000189b"
+    },
+    {
+      "tag": 47,
+      "origin": "0x2fff800000000000",
+      "bit63": 0,
+      "first": "0x2fff800000000098",
+      "last": "0x2fff80000000189b"
+    },
+    {
+      "tag": 48,
+      "origin": "0x30ff800000000000",
+      "bit63": 0,
+      "first": "0x30ff800000000098",
+      "last": "0x30ff80000000189b"
+    },
+    {
+      "tag": 49,
+      "origin": "0x31ff800000000000",
+      "bit63": 0,
+      "first": "0x31ff800000000098",
+      "last": "0x31ff80000000189b"
+    },
+    {
+      "tag": 50,
+      "origin": "0x32ff800000000000",
+      "bit63": 0,
+      "first": "0x32ff800000000098",
+      "last": "0x32ff80000000189b"
+    },
+    {
+      "tag": 51,
+      "origin": "0x33ff800000000000",
+      "bit63": 0,
+      "first": "0x33ff800000000098",
+      "last": "0x33ff80000000189b"
+    },
+    {
+      "tag": 52,
+      "origin": "0x34ff800000000000",
+      "bit63": 0,
+      "first": "0x34ff800000000098",
+      "last": "0x34ff80000000189b"
+    },
+    {
+      "tag": 53,
+      "origin": "0x35ff800000000000",
+      "bit63": 0,
+      "first": "0x35ff800000000098",
+      "last": "0x35ff80000000189b"
+    },
+    {
+      "tag": 54,
+      "origin": "0x36ff800000000000",
+      "bit63": 0,
+      "first": "0x36ff800000000098",
+      "last": "0x36ff80000000189b"
+    },
+    {
+      "tag": 55,
+      "origin": "0x37ff800000000000",
+      "bit63": 0,
+      "first": "0x37ff800000000098",
+      "last": "0x37ff80000000189b"
+    },
+    {
+      "tag": 56,
+      "origin": "0x38ff800000000000",
+      "bit63": 0,
+      "first": "0x38ff800000000098",
+      "last": "0x38ff80000000189b"
+    },
+    {
+      "tag": 57,
+      "origin": "0x39ff800000000000",
+      "bit63": 0,
+      "first": "0x39ff800000000098",
+      "last": "0x39ff80000000189b"
+    },
+    {
+      "tag": 58,
+      "origin": "0x3aff800000000000",
+      "bit63": 0,
+      "first": "0x3aff800000000098",
+      "last": "0x3aff80000000189b"
+    },
+    {
+      "tag": 59,
+      "origin": "0x3bff800000000000",
+      "bit63": 0,
+      "first": "0x3bff800000000098",
+      "last": "0x3bff80000000189b"
+    },
+    {
+      "tag": 60,
+      "origin": "0x3cff800000000000",
+      "bit63": 0,
+      "first": "0x3cff800000000098",
+      "last": "0x3cff80000000189b"
+    },
+    {
+      "tag": 61,
+      "origin": "0x3dff800000000000",
+      "bit63": 0,
+      "first": "0x3dff800000000098",
+      "last": "0x3dff80000000189b"
+    },
+    {
+      "tag": 62,
+      "origin": "0x3eff800000000000",
+      "bit63": 0,
+      "first": "0x3eff800000000098",
+      "last": "0x3eff80000000189b"
+    },
+    {
+      "tag": 63,
+      "origin": "0x3fff800000000000",
+      "bit63": 0,
+      "first": "0x3fff800000000098",
+      "last": "0x3fff80000000189b"
+    },
+    {
+      "tag": 64,
+      "origin": "0x40ff800000000000",
+      "bit63": 0,
+      "first": "0x40ff800000000098",
+      "last": "0x40ff80000000189b"
+    },
+    {
+      "tag": 65,
+      "origin": "0x41ff800000000000",
+      "bit63": 0,
+      "first": "0x41ff800000000098",
+      "last": "0x41ff80000000189b"
+    },
+    {
+      "tag": 66,
+      "origin": "0x42ff800000000000",
+      "bit63": 0,
+      "first": "0x42ff800000000098",
+      "last": "0x42ff80000000189b"
+    },
+    {
+      "tag": 67,
+      "origin": "0x43ff800000000000",
+      "bit63": 0,
+      "first": "0x43ff800000000098",
+      "last": "0x43ff80000000189b"
+    },
+    {
+      "tag": 68,
+      "origin": "0x44ff800000000000",
+      "bit63": 0,
+      "first": "0x44ff800000000098",
+      "last": "0x44ff80000000189b"
+    },
+    {
+      "tag": 69,
+      "origin": "0x45ff800000000000",
+      "bit63": 0,
+      "first": "0x45ff800000000098",
+      "last": "0x45ff80000000189b"
+    },
+    {
+      "tag": 70,
+      "origin": "0x46ff800000000000",
+      "bit63": 0,
+      "first": "0x46ff800000000098",
+      "last": "0x46ff80000000189b"
+    },
+    {
+      "tag": 71,
+      "origin": "0x47ff800000000000",
+      "bit63": 0,
+      "first": "0x47ff800000000098",
+      "last": "0x47ff80000000189b"
+    },
+    {
+      "tag": 72,
+      "origin": "0x48ff800000000000",
+      "bit63": 0,
+      "first": "0x48ff800000000098",
+      "last": "0x48ff80000000189b"
+    },
+    {
+      "tag": 73,
+      "origin": "0x49ff800000000000",
+      "bit63": 0,
+      "first": "0x49ff800000000098",
+      "last": "0x49ff80000000189b"
+    },
+    {
+      "tag": 74,
+      "origin": "0x4aff800000000000",
+      "bit63": 0,
+      "first": "0x4aff800000000098",
+      "last": "0x4aff80000000189b"
+    },
+    {
+      "tag": 75,
+      "origin": "0x4bff800000000000",
+      "bit63": 0,
+      "first": "0x4bff800000000098",
+      "last": "0x4bff80000000189b"
+    },
+    {
+      "tag": 76,
+      "origin": "0x4cff800000000000",
+      "bit63": 0,
+      "first": "0x4cff800000000098",
+      "last": "0x4cff80000000189b"
+    },
+    {
+      "tag": 77,
+      "origin": "0x4dff800000000000",
+      "bit63": 0,
+      "first": "0x4dff800000000098",
+      "last": "0x4dff80000000189b"
+    },
+    {
+      "tag": 78,
+      "origin": "0x4eff800000000000",
+      "bit63": 0,
+      "first": "0x4eff800000000098",
+      "last": "0x4eff80000000189b"
+    },
+    {
+      "tag": 79,
+      "origin": "0x4fff800000000000",
+      "bit63": 0,
+      "first": "0x4fff800000000098",
+      "last": "0x4fff80000000189b"
+    },
+    {
+      "tag": 80,
+      "origin": "0x50ff800000000000",
+      "bit63": 0,
+      "first": "0x50ff800000000098",
+      "last": "0x50ff80000000189b"
+    },
+    {
+      "tag": 81,
+      "origin": "0x51ff800000000000",
+      "bit63": 0,
+      "first": "0x51ff800000000098",
+      "last": "0x51ff80000000189b"
+    },
+    {
+      "tag": 82,
+      "origin": "0x52ff800000000000",
+      "bit63": 0,
+      "first": "0x52ff800000000098",
+      "last": "0x52ff80000000189b"
+    },
+    {
+      "tag": 83,
+      "origin": "0x53ff800000000000",
+      "bit63": 0,
+      "first": "0x53ff800000000098",
+      "last": "0x53ff80000000189b"
+    },
+    {
+      "tag": 84,
+      "origin": "0x54ff800000000000",
+      "bit63": 0,
+      "first": "0x54ff800000000098",
+      "last": "0x54ff80000000189b"
+    },
+    {
+      "tag": 85,
+      "origin": "0x55ff800000000000",
+      "bit63": 0,
+      "first": "0x55ff800000000098",
+      "last": "0x55ff80000000189b"
+    },
+    {
+      "tag": 86,
+      "origin": "0x56ff800000000000",
+      "bit63": 0,
+      "first": "0x56ff800000000098",
+      "last": "0x56ff80000000189b"
+    },
+    {
+      "tag": 87,
+      "origin": "0x57ff800000000000",
+      "bit63": 0,
+      "first": "0x57ff800000000098",
+      "last": "0x57ff80000000189b"
+    },
+    {
+      "tag": 88,
+      "origin": "0x58ff800000000000",
+      "bit63": 0,
+      "first": "0x58ff800000000098",
+      "last": "0x58ff80000000189b"
+    },
+    {
+      "tag": 89,
+      "origin": "0x59ff800000000000",
+      "bit63": 0,
+      "first": "0x59ff800000000098",
+      "last": "0x59ff80000000189b"
+    },
+    {
+      "tag": 90,
+      "origin": "0x5aff800000000000",
+      "bit63": 0,
+      "first": "0x5aff800000000098",
+      "last": "0x5aff80000000189b"
+    },
+    {
+      "tag": 91,
+      "origin": "0x5bff800000000000",
+      "bit63": 0,
+      "first": "0x5bff800000000098",
+      "last": "0x5bff80000000189b"
+    },
+    {
+      "tag": 92,
+      "origin": "0x5cff800000000000",
+      "bit63": 0,
+      "first": "0x5cff800000000098",
+      "last": "0x5cff80000000189b"
+    },
+    {
+      "tag": 93,
+      "origin": "0x5dff800000000000",
+      "bit63": 0,
+      "first": "0x5dff800000000098",
+      "last": "0x5dff80000000189b"
+    },
+    {
+      "tag": 94,
+      "origin": "0x5eff800000000000",
+      "bit63": 0,
+      "first": "0x5eff800000000098",
+      "last": "0x5eff80000000189b"
+    },
+    {
+      "tag": 95,
+      "origin": "0x5fff800000000000",
+      "bit63": 0,
+      "first": "0x5fff800000000098",
+      "last": "0x5fff80000000189b"
+    },
+    {
+      "tag": 96,
+      "origin": "0x60ff800000000000",
+      "bit63": 0,
+      "first": "0x60ff800000000098",
+      "last": "0x60ff80000000189b"
+    },
+    {
+      "tag": 97,
+      "origin": "0x61ff800000000000",
+      "bit63": 0,
+      "first": "0x61ff800000000098",
+      "last": "0x61ff80000000189b"
+    },
+    {
+      "tag": 98,
+      "origin": "0x62ff800000000000",
+      "bit63": 0,
+      "first": "0x62ff800000000098",
+      "last": "0x62ff80000000189b"
+    },
+    {
+      "tag": 99,
+      "origin": "0x63ff800000000000",
+      "bit63": 0,
+      "first": "0x63ff800000000098",
+      "last": "0x63ff80000000189b"
+    },
+    {
+      "tag": 100,
+      "origin": "0x64ff800000000000",
+      "bit63": 0,
+      "first": "0x64ff800000000098",
+      "last": "0x64ff80000000189b"
+    },
+    {
+      "tag": 101,
+      "origin": "0x65ff800000000000",
+      "bit63": 0,
+      "first": "0x65ff800000000098",
+      "last": "0x65ff80000000189b"
+    },
+    {
+      "tag": 102,
+      "origin": "0x66ff800000000000",
+      "bit63": 0,
+      "first": "0x66ff800000000098",
+      "last": "0x66ff80000000189b"
+    },
+    {
+      "tag": 103,
+      "origin": "0x67ff800000000000",
+      "bit63": 0,
+      "first": "0x67ff800000000098",
+      "last": "0x67ff80000000189b"
+    },
+    {
+      "tag": 104,
+      "origin": "0x68ff800000000000",
+      "bit63": 0,
+      "first": "0x68ff800000000098",
+      "last": "0x68ff80000000189b"
+    },
+    {
+      "tag": 105,
+      "origin": "0x69ff800000000000",
+      "bit63": 0,
+      "first": "0x69ff800000000098",
+      "last": "0x69ff80000000189b"
+    },
+    {
+      "tag": 106,
+      "origin": "0x6aff800000000000",
+      "bit63": 0,
+      "first": "0x6aff800000000098",
+      "last": "0x6aff80000000189b"
+    },
+    {
+      "tag": 107,
+      "origin": "0x6bff800000000000",
+      "bit63": 0,
+      "first": "0x6bff800000000098",
+      "last": "0x6bff80000000189b"
+    },
+    {
+      "tag": 108,
+      "origin": "0x6cff800000000000",
+      "bit63": 0,
+      "first": "0x6cff800000000098",
+      "last": "0x6cff80000000189b"
+    },
+    {
+      "tag": 109,
+      "origin": "0x6dff800000000000",
+      "bit63": 0,
+      "first": "0x6dff800000000098",
+      "last": "0x6dff80000000189b"
+    },
+    {
+      "tag": 110,
+      "origin": "0x6eff800000000000",
+      "bit63": 0,
+      "first": "0x6eff800000000098",
+      "last": "0x6eff80000000189b"
+    },
+    {
+      "tag": 111,
+      "origin": "0x6fff800000000000",
+      "bit63": 0,
+      "first": "0x6fff800000000098",
+      "last": "0x6fff80000000189b"
+    },
+    {
+      "tag": 112,
+      "origin": "0x70ff800000000000",
+      "bit63": 0,
+      "first": "0x70ff800000000098",
+      "last": "0x70ff80000000189b"
+    },
+    {
+      "tag": 113,
+      "origin": "0x71ff800000000000",
+      "bit63": 0,
+      "first": "0x71ff800000000098",
+      "last": "0x71ff80000000189b"
+    },
+    {
+      "tag": 114,
+      "origin": "0x72ff800000000000",
+      "bit63": 0,
+      "first": "0x72ff800000000098",
+      "last": "0x72ff80000000189b"
+    },
+    {
+      "tag": 115,
+      "origin": "0x73ff800000000000",
+      "bit63": 0,
+      "first": "0x73ff800000000098",
+      "last": "0x73ff80000000189b"
+    },
+    {
+      "tag": 116,
+      "origin": "0x74ff800000000000",
+      "bit63": 0,
+      "first": "0x74ff800000000098",
+      "last": "0x74ff80000000189b"
+    },
+    {
+      "tag": 117,
+      "origin": "0x75ff800000000000",
+      "bit63": 0,
+      "first": "0x75ff800000000098",
+      "last": "0x75ff80000000189b"
+    },
+    {
+      "tag": 118,
+      "origin": "0x76ff800000000000",
+      "bit63": 0,
+      "first": "0x76ff800000000098",
+      "last": "0x76ff80000000189b"
+    },
+    {
+      "tag": 119,
+      "origin": "0x77ff800000000000",
+      "bit63": 0,
+      "first": "0x77ff800000000098",
+      "last": "0x77ff80000000189b"
+    },
+    {
+      "tag": 120,
+      "origin": "0x78ff800000000000",
+      "bit63": 0,
+      "first": "0x78ff800000000098",
+      "last": "0x78ff80000000189b"
+    },
+    {
+      "tag": 121,
+      "origin": "0x79ff800000000000",
+      "bit63": 0,
+      "first": "0x79ff800000000098",
+      "last": "0x79ff80000000189b"
+    },
+    {
+      "tag": 122,
+      "origin": "0x7aff800000000000",
+      "bit63": 0,
+      "first": "0x7aff800000000098",
+      "last": "0x7aff80000000189b"
+    },
+    {
+      "tag": 123,
+      "origin": "0x7bff800000000000",
+      "bit63": 0,
+      "first": "0x7bff800000000098",
+      "last": "0x7bff80000000189b"
+    },
+    {
+      "tag": 124,
+      "origin": "0x7cff800000000000",
+      "bit63": 0,
+      "first": "0x7cff800000000098",
+      "last": "0x7cff80000000189b"
+    },
+    {
+      "tag": 125,
+      "origin": "0x7dff800000000000",
+      "bit63": 0,
+      "first": "0x7dff800000000098",
+      "last": "0x7dff80000000189b"
+    },
+    {
+      "tag": 126,
+      "origin": "0x7eff800000000000",
+      "bit63": 0,
+      "first": "0x7eff800000000098",
+      "last": "0x7eff80000000189b"
+    },
+    {
+      "tag": 127,
+      "origin": "0x7fff800000000000",
+      "bit63": 0,
+      "first": "0x7fff800000000098",
+      "last": "0x7fff80000000189b"
+    },
+    {
+      "tag": 128,
+      "origin": "0x80ff800000000000",
+      "bit63": 1,
+      "first": "0x80ff800000000098",
+      "last": "0x80ff80000000189b"
+    },
+    {
+      "tag": 129,
+      "origin": "0x81ff800000000000",
+      "bit63": 1,
+      "first": "0x81ff800000000098",
+      "last": "0x81ff80000000189b"
+    },
+    {
+      "tag": 130,
+      "origin": "0x82ff800000000000",
+      "bit63": 1,
+      "first": "0x82ff800000000098",
+      "last": "0x82ff80000000189b"
+    },
+    {
+      "tag": 131,
+      "origin": "0x83ff800000000000",
+      "bit63": 1,
+      "first": "0x83ff800000000098",
+      "last": "0x83ff80000000189b"
+    },
+    {
+      "tag": 132,
+      "origin": "0x84ff800000000000",
+      "bit63": 1,
+      "first": "0x84ff800000000098",
+      "last": "0x84ff80000000189b"
+    },
+    {
+      "tag": 133,
+      "origin": "0x85ff800000000000",
+      "bit63": 1,
+      "first": "0x85ff800000000098",
+      "last": "0x85ff80000000189b"
+    },
+    {
+      "tag": 134,
+      "origin": "0x86ff800000000000",
+      "bit63": 1,
+      "first": "0x86ff800000000098",
+      "last": "0x86ff80000000189b"
+    },
+    {
+      "tag": 135,
+      "origin": "0x87ff800000000000",
+      "bit63": 1,
+      "first": "0x87ff800000000098",
+      "last": "0x87ff80000000189b"
+    },
+    {
+      "tag": 136,
+      "origin": "0x88ff800000000000",
+      "bit63": 1,
+      "first": "0x88ff800000000098",
+      "last": "0x88ff80000000189b"
+    },
+    {
+      "tag": 137,
+      "origin": "0x89ff800000000000",
+      "bit63": 1,
+      "first": "0x89ff800000000098",
+      "last": "0x89ff80000000189b"
+    },
+    {
+      "tag": 138,
+      "origin": "0x8aff800000000000",
+      "bit63": 1,
+      "first": "0x8aff800000000098",
+      "last": "0x8aff80000000189b"
+    },
+    {
+      "tag": 139,
+      "origin": "0x8bff800000000000",
+      "bit63": 1,
+      "first": "0x8bff800000000098",
+      "last": "0x8bff80000000189b"
+    },
+    {
+      "tag": 140,
+      "origin": "0x8cff800000000000",
+      "bit63": 1,
+      "first": "0x8cff800000000098",
+      "last": "0x8cff80000000189b"
+    },
+    {
+      "tag": 141,
+      "origin": "0x8dff800000000000",
+      "bit63": 1,
+      "first": "0x8dff800000000098",
+      "last": "0x8dff80000000189b"
+    },
+    {
+      "tag": 142,
+      "origin": "0x8eff800000000000",
+      "bit63": 1,
+      "first": "0x8eff800000000098",
+      "last": "0x8eff80000000189b"
+    },
+    {
+      "tag": 143,
+      "origin": "0x8fff800000000000",
+      "bit63": 1,
+      "first": "0x8fff800000000098",
+      "last": "0x8fff80000000189b"
+    },
+    {
+      "tag": 144,
+      "origin": "0x90ff800000000000",
+      "bit63": 1,
+      "first": "0x90ff800000000098",
+      "last": "0x90ff80000000189b"
+    },
+    {
+      "tag": 145,
+      "origin": "0x91ff800000000000",
+      "bit63": 1,
+      "first": "0x91ff800000000098",
+      "last": "0x91ff80000000189b"
+    },
+    {
+      "tag": 146,
+      "origin": "0x92ff800000000000",
+      "bit63": 1,
+      "first": "0x92ff800000000098",
+      "last": "0x92ff80000000189b"
+    },
+    {
+      "tag": 147,
+      "origin": "0x93ff800000000000",
+      "bit63": 1,
+      "first": "0x93ff800000000098",
+      "last": "0x93ff80000000189b"
+    },
+    {
+      "tag": 148,
+      "origin": "0x94ff800000000000",
+      "bit63": 1,
+      "first": "0x94ff800000000098",
+      "last": "0x94ff80000000189b"
+    },
+    {
+      "tag": 149,
+      "origin": "0x95ff800000000000",
+      "bit63": 1,
+      "first": "0x95ff800000000098",
+      "last": "0x95ff80000000189b"
+    },
+    {
+      "tag": 150,
+      "origin": "0x96ff800000000000",
+      "bit63": 1,
+      "first": "0x96ff800000000098",
+      "last": "0x96ff80000000189b"
+    },
+    {
+      "tag": 151,
+      "origin": "0x97ff800000000000",
+      "bit63": 1,
+      "first": "0x97ff800000000098",
+      "last": "0x97ff80000000189b"
+    },
+    {
+      "tag": 152,
+      "origin": "0x98ff800000000000",
+      "bit63": 1,
+      "first": "0x98ff800000000098",
+      "last": "0x98ff80000000189b"
+    },
+    {
+      "tag": 153,
+      "origin": "0x99ff800000000000",
+      "bit63": 1,
+      "first": "0x99ff800000000098",
+      "last": "0x99ff80000000189b"
+    },
+    {
+      "tag": 154,
+      "origin": "0x9aff800000000000",
+      "bit63": 1,
+      "first": "0x9aff800000000098",
+      "last": "0x9aff80000000189b"
+    },
+    {
+      "tag": 155,
+      "origin": "0x9bff800000000000",
+      "bit63": 1,
+      "first": "0x9bff800000000098",
+      "last": "0x9bff80000000189b"
+    },
+    {
+      "tag": 156,
+      "origin": "0x9cff800000000000",
+      "bit63": 1,
+      "first": "0x9cff800000000098",
+      "last": "0x9cff80000000189b"
+    },
+    {
+      "tag": 157,
+      "origin": "0x9dff800000000000",
+      "bit63": 1,
+      "first": "0x9dff800000000098",
+      "last": "0x9dff80000000189b"
+    },
+    {
+      "tag": 158,
+      "origin": "0x9eff800000000000",
+      "bit63": 1,
+      "first": "0x9eff800000000098",
+      "last": "0x9eff80000000189b"
+    },
+    {
+      "tag": 159,
+      "origin": "0x9fff800000000000",
+      "bit63": 1,
+      "first": "0x9fff800000000098",
+      "last": "0x9fff80000000189b"
+    },
+    {
+      "tag": 160,
+      "origin": "0xa0ff800000000000",
+      "bit63": 1,
+      "first": "0xa0ff800000000098",
+      "last": "0xa0ff80000000189b"
+    },
+    {
+      "tag": 161,
+      "origin": "0xa1ff800000000000",
+      "bit63": 1,
+      "first": "0xa1ff800000000098",
+      "last": "0xa1ff80000000189b"
+    },
+    {
+      "tag": 162,
+      "origin": "0xa2ff800000000000",
+      "bit63": 1,
+      "first": "0xa2ff800000000098",
+      "last": "0xa2ff80000000189b"
+    },
+    {
+      "tag": 163,
+      "origin": "0xa3ff800000000000",
+      "bit63": 1,
+      "first": "0xa3ff800000000098",
+      "last": "0xa3ff80000000189b"
+    },
+    {
+      "tag": 164,
+      "origin": "0xa4ff800000000000",
+      "bit63": 1,
+      "first": "0xa4ff800000000098",
+      "last": "0xa4ff80000000189b"
+    },
+    {
+      "tag": 165,
+      "origin": "0xa5ff800000000000",
+      "bit63": 1,
+      "first": "0xa5ff800000000098",
+      "last": "0xa5ff80000000189b"
+    },
+    {
+      "tag": 166,
+      "origin": "0xa6ff800000000000",
+      "bit63": 1,
+      "first": "0xa6ff800000000098",
+      "last": "0xa6ff80000000189b"
+    },
+    {
+      "tag": 167,
+      "origin": "0xa7ff800000000000",
+      "bit63": 1,
+      "first": "0xa7ff800000000098",
+      "last": "0xa7ff80000000189b"
+    },
+    {
+      "tag": 168,
+      "origin": "0xa8ff800000000000",
+      "bit63": 1,
+      "first": "0xa8ff800000000098",
+      "last": "0xa8ff80000000189b"
+    },
+    {
+      "tag": 169,
+      "origin": "0xa9ff800000000000",
+      "bit63": 1,
+      "first": "0xa9ff800000000098",
+      "last": "0xa9ff80000000189b"
+    },
+    {
+      "tag": 170,
+      "origin": "0xaaff800000000000",
+      "bit63": 1,
+      "first": "0xaaff800000000098",
+      "last": "0xaaff80000000189b"
+    },
+    {
+      "tag": 171,
+      "origin": "0xabff800000000000",
+      "bit63": 1,
+      "first": "0xabff800000000098",
+      "last": "0xabff80000000189b"
+    },
+    {
+      "tag": 172,
+      "origin": "0xacff800000000000",
+      "bit63": 1,
+      "first": "0xacff800000000098",
+      "last": "0xacff80000000189b"
+    },
+    {
+      "tag": 173,
+      "origin": "0xadff800000000000",
+      "bit63": 1,
+      "first": "0xadff800000000098",
+      "last": "0xadff80000000189b"
+    },
+    {
+      "tag": 174,
+      "origin": "0xaeff800000000000",
+      "bit63": 1,
+      "first": "0xaeff800000000098",
+      "last": "0xaeff80000000189b"
+    },
+    {
+      "tag": 175,
+      "origin": "0xafff800000000000",
+      "bit63": 1,
+      "first": "0xafff800000000098",
+      "last": "0xafff80000000189b"
+    },
+    {
+      "tag": 176,
+      "origin": "0xb0ff800000000000",
+      "bit63": 1,
+      "first": "0xb0ff800000000098",
+      "last": "0xb0ff80000000189b"
+    },
+    {
+      "tag": 177,
+      "origin": "0xb1ff800000000000",
+      "bit63": 1,
+      "first": "0xb1ff800000000098",
+      "last": "0xb1ff80000000189b"
+    },
+    {
+      "tag": 178,
+      "origin": "0xb2ff800000000000",
+      "bit63": 1,
+      "first": "0xb2ff800000000098",
+      "last": "0xb2ff80000000189b"
+    },
+    {
+      "tag": 179,
+      "origin": "0xb3ff800000000000",
+      "bit63": 1,
+      "first": "0xb3ff800000000098",
+      "last": "0xb3ff80000000189b"
+    },
+    {
+      "tag": 180,
+      "origin": "0xb4ff800000000000",
+      "bit63": 1,
+      "first": "0xb4ff800000000098",
+      "last": "0xb4ff80000000189b"
+    },
+    {
+      "tag": 181,
+      "origin": "0xb5ff800000000000",
+      "bit63": 1,
+      "first": "0xb5ff800000000098",
+      "last": "0xb5ff80000000189b"
+    },
+    {
+      "tag": 182,
+      "origin": "0xb6ff800000000000",
+      "bit63": 1,
+      "first": "0xb6ff800000000098",
+      "last": "0xb6ff80000000189b"
+    },
+    {
+      "tag": 183,
+      "origin": "0xb7ff800000000000",
+      "bit63": 1,
+      "first": "0xb7ff800000000098",
+      "last": "0xb7ff80000000189b"
+    },
+    {
+      "tag": 184,
+      "origin": "0xb8ff800000000000",
+      "bit63": 1,
+      "first": "0xb8ff800000000098",
+      "last": "0xb8ff80000000189b"
+    },
+    {
+      "tag": 185,
+      "origin": "0xb9ff800000000000",
+      "bit63": 1,
+      "first": "0xb9ff800000000098",
+      "last": "0xb9ff80000000189b"
+    },
+    {
+      "tag": 186,
+      "origin": "0xbaff800000000000",
+      "bit63": 1,
+      "first": "0xbaff800000000098",
+      "last": "0xbaff80000000189b"
+    },
+    {
+      "tag": 187,
+      "origin": "0xbbff800000000000",
+      "bit63": 1,
+      "first": "0xbbff800000000098",
+      "last": "0xbbff80000000189b"
+    },
+    {
+      "tag": 188,
+      "origin": "0xbcff800000000000",
+      "bit63": 1,
+      "first": "0xbcff800000000098",
+      "last": "0xbcff80000000189b"
+    },
+    {
+      "tag": 189,
+      "origin": "0xbdff800000000000",
+      "bit63": 1,
+      "first": "0xbdff800000000098",
+      "last": "0xbdff80000000189b"
+    },
+    {
+      "tag": 190,
+      "origin": "0xbeff800000000000",
+      "bit63": 1,
+      "first": "0xbeff800000000098",
+      "last": "0xbeff80000000189b"
+    },
+    {
+      "tag": 191,
+      "origin": "0xbfff800000000000",
+      "bit63": 1,
+      "first": "0xbfff800000000098",
+      "last": "0xbfff80000000189b"
+    },
+    {
+      "tag": 192,
+      "origin": "0xc0ff800000000000",
+      "bit63": 1,
+      "first": "0xc0ff800000000098",
+      "last": "0xc0ff80000000189b"
+    },
+    {
+      "tag": 193,
+      "origin": "0xc1ff800000000000",
+      "bit63": 1,
+      "first": "0xc1ff800000000098",
+      "last": "0xc1ff80000000189b"
+    },
+    {
+      "tag": 194,
+      "origin": "0xc2ff800000000000",
+      "bit63": 1,
+      "first": "0xc2ff800000000098",
+      "last": "0xc2ff80000000189b"
+    },
+    {
+      "tag": 195,
+      "origin": "0xc3ff800000000000",
+      "bit63": 1,
+      "first": "0xc3ff800000000098",
+      "last": "0xc3ff80000000189b"
+    },
+    {
+      "tag": 196,
+      "origin": "0xc4ff800000000000",
+      "bit63": 1,
+      "first": "0xc4ff800000000098",
+      "last": "0xc4ff80000000189b"
+    },
+    {
+      "tag": 197,
+      "origin": "0xc5ff800000000000",
+      "bit63": 1,
+      "first": "0xc5ff800000000098",
+      "last": "0xc5ff80000000189b"
+    },
+    {
+      "tag": 198,
+      "origin": "0xc6ff800000000000",
+      "bit63": 1,
+      "first": "0xc6ff800000000098",
+      "last": "0xc6ff80000000189b"
+    },
+    {
+      "tag": 199,
+      "origin": "0xc7ff800000000000",
+      "bit63": 1,
+      "first": "0xc7ff800000000098",
+      "last": "0xc7ff80000000189b"
+    },
+    {
+      "tag": 200,
+      "origin": "0xc8ff800000000000",
+      "bit63": 1,
+      "first": "0xc8ff800000000098",
+      "last": "0xc8ff80000000189b"
+    },
+    {
+      "tag": 201,
+      "origin": "0xc9ff800000000000",
+      "bit63": 1,
+      "first": "0xc9ff800000000098",
+      "last": "0xc9ff80000000189b"
+    },
+    {
+      "tag": 202,
+      "origin": "0xcaff800000000000",
+      "bit63": 1,
+      "first": "0xcaff800000000098",
+      "last": "0xcaff80000000189b"
+    },
+    {
+      "tag": 203,
+      "origin": "0xcbff800000000000",
+      "bit63": 1,
+      "first": "0xcbff800000000098",
+      "last": "0xcbff80000000189b"
+    },
+    {
+      "tag": 204,
+      "origin": "0xccff800000000000",
+      "bit63": 1,
+      "first": "0xccff800000000098",
+      "last": "0xccff80000000189b"
+    },
+    {
+      "tag": 205,
+      "origin": "0xcdff800000000000",
+      "bit63": 1,
+      "first": "0xcdff800000000098",
+      "last": "0xcdff80000000189b"
+    },
+    {
+      "tag": 206,
+      "origin": "0xceff800000000000",
+      "bit63": 1,
+      "first": "0xceff800000000098",
+      "last": "0xceff80000000189b"
+    },
+    {
+      "tag": 207,
+      "origin": "0xcfff800000000000",
+      "bit63": 1,
+      "first": "0xcfff800000000098",
+      "last": "0xcfff80000000189b"
+    },
+    {
+      "tag": 208,
+      "origin": "0xd0ff800000000000",
+      "bit63": 1,
+      "first": "0xd0ff800000000098",
+      "last": "0xd0ff80000000189b"
+    },
+    {
+      "tag": 209,
+      "origin": "0xd1ff800000000000",
+      "bit63": 1,
+      "first": "0xd1ff800000000098",
+      "last": "0xd1ff80000000189b"
+    },
+    {
+      "tag": 210,
+      "origin": "0xd2ff800000000000",
+      "bit63": 1,
+      "first": "0xd2ff800000000098",
+      "last": "0xd2ff80000000189b"
+    },
+    {
+      "tag": 211,
+      "origin": "0xd3ff800000000000",
+      "bit63": 1,
+      "first": "0xd3ff800000000098",
+      "last": "0xd3ff80000000189b"
+    },
+    {
+      "tag": 212,
+      "origin": "0xd4ff800000000000",
+      "bit63": 1,
+      "first": "0xd4ff800000000098",
+      "last": "0xd4ff80000000189b"
+    },
+    {
+      "tag": 213,
+      "origin": "0xd5ff800000000000",
+      "bit63": 1,
+      "first": "0xd5ff800000000098",
+      "last": "0xd5ff80000000189b"
+    },
+    {
+      "tag": 214,
+      "origin": "0xd6ff800000000000",
+      "bit63": 1,
+      "first": "0xd6ff800000000098",
+      "last": "0xd6ff80000000189b"
+    },
+    {
+      "tag": 215,
+      "origin": "0xd7ff800000000000",
+      "bit63": 1,
+      "first": "0xd7ff800000000098",
+      "last": "0xd7ff80000000189b"
+    },
+    {
+      "tag": 216,
+      "origin": "0xd8ff800000000000",
+      "bit63": 1,
+      "first": "0xd8ff800000000098",
+      "last": "0xd8ff80000000189b"
+    },
+    {
+      "tag": 217,
+      "origin": "0xd9ff800000000000",
+      "bit63": 1,
+      "first": "0xd9ff800000000098",
+      "last": "0xd9ff80000000189b"
+    },
+    {
+      "tag": 218,
+      "origin": "0xdaff800000000000",
+      "bit63": 1,
+      "first": "0xdaff800000000098",
+      "last": "0xdaff80000000189b"
+    },
+    {
+      "tag": 219,
+      "origin": "0xdbff800000000000",
+      "bit63": 1,
+      "first": "0xdbff800000000098",
+      "last": "0xdbff80000000189b"
+    },
+    {
+      "tag": 220,
+      "origin": "0xdcff800000000000",
+      "bit63": 1,
+      "first": "0xdcff800000000098",
+      "last": "0xdcff80000000189b"
+    },
+    {
+      "tag": 221,
+      "origin": "0xddff800000000000",
+      "bit63": 1,
+      "first": "0xddff800000000098",
+      "last": "0xddff80000000189b"
+    },
+    {
+      "tag": 222,
+      "origin": "0xdeff800000000000",
+      "bit63": 1,
+      "first": "0xdeff800000000098",
+      "last": "0xdeff80000000189b"
+    },
+    {
+      "tag": 223,
+      "origin": "0xdfff800000000000",
+      "bit63": 1,
+      "first": "0xdfff800000000098",
+      "last": "0xdfff80000000189b"
+    },
+    {
+      "tag": 224,
+      "origin": "0xe0ff800000000000",
+      "bit63": 1,
+      "first": "0xe0ff800000000098",
+      "last": "0xe0ff80000000189b"
+    },
+    {
+      "tag": 225,
+      "origin": "0xe1ff800000000000",
+      "bit63": 1,
+      "first": "0xe1ff800000000098",
+      "last": "0xe1ff80000000189b"
+    },
+    {
+      "tag": 226,
+      "origin": "0xe2ff800000000000",
+      "bit63": 1,
+      "first": "0xe2ff800000000098",
+      "last": "0xe2ff80000000189b"
+    },
+    {
+      "tag": 227,
+      "origin": "0xe3ff800000000000",
+      "bit63": 1,
+      "first": "0xe3ff800000000098",
+      "last": "0xe3ff80000000189b"
+    },
+    {
+      "tag": 228,
+      "origin": "0xe4ff800000000000",
+      "bit63": 1,
+      "first": "0xe4ff800000000098",
+      "last": "0xe4ff80000000189b"
+    },
+    {
+      "tag": 229,
+      "origin": "0xe5ff800000000000",
+      "bit63": 1,
+      "first": "0xe5ff800000000098",
+      "last": "0xe5ff80000000189b"
+    },
+    {
+      "tag": 230,
+      "origin": "0xe6ff800000000000",
+      "bit63": 1,
+      "first": "0xe6ff800000000098",
+      "last": "0xe6ff80000000189b"
+    },
+    {
+      "tag": 231,
+      "origin": "0xe7ff800000000000",
+      "bit63": 1,
+      "first": "0xe7ff800000000098",
+      "last": "0xe7ff80000000189b"
+    },
+    {
+      "tag": 232,
+      "origin": "0xe8ff800000000000",
+      "bit63": 1,
+      "first": "0xe8ff800000000098",
+      "last": "0xe8ff80000000189b"
+    },
+    {
+      "tag": 233,
+      "origin": "0xe9ff800000000000",
+      "bit63": 1,
+      "first": "0xe9ff800000000098",
+      "last": "0xe9ff80000000189b"
+    },
+    {
+      "tag": 234,
+      "origin": "0xeaff800000000000",
+      "bit63": 1,
+      "first": "0xeaff800000000098",
+      "last": "0xeaff80000000189b"
+    },
+    {
+      "tag": 235,
+      "origin": "0xebff800000000000",
+      "bit63": 1,
+      "first": "0xebff800000000098",
+      "last": "0xebff80000000189b"
+    },
+    {
+      "tag": 236,
+      "origin": "0xecff800000000000",
+      "bit63": 1,
+      "first": "0xecff800000000098",
+      "last": "0xecff80000000189b"
+    },
+    {
+      "tag": 237,
+      "origin": "0xedff800000000000",
+      "bit63": 1,
+      "first": "0xedff800000000098",
+      "last": "0xedff80000000189b"
+    },
+    {
+      "tag": 238,
+      "origin": "0xeeff800000000000",
+      "bit63": 1,
+      "first": "0xeeff800000000098",
+      "last": "0xeeff80000000189b"
+    },
+    {
+      "tag": 239,
+      "origin": "0xefff800000000000",
+      "bit63": 1,
+      "first": "0xefff800000000098",
+      "last": "0xefff80000000189b"
+    },
+    {
+      "tag": 240,
+      "origin": "0xf0ff800000000000",
+      "bit63": 1,
+      "first": "0xf0ff800000000098",
+      "last": "0xf0ff80000000189b"
+    },
+    {
+      "tag": 241,
+      "origin": "0xf1ff800000000000",
+      "bit63": 1,
+      "first": "0xf1ff800000000098",
+      "last": "0xf1ff80000000189b"
+    },
+    {
+      "tag": 242,
+      "origin": "0xf2ff800000000000",
+      "bit63": 1,
+      "first": "0xf2ff800000000098",
+      "last": "0xf2ff80000000189b"
+    },
+    {
+      "tag": 243,
+      "origin": "0xf3ff800000000000",
+      "bit63": 1,
+      "first": "0xf3ff800000000098",
+      "last": "0xf3ff80000000189b"
+    },
+    {
+      "tag": 244,
+      "origin": "0xf4ff800000000000",
+      "bit63": 1,
+      "first": "0xf4ff800000000098",
+      "last": "0xf4ff80000000189b"
+    },
+    {
+      "tag": 245,
+      "origin": "0xf5ff800000000000",
+      "bit63": 1,
+      "first": "0xf5ff800000000098",
+      "last": "0xf5ff80000000189b"
+    },
+    {
+      "tag": 246,
+      "origin": "0xf6ff800000000000",
+      "bit63": 1,
+      "first": "0xf6ff800000000098",
+      "last": "0xf6ff80000000189b"
+    },
+    {
+      "tag": 247,
+      "origin": "0xf7ff800000000000",
+      "bit63": 1,
+      "first": "0xf7ff800000000098",
+      "last": "0xf7ff80000000189b"
+    },
+    {
+      "tag": 248,
+      "origin": "0xf8ff800000000000",
+      "bit63": 1,
+      "first": "0xf8ff800000000098",
+      "last": "0xf8ff80000000189b"
+    },
+    {
+      "tag": 249,
+      "origin": "0xf9ff800000000000",
+      "bit63": 1,
+      "first": "0xf9ff800000000098",
+      "last": "0xf9ff80000000189b"
+    },
+    {
+      "tag": 250,
+      "origin": "0xfaff800000000000",
+      "bit63": 1,
+      "first": "0xfaff800000000098",
+      "last": "0xfaff80000000189b"
+    },
+    {
+      "tag": 251,
+      "origin": "0xfbff800000000000",
+      "bit63": 1,
+      "first": "0xfbff800000000098",
+      "last": "0xfbff80000000189b"
+    },
+    {
+      "tag": 252,
+      "origin": "0xfcff800000000000",
+      "bit63": 1,
+      "first": "0xfcff800000000098",
+      "last": "0xfcff80000000189b"
+    },
+    {
+      "tag": 253,
+      "origin": "0xfdff800000000000",
+      "bit63": 1,
+      "first": "0xfdff800000000098",
+      "last": "0xfdff80000000189b"
+    }
+  ],
+  "witness_scope": "Arithmetic and generic source-configuration witnesses; not observed allocations or a claim that the retained guest uses software tags.",
+  "source_route": "pcpu_get_vm_areas -> kasan_unpoison_vmap_areas -> __kasan_unpoison_vmalloc -> set_tag/kasan_random_tag -> vms[0]->addr -> chunk->base_addr -> __addr_to_pcpu_ptr -> this_cpu_ptr",
+  "conclusion": "The modeled map identity and object interval do not bind the returned top byte. The local untagged build is evidence for a conditional target instance, not a premise of the generic generator relation.",
+  "retained_verdict": {
+    "verdict": "refused",
+    "processed": 702715,
+    "frame_bytes": 504,
+    "first_refusal_instruction": 33804,
+    "typed_pointer_state": "33802: (07) r6 += 8                   ; R6=map_value(map=process_call_he,ks=4,vs=25632,off=152,smin=smin32=0,smax=umax=smax32=umax32=6143,var_off=(0x0; 0x1fff))",
+    "index_key": "02db8711568bb7a94774033cd11a1af869a5a3b38ea9f938c8434aaed0ee89f0",
+    "matching_loads": 1,
+    "log": "/workspaces/kprog-raw/atetframe63/results/atetframe65-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz"
+  },
+  "operations": {
+    "generation": 0,
+    "bsame": 0,
+    "claims": 0,
+    "loads": 0,
+    "lookup": 1
+  }
+}
