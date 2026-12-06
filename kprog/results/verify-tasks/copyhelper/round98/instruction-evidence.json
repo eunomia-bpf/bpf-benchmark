@@ -1,0 +1,121 @@
+{
+  "retained_source": "92c892c641491f401a9cb58589cb7c04b84e4212",
+  "restored_source": "4f5908c5fb",
+  "immediate_source": "8eadc982e6",
+  "candidate_source": "6708f936d1",
+  "P": "0x4583",
+  "first_refusal": {
+    "B": 475427,
+    "frame_offset": -520,
+    "store_width": 8,
+    "processed": 230503,
+    "preceding_definition": {
+      "B": 475426,
+      "operation": "MOV_ri",
+      "value": 0
+    }
+  },
+  "selected_private_cell": 344,
+  "comparison_block": 194170,
+  "first_read_block": 195107,
+  "reaching_definitions": [
+    {
+      "block": 195106,
+      "line": 3,
+      "value": "block-input"
+    },
+    {
+      "block": 194170,
+      "line": 7,
+      "value": 0
+    },
+    {
+      "block": 195104,
+      "line": 5,
+      "value": "$r3 = LDD %stack.278, 0"
+    }
+  ],
+  "comparisons": {
+    "baseline-comparisons": {
+      "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.bsame.txt": "same 3996bf4ed511d3a786e9c6df539aed692795f9a8f241841e0eb5ac2361c6f0c9",
+      "x86_kvm_corpus_20261201_164031_677736-post-vGBOlO.bsame.txt": "same 3996bf4ed511d3a786e9c6df539aed692795f9a8f241841e0eb5ac2361c6f0c9"
+    },
+    "loads": {
+      "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.bsame.txt": "same 3996bf4ed511d3a786e9c6df539aed692795f9a8f241841e0eb5ac2361c6f0c9",
+      "x86_kvm_corpus_20261201_164031_677736-post-vGBOlO.bsame.txt": "same 3996bf4ed511d3a786e9c6df539aed692795f9a8f241841e0eb5ac2361c6f0c9"
+    }
+  },
+  "post_reuse_probe": {
+    "constant_reads_reconstructed": 112,
+    "reused_cells": 226,
+    "frames": {
+      ".text": 0,
+      "kprobe/trusted": 520
+    }
+  },
+  "unsigned_constant": {
+    "B": 475428,
+    "value": 4294967293,
+    "operation": "LD_imm64",
+    "upper32": 0
+  },
+  "unit_cases": {
+    "immediate": 10,
+    "upper_half": 9
+  },
+  "background": {
+    "generation_pipeline": 235590
+  },
+  "unsigned_width_diagnostic": {
+    "frames": {
+      ".text": 0,
+      "kprobe/trusted": 512
+    },
+    "object": "/var/tmp/kprog-tmp/copyhelper98/u32.bpf.o",
+    "source": "6708f936d1",
+    "input": "retained selected tag-word MIR from 4f5908c5fb"
+  },
+  "unsigned_width_regions": {
+    "before": 23,
+    "after": 25,
+    "additional": [
+      {
+        "slot": 355,
+        "narrow": 382,
+        "stores": 36,
+        "loads": 2
+      },
+      {
+        "slot": 357,
+        "narrow": 383,
+        "stores": 5,
+        "loads": 6
+      },
+      {
+        "slot": 357,
+        "narrow": 384,
+        "stores": 1,
+        "loads": 1
+      },
+      {
+        "slot": 357,
+        "narrow": 385,
+        "stores": 1,
+        "loads": 8
+      },
+      {
+        "slot": 358,
+        "narrow": 386,
+        "stores": 1,
+        "loads": 1
+      },
+      {
+        "slot": 362,
+        "narrow": 387,
+        "stores": 8,
+        "loads": 13
+      }
+    ]
+  },
+  "updated_utc": "2026-12-06T01:33:32+00:00"
+}
