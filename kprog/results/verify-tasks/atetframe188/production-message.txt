@@ -1,0 +1,5 @@
+Select one arm64 typed restore representative per stack word
+
+Follow design.md step 2: specialize faithful interpreter I to P, compile B, and submit B to the stock verifier. Restore saved candidate 8fbcedb05c and its dependencies on current master. Resolve typed stack representatives with mutually exclusive cases and an unbound scalar fallback, preserving values, narrow cells, alias bindings, and value/metadata/payload/environment order.
+
+Evidence: retained post-JJoagQ at 8fbcedb05c is refused at B116558/P0x1918 with a 416-byte frame. The captured path has tag 6 and byte offset 152; B116548-B116560 reads four typed cells at offsets 128..152 before selecting the fourth, carrying unrelated map-value states through the selection.
