@@ -1,0 +1,17 @@
+error: KProgFormal/ClightRefinement/Arm64ProgramEntryMulCallRights.lean:63:50: Application type mismatch: The argument
+  InternalRun.trans (InternalRun.trans entered run) returned
+has type
+  InternalRun world (2 + 440 + 2)
+    (CC.State.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryAddRegisterCall.afterRegister k
+      (Arm64ProgramEntryAllocation.allocation initial).fst le before)
+    (CC.State.State Arm64ProgramFixture.f_arm64_execute_compile afterMul k
+      (Arm64ProgramEntryAllocation.allocation initial).fst le after)
+but is expected to have type
+  InternalRun world 441
+    (CC.State.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryAddRegisterCall.afterRegister k
+      (Arm64ProgramEntryAllocation.allocation initial).fst le before)
+    (CC.State.State Arm64ProgramFixture.f_arm64_execute_compile afterMul k
+      (Arm64ProgramEntryAllocation.allocation initial).fst le after)
+in the application
+  And.intro (InternalRun.trans (InternalRun.trans entered run) returned)
+⚠ [1196/2432] Replayed KProgFormal.Reference.X86Path
