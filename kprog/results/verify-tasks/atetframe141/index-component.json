@@ -1,0 +1,62 @@
+{
+  "map_offset": 160,
+  "component": {
+    "slot": 380,
+    "component": 454278,
+    "scalar": true,
+    "context_tag": true,
+    "sp_alignment": false,
+    "width": 8,
+    "storage": 475,
+    "stores": 1,
+    "reads": 1,
+    "first": 69258,
+    "last": 70541,
+    "evidence": [
+      {
+        "block": 7019,
+        "line": 69258,
+        "slot": 380,
+        "instruction": "STD killed $r0, %stack.380, 0"
+      }
+    ]
+  },
+  "machine_lines": [
+    {
+      "line": 69258,
+      "text": "    STD killed $r0, %stack.380, 0"
+    },
+    {
+      "line": 70541,
+      "text": "    $r0 = LDD %stack.380, 0"
+    }
+  ],
+  "neighborhoods": [
+    {
+      "line": 69258,
+      "lines": [
+        "    successors: %bb.7021(0x80000000)",
+        "    liveins: $r0, $r2, $r3, $r6, $r7, $r8, $r9",
+        "  ",
+        "    STD killed $r0, %stack.380, 0",
+        "    $r1 = LD_imm64 @__a64_stack, debug-location !512441",
+        "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !512441",
+        "    $r4 = LDD %stack.373, 0",
+        "    STB32 $w4, $r1, 0, debug-location !512441 :: (volatile store (s8) into %ir.22146, !tbaa !497783)"
+      ]
+    },
+    {
+      "line": 70541,
+      "lines": [
+        "    liveins: $r6, $r7, $r9",
+        "  ",
+        "    DBG_LABEL !220597, debug-location !512560",
+        "    $r0 = LDD %stack.380, 0",
+        "    $r1 = COPY $r0, debug-location !512561",
+        "    INLINEASM &\"\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r1, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !512564, debug-location !512561",
+        "    $r2 = COPY $r1, debug-location !512565",
+        "    $r2 = AND_ri killed $r2, 7, debug-location !512565"
+      ]
+    }
+  ]
+}

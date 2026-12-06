@@ -1,0 +1,40 @@
+{
+  "source_definition": {
+    "block": 6969,
+    "line": 68753,
+    "instruction": "$r0 = nsw ADD_ri killed $r0, 320, debug-location !512347"
+  },
+  "store": {
+    "block": 7019,
+    "line": 69258,
+    "instruction": "STD killed $r0, %stack.380, 0"
+  },
+  "reload": {
+    "line": 70541,
+    "instruction": "$r0 = LDD %stack.380, 0"
+  },
+  "copy": {
+    "line": 70542,
+    "instruction": "$r1 = COPY $r0, debug-location !512561"
+  },
+  "missing_edge": {
+    "line": 70543,
+    "instruction": "INLINEASM &\"\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r1, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !512564, debug-location !512561",
+    "from": "r1 tied input",
+    "to": "r1 identity output",
+    "cause": "metadata operand and debug location together do not match the former alternative suffix expression"
+  },
+  "before": {
+    "component": 454278,
+    "scalar": true,
+    "context_tag": false,
+    "externalized_components": 33
+  },
+  "after": {
+    "component": 454278,
+    "scalar": true,
+    "context_tag": true,
+    "externalized_components": 25
+  },
+  "MIR": "/var/tmp/kprog-tmp/atetframe140/diagnostic.before.mir"
+}
