@@ -1,4 +1,4 @@
-Arm64 Tetragon post-BZEDvA fixed-release lowering, 2026-12-06T19:23:50.251388+00:00.
+Arm64 Tetragon post-BZEDvA fixed-release lowering, 2026-12-06T19:30:55.930757+00:00.
 
 Predecessor 9cc0428f1066c029896ddd2c76fa91eb32adf0af completed generation and comparison: 194,845 instructions, direct frame 592 B, 71 ordered-MIR objects (19 ordinary and 52 spill), 2,080 direct accesses below fp-512. First excess B361/fp-520 maps to generated line 512/P0x4c. First deepest B20880/fp-592 maps to generated line 5232/P0x628 (stp x20, x19, [sp, #112]). Its worktree was saved/dropped; no claim or load occurred. predecessor-frame-evidence.json preserves the measurements.
 
@@ -6,9 +6,15 @@ Candidate e15887d196cd9c13a3fbf73867784e1094d76e8d: Expand constant positive SP 
 
 Focused validation: 61 tests pass. The compiled release-equivalence test covers all old/new endpoint pairs -500..4, signed-limit pairs, six constant positive sizes (1, 8, 16, 32, 80, 496), clipped intervals and signed wrapping endpoints. Production diff +1820/-310; tests and freeze evidence +1082/-0. Verification source c65d03ba6587a59916d4e33853e8757c12664b10. Retained B at 8d967d155b keeps its refusal at B159438/P0x1590 after 16,777,217 processed instructions, direct frame 512 B.
 
-Pipeline state: generation; completion: null. Claim: none; ordinary loads: 0. Named-cohort counts before -> recorded after: Tetragon 0/1 -> 0/1; BCC, Cilium, Katran, OTel and Tracee each 0/0 -> 0/0. Application totals remain with the coordinator census.
+New B: 233,074 instructions; direct frame 504 B; 0 accesses below fp-512; ordered MIR {"count": 60, "bytes": 504, "kinds": {"default": 19, "spill-slot": 41}}.
+deepest_first_access: B1234/fp-504, generated line 4903, P0x5b4.
+Comparison with retained B: different: btf rel .relkprobe/trusted sec kprobe/trusted.
 
-Exact next step: Read pipeline-state.json and complete.json, or pipeline.error if incomplete. Driver continues the already running generation, measures the frame, compares with bsame.py, skips same/retained/busy B, and gives an eligible changed B with a fresh reservation one 16 GiB Spark1 guest load. It indexes the verdict, lands only an acceptance and otherwise saves/drops the worktree. Recover only an unfinished step; never repeat a claim or completed load. Completion recorder updates and commits this receipt automatically.
-Blocker: Detached generation and the first eligible verdict are pending.
+B at e15887d196cd9c13a3fbf73867784e1094d76e8d: refused; /workspaces/kprog-raw/atetframe210/results/atetframe210-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz	refused	B231568	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=504
 
-Background generation shell PID 265090; pipeline/process group 265754. Generation began about 19:20:26Z; expected completion 19:26-19:32Z, followed by several minutes for one eligible first load. Output root /workspaces/kprog-raw/atetframe210; generation log generate.log/status generate.rc; frame-evidence.json; post-BZEDvA.bsame.txt; candidate-comparisons.json; claim records; load-results.json; pipeline-state.json; complete.json or pipeline.error. Transfer address 10.42.1.20:20210; relay request spark-relay/req/atetframe210-1.sh; remote directory /home/yunwei37/kprog-verify/atetframe210; expected archive atetframe210-001-result.tar.gz. Worktree /var/tmp/kprog-worktrees/kprog-atetframe210, created about 19:15Z, TTL deadline 22:15Z. Generation alone has the 6 GiB limit, CPUs 8-19. Receipt finalizer PID is in receipt-finalizer.pid. No timing or paper work ran.
+Pipeline state: complete; completion: {"state": "verdict-indexed", "worktree": "drop", "accepted": false, "source_commit": "e15887d196cd9c13a3fbf73867784e1094d76e8d"}. Claim: reserved; ordinary loads: 1. Named-cohort counts before -> recorded after: Tetragon 0/1 -> 0/1; BCC, Cilium, Katran, OTel and Tracee each 0/0 -> 0/0. Application totals remain with the coordinator census.
+
+Exact next step: Read load-results.json and its vlog summary. Map the first refusal through the retained BTF and source-line anchors, then make a semantics-preserving change at that measured native instruction in a new task worktree. Keep the indexed verdict and use only requests without retained acceptance.
+Blocker: The named request has no accepted landed B.
+
+Completion recorder PID 267916. Completion receipt hash is in completion-receipt-commit.log.
