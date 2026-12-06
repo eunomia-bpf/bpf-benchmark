@@ -38,11 +38,11 @@ noncomputable def initializer (tags : Bool) : CC.Stmt := by
   cases tags with
   | false =>
     run_tac do
-      selectInitializer ``Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_9494
+      selectInitializer ``Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_9382
         ``Arm64CiliumCallerUnit.___a64_x30
   | true =>
     run_tac do
-      selectInitializer ``Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_9492
+      selectInitializer ``Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_9380
         ``Arm64CiliumCallerUnit.___a64_x30_tag
 
 theorem initializer_source (tags : Bool) :
