@@ -44,12 +44,12 @@ private noncomputable def reg : CC.Expr := .Etempvar ___a64_l_reg__70 CC.tulong
 private noncomputable def address : CC.Expr := .Ebinop .Oadd (.Evar ___a64_tag_cells tableTy)
   (.Ecast reg CC.tuchar) (CC.tptr ptrTy)
 noncomputable def pointerExpr : CC.Expr := .Ederef address ptrTy
-noncomputable def tagExpr : CC.Expr := .Ederef (.Etempvar _t'14276 ptrTy) CC.tuchar
+noncomputable def tagExpr : CC.Expr := .Ederef (.Etempvar _t'14200 ptrTy) CC.tuchar
 private noncomputable def selected : CC.Stmt := .Ssequence
-  (.Ssequence (.Sset _t'14276 pointerExpr)
-    (.Ssequence (.Sset _t'14277 tagExpr)
-      (.Sset _t'564 (.Ecast (.Etempvar _t'14277 CC.tuchar) CC.tuint))))
-  (.Sset _t'564 (.Ecast (.Etempvar _t'564 CC.tuint) CC.tuint))
+  (.Ssequence (.Sset _t'14200 pointerExpr)
+    (.Ssequence (.Sset _t'14201 tagExpr)
+      (.Sset _t'560 (.Ecast (.Etempvar _t'14201 CC.tuchar) CC.tuint))))
+  (.Sset _t'560 (.Ecast (.Etempvar _t'560 CC.tuint) CC.tuint))
 
 theorem source : stage = .Ssequence reader after := rfl
 theorem reader_source : body = .Ssequence
@@ -59,7 +59,7 @@ theorem reader_source : body = .Ssequence
         parts.spBranch
         (.Sifthenelse (.Ebinop .Olt reg (.Econst_int (CC.Integers.Int.repr 31) CC.tuint) CC.tint)
           selected parts.otherBranch))
-      (.Sset ___a64_read_tag__12 (.Ecast (.Etempvar _t'564 CC.tuint) CC.tuchar))) := rfl
+      (.Sset ___a64_read_tag__12 (.Ecast (.Etempvar _t'560 CC.tuint) CC.tuchar))) := rfl
 
 private theorem address_value_bound (e : CC.Env) (memory : CC.Mem) (table : CC.Block)
     (binding : e.get ___a64_tag_cells = some (table,tableTy))
@@ -89,7 +89,7 @@ theorem pointer_value {m memory : CC.Mem} (tags : Table true m) (tagCells : Cell
 
 private theorem tag_value_bound (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (.Vint (tag.setWidth 32)))
-    (le : CC.TempEnv) (read : le.get _t'14276 = some (.Vptr cell 0)) :
+    (le : CC.TempEnv) (read : le.get _t'14200 = some (.Vptr cell 0)) :
     CC.doEvalExpr ge e le memory tagExpr = some (.Vint (tag.setWidth 32)) := by
   simp only [tagExpr,CC.doEvalExpr,read]
   change CC.Mem.load .Mint8unsigned memory cell 0 = _
@@ -98,7 +98,7 @@ private theorem tag_value_bound (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
 /-- The original byte dereference reads the arbitrary actual byte from the same selected cell. -/
 theorem tag_value {m memory : CC.Mem} (tagCells : Cells true m)
     (stored : CC.Mem.load .Mint8unsigned memory (tagCells.block ⟨19,by decide⟩) 0 = some (.Vint (tag.setWidth 32)))
-    (le : CC.TempEnv) (read : le.get _t'14276 = some (.Vptr (tagCells.block ⟨19,by decide⟩) 0)) :
+    (le : CC.TempEnv) (read : le.get _t'14200 = some (.Vptr (tagCells.block ⟨19,by decide⟩) 0)) :
     CC.doEvalExpr ge (allocation m).1 le memory tagExpr = some (.Vint (tag.setWidth 32)) :=
   tag_value_bound (allocation m).1 memory (tagCells.block ⟨19,by decide⟩) stored le read
 
@@ -147,10 +147,10 @@ private theorem bools (memory : CC.Mem) :
 
 private noncomputable def resultTemps (cell : CC.Block) (tag : BitVec 8) (le : CC.TempEnv) : CC.TempEnv :=
   CC.PTree.set ___a64_read_tag__12 (CC.Val.Vint (tag.setWidth 32))
-    (CC.PTree.set _t'564 (CC.Val.Vint (tag.setWidth 32))
-      (CC.PTree.set _t'564 (CC.Val.Vint (tag.setWidth 32))
-        (CC.PTree.set _t'14277 (CC.Val.Vint (tag.setWidth 32))
-          (CC.PTree.set _t'14276 (CC.Val.Vptr cell 0)
+    (CC.PTree.set _t'560 (CC.Val.Vint (tag.setWidth 32))
+      (CC.PTree.set _t'560 (CC.Val.Vint (tag.setWidth 32))
+        (CC.PTree.set _t'14201 (CC.Val.Vint (tag.setWidth 32))
+          (CC.PTree.set _t'14200 (CC.Val.Vptr cell 0)
             (CC.PTree.set ___a64_l_reg__70 (CC.Val.Vlong (19#64)) le)))))
 
 noncomputable def resultEnv {m : CC.Mem} (tagCells : Cells true m) (tag : BitVec 8) (le : CC.TempEnv) : CC.TempEnv :=
@@ -183,13 +183,13 @@ theorem execute {m memory : CC.Mem} (tags : Table true m) (tagCells : Cells true
 
 /-- Exactly five actual temporary names change; the original _t542 is assigned twice. -/
 theorem temp_frame {m : CC.Mem} (tagCells : Cells true m) (tag : BitVec 8) (le : CC.TempEnv) (id : CC.Ident)
-    (h0 : id ≠ ___a64_l_reg__70) (h1 : id ≠ _t'14276) (h2 : id ≠ _t'14277)
-    (h3 : id ≠ _t'564) (h4 : id ≠ ___a64_read_tag__12) :
+    (h0 : id ≠ ___a64_l_reg__70) (h1 : id ≠ _t'14200) (h2 : id ≠ _t'14201)
+    (h3 : id ≠ _t'560) (h4 : id ≠ ___a64_read_tag__12) :
     (resultEnv tagCells tag le).get id = le.get id := by
   unfold resultEnv resultTemps
   rw [CC.PTree.gso ___a64_read_tag__12 id _ _ (Ne.symm h4),
-    CC.PTree.gso _t'564 id _ _ (Ne.symm h3),CC.PTree.gso _t'564 id _ _ (Ne.symm h3),
-    CC.PTree.gso _t'14277 id _ _ (Ne.symm h2),CC.PTree.gso _t'14276 id _ _ (Ne.symm h1),
+    CC.PTree.gso _t'560 id _ _ (Ne.symm h3),CC.PTree.gso _t'560 id _ _ (Ne.symm h3),
+    CC.PTree.gso _t'14201 id _ _ (Ne.symm h2),CC.PTree.gso _t'14200 id _ _ (Ne.symm h1),
     CC.PTree.gso ___a64_l_reg__70 id _ _ (Ne.symm h0)]
 
 theorem values {m : CC.Mem} (tagCells : Cells true m) (tag : BitVec 8) (le : CC.TempEnv) (wordValue : BitVec 64)
