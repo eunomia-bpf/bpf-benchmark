@@ -1,0 +1,52 @@
+
+/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-fg2gAp/generated/request.native.o:     file format elf64-x86-64
+
+
+Disassembly of section kprobe/generic_retkprobe:
+
+0000000000004730 <generic_retkprobe_event+0x4730>:
+    4730:	00 4c 01 ff          	add    %cl,-0x1(%rcx,%rax,1)
+    4734:	48 8b 54 24 30       	mov    0x30(%rsp),%rdx
+    4739:	48 85 d2             	test   %rdx,%rdx
+    473c:	79 4b                	jns    4789 <generic_retkprobe_event+0x4789>
+    473e:	48 85 d2             	test   %rdx,%rdx
+    4741:	79 3a                	jns    477d <generic_retkprobe_event+0x477d>
+    4743:	31 c0                	xor    %eax,%eax
+    4745:	83 7c 24 20 08       	cmpl   $0x8,0x20(%rsp)
+    474a:	72 1a                	jb     4766 <generic_retkprobe_event+0x4766>
+    474c:	31 c9                	xor    %ecx,%ecx
+    474e:	89 c8                	mov    %ecx,%eax
+    4750:	48 8b 34 02          	mov    (%rdx,%rax,1),%rsi
+    4754:	48 89 34 07          	mov    %rsi,(%rdi,%rax,1)
+    4758:	8d 41 08             	lea    0x8(%rcx),%eax
+    475b:	83 c1 10             	add    $0x10,%ecx
+    475e:	3b 4c 24 20          	cmp    0x20(%rsp),%ecx
+    4762:	89 c1                	mov    %eax,%ecx
+    4764:	76 e8                	jbe    474e <generic_retkprobe_event+0x474e>
+    4766:	f6 44 24 20 04       	testb  $0x4,0x20(%rsp)
+    476b:	75 35                	jne    47a2 <generic_retkprobe_event+0x47a2>
+    476d:	f6 44 24 20 02       	testb  $0x2,0x20(%rsp)
+    4772:	75 40                	jne    47b4 <generic_retkprobe_event+0x47b4>
+    4774:	f6 44 24 20 01       	testb  $0x1,0x20(%rsp)
+    4779:	75 4d                	jne    47c8 <generic_retkprobe_event+0x47c8>
+    477b:	eb 54                	jmp    47d1 <generic_retkprobe_event+0x47d1>
+    477d:	31 f6                	xor    %esi,%esi
+    477f:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    4784:	e9 21 bf ff ff       	jmp    6aa <generic_retkprobe_event+0x6aa>
+    4789:	48 8b 74 24 20       	mov    0x20(%rsp),%rsi
+    478e:	e8 00 00 00 00       	call   4793 <generic_retkprobe_event+0x4793>
+    4793:	b9 fe ff ff ff       	mov    $0xfffffffe,%ecx
+    4798:	85 c0                	test   %eax,%eax
+    479a:	0f 88 14 bf ff ff    	js     6b4 <generic_retkprobe_event+0x6b4>
+    47a0:	eb 2f                	jmp    47d1 <generic_retkprobe_event+0x47d1>
+    47a2:	89 c1                	mov    %eax,%ecx
+    47a4:	8b 34 0a             	mov    (%rdx,%rcx,1),%esi
+    47a7:	89 34 0f             	mov    %esi,(%rdi,%rcx,1)
+    47aa:	83 c8 04             	or     $0x4,%eax
+    47ad:	f6 44 24 20 02       	testb  $0x2,0x20(%rsp)
+    47b2:	74 c0                	je     4774 <generic_retkprobe_event+0x4774>
+    47b4:	89 c1                	mov    %eax,%ecx
+    47b6:	0f b7 34 0a          	movzwl (%rdx,%rcx,1),%esi
+    47ba:	66 89 34 0f          	mov    %si,(%rdi,%rcx,1)
+    47be:	83 c0 02             	add    $0x2,%eax
+    47c1:	f6 44 24 20 01       	testb  $0x1,0x20(%rsp)

@@ -1,0 +1,43 @@
+{
+  "verification_source_commit": "b6f9af07c0aa3486ec7932d9e5469b1be9e91bb2",
+  "requests": [
+    {
+      "request": "post-fg2gAp",
+      "source_commit": "b6f9af07c0aa3486ec7932d9e5469b1be9e91bb2",
+      "object": "/workspaces/kprog-raw/copyhelper118/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+      "object_sha256": "27c9314d92507598247b6a5c15c949a46477c43adbbdaa40c1edf4fd22a1f63a",
+      "frame_bytes": {
+        ".text": 0,
+        "kprobe/trusted": 512
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "claim": "reserved",
+      "verdict": "refused",
+      "actual_loads": 1,
+      "index_key": "3bcb7bee4960319c7fa3e9ef80ac5f9fb3ce9f8bc49eae86bc15d8684afb9b43",
+      "log": "/workspaces/kprog-raw/copyhelper119/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz"
+    },
+    {
+      "request": "post-vGBOlO",
+      "source_commit": "b6f9af07c0aa3486ec7932d9e5469b1be9e91bb2",
+      "object": "/workspaces/kprog-raw/copyhelper119/gen/x86_kvm_corpus_20261201_164031_677736-post-vGBOlO/trusted_x86.bpf.o",
+      "object_sha256": "aded7c4b2618cb53cd404194badd3a7666a7b828c8f5bf0993a2cd015224701a",
+      "frame_bytes": {
+        ".text": 0,
+        "kprobe/trusted": 512
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "claim": "retained",
+      "verdict": "refused",
+      "actual_loads": 0,
+      "index_key": "3bcb7bee4960319c7fa3e9ef80ac5f9fb3ce9f8bc49eae86bc15d8684afb9b43",
+      "log": "/workspaces/kprog-raw/copyhelper119/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz"
+    }
+  ],
+  "processed": 16777217,
+  "processing_limit": 16777216,
+  "first_refusal_B": 125842,
+  "proof_P": "0x4776",
+  "input_P": "0x4772",
+  "pipeline_exit": 0
+}

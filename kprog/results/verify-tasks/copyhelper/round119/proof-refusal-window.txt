@@ -1,0 +1,27 @@
+
+/workspaces/kprog-raw/copyhelper118/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000004750 <generic_retkprobe_event+0x4750>:
+    4750:	31 c9                	xor    %ecx,%ecx
+    4752:	89 c8                	mov    %ecx,%eax
+    4754:	48 8b 34 02          	mov    (%rdx,%rax,1),%rsi
+    4758:	48 89 34 07          	mov    %rsi,(%rdi,%rax,1)
+    475c:	8d 41 08             	lea    0x8(%rcx),%eax
+    475f:	83 c1 10             	add    $0x10,%ecx
+    4762:	3b 4c 24 20          	cmp    0x20(%rsp),%ecx
+    4766:	89 c1                	mov    %eax,%ecx
+    4768:	76 e8                	jbe    4752 <generic_retkprobe_event+0x4752>
+    476a:	f6 44 24 20 04       	testb  $0x4,0x20(%rsp)
+    476f:	75 35                	jne    47a6 <generic_retkprobe_event+0x47a6>
+    4771:	f6 44 24 20 02       	testb  $0x2,0x20(%rsp)
+    4776:	75 40                	jne    47b8 <generic_retkprobe_event+0x47b8>
+    4778:	f6 44 24 20 01       	testb  $0x1,0x20(%rsp)
+    477d:	75 4d                	jne    47cc <generic_retkprobe_event+0x47cc>
+    477f:	eb 54                	jmp    47d5 <generic_retkprobe_event+0x47d5>
+    4781:	31 f6                	xor    %esi,%esi
+    4783:	48                   	rex.W
+    4784:	8b                   	.byte 0x8b
+    4785:	54                   	push   %rsp
