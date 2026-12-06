@@ -1,0 +1,7 @@
+Share stable boundary snapshots through their source stack object
+
+Capture a source-object address once for multiple scalar inputs only when BasicAA and MemorySSA prove that each original load has the same reaching clobber immediately before the extracted call. Read the values at helper entry before the original body. Keep separate fields for changed versions, volatile or atomic reads, lifetime transitions and escaping object addresses. Deduplicate identical snapshot reads within the helper entry and protect shared objects from scalar embedding.
+
+Design: kprog/docs/design.md says "a once-verified, faithful ISA interpreter — specialized to the target program — turns \"is P safe?\" into an eBPF program that the verifier accepts or rejects via its ordinary abstract-interpretation analysis." The boundary representation preserves source read values and ordinary memory effects before checking.
+
+Validation: 33 fixtures of 65536 inputs agree before/after and across O0/O2. Focused cases cover stable snapshots, intervening stores, calls, volatile writes and ended object lifetimes. The retained d2b501dae1 partition selects the same native region and has zero eligible shared snapshots; frame and liveness records remain in the task receipt.

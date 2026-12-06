@@ -1,0 +1,26 @@
+# aframe241: memory-version capture analysis
+
+Candidate commits are saved, with the task worktree removed. Restored dependencies are 7b542608d2 (ae7ff04e8d) and ce69df4871 (d2b501dae1). Candidate b6a924fce7 adds memory-version-aware EarlyCSE after native-region selection. Candidate 1b3c64aa7f shares source stack-object addresses for stable loaded inputs: BasicAA and MemorySSA must find the same reaching clobber at the original load and immediately before the extracted call. Helper-entry reads precede the original helper body. The planner retains separate scalar fields for other versions, atomic and volatile reads, lifetime transitions and escaped source addresses. The production changes follow the faithful-interpreter and ordinary-static-analysis sentences in kprog/docs/design.md. No candidate was landed.
+
+The retained d2b501dae1 partition has the smaller previously measured chain, 2240 bytes. Both candidates keep its entry arm64_l_6e2c.i.i.i and its return exit. The changed typed input has 220326 loads before EarlyCSE and 220079 afterward. The snapshot planner selects zero shared snapshots in this partition. Thirty-three fixtures of 65536 inputs agree before/after and across O0/O2. They include stable multi-field snapshots, intervening stores and calls, volatile writes, and an object whose lifetime ends before extraction. LLVM verification passes. Both defined functions keep their debug subprogram attachments; reachable debug types remain 278 and debug subprograms remain 25. Canonical BTF emission and complete B generation have not been reached.
+
+| Input / function | Frame bytes | Resident object bytes | Spill object bytes | Rounded bytes | Peak live bytes |
+|---|---:|---:|---:|---:|---:|
+| d2b501dae1 entry, aframe236 record | 2152 | 1215 | 744 | 2176 | 740 |
+| d2b501dae1 helper, aframe236 record | 64 | 0 | 64 | 64 | 132 |
+| b6a924fce7 entry, candidate1 record | 2136 | 1215 | 716 | 2144 | 736 |
+| b6a924fce7 helper, candidate1 record | 64 | 0 | 64 | 64 | 132 |
+| 1b3c64aa7f entry, final record | 2136 | 1215 | 716 | 2144 | 736 |
+| 1b3c64aa7f helper, final record | 64 | 0 | 64 | 64 | 132 |
+
+Rounded chains are 2240 bytes in the predecessor and 2208 bytes for each candidate measurement. Each measurement keeps its own logs and stage record. Resident totals are object inventories. The final entry live-byte peak is slot 21177968r, machine block 210849, do.body3250986.i.i, MOV_ri, with 93 live virtual registers and 716 locally nonrecomputed bytes. The helper peak is slot 3328r, block 30, do.body3164350.i.i.i, COPY, with 17 live virtual registers. The entry's largest object remains 480 bytes. frames.log, live.log and frame-detail.json contain the per-function evidence.
+
+The aframe238 focused interface is traced on the retained predecessor input, between arm64_l_4cd8.i.i.i and excluded arm64_l_4f2c.i.i.i. Its 45 loaded inputs are 45 distinct source addresses and 45 distinct memory snapshots. With explicit BasicAA, zero are proven unchanged at that boundary. Every boundary query reaches memory definition 114051: an i8 store in if.end2261299.i.i.i through pointer %102621. The pointer is loaded from %arrayidx2227185.i.i.i, a GEP in codeRepl.i.i, based on pointer %69731 loaded through %69730 from capture object %1 in entry. Source snapshot definitions and byte offsets are recorded for each input in trace-basic-aa.log and trace.log. These are alias-analysis results; they do not assert that the store changes every source field. Earlier diagnostic runs retain their own logs, including the first pass-registration diagnostic. The distinct original versions are preserved rather than replaced by reads from current storage.
+
+Inherited application acceptances before -> after: bcc 23/23 -> 23/23; cilium 28/28 -> 28/28; katran 1/1 -> 1/1; otel 6/13 -> 6/13; tetragon 66/115 -> 66/115; tracee 139/169 -> 139/169; total 263/349 -> 263/349. The 20 manifest requests still lack B; zero requests gain a verdict. Existing accepted requests retain their records. Since the rounded chain remains above 512 bytes, complete B generation, bsame comparison, claims, loads and landing have not been reached.
+
+Exact next step: restore the four saved commits in a fresh task worktree. Trace the capture-field initialization of pointer %69731 and the indexing of %arrayidx2227185.i.i.i. Expose pointer-table contents only where ordinary initialization and memory-version evidence proves them, so alias analysis can distinguish the i8 tag store at definition 114051 from scalar snapshot fields. Preserve other versions. Apply the snapshot planner with the retained native partition, then record per-function live peaks and frames once on the changed input, including the current entry peak do.body3250986.i.i. When every rounded chain fits 512 bytes, generate eligible requests starting post-5VMIVk with canonical BTF, compare retained B with bsame.py, claim, load each reserved changed B once, index verdicts and land on named gains.
+
+Raw evidence: /workspaces/kprog-raw/aframe241/. Compiler intermediates: /var/tmp/kprog-tmp/aframe241/. No guest jobs or transfer servers were started.
+
+The final committed source regenerates the exact measured compact typed input (SHA256 fab72a0bb33c8124e4a2965c65a5af7af414351f903a2b92cfffe8d616bf88b3); final-source.json records the comparison. No task jobs remain active.

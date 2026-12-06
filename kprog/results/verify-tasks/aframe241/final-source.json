@@ -1,0 +1,43 @@
+{
+  "commit": "1b3c64aa7f",
+  "expected_measured_sha256": "fab72a0bb33c8124e4a2965c65a5af7af414351f903a2b92cfffe8d616bf88b3",
+  "final_source_sha256": "fab72a0bb33c8124e4a2965c65a5af7af414351f903a2b92cfffe8d616bf88b3",
+  "same_typed_input": true,
+  "stages": [
+    {
+      "stage": "reshape",
+      "returncode": 0,
+      "seconds": 15.112646113000665,
+      "command": [
+        "/var/tmp/kprog-tmp/aframe241/optimizer-region",
+        "/var/tmp/kprog-tmp/aframe234/compact.bc",
+        "/var/tmp/kprog-tmp/aframe241/snapshots.bc",
+        "--reshape",
+        "131072"
+      ]
+    },
+    {
+      "stage": "promote",
+      "returncode": 0,
+      "seconds": 7.805252680998819,
+      "command": [
+        "opt-18",
+        "-passes=function(sroa,simplifycfg),globaldce",
+        "/var/tmp/kprog-tmp/aframe241/snapshots.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/aframe241/compact.bc"
+      ]
+    },
+    {
+      "stage": "verify",
+      "returncode": 0,
+      "seconds": 5.2918081729985715,
+      "command": [
+        "opt-18",
+        "-passes=verify",
+        "/var/tmp/kprog-tmp/aframe241/compact.bc",
+        "-disable-output"
+      ]
+    }
+  ]
+}

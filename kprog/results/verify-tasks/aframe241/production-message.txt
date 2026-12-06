@@ -1,0 +1,7 @@
+Reuse snapshot loads within their proven memory versions
+
+Run LLVM EarlyCSE with MemorySSA after native-region extraction. The selected partition remains fixed; intervening writes, call effects and volatile observations retain their distinct memory versions. Keep a focused snapshot mode for typed-input measurements.
+
+Design: kprog/docs/design.md says "a once-verified, faithful ISA interpreter — specialized to the target program — turns \"is P safe?\" into an eBPF program that the verifier accepts or rejects via its ordinary abstract-interpretation analysis." This ordinary IR optimization preserves source reads and writes before static checking.
+
+Validation: 28 fixtures of 65536 inputs agree before/after and across O0/O2. The retained d2b501dae1 partition has 220326 loads before and 220079 after memory-version coalescing. LLVM verification passes; frame and live-storage measurements are recorded in the task receipt.
