@@ -1,0 +1,40 @@
+[
+  {
+    "line": 48975,
+    "instruction": "    STD $r2, %stack.622, 0",
+    "prior": [
+      "    $r1 = LDD %stack.18, 16, debug-location !392110 :: (volatile dereferenceable load (s64) from %ir.sunkaddr8312, !tbaa !388665)",
+      "    $r1 = AND_ri killed $r1, -61441, debug-location !392110",
+      "    STD killed $r1, %stack.18, 16, debug-location !392110 :: (volatile store (s64) into %ir.sunkaddr8312, !tbaa !388665)",
+      "  ",
+      "    JMP %bb.31775",
+      "  bb.2764..loopexit850477:",
+      "    successors: %bb.2765(0x40000000), %bb.2766(0x40000000)",
+      "    liveins: $r0, $r4, $r5, $r7, $r9",
+      "  ",
+      "    $r2 = COPY $r9, debug-location !392112",
+      "    $r2 = AND_ri killed $r2, 15, debug-location !392112",
+      "    $w1 = MOV_ri_32 1",
+      "    $w3 = MOV_rr_32 $w1, implicit-def $r3"
+    ]
+  },
+  {
+    "line": 48988,
+    "instruction": "    STD $r2, %stack.622, 0",
+    "prior": [
+      "    $w3 = MOV_rr_32 $w1, implicit-def $r3",
+      "    STD $r2, %stack.622, 0",
+      "    JEQ_ri killed $r2, 0, %bb.2766, debug-location !392112",
+      "  ",
+      "    JMP %bb.2765",
+      "  bb.31775..loopexit850477:",
+      "    successors: %bb.31776(0x40000000), %bb.31777(0x40000000)",
+      "    liveins: $r0, $r4, $r5, $r7, $r9",
+      "  ",
+      "    $r2 = COPY $r9, debug-location !392112",
+      "    $r2 = AND_ri killed $r2, 15, debug-location !392112",
+      "    $w1 = MOV_ri_32 1",
+      "    $w3 = MOV_rr_32 $w1, implicit-def $r3"
+    ]
+  }
+]

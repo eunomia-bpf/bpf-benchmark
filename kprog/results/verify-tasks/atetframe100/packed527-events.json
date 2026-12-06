@@ -1,0 +1,4202 @@
+[
+  {
+    "block": "  bb.5 (%ir-block.656):",
+    "index": 371,
+    "instruction": "    STD $r0, %stack.527, 0",
+    "prior": [
+      "    DBG_LABEL !6783, debug-location !388745",
+      "    DBG_LABEL !7021, debug-location !388748",
+      "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !388749"
+    ]
+  },
+  {
+    "block": "  bb.10 (%ir-block.807):",
+    "index": 604,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    DBG_LABEL !7568, debug-location !388783",
+      "    DBG_LABEL !7516, debug-location !388782",
+      "    $r1 = COPY $r6, debug-location !388784"
+    ]
+  },
+  {
+    "block": "  bb.50..loopexit850506:",
+    "index": 1267,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r9 = LDD %stack.483, 0",
+      "    $r3 = LDD %stack.470, 0"
+    ]
+  },
+  {
+    "block": "  bb.30019..loopexit850506:",
+    "index": 1277,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r9 = LDD %stack.483, 0",
+      "    $r3 = LDD %stack.470, 0"
+    ]
+  },
+  {
+    "block": "  bb.54..thread835805:",
+    "index": 1339,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.58(0x80000000)",
+      "    liveins: $r1, $r4, $r9, $w2, $w3, $w7, $w8",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.30023..thread835805:",
+    "index": 1350,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.30027(0x80000000)",
+      "    liveins: $r1, $r4, $r9, $w2, $w3, $w7, $w8",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.164..thread836021:",
+    "index": 3383,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r3 = COPY $r9, debug-location !389340",
+      "    $r3 = nuw nsw SLL_ri killed $r3, 2, debug-location !389340"
+    ]
+  },
+  {
+    "block": "  bb.30133..thread836021:",
+    "index": 3392,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r3 = COPY $r9, debug-location !389340",
+      "    $r3 = nuw nsw SLL_ri killed $r3, 2, debug-location !389340"
+    ]
+  },
+  {
+    "block": "  bb.165 (%ir-block.1175):",
+    "index": 3403,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r3 = nuw nsw SLL_ri killed $r3, 2, debug-location !389340",
+      "    $w1 = COPY $w8, debug-location !389340",
+      "    $w1 = AND_ri_32 killed $w1, 255, debug-location !389340"
+    ]
+  },
+  {
+    "block": "  bb.30134 (%ir-block.1175):",
+    "index": 3415,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r3 = nuw nsw SLL_ri killed $r3, 2, debug-location !389340",
+      "    $w1 = COPY $w8, debug-location !389340",
+      "    $w1 = AND_ri_32 killed $w1, 255, debug-location !389340"
+    ]
+  },
+  {
+    "block": "  bb.184 (%ir-block.1223):",
+    "index": 3770,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    liveins: $r0, $r5, $r7, $r8, $r9, $w6",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !389350"
+    ]
+  },
+  {
+    "block": "  bb.30153 (%ir-block.1223):",
+    "index": 3782,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    liveins: $r0, $r5, $r7, $r8, $r9, $w6",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !389350"
+    ]
+  },
+  {
+    "block": "  bb.185 (%ir-block.1228):",
+    "index": 3793,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    successors: %bb.186(0x40000000), %bb.187(0x40000000)",
+      "    liveins: $r0, $r5, $r7, $r8, $r9, $w1, $w6",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.30154 (%ir-block.1228):",
+    "index": 3801,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    successors: %bb.30155(0x40000000), %bb.30156(0x40000000)",
+      "    liveins: $r0, $r5, $r7, $r8, $r9, $w1, $w6",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.204..thread843675:",
+    "index": 4166,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r3 = COPY killed $r9, debug-location !389354",
+      "    JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !389354",
+      "    $r5 = LDD %stack.466, 0"
+    ]
+  },
+  {
+    "block": "  bb.30173..thread843675:",
+    "index": 4184,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r3 = COPY killed $r9, debug-location !389354",
+      "    JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !389354",
+      "    $r5 = LDD %stack.466, 0"
+    ]
+  },
+  {
+    "block": "  bb.206 (%ir-block.1263):",
+    "index": 4213,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    STD killed $r1, %stack.469, 0, debug-location !389354",
+      "    INLINEASM &\"call -1\", 25 /* sideeffect mayload maystore attdialect */, 12 /* clobber */, implicit-def dead early-clobber $r0, 12 /* clobber */, implicit-def dead early-clobber $r1, 12 /* clobber */, implicit-def dead early-clobber $r2, 12 /* clobber */, implicit-def dead early-clobber $r3, 12 /* clobber */, implicit-def dead early-clobber $r4, 12 /* clobber */, implicit-def dead early-clobber $r5, !389412, debug-location !389354",
+      "    $r5 = LDD %stack.466, 0"
+    ]
+  },
+  {
+    "block": "  bb.30175 (%ir-block.1263):",
+    "index": 4226,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    STD killed $r1, %stack.469, 0, debug-location !389354",
+      "    INLINEASM &\"call -1\", 25 /* sideeffect mayload maystore attdialect */, 12 /* clobber */, implicit-def dead early-clobber $r0, 12 /* clobber */, implicit-def dead early-clobber $r1, 12 /* clobber */, implicit-def dead early-clobber $r2, 12 /* clobber */, implicit-def dead early-clobber $r3, 12 /* clobber */, implicit-def dead early-clobber $r4, 12 /* clobber */, implicit-def dead early-clobber $r5, !389412, debug-location !389354",
+      "    $r5 = LDD %stack.466, 0"
+    ]
+  },
+  {
+    "block": "  bb.210 (%ir-block.1271):",
+    "index": 4285,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    INLINEASM &\"call -1\", 25 /* sideeffect mayload maystore attdialect */, 12 /* clobber */, implicit-def dead early-clobber $r0, 12 /* clobber */, implicit-def dead early-clobber $r1, 12 /* clobber */, implicit-def dead early-clobber $r2, 12 /* clobber */, implicit-def dead early-clobber $r3, 12 /* clobber */, implicit-def dead early-clobber $r4, 12 /* clobber */, implicit-def dead early-clobber $r5, !389430, debug-location !389354",
+      "    $r3 = COPY killed $r9",
+      "    $r5 = LDD %stack.466, 0"
+    ]
+  },
+  {
+    "block": "  bb.30179 (%ir-block.1271):",
+    "index": 4297,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    INLINEASM &\"call -1\", 25 /* sideeffect mayload maystore attdialect */, 12 /* clobber */, implicit-def dead early-clobber $r0, 12 /* clobber */, implicit-def dead early-clobber $r1, 12 /* clobber */, implicit-def dead early-clobber $r2, 12 /* clobber */, implicit-def dead early-clobber $r3, 12 /* clobber */, implicit-def dead early-clobber $r4, 12 /* clobber */, implicit-def dead early-clobber $r5, !389430, debug-location !389354",
+      "    $r3 = COPY killed $r9",
+      "    $r5 = LDD %stack.466, 0"
+    ]
+  },
+  {
+    "block": "  bb.295 (%ir-block.1462):",
+    "index": 6050,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !389836",
+    "prior": [
+      "    liveins: $r8",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !389836"
+    ]
+  },
+  {
+    "block": "  bb.30264 (%ir-block.1462):",
+    "index": 6059,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !389836",
+    "prior": [
+      "    liveins: $r8",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !389836"
+    ]
+  },
+  {
+    "block": "  bb.296 (%ir-block.1465):",
+    "index": 6067,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "    successors: %bb.297(0x40000000), %bb.298(0x40000000)",
+      "    liveins: $r8, $w2",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.30265 (%ir-block.1465):",
+    "index": 6075,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "    successors: %bb.30266(0x40000000), %bb.30267(0x40000000)",
+      "    liveins: $r8, $w2",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.297 (%ir-block.1468):",
+    "index": 6084,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !389836",
+    "prior": [
+      "    liveins: $r8",
+      "  ",
+      "    $r1 = LDD %stack.462, 0, debug-location !389836"
+    ]
+  },
+  {
+    "block": "  bb.30266 (%ir-block.1468):",
+    "index": 6093,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !389836",
+    "prior": [
+      "    liveins: $r8",
+      "  ",
+      "    $r1 = LDD %stack.462, 0, debug-location !389836"
+    ]
+  },
+  {
+    "block": "  bb.300 (%ir-block.1474):",
+    "index": 6141,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !389836",
+    "prior": [
+      "    successors: %bb.305(0x20000000), %bb.301(0x60000000)",
+      "    liveins: $r3, $r8",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.30269 (%ir-block.1474):",
+    "index": 6154,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !389836",
+    "prior": [
+      "    successors: %bb.30274(0x20000000), %bb.30270(0x60000000)",
+      "    liveins: $r3, $r8",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.317 (%ir-block.1502):",
+    "index": 6446,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !389850",
+    "prior": [
+      "    liveins: $r8",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !389850"
+    ]
+  },
+  {
+    "block": "  bb.30286 (%ir-block.1502):",
+    "index": 6455,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !389850",
+    "prior": [
+      "    liveins: $r8",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !389850"
+    ]
+  },
+  {
+    "block": "  bb.318 (%ir-block.1505):",
+    "index": 6463,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "    successors: %bb.319(0x40000000), %bb.320(0x40000000)",
+      "    liveins: $r8, $w2",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.30287 (%ir-block.1505):",
+    "index": 6471,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "    successors: %bb.30288(0x40000000), %bb.30289(0x40000000)",
+      "    liveins: $r8, $w2",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.319 (%ir-block.1508):",
+    "index": 6480,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !389850",
+    "prior": [
+      "    liveins: $r8",
+      "  ",
+      "    $r1 = LDD %stack.462, 0, debug-location !389850"
+    ]
+  },
+  {
+    "block": "  bb.30288 (%ir-block.1508):",
+    "index": 6489,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !389850",
+    "prior": [
+      "    liveins: $r8",
+      "  ",
+      "    $r1 = LDD %stack.462, 0, debug-location !389850"
+    ]
+  },
+  {
+    "block": "  bb.321 (%ir-block.1513):",
+    "index": 6515,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !389850",
+    "prior": [
+      "    successors: %bb.323(0x80000000)",
+      "    liveins: $r8",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.30290 (%ir-block.1513):",
+    "index": 6525,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !389850",
+    "prior": [
+      "    successors: %bb.30292(0x80000000)",
+      "    liveins: $r8",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.364 (%ir-block.1567):",
+    "index": 7250,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !389969",
+    "prior": [
+      "    liveins: $r6, $r9",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !389969"
+    ]
+  },
+  {
+    "block": "  bb.30333 (%ir-block.1567):",
+    "index": 7259,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !389969",
+    "prior": [
+      "    liveins: $r6, $r9",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !389969"
+    ]
+  },
+  {
+    "block": "  bb.365 (%ir-block.1570):",
+    "index": 7267,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "    successors: %bb.366(0x40000000), %bb.367(0x40000000)",
+      "    liveins: $r6, $r9, $w2",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.30334 (%ir-block.1570):",
+    "index": 7275,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "    successors: %bb.30335(0x40000000), %bb.30336(0x40000000)",
+      "    liveins: $r6, $r9, $w2",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.366 (%ir-block.1573):",
+    "index": 7284,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !389969",
+    "prior": [
+      "    liveins: $r6, $r9",
+      "  ",
+      "    $r1 = LDD %stack.462, 0, debug-location !389969"
+    ]
+  },
+  {
+    "block": "  bb.30335 (%ir-block.1573):",
+    "index": 7293,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !389969",
+    "prior": [
+      "    liveins: $r6, $r9",
+      "  ",
+      "    $r1 = LDD %stack.462, 0, debug-location !389969"
+    ]
+  },
+  {
+    "block": "  bb.369 (%ir-block.1578):",
+    "index": 7337,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !389969",
+    "prior": [
+      "    successors: %bb.373(0x20000000), %bb.370(0x60000000)",
+      "    liveins: $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.30338 (%ir-block.1578):",
+    "index": 7349,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !389969",
+    "prior": [
+      "    successors: %bb.30342(0x20000000), %bb.30339(0x60000000)",
+      "    liveins: $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.1133..thread836435:",
+    "index": 17473,
+    "instruction": "    $r3 = LDD %stack.527, 0",
+    "prior": [
+      "    liveins: $r6, $w1",
+      "  ",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.1136 (%ir-block.4273):",
+    "index": 17500,
+    "instruction": "    $r3 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r8 = MOV_ri 0",
+      "    $w2 = MOV_ri_32 1"
+    ]
+  },
+  {
+    "block": "  bb.2830 (%ir-block.10774):",
+    "index": 52105,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !392221",
+    "prior": [
+      "    liveins: $r0, $r7, $r8, $r9",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !392221"
+    ]
+  },
+  {
+    "block": "  bb.31905 (%ir-block.10774):",
+    "index": 52114,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !392221",
+    "prior": [
+      "    liveins: $r0, $r7, $r8, $r9",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !392221"
+    ]
+  },
+  {
+    "block": "  bb.27287 (%ir-block.10774):",
+    "index": 52123,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !392221",
+    "prior": [
+      "    liveins: $r0, $r7, $r8, $r9",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !392221"
+    ]
+  },
+  {
+    "block": "  bb.31906 (%ir-block.10774):",
+    "index": 52132,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !392221",
+    "prior": [
+      "    liveins: $r0, $r7, $r8, $r9",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !392221"
+    ]
+  },
+  {
+    "block": "  bb.2831 (%ir-block.10777):",
+    "index": 52140,
+    "instruction": "    $r3 = LDD %stack.527, 0",
+    "prior": [
+      "    successors: %bb.2832(0x40000000), %bb.2833(0x40000000)",
+      "    liveins: $r0, $r7, $r8, $r9, $w2",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.31907 (%ir-block.10777):",
+    "index": 52149,
+    "instruction": "    $r3 = LDD %stack.527, 0",
+    "prior": [
+      "    successors: %bb.31909(0x40000000), %bb.31911(0x40000000)",
+      "    liveins: $r0, $r7, $r8, $r9, $w2",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.27288 (%ir-block.10777):",
+    "index": 52158,
+    "instruction": "    $r3 = LDD %stack.527, 0",
+    "prior": [
+      "    successors: %bb.27289(0x40000000), %bb.27290(0x40000000)",
+      "    liveins: $r0, $r7, $r8, $r9, $w2",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.31908 (%ir-block.10777):",
+    "index": 52167,
+    "instruction": "    $r3 = LDD %stack.527, 0",
+    "prior": [
+      "    successors: %bb.31910(0x40000000), %bb.31912(0x40000000)",
+      "    liveins: $r0, $r7, $r8, $r9, $w2",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.3230 (%ir-block.12251):",
+    "index": 70329,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $w1 = MOV_rr_32 $w6, implicit-def $r1, debug-location !393198",
+      "    $r2 = COPY $r1, debug-location !393198",
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def dead $r2, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !393199, debug-location !393198"
+    ]
+  },
+  {
+    "block": "  bb.32697 (%ir-block.12251):",
+    "index": 70340,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $w1 = MOV_rr_32 $w6, implicit-def $r1, debug-location !393198",
+      "    $r2 = COPY $r1, debug-location !393198",
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def dead $r2, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !393199, debug-location !393198"
+    ]
+  },
+  {
+    "block": "  bb.27687 (%ir-block.12251):",
+    "index": 70351,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $w1 = MOV_rr_32 $w6, implicit-def $r1, debug-location !393198",
+      "    $r2 = COPY $r1, debug-location !393198",
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def dead $r2, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !393199, debug-location !393198"
+    ]
+  },
+  {
+    "block": "  bb.32698 (%ir-block.12251):",
+    "index": 70362,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $w1 = MOV_rr_32 $w6, implicit-def $r1, debug-location !393198",
+      "    $r2 = COPY $r1, debug-location !393198",
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def dead $r2, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !393199, debug-location !393198"
+    ]
+  },
+  {
+    "block": "  bb.3245 (%ir-block.12272):",
+    "index": 70649,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r2 = MOV_ri 2, debug-location !393174",
+      "    JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !393174",
+      "    $r5 = LDD %stack.466, 0"
+    ]
+  },
+  {
+    "block": "  bb.32715 (%ir-block.12272):",
+    "index": 70666,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r2 = MOV_ri 2, debug-location !393174",
+      "    JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !393174",
+      "    $r5 = LDD %stack.466, 0"
+    ]
+  },
+  {
+    "block": "  bb.3311 (%ir-block.12438):",
+    "index": 71853,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    STD $r4, %stack.496, 0",
+      "    $r3 = MOV_ri -40",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.32739 (%ir-block.12438):",
+    "index": 71868,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    STD $r4, %stack.496, 0",
+      "    $r3 = MOV_ri -40",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.3317 (%ir-block.12441):",
+    "index": 71961,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $w0 = MOV_rr_32 $w1, implicit-def $r0",
+      "    STD $r0, %stack.496, 0",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.27714 (%ir-block.12441):",
+    "index": 71977,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $w0 = MOV_rr_32 $w1, implicit-def $r0",
+      "    STD $r0, %stack.496, 0",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.3319 (%ir-block.12443):",
+    "index": 72002,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !393495",
+    "prior": [
+      "    liveins: $r6, $r7",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.27716 (%ir-block.12443):",
+    "index": 72015,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !393495",
+    "prior": [
+      "    liveins: $r6, $r7",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.3320..thread836924:",
+    "index": 72030,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r1 = MOV_ri 0",
+      "    $r1 = LDD $r7, 0, debug-location !393495 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !388634)",
+      "    $r2 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.27717..thread836924:",
+    "index": 72041,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r1 = MOV_ri 0",
+      "    $r1 = LDD $r7, 0, debug-location !393495 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !388634)",
+      "    $r2 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.3335.select.unfold:",
+    "index": 72377,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r2 = SLL_ri killed $r2, 32, debug-location !393495",
+      "    $r2 = SRL_ri killed $r2, 32, debug-location !393495"
+    ]
+  },
+  {
+    "block": "  bb.27732.select.unfold:",
+    "index": 72389,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r2 = SLL_ri killed $r2, 32, debug-location !393495",
+      "    $r2 = SRL_ri killed $r2, 32, debug-location !393495"
+    ]
+  },
+  {
+    "block": "  bb.3391..critedge832846.thread.thread:",
+    "index": 74638,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r8 = LD_imm64 @kprog_unspecified_input",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.32850..critedge832846.thread.thread:",
+    "index": 74658,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r8 = LD_imm64 @kprog_unspecified_input",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.27788..critedge832846.thread.thread:",
+    "index": 74678,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r8 = LD_imm64 @kprog_unspecified_input",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.32851..critedge832846.thread.thread:",
+    "index": 74698,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r8 = LD_imm64 @kprog_unspecified_input",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.3684 (%ir-block.13830):",
+    "index": 84335,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $w0 = MOV_rr_32 $w1, implicit-def $r0",
+      "    STD $r0, %stack.496, 0",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.28082 (%ir-block.13830):",
+    "index": 84351,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $w0 = MOV_rr_32 $w1, implicit-def $r0",
+      "    STD $r0, %stack.496, 0",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.3686 (%ir-block.13832):",
+    "index": 84376,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    liveins: $r6, $r8",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.28084 (%ir-block.13832):",
+    "index": 84387,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    liveins: $r6, $r8",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.3687..thread837043:",
+    "index": 84400,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r1 = MOV_ri 0",
+      "    $r1 = LDD $r8, 0, debug-location !394016 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !388634)",
+      "    $r2 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.28085..thread837043:",
+    "index": 84411,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r1 = MOV_ri 0",
+      "    $r1 = LDD $r8, 0, debug-location !394016 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !388634)",
+      "    $r2 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.3702.select.unfold837062:",
+    "index": 84741,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r2 = SLL_ri killed $r2, 32, debug-location !394016",
+      "    $r2 = SRL_ri killed $r2, 32, debug-location !394016"
+    ]
+  },
+  {
+    "block": "  bb.28100.select.unfold837062:",
+    "index": 84753,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r2 = SLL_ri killed $r2, 32, debug-location !394016",
+      "    $r2 = SRL_ri killed $r2, 32, debug-location !394016"
+    ]
+  },
+  {
+    "block": "  bb.3757..critedge832871.thread.thread:",
+    "index": 86978,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r8 = LD_imm64 @kprog_unspecified_input",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.33280..critedge832871.thread.thread:",
+    "index": 86998,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r8 = LD_imm64 @kprog_unspecified_input",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.28155..critedge832871.thread.thread:",
+    "index": 87018,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r8 = LD_imm64 @kprog_unspecified_input",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.33281..critedge832871.thread.thread:",
+    "index": 87038,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r8 = LD_imm64 @kprog_unspecified_input",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.3782 (%ir-block.14102):",
+    "index": 87440,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r5 = OR_rr killed $r5, killed $r2, debug-location !394213",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !394213",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !394213"
+    ]
+  },
+  {
+    "block": "  bb.3784 (%ir-block.14195):",
+    "index": 87477,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.3785(0x40000000), %bb.3786(0x40000000)",
+      "    liveins: $r1, $r3, $r4, $r6, $r9, $w7",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.3800 (%ir-block.14213):",
+    "index": 87607,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !394213",
+    "prior": [
+      "    liveins: $r3, $r6, $r8, $r9, $w1, $w2, $w7",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.3801 (%ir-block.14215):",
+    "index": 87618,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6, $r8, $r9, $w1, $w2, $w7",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !394213 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.4055 (%ir-block.15074):",
+    "index": 92496,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r6 = OR_rr killed $r6, killed $r2, debug-location !394429",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !394429",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !394429"
+    ]
+  },
+  {
+    "block": "  bb.4057 (%ir-block.15167):",
+    "index": 92531,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.4058(0x40000000), %bb.4059(0x40000000)",
+      "    liveins: $r1, $r3, $r4, $r6, $r9, $w7",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.4073 (%ir-block.15185):",
+    "index": 92661,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !394429",
+    "prior": [
+      "    liveins: $r3, $r6, $r8, $r9, $w1, $w2, $w7",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.4074 (%ir-block.15187):",
+    "index": 92672,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6, $r8, $r9, $w1, $w2, $w7",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !394429 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.4317 (%ir-block.16033):",
+    "index": 95383,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !394650",
+    "prior": [
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  ",
+      "    $r3 = LDD %stack.15, 0, debug-location !394650 :: (dereferenceable load (s64) from %ir.16)"
+    ]
+  },
+  {
+    "block": "  bb.28187 (%ir-block.16033):",
+    "index": 95393,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !394650",
+    "prior": [
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  ",
+      "    $r3 = LDD %stack.15, 0, debug-location !394650 :: (dereferenceable load (s64) from %ir.16)"
+    ]
+  },
+  {
+    "block": "  bb.28188 (%ir-block.16033):",
+    "index": 95403,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !394650",
+    "prior": [
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  ",
+      "    $r3 = LDD %stack.15, 0, debug-location !394650 :: (dereferenceable load (s64) from %ir.16)"
+    ]
+  },
+  {
+    "block": "  bb.28189 (%ir-block.16033):",
+    "index": 95413,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !394650",
+    "prior": [
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  ",
+      "    $r3 = LDD %stack.15, 0, debug-location !394650 :: (dereferenceable load (s64) from %ir.16)"
+    ]
+  },
+  {
+    "block": "  bb.4318 (%ir-block.16033):",
+    "index": 95422,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.4319(0x80000000)",
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.28190 (%ir-block.16033):",
+    "index": 95429,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.28193(0x80000000)",
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.28191 (%ir-block.16033):",
+    "index": 95436,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.28194(0x80000000)",
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.28192 (%ir-block.16033):",
+    "index": 95443,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.28195(0x80000000)",
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.4320..sink.split4361:",
+    "index": 95492,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !394650",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !394650",
+      "    $r2 = LDD killed $r2, 0, debug-location !394650 :: (volatile load (s64) from %ir.16034, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.28196..sink.split4361:",
+    "index": 95505,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !394650",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !394650",
+      "    $r2 = LDD killed $r2, 0, debug-location !394650 :: (volatile load (s64) from %ir.16034, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.28197..sink.split4361:",
+    "index": 95518,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !394650",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !394650",
+      "    $r2 = LDD killed $r2, 0, debug-location !394650 :: (volatile load (s64) from %ir.16034, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.28198..sink.split4361:",
+    "index": 95531,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !394650",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !394650",
+      "    $r2 = LDD killed $r2, 0, debug-location !394650 :: (volatile load (s64) from %ir.16034, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.4330 (%ir-block.16049):",
+    "index": 95920,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r5 = OR_rr killed $r5, killed $r2, debug-location !394650",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !394650",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !394650"
+    ]
+  },
+  {
+    "block": "  bb.28226 (%ir-block.16049):",
+    "index": 95983,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r5 = OR_rr killed $r5, killed $r2, debug-location !394650",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !394650",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !394650"
+    ]
+  },
+  {
+    "block": "  bb.28227 (%ir-block.16049):",
+    "index": 96046,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r5 = OR_rr killed $r5, killed $r2, debug-location !394650",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !394650",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !394650"
+    ]
+  },
+  {
+    "block": "  bb.28228 (%ir-block.16049):",
+    "index": 96109,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r5 = OR_rr killed $r5, killed $r2, debug-location !394650",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !394650",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !394650"
+    ]
+  },
+  {
+    "block": "  bb.4348 (%ir-block.16160):",
+    "index": 96695,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !394650",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.28280 (%ir-block.16160):",
+    "index": 96706,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !394650",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.28281 (%ir-block.16160):",
+    "index": 96717,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !394650",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.28282 (%ir-block.16160):",
+    "index": 96728,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !394650",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.4349 (%ir-block.16162):",
+    "index": 96739,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !394650 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.28283 (%ir-block.16162):",
+    "index": 96747,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !394650 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.28284 (%ir-block.16162):",
+    "index": 96755,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !394650 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.28285 (%ir-block.16162):",
+    "index": 96763,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !394650 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.4595 (%ir-block.17012):",
+    "index": 107472,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !394881",
+    "prior": [
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  ",
+      "    $r3 = LDD %stack.15, 0, debug-location !394881 :: (dereferenceable load (s64) from %ir.16)"
+    ]
+  },
+  {
+    "block": "  bb.28594 (%ir-block.17012):",
+    "index": 107482,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !394881",
+    "prior": [
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  ",
+      "    $r3 = LDD %stack.15, 0, debug-location !394881 :: (dereferenceable load (s64) from %ir.16)"
+    ]
+  },
+  {
+    "block": "  bb.28595 (%ir-block.17012):",
+    "index": 107492,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !394881",
+    "prior": [
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  ",
+      "    $r3 = LDD %stack.15, 0, debug-location !394881 :: (dereferenceable load (s64) from %ir.16)"
+    ]
+  },
+  {
+    "block": "  bb.28596 (%ir-block.17012):",
+    "index": 107502,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !394881",
+    "prior": [
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  ",
+      "    $r3 = LDD %stack.15, 0, debug-location !394881 :: (dereferenceable load (s64) from %ir.16)"
+    ]
+  },
+  {
+    "block": "  bb.4596 (%ir-block.17012):",
+    "index": 107511,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.4597(0x80000000)",
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.28597 (%ir-block.17012):",
+    "index": 107518,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.28600(0x80000000)",
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.28598 (%ir-block.17012):",
+    "index": 107525,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.28601(0x80000000)",
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.28599 (%ir-block.17012):",
+    "index": 107532,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.28602(0x80000000)",
+      "    liveins: $r1, $r2, $r7, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.4598..sink.split4369:",
+    "index": 107581,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !394881",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !394881",
+      "    $r2 = LDD killed $r2, 0, debug-location !394881 :: (volatile load (s64) from %ir.17013, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.28603..sink.split4369:",
+    "index": 107594,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !394881",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !394881",
+      "    $r2 = LDD killed $r2, 0, debug-location !394881 :: (volatile load (s64) from %ir.17013, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.28604..sink.split4369:",
+    "index": 107607,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !394881",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !394881",
+      "    $r2 = LDD killed $r2, 0, debug-location !394881 :: (volatile load (s64) from %ir.17013, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.28605..sink.split4369:",
+    "index": 107620,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !394881",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !394881",
+      "    $r2 = LDD killed $r2, 0, debug-location !394881 :: (volatile load (s64) from %ir.17013, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.4608 (%ir-block.17028):",
+    "index": 108009,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r5 = OR_rr killed $r5, killed $r2, debug-location !394881",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !394881",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !394881"
+    ]
+  },
+  {
+    "block": "  bb.28633 (%ir-block.17028):",
+    "index": 108072,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r5 = OR_rr killed $r5, killed $r2, debug-location !394881",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !394881",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !394881"
+    ]
+  },
+  {
+    "block": "  bb.28634 (%ir-block.17028):",
+    "index": 108135,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r5 = OR_rr killed $r5, killed $r2, debug-location !394881",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !394881",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !394881"
+    ]
+  },
+  {
+    "block": "  bb.28635 (%ir-block.17028):",
+    "index": 108198,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r5 = OR_rr killed $r5, killed $r2, debug-location !394881",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !394881",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !394881"
+    ]
+  },
+  {
+    "block": "  bb.4626 (%ir-block.17139):",
+    "index": 108784,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !394881",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.28687 (%ir-block.17139):",
+    "index": 108795,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !394881",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.28688 (%ir-block.17139):",
+    "index": 108806,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !394881",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.28689 (%ir-block.17139):",
+    "index": 108817,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !394881",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.4627 (%ir-block.17141):",
+    "index": 108828,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !394881 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.28690 (%ir-block.17141):",
+    "index": 108836,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !394881 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.28691 (%ir-block.17141):",
+    "index": 108844,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !394881 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.28692 (%ir-block.17141):",
+    "index": 108852,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !394881 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.5143 (%ir-block.19197):",
+    "index": 125867,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @kprog_unspecified_input",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.34542 (%ir-block.19197):",
+    "index": 125879,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @kprog_unspecified_input",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.5144 (%ir-block.19197):",
+    "index": 125891,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @kprog_unspecified_input",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.34543 (%ir-block.19197):",
+    "index": 125903,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @kprog_unspecified_input",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.5148 (%ir-block.19201):",
+    "index": 125960,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @kprog_unspecified_input",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.34547 (%ir-block.19201):",
+    "index": 125975,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @kprog_unspecified_input",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.5153 (%ir-block.19209):",
+    "index": 126073,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $w6 = LDH32 %stack.19, 0, implicit-def $r6, debug-location !392591 :: (dereferenceable load (s16) from %ir.19, align 8)",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.34552 (%ir-block.19209):",
+    "index": 126090,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $w6 = LDH32 %stack.19, 0, implicit-def $r6, debug-location !392591 :: (dereferenceable load (s16) from %ir.19, align 8)",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.5156..thread975:",
+    "index": 126148,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.34555..thread975:",
+    "index": 126158,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.5157 (%ir-block.19230):",
+    "index": 126169,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    INLINEASM &\"$0 = *(u16 *)($1 + $2)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r6, 131081 /* reguse:GPR */, killed $r3, 13 /* imm */, 38, !395385, debug-location !392591",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.34556 (%ir-block.19230):",
+    "index": 126180,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    INLINEASM &\"$0 = *(u16 *)($1 + $2)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r6, 131081 /* reguse:GPR */, killed $r3, 13 /* imm */, 38, !395385, debug-location !392591",
+      "    $r0 = LDD %stack.463, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.5159 (%ir-block.19233):",
+    "index": 126208,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    INLINEASM &\"call -1\", 25 /* sideeffect mayload maystore attdialect */, 12 /* clobber */, implicit-def dead early-clobber $r0, 12 /* clobber */, implicit-def dead early-clobber $r1, 12 /* clobber */, implicit-def dead early-clobber $r2, 12 /* clobber */, implicit-def dead early-clobber $r3, 12 /* clobber */, implicit-def dead early-clobber $r4, 12 /* clobber */, implicit-def dead early-clobber $r5, !395392, debug-location !395387",
+      "    $r5 = LDD %stack.466, 0"
+    ]
+  },
+  {
+    "block": "  bb.34558 (%ir-block.19233):",
+    "index": 126218,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    INLINEASM &\"call -1\", 25 /* sideeffect mayload maystore attdialect */, 12 /* clobber */, implicit-def dead early-clobber $r0, 12 /* clobber */, implicit-def dead early-clobber $r1, 12 /* clobber */, implicit-def dead early-clobber $r2, 12 /* clobber */, implicit-def dead early-clobber $r3, 12 /* clobber */, implicit-def dead early-clobber $r4, 12 /* clobber */, implicit-def dead early-clobber $r5, !395392, debug-location !395387",
+      "    $r5 = LDD %stack.466, 0"
+    ]
+  },
+  {
+    "block": "  bb.5163 (%ir-block.19252, machine-block-address-taken, inlineasm-br-indirect-target):",
+    "index": 126340,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.22860(0x80000000)",
+      "    liveins: $r0, $r3, $r4, $r5, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.34562 (%ir-block.19252, machine-block-address-taken, inlineasm-br-indirect-target):",
+    "index": 126353,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.45376(0x80000000)",
+      "    liveins: $r0, $r3, $r4, $r5, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.5173 (%ir-block.19271):",
+    "index": 126449,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.5175(0x55555555), %bb.5174(0x2aaaaaab)",
+      "    liveins: $r1, $r3, $r4, $r5, $r6",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.5174..sink.split4377:",
+    "index": 126465,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r4 = LD_imm64 @__a64_stack, debug-location !395402",
+      "    $r4 = ADD_rr killed $r4, killed $r2, debug-location !395402",
+      "    $r2 = LDD killed $r4, 0, debug-location !395402 :: (volatile load (s64) from %ir.19272, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.5184 (%ir-block.19289):",
+    "index": 126594,
+    "instruction": "    STD killed $r0, %stack.527, 0",
+    "prior": [
+      "    $r7 = OR_rr killed $r7, killed $r4, debug-location !395402",
+      "    $r5 = SLL_ri killed $r5, 56, debug-location !395402",
+      "    $r0 = OR_rr killed $r0, killed $r5, debug-location !395402"
+    ]
+  },
+  {
+    "block": "  bb.5202 (%ir-block.19402):",
+    "index": 126760,
+    "instruction": "    STD killed $r0, %stack.527, 0, debug-location !395402",
+    "prior": [
+      "    liveins: $r1, $r2, $r5, $w3, $w4",
+      "  ",
+      "    $r0 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.5203 (%ir-block.19404):",
+    "index": 126770,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    liveins: $r2, $r5, $w3, $w4",
+      "  ",
+      "    $r1 = LDD %stack.17..sroa.0, 0, debug-location !395402 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.5480 (%ir-block.20329):",
+    "index": 132095,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r6 = OR_rr killed $r6, killed $r2, debug-location !394013",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !394013",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !394013"
+    ]
+  },
+  {
+    "block": "  bb.5482 (%ir-block.20422):",
+    "index": 132130,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.5483(0x40000000), %bb.5484(0x40000000)",
+      "    liveins: $r1, $r3, $r4, $r5, $r6, $r9, $w7",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.5498 (%ir-block.20440):",
+    "index": 132260,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !394013",
+    "prior": [
+      "    liveins: $r3, $r6, $r8, $r9, $w1, $w2, $w7",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.5499 (%ir-block.20442):",
+    "index": 132271,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6, $r8, $r9, $w1, $w2, $w7",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !394013 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.5765 (%ir-block.21335):",
+    "index": 135250,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $w4 = MOV_rr_32 $w2, implicit-def $r4",
+      "    STD $r4, %stack.496, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.34819 (%ir-block.21335):",
+    "index": 135267,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $w4 = MOV_rr_32 $w2, implicit-def $r4",
+      "    STD $r4, %stack.496, 0",
+      "    $r9 = LDD %stack.521, 0"
+    ]
+  },
+  {
+    "block": "  bb.5775 (%ir-block.21358):",
+    "index": 135378,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !395969",
+    "prior": [
+      "    liveins: $r1, $r2, $r7",
+      "  ",
+      "    $r3 = LDD %stack.15, 0, debug-location !395969 :: (dereferenceable load (s64) from %ir.16)"
+    ]
+  },
+  {
+    "block": "  bb.5776 (%ir-block.21358):",
+    "index": 135387,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.5777(0x80000000)",
+      "    liveins: $r1, $r2, $r7",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.5778..sink.split4393:",
+    "index": 135409,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !395969",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !395969",
+      "    $r2 = LDD killed $r2, 0, debug-location !395969 :: (volatile load (s64) from %ir.21359, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.5788 (%ir-block.21374):",
+    "index": 135540,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r5 = OR_rr killed $r5, killed $r2, debug-location !395969",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !395969",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !395969"
+    ]
+  },
+  {
+    "block": "  bb.5806 (%ir-block.21485):",
+    "index": 135706,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !395969",
+    "prior": [
+      "    liveins: $r3, $r7, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.5807 (%ir-block.21487):",
+    "index": 135717,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r7, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !395969 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.13114 (%ir-block.45078):",
+    "index": 285973,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    liveins: $r6",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.13114 (%ir-block.45078):",
+    "index": 285975,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.461, 0, debug-location !406619",
+      "    $r2 = LDD %stack.527, 0, debug-location !406619",
+      "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.41993 (%ir-block.45078):",
+    "index": 285983,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    liveins: $r6",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.41993 (%ir-block.45078):",
+    "index": 285985,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.461, 0, debug-location !406619",
+      "    $r2 = LDD %stack.527, 0, debug-location !406619",
+      "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.13116 (%ir-block.45084):",
+    "index": 286007,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    liveins: $r6",
+      "  ",
+      "    $r1 = LDD %stack.462, 0, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.13116 (%ir-block.45084):",
+    "index": 286009,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.462, 0, debug-location !406619",
+      "    $r2 = LDD %stack.527, 0, debug-location !406619",
+      "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.41995 (%ir-block.45084):",
+    "index": 286017,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    liveins: $r6",
+      "  ",
+      "    $r1 = LDD %stack.462, 0, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.41995 (%ir-block.45084):",
+    "index": 286019,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.462, 0, debug-location !406619",
+      "    $r2 = LDD %stack.527, 0, debug-location !406619",
+      "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.13118 (%ir-block.45091):",
+    "index": 286056,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    $r1 = SLL_ri killed $r1, 3, debug-location !406619",
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !406619",
+      "    $r2 = ADD_rr killed $r2, killed $r1, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.41997 (%ir-block.45091):",
+    "index": 286071,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    $r1 = SLL_ri killed $r1, 3, debug-location !406619",
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !406619",
+      "    $r2 = ADD_rr killed $r2, killed $r1, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.13125 (%ir-block.45098):",
+    "index": 286182,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    successors: %bb.13127(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.42004 (%ir-block.45098):",
+    "index": 286190,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    successors: %bb.42006(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.13126 (%ir-block.45099):",
+    "index": 286198,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    successors: %bb.13127(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.42005 (%ir-block.45099):",
+    "index": 286206,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    successors: %bb.42006(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.13130 (%ir-block.45104):",
+    "index": 286263,
+    "instruction": "    $r3 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    liveins: $r1, $r6, $r9",
+      "  ",
+      "    $r2 = LDD %stack.461, 0, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.13130 (%ir-block.45104):",
+    "index": 286265,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    $r2 = LDD %stack.461, 0, debug-location !406619",
+      "    $r3 = LDD %stack.527, 0, debug-location !406619",
+      "    $r3 = SUB_rr killed $r3, killed $r2, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.42009 (%ir-block.45104):",
+    "index": 286273,
+    "instruction": "    $r3 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    liveins: $r1, $r6, $r9",
+      "  ",
+      "    $r2 = LDD %stack.461, 0, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.42009 (%ir-block.45104):",
+    "index": 286275,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    $r2 = LDD %stack.461, 0, debug-location !406619",
+      "    $r3 = LDD %stack.527, 0, debug-location !406619",
+      "    $r3 = SUB_rr killed $r3, killed $r2, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.13132 (%ir-block.45108):",
+    "index": 286301,
+    "instruction": "    $r3 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    liveins: $r1, $r6, $r9",
+      "  ",
+      "    $r2 = LDD %stack.462, 0, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.13132 (%ir-block.45108):",
+    "index": 286303,
+    "instruction": "    STD killed $r3, %stack.527, 0",
+    "prior": [
+      "    $r2 = LDD %stack.462, 0, debug-location !406619",
+      "    $r3 = LDD %stack.527, 0, debug-location !406619",
+      "    $r3 = SUB_rr killed $r3, killed $r2, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.42011 (%ir-block.45108):",
+    "index": 286311,
+    "instruction": "    $r3 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    liveins: $r1, $r6, $r9",
+      "  ",
+      "    $r2 = LDD %stack.462, 0, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.42011 (%ir-block.45108):",
+    "index": 286313,
+    "instruction": "    STD killed $r3, %stack.527, 0",
+    "prior": [
+      "    $r2 = LDD %stack.462, 0, debug-location !406619",
+      "    $r3 = LDD %stack.527, 0, debug-location !406619",
+      "    $r3 = SUB_rr killed $r3, killed $r2, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.13134 (%ir-block.45112):",
+    "index": 286334,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    successors: %bb.13135(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.42013 (%ir-block.45112):",
+    "index": 286342,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !406619",
+    "prior": [
+      "    successors: %bb.42014(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.13138 (%ir-block.45148):",
+    "index": 286494,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !406619",
+      "    $r2 = ADD_rr killed $r2, $r9, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.42017 (%ir-block.45148):",
+    "index": 286529,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !406619",
+      "    $r2 = ADD_rr killed $r2, $r9, debug-location !406619"
+    ]
+  },
+  {
+    "block": "  bb.13186 (%ir-block.45337):",
+    "index": 287406,
+    "instruction": "    STD $r0, %stack.527, 0, debug-location !406764",
+    "prior": [
+      "    $r1 = LD_imm64 @argfilter_maps, debug-location !406764",
+      "    JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !406764",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !406764"
+    ]
+  },
+  {
+    "block": "  bb.13293..loopexit850412:",
+    "index": 288516,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    DBG_LABEL !152088, debug-location !406787",
+      "    $r8 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.13360 (%ir-block.46009):",
+    "index": 289212,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !406901",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !406901",
+      "    INLINEASM &\"$0 += $1\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, killed $r1, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !406902, debug-location !406901",
+      "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !406901"
+    ]
+  },
+  {
+    "block": "  bb.13501 (%ir-block.46521):",
+    "index": 290638,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !407004",
+    "prior": [
+      "    liveins: $r1, $r2, $r6, $r8, $r9",
+      "  ",
+      "    $r3 = LDD %stack.13, 0, debug-location !407004 :: (dereferenceable load (s64) from %ir.14)"
+    ]
+  },
+  {
+    "block": "  bb.13502 (%ir-block.46521):",
+    "index": 290646,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.13503(0x80000000)",
+      "    liveins: $r1, $r2, $r6, $r8, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.13504..sink.split4429:",
+    "index": 290667,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !407004",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !407004",
+      "    $r2 = LDD killed $r2, 0, debug-location !407004 :: (volatile load (s64) from %ir.46522, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.13514 (%ir-block.46537):",
+    "index": 290801,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r5 = OR_rr killed $r5, killed $r2, debug-location !407004",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !407004",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !407004"
+    ]
+  },
+  {
+    "block": "  bb.13532 (%ir-block.46648):",
+    "index": 290967,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !407004",
+    "prior": [
+      "    liveins: $r3, $r6, $r8, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.13533 (%ir-block.46650):",
+    "index": 290977,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6, $r8, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !407004 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.13797 (%ir-block.47671):",
+    "index": 295702,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !407229",
+    "prior": [
+      "    liveins: $r0, $r5, $r6, $r8, $r9",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !407229"
+    ]
+  },
+  {
+    "block": "  bb.13798 (%ir-block.47674):",
+    "index": 295711,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    successors: %bb.13799(0x40000000), %bb.13800(0x40000000)",
+      "    liveins: $r0, $r5, $r6, $r8, $r9, $w1",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.13826 (%ir-block.47782):",
+    "index": 296032,
+    "instruction": "    STD killed $r7, %stack.527, 0, debug-location !407229",
+    "prior": [
+      "    $r3 = COPY $r9, debug-location !407229",
+      "    $r3 = SRL_ri killed $r3, 3, debug-location !407229",
+      "    $r1 = LDD %stack.464, 0, debug-location !407229"
+    ]
+  },
+  {
+    "block": "  bb.14206 (%ir-block.49318):",
+    "index": 300063,
+    "instruction": "    $r7 = LDD %stack.527, 0",
+    "prior": [
+      "    liveins: $r9",
+      "  ",
+      "    $r1 = LDD %stack.464, 0, debug-location !391439"
+    ]
+  },
+  {
+    "block": "  bb.14225 (%ir-block.49348):",
+    "index": 300273,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r6 = OR_rr killed $r6, killed $r2, debug-location !391439",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !391439",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !391439"
+    ]
+  },
+  {
+    "block": "  bb.14227 (%ir-block.49441):",
+    "index": 300308,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.14228(0x40000000), %bb.14229(0x40000000)",
+      "    liveins: $r1, $r3, $r4, $r6, $r7, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.14243 (%ir-block.49459):",
+    "index": 300437,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !391439",
+    "prior": [
+      "    liveins: $r3, $r6, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.14244 (%ir-block.49461):",
+    "index": 300447,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !391439 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.14582 (%ir-block.50672):",
+    "index": 304048,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !407820",
+    "prior": [
+      "    liveins: $r0, $r5, $r6, $r7, $r8, $r9",
+      "  ",
+      "    $r1 = COPY killed $r7, debug-location !407820"
+    ]
+  },
+  {
+    "block": "  bb.14583 (%ir-block.50675):",
+    "index": 304057,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    successors: %bb.14584(0x40000000), %bb.14585(0x40000000)",
+      "    liveins: $r0, $r5, $r6, $r8, $r9, $w1",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.14648 (%ir-block.50936):",
+    "index": 304851,
+    "instruction": "    STD killed $r2, %stack.527, 0, debug-location !407942",
+    "prior": [
+      "    $r2 = LDD %stack.460, 0, debug-location !407939",
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w2, 2147483657 /* reguse tiedto:$0 */, $w2(tied-def 3), implicit killed $r2, implicit-def $r2, debug-location !407939",
+      "    DBG_LABEL !167239, debug-location !407941"
+    ]
+  },
+  {
+    "block": "  bb.14755..loopexit850326:",
+    "index": 305944,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "    $w2 = MOV_ri_32 0",
+      "    $r1 = MOV_ri 0",
+      "    STD killed $r1, %stack.466, 0"
+    ]
+  },
+  {
+    "block": "  bb.14864..loopexit850323:",
+    "index": 307049,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    DBG_LABEL !167747, debug-location !407997",
+      "    $w2 = MOV_ri_32 6"
+    ]
+  },
+  {
+    "block": "  bb.14872..thread843962:",
+    "index": 307133,
+    "instruction": "    $r4 = LDD %stack.527, 0, debug-location !408019",
+    "prior": [
+      "    liveins: $r1, $r2, $r5, $r7, $r8, $r9",
+      "  ",
+      "    $w3 = MOV_ri_32 1, implicit-def $r3"
+    ]
+  },
+  {
+    "block": "  bb.15113 (%ir-block.52754):",
+    "index": 309535,
+    "instruction": "    STD killed $r3, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.15116(0x40000000), %bb.15114(0x40000000)",
+      "    liveins: $r1, $r3, $r6, $r7, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.15125 (%ir-block.52772):",
+    "index": 309685,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r6 = OR_rr killed $r6, killed $r2, debug-location !391553",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !391553",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !391553"
+    ]
+  },
+  {
+    "block": "  bb.15143 (%ir-block.52883):",
+    "index": 309850,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !391553",
+    "prior": [
+      "    liveins: $r3, $r6, $r7, $r8, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.15144 (%ir-block.52885):",
+    "index": 309861,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6, $r7, $r8, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !391553 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.15447..thread839474:",
+    "index": 312868,
+    "instruction": "    $r3 = LDD %stack.527, 0",
+    "prior": [
+      "    DBG_LABEL !173054, debug-location !408406",
+      "    $r2 = LDD %stack.460, 0",
+      "    $r9 = LD_imm64 @kprog_unspecified_input"
+    ]
+  },
+  {
+    "block": "  bb.15464..thread1515:",
+    "index": 313028,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r3 = ADD_rr killed $r3, killed $r4, debug-location !408431",
+      "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !408431",
+      "    $r4 = MOV_rr %stack.19"
+    ]
+  },
+  {
+    "block": "  bb.15464..thread1515:",
+    "index": 313036,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "    $r0 = COPY $r8",
+      "    $r2 = COPY killed $r9",
+      "    $r9 = LD_imm64 @kprog_unspecified_input"
+    ]
+  },
+  {
+    "block": "  bb.15482..thread1520:",
+    "index": 313227,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r3 = ADD_rr killed $r3, killed $r4, debug-location !408491",
+      "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !408491",
+      "    $r4 = MOV_rr %stack.19"
+    ]
+  },
+  {
+    "block": "  bb.15482..thread1520:",
+    "index": 313235,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "    $r0 = COPY $r8",
+      "    $r2 = COPY killed $r9",
+      "    $r9 = LD_imm64 @kprog_unspecified_input"
+    ]
+  },
+  {
+    "block": "  bb.15500..thread1525:",
+    "index": 313412,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r3 = ADD_rr killed $r3, killed $r5, debug-location !408551",
+      "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !408551",
+      "    $r2 = MOV_rr %stack.19"
+    ]
+  },
+  {
+    "block": "  bb.15500..thread1525:",
+    "index": 313417,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "    $r2 = MOV_ri 1, debug-location !408551",
+      "    JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !408551",
+      "    $r5 = COPY killed $r8"
+    ]
+  },
+  {
+    "block": "  bb.15721 (%ir-block.54815):",
+    "index": 315873,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !408868",
+    "prior": [
+      "  ",
+      "    $r9 = LD_imm64 1152921504606846968",
+      "    $r1 = LDD %stack.461, 0, debug-location !408868"
+    ]
+  },
+  {
+    "block": "  bb.15722 (%ir-block.54818):",
+    "index": 315883,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    liveins: $r0, $r7, $r8, $w1",
+      "  ",
+      "    $r9 = LD_imm64 1152921504606846968"
+    ]
+  },
+  {
+    "block": "  bb.15801 (%ir-block.55079):",
+    "index": 316763,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !408992",
+    "prior": [
+      "    liveins: $r1, $r2, $r4, $r7, $r8, $r9",
+      "  ",
+      "    $r3 = LDD %stack.13, 0, debug-location !408992 :: (dereferenceable load (s64) from %ir.14)"
+    ]
+  },
+  {
+    "block": "  bb.15802 (%ir-block.55079):",
+    "index": 316771,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.15803(0x80000000)",
+      "    liveins: $r1, $r2, $r4, $r7, $r8, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.15804..sink.split4449:",
+    "index": 316792,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !408992",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !408992",
+      "    $r2 = LDD killed $r2, 0, debug-location !408992 :: (volatile load (s64) from %ir.55085, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.15817 (%ir-block.55105):",
+    "index": 316939,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r6 = OR_rr killed $r6, killed $r2, debug-location !408992",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !408992",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !408992"
+    ]
+  },
+  {
+    "block": "  bb.15835 (%ir-block.55216):",
+    "index": 317104,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !408992",
+    "prior": [
+      "    liveins: $r3, $r6, $r7, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.15836 (%ir-block.55218):",
+    "index": 317114,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !408992 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.16186 (%ir-block.56340):",
+    "index": 320607,
+    "instruction": "    STD killed $r2, %stack.527, 0, debug-location !409423",
+    "prior": [
+      "    liveins: $r1, $r3, $r6, $r7",
+      "  ",
+      "    $r2 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16188 (%ir-block.56343):",
+    "index": 320626,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !409423",
+    "prior": [
+      "    $r2 = nuw nsw SLL_ri killed $r2, 2, debug-location !409423",
+      "    $r2 = ADD_rr killed $r2, $r3, debug-location !409423",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16189..thread839596:",
+    "index": 320635,
+    "instruction": "    STD killed $r2, %stack.527, 0, debug-location !409423",
+    "prior": [
+      "    liveins: $r1, $r3, $r6, $r7",
+      "  ",
+      "    $r2 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16193..thread1618:",
+    "index": 320683,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409423",
+    "prior": [
+      "    JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !409423",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !409423",
+      "    $w1 = LDW32 %stack.19, 0, implicit-def $r1, debug-location !409423 :: (dereferenceable load (s32) from %ir.19, align 8)"
+    ]
+  },
+  {
+    "block": "  bb.16194 (%ir-block.56358):",
+    "index": 320704,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $w2 = LDB32 killed $r2, 291, implicit-def $r2, debug-location !409423 :: (volatile load (s8) from %ir.56377, !tbaa !388665)",
+      "    $r2 = nuw nsw SLL_ri killed $r2, 24, debug-location !409423",
+      "    $r4 = OR_rr killed $r4, killed $r2, debug-location !409423"
+    ]
+  },
+  {
+    "block": "  bb.16195 (%ir-block.56383):",
+    "index": 320717,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD killed $r1, 0, debug-location !409423 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !388634)",
+      "    $r1 = SLL_ri killed $r1, 32, debug-location !409423",
+      "    $r1 = SRL_ri killed $r1, 32, debug-location !409423"
+    ]
+  },
+  {
+    "block": "  bb.16197 (%ir-block.56386):",
+    "index": 320732,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r3 = ADD_rr killed $r3, killed $r1, debug-location !409423",
+      "    INLINEASM &\"$0 = *(u32 *)($1 + 0)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r3, !409463, debug-location !409423"
+    ]
+  },
+  {
+    "block": "  bb.16198 (%ir-block.56390):",
+    "index": 320740,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !409465",
+    "prior": [
+      "    liveins: $r6, $r7",
+      "  ",
+      "    DBG_LABEL !186709, debug-location !409464"
+    ]
+  },
+  {
+    "block": "  bb.16214 (%ir-block.56411):",
+    "index": 320888,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409501",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16216 (%ir-block.56413):",
+    "index": 320903,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409501",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16217..thread839605:",
+    "index": 320914,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409501",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16221..thread1623:",
+    "index": 320961,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409501",
+    "prior": [
+      "    JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !409501",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !409501",
+      "    $w1 = LDW32 %stack.19, 0, implicit-def $r1, debug-location !409501 :: (dereferenceable load (s32) from %ir.19, align 8)"
+    ]
+  },
+  {
+    "block": "  bb.16222 (%ir-block.56426):",
+    "index": 320982,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $w1 = LDB32 killed $r1, 343, implicit-def $r1, debug-location !409501 :: (volatile load (s8) from %ir.56446, !tbaa !388665)",
+      "    $r1 = nuw nsw SLL_ri killed $r1, 24, debug-location !409501",
+      "    $r4 = OR_rr killed $r4, killed $r1, debug-location !409501"
+    ]
+  },
+  {
+    "block": "  bb.16223 (%ir-block.56452):",
+    "index": 320996,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD killed $r1, 0, debug-location !409501 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !388634)",
+      "    $r1 = SLL_ri killed $r1, 32, debug-location !409501",
+      "    $r1 = SRL_ri killed $r1, 32, debug-location !409501"
+    ]
+  },
+  {
+    "block": "  bb.16225 (%ir-block.56455):",
+    "index": 321010,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    INLINEASM &\"$0 = *(u32 *)($1 + $2)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r3, 13 /* imm */, 36, !409540, debug-location !409501"
+    ]
+  },
+  {
+    "block": "  bb.16226 (%ir-block.56458):",
+    "index": 321018,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !409542",
+    "prior": [
+      "    liveins: $r6",
+      "  ",
+      "    DBG_LABEL !187805, debug-location !409541"
+    ]
+  },
+  {
+    "block": "  bb.16242 (%ir-block.56485):",
+    "index": 321183,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409607",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16244 (%ir-block.56487):",
+    "index": 321198,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409607",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16245..thread839618:",
+    "index": 321209,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409607",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16249..thread1628:",
+    "index": 321256,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409607",
+    "prior": [
+      "    JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !409607",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !409607",
+      "    $w1 = LDW32 %stack.19, 0, implicit-def $r1, debug-location !409607 :: (dereferenceable load (s32) from %ir.19, align 8)"
+    ]
+  },
+  {
+    "block": "  bb.16250 (%ir-block.56500):",
+    "index": 321277,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $w1 = LDB32 killed $r1, 335, implicit-def $r1, debug-location !409607 :: (volatile load (s8) from %ir.56520, !tbaa !388665)",
+      "    $r1 = nuw nsw SLL_ri killed $r1, 24, debug-location !409607",
+      "    $r4 = OR_rr killed $r4, killed $r1, debug-location !409607"
+    ]
+  },
+  {
+    "block": "  bb.16251 (%ir-block.56526):",
+    "index": 321291,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD killed $r1, 0, debug-location !409607 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !388634)",
+      "    $r1 = SLL_ri killed $r1, 32, debug-location !409607",
+      "    $r1 = SRL_ri killed $r1, 32, debug-location !409607"
+    ]
+  },
+  {
+    "block": "  bb.16253 (%ir-block.56529):",
+    "index": 321305,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    INLINEASM &\"$0 = *(u32 *)($1 + $2)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r3, 13 /* imm */, 28, !409646, debug-location !409607"
+    ]
+  },
+  {
+    "block": "  bb.16254 (%ir-block.56532):",
+    "index": 321313,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !409648",
+    "prior": [
+      "    liveins: $r6",
+      "  ",
+      "    DBG_LABEL !189387, debug-location !409647"
+    ]
+  },
+  {
+    "block": "  bb.16262 (%ir-block.56539):",
+    "index": 321384,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409659",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16264 (%ir-block.56541):",
+    "index": 321399,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409659",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16265..thread839627:",
+    "index": 321410,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409659",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16269..thread1633:",
+    "index": 321457,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409659",
+    "prior": [
+      "    JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !409659",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !409659",
+      "    $w1 = LDW32 %stack.19, 0, implicit-def $r1, debug-location !409659 :: (dereferenceable load (s32) from %ir.19, align 8)"
+    ]
+  },
+  {
+    "block": "  bb.16270 (%ir-block.56554):",
+    "index": 321478,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $w1 = LDB32 killed $r1, 347, implicit-def $r1, debug-location !409659 :: (volatile load (s8) from %ir.56574, !tbaa !388665)",
+      "    $r1 = nuw nsw SLL_ri killed $r1, 24, debug-location !409659",
+      "    $r4 = OR_rr killed $r4, killed $r1, debug-location !409659"
+    ]
+  },
+  {
+    "block": "  bb.16271 (%ir-block.56580):",
+    "index": 321492,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD killed $r1, 0, debug-location !409659 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !388634)",
+      "    $r1 = SLL_ri killed $r1, 32, debug-location !409659",
+      "    $r1 = SRL_ri killed $r1, 32, debug-location !409659"
+    ]
+  },
+  {
+    "block": "  bb.16273 (%ir-block.56583):",
+    "index": 321506,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    INLINEASM &\"$0 = *(u32 *)($1 + $2)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r3, 13 /* imm */, 40, !409698, debug-location !409659"
+    ]
+  },
+  {
+    "block": "  bb.16274 (%ir-block.56586):",
+    "index": 321514,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !409700",
+    "prior": [
+      "    liveins: $r6",
+      "  ",
+      "    DBG_LABEL !190013, debug-location !409699"
+    ]
+  },
+  {
+    "block": "  bb.16282 (%ir-block.56593):",
+    "index": 321585,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409707",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16284 (%ir-block.56595):",
+    "index": 321600,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409707",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16285..thread839636:",
+    "index": 321611,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409707",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16289..thread1638:",
+    "index": 321658,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409707",
+    "prior": [
+      "    JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !409707",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !409707",
+      "    $w1 = LDW32 %stack.19, 0, implicit-def $r1, debug-location !409707 :: (dereferenceable load (s32) from %ir.19, align 8)"
+    ]
+  },
+  {
+    "block": "  bb.16290 (%ir-block.56608):",
+    "index": 321679,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $w1 = LDB32 killed $r1, 339, implicit-def $r1, debug-location !409707 :: (volatile load (s8) from %ir.56628, !tbaa !388665)",
+      "    $r1 = nuw nsw SLL_ri killed $r1, 24, debug-location !409707",
+      "    $r4 = OR_rr killed $r4, killed $r1, debug-location !409707"
+    ]
+  },
+  {
+    "block": "  bb.16291 (%ir-block.56634):",
+    "index": 321693,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD killed $r1, 0, debug-location !409707 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !388634)",
+      "    $r1 = SLL_ri killed $r1, 32, debug-location !409707",
+      "    $r1 = SRL_ri killed $r1, 32, debug-location !409707"
+    ]
+  },
+  {
+    "block": "  bb.16293 (%ir-block.56637):",
+    "index": 321707,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    INLINEASM &\"$0 = *(u32 *)($1 + $2)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r3, 13 /* imm */, 32, !409746, debug-location !409707"
+    ]
+  },
+  {
+    "block": "  bb.16294 (%ir-block.56640):",
+    "index": 321715,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !409748",
+    "prior": [
+      "    liveins: $r6",
+      "  ",
+      "    DBG_LABEL !190607, debug-location !409747"
+    ]
+  },
+  {
+    "block": "  bb.16302 (%ir-block.56646):",
+    "index": 321786,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409755",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16304 (%ir-block.56648):",
+    "index": 321801,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409755",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16305..thread839645:",
+    "index": 321812,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409755",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16309..thread1643:",
+    "index": 321859,
+    "instruction": "    STD killed $r1, %stack.527, 0, debug-location !409755",
+    "prior": [
+      "    JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !409755",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !409755",
+      "    $w1 = LDW32 %stack.19, 0, implicit-def $r1, debug-location !409755 :: (dereferenceable load (s32) from %ir.19, align 8)"
+    ]
+  },
+  {
+    "block": "  bb.16310 (%ir-block.56661):",
+    "index": 321880,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $w1 = LDB32 killed $r1, 331, implicit-def $r1, debug-location !409755 :: (volatile load (s8) from %ir.56681, !tbaa !388665)",
+      "    $r1 = nuw nsw SLL_ri killed $r1, 24, debug-location !409755",
+      "    $r4 = OR_rr killed $r4, killed $r1, debug-location !409755"
+    ]
+  },
+  {
+    "block": "  bb.16311 (%ir-block.56687):",
+    "index": 321894,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD killed $r1, 0, debug-location !409755 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !388634)",
+      "    $r1 = SLL_ri killed $r1, 32, debug-location !409755",
+      "    $r1 = SRL_ri killed $r1, 32, debug-location !409755"
+    ]
+  },
+  {
+    "block": "  bb.16313 (%ir-block.56690):",
+    "index": 321908,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6",
+      "  ",
+      "    INLINEASM &\"$0 = *(u32 *)($1 + $2)\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r3, 13 /* imm */, 24, !409794, debug-location !409755"
+    ]
+  },
+  {
+    "block": "  bb.16314 (%ir-block.56693):",
+    "index": 321916,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !409796",
+    "prior": [
+      "    liveins: $r6",
+      "  ",
+      "    DBG_LABEL !191201, debug-location !409795"
+    ]
+  },
+  {
+    "block": "  bb.16800 (%ir-block.58566):",
+    "index": 327034,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r1 = LD_imm64 @__a64_stack, debug-location !410054",
+      "    $r1 = ADD_rr killed $r1, $r3, debug-location !410054"
+    ]
+  },
+  {
+    "block": "  bb.16838 (%ir-block.58637):",
+    "index": 327416,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !410213",
+    "prior": [
+      "    liveins: $r1, $r2",
+      "  ",
+      "    $r3 = LDD %stack.13, 0, debug-location !410213 :: (dereferenceable load (s64) from %ir.14)"
+    ]
+  },
+  {
+    "block": "  bb.16839 (%ir-block.58637):",
+    "index": 327425,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.16840(0x80000000)",
+      "    liveins: $r1, $r2",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.16841..sink.split4465:",
+    "index": 327446,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !410213",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !410213",
+      "    $r2 = LDD killed $r2, 0, debug-location !410213 :: (volatile load (s64) from %ir.58643, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.16854 (%ir-block.58663):",
+    "index": 327607,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r6 = OR_rr killed $r6, killed $r2, debug-location !410213",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !410213",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !410213"
+    ]
+  },
+  {
+    "block": "  bb.16872 (%ir-block.58774):",
+    "index": 327772,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !410213",
+    "prior": [
+      "    liveins: $r3, $r6, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.16873 (%ir-block.58776):",
+    "index": 327783,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !410213 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.17437 (%ir-block.60761):",
+    "index": 333588,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !410611",
+    "prior": [
+      "    liveins: $r1, $r2, $r8",
+      "  ",
+      "    $r3 = LDD %stack.13, 0, debug-location !410611 :: (dereferenceable load (s64) from %ir.14)"
+    ]
+  },
+  {
+    "block": "  bb.17438 (%ir-block.60761):",
+    "index": 333597,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.17439(0x80000000)",
+      "    liveins: $r1, $r2, $r8",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.17440..sink.split4481:",
+    "index": 333618,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !410611",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !410611",
+      "    $r2 = LDD killed $r2, 0, debug-location !410611 :: (volatile load (s64) from %ir.60767, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.17453 (%ir-block.60787):",
+    "index": 333780,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r6 = OR_rr killed $r6, killed $r2, debug-location !410611",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !410611",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !410611"
+    ]
+  },
+  {
+    "block": "  bb.17471 (%ir-block.60898):",
+    "index": 333945,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !410611",
+    "prior": [
+      "    liveins: $r3, $r6, $r8, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.17472 (%ir-block.60900):",
+    "index": 333956,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6, $r8, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !410611 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.18292 (%ir-block.63947):",
+    "index": 342811,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !412037",
+    "prior": [
+      "    successors: %bb.18295(0x80000000)",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !412037"
+    ]
+  },
+  {
+    "block": "  bb.18292 (%ir-block.63947):",
+    "index": 342813,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.461, 0, debug-location !412037",
+      "    $r2 = LDD %stack.527, 0, debug-location !412037",
+      "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !412037"
+    ]
+  },
+  {
+    "block": "  bb.18294 (%ir-block.63953):",
+    "index": 342827,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !412037",
+    "prior": [
+      "    successors: %bb.18295(0x80000000)",
+      "  ",
+      "    $r1 = LDD %stack.462, 0, debug-location !412037"
+    ]
+  },
+  {
+    "block": "  bb.18294 (%ir-block.63953):",
+    "index": 342829,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.462, 0, debug-location !412037",
+      "    $r2 = LDD %stack.527, 0, debug-location !412037",
+      "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !412037"
+    ]
+  },
+  {
+    "block": "  bb.18296 (%ir-block.63960):",
+    "index": 342851,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !412037",
+    "prior": [
+      "    $r1 = SLL_ri killed $r1, 3, debug-location !412037",
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !412037",
+      "    $r2 = ADD_rr killed $r2, killed $r1, debug-location !412037"
+    ]
+  },
+  {
+    "block": "  bb.18303 (%ir-block.63967):",
+    "index": 342911,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !412037",
+    "prior": [
+      "    successors: %bb.18305(0x80000000)",
+      "    liveins: $r1",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.18304 (%ir-block.63968):",
+    "index": 342919,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !412037",
+    "prior": [
+      "    successors: %bb.18305(0x80000000)",
+      "    liveins: $r1",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.18308 (%ir-block.63973):",
+    "index": 342952,
+    "instruction": "    $r3 = LDD %stack.527, 0, debug-location !412037",
+    "prior": [
+      "    liveins: $r1",
+      "  ",
+      "    $r2 = LDD %stack.461, 0, debug-location !412037"
+    ]
+  },
+  {
+    "block": "  bb.18308 (%ir-block.63973):",
+    "index": 342954,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !412037",
+    "prior": [
+      "    $r2 = LDD %stack.461, 0, debug-location !412037",
+      "    $r3 = LDD %stack.527, 0, debug-location !412037",
+      "    $r3 = SUB_rr killed $r3, killed $r2, debug-location !412037"
+    ]
+  },
+  {
+    "block": "  bb.18310 (%ir-block.63977):",
+    "index": 342971,
+    "instruction": "    $r3 = LDD %stack.527, 0, debug-location !412037",
+    "prior": [
+      "    liveins: $r1",
+      "  ",
+      "    $r2 = LDD %stack.462, 0, debug-location !412037"
+    ]
+  },
+  {
+    "block": "  bb.18310 (%ir-block.63977):",
+    "index": 342973,
+    "instruction": "    STD killed $r3, %stack.527, 0",
+    "prior": [
+      "    $r2 = LDD %stack.462, 0, debug-location !412037",
+      "    $r3 = LDD %stack.527, 0, debug-location !412037",
+      "    $r3 = SUB_rr killed $r3, killed $r2, debug-location !412037"
+    ]
+  },
+  {
+    "block": "  bb.18312 (%ir-block.63981):",
+    "index": 342989,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !412037",
+    "prior": [
+      "    successors: %bb.18313(0x80000000)",
+      "    liveins: $r1",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.18316 (%ir-block.64017):",
+    "index": 343073,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r3 = LDD %stack.521, 0, debug-location !412037",
+      "    $r3 = ADD_ri killed $r3, 256, debug-location !412037",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !412037"
+    ]
+  },
+  {
+    "block": "  bb.18350..preheader850487:",
+    "index": 343613,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    STD killed $r4, %stack.470, 0",
+      "    $r1 = LD_imm64 @__a64_stack",
+      "    $r1 = ADD_rr killed $r1, $r0"
+    ]
+  },
+  {
+    "block": "  bb.18478..preheader850211.preheader:",
+    "index": 345073,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.18480(0x80000000)",
+      "  ",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.18479..thread840012:",
+    "index": 345092,
+    "instruction": "    $r2 = LDD %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.473, 0, debug-location !412211",
+      "    $r1 = nsw ADD_ri killed $r1, -1, debug-location !412211",
+      "    STD killed $r1, %stack.473, 0"
+    ]
+  },
+  {
+    "block": "  bb.18479..thread840012:",
+    "index": 345097,
+    "instruction": "    STD $r2, %stack.527, 0",
+    "prior": [
+      "    DBG_LABEL !226725, debug-location !412216",
+      "    DBG_LABEL !226724, debug-location !412215",
+      "    $r1 = LDD %stack.477, 0"
+    ]
+  },
+  {
+    "block": "  bb.18507 (%ir-block.64797):",
+    "index": 345374,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    DBG_LABEL !228519, debug-location !412323",
+      "    $r1 = MOV_ri 1"
+    ]
+  },
+  {
+    "block": "  bb.18532..preheader850485:",
+    "index": 345645,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r6 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w1, killed $r6, 112",
+      "    $r1 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.18535..preheader850483:",
+    "index": 345770,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    STD killed $r4, %stack.470, 0",
+      "    $r1 = LD_imm64 @__a64_stack",
+      "    $r1 = ADD_rr killed $r1, $r0"
+    ]
+  },
+  {
+    "block": "  bb.18542..critedge833369.thread:",
+    "index": 345834,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !412385",
+    "prior": [
+      "  bb.18542..critedge833369.thread:",
+      "    successors: %bb.18546(0x80000000)",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.18543 (%ir-block.64927):",
+    "index": 345841,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !412385",
+    "prior": [
+      "  bb.18543 (%ir-block.64927):",
+      "    successors: %bb.18544(0x40000000), %bb.18553(0x40000000)",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.18545..critedge833369:",
+    "index": 345862,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !412385",
+    "prior": [
+      "  bb.18545..critedge833369:",
+      "    successors: %bb.18549(0x40000000), %bb.18546(0x40000000)",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.18709 (%ir-block.65512):",
+    "index": 347682,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "    $w1 = nuw nsw ADD_ri_32 killed $w1, 4, debug-location !412604",
+      "    $r0 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w1, killed $r0, 112"
+    ]
+  },
+  {
+    "block": "  bb.18709 (%ir-block.65512):",
+    "index": 347686,
+    "instruction": "    STD $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = nuw nsw ADD_ri killed $r1, 1, debug-location !412602",
+      "    DBG_LABEL !232962, debug-location !412606",
+      "    DBG_LABEL !232961, debug-location !412605"
+    ]
+  },
+  {
+    "block": "  bb.18730 (%ir-block.65575):",
+    "index": 347901,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !412656",
+    "prior": [
+      "    successors: %bb.18731(0x40000000), %bb.18835(0x40000000)",
+      "    liveins: $r7, $r8, $r9, $w6",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.18876 (%ir-block.66123):",
+    "index": 349505,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !412795",
+    "prior": [
+      "    successors: %bb.18877(0x40000000), %bb.18981(0x40000000)",
+      "    liveins: $r7, $r8, $r9, $w6",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.19010 (%ir-block.66627):",
+    "index": 351053,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !412895",
+    "prior": [
+      "    liveins: $r1, $r2",
+      "  ",
+      "    $r3 = LDD %stack.13, 0, debug-location !412895 :: (dereferenceable load (s64) from %ir.14)"
+    ]
+  },
+  {
+    "block": "  bb.29638 (%ir-block.66627):",
+    "index": 351064,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !412895",
+    "prior": [
+      "    liveins: $r1, $r2",
+      "  ",
+      "    $r3 = LDD %stack.13, 0, debug-location !412895 :: (dereferenceable load (s64) from %ir.14)"
+    ]
+  },
+  {
+    "block": "  bb.19011 (%ir-block.66627):",
+    "index": 351074,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.19012(0x80000000)",
+      "    liveins: $r1, $r2",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.29639 (%ir-block.66627):",
+    "index": 351081,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.29640(0x80000000)",
+      "    liveins: $r1, $r2",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.19013..sink.split4497:",
+    "index": 351111,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !412895",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !412895",
+      "    $r2 = LDD killed $r2, 0, debug-location !412895 :: (volatile load (s64) from %ir.66628, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.29641..sink.split4497:",
+    "index": 351123,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !412895",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !412895",
+      "    $r2 = LDD killed $r2, 0, debug-location !412895 :: (volatile load (s64) from %ir.66628, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.19023 (%ir-block.66643):",
+    "index": 351345,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r6 = OR_rr killed $r6, killed $r2, debug-location !412895",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !412895",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !412895"
+    ]
+  },
+  {
+    "block": "  bb.29651 (%ir-block.66643):",
+    "index": 351408,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r6 = OR_rr killed $r6, killed $r2, debug-location !412895",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !412895",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !412895"
+    ]
+  },
+  {
+    "block": "  bb.19041 (%ir-block.66754):",
+    "index": 351711,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !412895",
+    "prior": [
+      "    liveins: $r3, $r6, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.29669 (%ir-block.66754):",
+    "index": 351723,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !412895",
+    "prior": [
+      "    liveins: $r3, $r6, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.19042 (%ir-block.66756):",
+    "index": 351735,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !412895 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.29670 (%ir-block.66756):",
+    "index": 351743,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !412895 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.20878 (%ir-block.72720):",
+    "index": 389103,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    liveins: $r6",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.20878 (%ir-block.72720):",
+    "index": 389105,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.461, 0, debug-location !418028",
+      "    $r2 = LDD %stack.527, 0, debug-location !418028",
+      "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.43730 (%ir-block.72720):",
+    "index": 389113,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    liveins: $r6",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.43730 (%ir-block.72720):",
+    "index": 389115,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.461, 0, debug-location !418028",
+      "    $r2 = LDD %stack.527, 0, debug-location !418028",
+      "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.20880 (%ir-block.72726):",
+    "index": 389137,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    liveins: $r6",
+      "  ",
+      "    $r1 = LDD %stack.462, 0, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.20880 (%ir-block.72726):",
+    "index": 389139,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.462, 0, debug-location !418028",
+      "    $r2 = LDD %stack.527, 0, debug-location !418028",
+      "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.43732 (%ir-block.72726):",
+    "index": 389147,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    liveins: $r6",
+      "  ",
+      "    $r1 = LDD %stack.462, 0, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.43732 (%ir-block.72726):",
+    "index": 389149,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.462, 0, debug-location !418028",
+      "    $r2 = LDD %stack.527, 0, debug-location !418028",
+      "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.20882 (%ir-block.72733):",
+    "index": 389186,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    $r1 = SLL_ri killed $r1, 3, debug-location !418028",
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !418028",
+      "    $r2 = ADD_rr killed $r2, killed $r1, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.43734 (%ir-block.72733):",
+    "index": 389201,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    $r1 = SLL_ri killed $r1, 3, debug-location !418028",
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !418028",
+      "    $r2 = ADD_rr killed $r2, killed $r1, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.20889 (%ir-block.72740):",
+    "index": 389312,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    successors: %bb.20891(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.43741 (%ir-block.72740):",
+    "index": 389320,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    successors: %bb.43743(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.20890 (%ir-block.72741):",
+    "index": 389328,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    successors: %bb.20891(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.43742 (%ir-block.72741):",
+    "index": 389336,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    successors: %bb.43743(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.20894 (%ir-block.72746):",
+    "index": 389393,
+    "instruction": "    $r3 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    liveins: $r1, $r6, $r9",
+      "  ",
+      "    $r2 = LDD %stack.461, 0, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.20894 (%ir-block.72746):",
+    "index": 389395,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    $r2 = LDD %stack.461, 0, debug-location !418028",
+      "    $r3 = LDD %stack.527, 0, debug-location !418028",
+      "    $r3 = SUB_rr killed $r3, killed $r2, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.43746 (%ir-block.72746):",
+    "index": 389403,
+    "instruction": "    $r3 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    liveins: $r1, $r6, $r9",
+      "  ",
+      "    $r2 = LDD %stack.461, 0, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.43746 (%ir-block.72746):",
+    "index": 389405,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    $r2 = LDD %stack.461, 0, debug-location !418028",
+      "    $r3 = LDD %stack.527, 0, debug-location !418028",
+      "    $r3 = SUB_rr killed $r3, killed $r2, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.20896 (%ir-block.72750):",
+    "index": 389431,
+    "instruction": "    $r3 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    liveins: $r1, $r6, $r9",
+      "  ",
+      "    $r2 = LDD %stack.462, 0, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.20896 (%ir-block.72750):",
+    "index": 389433,
+    "instruction": "    STD killed $r3, %stack.527, 0",
+    "prior": [
+      "    $r2 = LDD %stack.462, 0, debug-location !418028",
+      "    $r3 = LDD %stack.527, 0, debug-location !418028",
+      "    $r3 = SUB_rr killed $r3, killed $r2, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.43748 (%ir-block.72750):",
+    "index": 389441,
+    "instruction": "    $r3 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    liveins: $r1, $r6, $r9",
+      "  ",
+      "    $r2 = LDD %stack.462, 0, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.43748 (%ir-block.72750):",
+    "index": 389443,
+    "instruction": "    STD killed $r3, %stack.527, 0",
+    "prior": [
+      "    $r2 = LDD %stack.462, 0, debug-location !418028",
+      "    $r3 = LDD %stack.527, 0, debug-location !418028",
+      "    $r3 = SUB_rr killed $r3, killed $r2, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.20898 (%ir-block.72754):",
+    "index": 389464,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    successors: %bb.20899(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.43750 (%ir-block.72754):",
+    "index": 389472,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !418028",
+    "prior": [
+      "    successors: %bb.43751(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.20902 (%ir-block.72790):",
+    "index": 389624,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !418028",
+      "    $r2 = ADD_rr killed $r2, $r9, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.43754 (%ir-block.72790):",
+    "index": 389659,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !418028",
+      "    $r2 = ADD_rr killed $r2, $r9, debug-location !418028"
+    ]
+  },
+  {
+    "block": "  bb.20950 (%ir-block.72979):",
+    "index": 390536,
+    "instruction": "    STD $r0, %stack.527, 0, debug-location !418173",
+    "prior": [
+      "    $r1 = LD_imm64 @argfilter_maps, debug-location !418173",
+      "    JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !418173",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !418173"
+    ]
+  },
+  {
+    "block": "  bb.21057..loopexit850437:",
+    "index": 391646,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    DBG_LABEL !282210, debug-location !418196",
+      "    $r8 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.21088 (%ir-block.73522):",
+    "index": 391983,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !418272",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !418272",
+      "    INLINEASM &\"$0 += $1\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, killed $r1, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !418273, debug-location !418272",
+      "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !418272"
+    ]
+  },
+  {
+    "block": "  bb.21230 (%ir-block.74040):",
+    "index": 393427,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !418384",
+    "prior": [
+      "    liveins: $r1, $r2, $r6, $r8, $r9",
+      "  ",
+      "    $r3 = LDD %stack.13, 0, debug-location !418384 :: (dereferenceable load (s64) from %ir.14)"
+    ]
+  },
+  {
+    "block": "  bb.21231 (%ir-block.74040):",
+    "index": 393435,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.21232(0x80000000)",
+      "    liveins: $r1, $r2, $r6, $r8, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.21233..sink.split4513:",
+    "index": 393456,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !418384",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !418384",
+      "    $r2 = LDD killed $r2, 0, debug-location !418384 :: (volatile load (s64) from %ir.74041, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.21243 (%ir-block.74056):",
+    "index": 393590,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r5 = OR_rr killed $r5, killed $r2, debug-location !418384",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !418384",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !418384"
+    ]
+  },
+  {
+    "block": "  bb.21261 (%ir-block.74167):",
+    "index": 393756,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !418384",
+    "prior": [
+      "    liveins: $r3, $r6, $r8, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.21262 (%ir-block.74169):",
+    "index": 393766,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6, $r8, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !418384 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.22914 (%ir-block.79471):",
+    "index": 427288,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $w1 = COPY $w8, debug-location !423392",
+      "    $w1 = AND_ri_32 killed $w1, 255, debug-location !423392",
+      "    $r2 = LDD %stack.461, 0"
+    ]
+  },
+  {
+    "block": "  bb.45430 (%ir-block.79471):",
+    "index": 427300,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $w1 = COPY $w8, debug-location !423392",
+      "    $w1 = AND_ri_32 killed $w1, 255, debug-location !423392",
+      "    $r2 = LDD %stack.461, 0"
+    ]
+  },
+  {
+    "block": "  bb.23302 (%ir-block.80843):",
+    "index": 432029,
+    "instruction": "    STD killed $r3, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.23303(0x2db6db6e), %bb.23304(0x52492492)",
+      "    liveins: $r1, $r3, $r5, $r6, $r7, $r8, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.23306..sink.split4517:",
+    "index": 432069,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !396994",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !396994",
+      "    $r2 = LDD killed $r2, 0, debug-location !396994 :: (volatile load (s64) from %ir.80850, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.23326 (%ir-block.80871):",
+    "index": 432271,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r5 = OR_rr killed $r5, killed $r2, debug-location !396994",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !396994",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !396994"
+    ]
+  },
+  {
+    "block": "  bb.23344 (%ir-block.80982):",
+    "index": 432438,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !396994",
+    "prior": [
+      "    liveins: $r2, $r6, $r7, $r8, $r9, $w1, $w3",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.23345 (%ir-block.80984):",
+    "index": 432448,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r2, $r6, $r8, $r9, $w1, $w3",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !396994 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  },
+  {
+    "block": "  bb.25047 (%ir-block.86434):",
+    "index": 467040,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    liveins: $r6, $r9",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.25047 (%ir-block.86434):",
+    "index": 467042,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.461, 0, debug-location !428716",
+      "    $r2 = LDD %stack.527, 0, debug-location !428716",
+      "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.47195 (%ir-block.86434):",
+    "index": 467050,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    liveins: $r6, $r9",
+      "  ",
+      "    $r1 = LDD %stack.461, 0, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.47195 (%ir-block.86434):",
+    "index": 467052,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.461, 0, debug-location !428716",
+      "    $r2 = LDD %stack.527, 0, debug-location !428716",
+      "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.25049 (%ir-block.86440):",
+    "index": 467074,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    liveins: $r6, $r9",
+      "  ",
+      "    $r1 = LDD %stack.462, 0, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.25049 (%ir-block.86440):",
+    "index": 467076,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.462, 0, debug-location !428716",
+      "    $r2 = LDD %stack.527, 0, debug-location !428716",
+      "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.47197 (%ir-block.86440):",
+    "index": 467084,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    liveins: $r6, $r9",
+      "  ",
+      "    $r1 = LDD %stack.462, 0, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.47197 (%ir-block.86440):",
+    "index": 467086,
+    "instruction": "    STD killed $r1, %stack.527, 0",
+    "prior": [
+      "    $r1 = LDD %stack.462, 0, debug-location !428716",
+      "    $r2 = LDD %stack.527, 0, debug-location !428716",
+      "    $r1 = ADD_rr killed $r1, killed $r2, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.25051 (%ir-block.86447):",
+    "index": 467123,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    $r1 = SLL_ri killed $r1, 3, debug-location !428716",
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !428716",
+      "    $r2 = ADD_rr killed $r2, killed $r1, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.47199 (%ir-block.86447):",
+    "index": 467138,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    $r1 = SLL_ri killed $r1, 3, debug-location !428716",
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !428716",
+      "    $r2 = ADD_rr killed $r2, killed $r1, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.25058 (%ir-block.86454):",
+    "index": 467249,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    successors: %bb.25060(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.47206 (%ir-block.86454):",
+    "index": 467257,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    successors: %bb.47208(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.25059 (%ir-block.86455):",
+    "index": 467265,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    successors: %bb.25060(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.47207 (%ir-block.86455):",
+    "index": 467273,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    successors: %bb.47208(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.25063 (%ir-block.86460):",
+    "index": 467330,
+    "instruction": "    $r3 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    liveins: $r1, $r6, $r9",
+      "  ",
+      "    $r2 = LDD %stack.461, 0, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.25063 (%ir-block.86460):",
+    "index": 467332,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    $r2 = LDD %stack.461, 0, debug-location !428716",
+      "    $r3 = LDD %stack.527, 0, debug-location !428716",
+      "    $r3 = SUB_rr killed $r3, killed $r2, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.47211 (%ir-block.86460):",
+    "index": 467340,
+    "instruction": "    $r3 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    liveins: $r1, $r6, $r9",
+      "  ",
+      "    $r2 = LDD %stack.461, 0, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.47211 (%ir-block.86460):",
+    "index": 467342,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    $r2 = LDD %stack.461, 0, debug-location !428716",
+      "    $r3 = LDD %stack.527, 0, debug-location !428716",
+      "    $r3 = SUB_rr killed $r3, killed $r2, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.25065 (%ir-block.86464):",
+    "index": 467368,
+    "instruction": "    $r3 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    liveins: $r1, $r6, $r9",
+      "  ",
+      "    $r2 = LDD %stack.462, 0, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.25065 (%ir-block.86464):",
+    "index": 467370,
+    "instruction": "    STD killed $r3, %stack.527, 0",
+    "prior": [
+      "    $r2 = LDD %stack.462, 0, debug-location !428716",
+      "    $r3 = LDD %stack.527, 0, debug-location !428716",
+      "    $r3 = SUB_rr killed $r3, killed $r2, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.47213 (%ir-block.86464):",
+    "index": 467378,
+    "instruction": "    $r3 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    liveins: $r1, $r6, $r9",
+      "  ",
+      "    $r2 = LDD %stack.462, 0, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.47213 (%ir-block.86464):",
+    "index": 467380,
+    "instruction": "    STD killed $r3, %stack.527, 0",
+    "prior": [
+      "    $r2 = LDD %stack.462, 0, debug-location !428716",
+      "    $r3 = LDD %stack.527, 0, debug-location !428716",
+      "    $r3 = SUB_rr killed $r3, killed $r2, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.25067 (%ir-block.86468):",
+    "index": 467405,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    successors: %bb.25068(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.47215 (%ir-block.86468):",
+    "index": 467413,
+    "instruction": "    $r2 = LDD %stack.527, 0, debug-location !428716",
+    "prior": [
+      "    successors: %bb.47216(0x80000000)",
+      "    liveins: $r1, $r6, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.25071 (%ir-block.86504):",
+    "index": 467565,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r3 = LDD %stack.521, 0, debug-location !428716",
+      "    $r3 = ADD_ri killed $r3, 256, debug-location !428716",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.47219 (%ir-block.86504):",
+    "index": 467602,
+    "instruction": "    $r4 = LDD %stack.527, 0",
+    "prior": [
+      "    $r3 = LDD %stack.521, 0, debug-location !428716",
+      "    $r3 = ADD_ri killed $r3, 256, debug-location !428716",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !428716"
+    ]
+  },
+  {
+    "block": "  bb.25119 (%ir-block.86693):",
+    "index": 468474,
+    "instruction": "    STD $r0, %stack.527, 0, debug-location !428861",
+    "prior": [
+      "    $r1 = LD_imm64 @argfilter_maps, debug-location !428861",
+      "    JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !428861",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !428861"
+    ]
+  },
+  {
+    "block": "  bb.25226..loopexit850355:",
+    "index": 469660,
+    "instruction": "    $r1 = LDD %stack.527, 0",
+    "prior": [
+      "  ",
+      "    DBG_LABEL !372293, debug-location !428884",
+      "    $r8 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.25257 (%ir-block.87228):",
+    "index": 469992,
+    "instruction": "    $r1 = LDD %stack.527, 0, debug-location !428958",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !428958",
+      "    INLINEASM &\"$0 += $1\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, killed $r1, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !428959, debug-location !428958",
+      "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !428958"
+    ]
+  },
+  {
+    "block": "  bb.25399 (%ir-block.87746):",
+    "index": 471516,
+    "instruction": "    STD killed $r3, %stack.527, 0, debug-location !429070",
+    "prior": [
+      "    liveins: $r1, $r2, $r6, $r8, $r9",
+      "  ",
+      "    $r3 = LDD %stack.13, 0, debug-location !429070 :: (dereferenceable load (s64) from %ir.14)"
+    ]
+  },
+  {
+    "block": "  bb.25400 (%ir-block.87746):",
+    "index": 471526,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    successors: %bb.25401(0x80000000)",
+      "    liveins: $r1, $r2, $r6, $r8, $r9",
+      "  "
+    ]
+  },
+  {
+    "block": "  bb.25402..sink.split4521:",
+    "index": 471547,
+    "instruction": "    STD killed $r2, %stack.527, 0",
+    "prior": [
+      "    $r2 = LD_imm64 @__a64_stack, debug-location !429070",
+      "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !429070",
+      "    $r2 = LDD killed $r2, 0, debug-location !429070 :: (volatile load (s64) from %ir.87747, !tbaa !388665)"
+    ]
+  },
+  {
+    "block": "  bb.25412 (%ir-block.87762):",
+    "index": 471682,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    $r5 = OR_rr killed $r5, killed $r2, debug-location !429070",
+      "    $r3 = SLL_ri killed $r3, 56, debug-location !429070",
+      "    $r4 = OR_rr killed $r4, killed $r3, debug-location !429070"
+    ]
+  },
+  {
+    "block": "  bb.25430 (%ir-block.87873):",
+    "index": 471848,
+    "instruction": "    STD killed $r4, %stack.527, 0, debug-location !429070",
+    "prior": [
+      "    liveins: $r3, $r6, $r8, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = MOV_ri 0"
+    ]
+  },
+  {
+    "block": "  bb.25431 (%ir-block.87875):",
+    "index": 471860,
+    "instruction": "    STD killed $r4, %stack.527, 0",
+    "prior": [
+      "    liveins: $r3, $r6, $r8, $r9, $w1, $w2",
+      "  ",
+      "    $r4 = LDD %stack.17..sroa.0, 0, debug-location !429070 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !388634)"
+    ]
+  }
+]
