@@ -1,7 +1,9 @@
-Candidate commits: 73e8f7449c restores d724e528c4 private-spill identity and counted native word copies; f47f805798 inlines the unchanged byte-copy iterator. Neither has landed.
-Named request: Tracee post-LSEu4v. Before/after on landed source: 0/1 accepted. x86 census baseline: 299/385. No new verdict yet.
-The predecessor B at d724e528c4 remains refused at B300471 / P0x46a2, processed 1442602. BTF maps to its native word store; inferred address interval is recorded in retained xlsframe96 log. Frames: caller 504 B plus helper 9 B, rounded chain 544 B.
-Checks: 99,459 inline/separate differential cases pass for destination bytes, return value, helper order, recovered faults, and early iterator exhaustion.
-Background pipeline PID 289753; generation PID 289754, started 2026-12-06T19:51:17Z. Generation historically took 898 seconds; expected finish about 20:07Z, followed by frame check, bsame comparison, indexed first load if chain <=512 B, and land on acceptance or save/drop otherwise. Pipeline writes /workspaces/kprog-raw/xlsframe97/pipeline-status.json, frames.log, summary.log and result.md; it updates the coordinator result.md and commits its final receipt.
-Exact next step: Read pipeline-status.json and frames.log after generation. A rounded chain above 512 B stops before loading; reduce caller slot demand next. A smaller chain proceeds through comparison and the first indexed load. Retain all prior verdicts.
-Blocker: full generation pending; no acceptance gain recorded. No prior B reloaded. Raw output: /workspaces/kprog-raw/xlsframe97.
+Candidate f47f805798 inlines the unchanged recovered byte-copy iterator, following restored candidate 73e8f7449c (d724e528c4). Production landing: False.
+Named request: Tracee x86_kvm_corpus_20261201_143829_608812-post-LSEu4v. Before: 0 accepted / 1 refused. After on landed source: 0 accepted / 1 refused. x86 census baseline 299/385; application totals remain with census.
+Outcome: changed B refused; one load; indexed. Candidate verdict: refused. Error: none. Frame: {'object': '/workspaces/kprog-raw/xlsframe97/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o', 'frames': {'.text': {'bytes': 0, 'rounded': 0}, 'kprobe/trusted': {'bytes': 504, 'rounded': 512}}, 'rounded_chain': 512}.
+Predecessor B at d724e528c4 keeps its refusal at B300471/P0x46a2, processed 1442602, rounded frame chain 544 B. Its sole .text function is x86_sim_bpf_copy_scalar8_iter. No predecessor B reloaded.
+Source edit: __noinline becomes __always_inline; body, memory access order, fault recovery, count and return value remain identical. Generation alone uses the 6 GB limit. Comparison and indexed claim precede any first load. Frames exceeding 512 B stop before a load.
+Raw output: /workspaces/kprog-raw/xlsframe97. Verification driver identity is recorded for actual loads.
+Exact next step: Read xlsframe97 frames.log and summary.log. Restore f47f805798 on current master if further work is required; preserve indexed verdicts. If the rounded chain exceeds 512 B, reduce caller slot demand before any load; otherwise address the newly measured first refusal with faithful native interval propagation.
+Blockers: no landed acceptance gain.
+Background: no task job remains after this pipeline finishes.
