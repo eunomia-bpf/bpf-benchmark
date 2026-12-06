@@ -1,0 +1,63 @@
+{
+  "request": "post-LSEu4v",
+  "application": "tracee",
+  "previous_candidate": "c3e164cb2d9a66fce1dd67336a5d80f068f5b28f",
+  "previous_first_instruction": 3,
+  "previous_processed": 4,
+  "previous_frame_bytes": 528,
+  "previous_rounded_chain": 576,
+  "previous_source_mapping": "Entry-frame zero initialization, before native P execution; no individual P instruction.",
+  "diagnostic_input": "/workspaces/kprog-raw/xlsframe69/related.mir.gz",
+  "diagnostic_stage": "retained post-layout MIR, not the new candidate pre-layout MIR",
+  "coverage": {
+    "block_local": [
+      {
+        "document": 1,
+        "full_components": 542,
+        "locally_proven": 14
+      },
+      {
+        "document": 2,
+        "full_components": 0,
+        "locally_proven": 0
+      }
+    ],
+    "local_arithmetic": [
+      {
+        "document": 1,
+        "full_components": 542,
+        "locally_proven": 14
+      },
+      {
+        "document": 2,
+        "full_components": 0,
+        "locally_proven": 0
+      }
+    ],
+    "predecessor_numeric": [
+      {
+        "document": 1,
+        "full_components": 542,
+        "locally_proven": 14
+      },
+      {
+        "document": 2,
+        "full_components": 0,
+        "locally_proven": 0
+      }
+    ],
+    "numeric_spill_closure": [
+      {
+        "document": 1,
+        "full_components": 542,
+        "locally_proven": 14
+      },
+      {
+        "document": 2,
+        "full_components": 0,
+        "locally_proven": 0
+      }
+    ]
+  },
+  "next_lowering": "Propagate proven numeric register types through predecessor intersections, arithmetic and initialized private full-width spill components. Each component requires every store to be numeric. Component proofs start empty."
+}
