@@ -1,0 +1,33 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "dc4ccd4b3a32b46c7cd9e2df8b9a1e1b90fbcdad",
+  "first_refusal_B": 454204,
+  "processed": 16777217,
+  "source": {
+    "B": 454177,
+    "file": "/var/tmp/kprog-tmp/xframe123/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-5ca83a4b0f64b1a9155541d08efac9bc00b01ada2344fb5493811c837e9fd2af-kkj7hj98/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 8ULL);",
+    "line": 5239
+  },
+  "P": "0x1577",
+  "native_instruction": "add $0x8,%rsp",
+  "mapping": "BTF maps B454204 to the stack adjustment at generated line 5239; preceding helper B453991 maps to P0x1563 and the native epilogue follows P0x1574. The stop is the per-cell packed-tag mask inside CALL_FRAME after P0x1577.",
+  "frame_bytes": [
+    488,
+    0
+  ],
+  "rounded_chain": 512,
+  "native_region": [
+    "    1570: eb 02                        \tjmp\t0x1574 <filter_char_buf_equal+0x3e3>",
+    "    1572: 31 c9                        \txorl\t%ecx, %ecx",
+    "    1574: 48 89 c8                     \tmovq\t%rcx, %rax",
+    "    1577: 48 83 c4 08                  \taddq\t$0x8, %rsp",
+    "    157b: 5b                           \tpopq\t%rbx",
+    "    157c: 41 5c                        \tpopq\t%r12",
+    "    157e: 41 5d                        \tpopq\t%r13",
+    "    1580: 41 5e                        \tpopq\t%r14",
+    "    1582: 41 5f                        \tpopq\t%r15",
+    "    1584: 5d                           \tpopq\t%rbp",
+    "    1585: c3                           \tretq"
+  ]
+}

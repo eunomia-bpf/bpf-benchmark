@@ -1,0 +1,11 @@
+    1570: eb 02                        	jmp	0x1574 <filter_char_buf_equal+0x3e3>
+    1572: 31 c9                        	xorl	%ecx, %ecx
+    1574: 48 89 c8                     	movq	%rcx, %rax
+    1577: 48 83 c4 08                  	addq	$0x8, %rsp
+    157b: 5b                           	popq	%rbx
+    157c: 41 5c                        	popq	%r12
+    157e: 41 5d                        	popq	%r13
+    1580: 41 5e                        	popq	%r14
+    1582: 41 5f                        	popq	%r15
+    1584: 5d                           	popq	%rbp
+    1585: c3                           	retq
