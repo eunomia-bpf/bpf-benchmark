@@ -1,0 +1,45 @@
+{
+  "baseline": {
+    "command": [
+      "/usr/bin/opt-18",
+      "-debug-pass-manager",
+      "-time-passes",
+      "-passes=function(simplifycfg),default<O2>",
+      "/var/tmp/kprog-tmp/aframe138/input.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe138/baseline.bc"
+    ],
+    "returncode": -6,
+    "seconds": 268.15,
+    "max_rss_kb": 6185112
+  },
+  "scalar-first": {
+    "command": [
+      "/usr/bin/opt-18",
+      "-debug-pass-manager",
+      "-time-passes",
+      "-passes=function(simplifycfg,mem2reg),default<O2>",
+      "/var/tmp/kprog-tmp/aframe138/input.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe138/scalar-first.bc"
+    ],
+    "returncode": -6,
+    "seconds": 242.97,
+    "max_rss_kb": 6185276
+  },
+  "local-first": {
+    "command": [
+      "/usr/bin/opt-18",
+      "-debug-pass-manager",
+      "-time-passes",
+      "-passes=function(early-cse,simplifycfg),default<O2>",
+      "/var/tmp/kprog-tmp/aframe138/input.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe138/local-first.bc"
+    ],
+    "returncode": -6,
+    "seconds": 227.67,
+    "max_rss_kb": 6186000
+  },
+  "output_equality": "No experiment produced output bitcode."
+}
