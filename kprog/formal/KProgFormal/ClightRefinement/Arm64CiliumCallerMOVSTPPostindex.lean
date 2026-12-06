@@ -32,20 +32,20 @@ private noncomputable def condition : CC.Expr := by run_tac cache (← `(parts.c
 
 theorem source : stage = .Sloop body .Sbreak := rfl
 theorem body_source : body = .Ssequence
-    (.Ssequence (.Sifthenelse condition s_trusted_arm64_arm64_sim_xdp_615 s_trusted_arm64_arm64_sim_xdp_616)
-      (.Sset ___a64_l_pp__3 (.Ecast (.Etempvar _t'620 CC.tulong) CC.tlong)))
+    (.Ssequence (.Sifthenelse condition s_trusted_arm64_arm64_sim_xdp_620 s_trusted_arm64_arm64_sim_xdp_621)
+      (.Sset ___a64_l_pp__3 (.Ecast (.Etempvar _t'616 CC.tulong) CC.tlong)))
     (.Sifthenelse (.Ebinop .One (.Etempvar ___a64_l_pp__3 CC.tlong)
-      (.Econst_int (0#32) CC.tint) CC.tint) s_trusted_arm64_arm64_sim_xdp_617 .Sskip) := rfl
-private theorem zero_source : s_trusted_arm64_arm64_sim_xdp_616 =
-    .Sset _t'620 (.Ecast (.Econst_int (0#32) CC.tint) CC.tulong) := rfl
+      (.Econst_int (0#32) CC.tint) CC.tint) s_trusted_arm64_arm64_sim_xdp_622 .Sskip) := rfl
+private theorem zero_source : s_trusted_arm64_arm64_sim_xdp_621 =
+    .Sset _t'616 (.Ecast (.Econst_int (0#32) CC.tint) CC.tulong) := rfl
 private theorem condition_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory condition = some (.Vint (0#32)) := rfl
 private theorem condition_type : CC.typeof condition = CC.tuint := rfl
 private theorem zero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory (.Ecast (.Econst_int (0#32) CC.tint) CC.tulong) = some (.Vlong (0#64)) := rfl
 private theorem pp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'620 = some (.Vlong (0#64))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'620 CC.tulong) CC.tlong) = some (.Vlong (0#64)) := by
+    (read : le.get _t'616 = some (.Vlong (0#64))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'616 CC.tulong) CC.tlong) = some (.Vlong (0#64)) := by
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem nonzero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
@@ -60,7 +60,7 @@ private theorem bools (memory : CC.Mem) :
     CC.Cop.boolVal (.Vint (0#32)) CC.tuint memory = some false := ⟨rfl,rfl⟩
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  CC.PTree.set ___a64_l_pp__3 (CC.Val.Vlong (0#64)) (CC.PTree.set _t'620 (CC.Val.Vlong (0#64)) le)
+  CC.PTree.set ___a64_l_pp__3 (CC.Val.Vlong (0#64)) (CC.PTree.set _t'616 (CC.Val.Vlong (0#64)) le)
 
 /-- The original encoded postindex bit is zero. Its complete pointer-writer
 alternative remains original; eleven actual steps preserve the whole heap. -/
@@ -73,17 +73,17 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
       condition_value,condition_type,zero_value,pp_value,nonzero_value,compare_type,(bools memory).1,(bools memory).2,
       CC.PTree.gss,resultEnv,ite_true,ite_false,Bool.false_eq_true,true_and,and_true,CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
-theorem temp_frame (le : CC.TempEnv) (id : CC.Ident) (a : id ≠ _t'620) (b : id ≠ ___a64_l_pp__3) :
+theorem temp_frame (le : CC.TempEnv) (id : CC.Ident) (a : id ≠ _t'616) (b : id ≠ ___a64_l_pp__3) :
     (resultEnv le).get id = le.get id := by
   unfold resultEnv
-  rw [CC.PTree.gso ___a64_l_pp__3 id _ _ (Ne.symm b),CC.PTree.gso _t'620 id _ _ (Ne.symm a)]
+  rw [CC.PTree.gso ___a64_l_pp__3 id _ _ (Ne.symm b),CC.PTree.gso _t'616 id _ _ (Ne.symm a)]
 
 theorem values (le : CC.TempEnv) :
-    (resultEnv le).get _t'620 = some (.Vlong (0#64)) ∧
+    (resultEnv le).get _t'616 = some (.Vlong (0#64)) ∧
     (resultEnv le).get ___a64_l_pp__3 = some (.Vlong (0#64)) := by
   constructor
   · unfold resultEnv
-    rw [CC.PTree.gso ___a64_l_pp__3 _t'620 _ _ (by decide +kernel),CC.PTree.gss]
+    rw [CC.PTree.gso ___a64_l_pp__3 _t'616 _ _ (by decide +kernel),CC.PTree.gss]
   · exact CC.PTree.gss _ _ _
 
 /-- Exit the actual second580/581 loop and execute its original postindex
