@@ -1,0 +1,347 @@
+[
+  {
+    "slot": 274,
+    "true_block": 192915,
+    "true_instructions": [
+      "    successors: %bb.192916(0x40000000), %bb.192917(0x40000000)",
+      "    liveins: $r9, $w0, $w2, $w4, $w5, $w6, $w7, $w8",
+      "  ",
+      "    $w3 = LDW32 %stack.320, 0",
+      "    dead $w1 = LDW32 %stack.304, 0",
+      "    $w1 = MOV_ri_32 1",
+      "    STW32 killed $w1, %stack.274, 0",
+      "    JEQ_ri $r9, 23, %bb.192917",
+      "  "
+    ],
+    "false_block": 192916,
+    "false_instructions": [
+      "    successors: %bb.192917(0x80000000)",
+      "    liveins: $r9, $w0, $w2, $w3, $w4, $w5, $w6, $w7, $w8",
+      "  ",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.274, 0",
+      "  "
+    ],
+    "unrelated_full_width": [
+      {
+        "block": 155,
+        "index": 3,
+        "line": "STD killed $r0, %stack.274, 0"
+      },
+      {
+        "block": 6958,
+        "index": 3,
+        "line": "$r4 = LDD %stack.274, 0"
+      },
+      {
+        "block": 7485,
+        "index": 3,
+        "line": "$r3 = LDD %stack.274, 0"
+      }
+    ],
+    "snapshot_root": 243,
+    "operand_definition": {
+      "block": 192823,
+      "recipe": [
+        "LDD cell243",
+        "ADD 172",
+        "SRA 3"
+      ]
+    },
+    "baseline_guard": "len(stores) + len(loads) != len(uses)",
+    "candidate_guard": "all reads reached by the selected pair must be exact four-byte loads with unchanged snapshot"
+  },
+  {
+    "slot": 275,
+    "true_block": 192917,
+    "true_instructions": [
+      "    successors: %bb.192918(0x40000000), %bb.192919(0x40000000)",
+      "    liveins: $r9, $w0, $w2, $w3, $w4, $w5, $w6, $w7, $w8",
+      "  ",
+      "    dead $w1 = LDW32 %stack.306, 0",
+      "    $w1 = MOV_ri_32 1",
+      "    STW32 killed $w1, %stack.275, 0",
+      "    JEQ_ri $r9, 24, %bb.192919",
+      "  "
+    ],
+    "false_block": 192918,
+    "false_instructions": [
+      "    successors: %bb.192919(0x80000000)",
+      "    liveins: $r9, $w0, $w2, $w3, $w4, $w5, $w6, $w7, $w8",
+      "  ",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.275, 0",
+      "  "
+    ],
+    "unrelated_full_width": [
+      {
+        "block": 3745,
+        "index": 3,
+        "line": "STD $r9, %stack.275, 0"
+      },
+      {
+        "block": 3760,
+        "index": 3,
+        "line": "$r9 = LDD %stack.275, 0"
+      },
+      {
+        "block": 11669,
+        "index": 3,
+        "line": "$r0 = LDD %stack.275, 0"
+      }
+    ],
+    "snapshot_root": 243,
+    "operand_definition": {
+      "block": 192823,
+      "recipe": [
+        "LDD cell243",
+        "ADD 172",
+        "SRA 3"
+      ]
+    },
+    "baseline_guard": "len(stores) + len(loads) != len(uses)",
+    "candidate_guard": "all reads reached by the selected pair must be exact four-byte loads with unchanged snapshot"
+  },
+  {
+    "slot": 276,
+    "true_block": 192919,
+    "true_instructions": [
+      "    successors: %bb.192920(0x40000000), %bb.192921(0x40000000)",
+      "    liveins: $r9, $w0, $w2, $w3, $w4, $w5, $w6, $w7, $w8",
+      "  ",
+      "    $w1 = MOV_ri_32 1",
+      "    STW32 killed $w1, %stack.276, 0",
+      "    JEQ_ri $r9, 26, %bb.192921",
+      "  "
+    ],
+    "false_block": 192920,
+    "false_instructions": [
+      "    successors: %bb.192921(0x80000000)",
+      "    liveins: $r9, $w0, $w2, $w3, $w4, $w5, $w6, $w7, $w8",
+      "  ",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.276, 0",
+      "  "
+    ],
+    "unrelated_full_width": [
+      {
+        "block": 9569,
+        "index": 17,
+        "line": "STD killed $r4, %stack.276, 0"
+      },
+      {
+        "block": 9986,
+        "index": 3,
+        "line": "$r1 = LDD %stack.276, 0, debug-location !7142"
+      },
+      {
+        "block": 57065,
+        "index": 11,
+        "line": "$r4 = LDD %stack.276, 0"
+      }
+    ],
+    "snapshot_root": 243,
+    "operand_definition": {
+      "block": 192823,
+      "recipe": [
+        "LDD cell243",
+        "ADD 172",
+        "SRA 3"
+      ]
+    },
+    "baseline_guard": "len(stores) + len(loads) != len(uses)",
+    "candidate_guard": "all reads reached by the selected pair must be exact four-byte loads with unchanged snapshot"
+  },
+  {
+    "slot": 265,
+    "true_block": 192899,
+    "true_instructions": [
+      "    successors: %bb.192900(0x40000000), %bb.192901(0x40000000)",
+      "    liveins: $r9, $w0, $w2, $w4, $w5, $w6, $w7, $w8",
+      "  ",
+      "    $w1 = MOV_ri_32 1",
+      "    STW32 killed $w1, %stack.265, 0",
+      "    JEQ_ri $r9, 14, %bb.192901",
+      "  "
+    ],
+    "false_block": 192900,
+    "false_instructions": [
+      "    successors: %bb.192901(0x80000000)",
+      "    liveins: $r9, $w0, $w2, $w4, $w5, $w6, $w7, $w8",
+      "  ",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.265, 0",
+      "  "
+    ],
+    "unrelated_full_width": [
+      {
+        "block": 188269,
+        "index": 100,
+        "line": "STD killed $r1, %stack.265, 0"
+      },
+      {
+        "block": 188271,
+        "index": 3,
+        "line": "$r1 = LDD %stack.265, 0, debug-location !11493"
+      },
+      {
+        "block": 188275,
+        "index": 3,
+        "line": "$r2 = LDD %stack.265, 0, debug-location !11496"
+      }
+    ],
+    "snapshot_root": 243,
+    "operand_definition": {
+      "block": 192823,
+      "recipe": [
+        "LDD cell243",
+        "ADD 172",
+        "SRA 3"
+      ]
+    },
+    "baseline_guard": "len(stores) + len(loads) != len(uses)",
+    "candidate_guard": "all reads reached by the selected pair must be exact four-byte loads with unchanged snapshot"
+  },
+  {
+    "slot": 267,
+    "true_block": 192903,
+    "true_instructions": [
+      "    successors: %bb.192904(0x40000000), %bb.192905(0x40000000)",
+      "    liveins: $r9, $w0, $w2, $w4, $w5, $w6, $w7, $w8",
+      "  ",
+      "    $w1 = MOV_ri_32 1",
+      "    STW32 killed $w1, %stack.267, 0",
+      "    JEQ_ri $r9, 16, %bb.192905",
+      "  "
+    ],
+    "false_block": 192904,
+    "false_instructions": [
+      "    successors: %bb.192905(0x80000000)",
+      "    liveins: $r9, $w0, $w2, $w4, $w5, $w6, $w7, $w8",
+      "  ",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.267, 0",
+      "  "
+    ],
+    "unrelated_full_width": [
+      {
+        "block": 5,
+        "index": 33,
+        "line": "STD $r5, %stack.267, 0"
+      },
+      {
+        "block": 6,
+        "index": 5,
+        "line": "$r1 = LDD %stack.267, 0"
+      },
+      {
+        "block": 7,
+        "index": 2,
+        "line": "$r1 = LDD %stack.267, 0, debug-location !6777"
+      }
+    ],
+    "snapshot_root": 243,
+    "operand_definition": {
+      "block": 192823,
+      "recipe": [
+        "LDD cell243",
+        "ADD 172",
+        "SRA 3"
+      ]
+    },
+    "baseline_guard": "len(stores) + len(loads) != len(uses)",
+    "candidate_guard": "all reads reached by the selected pair must be exact four-byte loads with unchanged snapshot"
+  },
+  {
+    "slot": 284,
+    "true_block": 192885,
+    "true_instructions": [
+      "    successors: %bb.192886(0x40000000), %bb.192887(0x40000000)",
+      "    liveins: $r9, $w1, $w2, $w4, $w5, $w6, $w7, $w8",
+      "  ",
+      "    $w0 = MOV_ri_32 1",
+      "    STW32 killed $w0, %stack.284, 0",
+      "    JEQ_ri $r9, 6, %bb.192887",
+      "  "
+    ],
+    "false_block": 192886,
+    "false_instructions": [
+      "    successors: %bb.192887(0x80000000)",
+      "    liveins: $r9, $w1, $w2, $w4, $w5, $w6, $w7, $w8",
+      "  ",
+      "    $w0 = MOV_ri_32 0",
+      "    STW32 killed $w0, %stack.284, 0",
+      "  "
+    ],
+    "unrelated_full_width": [
+      {
+        "block": 9344,
+        "index": 4,
+        "line": "STD killed $r0, %stack.284, 0, debug-location !7138"
+      },
+      {
+        "block": 57545,
+        "index": 3,
+        "line": "$r0 = LDD %stack.284, 0"
+      }
+    ],
+    "snapshot_root": 243,
+    "operand_definition": {
+      "block": 192823,
+      "recipe": [
+        "LDD cell243",
+        "ADD 172",
+        "SRA 3"
+      ]
+    },
+    "baseline_guard": "len(stores) + len(loads) != len(uses)",
+    "candidate_guard": "all reads reached by the selected pair must be exact four-byte loads with unchanged snapshot"
+  },
+  {
+    "slot": 285,
+    "true_block": 192887,
+    "true_instructions": [
+      "    successors: %bb.192888(0x40000000), %bb.192889(0x40000000)",
+      "    liveins: $r9, $w1, $w2, $w4, $w5, $w6, $w7, $w8",
+      "  ",
+      "    STW32 killed $w7, %stack.327, 0",
+      "    STW32 killed $w1, %stack.302, 0",
+      "    $w0 = MOV_ri_32 1",
+      "    STW32 killed $w0, %stack.285, 0",
+      "    JEQ_ri $r9, 8, %bb.192889",
+      "  "
+    ],
+    "false_block": 192888,
+    "false_instructions": [
+      "    successors: %bb.192889(0x80000000)",
+      "    liveins: $r9, $w2, $w4, $w5, $w6, $w8",
+      "  ",
+      "    $w0 = MOV_ri_32 0",
+      "    STW32 killed $w0, %stack.285, 0",
+      "  "
+    ],
+    "unrelated_full_width": [
+      {
+        "block": 9569,
+        "index": 22,
+        "line": "STD killed $r8, %stack.285, 0, debug-location !7142"
+      },
+      {
+        "block": 57412,
+        "index": 7,
+        "line": "$r8 = LDD %stack.285, 0"
+      }
+    ],
+    "snapshot_root": 243,
+    "operand_definition": {
+      "block": 192823,
+      "recipe": [
+        "LDD cell243",
+        "ADD 172",
+        "SRA 3"
+      ]
+    },
+    "baseline_guard": "len(stores) + len(loads) != len(uses)",
+    "candidate_guard": "all reads reached by the selected pair must be exact four-byte loads with unchanged snapshot"
+  }
+]

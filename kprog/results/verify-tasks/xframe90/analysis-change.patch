@@ -1,0 +1,51 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 88a5472e47..093bc5ff5a 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1290,6 +1290,12 @@ def rematerialize_comparison_spills(document):
+     load = re.compile(r'\s*\$w(\d+) = LDW32 %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+     store = re.compile(r'\s*STW32 (?:killed )?\$w(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+ 
++    slot_stores = {}
++    for slot, uses in refs.items():
++        for n, i, line in uses:
++            if line.lstrip().startswith('ST'):
++                slot_stores.setdefault(slot, {}).setdefault(n, []).append(i)
++
+     @cache
+     def reaching(n, end, kind, value):
+         queue, seen, definitions = [(n, end)], set(), set()
+@@ -1298,15 +1304,19 @@ def rematerialize_comparison_spills(document):
+             if (block, stop) in seen:
+                 continue
+             seen.add((block, stop))
+-            for i in range(stop - 1, -1, -1):
++            if kind == 'slot':
++                writes = slot_stores.get(value, {}).get(block, ())
++                indices = (i for i in reversed(writes) if i < stop)
++            else:
++                indices = range(stop - 1, -1, -1)
++            for i in indices:
+                 text = blocks[block]['lines'][i]
+                 if kind == 'reg':
+                     writes = value in register_effects(text)[1]
+                     # Calls may carry a register mask instead of explicit defs.
+                     writes |= value <= 5 and bool(re.search(r'\b(?:CALL|JAL)\w*\b', text))
+                 else:
+-                    writes = text.lstrip().startswith('ST') and bool(re.search(
+-                        r'%stack\.' + str(value) + r'(?!\d)', text))
++                    writes = True
+                 if writes:
+                     definitions.add((block, i))
+                     break
+@@ -1314,7 +1324,9 @@ def rematerialize_comparison_spills(document):
+                 if not parents[block]:
+                     definitions.add((block, -1))
+                 queue.extend((p, len(blocks[p]['lines'])) for p in parents[block])
+-        return frozenset(definitions), frozenset(seen)
++        # Only register reconstruction extends live-ins along visited paths.
++        # Slot callers need definitions alone; retain no per-query CFG copy.
++        return frozenset(definitions), frozenset(seen) if kind == 'reg' else frozenset()
+ 
+     def instructions(n):
+         return [(i, l.strip()) for i, l in enumerate(blocks[n]['lines'])
