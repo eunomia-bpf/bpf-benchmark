@@ -84,39 +84,35 @@ theorem second_tag (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont
   have widthT : (tagEnv (a.set ___a64_mrt_off__5 (.Vlong (8#64))) cell).get ___a64_l_width__6 = some (.Vint 8) := by
     simp (disch := decide +kernel) only [tagEnv,CC.PTree.gss,CC.PTree.gso]
     exact aWidth8
-  obtain ⟨n5,r5⟩ := Arm64CiliumCallerConfigLdpMrtSecond.src_run e (tagEnv (a.set ___a64_mrt_off__5 (.Vlong (8#64))) cell) memory
-    (.Kseq afterSrc (loopCont k)) widthT (CC.PTree.gss _ _ _)
-  have srcSet : (srcEnv (tagEnv (a.set ___a64_mrt_off__5 (.Vlong (8#64))) cell)).get ___a64_mrt_src__5 = some (.Vint 1) :=
+  have tagSet : (srcEnv (tagEnv (a.set ___a64_mrt_off__5 (.Vlong (8#64))) cell)).get ___a64_mrt_tag__5 = some (.Vint 1) :=
     CC.PTree.gss _ _ _
   have srcOff : (srcEnv (tagEnv (a.set ___a64_mrt_off__5 (.Vlong (8#64))) cell)).get ___a64_mrt_off__5 = some (.Vlong (8#64)) := by
     simp (disch := decide +kernel) only [tagEnv,srcEnv,CC.PTree.gss,CC.PTree.gso]
   obtain ⟨n6,r6⟩ := sw_enter e (srcEnv (tagEnv (a.set ___a64_mrt_off__5 (.Vlong (8#64))) cell)) memory
-    (.Kseq setTag (loopCont k)) abiB abiBinding abiRead srcSet
+    (.Kseq setTag (loopCont k)) abiB abiBinding abiRead tagSet widthT
 
   obtain ⟨n7,c,r7,ctxOff,cOff,cSlots,cHi,cWidth,cT0,cV0,cV1,cLoad⟩ := context_run e
-    (((srcEnv (tagEnv (a.set ___a64_mrt_off__5 (.Vlong (8#64))) cell)).set _t'13212 (.Vint 0)).set ___a64_mrt_context_off__5 (.Vlong (0#64)))
-    memory (.Kseq abi (.Kseq .Sbreak (.Kseq restSeq (.Kswitch (.Kseq setTag (loopCont k))))))
+    (((((((srcEnv (tagEnv (a.set ___a64_mrt_off__5 (.Vlong (8#64))) cell)).set _t'1157 (.Vint 0)).set _t'1157 (.Vint 0)).set _t'1155 (.Vint 1)).set _t'1156 (.Vint 1)).set _t'13827 (.Vint 0)).set ___a64_mrt_context_off__5 (.Vlong (0#64)))
+    memory (.Kseq abi (.Kseq setTag (loopCont k)))
     xdpB cellsTable regCell ctx hb ofs xdpBinding xdpRead cellsBinding cellsSlot stored helperBinding helperRead
   have offC : c.get ___a64_mrt_off__5 = some (.Vlong (8#64)) := by
-    rw [cOff,CC.PTree.gso _ _ _ _ (by decide +kernel),CC.PTree.gso _ _ _ _ (by decide +kernel)]
+    simp (disch := decide +kernel) only [cOff,CC.PTree.gso]
     exact srcOff
   obtain ⟨n8,d,r8,dTag,dSlots,dHi,dWidth,dT0,dV0,dV1,dLoad⟩ := abi_run e c memory
-    (.Kseq .Sbreak (.Kseq restSeq (.Kswitch (.Kseq setTag (loopCont k))))) abiB abiBinding abiRead ctxOff offC
+    (.Kseq setTag (loopCont k)) abiB abiBinding abiRead ctxOff offC
   obtain ⟨n9,r9⟩ := set_run e d memory (loopCont k) dTag
   obtain ⟨n10,r10⟩ := loopExit k e (d.set ___a64_pm_t1__1 (.Vint 3)) memory
-  refine ⟨n1 + n2 + 1 + 1 + n3 + 1 + 1 + n4 + 1 + 1 + n5 + 1 + 1 + n6 + n7 + 1 + n8 + 1 + 1 + 1 + 1 + n9 + n10,
+  refine ⟨n1 + n2 + 1 + 1 + n3 + 1 + 1 + n4 + 1 + 1 + n6 + n7 + 1 + n8 + 1 + n9 + n10,
     d.set ___a64_pm_t1__1 (.Vint 3), ?_, CC.PTree.gss _ _ _, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have c1 := r1.trans r2
     have c2 := c1.trans (skipSeq afterAddr _ e a memory)
     have c3 := c2.trans (enterSeq offAdd afterOff _ e _ memory) |>.trans r3
     have c4 := (c3.trans (skipSeq afterOff _ e _ memory)).trans (enterSeq tagLoop afterTag _ e _ memory)
     have c5 := (c4.trans r4).trans (skipSeq afterTag _ e _ memory)
-    have c6 := (c5.trans (enterSeq srcLoop afterSrc _ e _ memory)).trans r5
-    have c7 := (c6.trans (skipSeq afterSrc _ e _ memory)).trans (enterSeq switch setTag _ e _ memory)
-    have c8 := ((c7.trans r6).trans r7).trans (skipSeq abi _ e c memory)
-    have c9 := ((c8.trans r8).trans (skipSeq .Sbreak _ e d memory)).trans (breakSeq restSeq _ e d memory)
-    have c10 := ((c9.trans (breakSwitch _ e d memory)).trans (skipSeq setTag _ e d memory)).trans r9
-    exact c10.trans r10
+    have c6 := c5.trans (enterSeq switch setTag _ e _ memory)
+    have c7 := ((c6.trans r6).trans r7).trans (skipSeq abi _ e c memory)
+    have c8 := (c7.trans r8).trans (skipSeq setTag _ e d memory)
+    exact (c8.trans r9).trans r10
   · simp (disch := decide +kernel) only [CC.PTree.gso,dSlots,cSlots,CC.PTree.gss,tagEnv,srcEnv,aSlots]
   · simp (disch := decide +kernel) only [CC.PTree.gso,dHi,cHi,CC.PTree.gss,tagEnv,srcEnv,aHi]
   · simp (disch := decide +kernel) only [CC.PTree.gso,dWidth,cWidth,CC.PTree.gss,tagEnv,srcEnv,aWidth]
