@@ -36,11 +36,11 @@ theorem fault_frame (le : CC.TempEnv) (cell : CC.Block) :
   let env2 := env1.set ___kprog_a64_lt_tag (.Vlong (0#64))
   let env3 := env2.set ___kprog_a64_lt_width (.Vlong (1#64))
   let env4 := env3.set ___kprog_a64_lt_preserve (.Vlong (0#64))
-  let env5 := env4.set _t'755 (.Vint (0#32))
+  let env5 := env4.set _t'749 (.Vint (0#32))
   let env6 := env5.set ___kprog_a64_lt_preserve (.Vlong (0#64))
   let env7 := env6.set ___a64_load_preserve (.Vlong (0#64))
-  let env8 := env7.set _t'775 (.Vint (0#32))
-  let env9 := env8.set _t'776 (.Vint (0#32))
+  let env8 := env7.set _t'769 (.Vint (0#32))
+  let env9 := env8.set _t'770 (.Vint (0#32))
   change env9.get ___a64_load_fault = le.get ___a64_load_fault
   simp (disch := decide +kernel) only [start,env0,env1,env2,env3,env4,env5,env6,env7,env8,env9,
     Arm64CiliumCallerConfigByteResultTag.sourceEnv,
