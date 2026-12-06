@@ -34,7 +34,7 @@ theorem rhs_storage {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal init
     (width : le.get Arm64Program.___a64_l_width = some (.Vint (4#32)))
     (word : CC.Mem.load .Mint64 m ((storage.tables false).cellBlock src) 0 = some (.Vlong value))
     (tag : CC.Mem.load .Mint8unsigned m ((storage.tables true).cellBlock src) 0 = some (.Vint 0)) :
-    InternalRun Arm64ProgramEntryLinked.ge 127
+    InternalRun Arm64ProgramEntryLinked.ge 129
       (.State Arm64Nop.handler ReadEntry.rhs k e le m)
       (.State Arm64Nop.handler RhsCall.tail k e (RhsCall.temps le ((value <<< 1) &&& (4294967295#64))) m) := by
   have offset : CC.Integers.Ptrofs.add 0 (CC.Integers.Ptrofs.repr (8 * (src.val : Int))) =
