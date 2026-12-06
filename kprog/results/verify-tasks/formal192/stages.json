@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-12-06T07:34:09.108493+00:00",
+  "recorded_utc": "2026-12-06T07:35:17.878178+00:00",
   "proof_commits": [
     "f375c0f214b460b9c43b7a3f5da055c2e93dd932",
     "e1d5a8d717e1faff1cb1aa374edffa9a84df1aa9"
@@ -99,7 +99,99 @@
       "state": "running",
       "exit": null,
       "log": "/workspaces/kprog-raw/formal192/make-check.log",
-      "errors": []
+      "errors": [
+        {
+          "log_line": 2154,
+          "file": "KProgFormal/ClightRefinement/Arm64RegisterReads.lean",
+          "line": 686,
+          "column": 102,
+          "message": "unsolved goals"
+        },
+        {
+          "log_line": 3580,
+          "file": "KProgFormal/ClightRefinement/Arm64RegisterReads.lean",
+          "line": 870,
+          "column": 56,
+          "message": "Tactic `rfl` failed: The left-hand side"
+        },
+        {
+          "log_line": 8894,
+          "file": "KProgFormal/ClightRefinement/Arm64RegisterReads.lean",
+          "line": 936,
+          "column": 56,
+          "message": "Tactic `rfl` failed: The left-hand side"
+        },
+        {
+          "log_line": 14327,
+          "file": "KProgFormal/ClightRefinement/Arm64RegisterReads.lean",
+          "line": 1315,
+          "column": 2,
+          "message": "Tactic failed: Resulting expression contains metavariables"
+        },
+        {
+          "log_line": 14330,
+          "file": "KProgFormal/ClightRefinement/Arm64RegisterReads.lean",
+          "line": 1335,
+          "column": 2,
+          "message": "Tactic failed: Resulting expression contains metavariables"
+        },
+        {
+          "log_line": 14333,
+          "file": "KProgFormal/ClightRefinement/Arm64RegisterReads.lean",
+          "line": 1369,
+          "column": 102,
+          "message": "unsolved goals"
+        },
+        {
+          "log_line": 16922,
+          "file": "KProgFormal/ClightRefinement/Arm64RegisterReads.lean",
+          "line": 1765,
+          "column": 99,
+          "message": "unsolved goals"
+        },
+        {
+          "log_line": 24968,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopyRead.lean",
+          "line": 29,
+          "column": 112,
+          "message": "Application type mismatch: The argument"
+        },
+        {
+          "log_line": 24995,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean",
+          "line": 50,
+          "column": 2,
+          "message": "actual label30 load prefix changed"
+        },
+        {
+          "log_line": 24996,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean",
+          "line": 84,
+          "column": 16,
+          "message": "Type mismatch"
+        },
+        {
+          "log_line": 25004,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean",
+          "line": 81,
+          "column": 8,
+          "message": "Not a definitional equality: the left-hand side"
+        },
+        {
+          "log_line": 25009,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean",
+          "line": 97,
+          "column": 2,
+          "message": "Tactic `assumption` failed"
+        },
+        {
+          "log_line": 25950,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextWidth.lean",
+          "line": 42,
+          "column": 105,
+          "message": "Application type mismatch: The argument"
+        }
+      ]
     }
   },
   "driver_pid": 691669,
