@@ -1,0 +1,803 @@
+[
+  {
+    "P": "0x4503",
+    "end": "0x4508",
+    "mnemonic": "mov",
+    "operands": [
+      "QWORD PTR [rsp+0x38]",
+      "rcx"
+    ]
+  },
+  {
+    "P": "0x4508",
+    "end": "0x450c",
+    "mnemonic": "mov",
+    "operands": [
+      "rax",
+      "QWORD PTR [rsp]"
+    ]
+  },
+  {
+    "P": "0x450c",
+    "end": "0x450f",
+    "mnemonic": "mov",
+    "operands": [
+      "rbp",
+      "rax"
+    ]
+  },
+  {
+    "P": "0x450f",
+    "end": "0x4514",
+    "mnemonic": "cmp",
+    "operands": [
+      "rax",
+      "QWORD PTR [rsp+0x28]"
+    ]
+  },
+  {
+    "P": "0x4514",
+    "end": "0x4516",
+    "mnemonic": "jb",
+    "operands": [
+      "4538 <generic_retkprobe_event+0x4538>"
+    ]
+  },
+  {
+    "P": "0x4516",
+    "end": "0x451b",
+    "mnemonic": "mov",
+    "operands": [
+      "rbp",
+      "QWORD PTR [rsp+0x28]"
+    ]
+  },
+  {
+    "P": "0x451b",
+    "end": "0x4521",
+    "mnemonic": "cmp",
+    "operands": [
+      "QWORD PTR [rsp+0x28]",
+      "0x0"
+    ]
+  },
+  {
+    "P": "0x4521",
+    "end": "0x4523",
+    "mnemonic": "jne",
+    "operands": [
+      "4540 <generic_retkprobe_event+0x4540>"
+    ]
+  },
+  {
+    "P": "0x4523",
+    "end": "0x4528",
+    "mnemonic": "mov",
+    "operands": [
+      "ecx",
+      "0xfffffffd"
+    ]
+  },
+  {
+    "P": "0x4528",
+    "end": "0x4530",
+    "mnemonic": "cmp",
+    "operands": [
+      "QWORD PTR [rsp]",
+      "0xffe"
+    ]
+  },
+  {
+    "P": "0x4530",
+    "end": "0x4536",
+    "mnemonic": "ja",
+    "operands": [
+      "6a9 <generic_retkprobe_event+0x6a9>"
+    ]
+  },
+  {
+    "P": "0x4536",
+    "end": "0x4538",
+    "mnemonic": "jmp",
+    "operands": [
+      "455a <generic_retkprobe_event+0x455a>"
+    ]
+  },
+  {
+    "P": "0x4538",
+    "end": "0x453e",
+    "mnemonic": "cmp",
+    "operands": [
+      "QWORD PTR [rsp+0x28]",
+      "0x0"
+    ]
+  },
+  {
+    "P": "0x453e",
+    "end": "0x4540",
+    "mnemonic": "je",
+    "operands": [
+      "4523 <generic_retkprobe_event+0x4523>"
+    ]
+  },
+  {
+    "P": "0x4540",
+    "end": "0x4543",
+    "mnemonic": "mov",
+    "operands": [
+      "rax",
+      "rbp"
+    ]
+  },
+  {
+    "P": "0x4543",
+    "end": "0x4547",
+    "mnemonic": "mov",
+    "operands": [
+      "QWORD PTR [rsp]",
+      "rbp"
+    ]
+  },
+  {
+    "P": "0x4547",
+    "end": "0x454c",
+    "mnemonic": "mov",
+    "operands": [
+      "ecx",
+      "0xfffffffd"
+    ]
+  },
+  {
+    "P": "0x454c",
+    "end": "0x4554",
+    "mnemonic": "cmp",
+    "operands": [
+      "QWORD PTR [rsp]",
+      "0xffe"
+    ]
+  },
+  {
+    "P": "0x4554",
+    "end": "0x455a",
+    "mnemonic": "ja",
+    "operands": [
+      "6a9 <generic_retkprobe_event+0x6a9>"
+    ]
+  },
+  {
+    "P": "0x455a",
+    "end": "0x455f",
+    "mnemonic": "mov",
+    "operands": [
+      "rdi",
+      "QWORD PTR [rsp+0x20]"
+    ]
+  },
+  {
+    "P": "0x455f",
+    "end": "0x4562",
+    "mnemonic": "add",
+    "operands": [
+      "rdi",
+      "r14"
+    ]
+  },
+  {
+    "P": "0x4562",
+    "end": "0x4565",
+    "mnemonic": "mov",
+    "operands": [
+      "r14",
+      "rdi"
+    ]
+  },
+  {
+    "P": "0x4565",
+    "end": "0x456b",
+    "mnemonic": "and",
+    "operands": [
+      "edi",
+      "0x3fff"
+    ]
+  },
+  {
+    "P": "0x456b",
+    "end": "0x456e",
+    "mnemonic": "add",
+    "operands": [
+      "rdi",
+      "r15"
+    ]
+  },
+  {
+    "P": "0x456e",
+    "end": "0x4573",
+    "mnemonic": "mov",
+    "operands": [
+      "rdx",
+      "QWORD PTR [rsp+0x30]"
+    ]
+  },
+  {
+    "P": "0x4573",
+    "end": "0x4576",
+    "mnemonic": "test",
+    "operands": [
+      "rdx",
+      "rdx"
+    ]
+  },
+  {
+    "P": "0x4576",
+    "end": "0x4578",
+    "mnemonic": "jns",
+    "operands": [
+      "45de <generic_retkprobe_event+0x45de>"
+    ]
+  },
+  {
+    "P": "0x4578",
+    "end": "0x457b",
+    "mnemonic": "test",
+    "operands": [
+      "rdx",
+      "rdx"
+    ]
+  },
+  {
+    "P": "0x457b",
+    "end": "0x4581",
+    "mnemonic": "jns",
+    "operands": [
+      "4601 <generic_retkprobe_event+0x4601>"
+    ]
+  },
+  {
+    "P": "0x4581",
+    "end": "0x4583",
+    "mnemonic": "xor",
+    "operands": [
+      "eax",
+      "eax"
+    ]
+  },
+  {
+    "P": "0x4583",
+    "end": "0x4587",
+    "mnemonic": "cmp",
+    "operands": [
+      "DWORD PTR [rsp]",
+      "0x8"
+    ]
+  },
+  {
+    "P": "0x4587",
+    "end": "0x4589",
+    "mnemonic": "jb",
+    "operands": [
+      "45a2 <generic_retkprobe_event+0x45a2>"
+    ]
+  },
+  {
+    "P": "0x4641",
+    "end": "0x4644",
+    "mnemonic": "mov",
+    "operands": [
+      "BYTE PTR [rdi+rax*1]",
+      "cl"
+    ]
+  },
+  {
+    "P": "0x4644",
+    "end": "0x4648",
+    "mnemonic": "add",
+    "operands": [
+      "r13",
+      "QWORD PTR [rsp]"
+    ]
+  },
+  {
+    "P": "0x4648",
+    "end": "0x464e",
+    "mnemonic": "cmp",
+    "operands": [
+      "QWORD PTR [rsp+0x28]",
+      "0x0"
+    ]
+  },
+  {
+    "P": "0x464e",
+    "end": "0x4650",
+    "mnemonic": "je",
+    "operands": [
+      "465c <generic_retkprobe_event+0x465c>"
+    ]
+  },
+  {
+    "P": "0x4650",
+    "end": "0x4655",
+    "mnemonic": "sub",
+    "operands": [
+      "QWORD PTR [rsp+0x28]",
+      "rbp"
+    ]
+  },
+  {
+    "P": "0x4655",
+    "end": "0x4657",
+    "mnemonic": "jne",
+    "operands": [
+      "4663 <generic_retkprobe_event+0x4663>"
+    ]
+  },
+  {
+    "P": "0x4657",
+    "end": "0x465c",
+    "mnemonic": "jmp",
+    "operands": [
+      "62c <generic_retkprobe_event+0x62c>"
+    ]
+  },
+  {
+    "P": "0x465c",
+    "end": "0x465e",
+    "mnemonic": "xor",
+    "operands": [
+      "eax",
+      "eax"
+    ]
+  },
+  {
+    "P": "0x465e",
+    "end": "0x4663",
+    "mnemonic": "mov",
+    "operands": [
+      "QWORD PTR [rsp+0x28]",
+      "rax"
+    ]
+  },
+  {
+    "P": "0x4663",
+    "end": "0x466c",
+    "mnemonic": "cmp",
+    "operands": [
+      "QWORD PTR [rsp+0xa8]",
+      "0x5"
+    ]
+  },
+  {
+    "P": "0x46cf",
+    "end": "0x46d4",
+    "mnemonic": "mov",
+    "operands": [
+      "rax",
+      "QWORD PTR [rsp+0x20]"
+    ]
+  },
+  {
+    "P": "0x46d4",
+    "end": "0x46d7",
+    "mnemonic": "mov",
+    "operands": [
+      "rbp",
+      "rax"
+    ]
+  },
+  {
+    "P": "0x46d7",
+    "end": "0x46dc",
+    "mnemonic": "cmp",
+    "operands": [
+      "rax",
+      "QWORD PTR [rsp+0x28]"
+    ]
+  },
+  {
+    "P": "0x46dc",
+    "end": "0x46de",
+    "mnemonic": "jb",
+    "operands": [
+      "4701 <generic_retkprobe_event+0x4701>"
+    ]
+  },
+  {
+    "P": "0x46de",
+    "end": "0x46e3",
+    "mnemonic": "mov",
+    "operands": [
+      "rbp",
+      "QWORD PTR [rsp+0x28]"
+    ]
+  },
+  {
+    "P": "0x46e3",
+    "end": "0x46e9",
+    "mnemonic": "cmp",
+    "operands": [
+      "QWORD PTR [rsp+0x28]",
+      "0x0"
+    ]
+  },
+  {
+    "P": "0x46e9",
+    "end": "0x46eb",
+    "mnemonic": "jne",
+    "operands": [
+      "4709 <generic_retkprobe_event+0x4709>"
+    ]
+  },
+  {
+    "P": "0x46eb",
+    "end": "0x46f0",
+    "mnemonic": "mov",
+    "operands": [
+      "ecx",
+      "0xfffffffd"
+    ]
+  },
+  {
+    "P": "0x46f0",
+    "end": "0x46f9",
+    "mnemonic": "cmp",
+    "operands": [
+      "QWORD PTR [rsp+0x20]",
+      "0xffe"
+    ]
+  },
+  {
+    "P": "0x46f9",
+    "end": "0x46ff",
+    "mnemonic": "ja",
+    "operands": [
+      "6a9 <generic_retkprobe_event+0x6a9>"
+    ]
+  },
+  {
+    "P": "0x46ff",
+    "end": "0x4701",
+    "mnemonic": "jmp",
+    "operands": [
+      "4725 <generic_retkprobe_event+0x4725>"
+    ]
+  },
+  {
+    "P": "0x4701",
+    "end": "0x4707",
+    "mnemonic": "cmp",
+    "operands": [
+      "QWORD PTR [rsp+0x28]",
+      "0x0"
+    ]
+  },
+  {
+    "P": "0x4707",
+    "end": "0x4709",
+    "mnemonic": "je",
+    "operands": [
+      "46eb <generic_retkprobe_event+0x46eb>"
+    ]
+  },
+  {
+    "P": "0x4709",
+    "end": "0x470c",
+    "mnemonic": "mov",
+    "operands": [
+      "rax",
+      "rbp"
+    ]
+  },
+  {
+    "P": "0x470c",
+    "end": "0x4711",
+    "mnemonic": "mov",
+    "operands": [
+      "QWORD PTR [rsp+0x20]",
+      "rbp"
+    ]
+  },
+  {
+    "P": "0x4711",
+    "end": "0x4716",
+    "mnemonic": "mov",
+    "operands": [
+      "ecx",
+      "0xfffffffd"
+    ]
+  },
+  {
+    "P": "0x4716",
+    "end": "0x471f",
+    "mnemonic": "cmp",
+    "operands": [
+      "QWORD PTR [rsp+0x20]",
+      "0xffe"
+    ]
+  },
+  {
+    "P": "0x471f",
+    "end": "0x4725",
+    "mnemonic": "ja",
+    "operands": [
+      "6a9 <generic_retkprobe_event+0x6a9>"
+    ]
+  },
+  {
+    "P": "0x4725",
+    "end": "0x4729",
+    "mnemonic": "mov",
+    "operands": [
+      "rdi",
+      "QWORD PTR [rsp]"
+    ]
+  },
+  {
+    "P": "0x4729",
+    "end": "0x472c",
+    "mnemonic": "add",
+    "operands": [
+      "rdi",
+      "r14"
+    ]
+  },
+  {
+    "P": "0x472c",
+    "end": "0x472f",
+    "mnemonic": "mov",
+    "operands": [
+      "r14",
+      "rdi"
+    ]
+  },
+  {
+    "P": "0x472f",
+    "end": "0x4735",
+    "mnemonic": "and",
+    "operands": [
+      "edi",
+      "0x3fff"
+    ]
+  },
+  {
+    "P": "0x4735",
+    "end": "0x4738",
+    "mnemonic": "add",
+    "operands": [
+      "rdi",
+      "r15"
+    ]
+  },
+  {
+    "P": "0x4738",
+    "end": "0x473d",
+    "mnemonic": "mov",
+    "operands": [
+      "rdx",
+      "QWORD PTR [rsp+0x30]"
+    ]
+  },
+  {
+    "P": "0x473d",
+    "end": "0x4740",
+    "mnemonic": "test",
+    "operands": [
+      "rdx",
+      "rdx"
+    ]
+  },
+  {
+    "P": "0x4740",
+    "end": "0x4742",
+    "mnemonic": "jns",
+    "operands": [
+      "478d <generic_retkprobe_event+0x478d>"
+    ]
+  },
+  {
+    "P": "0x4742",
+    "end": "0x4745",
+    "mnemonic": "test",
+    "operands": [
+      "rdx",
+      "rdx"
+    ]
+  },
+  {
+    "P": "0x4745",
+    "end": "0x4747",
+    "mnemonic": "jns",
+    "operands": [
+      "4781 <generic_retkprobe_event+0x4781>"
+    ]
+  },
+  {
+    "P": "0x4747",
+    "end": "0x4749",
+    "mnemonic": "xor",
+    "operands": [
+      "eax",
+      "eax"
+    ]
+  },
+  {
+    "P": "0x4749",
+    "end": "0x474e",
+    "mnemonic": "cmp",
+    "operands": [
+      "DWORD PTR [rsp+0x20]",
+      "0x8"
+    ]
+  },
+  {
+    "P": "0x474e",
+    "end": "0x4750",
+    "mnemonic": "jb",
+    "operands": [
+      "476a <generic_retkprobe_event+0x476a>"
+    ]
+  },
+  {
+    "P": "0x4750",
+    "end": "0x4752",
+    "mnemonic": "xor",
+    "operands": [
+      "ecx",
+      "ecx"
+    ]
+  },
+  {
+    "P": "0x4752",
+    "end": "0x4754",
+    "mnemonic": "mov",
+    "operands": [
+      "eax",
+      "ecx"
+    ]
+  },
+  {
+    "P": "0x4754",
+    "end": "0x4758",
+    "mnemonic": "mov",
+    "operands": [
+      "rsi",
+      "QWORD PTR [rdx+rax*1]"
+    ]
+  },
+  {
+    "P": "0x4758",
+    "end": "0x475c",
+    "mnemonic": "mov",
+    "operands": [
+      "QWORD PTR [rdi+rax*1]",
+      "rsi"
+    ]
+  },
+  {
+    "P": "0x475c",
+    "end": "0x475f",
+    "mnemonic": "lea",
+    "operands": [
+      "eax",
+      "[rcx+0x8]"
+    ]
+  },
+  {
+    "P": "0x475f",
+    "end": "0x4762",
+    "mnemonic": "add",
+    "operands": [
+      "ecx",
+      "0x10"
+    ]
+  },
+  {
+    "P": "0x4762",
+    "end": "0x4766",
+    "mnemonic": "cmp",
+    "operands": [
+      "ecx",
+      "DWORD PTR [rsp+0x20]"
+    ]
+  },
+  {
+    "P": "0x4766",
+    "end": "0x4768",
+    "mnemonic": "mov",
+    "operands": [
+      "ecx",
+      "eax"
+    ]
+  },
+  {
+    "P": "0x4768",
+    "end": "0x476a",
+    "mnemonic": "jbe",
+    "operands": [
+      "4752 <generic_retkprobe_event+0x4752>"
+    ]
+  },
+  {
+    "P": "0x476a",
+    "end": "0x476f",
+    "mnemonic": "test",
+    "operands": [
+      "BYTE PTR [rsp+0x20]",
+      "0x4"
+    ]
+  },
+  {
+    "P": "0x476f",
+    "end": "0x4771",
+    "mnemonic": "jne",
+    "operands": [
+      "47a6 <generic_retkprobe_event+0x47a6>"
+    ]
+  },
+  {
+    "P": "0x4771",
+    "end": "0x4776",
+    "mnemonic": "test",
+    "operands": [
+      "BYTE PTR [rsp+0x20]",
+      "0x2"
+    ]
+  },
+  {
+    "P": "0x4776",
+    "end": "0x4778",
+    "mnemonic": "jne",
+    "operands": [
+      "47b8 <generic_retkprobe_event+0x47b8>"
+    ]
+  },
+  {
+    "P": "0x4778",
+    "end": "0x477d",
+    "mnemonic": "test",
+    "operands": [
+      "BYTE PTR [rsp+0x20]",
+      "0x1"
+    ]
+  },
+  {
+    "P": "0x477d",
+    "end": "0x477f",
+    "mnemonic": "jne",
+    "operands": [
+      "47cc <generic_retkprobe_event+0x47cc>"
+    ]
+  },
+  {
+    "P": "0x477f",
+    "end": "0x4781",
+    "mnemonic": "jmp",
+    "operands": [
+      "47d5 <generic_retkprobe_event+0x47d5>"
+    ]
+  },
+  {
+    "P": "0x4781",
+    "end": "0x4783",
+    "mnemonic": "xor",
+    "operands": [
+      "esi",
+      "esi"
+    ]
+  },
+  {
+    "P": "0x4783",
+    "end": "0x4788",
+    "mnemonic": "mov",
+    "operands": [
+      "rdx",
+      "QWORD PTR [rsp+0x20]"
+    ]
+  },
+  {
+    "P": "0x4788",
+    "end": "0x478d",
+    "mnemonic": "jmp",
+    "operands": [
+      "69f <generic_retkprobe_event+0x69f>"
+    ]
+  }
+]
