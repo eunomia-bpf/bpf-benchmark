@@ -13,8 +13,8 @@ open Arm64MemsetSource (handler)
 /-- The width/action selection nested in the current exported handler. -/
 noncomputable def source : CC.Stmt := by
   run_tac do
-    let mut actual ← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_115)) none
-    for index in [1,1,1,0,1,1,1,0,0,1,1,1,0,0] do
+    let mut actual ← Lean.Elab.Term.elabTerm (← `(Arm64Program.s_kprog_arm64_program_memset_111)) none
+    for index in [1,1,1,0,1,1,1,0,0,1,1,1,1,0,0] do
       actual ← Lean.Meta.withTransparency .all (Lean.Meta.whnf actual)
       actual := actual.getAppArgs[index]!
     Lean.Elab.Tactic.closeMainGoal `actual_memset_stack_action
@@ -45,7 +45,8 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : F
   rcases cases16 i with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   all_goals
     apply internalRun_of_steps
-    · simp +decide [source,Arm64Program.s_kprog_arm64_program_memset_33,InternalPath,InternalState,steps,
+    · simp +decide [source,Arm64Program.s_kprog_arm64_program_memset_31,
+        Arm64Program.s_kprog_arm64_program_memset_32,Arm64Program.s_kprog_arm64_program_memset_33,InternalPath,InternalState,steps,
         CC.doStep,CC.doEvalExpr,hwidth,hindex,index,CC.PTree.gss,CC.PTree.gso,
         CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.semBinarith,CC.Cop.semAnd,
         CC.Cop.classifyCmp,CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,
@@ -55,7 +56,8 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : F
         CC.Integers.Int.cmpu,CC.Integers.Int.cmp,CC.Integers.MI.cmpu,CC.Integers.MI.cmp,
         CC.Integers.Int.repr,CC.Integers.MI.repr,CC.Integers.Int.unsigned,CC.Integers.Int64.unsigned,
         CC.Integers.MI.unsigned,CC.Integers.Int.signed,CC.Integers.MI.signed]
-    · simp +decide [source,Arm64Program.s_kprog_arm64_program_memset_33,steps,temps,action,aligned,
+    · simp +decide [source,Arm64Program.s_kprog_arm64_program_memset_31,
+        Arm64Program.s_kprog_arm64_program_memset_32,Arm64Program.s_kprog_arm64_program_memset_33,steps,temps,action,aligned,
         CC.doStep,CC.doEvalExpr,hwidth,hindex,index,CC.PTree.gss,CC.PTree.gso,
         CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.semBinarith,CC.Cop.semAnd,
         CC.Cop.classifyCmp,CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,
