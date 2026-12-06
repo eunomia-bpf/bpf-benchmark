@@ -1,6 +1,6 @@
 Arm64 manifest-only request reconciliation
 
-Snapshot 2026-12-06T09:36:07.579633+00:00. Generation and verification source 6b88f118bfa96ac8fc76387ab478c7f69a4f9873, already on master. Production changes: zero. The cohort is the 24 manifest requests absent from the indexed 325-request set in aframe162.
+Snapshot 2026-12-06T09:37:53.992251+00:00. Generation and verification source 6b88f118bfa96ac8fc76387ab478c7f69a4f9873, already on master. Production changes: zero. The cohort is the 24 manifest requests absent from the indexed 325-request set in aframe162.
 
 All 24 original manifest rows have empty entry and native-object fields. The earlier existence check used Path("") and therefore tested the current directory; the metadata paths and raw source bytecode files exist, while those rows do not identify native ELF files. Twenty-two captures record a successful native-link proof step followed by a frontend compile ending with exit status -9. Their failed-generation cleanup removed the generated native ELF and B. Two captures, Tetragon post-zI4Shd and Cilium post-m1Ugyx, contain raw source bytecode and metadata with no generation record. No checker instruction exists for these historical failures. inventory.json records each request, original log, failed command, return code, raw instruction count and content digests.
 
