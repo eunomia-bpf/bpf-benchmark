@@ -103,8 +103,8 @@ private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bl
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 1))
-    (le : CC.TempEnv) (read : le.get _t'13843 = some (CC.Val.Vptr cell 0)) :
-    CC.doEvalExpr ge e le memory (.Ederef (.Etempvar _t'13843 (CC.tptr CC.tuchar)) CC.tuchar) = some (CC.Val.Vint 1) := by
+    (le : CC.TempEnv) (read : le.get _t'13767 = some (CC.Val.Vptr cell 0)) :
+    CC.doEvalExpr ge e le memory (.Ederef (.Etempvar _t'13767 (CC.tptr CC.tuchar)) CC.tuchar) = some (CC.Val.Vint 1) := by
   simp only [CC.doEvalExpr,read]
   exact stored
 private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
@@ -112,8 +112,8 @@ private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
 
 /-- The temporaries of the first value's tag read (register 19, tag 1). -/
 noncomputable def tagEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
-  let a := (le.set ___a64_l_reg__167 (.Vlong 19)).set _t'13843 (.Vptr cell 0)
-  let b := ((a.set _t'13844 (.Vint 1)).set _t'1137 (.Vint 1)).set _t'1137 (.Vint 1)
+  let a := (le.set ___a64_l_reg__167 (.Vlong 19)).set _t'13767 (.Vptr cell 0)
+  let b := ((a.set _t'13768 (.Vint 1)).set _t'1127 (.Vint 1)).set _t'1127 (.Vint 1)
   b.set ___a64_mrt_tag__5 (.Vint 1)
 
 theorem tag_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (table cell : CC.Block) (k : CC.Cont)
@@ -167,8 +167,8 @@ private theorem cell_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block
   exact slot
 private theorem ptr_value (e : CC.Env) (memory : CC.Mem) (cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs)
     (stored : CC.Mem.load .Mint64 memory cell 0 = some (.Vptr ctx ofs))
-    (le : CC.TempEnv) (read : le.get _t'13832 = some (.Vptr cell 0)) :
-    CC.doEvalExpr ge e le memory (.Efield (.Ederef (.Etempvar _t'13832 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
+    (le : CC.TempEnv) (read : le.get _t'13756 = some (.Vptr cell 0)) :
+    CC.doEvalExpr ge e le memory (.Efield (.Ederef (.Etempvar _t'13756 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
       (.Tunion _arm64_sim_gpr CC.noattr)) _ptr (CC.tptr CC.tvoid)) = some (.Vptr ctx ofs) := by
   simp only [CC.doEvalExpr,read,CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,cell_lookup,pointer_layout]
   change CC.Mem.load .Mint64 memory cell 0 = _
@@ -241,7 +241,7 @@ theorem sw_enter (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) 
     (width : le.get ___a64_l_width__6 = some (.Vint 8)) :
     ∃ n, InternalRun ge n (.State procedure switch k e le memory)
       (.State procedure context (.Kseq abi k) e
-        (((((((le.set _t'1157 (.Vint 0)).set _t'1157 (.Vint 0)).set _t'1155 (.Vint 1)).set _t'1156 (.Vint 1)).set _t'13827 (.Vint 0)).set ___a64_mrt_context_off__5 (.Vlong (0#64)))) memory) := by
+        (((((((le.set _t'1145 (.Vint 0)).set _t'1145 (.Vint 0)).set _t'1143 (.Vint 1)).set _t'1144 (.Vint 1)).set _t'13751 (.Vint 0)).set ___a64_mrt_context_off__5 (.Vlong (0#64)))) memory) := by
   ldp_walk [] [CC.PTree.gss,local_byte e _ memory _ abiB _ abiBinding abiRead] [tag,width]
 
 /-- With the XDP program, the X19 context pointer minus the helper context is 0. -/

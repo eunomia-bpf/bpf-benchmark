@@ -63,7 +63,7 @@ theorem first_tag (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
   obtain ⟨n1,r1⟩ := Arm64CiliumCallerConfigLdpMrtSwitch.enter e le memory
     (.Kseq setTag (loopCont k)) abiB abiBinding abiRead mrtTag width
   obtain ⟨n2,c,r2,ctxOff,cOff,cSlots,cHi,cWidth,cV0,cV1⟩ := Arm64CiliumCallerConfigLdpMrtSwitch.context_run e
-    (((((((le.set _t'1122 (.Vint 0)).set _t'1122 (.Vint 0)).set _t'1120 (.Vint 1)).set _t'1121 (.Vint 1)).set _t'13852 (.Vint 0)).set ___a64_mrt_context_off__4 (.Vlong (0#64)))) memory
+    (((((((le.set _t'1112 (.Vint 0)).set _t'1112 (.Vint 0)).set _t'1110 (.Vint 1)).set _t'1111 (.Vint 1)).set _t'13776 (.Vint 0)).set ___a64_mrt_context_off__4 (.Vlong (0#64)))) memory
     (.Kseq abi (.Kseq setTag (loopCont k)))
     xdpB cellsTable regCell ctx hb ofs xdpBinding xdpRead cellsBinding cellsSlot stored helperBinding helperRead
   have offC : c.get ___a64_mrt_off__4 = some (.Vlong (0#64)) := by

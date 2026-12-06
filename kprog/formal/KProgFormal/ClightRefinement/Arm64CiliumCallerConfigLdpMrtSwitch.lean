@@ -103,8 +103,8 @@ private theorem cell_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block
   exact slot
 private theorem ptr_value (e : CC.Env) (memory : CC.Mem) (cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs)
     (stored : CC.Mem.load .Mint64 memory cell 0 = some (.Vptr ctx ofs))
-    (le : CC.TempEnv) (read : le.get _t'13857 = some (.Vptr cell 0)) :
-    CC.doEvalExpr ge e le memory (.Efield (.Ederef (.Etempvar _t'13857 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
+    (le : CC.TempEnv) (read : le.get _t'13781 = some (.Vptr cell 0)) :
+    CC.doEvalExpr ge e le memory (.Efield (.Ederef (.Etempvar _t'13781 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
       (.Tunion _arm64_sim_gpr CC.noattr)) _ptr (CC.tptr CC.tvoid)) = some (.Vptr ctx ofs) := by
   simp only [CC.doEvalExpr,read,CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,cell_lookup,pointer_layout]
   change CC.Mem.load .Mint64 memory cell 0 = _
@@ -177,7 +177,7 @@ theorem enter (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (ab
     (width : le.get ___a64_l_width__6 = some (.Vint 8)) :
     ∃ n, InternalRun ge n (.State procedure switch k e le memory)
       (.State procedure context (.Kseq abi k) e
-        (((((((le.set _t'1122 (.Vint 0)).set _t'1122 (.Vint 0)).set _t'1120 (.Vint 1)).set _t'1121 (.Vint 1)).set _t'13852 (.Vint 0)).set ___a64_mrt_context_off__4 (.Vlong (0#64)))) memory) := by
+        (((((((le.set _t'1112 (.Vint 0)).set _t'1112 (.Vint 0)).set _t'1110 (.Vint 1)).set _t'1111 (.Vint 1)).set _t'13776 (.Vint 0)).set ___a64_mrt_context_off__4 (.Vlong (0#64)))) memory) := by
   ldp_walk [] [CC.PTree.gss,local_byte e _ memory _ abiB _ abiBinding abiRead] [tag,width]
 
 /-- With the XDP program, the X19 context pointer minus the helper context is 0. -/

@@ -94,8 +94,8 @@ private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bl
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 1))
-    (le : CC.TempEnv) (read : le.get _t'13868 = some (CC.Val.Vptr cell 0)) :
-    CC.doEvalExpr ge e le memory (.Ederef (.Etempvar _t'13868 (CC.tptr CC.tuchar)) CC.tuchar) = some (CC.Val.Vint 1) := by
+    (le : CC.TempEnv) (read : le.get _t'13792 = some (CC.Val.Vptr cell 0)) :
+    CC.doEvalExpr ge e le memory (.Ederef (.Etempvar _t'13792 (CC.tptr CC.tuchar)) CC.tuchar) = some (CC.Val.Vint 1) := by
   simp only [CC.doEvalExpr,read]
   exact stored
 private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
@@ -103,8 +103,8 @@ private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
 
 /-- The temporaries of the first value's tag read (register 19, tag 1). -/
 noncomputable def tagEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
-  let a := (le.set ___a64_l_reg__162 (.Vlong 19)).set _t'13868 (.Vptr cell 0)
-  let b := ((a.set _t'13869 (.Vint 1)).set _t'1102 (.Vint 1)).set _t'1102 (.Vint 1)
+  let a := (le.set ___a64_l_reg__162 (.Vlong 19)).set _t'13792 (.Vptr cell 0)
+  let b := ((a.set _t'13793 (.Vint 1)).set _t'1094 (.Vint 1)).set _t'1094 (.Vint 1)
   b.set ___a64_mrt_tag__4 (.Vint 1)
 
 theorem tag_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (table cell : CC.Block) (k : CC.Cont)

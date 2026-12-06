@@ -92,7 +92,7 @@ theorem second_tag (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont
     (.Kseq setTag (loopCont k)) abiB abiBinding abiRead tagSet widthT
 
   obtain ⟨n7,c,r7,ctxOff,cOff,cSlots,cHi,cWidth,cT0,cV0,cV1,cLoad⟩ := context_run e
-    (((((((srcEnv (tagEnv (a.set ___a64_mrt_off__5 (.Vlong (8#64))) cell)).set _t'1157 (.Vint 0)).set _t'1157 (.Vint 0)).set _t'1155 (.Vint 1)).set _t'1156 (.Vint 1)).set _t'13827 (.Vint 0)).set ___a64_mrt_context_off__5 (.Vlong (0#64)))
+    (((((((srcEnv (tagEnv (a.set ___a64_mrt_off__5 (.Vlong (8#64))) cell)).set _t'1145 (.Vint 0)).set _t'1145 (.Vint 0)).set _t'1143 (.Vint 1)).set _t'1144 (.Vint 1)).set _t'13751 (.Vint 0)).set ___a64_mrt_context_off__5 (.Vlong (0#64)))
     memory (.Kseq abi (.Kseq setTag (loopCont k)))
     xdpB cellsTable regCell ctx hb ofs xdpBinding xdpRead cellsBinding cellsSlot stored helperBinding helperRead
   have offC : c.get ___a64_mrt_off__5 = some (.Vlong (8#64)) := by
