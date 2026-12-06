@@ -1,0 +1,358 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "source_commit": "44acc5696bd21b681327a10145b2588813623409",
+    "verify_source_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "object": "/workspaces/kprog-raw/arange95/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+    "object_sha256": "be4cd711fef4118955d385929d0416ca6d2f8e185b1997f16d1e0263d43983a2",
+    "context": "/workspaces/kprog-raw/arange95/contexts/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.json",
+    "verdict": "refused",
+    "index_key": "d7835f4ba4e9d7e494b5570a1255516a1c413d5f7ac8be60207bb3b8e7803da0",
+    "log": "/workspaces/kprog-raw/arange95/results/arange95-001/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+    "summary": "/workspaces/kprog-raw/arange95/results/arange95-001/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz\trefused\tB152602\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=416+0",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "processed": 16777217,
+    "first_refusal_B": 152602,
+    "nearest_source": {
+      "B": 152595,
+      "file": "/var/tmp/kprog-tmp/arange95/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-2553e5eb3d8c18ba50d1784805022667d96947e2759286d3509a8eb9cdffda76-_555aput/generated/trusted_arm64.bpf.c",
+      "line": 8816,
+      "source": "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);"
+    },
+    "following_source": {
+      "B": 152612,
+      "file": "/var/tmp/kprog-tmp/arange95/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-2553e5eb3d8c18ba50d1784805022667d96947e2759286d3509a8eb9cdffda76-_555aput/generated/trusted_arm64.bpf.c",
+      "line": 8817,
+      "source": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_16, ARM64_SIM_L_READ_REG(ARM64_X8));"
+    },
+    "instructions": [
+      {
+        "B": 152595,
+        "code": 121,
+        "dst": 2,
+        "src": 10,
+        "offset": -216,
+        "immediate": 0
+      },
+      {
+        "B": 152596,
+        "code": 84,
+        "dst": 2,
+        "src": 0,
+        "offset": 0,
+        "immediate": 15
+      },
+      {
+        "B": 152597,
+        "code": 22,
+        "dst": 2,
+        "src": 0,
+        "offset": 6,
+        "immediate": 11
+      },
+      {
+        "B": 152598,
+        "code": 38,
+        "dst": 2,
+        "src": 0,
+        "offset": 207,
+        "immediate": 9
+      },
+      {
+        "B": 152599,
+        "code": 180,
+        "dst": 4,
+        "src": 0,
+        "offset": 0,
+        "immediate": 1
+      },
+      {
+        "B": 152600,
+        "code": 108,
+        "dst": 4,
+        "src": 2,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "B": 152601,
+        "code": 84,
+        "dst": 4,
+        "src": 0,
+        "offset": 0,
+        "immediate": 622
+      },
+      {
+        "B": 152602,
+        "code": 86,
+        "dst": 4,
+        "src": 0,
+        "offset": 1,
+        "immediate": 0
+      },
+      {
+        "B": 152603,
+        "code": 5,
+        "dst": 0,
+        "src": 0,
+        "offset": 202,
+        "immediate": 0
+      },
+      {
+        "B": 152604,
+        "code": 191,
+        "dst": 9,
+        "src": 3,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "B": 152605,
+        "code": 121,
+        "dst": 2,
+        "src": 10,
+        "offset": -80,
+        "immediate": 0
+      },
+      {
+        "B": 152606,
+        "code": 191,
+        "dst": 4,
+        "src": 5,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "B": 152607,
+        "code": 121,
+        "dst": 3,
+        "src": 10,
+        "offset": -304,
+        "immediate": 0
+      },
+      {
+        "B": 152608,
+        "code": 31,
+        "dst": 4,
+        "src": 3,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "B": 152609,
+        "code": 121,
+        "dst": 0,
+        "src": 10,
+        "offset": -256,
+        "immediate": 0
+      },
+      {
+        "B": 152610,
+        "code": 12,
+        "dst": 4,
+        "src": 0,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "B": 152611,
+        "code": 87,
+        "dst": 4,
+        "src": 0,
+        "offset": 0,
+        "immediate": 4095
+      },
+      {
+        "B": 152612,
+        "code": 15,
+        "dst": 2,
+        "src": 4,
+        "offset": 0,
+        "immediate": 0
+      }
+    ],
+    "P": "0xbfc",
+    "native_instruction": "strh w8, [x0, w10, uxtw]",
+    "native_word": "0x782a4808",
+    "proof_disassembly": "\n/workspaces/kprog-raw/arange95/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.proof.o:\tfile format elf64-littleaarch64\n\nDisassembly of section .text:\n\n0000000000000000 <generic_kprobe_process_event>:\n     bf8: 786a4848     \tldrh\tw8, [x2, w10, uxtw]\n     bfc: 782a4808     \tstrh\tw8, [x0, w10, uxtw]\n     c00: 1100094a     \tadd\tw10, w10, #0x2\n",
+    "interpretation": "Processing limit reached in the saved-base tag classification for the 16-bit copy-tail store. This location alone does not identify the incoming state multiplicity."
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "source_commit": "44acc5696bd21b681327a10145b2588813623409",
+    "verify_source_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "object": "/workspaces/kprog-raw/arange95/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.bpf.o",
+    "object_sha256": "4e09cbc8feac45a5ec1a01bdd0ee6757956744eeac86323a89c107462427546e",
+    "context": "/workspaces/kprog-raw/arange95/contexts/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.json",
+    "verdict": "refused",
+    "index_key": "e9888b85cbd41e410f71a615968f860666e5b8c1dc8c67fbda8216e76db18571",
+    "log": "/workspaces/kprog-raw/arange95/results/arange95-002/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz",
+    "summary": "/workspaces/kprog-raw/arange95/results/arange95-002/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz\trefused\tB152602\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=416+0",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "processed": 16777217,
+    "first_refusal_B": 152602,
+    "nearest_source": {
+      "B": 152595,
+      "file": "/var/tmp/kprog-tmp/arange95/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-fb085018b69caee91fdb96651d26cb8eb086071e99aaaa0c6d48acdebdeb50e0-hjt0gf3j/generated/trusted_arm64.bpf.c",
+      "line": 8816,
+      "source": "    __u8 *__a64_store_base = (__u8 *)(unsigned long)ARM64_SIM_L_STACK_READ(-192LL, ARM64_WIDTH_64);"
+    },
+    "following_source": {
+      "B": 152612,
+      "file": "/var/tmp/kprog-tmp/arange95/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-fb085018b69caee91fdb96651d26cb8eb086071e99aaaa0c6d48acdebdeb50e0-hjt0gf3j/generated/trusted_arm64.bpf.c",
+      "line": 8817,
+      "source": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_16, ARM64_SIM_L_READ_REG(ARM64_X8));"
+    },
+    "instructions": [
+      {
+        "B": 152595,
+        "code": 121,
+        "dst": 2,
+        "src": 10,
+        "offset": -216,
+        "immediate": 0
+      },
+      {
+        "B": 152596,
+        "code": 84,
+        "dst": 2,
+        "src": 0,
+        "offset": 0,
+        "immediate": 15
+      },
+      {
+        "B": 152597,
+        "code": 22,
+        "dst": 2,
+        "src": 0,
+        "offset": 6,
+        "immediate": 11
+      },
+      {
+        "B": 152598,
+        "code": 38,
+        "dst": 2,
+        "src": 0,
+        "offset": 207,
+        "immediate": 9
+      },
+      {
+        "B": 152599,
+        "code": 180,
+        "dst": 4,
+        "src": 0,
+        "offset": 0,
+        "immediate": 1
+      },
+      {
+        "B": 152600,
+        "code": 108,
+        "dst": 4,
+        "src": 2,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "B": 152601,
+        "code": 84,
+        "dst": 4,
+        "src": 0,
+        "offset": 0,
+        "immediate": 622
+      },
+      {
+        "B": 152602,
+        "code": 86,
+        "dst": 4,
+        "src": 0,
+        "offset": 1,
+        "immediate": 0
+      },
+      {
+        "B": 152603,
+        "code": 5,
+        "dst": 0,
+        "src": 0,
+        "offset": 202,
+        "immediate": 0
+      },
+      {
+        "B": 152604,
+        "code": 191,
+        "dst": 9,
+        "src": 3,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "B": 152605,
+        "code": 121,
+        "dst": 2,
+        "src": 10,
+        "offset": -80,
+        "immediate": 0
+      },
+      {
+        "B": 152606,
+        "code": 191,
+        "dst": 4,
+        "src": 5,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "B": 152607,
+        "code": 121,
+        "dst": 3,
+        "src": 10,
+        "offset": -304,
+        "immediate": 0
+      },
+      {
+        "B": 152608,
+        "code": 31,
+        "dst": 4,
+        "src": 3,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "B": 152609,
+        "code": 121,
+        "dst": 0,
+        "src": 10,
+        "offset": -256,
+        "immediate": 0
+      },
+      {
+        "B": 152610,
+        "code": 12,
+        "dst": 4,
+        "src": 0,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "B": 152611,
+        "code": 87,
+        "dst": 4,
+        "src": 0,
+        "offset": 0,
+        "immediate": 4095
+      },
+      {
+        "B": 152612,
+        "code": 15,
+        "dst": 2,
+        "src": 4,
+        "offset": 0,
+        "immediate": 0
+      }
+    ],
+    "P": "0xbfc",
+    "native_instruction": "strh w8, [x0, w10, uxtw]",
+    "native_word": "0x782a4808",
+    "proof_disassembly": "\n/workspaces/kprog-raw/arange95/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.proof.o:\tfile format elf64-littleaarch64\n\nDisassembly of section .text:\n\n0000000000000000 <generic_kprobe_process_event>:\n     bf8: 786a4848     \tldrh\tw8, [x2, w10, uxtw]\n     bfc: 782a4808     \tstrh\tw8, [x0, w10, uxtw]\n     c00: 1100094a     \tadd\tw10, w10, #0x2\n",
+    "interpretation": "Processing limit reached in the saved-base tag classification for the 16-bit copy-tail store. This location alone does not identify the incoming state multiplicity."
+  }
+]
