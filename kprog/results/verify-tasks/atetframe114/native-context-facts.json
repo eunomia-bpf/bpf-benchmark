@@ -1,0 +1,211 @@
+{
+  "native_entry": 0,
+  "source_commit": "7f38dc1d028714d67d62759f6714d697976259dd",
+  "instructions": [
+    {
+      "P": "0x174",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x0]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          1023
+        ]
+      }
+    },
+    {
+      "P": "0x178",
+      "mnemonic": "cmp",
+      "operands": [
+        "w8",
+        "#0x4"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x17c",
+      "mnemonic": "b.hi",
+      "operands": [
+        "f0 <generic_kprobe_filter_arg+0xf0>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x180",
+      "mnemonic": "add",
+      "operands": [
+        "x10",
+        "x20",
+        "x8",
+        "lsl #2"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "P": "0x184",
+      "mnemonic": "ldr",
+      "operands": [
+        "w10",
+        "[x10, x29]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "P": "0x188",
+      "mnemonic": "cbnz",
+      "operands": [
+        "w10",
+        "f0 <generic_kprobe_filter_arg+0xf0>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x18c",
+      "mnemonic": "add",
+      "operands": [
+        "x8",
+        "x20",
+        "x8",
+        "lsl #3"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x190",
+      "mnemonic": "ldr",
+      "operands": [
+        "x8",
+        "[x8, #24184]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    }
+  ]
+}
