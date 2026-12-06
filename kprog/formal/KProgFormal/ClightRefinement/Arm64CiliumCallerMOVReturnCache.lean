@@ -256,7 +256,8 @@ theorem values (le : CC.TempEnv) (base : BitVec 64) :
 theorem input_zero (le : CC.TempEnv) :
     (Arm64CiliumCallerMOVReturnProvider.resultEnv le).get ___a64_mat_value__1 = some (.Vlong (0#64)) := by
   unfold Arm64CiliumCallerMOVReturnProvider.resultEnv
-  rw [CC.PTree.gso _t'14558 ___a64_mat_value__1 _ _ (by decide +kernel),
+  rw [CC.PTree.gso _t'14482 ___a64_mat_value__1 _ _ (by decide +kernel),
+    CC.PTree.gso ___a64_mat_pair__1 ___a64_mat_value__1 _ _ (by decide +kernel),
     CC.PTree.gso ___a64_mat_tag__1 ___a64_mat_value__1 _ _ (by decide +kernel)]
   exact CC.PTree.gss _ _ _
 
