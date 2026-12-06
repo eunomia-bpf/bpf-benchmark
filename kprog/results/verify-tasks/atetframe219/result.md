@@ -7,11 +7,13 @@ Computed each interval-tag update in three existing operands: the packed tag wor
 The earlier 600 B frame had eleven spill slots below fp-512, at offsets -520 through -600. The immediate predecessor measured 584 B. The candidate uses no new persistent cell.
 
 Named-cohort counts: Tetragon 0/1 -> 0/1; BCC, Cilium, Katran, OTel, Tracee each 0/0 -> 0/0. Full application totals remain with the coordinator census.
-Pipeline state: generation.
+Pipeline state: complete.
+Frame: 600 B; instructions: 258058; direct accesses below fp-512: 3664.
+Worktree outcome: drop; landing hash: none.
 
 Raw output: /workspaces/kprog-raw/atetframe219.
-Active processes: generate PID 373517, driver PID 374406.
+Active processes: driver PID 374406.
 Driver launched 2026-12-06T21:12:28Z; expected completion within 30 minutes. Expected outputs: generate.rc, frame-evidence.json, complete.json; eligible changed B additionally gets candidate-comparisons.json, atetframe219-001-result.tar.gz, load-results.json and diagnostic-summary.json.
 
-Exact next step: Read complete.json (or pipeline.error). The detached driver measures the frame, compares with the retained B, claims only a different B, and captures the full state log during its first load. Read frame-evidence.json, candidate-comparisons.json and diagnostic-summary.json; do not repeat a claim or load.
+Exact next step: Read frame-evidence.json and the captured MIR manifest; localizing the complete three-register release-tag update still exceeds the frame bound. Start the next P0x598 change from the 504 B e15887d196 baseline and reuse its existing stack allocation. Preserve ordered byte reads and packed siblings; this candidate has not been claimed or loaded.
 Blocker: post-BZEDvA has no accepted landed B.
