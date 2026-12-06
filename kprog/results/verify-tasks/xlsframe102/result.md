@@ -1,0 +1,13 @@
+Tracee post-LSEu4v: before 0/1 accepted; after on landed source 0/1 accepted. Recorded x86 baseline 299/385; application totals belong to the census.
+
+B at 86633ed65f288a98bda0aaf0977b61cc07244315 remains refused: processed 16,777,217 instructions (limit 16,777,216), caller frame 504 B, rounded chain 512 B. xlsframe101 finished its one changed-B load and indexed this refusal. Its bsame result was different. This task used lookup only and made zero new claims, zero new generations and zero verdict loads.
+
+The retained log's budget stopping point is B385653. Its BTF line 22774 matches the restored rendering exactly: native P0x5b92, jns 0x7324. B385640 maps to P0x5b8f, test rax,rax. Nine selected BTF source records match; instruction-evidence.json contains the mappings and frames. This locates the processing-budget stop; the expensive regions will be measured by the diagnostic.
+
+Restored source commits d30517e2cd (restore measured Tracee lowering) and 6ae79f3a26 (preserve proven word-copy index intervals) were created with hooks in the task worktree. They retain the earlier candidates cda396d501 and 86633ed65f. No new lowering transformation is proposed without current-B region evidence. The worktree was saved and dropped at /workspaces/kprog-raw/worktrees-saved/kprog-xlsframe102-20261206T213804Z. No production landing.
+
+One permitted state diagnostic of the retained processing-limit B is running, PID 406680, started about 2026-12-06T21:37Z; expected to finish about 21:45Z. The guest has 16 GiB on CPUs 8-11, outside the generation memory limit. Raw output: /workspaces/kprog-raw/xlsframe102/diagnostic/. This diagnostic leaves the indexed verdict unchanged. It keeps full-state.log.gz, histogram.json, instruction-counts.json, native-visits.json and diagnostic-summary.json; native-lines.json retains exact source-to-P mappings after the worktree is removed. identity.json records the B and diagnostic inputs.
+
+Exact next step: after diagnostic/analyze.exit appears, read diagnostic-summary.json and native-visits.json, then use instruction-counts.json and the state samples to identify the current B's expensive source region. Restore the saved candidate chain in a fresh task worktree, make the measured semantics-preserving lowering change with rounded frames <=512 B, generate only post-LSEu4v, compare against the xlsframe101 retained B with bsame.py, and claim/load only a different unindexed B once. Land only on a named-request gain; retain every earlier verdict.
+
+Blocker to a production landing: the current B has a processing-budget refusal and no acceptance gain. Background PID 406680 owns the diagnostic; no task worktree remains.

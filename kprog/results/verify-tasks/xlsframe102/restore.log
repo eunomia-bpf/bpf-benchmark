@@ -1,0 +1,12 @@
+warning: unable to rmdir 'vendor/libbpf': Device or resource busy
+warning: unable to rmdir 'vendor/libbpf': Device or resource busy
+[detached HEAD d30517e2cd] Restore measured Tracee lowering for counted-copy interval analysis
+ Date: Sun Dec 6 21:17:37 2026 +0000
+ 7 files changed, 1414 insertions(+), 32 deletions(-)
+ create mode 100644 kprog/paired_scalar_reloads.py
+ create mode 100644 kprog/scalar_payload_layout.py
+ create mode 100644 kprog/verify/test_x86_word_copy.py
+ create mode 100644 kprog/x86_word_copy.py
+[detached HEAD 6ae79f3a26] Preserve proven word-copy index intervals in numeric iteration
+ Date: Sun Dec 6 21:18:57 2026 +0000
+ 2 files changed, 14 insertions(+), 1 deletion(-)

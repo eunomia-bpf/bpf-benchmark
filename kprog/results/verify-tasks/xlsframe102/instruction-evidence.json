@@ -1,0 +1,99 @@
+{
+  "object": "/workspaces/kprog-raw/xlsframe101/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+  "frames": [
+    {
+      "section": ".text",
+      "depth": 0,
+      "rounded": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "depth": 504,
+      "rounded": 512
+    }
+  ],
+  "rounded_chain": 512,
+  "mapping": [
+    {
+      "section": "kprobe/trusted",
+      "B": 353601,
+      "BTF_B": 353589,
+      "line": 19785,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R9, X86_R9, X86_WIDTH_64, 0, 0);",
+      "P": "/* 0x50cf: test   r9,r9 */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 353892,
+      "BTF_B": 353634,
+      "line": 19792,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBP, X86_R9, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "P": "/* 0x50d4: mov    rbp,QWORD PTR [r9] */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 353894,
+      "BTF_B": 353634,
+      "line": 19792,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBP, X86_R9, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "P": "/* 0x50d4: mov    rbp,QWORD PTR [r9] */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 353925,
+      "BTF_B": 353919,
+      "line": 19808,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_REG, X86_R8, X86_RBP, X86_WIDTH_64, 0, 0);",
+      "P": "/* 0x50e4: cmp    r8,rbp */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 354054,
+      "BTF_B": 354052,
+      "line": 19983,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RAX, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 24ULL);",
+      "P": "/* 0x5187: lea    rax,[rcx+0x18] */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 385640,
+      "BTF_B": 385640,
+      "line": 22771,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);",
+      "P": "/* 0x5b8f: test   rax,rax */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 385653,
+      "BTF_B": 385653,
+      "line": 22774,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x5b92, 0x7324, x86_l_7324);",
+      "P": "/* 0x5b92: jns    7324 <trace_security_task_prctl+0x7324> */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 385654,
+      "BTF_B": 385654,
+      "line": 22776,
+      "source": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)(__x86_copy_request_5b98 - 1U), X86_WIDTH_32);",
+      "P": "/* 0x5b92: jns    7324 <trace_security_task_prctl+0x7324> */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 385653,
+      "BTF_B": 385653,
+      "line": 22774,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x5b92, 0x7324, x86_l_7324);",
+      "P": "/* 0x5b92: jns    7324 <trace_security_task_prctl+0x7324> */",
+      "source_line_matches": true
+    }
+  ]
+}
