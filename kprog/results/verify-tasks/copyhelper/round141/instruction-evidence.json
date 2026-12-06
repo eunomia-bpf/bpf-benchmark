@@ -1,0 +1,36 @@
+{
+  "source_commit": "248e87cd25c29dc98ddea8e518e4aaeab6c309a7",
+  "request": "post-fg2gAp",
+  "shared_request": "post-vGBOlO",
+  "B_stop": 580268,
+  "P_stop": "0x4792",
+  "native_instruction": "call bpf_probe_read_user",
+  "processed": 256786,
+  "stack": 512,
+  "helper_size_interval": "0..0xffffffff",
+  "helper_size_low_word": {
+    "B": 580265,
+    "operation": "r2 >>= 32"
+  },
+  "reload": {
+    "B": 580206,
+    "P": "0x478d",
+    "native_instruction": "mov rsi,QWORD PTR [rsp+0x20]",
+    "private_offset": -264,
+    "source_line": 14344
+  },
+  "bounds": [
+    {
+      "P": "0x46f0",
+      "operation": "cmp QWORD PTR [rsp+0x20],0xffe",
+      "branch": "P0x46f9 ja P0x6a9"
+    },
+    {
+      "P": "0x4716",
+      "operation": "cmp QWORD PTR [rsp+0x20],0xffe",
+      "branch": "P0x471f ja P0x6a9"
+    }
+  ],
+  "mapping": "BTF line14344 is the RSI reload; line14348 is the immediately following native helper at P0x4792. Native disassembly is unchanged from the retained P.",
+  "log": "/workspaces/kprog-raw/copyhelper140/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz"
+}
