@@ -1,0 +1,539 @@
+{
+  "188217": {
+    "label": "  bb.188217 (%ir-block.317103):",
+    "lines": [
+      "    successors: %bb.188218(0x40000000), %bb.188219(0x40000000)",
+      "    liveins: $r5, $w0, $w1, $w2, $w3, $w4, $w7, $w9",
+      "  ",
+      "    $w6 = MOV_ri_32 1",
+      "    STW32 killed $w6, %stack.291, 0",
+      "    JEQ_ri $r5, 2, %bb.188219",
+      "  "
+    ],
+    "successors": [
+      188218,
+      188219
+    ],
+    "liveins": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      9
+    ]
+  },
+  "188218": {
+    "label": "  bb.188218 (%ir-block.317103):",
+    "lines": [
+      "    successors: %bb.188219(0x80000000)",
+      "    liveins: $r5, $w0, $w1, $w2, $w3, $w4, $w7, $w9",
+      "  ",
+      "    $w6 = MOV_ri_32 0",
+      "    STW32 killed $w6, %stack.291, 0",
+      "  "
+    ],
+    "successors": [
+      188219
+    ],
+    "liveins": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      9
+    ]
+  },
+  "188229": {
+    "label": "  bb.188229 (%ir-block.317103):",
+    "lines": [
+      "    successors: %bb.188230(0x40000000), %bb.188231(0x40000000)",
+      "    liveins: $r5, $w0, $w1, $w2, $w3, $w4, $w7, $w9",
+      "  ",
+      "    $w6 = MOV_ri_32 1",
+      "    STW32 killed $w6, %stack.297, 0",
+      "    JEQ_ri $r5, 9, %bb.188231",
+      "  "
+    ],
+    "successors": [
+      188230,
+      188231
+    ],
+    "liveins": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      9
+    ]
+  },
+  "188230": {
+    "label": "  bb.188230 (%ir-block.317103):",
+    "lines": [
+      "    successors: %bb.188231(0x80000000)",
+      "    liveins: $r5, $w0, $w1, $w2, $w3, $w4, $w7, $w9",
+      "  ",
+      "    $w6 = MOV_ri_32 0",
+      "    STW32 killed $w6, %stack.297, 0",
+      "  "
+    ],
+    "successors": [
+      188231
+    ],
+    "liveins": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      9
+    ]
+  },
+  "188269": {
+    "label": "  bb.188269 (%ir-block.317103):",
+    "lines": [
+      "    successors: %bb.188270(0x80000000)",
+      "    liveins: $w0, $w1, $w2, $w3, $w6, $w7, $w8, $w9",
+      "  ",
+      "    $w4 = LDW32 %stack.269, 0",
+      "    $w5 = LDW32 %stack.304, 0",
+      "    $w4 = OR_rr_32 killed $w4, killed $w5",
+      "    STW32 killed $w4, %stack.269, 0",
+      "    $w5 = LDW32 %stack.290, 0",
+      "    $w4 = LDW32 %stack.302, 0",
+      "    $w5 = OR_rr_32 killed $w5, killed $w4",
+      "    STW32 killed $w5, %stack.290, 0",
+      "    $w5 = LDW32 %stack.289, 0",
+      "    $w4 = LDW32 %stack.299, 0",
+      "    $w5 = OR_rr_32 killed $w5, killed $w4",
+      "    STW32 killed $w5, %stack.289, 0",
+      "    $w4 = LDW32 %stack.288, 0",
+      "    $w4 = OR_rr_32 killed $w4, killed $w8",
+      "    STW32 killed $w4, %stack.288, 0",
+      "    $w4 = LDW32 %stack.287, 0",
+      "    $w4 = OR_rr_32 killed $w4, killed $w2",
+      "    STW32 killed $w4, %stack.287, 0",
+      "    $r2 = LD_imm64 @__x86_sim_stack_arena",
+      "    $r4 = LDD %stack.314, 0",
+      "    $r2 = ADD_rr killed $r2, killed $r4",
+      "    STD killed $r2, %stack.299, 0",
+      "    $w4 = LDW32 %stack.271, 0",
+      "    $w2 = LDW32 %stack.266, 0",
+      "    $w4 = OR_rr_32 killed $w4, killed $w2",
+      "    STW32 killed $w4, %stack.271, 0",
+      "    $w4 = LDW32 %stack.286, 0",
+      "    $w2 = LDW32 %stack.308, 0",
+      "    $w4 = OR_rr_32 killed $w4, killed $w2",
+      "    STW32 killed $w4, %stack.286, 0",
+      "    $w4 = LDW32 %stack.285, 0",
+      "    $w2 = LDW32 %stack.307, 0",
+      "    $w4 = OR_rr_32 killed $w4, killed $w2",
+      "    STW32 killed $w4, %stack.285, 0",
+      "    $w4 = LDW32 %stack.284, 0",
+      "    $w2 = LDW32 %stack.265, 0",
+      "    $w4 = OR_rr_32 killed $w4, killed $w2",
+      "    STW32 killed $w4, %stack.284, 0",
+      "    $w4 = LDW32 %stack.283, 0",
+      "    $w2 = LDW32 %stack.306, 0",
+      "    $w4 = OR_rr_32 killed $w4, killed $w2",
+      "    STW32 killed $w4, %stack.283, 0",
+      "    $w4 = LDW32 %stack.282, 0",
+      "    $w2 = LDW32 %stack.263, 0",
+      "    $w4 = OR_rr_32 killed $w4, killed $w2",
+      "    STW32 killed $w4, %stack.282, 0",
+      "    $w4 = LDW32 %stack.281, 0",
+      "    $w2 = LDW32 %stack.260, 0",
+      "    $w4 = OR_rr_32 killed $w4, killed $w2",
+      "    STW32 killed $w4, %stack.281, 0",
+      "    $w2 = LDW32 %stack.280, 0",
+      "    $w2 = OR_rr_32 killed $w2, killed $w1",
+      "    STW32 killed $w2, %stack.280, 0",
+      "    $w1 = LDW32 %stack.279, 0",
+      "    $w2 = LDW32 %stack.257, 0",
+      "    $w1 = OR_rr_32 killed $w1, killed $w2",
+      "    STW32 killed $w1, %stack.279, 0",
+      "    $w1 = LDW32 %stack.278, 0",
+      "    $w1 = OR_rr_32 killed $w1, killed $w3",
+      "    STW32 killed $w1, %stack.278, 0",
+      "    $w1 = LDW32 %stack.276, 0",
+      "    $w2 = LDW32 %stack.253, 0",
+      "    $w1 = OR_rr_32 killed $w1, killed $w2",
+      "    STW32 killed $w1, %stack.276, 0",
+      "    $w1 = LDW32 %stack.275, 0",
+      "    $w1 = OR_rr_32 killed $w1, killed $w9",
+      "    STW32 killed $w1, %stack.275, 0",
+      "    $w1 = LDW32 %stack.274, 0",
+      "    $w1 = OR_rr_32 killed $w1, killed $w6",
+      "    STW32 killed $w1, %stack.274, 0",
+      "    $w1 = LDW32 %stack.273, 0",
+      "    $w2 = LDW32 %stack.252, 0",
+      "    $w1 = OR_rr_32 killed $w1, killed $w2",
+      "    STW32 killed $w1, %stack.273, 0",
+      "    $w5 = LDW32 %stack.298, 0",
+      "    $w1 = LDW32 %stack.305, 0",
+      "    $w5 = OR_rr_32 killed $w5, killed $w1",
+      "    $w9 = LDW32 %stack.297, 0",
+      "    $w9 = OR_rr_32 killed $w9, killed $w7",
+      "    $w7 = LDW32 %stack.296, 0",
+      "    $w7 = OR_rr_32 killed $w7, killed $w0",
+      "    $w0 = LDW32 %stack.295, 0",
+      "    $w2 = LDW32 %stack.247, 0",
+      "    $w0 = OR_rr_32 killed $w0, killed $w2",
+      "    $w4 = LDW32 %stack.294, 0",
+      "    $w1 = LDW32 %stack.250, 0",
+      "    $w4 = OR_rr_32 killed $w4, killed $w1",
+      "    $w3 = LDW32 %stack.293, 0",
+      "    $w1 = LDW32 %stack.303, 0",
+      "    $w3 = OR_rr_32 killed $w3, killed $w1",
+      "    $w6 = LDW32 %stack.292, 0",
+      "    $w1 = LDW32 %stack.301, 0",
+      "    $w6 = OR_rr_32 killed $w6, killed $w1",
+      "    $w2 = LDW32 %stack.291, 0",
+      "    $w1 = LDW32 %stack.300, 0",
+      "    $w2 = OR_rr_32 killed $w2, killed $w1",
+      "    $r1 = MOV_ri 0",
+      "    STD killed $r1, %stack.265, 0",
+      "    $r1 = LDD %stack.245, 0",
+      "    $r8 = COPY $r1",
+      "    $r8 = ADD_ri killed $r8, 8",
+      "    STD killed $r8, %stack.301, 0",
+      "    $r1 = ADD_ri killed $r1, 16",
+      "    STD killed $r1, %stack.300, 0",
+      "    $w2 = AND_ri_32 killed $w2, 1",
+      "    STW32 killed $w2, %stack.291, 0",
+      "    $w6 = AND_ri_32 killed $w6, 1",
+      "    STW32 killed $w6, %stack.292, 0",
+      "    $w3 = AND_ri_32 killed $w3, 1",
+      "    STW32 killed $w3, %stack.293, 0",
+      "    $w4 = AND_ri_32 killed $w4, 1",
+      "    STW32 killed $w4, %stack.294, 0",
+      "    $w0 = AND_ri_32 killed $w0, 1",
+      "    STW32 killed $w0, %stack.295, 0",
+      "    $w7 = AND_ri_32 killed $w7, 1",
+      "    STW32 killed $w7, %stack.296, 0",
+      "    $w9 = AND_ri_32 killed $w9, 1",
+      "    STW32 killed $w9, %stack.297, 0",
+      "    $w5 = AND_ri_32 killed $w5, 1",
+      "    STW32 killed $w5, %stack.298, 0",
+      "    $w1 = LDW32 %stack.273, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.273, 0",
+      "    $w1 = LDW32 %stack.274, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.274, 0",
+      "    $w1 = LDW32 %stack.275, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.275, 0",
+      "    $w1 = LDW32 %stack.276, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.276, 0",
+      "    $w1 = LDW32 %stack.278, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.278, 0",
+      "    $w1 = LDW32 %stack.279, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.279, 0",
+      "    $w1 = LDW32 %stack.280, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.280, 0",
+      "    $w1 = LDW32 %stack.281, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.281, 0",
+      "    $w1 = LDW32 %stack.282, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.282, 0",
+      "    $w1 = LDW32 %stack.283, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.283, 0",
+      "    $w1 = LDW32 %stack.284, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.284, 0",
+      "    $w1 = LDW32 %stack.285, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.285, 0",
+      "    $w1 = LDW32 %stack.286, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.286, 0",
+      "    $w1 = LDW32 %stack.271, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.271, 0",
+      "    $w1 = LDW32 %stack.287, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.287, 0",
+      "    $w1 = LDW32 %stack.288, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.288, 0",
+      "    $w1 = LDW32 %stack.289, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.289, 0",
+      "    $w1 = LDW32 %stack.290, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.290, 0",
+      "    $w1 = LDW32 %stack.269, 0",
+      "    $w1 = AND_ri_32 killed $w1, 1",
+      "    STW32 killed $w1, %stack.269, 0",
+      "    $r1 = MOV_ri 0",
+      "    $r9 = LDD %stack.249, 0",
+      "  "
+    ],
+    "successors": [
+      188270
+    ],
+    "liveins": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "189721": {
+    "label": "  bb.189721 (%ir-block.319287):",
+    "lines": [
+      "    successors: %bb.189731(0x80000000)",
+      "    liveins: $r0, $r9",
+      "  ",
+      "    $r1 = MOV_ri 0",
+      "    DBG_LABEL !3825, debug-location !11511",
+      "    DBG_LABEL !3824, debug-location !11510",
+      "    DBG_LABEL !3823, debug-location !11509",
+      "    STD killed $r1, %stack.247, 0",
+      "    $w1 = LDW32 %stack.272, 0",
+      "    STW32 killed $w1, %stack.257, 0",
+      "    $r1 = LDD %stack.270, 0",
+      "    STD killed $r1, %stack.253, 0",
+      "    STD $r0, %stack.252, 0",
+      "    JMP %bb.189731, debug-location !11512",
+      "  "
+    ],
+    "successors": [
+      189731
+    ],
+    "liveins": [
+      0,
+      9
+    ]
+  },
+  "189723": {
+    "label": "  bb.189723..loopexit:",
+    "lines": [
+      "    successors: %bb.189724(0x40000000), %bb.189725(0x40000000)",
+      "    liveins: $r0, $r2, $r3, $r5, $r9, $w8",
+      "  ",
+      "    DBG_LABEL !3826, debug-location !11516",
+      "    STD killed $r3, %stack.260, 0",
+      "    STD killed $r2, %stack.263, 0",
+      "    $w1 = COPY $w8",
+      "    $w1 = AND_ri_32 killed $w1, 255",
+      "    DBG_LABEL !3827, debug-location !11517",
+      "    JNE_ri_32 $w1, 4, %bb.189725, debug-location !11518",
+      "    JMP %bb.189724, debug-location !11518",
+      "  "
+    ],
+    "successors": [
+      189724,
+      189725
+    ],
+    "liveins": [
+      0,
+      2,
+      3,
+      5,
+      8,
+      9
+    ]
+  },
+  "190548": {
+    "label": "  bb.190548 (%ir-block.320124):",
+    "lines": [
+      "    successors: %bb.190549(0x40000000), %bb.190550(0x40000000)",
+      "    liveins: $r5, $w0, $w1, $w2, $w3, $w4, $w6, $w7",
+      "  ",
+      "    $w9 = MOV_ri_32 1",
+      "    STW32 killed $w9, %stack.288, 0",
+      "    JEQ_ri $r5, 2, %bb.190550",
+      "  "
+    ],
+    "successors": [
+      190549,
+      190550
+    ],
+    "liveins": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "190549": {
+    "label": "  bb.190549 (%ir-block.320124):",
+    "lines": [
+      "    successors: %bb.190550(0x80000000)",
+      "    liveins: $r5, $w0, $w1, $w2, $w3, $w4, $w6, $w7",
+      "  ",
+      "    $w9 = MOV_ri_32 0",
+      "    STW32 killed $w9, %stack.288, 0",
+      "  "
+    ],
+    "successors": [
+      190550
+    ],
+    "liveins": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "190550": {
+    "label": "  bb.190550 (%ir-block.320124):",
+    "lines": [
+      "    successors: %bb.190551(0x40000000), %bb.190552(0x40000000)",
+      "    liveins: $r5, $w0, $w1, $w2, $w3, $w4, $w6, $w7",
+      "  ",
+      "    $w9 = MOV_ri_32 1",
+      "    STW32 killed $w9, %stack.289, 0",
+      "    JEQ_ri $r5, 3, %bb.190552",
+      "  "
+    ],
+    "successors": [
+      190551,
+      190552
+    ],
+    "liveins": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "190551": {
+    "label": "  bb.190551 (%ir-block.320124):",
+    "lines": [
+      "    successors: %bb.190552(0x80000000)",
+      "    liveins: $r5, $w0, $w1, $w2, $w3, $w4, $w6, $w7",
+      "  ",
+      "    $w9 = MOV_ri_32 0",
+      "    STW32 killed $w9, %stack.289, 0",
+      "  "
+    ],
+    "successors": [
+      190552
+    ],
+    "liveins": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "190456": {
+    "label": "  bb.190456 (%ir-block.320124):",
+    "lines": [
+      "    successors: %bb.190457(0x40000000), %bb.190458(0x40000000)",
+      "    liveins: $r1, $r5, $w0, $w2, $w3, $w4, $w6",
+      "  ",
+      "    STW32 killed $w4, %stack.297, 0",
+      "    $w4 = MOV_ri_32 1",
+      "    JSLT_ri $r5, 30, %bb.190458",
+      "  "
+    ],
+    "successors": [
+      190457,
+      190458
+    ],
+    "liveins": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "190498": {
+    "label": "  bb.190498 (%ir-block.320124):",
+    "lines": [
+      "    successors: %bb.190499(0x40000000), %bb.190500(0x40000000)",
+      "    liveins: $r1, $r5, $w2, $w3, $w6, $w7, $w8, $w9",
+      "  ",
+      "    STW32 killed $w3, %stack.326, 0",
+      "    $w3 = MOV_ri_32 1",
+      "    STW32 killed $w3, %stack.298, 0",
+      "    JSGT_ri $r1, 104, %bb.190500",
+      "  "
+    ],
+    "successors": [
+      190499,
+      190500
+    ],
+    "liveins": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "190502": {
+    "label": "  bb.190502 (%ir-block.320124):",
+    "lines": [
+      "    successors: %bb.190503(0x40000000), %bb.190504(0x40000000)",
+      "    liveins: $r1, $r5, $w2, $w3, $w6, $w7, $w8, $w9",
+      "  ",
+      "    STW32 killed $w3, %stack.327, 0",
+      "    $w3 = MOV_ri_32 1",
+      "    STW32 killed $w3, %stack.299, 0",
+      "    STW32 killed $w6, %stack.250, 0",
+      "    JSGT_ri $r1, 112, %bb.190504",
+      "  "
+    ],
+    "successors": [
+      190503,
+      190504
+    ],
+    "liveins": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  }
+}
