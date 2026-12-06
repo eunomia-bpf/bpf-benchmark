@@ -13,4 +13,4 @@ Current mapping: frame object 64 -> colored cell 201 -> greedy spill 227; four s
 
 Exact next: restore the three saved commits. Prove upper-word/range facts across all reaching definitions of cell 201 and the displacement producer, retaining native 64-bit decrement wrap and scalar/map-value read recovery. Narrow that closed representation only when every store is proved; regenerate both, refresh identities, bsame, and claim/load changed B at most 512 B. A named gain triggers the other twelve and landing.
 
-Blocker: 520-byte frame. No jobs remain. Worktree saved/dropped at /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit129-20261206T212729Z. Raw outputs /workspaces/kprog-raw/xtetlimit129/; compiler intermediates removed. Receipt commit pending below.
+Blocker: 520-byte frame. No jobs remain. Worktree saved/dropped at /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit129-20261206T212729Z. Raw outputs /workspaces/kprog-raw/xtetlimit129/; compiler intermediates removed. Receipt commit: ae1f9f3b24 Record Tetragon scalar type facts and remaining frame lifetimes.
