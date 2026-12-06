@@ -1,0 +1,41 @@
+{
+  "B": 31566,
+  "file": "/var/tmp/kprog-tmp/agenerr120/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-217a086041d6d8c4ab52dff2932aad73b3cf1b6685cc89f90076e0a47745e522-3zony2q_/generated/trusted_arm64.bpf.c",
+  "text": "\t\tif (__a64_select_input < 32U) {",
+  "line": 44896,
+  "col": 7,
+  "section": "kprobe/trusted",
+  "P": "/* 0x34b8: csel w8, w9, w8, cc */",
+  "owning_label": [
+    44890,
+    "arm64_l_34b8:"
+  ],
+  "source_matches": {
+    "match": 4328,
+    "mismatch": 0,
+    "zero": 88
+  },
+  "native_block": {
+    "label": "arm64_l_34b8:",
+    "lines": [
+      44890,
+      44910
+    ],
+    "operations": [
+      "/* 0x34b8: csel w8, w9, w8, cc */",
+      "__a64_select_value = __a64_select_input;",
+      "__a64_select_value = (__u32)ARM64_SIM_L_READ_REG(ARM64_X8);"
+    ]
+  },
+  "verdict": {
+    "source_commit": "5a67c1f398906cf199b988526b59f1ca42eabcc8",
+    "status": "refused",
+    "processed": 16777217,
+    "limit": 16777216,
+    "frame_bytes": 360,
+    "first_stop_B": 31566,
+    "max_states_per_insn": 69,
+    "total_states": 1257345,
+    "peak_states": 22772
+  }
+}
