@@ -1,0 +1,206 @@
+{
+  "task": "xtetlimit63",
+  "candidate_commit": "3c17c36b197203ab2901e8c2cf3b1bc2caaa93e7",
+  "request": "x86_kvm_corpus_20261201_164031_677736-post-13aOPX",
+  "application": "tetragon",
+  "named_request_count": 14,
+  "counts": {
+    "accepted_before": 0,
+    "accepted_after": 0,
+    "refused_before": 14,
+    "refused_after": 14
+  },
+  "retained_verdict": {
+    "key": "x86_kvm_corpus_20261201_164031_677736-post-13aOPX",
+    "app": "tetragon",
+    "entry": "generic_kprobe_process_filter",
+    "rc": 2,
+    "status": "refused"
+  },
+  "processed": 16777217,
+  "first_refusal_B": 30518,
+  "native_P": "0x1f31",
+  "frame_bytes": 504,
+  "rounded_frame_bytes": 512,
+  "verify_identity": {
+    "source_commit": "3c17c36b197203ab2901e8c2cf3b1bc2caaa93e7",
+    "guest_verify_commit": "e23312a465d151ebdc0558343476c13021930a47",
+    "guest_files_sha256": {
+      "kprog/verify/verify_guest.py": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+      "kprog/verify/inner_shapes.py": "0547bd04cd35cf4493e6f7e6754d2be17abd25e090d7b29ba0a6c54ca7b4e508"
+    },
+    "launcher_commit": "3c17c36b197203ab2901e8c2cf3b1bc2caaa93e7"
+  },
+  "stock_log": "/workspaces/kprog-raw/xtetlimit59/load/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "source_files_sha256": {
+    "vendor/bpf/tetragon/bpf/process/pfilter.h": "14ce4ebb6b55248c0b08cc297cfe067069dc116740c22326d44b08f3a935ec2e",
+    "vendor/bpf/tetragon/bpf/lib/process.h": "11b24d9fc568e13872e1e4efe9d506906e4c53cfeb9c9fe2f48f3fa265733138"
+  },
+  "native_proof_sha256": "25010daa39f5700e68cb87d651ddf9d261be33e82f0b63cc4403ec98bcd940f5",
+  "array": "selector_match local int res[MAX_SELECTOR_VALUES], MAX_SELECTOR_VALUES=4; its address is not passed to process_filter",
+  "initializers": [
+    {
+      "P": "0x163e",
+      "stack_bytes": [
+        72,
+        79
+      ],
+      "value": 0
+    },
+    {
+      "P": "0x1647",
+      "stack_bytes": [
+        64,
+        71
+      ],
+      "value": 0
+    },
+    {
+      "P": "0x166f",
+      "stack_bytes": [
+        64,
+        71
+      ],
+      "value": "0x100000001",
+      "condition": "ty == op_filter_notin"
+    },
+    {
+      "P": "0x1674",
+      "stack_bytes": [
+        72,
+        79
+      ],
+      "value": "0x100000001",
+      "condition": "ty == op_filter_notin"
+    }
+  ],
+  "store": {
+    "P": "0x1d30",
+    "width_bytes": 4,
+    "address": "rsp+64+rbx",
+    "index_values": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "value": "eax = zero_extend(bpl), low-byte result of Boolean source process_filter_pid",
+    "bound": [
+      0,
+      1
+    ],
+    "loop_step": "0x1d34",
+    "loop_compare": "0x1d38"
+  },
+  "read_mapping": [
+    {
+      "P": "0x2137",
+      "stack_offset": 64,
+      "B_start": 35511,
+      "B_end_exclusive": 35540,
+      "captured_visits": 0
+    },
+    {
+      "P": "0x213b",
+      "stack_offset": 68,
+      "B_start": 35540,
+      "B_end_exclusive": 35558,
+      "captured_visits": 0
+    },
+    {
+      "P": "0x213f",
+      "stack_offset": 72,
+      "B_start": 35558,
+      "B_end_exclusive": 35583,
+      "captured_visits": 0
+    },
+    {
+      "P": "0x2143",
+      "stack_offset": 76,
+      "B_start": 35583,
+      "B_end_exclusive": 35600,
+      "captured_visits": 0
+    }
+  ],
+  "use": "P0x214c/214e/2150 AND for ty==6; P0x2154/2156/2158 OR otherwise; P0x215a zero-test",
+  "later_reads_of_old_bytes": [
+    {
+      "P": "0x2137",
+      "instruction": "2137:\t8b 74 24 40          \tmov    0x40(%rsp),%esi"
+    },
+    {
+      "P": "0x213b",
+      "instruction": "213b:\t8b 4c 24 44          \tmov    0x44(%rsp),%ecx"
+    },
+    {
+      "P": "0x213f",
+      "instruction": "213f:\t8b 44 24 48          \tmov    0x48(%rsp),%eax"
+    },
+    {
+      "P": "0x2143",
+      "instruction": "2143:\t8b 54 24 4c          \tmov    0x4c(%rsp),%edx"
+    }
+  ],
+  "overwrites": [
+    {
+      "P": "0x21ba",
+      "instruction": "21ba:\t48 c7 44 24 48 00 00 \tmovq   $0x0,0x48(%rsp)"
+    },
+    {
+      "P": "0x21c3",
+      "instruction": "21c3:\t48 c7 44 24 40 00 00 \tmovq   $0x0,0x40(%rsp)"
+    },
+    {
+      "P": "0x2436",
+      "instruction": "2436:\t89 44 24 40          \tmov    %eax,0x40(%rsp)"
+    },
+    {
+      "P": "0x2731",
+      "instruction": "2731:\t89 44 24 40          \tmov    %eax,0x40(%rsp)"
+    }
+  ],
+  "cfg_scope": "Conservative across successive loop stores; explicit rsp-relative overwrites kill their byte lanes; calls return, source local array does not escape.",
+  "cfg_states": 658,
+  "cache_validation_at_B33214": {
+    "fp-96": {
+      "samples": 652,
+      "variants": 9,
+      "allowed_bits": "0x100000001",
+      "both_u32_lane_bounds": [
+        0,
+        1
+      ]
+    },
+    "fp-104": {
+      "samples": 652,
+      "variants": 6,
+      "allowed_bits": "0x100000001",
+      "both_u32_lane_bounds": [
+        0,
+        1
+      ]
+    }
+  },
+  "sample_scope": "652 full-state records at B33214 per cache word; instructions have 1499 visits. Counts refer to the retained diagnostic buffer, not the entire checker run. Final-read instruction ranges have zero visits in that buffer.",
+  "target_value_source": {
+    "P": "0x1f31",
+    "load": "eax = *(u32 *)rdx",
+    "rdx_source": "P0x1681/168d/1690/1696 selects enter->key.pid or enter->nspid",
+    "native_type": "u32",
+    "source_bound": [
+      0,
+      4294967295
+    ],
+    "independent_of_res": true
+  },
+  "conclusion": "The loop result cells already carry Boolean bounds in sampled scalar representatives. The processing-limit load reads a separate full-u32 process identifier. This trace establishes no missing bound to carry into those cells and no source justification for narrowing that heap load. The recorded cause remains the processing limit; this finite buffer does not identify a dominant cause of total state growth.",
+  "worktree_source_restoration": "Seven production-source files restored from 3c17c36b19 and matched xtetlimit59 hashes; freeze-open.tsv metadata retained from master. No new production delta.",
+  "worktree_saved": "/workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit63-20261206T040345Z",
+  "production_changes": 0,
+  "generated_B": 0,
+  "bsame_comparisons": 0,
+  "ordinary_loads": 0,
+  "new_diagnostic_captures": 0,
+  "vindex_changes": 0,
+  "background_jobs": []
+}
