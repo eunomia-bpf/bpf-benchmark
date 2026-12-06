@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-12-06T01:42:00.530134+00:00",
+  "spark": "spark1",
+  "spark_worker_pid": 1807452,
+  "spark_guest_pid": "read spark-relay/res/arange100-003.out when available",
+  "workspace_server_pid": 247904,
+  "expected_finish": "within approximately 5 minutes after the Spark worker launch, subject to relay transfer",
+  "remote_directory": "/home/yunwei37/kprog-verify/arange100-diagnostic",
+  "archive": "/workspaces/kprog-raw/arange100/arange100-diagnostic-result.tar.gz",
+  "analysis": "/workspaces/kprog-raw/arange100/analysis-summary.json",
+  "relay": {
+    "001": {
+      "stdout": "{\"workspace\": true, \"manifest\": true, \"Image\": true}\n",
+      "rc": "0"
+    },
+    "002": {
+      "stdout": "1807452\n",
+      "rc": "0"
+    },
+    "003": {
+      "stdout": "{\"worker.pid\": \"1807452\\n\", \"guest.pid\": \"1807459\", \"worker.log\": \"Traceback (most recent call last):\\n  File \\\"/home/yunwei37/kprog-verify/arange100-diagnostic/start.py\\\", line 23, in <module>\\n    with (R/'full-state.log').open('rb') as f,gzip.open(R/'full-state.log.gz','wb',compresslevel=3) as g:shutil.copyfileobj(f,g)\\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/pathlib.py\\\", line 1015, in open\\n    return io.open(self, mode, buffering, encoding, errors, newline)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nFileNotFoundError: [Errno 2] No such file or directory: '/home/yunwei37/kprog-verify/arange100-diagnostic/full-state.log'\\n\", \"capture_started\": false}\n",
+      "rc": "0"
+    }
+  },
+  "indexed_verdict_unchanged": true,
+  "new_generation_count": 0,
+  "new_verdict_load_count": 0,
+  "diagnostic_capture_count": 1,
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-arange100-20261206T014104Z",
+  "restored_head": "f638546868",
+  "retained_source_commit": "cc438c7d685f0bdb3aa4e4dbfffa908b5a6c153f",
+  "verification_driver_sha256": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+  "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+}

@@ -1,0 +1,16 @@
+Prepared and started the one permitted arm64 diagnostic capture of retained request 3JT6pR at cc438c7d68. Spark1 worker PID 1807452 runs in /home/yunwei37/kprog-verify/arange100-diagnostic. No B was regenerated and no new indexed-verdict load was submitted. The retained refusals of 3JT6pR and 7d0EC6 remain at B153750 after 16,777,217 processed instructions.
+
+| Application | Accepted before | Accepted after |
+| --- | --- | --- |
+| Tetragon | 0/15 | 0/15 |
+| Tracee | 0/6 | 0/6 |
+
+Restored all fourteen saved candidate commits in the task worktree, ending at f638546868. The three relevant lowering files match retained candidate cc438c7d68. Reconstructed compiler source without generating B; its line 8717 matches the retained BTF branch expression. Saved 5,388 BTF source records in /workspaces/kprog-raw/arange100/btf-map.json. Histogram preparation covers B153746-B153751, the 24 hottest instructions and twelve 64-instruction ranges. Postprocessing starts automatically on archive upload. These preparations do not yet supply state counts or establish a measured cause.
+
+The diagnostic keeps the retained object, maps, loader and stock kernel, and changes logging arguments only through agenerr21's rotating capture path. The object hash is checked before loading; an exclusive capture.started marker prevents a second launch in its destination. The retained arange98 verification driver has SHA256 5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7; verify-b has SHA256 3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c. Their files come from arange98's packaged candidate at cc438c7d68. The diagnostic outcome stays separate from the index.
+
+The task worktree was saved and removed at 2026-12-06T01:41:04Z. Saved stack: /workspaces/kprog-raw/worktrees-saved/kprog-arange100-20261206T014104Z. No production change landed. Nineteen cohort requests remain ungenerated.
+
+Pending: diagnostic worker PID 1807452 on Spark1; Workspace transfer-server PID 247904 on port 19600. Expected completion is within approximately five minutes of worker launch, subject to relay transfer. The read-only status request arange100-003 will report guest PID and worker log. Expected archive: /workspaces/kprog-raw/arange100/arange100-diagnostic-result.tar.gz. Expected postprocessed outputs: analysis-summary.json, instruction-evidence.json, histogram.json and analysis.done in that directory. Full-state logs remain compressed in the diagnostic archive. background.json records current relay responses.
+
+Exact next step: read arange100-003.out, analysis.done and analysis-summary.json; if the worker failed before or after capture, inspect its existing worker.log and capture.started without starting another capture. Record the measured target states and hottest native ranges. Then restore the saved fourteen-commit stack through wt.sh in the next task worktree and implement the change supported by those states, preserving native memory, register, tag, helper and fault effects. Generate both still-refused representatives with generation-only 6 GB limits, compare with arange95 using bsame.py and claim/add each changed B once. Land on a named-request gain, then generate the nineteen others. The immediate dependency is the running diagnostic; no semantic conclusion has been added.
