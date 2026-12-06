@@ -1,0 +1,51 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "source_commit": "eb40d686b97e3f6f4ee9e70d91d1d23be0d351fa",
+  "verification_source_commit": "eb40d686b97e3f6f4ee9e70d91d1d23be0d351fa",
+  "verdict": "refused",
+  "index_key": "5a8c9a5d1bcec3a549fed5d9bf6c6178c1954d8ce5dfd91e7110720c3089e59a",
+  "B_digest": "c0897e43d7a74eb9514e5f8076840fa40b953ec43cafe0d60b8ffaf4f3e693b4",
+  "load_task": "aframe139",
+  "load_time": "2026-12-06T03:58:25.700462+00:00",
+  "checker_log": "/workspaces/kprog-raw/aframe139/result/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz",
+  "first_refusal_B": 23925,
+  "instruction": "r3 += 16",
+  "instruction_encoding": {
+    "code": "0x7",
+    "dst": 3,
+    "src": 0,
+    "offset": 0,
+    "imm": 16
+  },
+  "P": "0x2ef8",
+  "generated_source": {
+    "B": 23915,
+    "file": "/var/tmp/kprog-tmp/aframe139/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-5178e4530a1568c3bd856c7d20ee2faba2f93698f7a9546a2751322772d42edd-2xpakrug/generated/trusted_arm64.bpf.c",
+    "line": 38234,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X2, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);"
+  },
+  "prior_mapping": {
+    "path": "/workspaces/kprog-raw/aframe135/B-source-map.json",
+    "matches": 2,
+    "P": "0x2ef8"
+  },
+  "native_instruction": "2ef8: f9400849     \tldr\tx9, [x2, #0x10]",
+  "processed_instructions": 16777217,
+  "processing_limit": 16777216,
+  "stack_bytes": 440,
+  "generation_seconds": 313.4,
+  "generation_address_space_limit_KiB": 6291456,
+  "peak_RSS_KiB": null,
+  "peak_RSS_status": "not recorded; no repeat generation",
+  "census_totals": {
+    "alloca_count": 487684,
+    "instructions": 5524841,
+    "blocks": 487119
+  },
+  "candidate_disposition": "saved and dropped",
+  "candidate_on_origin_master": false,
+  "origin_master": "ca1e82c6bb9475a95fe17b912cf8410e7a2859c5",
+  "worktree_drop_log": "/workspaces/kprog-raw/aframe139/worktree-drop.log",
+  "new_generations": 0,
+  "new_loads": 0
+}
