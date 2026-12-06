@@ -1,0 +1,79 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "07df671165e36695c526fcf72f7ea431db7dc52d",
+  "retained_verdict": "refused",
+  "processed": 24784,
+  "first_refusal_B": 332633,
+  "frame_bytes": 448,
+  "prior_change_causing_partial_spill": "582664197076baaf2dcfe8c809878b316e6a20ef",
+  "binding_correction": "07df671165e36695c526fcf72f7ea431db7dc52d",
+  "native_R14_assignment": "0x33: mov r14,rax, following process_call_heap map lookup",
+  "native_saved_register_roundtrip": "subroutine native_link_sub_24fc saves R14 and POP at native 0x257b restores it",
+  "packed_tag_store": {
+    "B": 67389,
+    "stack_offset": -12,
+    "width": 32,
+    "low_nibble": 6
+  },
+  "packed_tag_reload": {
+    "B": 145342,
+    "stack_offset": -12,
+    "width": 32,
+    "known_low_nibble": null,
+    "unsigned_interval": [
+      0,
+      4294967295
+    ]
+  },
+  "POP_refinement": {
+    "B": [
+      145343,
+      145346
+    ],
+    "nibble_interval": [
+      1,
+      9
+    ]
+  },
+  "POP_normalization": {
+    "B": [
+      145348,
+      145349,
+      145350,
+      145351
+    ],
+    "expression": "tag + 247 * ((tag + 7) >> 4), low byte",
+    "abstract_interval": [
+      1,
+      256
+    ]
+  },
+  "restored_pointer": {
+    "B": 145352,
+    "stack_offset": -128,
+    "type": "process_call_heap map value"
+  },
+  "register_pair_spill": {
+    "tag_B": 145360,
+    "tag_offset": -288,
+    "value_B": 145361,
+    "value_offset": -280
+  },
+  "failing_use": {
+    "B": 332633,
+    "generated_line": 836,
+    "operation": "MOV_STORE_REG R14,R12 width32 displacement24320",
+    "stack_arm_possible_in_abstract_tag": true
+  },
+  "cause": "32-bit packed-tag reload loses the known MAP_VALUE nibble while the independently spilled pointer keeps its map-value type; the later stack-address arm combines two pointer operands",
+  "native_semantic_mismatch_established": false,
+  "candidate": "retain eight cells per word with 64-bit backing storage",
+  "separate_issue": {
+    "tag": "X86_SIM_TAG_SPILLED_U32",
+    "value": 20,
+    "packed_value": 4,
+    "on_observed_R14_path": false
+  },
+  "checker_log": "/workspaces/kprog-raw/xframe149/binding-fix/verdicts/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz",
+  "checker_log_sha256": "35866fff5b982169e12febdbda1a76dd277044e3faf14554873fb003b3ec802e"
+}

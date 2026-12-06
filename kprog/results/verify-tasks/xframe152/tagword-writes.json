@@ -1,0 +1,116 @@
+[
+  {
+    "B": 3,
+    "source_line": 82,
+    "source_text": "\tX86_SIM_ENTRY_RAW(ctx);",
+    "state": "3: (62) *(u32 *)(r10 -12) = 0         ; R10=fp0 fp-16=0000????"
+  },
+  {
+    "B": 115,
+    "source_line": 129,
+    "source_text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+    "state": "115: (63) *(u32 *)(r10 -12) = r1      ; R1=0 R10=fp0 fp-16=0000mmmm"
+  },
+  {
+    "B": 175,
+    "source_line": 129,
+    "source_text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+    "state": "175: (63) *(u32 *)(r10 -12) = r1      ; R1=0 R10=fp0 fp-16=0000mmmm"
+  },
+  {
+    "B": 208,
+    "source_line": 161,
+    "source_text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+    "state": "208: (63) *(u32 *)(r10 -12) = r1      ; R1=0 R10=fp0 fp-16=0000mmmm"
+  },
+  {
+    "B": 268,
+    "source_line": 161,
+    "source_text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+    "state": "268: (63) *(u32 *)(r10 -12) = r1      ; R1=0 R10=fp0 fp-16=0000mmmm"
+  },
+  {
+    "B": 356,
+    "source_line": 211,
+    "source_text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R13, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+    "state": "356: (63) *(u32 *)(r10 -12) = r3      ; R3=0 R10=fp0 fp-16=0000mmmm"
+  },
+  {
+    "B": 367,
+    "source_line": 211,
+    "source_text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R13, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+    "state": "367: (63) *(u32 *)(r10 -12) = r3      ; R3=0x9000000 R10=fp0 fp-16=mmmmmmmm"
+  },
+  {
+    "B": 546,
+    "source_line": 295,
+    "source_text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+    "state": "546: (63) *(u32 *)(r10 -12) = r4      ; R4=scalar(smin=0,smax=umax=umax32=0xff0fffff,smax32=0x7f0fffff,var_off=(0x0; 0xff0fffff)) R10=fp0 fp-16=mmmmmmmm"
+  },
+  {
+    "B": 555,
+    "source_line": 295,
+    "source_text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+    "state": "555: (63) *(u32 *)(r10 -12) = r3      ; R3=scalar(smin=umin=umin32=0x600000,smax=umax=umax32=0xff6fffff,smin32=0x80600000,smax32=0x7f6fffff,var_off=(0x600000; 0xff0fffff)) R10=fp0 fp-16=mmmmmmmm"
+  },
+  {
+    "B": 5041,
+    "source_line": 535,
+    "source_text": "\tX86_SIM_X86_CALL(x86_l_508, 0x25dULL);",
+    "state": "5041: (63) *(u32 *)(r10 -12) = r1     ; R1=scalar(smin=0,smax=umax=umax32=0xffff0fff,smax32=0x7fff0fff,var_off=(0x0; 0xffff0fff)) R10=fp0 fp-16=mmmmmmmm"
+  },
+  {
+    "B": 5051,
+    "source_line": 535,
+    "source_text": "\tX86_SIM_X86_CALL(x86_l_508, 0x25dULL);",
+    "state": "5051: (63) *(u32 *)(r10 -12) = r1     ; R1=scalar(smin=umin=umin32=0x8000,smax=umax=umax32=0xffff8fff,smin32=0x80008000,smax32=0x7fff8fff,var_off=(0x8000; 0xffff0fff)) R10=fp0 fp-16=mmmmmmmm"
+  },
+  {
+    "B": 5054,
+    "source_line": 1164,
+    "source_text": "\tX86_SIM_RUN_OP(X86_OP_PUSH, X86_REG_NONE, X86_RAX, X86_WIDTH_64, 0, 0);",
+    "state": "5054: (63) *(u32 *)(r10 -12) = r1     ; R1=scalar(smin=0,smax=umax=umax32=0xfffff0ff,smax32=0x7ffff0ff,var_off=(0x0; 0xfffff0ff)) R10=fp0 fp-16=mmmmmmmm"
+  },
+  {
+    "B": 5060,
+    "source_line": 1164,
+    "source_text": "\tX86_SIM_RUN_OP(X86_OP_PUSH, X86_REG_NONE, X86_RAX, X86_WIDTH_64, 0, 0);",
+    "state": "5060: (63) *(u32 *)(r10 -12) = r1     ; R1=scalar(smin=umin=umin32=2304,smax=umax=umax32=0xfffff9ff,smin32=0x80000900,smax32=0x7ffff9ff,var_off=(0x900; 0xfffff0ff)) R10=fp0 fp-16=mmmmmmmm"
+  },
+  {
+    "B": 67358,
+    "source_line": 1270,
+    "source_text": "\tX86_SIM_X86_CALL(x86_l_24fc, 0x54dULL);",
+    "state": "67358: (63) *(u32 *)(r10 -12) = r1    ; R1=scalar(smin=0,smax=umax=umax32=0xffffff0f,smax32=0x7fffff0f,var_off=(0x0; 0xffffff0f)) R10=fp0 fp-16=mmmmmmmm"
+  },
+  {
+    "B": 67365,
+    "source_line": 1270,
+    "source_text": "\tX86_SIM_X86_CALL(x86_l_24fc, 0x54dULL);",
+    "state": "67365: (63) *(u32 *)(r10 -12) = r1    ; R1=scalar(smin=umin=umin32=128,smax=umax=umax32=0xffffff8f,smin32=0x80000080,smax32=0x7fffff8f,var_off=(0x80; 0xffffff0f)) R10=fp0 fp-16=mmmmmmmm"
+  },
+  {
+    "B": 67383,
+    "source_line": 10237,
+    "source_text": "\tX86_SIM_RUN_OP(X86_OP_PUSH, X86_REG_NONE, X86_R14, X86_WIDTH_64, 0, 0);",
+    "state": "67383: (63) *(u32 *)(r10 -12) = r1    ; R1=scalar(smin=0,smax=umax=umax32=0xfffffff0,smax32=0x7ffffff0,var_off=(0x0; 0xfffffff0)) R10=fp0 fp-16=mmmmmmmm"
+  },
+  {
+    "B": 67389,
+    "source_line": 10237,
+    "source_text": "\tX86_SIM_RUN_OP(X86_OP_PUSH, X86_REG_NONE, X86_R14, X86_WIDTH_64, 0, 0);",
+    "state": "67389: (63) *(u32 *)(r10 -12) = r1    ; R1=scalar(smin=umin=umin32=6,smax=umax=umax32=0xfffffff6,smin32=0x80000006,smax32=0x7ffffff6,var_off=(0x6; 0xfffffff0)) R10=fp0 fp-16=mmmmmmmm"
+  },
+  {
+    "B": 145377,
+    "source_line": 10419,
+    "source_text": "\tX86_SIM_L_STACK_VALUES_CALL_FRAME();",
+    "state": "145377: (63) *(u32 *)(r10 -12) = r1   ; R1=scalar(smin=0,smax=umax=umax32=0xffffff00,smax32=0x7fffff00,var_off=(0x0; 0xffffff00)) R10=fp0 fp-16=mmmmmmmm"
+  },
+  {
+    "B": 145469,
+    "source_line": 1290,
+    "source_text": "\tX86_SIM_L_STACK_VALUES_CALL_FRAME();",
+    "state": "145469: (63) *(u32 *)(r10 -12) = r1   ; R1=scalar(smin=0,smax=umax=umax32=0xffff0000,smax32=0x7fff0000,var_off=(0x0; 0xffff0000)) R10=fp0 fp-16=mmmmmmmm"
+  }
+]
