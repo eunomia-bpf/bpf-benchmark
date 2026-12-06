@@ -1,0 +1,43 @@
+{
+  "B": 27550,
+  "source_record": {
+    "B": 27550,
+    "section": "kprobe/trusted",
+    "file": "/var/tmp/kprog-tmp/xtetlimit132/corrected/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-eec7a343239ce69f020daea32e7aa4452d4d9843a4054865b1a6a747fec75f9f-tvtn_1ct/generated/trusted_x86.bpf.c",
+    "text": "\t{ __u8 __tag = X86_SIM_L_SV_TAG_GET(6);",
+    "line": 17303
+  },
+  "preceding_native_record": {
+    "B": 27453,
+    "section": "kprobe/trusted",
+    "file": "/var/tmp/kprog-tmp/xtetlimit132/corrected/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-eec7a343239ce69f020daea32e7aa4452d4d9843a4054865b1a6a747fec75f9f-tvtn_1ct/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_X86_JCC(X86_CC_E, 0x20b0, 0x20fb, x86_l_20fb);",
+    "line": 17219
+  },
+  "source_context": [
+    "\t__x86_inline_bindings.scalar_first=7U;",
+    "\t__x86_inline_bindings.scalar_last=7U;",
+    "\t__x86_inline_bindings.fixed_stack_sp_known=1U;",
+    "\t__x86_inline_bindings.fixed_stack_sp=-280LL;",
+    "\t__x86_inline_bindings.scalar_word_known=1U;",
+    "\t/* 0x20c6: live immutable fixed-frame restore. */",
+    "\t{ __u8 __tag = X86_SIM_L_SV_TAG_GET(7);",
+    "\t  if (__tag != X86_SIM_TAG_SCALAR && __tag < X86_SIM_TAG_SPILLED_U8)",
+    "\t    X86_SIM_L_WRITE_REG_PTR_TAG(X86_R8, X86_SIM_L_SV_GET(7, __tag), __tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __tag);",
+    "\t  else {",
+    "\t    __u64 __value = *(__u64 *)X86_SIM_L_STACK_MATERIALIZE(-224LL);",
+    "\t    X86_SIM_L_WRITE_REG_WIDTH(X86_R8, __value, X86_WIDTH_64); } }",
+    "x86_l_20cb:",
+    "\t__x86_inline_bindings.scalar_first=6U;",
+    "\t__x86_inline_bindings.scalar_last=6U;",
+    "\t__x86_inline_bindings.fixed_stack_sp_known=1U;",
+    "\t__x86_inline_bindings.fixed_stack_sp=-280LL;",
+    "\t__x86_inline_bindings.scalar_word_known=0U;",
+    "\t/* 0x20cb: live immutable fixed-frame restore. */",
+    "\t{ __u8 __tag = X86_SIM_L_SV_TAG_GET(6);",
+    "\t  if (__tag != X86_SIM_TAG_SCALAR && __tag < X86_SIM_TAG_SPILLED_U8)",
+    "\t    X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDX, X86_SIM_L_SV_GET(6, __tag), __tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __tag);",
+    "\t  else {"
+  ],
+  "P": "0x20cb"
+}
