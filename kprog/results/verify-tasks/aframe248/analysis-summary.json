@@ -1,0 +1,389 @@
+{
+  "finished_utc": "2026-12-06T22:07:14.882765+00:00",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+  "source_commit": "de4b93ea1dbcb2986d3dead2c35a4d319871351e",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "diagnostic_identity": {
+    "diagnostic": true,
+    "indexed_verdict_unchanged": true,
+    "source_commit": "de4b93ea1dbcb2986d3dead2c35a4d319871351e",
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+    "log_level": 6,
+    "capacity": 1073741823,
+    "Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "log_bytes": 1073741823
+  },
+  "captured_instruction_visits": 495758,
+  "distinct_instructions": 19603,
+  "hotspots": [
+    {
+      "B": 50,
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe246/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "    bpf_for(next, 0, limit) {",
+      "line": 57,
+      "absolute_B": 35994,
+      "section": ".text",
+      "visits": 5421,
+      "differing_registers_or_slots": [
+        "R10"
+      ]
+    },
+    {
+      "B": 50,
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe246/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "    bpf_for(next, 0, limit) {",
+      "line": 57,
+      "absolute_B": 35995,
+      "section": ".text",
+      "visits": 5421,
+      "differing_registers_or_slots": [
+        "R1"
+      ]
+    },
+    {
+      "B": 50,
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe246/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "    bpf_for(next, 0, limit) {",
+      "line": 57,
+      "absolute_B": 35996,
+      "section": ".text",
+      "visits": 5421,
+      "differing_registers_or_slots": [],
+      "call_symbol": "bpf_iter_num_destroy"
+    },
+    {
+      "B": 71,
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe246/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "}",
+      "line": 75,
+      "absolute_B": 36012,
+      "section": ".text",
+      "visits": 4148,
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 50,
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe246/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "    bpf_for(next, 0, limit) {",
+      "line": 57,
+      "absolute_B": 35999,
+      "section": ".text",
+      "visits": 3005,
+      "differing_registers_or_slots": [
+        "R10"
+      ]
+    },
+    {
+      "B": 50,
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe246/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "    bpf_for(next, 0, limit) {",
+      "line": 57,
+      "absolute_B": 36000,
+      "section": ".text",
+      "visits": 3005,
+      "differing_registers_or_slots": [
+        "R1"
+      ]
+    },
+    {
+      "B": 50,
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe246/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "    bpf_for(next, 0, limit) {",
+      "line": 57,
+      "absolute_B": 36001,
+      "section": ".text",
+      "visits": 3005,
+      "differing_registers_or_slots": [],
+      "call_symbol": "bpf_iter_num_destroy"
+    },
+    {
+      "B": 50,
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe246/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "    bpf_for(next, 0, limit) {",
+      "line": 57,
+      "absolute_B": 35997,
+      "section": ".text",
+      "visits": 2847,
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 50,
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe246/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "    bpf_for(next, 0, limit) {",
+      "line": 57,
+      "absolute_B": 35998,
+      "section": ".text",
+      "visits": 2847,
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 29,
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe246/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "        if (((coordinates & 4096U) && address < 4096ULL) || ARM64_SIM_L_UNSPECIFIED())",
+      "line": 61,
+      "absolute_B": 35971,
+      "section": ".text",
+      "visits": 2252,
+      "differing_registers_or_slots": [
+        "R1",
+        "fp-24"
+      ]
+    },
+    {
+      "B": 31,
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe246/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "        dest->byte[cursor] = byte;",
+      "line": 65,
+      "absolute_B": 35972,
+      "section": ".text",
+      "visits": 2252,
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 32,
+      "file": "/var/tmp/kprog-worktrees/kprog-aframe246/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+      "text": "        dest->byte[cursor] = byte;",
+      "line": 65,
+      "absolute_B": 35973,
+      "section": ".text",
+      "visits": 2252,
+      "differing_registers_or_slots": [
+        "R1"
+      ]
+    },
+    {
+      "B": 13020,
+      "file": "/var/tmp/kprog-tmp/aframe246/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4a1e0cac68c4e8168b0492c1d8c2eef99601087c3a29f6f66778226dcee70798-ng46rz07/generated/trusted_arm64.bpf.c",
+      "text": "if (ARM64_SIM_L_EVAL_COND(ARM64_COND_EQ)) goto arm64_l_28b8;",
+      "line": 33350,
+      "absolute_B": 13021,
+      "section": "kprobe/trusted",
+      "visits": 241,
+      "differing_registers_or_slots": [
+        "R10"
+      ],
+      "source_exact": true,
+      "P": "arm64_l_26f8:"
+    },
+    {
+      "B": 13022,
+      "file": "/var/tmp/kprog-tmp/aframe246/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4a1e0cac68c4e8168b0492c1d8c2eef99601087c3a29f6f66778226dcee70798-ng46rz07/generated/trusted_arm64.bpf.c",
+      "text": "bpf_for(__a64_path_iter, 0, 4095) {",
+      "line": 33328,
+      "absolute_B": 13022,
+      "section": "kprobe/trusted",
+      "visits": 241,
+      "differing_registers_or_slots": [
+        "R1"
+      ],
+      "source_exact": true,
+      "P": "arm64_l_26f0:"
+    },
+    {
+      "B": 13022,
+      "file": "/var/tmp/kprog-tmp/aframe246/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4a1e0cac68c4e8168b0492c1d8c2eef99601087c3a29f6f66778226dcee70798-ng46rz07/generated/trusted_arm64.bpf.c",
+      "text": "bpf_for(__a64_path_iter, 0, 4095) {",
+      "line": 33328,
+      "absolute_B": 13023,
+      "section": "kprobe/trusted",
+      "visits": 241,
+      "differing_registers_or_slots": [],
+      "source_exact": true,
+      "P": "arm64_l_26f0:"
+    },
+    {
+      "B": 13024,
+      "file": "/var/tmp/kprog-tmp/aframe246/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4a1e0cac68c4e8168b0492c1d8c2eef99601087c3a29f6f66778226dcee70798-ng46rz07/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "line": 34833,
+      "absolute_B": 13024,
+      "section": "kprobe/trusted",
+      "visits": 239,
+      "differing_registers_or_slots": [],
+      "source_exact": true,
+      "P": "arm64_l_28b8:"
+    },
+    {
+      "B": 13024,
+      "file": "/var/tmp/kprog-tmp/aframe246/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4a1e0cac68c4e8168b0492c1d8c2eef99601087c3a29f6f66778226dcee70798-ng46rz07/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "line": 34833,
+      "absolute_B": 13025,
+      "section": "kprobe/trusted",
+      "visits": 239,
+      "differing_registers_or_slots": [],
+      "source_exact": true,
+      "P": "arm64_l_28b8:"
+    },
+    {
+      "B": 13024,
+      "file": "/var/tmp/kprog-tmp/aframe246/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4a1e0cac68c4e8168b0492c1d8c2eef99601087c3a29f6f66778226dcee70798-ng46rz07/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "line": 34833,
+      "absolute_B": 13026,
+      "section": "kprobe/trusted",
+      "visits": 239,
+      "differing_registers_or_slots": [
+        "R9"
+      ],
+      "source_exact": true,
+      "P": "arm64_l_28b8:"
+    },
+    {
+      "B": 13008,
+      "file": "/var/tmp/kprog-tmp/aframe246/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4a1e0cac68c4e8168b0492c1d8c2eef99601087c3a29f6f66778226dcee70798-ng46rz07/generated/trusted_arm64.bpf.c",
+      "text": "bpf_for(__a64_path_iter, 0, 4095) {",
+      "line": 33328,
+      "absolute_B": 13016,
+      "section": "kprobe/trusted",
+      "visits": 183,
+      "differing_registers_or_slots": [
+        "R0"
+      ],
+      "source_exact": true,
+      "P": "arm64_l_26f0:"
+    },
+    {
+      "B": 16131,
+      "file": "/var/tmp/kprog-tmp/aframe246/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4a1e0cac68c4e8168b0492c1d8c2eef99601087c3a29f6f66778226dcee70798-ng46rz07/generated/trusted_arm64.bpf.c",
+      "text": "            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;",
+      "line": 39000,
+      "absolute_B": 16131,
+      "section": "kprobe/trusted",
+      "visits": 167,
+      "differing_registers_or_slots": [
+        "R0",
+        "R1"
+      ],
+      "source_exact": true,
+      "P": "arm64_l_2e20:"
+    },
+    {
+      "B": 16131,
+      "file": "/var/tmp/kprog-tmp/aframe246/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4a1e0cac68c4e8168b0492c1d8c2eef99601087c3a29f6f66778226dcee70798-ng46rz07/generated/trusted_arm64.bpf.c",
+      "text": "            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;",
+      "line": 39000,
+      "absolute_B": 16132,
+      "section": "kprobe/trusted",
+      "visits": 167,
+      "differing_registers_or_slots": [
+        "R1"
+      ],
+      "source_exact": true,
+      "P": "arm64_l_2e20:"
+    },
+    {
+      "B": 16133,
+      "file": "/var/tmp/kprog-tmp/aframe246/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4a1e0cac68c4e8168b0492c1d8c2eef99601087c3a29f6f66778226dcee70798-ng46rz07/generated/trusted_arm64.bpf.c",
+      "text": "            if (__a64_copy_byte) {",
+      "line": 39001,
+      "absolute_B": 16133,
+      "section": "kprobe/trusted",
+      "visits": 167,
+      "differing_registers_or_slots": [],
+      "source_exact": true,
+      "P": "arm64_l_2e20:"
+    },
+    {
+      "B": 16133,
+      "file": "/var/tmp/kprog-tmp/aframe246/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4a1e0cac68c4e8168b0492c1d8c2eef99601087c3a29f6f66778226dcee70798-ng46rz07/generated/trusted_arm64.bpf.c",
+      "text": "            if (__a64_copy_byte) {",
+      "line": 39001,
+      "absolute_B": 16134,
+      "section": "kprobe/trusted",
+      "visits": 167,
+      "differing_registers_or_slots": [
+        "R0",
+        "R1"
+      ],
+      "source_exact": true,
+      "P": "arm64_l_2e20:"
+    },
+    {
+      "B": 16133,
+      "file": "/var/tmp/kprog-tmp/aframe246/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4a1e0cac68c4e8168b0492c1d8c2eef99601087c3a29f6f66778226dcee70798-ng46rz07/generated/trusted_arm64.bpf.c",
+      "text": "            if (__a64_copy_byte) {",
+      "line": 39001,
+      "absolute_B": 16135,
+      "section": "kprobe/trusted",
+      "visits": 167,
+      "differing_registers_or_slots": [
+        "R1"
+      ],
+      "source_exact": true,
+      "P": "arm64_l_2e20:"
+    }
+  ],
+  "terminal_caller_evidence": {
+    "B": "/workspaces/kprog-raw/aframe246/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.bpf.o",
+    "source_commit": "de4b93ea1dbcb2986d3dead2c35a4d319871351e",
+    "main_slots": 35941,
+    "helper_slots": 72,
+    "mapping": [
+      {
+        "B": 71,
+        "file": "/var/tmp/kprog-worktrees/kprog-aframe246/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+        "text": "}",
+        "line": 75,
+        "absolute_B": 36012,
+        "section": ".text"
+      },
+      {
+        "B": 22635,
+        "file": "/var/tmp/kprog-tmp/aframe246/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4a1e0cac68c4e8168b0492c1d8c2eef99601087c3a29f6f66778226dcee70798-ng46rz07/generated/trusted_arm64.bpf.c",
+        "text": "            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;",
+        "line": 50285,
+        "absolute_B": 22635,
+        "section": "kprobe/trusted",
+        "source_exact": true,
+        "P": "arm64_l_3cc4:"
+      }
+    ],
+    "exact_generated_line_matches": 4383,
+    "generated_line_records": 4546,
+    "retained_verdict": "refused",
+    "processed": 16777217,
+    "first_refusal_instruction": 36012,
+    "terminal_kind": "copy-helper return",
+    "caller_instruction": 22635,
+    "native_copy_loop": {
+      "bound": "0x3cc0",
+      "head": "0x3cc4",
+      "read": "0x3cd0",
+      "write": "0x3cd8",
+      "backedge": "0x3ce0"
+    },
+    "frame_bytes": [
+      464,
+      40
+    ]
+  },
+  "helper_relocations": [
+    {
+      "B": 35951,
+      "symbol": "bpf_iter_num_new"
+    },
+    {
+      "B": 35953,
+      "symbol": "bpf_iter_num_next"
+    },
+    {
+      "B": 35967,
+      "symbol": "kprog_unspecified_input"
+    },
+    {
+      "B": 35992,
+      "symbol": "bpf_iter_num_next"
+    },
+    {
+      "B": 35996,
+      "symbol": "bpf_iter_num_destroy"
+    },
+    {
+      "B": 36001,
+      "symbol": "bpf_iter_num_destroy"
+    }
+  ]
+}

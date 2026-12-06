@@ -1,0 +1,111 @@
+
+/workspaces/kprog-raw/aframe246/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.bpf.o:	file format elf64-bpf
+
+Disassembly of section .text:
+
+0000000000000000 <arm64_sim_bpf_copy_scalar8>:
+       0:	w9 = w3
+       1:	*(u64 *)(r10 - 0x20) = r2
+       2:	*(u64 *)(r10 - 0x18) = r1
+       3:	*(u32 *)(r10 - 0x28) = r9
+       4:	w9 &= 0xfff
+       5:	r6 = r10
+       6:	r6 += -0x8
+       7:	r1 = r6
+       8:	w2 = 0x0
+       9:	w3 = w9
+      10:	call -0x1
+      11:	r1 = r6
+      12:	call -0x1
+      13:	if r0 == 0x0 goto +0x27 <LBB_END1_10>
+
+0000000000000070 <LBB_END1_0>:
+      14:	r8 = *(u32 *)(r10 - 0x28)
+      15:	w8 &= 0x1000
+
+0000000000000080 <LBB_END1_1>:
+      16:	r6 = *(u32 *)(r0 + 0x0)
+      17:	if w6 s>= 0x0 goto +0x1 <LBB_END1_2>
+      18:	goto +0x22 <LBB_END1_10>
+
+0000000000000098 <LBB_END1_2>:
+      19:	if w6 >= w9 goto +0x21 <LBB_END1_10>
+
+00000000000000a0 <LBB_END1_3>:
+      20:	r3 = r6
+      21:	r1 = *(u64 *)(r10 - 0x20)
+      22:	r3 += r1
+      23:	*(u8 *)(r10 - 0x9) = 0x0
+      24:	if w8 == 0x0 goto +0x1 <LBB_END1_5>
+
+00000000000000c8 <LBB_END1_4>:
+      25:	if r3 < 0x1000 goto +0x4 <LBB_END1_6>
+
+00000000000000d0 <LBB_END1_5>:
+      26:	r1 = 0x0 ll
+      28:	r1 = *(u64 *)(r1 + 0x0)
+      29:	if r1 == 0x0 goto +0x5 <LBB_END1_7>
+
+00000000000000f0 <LBB_END1_6>:
+      30:	r1 = *(u64 *)(r10 - 0x18)
+      31:	r1 += r6
+      32:	*(u8 *)(r1 + 0x0) = 0x0
+      33:	w7 = 0x0
+      34:	goto +0x17 <LBB_END1_11>
+
+0000000000000118 <LBB_END1_7>:
+      35:	r1 = r10
+      36:	r1 += -0x9
+      37:	r2 = 0x1
+      38:	call 0x71
+      39:	r1 = *(u64 *)(r10 - 0x18)
+      40:	r1 += r6
+      41:	r7 = *(u8 *)(r10 - 0x9)
+      42:	*(u8 *)(r1 + 0x0) = r7
+      43:	if w7 != 0x0 goto +0x1 <LBB_END1_8>
+      44:	goto +0xd <LBB_END1_11>
+
+0000000000000168 <LBB_END1_8>:
+      45:	w1 = w6
+      46:	w1 += 0x1
+      47:	if w1 != w9 goto +0x1 <LBB_END1_9>
+      48:	goto +0x9 <LBB_END1_11>
+
+0000000000000188 <LBB_END1_9>:
+      49:	r1 = r10
+      50:	r1 += -0x8
+      51:	call -0x1
+      52:	if r0 != 0x0 goto -0x25 <LBB_END1_1>
+
+00000000000001a8 <LBB_END1_10>:
+      53:	r1 = r10
+      54:	r1 += -0x8
+      55:	call -0x1
+      56:	r0 = 0x0
+      57:	goto +0xd <LBB_END1_16>
+
+00000000000001d0 <LBB_END1_11>:
+      58:	r1 = r10
+      59:	r1 += -0x8
+      60:	call -0x1
+      61:	w6 <<= 0x8
+      62:	w6 += 0x100
+      63:	w0 = 0x0
+      64:	if w7 != 0x0 goto +0x1 <LBB_END1_13>
+
+0000000000000208 <LBB_END1_12>:
+      65:	w0 = w6
+
+0000000000000210 <LBB_END1_13>:
+      66:	r1 = *(u32 *)(r10 - 0x28)
+      67:	w1 &= 0x2000
+      68:	if w1 == 0x0 goto +0x1 <LBB_END1_15>
+
+0000000000000228 <LBB_END1_14>:
+      69:	w0 = w6
+
+0000000000000230 <LBB_END1_15>:
+      70:	w0 |= w7
+
+0000000000000238 <LBB_END1_16>:
+      71:	exit
