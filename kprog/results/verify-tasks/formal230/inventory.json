@@ -1,0 +1,253 @@
+{
+  "baseline": "0e1166278eb641c95bb828e86dbd5469d6b3515b",
+  "source_commit": "1ce95f36b66ffe7399d8db94c8d1c5d6c86ebdaf",
+  "proof_commits": [
+    "3dbcb2d5fc0444e17068292166b069e7c8429f29",
+    "2da3e816fc5b972f14092ab4140a119b9211e74b",
+    "6f0abb96a24c1cec46333933bb93372158d82330",
+    "1ce95f36b66ffe7399d8db94c8d1c5d6c86ebdaf"
+  ],
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4795
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4795
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "Arm64CiliumCallerMOVSTPWriteTag20.lean": {
+      "before": [
+        "source",
+        "reader_source",
+        "address_value_bound",
+        "pointer_value_bound",
+        "pointer_value",
+        "tag_value_bound",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "tag_mask",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_bound",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ],
+      "after": [
+        "source",
+        "reader_source",
+        "address_value_bound",
+        "pointer_value_bound",
+        "pointer_value",
+        "tag_value_bound",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "tag_mask",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_bound",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVSTPWriterPrefix20.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "tag_source",
+        "abi_source",
+        "reg_value",
+        "reg_eq",
+        "abi_value",
+        "abi_eq",
+        "tag_false",
+        "four_value",
+        "tag_value",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "execute",
+        "temp_frame",
+        "values"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "tag_source",
+        "abi_source",
+        "reg_value",
+        "reg_eq",
+        "abi_value",
+        "abi_eq",
+        "tag_false",
+        "four_value",
+        "tag_value",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "execute",
+        "temp_frame",
+        "values"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVSTPWriterGuard20.lean": {
+      "before": [
+        "source",
+        "guard_source",
+        "branch_source",
+        "sp_source",
+        "reg_present",
+        "reg_sp",
+        "flag_true",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "prefix_stage",
+        "from_prefix"
+      ],
+      "after": [
+        "source",
+        "guard_source",
+        "branch_source",
+        "sp_source",
+        "reg_present",
+        "reg_sp",
+        "flag_true",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "prefix_stage",
+        "from_prefix"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVSTPWriterSP20.lean": {
+      "before": [
+        "source",
+        "sp_value",
+        "pointer_type",
+        "temp_type",
+        "constant_eq",
+        "zero_value",
+        "source_value",
+        "pointer_false",
+        "binop_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_prefix"
+      ],
+      "after": [
+        "source",
+        "sp_value",
+        "pointer_type",
+        "temp_type",
+        "constant_eq",
+        "zero_value",
+        "source_value",
+        "pointer_false",
+        "binop_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_prefix"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 72,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 71,
+  "proof_lines_removed": 71,
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Count refinement Cilium modules and anchored theorem declarations; compare every existing theorem name per changed module with the baseline. The four changed proof modules preserve all declarations; scoped witness sources are unchanged."
+}
