@@ -46,13 +46,13 @@ noncomputable def rest : CC.Stmt := by run_tac cache (← `(parts.rest))
 private noncomputable def writeback : CC.Stmt := by run_tac cache (← `(parts.writeback))
 private noncomputable def body : CC.Stmt := .Ssequence
   (.Ssequence (.Sifthenelse guard other zero)
-    (.Sset ___a64_l_pp__5 (.Ecast (.Etempvar _t'777 CC.tulong) CC.tlong))) writeback
+    (.Sset ___a64_l_pp__5 (.Ecast (.Etempvar _t'771 CC.tulong) CC.tlong))) writeback
 
 theorem source (k : CC.Cont) :
     Arm64CiliumCallerConfigByteWriterCall.post =
       .Sifthenelse (.Eunop .Onotbool (.Etempvar ___a64_load_fault CC.tint) CC.tint)
         (.Sloop body .Sbreak) .Sskip ∧
-    zero = .Sset _t'777 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tint) CC.tulong) ∧
+    zero = .Sset _t'771 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tint) CC.tulong) ∧
     Arm64CiliumCallerConfigByteWriterCall.tail k =
       .Kloop1 mainBody .Sbreak (.Kloop1 outerBody .Sbreak
         (.Kseq (.Ssequence (.Sgoto _arm64_l_18) rest) k)) := ⟨rfl,rfl,rfl⟩
@@ -62,7 +62,7 @@ theorem input_fault (le : CC.TempEnv) (cell word target : CC.Block) :
   simp (disch := decide +kernel) only [Arm64CiliumCallerConfigByteFaultExit.resultEnv,CC.PTree.gso,CC.PTree.gss] <;> rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'777 (.Vlong (0#64))).set ___a64_l_pp__5 (.Vlong (0#64))
+  (le.set _t'771 (.Vlong (0#64))).set ___a64_l_pp__5 (.Vlong (0#64))
 private theorem guard_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory guard = some (.Vint (0#32)) := rfl
 private theorem zero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
@@ -70,8 +70,8 @@ private theorem zero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
       some (.Vlong (0#64)) := rfl
 private theorem zero_cast : CC.Cop.castIntLong .Signed (CC.Integers.Int.repr 0) = 0#64 := rfl
 private theorem cast_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'777 = some (.Vlong (0#64))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'777 CC.tulong) CC.tlong) =
+    (read : le.get _t'771 = some (.Vlong (0#64))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'771 CC.tulong) CC.tlong) =
       some (.Vlong (0#64)) := by simp only [CC.doEvalExpr,read]; rfl
 private theorem compare_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (read : le.get ___a64_l_pp__5 = some (.Vlong (0#64))) :
@@ -126,7 +126,7 @@ theorem leave (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
       Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
   exact first.trans exit
 
-theorem frame (le : CC.TempEnv) (id : CC.Ident) (notTemporary : id ≠ _t'777)
+theorem frame (le : CC.TempEnv) (id : CC.Ident) (notTemporary : id ≠ _t'771)
     (notPostIndex : id ≠ ___a64_l_pp__5) : (resultEnv le).get id = le.get id := by
   simp only [resultEnv,CC.PTree.gso _ _ _ _ notPostIndex.symm,CC.PTree.gso _ _ _ _ notTemporary.symm]
 
