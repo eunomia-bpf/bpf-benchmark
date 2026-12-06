@@ -17,9 +17,12 @@ theorem read_result (le : CC.TempEnv) (byte : BitVec 8) :
     (Arm64CiliumCallerConfigByteSecondDataRead.resultEnv le byte).get ___a64_load_value__1 =
       some (.Vlong (byte.setWidth 64)) ∧
     (Arm64CiliumCallerConfigByteSecondDataRead.resultEnv le byte).get ___a64_l_width__5 =
-      le.get ___a64_l_width__5 := by
-  refine ⟨Arm64CiliumCallerConfigByteSecondDataRead.value le byte,?_⟩
-  simp (disch := decide +kernel) only [Arm64CiliumCallerConfigByteSecondDataRead.resultEnv,
+      le.get ___a64_l_width__5 ∧
+    (Arm64CiliumCallerConfigByteSecondDataRead.resultEnv le byte).get ___a64_load_fault__1 =
+      le.get ___a64_load_fault__1 := by
+  refine ⟨Arm64CiliumCallerConfigByteSecondDataRead.value le byte,?_,?_⟩
+  all_goals
+    simp (disch := decide +kernel) only [Arm64CiliumCallerConfigByteSecondDataRead.resultEnv,
     Arm64CiliumCallerConfigByteSecondCopyRead.resultEnv,CC.PTree.gso]
 
 /-- Execute the original read-loop exit, metadata address setup, actual tag6
@@ -48,17 +51,18 @@ theorem execute {m memory : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
         (.State procedure .Sskip (Arm64CiliumCallerConfigByteSecondTagPrefix.afterRead (Arm64CiliumCallerConfigByteSecondWriterCall.startContinuation k)) (allocation m).1 le memory)
         (.State procedure Arm64CiliumCallerConfigByteSecondWriterCall.post (Arm64CiliumCallerConfigByteSecondWriterCall.tail k) (allocation m).1
           (Arm64CiliumCallerConfigByteSecondWriterCall.resultEnv
-            (Arm64CiliumCallerConfigByteSecondResultTag.resultEnv reached (tagCells.block 8))) effect.after) := by
+            (Arm64CiliumCallerConfigByteSecondResultTag.resultEnv reached (tagCells.block 8))) effect.after) ∧
+      reached.get ___a64_load_fault__1 = le.get ___a64_load_fault__1 := by
   obtain ⟨count,reached,metadata,observed⟩ := Arm64CiliumCallerConfigByteSecondTagPrefix.execute (allocation m).1 le memory (Arm64CiliumCallerConfigByteSecondWriterCall.startContinuation k)
   have currentWidth : reached.get ___a64_l_width__5 = some (.Vint (1#32)) :=
-    (congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val => p.2.2) observed).trans width
+    (congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val × Option CC.Val => p.2.2.1) observed).trans width
   have currentValue : reached.get ___a64_load_value__1 = some (.Vlong (byte.setWidth 64)) :=
-    (congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val => p.2.1) observed).trans loaded
+    (congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val × Option CC.Val => p.2.1) observed).trans loaded
   have tagged := Arm64CiliumCallerConfigByteSecondResultTag.execute (allocation m).1 memory tags.block (tagCells.block 8)
     tags.binding (tagSlots 8) tag8 reached (Arm64CiliumCallerConfigByteSecondWriterCall.startContinuation k)
   let ready := Arm64CiliumCallerConfigByteSecondResultTag.resultEnv reached (tagCells.block 8)
   have liveWidth : ready.get ___a64_l_width__5 = some (.Vint (1#32)) :=
-    (Arm64CiliumCallerConfigByteSecondResultTag.frame reached (tagCells.block 8)).2.trans currentWidth
+    (Arm64CiliumCallerConfigByteSecondResultTag.frame reached (tagCells.block 8)).2.1.trans currentWidth
   have liveValue : ready.get ___a64_load_value__1 = some (.Vlong (byte.setWidth 64)) :=
     (Arm64CiliumCallerConfigByteSecondResultTag.frame reached (tagCells.block 8)).1.trans currentValue
   have wordRoot := headerReads 0 (by decide)
@@ -72,6 +76,7 @@ theorem execute {m memory : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
   obtain ⟨effect,written⟩ := Arm64CiliumCallerConfigByteSecondWrite.execute entered entry words tags sp oldSP
     spPointer spRead wordRoot (wordSlots 10) tagRoot (tagSlots 10) wordRight tagRight ready k
     (Arm64CiliumCallerConfigByteSecondResultTag.value reached (tagCells.block 8)) liveWidth liveValue
-  refine ⟨_,reached,effect,metadata.trans (tagged.trans written)⟩
+  refine ⟨_,reached,effect,metadata.trans (tagged.trans written),
+    congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val × Option CC.Val => p.2.2.2) observed⟩
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondMetadataWrite

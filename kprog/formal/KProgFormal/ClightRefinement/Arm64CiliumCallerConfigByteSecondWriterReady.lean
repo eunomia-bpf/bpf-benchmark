@@ -144,8 +144,9 @@ theorem gate_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
 
 theorem frame (le : CC.TempEnv) :
     (resultEnv le).get ___a64_load_value__1 = le.get ___a64_load_value__1 ∧
-    (resultEnv le).get ___a64_l_width__5 = le.get ___a64_l_width__5 := by
-  constructor <;> simp (disch := decide +kernel) only [resultEnv,preserveEnv,CC.PTree.gso]
+    (resultEnv le).get ___a64_l_width__5 = le.get ___a64_l_width__5 ∧
+    (resultEnv le).get ___a64_load_fault__1 = le.get ___a64_load_fault__1 := by
+  repeat' constructor <;> simp (disch := decide +kernel) only [resultEnv,preserveEnv,CC.PTree.gso]
 
 theorem callee_lookup : ∃ b,
     CC.Genv.findSymbol ge.genv_genv _kprog_arm64_program_write = some b ∧
@@ -207,7 +208,7 @@ theorem from_result {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {t
       (.State procedure .Sskip k e
         (resultEnv (Arm64CiliumCallerConfigByteSecondResultTag.resultEnv le cell)) memory) := by
   apply execute entered entry binding _ memory k byte (Arm64CiliumCallerConfigByteSecondResultTag.value le cell)
-  · exact (Arm64CiliumCallerConfigByteSecondResultTag.frame le cell).2.trans width
+  · exact (Arm64CiliumCallerConfigByteSecondResultTag.frame le cell).2.1.trans width
   · exact (Arm64CiliumCallerConfigByteSecondResultTag.frame le cell).1.trans loaded
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondWriterReady

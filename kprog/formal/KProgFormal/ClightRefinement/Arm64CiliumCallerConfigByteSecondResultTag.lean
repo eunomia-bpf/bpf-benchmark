@@ -277,7 +277,8 @@ theorem value (le : CC.TempEnv) (cell : CC.Block) :
     (resultEnv le cell).get ___a64_load_tag__1 = some (.Vint (0#32)) := CC.PTree.gss _ _ _
 theorem frame (le : CC.TempEnv) (cell : CC.Block) :
     (resultEnv le cell).get ___a64_load_value__1 = le.get ___a64_load_value__1 ∧
-    (resultEnv le cell).get ___a64_l_width__5 = le.get ___a64_l_width__5 := by
-  constructor <;> simp (disch := decide +kernel) only [resultEnv,finishEnv,sourceEnv,tagEnv,CC.PTree.gso]
+    (resultEnv le cell).get ___a64_l_width__5 = le.get ___a64_l_width__5 ∧
+    (resultEnv le cell).get ___a64_load_fault__1 = le.get ___a64_load_fault__1 := by
+  repeat' constructor <;> simp (disch := decide +kernel) only [resultEnv,finishEnv,sourceEnv,tagEnv,CC.PTree.gso]
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondResultTag

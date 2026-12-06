@@ -77,19 +77,22 @@ private theorem bools (memory : CC.Mem) :
   CC.Cop.boolVal (.Vlong (0#64)) CC.tulong memory = some false := ⟨rfl,rfl⟩
 theorem frame (le : CC.TempEnv) :
     (resultEnv le).get ___a64_load_value__1 = le.get ___a64_load_value__1 ∧
-    (resultEnv le).get ___a64_l_width__5 = le.get ___a64_l_width__5 := by
-  constructor
+    (resultEnv le).get ___a64_l_width__5 = le.get ___a64_l_width__5 ∧
+    (resultEnv le).get ___a64_load_fault__1 = le.get ___a64_load_fault__1 := by
+  refine ⟨?_,?_,?_⟩
   · rw [resultEnv,CC.PTree.gso _ _ _ _ (by decide +kernel)]
     exact (Arm64CiliumCallerConfigByteSecondWriterReady.frame le).1
   · rw [resultEnv,CC.PTree.gso _ _ _ _ (by decide +kernel)]
-    exact (Arm64CiliumCallerConfigByteSecondWriterReady.frame le).2
+    exact (Arm64CiliumCallerConfigByteSecondWriterReady.frame le).2.1
+  · rw [resultEnv,CC.PTree.gso _ _ _ _ (by decide +kernel)]
+    exact (Arm64CiliumCallerConfigByteSecondWriterReady.frame le).2.2
 theorem gate_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
     (liveWidth : le.get ___a64_l_width__5 = some (.Vint (1#32))) :
     InternalRun ge 7
       (.State procedure .Sskip (startContinuation k) e
         (Arm64CiliumCallerConfigByteSecondWriterReady.resultEnv le) memory)
       (.State procedure call (.Kseq post (tail k)) e (resultEnv le) memory) := by
-  have widthRead := (Arm64CiliumCallerConfigByteSecondWriterReady.frame le).2.trans liveWidth
+  have widthRead := (Arm64CiliumCallerConfigByteSecondWriterReady.frame le).2.1.trans liveWidth
   have widthEval : CC.doEvalExpr ge e (Arm64CiliumCallerConfigByteSecondWriterReady.resultEnv le) memory
       (.Ecast (.Ebinop .Oeq (.Etempvar ___a64_l_width__5 CC.tuchar)
         (.Econst_int (CC.Integers.Int.repr 8) CC.tuint) CC.tint) CC.tbool) = some (.Vint (0#32)) := by
@@ -146,7 +149,7 @@ theorem execute {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps
       [CC.tptr (.Tstruct _kprog_arm64_entry CC.noattr),CC.tulong,CC.tulong,CC.tuchar] =
       some [.Vptr entry 0,.Vlong (10#64),.Vlong (byte.setWidth 64),.Vint (1#32)] := by
     simp only [entryExpr,CC.doEvalExprlist,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,binding,
-      (frame le).1,(frame le).2,loaded,width]
+      (frame le).1,(frame le).2.1,loaded,width]
     rfl
   have ready : InternalRun ge 1 (.State procedure call (.Kseq post (tail k)) e (resultEnv le) memory)
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_write)

@@ -109,8 +109,8 @@ private def proveOffset : Lean.Elab.Tactic.TacticM Unit := do
 private theorem offset_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
     ∃ count reached, InternalRun ge count (.State procedure offset k e le memory)
       (.State procedure .Sskip k e reached memory) ∧
-      (reached.get ___a64_mrt_off__3,reached.get ___a64_load_value__1,reached.get ___a64_l_width__5) =
-        (some (CC.Val.Vlong (0#64)),le.get ___a64_load_value__1,le.get ___a64_l_width__5) := by run_tac proveOffset
+      (reached.get ___a64_mrt_off__3,reached.get ___a64_load_value__1,reached.get ___a64_l_width__5,reached.get ___a64_load_fault__1) =
+        (some (CC.Val.Vlong (0#64)),le.get ___a64_load_value__1,le.get ___a64_l_width__5,le.get ___a64_load_fault__1) := by run_tac proveOffset
 private theorem enterSeq (a b : CC.Stmt) (k : CC.Cont) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     InternalRun ge 1 (.State procedure (.Ssequence a b) k e le memory) (.State procedure a (.Kseq b k) e le memory) :=
   .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
@@ -127,15 +127,16 @@ preserves both the loaded value and the live width before its next real tag read
 theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
     ∃ count reached, InternalRun ge count (.State procedure .Sskip (afterRead k) e le memory)
       (.State procedure tag (continuation k) e reached memory) ∧
-      (reached.get ___a64_mrt_off__3,reached.get ___a64_load_value__1,reached.get ___a64_l_width__5) =
-        (some (CC.Val.Vlong (0#64)),le.get ___a64_load_value__1,le.get ___a64_l_width__5) := by
+      (reached.get ___a64_mrt_off__3,reached.get ___a64_load_value__1,reached.get ___a64_l_width__5,reached.get ___a64_load_fault__1) =
+        (some (CC.Val.Vlong (0#64)),le.get ___a64_load_value__1,le.get ___a64_l_width__5,le.get ___a64_load_fault__1) := by
   let bodyK := CC.Cont.Kloop1 metadataBody .Sbreak (.Kseq writer k)
   let afterOff := CC.Stmt.Ssequence addOff (.Ssequence tag tail)
   let offsetK := CC.Cont.Kseq afterOff bodyK
   obtain ⟨count,reached,run,observed⟩ := offset_run e le memory offsetK
   have zero : reached.get ___a64_mrt_off__3 = some (CC.Val.Vlong (0#64)) := congrArg Prod.fst observed
-  have scalar := congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val => p.2.1) observed
-  have width := congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val => p.2.2) observed
+  have scalar := congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val × Option CC.Val => p.2.1) observed
+  have width := congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val × Option CC.Val => p.2.2.1) observed
+  have fault := congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val × Option CC.Val => p.2.2.2) observed
   let finish := reached.set ___a64_mrt_off__3 (CC.Val.Vlong (0#64))
   have lead : InternalRun ge 6 (.State procedure .Sskip (afterRead k) e le memory)
       (.State procedure offset offsetK e le memory) := by
@@ -166,6 +167,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
   refine ⟨_,finish,lead.trans (run.trans exit),?_⟩
   exact Prod.ext (CC.PTree.gss _ _ _) (Prod.ext
     ((CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_mrt_off__3 ≠ ___a64_load_value__1)).trans scalar)
-    ((CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_mrt_off__3 ≠ ___a64_l_width__5)).trans width))
+    (Prod.ext ((CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_mrt_off__3 ≠ ___a64_l_width__5)).trans width)
+      ((CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_mrt_off__3 ≠ ___a64_load_fault__1)).trans fault)))
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondTagPrefix
