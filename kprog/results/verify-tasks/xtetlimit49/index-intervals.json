@@ -1,0 +1,61 @@
+{
+  "request": "post-13aOPX",
+  "source_commit": "49853da477de94fdc8868e0685dfa524e76ab0cc",
+  "index": "RCX",
+  "load_P": "0x2248",
+  "definitions": [
+    {
+      "P": "0x21ac",
+      "operation": "mov ecx,DWORD PTR [rax+r9]",
+      "interval": [
+        0,
+        4294967295
+      ]
+    },
+    {
+      "P": "0x21fd",
+      "operation": "and ecx,15",
+      "interval": [
+        0,
+        15
+      ]
+    },
+    {
+      "P": "0x2200/0x2203",
+      "operation": "cmp ecx,10; jb 0x2233",
+      "interval": [
+        0,
+        9
+      ]
+    }
+  ],
+  "reaching_definition_at_load": "0x21fd",
+  "intermediate_paths": [
+    "0x2233 -> 0x223c -> 0x2248",
+    "0x2233 -> 0x223e -> 0x2241 -> 0x2244 -> 0x2248"
+  ],
+  "index_writes_on_intermediate_paths": [],
+  "scale": 4,
+  "displacement": 32,
+  "effective_displacements": [
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56,
+    60,
+    64,
+    68
+  ],
+  "base": "R14",
+  "base_definition": "0x3c: mov r14,rax",
+  "base_origin": "0x1f process_call_heap; 0x2e bpf_map_lookup_elem; 0x33/0x36 nonnull branch",
+  "base_incoming_alias": "False",
+  "base_incoming_tag_mask": 65,
+  "index_incoming_tag_mask": 1,
+  "stack_tag_mask": 16,
+  "candidate": "dd703250fe",
+  "candidate_effect": "omit numeric frame representatives when base and index cannot carry a stack tag; retain architectural memory operations and generic pointer checks"
+}

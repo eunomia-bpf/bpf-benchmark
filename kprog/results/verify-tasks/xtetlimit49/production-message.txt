@@ -1,0 +1,5 @@
+Exclude non-stack address operands from numeric frame-cell dispatch
+
+Design: kprog/docs/design.md requires that pointer semantics map one-to-one to the pointer type operations already checked by the standard checker. Use conservative incoming tags and frame aliases to omit numeric frame representatives only when both effective-address registers have no possible stack tag. Preserve generic dispatch for unknown tags, possible stack tags and unknown aliases.
+
+P2248 has external R14 tags 65 and scalar RCX tags 1; the native index is bounded to 0..9. Ten mixed-context and boundary checks pass. The single diagnostic capture also records packed metadata alternatives at P234d.

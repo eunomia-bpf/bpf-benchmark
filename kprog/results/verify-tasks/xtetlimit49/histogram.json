@@ -1,0 +1,195 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "request": "post-13aOPX",
+  "source_commit": "49853da477de94fdc8868e0685dfa524e76ab0cc",
+  "log_bytes": 1073741823,
+  "captured_instruction_visits": 701680,
+  "distinct_instructions": 1381,
+  "hotspots": [
+    {
+      "B": 45391,
+      "file": "/var/tmp/kprog-tmp/xtetlimit48/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-732d6cb13c40e83a0992a5c3c66ea386299a24c2fd9fa25dc414402c0c7505cb-2hm9ttf2/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 15739,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 2463,
+      "instruction": "45391: (18) r1 = 0xffff8cc1c78c0d30",
+      "sample_states": [
+        "R1=map_value(map=.bss.kprog_stac,ks=4,vs=280)"
+      ],
+      "differing": {}
+    },
+    {
+      "B": 45393,
+      "file": "/var/tmp/kprog-tmp/xtetlimit48/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-732d6cb13c40e83a0992a5c3c66ea386299a24c2fd9fa25dc414402c0c7505cb-2hm9ttf2/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 15739,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 2463,
+      "instruction": "45393: (07) r1 += 280",
+      "sample_states": [
+        "R1=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280)"
+      ],
+      "differing": {}
+    },
+    {
+      "B": 45394,
+      "file": "/var/tmp/kprog-tmp/xtetlimit48/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-732d6cb13c40e83a0992a5c3c66ea386299a24c2fd9fa25dc414402c0c7505cb-2hm9ttf2/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 15739,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 2463,
+      "instruction": "45394: (b7) r2 = -216",
+      "sample_states": [
+        "R2=-216"
+      ],
+      "differing": {}
+    },
+    {
+      "B": 45395,
+      "file": "/var/tmp/kprog-tmp/xtetlimit48/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-732d6cb13c40e83a0992a5c3c66ea386299a24c2fd9fa25dc414402c0c7505cb-2hm9ttf2/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 15739,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 2463,
+      "instruction": "45395: (0f) r1 += r2",
+      "sample_states": [],
+      "differing": {}
+    },
+    {
+      "B": 45396,
+      "file": "/var/tmp/kprog-tmp/xtetlimit48/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-732d6cb13c40e83a0992a5c3c66ea386299a24c2fd9fa25dc414402c0c7505cb-2hm9ttf2/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 15739,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 2463,
+      "instruction": "45396: (61) r2 = *(u32 *)(r1 +0)",
+      "sample_states": [
+        "R1=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=64) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+      ],
+      "differing": {}
+    },
+    {
+      "B": 45397,
+      "file": "/var/tmp/kprog-tmp/xtetlimit48/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-732d6cb13c40e83a0992a5c3c66ea386299a24c2fd9fa25dc414402c0c7505cb-2hm9ttf2/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 15739,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 2463,
+      "instruction": "45397: (79) r4 = *(u64 *)(r10 -16)",
+      "sample_states": [
+        "R4=0x690069096969660 R10=fp0 fp-16=0x690069096969660",
+        "R4=0x690069996969660 R10=fp0 fp-16=0x690069996969660",
+        "R4=0x690060096969660 R10=fp0 fp-16=0x690060096969660"
+      ],
+      "differing": {
+        "R4": [
+          "0x690060096969660",
+          "0x690069096969660",
+          "0x690069996969660"
+        ],
+        "fp-16": [
+          "0x690060096969660",
+          "0x690069096969660",
+          "0x690069996969660"
+        ]
+      }
+    },
+    {
+      "B": 45398,
+      "file": "/var/tmp/kprog-tmp/xtetlimit48/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-732d6cb13c40e83a0992a5c3c66ea386299a24c2fd9fa25dc414402c0c7505cb-2hm9ttf2/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 15739,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 2463,
+      "instruction": "45398: (18) r0 = 0xf00000000",
+      "sample_states": [
+        "R0=0xf00000000"
+      ],
+      "differing": {}
+    },
+    {
+      "B": 45400,
+      "file": "/var/tmp/kprog-tmp/xtetlimit48/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-732d6cb13c40e83a0992a5c3c66ea386299a24c2fd9fa25dc414402c0c7505cb-2hm9ttf2/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 15739,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 2463,
+      "instruction": "45400: (5f) r4 &= r0",
+      "sample_states": [
+        "R0=0xf00000000 R4=0",
+        "R0=0xf00000000 R4=0x900000000"
+      ],
+      "differing": {
+        "R4": [
+          "0",
+          "0x900000000"
+        ]
+      }
+    },
+    {
+      "B": 45401,
+      "file": "/var/tmp/kprog-tmp/xtetlimit48/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-732d6cb13c40e83a0992a5c3c66ea386299a24c2fd9fa25dc414402c0c7505cb-2hm9ttf2/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 15739,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 2463,
+      "instruction": "45401: (b7) r1 = 0",
+      "sample_states": [
+        "R1=0"
+      ],
+      "differing": {}
+    },
+    {
+      "B": 45402,
+      "file": "/var/tmp/kprog-tmp/xtetlimit48/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-732d6cb13c40e83a0992a5c3c66ea386299a24c2fd9fa25dc414402c0c7505cb-2hm9ttf2/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 15739,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 2463,
+      "instruction": "45402: (b4) w3 = 0",
+      "sample_states": [
+        "R3=0"
+      ],
+      "differing": {}
+    },
+    {
+      "B": 45403,
+      "file": "/var/tmp/kprog-tmp/xtetlimit48/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-732d6cb13c40e83a0992a5c3c66ea386299a24c2fd9fa25dc414402c0c7505cb-2hm9ttf2/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 15739,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 2427,
+      "instruction": "45403: (5d) if r4 != r5 goto pc+4",
+      "sample_states": [],
+      "differing": {}
+    },
+    {
+      "B": 45408,
+      "file": "/var/tmp/kprog-tmp/xtetlimit48/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-732d6cb13c40e83a0992a5c3c66ea386299a24c2fd9fa25dc414402c0c7505cb-2hm9ttf2/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "line": 15739,
+      "P": "/* 0x234d: mov    esi,DWORD PTR [rsp+0x40] */",
+      "visits": 2358,
+      "instruction": "45408: (79) r4 = *(u64 *)(r10 -16)",
+      "sample_states": [
+        "R4=0x690069096969660 R10=fp0 fp-16=0x690069096969660",
+        "R4=0x690069996969660 R10=fp0 fp-16=0x690069996969660",
+        "R4=0x690060096969660 R10=fp0 fp-16=0x690060096969660"
+      ],
+      "differing": {
+        "R4": [
+          "0x690060096969660",
+          "0x690069096969660",
+          "0x690069996969660"
+        ],
+        "fp-16": [
+          "0x690060096969660",
+          "0x690069096969660",
+          "0x690069996969660"
+        ]
+      }
+    }
+  ]
+}
