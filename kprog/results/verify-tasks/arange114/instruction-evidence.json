@@ -1,0 +1,240 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "source_commit": "9fc9765c33ca89d2139013baddb64037c1319e9e",
+    "object": "/workspaces/kprog-raw/arange113/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+    "verdict": "refused",
+    "log": "/workspaces/kprog-raw/arange113/results/arange113-001/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+    "first_refusal_B": 165635,
+    "message": "(25) if r4 > 0xfff goto pc+1 BPF program is too large. Processed 16777217 insn",
+    "processed": 16777217,
+    "statistics": "processed 16777217 insns (limit 16777216) max_states_per_insn 47 total_states 596276 peak_states 929907 mark_read 0",
+    "source": {
+      "B": 165561,
+      "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line_number": 8832
+    },
+    "nearby_source": [
+      {
+        "B": 165555,
+        "line": "__a64_tail_remaining -= 4U;",
+        "line_number": 8829,
+        "native_candidates": []
+      },
+      {
+        "B": 165556,
+        "line": "__a64_tail_dest += 4U;",
+        "line_number": 8828,
+        "native_candidates": []
+      },
+      {
+        "B": 165557,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X10, ARM64_X10, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ORR, ARM64_MOD_NONE, 0), 4ULL);",
+        "line_number": 8827,
+        "native_candidates": [
+          {
+            "P": "0xbf0",
+            "mnemonic": "orr",
+            "operands": [
+              "w10",
+              "w10",
+              "#0x4"
+            ]
+          }
+        ]
+      },
+      {
+        "B": 165559,
+        "line": "if (__a64_tail_remaining >= 2U) {",
+        "line_number": 8831,
+        "native_candidates": []
+      },
+      {
+        "B": 165561,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line_number": 8832,
+        "native_candidates": [
+          {
+            "P": "0xbf8",
+            "mnemonic": "ldrh",
+            "operands": [
+              "w8",
+              "[x2, w10, uxtw]"
+            ]
+          }
+        ]
+      },
+      {
+        "B": 165641,
+        "line": "ARM64_SIM_L_STORE_ADDR(__a64_tail_dest, ARM64_WIDTH_16, ARM64_SIM_L_READ_REG(ARM64_X8));",
+        "line_number": 8833,
+        "native_candidates": []
+      },
+      {
+        "B": 165642,
+        "line": "__a64_tail_remaining -= 2U;",
+        "line_number": 8836,
+        "native_candidates": []
+      },
+      {
+        "B": 165643,
+        "line": "__a64_tail_dest += 2U;",
+        "line_number": 8835,
+        "native_candidates": []
+      },
+      {
+        "B": 165644,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X10, ARM64_X10, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 2ULL);",
+        "line_number": 8834,
+        "native_candidates": [
+          {
+            "P": "0xc00",
+            "mnemonic": "add",
+            "operands": [
+              "w10",
+              "w10",
+              "#0x2"
+            ]
+          }
+        ]
+      }
+    ],
+    "index_key": "458f453af01d1f3742efeac7505915490b365ea6a41e20b0a7fe0e398676a8d0",
+    "native_instruction_disassembly": "/workspaces/kprog-raw/arange113/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.proof.o:\tfile format elf64-littleaarch64\n\nDisassembly of section .text:\n\n0000000000000000 <generic_kprobe_process_event>:\n     bf8: 786a4848     \tldrh\tw8, [x2, w10, uxtw]",
+    "native_P": "0xbf8",
+    "native_proof_sha256": "6b6e454e6b1056e92bc27316e9cc35bffa9731f9f682878916143b2d90b7a071",
+    "object_sha256": "15de9dcb64c1a8ccaec83fec6debda07a5c0c7e51f0f5a67cbff3965ea8a70f6",
+    "load_source_B_interval": [
+      165561,
+      165640
+    ],
+    "refusal_context": [
+      "165629: (77) r1 >>= 32                ; R1=4",
+      "165630: (bf) r4 = r1                  ; R1=4 R4=4",
+      "165631: (bc) w9 = w3                  ; R3=6 R9=6",
+      "165632: (79) r3 = *(u64 *)(r10 -264)          ; R3=scalar(id=822409,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-264=scalar(id=822409,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "165633: (0f) r4 += r3                 ; R3=scalar(id=822409,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R4=scalar(smin=0x8000000000000004,smax=3)",
+      "165634: (bc) w3 = w9                  ; R3=6 R9=6",
+      "165635: (25) if r4 > 0xfff goto pc+1 BPF program is too large. Processed 16777217 insn"
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "source_commit": "9fc9765c33ca89d2139013baddb64037c1319e9e",
+    "object": "/workspaces/kprog-raw/arange113/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.bpf.o",
+    "verdict": "refused",
+    "log": "/workspaces/kprog-raw/arange113/results/arange113-002/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz",
+    "first_refusal_B": 165635,
+    "message": "(25) if r4 > 0xfff goto pc+1 BPF program is too large. Processed 16777217 insn",
+    "processed": 16777217,
+    "statistics": "processed 16777217 insns (limit 16777216) max_states_per_insn 47 total_states 596276 peak_states 929907 mark_read 0",
+    "source": {
+      "B": 165561,
+      "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line_number": 8832
+    },
+    "nearby_source": [
+      {
+        "B": 165555,
+        "line": "__a64_tail_remaining -= 4U;",
+        "line_number": 8829,
+        "native_candidates": []
+      },
+      {
+        "B": 165556,
+        "line": "__a64_tail_dest += 4U;",
+        "line_number": 8828,
+        "native_candidates": []
+      },
+      {
+        "B": 165557,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X10, ARM64_X10, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ORR, ARM64_MOD_NONE, 0), 4ULL);",
+        "line_number": 8827,
+        "native_candidates": [
+          {
+            "P": "0xbf0",
+            "mnemonic": "orr",
+            "operands": [
+              "w10",
+              "w10",
+              "#0x4"
+            ]
+          }
+        ]
+      },
+      {
+        "B": 165559,
+        "line": "if (__a64_tail_remaining >= 2U) {",
+        "line_number": 8831,
+        "native_candidates": []
+      },
+      {
+        "B": 165561,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line_number": 8832,
+        "native_candidates": [
+          {
+            "P": "0xbf8",
+            "mnemonic": "ldrh",
+            "operands": [
+              "w8",
+              "[x2, w10, uxtw]"
+            ]
+          }
+        ]
+      },
+      {
+        "B": 165641,
+        "line": "ARM64_SIM_L_STORE_ADDR(__a64_tail_dest, ARM64_WIDTH_16, ARM64_SIM_L_READ_REG(ARM64_X8));",
+        "line_number": 8833,
+        "native_candidates": []
+      },
+      {
+        "B": 165642,
+        "line": "__a64_tail_remaining -= 2U;",
+        "line_number": 8836,
+        "native_candidates": []
+      },
+      {
+        "B": 165643,
+        "line": "__a64_tail_dest += 2U;",
+        "line_number": 8835,
+        "native_candidates": []
+      },
+      {
+        "B": 165644,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X10, ARM64_X10, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 2ULL);",
+        "line_number": 8834,
+        "native_candidates": [
+          {
+            "P": "0xc00",
+            "mnemonic": "add",
+            "operands": [
+              "w10",
+              "w10",
+              "#0x2"
+            ]
+          }
+        ]
+      }
+    ],
+    "index_key": "639511e5d9f5a997b0afef48bc95f152823b2820ed14bfa34fe9ceb3b64e9df7",
+    "native_instruction_disassembly": "/workspaces/kprog-raw/arange113/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.proof.o:\tfile format elf64-littleaarch64\n\nDisassembly of section .text:\n\n0000000000000000 <generic_kprobe_process_event>:\n     bf8: 786a4848     \tldrh\tw8, [x2, w10, uxtw]",
+    "native_P": "0xbf8",
+    "native_proof_sha256": "6b6e454e6b1056e92bc27316e9cc35bffa9731f9f682878916143b2d90b7a071",
+    "object_sha256": "09762d753dd85e52fb59b09c01450836b68c5d0ca6e12f4c00a8140fdf3f254e",
+    "load_source_B_interval": [
+      165561,
+      165640
+    ],
+    "refusal_context": [
+      "165629: (77) r1 >>= 32                ; R1=4",
+      "165630: (bf) r4 = r1                  ; R1=4 R4=4",
+      "165631: (bc) w9 = w3                  ; R3=6 R9=6",
+      "165632: (79) r3 = *(u64 *)(r10 -264)          ; R3=scalar(id=822409,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-264=scalar(id=822409,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "165633: (0f) r4 += r3                 ; R3=scalar(id=822409,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R4=scalar(smin=0x8000000000000004,smax=3)",
+      "165634: (bc) w3 = w9                  ; R3=6 R9=6",
+      "165635: (25) if r4 > 0xfff goto pc+1 BPF program is too large. Processed 16777217 insn"
+    ]
+  }
+]
