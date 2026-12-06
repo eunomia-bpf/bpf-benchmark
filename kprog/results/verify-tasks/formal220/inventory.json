@@ -1,0 +1,384 @@
+{
+  "baseline": "0f9a42ac3be1a9550adc60d9f4d267915ce6fb11",
+  "source_commit": "9312d28d11d8938bdb705756ffc8ed19349862e7",
+  "proof_commits": [
+    "79c7be1ba9",
+    "941a196a38",
+    "bb2820b99b"
+  ],
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "Arm64CiliumCallerMOVMemoryWriterPayload.lean": {
+      "before": [
+        "source",
+        "statement_source",
+        "add_nonvolatile",
+        "globals_nonvolatile",
+        "symbols_source",
+        "transfer_nonvolatile",
+        "qualifiers",
+        "nonvolatile_symbols",
+        "nonvolatile",
+        "arguments_value_at",
+        "arguments_value",
+        "write",
+        "bound_frame",
+        "word_value",
+        "builtin",
+        "advance",
+        "from_unmaterialize"
+      ],
+      "after": [
+        "source",
+        "statement_source",
+        "add_nonvolatile",
+        "globals_nonvolatile",
+        "symbols_source",
+        "transfer_nonvolatile",
+        "qualifiers",
+        "nonvolatile_symbols",
+        "nonvolatile",
+        "arguments_value_at",
+        "arguments_value",
+        "write",
+        "bound_frame",
+        "word_value",
+        "builtin",
+        "advance",
+        "from_unmaterialize"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVMemoryWriterSuffix.lean": {
+      "before": [
+        "selected_access",
+        "source_values",
+        "payload_values",
+        "prefix_run",
+        "resume"
+      ],
+      "after": [
+        "selected_access",
+        "source_values",
+        "payload_values",
+        "prefix_run",
+        "resume"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVMemoryWriterTagLoop.lean": {
+      "before": [
+        "source",
+        "shift_source",
+        "values",
+        "tag_frame",
+        "index_step",
+        "shift_step",
+        "prepare",
+        "advance",
+        "data_values",
+        "from_payload"
+      ],
+      "after": [
+        "source",
+        "shift_source",
+        "values",
+        "tag_frame",
+        "index_step",
+        "shift_step",
+        "prepare",
+        "advance",
+        "data_values",
+        "from_payload"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVMemoryWriterTail.lean": {
+      "before": [
+        "rest_source",
+        "break_source",
+        "sp_read",
+        "loss_offset",
+        "address_offset",
+        "read_step_bound",
+        "read_step",
+        "guard_step",
+        "execute",
+        "advance"
+      ],
+      "after": [
+        "rest_source",
+        "break_source",
+        "sp_read",
+        "loss_offset",
+        "address_offset",
+        "read_step_bound",
+        "read_step",
+        "guard_step",
+        "execute",
+        "advance"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMemoryWriterPayload.lean": {
+      "before": [
+        "source",
+        "statement_source",
+        "add_nonvolatile",
+        "globals_nonvolatile",
+        "symbols_source",
+        "transfer_nonvolatile",
+        "qualifiers",
+        "nonvolatile_symbols",
+        "nonvolatile",
+        "arguments_value_at",
+        "arguments_value",
+        "writable",
+        "write",
+        "bound_frame",
+        "word_value",
+        "builtin",
+        "advance",
+        "incoming_index",
+        "from_word"
+      ],
+      "after": [
+        "source",
+        "statement_source",
+        "add_nonvolatile",
+        "globals_nonvolatile",
+        "symbols_source",
+        "transfer_nonvolatile",
+        "qualifiers",
+        "nonvolatile_symbols",
+        "nonvolatile",
+        "arguments_value_at",
+        "arguments_value",
+        "writable",
+        "write",
+        "bound_frame",
+        "word_value",
+        "builtin",
+        "advance",
+        "incoming_index",
+        "from_word"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMemoryWriterTagLoop.lean": {
+      "before": [
+        "source",
+        "shift_source",
+        "values",
+        "tag_frame",
+        "index_step",
+        "shift_step",
+        "prepare",
+        "advance",
+        "incoming_tag",
+        "data_values",
+        "from_payload"
+      ],
+      "after": [
+        "source",
+        "shift_source",
+        "values",
+        "tag_frame",
+        "index_step",
+        "shift_step",
+        "prepare",
+        "advance",
+        "incoming_tag",
+        "data_values",
+        "from_payload"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMemoryWriterTail.lean": {
+      "before": [
+        "rest_source",
+        "break_source",
+        "sp_read",
+        "loss_offset",
+        "read_step_at",
+        "read_step",
+        "guard_step_at",
+        "guard_step",
+        "execute",
+        "advance"
+      ],
+      "after": [
+        "rest_source",
+        "break_source",
+        "sp_read",
+        "loss_offset",
+        "read_step_at",
+        "read_step",
+        "guard_step_at",
+        "guard_step",
+        "execute",
+        "advance"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64MemcpyStackSetup.lean": {
+      "before": [
+        "add_source",
+        "write_source",
+        "body_source",
+        "offset_source",
+        "offsetBody_source",
+        "mathLoop_source",
+        "mathBody_source",
+        "mathRest_source",
+        "mathHas_source",
+        "firstChoice_source",
+        "afterChoice_source",
+        "indexPair_source",
+        "afterIndex_source",
+        "afterImm_source",
+        "afterIndexZero_source",
+        "afterGuard_source",
+        "mathTail_source",
+        "basePart_source",
+        "resultPart_source",
+        "resultEnd_source",
+        "address_source",
+        "writeLoop_source",
+        "writeBody_source",
+        "writeRest_source",
+        "tagLoop_source",
+        "tagBody_source",
+        "tagEnd_source",
+        "metadata_first",
+        "metadata_last",
+        "math_copy",
+        "math_prepost",
+        "math_has",
+        "math_result",
+        "to_address",
+        "offset_index",
+        "offset_entry",
+        "offset_source_tag",
+        "source_tag_preserved",
+        "selection",
+        "address_setup",
+        "temps_loop",
+        "to_tag"
+      ],
+      "after": [
+        "add_source",
+        "write_source",
+        "body_source",
+        "offset_source",
+        "offsetBody_source",
+        "mathLoop_source",
+        "mathBody_source",
+        "mathRest_source",
+        "mathHas_source",
+        "firstChoice_source",
+        "afterChoice_source",
+        "indexPair_source",
+        "afterIndex_source",
+        "afterImm_source",
+        "afterIndexZero_source",
+        "afterGuard_source",
+        "mathTail_source",
+        "basePart_source",
+        "resultPart_source",
+        "resultEnd_source",
+        "address_source",
+        "writeLoop_source",
+        "writeBody_source",
+        "writeRest_source",
+        "tagLoop_source",
+        "tagBody_source",
+        "tagEnd_source",
+        "metadata_first",
+        "metadata_last",
+        "math_copy",
+        "math_prepost",
+        "math_has",
+        "math_result",
+        "to_address",
+        "offset_index",
+        "offset_entry",
+        "offset_source_tag",
+        "source_tag_preserved",
+        "selection",
+        "address_setup",
+        "temps_loop",
+        "to_tag"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 124,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 81,
+  "proof_lines_removed": 75,
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Recount tracked refinement modules and anchored theorem declarations at the check source commit; compare existing names per changed module with baseline. Scoped witness sources unchanged."
+}
