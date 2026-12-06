@@ -1,0 +1,32 @@
+{
+  "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);": [
+    {
+      "P": "0xbe8",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x2, w10, uxtw]"
+      ]
+    }
+  ],
+  "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);": [
+    {
+      "P": "0xbf8",
+      "mnemonic": "ldrh",
+      "operands": [
+        "w8",
+        "[x2, w10, uxtw]"
+      ]
+    }
+  ],
+  "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);": [
+    {
+      "P": "0xc08",
+      "mnemonic": "ldrb",
+      "operands": [
+        "w8",
+        "[x2, w10, uxtw]"
+      ]
+    }
+  ]
+}
