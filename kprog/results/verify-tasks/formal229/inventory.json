@@ -1,0 +1,215 @@
+{
+  "baseline": "0045ae9a4ad0806f0cc932985282ce758b1be52b",
+  "source_commit": "599e4669a3bee5cb191da2a8daac3bcc340e2f80",
+  "proof_commits": [
+    "82afb51792cfb7762b5a7e73c29f8b4134bf992d",
+    "6814e42c8c769b5d57cd86df0260021013b2b090",
+    "599e4669a3bee5cb191da2a8daac3bcc340e2f80"
+  ],
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4795
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "Arm64CiliumCallerMOVSTPScalar20.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "temp_value",
+        "temp_type",
+        "compare_type",
+        "selector_false",
+        "cast_zero",
+        "stack_false",
+        "return_false",
+        "bool_zero",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_readers"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "temp_value",
+        "temp_type",
+        "compare_type",
+        "selector_false",
+        "cast_zero",
+        "stack_false",
+        "return_false",
+        "pair_value",
+        "pair_false",
+        "bool_zero",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_readers"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVSTPTag20.lean": {
+      "before": [
+        "source",
+        "reader_source",
+        "address_value_bound",
+        "pointer_value_bound",
+        "pointer_value",
+        "tag_value_bound",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "tag_mask",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_bound",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ],
+      "after": [
+        "source",
+        "reader_source",
+        "address_value_bound",
+        "pointer_value_bound",
+        "pointer_value",
+        "tag_value_bound",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "tag_mask",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_bound",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVSTPWord20.lean": {
+      "before": [
+        "source",
+        "reader_source",
+        "address_value_bound",
+        "pointer_value_bound",
+        "pointer_value",
+        "gpr_layout",
+        "field_value",
+        "word_value_bound",
+        "word_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_value",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_bound",
+        "execute",
+        "temp_frame",
+        "advance"
+      ],
+      "after": [
+        "source",
+        "reader_source",
+        "address_value_bound",
+        "pointer_value_bound",
+        "pointer_value",
+        "gpr_layout",
+        "field_value",
+        "word_value_bound",
+        "word_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_value",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_bound",
+        "execute",
+        "temp_frame",
+        "advance"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 56,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 77,
+  "proof_lines_removed": 52,
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Count tracked refinement modules and anchored theorem declarations at the check source commit; compare every existing theorem name per changed module with baseline. Scoped witness sources unchanged."
+}

@@ -1,0 +1,40 @@
+{
+  "source_commit": "599e4669a3bee5cb191da2a8daac3bcc340e2f80",
+  "verification_tool_changes": false,
+  "production_changes": false,
+  "focused_builds": {
+    "MOVSTPWord20": 0,
+    "MOVSTPTag20": 0,
+    "MOVSTPScalar20": 0,
+    "MOVSTPWriteTag20": 1
+  },
+  "scalar_migration_attempts": [
+    {
+      "log": "scalar.log",
+      "exit": 1
+    },
+    {
+      "log": "scalar-v2.log",
+      "exit": 1
+    },
+    {
+      "log": "scalar-v3.log",
+      "exit": 0
+    }
+  ],
+  "make_check": {
+    "exit": 2,
+    "pid": 129421,
+    "started": "2026-12-06T17:30:03Z",
+    "finished": "2026-12-06T17:30:06Z",
+    "log": "/workspaces/kprog-raw/formal229/make-check.log"
+  },
+  "next_obligation": {
+    "file": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriteTag20.lean",
+    "line": 55,
+    "column": 8,
+    "theorem": "reader_source",
+    "secondary_location": "62:80"
+  },
+  "background_jobs": []
+}
