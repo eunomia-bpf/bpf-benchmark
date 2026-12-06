@@ -114,7 +114,8 @@ private theorem offset_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k :
     ∃ count reached, InternalRun ge count (.State procedure offset k e le memory)
       (.State procedure .Sskip k e reached memory) ∧
       (reached.get ___a64_mrt_off__2,reached.get ___a64_load_value,reached.get ___a64_l_width__4) =
-        (some (CC.Val.Vlong (0#64)),le.get ___a64_load_value,le.get ___a64_l_width__4) := by run_tac proveOffset
+        (some (CC.Val.Vlong (0#64)),le.get ___a64_load_value,le.get ___a64_l_width__4) ∧
+      reached.get ___a64_load_fault = le.get ___a64_load_fault := by run_tac proveOffset
 private theorem enterSeq (a b : CC.Stmt) (k : CC.Cont) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     InternalRun ge 1 (.State procedure (.Ssequence a b) k e le memory) (.State procedure a (.Kseq b k) e le memory) :=
   .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
@@ -128,15 +129,16 @@ private theorem add_source : addOff = .Sset ___a64_mrt_off__2
 /-- Leave the ORIGINAL data-read loop and execute the ORIGINAL metadata address
 setup on the actual post-copy heap. The source derives zero metadata offset and
 preserves both the loaded value and the live width before its next real tag read. -/
-theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
+theorem execute_observed (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
     ∃ count reached, InternalRun ge count (.State procedure .Sskip (afterRead k) e le memory)
       (.State procedure tag (continuation k) e reached memory) ∧
       (reached.get ___a64_mrt_off__2,reached.get ___a64_load_value,reached.get ___a64_l_width__4) =
-        (some (CC.Val.Vlong (0#64)),le.get ___a64_load_value,le.get ___a64_l_width__4) := by
+        (some (CC.Val.Vlong (0#64)),le.get ___a64_load_value,le.get ___a64_l_width__4) ∧
+      reached.get ___a64_load_fault = le.get ___a64_load_fault := by
   let bodyK := CC.Cont.Kloop1 metadataBody .Sbreak (.Kseq writer k)
   let afterOff := CC.Stmt.Ssequence addOff (.Ssequence tag tail)
   let offsetK := CC.Cont.Kseq afterOff bodyK
-  obtain ⟨count,reached,run,observed⟩ := offset_run e le memory offsetK
+  obtain ⟨count,reached,run,observed,fault⟩ := offset_run e le memory offsetK
   have zero : reached.get ___a64_mrt_off__2 = some (CC.Val.Vlong (0#64)) := congrArg Prod.fst observed
   have scalar := congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val => p.2.1) observed
   have width := congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val => p.2.2) observed
@@ -168,8 +170,18 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
       (add.trans ((skipSeq (.Ssequence tag tail) bodyK e finish memory).trans
         (enterSeq tag tail bodyK e finish memory))))
   refine ⟨_,finish,lead.trans (run.trans exit),?_⟩
-  exact Prod.ext (CC.PTree.gss _ _ _) (Prod.ext
-    ((CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_mrt_off__2 ≠ ___a64_load_value)).trans scalar)
-    ((CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_mrt_off__2 ≠ ___a64_l_width__4)).trans width))
+  constructor
+  · exact Prod.ext (CC.PTree.gss _ _ _) (Prod.ext
+      ((CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_mrt_off__2 ≠ ___a64_load_value)).trans scalar)
+      ((CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_mrt_off__2 ≠ ___a64_l_width__4)).trans width))
+  · exact (CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_mrt_off__2 ≠ ___a64_load_fault)).trans fault
+
+theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
+    ∃ count reached, InternalRun ge count (.State procedure .Sskip (afterRead k) e le memory)
+      (.State procedure tag (continuation k) e reached memory) ∧
+      (reached.get ___a64_mrt_off__2,reached.get ___a64_load_value,reached.get ___a64_l_width__4) =
+        (some (CC.Val.Vlong (0#64)),le.get ___a64_load_value,le.get ___a64_l_width__4) := by
+  obtain ⟨count,reached,run,observed,_⟩ := execute_observed e le memory k
+  exact ⟨count,reached,run,observed⟩
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteTagPrefix

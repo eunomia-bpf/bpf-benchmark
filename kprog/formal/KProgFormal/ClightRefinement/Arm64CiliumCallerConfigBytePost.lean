@@ -56,6 +56,11 @@ theorem source (k : CC.Cont) :
     Arm64CiliumCallerConfigByteWriterCall.tail k =
       .Kloop1 mainBody .Sbreak (.Kloop1 outerBody .Sbreak
         (.Kseq (.Ssequence (.Sgoto _arm64_l_18) rest) k)) := ⟨rfl,rfl,rfl⟩
+theorem input_fault (le : CC.TempEnv) (cell word target : CC.Block) :
+    (Arm64CiliumCallerConfigByteFaultExit.resultEnv le cell word target).get ___a64_load_fault =
+      some (.Vint (0#32)) := by
+  simp (disch := decide +kernel) only [Arm64CiliumCallerConfigByteFaultExit.resultEnv,CC.PTree.gso,CC.PTree.gss] <;> rfl
+
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
   (le.set _t'777 (.Vlong (0#64))).set ___a64_l_pp__5 (.Vlong (0#64))
 private theorem guard_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
