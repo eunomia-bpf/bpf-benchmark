@@ -1,0 +1,5 @@
+Specialize native RSP reloads at proven stack coordinates
+
+All incoming native contexts must agree on an in-frame RSP coordinate. Preserve the raw read, saved value, scalar and pointer tags, spill normalization and register write order from MOV_LOAD. Tracee P0x74d6 and P0x74da have 33 and 4 incoming predecessors, all at RSP -264. Cell tags remain scalar or map value; no tag is forced.
+
+Design: kprog/docs/design.md requires a faithful ISA interpreter specialized to P, with the same effective address for every memory access. Substitute only proven native stack coordinates before LLVM lowering. Three focused tests pass, including 156 differential saved-value/tag cases and unsupported-coordinate cases.

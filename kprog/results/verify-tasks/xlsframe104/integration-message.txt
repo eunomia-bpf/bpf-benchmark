@@ -1,0 +1,5 @@
+Keep existing native capture and fusion order before fixed reloads
+
+Emit the fixed-coordinate stack arm at the ordinary operation point, after existing capture, cap and component handling. Keep the native label and post-operation annotations in their established order.
+
+Design: kprog/docs/design.md requires faithful specialization of native operations; coordinate substitution preserves the surrounding operation ordering.
