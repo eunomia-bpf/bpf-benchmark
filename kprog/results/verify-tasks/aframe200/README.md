@@ -1,0 +1,19 @@
+aframe200: stack-tag word update captures removed; candidate ec670c551a committed, not landed.
+
+Restored chain on master 5d044b5d1e, oldest first: cfef409f8d, 2651e9ca7c, 0f26ae8511, c5fd254ad1, 2d5654d3cb, c6b44ce2f4, 58e185dfbc. New production commit ec670c551a directly performs the same volatile tag-word read/write, removing the per-expansion __tp pointer and __tv value captures. The selected word, byte-tag shift, sibling-nibble arithmetic and access order remain the same. Design sentence: design.md 按程序特化 step 2, simulator 在编译期针对这份数据做特化。由于从编译器的视角看指令数组是常量.
+
+Predecessor d6b217dda8 diagnostic completed: 397152 allocations, 4134004 entry instructions; promotion exit 134, peak 6186836 KiB, last pass PromotePass. The target allocation family has 9078 __tp and 9078 __tv captures. Its production failure locus was generated line 81691, stack-tag maintenance at verifier_range_shaping.h:201.
+
+Focused O0/O2: 163840 cases agree in each build, with dynamic index/tag side effects and constant special words. The test uses a portable equivalent of the existing zero-mask asm for host execution. Unmodified BPF asm is used for the object comparison. Focused BPF instructions and all 598 BTF bytes agree. Frontend allocations 83 -> 63; instructions 1590 -> 1515.
+
+Production ec670c551a, post-5VMIVk: generation error after 75.8 s, peak 6114568 KiB under the 6291456 KiB address-space bound; LLVM frontend out of memory, no B. Active generated line 82760 is a 32-bit immediate move to X9, reaching raw register-read expansion at arm64_sim_local_bpf.h:454:36. instruction-evidence.json records the full spelling chain.
+
+Diagnostic ec670c551a: preprocess, g0 frontend and state simplification succeeded. Frontend peak 5101840 KiB. Allocations 397152 -> 378878; entry instructions 4134004 -> 4119717. Neither __tp nor __tv remains in the top allocation families. Largest remaining families: %tmp 20768, __a64_l_next 10389, __a64_read_value 8962, __a64_read_tag 8962, __a64_mat_value 8165. This diagnostic keeps g0 intermediates only and produces no B.
+
+Counts before -> after (retained coordinator census at the prompt's a9396ba5e1; no refresh): bcc 23/23 -> 23/23; cilium 28/28 -> 28/28; katran 1/1 -> 1/1; otel 6/13 -> 6/13; tetragon 66/115 -> 66/115; tracee 139/169 -> 139/169; total 263/349 -> 263/349.
+Named cohort: 20, Tracee 13 and OTel 7, still without B. No B comparisons, claims, loads, new verdicts or landing. Accepted retained requests were not generated or loaded.
+
+Background diagnostic PID 221654 (measure-candidate.sh), expected finish by 2026-12-06T12:59:00Z, writes /workspaces/kprog-raw/aframe200/{measurement.rc,phases.tsv,promotion.log,promotion.time}. Each compiler process uses the 6 GiB bound. The saved worktree is /workspaces/kprog-raw/worktrees-saved/kprog-aframe200-20261206T125451Z; no worktree remains.
+
+Exact next step: Read /workspaces/kprog-raw/aframe200/{measurement.rc,phases.tsv,promotion.time,promotion.log} once when PID 221654 exits. The source is no longer needed by that diagnostic and the worktree is saved and removed. Restore the eight-commit chain ending ec670c551a on current master through wt.sh in the continuation. Reduce the remaining measured register-read/write captures: the histogram has %tmp 20768 and __a64_l_next 10389, while production generated line 82760 (32-bit immediate move to X9) reaches arm64_sim_local_bpf.h:454:36 through the raw register-read branch. Check focused O0/O2 agreement and BTF metadata, then measure the new production frontend once under 6 GiB. Do not repeat this candidate. If bounded, generate only the eligible named requests, compare the two retained refused B with bsame.py, claim each changed B and load each reserved B once in the 16 GiB guest outside generation limits; land when named requests gain.
+Blocker: production frontend memory bound. Promotion diagnostic remains running; the production failure and current allocation histogram are complete.

@@ -1,0 +1,187 @@
+{
+  "request": "post-5VMIVk",
+  "source_commit": "ec670c551a",
+  "production": {
+    "status": "generation error",
+    "seconds": 75.8,
+    "peak_kib": 6114568,
+    "failure": "LLVM ERROR: out of memory",
+    "compiler_returncode": 1,
+    "generated_line": 82760,
+    "generated_instruction": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_IMM, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, 0, 27900ULL);",
+    "spelling_loci": [
+      "/var/tmp/kprog-worktrees/kprog-aframe200/kprog/arm64/arm64_sim_local_bpf.h:3028:29",
+      "/var/tmp/kprog-worktrees/kprog-aframe200/kprog/arm64/arm64_sim_direct.h:17:4",
+      "/var/tmp/kprog-worktrees/kprog-aframe200/kprog/arm64/arm64_sim_direct.h:24:11",
+      "/var/tmp/kprog-worktrees/kprog-aframe200/kprog/arm64/../formal/generated/arm64_imm_operand.h:41:3",
+      "/var/tmp/kprog-worktrees/kprog-aframe200/kprog/arm64/../formal/generated/arm64_imm_operand.h:24:5",
+      "/var/tmp/kprog-worktrees/kprog-aframe200/kprog/arm64/arm64_sim_local_bpf.h:525:2",
+      "/var/tmp/kprog-worktrees/kprog-aframe200/kprog/arm64/arm64_sim_local_bpf.h:515:4",
+      "/var/tmp/kprog-worktrees/kprog-aframe200/kprog/arm64/arm64_sim_local_bpf.h:453:4",
+      "/var/tmp/kprog-worktrees/kprog-aframe200/kprog/arm64/arm64_sim_local_bpf.h:454:36"
+    ]
+  },
+  "predecessor_diagnostic": {
+    "source_commit": "d6b217dda8",
+    "allocations": 397152,
+    "entry_instructions": 4134004,
+    "promotion_status": 134,
+    "promotion_peak_kib": 6186836,
+    "last_pass": "PromotePass",
+    "removed_family": {
+      "__tp": 9078,
+      "__tv": 9078
+    }
+  },
+  "focused_unit": {
+    "parent": {
+      "O0": "163840 6053051838974105600",
+      "O2": "163840 6053051838974105600",
+      "btf": {
+        "sha256": "38ac3dcef4c2ba7b416d76d9036686d5e5df78f0c16cfcda26df511c0682f3ff",
+        "bytes": 598
+      },
+      "instructions_sha256": "8c1ac42ec4888d9bde74dc0be388942dc095d3d814a38e1bfa3c7b236fd1e737",
+      "frontend": {
+        "instructions": 1590,
+        "allocations": 83
+      }
+    },
+    "candidate": {
+      "O0": "163840 6053051838974105600",
+      "O2": "163840 6053051838974105600",
+      "btf": {
+        "sha256": "38ac3dcef4c2ba7b416d76d9036686d5e5df78f0c16cfcda26df511c0682f3ff",
+        "bytes": 598
+      },
+      "instructions_sha256": "8c1ac42ec4888d9bde74dc0be388942dc095d3d814a38e1bfa3c7b236fd1e737",
+      "frontend": {
+        "instructions": 1515,
+        "allocations": 63
+      }
+    }
+  },
+  "current_diagnostic": {
+    "request": "post-5VMIVk",
+    "source_commit": "ec670c551a",
+    "debug_mode": "g0 diagnostic, not B",
+    "instructions": {
+      "alloca": 378878,
+      "store": 799294,
+      "call": 197509,
+      "load": 835721,
+      "and": 93264,
+      "trunc": 44555,
+      "zext": 187307,
+      "sub": 75068,
+      "mul": 63156,
+      "icmp": 299022,
+      "br": 580390,
+      "switch": 45755,
+      "add": 92787,
+      "select": 124917,
+      "inttoptr": 4187,
+      "ptrtoint": 17614,
+      "getelementptr": 71183,
+      "xor": 50847,
+      "or": 52737,
+      "lshr": 58701,
+      "phi": 21105,
+      "shl": 13086,
+      "extractvalue": 10096,
+      "sext": 2473,
+      "callbr": 393,
+      "ret": 5
+    },
+    "allocations": 378878,
+    "allocation_names": [
+      [
+        "%tmp",
+        20768
+      ],
+      [
+        "%__a64_l_next",
+        10389
+      ],
+      [
+        "%__a64_read_value",
+        8962
+      ],
+      [
+        "%__a64_read_tag",
+        8962
+      ],
+      [
+        "%__a64_mat_value",
+        8165
+      ],
+      [
+        "%__a64_mat_tag",
+        8165
+      ],
+      [
+        "%__a64_mat_base",
+        8165
+      ],
+      [
+        "%__a64_read_result",
+        6630
+      ],
+      [
+        "%__a64_mbo_has_index",
+        6000
+      ],
+      [
+        "%__a64_mbo_imm",
+        6000
+      ],
+      [
+        "%__a64_mbo_index",
+        6000
+      ],
+      [
+        "%__kprog_a64_bl_lane",
+        5967
+      ],
+      [
+        "%__kprog_a64_bl_value",
+        5967
+      ],
+      [
+        "%__kprog_a64_bl_shift",
+        5967
+      ],
+      [
+        "%__a64_l_width",
+        5960
+      ],
+      [
+        "%__ti",
+        5473
+      ],
+      [
+        "%__ts",
+        5473
+      ],
+      [
+        "%__kprog_a64_lb_addr",
+        4917
+      ],
+      [
+        "%__kprog_a64_lb_width",
+        4917
+      ],
+      [
+        "%__kprog_a64_lb_value",
+        4917
+      ]
+    ],
+    "functions": {
+      "trusted_arm64_arm64_sim_xdp": 4119717,
+      "arm64_width_effective": 7,
+      "arm64_sim_bpf_probe_read_into": 51,
+      "arm64_sim_bpf_probe_load_into": 168,
+      "arm64_sim_bpf_copy_scalar8": 107
+    }
+  }
+}
