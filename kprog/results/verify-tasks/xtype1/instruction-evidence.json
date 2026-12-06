@@ -1,0 +1,1316 @@
+[
+  {
+    "post": "post-GZE1UT",
+    "proof_sha256": "e5944b642d783fbf8c56858ff3fd4a2409a99daacb187a17adcf7c814fd5d09b",
+    "native_instructions": [
+      {
+        "P": "0x1bda",
+        "instruction": "mov    rcx,QWORD PTR [r14+0x7de0]"
+      },
+      {
+        "P": "0x1be1",
+        "instruction": "shr    rcx,0x28"
+      },
+      {
+        "P": "0x1be5",
+        "instruction": "movzx  eax,cl"
+      },
+      {
+        "P": "0x1be8",
+        "instruction": "cmp    eax,0xf"
+      },
+      {
+        "P": "0x1bf3",
+        "instruction": "je     1ed7 <trace_ret_process_vm_writev+0x1ed7>"
+      },
+      {
+        "P": "0x1bf9",
+        "instruction": "movzx  edi,cl"
+      },
+      {
+        "P": "0x1c0f",
+        "instruction": "lea    rbp,[r13+0x98]"
+      },
+      {
+        "P": "0x1c16",
+        "instruction": "mov    r8d,0xa880"
+      },
+      {
+        "P": "0x1c1c",
+        "instruction": "bt     r8,rdi"
+      },
+      {
+        "P": "0x1c20",
+        "instruction": "jae    1c26 <trace_ret_process_vm_writev+0x1c26>"
+      },
+      {
+        "P": "0x1c22",
+        "instruction": "mov    rbp,QWORD PTR [rbp+0x0]"
+      },
+      {
+        "P": "0x1c26",
+        "instruction": "mov    ebx,DWORD PTR [rdx+rcx*4]"
+      },
+      {
+        "P": "0x1c29",
+        "instruction": "test   esi,0x177e"
+      },
+      {
+        "P": "0x1c2f",
+        "instruction": "je     1cd7 <trace_ret_process_vm_writev+0x1cd7>"
+      },
+      {
+        "P": "0x1c35",
+        "instruction": "lea    eax,[rbx-0x6f]"
+      },
+      {
+        "P": "0x1c38",
+        "instruction": "cmp    eax,0xffffff92"
+      },
+      {
+        "P": "0x1c3b",
+        "instruction": "jb     1ed7 <trace_ret_process_vm_writev+0x1ed7>"
+      },
+      {
+        "P": "0x1ca2",
+        "instruction": "mov    rdx,QWORD PTR [rbp+rax*1+0x0]"
+      },
+      {
+        "P": "0x1cab",
+        "instruction": "lea    eax,[rcx+0x8]"
+      },
+      {
+        "P": "0x1cae",
+        "instruction": "add    ecx,0x10"
+      },
+      {
+        "P": "0x1cb5",
+        "instruction": "jbe    1ca0 <trace_ret_process_vm_writev+0x1ca0>"
+      },
+      {
+        "P": "0x1cd7",
+        "instruction": "cmp    eax,0xb"
+      },
+      {
+        "P": "0x1cda",
+        "instruction": "je     1d1c <trace_ret_process_vm_writev+0x1d1c>"
+      },
+      {
+        "P": "0x1ce2",
+        "instruction": "cmp    eax,0xf"
+      },
+      {
+        "P": "0x1ce5",
+        "instruction": "je     1e6e <trace_ret_process_vm_writev+0x1e6e>"
+      },
+      {
+        "P": "0x1ceb",
+        "instruction": "cmp    eax,0xd"
+      },
+      {
+        "P": "0x1cee",
+        "instruction": "jne    1c35 <trace_ret_process_vm_writev+0x1c35>"
+      },
+      {
+        "P": "0x1d65",
+        "instruction": "test   rbp,rbp"
+      },
+      {
+        "P": "0x1d68",
+        "instruction": "jns    1e52 <trace_ret_process_vm_writev+0x1e52>"
+      },
+      {
+        "P": "0x1d6e",
+        "instruction": "test   rbp,rbp"
+      },
+      {
+        "P": "0x1d71",
+        "instruction": "jns    1e87 <trace_ret_process_vm_writev+0x1e87>"
+      },
+      {
+        "P": "0x1d77",
+        "instruction": "xor    ecx,ecx"
+      },
+      {
+        "P": "0x1d79",
+        "instruction": "cmp    rcx,0xfff"
+      },
+      {
+        "P": "0x1d80",
+        "instruction": "je     1e91 <trace_ret_process_vm_writev+0x1e91>"
+      },
+      {
+        "P": "0x1d86",
+        "instruction": "lea    rax,[rcx+0x1]"
+      },
+      {
+        "P": "0x1d8a",
+        "instruction": "movzx  edx,BYTE PTR [rbp+rcx*1+0x0]"
+      },
+      {
+        "P": "0x1d95",
+        "instruction": "test   dl,dl"
+      },
+      {
+        "P": "0x1d97",
+        "instruction": "jne    1d79 <trace_ret_process_vm_writev+0x1d79>"
+      }
+    ],
+    "proof_matches_baseline": true,
+    "table": [
+      0,
+      4,
+      4,
+      8,
+      8,
+      2,
+      1,
+      8,
+      0,
+      8,
+      0,
+      0,
+      0,
+      2,
+      88,
+      0
+    ],
+    "type11": {
+      "dereference_bit": 1,
+      "fixed_copy_bit": 0,
+      "pointer_load": "P0x1c22",
+      "dispatch": "P0x1cd7/1cda",
+      "loop_index_interval": [
+        0,
+        4094
+      ],
+      "source_extent_established": false,
+      "source_fact": "The map word loaded at P0x1c22 has no declared pointee extent; P0x1d65/1d6e test its sign."
+    },
+    "type14": {
+      "dereference_bit": 0,
+      "fixed_copy_bit": 0,
+      "size": 88,
+      "source_map_offset": 152,
+      "source_map_size": 200,
+      "first_excess_index": 48,
+      "read_width": 8,
+      "read": "P0x1ca2"
+    },
+    "earlier_dispatch": {
+      "21610": {
+        "R0": "map_value(map=task_info_map,ks=4,vs=200,off=152)",
+        "R1": "0",
+        "R5": "6",
+        "R6": "scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))",
+        "R8": "scalar(id=237,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))"
+      },
+      "21995": {
+        "R0": "map_value(map=task_info_map,ks=4,vs=200,off=152)",
+        "R1": "map_value(map=.rodata.native.,ks=4,vs=64)",
+        "R5": "6",
+        "R6": "scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))",
+        "R8": "11"
+      }
+    },
+    "retained_source_commit": "905709daa97d3c55e02658cb986ebb873f1df3b6",
+    "retained_B": "/workspaces/kprog-raw/xtable2/interval-domain/gen/x86_kvm_corpus_20261201_143829_608812-post-GZE1UT/trusted_x86.bpf.o",
+    "retained_verdict": "refused",
+    "retained_log": "/workspaces/kprog-raw/xtable2/interval-domain/load-001/x86_kvm_corpus_20261201_143829_608812-post-GZE1UT.log.gz"
+  },
+  {
+    "post": "post-Gx7hFK",
+    "proof_sha256": "13d07ded1823da9862eec9b802e776b3c1b49ed950a3d8300050abeee9ba35f0",
+    "native_instructions": [
+      {
+        "P": "0x1bda",
+        "instruction": "mov    rcx,QWORD PTR [r14+0x7de0]"
+      },
+      {
+        "P": "0x1be1",
+        "instruction": "shr    rcx,0x28"
+      },
+      {
+        "P": "0x1be5",
+        "instruction": "movzx  eax,cl"
+      },
+      {
+        "P": "0x1be8",
+        "instruction": "cmp    eax,0xf"
+      },
+      {
+        "P": "0x1bf3",
+        "instruction": "je     1ed7 <trace_ret_dup2+0x1ed7>"
+      },
+      {
+        "P": "0x1bf9",
+        "instruction": "movzx  edi,cl"
+      },
+      {
+        "P": "0x1c0f",
+        "instruction": "lea    rbp,[r13+0x98]"
+      },
+      {
+        "P": "0x1c16",
+        "instruction": "mov    r8d,0xa880"
+      },
+      {
+        "P": "0x1c1c",
+        "instruction": "bt     r8,rdi"
+      },
+      {
+        "P": "0x1c20",
+        "instruction": "jae    1c26 <trace_ret_dup2+0x1c26>"
+      },
+      {
+        "P": "0x1c22",
+        "instruction": "mov    rbp,QWORD PTR [rbp+0x0]"
+      },
+      {
+        "P": "0x1c26",
+        "instruction": "mov    ebx,DWORD PTR [rdx+rcx*4]"
+      },
+      {
+        "P": "0x1c29",
+        "instruction": "test   esi,0x177e"
+      },
+      {
+        "P": "0x1c2f",
+        "instruction": "je     1cd7 <trace_ret_dup2+0x1cd7>"
+      },
+      {
+        "P": "0x1c35",
+        "instruction": "lea    eax,[rbx-0x6f]"
+      },
+      {
+        "P": "0x1c38",
+        "instruction": "cmp    eax,0xffffff92"
+      },
+      {
+        "P": "0x1c3b",
+        "instruction": "jb     1ed7 <trace_ret_dup2+0x1ed7>"
+      },
+      {
+        "P": "0x1ca2",
+        "instruction": "mov    rdx,QWORD PTR [rbp+rax*1+0x0]"
+      },
+      {
+        "P": "0x1cab",
+        "instruction": "lea    eax,[rcx+0x8]"
+      },
+      {
+        "P": "0x1cae",
+        "instruction": "add    ecx,0x10"
+      },
+      {
+        "P": "0x1cb5",
+        "instruction": "jbe    1ca0 <trace_ret_dup2+0x1ca0>"
+      },
+      {
+        "P": "0x1cd7",
+        "instruction": "cmp    eax,0xb"
+      },
+      {
+        "P": "0x1cda",
+        "instruction": "je     1d1c <trace_ret_dup2+0x1d1c>"
+      },
+      {
+        "P": "0x1ce2",
+        "instruction": "cmp    eax,0xf"
+      },
+      {
+        "P": "0x1ce5",
+        "instruction": "je     1e6e <trace_ret_dup2+0x1e6e>"
+      },
+      {
+        "P": "0x1ceb",
+        "instruction": "cmp    eax,0xd"
+      },
+      {
+        "P": "0x1cee",
+        "instruction": "jne    1c35 <trace_ret_dup2+0x1c35>"
+      },
+      {
+        "P": "0x1d65",
+        "instruction": "test   rbp,rbp"
+      },
+      {
+        "P": "0x1d68",
+        "instruction": "jns    1e52 <trace_ret_dup2+0x1e52>"
+      },
+      {
+        "P": "0x1d6e",
+        "instruction": "test   rbp,rbp"
+      },
+      {
+        "P": "0x1d71",
+        "instruction": "jns    1e87 <trace_ret_dup2+0x1e87>"
+      },
+      {
+        "P": "0x1d77",
+        "instruction": "xor    ecx,ecx"
+      },
+      {
+        "P": "0x1d79",
+        "instruction": "cmp    rcx,0xfff"
+      },
+      {
+        "P": "0x1d80",
+        "instruction": "je     1e91 <trace_ret_dup2+0x1e91>"
+      },
+      {
+        "P": "0x1d86",
+        "instruction": "lea    rax,[rcx+0x1]"
+      },
+      {
+        "P": "0x1d8a",
+        "instruction": "movzx  edx,BYTE PTR [rbp+rcx*1+0x0]"
+      },
+      {
+        "P": "0x1d95",
+        "instruction": "test   dl,dl"
+      },
+      {
+        "P": "0x1d97",
+        "instruction": "jne    1d79 <trace_ret_dup2+0x1d79>"
+      }
+    ],
+    "proof_matches_baseline": true,
+    "table": [
+      0,
+      4,
+      4,
+      8,
+      8,
+      2,
+      1,
+      8,
+      0,
+      8,
+      0,
+      0,
+      0,
+      2,
+      88,
+      0
+    ],
+    "type11": {
+      "dereference_bit": 1,
+      "fixed_copy_bit": 0,
+      "pointer_load": "P0x1c22",
+      "dispatch": "P0x1cd7/1cda",
+      "loop_index_interval": [
+        0,
+        4094
+      ],
+      "source_extent_established": false,
+      "source_fact": "The map word loaded at P0x1c22 has no declared pointee extent; P0x1d65/1d6e test its sign."
+    },
+    "type14": {
+      "dereference_bit": 0,
+      "fixed_copy_bit": 0,
+      "size": 88,
+      "source_map_offset": 152,
+      "source_map_size": 200,
+      "first_excess_index": 48,
+      "read_width": 8,
+      "read": "P0x1ca2"
+    },
+    "earlier_dispatch": {
+      "21610": {
+        "R0": "map_value(map=task_info_map,ks=4,vs=200,off=152)",
+        "R1": "0",
+        "R5": "6",
+        "R6": "scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))",
+        "R8": "scalar(id=237,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))"
+      },
+      "21995": {
+        "R0": "map_value(map=task_info_map,ks=4,vs=200,off=152)",
+        "R1": "map_value(map=.rodata.native.,ks=4,vs=64)",
+        "R5": "6",
+        "R6": "scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))",
+        "R8": "11"
+      }
+    },
+    "retained_source_commit": "905709daa97d3c55e02658cb986ebb873f1df3b6",
+    "retained_B": "/workspaces/kprog-raw/xtable2/interval-domain/gen/x86_kvm_corpus_20261201_143829_608812-post-Gx7hFK/trusted_x86.bpf.o",
+    "retained_verdict": "refused",
+    "retained_log": "/workspaces/kprog-raw/xtable2/interval-domain/load-001/x86_kvm_corpus_20261201_143829_608812-post-Gx7hFK.log.gz"
+  },
+  {
+    "post": "post-ei9IjK",
+    "proof_sha256": "40b2b9640733ffc3259886f64033e0df08009fab97e30126d15f6b27b528db2a",
+    "native_instructions": [
+      {
+        "P": "0x1bda",
+        "instruction": "mov    rcx,QWORD PTR [r14+0x7de0]"
+      },
+      {
+        "P": "0x1be1",
+        "instruction": "shr    rcx,0x28"
+      },
+      {
+        "P": "0x1be5",
+        "instruction": "movzx  eax,cl"
+      },
+      {
+        "P": "0x1be8",
+        "instruction": "cmp    eax,0xf"
+      },
+      {
+        "P": "0x1bf3",
+        "instruction": "je     1ed7 <trace_ret_ptrace+0x1ed7>"
+      },
+      {
+        "P": "0x1bf9",
+        "instruction": "movzx  edi,cl"
+      },
+      {
+        "P": "0x1c0f",
+        "instruction": "lea    rbp,[r13+0x98]"
+      },
+      {
+        "P": "0x1c16",
+        "instruction": "mov    r8d,0xa880"
+      },
+      {
+        "P": "0x1c1c",
+        "instruction": "bt     r8,rdi"
+      },
+      {
+        "P": "0x1c20",
+        "instruction": "jae    1c26 <trace_ret_ptrace+0x1c26>"
+      },
+      {
+        "P": "0x1c22",
+        "instruction": "mov    rbp,QWORD PTR [rbp+0x0]"
+      },
+      {
+        "P": "0x1c26",
+        "instruction": "mov    ebx,DWORD PTR [rdx+rcx*4]"
+      },
+      {
+        "P": "0x1c29",
+        "instruction": "test   esi,0x177e"
+      },
+      {
+        "P": "0x1c2f",
+        "instruction": "je     1cd7 <trace_ret_ptrace+0x1cd7>"
+      },
+      {
+        "P": "0x1c35",
+        "instruction": "lea    eax,[rbx-0x6f]"
+      },
+      {
+        "P": "0x1c38",
+        "instruction": "cmp    eax,0xffffff92"
+      },
+      {
+        "P": "0x1c3b",
+        "instruction": "jb     1ed7 <trace_ret_ptrace+0x1ed7>"
+      },
+      {
+        "P": "0x1ca2",
+        "instruction": "mov    rdx,QWORD PTR [rbp+rax*1+0x0]"
+      },
+      {
+        "P": "0x1cab",
+        "instruction": "lea    eax,[rcx+0x8]"
+      },
+      {
+        "P": "0x1cae",
+        "instruction": "add    ecx,0x10"
+      },
+      {
+        "P": "0x1cb5",
+        "instruction": "jbe    1ca0 <trace_ret_ptrace+0x1ca0>"
+      },
+      {
+        "P": "0x1cd7",
+        "instruction": "cmp    eax,0xb"
+      },
+      {
+        "P": "0x1cda",
+        "instruction": "je     1d1c <trace_ret_ptrace+0x1d1c>"
+      },
+      {
+        "P": "0x1ce2",
+        "instruction": "cmp    eax,0xf"
+      },
+      {
+        "P": "0x1ce5",
+        "instruction": "je     1e6e <trace_ret_ptrace+0x1e6e>"
+      },
+      {
+        "P": "0x1ceb",
+        "instruction": "cmp    eax,0xd"
+      },
+      {
+        "P": "0x1cee",
+        "instruction": "jne    1c35 <trace_ret_ptrace+0x1c35>"
+      },
+      {
+        "P": "0x1d65",
+        "instruction": "test   rbp,rbp"
+      },
+      {
+        "P": "0x1d68",
+        "instruction": "jns    1e52 <trace_ret_ptrace+0x1e52>"
+      },
+      {
+        "P": "0x1d6e",
+        "instruction": "test   rbp,rbp"
+      },
+      {
+        "P": "0x1d71",
+        "instruction": "jns    1e87 <trace_ret_ptrace+0x1e87>"
+      },
+      {
+        "P": "0x1d77",
+        "instruction": "xor    ecx,ecx"
+      },
+      {
+        "P": "0x1d79",
+        "instruction": "cmp    rcx,0xfff"
+      },
+      {
+        "P": "0x1d80",
+        "instruction": "je     1e91 <trace_ret_ptrace+0x1e91>"
+      },
+      {
+        "P": "0x1d86",
+        "instruction": "lea    rax,[rcx+0x1]"
+      },
+      {
+        "P": "0x1d8a",
+        "instruction": "movzx  edx,BYTE PTR [rbp+rcx*1+0x0]"
+      },
+      {
+        "P": "0x1d95",
+        "instruction": "test   dl,dl"
+      },
+      {
+        "P": "0x1d97",
+        "instruction": "jne    1d79 <trace_ret_ptrace+0x1d79>"
+      }
+    ],
+    "proof_matches_baseline": true,
+    "table": [
+      0,
+      4,
+      4,
+      8,
+      8,
+      2,
+      1,
+      8,
+      0,
+      8,
+      0,
+      0,
+      0,
+      2,
+      88,
+      0
+    ],
+    "type11": {
+      "dereference_bit": 1,
+      "fixed_copy_bit": 0,
+      "pointer_load": "P0x1c22",
+      "dispatch": "P0x1cd7/1cda",
+      "loop_index_interval": [
+        0,
+        4094
+      ],
+      "source_extent_established": false,
+      "source_fact": "The map word loaded at P0x1c22 has no declared pointee extent; P0x1d65/1d6e test its sign."
+    },
+    "type14": {
+      "dereference_bit": 0,
+      "fixed_copy_bit": 0,
+      "size": 88,
+      "source_map_offset": 152,
+      "source_map_size": 200,
+      "first_excess_index": 48,
+      "read_width": 8,
+      "read": "P0x1ca2"
+    },
+    "earlier_dispatch": {
+      "21610": {
+        "R0": "map_value(map=task_info_map,ks=4,vs=200,off=152)",
+        "R1": "0",
+        "R5": "6",
+        "R6": "scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))",
+        "R8": "scalar(id=237,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))"
+      },
+      "21995": {
+        "R0": "map_value(map=task_info_map,ks=4,vs=200,off=152)",
+        "R1": "map_value(map=.rodata.native.,ks=4,vs=64)",
+        "R5": "6",
+        "R6": "scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))",
+        "R8": "11"
+      }
+    },
+    "retained_source_commit": "905709daa97d3c55e02658cb986ebb873f1df3b6",
+    "retained_B": "/workspaces/kprog-raw/xtable2/interval-domain/gen/x86_kvm_corpus_20261201_143829_608812-post-ei9IjK/trusted_x86.bpf.o",
+    "retained_verdict": "refused",
+    "retained_log": "/workspaces/kprog-raw/xtable2/interval-domain/load-001/x86_kvm_corpus_20261201_143829_608812-post-ei9IjK.log.gz"
+  },
+  {
+    "post": "post-fQC7PG",
+    "proof_sha256": "955cdd75f71a156b5e994c36792a85bf6492fb6b7420cfad7172def07db8d036",
+    "native_instructions": [
+      {
+        "P": "0x1bda",
+        "instruction": "mov    rcx,QWORD PTR [r14+0x7de0]"
+      },
+      {
+        "P": "0x1be1",
+        "instruction": "shr    rcx,0x28"
+      },
+      {
+        "P": "0x1be5",
+        "instruction": "movzx  eax,cl"
+      },
+      {
+        "P": "0x1be8",
+        "instruction": "cmp    eax,0xf"
+      },
+      {
+        "P": "0x1bf3",
+        "instruction": "je     1ed7 <trace_ret_dup3+0x1ed7>"
+      },
+      {
+        "P": "0x1bf9",
+        "instruction": "movzx  edi,cl"
+      },
+      {
+        "P": "0x1c0f",
+        "instruction": "lea    rbp,[r13+0x98]"
+      },
+      {
+        "P": "0x1c16",
+        "instruction": "mov    r8d,0xa880"
+      },
+      {
+        "P": "0x1c1c",
+        "instruction": "bt     r8,rdi"
+      },
+      {
+        "P": "0x1c20",
+        "instruction": "jae    1c26 <trace_ret_dup3+0x1c26>"
+      },
+      {
+        "P": "0x1c22",
+        "instruction": "mov    rbp,QWORD PTR [rbp+0x0]"
+      },
+      {
+        "P": "0x1c26",
+        "instruction": "mov    ebx,DWORD PTR [rdx+rcx*4]"
+      },
+      {
+        "P": "0x1c29",
+        "instruction": "test   esi,0x177e"
+      },
+      {
+        "P": "0x1c2f",
+        "instruction": "je     1cd7 <trace_ret_dup3+0x1cd7>"
+      },
+      {
+        "P": "0x1c35",
+        "instruction": "lea    eax,[rbx-0x6f]"
+      },
+      {
+        "P": "0x1c38",
+        "instruction": "cmp    eax,0xffffff92"
+      },
+      {
+        "P": "0x1c3b",
+        "instruction": "jb     1ed7 <trace_ret_dup3+0x1ed7>"
+      },
+      {
+        "P": "0x1ca2",
+        "instruction": "mov    rdx,QWORD PTR [rbp+rax*1+0x0]"
+      },
+      {
+        "P": "0x1cab",
+        "instruction": "lea    eax,[rcx+0x8]"
+      },
+      {
+        "P": "0x1cae",
+        "instruction": "add    ecx,0x10"
+      },
+      {
+        "P": "0x1cb5",
+        "instruction": "jbe    1ca0 <trace_ret_dup3+0x1ca0>"
+      },
+      {
+        "P": "0x1cd7",
+        "instruction": "cmp    eax,0xb"
+      },
+      {
+        "P": "0x1cda",
+        "instruction": "je     1d1c <trace_ret_dup3+0x1d1c>"
+      },
+      {
+        "P": "0x1ce2",
+        "instruction": "cmp    eax,0xf"
+      },
+      {
+        "P": "0x1ce5",
+        "instruction": "je     1e6e <trace_ret_dup3+0x1e6e>"
+      },
+      {
+        "P": "0x1ceb",
+        "instruction": "cmp    eax,0xd"
+      },
+      {
+        "P": "0x1cee",
+        "instruction": "jne    1c35 <trace_ret_dup3+0x1c35>"
+      },
+      {
+        "P": "0x1d65",
+        "instruction": "test   rbp,rbp"
+      },
+      {
+        "P": "0x1d68",
+        "instruction": "jns    1e52 <trace_ret_dup3+0x1e52>"
+      },
+      {
+        "P": "0x1d6e",
+        "instruction": "test   rbp,rbp"
+      },
+      {
+        "P": "0x1d71",
+        "instruction": "jns    1e87 <trace_ret_dup3+0x1e87>"
+      },
+      {
+        "P": "0x1d77",
+        "instruction": "xor    ecx,ecx"
+      },
+      {
+        "P": "0x1d79",
+        "instruction": "cmp    rcx,0xfff"
+      },
+      {
+        "P": "0x1d80",
+        "instruction": "je     1e91 <trace_ret_dup3+0x1e91>"
+      },
+      {
+        "P": "0x1d86",
+        "instruction": "lea    rax,[rcx+0x1]"
+      },
+      {
+        "P": "0x1d8a",
+        "instruction": "movzx  edx,BYTE PTR [rbp+rcx*1+0x0]"
+      },
+      {
+        "P": "0x1d95",
+        "instruction": "test   dl,dl"
+      },
+      {
+        "P": "0x1d97",
+        "instruction": "jne    1d79 <trace_ret_dup3+0x1d79>"
+      }
+    ],
+    "proof_matches_baseline": true,
+    "table": [
+      0,
+      4,
+      4,
+      8,
+      8,
+      2,
+      1,
+      8,
+      0,
+      8,
+      0,
+      0,
+      0,
+      2,
+      88,
+      0
+    ],
+    "type11": {
+      "dereference_bit": 1,
+      "fixed_copy_bit": 0,
+      "pointer_load": "P0x1c22",
+      "dispatch": "P0x1cd7/1cda",
+      "loop_index_interval": [
+        0,
+        4094
+      ],
+      "source_extent_established": false,
+      "source_fact": "The map word loaded at P0x1c22 has no declared pointee extent; P0x1d65/1d6e test its sign."
+    },
+    "type14": {
+      "dereference_bit": 0,
+      "fixed_copy_bit": 0,
+      "size": 88,
+      "source_map_offset": 152,
+      "source_map_size": 200,
+      "first_excess_index": 48,
+      "read_width": 8,
+      "read": "P0x1ca2"
+    },
+    "earlier_dispatch": {
+      "21610": {
+        "R0": "map_value(map=task_info_map,ks=4,vs=200,off=152)",
+        "R1": "0",
+        "R5": "6",
+        "R6": "scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))",
+        "R8": "scalar(id=237,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))"
+      },
+      "21995": {
+        "R0": "map_value(map=task_info_map,ks=4,vs=200,off=152)",
+        "R1": "map_value(map=.rodata.native.,ks=4,vs=64)",
+        "R5": "6",
+        "R6": "scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))",
+        "R8": "11"
+      }
+    },
+    "retained_source_commit": "905709daa97d3c55e02658cb986ebb873f1df3b6",
+    "retained_B": "/workspaces/kprog-raw/xtable2/interval-domain/gen/x86_kvm_corpus_20261201_143829_608812-post-fQC7PG/trusted_x86.bpf.o",
+    "retained_verdict": "refused",
+    "retained_log": "/workspaces/kprog-raw/xtable2/interval-domain/load-001/x86_kvm_corpus_20261201_143829_608812-post-fQC7PG.log.gz"
+  },
+  {
+    "post": "post-i1uoaS",
+    "proof_sha256": "daa4c9ea3b9be4d09713a87fe423c29f44caba87c26d1f97811a7ee5f5aeee78",
+    "native_instructions": [
+      {
+        "P": "0x1bda",
+        "instruction": "mov    rcx,QWORD PTR [r14+0x7de0]"
+      },
+      {
+        "P": "0x1be1",
+        "instruction": "shr    rcx,0x28"
+      },
+      {
+        "P": "0x1be5",
+        "instruction": "movzx  eax,cl"
+      },
+      {
+        "P": "0x1be8",
+        "instruction": "cmp    eax,0xf"
+      },
+      {
+        "P": "0x1bf3",
+        "instruction": "je     1ed7 <trace_ret_dup+0x1ed7>"
+      },
+      {
+        "P": "0x1bf9",
+        "instruction": "movzx  edi,cl"
+      },
+      {
+        "P": "0x1c0f",
+        "instruction": "lea    rbp,[r13+0x98]"
+      },
+      {
+        "P": "0x1c16",
+        "instruction": "mov    r8d,0xa880"
+      },
+      {
+        "P": "0x1c1c",
+        "instruction": "bt     r8,rdi"
+      },
+      {
+        "P": "0x1c20",
+        "instruction": "jae    1c26 <trace_ret_dup+0x1c26>"
+      },
+      {
+        "P": "0x1c22",
+        "instruction": "mov    rbp,QWORD PTR [rbp+0x0]"
+      },
+      {
+        "P": "0x1c26",
+        "instruction": "mov    ebx,DWORD PTR [rdx+rcx*4]"
+      },
+      {
+        "P": "0x1c29",
+        "instruction": "test   esi,0x177e"
+      },
+      {
+        "P": "0x1c2f",
+        "instruction": "je     1cd7 <trace_ret_dup+0x1cd7>"
+      },
+      {
+        "P": "0x1c35",
+        "instruction": "lea    eax,[rbx-0x6f]"
+      },
+      {
+        "P": "0x1c38",
+        "instruction": "cmp    eax,0xffffff92"
+      },
+      {
+        "P": "0x1c3b",
+        "instruction": "jb     1ed7 <trace_ret_dup+0x1ed7>"
+      },
+      {
+        "P": "0x1ca2",
+        "instruction": "mov    rdx,QWORD PTR [rbp+rax*1+0x0]"
+      },
+      {
+        "P": "0x1cab",
+        "instruction": "lea    eax,[rcx+0x8]"
+      },
+      {
+        "P": "0x1cae",
+        "instruction": "add    ecx,0x10"
+      },
+      {
+        "P": "0x1cb5",
+        "instruction": "jbe    1ca0 <trace_ret_dup+0x1ca0>"
+      },
+      {
+        "P": "0x1cd7",
+        "instruction": "cmp    eax,0xb"
+      },
+      {
+        "P": "0x1cda",
+        "instruction": "je     1d1c <trace_ret_dup+0x1d1c>"
+      },
+      {
+        "P": "0x1ce2",
+        "instruction": "cmp    eax,0xf"
+      },
+      {
+        "P": "0x1ce5",
+        "instruction": "je     1e6e <trace_ret_dup+0x1e6e>"
+      },
+      {
+        "P": "0x1ceb",
+        "instruction": "cmp    eax,0xd"
+      },
+      {
+        "P": "0x1cee",
+        "instruction": "jne    1c35 <trace_ret_dup+0x1c35>"
+      },
+      {
+        "P": "0x1d65",
+        "instruction": "test   rbp,rbp"
+      },
+      {
+        "P": "0x1d68",
+        "instruction": "jns    1e52 <trace_ret_dup+0x1e52>"
+      },
+      {
+        "P": "0x1d6e",
+        "instruction": "test   rbp,rbp"
+      },
+      {
+        "P": "0x1d71",
+        "instruction": "jns    1e87 <trace_ret_dup+0x1e87>"
+      },
+      {
+        "P": "0x1d77",
+        "instruction": "xor    ecx,ecx"
+      },
+      {
+        "P": "0x1d79",
+        "instruction": "cmp    rcx,0xfff"
+      },
+      {
+        "P": "0x1d80",
+        "instruction": "je     1e91 <trace_ret_dup+0x1e91>"
+      },
+      {
+        "P": "0x1d86",
+        "instruction": "lea    rax,[rcx+0x1]"
+      },
+      {
+        "P": "0x1d8a",
+        "instruction": "movzx  edx,BYTE PTR [rbp+rcx*1+0x0]"
+      },
+      {
+        "P": "0x1d95",
+        "instruction": "test   dl,dl"
+      },
+      {
+        "P": "0x1d97",
+        "instruction": "jne    1d79 <trace_ret_dup+0x1d79>"
+      }
+    ],
+    "proof_matches_baseline": true,
+    "table": [
+      0,
+      4,
+      4,
+      8,
+      8,
+      2,
+      1,
+      8,
+      0,
+      8,
+      0,
+      0,
+      0,
+      2,
+      88,
+      0
+    ],
+    "type11": {
+      "dereference_bit": 1,
+      "fixed_copy_bit": 0,
+      "pointer_load": "P0x1c22",
+      "dispatch": "P0x1cd7/1cda",
+      "loop_index_interval": [
+        0,
+        4094
+      ],
+      "source_extent_established": false,
+      "source_fact": "The map word loaded at P0x1c22 has no declared pointee extent; P0x1d65/1d6e test its sign."
+    },
+    "type14": {
+      "dereference_bit": 0,
+      "fixed_copy_bit": 0,
+      "size": 88,
+      "source_map_offset": 152,
+      "source_map_size": 200,
+      "first_excess_index": 48,
+      "read_width": 8,
+      "read": "P0x1ca2"
+    },
+    "earlier_dispatch": {
+      "21610": {
+        "R0": "map_value(map=task_info_map,ks=4,vs=200,off=152)",
+        "R1": "0",
+        "R5": "6",
+        "R6": "scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))",
+        "R8": "scalar(id=237,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))"
+      },
+      "21995": {
+        "R0": "map_value(map=task_info_map,ks=4,vs=200,off=152)",
+        "R1": "map_value(map=.rodata.native.,ks=4,vs=64)",
+        "R5": "6",
+        "R6": "scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))",
+        "R8": "11"
+      }
+    },
+    "retained_source_commit": "905709daa97d3c55e02658cb986ebb873f1df3b6",
+    "retained_B": "/workspaces/kprog-raw/xtable2/interval-domain/gen/x86_kvm_corpus_20261201_143829_608812-post-i1uoaS/trusted_x86.bpf.o",
+    "retained_verdict": "refused",
+    "retained_log": "/workspaces/kprog-raw/xtable2/interval-domain/load-001/x86_kvm_corpus_20261201_143829_608812-post-i1uoaS.log.gz"
+  },
+  {
+    "post": "post-y674rb",
+    "proof_sha256": "5ec0d26435b51f70ff201e4de9a8b29eda32dd92717a5f5347efed45ac72c204",
+    "native_instructions": [
+      {
+        "P": "0x1bda",
+        "instruction": "mov    rcx,QWORD PTR [r14+0x7de0]"
+      },
+      {
+        "P": "0x1be1",
+        "instruction": "shr    rcx,0x28"
+      },
+      {
+        "P": "0x1be5",
+        "instruction": "movzx  eax,cl"
+      },
+      {
+        "P": "0x1be8",
+        "instruction": "cmp    eax,0xf"
+      },
+      {
+        "P": "0x1bf3",
+        "instruction": "je     1ed7 <trace_ret_arch_prctl+0x1ed7>"
+      },
+      {
+        "P": "0x1bf9",
+        "instruction": "movzx  edi,cl"
+      },
+      {
+        "P": "0x1c0f",
+        "instruction": "lea    rbp,[r13+0x98]"
+      },
+      {
+        "P": "0x1c16",
+        "instruction": "mov    r8d,0xa880"
+      },
+      {
+        "P": "0x1c1c",
+        "instruction": "bt     r8,rdi"
+      },
+      {
+        "P": "0x1c20",
+        "instruction": "jae    1c26 <trace_ret_arch_prctl+0x1c26>"
+      },
+      {
+        "P": "0x1c22",
+        "instruction": "mov    rbp,QWORD PTR [rbp+0x0]"
+      },
+      {
+        "P": "0x1c26",
+        "instruction": "mov    ebx,DWORD PTR [rdx+rcx*4]"
+      },
+      {
+        "P": "0x1c29",
+        "instruction": "test   esi,0x177e"
+      },
+      {
+        "P": "0x1c2f",
+        "instruction": "je     1cd7 <trace_ret_arch_prctl+0x1cd7>"
+      },
+      {
+        "P": "0x1c35",
+        "instruction": "lea    eax,[rbx-0x6f]"
+      },
+      {
+        "P": "0x1c38",
+        "instruction": "cmp    eax,0xffffff92"
+      },
+      {
+        "P": "0x1c3b",
+        "instruction": "jb     1ed7 <trace_ret_arch_prctl+0x1ed7>"
+      },
+      {
+        "P": "0x1ca2",
+        "instruction": "mov    rdx,QWORD PTR [rbp+rax*1+0x0]"
+      },
+      {
+        "P": "0x1cab",
+        "instruction": "lea    eax,[rcx+0x8]"
+      },
+      {
+        "P": "0x1cae",
+        "instruction": "add    ecx,0x10"
+      },
+      {
+        "P": "0x1cb5",
+        "instruction": "jbe    1ca0 <trace_ret_arch_prctl+0x1ca0>"
+      },
+      {
+        "P": "0x1cd7",
+        "instruction": "cmp    eax,0xb"
+      },
+      {
+        "P": "0x1cda",
+        "instruction": "je     1d1c <trace_ret_arch_prctl+0x1d1c>"
+      },
+      {
+        "P": "0x1ce2",
+        "instruction": "cmp    eax,0xf"
+      },
+      {
+        "P": "0x1ce5",
+        "instruction": "je     1e6e <trace_ret_arch_prctl+0x1e6e>"
+      },
+      {
+        "P": "0x1ceb",
+        "instruction": "cmp    eax,0xd"
+      },
+      {
+        "P": "0x1cee",
+        "instruction": "jne    1c35 <trace_ret_arch_prctl+0x1c35>"
+      },
+      {
+        "P": "0x1d65",
+        "instruction": "test   rbp,rbp"
+      },
+      {
+        "P": "0x1d68",
+        "instruction": "jns    1e52 <trace_ret_arch_prctl+0x1e52>"
+      },
+      {
+        "P": "0x1d6e",
+        "instruction": "test   rbp,rbp"
+      },
+      {
+        "P": "0x1d71",
+        "instruction": "jns    1e87 <trace_ret_arch_prctl+0x1e87>"
+      },
+      {
+        "P": "0x1d77",
+        "instruction": "xor    ecx,ecx"
+      },
+      {
+        "P": "0x1d79",
+        "instruction": "cmp    rcx,0xfff"
+      },
+      {
+        "P": "0x1d80",
+        "instruction": "je     1e91 <trace_ret_arch_prctl+0x1e91>"
+      },
+      {
+        "P": "0x1d86",
+        "instruction": "lea    rax,[rcx+0x1]"
+      },
+      {
+        "P": "0x1d8a",
+        "instruction": "movzx  edx,BYTE PTR [rbp+rcx*1+0x0]"
+      },
+      {
+        "P": "0x1d95",
+        "instruction": "test   dl,dl"
+      },
+      {
+        "P": "0x1d97",
+        "instruction": "jne    1d79 <trace_ret_arch_prctl+0x1d79>"
+      }
+    ],
+    "proof_matches_baseline": true,
+    "table": [
+      0,
+      4,
+      4,
+      8,
+      8,
+      2,
+      1,
+      8,
+      0,
+      8,
+      0,
+      0,
+      0,
+      2,
+      88,
+      0
+    ],
+    "type11": {
+      "dereference_bit": 1,
+      "fixed_copy_bit": 0,
+      "pointer_load": "P0x1c22",
+      "dispatch": "P0x1cd7/1cda",
+      "loop_index_interval": [
+        0,
+        4094
+      ],
+      "source_extent_established": false,
+      "source_fact": "The map word loaded at P0x1c22 has no declared pointee extent; P0x1d65/1d6e test its sign."
+    },
+    "type14": {
+      "dereference_bit": 0,
+      "fixed_copy_bit": 0,
+      "size": 88,
+      "source_map_offset": 152,
+      "source_map_size": 200,
+      "first_excess_index": 48,
+      "read_width": 8,
+      "read": "P0x1ca2"
+    },
+    "earlier_dispatch": {
+      "21610": {
+        "R0": "map_value(map=task_info_map,ks=4,vs=200,off=152)",
+        "R1": "0",
+        "R5": "6",
+        "R6": "scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))",
+        "R8": "scalar(id=237,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))"
+      },
+      "21995": {
+        "R0": "map_value(map=task_info_map,ks=4,vs=200,off=152)",
+        "R1": "map_value(map=.rodata.native.,ks=4,vs=64)",
+        "R5": "6",
+        "R6": "scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))",
+        "R8": "11"
+      }
+    },
+    "retained_source_commit": "905709daa97d3c55e02658cb986ebb873f1df3b6",
+    "retained_B": "/workspaces/kprog-raw/xtable2/interval-domain/gen/x86_kvm_corpus_20261201_143829_608812-post-y674rb/trusted_x86.bpf.o",
+    "retained_verdict": "refused",
+    "retained_log": "/workspaces/kprog-raw/xtable2/interval-domain/load-001/x86_kvm_corpus_20261201_143829_608812-post-y674rb.log.gz"
+  }
+]
