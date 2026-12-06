@@ -1,0 +1,87 @@
+{
+  "source_commit": "7358d28a0d279cbc6fa29e53e778191aa635efad",
+  "diagnostic": "/workspaces/kprog-raw/agenerr96/analysis-summary.json",
+  "instruction_visits": 593007,
+  "hotspots": [
+    {
+      "B": 26601,
+      "visits": 671,
+      "instruction": "26601: (79) r1 = *(u64 *)(r10 -128)",
+      "mapping": {
+        "B": 26601,
+        "file": "/var/tmp/kprog-tmp/agenerr92/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-08a2416dd62ae471495911591817da05ab0e17fbbfdf03eeefdd69148c8b5996-_m22cxfo/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X20, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 40ULL);",
+        "line": 59199,
+        "section": "kprobe/trusted",
+        "native_label": {
+          "P": "0x4ba4",
+          "line": 59193,
+          "B": 26601
+        },
+        "P": "0x4ba4",
+        "native": "ldr\tx20, [sp, #40]",
+        "mapping_method": "DWARF native label preceding BTF source line"
+      }
+    },
+    {
+      "B": 26602,
+      "visits": 671,
+      "instruction": "26602: (74) w1 >>= 20",
+      "mapping": {
+        "B": 26602,
+        "file": "/var/tmp/kprog-tmp/agenerr92/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-08a2416dd62ae471495911591817da05ab0e17fbbfdf03eeefdd69148c8b5996-_m22cxfo/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X20, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 40ULL);",
+        "line": 59199,
+        "section": "kprobe/trusted",
+        "native_label": {
+          "P": "0x4ba4",
+          "line": 59193,
+          "B": 26601
+        },
+        "P": "0x4ba4",
+        "native": "ldr\tx20, [sp, #40]",
+        "mapping_method": "DWARF native label preceding BTF source line"
+      }
+    },
+    {
+      "B": 26603,
+      "visits": 671,
+      "instruction": "26603: (54) w1 &= 15",
+      "mapping": {
+        "B": 26603,
+        "file": "/var/tmp/kprog-tmp/agenerr92/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-08a2416dd62ae471495911591817da05ab0e17fbbfdf03eeefdd69148c8b5996-_m22cxfo/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X20, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 40ULL);",
+        "line": 59199,
+        "section": "kprobe/trusted",
+        "native_label": {
+          "P": "0x4ba4",
+          "line": 59193,
+          "B": 26601
+        },
+        "P": "0x4ba4",
+        "native": "ldr\tx20, [sp, #40]",
+        "mapping_method": "DWARF native label preceding BTF source line"
+      }
+    },
+    {
+      "B": 26604,
+      "visits": 671,
+      "instruction": "26604: (16) if w1 == 0xb goto pc+6",
+      "mapping": {
+        "B": 26604,
+        "file": "/var/tmp/kprog-tmp/agenerr92/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-08a2416dd62ae471495911591817da05ab0e17fbbfdf03eeefdd69148c8b5996-_m22cxfo/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X20, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 40ULL);",
+        "line": 59199,
+        "section": "kprobe/trusted",
+        "native_label": {
+          "P": "0x4ba4",
+          "line": 59193,
+          "B": 26601
+        },
+        "P": "0x4ba4",
+        "native": "ldr\tx20, [sp, #40]",
+        "mapping_method": "DWARF native label preceding BTF source line"
+      }
+    }
+  ]
+}
