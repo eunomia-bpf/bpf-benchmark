@@ -1,0 +1,59 @@
+{
+  "prior_candidate": "07d32c8bfcfee101a9356647726366752333a5a3",
+  "prior_refusal": {
+    "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA": {
+      "verdict": "refused",
+      "summary": "/workspaces/kprog-raw/atetframe151/results/atetframe151-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz\trefused\tB83475\tinvalid func unknown#-1\tprocessed=12640\tstack=496",
+      "B": 83475,
+      "source": {
+        "B": 83473,
+        "file": "/var/tmp/kprog-tmp/atetframe151/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-7ba6ccb146445aaf8112f76e592667fec4e7aa29105a2e39e11017119b05dfeb-mwiv6p6t/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X20, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 32ULL);",
+        "line": 14754
+      }
+    }
+  },
+  "spill": {
+    "source": "/var/tmp/kprog-tmp/atetframe151/captured-paired/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/0-trusted_arm64.bpf.before.mir",
+    "block": 14822,
+    "instructions": [
+      "  bb.14822..loopexit959922:",
+      "    successors: %bb.14824(0x30000000), %bb.14823(0x50000000)",
+      "    liveins: $r6, $r7, $r8, $r9",
+      "  ",
+      "    DBG_LABEL !183424, debug-location !466195",
+      "    $r1 = LDD %stack.252, 0, debug-location !466196",
+      "    JEQ_ri killed $r1, 0, %bb.14824, debug-location !466196",
+      "    JMP %bb.14823, debug-location !466196",
+      "  ",
+      "  bb.14823 (%ir-block.45159):",
+      "    successors: %bb.14824(0x80000000)",
+      "    liveins: $r6, $r7, $r8, $r9",
+      "  "
+    ],
+    "components": [
+      {
+        "slot": 48,
+        "component": 982761,
+        "scalar": true,
+        "context_tag": true,
+        "sp_alignment": true,
+        "width": 8,
+        "storage": 252,
+        "stores": 1,
+        "reads": 4,
+        "first": 140006,
+        "last": 148327,
+        "evidence": [
+          {
+            "block": 14644,
+            "line": 140006,
+            "slot": 48,
+            "instruction": "STD $r1, %stack.48, 0"
+          }
+        ]
+      }
+    ]
+  },
+  "correction": "Keep context-tag dependency spills full width through final frame packing; preserve original scalar values."
+}

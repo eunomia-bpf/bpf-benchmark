@@ -1,0 +1,20 @@
+{
+  "candidate_commit": "23f9bfc06f989bea771ee5f892cae0bdcbf13092",
+  "baseline_commit": "335e3bf6f0",
+  "pipeline_pid": 843414,
+  "generation_pid": 843416,
+  "worktree": "/var/tmp/kprog-worktrees/kprog-atetframe153",
+  "started_utc": "2026-12-06T09:45:50Z",
+  "expected_finish_utc": "2026-12-06T10:00:00Z",
+  "worktree_deadline_utc": "2026-12-06T12:42:00Z",
+  "outputs": [
+    "/workspaces/kprog-raw/atetframe153/generate.rc",
+    "/workspaces/kprog-raw/atetframe153/prepare.rc",
+    "/workspaces/kprog-raw/atetframe153/frame.rc",
+    "/workspaces/kprog-raw/atetframe153/candidate-comparisons.json",
+    "/workspaces/kprog-raw/atetframe153/candidate-frame-measurements.json",
+    "/workspaces/kprog-raw/atetframe153/atetframe153-001-result.tar.gz"
+  ],
+  "claims": "No claims made before generation and comparison; prepare-candidate.py reserves changed B only.",
+  "next": "When pipeline ends, inspect generate.rc, prepare.rc and frame.rc. If prepare.rc is zero and Spark result exists, run collect.py once to index first-load verdicts. If frame exceeds 512 B, keep refusal evidence and revise frame representation before any claim. Land only when both candidate verdicts are accepted; otherwise save/drop the worktree with wt.sh and retain all indexed verdicts. Write and commit completion receipt."
+}

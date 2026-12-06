@@ -1,0 +1,42 @@
+{
+  "source": "/var/tmp/kprog-tmp/atetframe151/captured-paired/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/0-trusted_arm64.bpf.before.mir",
+  "block": 14822,
+  "instructions": [
+    "  bb.14822..loopexit959922:",
+    "    successors: %bb.14824(0x30000000), %bb.14823(0x50000000)",
+    "    liveins: $r6, $r7, $r8, $r9",
+    "  ",
+    "    DBG_LABEL !183424, debug-location !466195",
+    "    $r1 = LDD %stack.252, 0, debug-location !466196",
+    "    JEQ_ri killed $r1, 0, %bb.14824, debug-location !466196",
+    "    JMP %bb.14823, debug-location !466196",
+    "  ",
+    "  bb.14823 (%ir-block.45159):",
+    "    successors: %bb.14824(0x80000000)",
+    "    liveins: $r6, $r7, $r8, $r9",
+    "  "
+  ],
+  "components": [
+    {
+      "slot": 48,
+      "component": 982761,
+      "scalar": true,
+      "context_tag": true,
+      "sp_alignment": true,
+      "width": 8,
+      "storage": 252,
+      "stores": 1,
+      "reads": 4,
+      "first": 140006,
+      "last": 148327,
+      "evidence": [
+        {
+          "block": 14644,
+          "line": 140006,
+          "slot": 48,
+          "instruction": "STD $r1, %stack.48, 0"
+        }
+      ]
+    }
+  ]
+}
