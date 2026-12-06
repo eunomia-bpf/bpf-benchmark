@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/atetframe114/finalize.py", line 48, in <module>
+    z=run(['python3',R/'analyze.py']);(R/'analyze.log').write_text(z.stdout+z.stderr);assert z.returncode==0,z.stderr[-1200:]
+                                                                                             ^^^^^^^^^^^^^^^
+AssertionError: Traceback (most recent call last):
+  File "/workspaces/kprog-raw/atetframe114/analyze.py", line 35, in <module>
+    (R/'native-proof-identity.json').write_text(json.dumps(dict(old_sha256=hashlib.sha256(old.read_bytes()).hexdigest(),new_sha256=hashlib.sha256(new.read_bytes()).hexdigest(),same=old.read_bytes()==new.read_bytes()),indent=2)+'\n')
+                                                                                          ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/kprog-raw/atetframe108/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.proof.o'
+

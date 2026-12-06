@@ -1,0 +1,282 @@
+[
+  {
+    "P": "0x144c",
+    "instruction": "str\tx30, [sp, #-0x30]!"
+  },
+  {
+    "P": "0x1450",
+    "instruction": "stp\tx22, x21, [sp, #0x10]"
+  },
+  {
+    "P": "0x1454",
+    "instruction": "stp\tx20, x19, [sp, #0x20]"
+  },
+  {
+    "P": "0x1458",
+    "instruction": "stp\twzr, w0, [sp, #0x8]"
+  },
+  {
+    "P": "0x145c",
+    "instruction": "adrp\tx0, 0x1000 <filter_64ty_selector_val+0x29c>"
+  },
+  {
+    "P": "0x1460",
+    "instruction": "mov\tx19, x1"
+  },
+  {
+    "P": "0x1464",
+    "instruction": "add\tx1, sp, #0xc"
+  },
+  {
+    "P": "0x1468",
+    "instruction": "ldr\tx0, [x0]"
+  },
+  {
+    "P": "0x146c",
+    "instruction": "mov\tw21, w2"
+  },
+  {
+    "P": "0x1470",
+    "instruction": "bl\t0x1470 <filter_char_buf_prefix+0x24>"
+  },
+  {
+    "P": "0x1474",
+    "instruction": "mov\tx8, x0"
+  },
+  {
+    "P": "0x1478",
+    "instruction": "mov\tx0, xzr"
+  },
+  {
+    "P": "0x147c",
+    "instruction": "cbz\tw21, 0x1500 <filter_char_buf_prefix+0xb4>"
+  },
+  {
+    "P": "0x1480",
+    "instruction": "cbz\tx8, 0x1500 <filter_char_buf_prefix+0xb4>"
+  },
+  {
+    "P": "0x1484",
+    "instruction": "adrp\tx0, 0x1000 <filter_64ty_selector_val+0x29c>"
+  },
+  {
+    "P": "0x1488",
+    "instruction": "add\tx1, sp, #0x8"
+  },
+  {
+    "P": "0x148c",
+    "instruction": "mov\tx22, x8"
+  },
+  {
+    "P": "0x1490",
+    "instruction": "ldr\tx0, [x0]"
+  },
+  {
+    "P": "0x1494",
+    "instruction": "bl\t0x1494 <filter_char_buf_prefix+0x48>"
+  },
+  {
+    "P": "0x1498",
+    "instruction": "cbz\tx0, 0x1500 <filter_char_buf_prefix+0xb4>"
+  },
+  {
+    "P": "0x149c",
+    "instruction": "cmp\tw21, #0xff"
+  },
+  {
+    "P": "0x14a0",
+    "instruction": "mov\tw8, #0xff               // =255"
+  },
+  {
+    "P": "0x14a4",
+    "instruction": "mov\tx20, x0"
+  },
+  {
+    "P": "0x14a8",
+    "instruction": "csel\tw2, w21, w8, lo"
+  },
+  {
+    "P": "0x14ac",
+    "instruction": "lsl\tw8, w2, #3"
+  },
+  {
+    "P": "0x14b0",
+    "instruction": "str\tw8, [x0], #0x4"
+  },
+  {
+    "P": "0x14b4",
+    "instruction": "tbz\tx19, #0x3f, 0x14d0 <filter_char_buf_prefix+0x84>"
+  },
+  {
+    "P": "0x14b8",
+    "instruction": "tbz\tx19, #0x3f, 0x14e0 <filter_char_buf_prefix+0x94>"
+  },
+  {
+    "P": "0x14bc",
+    "instruction": "cmp\tw21, #0x8"
+  },
+  {
+    "P": "0x14c0",
+    "instruction": "mov\tx8, x22"
+  },
+  {
+    "P": "0x14c4",
+    "instruction": "b.hs\t0x1510 <filter_char_buf_prefix+0xc4>"
+  },
+  {
+    "P": "0x14c8",
+    "instruction": "mov\tw9, wzr"
+  },
+  {
+    "P": "0x14cc",
+    "instruction": "b\t0x152c <filter_char_buf_prefix+0xe0>"
+  },
+  {
+    "P": "0x14d0",
+    "instruction": "mov\tw1, w2"
+  },
+  {
+    "P": "0x14d4",
+    "instruction": "mov\tx2, x19"
+  },
+  {
+    "P": "0x14d8",
+    "instruction": "bl\t0x14d8 <filter_char_buf_prefix+0x8c>"
+  },
+  {
+    "P": "0x14dc",
+    "instruction": "b\t0x14e8 <filter_char_buf_prefix+0x9c>"
+  },
+  {
+    "P": "0x14e0",
+    "instruction": "mov\tw1, wzr"
+  },
+  {
+    "P": "0x14e4",
+    "instruction": "bl\t0x14e4 <filter_char_buf_prefix+0x98>"
+  },
+  {
+    "P": "0x14e8",
+    "instruction": "mov\tx8, x22"
+  },
+  {
+    "P": "0x14ec",
+    "instruction": "mov\tx0, x8"
+  },
+  {
+    "P": "0x14f0",
+    "instruction": "mov\tx1, x20"
+  },
+  {
+    "P": "0x14f4",
+    "instruction": "bl\t0x14f4 <filter_char_buf_prefix+0xa8>"
+  },
+  {
+    "P": "0x14f8",
+    "instruction": "cmp\tx0, #0x0"
+  },
+  {
+    "P": "0x14fc",
+    "instruction": "cset\tw0, ne"
+  },
+  {
+    "P": "0x1500",
+    "instruction": "ldp\tx20, x19, [sp, #0x20]"
+  },
+  {
+    "P": "0x1504",
+    "instruction": "ldp\tx22, x21, [sp, #0x10]"
+  },
+  {
+    "P": "0x1508",
+    "instruction": "ldr\tx30, [sp], #0x30"
+  },
+  {
+    "P": "0x150c",
+    "instruction": "ret"
+  },
+  {
+    "P": "0x1510",
+    "instruction": "mov\tx9, xzr"
+  },
+  {
+    "P": "0x1514",
+    "instruction": "ldr\tx10, [x19, x9]"
+  },
+  {
+    "P": "0x1518",
+    "instruction": "str\tx10, [x0, x9]"
+  },
+  {
+    "P": "0x151c",
+    "instruction": "add\tx10, x9, #0x10"
+  },
+  {
+    "P": "0x1520",
+    "instruction": "add\tx9, x9, #0x8"
+  },
+  {
+    "P": "0x1524",
+    "instruction": "cmp\tx10, x2"
+  },
+  {
+    "P": "0x1528",
+    "instruction": "b.ls\t0x1514 <filter_char_buf_prefix+0xc8>"
+  },
+  {
+    "P": "0x152c",
+    "instruction": "tbnz\tw2, #0x2, 0x153c <filter_char_buf_prefix+0xf0>"
+  },
+  {
+    "P": "0x1530",
+    "instruction": "tbnz\tw2, #0x1, 0x154c <filter_char_buf_prefix+0x100>"
+  },
+  {
+    "P": "0x1534",
+    "instruction": "tbz\tw2, #0x0, 0x14ec <filter_char_buf_prefix+0xa0>"
+  },
+  {
+    "P": "0x1538",
+    "instruction": "b\t0x155c <filter_char_buf_prefix+0x110>"
+  },
+  {
+    "P": "0x153c",
+    "instruction": "ldr\tw10, [x19, w9, uxtw]"
+  },
+  {
+    "P": "0x1540",
+    "instruction": "str\tw10, [x0, w9, uxtw]"
+  },
+  {
+    "P": "0x1544",
+    "instruction": "orr\tw9, w9, #0x4"
+  },
+  {
+    "P": "0x1548",
+    "instruction": "tbz\tw2, #0x1, 0x1534 <filter_char_buf_prefix+0xe8>"
+  },
+  {
+    "P": "0x154c",
+    "instruction": "ldrh\tw10, [x19, w9, uxtw]"
+  },
+  {
+    "P": "0x1550",
+    "instruction": "strh\tw10, [x0, w9, uxtw]"
+  },
+  {
+    "P": "0x1554",
+    "instruction": "add\tw9, w9, #0x2"
+  },
+  {
+    "P": "0x1558",
+    "instruction": "tbz\tw2, #0x0, 0x14ec <filter_char_buf_prefix+0xa0>"
+  },
+  {
+    "P": "0x155c",
+    "instruction": "ldrb\tw10, [x19, w9, uxtw]"
+  },
+  {
+    "P": "0x1560",
+    "instruction": "strb\tw10, [x0, w9, uxtw]"
+  }
+]

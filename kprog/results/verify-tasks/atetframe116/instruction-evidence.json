@@ -1,0 +1,261 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+  "source_commit": "7f38dc1d028714d67d62759f6714d697976259dd",
+  "B": 167622,
+  "line_record": {
+    "B": 167611,
+    "file": "/var/tmp/kprog-tmp/atetframe114/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-76958b148dc409d84a858d3a584992be16600a634e32260ac458b2e26d9f5c9c-cawhm_r2/generated/trusted_arm64.bpf.c",
+    "line": 4644,
+    "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X19, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 4ULL);"
+  },
+  "native_label": "arm64_l_558",
+  "summary": "/workspaces/kprog-raw/atetframe114/results/atetframe114-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz\trefused\tB167622\tR1 pointer += pointer prohibited\tprocessed=10015\tstack=472\n",
+  "P": "0x558",
+  "source_mapping_method": "Re-render retained native proof with unchanged candidate source; assert all 27 BTF line records in the source window match exact line numbers and text.",
+  "btf_window_records": 27,
+  "native_instructions": [
+    {
+      "P": "0x548",
+      "mnemonic": "b",
+      "operands": [
+        "598 <filter_file_buf+0x11c>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1340
+        ],
+        "ARM64_X8": [
+          "scalar",
+          38,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x54c",
+      "mnemonic": "ldr",
+      "operands": [
+        "w0",
+        "[x19, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          37
+        ]
+      }
+    },
+    {
+      "P": "0x550",
+      "mnemonic": "add",
+      "operands": [
+        "x1",
+        "x1",
+        "#0x4"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          37
+        ],
+        "ARM64_X0": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x554",
+      "mnemonic": "bl",
+      "operands": [
+        "144c <filter_char_buf_prefix>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          37
+        ],
+        "ARM64_X0": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          148,
+          2199,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x558",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x19, #4]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1368
+        ]
+      }
+    },
+    {
+      "P": "0x55c",
+      "mnemonic": "cmp",
+      "operands": [
+        "w8",
+        "#0x25"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1368
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x560",
+      "mnemonic": "b.ls",
+      "operands": [
+        "574 <filter_file_buf+0xf8>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1368
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x564",
+      "mnemonic": "b",
+      "operands": [
+        "598 <filter_file_buf+0x11c>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1368
+        ],
+        "ARM64_X8": [
+          "scalar",
+          38,
+          4294967295
+        ]
+      }
+    }
+  ],
+  "source_block": [
+    "arm64_l_558:",
+    "\t/* 0x558: ldr w8, [x19, #4] */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X19, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 4ULL);"
+  ]
+}

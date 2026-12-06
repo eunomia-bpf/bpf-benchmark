@@ -1,0 +1,17 @@
+{
+  "B": 167622,
+  "records": [
+    [
+      "167615: (79) r1 = *(u64 *)(r9 +0)     ; R1=scalar() R9=map_value(map=kprog_unspec,ks=4,vs=8)",
+      "167616: (55) if r1 != 0x0 goto pc+31          ; R1=0",
+      "167617: (16) if w4 == 0x4 goto pc+1 167619: R0=6 R1=0 R2=0 R3=0 R4=4 R5=0xbbbbba0b00190000 R6=-128 R7=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) R8=0xffffffffffffff8 R9=map_value(map=kprog_unspec,ks=4,vs=8) R10=fp0 fp-8=0 fp-16=0 fp-24=0 fp-32=0 fp-40=0 fp-48=0 fp-56=0 fp-64=0 fp-72=1368 fp-80=0 fp-88=map_value(map=process_call_he,ks=4,vs=25632,off=24257) fp-96=map_value(map=filter_map,ks=4,vs=4096) fp-104=map_value(map=process_call_he,ks=4,vs=25632) fp-112=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-120=812 fp-128=ctx() fp-136=0 fp-144=0xbbbb fp-152=0xbbbbba0b00190000 fp-160=0 fp-168=????mmmm fp-176=0 fp-184=scalar() fp-192=scalar() fp-200=0 fp-208=map_value(map=process_call_he,ks=4,vs=25632) fp-216=-128 fp-224=????1 fp-232=map_value(map=filter_map,ks=4,vs=4096) fp-240=20 fp-248=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-256=00006 fp-264=scalar(smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff)) fp-272=136 fp-280=128 fp-288=0000mmmm fp-296=map_value(map=process_call_he,ks=4,vs=25632,off=24257) fp-304=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-320=scalar(smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-344=17 fp-384=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) fp-392=??????00 fp-448=mmmmmmmm fp-456=6 fp-472=????1",
+      "167619: (bf) r1 = r7                  ; R1=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) R7=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+      "167620: (18) r2 = 0xffff0000c2e19338          ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=808,off=520)",
+      "167622: (0f) r1 += r2",
+      "R1 pointer += pointer prohibited",
+      "verification time 87898 usec",
+      "stack depth 472",
+      "processed 10015 insns (limit 16777216) max_states_per_insn 2 total_states 521 peak_states 521 mark_read 0"
+    ]
+  ]
+}
