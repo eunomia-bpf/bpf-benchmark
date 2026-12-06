@@ -1,0 +1,5 @@
+Keep arm64 fallback stack addresses on the selected restore path
+
+Follow design.md step 2: specialize faithful interpreter I to P, compile B, and submit B to the stock verifier. Restore source candidate 033edd3f0a and its dependencies. Preserve all fallback values and index evaluations with a tied-register identity and memory ordering in the existing default branch.
+
+Evidence: post-JJoagQ at 033edd3f0a is refused at B55613/P0x1544 when a speculated fallback address uses an unbounded scalar before the typed selection. The focused selector test checks values, alias and narrow bindings, single index evaluation, and the LLVM default block address placement. Fifteen focused suites pass.
