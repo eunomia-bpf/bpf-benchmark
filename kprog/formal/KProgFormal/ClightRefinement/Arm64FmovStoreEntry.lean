@@ -50,10 +50,10 @@ theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
       simp only [ReadOperands.inputs,List.mem_cons,List.not_mem_nil,or_false] at inside
       rcases inside with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
       all_goals decide +kernel
-    have different : Arm64Program._t'2920 ≠ id := by
+    have different : Arm64Program._t'2904 ≠ id := by
       intro same
       subst id
-      exact (by decide +kernel : Arm64Program._t'2920 ∉ ReadOperands.inputs) inside
+      exact (by decide +kernel : Arm64Program._t'2904 ∉ ReadOperands.inputs) inside
     unfold DestinationSite.temps
     rw [CC.PTree.gso _ _ _ _ different]
     exact (numericKept id member).trans (ready.2 id inside)
