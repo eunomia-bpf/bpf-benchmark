@@ -1,0 +1,7 @@
+Completed diagnostic of retained 3JT6pR B at cc438c7d68; diagnostic-only, indexed verdict unchanged.
+Captured ring: 661889 visits, 2032 distinct instructions.
+B153746-B153751 visits: 16,16,14,14,225,224.
+B151872-B151935: 127892 visits; hottest B151894/B151896/B151897 have 5896 each; native P0xb64 helper attribution.
+B152640-B152703: 113802 visits; B152704-B152767: 102260; B152576-B152639: 71296; native copy-tail region follows P0xbb0.
+The capture retains the final logging window, rather than all 16777217 processed instructions. Hottest visits identify transformation sites; they do not establish a single sufficient cause of the processing-limit refusal.
+The 32-byte grouping reduces cursor and backedge steps while preserving every ascending byte input and store. Acceptance remains a separate first-load result.

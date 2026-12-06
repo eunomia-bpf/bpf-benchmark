@@ -1,0 +1,20 @@
+{
+  "candidate_commit": "84721d366601e08249ddd00bd45b8ade4e2fb69f",
+  "saved_candidate": "f638546868",
+  "only_new_difference": "release block width and cursor increment: 8 -> 32",
+  "precondition": "clipped first <= clipped end, both in [0, STACK_BYTES]",
+  "iteration": "each full block visits i through i+31 in ascending order, then i += 32",
+  "tail": "visits the remaining end-i bytes in ascending order",
+  "effects": "one independent input read and one byte store per released byte; all tag writes follow all byte stores in their previous order",
+  "termination": "i increases; the full-block condition implies 32 <= end-i; i never exceeds end",
+  "endpoint": "the same clipped half-open interval [first,end) is visited exactly once",
+  "unchanged": [
+    "native P",
+    "register writes",
+    "helper calls",
+    "tag writes",
+    "fault paths",
+    "stock checker",
+    "loader"
+  ]
+}

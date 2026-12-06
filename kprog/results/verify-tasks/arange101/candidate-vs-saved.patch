@@ -1,0 +1,21 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index d743a6c352..57db5f60df 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -816,13 +816,13 @@ do { \
+         __u32 __a64_release_end = __a64_release_new <= -(__s64)ARM64_SIM_STACK_BIAS ? 0U : \
+             __a64_release_new >= (__s64)ARM64_SIM_STACK_BYTES-(__s64)ARM64_SIM_STACK_BIAS ? ARM64_SIM_STACK_BYTES : \
+             (__u32)(__a64_release_new+(__s64)ARM64_SIM_STACK_BIAS); \
+-        /* Group eight ordered byte operations per cursor step.  The tail \
++        /* Group 32 ordered byte operations per cursor step.  The tail \
+          * preserves arbitrary interval endpoints and independent inputs. */ \
+         __u32 __a64_release_i=__a64_release_first; \
+         _Pragma("clang loop unroll(disable)") \
+-        for (; __a64_release_end-__a64_release_i>=8U; __a64_release_i+=8U) { \
++        for (; __a64_release_end-__a64_release_i>=32U; __a64_release_i+=32U) { \
+           _Pragma("unroll") \
+-          for (__u32 __a64_release_j=0; __a64_release_j<8U; ++__a64_release_j) \
++          for (__u32 __a64_release_j=0; __a64_release_j<32U; ++__a64_release_j) \
+             __a64_stack.b[__a64_release_i+__a64_release_j]=(__u8)ARM64_SIM_L_UNSPECIFIED(); \
+         } \
+         _Pragma("clang loop unroll(disable)") \
