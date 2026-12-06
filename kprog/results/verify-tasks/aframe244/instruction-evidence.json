@@ -1,0 +1,42 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+  "source_commit": "3af5bae467188f6adb548505e96c2c628a790695",
+  "B": "/workspaces/kprog-raw/aframe243/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.bpf.o",
+  "B_sha256": "be2b5c135a45bfc3d18bc6ecbf05d620d8cfb9d3313062eebedfc60edafd4e89",
+  "retained_verdict": "refused",
+  "processed": 16777217,
+  "first_refusal_instruction": 17963,
+  "checker_log": "/workspaces/kprog-raw/aframe243/results/aframe243-000/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r.log.gz",
+  "generated_source_line": 42086,
+  "BTF_line_records_matched": 4492,
+  "native_offset": "0x321c",
+  "native_instruction": "ldr x12, [x12]",
+  "native_address_predecessor": "0x3214: add x12, x25, #0x18",
+  "static_counts": {
+    "aframe235": {
+      "helper": 87,
+      "main": 35915,
+      "total": 36002
+    },
+    "aframe243": {
+      "helper": 70,
+      "main": 35959,
+      "total": 36029
+    }
+  },
+  "frames": {
+    "reported": [
+      464,
+      40
+    ],
+    "JIT_16_byte_rounding": 512,
+    "interpreter_32_byte_rounding": 544,
+    "note": "Recorded refusal is the processing limit; no stack refusal recorded."
+  },
+  "helper_stack_max_direct_offset": 40,
+  "helper_coordinate_spill_offset": -40,
+  "packed_exit_upper_bound": 1048575,
+  "packed_exit_bits": 20,
+  "next_candidate": "Use a 32-bit packed exit temporary; native count <=4095 and byte <=255. Return remains 64-bit by zero extension.",
+  "counter_scope": "Full-run counters at 141536d225 describe that B only; aframe243 has no new full-run counters."
+}
