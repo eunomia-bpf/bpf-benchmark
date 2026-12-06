@@ -315,7 +315,7 @@ theorem source_choice (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
       (.State reader Arm64MemcpyReadSelect.afterSelect k e (choiceTemps le) m) := by
   apply internalRun_of_steps
   all_goals simp +decide [InternalPath,InternalState,steps,choice_source,choice_loop,choice_body,choice_choose,
-    first,second,choiceCopy,choiceTemps,Arm64Program.s_kprog_arm64_program_memory_read_31,Arm64Program.s_kprog_arm64_program_memory_read_32,Arm64Program.s_kprog_arm64_program_memory_read_33,CC.doStep,CC.doEvalExpr,hbase,htag,hwidth,CC.PTree.gss,CC.PTree.gso,
+    first,second,choiceCopy,choiceTemps,Arm64Program.s_kprog_arm64_program_memory_read_30,Arm64Program.s_kprog_arm64_program_memory_read_31,Arm64Program.s_kprog_arm64_program_memory_read_32,Arm64Program.s_kprog_arm64_program_memory_read_33,CC.doStep,CC.doEvalExpr,hbase,htag,hwidth,CC.PTree.gss,CC.PTree.gso,
     CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Cop.semBinarith,CC.Cop.classifyBinarith,
     CC.Cop.binarithType,CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,
     CC.Cop.boolVal,CC.Cop.classifyBool,CC.Val.ofBool,CC.Val.Vtrue,CC.Val.Vfalse,
