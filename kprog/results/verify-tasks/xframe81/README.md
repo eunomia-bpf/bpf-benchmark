@@ -1,0 +1,18 @@
+# xframe81: live-value classification and full-width reconstruction
+
+Production candidate `bb86134342` restores the frame prerequisites through `701b4ef19d` and extends the existing reaching-definition and unchanged-root proof to ordinary full-width spill lifetimes. Observable accesses stay in place. The candidate is committed in its task worktree and has not landed. Fifty-two focused tests pass.
+
+The retained packed input for request `post-0s9h2j` has 95 live cells after bb195123 index170 (`LDD` cell308): 59 full cells and 36 low halves, or 616 live byte lanes. Byte-sensitive reaching-definition analysis covers 22,789 definitions and finds a definition for every live byte. The prior guarded frame is 792 B and its rounded chain is 800 B. These measurements describe the retained packed input; the new candidate's frame measurement is pending.
+
+The cells comprise 29 mutable modeled-state cells, 24 path-dependent 0/1 predicates, 24 packed predicate expressions, 11 modeled-frame-root-plus-immediate values, two masked root values, and five other cells (modeled frame root, register-derived address, path-dependent predicate/frame value, observable input load, incoming context address). `live-cell-categories.json` identifies every cell and live half; `live-classification.json.gz` records its reaching stores and source instructions. All seven directly traced memory-load definitions for the live bytes carry volatile annotations. The 0/1 values differ by incoming path. The address examples require an unchanged-root proof at each reload.
+
+Cell277 reaches the peak from bb16765 index5, storing frame243 plus224. The candidate extends reconstruction to such ordinary full-width lifetimes and retains its existing proof that every replaced use has that store as its sole reaching definition and that the private root remains unchanged. Its full packed-input measurement is running under PID 294168. Full generation through this worktree's `kprog/verify/gen.py` is running under wrapper PID 299682, with the 6 GB virtual-memory limit on generation only. The post-generation script first runs bsame against the retained xframe73 B and then measures the whole-program frame. No new checker claim or load has been made.
+
+| Application | Named before | Named after | Application before | Application after |
+| --- | --- | --- | --- | --- |
+| Tetragon | 0/33 | 0/33 | 68/116 | 68/116 |
+| Tracee | 0/19 | 0/19 | 132/165 | 132/165 |
+
+The candidate source is `bb86134342`; generation uses the verification driver identified in `artifact-identity.json`. Raw outputs stay under `/workspaces/kprog-raw/xframe81/`. `jobs.json` records active PIDs and timeout boundaries. The worktree remains for these jobs, with a deadline before 05:14 UTC; save/drop it before that deadline if no named gain qualifies for landing.
+
+Exact next step: read `measure.exit`, `measurement.json`, and `rematerialization.json`; record the candidate peak and frame beside the retained 95-cell/792-B result. Consume xframe79's bsame report when its generation exits. Consume this candidate's `generation.exit`, `bsame.log`, `generated-measurement.json`, and `measurement.finished` when they exist. If bsame reports same, retain the indexed verdict. For a different B with rounded chain at most512 B, construct its request context, claim it through vindex, and load once only on reserved exit1; retained exit0 and busy exit3 stop the load driver. Record the verdict through vindex add. Land with `wt.sh land xframe81` only on a named acceptance gain. Otherwise save/drop the candidate and select the next reconstruction from the recorded live-value evidence. No source changes are made while its generator is running.

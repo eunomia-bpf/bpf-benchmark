@@ -1,0 +1,56 @@
+{
+  "request": "post-0s9h2j",
+  "input_commit": "a9707fb881",
+  "block": 195123,
+  "index": 170,
+  "instruction": "$r3 = LDD %stack.308, 0",
+  "live_cells": 95,
+  "full_width_cells": 59,
+  "low_half_cells": 36,
+  "live_byte_lanes": 616,
+  "missing_live_byte_definitions": 0,
+  "categories": {
+    "mutable modeled state; path-dependent definitions": 29,
+    "modeled frame root plus immediate": 11,
+    "modeled frame root; path-dependent definition": 1,
+    "packed predicate bitwise expression": 24,
+    "register-derived address arithmetic": 1,
+    "path-dependent predicate or frame value": 1,
+    "observable input memory load": 1,
+    "path-dependent 0/1 predicate": 24,
+    "modeled frame root masked by immediate": 2,
+    "incoming context address": 1
+  },
+  "ordinary_reconstruction_example": {
+    "slot": 277,
+    "live_byte_mask": 255,
+    "reaching": [
+      {
+        "block": 16765,
+        "index": 5,
+        "line": "STD $r2, %stack.277, 0, debug-location !7268",
+        "value": {
+          "block": 16765,
+          "index": 4,
+          "line": "$r2 = ADD_ri killed $r2, 224, debug-location !7268",
+          "kind": "immediate_expression",
+          "opcode": "ADD_ri",
+          "immediate": 224,
+          "source": {
+            "block": 16765,
+            "index": 3,
+            "line": "$r2 = LDD %stack.243, 0, debug-location !7268",
+            "kind": "frame_reload",
+            "root": 243,
+            "offset": 0
+          }
+        },
+        "byte_mask": 255
+      }
+    ],
+    "missing": []
+  },
+  "prior_frame": 792,
+  "prior_rounded_chain": 800,
+  "scope": "Packed input point; candidate measurement and generated B remain separate outputs."
+}

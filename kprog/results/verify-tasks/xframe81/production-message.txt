@@ -1,0 +1,5 @@
+Reconstruct independent full-width frame lifetimes
+
+Restore the unlanded frame allocation prerequisites through 701b4ef19d and extend unchanged-root lifetime reconstruction to ordinary full-width spills with multiple definitions. Preserve observable cell accesses. At the measured post-0s9h2j peak, cell277 is defined from frame243 plus 224. Fifty-two focused tests pass, including independent full-width values and observable accesses.
+
+Design conformance: kprog/docs/design.md requires "用 eBPF C 写一个目标 ISA 的忠实解释器". The pre-checker lowering rebuilds a value only when its reaching definition and unchanged private root prove the same value at its use.

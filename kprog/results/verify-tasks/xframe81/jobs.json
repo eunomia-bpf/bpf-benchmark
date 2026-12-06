@@ -1,0 +1,29 @@
+{
+  "recorded": "2026-12-06T02:24:13.127079+00:00",
+  "pids": {
+    "measure": 294168,
+    "generate": 299682
+  },
+  "worktree": "/var/tmp/kprog-worktrees/kprog-xframe81",
+  "worktree_deadline": "2026-12-06T05:14:00Z",
+  "measurement_timeout": "780 seconds; near 2026-12-06T02:31:00Z",
+  "generation_timeout": "7200 seconds; near 2026-12-06T04:22:00Z",
+  "predecessor_pid": 266637,
+  "predecessor_timeout": "2026-12-06T03:54:08Z",
+  "processes": [
+    "294168       1       05:39 bash /workspaces/kprog-raw/xframe81/measure.sh",
+    "294169  294168       05:39 timeout 780 python3 /workspaces/kprog-raw/xframe81/measure.py",
+    "294170  294169       05:39 python3 /workspaces/kprog-raw/xframe81/measure.py",
+    "299682       1       02:14 timeout 7200 bash /workspaces/kprog-raw/xframe81/generate.sh",
+    "299683  299682       02:14 bash /workspaces/kprog-raw/xframe81/generate.sh",
+    "299685  299683       02:14 python3 /workspaces/kprog-raw/xframe81/generate.py"
+  ],
+  "outputs": [
+    "/workspaces/kprog-raw/xframe81/measurement.json",
+    "/workspaces/kprog-raw/xframe81/measure.exit",
+    "/workspaces/kprog-raw/xframe81/generation.exit",
+    "/workspaces/kprog-raw/xframe81/bsame.log",
+    "/workspaces/kprog-raw/xframe81/measurement.finished",
+    "/workspaces/kprog-raw/xframe81/generated-measurement.json"
+  ]
+}
