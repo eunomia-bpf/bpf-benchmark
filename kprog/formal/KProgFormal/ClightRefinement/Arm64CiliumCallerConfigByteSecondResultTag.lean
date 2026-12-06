@@ -29,39 +29,36 @@ private def bodyCache (quoted : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
   Lean.Elab.Tactic.closeMainGoal `actual_second_metadata_loop_body loop.getAppArgs[0]!
 private noncomputable def tagBody : CC.Stmt := by
   run_tac bodyCache (← `(Arm64CiliumCallerConfigByteSecondTagPrefix.tag))
-private noncomputable def chooseBody : CC.Stmt := by run_tac bodyCache (← `(choose))
 private theorem tag_source : Arm64CiliumCallerConfigByteSecondTagPrefix.tag = .Sloop tagBody .Sbreak := rfl
 
 theorem source : Arm64CiliumCallerConfigByteSecondTagPrefix.tail = .Ssequence choose rest ∧
-    choose = .Sloop chooseBody .Sbreak := ⟨rfl,rfl⟩
-
+    rest = .Sset ___a64_load_tag__1 (.Ecast (.Etempvar ___a64_mrt_value_tag__3 CC.tuchar) CC.tuchar) := ⟨rfl,rfl⟩
 noncomputable def tagEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
-  let a := le.set ___a64_l_reg__122 (CC.Val.Vlong 8)
-  let b := a.set _t'13416 (CC.Val.Vptr cell 0)
-  let c := b.set _t'13417 (CC.Val.Vint 6)
-  let d := c.set _t'845 (CC.Val.Vint 6)
-  (d.set _t'845 (CC.Val.Vint 6)).set ___a64_mrt_tag__3 (CC.Val.Vint 6)
+  let a := le.set ___a64_l_reg__125 (CC.Val.Vlong 8)
+  let b := a.set _t'14039 (CC.Val.Vptr cell 0)
+  let c := b.set _t'14040 (CC.Val.Vint 6)
+  let d := c.set _t'887 (CC.Val.Vint 6)
+  (d.set _t'887 (CC.Val.Vint 6)).set ___a64_mrt_tag__3 (CC.Val.Vint 6)
 noncomputable def sourceEnv (le : CC.TempEnv) : CC.TempEnv :=
-  let a := le.set _t'848 (CC.Val.Vint 0)
-  let b := a.set _t'847 (CC.Val.Vint 0)
-  let c := b.set _t'846 (CC.Val.Vint 0)
-  (c.set ___kprog_a64_md_tag__3 (CC.Val.Vint 3)).set ___a64_mrt_src__3 (CC.Val.Vint 3)
+  ((((((le.set _t'907 (.Vint 0)).set _t'907 (.Vint 0)).set
+    _t'905 (.Vint 0)).set _t'906 (.Vint 0)).set
+    _t'903 (.Vint 0)).set _t'904 (.Vint 0)).set ___a64_mrt_value_tag__3 (.Vint 0)
 
 private noncomputable abbrev pointerExpr : CC.Expr := .Ederef
   (.Ebinop .Oadd (.Evar ___a64_tag_cells (CC.tarray (CC.tptr CC.tuchar) 31))
-    (.Ecast (.Etempvar ___a64_l_reg__122 CC.tulong) CC.tuchar) (CC.tptr (CC.tptr CC.tuchar))) (CC.tptr CC.tuchar)
-private noncomputable abbrev tagExpr : CC.Expr := .Ederef (.Etempvar _t'13416 (CC.tptr CC.tuchar)) CC.tuchar
+    (.Ecast (.Etempvar ___a64_l_reg__125 CC.tulong) CC.tuchar) (CC.tptr (CC.tptr CC.tuchar))) (CC.tptr CC.tuchar)
+private noncomputable abbrev tagExpr : CC.Expr := .Ederef (.Etempvar _t'14039 (CC.tptr CC.tuchar)) CC.tuchar
 private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_tag_cells = some (table,CC.tarray (CC.tptr CC.tuchar) 31))
     (slot : CC.Mem.load .Mint64 memory table 64 = some (CC.Val.Vptr cell 0))
-    (le : CC.TempEnv) (reg : le.get ___a64_l_reg__122 = some (CC.Val.Vlong 8)) :
+    (le : CC.TempEnv) (reg : le.get ___a64_l_reg__125 = some (CC.Val.Vlong 8)) :
     CC.doEvalExpr ge e le memory pointerExpr = some (CC.Val.Vptr cell 0) := by
   simp only [pointerExpr,CC.doEvalExpr,CC.lvalOfVar,binding,ite_true,reg]
   change CC.Mem.load .Mint64 memory table 64 = _
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 6))
-    (le : CC.TempEnv) (read : le.get _t'13416 = some (CC.Val.Vptr cell 0)) :
+    (le : CC.TempEnv) (read : le.get _t'14039 = some (CC.Val.Vptr cell 0)) :
     CC.doEvalExpr ge e le memory tagExpr = some (CC.Val.Vint 6) := by
   simp only [tagExpr,CC.doEvalExpr,read]
   exact stored
@@ -69,14 +66,14 @@ private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
 private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory (.Ecast (.Econst_int (CC.Integers.Int.repr 8) CC.tuint) CC.tulong) = some (CC.Val.Vlong 8) := rfl
 private theorem eq_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get ___a64_l_reg__122 = some (CC.Val.Vlong 8)) :
-    CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Etempvar ___a64_l_reg__122 CC.tulong)
+    (read : le.get ___a64_l_reg__125 = some (CC.Val.Vlong 8)) :
+    CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Etempvar ___a64_l_reg__125 CC.tulong)
       (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint) = some (CC.Val.Vint 0) := by
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem lt_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get ___a64_l_reg__122 = some (CC.Val.Vlong 8)) :
-    CC.doEvalExpr ge e le memory (.Ebinop .Olt (.Etempvar ___a64_l_reg__122 CC.tulong)
+    (read : le.get ___a64_l_reg__125 = some (CC.Val.Vlong 8)) :
+    CC.doEvalExpr ge e le memory (.Ebinop .Olt (.Etempvar ___a64_l_reg__125 CC.tulong)
       (.Econst_int (CC.Integers.Int.repr 31) CC.tuint) CC.tint) = some (CC.Val.Vint 1) := by
   simp only [CC.doEvalExpr,read]
   rfl
@@ -130,14 +127,14 @@ theorem tag_run (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
 
 private theorem frame651 (le : CC.TempEnv) (v : CC.Val) :
-    (le.set _t'848 v).get ___a64_mrt_tag__3 = le.get ___a64_mrt_tag__3 :=
-  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'848 ≠ ___a64_mrt_tag__3)
+    (le.set _t'708 v).get ___a64_mrt_tag__3 = le.get ___a64_mrt_tag__3 :=
+  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'708 ≠ ___a64_mrt_tag__3)
 private theorem frame650 (le : CC.TempEnv) (v : CC.Val) :
-    (le.set _t'847 v).get ___a64_mrt_tag__3 = le.get ___a64_mrt_tag__3 :=
-  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'847 ≠ ___a64_mrt_tag__3)
+    (le.set _t'707 v).get ___a64_mrt_tag__3 = le.get ___a64_mrt_tag__3 :=
+  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'707 ≠ ___a64_mrt_tag__3)
 private theorem frame649 (le : CC.TempEnv) (v : CC.Val) :
-    (le.set _t'846 v).get ___a64_mrt_tag__3 = le.get ___a64_mrt_tag__3 :=
-  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'846 ≠ ___a64_mrt_tag__3)
+    (le.set _t'706 v).get ___a64_mrt_tag__3 = le.get ___a64_mrt_tag__3 :=
+  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'706 ≠ ___a64_mrt_tag__3)
 private theorem eq_literal (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Econst_int (CC.Integers.Int.repr 8) CC.tuint)
       (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint) = some (CC.Val.Vint 0) := rfl
@@ -160,31 +157,33 @@ private theorem three (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory (.Ecast (.Econst_int (CC.Integers.Int.repr 3) CC.tuint) CC.tuchar) =
       some (CC.Val.Vint 3) := rfl
 private theorem cast_three (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get ___kprog_a64_md_tag__3 = some (CC.Val.Vint 3)) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar ___kprog_a64_md_tag__3 CC.tuchar) CC.tuchar) =
+    (read : le.get ___a64_mrt_value_tag__3 = some (CC.Val.Vint 3)) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar ___a64_mrt_value_tag__3 CC.tuchar) CC.tuchar) =
       some (CC.Val.Vint 3) := by simp only [CC.doEvalExpr,read]; rfl
 private theorem bool_literal (memory : CC.Mem) :
     CC.Cop.boolVal (CC.Val.Vint (CC.Integers.Int.repr 0)) CC.tint memory = some false := rfl
 
-/-- The ORIGINAL tag6 selector chooses memory source3, independently of width.
-The actual source interpreter proves the result, rather than assuming a selected
-branch or supplying an entire reader execution. -/
+/-- The actual tag6 metadata dispatch produces scalar tag0 independently of width. -/
 theorem source_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
     (read : le.get ___a64_mrt_tag__3 = some (CC.Val.Vint 6)) :
-    InternalRun ge 22 (.State procedure choose k e le memory)
+    InternalRun ge 28 (.State procedure choose k e le memory)
       (.State procedure .Sskip k e (sourceEnv le) memory) := by
-  rw [source.2]
   run_tac do
-    for _ in [:22] do
+    for _ in [:28] do
+      let goal ← Lean.Elab.Tactic.getMainGoal
+      let target ← Lean.Meta.whnf (← goal.getType)
+      let state ← Lean.Meta.withTransparency .all (Lean.Meta.whnf target.getAppArgs[2]!)
+      let statement ← Lean.Meta.withTransparency .all (Lean.Meta.whnf state.getAppArgs[1]!)
+      let normalizedState := Lean.mkAppN state.getAppFn (state.getAppArgs.set! 1 statement)
+      let normalizedType := Lean.mkAppN target.getAppFn (target.getAppArgs.set! 2 normalizedState)
+      Lean.Elab.Tactic.liftMetaTactic fun current => do pure [← current.change normalizedType]
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
       Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
       Lean.Elab.Tactic.evalTactic (← `(tactic|
-        simp only [chooseBody,
-          CC.doStep,eq_literal,tag_eq4,tag_eq1,tag_eq7,three,cast_three,temp_value,CC.typeof,
-          frame651,frame650,frame649,($(Lean.mkIdent `read)),
-          (bools $(Lean.mkIdent `memory)).1,(bools $(Lean.mkIdent `memory)).2,
-          bool_literal,CC.PTree.gss,CC.PTree.gso,ite_true,ite_false,Bool.false_eq_true] <;> rfl))
+        simp (disch := decide +kernel) only [CC.doStep,CC.doEvalExpr,CC.typeof,CC.PTree.gss,CC.PTree.gso,
+          ($(Lean.mkIdent `read)),(bools $(Lean.mkIdent `memory)).1,(bools $(Lean.mkIdent `memory)).2,
+          bool_literal,ite_true,ite_false,Bool.false_eq_true] <;> rfl))
     Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
 
 /-- Compose the real borrowed-tag read and original source selector, preserving
@@ -194,7 +193,7 @@ private theorem select_run (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block
     (slot : CC.Mem.load .Mint64 memory table 64 = some (CC.Val.Vptr cell 0))
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 6))
     (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun ge 46
+    InternalRun ge 52
       (.State procedure Arm64CiliumCallerConfigByteSecondTagPrefix.tag
         (.Kseq Arm64CiliumCallerConfigByteSecondTagPrefix.tail k) e le memory)
       (.State procedure rest k e (sourceEnv (tagEnv le cell)) memory) := by
@@ -213,7 +212,7 @@ private theorem select_run (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block
   exact first.trans (enter.trans (selected.trans leave))
 
 private theorem source_value (le : CC.TempEnv) :
-    (sourceEnv le).get ___a64_mrt_src__3 = some (CC.Val.Vint 3) := CC.PTree.gss _ _ _
+    (sourceEnv le).get ___a64_mrt_value_tag__3 = some (CC.Val.Vint 0) := CC.PTree.gss _ _ _
 
 
 private noncomputable def metadataBody : CC.Stmt := by
@@ -230,7 +229,7 @@ private theorem continuation_source (k : CC.Cont) :
       .Kseq Arm64CiliumCallerConfigByteSecondTagPrefix.tail
         (.Kloop1 metadataBody .Sbreak (.Kseq Arm64CiliumCallerConfigByteSecondTagPrefix.writer k)) := rfl
 private noncomputable def finishEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set ___a64_mrt_value_tag__3 (.Vint (0#32))).set ___a64_load_tag__1 (.Vint (0#32))
+  le.set ___a64_load_tag__1 (.Vint (0#32))
 noncomputable def resultEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
   finishEnv (sourceEnv (tagEnv le cell))
 private theorem zero_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
@@ -241,31 +240,17 @@ private theorem zero_cast (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     CC.doEvalExpr ge e le memory (.Ecast (.Etempvar ___a64_mrt_value_tag__3 CC.tuchar) CC.tuchar) =
       some (.Vint (0#32)) := by simp only [CC.doEvalExpr,read]; rfl
 
-/-- The original source3 metadata switch selects its literal scalar tag0 and
-copies it into the original LOAD tag. The other metadata cases stay in the AST. -/
+/-- Copy the scalar tag0 produced by the actual metadata dispatch into the LOAD tag. -/
 private theorem finish (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
-    (read : le.get ___a64_mrt_src__3 = some (.Vint 3)) :
-    InternalRun ge 10 (.State procedure rest k e le memory)
+    (read : le.get ___a64_mrt_value_tag__3 = some (.Vint 0)) :
+    InternalRun ge 1 (.State procedure rest k e le memory)
       (.State procedure .Sskip k e (finishEnv le) memory) := by
-  run_tac do
-    for _ in [:10] do
-      let goal ← Lean.Elab.Tactic.getMainGoal
-      let target ← Lean.Meta.whnf (← goal.getType)
-      let state ← Lean.Meta.withTransparency .all (Lean.Meta.whnf target.getAppArgs[2]!)
-      let statement ← Lean.Meta.withTransparency .all (Lean.Meta.whnf state.getAppArgs[1]!)
-      let normalizedState := Lean.mkAppN state.getAppFn (state.getAppArgs.set! 1 statement)
-      let normalizedType := Lean.mkAppN target.getAppFn (target.getAppArgs.set! 2 normalizedState)
-      Lean.Elab.Tactic.liftMetaTactic fun current => do pure [← current.change normalizedType]
-      Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
-      Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
-      Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
-      Lean.Elab.Tactic.evalTactic (← `(tactic|
-        simp only [CC.doStep,temp_value,CC.typeof,zero_value,zero_cast,CC.PTree.gss,CC.PTree.gso,
-          ($(Lean.mkIdent `read)),CC.Cop.semSwitchArg,CC.seqOfLabeledStatement,CC.selectSwitch,
-          CC.selectSwitchCase,CC.selectSwitchDefault] <;> rfl))
-    Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
+  rw [source.2]
+  refine .step trivial (CC.doStep_sound _ _ _ _ ?_) (.refl _)
+  simp only [CC.doStep,zero_cast e le memory read]
+  rfl
 
-/-- Execute the ORIGINAL third X8 tag read, source3 selection, metadata switch
+/-- Execute the current X8 tag read, metadata dispatch, final assignment
 and loop exit. Tag0 is derived from the actual loaded tag6. The current heap,
 loaded value and live width remain available to the following real writer. -/
 theorem execute (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
@@ -273,7 +258,7 @@ theorem execute (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (slot : CC.Mem.load .Mint64 memory table 64 = some (.Vptr cell 0))
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (.Vint 6))
     (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun ge 59
+    InternalRun ge 56
       (.State procedure Arm64CiliumCallerConfigByteSecondTagPrefix.tag
         (Arm64CiliumCallerConfigByteSecondTagPrefix.continuation k) e le memory)
       (.State procedure Arm64CiliumCallerConfigByteSecondTagPrefix.writer k e (resultEnv le cell) memory) := by
