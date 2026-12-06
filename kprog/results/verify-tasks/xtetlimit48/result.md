@@ -1,12 +1,15 @@
-Candidate (unlanded): 49853da477 Select x86 numeric stack cells from finite native loop indices
-Eight restored prerequisites: kprog/results/verify-tasks/xtetlimit48/candidate-commits.txt.
-Tetragon before 0/14 accepted, 14/14 refused; candidate after pending.
-Native proof: RBX 0,4,8,12; RSP-relative stores 64,68,72,76; numeric words 8,9.
-Nineteen boundary checks passed. Prior B retains refusal at B39262, 16,777,217 processed.
-Pipeline PID 221256; start 01:18:10Z; generation expected ~01:21Z, guest if needed ~01:26Z.
-Raw outputs /workspaces/kprog-raw/xtetlimit48; pipeline.log, generation.exit, comparison.txt, frames.json, claim.json, guest.exit, verdict.json.
-Worktree /var/tmp/kprog-worktrees/kprog-xtetlimit48 remains for the pipeline; TTL deadline approximately 03:56Z.
-Next: inspect pipeline outputs; bsame same or claim retained/busy means no load. For a reserved changed B the pipeline performs one load and adds its verdict.
-On acceptance: wt.sh land xtetlimit48, update 14-request receipt, remove rebuildable scratch. Otherwise save/drop, record verdict and first refusal instruction, and schedule the corresponding compiler step.
-Generation exit 0; bsame different; frame 504 B, rounded 512 B; claim reserved; guest running.
-Blockers: guest load in progress; no infrastructure blocker recorded.
+Commits:
+49853da477 Select x86 numeric stack cells from finite native loop indices (saved candidate, unlanded).
+7a84ca9160 Record finite x86 native index bounds and candidate verification pipeline (receipt, pushed).
+Eight restored prerequisites are listed in candidate-commits.txt.
+Tetragon accepted 0/14 -> 0/14; refused 14/14 -> 14/14.
+Nineteen proof/arithmetic/cell-selection boundary checks passed.
+Generation exit 0; bsame different; frame 504 B rounded 512 B.
+One new ordinary load; claim reserved, refused verdict durably added.
+B at 49853da477 refused at B42602 after 16,777,217 processed instructions.
+B42602 maps to P0x2248: mov edx,DWORD PTR [r14+rcx*4+0x20].
+P1d30 numeric dispatch narrowed to words 8,9 from RBX indices 0,4,8,12.
+No production change landed. Candidate stack saved at /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit48-20261206T012122Z.
+Worktree removed, rebuildable scratch removed, no task jobs running.
+Next: restore saved stack; take one diagnostic capture of indexed B at 49853da477, analyze B42602/P0x2248 reaching definitions/interval states, then implement the measured lowering change. Ordinary load already indexed; do not repeat it.
+Blocker: processing-limit refusal remains; no infrastructure blocker.
