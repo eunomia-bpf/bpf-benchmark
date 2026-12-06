@@ -1,0 +1,25 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "prior_comparison": "/workspaces/kprog-raw/atetframe154/comparison-evidence.json",
+  "compact_best": {
+    "commit": "d72b9011a2974fd2ec09ab4411e9f0a5d76abb53",
+    "instruction": 10195,
+    "processed": 6918129,
+    "frame": 400,
+    "total_states": 311464,
+    "peak_states": 466706,
+    "limit": "65537 jump sequence"
+  },
+  "full_unroll": {
+    "commit": "5795e81f395a11581ee0fc2ec92e4782cc10b85f",
+    "instruction": 8688,
+    "source_pc": "0x153c",
+    "processed": 16777217,
+    "frame": 408,
+    "total_states": 1023545,
+    "peak_states": 1118423,
+    "limit": "processed instruction limit"
+  },
+  "observed_growth": "Compact induction tracks increasing inner indices alongside changing outer offsets and remaining lengths. Full unrolling removes that inner backedge and retains distinct branch states through frame restoration.",
+  "candidate": "Retain finite source induction with four-way partial unrolling; source exits, reads, counter updates and flags stay in order."
+}
