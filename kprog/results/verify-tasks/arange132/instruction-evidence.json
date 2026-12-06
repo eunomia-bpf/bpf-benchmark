@@ -1,0 +1,123 @@
+{
+  "retained_source_commit": "2e070fae07c70be4fd8468f4698dd0a4fd87b9bb",
+  "candidate_commit": "06607457e6",
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+  "retained_object": "/workspaces/kprog-raw/arange130/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+  "retained_object_sha256": "bdeaf7fd505cc3bdf9f9b1a0f91f652b4779b9cc933186ea1dc5f297501121b5",
+  "diagnostic_identity": {
+    "diagnostic": true,
+    "indexed_verdict_unchanged": true,
+    "source_commit": "2e070fae07c70be4fd8468f4698dd0a4fd87b9bb",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "log_level": 6,
+    "capacity": 1073741823,
+    "Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "log_bytes": 1073741823
+  },
+  "captured_instruction_visits": 619829,
+  "top": [
+    {
+      "B": 19879,
+      "visits": 15524,
+      "instruction": "19879: (bc) w2 = w8",
+      "sample_states": [
+        "R2=0 R8=0"
+      ],
+      "differing": {},
+      "source": {
+        "B": 19879,
+        "file": "/var/tmp/kprog-tmp/arange130/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-10bf52df4caa85afa274f780acfff8fedf39166998bd6fb40fd76befeae8a1ad-wsm59n0q/generated/trusted_arm64.bpf.c",
+        "text": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_64, ARM64_SIM_L_READ_REG(ARM64_X12));",
+        "line": 8685
+      },
+      "P": "/* 0xb98: and w10, w9, #0xf8 */"
+    },
+    {
+      "B": 19880,
+      "visits": 15524,
+      "instruction": "19880: (04) w2 += -10",
+      "sample_states": [
+        "R2=0xfffffff6"
+      ],
+      "differing": {},
+      "source": {
+        "B": 19879,
+        "file": "/var/tmp/kprog-tmp/arange130/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-10bf52df4caa85afa274f780acfff8fedf39166998bd6fb40fd76befeae8a1ad-wsm59n0q/generated/trusted_arm64.bpf.c",
+        "text": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_64, ARM64_SIM_L_READ_REG(ARM64_X12));",
+        "line": 8685
+      },
+      "P": "/* 0xb98: and w10, w9, #0xf8 */"
+    },
+    {
+      "B": 19881,
+      "visits": 15524,
+      "instruction": "19881: (bc) w3 = w8",
+      "sample_states": [
+        "R3=0 R8=0"
+      ],
+      "differing": {},
+      "source": {
+        "B": 19879,
+        "file": "/var/tmp/kprog-tmp/arange130/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-10bf52df4caa85afa274f780acfff8fedf39166998bd6fb40fd76befeae8a1ad-wsm59n0q/generated/trusted_arm64.bpf.c",
+        "text": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_64, ARM64_SIM_L_READ_REG(ARM64_X12));",
+        "line": 8685
+      },
+      "P": "/* 0xb98: and w10, w9, #0xf8 */"
+    },
+    {
+      "B": 19882,
+      "visits": 15524,
+      "instruction": "19882: (04) w3 += -4",
+      "sample_states": [
+        "R3=0xfffffffc"
+      ],
+      "differing": {},
+      "source": {
+        "B": 19879,
+        "file": "/var/tmp/kprog-tmp/arange130/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-10bf52df4caa85afa274f780acfff8fedf39166998bd6fb40fd76befeae8a1ad-wsm59n0q/generated/trusted_arm64.bpf.c",
+        "text": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_64, ARM64_SIM_L_READ_REG(ARM64_X12));",
+        "line": 8685
+      },
+      "P": "/* 0xb98: and w10, w9, #0xf8 */"
+    },
+    {
+      "B": 19883,
+      "visits": 15524,
+      "instruction": "19883: (2c) w3 *= w2",
+      "sample_states": [
+        "R2=0xfffffff6 R3=40"
+      ],
+      "differing": {},
+      "source": {
+        "B": 19879,
+        "file": "/var/tmp/kprog-tmp/arange130/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-10bf52df4caa85afa274f780acfff8fedf39166998bd6fb40fd76befeae8a1ad-wsm59n0q/generated/trusted_arm64.bpf.c",
+        "text": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_64, ARM64_SIM_L_READ_REG(ARM64_X12));",
+        "line": 8685
+      },
+      "P": "/* 0xb98: and w10, w9, #0xf8 */"
+    },
+    {
+      "B": 19884,
+      "visits": 14524,
+      "instruction": "19884: (56) if w3 != 0x0 goto pc-308",
+      "sample_states": [],
+      "differing": {},
+      "source": {
+        "B": 19879,
+        "file": "/var/tmp/kprog-tmp/arange130/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-10bf52df4caa85afa274f780acfff8fedf39166998bd6fb40fd76befeae8a1ad-wsm59n0q/generated/trusted_arm64.bpf.c",
+        "text": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_64, ARM64_SIM_L_READ_REG(ARM64_X12));",
+        "line": 8685
+      },
+      "P": "/* 0xb98: and w10, w9, #0xf8 */"
+    }
+  ],
+  "cause": "Repeated coordinate materialization in the matched copy store uses a product predicate on the loaded provenance tag. Direct equality alternatives preserve each native value and coordinate conversion.",
+  "mapping": "Retained BTF lines and native-line-map.json place B19879-B19883 in generated line 8685, P0xb98 copy region; store originates at P0xba0.",
+  "unchanged_native_effects": [
+    "load each source value",
+    "materialize stack and return coordinates",
+    "store each native word",
+    "retain per-load provenance"
+  ]
+}
