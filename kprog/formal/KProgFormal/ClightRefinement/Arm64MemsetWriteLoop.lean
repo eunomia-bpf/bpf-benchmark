@@ -228,7 +228,7 @@ theorem execute {initial seed before : CC.Mem} {entry : HeaderLocal initial}
   simpa only [CC.E0,CC.Eapp,List.nil_append] using star_trans run leave.sound
 
 /-- Genuine caller input reads and the actual loop initializer reach the
-original loop head, before its first guard, in162+4 source transitions. -/
+original loop head, before its first guard, in 168+4 source transitions. -/
 theorem original_entry {initial before markWritten markAfter constantWritten constantAfter : CC.Mem}
     {entry : HeaderLocal initial} {storage : Arm64ProducerRegisterStorage.Storage initial before entry}
     {addresses : Arm64Registers.PointerOrigins} {origins : Reference.Provenance.AArch64.Origins}
@@ -238,7 +238,7 @@ theorem original_entry {initial before markWritten markAfter constantWritten con
     (bound : (allocation initial).2.nextblock.toNat ≤ before.nextblock.toNat)
     (second : Arm64MovImmediate.OrdinaryCall.Result (first.storage bound) 2 (16#64)
       addresses origins next nextK constantWritten constantAfter) (k : CC.Cont) :
-    InternalRun world 168 (.Callstate (.Internal handler) [.Vptr entry.block 0] k constantAfter)
+    InternalRun world 172 (.Callstate (.Internal handler) [.Vptr entry.block 0] k constantAfter)
       (.State handler Arm64MemsetLoop.loop
         (.Kseq Arm64MemsetLoop.effects (Arm64MemsetSource.continuation k))
         (Arm64MemsetSource.allocation constantAfter).1
