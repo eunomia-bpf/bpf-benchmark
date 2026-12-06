@@ -24,11 +24,10 @@ private noncomputable def parts : Parts := by
     let localCont ← peel pointer ``CC.Cont.Kseq 2
     let byte ← peel localCont[1]! ``CC.Cont.Kloop1 3
     let selected ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerConfigByteSecondDataSelect.continuation CC.Cont.Kstop)) none
-    let skip ← peel selected ``CC.Cont.Kseq 2
-    let switch ← peel skip[1]! ``CC.Cont.Kswitch 1
-    let next ← peel switch[0]! ``CC.Cont.Kseq 2
+    let next ← peel selected ``CC.Cont.Kseq 2
     let main ← peel next[1]! ``CC.Cont.Kloop1 3
-    let tail ← peel main[2]! ``CC.Cont.Kseq 2
+    let outer ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerConfigByteSecondDataTag.continuation CC.Cont.Kstop)) none
+    let tail ← peel outer ``CC.Cont.Kseq 2
     Lean.Elab.Tactic.closeMainGoal `actual_copied_byte_continuation_parts
       (← Lean.Meta.mkAppM ``Parts.mk #[localCont[0]!,byte[0]!,next[0]!,main[0]!,tail[0]!])
 private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
@@ -40,9 +39,9 @@ private noncomputable def setMemory : CC.Stmt := by run_tac cache (← `(parts.s
 private noncomputable def defaultBody : CC.Stmt := by run_tac cache (← `(parts.defaultBody))
 private noncomputable def tail : CC.Stmt := by run_tac cache (← `(parts.tail))
 private theorem continuation_source (k : CC.Cont) :
-    Arm64CiliumCallerConfigByteSecondDataPointer.continuation (Arm64CiliumCallerConfigByteSecondDataSelect.continuation k) =
-      .Kseq setResult (.Kloop1 byteBody .Sbreak (.Kseq .Sbreak
-        (.Kseq .Sskip (.Kswitch (.Kseq setMemory (.Kloop1 defaultBody .Sbreak (.Kseq tail k))))))) := rfl
+    Arm64CiliumCallerConfigByteSecondDataPointer.continuation (Arm64CiliumCallerConfigByteSecondDataSelect.continuation (Arm64CiliumCallerConfigByteSecondDataTag.continuation k)) =
+      .Kseq setResult (.Kloop1 byteBody .Sbreak
+        (.Kseq setMemory (.Kloop1 defaultBody .Sbreak (.Kseq tail k)))) := rfl
 
 theorem source : setResult = .Sset ___a64_mrd_value__3 (.Etempvar ___kprog_a64_lb_value__11 CC.tulong) ∧
     setMemory = .Sset ___a64_memory_value__3 (.Etempvar ___a64_mrd_value__3 CC.tulong) ∧
@@ -56,27 +55,28 @@ noncomputable def resultEnv (le : CC.TempEnv) (value : BitVec 8) : CC.TempEnv :=
 The accepted executions and source AST are unchanged. -/
 private theorem select_env (le : CC.TempEnv) (xdp abi : BitVec 8) :
     Arm64CiliumCallerConfigByteSecondDataSelect.resultEnv le xdp abi =
-      (((le.set _t'13467 (.Vint (xdp.setWidth 32))).set _t'830 (.Vint (0#32))).set
-        _t'13459 (.Vint (abi.setWidth 32))).set _t'829 (.Vint (0#32)) := rfl
+      ((((((le.set ___a64_mrd_tag__3 (.Vint 6)).set _t'870 (.Vint (0#32))).set _t'870 (.Vint (0#32))).set
+        _t'868 (.Vint (0#32))).set _t'869 (.Vint (0#32))).set
+        _t'866 (.Vint (0#32))).set _t'867 (.Vint (0#32)) := rfl
 private theorem pointer_env (le : CC.TempEnv) (cell src : CC.Block) :
     Arm64CiliumCallerConfigByteSecondDataPointer.resultEnv le cell src =
-      ((((((((le.set ___a64_l_reg__119 (.Vlong (8#64))).set _t'13428 (.Vptr cell 0)).set
-        _t'13429 (.Vptr src 0)).set _t'828 (.Vptr src 0)).set _t'828 (.Vptr src 0)).set
+      ((((((((le.set ___a64_l_reg__122 (.Vlong (8#64))).set _t'14051 (.Vptr cell 0)).set
+        _t'14052 (.Vptr src 0)).set _t'865 (.Vptr src 0)).set _t'865 (.Vptr src 0)).set
         ___a64_mrd_pointer__15 (.Vptr src 0)).set ___kprog_a64_lb_addr__11 (.Vptr src 0)).set
         ___kprog_a64_lb_width__11 (.Vint (1#32))) := rfl
 
 /-- Execute every ORIGINAL continuation after the real memcpy/local read.
-All three scalar assignments and both nested loop/switch exits use the actual
+All three scalar assignments and both nested loop exits use the actual
 post-copy memory, without a heap identity or a completed LOAD premise. -/
 theorem finish (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (value : BitVec 8) :
-    InternalRun ge 13
+    InternalRun ge 10
       (.State procedure .Sskip
-        (Arm64CiliumCallerConfigByteSecondDataPointer.continuation (Arm64CiliumCallerConfigByteSecondDataSelect.continuation k))
+        (Arm64CiliumCallerConfigByteSecondDataPointer.continuation (Arm64CiliumCallerConfigByteSecondDataSelect.continuation (Arm64CiliumCallerConfigByteSecondDataTag.continuation k)))
         e (Arm64CiliumCallerConfigByteSecondCopyRead.resultEnv le value) memory)
       (.State procedure .Sskip k e (resultEnv le value) memory) := by
   rw [continuation_source]
   run_tac do
-    for _ in [:13] do
+    for _ in [:10] do
       let goal ← Lean.Elab.Tactic.getMainGoal
       let target ← Lean.Meta.whnf (← goal.getType)
       let state ← Lean.Meta.withTransparency .all (Lean.Meta.whnf target.getAppArgs[2]!)
@@ -91,8 +91,8 @@ theorem finish (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (v
         simp only [CC.doStep,CC.doEvalExpr,Arm64CiliumCallerConfigByteSecondCopyRead.resultEnv,CC.PTree.gss] <;> rfl))
     Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
 
-/-- Compose original dispatch21, current pointer/setup34, actual memcpy/read11
-and original continuation13. The SAME storebytes witness supplies the actual
+/-- Compose current dispatch32, pointer/setup33, actual memcpy/read11
+and continuation10. The SAME storebytes witness supplies the actual
 post-memory. Every runtime observation is a current load or local binding. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
     (xdpBlock abiBlock table cell src dst : CC.Block) (xdp abi value : BitVec 8)
@@ -112,7 +112,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
     (localBinding : e.get ___kprog_c_load_value__51 = some (dst,CC.tuchar)) :
     ∃ effect : Arm64CiliumCallerConfigByteCopy.Stores memory src dst,
       effect.value = .Byte value ∧
-      CC.Star (CC.Step2 ge) (.State procedure Arm64CiliumCallerConfigByteSecondDataTag.rest k e le memory) CC.E0
+      CC.Star (CC.Step2 ge) (.State procedure Arm64CiliumCallerConfigByteSecondDataTag.rest (Arm64CiliumCallerConfigByteSecondDataTag.continuation k) e le memory) CC.E0
         (.State procedure .Sskip k e
           (resultEnv (Arm64CiliumCallerConfigByteSecondDataPointer.resultEnv
             (Arm64CiliumCallerConfigByteSecondDataSelect.resultEnv le xdp abi) cell src) value) effect.after) := by
@@ -124,12 +124,12 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
   have actualOffset : loaded.get ___a64_memory_off__3 = some (.Vlong 0) := by
     simp (disch := decide +kernel) only [loaded,current,pointer_env,select_env,CC.PTree.gso]
     exact offset
-  have dispatch := Arm64CiliumCallerConfigByteSecondDataSelect.execute e le memory k xdpBlock abiBlock xdp abi
+  have dispatch := Arm64CiliumCallerConfigByteSecondDataSelect.execute e le memory (Arm64CiliumCallerConfigByteSecondDataTag.continuation k) xdpBlock abiBlock xdp abi
     xdpBinding xdpRead abiBinding abiRead tag selected
   have pointer := Arm64CiliumCallerConfigByteSecondDataPointer.execute e current memory
-    (Arm64CiliumCallerConfigByteSecondDataSelect.continuation k) table cell src binding slot stored actualWidth
+    (Arm64CiliumCallerConfigByteSecondDataSelect.continuation (Arm64CiliumCallerConfigByteSecondDataTag.continuation k)) table cell src binding slot stored actualWidth
   obtain ⟨effect,byte,copied⟩ := Arm64CiliumCallerConfigByteSecondCopyPath.execute e loaded
-    (Arm64CiliumCallerConfigByteSecondDataPointer.continuation (Arm64CiliumCallerConfigByteSecondDataSelect.continuation k))
+    (Arm64CiliumCallerConfigByteSecondDataPointer.continuation (Arm64CiliumCallerConfigByteSecondDataSelect.continuation (Arm64CiliumCallerConfigByteSecondDataTag.continuation k)))
     value read right localBinding (Arm64CiliumCallerConfigByteSecondDataPointer.address current cell src)
     actualOffset (Arm64CiliumCallerConfigByteSecondDataPointer.width current cell src)
   have tail := finish e loaded effect.after k value
