@@ -17,10 +17,10 @@ private theorem select_width (le : CC.TempEnv) (xdp abi : BitVec 8) :
 private theorem pointer_width (le : CC.TempEnv) (cell src : CC.Block) :
     (Arm64CiliumCallerConfigByteDataPointer.resultEnv le cell src).get ___a64_l_width__4 = le.get ___a64_l_width__4 := by
   let a := le.set ___a64_l_reg__95 (.Vlong (8#64))
-  let b := a.set _t'14169 (.Vptr cell 0)
-  let c := b.set _t'14170 (.Vptr src 0)
-  let d := c.set _t'712 (.Vptr src 0)
-  let f := (d.set _t'712 (.Vptr src 0)).set ___a64_mrd_pointer__11 (.Vptr src 0)
+  let b := a.set _t'14093 (.Vptr cell 0)
+  let c := b.set _t'14094 (.Vptr src 0)
+  let d := c.set _t'708 (.Vptr src 0)
+  let f := (d.set _t'708 (.Vptr src 0)).set ___a64_mrd_pointer__11 (.Vptr src 0)
   change ((f.set ___kprog_a64_lb_addr__8 (.Vptr src 0)).set
     ___kprog_a64_lb_width__8 (.Vint (1#32))).get ___a64_l_width__4 = _
   simp (disch := decide +kernel) only [a,b,c,d,f,CC.PTree.gso]
@@ -39,10 +39,10 @@ theorem reader_fault (le : CC.TempEnv) (xdp abi : BitVec 8) (cell src : CC.Block
       (Arm64CiliumCallerConfigByteDataPointer.resultEnv current cell src).get ___a64_load_fault =
         current.get ___a64_load_fault := by
     let env0 := current.set ___a64_l_reg__95 (.Vlong (8#64))
-    let env1 := env0.set _t'14169 (.Vptr cell 0)
-    let env2 := env1.set _t'14170 (.Vptr src 0)
-    let env3 := env2.set _t'712 (.Vptr src 0)
-    let env4 := env3.set _t'712 (.Vptr src 0)
+    let env1 := env0.set _t'14093 (.Vptr cell 0)
+    let env2 := env1.set _t'14094 (.Vptr src 0)
+    let env3 := env2.set _t'708 (.Vptr src 0)
+    let env4 := env3.set _t'708 (.Vptr src 0)
     let env5 := env4.set ___a64_mrd_pointer__11 (.Vptr src 0)
     let env6 := env5.set ___kprog_a64_lb_addr__8 (.Vptr src 0)
     let env7 := env6.set ___kprog_a64_lb_width__8 (.Vint (1#32))
