@@ -11,3 +11,5 @@ Generation PID 817035, pipeline PID 817036, source-line capture PID 817037 run d
 Expected generation and load completion around 2026-12-06T09:38Z. Outputs: /workspaces/kprog-raw/atetframe150/candidate-gen/, pipeline-state.json, layout.json, comparison.txt, claim.json, load-results.json, vlog.txt, candidate-instruction-evidence.json, worktree-finish.json and finalize.log. Source worktree: /var/tmp/kprog-worktrees/kprog-atetframe150.
 
 Exact next step: read pipeline-state.json and worktree-finish.json. On landed acceptance generate the other fourteen still-refused requests from landed source, compare retained B and load each changed reserved B once. On refusal continue from candidate-instruction-evidence.json at its newly measured instruction using saved c6d73952c0e09c3f463cb267a4ab8b94b9f0fd13; do not repeat its indexed load. On error recover only the unfinished step. A busy claim stays with its owner.
+
+Detached finalizer PID 817558; generation PID 817035, pipeline PID 817036, source-line capture PID 817037. Expected completion and exact next step are recorded above; no foreground work remains before the generation output.
