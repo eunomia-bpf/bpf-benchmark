@@ -1,0 +1,23 @@
+{
+  "source_commit": "1a5f9dd973a1d73c95d334d0f3735ee33f4bcda7",
+  "restored_commit": "91fb3cb77413575e89b70d593c815b3f1e260f7c",
+  "request": "post-fg2gAp",
+  "B_stop": 580176,
+  "P_stop": "0x4792",
+  "native_instruction": "call bpf_probe_read_user",
+  "processed": 256767,
+  "stack": 512,
+  "reload": {
+    "B": 580151,
+    "P": "0x478d",
+    "source_line": 14343,
+    "private_offset": -264,
+    "lowering": "X86_SIM_L_STACK_READ",
+    "storage": "map_value .bss.kprog_stack; offset 32; map value 296 bytes",
+    "interval": "scalar()"
+  },
+  "helper_size_interval": "0..0xffffffff",
+  "cause": "The proved scalar reload still reads the private word from map-backed memory. The checker assigns a fresh unconstrained scalar to that read. Scalar tag preservation alone does not retain the earlier value interval.",
+  "next_step": "Promote the proved private scalar cell at -264 to a shared SSA value across its comparison and helper-size reload, with all-path no-write and no-alias proof; otherwise retain decoded lowering.",
+  "log": "/workspaces/kprog-raw/copyhelper143/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz"
+}
