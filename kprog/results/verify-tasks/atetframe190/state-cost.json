@@ -1,0 +1,1534 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+  "source_commit": "8d967d155b55839fbe226cba08e6d3f8aca956ee",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "object_sha256": "f1d168750b16f4339db44582ca2209b7e5091f86d16852d748f888abd67994c0",
+  "scope": "Captured rotating tail; checkpoint deltas are not complete abstract states.",
+  "line_counts": {
+    "other": 1775,
+    "checkpoint_delta": 69364,
+    "instruction": 283979,
+    "precision_log": 6322331,
+    "edge": 463
+  },
+  "instruction_records": 283979,
+  "distinct_instructions": 8004,
+  "precision_instruction_records": 5620874,
+  "leading_visits": [
+    {
+      "B": 169726,
+      "records": 336,
+      "source": {
+        "B": 169725,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X0, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_EOR, ARM64_MOD_NONE, 0), 1ULL);",
+        "line": 4820,
+        "column": 2,
+        "native_pc": "0x594"
+      }
+    },
+    {
+      "B": 169727,
+      "records": 336,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169728,
+      "records": 336,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169729,
+      "records": 336,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169731,
+      "records": 336,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169732,
+      "records": 336,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169733,
+      "records": 336,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169734,
+      "records": 336,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169735,
+      "records": 336,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169736,
+      "records": 336,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169737,
+      "records": 336,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169738,
+      "records": 336,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169739,
+      "records": 127,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169740,
+      "records": 127,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169741,
+      "records": 127,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169742,
+      "records": 127,
+      "source": {
+        "B": 169727,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+        "line": 4832,
+        "column": 2,
+        "native_pc": "0x598"
+      }
+    },
+    {
+      "B": 169716,
+      "records": 125,
+      "source": {
+        "B": 169716,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\t__u64 __a64_bit_index_57c = ARM64_SIM_L_READ_REG(ARM64_X8) & 63ULL;",
+        "line": 4749,
+        "column": 61
+      }
+    },
+    {
+      "B": 169717,
+      "records": 125,
+      "source": {
+        "B": 169717,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\t__u64 __a64_selected_57c = (137640280144ULL >> __a64_bit_index_57c) & 1ULL;",
+        "line": 4794,
+        "column": 46
+      }
+    },
+    {
+      "B": 169719,
+      "records": 125,
+      "source": {
+        "B": 169717,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\t__u64 __a64_selected_57c = (137640280144ULL >> __a64_bit_index_57c) & 1ULL;",
+        "line": 4794,
+        "column": 46
+      }
+    },
+    {
+      "B": 169720,
+      "records": 125,
+      "source": {
+        "B": 169717,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\t__u64 __a64_selected_57c = (137640280144ULL >> __a64_bit_index_57c) & 1ULL;",
+        "line": 4794,
+        "column": 46
+      }
+    }
+  ],
+  "leading_precision_sites": [
+    {
+      "B": 160489,
+      "records": 4719,
+      "source": {
+        "B": 160457,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 16413,
+        "column": 2
+      }
+    },
+    {
+      "B": 165839,
+      "records": 4659,
+      "source": {
+        "B": 165815,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 19237,
+        "column": 2
+      }
+    },
+    {
+      "B": 160496,
+      "records": 4641,
+      "source": {
+        "B": 160457,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 16413,
+        "column": 2
+      }
+    },
+    {
+      "B": 160495,
+      "records": 4641,
+      "source": {
+        "B": 160457,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 16413,
+        "column": 2
+      }
+    },
+    {
+      "B": 160494,
+      "records": 4641,
+      "source": {
+        "B": 160457,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 16413,
+        "column": 2
+      }
+    },
+    {
+      "B": 160493,
+      "records": 4641,
+      "source": {
+        "B": 160457,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 16413,
+        "column": 2
+      }
+    },
+    {
+      "B": 160492,
+      "records": 4641,
+      "source": {
+        "B": 160457,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 16413,
+        "column": 2
+      }
+    },
+    {
+      "B": 160491,
+      "records": 4641,
+      "source": {
+        "B": 160457,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 16413,
+        "column": 2
+      }
+    },
+    {
+      "B": 164888,
+      "records": 4600,
+      "source": {
+        "B": 164855,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 19237,
+        "column": 2
+      }
+    },
+    {
+      "B": 165848,
+      "records": 4580,
+      "source": {
+        "B": 165815,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 19237,
+        "column": 2
+      }
+    },
+    {
+      "B": 165847,
+      "records": 4580,
+      "source": {
+        "B": 165815,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 19237,
+        "column": 2
+      }
+    },
+    {
+      "B": 165846,
+      "records": 4580,
+      "source": {
+        "B": 165815,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 19237,
+        "column": 2
+      }
+    },
+    {
+      "B": 165845,
+      "records": 4580,
+      "source": {
+        "B": 165815,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 19237,
+        "column": 2
+      }
+    },
+    {
+      "B": 165844,
+      "records": 4580,
+      "source": {
+        "B": 165815,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 19237,
+        "column": 2
+      }
+    },
+    {
+      "B": 165842,
+      "records": 4580,
+      "source": {
+        "B": 165815,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 19237,
+        "column": 2
+      }
+    },
+    {
+      "B": 165841,
+      "records": 4580,
+      "source": {
+        "B": 165815,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 19237,
+        "column": 2
+      }
+    },
+    {
+      "B": 160503,
+      "records": 4563,
+      "source": {
+        "B": 160457,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 16413,
+        "column": 2
+      }
+    },
+    {
+      "B": 160502,
+      "records": 4563,
+      "source": {
+        "B": 160457,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 16413,
+        "column": 2
+      }
+    },
+    {
+      "B": 160501,
+      "records": 4563,
+      "source": {
+        "B": 160457,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 16413,
+        "column": 2
+      }
+    },
+    {
+      "B": 160500,
+      "records": 4563,
+      "source": {
+        "B": 160457,
+        "file": "/var/tmp/kprog-tmp/atetframe159/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-683fa0512971400882d0178f9b0fe595223ced7f5054efc01e0db296589ce18e-4kija2iu/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+        "line": 16413,
+        "column": 2
+      }
+    }
+  ],
+  "leading_precision_needs": [
+    {
+      "B": 164888,
+      "registers": "r5",
+      "stack": "",
+      "records": 3920
+    },
+    {
+      "B": 165839,
+      "registers": "r5",
+      "stack": "",
+      "records": 3899
+    },
+    {
+      "B": 164894,
+      "registers": "r5",
+      "stack": "",
+      "records": 3840
+    },
+    {
+      "B": 164893,
+      "registers": "r5",
+      "stack": "",
+      "records": 3840
+    },
+    {
+      "B": 164891,
+      "registers": "r5",
+      "stack": "",
+      "records": 3840
+    },
+    {
+      "B": 164890,
+      "registers": "r5",
+      "stack": "",
+      "records": 3840
+    },
+    {
+      "B": 160489,
+      "registers": "r5",
+      "stack": "",
+      "records": 3822
+    },
+    {
+      "B": 165845,
+      "registers": "r5",
+      "stack": "",
+      "records": 3820
+    },
+    {
+      "B": 165844,
+      "registers": "r5",
+      "stack": "",
+      "records": 3820
+    },
+    {
+      "B": 165842,
+      "registers": "r5",
+      "stack": "",
+      "records": 3820
+    },
+    {
+      "B": 165841,
+      "registers": "r5",
+      "stack": "",
+      "records": 3820
+    },
+    {
+      "B": 164901,
+      "registers": "r5",
+      "stack": "",
+      "records": 3760
+    },
+    {
+      "B": 164900,
+      "registers": "r5",
+      "stack": "",
+      "records": 3760
+    },
+    {
+      "B": 164899,
+      "registers": "r5",
+      "stack": "",
+      "records": 3760
+    },
+    {
+      "B": 164897,
+      "registers": "r5",
+      "stack": "",
+      "records": 3760
+    },
+    {
+      "B": 164896,
+      "registers": "r5",
+      "stack": "",
+      "records": 3760
+    },
+    {
+      "B": 164895,
+      "registers": "r5",
+      "stack": "",
+      "records": 3760
+    },
+    {
+      "B": 160493,
+      "registers": "r5",
+      "stack": "",
+      "records": 3744
+    },
+    {
+      "B": 160492,
+      "registers": "r5",
+      "stack": "",
+      "records": 3744
+    },
+    {
+      "B": 160491,
+      "registers": "r5",
+      "stack": "",
+      "records": 3744
+    }
+  ],
+  "leading_edges": [
+    {
+      "source": 169722,
+      "target": 169724,
+      "records": 125
+    },
+    {
+      "source": 165605,
+      "target": 169726,
+      "records": 86
+    },
+    {
+      "source": 146503,
+      "target": 146650,
+      "records": 40
+    },
+    {
+      "source": 145877,
+      "target": 146570,
+      "records": 40
+    },
+    {
+      "source": 161231,
+      "target": 169726,
+      "records": 39
+    },
+    {
+      "source": 171347,
+      "target": 171349,
+      "records": 13
+    },
+    {
+      "source": 171340,
+      "target": 171342,
+      "records": 12
+    },
+    {
+      "source": 169699,
+      "target": 169701,
+      "records": 7
+    },
+    {
+      "source": 169692,
+      "target": 169694,
+      "records": 7
+    },
+    {
+      "source": 169682,
+      "target": 169684,
+      "records": 7
+    },
+    {
+      "source": 145009,
+      "target": 145115,
+      "records": 7
+    },
+    {
+      "source": 169679,
+      "target": 169681,
+      "records": 6
+    },
+    {
+      "source": 169676,
+      "target": 169678,
+      "records": 6
+    },
+    {
+      "source": 145161,
+      "target": 145163,
+      "records": 6
+    },
+    {
+      "source": 145181,
+      "target": 145245,
+      "records": 6
+    },
+    {
+      "source": 145168,
+      "target": 145170,
+      "records": 6
+    },
+    {
+      "source": 169706,
+      "target": 169708,
+      "records": 6
+    },
+    {
+      "source": 145058,
+      "target": 145115,
+      "records": 6
+    },
+    {
+      "source": 144977,
+      "target": 144979,
+      "records": 6
+    },
+    {
+      "source": 144964,
+      "target": 144966,
+      "records": 6
+    }
+  ],
+  "restore_edges": [
+    {
+      "B": 169724,
+      "samples": [
+        "R0=0 R1=0 R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=37,var_off=(0x0; 0x3f)) R3=0 R4=160 R5=0xbbbbba0000000000 R6=-128 R7=0 R8=9 R9=map_value(map=process_call_he,ks=4,vs=25632,off=24257) R10=fp0 fp-8=0 fp-16=0 fp-24=0 fp-32=0 fp-40=0 fp-48=0 fp-56=1312 fp-64=scalar(id=98962,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff)) fp-72=scalar(id=98957,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-80=scalar(id=98960,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-88=map_value(map=process_call_he,ks=4,vs=25632,off=24257) fp-96=map_value(map=filter_map,ks=4,vs=4096) fp-104=map_value(map=process_call_he,ks=4,vs=25632) fp-112=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-120=812 fp-128=ctx() fp-136=0 fp-144=0x190000bbbb fp-152=0xbbbbba0000000000 fp-160=0 fp-168=11 fp-184=map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=328,smax=umax=smax32=umax32=335,var_off=(0x148; 0x7)) fp-192=scalar() fp-200=scalar() fp-208=0 fp-216=scalar(id=98960,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-224=0 fp-232=map_value(map=filter_map,ks=4,vs=4096) fp-240=0 fp-248=scalar(id=98962,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff)) fp-256=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) fp-264=20 fp-272=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-280=13 fp-288=0 fp-296=96 fp-312=4 fp-320=0 fp-328=scalar(id=98957,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-344=map_value(map=process_call_he,ks=4,vs=25632,off=24257) fp-360=fp-176 fp-480=-128 fp-488=map_value(map=process_call_he,ks=4,vs=25632) fp-496=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-504=map_value(map=heap_ro_zero,ks=4,vs=16384)",
+        "R0=0 R1=0 R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=37,var_off=(0x0; 0x3f)) R3=1 R4=160 R5=0xbbbbba0000000000 R6=-128 R7=0 R8=9 R9=map_value(map=process_call_he,ks=4,vs=25632,off=24257) R10=fp0 fp-8=0 fp-16=0 fp-24=0 fp-32=0 fp-40=0 fp-48=0 fp-56=1312 fp-64=scalar(id=98974,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff)) fp-72=scalar(id=98969,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-80=scalar(id=98972,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-88=map_value(map=process_call_he,ks=4,vs=25632,off=24257) fp-96=map_value(map=filter_map,ks=4,vs=4096) fp-104=map_value(map=process_call_he,ks=4,vs=25632) fp-112=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-120=812 fp-128=ctx() fp-136=0 fp-144=0x190000bbbb fp-152=0xbbbbba0000000000 fp-160=0 fp-168=11 fp-184=map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=328,smax=umax=smax32=umax32=335,var_off=(0x148; 0x7)) fp-192=scalar() fp-200=scalar() fp-208=0 fp-216=scalar(id=98972,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-224=0 fp-232=map_value(map=filter_map,ks=4,vs=4096) fp-240=0 fp-248=scalar(id=98974,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff)) fp-256=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) fp-264=20 fp-272=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-280=13 fp-288=0 fp-296=96 fp-312=4 fp-320=0 fp-328=scalar(id=98969,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-344=map_value(map=process_call_he,ks=4,vs=25632,off=24257) fp-360=fp-176 fp-480=-128 fp-488=map_value(map=process_call_he,ks=4,vs=25632) fp-496=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-504=map_value(map=heap_ro_zero,ks=4,vs=16384)",
+        "safe"
+      ],
+      "fields": [
+        {
+          "field": "fp-216",
+          "observed_values": 86,
+          "leading": [
+            {
+              "value": "scalar(id=98960,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=98972,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=98999,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99011,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99038,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99050,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99078,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99090,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "field": "fp-248",
+          "observed_values": 86,
+          "leading": [
+            {
+              "value": "scalar(id=98962,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=98974,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99001,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99013,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99040,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99052,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99080,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99092,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "field": "fp-328",
+          "observed_values": 86,
+          "leading": [
+            {
+              "value": "scalar(id=98957,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=98969,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=98996,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99008,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99035,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99047,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99075,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99087,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "field": "fp-64",
+          "observed_values": 86,
+          "leading": [
+            {
+              "value": "scalar(id=98962,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=98974,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99001,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99013,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99040,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99052,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99080,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99092,smin=umin=8,smax=umax=0x60000001e,var_off=(0x0; 0x7ffffffff))",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "field": "fp-72",
+          "observed_values": 86,
+          "leading": [
+            {
+              "value": "scalar(id=98957,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=98969,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=98996,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99008,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99035,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99047,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99075,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99087,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "field": "fp-80",
+          "observed_values": 86,
+          "leading": [
+            {
+              "value": "scalar(id=98960,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=98972,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=98999,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99011,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99038,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99050,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99078,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            },
+            {
+              "value": "scalar(id=99090,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "field": "fp-256",
+          "observed_values": 7,
+          "leading": [
+            {
+              "value": "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4090,var_off=(0x2; 0xff8))",
+              "records": 13
+            },
+            {
+              "value": "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=4094,var_off=(0x6; 0xff8))",
+              "records": 13
+            },
+            {
+              "value": "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=4092,var_off=(0x4; 0xff8))",
+              "records": 13
+            },
+            {
+              "value": "map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))",
+              "records": 13
+            },
+            {
+              "value": "0",
+              "records": 13
+            },
+            {
+              "value": "2",
+              "records": 11
+            },
+            {
+              "value": "scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+              "records": 10
+            }
+          ]
+        },
+        {
+          "field": "fp-312",
+          "observed_values": 7,
+          "leading": [
+            {
+              "value": "4",
+              "records": 14
+            },
+            {
+              "value": "3",
+              "records": 14
+            },
+            {
+              "value": "2",
+              "records": 14
+            },
+            {
+              "value": "1",
+              "records": 14
+            },
+            {
+              "value": "0",
+              "records": 12
+            },
+            {
+              "value": "5",
+              "records": 12
+            },
+            {
+              "value": "scalar(smin=0,smax=umax=0xffffffff,smax32=5,var_off=(0x0; 0xffffffff))",
+              "records": 6
+            }
+          ]
+        },
+        {
+          "field": "fp-184",
+          "observed_values": 3,
+          "leading": [
+            {
+              "value": "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=328,smax=umax=smax32=umax32=335,var_off=(0x148; 0x7))",
+              "records": 49
+            },
+            {
+              "value": "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=336,smax=umax=smax32=umax32=343,var_off=(0x150; 0x7))",
+              "records": 24
+            },
+            {
+              "value": "scalar(smin=umin=smin32=umin32=328,smax=umax=smax32=umax32=335,var_off=(0x148; 0x7))",
+              "records": 13
+            }
+          ]
+        },
+        {
+          "field": "R3",
+          "observed_values": 2,
+          "leading": [
+            {
+              "value": "0",
+              "records": 46
+            },
+            {
+              "value": "1",
+              "records": 40
+            }
+          ]
+        },
+        {
+          "field": "R8",
+          "observed_values": 2,
+          "leading": [
+            {
+              "value": "9",
+              "records": 80
+            },
+            {
+              "value": "map_value(map=process_call_he,ks=4,vs=25632,off=24257)",
+              "records": 6
+            }
+          ]
+        },
+        {
+          "field": "fp-344",
+          "observed_values": 2,
+          "leading": [
+            {
+              "value": "map_value(map=process_call_he,ks=4,vs=25632,off=24257)",
+              "records": 80
+            },
+            {
+              "value": "18",
+              "records": 6
+            }
+          ]
+        },
+        {
+          "field": "fp-360",
+          "observed_values": 2,
+          "leading": [
+            {
+              "value": "fp-176",
+              "records": 49
+            },
+            {
+              "value": "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=144,var_off=(0x0; 0xff))",
+              "records": 37
+            }
+          ]
+        },
+        {
+          "field": "R0",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "R1",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "R10",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "fp0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "R2",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "scalar(smin=smin32=0,smax=umax=smax32=umax32=37,var_off=(0x0; 0x3f))",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "R4",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "160",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "R5",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0xbbbbba0000000000",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "R6",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "-128",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "R7",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "R9",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "map_value(map=process_call_he,ks=4,vs=25632,off=24257)",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-104",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "map_value(map=process_call_he,ks=4,vs=25632)",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-112",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-120",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "812",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-128",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "ctx()",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-136",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-144",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0x190000bbbb",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-152",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0xbbbbba0000000000",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-16",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-160",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-168",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "11",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-176",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "????mmmm",
+              "records": 37
+            }
+          ]
+        },
+        {
+          "field": "fp-192",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "scalar()",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-200",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "scalar()",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-208",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-224",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-232",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "map_value(map=filter_map,ks=4,vs=4096)",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-24",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-240",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-264",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "20",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-272",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-280",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "13",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-288",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-296",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "96",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-32",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-320",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-40",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-48",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-480",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "-128",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-488",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "map_value(map=process_call_he,ks=4,vs=25632)",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-496",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-504",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "map_value(map=heap_ro_zero,ks=4,vs=16384)",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-56",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "1312",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-8",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "0",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-88",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "map_value(map=process_call_he,ks=4,vs=25632,off=24257)",
+              "records": 86
+            }
+          ]
+        },
+        {
+          "field": "fp-96",
+          "observed_values": 1,
+          "leading": [
+            {
+              "value": "map_value(map=filter_map,ks=4,vs=4096)",
+              "records": 86
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "terminal_lines": [
+    "159436: (77) r4 >>= 6                 ; R4=2",
+    "159437: (07) r4 += 2                  ; R4=4",
+    "159438: (67) r4 <<= 2",
+    "BPF program is too large. Processed 16777217 insn",
+    "verification time 324926186 usec",
+    "stack depth 504",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 39 total_states 1227593 peak_states 1252183 mark_read 0",
+    ""
+  ]
+}
