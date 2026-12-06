@@ -1,0 +1,276 @@
+commit ea0987604d783d56d53f2abb659dbfe1b0390243
+Author:     Yunwei 123 <yunwei356@gmail.com>
+AuthorDate: Sun Dec 6 05:27:13 2026 +0000
+Commit:     Yunwei 123 <yunwei356@gmail.com>
+CommitDate: Sun Dec 6 05:27:13 2026 +0000
+
+    Reconstruct joined signed greater predicates from scalar snapshots
+    
+    Follows kprog/docs/design.md: 用 eBPF C 写一个目标 ISA 的忠实解释器.
+    The completed xframe91 layout retains 71 cells and a rounded 608-byte
+    frame. Joined stores of signed greater predicates now use the same
+    overflow-correct snapshot recipe as split stores, with reaching-definition,
+    operand lifetime and free-register checks. Four focused tests cover signed
+    bounds, operand writes, wider reads and scratch liveness.
+
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 5347112501..212ea73ba6 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -353,3 +353,5 @@ kprog/verifier_shaping.py	2026-12-07	/workspaces/kprog-raw/xframe89/measure.log:
+ kprog/verify/test_comparison_rematerialize.py	2026-12-07	/workspaces/kprog-raw/xframe89/measure.log: MemoryError at reaching frozenset(seen); xframe90 indexes frame definitions and retains register paths only	xframe90
+ kprog/verifier_shaping.py	2026-12-07	/workspaces/kprog-raw/xframe91/nonadjacent-stores.json: post-0s9h2j bb190502 spills cell250 between true store299 and its branch; preserve reaching definitions and snapshot stability	xframe91
+ kprog/verify/test_comparison_rematerialize.py	2026-12-07	/workspaces/kprog-raw/xframe91/nonadjacent-stores.json: post-0s9h2j bb190502 spills cell250 between true store299 and its branch; preserve reaching definitions and snapshot stability	xframe91
++kprog/verifier_shaping.py	2026-12-07	/workspaces/kprog-raw/xframe91/measurement.json: rounded_chain608; xframe92 original-target-blocks.json and joined-greater evidence	xframe92
++kprog/verify/test_comparison_rematerialize.py	2026-12-07	xframe92 joined-store snapshot and signed-bound tests	xframe92
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 65b5c81ca1..e9335db1e5 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1276,7 +1276,7 @@ def automatic(path, normalizations=None, *, comparison_spills=False):
+ 
+ 
+ def rematerialize_comparison_spills(document):
+-    """Rebuild signed predicates from their unchanged, shifted scalar operand."""
++    """Rebuild signed predicates from their unchanged scalar operand snapshots."""
+     head, body = document.split('body:             |', 1)
+     blocks = machine_blocks(body)
+     parents = {n: set() for n in blocks}
+@@ -1412,10 +1412,10 @@ def rematerialize_comparison_spills(document):
+                 continue
+             if zero[0][1] != f'$w{reg} = MOV_ri_32 0':
+                 continue
+-            test = re.fullmatch(r'JSLT_ri (?:killed )?\$r(\d+), (-?\d+), %bb\.(\d+)', code[-1][1])
++            test = re.fullmatch(r'(JSLT|JSGT)_ri (?:killed )?\$r(\d+), (-?\d+), %bb\.(\d+)', code[-1][1])
+             if not test:
+                 continue
+-            join = int(test[3])
++            join = int(test[4])
+             if (set(blocks[branch]['successors']) != {join, false} or
+                 blocks[false]['successors'] != [join] or parents[join] != {branch, false}):
+                 continue
+@@ -1423,7 +1423,7 @@ def rematerialize_comparison_spills(document):
+             if (not definitions or definitions[-1] != (one_index, f'$w{reg} = MOV_ri_32 1') or
+                 zero[0][0] != zero_index):
+                 continue
+-            source, bound = int(test[1]), int(test[2])
++            comparison, source, bound = test[1], int(test[2]), int(test[3])
+             if source == reg:
+                 continue
+             origin, _ = reaching(branch, code[-1][0], 'reg', source)
+@@ -1432,6 +1432,12 @@ def rematerialize_comparison_spills(document):
+             root, index = next(iter(origin))
+             if index < 0:
+                 continue
++            if comparison == 'JSGT':
++                saved = loaded_snapshot(branch, code[-1][0], source)
++                if (saved and -(1 << 31) <= bound < (1 << 31) and
++                        memory_unchanged(n, i, saved[0], (branch, code[-1][0]))):
++                    return source, bound, origin, saved, False, comparison
++                continue
+             shift = re.fullmatch(r'\s*\$r' + str(source) + r' = SRA_ri (?:killed )?\$r(\d+), (\d+)(?:, debug-location !\d+)?', blocks[root]['lines'][index])
+             if not shift or not 1 <= int(shift[2]) <= 63:
+                 continue
+@@ -1454,7 +1460,7 @@ def rematerialize_comparison_spills(document):
+                 saved = None
+             register_valid = unchanged(n, i, source, (branch, code[-1][0]))
+             if register_valid or saved:
+-                return source, bound, origin, saved, register_valid
++                return source, bound, origin, saved, register_valid, comparison
+         return None
+ 
+     def unchanged(n, end, source, definition):
+@@ -1481,6 +1487,53 @@ def rematerialize_comparison_spills(document):
+         return True
+ 
+     changes, replacements, removed, extended = [], {}, set(), {}
++
++    def snapshot_reload(n, i, destination, root, recipe, bound, comparison):
++        lines = [f'    $r{destination} = LDD %stack.{root}, 0']
++        lines.extend(f'    $r{destination} = {opcode} killed $r{destination}, {amount}'
++                     for opcode, amount in recipe)
++        if comparison in {'JSGT', 'JEQ'}:
++            # Successor live-ins and the local suffix conservatively
++            # bound every register whose value the new instructions use.
++            live = set().union(*(blocks[t]['liveins'] for t in blocks[n]['successors']))
++            for suffix in reversed(blocks[n]['lines'][i + 1:]):
++                if suffix.lstrip().startswith(('liveins:', 'successors:', 'DBG_')):
++                    continue
++                reads, writes = register_effects(suffix)
++                live = (live - writes) | reads
++            free = sorted(set(range(10)) - live - {destination} -
++                          set().union(*extended.values()))
++            if not free:
++                return None
++            scratch = free[0]
++            if comparison == 'JEQ':
++                # x-bound is zero exactly when the full-width values
++                # agree, including wraparound. x|-x has its sign bit
++                # set for every nonzero two's-complement word.
++                lines.extend([
++                    f'    $r{destination} = ADD_ri killed $r{destination}, {-bound}',
++                    f'    $r{scratch} = MOV_ri 0',
++                    f'    $r{scratch} = SUB_rr killed $r{scratch}, $r{destination}',
++                    f'    $r{destination} = OR_rr killed $r{destination}, killed $r{scratch}',
++                    f'    $r{destination} = SRA_ri killed $r{destination}, 63',
++                    f'    $w{destination} = AND_ri_32 killed $w{destination}, 1',
++                    f'    $w{destination} = XOR_ri_32 killed $w{destination}, 1'])
++            else:
++                combine = 'OR_rr' if bound >= 0 else 'AND_rr'
++                lines.extend([
++                    f'    $r{scratch} = MOV_rr $r{destination}',
++                    f'    $r{scratch} = SRA_ri killed $r{scratch}, 63',
++                    f'    $r{destination} = ADD_ri killed $r{destination}, {-bound - 1}',
++                    f'    $r{destination} = SRA_ri killed $r{destination}, 63',
++                    f'    $r{destination} = {combine} killed $r{destination}, killed $r{scratch}',
++                    f'    $w{destination} = AND_ri_32 killed $w{destination}, 1',
++                    f'    $w{destination} = XOR_ri_32 killed $w{destination}, 1'])
++        else:
++            lines.extend([f'    $r{destination} = ADD_ri killed $r{destination}, {-bound}',
++                          f'    $r{destination} = SRA_ri killed $r{destination}, 63',
++                          f'    $w{destination} = AND_ri_32 killed $w{destination}, 1'])
++        return '\n'.join(lines)
++
+     for slot, uses in sorted(refs.items()):
+         loads = [(n, i, l) for n, i, l in uses if load.fullmatch(l)]
+         stores = [(n, i, l) for n, i, l in uses if store.fullmatch(l)]
+@@ -1494,7 +1547,7 @@ def rematerialize_comparison_spills(document):
+             definitions, _ = reaching(n, i, 'slot', slot)
+             if len(definitions) != 1 or next(iter(definitions)) not in expressions:
+                 break
+-            source, bound, origin, saved, register_valid = expressions[next(iter(definitions))]
++            source, bound, origin, saved, register_valid, comparison = expressions[next(iter(definitions))]
+             actual, paths = reaching(n, i, 'reg', source)
+             destination = int(load.fullmatch(line)[1])
+             if (not register_valid or actual != origin or destination == source or
+@@ -1527,7 +1580,7 @@ def rematerialize_comparison_spills(document):
+             expression = predicate(n, i, int(match[1]))
+             if not expression or not expression[3]:
+                 continue
+-            _, bound, origin, saved, _ = expression
++            _, bound, origin, saved, _, comparison = expression
+             root, definition, recipe = saved
+             if root == slot:
+                 continue
+@@ -1542,18 +1595,15 @@ def rematerialize_comparison_spills(document):
+                 if (definitions != frozenset({(n, i)}) or not reload or
+                     not memory_unchanged(a, b, root, (n, i))):
+                     break
+-                pending.append((a, b, int(reload[1])))
++                replacement = snapshot_reload(a, b, int(reload[1]), root, recipe, bound, comparison)
++                if replacement is None:
++                    break
++                pending.append((a, b, replacement))
+             else:
+                 if not pending:
+                     continue
+-                for a, b, destination in pending:
+-                    replacements[a, b] = '\n'.join([
+-                        f'    $r{destination} = LDD %stack.{root}, 0',
+-                        *(f'    $r{destination} = {opcode} killed $r{destination}, {amount}'
+-                          for opcode, amount in recipe),
+-                        f'    $r{destination} = ADD_ri killed $r{destination}, {-bound}',
+-                        f'    $r{destination} = SRA_ri killed $r{destination}, 63',
+-                        f'    $w{destination} = AND_ri_32 killed $w{destination}, 1'])
++                for a, b, replacement in pending:
++                    replacements[a, b] = replacement
+                 removed.add((n, i))
+                 changes.append(dict(slot=slot, snapshot_root=root, store=dict(block=n, index=i),
+                                     reloads=[dict(block=a, index=b, bound=bound) for a, b, _ in pending]))
+@@ -1640,50 +1690,10 @@ def rematerialize_comparison_spills(document):
+                         not memory_unchanged(n, i, root, barrier)):
+                     break
+                 destination = int(load.fullmatch(line)[1])
+-                lines = [f'    $r{destination} = LDD %stack.{root}, 0']
+-                lines.extend(f'    $r{destination} = {opcode} killed $r{destination}, {amount}'
+-                             for opcode, amount in recipe)
+-                if comparison in {'JSGT', 'JEQ'}:
+-                    # Successor live-ins and the local suffix conservatively
+-                    # bound every register whose value the new instructions use.
+-                    live = set().union(*(blocks[t]['liveins'] for t in blocks[n]['successors']))
+-                    for suffix in reversed(blocks[n]['lines'][i + 1:]):
+-                        if suffix.lstrip().startswith(('liveins:', 'successors:', 'DBG_')):
+-                            continue
+-                        reads, writes = register_effects(suffix)
+-                        live = (live - writes) | reads
+-                    free = sorted(set(range(10)) - live - {destination} -
+-                                  set().union(*extended.values()))
+-                    if not free:
+-                        break
+-                    scratch = free[0]
+-                    if comparison == 'JEQ':
+-                        # x-bound is zero exactly when the full-width values
+-                        # agree, including wraparound. x|-x has its sign bit
+-                        # set for every nonzero two's-complement word.
+-                        lines.extend([
+-                            f'    $r{destination} = ADD_ri killed $r{destination}, {-bound}',
+-                            f'    $r{scratch} = MOV_ri 0',
+-                            f'    $r{scratch} = SUB_rr killed $r{scratch}, $r{destination}',
+-                            f'    $r{destination} = OR_rr killed $r{destination}, killed $r{scratch}',
+-                            f'    $r{destination} = SRA_ri killed $r{destination}, 63',
+-                            f'    $w{destination} = AND_ri_32 killed $w{destination}, 1',
+-                            f'    $w{destination} = XOR_ri_32 killed $w{destination}, 1'])
+-                    else:
+-                        combine = 'OR_rr' if bound >= 0 else 'AND_rr'
+-                        lines.extend([
+-                            f'    $r{scratch} = MOV_rr $r{destination}',
+-                            f'    $r{scratch} = SRA_ri killed $r{scratch}, 63',
+-                            f'    $r{destination} = ADD_ri killed $r{destination}, {-bound - 1}',
+-                            f'    $r{destination} = SRA_ri killed $r{destination}, 63',
+-                            f'    $r{destination} = {combine} killed $r{destination}, killed $r{scratch}',
+-                            f'    $w{destination} = AND_ri_32 killed $w{destination}, 1',
+-                            f'    $w{destination} = XOR_ri_32 killed $w{destination}, 1'])
+-                else:
+-                    lines.extend([f'    $r{destination} = ADD_ri killed $r{destination}, {-bound}',
+-                                  f'    $r{destination} = SRA_ri killed $r{destination}, 63',
+-                                  f'    $w{destination} = AND_ri_32 killed $w{destination}, 1'])
+-                pending.append((n, i, '\n'.join(lines)))
++                replacement = snapshot_reload(n, i, destination, root, recipe, bound, comparison)
++                if replacement is None:
++                    break
++                pending.append((n, i, replacement))
+             else:
+                 if not pending:
+                     continue
+diff --git a/kprog/verify/test_comparison_rematerialize.py b/kprog/verify/test_comparison_rematerialize.py
+index 65b221db47..46ec023897 100644
+--- a/kprog/verify/test_comparison_rematerialize.py
++++ b/kprog/verify/test_comparison_rematerialize.py
+@@ -66,6 +66,37 @@ def greater_example(bound=200, offset=176):
+ 
+ 
+ class ComparisonSpills(unittest.TestCase):
++    @staticmethod
++    def joined_greater(bound=200):
++        text = greater_example(bound)
++        text = text.replace('    STW32 killed $w1, %stack.0, 0\n', '')
++        return text.replace('  bb.3:', '    STW32 killed $w1, %stack.0, 0\n  bb.3:')
++
++    def test_joined_greater_reconstructed_from_snapshot(self):
++        for bound in (-2147483648, -1, 0, 200, 2147483647):
++            text = self.joined_greater(bound)
++            output, changes = rematerialize_comparison_spills(text)
++            self.assertEqual(len(changes), 1)
++            self.assertNotIn('STW32 killed $w1, %stack.0', output)
++            self.assertNotIn('$w3 = LDW32 %stack.0', output)
++            self.assertIn('$r3 = ADD_ri killed $r3, 176', output)
++            self.assertIn('OR_rr' if bound >= 0 else 'AND_rr', output)
++
++    def test_joined_greater_changed_snapshot_stays(self):
++        text = self.joined_greater().replace('    $w3 = LDW32',
++            '    STW32 $w2, %stack.1, 0\n    $w3 = LDW32')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_joined_greater_live_scratch_stays(self):
++        text = self.joined_greater().replace('    $w0 = MOV_rr_32 killed $w3\n', '').replace(
++            'RET implicit $w0', 'RET ' + ', '.join(f'implicit $r{i}' for i in range(11)))
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
++    def test_joined_greater_wider_read_stays(self):
++        text = self.joined_greater().replace('    $w3 = LDW32',
++            '    $r2 = LDD %stack.0, 0\n    $w3 = LDW32')
++        self.assertEqual(rematerialize_comparison_spills(text), (text, []))
++
+     def test_split_predicate_between_full_width_lifetimes(self):
+         for comparison in ('JSLT', 'JSGT', 'JEQ'):
+             text = (greater_example() if comparison == 'JSGT' else

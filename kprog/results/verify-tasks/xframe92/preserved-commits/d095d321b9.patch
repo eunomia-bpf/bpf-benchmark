@@ -1,0 +1,18 @@
+commit d095d321b913f6678f12762a0a16e293f88d169b
+Author:     Yunwei 123 <yunwei356@gmail.com>
+AuthorDate: Sun Dec 6 05:29:18 2026 +0000
+Commit:     Yunwei 123 <yunwei356@gmail.com>
+CommitDate: Sun Dec 6 05:29:18 2026 +0000
+
+    Record consumed frame measurement intermediates
+
+diff --git a/kprog/docs/cleanup-log.md b/kprog/docs/cleanup-log.md
+index 33b041fb0e..17cc34434e 100644
+--- a/kprog/docs/cleanup-log.md
++++ b/kprog/docs/cleanup-log.md
+@@ -769,3 +769,5 @@ Removed /var/tmp/kprog-tmp/xframe69/reused.mir (199127732 bytes) and layout.mir
+ 2026-12-06 copyhelper99: saved and dropped copyhelper98 through wt.sh; its seven candidate commits remain under /workspaces/kprog-raw/worktrees-saved/kprog-copyhelper98-20261206T014259Z/. Removed completed compiler products from /var/tmp/kprog-tmp/copyhelper98 (95 files, 2993859518 bytes), preserving 66 scratch records under /workspaces/kprog-raw/copyhelper99/scratch-records/. Inventory and instruction evidence: kprog/results/verify-tasks/copyhelper/round99/. Generated B, proof objects, checker logs, indexed verdicts and measurements remain on persistent storage.
+ 
+ 2026-12-06 xtetlimit57: saved and dropped xtetlimit56 through wt.sh; its candidate commits remain under /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit56-20261206T025747Z. Removed 20 completed compiler products (100039500 bytes) from /var/tmp/kprog-tmp/xtetlimit56. Preserved 15 scratch records under /workspaces/kprog-raw/xtetlimit57/scratch-records/. Inventory: kprog/results/verify-tasks/xtetlimit57/cleanup.json. Generated B, proof objects, indexed verdicts and checker logs remain on persistent storage.
++
++2026-12-06 xframe92: removed consumed compiler intermediates from /var/tmp/kprog-tmp/xframe91: input.mir (201093680 bytes), candidate.packed.mir (201225354 bytes), candidate.layout.mir (200729949 bytes). The completed layout, peak, normalizations, logs and instruction evidence remain in /workspaces/kprog-raw/xframe91; the next measurement reads its original input from the retained xframe75 artifact.

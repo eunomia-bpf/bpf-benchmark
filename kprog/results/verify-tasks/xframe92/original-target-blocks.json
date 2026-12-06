@@ -1,0 +1,214 @@
+{
+  "189721": {
+    "label": "  bb.189721 (%ir-block.319287):",
+    "lines": [
+      "    successors: %bb.189731(0x80000000)",
+      "    liveins: $r0, $r9",
+      "  ",
+      "    $r1 = MOV_ri 0",
+      "    DBG_LABEL !3825, debug-location !11511",
+      "    DBG_LABEL !3824, debug-location !11510",
+      "    DBG_LABEL !3823, debug-location !11509",
+      "    STD killed $r1, %stack.247, 0",
+      "    $w1 = LDW32 %stack.272, 0",
+      "    STW32 killed $w1, %stack.257, 0",
+      "    $r1 = LDD %stack.270, 0",
+      "    STD killed $r1, %stack.253, 0",
+      "    STD $r0, %stack.252, 0",
+      "    JMP %bb.189731, debug-location !11512",
+      "  "
+    ],
+    "successors": [
+      189731
+    ],
+    "liveins": [
+      0,
+      9
+    ]
+  },
+  "189724": {
+    "label": "  bb.189724 (%ir-block.319302):",
+    "lines": [
+      "    successors: %bb.189725(0x80000000)",
+      "    liveins: $r0, $r5, $r9, $w1, $w8",
+      "  ",
+      "    $r2 = LDD %stack.248, 0, debug-location !11518",
+      "    $r3 = LDD %stack.253, 0, debug-location !11518",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r3, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r3(tied-def 3), !6828, debug-location !11518",
+      "    STD killed $r3, %stack.253, 0",
+      "  "
+    ],
+    "successors": [
+      189725
+    ],
+    "liveins": [
+      0,
+      1,
+      5,
+      8,
+      9
+    ]
+  },
+  "189725": {
+    "label": "  bb.189725 (%ir-block.319305):",
+    "lines": [
+      "    successors: %bb.189727(0x55555554), %bb.189726(0x2aaaaaac)",
+      "    liveins: $r0, $r5, $r9, $w1, $w8",
+      "  ",
+      "    $w2 = MOV_ri_32 0",
+      "    STW32 killed $w2, %stack.257, 0, debug-location !11519",
+      "    $r2 = LDD %stack.253, 0, debug-location !11519",
+      "    $r2 = ADD_ri killed $r2, 1, debug-location !11519",
+      "    STD killed $r2, %stack.253, 0, debug-location !11518",
+      "    $w2 = COPY $w1, debug-location !11518",
+      "    $w2 = ADD_ri_32 killed $w2, -1, debug-location !11518",
+      "    JULT_ri_32 killed $w2, 4, %bb.189727, debug-location !11518",
+      "    JMP %bb.189726, debug-location !11518",
+      "  "
+    ],
+    "successors": [
+      189727,
+      189726
+    ],
+    "liveins": [
+      0,
+      1,
+      5,
+      8,
+      9
+    ]
+  },
+  "189726": {
+    "label": "  bb.189726 (%ir-block.319305):",
+    "lines": [
+      "    successors: %bb.189727(0x40000000), %bb.189730(0x40000000)",
+      "    liveins: $r0, $r5, $r9, $w1, $w8",
+      "  ",
+      "    JNE_ri_32 killed $w1, 6, %bb.189730, debug-location !11518",
+      "    JMP %bb.189727, debug-location !11518",
+      "  "
+    ],
+    "successors": [
+      189727,
+      189730
+    ],
+    "liveins": [
+      0,
+      1,
+      5,
+      8,
+      9
+    ]
+  },
+  "188107": {
+    "label": "  bb.188107 (%ir-block.317103):",
+    "lines": [
+      "    successors: %bb.188108(0x40000000), %bb.188109(0x40000000)",
+      "    liveins: $r1",
+      "  ",
+      "    DBG_LABEL !3808, debug-location !11488",
+      "    DBG_LABEL !3809, debug-location !11489",
+      "    DBG_LABEL !3810, debug-location !11490",
+      "    $w2 = MOV_ri_32 0",
+      "    STW32 killed $w2, %stack.267, 0",
+      "    $w2 = MOV_ri_32 1",
+      "    STW32 killed $w2, %stack.269, 0",
+      "    $w2 = MOV_ri_32 1",
+      "    JSGT_ri $r1, 200, %bb.188109",
+      "  "
+    ],
+    "successors": [
+      188108,
+      188109
+    ],
+    "liveins": [
+      1
+    ]
+  },
+  "188171": {
+    "label": "  bb.188171 (%ir-block.317103):",
+    "lines": [
+      "    successors: %bb.188172(0x40000000), %bb.188173(0x40000000)",
+      "    liveins: $r1, $r5, $w0, $w2, $w3, $w4, $w6, $w7, $w8",
+      "  ",
+      "    STW32 killed $w3, %stack.330, 0",
+      "    $w3 = MOV_ri_32 1",
+      "    STW32 killed $w3, %stack.253, 0",
+      "    $w9 = COPY killed $w2",
+      "    JSGT_ri $r1, 112, %bb.188173",
+      "  "
+    ],
+    "successors": [
+      188172,
+      188173
+    ],
+    "liveins": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "188187": {
+    "label": "  bb.188187 (%ir-block.317103):",
+    "lines": [
+      "    successors: %bb.188188(0x40000000), %bb.188189(0x40000000)",
+      "    liveins: $r5, $w0, $w1, $w2, $w3, $w4, $w6, $w7, $w9",
+      "  ",
+      "    STW32 killed $w1, %stack.334, 0",
+      "    $w1 = MOV_ri_32 1",
+      "    STW32 killed $w1, %stack.260, 0",
+      "    $r1 = LDD %stack.261, 0",
+      "    JSGT_ri killed $r1, 144, %bb.188189",
+      "  "
+    ],
+    "successors": [
+      188188,
+      188189
+    ],
+    "liveins": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9
+    ]
+  },
+  "190502": {
+    "label": "  bb.190502 (%ir-block.320124):",
+    "lines": [
+      "    successors: %bb.190503(0x40000000), %bb.190504(0x40000000)",
+      "    liveins: $r1, $r5, $w2, $w3, $w6, $w7, $w8, $w9",
+      "  ",
+      "    STW32 killed $w3, %stack.327, 0",
+      "    $w3 = MOV_ri_32 1",
+      "    STW32 killed $w3, %stack.299, 0",
+      "    STW32 killed $w6, %stack.250, 0",
+      "    JSGT_ri $r1, 112, %bb.190504",
+      "  "
+    ],
+    "successors": [
+      190503,
+      190504
+    ],
+    "liveins": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  }
+}
