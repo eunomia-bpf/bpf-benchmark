@@ -1,0 +1,49 @@
+{
+  "B": 165635,
+  "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+  "line_number": 8832,
+  "file": "/var/tmp/kprog-tmp/arange113/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-153fb6b902e09e86f565126d7153c7a32845e27a22f82b960564db1744c2ed4b-0h0ze_mr/generated/trusted_arm64.bpf.c",
+  "source_B": 165561,
+  "section": "kprobe/trusted",
+  "native_candidates": [
+    {
+      "P": "0xbf8",
+      "mnemonic": "ldrh",
+      "operands": [
+        "w8",
+        "[x2, w10, uxtw]"
+      ]
+    }
+  ],
+  "nearby_native_rows": [
+    {
+      "source_B": 165557,
+      "line_number": 8827,
+      "native_candidates": [
+        {
+          "P": "0xbf0",
+          "mnemonic": "orr",
+          "operands": [
+            "w10",
+            "w10",
+            "#0x4"
+          ]
+        }
+      ]
+    },
+    {
+      "source_B": 165561,
+      "line_number": 8832,
+      "native_candidates": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ]
+    }
+  ]
+}
