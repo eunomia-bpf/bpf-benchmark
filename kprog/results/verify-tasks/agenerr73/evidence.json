@@ -1,0 +1,53 @@
+{
+  "recorded_utc": "2026-12-06T00:23:10.599998+00:00",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "c5da14efe2ca3668ab47e3e2fc43f499d67458ce",
+  "verify_commit": "c5da14efe2ca3668ab47e3e2fc43f499d67458ce",
+  "B": "/workspaces/kprog-raw/agenerr71/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "B_sha256": "b1c720ccf55d87b055cfe091d8b1b96573c9e2a95ddcd214ba4ebdf819306d48",
+  "retained_verdict": "refused",
+  "index": {
+    "key": "83a65b37df1b195a28b90fec3319eba5f041881b6cdc461fbafa237c787960ab",
+    "B_digest": "c073ea1d864bb6fa5919347016f3ab5c6791e878cfe332891db50ce7e2936511",
+    "context_digest": "f67dc21c0638451c4503687f044ba02dda1ac28d72df5543c9f2fcf537696f24",
+    "time": "2026-12-06T00:10:53.292079+00:00",
+    "verdict": "refused",
+    "task": "agenerr71"
+  },
+  "capture": "running; no new ordinary load",
+  "diagnostic_identity": {
+    "host": "spark1",
+    "directory": "/home/yunwei37/kprog-verify/agenerr73",
+    "driver_pid": 1792046,
+    "guest_driver_pid": 1792053,
+    "server_pid": 161235,
+    "port": 19473,
+    "input_archive_sha256": "3a06815eaa15289e5e168f0f24210328edbb45ace775dd9b2c2fee8c81211d3b",
+    "input_files_verified": 10,
+    "verify_b_executable": true
+  },
+  "mapping": [
+    {
+      "B": 19124,
+      "file": "/var/tmp/kprog-tmp/agenerr71/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-0558505b9ee2f2458777754fb642a2f5360798421f5f1372fc0a41a65fc36ed5-_k0ipm4i/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X9, ARM64_X24, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 24ULL);",
+      "line": 40113,
+      "col": 2,
+      "section": "kprobe/trusted",
+      "P": "/* 0x3128: add x9, x24, #0x18 */"
+    }
+  ],
+  "source_line_matches_BTF": true,
+  "saved_candidate_commit": "db2c6151d03adc18d467079b2939e6213532fe6f",
+  "saved_directory": "/workspaces/kprog-raw/worktrees-saved/kprog-agenerr73-20261206T002223Z",
+  "named_tracee_counts": {
+    "before_accepted": 2,
+    "after_accepted": 2,
+    "total": 3
+  },
+  "new_generations": 0,
+  "ordinary_loads": 0,
+  "production_landed": false,
+  "expected_finish": "roughly 5\u201310 minutes after guest boot; analysis.done marks upload and histogram completion",
+  "pending_status_request": "agenerr73-003"
+}
