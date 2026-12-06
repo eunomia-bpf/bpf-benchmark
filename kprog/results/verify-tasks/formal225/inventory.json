@@ -1,0 +1,153 @@
+{
+  "baseline": "a5b135114c6ebba29a8487425b67162ca5e2feb8",
+  "source_commit": "429522be347f806232bb506be17ce98cc248645f",
+  "proof_commits": [
+    "a800a3dd02a94cf6ccf1a365c2cdb833f9d65b01",
+    "c08b38b3fdcf0a1b8772acdf50ca3ebb18f3e23e"
+  ],
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "Arm64CiliumCallerXDPField.lean": {
+      "before": [
+        "source",
+        "guarded_source",
+        "start_source",
+        "displacement_self",
+        "guards",
+        "callee_lookup",
+        "call_ready",
+        "adapter",
+        "suffix",
+        "execute"
+      ],
+      "after": [
+        "source",
+        "guarded_source",
+        "start_source",
+        "displacement_self",
+        "guards",
+        "callee_lookup",
+        "call_ready",
+        "adapter",
+        "suffix",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64CiliumCallerXDPPointer.lean": {
+      "before": [
+        "native_context_pair",
+        "loop_source",
+        "body_source",
+        "tail_source",
+        "ordinary_source",
+        "read_source",
+        "root_rest_source",
+        "slot_rest_source",
+        "enter",
+        "cells_field",
+        "layout",
+        "root_step",
+        "slot_step",
+        "union_layout",
+        "word_step",
+        "read",
+        "finish",
+        "execute",
+        "selected_prefix",
+        "through_context"
+      ],
+      "after": [
+        "native_context_pair",
+        "loop_source",
+        "body_source",
+        "tail_source",
+        "ordinary_source",
+        "read_source",
+        "root_rest_source",
+        "slot_rest_source",
+        "enter",
+        "cells_field",
+        "layout",
+        "root_step",
+        "slot_step",
+        "union_layout",
+        "word_step",
+        "read",
+        "finish",
+        "execute",
+        "selected_prefix",
+        "through_context"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 30,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 4,
+  "proof_lines_removed": 4,
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Count tracked refinement modules and anchored theorem declarations at the check source commit; compare every existing theorem name per changed module with baseline. Scoped witness sources unchanged."
+}
