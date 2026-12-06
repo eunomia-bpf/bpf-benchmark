@@ -8,11 +8,11 @@ B25860-B25871 each have 1,099 recorded visits and map through BTF to native P0x3
 
 Recovery 9e0e3c5ad6 restored the saved chain over master and was saved and dropped at /workspaces/kprog-raw/worktrees-saved/kprog-aframe127-20261206T004023Z. Recovery 6ce669a512 restores it in the current task tree. Candidate a44b35e88a125b15102f9f924cc18f8e3f34c069 selects four-byte-step tail bases instead of eight-byte-step bases and retains the native ORR index update after the word tail and ADD after the halfword tail. The independent native-CFG equivalence check passes 3,168 cases, including ordered overlapping memory, full registers, upper X9 bits and NZCV. The generic fallback remains. This follows design.md's faithful ISA interpreter specialized to P. Source and verification-tool commit: a44b35e88a125b15102f9f924cc18f8e3f34c069.
 
-Generation exit: 0. Comparison: different: sec kprobe/trusted. Claim exit: 1. Candidate verdict: pending. Land exit: none. Drop exit: none.
+Generation exit: 0. Comparison: different: sec kprobe/trusted. Claim exit: 1. Candidate verdict: refused. Land exit: none. Drop exit: 0.
 
-
+/workspaces/kprog-raw/aframe127/result/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz	refused	B26400	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=448
 
 Raw evidence: /workspaces/kprog-raw/aframe127. Diagnostic Spark output: /home/yunwei37/kprog-verify/aframe127-diagnostic (driver 1795078, guest launcher 1795085, completed upload). Generation driver PID: 185318. Pipeline PID: 187824. Transfer server PID: 189799. Candidate Spark output: /home/yunwei37/kprog-verify/aframe127-load. Relay request: aframe127-5.sh; transfer port 19727. Expected generation and first-load completion around 2026-12-06T01:00Z; this estimate is not a completion record. Generation alone has the 6 GB virtual-memory limit; guest loads run outside it.
 
-Exact next step: The running after-generation.py pipeline owns the next step: generation.rc, then load-next.py once. It compares with aframe125 using bsame.py, stops for same/retained/busy, and queues exactly one first load for a changed reserved B. Read load-next.rc, postprocess.done and the indexed verdict; the driver lands an acceptance or saves and drops a refusal. If the pipeline exits before those markers, inspect pipeline.log and continue from its recorded last completed action.
+Exact next step: Read the indexed verdict and the worktree action logs; continue from its first refusal instruction if refused.
 Blocker: the named request has no landed acceptance; follow the recorded generation and first-load state.
