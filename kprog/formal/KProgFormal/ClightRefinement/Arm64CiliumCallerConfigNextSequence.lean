@@ -51,7 +51,7 @@ theorem prepare_alu (world : CC.CGenv) (layout : Arm64RegisterReads.GprLayout wo
     (slot : CC.Mem.load .Mint64 memory table 72 = some (.Vptr cell 0))
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (.Vint (tag.setWidth 32))) :
     ∃ count, InternalRun world count
-      (.State procedure s_trusted_arm64_arm64_sim_xdp_1530 k e le memory)
+      (.State procedure s_trusted_arm64_arm64_sim_xdp_1529 k e le memory)
       (.State procedure Arm64CiliumCallerConfigNextALU.aluLoop
         (.Kseq Arm64CiliumCallerConfigNextALU.tests k) e (prefixEnv le value tag) memory) := by
   let ta : CC.Stmt := .Ssequence Arm64CiliumCallerConfigNextALU.aluLoop Arm64CiliumCallerConfigNextALU.tests
@@ -134,7 +134,7 @@ theorem execute (world : CC.CGenv)
     (tagSlot : CC.Mem.load .Mint64 middle tags 88 = some (.Vptr tagCell 0))
     (wordStore : CC.Mem.store .Mint64 before wordCell 0 (.Vlong (x+34)) = some middle)
     (tagStore : CC.Mem.store .Mint8unsigned middle tagCell 0 (.Vint 0) = some after) :
-    ∃ count reached, InternalRun world count (.State procedure s_trusted_arm64_arm64_sim_xdp_1530 k e le before)
+    ∃ count reached, InternalRun world count (.State procedure s_trusted_arm64_arm64_sim_xdp_1529 k e le before)
       (.State procedure .Sskip k e reached after) := by
   let leT := prefixEnv le (.Vlong x) 0
   let leA := (((leT.set ___kprog_alu64_res__1 (.Vlong 0)).set
