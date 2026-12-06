@@ -1,0 +1,35 @@
+{
+  "target": "0x33d8",
+  "register": "x0",
+  "visited_native_instructions": 41,
+  "reaching_definitions": [
+    {
+      "P": "0x3218",
+      "instruction": "bl 0 <bpf_map_lookup_elem>"
+    },
+    {
+      "P": "0x3344",
+      "instruction": "mov x0, x19"
+    }
+  ],
+  "definition_rule": "native direct CFG; calls define x0; stores and branches do not define x0",
+  "transitive_origins": [
+    {
+      "P": "0x3218",
+      "register": "x0",
+      "instruction": "bl 0 <bpf_map_lookup_elem>",
+      "reloc_symbol": "bpf_map_lookup_elem"
+    }
+  ],
+  "copy_chain": [
+    {
+      "P": "0x3344",
+      "instruction": "mov x0, x19"
+    },
+    {
+      "P": "0x3334",
+      "instruction": "mov x19, x0"
+    }
+  ],
+  "transitive_visited_states": 45
+}

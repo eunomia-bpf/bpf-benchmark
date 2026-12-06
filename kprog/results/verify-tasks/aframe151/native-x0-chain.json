@@ -1,0 +1,218 @@
+[
+  {
+    "P": "0x3008",
+    "instruction": "add x0, x8, #0x8a"
+  },
+  {
+    "P": "0x3010",
+    "instruction": "bl 0 <bpf_probe_read_user>"
+  },
+  {
+    "P": "0x3014",
+    "instruction": "tbnz x0, #63, 304c <vfs_writev_magic_return+0x304c>"
+  },
+  {
+    "P": "0x3094",
+    "instruction": "add x0, x8, #0x8a"
+  },
+  {
+    "P": "0x30a0",
+    "instruction": "bl 0 <bpf_probe_read_user>"
+  },
+  {
+    "P": "0x30a4",
+    "instruction": "tbnz x0, #63, 30bc <vfs_writev_magic_return+0x30bc>"
+  },
+  {
+    "P": "0x30cc",
+    "instruction": "adrp x0, 0 <data_filter_bufs>"
+  },
+  {
+    "P": "0x30e0",
+    "instruction": "ldr x0, [x0]"
+  },
+  {
+    "P": "0x30e4",
+    "instruction": "bl 0 <bpf_map_lookup_elem>"
+  },
+  {
+    "P": "0x30ec",
+    "instruction": "cbz x0, 34d4 <vfs_writev_magic_return+0x34d4>"
+  },
+  {
+    "P": "0x30f0",
+    "instruction": "stp xzr, xzr, [x0, #240]"
+  },
+  {
+    "P": "0x30f8",
+    "instruction": "stp xzr, xzr, [x0, #224]"
+  },
+  {
+    "P": "0x30fc",
+    "instruction": "stp xzr, xzr, [x0, #208]"
+  },
+  {
+    "P": "0x3100",
+    "instruction": "stp xzr, xzr, [x0, #192]"
+  },
+  {
+    "P": "0x3104",
+    "instruction": "stp xzr, xzr, [x0, #176]"
+  },
+  {
+    "P": "0x3108",
+    "instruction": "stp xzr, xzr, [x0, #160]"
+  },
+  {
+    "P": "0x310c",
+    "instruction": "stp xzr, xzr, [x0, #144]"
+  },
+  {
+    "P": "0x3110",
+    "instruction": "stp xzr, xzr, [x0, #128]"
+  },
+  {
+    "P": "0x3114",
+    "instruction": "stp xzr, xzr, [x0, #112]"
+  },
+  {
+    "P": "0x3118",
+    "instruction": "stp xzr, xzr, [x0, #96]"
+  },
+  {
+    "P": "0x311c",
+    "instruction": "stp xzr, xzr, [x0, #80]"
+  },
+  {
+    "P": "0x3120",
+    "instruction": "stp xzr, xzr, [x0, #64]"
+  },
+  {
+    "P": "0x3124",
+    "instruction": "stp xzr, xzr, [x0, #48]"
+  },
+  {
+    "P": "0x3128",
+    "instruction": "stp xzr, xzr, [x0, #32]"
+  },
+  {
+    "P": "0x312c",
+    "instruction": "stp xzr, xzr, [x0, #16]"
+  },
+  {
+    "P": "0x3130",
+    "instruction": "stp xzr, xzr, [x0]"
+  },
+  {
+    "P": "0x317c",
+    "instruction": "str x0, [sp, #96]"
+  },
+  {
+    "P": "0x3208",
+    "instruction": "adrp x0, 0 <data_filter_lpm_bufs>"
+  },
+  {
+    "P": "0x3214",
+    "instruction": "ldr x0, [x0]"
+  },
+  {
+    "P": "0x3218",
+    "instruction": "bl 0 <bpf_map_lookup_elem>"
+  },
+  {
+    "P": "0x321c",
+    "instruction": "cbz x0, 341c <vfs_writev_magic_return+0x341c>"
+  },
+  {
+    "P": "0x3268",
+    "instruction": "add x8, x0, #0x4"
+  },
+  {
+    "P": "0x32b4",
+    "instruction": "str w10, [x0, w9, uxtw]"
+  },
+  {
+    "P": "0x32c4",
+    "instruction": "strh w10, [x0, w9, uxtw]"
+  },
+  {
+    "P": "0x3334",
+    "instruction": "mov x19, x0"
+  },
+  {
+    "P": "0x3338",
+    "instruction": "mov x0, x8"
+  },
+  {
+    "P": "0x3344",
+    "instruction": "mov x0, x19"
+  },
+  {
+    "P": "0x3350",
+    "instruction": "strb wzr, [x0, x9]"
+  },
+  {
+    "P": "0x335c",
+    "instruction": "adrp x0, 0 <data_filter_exact_version>"
+  },
+  {
+    "P": "0x337c",
+    "instruction": "ldr x0, [x0]"
+  },
+  {
+    "P": "0x3380",
+    "instruction": "bl 0 <bpf_map_lookup_elem>"
+  },
+  {
+    "P": "0x3384",
+    "instruction": "cbz x0, 33a0 <vfs_writev_magic_return+0x33a0>"
+  },
+  {
+    "P": "0x338c",
+    "instruction": "bl 0 <bpf_map_lookup_elem>"
+  },
+  {
+    "P": "0x3390",
+    "instruction": "cbz x0, 33a0 <vfs_writev_magic_return+0x33a0>"
+  },
+  {
+    "P": "0x3394",
+    "instruction": "ldp x8, x9, [x0]"
+  },
+  {
+    "P": "0x33d8",
+    "instruction": "str x0, [sp, #72]"
+  },
+  {
+    "P": "0x33e0",
+    "instruction": "str w8, [x0]"
+  },
+  {
+    "P": "0x33ec",
+    "instruction": "adrp x0, 0 <data_filter_prefix_version>"
+  },
+  {
+    "P": "0x33f8",
+    "instruction": "ldr x0, [x0]"
+  },
+  {
+    "P": "0x33fc",
+    "instruction": "bl 0 <bpf_map_lookup_elem>"
+  },
+  {
+    "P": "0x3400",
+    "instruction": "cbz x0, 342c <vfs_writev_magic_return+0x342c>"
+  },
+  {
+    "P": "0x3408",
+    "instruction": "bl 0 <bpf_map_lookup_elem>"
+  },
+  {
+    "P": "0x340c",
+    "instruction": "cbz x0, 342c <vfs_writev_magic_return+0x342c>"
+  },
+  {
+    "P": "0x3410",
+    "instruction": "ldp x8, x9, [x0]"
+  }
+]
