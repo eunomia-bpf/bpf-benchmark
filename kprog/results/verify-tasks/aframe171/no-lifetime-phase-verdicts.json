@@ -1,0 +1,20 @@
+[
+  {
+    "phase": "native-link",
+    "returncode": 0,
+    "output": "trusted_arm64.proof.o",
+    "allocation_error": false
+  },
+  {
+    "phase": "no-lifetime-clang",
+    "returncode": 0,
+    "output": "trusted_arm64.bpf.unoptimized.bc",
+    "allocation_error": false
+  },
+  {
+    "phase": "opt-18",
+    "returncode": -6,
+    "output": "trusted_arm64.bpf.frontend.bc",
+    "allocation_error": true
+  }
+]
