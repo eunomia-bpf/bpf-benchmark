@@ -1,0 +1,46 @@
+{
+  "source_commit": "9f2fedb9d7390184ad8a996184ce7ca6e7a2d3ae",
+  "request": "post-fg2gAp",
+  "verdict": "refused",
+  "stop_B": 9686,
+  "processed": 7517333,
+  "frame_bytes": 480,
+  "btf_rows": [
+    {
+      "B": 9637,
+      "file": "/var/tmp/kprog-tmp/copyhelper151/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-22aa8b6ba352f798801998c994450219f793db874c5fa02842a830eb99bf01a9-8aw0_to9/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDX, X86_R12, X86_WIDTH_32, 0, 0);",
+      "line": 3459,
+      "source_statement_matches": true,
+      "P": "/* 0x1130: mov    edx,r12d */"
+    },
+    {
+      "B": 9649,
+      "file": "/var/tmp/kprog-tmp/copyhelper151/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-22aa8b6ba352f798801998c994450219f793db874c5fa02842a830eb99bf01a9-8aw0_to9/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_RSI, 0), 0ULL);",
+      "line": 3473,
+      "source_statement_matches": true,
+      "P": "/* 0x113c: mov    QWORD PTR [rdi+rsi*1],rcx */"
+    },
+    {
+      "B": 9686,
+      "file": "/var/tmp/kprog-worktrees/kprog-copyhelper151/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"*(u64 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "line": 120
+    },
+    {
+      "B": 9688,
+      "file": "/var/tmp/kprog-tmp/copyhelper151/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-22aa8b6ba352f798801998c994450219f793db874c5fa02842a830eb99bf01a9-8aw0_to9/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RCX, X86_RSI, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+      "line": 3476,
+      "source_statement_matches": true,
+      "P": "/* 0x1140: lea    rcx,[rsi+0x8] */"
+    },
+    {
+      "B": 9690,
+      "file": "/var/tmp/kprog-worktrees/kprog-copyhelper151/kprog/x86/x86_sim.h",
+      "text": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+      "line": 269
+    }
+  ]
+}
