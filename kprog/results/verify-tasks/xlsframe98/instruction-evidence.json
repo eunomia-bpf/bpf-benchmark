@@ -1,0 +1,176 @@
+{
+  "object": "/workspaces/kprog-raw/xlsframe97/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+  "frames": [
+    {
+      "section": ".text",
+      "depth": 0,
+      "rounded": 0
+    },
+    {
+      "section": "kprobe/trusted",
+      "depth": 504,
+      "rounded": 512
+    }
+  ],
+  "rounded_chain": 512,
+  "mapping": [
+    {
+      "section": "kprobe/trusted",
+      "B": 349295,
+      "BTF_B": 349283,
+      "line": 19777,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R9, X86_R9, X86_WIDTH_64, 0, 0);",
+      "P": "/* 0x50cf: test   r9,r9 */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 349586,
+      "BTF_B": 349328,
+      "line": 19784,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBP, X86_R9, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "P": "/* 0x50d4: mov    rbp,QWORD PTR [r9] */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 349588,
+      "BTF_B": 349328,
+      "line": 19784,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBP, X86_R9, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "P": "/* 0x50d4: mov    rbp,QWORD PTR [r9] */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 349619,
+      "BTF_B": 349613,
+      "line": 19800,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_REG, X86_R8, X86_RBP, X86_WIDTH_64, 0, 0);",
+      "P": "/* 0x50e4: cmp    r8,rbp */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 349748,
+      "BTF_B": 349746,
+      "line": 19975,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RAX, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 24ULL);",
+      "P": "/* 0x5187: lea    rax,[rcx+0x18] */",
+      "source_line_matches": true
+    },
+    {
+      "section": "kprobe/trusted",
+      "B": 202006,
+      "BTF_B": 201989,
+      "line": 9737,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "P": "/* 0x28a7: mov    QWORD PTR [rsp],rax */",
+      "source_line_matches": true
+    }
+  ],
+  "instruction_words": [
+    {
+      "B": 201998,
+      "opcode": "0xb4",
+      "dst": 5,
+      "src": 0,
+      "offset": 0,
+      "immediate": 9
+    },
+    {
+      "B": 201999,
+      "opcode": "0x16",
+      "dst": 3,
+      "src": 0,
+      "offset": 2,
+      "immediate": 0
+    },
+    {
+      "B": 202000,
+      "opcode": "0x54",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "immediate": 15
+    },
+    {
+      "B": 202001,
+      "opcode": "0xbc",
+      "dst": 5,
+      "src": 2,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 202002,
+      "opcode": "0x18",
+      "dst": 3,
+      "src": 0,
+      "offset": 0,
+      "immediate": 424
+    },
+    {
+      "B": 202003,
+      "opcode": "0x0",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 202004,
+      "opcode": "0x7b",
+      "dst": 3,
+      "src": 1,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 202005,
+      "opcode": "0x7a",
+      "dst": 10,
+      "src": 0,
+      "offset": -40,
+      "immediate": 0
+    },
+    {
+      "B": 202006,
+      "opcode": "0x7b",
+      "dst": 10,
+      "src": 4,
+      "offset": -40,
+      "immediate": 0
+    },
+    {
+      "B": 202007,
+      "opcode": "0x79",
+      "dst": 1,
+      "src": 10,
+      "offset": -32,
+      "immediate": 0
+    },
+    {
+      "B": 202008,
+      "opcode": "0x57",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": -16
+    },
+    {
+      "B": 202009,
+      "opcode": "0x4f",
+      "dst": 1,
+      "src": 5,
+      "offset": 0,
+      "immediate": 0
+    }
+  ],
+  "source_commit": "f47f805798580cb374e8725aeba0450e66f299af",
+  "request": "post-LSEu4v",
+  "verdict": "refused",
+  "processed": 16777217,
+  "first_refusal": 202006,
+  "indexed_verdict_unchanged": true
+}

@@ -1,0 +1,11 @@
+Tracee post-LSEu4v: 0/1 accepted before and 0/1 accepted after this step. The x86 census baseline remains 299/385; full application totals belong to the census.
+
+B at f47f805798 keeps its indexed refusal: processed 16,777,217 instructions, first stopping instruction B202006. Frame inspection records a 504 B caller, empty .text frame, and 512 B rounded chain. The earlier d724e528c4 B keeps its separate refusal with a 544 B rounded chain.
+
+Reconstructing the candidate on current master matched all six selected BTF source lines. B202006 belongs to P0x28a7, mov QWORD PTR [rsp],rax. Its bytecode stores R4 at fp-40; nearby B202004 writes the scalar payload at offset 424. The limit reports processing cost; this store alone does not identify the source of repeated states.
+
+No B was regenerated and no new verdict load or claim was made. A single permitted processing-limit diagnostic of the retained refused B is running with the indexed verdict unchanged. Its runner uses the existing stock kernel and state capture implementation; generation memory limits do not surround the guest. No production change is landed. The restored candidate is saved by wt.sh drop.
+
+Exact next step: read /workspaces/kprog-raw/xlsframe98/diagnostic/{exit,analyze.exit,diagnostic-summary.json,histogram.json,analyze.log}; map the most frequently visited instruction and its varying register/slot states to P with the retained BTF and reconstructed source. Restore 73e8f7449c plus f47f805798 on current master in a fresh task worktree, make a faithful lowering change for that measured cause, keep the rounded chain at most 512 B, generate only post-LSEu4v, compare against retained B with bsame.py, then claim and load each different unindexed B once. Land only an acceptance gain; otherwise save the measured verdict.
+
+Background: diagnostic pipeline PID 308905, started 2026-12-06T20:13:02Z. Expected finish within about 10 minutes of start; this is an estimate. Outputs: /workspaces/kprog-raw/xlsframe98/diagnostic/pipeline.log, full-state.log.gz, histogram.json and diagnostic-summary.json. The runner compresses full-state.log after analysis. Pending state evidence is the blocker for selecting the next lowering change.

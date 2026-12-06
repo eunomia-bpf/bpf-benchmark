@@ -1,0 +1,363 @@
+{
+  "native": [
+    [
+      10338,
+      "jne",
+      [
+        "284a <trace_security_task_prctl+0x284a>"
+      ]
+    ],
+    [
+      10340,
+      "mov",
+      [
+        "r8d",
+        "r14d"
+      ]
+    ],
+    [
+      10343,
+      "jmp",
+      [
+        "28c9 <trace_security_task_prctl+0x28c9>"
+      ]
+    ],
+    [
+      10345,
+      "cmp",
+      [
+        "r12",
+        "rdi"
+      ]
+    ],
+    [
+      10348,
+      "jne",
+      [
+        "3497 <trace_security_task_prctl+0x3497>"
+      ]
+    ],
+    [
+      10354,
+      "cmp",
+      [
+        "QWORD PTR [rsp]",
+        "rdx"
+      ]
+    ],
+    [
+      10358,
+      "je",
+      [
+        "3497 <trace_security_task_prctl+0x3497>"
+      ]
+    ],
+    [
+      10364,
+      "mov",
+      [
+        "rax",
+        "QWORD PTR [rsp]"
+      ]
+    ],
+    [
+      10368,
+      "lea",
+      [
+        "rcx",
+        "[rax+0x18]"
+      ]
+    ],
+    [
+      10372,
+      "test",
+      [
+        "rcx",
+        "rcx"
+      ]
+    ],
+    [
+      10375,
+      "jns",
+      [
+        "288e <trace_security_task_prctl+0x288e>"
+      ]
+    ],
+    [
+      10377,
+      "mov",
+      [
+        "rsi",
+        "QWORD PTR [rcx]"
+      ]
+    ],
+    [
+      10380,
+      "jmp",
+      [
+        "2890 <trace_security_task_prctl+0x2890>"
+      ]
+    ],
+    [
+      10382,
+      "xor",
+      [
+        "esi",
+        "esi"
+      ]
+    ],
+    [
+      10384,
+      "mov",
+      [
+        "rcx",
+        "QWORD PTR [rsp]"
+      ]
+    ],
+    [
+      10388,
+      "add",
+      [
+        "rcx",
+        "0x10"
+      ]
+    ],
+    [
+      10392,
+      "test",
+      [
+        "rcx",
+        "rcx"
+      ]
+    ],
+    [
+      10395,
+      "jns",
+      [
+        "28a5 <trace_security_task_prctl+0x28a5>"
+      ]
+    ],
+    [
+      10397,
+      "mov",
+      [
+        "rax",
+        "rcx"
+      ]
+    ],
+    [
+      10400,
+      "mov",
+      [
+        "rax",
+        "QWORD PTR [rcx]"
+      ]
+    ],
+    [
+      10403,
+      "jmp",
+      [
+        "28a7 <trace_security_task_prctl+0x28a7>"
+      ]
+    ],
+    [
+      10405,
+      "xor",
+      [
+        "eax",
+        "eax"
+      ]
+    ],
+    [
+      10407,
+      "mov",
+      [
+        "QWORD PTR [rsp]",
+        "rax"
+      ]
+    ],
+    [
+      10411,
+      "mov",
+      [
+        "rax",
+        "QWORD PTR [rsp]"
+      ]
+    ],
+    [
+      10415,
+      "lea",
+      [
+        "rcx",
+        "[rax+0x10]"
+      ]
+    ],
+    [
+      10419,
+      "mov",
+      [
+        "rdx",
+        "rcx"
+      ]
+    ],
+    [
+      10422,
+      "test",
+      [
+        "rdx",
+        "rdx"
+      ]
+    ],
+    [
+      10425,
+      "jns",
+      [
+        "28c0 <trace_security_task_prctl+0x28c0>"
+      ]
+    ],
+    [
+      10427,
+      "mov",
+      [
+        "rdx",
+        "QWORD PTR [rdx]"
+      ]
+    ],
+    [
+      10430,
+      "jmp",
+      [
+        "28ee <trace_security_task_prctl+0x28ee>"
+      ]
+    ],
+    [
+      10432,
+      "xor",
+      [
+        "edx",
+        "edx"
+      ]
+    ],
+    [
+      10434,
+      "jmp",
+      [
+        "28ee <trace_security_task_prctl+0x28ee>"
+      ]
+    ],
+    [
+      10436,
+      "mov",
+      [
+        "BYTE PTR [rdi+r10*1]",
+        "0x0"
+      ]
+    ],
+    [
+      10441,
+      "cmp",
+      [
+        "r8d",
+        "0x2"
+      ]
+    ],
+    [
+      10445,
+      "jl",
+      [
+        "3497 <trace_security_task_prctl+0x3497>"
+      ]
+    ],
+    [
+      10451,
+      "mov",
+      [
+        "rax",
+        "QWORD PTR [rsp+0x10]"
+      ]
+    ],
+    [
+      10456,
+      "lea",
+      [
+        "edi",
+        "[rax-0x1]"
+      ]
+    ],
+    [
+      10459,
+      "and",
+      [
+        "edi",
+        "0x7fff"
+      ]
+    ]
+  ],
+  "rendered": [
+    "x86_l_2889:",
+    "\t/* 0x2889: mov    rsi,QWORD PTR [rcx] */",
+    "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RSI, X86_RCX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+    "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+    "\t}",
+    "x86_l_288c:",
+    "\t/* 0x288c: jmp    2890 <trace_security_task_prctl+0x2890> */",
+    "\tX86_SIM_X86_JMP(0x288c, 0x2890, x86_l_2890);",
+    "x86_l_288e:",
+    "\t/* 0x288e: xor    esi,esi */",
+    "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RSI, X86_RSI, X86_WIDTH_32, X86_ALU_XOR, 0);",
+    "x86_l_2890:",
+    "\t/* 0x2890: mov    rcx,QWORD PTR [rsp] */",
+    "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+    "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+    "\t}",
+    "x86_l_2894:",
+    "\t/* 0x2894: add    rcx,0x10 */",
+    "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 16ULL);",
+    "x86_l_2898:",
+    "\t/* 0x2898: test   rcx,rcx */",
+    "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RCX, X86_RCX, X86_WIDTH_64, 0, 0);",
+    "x86_l_289b:",
+    "\t/* 0x289b: jns    28a5 <trace_security_task_prctl+0x28a5> */",
+    "\tX86_SIM_X86_JCC(X86_CC_NS, 0x289b, 0x28a5, x86_l_28a5);",
+    "x86_l_289d:",
+    "\t/* 0x289d: mov    rax,rcx */",
+    "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_RCX, X86_WIDTH_64, 0, 0);",
+    "x86_l_28a0:",
+    "\t/* 0x28a0: mov    rax,QWORD PTR [rcx] */",
+    "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RCX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+    "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+    "\t}",
+    "x86_l_28a3:",
+    "\t/* 0x28a3: jmp    28a7 <trace_security_task_prctl+0x28a7> */",
+    "\tX86_SIM_X86_JMP(0x28a3, 0x28a7, x86_l_28a7);",
+    "x86_l_28a5:",
+    "\t/* 0x28a5: xor    eax,eax */",
+    "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RAX, X86_RAX, X86_WIDTH_32, X86_ALU_XOR, 0);",
+    "x86_l_28a7:",
+    "\t/* 0x28a7: mov    QWORD PTR [rsp],rax */",
+    "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+    "x86_l_28ab:",
+    "\t/* 0x28ab: mov    rax,QWORD PTR [rsp] */",
+    "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+    "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+    "\t}",
+    "x86_l_28af:",
+    "\t/* 0x28af: lea    rcx,[rax+0x10] */",
+    "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RCX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+    "x86_l_28b3:",
+    "\t/* 0x28b3: mov    rdx,rcx */",
+    "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDX, X86_RCX, X86_WIDTH_64, 0, 0);",
+    "x86_l_28b6:",
+    "\t/* 0x28b6: test   rdx,rdx */",
+    "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RDX, X86_RDX, X86_WIDTH_64, 0, 0);",
+    "x86_l_28b9:",
+    "\t/* 0x28b9: jns    28c0 <trace_security_task_prctl+0x28c0> */",
+    "\tX86_SIM_X86_JCC(X86_CC_NS, 0x28b9, 0x28c0, x86_l_28c0);",
+    "x86_l_28bb:",
+    "\t/* 0x28bb: mov    rdx,QWORD PTR [rdx] */",
+    "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RDX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+    "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RDX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+    "\t}",
+    "x86_l_28be:"
+  ]
+}
