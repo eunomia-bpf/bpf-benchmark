@@ -1,0 +1,606 @@
+{
+  "request": "post-LSEu4v",
+  "source_commit": "86633ed65f288a98bda0aaf0977b61cc07244315",
+  "diagnostic": "xlsframe102",
+  "scope": "rotating state-log suffix",
+  "leading_region": "0x3f34",
+  "captured_region_visits": 255767,
+  "captured_total_visits": 570423,
+  "mapped_total": 471449,
+  "unmapped_total": 98974,
+  "loop_union_visits": 38326,
+  "outside_loop_visits": 532097,
+  "loops": [
+    {
+      "head_B": 266049,
+      "mapping": {
+        "BTF_B": 266030,
+        "line": 15552,
+        "source": "\t\t\t\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R13, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+        "P": "/* 0x402d: mov    r13,QWORD PTR [rsp+0x8] */"
+      },
+      "captured_head_visits": 100,
+      "captured_loop_body_visits": 2933,
+      "captured_native_mapped_visits": 100,
+      "captured_unmapped_visits": 2833,
+      "predecessor_counts": {
+        "other_predecessor": 36,
+        "backedge": 64
+      },
+      "distinct_printed_reference_sets": 36,
+      "reference_set_frequency_histogram": {
+        "1": 4,
+        "3": 32
+      },
+      "iterator_next": [
+        {
+          "B": 266051,
+          "processed_instructions": 68,
+          "direct_safe": 32,
+          "branch_safe": 0
+        }
+      ],
+      "first_observed_reference_differences": {
+        "fp-32": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "0x94099606906066",
+              27
+            ],
+            [
+              "0x94099606906966",
+              9
+            ]
+          ]
+        },
+        "fp-56": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "0",
+              27
+            ],
+            [
+              "16384",
+              9
+            ]
+          ]
+        },
+        "fp-248": {
+          "distinct_values": 3,
+          "most_common": [
+            [
+              "scalar(smax=-33,umin=0x8000000000000000,umax=0xffffffffffffffdf,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              12
+            ],
+            [
+              "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))",
+              12
+            ],
+            [
+              "scalar(smin=umin=0x7fffffffffffffe0,smax=umax=0x7fffffffffffffe7,smin32=-32,smax32=-25,umin32=0xffffffe0,umax32=0xffffffe7,var_off=(0x7fffffffffffffe0; 0x7))",
+              12
+            ]
+          ]
+        },
+        "fp-272": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "0",
+              24
+            ],
+            [
+              "scalar()",
+              12
+            ]
+          ]
+        },
+        "fp-288": {
+          "distinct_values": 3,
+          "most_common": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              12
+            ],
+            [
+              "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              12
+            ],
+            [
+              "0",
+              12
+            ]
+          ]
+        },
+        "fp-296": {
+          "distinct_values": 3,
+          "most_common": [
+            [
+              "scalar()",
+              18
+            ],
+            [
+              "1",
+              9
+            ],
+            [
+              "ctx()",
+              9
+            ]
+          ]
+        },
+        "fp-304": {
+          "distinct_values": 3,
+          "most_common": [
+            [
+              "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)",
+              12
+            ],
+            [
+              "scalar(smin=-16,smax=0x7fffffffffffffef)",
+              12
+            ],
+            [
+              "-16",
+              12
+            ]
+          ]
+        },
+        "fp-376": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "scalar()",
+              24
+            ],
+            [
+              "0",
+              12
+            ]
+          ]
+        },
+        "fp-400": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "scalar(umin=0x7fffffffffffffc0,umax=0xffffffffffffffb7)",
+              24
+            ],
+            [
+              "scalar(smin=umin=0x7fffffffffffffb8,smax=umax=0x7fffffffffffffbf,smin32=-72,smax32=-65,umin32=0xffffffb8,umax32=0xffffffbf,var_off=(0x7fffffffffffffb8; 0x7))",
+              12
+            ]
+          ]
+        },
+        "fp-8": {
+          "distinct_values": 36,
+          "most_common": [
+            [
+              "iter_num(ref_id=1111934,state=active,depth=0)",
+              1
+            ],
+            [
+              "iter_num(ref_id=1113280,state=active,depth=0)",
+              1
+            ],
+            [
+              "iter_num(ref_id=1113315,state=active,depth=0)",
+              1
+            ],
+            [
+              "iter_num(ref_id=1113359,state=active,depth=0)",
+              1
+            ],
+            [
+              "iter_num(ref_id=1113382,state=active,depth=0)",
+              1
+            ]
+          ]
+        }
+      },
+      "within_reference_changes": {
+        "fp-8": 32,
+        "R8": 32,
+        "R9": 32,
+        "R6": 32,
+        "R7": 32,
+        "R2": 32,
+        "fp-224": 32
+      }
+    },
+    {
+      "head_B": 348784,
+      "mapping": {
+        "BTF_B": 348779,
+        "line": 19627,
+        "source": "\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_copy_count, X86_WIDTH_32);",
+        "P": "/* 0x5035: mov    r13,rcx */"
+      },
+      "captured_head_visits": 49,
+      "captured_loop_body_visits": 952,
+      "captured_native_mapped_visits": 49,
+      "captured_unmapped_visits": 903,
+      "predecessor_counts": {
+        "backedge": 29,
+        "other_predecessor": 20
+      },
+      "distinct_printed_reference_sets": 21,
+      "reference_set_frequency_histogram": {
+        "2": 4,
+        "3": 12,
+        "1": 5
+      },
+      "iterator_next": [
+        {
+          "B": 348786,
+          "processed_instructions": 36,
+          "direct_safe": 13,
+          "branch_safe": 0
+        }
+      ],
+      "first_observed_reference_differences": {
+        "R7": {
+          "distinct_values": 4,
+          "most_common": [
+            [
+              "scalar(smin=umin=umin32=0xf000,smax=umax=0xffffffff,smin32=0x8000f000,var_off=(0xf000; 0xffff0fff))",
+              9
+            ],
+            [
+              "16384",
+              9
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+              2
+            ],
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))",
+              1
+            ]
+          ]
+        },
+        "R8": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              20
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ]
+          ]
+        },
+        "fp-8": {
+          "distinct_values": 21,
+          "most_common": [
+            [
+              "iter_num(ref_id=1098891,state=active,depth=1)",
+              1
+            ],
+            [
+              "iter_num(ref_id=1105718,state=active,depth=0)",
+              1
+            ],
+            [
+              "iter_num(ref_id=1105896,state=active,depth=0)",
+              1
+            ],
+            [
+              "iter_num(ref_id=1106171,state=active,depth=0)",
+              1
+            ],
+            [
+              "iter_num(ref_id=1109769,state=active,depth=0)",
+              1
+            ]
+          ]
+        },
+        "fp-32": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "0x94099606906066",
+              11
+            ],
+            [
+              "0x94099606906966",
+              10
+            ]
+          ]
+        },
+        "fp-56": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "0",
+              11
+            ],
+            [
+              "16384",
+              10
+            ]
+          ]
+        },
+        "fp-224": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "???????0",
+              20
+            ],
+            [
+              "???????m",
+              1
+            ]
+          ]
+        },
+        "fp-232": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "mm??????",
+              10
+            ],
+            [
+              "00??????",
+              2
+            ]
+          ]
+        },
+        "fp-240": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16383,var_off=(0x2000; 0x1fff))",
+              12
+            ],
+            [
+              "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+              9
+            ]
+          ]
+        },
+        "fp-248": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "scalar()",
+              12
+            ],
+            [
+              "scalar(umin=1)",
+              9
+            ]
+          ]
+        },
+        "fp-256": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              20
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ]
+          ]
+        },
+        "fp-272": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "scalar()",
+              12
+            ],
+            [
+              "0",
+              9
+            ]
+          ]
+        },
+        "fp-280": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "mmmm0",
+              12
+            ],
+            [
+              "mmmm6",
+              9
+            ]
+          ]
+        },
+        "fp-288": {
+          "distinct_values": 3,
+          "most_common": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              12
+            ],
+            [
+              "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              8
+            ],
+            [
+              "0",
+              1
+            ]
+          ]
+        },
+        "fp-304": {
+          "distinct_values": 3,
+          "most_common": [
+            [
+              "scalar()",
+              18
+            ],
+            [
+              "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)",
+              2
+            ],
+            [
+              "-16",
+              1
+            ]
+          ]
+        },
+        "fp-312": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "????0",
+              11
+            ],
+            [
+              "mmmm0",
+              10
+            ]
+          ]
+        },
+        "fp-320": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "????0",
+              11
+            ],
+            [
+              "mmmm0",
+              10
+            ]
+          ]
+        },
+        "fp-328": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "scalar()",
+              12
+            ],
+            [
+              "scalar(umin=1)",
+              9
+            ]
+          ]
+        },
+        "fp-368": {
+          "distinct_values": 4,
+          "most_common": [
+            [
+              "map_value(map=event_data_map,ks=4,vs=32536)",
+              9
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              6
+            ],
+            [
+              "0",
+              3
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              3
+            ]
+          ]
+        },
+        "fp-376": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "scalar()",
+              12
+            ],
+            [
+              "scalar(umin=1)",
+              9
+            ]
+          ]
+        },
+        "fp-392": {
+          "distinct_values": 3,
+          "most_common": [
+            [
+              "scalar()",
+              18
+            ],
+            [
+              "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)",
+              2
+            ],
+            [
+              "-16",
+              1
+            ]
+          ]
+        },
+        "fp-400": {
+          "distinct_values": 3,
+          "most_common": [
+            [
+              "scalar(smin=smin32=-72,smax=smax32=-65,umin=0xffffffffffffffb8,umax=0xffffffffffffffbf,umin32=0xffffffb8,umax32=0xffffffbf,var_off=(0xffffffffffffffb8; 0x7))",
+              11
+            ],
+            [
+              "scalar(umin=0x7fffffffffffffc0,umax=0xffffffffffffffb7)",
+              9
+            ],
+            [
+              "scalar(smin=umin=0x7fffffffffffffb8,smax=umax=0x7fffffffffffffbf,smin32=-72,smax32=-65,umin32=0xffffffb8,umax32=0xffffffbf,var_off=(0x7fffffffffffffb8; 0x7))",
+              1
+            ]
+          ]
+        },
+        "fp-408": {
+          "distinct_values": 3,
+          "most_common": [
+            [
+              "scalar(smin=umin=umin32=0xf000,smax=umax=0xffffffff,smin32=0x8000f000,var_off=(0xf000; 0xffff0fff))",
+              10
+            ],
+            [
+              "16384",
+              9
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+              2
+            ]
+          ]
+        },
+        "fp-456": {
+          "distinct_values": 2,
+          "most_common": [
+            [
+              "0",
+              5
+            ],
+            [
+              "scalar()",
+              5
+            ]
+          ]
+        }
+      },
+      "within_reference_changes": {
+        "fp-8": 16,
+        "R8": 15,
+        "fp-256": 15,
+        "R7": 15,
+        "R2": 15,
+        "fp-224": 15
+      }
+    }
+  ],
+  "established_failed_convergence_heads": [],
+  "conclusion": "The two sampled loops attributed to the leading region have explicit safe pruning records. Incoming scalar intervals and packed spill values differ across separate iterator references. Printed differences alone do not establish the live-state pruning comparison. Most captured processing is outside natural loops.",
+  "attribution": "P-region association uses matched lexical BTF rows. Unmapped loop-body visits remain unmapped. Native CFG reused only after native_sha256 equality check.",
+  "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594"
+}
