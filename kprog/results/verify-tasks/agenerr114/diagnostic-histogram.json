@@ -1,0 +1,170 @@
+{
+  "diagnostic_only": true,
+  "captured_instruction_visits": 1650073,
+  "distinct_instructions": 12498,
+  "top": [
+    {
+      "B": 22685,
+      "visits": 4991,
+      "instruction": "22685: (18) r1 = 0xffff0000c2ae3130",
+      "sample_states": [
+        "R1=map_value(map=.bss.kprog_stac,ks=4,vs=288)"
+      ],
+      "differing": {}
+    },
+    {
+      "B": 22687,
+      "visits": 4991,
+      "instruction": "22687: (7a) *(u64 *)(r1 +88) = 0",
+      "sample_states": [
+        "R1=map_value(map=.bss.kprog_stac,ks=4,vs=288)"
+      ],
+      "differing": {}
+    },
+    {
+      "B": 22688,
+      "visits": 4991,
+      "instruction": "22688: (79) r2 = *(u64 *)(r10 -152)",
+      "sample_states": [
+        "R2=0 R10=fp0 fp-152=0",
+        "R2=0xbbb000 R10=fp0 fp-152=0xbbb000",
+        "R2=0xbb0000 R10=fp0 fp-152=0xbb0000",
+        "R2=0xb00000 R10=fp0 fp-152=0xb00000",
+        "R2=0xbbbb00 R10=fp0 fp-152=0xbbbb00"
+      ],
+      "differing": {
+        "R2": [
+          "0",
+          "0xb00000",
+          "0xbb0000",
+          "0xbbb000",
+          "0xbbbb00"
+        ],
+        "fp-152": [
+          "0",
+          "0xb00000",
+          "0xbb0000",
+          "0xbbb000",
+          "0xbbbb00"
+        ]
+      }
+    },
+    {
+      "B": 22689,
+      "visits": 4991,
+      "instruction": "22689: (57) r2 &= -61441",
+      "sample_states": [
+        "R2=0",
+        "R2=0xbb0000",
+        "R2=0xb00000",
+        "R2=0xbb0b00"
+      ],
+      "differing": {
+        "R2": [
+          "0",
+          "0xb00000",
+          "0xbb0000",
+          "0xbb0b00"
+        ]
+      }
+    },
+    {
+      "B": 22690,
+      "visits": 4991,
+      "instruction": "22690: (47) r2 |= 45056",
+      "sample_states": [
+        "R2=0xb000",
+        "R2=0xbbb000",
+        "R2=0xb0b000",
+        "R2=0xbbbb00"
+      ],
+      "differing": {
+        "R2": [
+          "0xb000",
+          "0xb0b000",
+          "0xbbb000",
+          "0xbbbb00"
+        ]
+      }
+    },
+    {
+      "B": 22691,
+      "visits": 4991,
+      "instruction": "22691: (7b) *(u64 *)(r10 -152) = r2",
+      "sample_states": [
+        "R2=0xb000 R10=fp0 fp-152=0xb000",
+        "R2=0xbbb000 R10=fp0 fp-152=0xbbb000",
+        "R2=0xb0b000 R10=fp0 fp-152=0xb0b000",
+        "R2=0xbbbb00 R10=fp0 fp-152=0xbbbb00"
+      ],
+      "differing": {
+        "R2": [
+          "0xb000",
+          "0xb0b000",
+          "0xbbb000",
+          "0xbbbb00"
+        ],
+        "fp-152": [
+          "0xb000",
+          "0xb0b000",
+          "0xbbb000",
+          "0xbbbb00"
+        ]
+      }
+    },
+    {
+      "B": 22692,
+      "visits": 4991,
+      "instruction": "22692: (61) r9 = *(u32 *)(r10 -200)",
+      "sample_states": [
+        "R9=0 R10=fp0 fp-200=mmmm0"
+      ],
+      "differing": {}
+    },
+    {
+      "B": 22693,
+      "visits": 4991,
+      "instruction": "22693: (bc) w2 = w9",
+      "sample_states": [
+        "R2=0 R9=0"
+      ],
+      "differing": {}
+    },
+    {
+      "B": 22694,
+      "visits": 4991,
+      "instruction": "22694: (04) w2 += -10",
+      "sample_states": [
+        "R2=0xfffffff6"
+      ],
+      "differing": {}
+    },
+    {
+      "B": 22695,
+      "visits": 4991,
+      "instruction": "22695: (bc) w3 = w9",
+      "sample_states": [
+        "R3=0 R9=0"
+      ],
+      "differing": {}
+    },
+    {
+      "B": 22696,
+      "visits": 4991,
+      "instruction": "22696: (04) w3 += -4",
+      "sample_states": [
+        "R3=0xfffffffc"
+      ],
+      "differing": {}
+    },
+    {
+      "B": 22697,
+      "visits": 4991,
+      "instruction": "22697: (2c) w3 *= w2",
+      "sample_states": [
+        "R2=0xfffffff6 R3=40"
+      ],
+      "differing": {}
+    }
+  ]
+}

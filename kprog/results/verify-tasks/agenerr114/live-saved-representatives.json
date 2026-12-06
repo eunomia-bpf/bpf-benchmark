@@ -1,0 +1,174 @@
+{
+  "source_commit": "cd39481673375fe5d4c8047ef1e0b90e2ca05a98",
+  "P": "0x2f5c",
+  "evidence_source": "kprog/results/verify-tasks/agenerr113/native-lifetime-evidence.json",
+  "slots": [
+    {
+      "slot": 3,
+      "native_word": -264,
+      "fields": [],
+      "dead_before_next_definition": false,
+      "reaching_full_definitions": [
+        {
+          "P": "0x32c",
+          "instruction": "stp x23, x29, [sp, #24]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [
+        {
+          "P": "0x34a8",
+          "instruction": "ldr x9, [sp, #24]"
+        },
+        {
+          "P": "0x34c4",
+          "instruction": "ldr x10, [sp, #24]"
+        },
+        {
+          "P": "0x3520",
+          "instruction": "ldr x9, [sp, #24]"
+        },
+        {
+          "P": "0x3704",
+          "instruction": "ldr x9, [sp, #24]"
+        },
+        {
+          "P": "0x381c",
+          "instruction": "ldr x9, [sp, #24]"
+        }
+      ],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -264,
+        "first_reads": [
+          "0x4f58"
+        ],
+        "first_definitions": [],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 4,
+      "native_word": -256,
+      "fields": [],
+      "dead_before_next_definition": false,
+      "reaching_full_definitions": [
+        {
+          "P": "0x32c",
+          "instruction": "stp x23, x29, [sp, #24]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [
+        {
+          "P": "0xa7c",
+          "instruction": "ldr x8, [sp, #32]"
+        }
+      ],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -256,
+        "first_reads": [
+          "0x4df8"
+        ],
+        "first_definitions": [],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 5,
+      "native_word": -248,
+      "fields": [],
+      "dead_before_next_definition": false,
+      "reaching_full_definitions": [
+        {
+          "P": "0x2c4",
+          "instruction": "str x20, [sp, #40]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [
+        {
+          "P": "0xa64",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x1a64",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x29fc",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x2b24",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x2b90",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x2c10",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x2dd8",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x2e48",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x50cc",
+          "instruction": "ldr x20, [sp, #40]"
+        }
+      ],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -248,
+        "first_reads": [
+          "0x3724",
+          "0x4a7c",
+          "0x4ba4",
+          "0x4c7c",
+          "0x4cfc",
+          "0x50d8"
+        ],
+        "first_definitions": [],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 26,
+      "native_word": -80,
+      "fields": [],
+      "dead_before_next_definition": false,
+      "reaching_full_definitions": [
+        {
+          "P": "0x8",
+          "instruction": "stp x30, x28, [sp, #208]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -80,
+        "first_reads": [
+          "0x5040"
+        ],
+        "first_definitions": [],
+        "exits_without_read": []
+      }
+    }
+  ],
+  "decision": "Preserve each live tag and saved representative through its first successor read."
+}
