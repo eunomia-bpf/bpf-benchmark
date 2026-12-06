@@ -1,0 +1,24 @@
+In file included from /workspaces/repository/kprog/formal/build/sign-high/sign_high_cwd.c:2:
+/workspaces/repository/kprog/formal/build/sign-high/sign_high_cwd.c: In function ‘sign_high_cwd_x86_sim_xdp’:
+/workspaces/repository/kprog/formal/build/sign-high/sign_high_cwd.c:22:44: warning: implicit declaration of function ‘X86_SIM_L_CTX_FIXED_LOAD’; did you mean ‘X86_SIM_L_EXEC_PTR_LOAD’? [-Wimplicit-function-declaration]
+   22 |         X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_CTX_FIXED_LOAD(ctx, 0, X86_WIDTH_64), X86_WIDTH_64);
+      |                                            ^~~~~~~~~~~~~~~~~~~~~~~~
+/workspaces/repository/kprog/x86/micro-prog/../x86_sim_local_bpf.h:660:40: note: in definition of macro ‘X86_SIM_L_WRITE_REG_WIDTH_SHIFT’
+  660 |                 __u64 __x86_wr_next = (VALUE);                            \
+      |                                        ^~~~~
+/workspaces/repository/kprog/formal/build/sign-high/sign_high_cwd.c:22:9: note: in expansion of macro ‘X86_SIM_L_WRITE_REG_WIDTH’
+   22 |         X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, X86_SIM_L_CTX_FIXED_LOAD(ctx, 0, X86_WIDTH_64), X86_WIDTH_64);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/bin/ld: /tmp/ccWaeNHG.o: in function `sign_high_cwd_x86_sim_xdp':
+sign_high_cwd.c:(xdp+0x262): undefined reference to `X86_SIM_L_CTX_FIXED_LOAD'
+collect2: error: ld returned 1 exit status
+x86 widening reference: 1415 source/destination widths, byte lanes, aliases, exact reads/faults and accumulator/sign-high cases OK
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/formal/tools/check_reference_x86_movx.py", line 136, in <module>
+    sign_high_encoder()
+  File "/workspaces/repository/kprog/formal/tools/check_reference_x86_movx.py", line 124, in sign_high_encoder
+    subprocess.run(["cc","-O2","-fsanitize=undefined","-fno-sanitize-recover=undefined",*includes,
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['cc', '-O2', '-fsanitize=undefined', '-fno-sanitize-recover=undefined', '-include', '/workspaces/repository/kprog/formal/oracles/arm64_entry_environment_host.h', '-I/workspaces/repository/kprog/x86/micro-prog', '-I/workspaces/repository/kprog/formal', '-I/workspaces/repository/kprog/x86', '-I/workspaces/repository/vendor/libbpf/src', '-I/usr/include/x86_64-linux-gnu', '/workspaces/repository/kprog/formal/build/sign-high/sign_high_cwd.c', '-o', '/workspaces/repository/kprog/formal/build/sign-high/sign_high_cwd']' returned non-zero exit status 1.
+make: *** [Makefile:16: check] Error 1
