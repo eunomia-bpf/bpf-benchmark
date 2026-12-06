@@ -1,0 +1,43 @@
+{
+  "cases": 8176,
+  "result": "8176 differential cases: memory, ordered accesses, registers, comparison flags agree",
+  "P": "0x43a9",
+  "counter": "X86_RCX",
+  "index": "X86_RAX",
+  "source": "X86_RDX",
+  "dest": "X86_RDI",
+  "native": [
+    {
+      "P": "0x43a9",
+      "instruction": "mov    eax,ecx"
+    },
+    {
+      "P": "0x43ab",
+      "instruction": "mov    rsi,QWORD PTR [rdx+rax*1]"
+    },
+    {
+      "P": "0x43af",
+      "instruction": "mov    QWORD PTR [rdi+rax*1],rsi"
+    },
+    {
+      "P": "0x43b3",
+      "instruction": "lea    eax,[rcx+0x8]"
+    },
+    {
+      "P": "0x43b6",
+      "instruction": "add    ecx,0x10"
+    },
+    {
+      "P": "0x43b9",
+      "instruction": "cmp    ecx,DWORD PTR [rsp+0x20]"
+    },
+    {
+      "P": "0x43bd",
+      "instruction": "mov    ecx,eax"
+    },
+    {
+      "P": "0x43bf",
+      "instruction": "jbe    43a9 <generic_retkprobe_event+0x43a9>"
+    }
+  ]
+}
