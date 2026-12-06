@@ -52,7 +52,7 @@ private noncomputable def parts : Parts := by
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "actual label30 load prefix changed"
       pure node.getAppArgs
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1519)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1518)) none
     let init1 ← peel original
     let init2 ← peel init1[1]!
     let init3 ← peel init2[1]!
@@ -84,8 +84,8 @@ theorem source : start =
       .Sskip := rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (((le.set _t'1404 (.Vint 0)).set _t'1405 (.Vint 0)).set _t'1406 (.Vint 0)).set
-    _t'1407 (.Vlong 0) |>.set ___a64_l_pp__10 (.Vlong 0)
+  (((le.set _t'1392 (.Vint 0)).set _t'1393 (.Vint 0)).set _t'1394 (.Vint 0)).set
+    _t'1395 (.Vlong 0) |>.set ___a64_l_pp__10 (.Vlong 0)
 
 /-- With a zero fault answer the original overlap and pre-writeback tests
 reach the packet access body on the same heap. -/
