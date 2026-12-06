@@ -1,3 +1,4 @@
+import Std.Tactic.BVDecide
 import KProgFormal.ClightRefinement.StepEquations
 import KProgFormal.Clight.Arm64Address
 import KProgFormal.ClightRefinement.InternalExecution
@@ -338,7 +339,7 @@ theorem reader_cold_returns (returns : Bool) (b : CC.Block) (ofs : CC.Integers.P
       (internalRun_of_steps suffix.2 suffix.1).sound
 
 def materializeSteps (tag : BitVec 8) : Nat :=
-  if tag = 4 then 30 else if tag = 10 then 31 else 18
+  if tag = 4 then 34 else if tag = 10 then 35 else 20
 
 private theorem materialize_names :
     CC.listNorepet (CC.varNames Arm64Address.f_kprog_arm64_materialize.fn_vars) ∧
@@ -418,16 +419,26 @@ private theorem stack_base_ne_mat_value : Arm64Address.___a64_mat_base ≠ Arm64
 private theorem return_base_ne_mat_value : Arm64Address.___a64_mat_base__1 ≠ Arm64Address.___a64_mat_value := by decide +kernel
 private theorem mat_tag_ne_mat_value : Arm64Address.___a64_mat_tag ≠ Arm64Address.___a64_mat_value := by decide +kernel
 
+private theorem pair_ne_value : Arm64Address.___a64_mat_pair ≠ Arm64Address._value := by decide +kernel
+private theorem pair_ne_tag : Arm64Address.___a64_mat_pair ≠ Arm64Address._tag := by decide +kernel
+private theorem pair_ne_coordinates : Arm64Address.___a64_mat_pair ≠ Arm64Address._coordinates := by decide +kernel
+private theorem pair_ne_mat_value : Arm64Address.___a64_mat_pair ≠ Arm64Address.___a64_mat_value := by decide +kernel
+private theorem pair_ne_mat_tag : Arm64Address.___a64_mat_pair ≠ Arm64Address.___a64_mat_tag := by decide +kernel
+
+private theorem pair_nonzero (tag : BitVec 8) (hs : tag ≠ 4) (hr : tag ≠ 10) :
+    (tag.setWidth 32 - (4#32)) * (tag.setWidth 32 - (10#32)) ≠ (0#32) := by
+  bv_decide
+
 /-- Non-relative tags preserve every value accepted by the actual ulong cast,
 including a Clight pointer. The result remains that pointer, never guessed bits. -/
 private theorem materialize_inert_executes (b : CC.Block) (ofs : CC.Integers.Ptrofs)
     (m : CC.Mem) (k : CC.Cont) (value : CC.Val) (tag : BitVec 8)
     (hs : tag ≠ 4) (hr : tag ≠ 10)
     (valueCast : CC.Cop.semCast value CC.tulong CC.tulong m = some value) :
-    steps ge 18 (.Callstate (.Internal Arm64Address.f_kprog_arm64_materialize)
+    steps ge 20 (.Callstate (.Internal Arm64Address.f_kprog_arm64_materialize)
       [.Vptr b ofs, value, .Vint (tag.setWidth 32)] k m) =
       some (CC.E0, .Returnstate value (CC.callCont k) m) ∧
-    InternalPath ge 18 (.Callstate (.Internal Arm64Address.f_kprog_arm64_materialize)
+    InternalPath ge 20 (.Callstate (.Internal Arm64Address.f_kprog_arm64_materialize)
       [.Vptr b ofs, value, .Vint (tag.setWidth 32)] k m) := by
   simp only [CC.Cop.semCast, CC.Cop.classifyCast, CC.tulong, CC.Archi.ptr64,
     ↓reduceIte] at valueCast
@@ -440,6 +451,7 @@ private theorem materialize_inert_executes (b : CC.Block) (ofs : CC.Integers.Ptr
   have notReturn : tag.setWidth 32 ≠ (10#32) := by
     intro h; apply hr
     simpa using congrArg (fun x : BitVec 32 => x.setWidth 8) h
+  have pairNonzero := pair_nonzero tag hs hr
   have cmpStack := tag_compare_false m tag (4#32) notStack
   have cmpReturn := tag_compare_false m tag (10#32) notReturn
   simp only [CC.tuchar, CC.tuint] at cmpStack cmpReturn
@@ -447,17 +459,21 @@ private theorem materialize_inert_executes (b : CC.Block) (ofs : CC.Integers.Ptr
     step_materialize, step_seq, step_loop, step_skip_seq, step_skip_loop,
   step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts, return_type,
 
-    tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast,
+    pair_ne_value, pair_ne_tag, pair_ne_coordinates, pair_ne_mat_value, pair_ne_mat_tag,
+      tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, tagCast,
     CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr,
     CC.Cop.boolVal, CC.Cop.classifyBool,
     cmpStack, cmpReturn,
+    Arm64Address.s_kprog_arm64_materialize_1,
+    CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinaryOperation, CC.Cop.semSub, CC.Cop.classifySub, CC.Cop.semMul, CC.Integers.Int.sub, CC.Integers.MI.sub, CC.Integers.Int.mul, CC.Integers.MI.mul,
+    CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
     CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
     CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse,
     CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
     CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one,
     CC.Integers.Int.repr, CC.Integers.MI.repr,
     CC.tuchar, CC.tint, CC.tuint, CC.tulong, CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv,
-    CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast]
+    CC.E0, CC.Eapp, notStack, notReturn, empty, valueCast, pairNonzero]
 
 /-- Actual exported materialization for every 64-bit scalar and byte tag.
 Only the selected STACK/RETURN cache is required to be warm. Other tags need
@@ -487,13 +503,17 @@ theorem materialize_executes (b : CC.Block) (ofs : CC.Integers.Ptrofs) (m : CC.M
       step_materialize, step_seq, step_loop, step_skip_seq, step_skip_loop,
       step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts, return_type,
 
+      pair_ne_value, pair_ne_tag, pair_ne_coordinates, pair_ne_mat_value, pair_ne_mat_tag,
       tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfField,
       CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
       coordinates_binding, offsets.1, offsets.2.2.1, hv, hb, tagCast,
       CC.Cop.semUnaryOperation, CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool,
       CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semAdd,
       CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
-      CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+      Arm64Address.s_kprog_arm64_materialize_1,
+    CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinaryOperation, CC.Cop.semSub, CC.Cop.classifySub, CC.Cop.semMul, CC.Integers.Int.sub, CC.Integers.MI.sub, CC.Integers.Int.mul, CC.Integers.MI.mul,
+    CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
+    CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
       CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse,
       CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
       CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one,
@@ -509,13 +529,17 @@ theorem materialize_executes (b : CC.Block) (ofs : CC.Integers.Ptrofs) (m : CC.M
         step_materialize, step_seq, step_loop, step_skip_seq, step_skip_loop,
       step_break_loop, step_set, step_if, step_return, materializeTemps, bodyParts, return_type,
 
-        tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfField,
+        pair_ne_value, pair_ne_tag, pair_ne_coordinates, pair_ne_mat_value, pair_ne_mat_tag,
+      tag_ne_value, mat_value_ne_tag, mat_value_ne_coordinates, mat_tag_ne_coordinates, tag_ne_coordinates, value_ne_coordinates, stack_valid_ne_coordinates, return_valid_ne_coordinates, stack_valid_ne_mat_value, return_valid_ne_mat_value, stack_base_ne_mat_value, return_base_ne_mat_value, mat_tag_ne_mat_value, narrow_mask, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.PTree.gso, CC.doEvalExpr, CC.doEvalLvalue, CC.lvalOfField,
         CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
         coordinates_binding, offsets.2.1, offsets.2.2.2, hv, hb, tagCast,
         CC.Cop.semUnaryOperation, CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool,
         CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semAdd,
         CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
-        CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
+        Arm64Address.s_kprog_arm64_materialize_1,
+    CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinaryOperation, CC.Cop.semSub, CC.Cop.classifySub, CC.Cop.semMul, CC.Integers.Int.sub, CC.Integers.MI.sub, CC.Integers.Int.mul, CC.Integers.MI.mul,
+    CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
+    CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
         CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse,
         CC.Integers.Int.eq, CC.Integers.MI.eq, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
         CC.Integers.Int.zero, CC.Integers.Int.one, CC.Integers.MI.zero, CC.Integers.MI.one,
