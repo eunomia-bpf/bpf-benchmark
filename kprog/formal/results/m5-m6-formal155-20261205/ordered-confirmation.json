@@ -1,9 +1,9 @@
 {
-  "recorded_at": "2026-12-06T00:02:22.868106+00:00",
-  "driver_pid": 142129,
-  "command": "bash /workspaces/kprog-raw/formal155/confirm155c.sh",
+  "recorded_at": "2026-12-06T00:04:35.761127+00:00",
+  "driver_pid": 143595,
+  "command": "bash /workspaces/kprog-raw/formal155/confirm155d.sh",
   "order": [
-    "closure155c",
+    "closure155d",
     "full155",
     "check155"
   ],
@@ -18,12 +18,32 @@
       "first_error": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord19.lean:68:69: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached",
       "log": "/workspaces/kprog-raw/formal155/closure155b.log"
     },
+    "closure155c": {
+      "exit_status": 1,
+      "first_error": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPTag19.lean:62:85: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+      "log": "/workspaces/kprog-raw/formal155/closure155c.log"
+    },
+    "closure155d": {
+      "exit_status": 1,
+      "first_error": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPScalar19.lean:17:2: actual STP scalar materialization changed",
+      "log": "/workspaces/kprog-raw/formal155/closure155d.log"
+    },
     "confirm155": {
       "exit_status": 1,
       "first_error": null,
       "log": null
     },
     "confirm155b": {
+      "exit_status": 1,
+      "first_error": null,
+      "log": null
+    },
+    "confirm155c": {
+      "exit_status": 1,
+      "first_error": null,
+      "log": null
+    },
+    "confirm155d": {
       "exit_status": 1,
       "first_error": null,
       "log": null
@@ -37,6 +57,11 @@
       "exit_status": 0,
       "first_error": null,
       "log": "/workspaces/kprog-raw/formal155/inspect-numeric.log"
+    },
+    "inspect-tag": {
+      "exit_status": 0,
+      "first_error": null,
+      "log": "/workspaces/kprog-raw/formal155/inspect-tag.log"
     },
     "inspect-word": {
       "exit_status": 0,
@@ -58,14 +83,15 @@
       "first_error": null,
       "log": "/workspaces/kprog-raw/formal155/numeric.log"
     },
+    "tag": {
+      "exit_status": 0,
+      "first_error": null,
+      "log": "/workspaces/kprog-raw/formal155/tag.log"
+    },
     "word": {
       "exit_status": 0,
       "first_error": null,
       "log": "/workspaces/kprog-raw/formal155/word.log"
-    },
-    "closure155c": {
-      "exit_status": null,
-      "first_error": null
     },
     "full155": {
       "exit_status": null,
@@ -77,5 +103,6 @@
     }
   },
   "expected_finish": "Closure usually finishes within several minutes; full build and make check follow only on success.",
-  "raw": "/workspaces/kprog-raw/formal155"
+  "raw": "/workspaces/kprog-raw/formal155",
+  "running": false
 }

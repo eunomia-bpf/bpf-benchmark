@@ -41,7 +41,7 @@ for rc in sorted(raw.glob('*.rc')):
     name=rc.stem;log=raw/(name+'.log')
     errors=[x[:500] for x in log.read_text(errors='replace').splitlines() if x.startswith('error:')] if log.exists() else []
     checks[name]=dict(exit_status=int(rc.read_text().strip()),first_error=next((x for x in errors if '.lean:' in x),None),log=str(log) if log.exists() else None)
-for name in ['closure155','closure155b','closure155c','full155','check155']:
+for name in ['closure155','closure155b','closure155c','closure155d','full155','check155']:
     checks.setdefault(name,dict(exit_status=None,first_error=None))
 save('checks.json',checks)
 retired=json.loads((formal/'results/legacy-retirement/deleted.json').read_text())
