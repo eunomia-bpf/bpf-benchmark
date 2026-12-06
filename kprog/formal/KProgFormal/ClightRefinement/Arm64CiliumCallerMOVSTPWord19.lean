@@ -45,31 +45,31 @@ noncomputable def reader : CC.Stmt := .Sloop body .Sbreak
 private noncomputable def unionTy : CC.Ty := .Tunion _arm64_sim_gpr CC.noattr
 private noncomputable def ptrTy : CC.Ty := CC.tptr unionTy
 private noncomputable def tableTy : CC.Ty := CC.tarray ptrTy 31
-private noncomputable def reg : CC.Expr := .Etempvar ___a64_l_reg__68 CC.tulong
+private noncomputable def reg : CC.Expr := .Etempvar ___a64_l_reg__69 CC.tulong
 private noncomputable def address : CC.Expr := .Ebinop .Oadd (.Evar ___a64_cells tableTy)
   (.Ecast reg CC.tuchar) (CC.tptr ptrTy)
 noncomputable def pointerExpr : CC.Expr := .Ederef address ptrTy
 noncomputable def wordExpr : CC.Expr :=
-  .Efield (.Ederef (.Etempvar _t'13646 ptrTy) unionTy) _x CC.tulong
+  .Efield (.Ederef (.Etempvar _t'14278 ptrTy) unionTy) _x CC.tulong
 private noncomputable def selected : CC.Stmt := .Ssequence
-  (.Ssequence (.Sset _t'13646 pointerExpr)
-    (.Ssequence (.Sset _t'13647 wordExpr)
-      (.Sset _t'541 (.Ecast (.Etempvar _t'13647 CC.tulong) CC.tulong))))
-  (.Sset _t'541 (.Ecast (.Etempvar _t'541 CC.tulong) CC.tulong))
+  (.Ssequence (.Sset _t'14278 pointerExpr)
+    (.Ssequence (.Sset _t'14279 wordExpr)
+      (.Sset _t'563 (.Ecast (.Etempvar _t'14279 CC.tulong) CC.tulong))))
+  (.Sset _t'563 (.Ecast (.Etempvar _t'563 CC.tulong) CC.tulong))
 
 theorem source : stage = .Ssequence (.Sloop (.Ssequence reader afterWord) .Sbreak) rest := rfl
 theorem reader_source : body = .Ssequence
-    (.Sset ___a64_l_reg__68 (.Ecast (.Econst_int (CC.Integers.Int.repr 19) CC.tuint) CC.tulong))
+    (.Sset ___a64_l_reg__69 (.Ecast (.Econst_int (CC.Integers.Int.repr 19) CC.tuint) CC.tulong))
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq reg (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint)
         parts.spBranch
         (.Sifthenelse (.Ebinop .Olt reg (.Econst_int (CC.Integers.Int.repr 31) CC.tuint) CC.tint)
           selected parts.otherBranch))
-      (.Sset ___a64_read_value__12 (.Etempvar _t'541 CC.tulong))) := rfl
+      (.Sset ___a64_read_value__12 (.Etempvar _t'563 CC.tulong))) := rfl
 
 private theorem address_value_bound (e : CC.Env) (block : CC.Block) (memory : CC.Mem)
     (binding : e.get ___a64_cells = some (block,tableTy))
-    (le : CC.TempEnv) (read : le.get ___a64_l_reg__68 = some (.Vlong (19#64))) :
+    (le : CC.TempEnv) (read : le.get ___a64_l_reg__69 = some (.Vlong (19#64))) :
     CC.doEvalExpr ge e le memory address = some (.Vptr block (CC.Integers.Ptrofs.repr 152)) := by
   simp only [address,reg,CC.doEvalExpr,CC.lvalOfVar,binding,ite_true,read]
   rfl
@@ -77,7 +77,7 @@ private theorem address_value_bound (e : CC.Env) (block : CC.Block) (memory : CC
 private theorem pointer_value_bound (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_cells = some (table,tableTy))
     (slot : CC.Mem.load .Mint64 memory table 152 = some (.Vptr cell 0))
-    (le : CC.TempEnv) (read : le.get ___a64_l_reg__68 = some (.Vlong (19#64))) :
+    (le : CC.TempEnv) (read : le.get ___a64_l_reg__69 = some (.Vlong (19#64))) :
     CC.doEvalExpr ge e le memory pointerExpr = some (.Vptr cell 0) := by
   unfold pointerExpr
   rw [CC.doEvalExpr,address_value_bound e table memory binding le read]
@@ -87,7 +87,7 @@ private theorem pointer_value_bound (e : CC.Env) (memory : CC.Mem) (table cell :
 /-- The original table expression loads the actual slot19 pointer. -/
 theorem pointer_value {m memory : CC.Mem} (words : Table false m) (wordCells : Cells false m)
     (slot : CC.Mem.load .Mint64 memory words.block 152 = some (.Vptr (wordCells.block ⟨19,by decide⟩) 0))
-    (le : CC.TempEnv) (read : le.get ___a64_l_reg__68 = some (.Vlong (19#64))) :
+    (le : CC.TempEnv) (read : le.get ___a64_l_reg__69 = some (.Vlong (19#64))) :
     CC.doEvalExpr ge (allocation m).1 le memory pointerExpr =
       some (.Vptr (wordCells.block ⟨19,by decide⟩) 0) :=
   pointer_value_bound (allocation m).1 memory words.block (wordCells.block ⟨19,by decide⟩)
@@ -104,13 +104,13 @@ private theorem field_value (block : CC.Block) :
 
 private theorem word_value_bound (e : CC.Env) (memory : CC.Mem) (block : CC.Block)
     (stored : CC.Mem.load .Mint64 memory block 0 = some (.Vlong value))
-    (le : CC.TempEnv) (read : le.get _t'13646 = some (.Vptr block 0)) :
+    (le : CC.TempEnv) (read : le.get _t'14278 = some (.Vptr block 0)) :
     CC.doEvalExpr ge e le memory wordExpr = some (.Vlong value) := by
   have cell : CC.doEvalExpr ge e le memory
-      (.Ederef (.Etempvar _t'13646 ptrTy) unionTy) = some (.Vptr block 0) := by
+      (.Ederef (.Etempvar _t'14278 ptrTy) unionTy) = some (.Vptr block 0) := by
     simp only [CC.doEvalExpr,read]
     rfl
-  have cell_type : CC.typeof (.Ederef (.Etempvar _t'13646 ptrTy) unionTy) = unionTy := rfl
+  have cell_type : CC.typeof (.Ederef (.Etempvar _t'14278 ptrTy) unionTy) = unionTy := rfl
   unfold wordExpr
   rw [CC.doEvalExpr,cell,cell_type]
   simp only [field_value]
@@ -120,7 +120,7 @@ private theorem word_value_bound (e : CC.Env) (memory : CC.Mem) (block : CC.Bloc
 /-- The actual exported union field reads the same loaded GPR19 cell. -/
 theorem word_value {m memory : CC.Mem} (wordCells : Cells false m)
     (stored : CC.Mem.load .Mint64 memory (wordCells.block ⟨19,by decide⟩) 0 = some (.Vlong value))
-    (le : CC.TempEnv) (read : le.get _t'13646 = some (.Vptr (wordCells.block ⟨19,by decide⟩) 0)) :
+    (le : CC.TempEnv) (read : le.get _t'14278 = some (.Vptr (wordCells.block ⟨19,by decide⟩) 0)) :
     CC.doEvalExpr ge (allocation m).1 le memory wordExpr = some (.Vlong value) :=
   word_value_bound (allocation m).1 memory (wordCells.block ⟨19,by decide⟩) stored le read
 
@@ -128,13 +128,13 @@ private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory
       (.Ecast (.Econst_int (CC.Integers.Int.repr 19) CC.tuint) CC.tulong) = some (.Vlong (19#64)) := rfl
 private theorem eq_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get ___a64_l_reg__68 = some (.Vlong (19#64))) :
+    (read : le.get ___a64_l_reg__69 = some (.Vlong (19#64))) :
     CC.doEvalExpr ge e le memory
       (.Ebinop .Oeq reg (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint) = some (.Vint (0#32)) := by
   simp only [reg,CC.doEvalExpr,read]
   rfl
 private theorem lt_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get ___a64_l_reg__68 = some (.Vlong (19#64))) :
+    (read : le.get ___a64_l_reg__69 = some (.Vlong (19#64))) :
     CC.doEvalExpr ge e le memory
       (.Ebinop .Olt reg (.Econst_int (CC.Integers.Int.repr 31) CC.tuint) CC.tint) = some (.Vint (1#32)) := by
   simp only [reg,CC.doEvalExpr,read]
@@ -154,11 +154,11 @@ private theorem bools (memory : CC.Mem) :
 
 private noncomputable def resultTemps (block : CC.Block) (value : BitVec 64) (le : CC.TempEnv) : CC.TempEnv :=
   CC.PTree.set ___a64_read_value__12 (CC.Val.Vlong value)
-    (CC.PTree.set _t'541 (CC.Val.Vlong value)
-      (CC.PTree.set _t'541 (CC.Val.Vlong value)
-        (CC.PTree.set _t'13647 (CC.Val.Vlong value)
-          (CC.PTree.set _t'13646 (CC.Val.Vptr block 0)
-            (CC.PTree.set ___a64_l_reg__68 (CC.Val.Vlong (19#64)) le)))))
+    (CC.PTree.set _t'563 (CC.Val.Vlong value)
+      (CC.PTree.set _t'563 (CC.Val.Vlong value)
+        (CC.PTree.set _t'14279 (CC.Val.Vlong value)
+          (CC.PTree.set _t'14278 (CC.Val.Vptr block 0)
+            (CC.PTree.set ___a64_l_reg__69 (CC.Val.Vlong (19#64)) le)))))
 
 noncomputable def resultEnv {m : CC.Mem} (wordCells : Cells false m) (value : BitVec 64) (le : CC.TempEnv) : CC.TempEnv :=
   resultTemps (wordCells.block ⟨19,by decide⟩) value le
@@ -190,14 +190,14 @@ theorem execute {m memory : CC.Mem} (words : Table false m) (wordCells : Cells f
 
 /-- Exactly five original temporary names change (the original _t541 is assigned twice). -/
 theorem temp_frame {m : CC.Mem} (wordCells : Cells false m) (value : BitVec 64) (le : CC.TempEnv) (id : CC.Ident)
-    (h0 : id ≠ ___a64_l_reg__68) (h1 : id ≠ _t'13646) (h2 : id ≠ _t'13647)
-    (h3 : id ≠ _t'541) (h4 : id ≠ ___a64_read_value__12) :
+    (h0 : id ≠ ___a64_l_reg__69) (h1 : id ≠ _t'14278) (h2 : id ≠ _t'14279)
+    (h3 : id ≠ _t'563) (h4 : id ≠ ___a64_read_value__12) :
     (resultEnv wordCells value le).get id = le.get id := by
   unfold resultEnv resultTemps
   rw [CC.PTree.gso ___a64_read_value__12 id _ _ (Ne.symm h4),
-    CC.PTree.gso _t'541 id _ _ (Ne.symm h3),CC.PTree.gso _t'541 id _ _ (Ne.symm h3),
-    CC.PTree.gso _t'13647 id _ _ (Ne.symm h2),CC.PTree.gso _t'13646 id _ _ (Ne.symm h1),
-    CC.PTree.gso ___a64_l_reg__68 id _ _ (Ne.symm h0)]
+    CC.PTree.gso _t'563 id _ _ (Ne.symm h3),CC.PTree.gso _t'563 id _ _ (Ne.symm h3),
+    CC.PTree.gso _t'14279 id _ _ (Ne.symm h2),CC.PTree.gso _t'14278 id _ _ (Ne.symm h1),
+    CC.PTree.gso ___a64_l_reg__69 id _ _ (Ne.symm h0)]
 
 /-- Enter the actual next source group after offset24, read its selected GPR19 word, and retain its original continuation. -/
 theorem advance {m memory : CC.Mem} (words : Table false m) (wordCells : Cells false m)
