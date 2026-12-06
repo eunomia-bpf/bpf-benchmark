@@ -1,0 +1,303 @@
+{
+  "B": 33804,
+  "mapping_B": 33798,
+  "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_IMM, ARM64_X2, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 8ULL);",
+  "line": 33253,
+  "file": "/var/tmp/kprog-tmp/atetframe63/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-3555787ef7aae97091367cfb24333850395534b606f9ceb8b68cda40d74801d9-91qogius/generated/trusted_arm64.bpf.c",
+  "nearby_mappings": [
+    [
+      33790,
+      "",
+      0,
+      "/var/tmp/kprog-tmp/atetframe63/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-3555787ef7aae97091367cfb24333850395534b606f9ceb8b68cda40d74801d9-91qogius/generated/trusted_arm64.bpf.c"
+    ],
+    [
+      33792,
+      "\t\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X8, ARM64_X1, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);",
+      33242,
+      "/var/tmp/kprog-tmp/atetframe63/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-3555787ef7aae97091367cfb24333850395534b606f9ceb8b68cda40d74801d9-91qogius/generated/trusted_arm64.bpf.c"
+    ],
+    [
+      33798,
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_IMM, ARM64_X2, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 8ULL);",
+      33253,
+      "/var/tmp/kprog-tmp/atetframe63/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-3555787ef7aae97091367cfb24333850395534b606f9ceb8b68cda40d74801d9-91qogius/generated/trusted_arm64.bpf.c"
+    ],
+    [
+      33806,
+      "\tARM64_SIM_A64_JCC(ARM64_COND_PL, 0x2fe0, 0x2ff8, arm64_l_2ff8);",
+      33264,
+      "/var/tmp/kprog-tmp/atetframe63/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-3555787ef7aae97091367cfb24333850395534b606f9ceb8b68cda40d74801d9-91qogius/generated/trusted_arm64.bpf.c"
+    ],
+    [
+      33810,
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      33286,
+      "/var/tmp/kprog-tmp/atetframe63/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-3555787ef7aae97091367cfb24333850395534b606f9ceb8b68cda40d74801d9-91qogius/generated/trusted_arm64.bpf.c"
+    ]
+  ],
+  "trace": [
+    [
+      "33760: (77) r1 >>= 3                  ; R1=17",
+      "33761: (bf) r2 = r4                   ; R2=140 R4=140",
+      "33762: (77) r2 >>= 3                  ; R2=17",
+      "33763: (1d) if r1 == r2 goto pc+16    ; R1=17 R2=17",
+      "33780: (18) r2 = 0xffff0000c260a3f0   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=992,off=704)",
+      "33782: (0f) r2 += r0                  ; R0=141 R2=map_value(map=.bss.kprog_stac,ks=4,vs=992,off=845)",
+      "33783: (18) r3 = 0xffff0000c260a3f0   ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=992,off=704)",
+      "33785: (0f) r3 += r4                  ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=992,off=844) R4=140",
+      "33786: (72) *(u8 *)(r3 +0) = 0        ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=992,off=844)",
+      "33787: (72) *(u8 *)(r2 +0) = 0        ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=992,off=845)",
+      "33788: (79) r5 = *(u64 *)(r10 -176)   ; R5=0 R10=fp0 fp-176=0",
+      "33789: (26) if w6 > 0x1000 goto pc+3031       ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))",
+      "33790: (67) r6 <<= 32                 ; R6=scalar(smin=smin32=0,smax=umax=0x100000000000,smax32=umax32=0,var_off=(0x0; 0x1fff00000000))",
+      "33791: (77) r6 >>= 32                 ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))",
+      "33792: (79) r1 = *(u64 *)(r10 -328)   ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R10=fp0 fp-328=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))",
+      "33793: (0f) r6 += r1                  ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R6=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=6143,var_off=(0x0; 0x1fff))",
+      "33794: (79) r1 = *(u64 *)(r10 -280)   ; R1=6 R10=fp0 fp-280=6",
+      "33795: (54) w1 &= 255                 ; R1=6",
+      "33796: (16) if w1 == 0xa goto pc+3    ; R1=6",
+      "33797: (56) if w1 != 0x4 goto pc+4    ; R1=6",
+      "33802: (07) r6 += 8                   ; R6=map_value(map=process_call_he,ks=4,vs=25632,off=152,smin=smin32=0,smax=umax=smax32=umax32=6143,var_off=(0x0; 0x1fff))",
+      "33803: (bf) r1 = r6                   ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=152,smin=smin32=0,smax=umax=smax32=umax32=6143,var_off=(0x0; 0x1fff)) R6=map_value(map=process_call_he,ks=4,vs=25632,off=152,smin=smin32=0,smax=umax=smax32=umax32=6143,var_off=(0x0; 0x1fff))",
+      "33804: (a7) r1 ^= -1",
+      "R1 bitwise operator ^= on pointer prohibited",
+      "verification time 970755 usec",
+      "stack depth 504",
+      "processed 702715 insns (limit 16777216) max_states_per_insn 9 total_states 35281 peak_states 12315 mark_read 0"
+    ]
+  ],
+  "summary": [
+    "33802: (07) r6 += 8                   ; R6=map_value(map=process_call_he,ks=4,vs=25632,off=152,smin=smin32=0,smax=umax=smax32=umax32=6143,var_off=(0x0; 0x1fff))",
+    "33803: (bf) r1 = r6                   ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=152,smin=smin32=0,smax=umax=smax32=umax32=6143,var_off=(0x0; 0x1fff)) R6=map_value(map=process_call_he,ks=4,vs=25632,off=152,smin=smin32=0,smax=umax=smax32=umax32=6143,var_off=(0x0; 0x1fff))",
+    "33804: (a7) r1 ^= -1",
+    "R1 bitwise operator ^= on pointer prohibited",
+    "verification time 970755 usec",
+    "stack depth 504",
+    "processed 702715 insns (limit 16777216) max_states_per_insn 9 total_states 35281 peak_states 12315 mark_read 0",
+    ""
+  ],
+  "native_disassembly": [
+    "",
+    "/workspaces/kprog-raw/atetframe63/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.proof.o:\tfile format elf64-littleaarch64",
+    "",
+    "Disassembly of section .text:",
+    "",
+    "0000000000002fc0 <filter_file_type>:",
+    "    2fd0:      \tcmp\tw8, #0x1, lsl #12       // =0x1000",
+    "    2fd4:      \tb.hi\t0x30bc <filter_file_type+0xfc>",
+    "    2fd8:      \tadd\tx8, x1, x8",
+    "    2fdc:      \tadds\tx2, x8, #0x8",
+    "    2fe0:      \tb.pl\t0x2ff8 <filter_file_type+0x38>",
+    "    2fe4:      \ttbz\tx2, #0x3f, 0x301c <filter_file_type+0x5c>",
+    "    2fe8:      \tldrh\tw8, [x2]",
+    "    2fec:      \tldr\tw9, [x0, #0x10]"
+  ],
+  "P_pc": "0x2fdc",
+  "P_function": "filter_file_type",
+  "cause": "ADDS_IMM lowering computes addition flags using bitwise complement on a map-value pointer.",
+  "source_snippets": {
+    "kprog/arm64/arm64_sim_direct.h": [
+      {
+        "line": 110,
+        "text": "#define ARM64_SIM_DIRECT_BODY_12(OP, DST, SRC, SRC2, SRC3, FLAGS, AUX, IMM) \\"
+      },
+      {
+        "line": 111,
+        "text": "do { \\"
+      },
+      {
+        "line": 112,
+        "text": "const __u8 __a64_l_width = ARM64_SIM_L_EFFECTIVE_WIDTH(FLAGS); \\"
+      },
+      {
+        "line": 113,
+        "text": "(void)__a64_l_width; \\"
+      },
+      {
+        "line": 114,
+        "text": "__u64 __a64_l_lhs = ARM64_SIM_L_READ_REG(SRC); \\"
+      },
+      {
+        "line": 115,
+        "text": "\t\t\tARM64_SIM_L_VALUE(__u64, __a64_l_rhs, KPROG_ARM64_FLAG_RHS, (OP), (IMM), \\"
+      },
+      {
+        "line": 116,
+        "text": "\t\t\t\tARM64_SIM_L_MOD_VALUE((SRC2), ARM64_SIM_L_MOD(AUX), ARM64_SIM_L_SHIFT(AUX), __a64_l_width)); \\"
+      },
+      {
+        "line": 117,
+        "text": "\t\t\t__u64 __a64_l_result = 0; \\"
+      },
+      {
+        "line": 118,
+        "text": "\t\t\tKPROG_ARM64_EXEC_ARITH_WRITEBACK( \\"
+      },
+      {
+        "line": 119,
+        "text": "\t\t\t\tKPROG_ARM64_ARITH_FAMILY_ADD, __a64_l_result, \\"
+      },
+      {
+        "line": 120,
+        "text": "\t\t\t\t__a64_n, __a64_z, __a64_c, __a64_v, \\"
+      },
+      {
+        "line": 121,
+        "text": "\t\t\t\t__a64_l_lhs, __a64_l_rhs, __a64_l_width, \\"
+      },
+      {
+        "line": 122,
+        "text": "\t\t\t\tARM64_SIM_L_UNSUPPORTED_OPCODE()); \\"
+      },
+      {
+        "line": 123,
+        "text": "\t\t\tARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_l_result, __a64_l_width); \\"
+      }
+    ],
+    "kprog/formal/generated/arm64_flags.h": [
+      {
+        "line": 1,
+        "text": "/* Canonical simulator C; edit directly. Historical origin: generate_arm64_flags_spec.py from arm64_flags_spec.json. */"
+      },
+      {
+        "line": 2,
+        "text": "#ifndef KPROG_FORMAL_GENERATED_ARM64_FLAGS_H"
+      },
+      {
+        "line": 3,
+        "text": "#define KPROG_FORMAL_GENERATED_ARM64_FLAGS_H"
+      },
+      {
+        "line": 4,
+        "text": "#define KPROG_ARM64_SET_ADD_FLAGS(C_N, C_Z, C_C, C_V, LHS, RHS, WIDTH)   \\"
+      },
+      {
+        "line": 5,
+        "text": "\tdo {                                                                \\"
+      },
+      {
+        "line": 6,
+        "text": "\t\t__u64 __kprog_a64_add_mask = KPROG_ARM64_WIDTH_MASK(WIDTH);  \\"
+      },
+      {
+        "line": 7,
+        "text": "\t\t__u64 __kprog_a64_add_sign = KPROG_ARM64_WIDTH_SIGN_MASK(WIDTH);\\"
+      },
+      {
+        "line": 8,
+        "text": "\t\t__u64 __kprog_a64_add_lhs = (LHS) & __kprog_a64_add_mask;    \\"
+      },
+      {
+        "line": 9,
+        "text": "\t\t__u64 __kprog_a64_add_rhs = (RHS) & __kprog_a64_add_mask;    \\"
+      },
+      {
+        "line": 10,
+        "text": "\t\t__u64 __kprog_a64_add_res =                              \\"
+      },
+      {
+        "line": 11,
+        "text": "\t\t\t(__kprog_a64_add_lhs + __kprog_a64_add_rhs) &       \\"
+      },
+      {
+        "line": 12,
+        "text": "\t\t\t__kprog_a64_add_mask;                                \\"
+      },
+      {
+        "line": 13,
+        "text": "\t\t(C_Z) = __kprog_a64_add_res == 0;                            \\"
+      },
+      {
+        "line": 14,
+        "text": "\t\t(C_N) = (__kprog_a64_add_res & __kprog_a64_add_sign) != 0;   \\"
+      },
+      {
+        "line": 15,
+        "text": "\t\t(C_C) = __kprog_a64_add_lhs >                                  \\"
+      },
+      {
+        "line": 16,
+        "text": "\t\t\t__kprog_a64_add_mask - __kprog_a64_add_rhs;          \\"
+      },
+      {
+        "line": 17,
+        "text": "\t\t(C_V) = (~(__kprog_a64_add_lhs ^ __kprog_a64_add_rhs) &      \\"
+      },
+      {
+        "line": 18,
+        "text": "\t\t\t (__kprog_a64_add_lhs ^ __kprog_a64_add_res) &       \\"
+      },
+      {
+        "line": 19,
+        "text": "\t\t\t __kprog_a64_add_sign) != 0;                         \\"
+      },
+      {
+        "line": 20,
+        "text": "\t} while (0)"
+      }
+    ],
+    "kprog/formal/generated/arm64_flag_handler.h": [
+      {
+        "line": 8,
+        "text": "#define KPROG_ARM64_EXEC_ARITH_WRITEBACK(FAMILY, RESULT, C_N, C_Z, C_C, C_V, LHS, RHS, WIDTH, UNSUPPORTED) \\"
+      },
+      {
+        "line": 9,
+        "text": "\tdo { \\"
+      },
+      {
+        "line": 10,
+        "text": "\t\tswitch (FAMILY) { \\"
+      },
+      {
+        "line": 11,
+        "text": "\t\tcase KPROG_ARM64_ARITH_FAMILY_ADD: \\"
+      },
+      {
+        "line": 12,
+        "text": "\t\t\t(RESULT) = KPROG_ALU64_RESULT(ARM64_ALU_ADD, (LHS), (RHS), UNSUPPORTED); \\"
+      },
+      {
+        "line": 13,
+        "text": "\t\t\tKPROG_ARM64_SET_ADD_FLAGS((C_N), (C_Z), (C_C), (C_V), (LHS), (RHS), (WIDTH)); \\"
+      },
+      {
+        "line": 14,
+        "text": "\t\t\tbreak; \\"
+      },
+      {
+        "line": 15,
+        "text": "\t\tcase KPROG_ARM64_ARITH_FAMILY_SUB: \\"
+      },
+      {
+        "line": 16,
+        "text": "\t\t\t(RESULT) = KPROG_ALU64_RESULT(ARM64_ALU_SUB, (LHS), (RHS), UNSUPPORTED); \\"
+      },
+      {
+        "line": 17,
+        "text": "\t\t\tKPROG_ARM64_SET_SUB_FLAGS((C_N), (C_Z), (C_C), (C_V), (LHS), (RHS), (WIDTH)); \\"
+      },
+      {
+        "line": 18,
+        "text": "\t\t\tbreak; \\"
+      },
+      {
+        "line": 19,
+        "text": "\t\tdefault: \\"
+      },
+      {
+        "line": 20,
+        "text": "\t\t\tUNSUPPORTED; \\"
+      },
+      {
+        "line": 21,
+        "text": "\t\t\tbreak; \\"
+      },
+      {
+        "line": 22,
+        "text": "\t\t} \\"
+      }
+    ]
+  }
+}
