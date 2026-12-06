@@ -121,7 +121,10 @@ int main(void) {{
 }}
 '''
         path.write_text(source)
-        subprocess.run(["cc","-O2","-fsanitize=undefined","-fno-sanitize-recover=undefined",*includes,
+        # The encoder emits direct context reads through a BPF-only macro.
+        # Host fixtures use the same exact-width memory access at that address.
+        host_context_load = "-DX86_SIM_L_CTX_FIXED_LOAD(BASE,OFF,WIDTH)=KPROG_X86_MEM_LOAD_FIXED((BASE),(OFF),(WIDTH))"
+        subprocess.run(["cc","-O2","-fsanitize=undefined","-fno-sanitize-recover=undefined",host_context_load,*includes,
                         str(path),"-o",str(path.with_suffix(""))],check=True)
         subprocess.run([str(path.with_suffix(""))],check=True)
         path.write_text(program)
