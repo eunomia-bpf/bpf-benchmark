@@ -12,9 +12,7 @@ def run(args,name,**kw):
  (R/(name+'.exit')).write_text(str(rc)+'\n');return rc
 def receipt():
  persist()
- evidence=R/'instruction-evidence.json'
- if evidence.exists():
-  ev=json.loads(evidence.read_text());ev['candidate_verdict']=state['verdict'];ev['candidate_landed']=state['landed'];ev['candidate_outcome']=state['outcome'];evidence.write_text(json.dumps(ev,indent=2)+'\n')
+
  text=f'''Tracee post-LSEu4v: before 0/1 accepted; after on landed source {int(state['landed'])}/1 accepted. Recorded x86 baseline 299/385; application totals belong to the census.
 Candidate {source}: specialize the saved-cell allocation test at an agreed, aligned RSP coordinate. Saved values and scalar/map-value tag alternatives remain. Five focused tests pass, including 96 comparisons with the original saved-cell reader and 156 register-value/tag comparisons.
 Outcome: {state['outcome']}. Candidate verdict: {state['verdict'] or 'none'}. Frames: {state.get('frame','pending')}. Error: {state['error'] or 'none'}. Production landed: {state['landed']}.
@@ -27,11 +25,11 @@ Background: pipeline finished; no generation or load job remains. Raw evidence: 
  (R/'result.md').write_text(text);(C/'cx'/TASK/'result.md').write_text(text)
  d=M/'kprog/results/verify-tasks'/TASK;d.mkdir(parents=True,exist_ok=True)
  for n in ['README.md','result.md']:(d/n).write_text(text)
- names=['pipeline.py','pipeline-status.json','production-message.txt','context.json','unit.log','word-copy-unit.log','reaching_stores.py','reaching-stores.json','slot-stores.json','instruction-evidence.json','frames.log','bsame.log','claim.log','lookup.log','index-add.log','summary.log','verification-source-identity.json','land.log','drop.log','generate.exit','frames.exit','bsame.exit','claim.exit','load.exit','index-add.exit','land.exit','drop.exit']
+ names=['pipeline.py','pipeline-status.json','production-message.txt','context.json','unit.log','reaching_stores.py','reaching-stores.json','slot-stores.json','instruction-evidence.json','frames.log','bsame.log','claim.log','lookup.log','index-add.log','summary.log','verification-source-identity.json','land.log','drop.log','generate.exit','frames.exit','bsame.exit','claim.exit','load.exit','index-add.exit','land.exit','drop.exit']
  for n in names:
   p=R/n
   if p.is_file():shutil.copyfile(p,d/n)
- for n in ['analyze.py','histogram.json','run.sh','analyze.log','sample_states.py','state-samples.json','sample-states.log']:
+ for n in ['analyze.py','histogram.json','run.sh','analyze.log']:
   p=R/'diagnostic'/n
   if p.is_file():shutil.copyfile(p,d/('diagnostic-'+n))
  if (B.parent/'gen.json').exists():shutil.copyfile(B.parent/'gen.json',d/'gen.json')
