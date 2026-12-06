@@ -38,7 +38,7 @@ theorem execute {m before : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
     (read : CC.Mem.loadbytes before src 0 1 = some [.Byte byte])
     (right : CC.Mem.validAccess before .Mint8unsigned dst 0 .Writable = true)
     (localBinding : (allocation m).1.get ___kprog_c_load_value__51 = some (dst,CC.tuchar))
-    (le : CC.TempEnv) (providerCell : CC.Block) (answer : BitVec 64) (k : CC.Cont)
+    (le : CC.TempEnv) (providerCell providerWord target : CC.Block) (k : CC.Cont)
     {labels addresses origins} (origin : BitVec 64) (s : Reference.AArch64.State)
     (profile : MemoryProfile) (address : BitVec 64)
     (input : Arm64CodeRegisters.Represents labels addresses origins (fun i => i.val)
@@ -60,10 +60,10 @@ theorem execute {m before : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
       CC.Star (CC.Step2 ge)
         (.State procedure Arm64CiliumCallerConfigByteSecondExit.data
           (Arm64CiliumCallerConfigByteSecondExit.continuation k) (allocation m).1
-          (Arm64CiliumCallerConfigByteSecondExit.resultEnv le providerCell answer) before) CC.E0
+          (Arm64CiliumCallerConfigByteSecondExit.resultEnv le providerCell providerWord target) before) CC.E0
         (.State procedure (.Sgoto _arm64_l_20) (.Kseq Arm64CiliumCallerConfigByteSecondPost.rest
           (Arm64CiliumCallerConfigByteCBZContinue.outer (CC.callCont k))) (allocation m).1
-          (Arm64CiliumCallerConfigByteSecondPost.resultEnv (Arm64CiliumCallerConfigByteSecondWriterReady.resultEnv
+          (Arm64CiliumCallerConfigByteSecondPost.resultEnv (Arm64CiliumCallerConfigByteSecondWriterCall.resultEnv
             (Arm64CiliumCallerConfigByteSecondResultTag.resultEnv reached (tagCells.block 8)))) written.after) ∧
       Reference.AArch64.step s = ⟨Arm64CiliumCallerNativeConfigByte.after s 1 profile address,
         [.memory .read address [byte] true],none⟩ ∧
@@ -73,18 +73,21 @@ theorem execute {m before : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
       (Arm64CiliumCallerNativeConfigByte.after s 1 profile address).machine.mem = s.machine.mem ∧
       (Arm64CiliumCallerNativeConfigByte.after s 1 profile address).machine.memoryProfile = s.machine.memoryProfile ∧
       (Arm64CiliumCallerNativeConfigByte.after s 1 profile address).machine.program = s.machine.program := by
-  let returned := Arm64CiliumCallerConfigByteSecondExit.resultEnv le providerCell answer
-  obtain ⟨count,ready,«prefix»,tag,selected,offset,live⟩ :=
+  let returned := Arm64CiliumCallerConfigByteSecondExit.resultEnv le providerCell providerWord target
+  obtain ⟨count,ready,«prefix»,tag,selected,offset,live,liveFault⟩ :=
     Arm64CiliumCallerConfigByteSecondDataEntry.execute (allocation m).1 returned before
       (Arm64CiliumCallerConfigByteSecondExit.continuation k) tags.block (tagCells.block 8)
       tags.binding (tagSlots 8) tag8
+      xdpBlock abiBlock xdp abi xdpBinding xdpRead abiBinding abiRead
   have width : ready.get ___a64_l_width__5 = some (.Vint (1#32)) :=
-    live.trans (Arm64CiliumCallerConfigByteSecondDataEntry.provider_width le providerCell answer)
+    live.trans (Arm64CiliumCallerConfigByteSecondDataEntry.provider_width le providerCell providerWord target).1
+  have fault : ready.get ___a64_load_fault__1 = some (.Vint (0#32)) :=
+    liveFault.trans (Arm64CiliumCallerConfigByteSecondDataEntry.provider_width le providerCell providerWord target).2
   obtain ⟨copied,written,reached,actualByte,run,native,related,memory,profileSame,program⟩ :=
     Arm64CiliumCallerConfigByteSecondDone.execute entered entry sources words tags wordCells tagCells
       headerReads wordSlots tagSlots vectors vectorPointers tag8 oldSP spRead wordRight tagRight
       xdpBlock abiBlock src dst xdp abi byte xdpBinding xdpRead abiBinding abiRead stored read right localBinding
-      ready k tag selected width offset origin s profile address input addressBinding region
+      ready k tag selected width offset fault origin s profile address input addressBinding region
       prior atBranch pc code priorProfile noError nonzero
   refine ⟨copied,written,reached,actualByte,?_,native,related,memory,profileSame,program⟩
   simpa only [CC.E0,CC.Eapp,List.nil_append,List.append_nil] using star_trans «prefix».sound run
