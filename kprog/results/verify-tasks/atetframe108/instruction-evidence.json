@@ -1,0 +1,65 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "retained_source_commit": "03c2eab4edaabd1520184dd17b6b788063b6f37b",
+  "candidate_commit": "f080b97745f88f7798277c5bb1af83dbfa2e4d1d",
+  "native_lookup": "P0x30 bpf_map_lookup_elem(process_call_heap)",
+  "native_copy": "P0x3c mov x20, x0",
+  "native_read": "P0x3f8 ldr x19, [x20, #96]",
+  "map_value_size": 25632,
+  "native_origin_at_read": [
+    "value",
+    48,
+    25632,
+    0,
+    0,
+    true
+  ],
+  "retained_tag_stores": [
+    {
+      "B": 572,
+      "offset": -332,
+      "width": 32,
+      "value": 6
+    },
+    {
+      "B": 584,
+      "offset": -332,
+      "width": 32,
+      "value": 6
+    },
+    {
+      "B": 94742,
+      "offset": -332,
+      "width": 32,
+      "value": 6
+    }
+  ],
+  "retained_tag_read": {
+    "B": 97012,
+    "offset": -332,
+    "width": 32,
+    "abstract_interval": [
+      0,
+      4294967295
+    ]
+  },
+  "retained_payload_read": {
+    "B": 97016,
+    "spill_offset": -288,
+    "abstract_type": "map_value",
+    "map": "process_call_heap",
+    "value_offset": 0
+  },
+  "retained_refusal": {
+    "B": 97079,
+    "processed": 1852,
+    "verdict": "refused"
+  },
+  "finding": "Native must analysis retains the nonnull value origin from P0x30 at P0x3f8 across direct calls and exact frame cells. B stores the corresponding tag 6 but its u32 half-spill reload has an unrestricted interval in the checker. The actual pointer payload remains a map value; the tag-7 alternative is an abstract-state precision loss.",
+  "transformation": "At native memory bases whose whole-program must fact is a nonnull lookup value, retain the existing tag 6 with an identity assignment. Payload, native memory operation and semantic rejection paths remain unchanged. Unknown, nullable and conflicting origins emit no assignment.",
+  "tests": {
+    "map_value_tags": 5,
+    "map_value_provenance": 10,
+    "arm64_total": 33
+  }
+}
