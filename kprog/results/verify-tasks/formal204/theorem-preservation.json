@@ -1,0 +1,402 @@
+{
+  "baseline": "e0a8bd7c1315d6c42aa06ef7260a8104a82edf74",
+  "modules": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperEntry.lean": {
+      "before": [
+        "default_replaced",
+        "observers_outside",
+        "bound_frame",
+        "local_frame",
+        "entry"
+      ],
+      "after": [
+        "default_replaced",
+        "observers_outside",
+        "bound_frame",
+        "local_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHelperSetup.lean": {
+      "before": [
+        "resources",
+        "execute",
+        "with_entry_temps",
+        "from_scalars"
+      ],
+      "after": [
+        "resources",
+        "execute",
+        "with_entry_temps",
+        "from_scalars"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CnegReadEntry.lean": {
+      "before": [
+        "branch_source",
+        "body_source",
+        "op_source",
+        "read_source",
+        "reader_type",
+        "read_step",
+        "enter",
+        "value_source",
+        "returned",
+        "scalar",
+        "ready"
+      ],
+      "after": [
+        "branch_source",
+        "body_source",
+        "op_source",
+        "read_source",
+        "reader_type",
+        "read_step",
+        "enter",
+        "value_source",
+        "returned",
+        "scalar",
+        "ready"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CompareBody.lean": {
+      "before": [
+        "branch_execute",
+        "ready",
+        "leave_loop",
+        "execute"
+      ],
+      "after": [
+        "branch_execute",
+        "ready",
+        "leave_loop",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CompareCall.lean": {
+      "before": [
+        "unshadowed",
+        "width_not_local",
+        "read_not_local",
+        "modified_not_local",
+        "execute",
+        "Result",
+        "Result",
+        "execute_caller",
+        "execute_from_storage",
+        "execute_caller_from_storage"
+      ],
+      "after": [
+        "unshadowed",
+        "width_not_local",
+        "read_not_local",
+        "modified_not_local",
+        "execute",
+        "Result",
+        "Result",
+        "execute_caller",
+        "execute_from_storage",
+        "execute_caller_from_storage"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CompareOperands.lean": {
+      "before": [
+        "branch_source",
+        "reader_type",
+        "lhs_call_source",
+        "call_lhs",
+        "enter_lhs",
+        "after_lhs",
+        "lhs_scalar"
+      ],
+      "after": [
+        "branch_source",
+        "reader_type",
+        "lhs_call_source",
+        "call_lhs",
+        "enter_lhs",
+        "after_lhs",
+        "lhs_scalar"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ComparePrefix.lean": {
+      "before": [
+        "checked_load",
+        "cells_address",
+        "tags_address",
+        "field_load",
+        "rhs_scalar",
+        "values",
+        "execute"
+      ],
+      "after": [
+        "checked_load",
+        "cells_address",
+        "tags_address",
+        "field_load",
+        "rhs_scalar",
+        "values",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CompareRegisters.lean": {
+      "before": [
+        "stored_operand",
+        "source_bits",
+        "keep_sp",
+        "keep_vector",
+        "keep_header",
+        "Result",
+        "Result",
+        "Result",
+        "Result",
+        "Result",
+        "Result",
+        "execute_caller_corresponds",
+        "Result",
+        "Result",
+        "Result"
+      ],
+      "after": [
+        "stored_operand",
+        "source_bits",
+        "keep_sp",
+        "keep_vector",
+        "keep_header",
+        "Result",
+        "Result",
+        "Result",
+        "Result",
+        "Result",
+        "Result",
+        "execute_caller_corresponds",
+        "Result",
+        "Result",
+        "Result"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CompareRhs.lean": {
+      "before": [
+        "tail_source",
+        "select_source",
+        "resume_bound",
+        "execute"
+      ],
+      "after": [
+        "tail_source",
+        "select_source",
+        "resume_bound",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CompareStores.lean": {
+      "before": [
+        "source",
+        "four_cases",
+        "code_source",
+        "expression_type",
+        "value_eval",
+        "flag_cast",
+        "address",
+        "offset_unsigned",
+        "temporary_ne",
+        "operands_set",
+        "single",
+        "pointer_offset",
+        "flag_allocated",
+        "flag_separate",
+        "flag_names",
+        "flag_header_names",
+        "writable_of_storage",
+        "writable_of_access",
+        "load_written",
+        "write_writable",
+        "Effect",
+        "followed",
+        "entry_set",
+        "execute_effect",
+        "execute_writable",
+        "exit_loop",
+        "execute_loop_writable",
+        "write",
+        "execute",
+        "execute_loop",
+        "Writable",
+        "Writable"
+      ],
+      "after": [
+        "source",
+        "four_cases",
+        "code_source",
+        "expression_type",
+        "value_eval",
+        "flag_cast",
+        "address",
+        "offset_unsigned",
+        "temporary_ne",
+        "operands_set",
+        "single",
+        "pointer_offset",
+        "flag_allocated",
+        "flag_separate",
+        "flag_names",
+        "flag_header_names",
+        "writable_of_storage",
+        "writable_of_access",
+        "load_written",
+        "write_writable",
+        "Effect",
+        "followed",
+        "entry_set",
+        "execute_effect",
+        "execute_writable",
+        "exit_loop",
+        "execute_loop_writable",
+        "write",
+        "execute",
+        "execute_loop",
+        "Writable",
+        "Writable"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64FmovDestinationSite.lean": {
+      "before": [
+        "branch_source",
+        "site_source",
+        "call_source",
+        "choice_source",
+        "binding",
+        "enter",
+        "returned",
+        "execute"
+      ],
+      "after": [
+        "branch_source",
+        "site_source",
+        "call_source",
+        "choice_source",
+        "binding",
+        "enter",
+        "returned",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ModifiedCall.lean": {
+      "before": [
+        "observations",
+        "return_type",
+        "return_bound",
+        "execute",
+        "all_behaviors"
+      ],
+      "after": [
+        "observations",
+        "return_type",
+        "return_bound",
+        "execute",
+        "all_behaviors"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ModifiedPrefix.lean": {
+      "before": [
+        "names",
+        "entry_bound",
+        "entry_observations",
+        "enter_read",
+        "read_prefix_bound"
+      ],
+      "after": [
+        "names",
+        "entry_bound",
+        "entry_observations",
+        "enter_read",
+        "read_prefix_bound"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ModifiedRead.lean": {
+      "before": [
+        "handler_source",
+        "read_source",
+        "index_nat",
+        "index_cast",
+        "index_offset",
+        "offset_zero",
+        "read_tag_mask",
+        "prefix_bound",
+        "materialize_scalar",
+        "scalar_bound"
+      ],
+      "after": [
+        "handler_source",
+        "read_source",
+        "index_nat",
+        "index_cast",
+        "index_offset",
+        "offset_zero",
+        "read_tag_mask",
+        "prefix_bound",
+        "materialize_scalar",
+        "scalar_bound"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64OrnReadEntry.lean": {
+      "before": [
+        "branch_source",
+        "body_source",
+        "op_source",
+        "read_source",
+        "reader_type",
+        "read_step",
+        "enter",
+        "lhs_source",
+        "returned",
+        "scalar",
+        "ready"
+      ],
+      "after": [
+        "branch_source",
+        "body_source",
+        "op_source",
+        "read_source",
+        "reader_type",
+        "read_step",
+        "enter",
+        "lhs_source",
+        "returned",
+        "scalar",
+        "ready"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64SelectCondition.lean": {
+      "before": [
+        "branch_source",
+        "four_cases",
+        "address",
+        "offset_unsigned",
+        "condition_binding",
+        "input_source",
+        "enter",
+        "after_result",
+        "execute",
+        "taken_value",
+        "temps_other"
+      ],
+      "after": [
+        "branch_source",
+        "four_cases",
+        "address",
+        "offset_unsigned",
+        "condition_binding",
+        "input_source",
+        "enter",
+        "after_result",
+        "execute",
+        "taken_value",
+        "temps_other"
+      ]
+    }
+  },
+  "all_names_preserved": true,
+  "module_count": 16,
+  "theorem_count": 149
+}

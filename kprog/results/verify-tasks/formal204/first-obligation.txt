@@ -1,0 +1,35 @@
+error: KProgFormal/ClightRefinement/Arm64ModifiedLslOneCall.lean:115:2: Type mismatch
+  InternalRun.trans (InternalRun.trans (InternalRun.trans (InternalRun.trans entered read) resumed) modified)
+    (returned world le' m k (value <<< 1 &&& 4294967295#64) result)
+has type
+  InternalRun world (4 + 72 + 1 + 41 + 4)
+    (CC.State.Callstate (CC.FunDef.Internal Read.handler) (arguments b ofs (BitVec.ofNat 64 ↑i)) k m)
+    (CC.State.Returnstate (CC.Val.Vlong (value <<< 1 &&& 4294967295#64)) (CC.callCont k) m)
+but is expected to have type
+  InternalRun world 120
+    (CC.State.Callstate (CC.FunDef.Internal Read.handler) (arguments b ofs (BitVec.ofNat 64 ↑i)) k m)
+    (CC.State.Returnstate (CC.Val.Vlong (value <<< 1 &&& 4294967295#64)) (CC.callCont k) m)
+⚠ [774/2421] Replayed KProgFormal.ClightRefinement.X86RegisterReadEntry
+warning: KProgFormal/ClightRefinement/X86RegisterReadEntry.lean:61:57: This simp argument is unused:
+  CC.listNorepet
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.doFunctionEntry2,
+    X86_program_profile_bpf.f_x86_sim_inline_read_reg, CC.listDisjoint, CC.varNames, CC.doAllocVariables,
+    CC.bindParameterTemps, initialTemps, CC.Eapp, CC.E0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/X86RegisterReadEntry.lean:62:6: This simp argument is unused:
+  CC.listDisjoint
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.doFunctionEntry2,
+    X86_program_profile_bpf.f_x86_sim_inline_read_reg, CC.listNorepet, CC.varNames, CC.doAllocVariables,
+    CC.bindParameterTemps, initialTemps, CC.Eapp, CC.E0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: KProgFormal/ClightRefinement/X86RegisterReadEntry.lean:62:23: This simp argument is unused:
+  CC.varNames
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +decide [steps, InternalPath, InternalState, CC.doStep, CC.doFunctionEntry2,
