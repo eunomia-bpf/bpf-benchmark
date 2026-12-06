@@ -8,8 +8,9 @@ The retained B at 3278997d3f remains refused at B316, processed=575, for a write
 
 Generation uses the committed task worktree, ARCH=arm64, the recorded kernel BTF and a generation-only 6 GiB memory limit. The pipeline compares with retained atetframe131 B using bsame.py, stops on same B, and uses the shared claim protocol before a changed first load. Retained and busy claims stop before loading. A reserved changed B receives one standard-checker load on a 16 GiB Spark guest, outside that memory limit, and its result is durably indexed. The finalizer lands an acceptance through wt.sh or saves and drops the candidate, and commits the completed receipt.
 
-State at receipt creation: generation active. Generation PID 701053; pipeline PID 702623. Expected completion approximately 07:52 UTC. Finalizer PID 704910; its PID file is /workspaces/kprog-raw/atetframe133/finalize.pid. Outputs: generate.rc, comparison.txt, frames.json, claim.rc, load-results.json, pipeline-state.json and finish-state.json. Worktree created about 07:35 UTC; TTL ends about 10:35 UTC.
-
-Named landed-source counts before -> after: Tetragon post-BZEDvA 0/1 -> 0/1; BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tracee 0/0 -> 0/0. Conditional fifteen unchanged. No new indexed load yet. No external blocker established.
-
-Exact next step: read finish-state.json and pipeline-state.json after the detached pipeline finishes. If accepted and landed, generate the conditional fifteen still-refused requests. If unchanged or refused, keep the indexed verdict and use the measured slot-112 component to split payload lifetimes by proved origins or recompute its address at reload. A generation or relay error continues from its recorded step without repeating an indexed load.
+Completed action: drop. Verdict: refused.
+Comparison: different: rel .relkprobe/trusted sec kprobe/trusted
+Indexed checker summary: /workspaces/kprog-raw/atetframe133/results/atetframe133-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz	refused	B316	invalid write to stack R10 off=-632 size=8	processed=575	stack=232
+Frame depths: {"retained-472": {".text": 0, "kprobe/trusted": -472}, "candidate": {".text": 0, "kprobe/trusted": -672}}
+Landed named counts: Tetragon 0/1 -> 0/1; BCC, Cilium, Katran, OTel, Tracee each 0/0 -> 0/0. Conditional fifteen unchanged.
+Exact next step: Restore the saved chain ending at c78eb7d4bd only as needed. Read comparison.txt and frames.json; when the B is unchanged, keep its indexed refusal. Split the measured payload component (slot 112 before coloring, 94 stores / 38 reads) by proved address origins or reconstruct its loads from stable roots, then generate only post-BZEDvA.
