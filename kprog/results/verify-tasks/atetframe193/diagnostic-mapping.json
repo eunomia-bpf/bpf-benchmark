@@ -1,0 +1,28 @@
+{
+  "request": "post-JJoagQ",
+  "source_commit": "7c15a53f590105b485a3e2f150c1a2ad2446458b",
+  "indexed_verdict": "refused",
+  "indexed_verdict_unchanged": true,
+  "diagnostic_only": true,
+  "captured_instruction_visits": 1305368,
+  "distinct_instructions": 1985,
+  "B": 125895,
+  "visits": 3362,
+  "native_pc": "0x1900",
+  "BTF": {
+    "section": "kprobe/trusted",
+    "instruction": 125883,
+    "file": "/var/tmp/kprog-tmp/atetframe192/candidate-gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-8ea06636983bb59b51f7bb20ec3b144380fb4ce7602d8383790e6cd53b7d50c0-n00ejswg/generated/trusted_arm64.bpf.c",
+    "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+    "line": 18195,
+    "column": 2
+  },
+  "measured_sequence": "32 ordered independent byte reads and writes per release block",
+  "cursor_samples": {
+    "R1": [
+      "map_value(map=.bss.kprog_stac,ks=4,vs=368,off=127)",
+      "map_value(map=.bss.kprog_stac,ks=4,vs=368,off=95)"
+    ]
+  },
+  "new_lowering": "Numeric block iterator reconstructs first+block*32; tail starts at first+floor((end-first)/32)*32; clipped byte and tag traces are unchanged."
+}

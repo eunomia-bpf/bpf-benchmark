@@ -1,0 +1,26 @@
+
+/workspaces/kprog-raw/atetframe192/candidate-gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.proof.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000001928 <filter_char_buf_equal+0x410>:
+    1928:	910143ff 	add	sp, sp, #0x50
+    192c:	d65f03c0 	ret
+    1930:	2a1f03e9 	mov	w9, wzr
+    1934:	d503201f 	nop
+    1938:	f8694848 	ldr	x8, [x2, w9, uxtw]
+    193c:	f8294808 	str	x8, [x0, w9, uxtw]
+    1940:	11002128 	add	w8, w9, #0x8
+    1944:	11004129 	add	w9, w9, #0x10
+    1948:	6b01013f 	cmp	w9, w1
+    194c:	2a0803e9 	mov	w9, w8
+    1950:	54ffff49 	b.ls	1938 <filter_char_buf_equal+0x420>  // b.plast
+    1954:	37100281 	tbnz	w1, #2, 19a4 <filter_char_buf_equal+0x48c>
+    1958:	370802e1 	tbnz	w1, #1, 19b4 <filter_char_buf_equal+0x49c>
+    195c:	3607f021 	tbz	w1, #0, 1760 <filter_char_buf_equal+0x248>
+    1960:	14000019 	b	19c4 <filter_char_buf_equal+0x4ac>
+    1964:	2a1f03e9 	mov	w9, wzr
+    1968:	d503201f 	nop
+    196c:	d503201f 	nop
+    1970:	d503201f 	nop
