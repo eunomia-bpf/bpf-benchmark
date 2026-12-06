@@ -1,0 +1,17 @@
+{
+  "/workspaces/kprog-raw/xtetlimit121/diagnostic/visits": "b86202c49826a467853bdba2e1c4ca63f8348feae7c7177e1419743e19c816fe",
+  "/workspaces/kprog-raw/xtetlimit121/diagnostic/visits.bpf.o": "613636a1ec68961c73a5b15198651f448683129ab055c7463144614661fc7288",
+  "/workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage": "e7544773c1b4cbc7983f08c422b8de108ebc5070cfef43a8334a8cb41f84598a",
+  "/workspaces/.agent-state/kprog-ck/build-x86/System.map": "1d443516da42ba537b680dd359d3243e87066d48e7f0c96aa56cf115b415afdb",
+  "/workspaces/.agent-state/kprog-ck/build-x86/.config": "0b75fe318542db6698950f2b2ce5163e867118317fe61c538c4e7de7a1357163",
+  "/workspaces/repository/vendor/linux-framework/kernel/bpf/verifier.c": "4aa7ca7d0744a6ed29037731384151385007f4abda3f871f5112024e3acd02ca",
+  "/workspaces/kprog-raw/xtetlimit118/diagnostic/state_log.so": "87d14ea5c88d9672a779be6e45e0e7536d3e4d20d885199b237aa1a735e9ba47",
+  "verify_source_commit": "42fcceacadeccb063f960d8a1beeaca6b036c403",
+  "baseline_source_commit": "59c0f1c9bbef9c7073f9dfaab015f32fb3a8aa34",
+  "probe_location": "do_check+0xaf = 0xffffffff814b42bf before cmp $0x1000000,%edx",
+  "counter_extraction": "r13 points to env; u32 insn_idx at offset 0; edx holds incremented insn_processed",
+  "source_evidence": "kernel/bpf/verifier.c:21224-21232 increments insn_processed before state-cache pruning",
+  "task": "xframe132",
+  "request": "post-0s9h2j",
+  "counter_capacity": 524288
+}
