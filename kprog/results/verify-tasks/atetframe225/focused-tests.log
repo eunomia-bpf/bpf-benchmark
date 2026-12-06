@@ -1,0 +1,41 @@
+EE.....................................................................E..........
+======================================================================
+ERROR: test_ascii_case_select (unittest.loader._FailedTest.test_ascii_case_select)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_ascii_case_select
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-atetframe225/kprog/arm64/test_ascii_case_select.py", line 3, in <module>
+    from test_map_value_provenance import isa
+ModuleNotFoundError: No module named 'test_map_value_provenance'
+
+
+======================================================================
+ERROR: test_bounded_compare_induction (unittest.loader._FailedTest.test_bounded_compare_induction)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_bounded_compare_induction
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-atetframe225/kprog/arm64/test_bounded_compare_induction.py", line 6, in <module>
+    from test_map_value_provenance import isa
+ModuleNotFoundError: No module named 'test_map_value_provenance'
+
+
+======================================================================
+ERROR: test_value_metadata_payload_and_environment_reads (kprog.arm64.test_stack_restore_decode.StackRestoreDecode.test_value_metadata_payload_and_environment_reads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/kprog-worktrees/kprog-atetframe225/kprog/arm64/test_stack_restore_decode.py", line 96, in test_value_metadata_payload_and_environment_reads
+    subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',str(root/'check.c'),'-o',str(root/'check')],check=True,stdin=subprocess.DEVNULL,capture_output=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['clang-18', '-O2', '-Wall', '-Wextra', '-Werror', '/tmp/tmpwi22xhnl/check.c', '-o', '/tmp/tmpwi22xhnl/check']' returned non-zero exit status 1.
+
+----------------------------------------------------------------------
+Ran 82 tests in 0.499s
+
+FAILED (errors=3)
