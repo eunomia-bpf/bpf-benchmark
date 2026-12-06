@@ -8,12 +8,13 @@ Read predecessor final-instruction-evidence.json once: coverage false, zero visi
 Prepared aframe240 recovery: exact trigger error capture, guarded installation of three histograms (131072 entries, with a 65536-entry fallback exceeding all 36002 mapped instruction indices), unchanged B/Image/checker identity assertions, original map context and a 16 GiB guest. Diagnostic setup attempts which cannot install all counters stop before loading. Scripts passed Python compilation and shell syntax checks; the local transfer endpoint returned HTTP 200. No production source change or worktree was created. No freeze opening was needed.
 
 Collected recovery diagnostic; full-run coverage not established.
+No-load capability inspection queued as relay aframe240-4; remote directory /home/yunwei37/kprog-verify/aframe240-inspect. It reads available triggers and kernel configuration, and never invokes the program checker.
 {"full_run_coverage_validated": false, "counted_visits": 0, "distinct": 0, "events": {}, "probe_misses": {}, "histogram_drops": {}}
-Relay state: {"1": {"rc": "pending", "out": "pending"}, "2": {"rc": "pending", "out": "pending"}}
+Relay state: {"1": {"rc": "0\n", "out": "2039373\n"}, "2": {"rc": "pending", "out": "pending"}}
 
 Counts before -> after: named Tracee 0/1 -> 0/1; Tracee 139/169 -> 139/169; arm64 263/349 -> 263/349. Application totals are the supplied census values; no census was run. No retained verdict was changed.
 
-Exact next step: Read diagnostic/guest.log and diagnostic/counters/trigger-errors.txt. Correct only the recorded setup/coverage failure; no compiler change is supported by incomplete counters. Retain any diagnostic that actually loaded B without repeating it.
+Exact next step: Read inspection-summary.json after the finite inspection collector completes. If absent, read relay aframe240-4.{out,rc} and Spark /home/yunwei37/kprog-verify/aframe240-inspect/worker.log. Recover only that inspection/archive collection. Then select a supported full-run collection method; do not infer compiler sites from zero counters.
 
-Background PIDs: {"server": "358202", "collector": "359855"}. The finite collector analyzes an arriving archive, commits the receipt and stops only server PID 358202; at its 20-minute deadline it records the timeout and also stops that server. Raw archive: /workspaces/kprog-raw/aframe240/aframe240-diagnostic-result.tar.gz. Expected response: within 5-15 minutes after relay startup, subject to tracing overhead; remote PID/log: /home/yunwei37/kprog-verify/aframe240/worker.pid and worker.log.
+Background PIDs: {"server": "361220", "collector": "363200"}. The current finite collector inspects an arriving capability archive, commits the receipt and stops only server PID 361220; at its 20-minute deadline it records the timeout and also stops that server. Raw archives: /workspaces/kprog-raw/aframe240/aframe240[-inspect]-diagnostic-result.tar.gz. Expected inspection response: within 1-3 minutes after relay startup; remote PID/log: /home/yunwei37/kprog-verify/aframe240-inspect/worker.pid and worker.log. The earlier histogram recovery has completed; all three trigger specifications returned I/O error before B was loaded, and tracefs error_log was empty.
 Blocker: full-run counters are unavailable until relay execution and successful histogram setup.
