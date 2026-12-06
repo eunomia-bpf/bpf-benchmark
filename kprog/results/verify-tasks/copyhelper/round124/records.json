@@ -1,0 +1,86 @@
+{
+  "task": "copyhelper124",
+  "utc": "2026-12-06T07:47:41.741654+00:00",
+  "candidate_commits": [
+    "ababb8c3d3",
+    "3331e95607",
+    "401e7dc2d1"
+  ],
+  "source_commit": "401e7dc2d1573a5fb7282119bb1894d7bf1ab4dd",
+  "landed": false,
+  "pipeline_pid": 703336,
+  "active_processes": [
+    {
+      "pid": 703336,
+      "ppid": 1,
+      "state": "S"
+    },
+    {
+      "pid": 703442,
+      "ppid": 703336,
+      "state": "S"
+    },
+    {
+      "pid": 703469,
+      "ppid": 703442,
+      "state": "S"
+    },
+    {
+      "pid": 704269,
+      "ppid": 703469,
+      "state": "R"
+    }
+  ],
+  "generations": [
+    {
+      "post": "post-vGBOlO",
+      "status": "error",
+      "seconds": 4.5,
+      "source_commit": "3331e95607ae5fd091f32e3560f25d2c5ee06e21",
+      "source_commit_end": "3331e95607ae5fd091f32e3560f25d2c5ee06e21"
+    }
+  ],
+  "counts": {
+    "named_x86_tetragon": {
+      "before": [
+        0,
+        2
+      ],
+      "after": [
+        0,
+        2
+      ]
+    },
+    "copy_fill_cohort": {
+      "before": [
+        33,
+        43
+      ],
+      "after": [
+        33,
+        43
+      ]
+    },
+    "x86_tracee": {
+      "before": [
+        7,
+        8
+      ],
+      "after": [
+        7,
+        8
+      ]
+    }
+  },
+  "checks": {
+    "residual_overlap_index": 20480,
+    "native_count_exit_and_flags": 20435,
+    "native_alias_disjointness": 9,
+    "emitted_index_register_tag_flags": 262144
+  },
+  "worktree": "/var/tmp/kprog-worktrees/kprog-copyhelper124",
+  "pipeline": "/workspaces/kprog-raw/copyhelper124/pipeline.sh",
+  "expected_finish_estimate_utc": "2026-12-06T08:05:00Z",
+  "worktree_created_utc": "2026-12-06T07:40:37.713511+00:00",
+  "worktree_reaper_estimate_utc": "2026-12-06T10:25:37.713511+00:00"
+}
