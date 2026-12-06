@@ -1,0 +1,165 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "source_commit": "396d8160ad8d59a639675c00595aef43bdb64c3b",
+  "B_sha256": "d81fae63c4c0bfa80b8a9c95c38c8b0b7584ad9cc9fd19a9dd84f4c0f30fa295",
+  "verdict": "refused",
+  "reason": "The sequence of 65537 jumps is too complex.",
+  "processed": 6288668,
+  "instruction": 10162,
+  "stack_bytes": 400,
+  "P_function": "filter_char_substring",
+  "P_compare_pc": "0x1b74",
+  "P_branch_pc": "0x1b78",
+  "mapping": "B10162 compares the two case-converted bytes; B10161 retains P0x1b68 unsigned index > 98 guard; B10163-10164 retain the increment and remaining-length equality. B10153-10157 retain the outer offset increment and remaining-length decrement.",
+  "matches": [
+    {
+      "pc": "0x1b58",
+      "register": "ARM64_X13"
+    },
+    {
+      "pc": "0x1b64",
+      "register": "ARM64_X12"
+    }
+  ],
+  "source_instructions": [
+    {
+      "line": 19846,
+      "text": "/* 0x1b10: mov x9, x20 */"
+    },
+    {
+      "line": 19857,
+      "text": "/* 0x1b14: mov x10, x24 */"
+    },
+    {
+      "line": 19868,
+      "text": "/* 0x1b18: b 1b30 <filter_char_substring+0x7c> */"
+    },
+    {
+      "line": 19879,
+      "text": "/* 0x1b1c: add x8, x8, #0x1 */"
+    },
+    {
+      "line": 19890,
+      "text": "/* 0x1b20: sub x10, x10, #0x1 */"
+    },
+    {
+      "line": 19901,
+      "text": "/* 0x1b24: add x9, x9, #0x1 */"
+    },
+    {
+      "line": 19912,
+      "text": "/* 0x1b28: cmp x8, x24; 0x1b2c: b.eq 1b84 <filter_char_substring+0xd0> */"
+    },
+    {
+      "line": 19925,
+      "text": "/* 0x1b30: mov x11, xzr */"
+    },
+    {
+      "line": 19936,
+      "text": "/* 0x1b34: cmp x10, x11; 0x1b38: b.eq 1b1c <filter_char_substring+0x68> */"
+    },
+    {
+      "line": 19948,
+      "text": "/* 0x1b3c: ldrb w12, [x0, x11] */"
+    },
+    {
+      "line": 19960,
+      "text": "/* 0x1b40: cbz w12, 1b80 <filter_char_substring+0xcc> */"
+    },
+    {
+      "line": 19971,
+      "text": "/* 0x1b44: ldrb w13, [x9, x11] */"
+    },
+    {
+      "line": 19983,
+      "text": "/* 0x1b48: sub w14, w13, #0x41 */"
+    },
+    {
+      "line": 19994,
+      "text": "/* 0x1b4c: orr w15, w13, #0x20 */"
+    },
+    {
+      "line": 20009,
+      "text": "/* 0x1b50: cmp w14, #0x1a */"
+    },
+    {
+      "line": 20020,
+      "text": "/* 0x1b54: sub w14, w12, #0x41 */"
+    },
+    {
+      "line": 20031,
+      "text": "/* 0x1b58: csel w13, w15, w13, cc */"
+    },
+    {
+      "line": 20042,
+      "text": "/* 0x1b5c: orr w15, w12, #0x20 */"
+    },
+    {
+      "line": 20057,
+      "text": "/* 0x1b60: cmp w14, #0x1a */"
+    },
+    {
+      "line": 20068,
+      "text": "/* 0x1b64: csel w12, w15, w12, cc */"
+    },
+    {
+      "line": 20089,
+      "text": "/* 0x1b68: cmp x11, #0x62; 0x1b6c: b.hi 1b1c <filter_char_substring+0x68> */"
+    },
+    {
+      "line": 20101,
+      "text": "/* 0x1b70: add x11, x11, #0x1 */"
+    },
+    {
+      "line": 20112,
+      "text": "/* 0x1b74: cmp w13, w12; 0x1b78: b.eq 1b34 <filter_char_substring+0x80> */"
+    },
+    {
+      "line": 20124,
+      "text": "/* 0x1b7c: b 1b1c <filter_char_substring+0x68> */"
+    }
+  ],
+  "B_instructions": [
+    "10153:\t07 02 00 00 01 00 00 00\tr2 += 0x1",
+    "10154:\t07 03 00 00 ff ff ff ff\tr3 += -0x1",
+    "10155:\t07 00 00 00 01 00 00 00\tr0 += 0x1",
+    "10156:\t79 a1 40 ff 00 00 00 00\tr1 = *(u64 *)(r10 - 0xc0)",
+    "10157:\t1d 10 2a 00 00 00 00 00\tif r0 == r1 goto +0x2a <LBB_END0_2226>",
+    "10158:\t15 03 fa ff 00 00 00 00\tif r3 == 0x0 goto -0x6 <LBB_END0_2212>",
+    "10159:\tb7 04 00 00 00 00 00 00\tr4 = 0x0",
+    "10160:\t05 00 04 00 00 00 00 00\tgoto +0x4 <LBB_END0_2218>",
+    "10161:\t25 04 f7 ff 62 00 00 00\tif r4 > 0x62 goto -0x9 <LBB_END0_2212>",
+    "10162:\t5e 89 f6 ff 00 00 00 00\tif w9 != w8 goto -0xa <LBB_END0_2212>",
+    "10163:\t07 04 00 00 01 00 00 00\tr4 += 0x1",
+    "10164:\t1d 43 f4 ff 00 00 00 00\tif r3 == r4 goto -0xc <LBB_END0_2212>",
+    "10165:\t79 a5 d0 fe 00 00 00 00\tr5 = *(u64 *)(r10 - 0x130)",
+    "10166:\t0f 45 00 00 00 00 00 00\tr5 += r4",
+    "10167:\t71 58 00 00 00 00 00 00\tr8 = *(u8 *)(r5 + 0x0)",
+    "10168:\tbf 85 00 00 00 00 00 00\tr5 = r8",
+    "10169:\t57 05 00 00 ff 00 00 00\tr5 &= 0xff",
+    "10170:\t15 05 18 00 00 00 00 00\tif r5 == 0x0 goto +0x18 <LBB_END0_2225>",
+    "10171:\tb7 09 00 00 00 00 00 00\tr9 = 0x0",
+    "10172:\t15 02 03 00 00 00 00 00\tif r2 == 0x0 goto +0x3 <LBB_END0_2221>",
+    "10173:\tbf 27 00 00 00 00 00 00\tr7 = r2",
+    "10174:\t0f 47 00 00 00 00 00 00\tr7 += r4",
+    "10175:\t71 79 00 00 00 00 00 00\tr9 = *(u8 *)(r7 + 0x0)",
+    "10176:\tbf 97 00 00 00 00 00 00\tr7 = r9",
+    "10177:\t57 07 00 00 ff 00 00 00\tr7 &= 0xff",
+    "10178:\tbc 71 00 00 00 00 00 00\tw1 = w7",
+    "10179:\t04 01 00 00 bf ff ff ff\tw1 += -0x41",
+    "10180:\tbc 11 00 00 00 00 00 00\tw1 = w1",
+    "10181:\t54 09 00 00 df 00 00 00\tw9 &= 0xdf",
+    "10182:\t44 09 00 00 20 00 00 00\tw9 |= 0x20",
+    "10183:\ta6 01 01 00 1a 00 00 00\tif w1 < 0x1a goto +0x1 <LBB_END0_2223>",
+    "10184:\tbc 79 00 00 00 00 00 00\tw9 = w7",
+    "10185:\tbc 51 00 00 00 00 00 00\tw1 = w5",
+    "10186:\t04 01 00 00 bf ff ff ff\tw1 += -0x41",
+    "10187:\t18 07 00 00 fe ff ff ff 00 00 00 00 00 00 00 00\tr7 = 0xfffffffe ll",
+    "10189:\t5f 71 00 00 00 00 00 00\tr1 &= r7",
+    "10190:\t54 08 00 00 df 00 00 00\tw8 &= 0xdf",
+    "10191:\t44 08 00 00 20 00 00 00\tw8 |= 0x20",
+    "10192:\ta5 01 e0 ff 1a 00 00 00\tif r1 < 0x1a goto -0x20 <LBB_END0_2215>",
+    "10193:\tbc 58 00 00 00 00 00 00\tw8 = w5",
+    "10194:\t05 00 de ff 00 00 00 00\tgoto -0x22 <LBB_END0_2215>"
+  ]
+}
