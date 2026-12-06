@@ -154,7 +154,7 @@ def flags (narrow : Bool) : BitVec 8 := if narrow then 4 else 8
 
 /-- Exact source comparison writes for opcode23; no operand or memory access. -/
 def temps (le : CC.TempEnv) (narrow : Bool) : CC.TempEnv :=
-  ((((((((((((((((((((((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2958 (.Vint 0)).set Arm64Program._t'2957 (.Vint 0)).set Arm64Program._t'2954 (.Vint 0)).set Arm64Program._t'2955 (.Vint 0)).set Arm64Program._t'2956 (.Vint 0)).set Arm64Program._t'2953 (.Vint 0)).set Arm64Program._t'2946 (.Vint 0)).set Arm64Program._t'2947 (.Vint 0)).set Arm64Program._t'2948 (.Vint 0)).set Arm64Program._t'2949 (.Vint 0)).set Arm64Program._t'2950 (.Vint 0)).set Arm64Program._t'2951 (.Vint 0)).set Arm64Program._t'2952 (.Vint 0)).set Arm64Program._t'2945 (.Vint 0)).set Arm64Program._t'2940 (.Vint 0)).set Arm64Program._t'2941 (.Vint 0)).set Arm64Program._t'2942 (.Vint 0)).set Arm64Program._t'2943 (.Vint 0)).set Arm64Program._t'2944 (.Vint 0)).set Arm64Program._t'2939 (.Vint 0)).set Arm64Program._t'2938 (.Vint 0)).set Arm64Program._t'2937 (.Vint 1)
+  ((((((((((((((((((((((Arm64Nop.resultEnv le (flags narrow)).set Arm64Program._t'2942 (.Vint 0)).set Arm64Program._t'2941 (.Vint 0)).set Arm64Program._t'2938 (.Vint 0)).set Arm64Program._t'2939 (.Vint 0)).set Arm64Program._t'2940 (.Vint 0)).set Arm64Program._t'2937 (.Vint 0)).set Arm64Program._t'2930 (.Vint 0)).set Arm64Program._t'2931 (.Vint 0)).set Arm64Program._t'2932 (.Vint 0)).set Arm64Program._t'2933 (.Vint 0)).set Arm64Program._t'2934 (.Vint 0)).set Arm64Program._t'2935 (.Vint 0)).set Arm64Program._t'2936 (.Vint 0)).set Arm64Program._t'2929 (.Vint 0)).set Arm64Program._t'2924 (.Vint 0)).set Arm64Program._t'2925 (.Vint 0)).set Arm64Program._t'2926 (.Vint 0)).set Arm64Program._t'2927 (.Vint 0)).set Arm64Program._t'2928 (.Vint 0)).set Arm64Program._t'2923 (.Vint 0)).set Arm64Program._t'2922 (.Vint 0)).set Arm64Program._t'2921 (.Vint 1)
 
 private theorem enter_width_bound (world : CC.CGenv) (widthBlock : CC.Block)
     (widthBinding : CC.Genv.findSymbol world.genv_genv Arm64Program._arm64_width_effective = some widthBlock ∧
@@ -181,21 +181,21 @@ private theorem enter_width_bound (world : CC.CGenv) (widthBlock : CC.Block)
 
 set_option hygiene false in
 private def env_nopGate (le : CC.TempEnv) : CC.TempEnv := le
-private def env_adrpGate (le : CC.TempEnv) : CC.TempEnv := (le).set Arm64Program._t'2958 (.Vint 0)
-private def env_movGate (le : CC.TempEnv) : CC.TempEnv := (le).set Arm64Program._t'2957 (.Vint 0)
+private def env_adrpGate (le : CC.TempEnv) : CC.TempEnv := (le).set Arm64Program._t'2942 (.Vint 0)
+private def env_movGate (le : CC.TempEnv) : CC.TempEnv := (le).set Arm64Program._t'2941 (.Vint 0)
 private def env_movkGate (le : CC.TempEnv) : CC.TempEnv := le
-private def env_aluGate (le : CC.TempEnv) : CC.TempEnv := (((le).set Arm64Program._t'2954 (.Vint 0)).set Arm64Program._t'2955 (.Vint 0)).set Arm64Program._t'2956 (.Vint 0)
-private def env_shiftGate (le : CC.TempEnv) : CC.TempEnv := (le).set Arm64Program._t'2953 (.Vint 0)
-private def env_mulGate (le : CC.TempEnv) : CC.TempEnv := (((((((le).set Arm64Program._t'2946 (.Vint 0)).set Arm64Program._t'2947 (.Vint 0)).set Arm64Program._t'2948 (.Vint 0)).set Arm64Program._t'2949 (.Vint 0)).set Arm64Program._t'2950 (.Vint 0)).set Arm64Program._t'2951 (.Vint 0)).set Arm64Program._t'2952 (.Vint 0)
-private def env_unaryGate (le : CC.TempEnv) : CC.TempEnv := (le).set Arm64Program._t'2945 (.Vint 0)
+private def env_aluGate (le : CC.TempEnv) : CC.TempEnv := (((le).set Arm64Program._t'2938 (.Vint 0)).set Arm64Program._t'2939 (.Vint 0)).set Arm64Program._t'2940 (.Vint 0)
+private def env_shiftGate (le : CC.TempEnv) : CC.TempEnv := (le).set Arm64Program._t'2937 (.Vint 0)
+private def env_mulGate (le : CC.TempEnv) : CC.TempEnv := (((((((le).set Arm64Program._t'2930 (.Vint 0)).set Arm64Program._t'2931 (.Vint 0)).set Arm64Program._t'2932 (.Vint 0)).set Arm64Program._t'2933 (.Vint 0)).set Arm64Program._t'2934 (.Vint 0)).set Arm64Program._t'2935 (.Vint 0)).set Arm64Program._t'2936 (.Vint 0)
+private def env_unaryGate (le : CC.TempEnv) : CC.TempEnv := (le).set Arm64Program._t'2929 (.Vint 0)
 private def env_cnegGate (le : CC.TempEnv) : CC.TempEnv := le
-private def env_extrevGate (le : CC.TempEnv) : CC.TempEnv := (((((le).set Arm64Program._t'2940 (.Vint 0)).set Arm64Program._t'2941 (.Vint 0)).set Arm64Program._t'2942 (.Vint 0)).set Arm64Program._t'2943 (.Vint 0)).set Arm64Program._t'2944 (.Vint 0)
+private def env_extrevGate (le : CC.TempEnv) : CC.TempEnv := (((((le).set Arm64Program._t'2924 (.Vint 0)).set Arm64Program._t'2925 (.Vint 0)).set Arm64Program._t'2926 (.Vint 0)).set Arm64Program._t'2927 (.Vint 0)).set Arm64Program._t'2928 (.Vint 0)
 private def env_bitfieldGate (le : CC.TempEnv) : CC.TempEnv := le
-private def env_subsGate (le : CC.TempEnv) : CC.TempEnv := (le).set Arm64Program._t'2939 (.Vint 0)
-private def env_addsGate (le : CC.TempEnv) : CC.TempEnv := (le).set Arm64Program._t'2938 (.Vint 0)
+private def env_subsGate (le : CC.TempEnv) : CC.TempEnv := (le).set Arm64Program._t'2923 (.Vint 0)
+private def env_addsGate (le : CC.TempEnv) : CC.TempEnv := (le).set Arm64Program._t'2922 (.Vint 0)
 private def env_cmnImmGate (le : CC.TempEnv) : CC.TempEnv := le
 private def env_cmnRegGate (le : CC.TempEnv) : CC.TempEnv := le
-private def env_cmpGate (le : CC.TempEnv) : CC.TempEnv := (le).set Arm64Program._t'2937 (.Vint 1)
+private def env_cmpGate (le : CC.TempEnv) : CC.TempEnv := (le).set Arm64Program._t'2921 (.Vint 1)
 
 private def passSteps (count : Nat) : Lean.Elab.Tactic.TacticM Unit := do
   for _ in [:count] do
