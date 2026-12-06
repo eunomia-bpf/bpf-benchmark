@@ -1,0 +1,6 @@
+Carry memcpy and writer step counts through dependent proofs
+
+Build memcpy loop and program entry at 122 and 124 steps. Align the
+ordinary return-valid temporary and its address frame; the word-store
+and prepared return path composes to 171 steps. Focused builds of all
+three changed modules pass; all existing theorem names remain.

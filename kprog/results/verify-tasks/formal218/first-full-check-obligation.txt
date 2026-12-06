@@ -1,0 +1,17 @@
+error: KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterPayload.lean:33:94: Type mismatch
+  rfl
+has type
+  ?m.6 = ?m.6
+but is expected to have type
+  statement = CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64) types arguments
+error: KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterPayload.lean:33:8: Not a definitional equality: the left-hand side
+  statement
+is not definitionally equal to the right-hand side
+  CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64) types arguments
+warning: KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterPayload.lean:49:24: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [globalVolatile, h]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✖ [1988/2433] Building KProgFormal.ClightRefinement.Arm64MemcpyStackSetup (11s)

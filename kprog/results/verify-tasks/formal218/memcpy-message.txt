@@ -1,0 +1,5 @@
+Align memcpy length proofs with the 78-step scalar read
+
+The imported reader takes 76 steps; its call and return add two. Carry
+the 78-step call through the 85-step function-entry composition.
+Focused Arm64MemcpySource build passes; existing theorem names remain.
