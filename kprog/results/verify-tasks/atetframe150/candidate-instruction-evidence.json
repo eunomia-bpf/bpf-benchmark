@@ -1,0 +1,60 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "source_commit": "c6d73952c0e09c3f463cb267a4ab8b94b9f0fd13",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "verdict": "refused",
+  "B_sha256": "7dd90c1b199a00af9580a5a478fd2dc54023b0f85a15f80913738bca69cd6270",
+  "log": "/workspaces/kprog-raw/atetframe150/results/atetframe150-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+  "vlog": "/workspaces/kprog-raw/atetframe150/results/atetframe150-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz\trefused\tB10310\tThe sequence of 65537 jumps is too complex.\tprocessed=6596427\tstack=400",
+  "frame": {
+    "frame_bytes": 400,
+    "method": "maximum direct r10 offset in emitted B"
+  },
+  "instruction": 10310,
+  "BTF_source_at_or_before": {
+    "section": "kprobe/trusted",
+    "instruction": 10310,
+    "file": "/var/tmp/kprog-tmp/atetframe150/candidate-gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-e167c0607b3a883255093fbd305058e759d7c8a6025eda091e6c49ecf5b38a16-dga4y62u/generated/trusted_arm64.bpf.c",
+    "source": "if (!ARM64_SIM_L_EVAL_COND(ARM64_COND_EQ)) goto arm64_l_1b7c;",
+    "line": 20125,
+    "column": 5
+  },
+  "native_pc_at_source_line": "0x1b78",
+  "B_instructions": [
+    "10302:\t1c 41 00 00 00 00 00 00\tw1 -= w4",
+    "10303:\tbc 45 00 00 00 00 00 00\tw5 = w4",
+    "10304:\t04 05 00 00 bf ff ff ff\tw5 += -0x41",
+    "10305:\t4c 15 00 00 00 00 00 00\tw5 |= w1",
+    "10306:\ta4 05 00 00 ff ff ff ff\tw5 ^= -0x1",
+    "10307:\t74 05 00 00 1a 00 00 00\tw5 >>= 0x1a",
+    "10308:\t57 05 00 00 20 00 00 00\tr5 &= 0x20",
+    "10309:\t4f 45 00 00 00 00 00 00\tr5 |= r4",
+    "10310:\t1d 95 76 ff 00 00 00 00\tif r5 == r9 goto -0x8a <LBB_END0_2215>",
+    "10311:\t05 00 61 ff 00 00 00 00\tgoto -0x9f <LBB_END0_2212>",
+    "10312:\tb7 01 00 00 01 00 00 00\tr1 = 0x1",
+    "10313:\t18 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00\tr2 = 0x0 ll",
+    "10315:\t7b 12 38 00 00 00 00 00\t*(u64 *)(r2 + 0x38) = r1",
+    "10316:\t66 00 45 04 ff ff ff ff\tif w0 s> -0x1 goto +0x445 <LBB_END0_2392>",
+    "10317:\t79 a1 88 fe 00 00 00 00\tr1 = *(u64 *)(r10 - 0x178)",
+    "10318:\t54 01 00 00 ff 00 00 00\tw1 &= 0xff"
+  ],
+  "P_instructions": [
+    "1b58:\t1a8d31ed \tcsel\tw13, w15, w13, cc\t// cc = lo, ul, last",
+    "1b5c:\t321b018f \torr\tw15, w12, #0x20",
+    "1b60:\t710069df \tcmp\tw14, #0x1a",
+    "1b64:\t1a8c31ec \tcsel\tw12, w15, w12, cc\t// cc = lo, ul, last",
+    "1b68:\tf101897f \tcmp\tx11, #0x62",
+    "1b6c:\t54fffd88 \tb.hi\t1b1c <filter_char_substring+0x68>  // b.pmore",
+    "1b70:\t9100056b \tadd\tx11, x11, #0x1",
+    "1b74:\t6b0c01bf \tcmp\tw13, w12",
+    "1b78:\t54fffde0 \tb.eq\t1b34 <filter_char_substring+0x80>  // b.none",
+    "1b7c:\t17ffffe8 \tb\t1b1c <filter_char_substring+0x68>",
+    "1b80:\t36f80b88 \ttbz\tw8, #31, 1cf0 <filter_char_substring+0x23c>",
+    "1b84:\tb9400a69 \tldr\tw9, [x19, #8]",
+    "1b88:\t11003368 \tadd\tw8, w27, #0xc",
+    "1b8c:\t6b09011f \tcmp\tw8, w9",
+    "1b90:\t54000ae2 \tb.cs\t1cec <filter_char_substring+0x238>  // b.hs, b.nlast",
+    "1b94:\t91000739 \tadd\tx25, x25, #0x1",
+    "1b98:\t1100137b \tadd\tw27, w27, #0x4"
+  ]
+}
