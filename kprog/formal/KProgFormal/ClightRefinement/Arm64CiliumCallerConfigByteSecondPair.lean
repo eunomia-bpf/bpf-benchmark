@@ -46,6 +46,7 @@ theorem execute {m before : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
     (selected : le.get ___a64_memory_source__3 = some (.Vint 3))
     (width : le.get ___a64_l_width__5 = some (.Vint (1#32)))
     (offset : le.get ___a64_memory_off__3 = some (.Vlong 0))
+    (fault : le.get ___a64_load_fault__1 = some (.Vint (0#32)))
     {labels addresses origins} (origin : BitVec 64) (s : Reference.AArch64.State)
     (profile : MemoryProfile) (address : BitVec 64)
     (input : Arm64CodeRegisters.Represents labels addresses origins (fun i => i.val)
@@ -78,11 +79,12 @@ theorem execute {m before : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
         (Arm64CiliumCallerNativeConfigByte.after s 1 profile address) ∧
       (Arm64CiliumCallerNativeConfigByte.after s 1 profile address).machine.mem = s.machine.mem ∧
       (Arm64CiliumCallerNativeConfigByte.after s 1 profile address).machine.memoryProfile = s.machine.memoryProfile ∧
-      (Arm64CiliumCallerNativeConfigByte.after s 1 profile address).machine.program = s.machine.program := by
-  obtain ⟨copied,written,reached,actualByte,run⟩ := Arm64CiliumCallerConfigByteSecondReadWrite.execute entered
+      (Arm64CiliumCallerNativeConfigByte.after s 1 profile address).machine.program = s.machine.program ∧
+      reached.get ___a64_load_fault__1 = some (.Vint (0#32)) := by
+  obtain ⟨copied,written,reached,actualByte,run,reachedFault⟩ := Arm64CiliumCallerConfigByteSecondReadWrite.execute entered
     entry sources words tags wordCells tagCells headerReads wordSlots tagSlots tag8 oldSP spRead wordRight tagRight
     xdpBlock abiBlock src dst xdp abi byte xdpBinding xdpRead abiBinding abiRead stored read right localBinding
-    le k tag selected width offset
+    le k tag selected width offset fault
   have copiedInput := Arm64CiliumCallerConfigByteSecondCopyFrames.represents copied localBinding entry sources words tags
     headerReads wordSlots tagSlots vectors vectorPointers s input
   have headers := Arm64CiliumCallerConfigByteSecondCopyFrames.header copied localBinding entry sources headerReads
@@ -129,6 +131,6 @@ theorem execute {m before : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
   rw [event] at native
   rcases Arm64CiliumCallerNativeConfigByte.frame s 1 profile address profileRead readable with
     ⟨_,_,_,_,memory,profileSame,_,program,_,_,_⟩
-  exact ⟨copied,written,reached,actualByte,run,native,related,memory,profileSame,program⟩
+  exact ⟨copied,written,reached,actualByte,run,native,related,memory,profileSame,program,reachedFault⟩
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondPair
