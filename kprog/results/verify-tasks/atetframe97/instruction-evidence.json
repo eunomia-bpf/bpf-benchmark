@@ -1,0 +1,188 @@
+{
+  "request": "post-JJoagQ",
+  "source_commit": "de70fd36915b0b3ef95267d4b2dcad0fcc0730eb",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "B_sha256": "a14a360f365f890c19f21b66797539017fda5433aa51609db79637f4c8ce8843",
+  "verdict": "refused",
+  "processed": 5937,
+  "reported_stack_bytes": 512,
+  "first_refusal_B": 50989,
+  "reason": "invalid write to stack R10 off=-520 size=8",
+  "mapping": {
+    "B": 50976,
+    "file": "/var/tmp/kprog-tmp/atetframe95/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-69b2237ce88a192532bb20e0089d851324c72d19403280fa64a5f2be0e51be7d-gzqcv1vn/generated/trusted_arm64.bpf.c",
+    "line": 3701,
+    "column": 2,
+    "source": "\tARM64_SIM_A64_RET_TO(ARM64_X30, ARM64_SIM_RET_CASES_454);",
+    "requested_B": 50989,
+    "source_reconstructed_matches": true,
+    "P": 1108,
+    "P_hex": "0x454",
+    "native_instruction": "ret"
+  },
+  "btf_mapped_lines": 4017,
+  "matching_lines": 3931,
+  "bytecode": [
+    {
+      "B": 50976,
+      "opcode": "0x55",
+      "dst": 1,
+      "src": 0,
+      "offset": 5,
+      "imm": 0
+    },
+    {
+      "B": 50977,
+      "opcode": "0xbc",
+      "dst": 3,
+      "src": 2,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "B": 50978,
+      "opcode": "0x54",
+      "dst": 3,
+      "src": 0,
+      "offset": 0,
+      "imm": 255
+    },
+    {
+      "B": 50979,
+      "opcode": "0x16",
+      "dst": 3,
+      "src": 0,
+      "offset": 1,
+      "imm": 10
+    },
+    {
+      "B": 50980,
+      "opcode": "0x5",
+      "dst": 0,
+      "src": 0,
+      "offset": 1,
+      "imm": 0
+    },
+    {
+      "B": 50981,
+      "opcode": "0x6",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "imm": 83855
+    },
+    {
+      "B": 50982,
+      "opcode": "0x54",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "imm": 255
+    },
+    {
+      "B": 50983,
+      "opcode": "0x16",
+      "dst": 2,
+      "src": 0,
+      "offset": 2,
+      "imm": 9
+    },
+    {
+      "B": 50984,
+      "opcode": "0x85",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "imm": -1
+    },
+    {
+      "B": 50985,
+      "opcode": "0x6",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "imm": 83851
+    },
+    {
+      "B": 50986,
+      "opcode": "0xbc",
+      "dst": 2,
+      "src": 8,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "B": 50987,
+      "opcode": "0x7b",
+      "dst": 10,
+      "src": 2,
+      "offset": -208,
+      "imm": 0
+    },
+    {
+      "B": 50988,
+      "opcode": "0xb7",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "B": 50989,
+      "opcode": "0x7b",
+      "dst": 10,
+      "src": 2,
+      "offset": -520,
+      "imm": 0
+    },
+    {
+      "B": 50990,
+      "opcode": "0x15",
+      "dst": 1,
+      "src": 0,
+      "offset": 6092,
+      "imm": 432
+    },
+    {
+      "B": 50991,
+      "opcode": "0x15",
+      "dst": 1,
+      "src": 0,
+      "offset": 6091,
+      "imm": 736
+    },
+    {
+      "B": 50992,
+      "opcode": "0x85",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "imm": -1
+    },
+    {
+      "B": 50993,
+      "opcode": "0x6",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "imm": 83843
+    }
+  ],
+  "return_continuations": [
+    "0x1b0",
+    "0x2e0"
+  ],
+  "known_zero_definition_B": 50988,
+  "physical_spill_component_counts": {
+    "zero_frame_cells": 1,
+    "constants": 0,
+    "branch_constants": 1,
+    "rematerialized": 45,
+    "scalar_components": 72,
+    "retained_tag_components": 56,
+    "rewritten_accesses": 375,
+    "scratch_saves": 0,
+    "reused": 273
+  },
+  "next_step": "Restore candidate de70fd3691; trace the known-zero spill B50989 at native return P0x454 through final MIR and its physical frame component. Rematerialize the proved zero at its uses or shorten that component lifetime, preserving return continuations 0x1b0 and 0x2e0. Generate only post-JJoagQ, compare its B with the retained de70fd3691 B, and claim/load only a changed unindexed B once."
+}
