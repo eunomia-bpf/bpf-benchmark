@@ -13,7 +13,7 @@ The focused clang-18 BPF compile changes one conditional branch to zero. Arithme
 
 Source and verification-code commit: 5fb93da3b0d9a94bb6f8f9696026123796fd538a.
 Candidate verdict: refused (same retained B). Land exit: none. Drop exit: none.
-Stage records: {"bsame.txt": "same baece92e8d6c3b734c1b64dc187be41b80affca55ecb4d36afaec7718766aa8a", "claim.rc": "pending", "generation.rc": "0", "load-next.rc": "pending", "postprocess.done": "pending", "worktree-drop.rc": "pending", "worktree-land.rc": "pending"}.
+Stage records: {"bsame.txt": "same baece92e8d6c3b734c1b64dc187be41b80affca55ecb4d36afaec7718766aa8a", "claim.rc": "pending", "generation.rc": "0", "load-next.rc": "0", "postprocess.done": "pending", "worktree-drop.rc": "pending", "worktree-land.rc": "pending"}.
 
 
 Raw output: /workspaces/kprog-raw/aframe132. Workspace PIDs: {"generation": "244471", "load-server": "not started", "pipeline": "245931"}.
