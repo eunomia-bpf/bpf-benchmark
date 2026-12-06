@@ -1,0 +1,7 @@
+Restored saved production chain, ending at 43acc8c4c9 (equivalent to 704b3db24c); no new production change landed.
+Found why the preliminary 504 B measurement did not match post-BZEDvA's emitted 528 B frame: /var/tmp/kprog-tmp/atetframe63/original.mir embeds an atetframe58/...-post-JJoagQ/... source filename. Both placement and the remaining backend passes preserve fp-504 for that different request.
+Named retained verdict: post-BZEDvA at 704b3db24c refused at B290402, fp-520, P0x1470, 56,311 processed; direct accesses reach fp-528.
+Counts: Tetragon named request 0/1 -> 0/1; frame group 0/16 -> 0/16. Other applications unchanged, no loads.
+Running: generation launcher PID 266531, source worktree /var/tmp/kprog-worktrees/kprog-atetframe75, expected finish near 02:01Z; log /workspaces/kprog-raw/atetframe75/generate.log, completion generate.rc, artifacts gen/. Worktree created near 01:48Z, TTL <=3 hours. No guest jobs.
+Exact next step: inspect the fresh post-BZEDvA before/ordered MIR under /var/tmp/kprog-tmp/atetframe75/gen/.../cache/.build-*/generated/, extract its own frame interference graph, fix actual fp-520/fp-528 placements, commit, regenerate, bsame, claim/load a changed B once, land on gain. If this baseline is bsame-same, reuse the retained refusal. Then handle the other fifteen requests.
+Blocker: actual named allocation input must finish generating; the previous preliminary input was for post-JJoagQ. Session ends without waiting for the job.
