@@ -1,0 +1,15 @@
+
+/workspaces/kprog-raw/atetframe87/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000001568 <filter_char_buf_equal>:
+    1a3c:      	mov	x10, xzr
+    1a40:      	and	w9, w8, #0xff8
+    1a44:      	ldr	x11, [x20, x10]
+    1a48:      	str	x11, [x0, x10]
+    1a4c:      	add	x11, x10, #0x10
+    1a50:      	add	x10, x10, #0x8
+    1a54:      	cmp	x11, x2
+    1a58:      	b.ls	0x1a44 <filter_char_buf_equal+0x4dc>
+    1a5c:      	tbnz	w8, #0x2, 0x1a9c <filter_char_buf_equal+0x534>
