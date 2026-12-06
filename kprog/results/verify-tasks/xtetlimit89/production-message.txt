@@ -1,0 +1,12 @@
+Preserve proved scalar tags across full native stack restores
+
+Require an exact live RSP frame, an aligned complete scalar cell, no pointer
+alias and a retained representative cell. Restore all 64 bits from native
+bytes or the optional full scalar cache, then retain the scalar register tag.
+Unknown or mixed premises keep the existing load path. Flags and other
+registers retain their native behavior.
+
+Design: kprog/docs/design.md requires I to be a faithful 1:1 translation
+of native semantics without inserting checks (lines 427-440).
+Validation: 13 changed-premise rejections and 90 host C equivalence cases;
+P0x210e has RSP=-280 and scalar cell -224 in the recorded source state.
