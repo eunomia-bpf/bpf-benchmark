@@ -1,0 +1,42 @@
+[
+  {
+    "stage": "scalar",
+    "proved": "15 materialization steps; 66 steps from readers"
+  },
+  {
+    "stage": "write-tag",
+    "proved": "21 tag-reader steps; current register and temporaries"
+  },
+  {
+    "stage": "writer-prefix",
+    "proved": "17 prefix steps; four assigned temporaries"
+  },
+  {
+    "stage": "writer-guard",
+    "proved": "14 guard steps; 31 from prefix"
+  },
+  {
+    "stage": "writer-sp",
+    "proved": "13 SP-read steps; 44 from prefix"
+  },
+  {
+    "stage": "writer-mask",
+    "proved": "31 mask/action steps; same width and alignment conditions"
+  },
+  {
+    "stage": "writer-scalar",
+    "proved": "17 scalar steps; 51 from mask; normalized tag"
+  },
+  {
+    "stage": "writer-tag-index",
+    "proved": "7 index steps; 24 from scalar"
+  },
+  {
+    "stage": "writer-tag",
+    "proved": "current pointer cast, volatile temporary and normalized tag"
+  },
+  {
+    "stage": "writer-tail",
+    "proved": "current SP-read temporary; normalized tag-store composition"
+  }
+]
