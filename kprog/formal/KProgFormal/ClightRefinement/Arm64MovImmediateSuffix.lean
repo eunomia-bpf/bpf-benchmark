@@ -178,7 +178,7 @@ theorem writer_call_register (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
     (hop : le.get Arm64Program._op = some (.Vint 1))
     (himm : le.get Arm64Program._imm = some (.Vlong value))
     (hwidth : le.get Arm64Program.___a64_l_width = some (Arm64RegisterWrite.width narrow)) :
-    InternalRun ge 79 (.State Arm64Nop.handler Dispatch.scalarBranch Dispatch.continuation e le m)
+    InternalRun ge 81 (.State Arm64Nop.handler Dispatch.scalarBranch Dispatch.continuation e le m)
       (.Callstate (.Internal Arm64RegisterWrite.procedure)
         [.Vptr entry 0, .Vlong reg, .Vlong value, Arm64RegisterWrite.width narrow]
         (.Kcall none Arm64Nop.handler e (writerTemps le value) Dispatch.continuation) m) := by
@@ -199,7 +199,7 @@ theorem writer_call (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
     (hop : le.get Arm64Program._op = some (.Vint 1))
     (himm : le.get Arm64Program._imm = some (.Vlong value))
     (hwidth : le.get Arm64Program.___a64_l_width = some (Arm64RegisterWrite.width narrow)) :
-    InternalRun ge 79 (.State Arm64Nop.handler Dispatch.scalarBranch Dispatch.continuation e le m)
+    InternalRun ge 81 (.State Arm64Nop.handler Dispatch.scalarBranch Dispatch.continuation e le m)
       (.Callstate (.Internal Arm64RegisterWrite.procedure)
         (Arm64RegisterWrite.arguments entry i value narrow)
         (.Kcall none Arm64Nop.handler e (writerTemps le value) Dispatch.continuation) m) := by
@@ -238,7 +238,7 @@ theorem scalar_write {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal m}
     (himm : le.get Arm64Program._imm = some (.Vlong value))
     (hwidth : le.get Arm64Program.___a64_l_width = some (Arm64RegisterWrite.width narrow)) :
     ∃ after, Arm64RegisterWrite.Result storage i value narrow after ∧
-      InternalRun ge 149
+      InternalRun ge 151
         (.State Arm64Nop.handler Dispatch.scalarBranch Dispatch.continuation e le before)
         (.State Arm64Nop.handler .Sskip .Kstop e (writerTemps le value) after) := by
   obtain ⟨after, result⟩ := Arm64RegisterWrite.write storage i value narrow
@@ -264,7 +264,7 @@ theorem scalar_zr {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal m}
     (hop : le.get Arm64Program._op = some (.Vint 1))
     (himm : le.get Arm64Program._imm = some (.Vlong value))
     (hwidth : le.get Arm64Program.___a64_l_width = some (Arm64RegisterWrite.width narrow)) :
-    InternalRun ge 120
+    InternalRun ge 122
       (.State Arm64Nop.handler Dispatch.scalarBranch Dispatch.continuation e le before)
       (.State Arm64Nop.handler .Sskip .Kstop e (writerTemps le value) before) := by
   have call := writer_call_register e le before entry.block 31 value narrow
