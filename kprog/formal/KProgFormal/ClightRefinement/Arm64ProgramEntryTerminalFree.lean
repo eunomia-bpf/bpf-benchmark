@@ -70,7 +70,7 @@ theorem execute {initial current : CC.Mem} (entry : HeaderLocal initial) (sp : H
     (le : CC.TempEnv) (k : CC.Cont) (value : BitVec 64)
     (spRead : CC.Mem.load .Mint64 current sp.block 0 = some (.Vlong 0))
     (observed : Arm64EntryMemory.gpr current.nextblock current (.Vptr entry.block 0) 0 = some (.Vlong value,.Vint (0#32))) :
-    ∃ after, FreeResult initial current after ∧ InternalRun world 87
+    ∃ after, FreeResult initial current after ∧ InternalRun world 89
       (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryTerminalStores.tail k (allocation initial).1 le current)
       (.Returnstate (.Vint (value.setWidth 32)) (CC.callCont k) after) := by
   have read := Arm64ProgramEntryTerminalRead.execute entry sp le current k value spRead observed

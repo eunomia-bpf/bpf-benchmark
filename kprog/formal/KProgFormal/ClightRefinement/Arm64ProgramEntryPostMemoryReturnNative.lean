@@ -85,7 +85,7 @@ theorem complete {initial seed m : CC.Mem} {entry : HeaderLocal initial}
     (scalar sourceState cmpState gprs flags vectors saved mark) resultTemp
   simp only [Arm64ProgramEntryReturnTarget.targetCont,call] at run
   have joined := run.trans terminal
-  refine ⟨cmpHeap,updated,cmpEffect,linked,result,reached,effect,current,finalLe,stored,stores,after,freed,count+101,?_,
+  refine ⟨cmpHeap,updated,cmpEffect,linked,result,reached,effect,current,finalLe,stored,stores,after,freed,count+103,?_,
     cmpNative,bgtNative,callNative,returnNative,observation,represented,caller.trans terminalCaller,resultTemp,ctxTemp⟩
   simpa only [resultWord,call] using joined
 
