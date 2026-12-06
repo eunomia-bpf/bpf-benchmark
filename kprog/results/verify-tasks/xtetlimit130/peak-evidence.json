@@ -1,0 +1,563 @@
+{
+  "baseline_commit": "9052ba85c5",
+  "candidate_commit": "89d853c560",
+  "baseline_frame_bytes": 520,
+  "candidate_trial_frame_bytes": 512,
+  "before_peak_cells": 64,
+  "after_peak_cells": 63,
+  "before_peak_bytes": 504,
+  "after_peak_bytes": 496,
+  "location": {
+    "block": 13960,
+    "index": 18,
+    "instruction": "$r3 = LDD %stack.0, 0, debug-location !19776 :: (dereferenceable load (s64) from %ir.2)"
+  },
+  "removed_value": {
+    "slot": 187,
+    "size": 8,
+    "references": [
+      {
+        "block": 4,
+        "index": 10,
+        "instruction": "STD $r2, %stack.187, 0",
+        "previous": [
+          "DBG_LABEL !559, debug-location !14331",
+          "$r9 = LD_imm64 @__x86_sim_stack_arena, debug-location !14332",
+          "$r2 = LD_imm64 @__x86_sim_stack_arena, debug-location !14332",
+          "$r2 = ADD_ri killed $r2, 280, debug-location !14332",
+          "$r1 = MOV_ri -72"
+        ]
+      },
+      {
+        "block": 15840,
+        "index": 182,
+        "instruction": "$r6 = LDD %stack.187, 0, debug-location !22739",
+        "previous": [
+          "$r9 = AND_rr killed $r9, $r0, debug-location !22737",
+          "STD killed $r9, %stack.133, 0, debug-location !22737 :: (volatile store (s64) into %ir.135, !tbaa !14292)",
+          "DBG_LABEL !13769, debug-location !22738",
+          "STD_imm 0, %stack.161, 0, debug-location !22737 :: (volatile store (s64) into %ir.163, !tbaa !14222)",
+          "$r9 = MOV_ri -48"
+        ]
+      }
+    ]
+  },
+  "live_values_before": [
+    {
+      "slot": 0,
+      "size": 8
+    },
+    {
+      "slot": 132,
+      "size": 8
+    },
+    {
+      "slot": 133,
+      "size": 8
+    },
+    {
+      "slot": 134,
+      "size": 8
+    },
+    {
+      "slot": 135,
+      "size": 8
+    },
+    {
+      "slot": 136,
+      "size": 8
+    },
+    {
+      "slot": 137,
+      "size": 8
+    },
+    {
+      "slot": 138,
+      "size": 8
+    },
+    {
+      "slot": 139,
+      "size": 8
+    },
+    {
+      "slot": 140,
+      "size": 8
+    },
+    {
+      "slot": 141,
+      "size": 8
+    },
+    {
+      "slot": 142,
+      "size": 8
+    },
+    {
+      "slot": 143,
+      "size": 8
+    },
+    {
+      "slot": 144,
+      "size": 8
+    },
+    {
+      "slot": 145,
+      "size": 8
+    },
+    {
+      "slot": 146,
+      "size": 8
+    },
+    {
+      "slot": 147,
+      "size": 8
+    },
+    {
+      "slot": 148,
+      "size": 8
+    },
+    {
+      "slot": 149,
+      "size": 8
+    },
+    {
+      "slot": 150,
+      "size": 8
+    },
+    {
+      "slot": 151,
+      "size": 8
+    },
+    {
+      "slot": 152,
+      "size": 8
+    },
+    {
+      "slot": 153,
+      "size": 8
+    },
+    {
+      "slot": 154,
+      "size": 8
+    },
+    {
+      "slot": 155,
+      "size": 8
+    },
+    {
+      "slot": 156,
+      "size": 8
+    },
+    {
+      "slot": 157,
+      "size": 8
+    },
+    {
+      "slot": 158,
+      "size": 8
+    },
+    {
+      "slot": 159,
+      "size": 8
+    },
+    {
+      "slot": 160,
+      "size": 8
+    },
+    {
+      "slot": 161,
+      "size": 8
+    },
+    {
+      "slot": 162,
+      "size": 8
+    },
+    {
+      "slot": 163,
+      "size": 8
+    },
+    {
+      "slot": 164,
+      "size": 8
+    },
+    {
+      "slot": 165,
+      "size": 8
+    },
+    {
+      "slot": 166,
+      "size": 8
+    },
+    {
+      "slot": 167,
+      "size": 8
+    },
+    {
+      "slot": 174,
+      "size": 8
+    },
+    {
+      "slot": 175,
+      "size": 8
+    },
+    {
+      "slot": 176,
+      "size": 8
+    },
+    {
+      "slot": 177,
+      "size": 8
+    },
+    {
+      "slot": 178,
+      "size": 8
+    },
+    {
+      "slot": 179,
+      "size": 8
+    },
+    {
+      "slot": 180,
+      "size": 8
+    },
+    {
+      "slot": 181,
+      "size": 8
+    },
+    {
+      "slot": 182,
+      "size": 8
+    },
+    {
+      "slot": 183,
+      "size": 8
+    },
+    {
+      "slot": 184,
+      "size": 8
+    },
+    {
+      "slot": 185,
+      "size": 8
+    },
+    {
+      "slot": 186,
+      "size": 8
+    },
+    {
+      "slot": 187,
+      "size": 8
+    },
+    {
+      "slot": 188,
+      "size": 8
+    },
+    {
+      "slot": 189,
+      "size": 8
+    },
+    {
+      "slot": 190,
+      "size": 8
+    },
+    {
+      "slot": 191,
+      "size": 8
+    },
+    {
+      "slot": 192,
+      "size": 8
+    },
+    {
+      "slot": 193,
+      "size": 8
+    },
+    {
+      "slot": 194,
+      "size": 8
+    },
+    {
+      "slot": 195,
+      "size": 8
+    },
+    {
+      "slot": 196,
+      "size": 8
+    },
+    {
+      "slot": 197,
+      "size": 8
+    },
+    {
+      "slot": 198,
+      "size": 4
+    },
+    {
+      "slot": 200,
+      "size": 4
+    },
+    {
+      "slot": 201,
+      "size": 8
+    }
+  ],
+  "live_values_after": [
+    {
+      "slot": 0,
+      "size": 8
+    },
+    {
+      "slot": 132,
+      "size": 8
+    },
+    {
+      "slot": 133,
+      "size": 8
+    },
+    {
+      "slot": 134,
+      "size": 8
+    },
+    {
+      "slot": 135,
+      "size": 8
+    },
+    {
+      "slot": 136,
+      "size": 8
+    },
+    {
+      "slot": 137,
+      "size": 8
+    },
+    {
+      "slot": 138,
+      "size": 8
+    },
+    {
+      "slot": 139,
+      "size": 8
+    },
+    {
+      "slot": 140,
+      "size": 8
+    },
+    {
+      "slot": 141,
+      "size": 8
+    },
+    {
+      "slot": 142,
+      "size": 8
+    },
+    {
+      "slot": 143,
+      "size": 8
+    },
+    {
+      "slot": 144,
+      "size": 8
+    },
+    {
+      "slot": 145,
+      "size": 8
+    },
+    {
+      "slot": 146,
+      "size": 8
+    },
+    {
+      "slot": 147,
+      "size": 8
+    },
+    {
+      "slot": 148,
+      "size": 8
+    },
+    {
+      "slot": 149,
+      "size": 8
+    },
+    {
+      "slot": 150,
+      "size": 8
+    },
+    {
+      "slot": 151,
+      "size": 8
+    },
+    {
+      "slot": 152,
+      "size": 8
+    },
+    {
+      "slot": 153,
+      "size": 8
+    },
+    {
+      "slot": 154,
+      "size": 8
+    },
+    {
+      "slot": 155,
+      "size": 8
+    },
+    {
+      "slot": 156,
+      "size": 8
+    },
+    {
+      "slot": 157,
+      "size": 8
+    },
+    {
+      "slot": 158,
+      "size": 8
+    },
+    {
+      "slot": 159,
+      "size": 8
+    },
+    {
+      "slot": 160,
+      "size": 8
+    },
+    {
+      "slot": 161,
+      "size": 8
+    },
+    {
+      "slot": 162,
+      "size": 8
+    },
+    {
+      "slot": 163,
+      "size": 8
+    },
+    {
+      "slot": 164,
+      "size": 8
+    },
+    {
+      "slot": 165,
+      "size": 8
+    },
+    {
+      "slot": 166,
+      "size": 8
+    },
+    {
+      "slot": 167,
+      "size": 8
+    },
+    {
+      "slot": 174,
+      "size": 8
+    },
+    {
+      "slot": 175,
+      "size": 8
+    },
+    {
+      "slot": 176,
+      "size": 8
+    },
+    {
+      "slot": 177,
+      "size": 8
+    },
+    {
+      "slot": 178,
+      "size": 8
+    },
+    {
+      "slot": 179,
+      "size": 8
+    },
+    {
+      "slot": 180,
+      "size": 8
+    },
+    {
+      "slot": 181,
+      "size": 8
+    },
+    {
+      "slot": 182,
+      "size": 8
+    },
+    {
+      "slot": 183,
+      "size": 8
+    },
+    {
+      "slot": 184,
+      "size": 8
+    },
+    {
+      "slot": 185,
+      "size": 8
+    },
+    {
+      "slot": 186,
+      "size": 8
+    },
+    {
+      "slot": 188,
+      "size": 8
+    },
+    {
+      "slot": 189,
+      "size": 8
+    },
+    {
+      "slot": 190,
+      "size": 8
+    },
+    {
+      "slot": 191,
+      "size": 8
+    },
+    {
+      "slot": 192,
+      "size": 8
+    },
+    {
+      "slot": 193,
+      "size": 8
+    },
+    {
+      "slot": 194,
+      "size": 8
+    },
+    {
+      "slot": 195,
+      "size": 8
+    },
+    {
+      "slot": 196,
+      "size": 8
+    },
+    {
+      "slot": 197,
+      "size": 8
+    },
+    {
+      "slot": 198,
+      "size": 4
+    },
+    {
+      "slot": 200,
+      "size": 4
+    },
+    {
+      "slot": 201,
+      "size": 8
+    }
+  ],
+  "unit_cases": 15,
+  "source_evidence_sha256": {
+    "trusted_x86.bpf.before.mir": "7a7f8ab213c01138f5dbced80bc3253919f2153cbc09ae6dc10919b6cda423ff",
+    "trial.before.mir": "7d6fe0744cc4f8069b440b5cae6df4b520c2f391023469e25a4cb1ff9ed21cbc",
+    "trial.frame.mir": "1cc47933d32e6b9dfab4e738108408b22beb70e9863bad259ae8e01ba869356c"
+  }
+}
