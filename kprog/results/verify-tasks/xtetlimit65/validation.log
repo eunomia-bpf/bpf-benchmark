@@ -1,0 +1,13 @@
+proof.log:
+{"boolean_cases": 224, "packed_cache_cases": 224, "decisive_side_effect_cases": 158, "general_u32_cases": 12960, "general_u32_mismatches": 96, "key_lifetime_cases": 768}
+X86_RSI dead True kills 0x2904,0x28db,0x234d,0x23c4,0x23d8,0x2233,0x242d,0x2222,0x2728
+X86_RCX dead True kills 0x216d,0x28b6,0x28e7
+X86_RDX dead True kills 0x215c
+mode.log:
+{"entry": "P0x165b", "final_comparison": "P0x2147", "relation": "EDI at the final comparison equals EDI at the initialization comparison.", "state_count": 302, "final_states": 2, "direct_spills": ["0x16e4"], "direct_reloads": ["0x1d04", "0x20c2", "0x20fd"], "excluded_exits": [], "scope": "Register-move and exact direct-slot provenance; helper caller-saved clobbers. This does not certify arbitrary stack aliases or indirect memory writes.", "alias_obligation": "Keep native stores and helper keys. A production matcher must bind the result lifetime and establish that no aliased write changes the saved mode slot."}
+first-index.log:
+first index zero True provenance states 259 loop index writes 1
+boolean.log:
+Boolean publication proven P0x1d30 states 293 RBP definitions 7
+context.log:
+states 2518 stack extent 280 selected 8

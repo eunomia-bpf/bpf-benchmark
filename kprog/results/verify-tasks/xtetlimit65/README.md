@@ -1,0 +1,7 @@
+# xtetlimit65: Boolean reduction proof
+
+Tetragon's named group remains accepted 0/14 before and 0/14 after, refused 14/14. The retained B at 3c17c36b197203ab2901e8c2cf3b1bc2caaa93e7 keeps its refusal: 16,777,217 processed instructions, first refusal B30518/P0x1f31, frame 504 B rounded 512 B. Its ordinary load used verification commit e23312a465d151ebdc0558343476c13021930a47. This session made no loads.
+
+[proof.md](proof.md) proves source-result accumulation and identifies the native result-lifetime boundary. Boolean, mode and first-index provenance use native instruction effects bound to the retained native proof bytes. The existing definedness analysis establishes the stack-alias evidence; native liveness establishes the dead extra register results. Differential cases cover Boolean cache values, all length boundaries, a packed scalar accumulator and preserved helper-key lifetimes. General-u32 differences are recorded with the required Boolean precondition.
+
+The proof supports a guarded generator fusion. Its implementation and transformed-B validation remain. No production files changed, and no B was generated, compared, loaded or indexed. The analysis source commit and object hashes are in identity.json. Run the analysis scripts with KPROG_PROOF_ROOT naming the matching source checkout; their default is /workspaces/repository. The raw files and logs are under /workspaces/kprog-raw/xtetlimit65/. No background process remains. [result.md](result.md) gives the exact continuation.

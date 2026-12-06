@@ -1,0 +1,41 @@
+{
+  "states": 293,
+  "publication": "P0x1d30",
+  "producer": "P0x1d2c",
+  "result_interval": [
+    0,
+    1
+  ],
+  "low_byte_bound_before_movzx": true,
+  "reachable_rbp_definitions": [
+    {
+      "P": "0x1d25",
+      "instruction": "xor    bpl,0x1"
+    },
+    {
+      "P": "0x1d29",
+      "instruction": "or     bpl,al"
+    },
+    {
+      "P": "0x1d6b",
+      "instruction": "mov    bpl,0x1"
+    },
+    {
+      "P": "0x1f4a",
+      "instruction": "setne  bpl"
+    },
+    {
+      "P": "0x1f66",
+      "instruction": "mov    bpl,0x1"
+    },
+    {
+      "P": "0x20fb",
+      "instruction": "xor    ebp,ebp"
+    },
+    {
+      "P": "0x2130",
+      "instruction": "xor    ebp,ebp"
+    }
+  ],
+  "scope": "Conservative direct CFG and image-bound register effects, Boolean low-byte provenance. MOVZX at P0x1d2c makes the published EAX value fully Boolean; memory-loaded values contribute no Boolean facts."
+}

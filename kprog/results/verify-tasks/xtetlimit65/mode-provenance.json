@@ -1,0 +1,18 @@
+{
+  "entry": "P0x165b",
+  "final_comparison": "P0x2147",
+  "relation": "EDI at the final comparison equals EDI at the initialization comparison.",
+  "state_count": 302,
+  "final_states": 2,
+  "direct_spills": [
+    "0x16e4"
+  ],
+  "direct_reloads": [
+    "0x1d04",
+    "0x20c2",
+    "0x20fd"
+  ],
+  "excluded_exits": [],
+  "scope": "Register-move and exact direct-slot provenance; helper caller-saved clobbers. This does not certify arbitrary stack aliases or indirect memory writes.",
+  "alias_obligation": "Keep native stores and helper keys. A production matcher must bind the result lifetime and establish that no aliased write changes the saved mode slot."
+}

@@ -1,0 +1,1148 @@
+{
+  "request": "post-13aOPX",
+  "shared_requests": 14,
+  "retained_B_source_commit": "3c17c36b197203ab2901e8c2cf3b1bc2caaa93e7",
+  "native_proof_sha256": "25010daa39f5700e68cb87d651ddf9d261be33e82f0b63cc4403ec98bcd940f5",
+  "source_sha256": "14ce4ebb6b55248c0b08cc297cfe067069dc116740c22326d44b08f3a935ec2e",
+  "boolean_cases": 224,
+  "packed_cache_cases": 224,
+  "packed_accumulator_cases": 224,
+  "decisive_side_effect_cases": 158,
+  "general_u32_cases": 12960,
+  "general_u32_mismatches": 96,
+  "first_general_u32_mismatch": {
+    "values": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "length": 4,
+    "and_mode": true,
+    "original": 2,
+    "reduced": 0
+  },
+  "native_representation_boundary": [
+    {
+      "operation": "AND",
+      "first": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "second": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "equal_result": 0,
+      "differing_read": "P0x2137 -> esi"
+    },
+    {
+      "operation": "OR",
+      "first": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "second": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "equal_result": 1,
+      "differing_read": "P0x2137 -> esi"
+    }
+  ],
+  "key_lifetimes": [
+    {
+      "store": "0x182a",
+      "address": "0x1835",
+      "read": "0x183a",
+      "helper": "bpf_map_lookup_elem",
+      "source": "mov    DWORD PTR [rsp+0x40],eax",
+      "helper_argument": "rsi",
+      "lifetime": "Temporary u32 key on another CFG path; numeric instruction order does not establish execution within the selected reduction."
+    },
+    {
+      "store": "0x19bc",
+      "address": "0x19c7",
+      "read": "0x19cc",
+      "helper": "bpf_map_lookup_elem",
+      "source": "mov    DWORD PTR [rsp+0x40],eax",
+      "helper_argument": "rsi",
+      "lifetime": "Temporary u32 key on another CFG path; numeric instruction order does not establish execution within the selected reduction."
+    },
+    {
+      "store": "0x1a50",
+      "address": "0x1a5b",
+      "read": "0x1a60",
+      "helper": "bpf_map_lookup_elem",
+      "source": "mov    DWORD PTR [rsp+0x40],eax",
+      "helper_argument": "rsi",
+      "lifetime": "Temporary u32 key on another CFG path; numeric instruction order does not establish execution within the selected reduction."
+    },
+    {
+      "store": "0x1b99",
+      "address": "0x1ba4",
+      "read": "0x1ba9",
+      "helper": "bpf_map_lookup_elem",
+      "source": "mov    DWORD PTR [rsp+0x40],eax",
+      "helper_argument": "rsi",
+      "lifetime": "Temporary u32 key on another CFG path; numeric instruction order does not establish execution within the selected reduction."
+    }
+  ],
+  "key_lifetime_cases": 768,
+  "dead_registers": {
+    "X86_RSI": {
+      "checked": true,
+      "visited_states": 182,
+      "first_reads": {},
+      "first_complete_kills": {
+        "0x2904": "mov    rsi,QWORD PTR [rip+0x4dcf]",
+        "0x28db": "mov    rsi,QWORD PTR [rip+0x4dd3]",
+        "0x234d": "mov    esi,DWORD PTR [rsp+0x40]",
+        "0x23c4": "xor    esi,esi",
+        "0x23d8": "xor    esi,esi",
+        "0x2233": "xor    esi,esi",
+        "0x242d": "call   7205 <cwd_read_v61+0x48dd>",
+        "0x2222": "xor    esi,esi",
+        "0x2728": "call   7500 <cwd_read_v61+0x4bd8>"
+      },
+      "returns": [
+        "0x2c58"
+      ]
+    },
+    "X86_RCX": {
+      "checked": true,
+      "visited_states": 15,
+      "first_reads": {},
+      "first_complete_kills": {
+        "0x216d": "mov    ecx,DWORD PTR [r9+r10*1+0x8]",
+        "0x28b6": "mov    rcx,QWORD PTR [rsp+0x10]",
+        "0x28e7": "call   76bf <cwd_read_v61+0x4d97>"
+      },
+      "returns": []
+    },
+    "X86_RDX": {
+      "checked": true,
+      "visited_states": 1,
+      "first_reads": {},
+      "first_complete_kills": {
+        "0x215c": "mov    rdx,QWORD PTR [rsp+0xe0]"
+      },
+      "returns": []
+    }
+  },
+  "instructions": [
+    {
+      "P": "0x163e",
+      "mnemonic": "mov",
+      "operands": [
+        "QWORD PTR [rsp+0x48]",
+        "0x0"
+      ],
+      "instruction": "mov    QWORD PTR [rsp+0x48],0x0",
+      "effects": {
+        "reads": [
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x1647",
+      "mnemonic": "mov",
+      "operands": [
+        "QWORD PTR [rsp+0x40]",
+        "0x0"
+      ],
+      "instruction": "mov    QWORD PTR [rsp+0x40],0x0",
+      "effects": {
+        "reads": [
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x1650",
+      "mnemonic": "cmp",
+      "operands": [
+        "edx",
+        "0x4"
+      ],
+      "instruction": "cmp    edx,0x4",
+      "effects": {
+        "reads": [
+          [
+            "X86_RDX",
+            4294967295
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x1653",
+      "mnemonic": "mov",
+      "operands": [
+        "ecx",
+        "0x4"
+      ],
+      "instruction": "mov    ecx,0x4",
+      "effects": {
+        "reads": [],
+        "writes": [
+          [
+            "X86_RCX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x1658",
+      "mnemonic": "cmovb",
+      "operands": [
+        "ecx",
+        "edx"
+      ],
+      "instruction": "cmovb  ecx,edx",
+      "effects": {
+        "reads": [
+          [
+            "X86_RCX",
+            4294967295
+          ],
+          [
+            "X86_RDX",
+            4294967295
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RCX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 16,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x165b",
+      "mnemonic": "cmp",
+      "operands": [
+        "edi",
+        "0x6"
+      ],
+      "instruction": "cmp    edi,0x6",
+      "effects": {
+        "reads": [
+          [
+            "X86_RDI",
+            4294967295
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x1665",
+      "mnemonic": "movabs",
+      "operands": [
+        "rsi",
+        "0x100000001"
+      ],
+      "instruction": "movabs rsi,0x100000001",
+      "effects": {
+        "reads": [],
+        "writes": [
+          [
+            "X86_RSI",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x166f",
+      "mnemonic": "mov",
+      "operands": [
+        "QWORD PTR [rsp+0x40]",
+        "rsi"
+      ],
+      "instruction": "mov    QWORD PTR [rsp+0x40],rsi",
+      "effects": {
+        "reads": [
+          [
+            "X86_RSI",
+            18446744073709551615
+          ],
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x1674",
+      "mnemonic": "mov",
+      "operands": [
+        "QWORD PTR [rsp+0x48]",
+        "rsi"
+      ],
+      "instruction": "mov    QWORD PTR [rsp+0x48],rsi",
+      "effects": {
+        "reads": [
+          [
+            "X86_RSI",
+            18446744073709551615
+          ],
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x1679",
+      "mnemonic": "test",
+      "operands": [
+        "edx",
+        "edx"
+      ],
+      "instruction": "test   edx,edx",
+      "effects": {
+        "reads": [
+          [
+            "X86_RDX",
+            4294967295
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x167b",
+      "mnemonic": "je",
+      "operands": [
+        "2137 <generic_kprobe_process_filter+0x2137>"
+      ],
+      "instruction": "je     2137 <generic_kprobe_process_filter+0x2137>",
+      "effects": {
+        "reads": [],
+        "writes": [],
+        "flags_read": 4,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x16ae",
+      "mnemonic": "dec",
+      "operands": [
+        "rcx"
+      ],
+      "instruction": "dec    rcx",
+      "effects": {
+        "reads": [
+          [
+            "X86_RCX",
+            18446744073709551615
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RCX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 47
+      }
+    },
+    {
+      "P": "0x16b1",
+      "mnemonic": "cmp",
+      "operands": [
+        "rcx",
+        "0x3"
+      ],
+      "instruction": "cmp    rcx,0x3",
+      "effects": {
+        "reads": [
+          [
+            "X86_RCX",
+            18446744073709551615
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x16b5",
+      "mnemonic": "jb",
+      "operands": [
+        "16bc <generic_kprobe_process_filter+0x16bc>"
+      ],
+      "instruction": "jb     16bc <generic_kprobe_process_filter+0x16bc>",
+      "effects": {
+        "reads": [],
+        "writes": [],
+        "flags_read": 16,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x16b7",
+      "mnemonic": "mov",
+      "operands": [
+        "ecx",
+        "0x3"
+      ],
+      "instruction": "mov    ecx,0x3",
+      "effects": {
+        "reads": [],
+        "writes": [
+          [
+            "X86_RCX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x16d3",
+      "mnemonic": "mov",
+      "operands": [
+        "eax",
+        "ecx"
+      ],
+      "instruction": "mov    eax,ecx",
+      "effects": {
+        "reads": [
+          [
+            "X86_RCX",
+            4294967295
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RAX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x16d5",
+      "mnemonic": "lea",
+      "operands": [
+        "rcx",
+        "[rax*4+0x4]"
+      ],
+      "instruction": "lea    rcx,[rax*4+0x4]",
+      "effects": {
+        "reads": [
+          [
+            "X86_RAX",
+            18446744073709551615
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RCX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x16dd",
+      "mnemonic": "xor",
+      "operands": [
+        "ebx",
+        "ebx"
+      ],
+      "instruction": "xor    ebx,ebx",
+      "effects": {
+        "reads": [],
+        "writes": [
+          [
+            "X86_RBX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x16e4",
+      "mnemonic": "mov",
+      "operands": [
+        "DWORD PTR [rsp+0x4]",
+        "edi"
+      ],
+      "instruction": "mov    DWORD PTR [rsp+0x4],edi",
+      "effects": {
+        "reads": [
+          [
+            "X86_RDI",
+            4294967295
+          ],
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x1d04",
+      "mnemonic": "mov",
+      "operands": [
+        "edi",
+        "DWORD PTR [rsp+0x4]"
+      ],
+      "instruction": "mov    edi,DWORD PTR [rsp+0x4]",
+      "effects": {
+        "reads": [
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RDI",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x1d1f",
+      "mnemonic": "cmp",
+      "operands": [
+        "edi",
+        "0x6"
+      ],
+      "instruction": "cmp    edi,0x6",
+      "effects": {
+        "reads": [
+          [
+            "X86_RDI",
+            4294967295
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x1d22",
+      "mnemonic": "setne",
+      "operands": [
+        "al"
+      ],
+      "instruction": "setne  al",
+      "effects": {
+        "reads": [],
+        "writes": [
+          [
+            "X86_RAX",
+            255
+          ]
+        ],
+        "flags_read": 4,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x1d25",
+      "mnemonic": "xor",
+      "operands": [
+        "bpl",
+        "0x1"
+      ],
+      "instruction": "xor    bpl,0x1",
+      "effects": {
+        "reads": [
+          [
+            "X86_RBP",
+            255
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RBP",
+            255
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x1d29",
+      "mnemonic": "or",
+      "operands": [
+        "bpl",
+        "al"
+      ],
+      "instruction": "or     bpl,al",
+      "effects": {
+        "reads": [
+          [
+            "X86_RAX",
+            255
+          ],
+          [
+            "X86_RBP",
+            255
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RBP",
+            255
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x1d2c",
+      "mnemonic": "movzx",
+      "operands": [
+        "eax",
+        "bpl"
+      ],
+      "instruction": "movzx  eax,bpl",
+      "effects": {
+        "reads": [
+          [
+            "X86_RBP",
+            255
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RAX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x1d30",
+      "mnemonic": "mov",
+      "operands": [
+        "DWORD PTR [rsp+rbx*1+0x40]",
+        "eax"
+      ],
+      "instruction": "mov    DWORD PTR [rsp+rbx*1+0x40],eax",
+      "effects": {
+        "reads": [
+          [
+            "X86_RAX",
+            4294967295
+          ],
+          [
+            "X86_RBX",
+            18446744073709551615
+          ],
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x1d34",
+      "mnemonic": "add",
+      "operands": [
+        "rbx",
+        "0x4"
+      ],
+      "instruction": "add    rbx,0x4",
+      "effects": {
+        "reads": [
+          [
+            "X86_RBX",
+            18446744073709551615
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RBX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x1d38",
+      "mnemonic": "cmp",
+      "operands": [
+        "rcx",
+        "rbx"
+      ],
+      "instruction": "cmp    rcx,rbx",
+      "effects": {
+        "reads": [
+          [
+            "X86_RBX",
+            18446744073709551615
+          ],
+          [
+            "X86_RCX",
+            18446744073709551615
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x1d3b",
+      "mnemonic": "je",
+      "operands": [
+        "2137 <generic_kprobe_process_filter+0x2137>"
+      ],
+      "instruction": "je     2137 <generic_kprobe_process_filter+0x2137>",
+      "effects": {
+        "reads": [],
+        "writes": [],
+        "flags_read": 4,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x2137",
+      "mnemonic": "mov",
+      "operands": [
+        "esi",
+        "DWORD PTR [rsp+0x40]"
+      ],
+      "instruction": "mov    esi,DWORD PTR [rsp+0x40]",
+      "effects": {
+        "reads": [
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RSI",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x213b",
+      "mnemonic": "mov",
+      "operands": [
+        "ecx",
+        "DWORD PTR [rsp+0x44]"
+      ],
+      "instruction": "mov    ecx,DWORD PTR [rsp+0x44]",
+      "effects": {
+        "reads": [
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RCX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x213f",
+      "mnemonic": "mov",
+      "operands": [
+        "eax",
+        "DWORD PTR [rsp+0x48]"
+      ],
+      "instruction": "mov    eax,DWORD PTR [rsp+0x48]",
+      "effects": {
+        "reads": [
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RAX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x2143",
+      "mnemonic": "mov",
+      "operands": [
+        "edx",
+        "DWORD PTR [rsp+0x4c]"
+      ],
+      "instruction": "mov    edx,DWORD PTR [rsp+0x4c]",
+      "effects": {
+        "reads": [
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RDX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x2147",
+      "mnemonic": "cmp",
+      "operands": [
+        "edi",
+        "0x6"
+      ],
+      "instruction": "cmp    edi,0x6",
+      "effects": {
+        "reads": [
+          [
+            "X86_RDI",
+            4294967295
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x214a",
+      "mnemonic": "jne",
+      "operands": [
+        "2154 <generic_kprobe_process_filter+0x2154>"
+      ],
+      "instruction": "jne    2154 <generic_kprobe_process_filter+0x2154>",
+      "effects": {
+        "reads": [],
+        "writes": [],
+        "flags_read": 4,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x214c",
+      "mnemonic": "and",
+      "operands": [
+        "ecx",
+        "esi"
+      ],
+      "instruction": "and    ecx,esi",
+      "effects": {
+        "reads": [
+          [
+            "X86_RCX",
+            4294967295
+          ],
+          [
+            "X86_RSI",
+            4294967295
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RCX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x214e",
+      "mnemonic": "and",
+      "operands": [
+        "eax",
+        "edx"
+      ],
+      "instruction": "and    eax,edx",
+      "effects": {
+        "reads": [
+          [
+            "X86_RAX",
+            4294967295
+          ],
+          [
+            "X86_RDX",
+            4294967295
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RAX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x2150",
+      "mnemonic": "and",
+      "operands": [
+        "eax",
+        "ecx"
+      ],
+      "instruction": "and    eax,ecx",
+      "effects": {
+        "reads": [
+          [
+            "X86_RAX",
+            4294967295
+          ],
+          [
+            "X86_RCX",
+            4294967295
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RAX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x2152",
+      "mnemonic": "jmp",
+      "operands": [
+        "215a <generic_kprobe_process_filter+0x215a>"
+      ],
+      "instruction": "jmp    215a <generic_kprobe_process_filter+0x215a>",
+      "effects": {
+        "reads": [],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    },
+    {
+      "P": "0x2154",
+      "mnemonic": "or",
+      "operands": [
+        "ecx",
+        "esi"
+      ],
+      "instruction": "or     ecx,esi",
+      "effects": {
+        "reads": [
+          [
+            "X86_RCX",
+            4294967295
+          ],
+          [
+            "X86_RSI",
+            4294967295
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RCX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x2156",
+      "mnemonic": "or",
+      "operands": [
+        "eax",
+        "edx"
+      ],
+      "instruction": "or     eax,edx",
+      "effects": {
+        "reads": [
+          [
+            "X86_RAX",
+            4294967295
+          ],
+          [
+            "X86_RDX",
+            4294967295
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RAX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x2158",
+      "mnemonic": "or",
+      "operands": [
+        "eax",
+        "ecx"
+      ],
+      "instruction": "or     eax,ecx",
+      "effects": {
+        "reads": [
+          [
+            "X86_RAX",
+            4294967295
+          ],
+          [
+            "X86_RCX",
+            4294967295
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RAX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x215a",
+      "mnemonic": "test",
+      "operands": [
+        "eax",
+        "eax"
+      ],
+      "instruction": "test   eax,eax",
+      "effects": {
+        "reads": [
+          [
+            "X86_RAX",
+            4294967295
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    {
+      "P": "0x215c",
+      "mnemonic": "mov",
+      "operands": [
+        "rdx",
+        "QWORD PTR [rsp+0xe0]"
+      ],
+      "instruction": "mov    rdx,QWORD PTR [rsp+0xe0]",
+      "effects": {
+        "reads": [
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [
+          [
+            "X86_RDX",
+            18446744073709551615
+          ]
+        ],
+        "flags_read": 0,
+        "flags_written": 0
+      }
+    }
+  ],
+  "scope": "Source-result and ordered-call-trace model; native image-bound register effect analysis. No transformed B, load, or full machine-memory simulation."
+}
