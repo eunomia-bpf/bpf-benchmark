@@ -181,7 +181,7 @@ theorem lhs_scalar {initial memory : CC.Mem} {entry : Arm64Producer.HeaderLocal 
     (op : le.get Arm64Program._op = some (.Vint (12#32)))
     (word : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock i) 0 = some (.Vlong value))
     (tag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint 0)) :
-    InternalRun Arm64ProgramEntryLinked.ge 110
+    InternalRun Arm64ProgramEntryLinked.ge 112
       (.State Arm64Nop.handler Dispatch.branch k e le memory)
       (.State Arm64Nop.handler rhs (tailCont k) e (lhsTemps le value) memory) := by
   have observed : Arm64EntryMemory.gpr memory.nextblock memory (.Vptr entry.block 0) i.val =
@@ -339,7 +339,7 @@ theorem rhs_scalar {initial memory : CC.Mem} {entry : Arm64Producer.HeaderLocal 
     (op : le.get Arm64Program._op = some (.Vint (12#32)))
     (word : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock i) 0 = some (.Vlong value))
     (tag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint 0)) :
-    InternalRun Arm64ProgramEntryLinked.ge 105
+    InternalRun Arm64ProgramEntryLinked.ge 107
       (.State Arm64Nop.handler rhs (tailCont k) e le memory)
       (.State Arm64Nop.handler addend (tailCont k) e (rhsTemps le value) memory) := by
   have observed : Arm64EntryMemory.gpr memory.nextblock memory (.Vptr entry.block 0) i.val =
@@ -359,7 +359,7 @@ theorem rhs_scalar {initial memory : CC.Mem} {entry : Arm64Producer.HeaderLocal 
 layout, cache, external-input or successful-read premise. -/
 theorem read_zero (world : CC.CGenv) (b : CC.Block) (ofs : CC.Integers.Ptrofs)
     (m : CC.Mem) (k : CC.Cont) :
-    InternalRun world 56
+    InternalRun world 58
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read) [.Vptr b ofs, .Vlong (255#64)] k m)
       (.Returnstate (.Vlong 0) (CC.callCont k) m) := by
   repeat first
@@ -491,7 +491,7 @@ theorem addend_zero (b : CC.Block) (ofs : CC.Integers.Ptrofs)
     (readName : e.get Arm64Program._kprog_arm64_program_read = none)
     (entryRead : le.get Arm64Program._entry = some (.Vptr b ofs))
     (source : le.get Arm64Program._src3 = some (.Vlong (255#64))) :
-    InternalRun Arm64ProgramEntryLinked.ge 63
+    InternalRun Arm64ProgramEntryLinked.ge 65
       (.State Arm64Nop.handler addend (tailCont k) e le m)
       (.State Arm64Nop.handler product (tailCont k) e (addendTemps le) m) := by
   have enter := enter_addend Arm64ProgramEntryLinked.ge (CC.Positive.ofNat 66)
