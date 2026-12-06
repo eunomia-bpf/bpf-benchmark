@@ -1,0 +1,30 @@
+{
+  "object": "/workspaces/kprog-raw/atetframe92/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+  "B": 179560,
+  "byte_offset": 1436480,
+  "location": {
+    "B": 178295,
+    "byte_offset": 1426360,
+    "file": "/var/tmp/kprog-tmp/atetframe92/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-5ba392b6569e077d061bb0a73bcb9a26953d52a082fcf8a8042c80abdd2b3e12-dw_xot1j/generated/trusted_arm64.bpf.c",
+    "line": 18843,
+    "column": 2,
+    "text": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+  },
+  "nearby": [],
+  "P": "0x1950",
+  "native_function": "filter_char_buf_equal",
+  "native_instruction": "bl bpf_map_lookup_elem",
+  "mapping_evidence": "B179560 falls under the BTF line record B178295 at generated line 18843 (first map-lookup expansion). The next map-lookup line is 18877 at B187306. The retained native proof has the matching two successive R_AARCH64_CALL26 bpf_map_lookup_elem relocations at P0x1950 and P0x195c; P0x1960 compares X0, matching generated line 18888 at B196127.",
+  "verdict": "refused",
+  "reason": "processing limit",
+  "processed": 16777217,
+  "processing_limit": 16777216,
+  "max_states_per_insn": 25,
+  "total_states": 668180,
+  "peak_states": 686237,
+  "stack_depth": 512,
+  "source_commit": "c4a14e57be3bec3d5094a38859982ed7dfd69024",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "terminal_instruction": "w2 = w1 (MOV32 register)",
+  "instruction_note": "This is the terminal processing-limit location. The log does not establish a local type or interval failure or which earlier paths account for the accumulated states."
+}
