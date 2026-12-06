@@ -1,7 +1,7 @@
 aframe148: preserve arm64 stack tag-word coordinates
 Request: arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY (Tracee).
 Candidate production commit: 0c6acf17dbe1f158b5fbe2d86ce688d779928c19 — Preserve known tag-word coordinates during arm64 stack writes.
-Disposition: first-load pipeline active; landed=False, saved-and-dropped=False.
+Disposition: completed; landed=False, saved-and-dropped=True.
 Tracee named cohort before: 0 accepted / 1 refused; after: 0 accepted / 1 refused.
 Other applications: zero generations and zero loads. Application totals remain with the coordinator census.
 
@@ -13,10 +13,10 @@ Full request: {"before": {"instructions": 28410, "anchor_instruction_total": 192
 
 B comparison: different: rel .relkprobe/trusted sec kprobe/trusted
 Index claim exit: 1 (0 retained; 1 reserved; 3 busy).
+Actual first-load result: {"key": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY", "app": "tracee", "entry": "vfs_writev_magic_return", "rc": 2, "status": "refused"}
+Checker summary: /workspaces/kprog-raw/aframe148/result/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz	refused	B8043	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=440
 Generation exit: 0; generation-only virtual-memory cap 6 GiB.
 
-Exact next step: the detached pipeline finishes generation, analyzes the 12 copy-tail store anchors, runs bsame.py, stops on same, and claims a changed B. Exit 1 packages one Spark first load; the upload handler indexes its result, lands on acceptance or saves-and-drops otherwise, then refreshes this receipt. If interrupted, inspect generation.rc, continuation.log, claim.rc and spark-relay/res/aframe148-1.{out,rc} before continuing. Do not repeat a claim or a completed load.
-Background generation PID: 512875; continuation PID: 516274; upload-server PID: 516408.
-Expected generation output: /workspaces/kprog-raw/aframe148/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o; first-load output: /workspaces/kprog-raw/aframe148/result/. Generation has completed when generation.rc exists; expected first-load completion is within 15 minutes after relay dispatch.
+Exact next step: inspect instruction-evidence.json and the retained verdict; continue the measured remaining tag/index states from the saved candidate if refused. Restore the saved commit through wt.sh for the next named-request compiler step.
 
 Raw evidence: /workspaces/kprog-raw/aframe148/. The initial generation was stopped before a verdict to refine constant-zero recognition; its log is retained. Production source is committed in the task worktree; it reaches master only on a named-request gain.
