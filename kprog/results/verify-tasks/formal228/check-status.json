@@ -1,0 +1,42 @@
+{
+  "source_commit": "79c6db4818d7b7789340257e8498534d223e61f3",
+  "verify_commit": "79c6db4818d7b7789340257e8498534d223e61f3",
+  "focused_builds": {
+    "MOVSTPMemOffset": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal228/focus.log"
+    },
+    "MOVSTPMemOffsetNumeric": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal228/numeric-v2.log"
+    },
+    "MOVSTPWord20": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal228/word.log"
+    }
+  },
+  "first_failing_obligation": {
+    "file": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord20.lean",
+    "line": 61,
+    "column": 8,
+    "theorem": "reader_source",
+    "message": "Not a definitional equality; exported reader temporary bindings differ",
+    "additional_location": "68:69 (rfl type mismatch)"
+  },
+  "make_check": {
+    "status": "finished",
+    "exit": 2,
+    "pid": 119348,
+    "log": "/workspaces/kprog-raw/formal228/make-check.log",
+    "exit_path": "/workspaces/kprog-raw/formal228/make-check.exit",
+    "expected_finish": "within several minutes of 2026-12-06T17:17:24Z",
+    "environment": {
+      "PATH_prefix": "/usr/local/cargo/bin",
+      "RUSTUP_HOME": "/usr/local/rustup",
+      "CARGO_HOME": "/usr/local/cargo",
+      "LEAN_NUM_THREADS": "2",
+      "cpus": "16-19"
+    },
+    "finished": "2026-12-06T17:17:48Z"
+  }
+}

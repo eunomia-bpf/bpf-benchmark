@@ -1,0 +1,205 @@
+{
+  "baseline": "967f8e71ec7169707742b187d530ff3eb2cc23fd",
+  "source_commit": "79c6db4818d7b7789340257e8498534d223e61f3",
+  "proof_commits": [
+    "6732c5f8d73a9538600942f04eb9503f336c23f2",
+    "79c6db4818d7b7789340257e8498534d223e61f3"
+  ],
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "Arm64CiliumCallerMOVSTPMemOffset.lean": {
+      "before": [
+        "source",
+        "has_source",
+        "source_source",
+        "imm_source",
+        "index_source",
+        "select_source",
+        "temp_value",
+        "has_condition",
+        "zero_value",
+        "one_value",
+        "has_value",
+        "isrc_value",
+        "select_value",
+        "immediate_value",
+        "index_value",
+        "bool_zero",
+        "temp_frame",
+        "values",
+        "selected_after",
+        "execute",
+        "entry_source",
+        "load_type",
+        "ready",
+        "from_alignment"
+      ],
+      "after": [
+        "source",
+        "has_source",
+        "source_source",
+        "imm_source",
+        "index_source",
+        "select_source",
+        "temp_value",
+        "has_condition",
+        "zero_value",
+        "one_value",
+        "has_value",
+        "isrc_value",
+        "select_value",
+        "immediate_value",
+        "index_value",
+        "bool_zero",
+        "temp_frame",
+        "values",
+        "selected_after",
+        "execute",
+        "entry_source",
+        "load_type",
+        "ready",
+        "from_alignment"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVSTPMemOffsetNumeric.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "finish_source",
+        "rest_source",
+        "flag",
+        "zero_value",
+        "condition_type",
+        "zero_type",
+        "temp_value",
+        "zero_int",
+        "cast16",
+        "bool_zero",
+        "plus_zero",
+        "flat_read0",
+        "flat_read1",
+        "flat_read2",
+        "flat_read3",
+        "flat_read4",
+        "flat_read5",
+        "flat_read6",
+        "flat_read7",
+        "flat_read8",
+        "flat_read9",
+        "flat_read10",
+        "flat_read11",
+        "flat_read12",
+        "temp_type",
+        "bools",
+        "execute",
+        "advance",
+        "from_alignment",
+        "values"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "finish_source",
+        "rest_source",
+        "flag",
+        "zero_value",
+        "condition_type",
+        "zero_type",
+        "temp_value",
+        "zero_int",
+        "cast16",
+        "bool_zero",
+        "plus_zero",
+        "flat_read0",
+        "flat_read1",
+        "flat_read2",
+        "flat_read3",
+        "flat_read4",
+        "flat_read5",
+        "flat_read6",
+        "flat_read7",
+        "flat_read8",
+        "flat_read9",
+        "flat_read10",
+        "flat_read11",
+        "flat_read12",
+        "temp_type",
+        "bools",
+        "execute",
+        "advance",
+        "from_alignment",
+        "values"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 56,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 67,
+  "proof_lines_removed": 67,
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Count tracked refinement modules and anchored theorem declarations at the check source commit; compare every existing theorem name per changed module with baseline. Scoped witness sources unchanged."
+}
