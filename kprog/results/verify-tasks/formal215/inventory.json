@@ -1,0 +1,289 @@
+{
+  "baseline": "df5cf60291449335bc2e2a07d87a85a15c8961b7",
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4787
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4787
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "changed_module_theorems": {
+    "Arm64CiliumCallerR30Word.lean": {
+      "before": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "gpr_layout",
+        "field_value",
+        "word_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_zero",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "advance"
+      ],
+      "after": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "gpr_layout",
+        "field_value",
+        "word_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_zero",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "advance"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVR30Word.lean": {
+      "before": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "gpr_layout",
+        "field_value",
+        "word_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_zero",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "after_sp",
+        "temp_frame",
+        "advance"
+      ],
+      "after": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "gpr_layout",
+        "field_value",
+        "word_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_zero",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "after_sp",
+        "temp_frame",
+        "advance"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64MemsetTagTransferBackedge.lean": {
+      "before": [
+        "loop_source",
+        "work_source",
+        "tail_source",
+        "rest_source",
+        "set_step",
+        "guard_step",
+        "advance_step",
+        "first",
+        "last"
+      ],
+      "after": [
+        "loop_source",
+        "work_source",
+        "tail_source",
+        "rest_source",
+        "set_step",
+        "guard_step",
+        "advance_step",
+        "first",
+        "last"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerR30Tag.lean": {
+      "before": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ],
+      "after": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVR30Tag.lean": {
+      "before": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "after_sp",
+        "temp_frame",
+        "values",
+        "advance"
+      ],
+      "after": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "after_sp",
+        "temp_frame",
+        "values",
+        "advance"
+      ],
+      "all_existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "method": "Recount anchored Cilium module theorem declarations; compare changed-module theorem names with saved baseline; scoped witness sources unchanged.",
+  "proof_commits": [
+    "055549f946fe64d111fe6c99e12ce4ee6a7f0e9c",
+    "af808a71c61abcaea34b4a40d94c4b51df2485a9",
+    "85fb9b3d778f1a5f93ca83f47aa7ce2012418d2f"
+  ]
+}
