@@ -1,0 +1,34 @@
+{
+  "request": "post-xKDiTz",
+  "source_commit": "8484f02b56753d1d219b9c0430cfa3c3ca9417b4",
+  "verdict": "refused",
+  "processed": 4589484,
+  "first_refusal_B": 2949,
+  "first_refusal_P": "0x5048",
+  "source_line": 70238,
+  "saved_tag": {
+    "save_P": "0x8",
+    "save_B": 50,
+    "physical_offset": -96,
+    "value": 10,
+    "first_changed_P": "0x2d54",
+    "generated_loop_line": 40281,
+    "first_changed_B": 9338,
+    "logical_byte_index": [
+      80,
+      142
+    ],
+    "logical_word_index": [
+      10,
+      17
+    ],
+    "selected_physical_word": 8,
+    "mask_B": 9337,
+    "after_range": [
+      0,
+      10
+    ]
+  },
+  "cause": "The computed physical-word selection and lane mask lose their relation in abstract interpretation. A partial store to stack bytes 80..142 reaches the isolated saved-link tag word in the checker state. Logical word 26 is outside that byte-store interval.",
+  "change": "Select logical slot 26 directly; general dynamic dispatch visits only other physical words. Preserve values, partial-store rules and return checks."
+}
