@@ -1,0 +1,9 @@
+704b3db24c — Preserve branch selectors for typed spill stores (production candidate; unlanded).
+Restored nine saved commits in worktree atetframe70; restored hashes are in candidate-commits.txt.
+Measured cause: B166510 stores selector 16 at scalar-map offset 376; B166536 reloads scalar(), so B166537 can skip the typed X22 save. The pointer cell at fp-88 has only its initialization write; B562882 copies zero into fp-472, used at refused B594709 (P0x430). Native save/restore are P0x1450/P0x1504.
+Candidate retains branch dependencies controlling pointer spill stores. Five focused cases and the existing finite-spill suite pass. Placement on retained pre-allocation MIR: 15 additional retained components; frame 504 bytes.
+Tetragon post-BZEDvA 0/1 -> 0/1 retained acceptances; frame group 0/16 -> 0/16. Other applications: zero generation and zero loads in this task. No new candidate verdict yet.
+Running: generation PID 240943; comparison/claim/transfer/collection driver PID 241360; HTTP PID 241359 on port 19570. Expected generation around 01:43Z, load/collection around 01:45Z on 2026-12-06. Outputs: /workspaces/kprog-raw/atetframe70/{generate.rc,finish.rc,load-results.json,vlog.txt}.
+Worktree /var/tmp/kprog-worktrees/kprog-atetframe70 remains for generation; created about 01:26Z, TTL ends about 04:26Z. Baseline inspection process group 234009 stopped before a B verdict; its log is retained.
+Next: read finish.rc and load-results.json; if unfinished, inspect the listed jobs or relay res/atetframe70-001.*. The driver compares against atetframe66, then loads only a changed B under a reserved claim and records its verdict. On gain, land atetframe70 and process the other fifteen requests; on refusal, map the first instruction and save/drop the candidate. Preserve every retained verdict. Stop HTTP PID 241359 after transfers finish.
+Blocker: candidate generation/load still running; source cause is measured and recorded.

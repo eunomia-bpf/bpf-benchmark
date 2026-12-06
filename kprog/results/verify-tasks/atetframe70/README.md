@@ -1,0 +1,13 @@
+# Pointer-save selector dependency
+
+The retained B at `06450c92b6` was refused at B594709 after 59,158 processed instructions, with stack depth 488. This task read its retained log without another load. `diagnostic-summary.json`, `save-path.txt`, `restore-path.txt`, and `cell-writes.json` record the reaching values: a selector equal to 16 is stored at B166510 into scalar-map offset 376, then reloaded at B166536 as `scalar()`. The subsequent B166537 branch can select a path that omits the typed X22 save. Its physical representative at fp-88 has only the initialization write in the logged path. The restore writes zero into fp-472 at B562882, and P0x430 subsequently uses that address base. Native P0x1450 and P0x1504 save and restore X22/X21 at SP+16. The trace identifies a lowering loss of the selector interval; it does not establish a source semantic error.
+
+Candidate `704b3db24c` adds branch operands controlling stores into pointer-bearing spill components to the retained dependency traversal. It changes storage selection while keeping the original operations and predicates. This follows the faithful-interpreter requirement in `kprog/docs/design.md` (不插任何检查的纯翻译器). The nine predecessor patches were restored using the saved task stack; `candidate-commits.txt` names their new hashes.
+
+Five focused cases pass: conditional pointer selection, scalar selection, unconditional pointer storage, pointer overwrite, and an indirect selector. The existing finite-spill suite passes. Placement using the retained pre-allocation MIR adds 15 retained components and produces a 504-byte frame (`frame.json`). This placement observation is separate from the pending generated B verdict.
+
+Tetragon post-BZEDvA retained acceptances remain 0/1 before and 0/1 after; the named frame group remains 0/16 before and 0/16 after. The other fifteen requests and other applications received zero generation and zero loads. Application-wide census counts were not refreshed.
+
+Generation is running from the committed candidate. The attached drivers compare with the retained atetframe66 object, stop on a same comparison, and use the shared claim protocol before a changed B load on Spark. Claim exit 0 retains a verdict, exit 1 reserves its first load, exit 3 defers a busy object. Collection records the load through the index. No candidate claim or verdict existed when this receipt was written. Raw output stays at `/workspaces/kprog-raw/atetframe70/`.
+
+`result.md` records running PIDs, expected finish, the worktree TTL, and the exact continuation. The earlier source-inspection generation was stopped before a verdict; its raw log remains. The production candidate has not landed.
