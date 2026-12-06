@@ -1,0 +1,3 @@
+Preserve low-byte frame discriminators across control-flow edges
+
+Follows kprog/docs/design.md: 用 eBPF C 写一个目标 ISA 的忠实解释器。 Restore e9cb255977's private spill-layout chain and follow discriminator copies and masks across CFG edges. Keep the same tag values in full-width frame snapshots, preserving source reads and arithmetic without adding runtime checks. B85812 loses the stored zero tag on an array reload before B86114/P0x8f8 selects the STACK arm. Eight CFG discriminator checks and the 29 existing spill and frame-root checks pass.

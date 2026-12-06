@@ -1,0 +1,74 @@
+{
+  "request": "post-LSEu4v",
+  "application": "tracee",
+  "source_commit": "e9cb255977ad62b8d76bf98b9105419dc458d613",
+  "binary": "/workspaces/kprog-raw/xlsframe86/gen-v3/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+  "sha256": "bc04be2a0f999414f9b0f95b4cca4172aaf060c5c187850a9324d74e46e95ab7",
+  "verdict": "refused",
+  "first_refusal": 86117,
+  "processed": 4948,
+  "P": "0x8f8",
+  "instruction": "movzx eax,BYTE PTR [rax+0x40]",
+  "btf": [
+    {
+      "B": 86112,
+      "line": 2184,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);"
+    },
+    {
+      "B": 86114,
+      "line": 2254,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RAX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(64ULL))) {"
+    }
+  ],
+  "source_context": [
+    {
+      "line": 2252,
+      "text": "x86_l_8f8:"
+    },
+    {
+      "line": 2253,
+      "text": "\t/* 0x8f8: movzx  eax,BYTE PTR [rax+0x40] */"
+    },
+    {
+      "line": 2254,
+      "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RAX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(64ULL))) {"
+    },
+    {
+      "line": 2255,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8), 64ULL);"
+    },
+    {
+      "line": 2256,
+      "text": "\t}"
+    }
+  ],
+  "checker_evidence": [
+    "83244: (79) r6 = *(u64 *)(r10 -8)     ; R6=scalar() R10=fp0 fp-8=mmmmmmmm",
+    "83570: (63) *(u32 *)(r1 +32) = r0     ; R0=0 R1=map_value(map=.bss.kprog_stac,ks=4,vs=1088)",
+    "85809: (85) call bpf_probe_read_kernel#113    ; R0=scalar() fp-8=mmmmmmmm",
+    "85812: (61) r0 = *(u32 *)(r0 +32)     ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "86112: (bc) w2 = w0                   ; R0=scalar(id=264,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(id=264,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "86113: (54) w2 &= 255                 ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "86114: (56) if w2 != 0x4 goto pc+11   ; R2=4",
+    "86115: (07) r6 += 129                 ; R6=scalar()",
+    "86116: (07) r1 += 264                 ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=1088,off=1088)",
+    "86117: (0f) r1 += r6"
+  ],
+  "measured_cause": "B83570 stores a zero tag into scalar-array offset 32. After bpf_probe_read_kernel, B85812 reloads that tag as an unconstrained u32. B86113 masks the low byte and B86114 can reach STACK tag 4, while R6 is an unbounded recovered scalar. The local discriminator analysis stops at CFG boundaries; preserving cross-block discriminator snapshots keeps the stored tag facts on the private frame.",
+  "frame": {
+    "object": "/workspaces/kprog-raw/xlsframe86/gen-v3/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+    "frames": {
+      ".text": {
+        "bytes": 9,
+        "rounded": 32
+      },
+      "kprobe/trusted": {
+        "bytes": 504,
+        "rounded": 512
+      }
+    },
+    "rounded_chain": 544
+  },
+  "boundary": "The indexed refusal remains attached to this B. No conclusion about a genuine P semantic defect is established by this diagnostic."
+}
