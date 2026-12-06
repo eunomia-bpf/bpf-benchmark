@@ -1,0 +1,49 @@
+{
+  "B": 37237,
+  "source_commit": "9f281725ed4d788d9f91111df85e119b5f07f856",
+  "B_sha256": "ef4e0ceb1c60fdb748f7f6d8ce5d98c51246e7279c1a158803cf8c472b8992f0",
+  "verdict": "refused",
+  "processed": 16777217,
+  "reason": "processing limit",
+  "frame_bytes": 504,
+  "rounded_frame_bytes": 512,
+  "instruction_bytes": "7708000020000000",
+  "checker_instruction": "37237: (77) r8 >>= 32",
+  "preceding_checker_instructions": [
+    "37235: (5d) if r4 != r5 goto pc+2     ; R4=0x9000000000 R5=0x9000000000",
+    "37236: (79) r8 = *(u64 *)(r10 -104)   ; R8=0 R10=fp0 fp-104=0"
+  ],
+  "source_records": [
+    {
+      "B": 37155,
+      "file": "/var/tmp/kprog-tmp/xtetlimit66/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d2846160415b9e2b884dcf69be5be146f26a31b51a65c201431cc34919750de4-vzfzx99t/generated/trusted_x86.bpf.c",
+      "line": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);",
+      "source_line": 17869,
+      "column": 3
+    },
+    {
+      "B": 37182,
+      "file": "/var/tmp/kprog-tmp/xtetlimit66/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d2846160415b9e2b884dcf69be5be146f26a31b51a65c201431cc34919750de4-vzfzx99t/generated/trusted_x86.bpf.c",
+      "line": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 68ULL);",
+      "source_line": 17879,
+      "column": 3
+    },
+    {
+      "B": 37195,
+      "file": "/var/tmp/kprog-tmp/xtetlimit66/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d2846160415b9e2b884dcf69be5be146f26a31b51a65c201431cc34919750de4-vzfzx99t/generated/trusted_x86.bpf.c",
+      "line": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 72ULL);",
+      "source_line": 17889,
+      "column": 3
+    },
+    {
+      "B": 37223,
+      "file": "/var/tmp/kprog-tmp/xtetlimit66/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d2846160415b9e2b884dcf69be5be146f26a31b51a65c201431cc34919750de4-vzfzx99t/generated/trusted_x86.bpf.c",
+      "line": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 76ULL);",
+      "source_line": 17899,
+      "column": 3
+    }
+  ],
+  "native_instruction": "P0x2359",
+  "native_operation": "Read the fourth u32 cache lane from rsp+0x4c into EDX.",
+  "mapping": "BTF line records select the original MOV_LOAD at rsp+0x4c; P0x2143 uses the accumulator in this B, leaving P0x2359 as the native load site."
+}
