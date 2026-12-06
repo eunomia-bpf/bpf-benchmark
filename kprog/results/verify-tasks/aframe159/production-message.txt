@@ -1,0 +1,14 @@
+Select only the destination word for arm64 packed-tag updates
+
+Restore the saved ff404ae5c7 lowering chain. Dynamic tag writes select
+one fixed-offset metadata word before reading it, preserving all four-bit
+tags and sibling nibbles without accessing unrelated metadata words.
+Native byte operations and supported destinations keep their semantics.
+
+Design: kprog/docs/design.md, 按程序特化 step 2:
+simulator 在编译期针对这份数据做特化. Representation changes precede
+the standard static check.
+
+Evidence: aframe158/instruction-evidence.json maps B11783 to P0x3318;
+words 2 and 5 distinguish unrelated slots 3 and 29-30. Host checks cover
+all 16 tags at every slot in 15 capacities, including layout boundaries.
