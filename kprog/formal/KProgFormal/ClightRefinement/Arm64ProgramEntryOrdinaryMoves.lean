@@ -172,7 +172,7 @@ theorem invoke {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
     (read : site = 0 → le.get Arm64ProgramFixture._t'163 = some (.Vint mark)) :
     ∃ written after, OrdinaryCall.Result storage (destination site) (value site mark) addresses origins s
         (.Kcall none Arm64ProgramFixture.f_arm64_execute_compile (allocation initial).1 le k) written after ∧
-      InternalRun world 206
+      InternalRun world 208
         (.State Arm64ProgramFixture.f_arm64_execute_compile (call site) k (allocation initial).1 le m)
         (.State Arm64ProgramFixture.f_arm64_execute_compile .Sskip k (allocation initial).1 le after) := by
   let cont := CC.Cont.Kcall none Arm64ProgramFixture.f_arm64_execute_compile (allocation initial).1 le k

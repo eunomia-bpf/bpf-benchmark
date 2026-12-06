@@ -28,7 +28,7 @@ private noncomputable def parts : Parts := by
     let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerConfigHalfReadHead.rest)) none
     let r1 ← peel original ``CC.Stmt.Ssequence 2
     let r2 ← peel r1[1]! ``CC.Stmt.Ssequence 2
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1518)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1519)) none
     let mut outer := original
     for _ in [:3] do
       let row ← peel outer ``CC.Stmt.Ssequence 2
