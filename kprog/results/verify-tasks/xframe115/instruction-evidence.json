@@ -1,0 +1,88 @@
+{
+  "request": "post-0s9h2j",
+  "application": "tetragon",
+  "generating_commit": "c0840b8a9018cfb541a8245b755a9ef02e0bee64",
+  "verify_source_commit": "42fcceacadeccb063f960d8a1beeaca6b036c403",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "stop_B": 454620,
+  "stop_mapping": {
+    "B": 454619,
+    "file": "/var/tmp/kprog-tmp/xframe114/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-6434df9847afb5bbbc5532cf9fbab75d4137fcce45842c944688e870db02a11c-l_uiak4t/generated/trusted_x86.bpf.c",
+    "text": "",
+    "line": 0,
+    "P": "0x1638",
+    "native": "mov    BYTE PTR [rdi+rcx*1],al"
+  },
+  "stack_frames": [
+    480,
+    0
+  ],
+  "rounded_chain": 480,
+  "instruction_slots": 467566,
+  "bsame_comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "indexed_checker_loads": 1,
+  "session_checker_verdict_loads": 0,
+  "retained_object": "/workspaces/kprog-raw/xframe114/gen/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.bpf.o",
+  "object_sha256": "6f1cd5d302ab68440fe75f3832d57a396e7d5103ff47b5ef7238dba9d25b672f",
+  "retained_log": "/workspaces/kprog-raw/xframe114/verdicts/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz",
+  "original_render_sha256": "9ea704daa331a111e3838b3bef362893bc9554e11de71569f452c302bad0db9a",
+  "native_copy_region": [
+    {
+      "line": 4844,
+      "P": "0x13f6",
+      "instruction": "/* 0x13f6: mov    rsi,rcx */"
+    },
+    {
+      "line": 4847,
+      "P": "0x13f9",
+      "instruction": "/* 0x13f9: mov    rcx,QWORD PTR [rax+rcx*1] */"
+    },
+    {
+      "line": 4852,
+      "P": "0x13fd",
+      "instruction": "/* 0x13fd: mov    QWORD PTR [rdi+rsi*1],rcx */"
+    },
+    {
+      "line": 4855,
+      "P": "0x1401",
+      "instruction": "/* 0x1401: lea    rcx,[rsi+0x8] */"
+    },
+    {
+      "line": 4858,
+      "P": "0x1405",
+      "instruction": "/* 0x1405: add    rsi,0x10 */"
+    },
+    {
+      "line": 4861,
+      "P": "0x1409",
+      "instruction": "/* 0x1409: cmp    rsi,rdx */"
+    },
+    {
+      "line": 4864,
+      "P": "0x140c",
+      "instruction": "/* 0x140c: jbe    13f6 <filter_char_buf_equal+0x265> */"
+    },
+    {
+      "line": 5396,
+      "P": "0x1638",
+      "instruction": "/* 0x1638: mov    BYTE PTR [rdi+rcx*1],al */"
+    }
+  ],
+  "retained_tail_hotspot": {
+    "B": 71085,
+    "visits": 327,
+    "P": "0x13f9",
+    "native": "mov    rcx,QWORD PTR [rax+rcx*1]",
+    "source_line": 4849
+  },
+  "diagnostic": {
+    "pid": 241122,
+    "qemu_pid": 241162,
+    "started": "2026-12-06T13:09:53Z",
+    "directory": "/workspaces/kprog-raw/xframe115/diagnostic",
+    "indexed_verdict_unchanged": true
+  },
+  "next_step": "Read diagnostic/histogram.json after finished.utc, summarize its refusal with vlog.py, map the highest visit counts to the retained BTF source records, and implement the corresponding semantics-preserving lowering in a new task worktree. Compare any newly generated B with the retained B and index one changed-B load."
+}
