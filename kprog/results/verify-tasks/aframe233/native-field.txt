@@ -1,0 +1,29 @@
+
+/workspaces/kprog-raw/aframe232/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_security_mmap_file>:
+    4b14:      	b.ge	0x4b38 <trace_security_mmap_file+0x4b38>
+    4b18:      	b	0x4b70 <trace_security_mmap_file+0x4b70>
+    4b1c:      	mov	x0, x8
+    4b20:      	mov	w1, wzr
+    4b24:      	mov	w2, #0x1000             // =4096
+    4b28:      	bl	0x4b28 <trace_security_mmap_file+0x4b28>
+    4b2c:      	b	0x4b70 <trace_security_mmap_file+0x4b70>
+    4b30:      	strb	wzr, [x8, #0xfff]
+    4b34:      	mov	w0, #0x1000             // =4096
+    4b38:      	mov	w9, #0x6cfb             // =27899
+    4b3c:      	ldrh	w8, [x27, #0xd8a]
+    4b40:      	cmp	w8, w9
+    4b44:      	b.hi	0x4b70 <trace_security_mmap_file+0x4b70>
+    4b48:      	mov	x9, x20
+    4b4c:      	ldrb	w10, [x9, #0x88]!
+    4b50:      	add	x8, x8, x9
+    4b54:      	stur	w0, [x8, #0x2]
+    4b58:      	ldrh	w8, [x27, #0xd8a]
+    4b5c:      	add	w8, w0, w8
+    4b60:      	add	w8, w8, #0x5
+    4b64:      	strh	w8, [x27, #0xd8a]
+    4b68:      	add	w8, w10, #0x1
+    4b6c:      	strb	w8, [x9]
