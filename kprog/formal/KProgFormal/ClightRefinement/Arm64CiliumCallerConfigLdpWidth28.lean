@@ -37,9 +37,9 @@ noncomputable def callCont (k : CC.Cont) : CC.Cont :=
 
 theorem source : Arm64CiliumCallerConfigLdpLabel28.landed = .Sloop body .Sbreak ∧
     body = .Ssequence (.Ssequence call setWidth) tail ∧
-    call = .Scall (some _t'1298) (.Evar _arm64_width_effective widthType)
+    call = .Scall (some _t'1369) (.Evar _arm64_width_effective widthType)
       [.Econst_int (CC.Integers.Int.repr 8) CC.tuint] ∧
-    setWidth = .Sset ___a64_l_width__8 (.Ecast (.Etempvar _t'1298 CC.tuchar) CC.tuchar) := ⟨rfl,rfl,rfl,rfl⟩
+    setWidth = .Sset ___a64_l_width__8 (.Ecast (.Etempvar _t'1369 CC.tuchar) CC.tuchar) := ⟨rfl,rfl,rfl,rfl⟩
 
 /-- The goto-resolved label28 statement enters its original width call. -/
 theorem enter (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
@@ -56,9 +56,9 @@ theorem enter (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
     Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
 
 private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'1298) procedure e le (callCont k)
+  .Kcall (some _t'1369) procedure e le (callCont k)
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'1298 (.Vint (8#32))).set ___a64_l_width__8 (.Vint (8#32))
+  (le.set _t'1369 (.Vint (8#32))).set ___a64_l_width__8 (.Vint (8#32))
 private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
   Arm64CiliumCallerConfigBytePrefix.width_absent
 private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
@@ -127,7 +127,7 @@ theorem execute {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps
 
 theorem value (le : CC.TempEnv) :
     (resultEnv le).get ___a64_l_width__8 = some (.Vint (8#32)) := CC.PTree.gss _ _ _
-theorem frame (le : CC.TempEnv) (id : CC.Ident) (notReturn : id ≠ _t'1298) (notWidth : id ≠ ___a64_l_width__8) :
+theorem frame (le : CC.TempEnv) (id : CC.Ident) (notReturn : id ≠ _t'1369) (notWidth : id ≠ ___a64_l_width__8) :
     (resultEnv le).get id = le.get id := by
   simp only [resultEnv,CC.PTree.gso _ _ _ _ notWidth.symm,CC.PTree.gso _ _ _ _ notReturn.symm]
 
