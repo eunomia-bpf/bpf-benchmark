@@ -1,0 +1,285 @@
+{
+  "retained_source_commit": "b6f9af07c0aa3486ec7932d9e5469b1be9e91bb2",
+  "retained_object": "/workspaces/kprog-raw/copyhelper118/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+  "retained_object_sha256": "27c9314d92507598247b6a5c15c949a46477c43adbbdaa40c1edf4fd22a1f63a",
+  "capture_exit": "0",
+  "analysis_exit": "0",
+  "captured_visits": 478762,
+  "captured_distinct_instructions": 5750,
+  "capture_scope": "Retained rotating full-state log; counts describe captured records.",
+  "processed": [
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 22 total_states 1194633 peak_states 2962 mark_read 0"
+  ],
+  "top_instructions": [
+    [
+      125524,
+      971
+    ],
+    [
+      125525,
+      971
+    ],
+    [
+      125526,
+      971
+    ],
+    [
+      125527,
+      971
+    ],
+    [
+      125528,
+      971
+    ],
+    [
+      125529,
+      971
+    ],
+    [
+      99718,
+      577
+    ],
+    [
+      99719,
+      577
+    ],
+    [
+      99720,
+      577
+    ],
+    [
+      99721,
+      577
+    ],
+    [
+      99722,
+      577
+    ],
+    [
+      99723,
+      577
+    ],
+    [
+      127099,
+      564
+    ],
+    [
+      127100,
+      564
+    ],
+    [
+      127101,
+      564
+    ],
+    [
+      127102,
+      564
+    ],
+    [
+      127103,
+      564
+    ],
+    [
+      127104,
+      564
+    ],
+    [
+      127105,
+      564
+    ],
+    [
+      127106,
+      564
+    ]
+  ],
+  "qword_source_visits": [
+    {
+      "source_line": 14164,
+      "source": "bpf_for(__x86_qword_4752_position, 0, __x86_qword_4752_length >> 3) {",
+      "visits": 6424
+    },
+    {
+      "source_line": 14165,
+      "source": "X86_SIM_L_WRITE_REG_WIDTH(X86_RCX, ((__u32)__x86_qword_4752_position & 511U) << 3, X86_WIDTH_32);",
+      "visits": 312
+    },
+    {
+      "source_line": 14175,
+      "source": "__u32 __x86_qword_4752_length = X86_SIM_L_READ_MEM_VALUE(X86_RSP, X86_MEM_AUX(X86_REG_NONE, 0), 32ULL, X86_WIDTH_32, 0) & 4095U;",
+      "visits": 228
+    },
+    {
+      "source_line": 14167,
+      "source": "X86_SIM_L_WRITE_REG_WIDTH(X86_RCX, ((__u32)__x86_qword_4752_position & 511U) << 3, X86_WIDTH_32);",
+      "visits": 208
+    }
+  ],
+  "residual_branch": {
+    "B": 125842,
+    "proof_P": "0x4776",
+    "visits": 180
+  },
+  "normalized_domain_samples": [
+    {
+      "B": 125528,
+      "visits": 971,
+      "source": {
+        "B": 125527,
+        "line": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM, X86_R13, X86_RSP, X86_WIDTH_64, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_64) | X86_MEM_AUX_ALU_OP(X86_ALU_ADD)), 32ULL);",
+        "source_line": 14339
+      },
+      "domains": {
+        "R2": [
+          "scalar(smin=umin=smin32=umin32=1096,smax=umax=smax32=umax32=17479,var_off=(0x0; 0x7fff))"
+        ],
+        "fp-352": [
+          "scalar(smin=umin=smin32=umin32=1096,smax=umax=smax32=umax32=17479,var_off=(0x0; 0x7fff))"
+        ]
+      }
+    },
+    {
+      "B": 99722,
+      "visits": 577,
+      "source": {
+        "B": 99721,
+        "line": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM, X86_R13, X86_RSP, X86_WIDTH_64, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_64) | X86_MEM_AUX_ALU_OP(X86_ALU_ADD)), 32ULL);",
+        "source_line": 13532
+      },
+      "domains": {
+        "R1": [
+          "scalar(smin=umin=smin32=umin32=1096,smax=umax=smax32=umax32=9291,var_off=(0x0; 0x3fff))"
+        ],
+        "fp-352": [
+          "scalar(smin=umin=smin32=umin32=1096,smax=umax=smax32=umax32=9291,var_off=(0x0; 0x3fff))"
+        ]
+      }
+    },
+    {
+      "B": 127099,
+      "visits": 564,
+      "source": {
+        "B": 127099,
+        "line": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_RAX, X86_WIDTH_32, 0, 0);",
+        "source_line": 14317
+      },
+      "domains": {
+        "R6": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "scalar(smin=umin=smin32=umin32=10,smax=umax=smax32=umax32=4090,var_off=(0x2; 0xff8))",
+          "scalar(smin=umin=smin32=umin32=10,smax=umax=smax32=umax32=4094,var_off=(0x6; 0xff8))",
+          "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+          "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4092,var_off=(0x4; 0xff8))"
+        ]
+      }
+    },
+    {
+      "B": 125850,
+      "visits": 308,
+      "source": {
+        "B": 125843,
+        "line": "\tX86_SIM_RUN_OP(X86_OP_TEST_MEM_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 137438953473ULL);",
+        "source_line": 14237
+      },
+      "domains": {
+        "R3": [
+          "0x990009",
+          "0x99990009"
+        ],
+        "fp-384": [
+          "0x990009",
+          "0x99990009"
+        ]
+      }
+    },
+    {
+      "B": 125839,
+      "visits": 180,
+      "source": {
+        "B": 125829,
+        "line": "\tX86_SIM_RUN_OP(X86_OP_TEST_MEM_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 137438953474ULL);",
+        "source_line": 14231
+      },
+      "domains": {
+        "R2": [
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "R3": [
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ]
+      }
+    }
+  ],
+  "precision_dependencies_at_residual_branch": [
+    [
+      "regs= stack=-504",
+      615
+    ],
+    [
+      "regs= stack=-384",
+      436
+    ],
+    [
+      "regs= stack=-360",
+      308
+    ],
+    [
+      "regs=r6 stack=",
+      308
+    ],
+    [
+      "regs= stack=-496",
+      308
+    ],
+    [
+      "regs= stack=-56",
+      256
+    ],
+    [
+      "regs= stack=-304",
+      256
+    ],
+    [
+      "regs=r6 stack=-512",
+      128
+    ],
+    [
+      "regs= stack=-48,-312,-376,-432,-448,-464,-488",
+      128
+    ],
+    [
+      "regs= stack=-464",
+      76
+    ],
+    [
+      "regs= stack=-48,-312,-376,-432,-448,-464,-488,-512",
+      52
+    ],
+    [
+      "regs= stack=-48,-56,-304,-312,-376,-384,-432,-448,-464,-488,-512",
+      52
+    ],
+    [
+      "regs=r6 stack=-48,-56,-304,-312,-360,-376,-384,-432,-448,-464,-488,-496,-504,-512",
+      51
+    ],
+    [
+      "regs= stack=-48,-312,-376,-432,-448,-488,-512",
+      50
+    ],
+    [
+      "regs= stack=-312,-448,-488",
+      26
+    ],
+    [
+      "regs= stack=-512",
+      26
+    ],
+    [
+      "regs= stack=-48,-376,-432",
+      26
+    ]
+  ]
+}
