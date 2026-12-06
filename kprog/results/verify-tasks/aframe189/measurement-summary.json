@@ -1,0 +1,75 @@
+{
+  "candidate_commit": "8a4e85509dbe5cb4f42bb633cd7e47a7654c9425",
+  "request": "post-5VMIVk",
+  "phases": [
+    "preprocess\t0",
+    "diagnostic-frontend\t0",
+    "state-simplify\t0"
+  ],
+  "measurement_complete": false,
+  "measurement_rc": null,
+  "timing": {
+    "diagnostic-frontend": {
+      "elapsed": "0:53.99",
+      "peak_kib": "5032620",
+      "exit": "0"
+    },
+    "state-simplify": {
+      "elapsed": "0:37.18",
+      "peak_kib": "2594160",
+      "exit": "0"
+    },
+    "promotion": {},
+    "generation": {
+      "elapsed": "1:14.23",
+      "peak_kib": "6027312",
+      "exit": "1"
+    }
+  },
+  "processes": [
+    "166217       1       03:19 bash /workspaces/kprog-raw/aframe189/start.sh",
+    "166479  166217       03:10 bash /workspaces/kprog-raw/aframe189/measure-candidate.sh",
+    "166480  166479       03:10 python3 /workspaces/kprog-raw/aframe189/measure-candidate.py",
+    "170644  166480       01:07 /usr/bin/time -v -o /workspaces/kprog-raw/aframe189/promotion.time opt-18 -debug-pass-manager -passes=function(mem2reg),default<O2> /var/tmp/kprog-tmp/aframe189/candidate-sliced.bc -o /var/tmp/kprog-tmp/aframe189/candidate-frontend.bc",
+    "170645  170644       01:07 opt-18 -debug-pass-manager -passes=function(mem2reg),default<O2> /var/tmp/kprog-tmp/aframe189/candidate-sliced.bc -o /var/tmp/kprog-tmp/aframe189/candidate-frontend.bc"
+  ],
+  "expected_finish_utc": "2026-12-06T12:10:00Z",
+  "production": {
+    "post": "post-5VMIVk",
+    "status": "error",
+    "seconds": 73.8,
+    "source_commit": "8a4e85509dbe5cb4f42bb633cd7e47a7654c9425",
+    "signals": [],
+    "error_chars": 2401
+  },
+  "source_locus": {
+    "request": "post-5VMIVk",
+    "signal": 6,
+    "loci": [
+      {
+        "generated_source_line": "117952",
+        "spelling": "arm64/arm64_sim_local_bpf.h:3015:29"
+      },
+      {
+        "generated_source_line": "84697",
+        "spelling": "arm64/arm64_sim_direct.h:280:4"
+      },
+      {
+        "generated_source_line": "84697",
+        "spelling": "arm64/arm64_sim_local_bpf.h:2110:8"
+      },
+      {
+        "generated_source_line": "84697",
+        "spelling": "arm64/arm64_sim_local_bpf.h:1639:5"
+      },
+      {
+        "generated_source_line": "84697",
+        "spelling": "arm64/arm64_sim_local_bpf.h:1642:87"
+      },
+      {
+        "generated_source_line": "84697",
+        "spelling": "arm64/arm64_sim_local_bpf.h:1388:5"
+      }
+    ]
+  }
+}
