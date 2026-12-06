@@ -19,7 +19,7 @@ theorem from_continuation {initial seed before : CC.Mem} {entry : HeaderLocal in
     ∃ stored, ∃ stores : Arm64ProgramEntryTerminalStores.Effect current.memory.storage
         (Arm64ProgramEntryContinuationByte.value saved byte) stored,
       ∃ after, Arm64ProgramEntryTerminalFree.FreeResult initial stored after ∧
-        InternalRun world 100
+        InternalRun world 101
           (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryReturnTarget.continuationBody
             (.Kseq Arm64ProgramEntryReturnTarget.afterContinuation k) (allocation initial).1 le before)
           (.Returnstate (.Vint ((Arm64ProgramEntryContinuationByte.value saved byte).setWidth 32)) (CC.callCont k) after) ∧
@@ -47,7 +47,7 @@ theorem from_callee {initial seed before : CC.Mem} {entry : HeaderLocal initial}
       ∃ stored, ∃ stores : Arm64ProgramEntryTerminalStores.Effect (Arm64ProgramEntryLinkFrame.packet lrEffect current).memory.storage
         (Arm64ProgramEntryContinuationByte.value saved byte) stored,
       ∃ after, Arm64ProgramEntryTerminalFree.FreeResult initial stored after ∧
-        InternalRun world 184
+        InternalRun world 185
           (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryLinkLabels.callee k (allocation initial).1 le before)
           (.Returnstate (.Vint ((Arm64ProgramEntryContinuationByte.value saved byte).setWidth 32)) k after) ∧
         FrameBelow initial.nextblock before after := by

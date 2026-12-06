@@ -2,6 +2,8 @@ import KProgFormal.ClightRefinement.Arm64KernelMemcpyProviderVectors
 
 set_option Elab.async false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64KernelMemcpyProviders
 open Arm64Producer
 open Arm64ProgramEntryAllocation (world)
