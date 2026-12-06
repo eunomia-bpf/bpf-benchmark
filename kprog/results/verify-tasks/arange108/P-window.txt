@@ -1,0 +1,12 @@
+
+/workspaces/kprog-raw/arange107/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <generic_kprobe_process_event>:
+     ac0: 910303e0     	add	x0, sp, #0xc0
+     ac4: 52800201     	mov	w1, #0x10               // =16
+     ac8: 94000000     	bl	0xac8 <generic_kprobe_process_event+0xac8>
+     acc: 9102e3e8     	add	x8, sp, #0xb8
+     ad0: f9400908     	ldr	x8, [x8, #0x10]
+     ad4: 14000004     	b	0xae4 <generic_kprobe_process_event+0xae4>
