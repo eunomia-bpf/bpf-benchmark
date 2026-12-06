@@ -52,7 +52,7 @@ noncomputable def tail (k : CC.Cont) : CC.Cont := by
     Lean.Elab.Tactic.closeMainGoal `actual_second_byte_outer_tail next.getAppArgs[1]!
 noncomputable def startContinuation (k : CC.Cont) : CC.Cont := .Kseq after (tail k)
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (Arm64CiliumCallerConfigByteSecondWriterReady.resultEnv le).set _t'929 (.Vint (0#32))
+  (Arm64CiliumCallerConfigByteSecondWriterReady.resultEnv le).set _t'921 (.Vint (0#32))
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall none procedure e (resultEnv le) (.Kseq post (tail k))
 private noncomputable def writerType : CC.Ty := .Tfunction
@@ -63,10 +63,10 @@ theorem source (k : CC.Cont) :
     startContinuation k = .Kseq after (tail k) ∧
     after = .Ssequence (.Ssequence choice branch) post ∧
     choice = .Sifthenelse (.Etempvar ___a64_load_preserve__1 CC.tulong)
-      (.Sset _t'929 (.Econst_int (CC.Integers.Int.repr 1) CC.tint)) width ∧
-    width = .Sset _t'929 (.Ecast (.Ebinop .Oeq (.Etempvar ___a64_l_width__5 CC.tuchar)
+      (.Sset _t'921 (.Econst_int (CC.Integers.Int.repr 1) CC.tint)) width ∧
+    width = .Sset _t'921 (.Ecast (.Ebinop .Oeq (.Etempvar ___a64_l_width__5 CC.tuchar)
       (.Econst_int (CC.Integers.Int.repr 8) CC.tuint) CC.tint) CC.tbool) ∧
-    branch = .Sifthenelse (.Etempvar _t'929 CC.tint) pointer call ∧
+    branch = .Sifthenelse (.Etempvar _t'921 CC.tint) pointer call ∧
     call = .Scall none (.Evar _kprog_arm64_program_write writerType)
       [entryExpr,.Econst_int (10#32) CC.tuint,.Etempvar ___a64_load_value__1 CC.tulong,
         .Etempvar ___a64_l_width__5 CC.tuchar] := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
@@ -101,8 +101,8 @@ theorem gate_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
       some (.Vlong (0#64)) := by
     change ((le.set ___kprog_a64_lt_op__1 (.Vlong (31#64))).set ___kprog_a64_lt_tag__1 (.Vlong (0#64)) |>.set
       ___kprog_a64_lt_width__1 (.Vlong (1#64)) |>.set ___kprog_a64_lt_preserve__1 (.Vlong (0#64)) |>.set
-      _t'908 (.Vint (0#32)) |>.set ___kprog_a64_lt_preserve__1 (.Vlong (0#64)) |>.set
-      ___a64_load_preserve__1 (.Vlong (0#64)) |>.set _t'928 (.Vint (0#32))).get ___a64_load_preserve__1 = _
+      _t'900 (.Vint (0#32)) |>.set ___kprog_a64_lt_preserve__1 (.Vlong (0#64)) |>.set
+      ___a64_load_preserve__1 (.Vlong (0#64)) |>.set _t'920 (.Vint (0#32))).get ___a64_load_preserve__1 = _
     rw [CC.PTree.gso _ _ _ _ (by decide +kernel),CC.PTree.gss]
   rw [(source k).1]
   run_tac do
