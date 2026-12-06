@@ -35,9 +35,9 @@ noncomputable def continuation (k : CC.Cont) : CC.Cont :=
 theorem temp_frame (le : CC.TempEnv) :
     (resultEnv le).get _i = le.get _i ∧
     ∀ id,id ≠ _t'133 → id ≠ ___a64_l_width → id ≠ _t'134 → id ≠ _t'135 →
-      id ≠ _t'14578 → id ≠ _t'136 → (resultEnv le).get id = le.get id := by
+      id ≠ _t'14502 → id ≠ _t'136 → (resultEnv le).get id = le.get id := by
   have names : _t'133 ≠ _i ∧ ___a64_l_width ≠ _i ∧ _t'134 ≠ _i ∧
-      _t'135 ≠ _i ∧ _t'14578 ≠ _i ∧ _t'136 ≠ _i := by decide +kernel
+      _t'135 ≠ _i ∧ _t'14502 ≠ _i ∧ _t'136 ≠ _i := by decide +kernel
   rcases names with ⟨a,b,c,d,e,f⟩
   constructor
   · simp [resultEnv,Arm64CiliumCallerWidthPrefix.resultEnv,Arm64CiliumCallerOperandGuard.resultEnv,
@@ -95,7 +95,7 @@ theorem entry (m : CC.Mem) (abi : ABI m) (ctx : CC.Block) (ctxOfs : CC.Integers.
         (Arm64CiliumCallerWidthPrefix.resultEnv beforeWidthLe).get id = beforeWidthLe.get id) ∧
       (resultEnv beforeWidthLe).get _i = some (.Vint (32#32)) ∧
       (∀ id,id ≠ _t'133 → id ≠ ___a64_l_width → id ≠ _t'134 → id ≠ _t'135 →
-        id ≠ _t'14578 → id ≠ _t'136 → (resultEnv beforeWidthLe).get id = beforeWidthLe.get id) ∧
+        id ≠ _t'14502 → id ≠ _t'136 → (resultEnv beforeWidthLe).get id = beforeWidthLe.get id) ∧
       Reads finalMem header.block ctx ctxOfs inputs flagInputs vectorInputs ∧
       FrameBelow m.nextblock m finalMem ∧ finalMem.access = (allocation m).2.access ∧
       finalMem.nextblock = (allocation m).2.nextblock := by
