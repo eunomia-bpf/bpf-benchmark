@@ -20,7 +20,7 @@ class H(BaseHTTPRequestHandler):
     if not b:raise EOFError()
     f.write(b);left-=len(b)
   (R/(n+'.tmp')).rename(R/n);self.send_response(200);self.end_headers();self.wfile.write(b'ok')
-  with (R/'postprocess.log').open('xb') as log:
-   subprocess.Popen(['setsid','nohup','python3',str(R/'postprocess.py')],stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL)
+  with (R/'postprocess.log').open('ab') as log:
+   if n=='arange100-diagnostic-result.tar.gz': subprocess.Popen(['setsid','nohup','python3',str(R/'postprocess.py')],stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL)
  def log_message(self,*a):pass
-ThreadingHTTPServer(('0.0.0.0',19600),H).serve_forever()
+ThreadingHTTPServer(('0.0.0.0',19601),H).serve_forever()

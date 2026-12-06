@@ -1,39 +1,31 @@
 {
-  "recorded_utc": "2026-12-06T01:42:00.530134+00:00",
-  "spark": "spark1",
-  "spark_worker_pid": 1807452,
-  "spark_guest_pid": 1807459,
-  "workspace_server_pid": 247904,
-  "expected_finish": "read-only failure inspection arange100-004 remains pending",
-  "remote_directory": "/home/yunwei37/kprog-verify/arange100-diagnostic",
-  "archive": null,
-  "analysis": null,
-  "relay": {
-    "001": {
-      "stdout": "{\"workspace\": true, \"manifest\": true, \"Image\": true}\n",
-      "rc": "0"
-    },
-    "002": {
-      "stdout": "1807452\n",
-      "rc": "0"
-    },
-    "003": {
-      "stdout": "{\"worker.pid\": \"1807452\\n\", \"guest.pid\": \"1807459\", \"worker.log\": \"Traceback (most recent call last):\\n  File \\\"/home/yunwei37/kprog-verify/arange100-diagnostic/start.py\\\", line 23, in <module>\\n    with (R/'full-state.log').open('rb') as f,gzip.open(R/'full-state.log.gz','wb',compresslevel=3) as g:shutil.copyfileobj(f,g)\\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/pathlib.py\\\", line 1015, in open\\n    return io.open(self, mode, buffering, encoding, errors, newline)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nFileNotFoundError: [Errno 2] No such file or directory: '/home/yunwei37/kprog-verify/arange100-diagnostic/full-state.log'\\n\", \"capture_started\": false}\n",
-      "rc": "0"
-    }
-  },
-  "indexed_verdict_unchanged": true,
-  "new_generation_count": 0,
-  "new_verdict_load_count": 0,
-  "diagnostic_capture_count": 0,
-  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-arange100-20261206T014104Z",
-  "restored_head": "f638546868",
+  "recorded_utc": "2026-12-06T01:45:13.609794+00:00",
   "retained_source_commit": "cc438c7d685f0bdb3aa4e4dbfffa908b5a6c153f",
-  "verification_driver_sha256": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
-  "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
-  "spark_worker_state": "ended with FileNotFoundError for full-state.log",
-  "spark_guest_state": "exited before compression",
-  "diagnostic_attempt_count": 1,
-  "actual_diagnostic_B_load_count": "not established; inspect request arange100-004",
-  "workspace_server_state": "stopped"
+  "failed_attempt": {
+    "worker_pid": 1807452,
+    "guest_pid": 1807459,
+    "memory": "4 GiB",
+    "result": "verify-b killed by guest OOM; rc -9; no state log, no returned verdict"
+  },
+  "new_attempt": {
+    "destination": "/home/yunwei37/kprog-verify/arange100-diagnostic2",
+    "memory": "16 GiB",
+    "launch_request": "arange100-005",
+    "worker_pid": "1808044\n",
+    "guest_pid": "reported by arange100-006",
+    "expected_finish": "approximately five minutes after relay launches worker"
+  },
+  "server_pid": 252597,
+  "server_port": 19601,
+  "archive": "/workspaces/kprog-raw/arange100/arange100-diagnostic-result.tar.gz",
+  "failed_archive": "/workspaces/kprog-raw/arange100/arange100-failed-result.tar.gz",
+  "analysis": "/workspaces/kprog-raw/arange100/analysis-summary.json",
+  "relay_status": {
+    "005": "1808044\n",
+    "006": "queued"
+  },
+  "new_generation_count": 0,
+  "new_indexed_verdict_count": 0,
+  "completed_diagnostic_capture_count": 0,
+  "saved_stack": "/workspaces/kprog-raw/worktrees-saved/kprog-arange100-20261206T014104Z"
 }

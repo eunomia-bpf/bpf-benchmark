@@ -1,0 +1,16 @@
+{
+  "guest_relevant": [
+    "# mount -t proc proc /proc; mount -t sysfs sysfs /sys; mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /tmp; mount -t tmpfs tmpfs /var/tmp; mount -t 9p -o trans=virtio,version=9p2000.L,access=any ws /workspaces; mkdir /tmp/diag; mount -t 9p -o trans=virtio,version=9p2000.L,access=any diag /tmp/diag; ulimit -l unlimited; insmod /artifacts/kinsn/bpf_arm64_native_lab.ko; export HOME=/root PYTHONDONTWRITEBYTECODE=1 ARCH=arm64 VERIFY_B=/workspaces/kprog-raw/verify-arm64-20261202/bin/verify-b LD_PRELOAD=/tmp/diag/state_log.so STATE_LOG_FILE=/tmp/diag/full-state.log; python3 -I /workspaces/repository/kprog/verify/verify_guest.py /tmp/diag/one.tsv /workspaces/kprog-raw/arange98/gen /tmp/diag/diagnostic 1 /workspaces/kprog-raw/verify-arm64-20261202/inner; echo DIAGNOSTIC_STATUS:$?; unset LD_PRELOAD; echo 1 > /proc/sys/kernel/sysrq; echo o > /proc/sysrq-trigger",
+    "[   57.703915] Out of memory: Killed process 512 (verify-b) total-vm:1604648kB, anon-rss:1595624kB, file-rss:4kB, shmem-rss:0kB, UID:0 pgtables:3184kB oom_score_adj:0",
+    "DIAGNOSTIC_STATUS:0"
+  ],
+  "one_tsv": "arm64_qemu_corpus_19700101_000003_665543\ttetragon\tpost-3JT6pR\tgeneric_kprobe_process_event\t/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-3JT6pR/generated/request.native.o\t/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-3JT6pR/metadata.json\t2\t0\t0\n",
+  "results": {
+    "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.json": "{\"key\": \"arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR\", \"app\": \"tetragon\", \"entry\": \"generic_kprobe_process_event\", \"rc\": -9, \"status\": \"load-error\"}",
+    ".verify-guest-run": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR\n"
+  },
+  "state_files": {
+    "state_log.so": 70320,
+    "state_log.c": 1418
+  }
+}

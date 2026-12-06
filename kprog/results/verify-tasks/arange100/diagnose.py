@@ -1,7 +1,7 @@
 from pathlib import Path
 import subprocess,urllib.request,json,gzip,shutil,tarfile,time,hashlib
-R=Path('/home/yunwei37/kprog-verify/arange100-diagnostic');R.mkdir(parents=True,exist_ok=True)
-BASE='http://10.42.1.21:19600/'
+R=Path('/home/yunwei37/kprog-verify/arange100-diagnostic2');R.mkdir(parents=True,exist_ok=True)
+BASE='http://10.42.1.21:19601/'
 (R/'diagnose.py').write_bytes(urllib.request.urlopen(BASE+'diagnose.py').read())
 (R/'state_log.c').write_bytes(urllib.request.urlopen(BASE+'state_log.c').read())
 subprocess.run(['gcc','-shared','-fPIC','-O2',str(R/'state_log.c'),'-o',str(R/'state_log.so'),'-ldl'],check=True)
@@ -11,7 +11,7 @@ rows=(WS/'kprog-raw/arange98/arange98-001.tsv').read_text().splitlines()
 (R/'one.tsv').write_text('\n'.join(x for x in rows if key.rsplit("-",1)[-1] in x)+'\n')
 assert hashlib.sha256((WS/'kprog-raw/arange98/gen'/key/'trusted_arm64.bpf.o').read_bytes()).hexdigest()=='5d786f699b4d3bb83ef8dcca6fb5ed641ca8d862abce2ee7afdfd7f08e2a2ad9'
 (R/'capture.started').open('x').close()
-a=['sudo','-n','docker','run','-i','--rm','--name','kprog-arm64-verify-arange100-diagnostic','--device','/dev/kvm','-v',str(W)+':'+str(W)+':ro','-v',str(WS)+':'+str(WS)+':ro','-v',str(R)+':'+str(R),'kprog-qemu-arm64:24.04','qemu-system-aarch64','-M','virt','-accel','kvm','-cpu','host','-smp','2','-m','4G','-nographic','-monitor','none','-no-reboot','-kernel',str(W/'Image'),'-fsdev','local,id=rootfs,path='+str(W/'root')+',security_model=none,multidevs=remap,readonly=on','-device','virtio-9p-device,fsdev=rootfs,mount_tag=/dev/root','-fsdev','local,id=ws,path='+str(WS)+',security_model=none,multidevs=remap,readonly=on','-device','virtio-9p-device,fsdev=ws,mount_tag=ws','-fsdev','local,id=diag,path='+str(R)+',security_model=none,multidevs=remap','-device','virtio-9p-device,fsdev=diag,mount_tag=diag','-append','console=ttyAMA0 root=/dev/root rootfstype=9p rootflags=trans=virtio,version=9p2000.L,access=any ro init=/bin/sh loglevel=4 panic=30 oops=panic raid=noautodetect']
+a=['sudo','-n','docker','run','-i','--rm','--name','kprog-arm64-verify-arange100-diagnostic2','--device','/dev/kvm','-v',str(W)+':'+str(W)+':ro','-v',str(WS)+':'+str(WS)+':ro','-v',str(R)+':'+str(R),'kprog-qemu-arm64:24.04','qemu-system-aarch64','-M','virt','-accel','kvm','-cpu','host','-smp','2','-m','16G','-nographic','-monitor','none','-no-reboot','-kernel',str(W/'Image'),'-fsdev','local,id=rootfs,path='+str(W/'root')+',security_model=none,multidevs=remap,readonly=on','-device','virtio-9p-device,fsdev=rootfs,mount_tag=/dev/root','-fsdev','local,id=ws,path='+str(WS)+',security_model=none,multidevs=remap,readonly=on','-device','virtio-9p-device,fsdev=ws,mount_tag=ws','-fsdev','local,id=diag,path='+str(R)+',security_model=none,multidevs=remap','-device','virtio-9p-device,fsdev=diag,mount_tag=diag','-append','console=ttyAMA0 root=/dev/root rootfstype=9p rootflags=trans=virtio,version=9p2000.L,access=any ro init=/bin/sh loglevel=4 panic=30 oops=panic raid=noautodetect']
 log=R/'guest.log'
 with log.open('xb') as f:
  p=subprocess.Popen(a,stdin=subprocess.PIPE,stdout=f,stderr=subprocess.STDOUT);(R/'guest.pid').write_text(str(p.pid))
