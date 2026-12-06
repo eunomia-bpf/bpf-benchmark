@@ -53,7 +53,7 @@ theorem execute (world : CC.CGenv)
     (noError : read_err native.machine = .None) :
     ∃ written : Arm64CiliumCallerConfigHalfPair.Stores before wordCell tagCell (x+34),
     ∃ count reached, InternalRun world count
-      (.State procedure s_trusted_arm64_arm64_sim_xdp_1530 k e le before)
+      (.State procedure s_trusted_arm64_arm64_sim_xdp_1529 k e le before)
       (.State procedure .Sskip k e reached written.after) ∧
       CC.Mem.load .Mint64 written.after wordCell 0 =
         some (.Vlong (Reference.AArch64.gpr (Arm64CiliumCallerNativeConfigNext.after native) 11)) ∧
