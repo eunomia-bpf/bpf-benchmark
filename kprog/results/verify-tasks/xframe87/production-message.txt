@@ -1,0 +1,11 @@
+Reconstruct signed greater-than spills from preserved operands
+
+Replay unchanged private scalar operands for complete split-store diamonds.
+Correct signed subtraction overflow with the original sign and use only a
+register dead at the reload, retaining registers extended by earlier replay.
+
+Design: 用 eBPF C 写一个目标 ISA 的忠实解释器 (kprog/docs/design.md).
+
+Validation: 31 comparison tests, 29 frame-lifetime tests, storage reuse tests;
+1,600 CFGs and 22,400 scalar executions with zero differences, including
+signed boundaries and wrapping adds.
