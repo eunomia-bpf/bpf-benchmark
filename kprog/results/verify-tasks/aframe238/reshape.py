@@ -1,0 +1,16 @@
+import json,os,resource,subprocess,time
+from pathlib import Path
+R=Path('/workspaces/kprog-raw/aframe238'); T=Path('/var/tmp/kprog-tmp/aframe238')
+resource.setrlimit(resource.RLIMIT_AS,(6291456*1024,6291456*1024))
+stages=[('reshape',[str(T/'optimizer-region'),'/var/tmp/kprog-tmp/aframe236/compact.bc',str(T/'reshaped.bc'),'--reshape','131072','do.body2274834']),('promote',['opt-18','-passes=function(sroa,simplifycfg),globaldce',str(T/'reshaped.bc'),'-o',str(T/'compact.bc')]),('verify',['opt-18','-passes=verify',str(T/'compact.bc'),'-disable-output']),('frames',['/var/tmp/kprog-tmp/aframe230/measure-final-frames',str(T/'compact.bc'),'-stop-after=prologepilog','-regalloc=basic','-bpf-stack-size=4096'])]
+rows=[]
+for name,cmd in stages:
+ t=time.monotonic()
+ with (R/(name+'.log')).open('w') as log:
+  p=subprocess.Popen(cmd,stdin=subprocess.DEVNULL,stdout=log,stderr=log)
+  (R/'active.json').write_text(json.dumps(dict(driver_pid=os.getpid(),pid=p.pid,stage=name,started=time.time(),command=cmd),indent=2)+'\n')
+  _,s,u=os.wait4(p.pid,0)
+ rows.append(dict(stage=name,returncode=os.waitstatus_to_exitcode(s),seconds=time.monotonic()-t,peak_rss_kib=u.ru_maxrss,command=cmd))
+ (R/'stages.json').write_text(json.dumps(rows,indent=2)+'\n')
+ if rows[-1]['returncode']:break
+(R/'done').write_text('done\n')

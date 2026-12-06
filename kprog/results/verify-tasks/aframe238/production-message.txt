@@ -1,0 +1,14 @@
+Select measured native regions and recompute cheap SSA inputs
+
+Restore the aggregate boundary and live-interface candidates. Allow reshape
+selection to contain a measured block prefix, and recompute bounded pure SSA
+expression DAGs only when their combined scalar interface shrinks. Preserve
+memory reads, PHI edge values, caller-visible writes and debug type identity.
+
+Design sentence (kprog/docs/design.md):
+更强的缓解办法:把目标程序切成更小的、对 verifier 可处理的 region,并在它们之间 emit
+边界 materialization。
+
+Semantic fixtures cover 65536 inputs at O0 and O2, including volatile state.
+The pressure-containing typed-input cut is measured separately. This candidate
+remains unlanded until all rounded call chains fit and named requests gain.

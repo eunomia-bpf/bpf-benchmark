@@ -1,0 +1,54 @@
+[
+  {
+    "stage": "reshape",
+    "returncode": 0,
+    "seconds": 7.961641121000866,
+    "peak_rss_kib": 972772,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe238/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe236/compact.bc",
+      "/var/tmp/kprog-tmp/aframe238/reshaped.bc",
+      "--reshape",
+      "131072",
+      "do.body2274834"
+    ]
+  },
+  {
+    "stage": "promote",
+    "returncode": 0,
+    "seconds": 8.519748231999984,
+    "peak_rss_kib": 915020,
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg),globaldce",
+      "/var/tmp/kprog-tmp/aframe238/reshaped.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe238/compact.bc"
+    ]
+  },
+  {
+    "stage": "verify",
+    "returncode": 0,
+    "seconds": 6.4011514320009155,
+    "peak_rss_kib": 877040,
+    "command": [
+      "opt-18",
+      "-passes=verify",
+      "/var/tmp/kprog-tmp/aframe238/compact.bc",
+      "-disable-output"
+    ]
+  },
+  {
+    "stage": "frames",
+    "returncode": 0,
+    "seconds": 95.35869343100057,
+    "peak_rss_kib": 3322932,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe230/measure-final-frames",
+      "/var/tmp/kprog-tmp/aframe238/compact.bc",
+      "-stop-after=prologepilog",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  }
+]
