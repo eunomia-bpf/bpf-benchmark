@@ -1,0 +1,34 @@
+Arm64 copy-loop scalar interval evidence
+
+This completes arange137 at its diagnostic endpoint: the measured state proliferation and native instructions are recorded. The two arange136 captures had completed and uploaded after the interrupted predecessor. Both analysis markers and result archives were present. This task analyzes those captures, checks their identities and consults the retained verdict index. It performs zero captures, generation processes, claims or loads. Production source stays unchanged; no candidate is landed.
+
+The captured B come from unlanded source 21f5b3be1ed23485c2a8cd3fc0dc358d9120449e. Each SHA256 matches its retained arange134 object; each captured map context matches the original request context. Both use socktrack_map.max_entries=32000. manifest.json pins the archives, full-log digests, source commit, object identities and retained index keys. The guest kernel, verify-b identity and complete load context are in identity-1.json and identity-2.json. Read-only vindex lookup returns retained for both objects, with one original indexed load each. The ordinary arange135 verdicts remain attached to their B and source commit.
+
+The representative post-3JT6pR is refused at B19722 after 16777217 processed instructions, with stack depth 488. The added-pair representative post-fSeJSO is refused at B37661 after 16777217 processed instructions, with stack depth 424. terminal-1.log and terminal-2.log are the last 80 lines of the diagnostic captures; vlog.tsv records their summaries. The diagnostic captures preserve the processing-limit result and add state-distribution evidence.
+
+Each rotating log retains 1073741823 bytes. The counts below describe that retained window, with only allocation-id numbers normalized. Numeric intervals, offsets and tag values remain exact. Counts are per-instruction token observations, rather than counts of complete checker states. evidence-1.json.gz and evidence-2.json.gz contain all counted token distributions without truncating to the first 128 variants.
+
+| Request | Emitted instruction | Visits | Observed variants | Native correspondence |
+| --- | --- | ---: | ---: | --- |
+| post-3JT6pR | B19709, R8 copied to R3 | 14356 | 31 counter values, 0 through 240 by 8 | Copy counter advanced at P0xba8 |
+| post-3JT6pR | B19720, R7 &= 248 | 13661 | 1 scalar interval, 0..248 with low 3 bits clear | P0xb98, and w10,w9,#0xf8 |
+| post-3JT6pR | B19721, R1 = fp-320 | 13661 | 213 saved scalar-offset intervals | Scalar live range adjacent to the P0xb98 copy lowering |
+| post-3JT6pR | B19722, R5 = fp-152 | 13661 | 1 completed scalar token | P0xb98 stopping instruction |
+| post-3JT6pR | B19724, R0 = fp-432 | 13660 | 1 value, 0 | Materialized scalar tag in the same lowering |
+| post-fSeJSO | B37657, R1 = fp-344 | 1966 | 492 copy-length intervals | P0x3588, bit-zero tail condition for W24 |
+| post-fSeJSO | B37661, R1 = fp-352 | 493 | 1 completed tag value, 0 | P0x352c, X24 scalar-tag selector |
+| post-fSeJSO | B37664, R1 = fp-312 | 492 | 1 tag value, 1 | P0x352c, X29 ABI-tag selector |
+| post-fSeJSO | B37668, R2 = fp-344 | 491 | 491 copy-length intervals | P0x352c, X24 operand |
+| post-fSeJSO | B37669/B37670, sum and spill to fp-240 | 491 each | 491 sum intervals | P0x352c, add x29,x24,x29 |
+
+The representative capture contains 586783 instruction visits over 2775 instruction indices. Its most visited instruction is B19709 with 14356 visits. The adjacent native instructions are P0xb9c ldr x12,[x2,x11], P0xba0 str x12,[x0,x11], P0xba4 add x12,x11,#16, P0xba8 add x11,x11,#8, P0xbac cmp x12,x8 and P0xbb0 b.ls P0xb9c. The fp-320 distributions include 3904..3911 and 4024..4031, and a signed -32..3855 interval. The terminal scalar/tag reloads themselves have one normalized value, while the saved-offset and native counter live ranges carry the measured variation.
+
+The pair capture contains 764643 instruction visits over 899 instruction indices. W24 is refined by the native stride-eight loop: P0x3504 advances W8 by 8, P0x3508 computes W9+16, P0x350c compares W9 with W24, P0x3510 advances W9, and P0x3514 branches back to P0x34fc. The tail at P0x3588 tests W24 bit zero. At B37657 the distributions contain the broad 0..4094 interval and 491 narrower bands: 0..15, 16..23, and successive eight-byte bands through 3928..3935. Those 491 narrower bands reach the X24 operand at B37668 and produce 491 X29 sum intervals at B37669/B37670. The incoming X29 scalar payload at B37667 has one normalized interval, 3..12279. Both tag selectors have one observed value throughout the captured visits. This identifies scalar interval enumeration through the copy loop and its following addition as the measured lowering issue; the tag selectors at the stopping instruction do not vary in the retained window.
+
+The native disassemblies use trusted_arm64.proof.o, whose entry function starts at .text+0, so printed offsets are native P offsets directly. The earlier full native-object offsets were .text+0x4710 and .text+0x41e0; the predecessor's relocated mappings remain recorded. The analysis also records BTF/DWARF attribution and static stores to the relevant spills. BTF source associations follow compiler debug locations; the explicit native disassembly establishes the native loop sequence.
+
+Counts on landed source remain Tetragon 0/17 -> 0/17 and Tracee 1/6 -> 1/6 in this cohort. The coordinator-reported census remains Tracee 139/169 and all applications 263/349; no census refresh ran. post-7d0EC6 keeps its own original-context refusal and post-pzCbRM keeps the original indexed cross-request refusal. Earlier accepted requests retain their verdicts without regeneration or load.
+
+Exact next step: create a fresh task worktree on current master and restore the relevant 21f5b3be1e candidate delta while retaining independent changes. Trace fp-320's saved scalar-offset live range through the native minimum/subtraction and copy-store bounds, and W24/fp-344 through the P0x34fc loop. Inspect the existing forward stride-eight counted-region matcher: it currently requires an immediate upper-bound comparison on the same bound register with no intervening writes. Establish the corresponding derived minimum bound and all native loop entries before extending that lowering. Preserve the original iteration count, memory operations, flag effects, tail conditions and value intervals. Then generate only still-refused named requests, compare with bsame.py, claim eligible changed B, take one first load each in a 16 GiB guest, and land on a named gain. These retained B need no further diagnostic or verdict load.
+
+All analysis processes finished. The predecessor's recorded upload-service PID no longer exists after the reboot; no predecessor process was stopped. No background work remains for arange137. The task worktree contains only receipt analysis, which is saved under the raw receipt directory before it is dropped. No timing or paper work ran.

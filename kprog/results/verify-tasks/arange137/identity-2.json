@@ -1,0 +1,118 @@
+{
+  "diagnostic": true,
+  "indexed_verdict_unchanged": true,
+  "source_commit": "21f5b3be1ed23485c2a8cd3fc0dc358d9120449e",
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+  "log_level": 6,
+  "capacity": 1073741823,
+  "Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+  "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+  "B_sha256": "3a8de6fcf2a65140698f8c4e3f61d5b19d386fe05804eac1b715444f5f4204cd",
+  "context": {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+    "app": "tetragon",
+    "prog_type": 2,
+    "maps": [
+      {
+        "name": "CONFIG_ITER_NUM",
+        "map_type": 2,
+        "key_size": 4,
+        "value_size": 2,
+        "max_entries": 1,
+        "map_flags": 1152,
+        "value_offset": 0
+      },
+      {
+        "name": "buffer_heap_map",
+        "map_type": 6,
+        "key_size": 4,
+        "value_size": 4352,
+        "max_entries": 1,
+        "map_flags": 0,
+        "value_offset": null
+      },
+      {
+        "name": "config_map",
+        "map_type": 2,
+        "key_size": 4,
+        "value_size": 736,
+        "max_entries": 1,
+        "map_flags": 0,
+        "value_offset": null
+      },
+      {
+        "name": "execve_map",
+        "map_type": 1,
+        "key_size": 4,
+        "value_size": 896,
+        "max_entries": 32768,
+        "map_flags": 0,
+        "value_offset": null
+      },
+      {
+        "name": "fdinstall_map",
+        "map_type": 9,
+        "key_size": 16,
+        "value_size": 4104,
+        "max_entries": 1,
+        "map_flags": 0,
+        "value_offset": null
+      },
+      {
+        "name": "process_call_heap",
+        "map_type": 6,
+        "key_size": 4,
+        "value_size": 25632,
+        "max_entries": 1,
+        "map_flags": 0,
+        "value_offset": null
+      },
+      {
+        "name": "retkprobe_calls",
+        "map_type": 3,
+        "key_size": 4,
+        "value_size": 4,
+        "max_entries": 13,
+        "map_flags": 0,
+        "value_offset": null
+      },
+      {
+        "name": "retprobe_map",
+        "map_type": 1,
+        "key_size": 16,
+        "value_size": 24,
+        "max_entries": 1024,
+        "map_flags": 0,
+        "value_offset": null
+      },
+      {
+        "name": "socktrack_map",
+        "map_type": 9,
+        "key_size": 8,
+        "value_size": 16,
+        "max_entries": 32000,
+        "map_flags": 0,
+        "value_offset": null
+      },
+      {
+        "name": "tg_ipv6_ext_heap",
+        "map_type": 6,
+        "key_size": 4,
+        "value_size": 8,
+        "max_entries": 1,
+        "map_flags": 0,
+        "value_offset": null
+      }
+    ],
+    "globals": {
+      "CONFIG_ITER_NUM": "01",
+      "PARENTS_MAP_ENABLED": "00"
+    },
+    "inner_shapes": {},
+    "expected_attach_type": 0,
+    "attach_btf_id": 0,
+    "simulator_program": "trusted_arm64_arm64_sim_xdp",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+  },
+  "log_bytes": 1073741823
+}

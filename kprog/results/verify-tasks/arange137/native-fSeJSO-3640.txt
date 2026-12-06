@@ -1,0 +1,31 @@
+
+/workspaces/kprog-raw/arange134/gen/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/trusted_arm64.proof.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000003640 <generic_retkprobe_event+0x3640>:
+    3640:	f8294808 	str	x8, [x0, w9, uxtw]
+    3644:	11002128 	add	w8, w9, #0x8
+    3648:	11004129 	add	w9, w9, #0x10
+    364c:	6b19013f 	cmp	w9, w25
+    3650:	2a0803e9 	mov	w9, w8
+    3654:	54ffff49 	b.ls	363c <generic_retkprobe_event+0x363c>  // b.plast
+    3658:	371002b9 	tbnz	w25, #2, 36ac <generic_retkprobe_event+0x36ac>
+    365c:	37080319 	tbnz	w25, #1, 36bc <generic_retkprobe_event+0x36bc>
+    3660:	36000079 	tbz	w25, #0, 366c <generic_retkprobe_event+0x366c>
+    3664:	38684849 	ldrb	w9, [x2, w8, uxtw]
+    3668:	38284809 	strb	w9, [x0, w8, uxtw]
+    366c:	8b1d033d 	add	x29, x25, x29
+    3670:	b400009c 	cbz	x28, 3680 <generic_retkprobe_event+0x3680>
+    3674:	f94017e8 	ldr	x8, [sp, #40]
+    3678:	eb08039c 	subs	x28, x28, x8
+    367c:	54fe6100 	b.eq	29c <generic_retkprobe_event+0x29c>  // b.none
+    3680:	f94077e8 	ldr	x8, [sp, #232]
+    3684:	f100151f 	cmp	x8, #0x5
+    3688:	54fe60a0 	b.eq	29c <generic_retkprobe_event+0x29c>  // b.none
+    368c:	b10142c2 	adds	x2, x22, #0x50
+    3690:	54000204 	b.mi	36d0 <generic_retkprobe_event+0x36d0>  // b.first
+    3694:	9101e3e0 	add	x0, sp, #0x78
+    3698:	52800201 	mov	w1, #0x10                  	// #16
+    369c:	94000000 	bl	0 <bpf_probe_read_user>
