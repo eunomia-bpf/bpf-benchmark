@@ -1,0 +1,59 @@
+{
+  "source_commit": "6e388868b09135bfe38ba3e7321a35328472fadb",
+  "initial_diagnostics": 14,
+  "initial_modules": 6,
+  "focused": {
+    "mov-view": 0,
+    "cnt-path": 0,
+    "half-pointer": 0,
+    "next-sequence": 0,
+    "uaddlv-vector": 0,
+    "caller-tables": 0
+  },
+  "full_check": {
+    "state": "completed",
+    "pid": 783792,
+    "exit": 2,
+    "diagnostics": [
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateNative.lean:118:16: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64MovKeepCall.lean:71:16: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64UaddlvPath.lean:26:4: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64UaddlvPath.lean:36:4: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "error: KProgFormal/ClightRefinement/Arm64UaddlvPath.lean:126:46: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataRead.lean:62:111: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataRead.lean:68:53: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataRead.lean:63:8: maximum recursion depth has been reached",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataRead.lean:125:49: Unknown identifier `select_env`",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataRead.lean:126:4: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataRead.lean:128:68: Unknown identifier `select_env`",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataRead.lean:129:10: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataRead.lean:132:2: (deterministic) timeout at `\u00abtactic execution\u00bb`, maximum number of heartbeats (200000) has been reached",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean:39:17: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean:39:17: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean:41:43: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean:40:8: Not a definitional equality: the left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean:198:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean:205:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean:210:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean:285:4: 'change' tactic failed, pattern"
+    ],
+    "first_failure": "error: KProgFormal/ClightRefinement/Arm64MovImmediateNative.lean:118:16: Application type mismatch: The argument",
+    "other_errors": [
+      "error: build failed"
+    ],
+    "modules": {
+      "KProgFormal/ClightRefinement/Arm64MovImmediateNative": 1,
+      "KProgFormal/ClightRefinement/Arm64MovKeepCall": 1,
+      "KProgFormal/ClightRefinement/Arm64UaddlvPath": 3,
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataRead": 8,
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites": 8
+    }
+  },
+  "theorem_names_preserved": true,
+  "theorem_count": 47,
+  "production_lines_changed": 0,
+  "generated_B": 0,
+  "comparisons": 0,
+  "loads": 0,
+  "timing_runs": 0
+}
