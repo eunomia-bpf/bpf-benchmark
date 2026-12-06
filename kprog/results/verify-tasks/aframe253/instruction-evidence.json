@@ -1,0 +1,220 @@
+{
+  "source_commit": "b3c8a9b8a991c645f905344b395b481195505bb3",
+  "groups": [
+    {
+      "requests": [
+        "arm64_qemu_corpus_19700101_000002_713901-post-5BycZy",
+        "arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s",
+        "arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ",
+        "arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3",
+        "arm64_qemu_corpus_19700101_000002_713901-post-XNsb6b",
+        "arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv"
+      ],
+      "B_instruction": 9686,
+      "P": "/* 0x1fcc: ldrb w9, [x24, w8, uxtw] */",
+      "map": "task_info_map",
+      "map_value_bytes": 200,
+      "base_offset": 152,
+      "copy_offset": 48,
+      "read_bytes": 1
+    },
+    {
+      "requests": [
+        "arm64_qemu_corpus_19700101_000002_713901-post-zxouP5"
+      ],
+      "B_instruction": 15102,
+      "P": "/* 0x1e90: ldrb w9, [x23, w8, uxtw] */",
+      "map": "task_info_map",
+      "map_value_bytes": 200,
+      "base_offset": 152,
+      "copy_offset": 48,
+      "read_bytes": 1
+    }
+  ],
+  "observations": [
+    {
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-5BycZy",
+      "B": "/workspaces/kprog-raw/aframe239/candidate-gen/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy/trusted_arm64.bpf.o",
+      "source_commit": "b3c8a9b8a991c645f905344b395b481195505bb3",
+      "log": "/workspaces/kprog-raw/aframe239/results/aframe239-000/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy.log.gz",
+      "B_instruction": 9686,
+      "anchor": {
+        "offset": 9639,
+        "file": "/var/tmp/kprog-tmp/aframe239/arm64_qemu_corpus_19700101_000002_713901-post-5BycZy/cache/.build-a2b55d96834151826a09baff8c9b9b90d5589e7b0d0f83dafd501c60b1e00817-5ayw6ugm/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 26318,
+        "matches": true,
+        "P": "/* 0x1fcc: ldrb w9, [x24, w8, uxtw] */"
+      },
+      "instruction_context": [
+        "9671: (54) w5 &= 255                  ; R5=6",
+        "9672: (26) if w5 > 0x6 goto pc+4      ; R5=6",
+        "9673: (b4) w1 = 1                     ; R1=1",
+        "9674: (6c) w1 <<= w5                  ; R1=64 R5=6",
+        "9675: (54) w1 &= 108                  ; R1=64",
+        "9676: (56) if w1 != 0x0 goto pc+8     ; R1=64",
+        "9685: (0f) r3 += r2                   ; R2=48 R3=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+        "9686: (71) r1 = *(u8 *)(r3 +0)",
+        "invalid access to map value, value_size=200 off=200 size=1"
+      ]
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s",
+      "B": "/workspaces/kprog-raw/aframe239/candidate-gen/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s/trusted_arm64.bpf.o",
+      "source_commit": "b3c8a9b8a991c645f905344b395b481195505bb3",
+      "log": "/workspaces/kprog-raw/aframe239/results/aframe239-000/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s.log.gz",
+      "B_instruction": 9686,
+      "anchor": {
+        "offset": 9639,
+        "file": "/var/tmp/kprog-tmp/aframe239/arm64_qemu_corpus_19700101_000002_713901-post-7Qnv2s/cache/.build-f02248ff6bc4b3e536d916efd5cfcd4baec7b67d7d68bdf60d89ba8304cbadab-askw7zlb/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 26318,
+        "matches": true,
+        "P": "/* 0x1fcc: ldrb w9, [x24, w8, uxtw] */"
+      },
+      "instruction_context": [
+        "9671: (54) w5 &= 255                  ; R5=6",
+        "9672: (26) if w5 > 0x6 goto pc+4      ; R5=6",
+        "9673: (b4) w1 = 1                     ; R1=1",
+        "9674: (6c) w1 <<= w5                  ; R1=64 R5=6",
+        "9675: (54) w1 &= 108                  ; R1=64",
+        "9676: (56) if w1 != 0x0 goto pc+8     ; R1=64",
+        "9685: (0f) r3 += r2                   ; R2=48 R3=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+        "9686: (71) r1 = *(u8 *)(r3 +0)",
+        "invalid access to map value, value_size=200 off=200 size=1"
+      ]
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ",
+      "B": "/workspaces/kprog-raw/aframe239/candidate-gen/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/trusted_arm64.bpf.o",
+      "source_commit": "b3c8a9b8a991c645f905344b395b481195505bb3",
+      "log": "/workspaces/kprog-raw/aframe239/results/aframe239-000/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ.log.gz",
+      "B_instruction": 9686,
+      "anchor": {
+        "offset": 9639,
+        "file": "/var/tmp/kprog-tmp/aframe239/arm64_qemu_corpus_19700101_000002_713901-post-Fa3tiZ/cache/.build-0b630d29cdfb4751cc64feea7ccce70daf7df06459af9e05319cf8421fe9621c-_ti2_ru3/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 26318,
+        "matches": true,
+        "P": "/* 0x1fcc: ldrb w9, [x24, w8, uxtw] */"
+      },
+      "instruction_context": [
+        "9671: (54) w5 &= 255                  ; R5=6",
+        "9672: (26) if w5 > 0x6 goto pc+4      ; R5=6",
+        "9673: (b4) w1 = 1                     ; R1=1",
+        "9674: (6c) w1 <<= w5                  ; R1=64 R5=6",
+        "9675: (54) w1 &= 108                  ; R1=64",
+        "9676: (56) if w1 != 0x0 goto pc+8     ; R1=64",
+        "9685: (0f) r3 += r2                   ; R2=48 R3=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+        "9686: (71) r1 = *(u8 *)(r3 +0)",
+        "invalid access to map value, value_size=200 off=200 size=1"
+      ]
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3",
+      "B": "/workspaces/kprog-raw/aframe239/candidate-gen/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3/trusted_arm64.bpf.o",
+      "source_commit": "b3c8a9b8a991c645f905344b395b481195505bb3",
+      "log": "/workspaces/kprog-raw/aframe239/results/aframe239-000/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3.log.gz",
+      "B_instruction": 9686,
+      "anchor": {
+        "offset": 9639,
+        "file": "/var/tmp/kprog-tmp/aframe239/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3/cache/.build-0b024408606696bab7df666bab8988cf35aed65a2209c2195036a304362b7958-umqu7otr/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 26318,
+        "matches": true,
+        "P": "/* 0x1fcc: ldrb w9, [x24, w8, uxtw] */"
+      },
+      "instruction_context": [
+        "9671: (54) w5 &= 255                  ; R5=6",
+        "9672: (26) if w5 > 0x6 goto pc+4      ; R5=6",
+        "9673: (b4) w1 = 1                     ; R1=1",
+        "9674: (6c) w1 <<= w5                  ; R1=64 R5=6",
+        "9675: (54) w1 &= 108                  ; R1=64",
+        "9676: (56) if w1 != 0x0 goto pc+8     ; R1=64",
+        "9685: (0f) r3 += r2                   ; R2=48 R3=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+        "9686: (71) r1 = *(u8 *)(r3 +0)",
+        "invalid access to map value, value_size=200 off=200 size=1"
+      ]
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-XNsb6b",
+      "B": "/workspaces/kprog-raw/aframe239/candidate-gen/arm64_qemu_corpus_19700101_000002_713901-post-XNsb6b/trusted_arm64.bpf.o",
+      "source_commit": "b3c8a9b8a991c645f905344b395b481195505bb3",
+      "log": "/workspaces/kprog-raw/aframe239/results/aframe239-000/arm64_qemu_corpus_19700101_000002_713901-post-NgKbN3.log.gz",
+      "B_instruction": 9686,
+      "anchor": {
+        "offset": 9639,
+        "file": "/var/tmp/kprog-tmp/aframe239/arm64_qemu_corpus_19700101_000002_713901-post-XNsb6b/cache/.build-4a0c6e047da806a1d0e18fef5dd537d12ed564122db99f628c3ad423064506b9-5myyu0o4/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 26318,
+        "matches": true,
+        "P": "/* 0x1fcc: ldrb w9, [x24, w8, uxtw] */"
+      },
+      "instruction_context": [
+        "9671: (54) w5 &= 255                  ; R5=6",
+        "9672: (26) if w5 > 0x6 goto pc+4      ; R5=6",
+        "9673: (b4) w1 = 1                     ; R1=1",
+        "9674: (6c) w1 <<= w5                  ; R1=64 R5=6",
+        "9675: (54) w1 &= 108                  ; R1=64",
+        "9676: (56) if w1 != 0x0 goto pc+8     ; R1=64",
+        "9685: (0f) r3 += r2                   ; R2=48 R3=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+        "9686: (71) r1 = *(u8 *)(r3 +0)",
+        "invalid access to map value, value_size=200 off=200 size=1"
+      ]
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv",
+      "B": "/workspaces/kprog-raw/aframe239/candidate-gen/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv/trusted_arm64.bpf.o",
+      "source_commit": "b3c8a9b8a991c645f905344b395b481195505bb3",
+      "log": "/workspaces/kprog-raw/aframe239/results/aframe239-001/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv.log.gz",
+      "B_instruction": 9686,
+      "anchor": {
+        "offset": 9639,
+        "file": "/var/tmp/kprog-tmp/aframe239/arm64_qemu_corpus_19700101_000002_713901-post-hy9rXv/cache/.build-4bd5d2a5c039d29be1542ea3c2864c53cc62aead148fba15987b6ace2558db4b-2lzvmrfv/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X24, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 26318,
+        "matches": true,
+        "P": "/* 0x1fcc: ldrb w9, [x24, w8, uxtw] */"
+      },
+      "instruction_context": [
+        "9671: (54) w5 &= 255                  ; R5=6",
+        "9672: (26) if w5 > 0x6 goto pc+4      ; R5=6",
+        "9673: (b4) w1 = 1                     ; R1=1",
+        "9674: (6c) w1 <<= w5                  ; R1=64 R5=6",
+        "9675: (54) w1 &= 108                  ; R1=64",
+        "9676: (56) if w1 != 0x0 goto pc+8     ; R1=64",
+        "9685: (0f) r3 += r2                   ; R2=48 R3=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+        "9686: (71) r1 = *(u8 *)(r3 +0)",
+        "invalid access to map value, value_size=200 off=200 size=1"
+      ]
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-zxouP5",
+      "B": "/workspaces/kprog-raw/aframe239/candidate-gen/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/trusted_arm64.bpf.o",
+      "source_commit": "b3c8a9b8a991c645f905344b395b481195505bb3",
+      "log": "/workspaces/kprog-raw/aframe239/results/aframe239-001/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5.log.gz",
+      "B_instruction": 15102,
+      "anchor": {
+        "offset": 15069,
+        "file": "/var/tmp/kprog-tmp/aframe239/arm64_qemu_corpus_19700101_000002_713901-post-zxouP5/cache/.build-e582b4317a2caec95bf3ce267d572a1000463c6849e4a5df0b7c4feaef683102-f4lcdvu2/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X23, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 25331,
+        "matches": true,
+        "P": "/* 0x1e90: ldrb w9, [x23, w8, uxtw] */"
+      },
+      "instruction_context": [
+        "15087: (bc) w3 = w7                   ; R3=6 R7=6",
+        "15088: (26) if w7 > 0x6 goto pc+4     ; R7=6",
+        "15089: (b4) w1 = 1                    ; R1=1",
+        "15090: (6c) w1 <<= w3                 ; R1=64 R3=6",
+        "15091: (54) w1 &= 108                 ; R1=64",
+        "15092: (56) if w1 != 0x0 goto pc+8    ; R1=64",
+        "15101: (0f) r8 += r2                  ; R2=48 R8=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+        "15102: (71) r1 = *(u8 *)(r8 +0)",
+        "invalid access to map value, value_size=200 off=200 size=1"
+      ]
+    }
+  ],
+  "lowering": "ARM64_SIM_TAG_RODATA_ADDR selected arm64_sim_bpf_probe_read_into; the checker received an unrestricted scalar for the immutable table load at P0x1dbc (six-request group).",
+  "candidate": "d7844ef446 preserves exact readonly bytes, offsets, widths and ordinary memory operations at other addresses."
+}
