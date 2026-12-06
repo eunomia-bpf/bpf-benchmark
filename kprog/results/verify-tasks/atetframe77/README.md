@@ -1,0 +1,11 @@
+# atetframe77: retain the named verdict and capture its frame allocation
+
+The completed post-BZEDvA generation at `43acc8c4c9` has the same executable program and load inputs as the retained B at `704b3db24c`. `predecessor-bsame.txt` records the comparison and `baseline-lookup.json` records the indexed refusal. This task made zero claims and zero checker loads. The retained verdict remains refused at B290402, a store at fp-520 associated with native P0x1470, after 56,311 processed instructions. `baseline-frame-accesses.json` independently records 1,578 direct accesses below fp-512 and a minimum offset of fp-528.
+
+Tetragon retained acceptance counts stay 0/1 for the named request and 0/16 for the frame group. The other fifteen requests and other applications received zero generation and zero loads. No production change landed.
+
+The completed atetframe75 generation removed its scratch MIR. `gen.py` removes the request scratch directory after copying the published artifacts; `trusted_service.py` uses a temporary build directory that is also removed on completion. The new inspection generation uses the worktree's unmodified `gen.py` through `generate-preserve.py`, which suppresses only final scratch cleanup in this diagnostic process. `capture_mir.py` copies stable temporary MIR products before the child process removes them. This preserves compiler intermediates for analysis without changing the compiler source. The generation is for frame inspection; its B is compared with the preceding B and gets no repeated load.
+
+`finish_inspection.py` runs a bsame comparison and `inspect_frame.py` after generation completes. The diagnostic records each frame object's size, placement, first/last reference and reference blocks, emits the actual interference graph, and evaluates the predecessor's interference-preserving recoloring routine. Reference ranges are recorded as references, not claimed to be lifetime endpoints. The diagnostic has not yet produced its frame summary at receipt time. Production placement and lifetime corrections remain the next step.
+
+`result.md` records running PIDs, expected finish, artifact paths, the worktree TTL and the exact continuation. Raw output is retained under `/workspaces/kprog-raw/atetframe77/`. No guest load or Spark job was started.
