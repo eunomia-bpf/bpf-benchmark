@@ -1,0 +1,7 @@
+Preserve four-byte copy tail endpoint during native lowering
+
+Restore the unlanded scalar endpoint chain from 6be484c958. Its B at P0x1224 retains a refusal for a four-byte read with source cursor interval 0..4096. Extend the all-path endpoint transfer proof to the four-byte tail: every reaching native state has the exact address base + 4092 - ((0 - remaining) & 3), with source starts 4089..4092. Finish this scalar subtraction before typed base addition and retain the original copy stores and loop.
+
+Follow kprog/docs/design.md: A once-verified, faithful (no-sanitization) ISA interpreter, specialized to P, turns "is P memory-safe?" into an eBPF program that the stock eBPF verifier accepts or rejects via its ordinary abstract-interpretation analysis.
+
+Validation: 2048 native tail cases, 49152 modular byte-address cases and eleven negative transfer cases pass. git diff --check passes.

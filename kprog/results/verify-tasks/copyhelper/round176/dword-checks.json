@@ -1,0 +1,40 @@
+{
+  "all_pass": true,
+  "negative_cases": [
+    "unknown-dword-entry",
+    "unknown-loop-entry",
+    "cursor-clobber",
+    "changed-count-construction",
+    "changed-loop-step",
+    "nonzero-initial-counter",
+    "changed-count-guard",
+    "partial-count-write",
+    "guard-flags-clobber",
+    "clobbered-dword-index",
+    "out-of-interval-address"
+  ],
+  "source_starts": {
+    "4089": 512,
+    "4090": 512,
+    "4091": 512,
+    "4092": 512
+  },
+  "modular_byte_cases": 49152,
+  "fact": {
+    "root": 4272,
+    "endpoint": 4092,
+    "cases": 2048,
+    "loops": [
+      4405
+    ],
+    "source": "X86_R15",
+    "residue_mask": 3,
+    "endpoints": [
+      4089,
+      4090,
+      4091,
+      4092
+    ],
+    "width": 32
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "log": "/workspaces/kprog-raw/copyhelper175/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "sha256": "994fccbab637734fa41b34ae72ff6f2e1c4ba5ae0f7e3af99dad2ec244784a4a",
+  "verdict": "refused",
+  "processed": 11132125,
+  "B": 14007,
+  "instructions": [
+    "14000: (bc) w7 = w6                   ; R6=256 R7=256",
+    "14001: (bc) w7 = w7                   ; R7=256",
+    "14002: (bc) w1 = w9                   ; R1=6 R9=6",
+    "14003: (54) w1 &= 255                 ; R1=6",
+    "14004: (56) if w1 != 0x6 goto pc+824          ; R1=6",
+    "14005: (bf) r1 = r7                   ; R1=256 R7=256",
+    "14006: (0f) r1 += r5                  ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=256,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) R5=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))",
+    "14007: (61) r1 = *(u32 *)(r1 +0)",
+    "invalid access to map value, value_size=4352 off=4352 size=4",
+    "R1 max value is outside of the allowed memory range"
+  ],
+  "native_P": "0x1224",
+  "native_instruction": "mov esi,DWORD PTR [r15+rdx*1]",
+  "source_commit": "6be484c958e77ac869c51ce47c0f67b368e112d4",
+  "cause": "The typed source cursor keeps variable offset 0..4096; adding the four-byte tail index 256 permits offset 4352 for a four-byte access. The exact native source tail starts 4089..4092 relative to the captured base.",
+  "relation": "4092 - ((0 - remaining) & 3)",
+  "bounded_source_starts": [
+    4089,
+    4090,
+    4091,
+    4092
+  ]
+}

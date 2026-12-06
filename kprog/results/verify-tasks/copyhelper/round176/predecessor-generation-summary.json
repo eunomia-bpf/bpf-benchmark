@@ -1,0 +1,239 @@
+[
+  {
+    "request": "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp",
+    "generation": "generated",
+    "source": "6be484c958e77ac869c51ce47c0f67b368e112d4",
+    "seconds": 114.8,
+    "object_sha256": "7d75df1372e6d095bb8375ec5bb5785fec527aba2780243157b3350fb2509ada",
+    "frames.json": {
+      ".text": 0,
+      "kprobe/trusted": 488
+    },
+    "context.json": {
+      "request": "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "config_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 736,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "fdinstall_map",
+          "map_type": 9,
+          "key_size": 16,
+          "value_size": 4104,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "retkprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "retprobe_map",
+          "map_type": 1,
+          "key_size": 16,
+          "value_size": 24,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "socktrack_map",
+          "map_type": 9,
+          "key_size": 8,
+          "value_size": 16,
+          "max_entries": 32000,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_ipv6_ext_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {},
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_x86_x86_sim_xdp",
+      "verify_b_sha256": "8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96"
+    },
+    "claim.txt": "{\"claimed\":true,\"key\":\"1ec548e481709129dfe10ea22b6a58103d2600374b8c73c39918007a4736f7a4\",\"match\":false,\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-fg2gAp\",\"task\":\"copyhelper175\",\"time\":\"2026-12-06T23:28:22.433002+00:00\"}",
+    "bsame.txt": "different: rel .relkprobe/trusted sec kprobe/trusted"
+  },
+  {
+    "request": "x86_kvm_corpus_20261201_164031_677736-post-vGBOlO",
+    "generation": "generated",
+    "source": "6be484c958e77ac869c51ce47c0f67b368e112d4",
+    "seconds": 121.0,
+    "object_sha256": "a57e4161c9cc87dc6d07f74906ebb2c7fc4cb3e62ba365f1664b4a9b0656657c",
+    "frames.json": {
+      ".text": 0,
+      "kprobe/trusted": 488
+    },
+    "context.json": {
+      "request": "x86_kvm_corpus_20261201_164031_677736-post-vGBOlO",
+      "app": "tetragon",
+      "prog_type": 2,
+      "maps": [
+        {
+          "name": "CONFIG_ITER_NUM",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 2,
+          "max_entries": 1,
+          "map_flags": 1152,
+          "value_offset": 0
+        },
+        {
+          "name": "buffer_heap_map",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 4352,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "config_map",
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 736,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "execve_map",
+          "map_type": 1,
+          "key_size": 4,
+          "value_size": 896,
+          "max_entries": 32768,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "fdinstall_map",
+          "map_type": 9,
+          "key_size": 16,
+          "value_size": 4104,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "process_call_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 25632,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "retkprobe_calls",
+          "map_type": 3,
+          "key_size": 4,
+          "value_size": 4,
+          "max_entries": 13,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "retprobe_map",
+          "map_type": 1,
+          "key_size": 16,
+          "value_size": 24,
+          "max_entries": 1024,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "socktrack_map",
+          "map_type": 9,
+          "key_size": 8,
+          "value_size": 16,
+          "max_entries": 32000,
+          "map_flags": 0,
+          "value_offset": null
+        },
+        {
+          "name": "tg_ipv6_ext_heap",
+          "map_type": 6,
+          "key_size": 4,
+          "value_size": 8,
+          "max_entries": 1,
+          "map_flags": 0,
+          "value_offset": null
+        }
+      ],
+      "globals": {
+        "CONFIG_ITER_NUM": "01",
+        "PARENTS_MAP_ENABLED": "00"
+      },
+      "inner_shapes": {},
+      "expected_attach_type": 0,
+      "attach_btf_id": 0,
+      "simulator_program": "trusted_x86_x86_sim_xdp",
+      "verify_b_sha256": "8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96"
+    },
+    "bsame.txt": "different: rel .relkprobe/trusted sec kprobe/trusted"
+  }
+]
