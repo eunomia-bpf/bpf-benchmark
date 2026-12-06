@@ -51,8 +51,8 @@ private noncomputable def updateExpr : CC.Expr :=
 
 theorem source : statement = .Ssequence pointer (.Ssequence (.Ssequence load copy) store) := rfl
 theorem pointer_source : pointer = .Sset ___tp__6 pointerExpr := rfl
-theorem load_source : load = .Sbuiltin (some _t'513) (.EF_vload .Mint64) [pointerTy] [address] := rfl
-theorem copy_source : copy = .Sset ___tv__6 (.Etempvar _t'513 (CC.tvolatile CC.tulong)) := rfl
+theorem load_source : load = .Sbuiltin (some _t'509) (.EF_vload .Mint64) [pointerTy] [address] := rfl
+theorem copy_source : copy = .Sset ___tv__6 (.Etempvar _t'509 (CC.tvolatile CC.tulong)) := rfl
 theorem store_source : store = .Sbuiltin none (.EF_vstore .Mint64)
     [pointerTy,CC.tvolatile CC.tulong] [address,updateExpr] := rfl
 
@@ -74,7 +74,7 @@ structure Store {m before : CC.Mem} (header : Storage m) (original : BitVec 64) 
 noncomputable def pointerEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) : CC.TempEnv :=
   le.set ___tp__6 (.Vptr (header.block 2) 0)
 noncomputable def loadEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (original : BitVec 64) : CC.TempEnv :=
-  (pointerEnv header le).set _t'513 (.Vlong original)
+  (pointerEnv header le).set _t'509 (.Vlong original)
 noncomputable def resultEnv {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (original : BitVec 64) : CC.TempEnv :=
   (loadEnv header le original).set ___tv__6 (.Vlong original)
 
@@ -217,7 +217,7 @@ by the original loop exit. Scalar0 clears byte2 of the actual tag word. -/
 theorem from_index {m before : CC.Mem} (header : Storage m) (le : CC.TempEnv)
     (original : BitVec 64)
     (writable : CC.Mem.validAccess before .Mint64 (header.block 2) 0 .Writable = true)
-    (index : le.get ___a64_stw_index__2 = some (.Vlong (16#64)))
+    (index : le.get ___a64_stw_tag_index__2 = some (.Vlong (16#64)))
     (tag : le.get ___a64_stw_tag__2 = some (.Vint (0#32)))
     (read : CC.Mem.load .Mint64 before (header.block 2) 0 = some (.Vlong original)) (k : CC.Cont) :
     ∃ result : Store (before := before) header original,
