@@ -1,0 +1,37 @@
+{
+  "candidate_predecessor": "4f7adb187c",
+  "candidate": "18be9cc8cabc75d331c0df8ed4b38f0cde0ede8b",
+  "requests": [
+    "post-fg2gAp",
+    "post-vGBOlO"
+  ],
+  "verdict": "refused",
+  "processed": 9968249,
+  "frame_bytes": 496,
+  "first_refusal_B": 17308,
+  "first_refusal_P": "0x1252",
+  "BTF_instruction_record": {
+    "B": 17302,
+    "file": "/var/tmp/kprog-tmp/copyhelper157/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-fccd2c68f77f9c1ae445451c086d2d79240cc93de6715f09cdaf2558da02d736-5rizsoqh/generated/trusted_x86.bpf.c",
+    "line": 3867,
+    "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RAX, 0, X86_WIDTH_8), 0ULL);",
+    "rendered_line": 3867,
+    "candidate_lines": [
+      3867
+    ],
+    "P": "0x1252"
+  },
+  "map_value_size": 4352,
+  "map_base_offset": 4086,
+  "index": 266,
+  "effective_offset": 4352,
+  "access_bytes": 1,
+  "native_instruction": "movzx ecx,BYTE PTR [r15+rax*1]",
+  "preceding_instruction": "mov eax,ecx",
+  "following_instruction": "mov BYTE PTR [rdi+rax*1],cl",
+  "classification": "The checker records an out-of-range read. No source-level safety conclusion is inferred from the rejected abstract state.",
+  "candidate_change": "Recognize the ordered byte copy after a distinct-register 32-bit normalization; retain native values, widths, order, recovery, and all checks.",
+  "source_mapping": "Nearest preceding BTF record B17302 matches unique reconstructed source line 3867 at native P0x1252.",
+  "verification_source": "4f7adb187c",
+  "log": "/workspaces/kprog-raw/copyhelper157/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz"
+}
