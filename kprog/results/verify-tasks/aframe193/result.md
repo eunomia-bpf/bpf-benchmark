@@ -1,5 +1,5 @@
 aframe193: diagnosed completed aframe190 pipeline; candidate fb54968fbceddd6d3dfb47aefdb4d3ec8d9e0237 remains saved and unlanded.
-Production changes: zero. Receipt commit: pending.
+Production changes: zero. Generation evidence commit: db00ad9657dfa16100bdd1d7d4fa83dc6681c883.
 Counts: Tracee post-HZ4h1r 0/1 -> 0/1; whole-application counts remain with the census.
 Candidate generation: LLVM out of memory in PromoteMemToReg/SROA under 6291456 KiB, opt-18 signal 6 after 213.6 seconds; no candidate B and no candidate frame measurement.
 Retained B at aa16b20cc85dd01d59865685080d5d5ba25441ab remains refused: B22095, processed 16777217, frame 480 B.
