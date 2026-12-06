@@ -1,0 +1,86 @@
+{
+  "selector": {
+    "load_P": "0x21b0",
+    "source": "r13d = *(u32 *)(r9 + (r10d & 0x3ff) + 4)",
+    "comparison_P": "0x235d",
+    "branch_P": "0x2361",
+    "branch_B": 38037,
+    "predicate": "r13d != 6",
+    "false_path": "AND at P0x2363, P0x2365, P0x2367",
+    "true_path": "OR at P0x236b, P0x236d, P0x236f"
+  },
+  "boolean_slots": [
+    {
+      "stack_offset": 64,
+      "store_P": "0x227b",
+      "load_P": "0x234d",
+      "load_B": 37952,
+      "flag_sources_P": [
+        "0x2250",
+        "0x2264",
+        "0x226d"
+      ],
+      "setcc_P": [
+        "0x2254",
+        "0x2266",
+        "0x2270"
+      ]
+    },
+    {
+      "stack_offset": 68,
+      "store_P": "0x22c2",
+      "load_P": "0x2351",
+      "load_B": 37979,
+      "flag_sources_P": [
+        "0x229d",
+        "0x22ab",
+        "0x22b4"
+      ],
+      "setcc_P": [
+        "0x22a1",
+        "0x22ad",
+        "0x22b7"
+      ]
+    },
+    {
+      "stack_offset": 72,
+      "store_P": "0x230a",
+      "load_P": "0x2355",
+      "flag_sources_P": [
+        "0x22e5",
+        "0x22f3",
+        "0x22fc"
+      ],
+      "setcc_P": [
+        "0x22e9",
+        "0x22f5",
+        "0x22ff"
+      ]
+    },
+    {
+      "stack_offset": 76,
+      "store_P": "0x2349",
+      "load_P": "0x2359",
+      "load_B": 38035,
+      "flag_sources_P": [
+        "0x232b",
+        "0x2337",
+        "0x233f"
+      ],
+      "setcc_P": [
+        "0x232f",
+        "0x2339",
+        "0x2341"
+      ]
+    }
+  ],
+  "initializers_P": [
+    "0x21ba",
+    "0x21c3",
+    "0x21e7",
+    "0x21ec"
+  ],
+  "join_P": "0x234d",
+  "final_zero_test_P": "0x2371",
+  "exit_branch_P": "0x2373"
+}

@@ -1,0 +1,7 @@
+Preserve cached scalar ranges across partial x86 stores
+
+Restore candidate 21fa46ce4a and retain an existing full scalar representative instead of reconstructing its unchanged bits from native byte storage before a partial scalar store. Other cache tags retain the original byte reconstruction, write, invalidation and lifetime behavior.
+
+Design conformance: kprog/docs/design.md step 2, simulator 在编译期针对这份数据做特化. The scalar representative remains equal to the native bytes throughout specialization and standard static checking.
+
+Evidence: xtetlimit58/diagnostic2/histogram.json B38005-B38035 records cached [0,1] and raw [0,4294967295] lanes joining before B38037/P0x2361. 26000 byte-replacement equivalence cases pass across widths, offsets and metadata tags.
