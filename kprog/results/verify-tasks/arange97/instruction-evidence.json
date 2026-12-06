@@ -1,0 +1,45 @@
+{
+  "source_commit": "44acc5696bd21b681327a10145b2588813623409",
+  "verify_source_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+  "object_sha256": "be4cd711fef4118955d385929d0416ca6d2f8e185b1997f16d1e0263d43983a2",
+  "diagnostic_only": true,
+  "ordinary_loads": 0,
+  "indexed_verdict_unchanged": true,
+  "captured_instruction_visits": 690261,
+  "distinct_instructions": 2058,
+  "tag_histogram": {
+    "B152595_fp-216": {
+      "6": 2406
+    },
+    "B152596_R2": {
+      "6": 2406
+    }
+  },
+  "live_saved_id_histogram": {
+    "distinct_ids": 1622,
+    "shared_id": 783
+  },
+  "saved_reload_shared_ids": 2405,
+  "subtraction_fields": {
+    "R3": {
+      "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 1622,
+      "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))": 783
+    },
+    "R4": {
+      "scalar(smin=0xffffffff00000001,smax=0xffffffff)": 1622,
+      "scalar(smin=0xffffffff00000002,smax=0xfffffffe)": 783
+    }
+  },
+  "count_selection_visits": {
+    "151632": 91,
+    "151637": 91,
+    "151638": 91,
+    "151646": 273,
+    "151687": 273
+  },
+  "last_captured_instruction": 152602,
+  "capture": "/workspaces/kprog-raw/arange97/diagnostic/full-state.log.gz",
+  "capture_sha256": "59dfbb6505e4dbed7830852a6fb44d38eb60377d9f73875ad9e9577044bc61fd",
+  "scope": "Counts describe the captured suffix, not the complete checker run; scalar ID distinction does not establish numerical inequality."
+}

@@ -1,0 +1,35 @@
+{
+  "source_commit": "44acc5696bd21b681327a10145b2588813623409",
+  "request": "post-3JT6pR",
+  "adjacent_B": [
+    152606,
+    152607
+  ],
+  "histogram": {
+    "distinct_ids": 1622,
+    "shared_id": 783
+  },
+  "samples": [
+    {
+      "live_R5": "scalar(id=568529,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "saved_fp304": "scalar(id=568541,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "relation": "distinct_ids"
+    },
+    {
+      "live_R5": "scalar(id=568529,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "saved_fp304": "scalar(id=568551,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "relation": "distinct_ids"
+    },
+    {
+      "live_R5": "scalar(id=568529,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "saved_fp304": "scalar(id=568554,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "relation": "distinct_ids"
+    },
+    {
+      "live_R5": "scalar(id=568529,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "saved_fp304": "scalar(id=568000,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "relation": "distinct_ids"
+    }
+  ],
+  "interpretation": "Adjacent executed records only: B152606 copies R5 to R4, then B152607 reads fp-304 without changing R5/R4. Counts describe the captured suffix; distinct scalar IDs alone do not prove numerical inequality."
+}
