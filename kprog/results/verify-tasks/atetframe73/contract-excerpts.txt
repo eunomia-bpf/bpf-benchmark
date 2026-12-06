@@ -1,0 +1,245 @@
+
+kprog/docs/design.md:130-139
+130: 
+131: NativeBPF 按内核自己的顺序处理一个扩展。内核里,verifier 先检查字节码,检查通过后在装载时补全并翻译:`do_misc_fixups` 把 array/hash 的 map 查找和部分 helper 内联成直接访存,JIT 翻译成机器码。NativeBPF 同样三步:
+132: 
+133: 1. **生成时优化**:应用的原样源码用正常的编译 flag 编成原生程序 P。产出者是谁都可以,结果交给第 2 步检查。
+134: 2. **验证**:受保护的 service 把忠实解释器 `I` 特化到 P,得到一份 C 源码(sim C,P 的指令和冻结的 .rodata 都是 `static const`),编成直线 eBPF `B_{I,P}`,交 stock verifier 检查。
+135: 3. **链接时优化(LTO)**:verifier 接受后,对同一份被检查过的程序做链接和整体优化:链接器绑定 map 地址、helper 和重定位,就地内联 map 查找和 helper(对应 `do_misc_fixups`),折叠冻结的 .rodata,编译器整体优化后编成原生代码(对应 JIT)。
+136: 
+137: 验证之后对代码的全部变换就是 LTO。执行的代码来自第 2 步被检查过的同一份程序;verify(B) 与 faithful(I,P) 给出 P 安全(见[安全性论证](#安全性论证)),LTO 保持语义,所以执行的原生代码同样安全。LTO 的链接器和编译器在 TCB 里,地位对应普通 eBPF 在验证之后信任的 `do_misc_fixups` 和 JIT。
+138: 
+139: (运营者 2026-11-28,对这里原来的“两种配置并存,由运行时开关选择,评估分别报告”:“我们的 LTO 本身是和 kernel 实现的优化一致的, 并么有额外的 LTO, 所以这个删掉.”)
+
+kprog/docs/design.md:769-780
+769: ```text
+770: NativeBPF executes the user's native program P as native code after link-time
+771: optimization (LTO). The eBPF artifact is never executed — it is only what the verifier analyzes. A once-verified, faithful
+772: (no-sanitization) ISA interpreter, specialized to P, turns "is P memory-safe?"
+773: into an eBPF program that the stock eBPF verifier accepts or rejects via its
+774: ordinary abstract-interpretation analysis. Verifier acceptance, combined with the
+775: interpreter's faithful equivalence to the ISA, certifies that running P natively
+776: stays within eBPF's memory/pointer/control-flow policy. The eBPF verifier is
+777: reused as an off-the-shelf safety checker (not a proof checker — nothing is
+778: carried or certificate-checked); after verification the only change to the code
+779: is LTO, which preserves its semantics.
+780: ```
+
+kprog/formal/KProgFormal/ClightRefinement/Arm64Registers.lean:5-9
+5: 
+6: /-- Physical origins for abstract Clight pointer blocks. None means unbound,
+7: not address zero. Establishing the map from a producer/native invocation and
+8: relating its ranges/permissions to native memory are separate obligations. -/
+9: abbrev PointerOrigins := CC.Block → Option (BitVec 64)
+
+kprog/formal/KProgFormal/ClightRefinement/Arm64Registers.lean:21-28
+21: /-- Representation of a defined 64-bit union value. Scalar bits retain their
+22: value; pointers require an explicit block origin plus the full offset. Other
+23: Clight value forms, including undef, are not given invented native bits. -/
+24: def ValueRep (addresses : PointerOrigins) : CC.Val → BitVec 64 → Prop
+25:   | .Vlong bits, word => word = bits
+26:   | .Vptr block offset, word =>
+27:     ∃ base, addresses block = some base ∧ word = base + offset.setWidth 64
+28:   | _, _ => False
+
+kprog/formal/KProgFormal/Reference/Provenance.lean:14-30
+14: 
+15: /-- Actual same-invocation origins from the entry ABI, not guessed addresses. -/
+16: structure Origins where
+17:   stack : Word
+18:   returnAddress : Word
+19: 
+20: /-- All256 byte tags,31 GPRs, distinct SP and the entire external machine. -/
+21: structure State where
+22:   raw : Reference.AArch64.State
+23:   tags : Reference.AArch64.Gpr → Byte
+24: 
+25: /-- ARM64_SIM_L_MATERIALIZE: STACK4 and RETURN10 use distinct origins. Other
+26: byte tags already carry their numeric bits. PC/labels are bound separately. -/
+27: def materialize (origins : Origins) (word : Word) (tag : Byte) : Word :=
+28:   if tag = 4 then word + origins.stack
+29:   else if tag = 10 then word + origins.returnAddress else word
+30: 
+
+kprog/formal/KProgFormal/ClightRefinement/Arm64PointerValueFrame.lean:98-113
+98: /-- The selected raw Clight value, including a pointer, represents the mature
+99: native register value through the same explicit address binding as the reader. -/
+100: theorem ValueResult.gpr_update {m before after : CC.Mem} {entry : HeaderLocal m}
+101:     {storage : Storage m before entry} {i : Fin 31} {value : CC.Val} {tag : BitVec 8}
+102:     (result : ValueResult storage i value tag after)
+103:     (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Provenance.AArch64.Origins)
+104:     (s : Reference.AArch64.State) (raw : BitVec 64)
+105:     (valueRep : Arm64Registers.ValueRep addresses value raw)
+106:     (represented : Arm64Registers.Represents addresses origins (fun r => r.val)
+107:       before.nextblock before (.Vptr entry.block 0) s) (j : Reference.AArch64.Gpr) :
+108:     ∃ word bits observedTag,
+109:       Arm64EntryMemory.gpr before.nextblock after (.Vptr entry.block 0) j.val =
+110:         some (word, .Vint (observedTag.setWidth 32)) ∧
+111:       Arm64Registers.ValueRep addresses word bits ∧
+112:       Reference.AArch64.gpr (nativeUpdate origins s i raw tag) j =
+113:         Reference.Provenance.AArch64.materialize origins bits observedTag := by
+
+kprog/arm64/arm64_sim_local_bpf.h:131-141
+131: #define ARM64_SIM_TAG_SCALAR 0U
+132: #define ARM64_SIM_TAG_ABI 1U
+133: #define ARM64_SIM_TAG_PACKET 2U
+134: #define ARM64_SIM_TAG_PACKET_END 3U
+135: #define ARM64_SIM_TAG_STACK 4U
+136: #define ARM64_SIM_TAG_MAP_PTR 5U
+137: #define ARM64_SIM_TAG_MAP_VALUE 6U
+138: #define ARM64_SIM_TAG_RELOC_ADDR 7U
+139: #define ARM64_SIM_TAG_RODATA_ADDR 8U
+140: #define ARM64_SIM_TAG_CODE 9U
+141: #define ARM64_SIM_TAG_RETURN 10U
+
+kprog/arm64/arm64_sim_local_bpf.h:398-412
+398: #define ARM64_SIM_L_MATERIALIZE_INTO(OUTPUT, VALUE, TAG) \
+399: do { \
+400:     __u64 __a64_mat_value = (VALUE); \
+401:     __u8 __a64_mat_tag = (TAG); \
+402:     if (__a64_mat_tag == ARM64_SIM_TAG_STACK) { \
+403:         __u64 __a64_mat_base; \
+404:         ARM64_SIM_L_STACK_BASE_INTO(__a64_mat_base); \
+405:         __a64_mat_value += __a64_mat_base; \
+406:     } else if (__a64_mat_tag == ARM64_SIM_TAG_RETURN) { \
+407:         __u64 __a64_mat_base; \
+408:         ARM64_SIM_L_RETURN_BASE_INTO(__a64_mat_base); \
+409:         __a64_mat_value += __a64_mat_base; \
+410:     } \
+411:     (OUTPUT) = __a64_mat_value; \
+412: } while (0)
+
+kprog/arm64/arm64_sim_local_bpf.h:2508-2513
+2508: #define ARM64_SIM_L_HELPER_POINTER_RESULT(EXPR) \
+2509:     do { \
+2510:         void *__a64_helper_result = (void *)(EXPR); \
+2511:         ARM64_SIM_L_WRITE_REG_PTR_TAG(ARM64_X0, __a64_helper_result, ARM64_SIM_TAG_MAP_VALUE); \
+2512:         ARM64_SIM_L_HELPER_CLOBBERS(); \
+2513:     } while (0)
+
+kprog/arm64/arm64_sim_local_bpf.h:2533-2534
+2533: #define ARM64_SIM_BPF_CALL_bpf_map_lookup_elem() \
+2534: 	ARM64_SIM_L_HELPER_POINTER_RESULT(bpf_map_lookup_elem((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (const void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1)))
+
+kprog/arm64/trusted_specializer.py:69-76
+69:     run([native_link, "--input", native, "--symbol", entry_symbol,
+70:          "--mode", "proof", "--preserve-entry-abi", "--output", native_proof])
+71:     functions, rodata = gen.parse_native_linked_program(gen.Bench(name, entry_symbol, "raw"), output_dir)
+72:     functions = arm64_section_map_relocations(functions, native, metadata["maps"], isa=gen)
+73:     source = output_dir / (name + ".bpf.c")
+74:     text = gen.render_program(name, entry_symbol, functions, kind, rodata16=rodata,
+75:         linked_exit=True, program_section=metadata["section"],
+76:         trusted_map_bindings=[dict(native_symbol=m["name"], value_offset=m.get("value_offset"), map_type=m["map_type"], value_size=m["value_size"]) for m in metadata["maps"]])
+
+vendor/linux-framework/kernel/bpf/arraymap.c:33-46
+33: static int bpf_array_alloc_percpu(struct bpf_array *array)
+34: {
+35: 	void __percpu *ptr;
+36: 	int i;
+37: 
+38: 	for (i = 0; i < array->map.max_entries; i++) {
+39: 		ptr = bpf_map_alloc_percpu(&array->map, array->elem_size, 8,
+40: 					   GFP_USER | __GFP_NOWARN);
+41: 		if (!ptr) {
+42: 			bpf_array_free_percpu(array);
+43: 			return -ENOMEM;
+44: 		}
+45: 		array->pptrs[i] = ptr;
+46: 		cond_resched();
+
+vendor/linux-framework/kernel/bpf/arraymap.c:253-262
+253: static void *percpu_array_map_lookup_elem(struct bpf_map *map, void *key)
+254: {
+255: 	struct bpf_array *array = container_of(map, struct bpf_array, map);
+256: 	u32 index = *(u32 *)key;
+257: 
+258: 	if (unlikely(index >= array->map.max_entries))
+259: 		return NULL;
+260: 
+261: 	return this_cpu_ptr(array->pptrs[index & array->index_mask]);
+262: }
+
+vendor/linux-framework/kernel/bpf/syscall.c:577-588
+577: void __percpu *bpf_map_alloc_percpu(const struct bpf_map *map, size_t size,
+578: 				    size_t align, gfp_t flags)
+579: {
+580: 	struct mem_cgroup *memcg, *old_memcg;
+581: 	void __percpu *ptr;
+582: 
+583: 	bpf_map_memcg_enter(map, &old_memcg, &memcg);
+584: 	ptr = __alloc_percpu_gfp(size, align, flags | __GFP_ACCOUNT);
+585: 	bpf_map_memcg_exit(old_memcg, memcg);
+586: 
+587: 	return ptr;
+588: }
+
+vendor/linux-framework/mm/percpu.c:1891-1906
+1891: 	/* clear the areas and return address relative to base address */
+1892: 	for_each_possible_cpu(cpu)
+1893: 		memset((void *)pcpu_chunk_addr(chunk, cpu, 0) + off, 0, size);
+1894: 
+1895: 	ptr = __addr_to_pcpu_ptr(chunk->base_addr + off);
+1896: 	kmemleak_alloc_percpu(ptr, size, gfp);
+1897: 
+1898: 	trace_percpu_alloc_percpu(_RET_IP_, reserved, is_atomic, size, align,
+1899: 				  chunk->base_addr, off, ptr,
+1900: 				  pcpu_obj_full_size(size), gfp);
+1901: 
+1902: 	pcpu_memcg_post_alloc_hook(objcg, chunk, off, size);
+1903: 
+1904: 	pcpu_alloc_tag_alloc_hook(chunk, off, size);
+1905: 
+1906: 	return ptr;
+
+vendor/linux-framework/Documentation/arch/arm64/memory.rst:21-24
+21: TTBRx selection is given by bit 55 of the virtual address. The
+22: swapper_pg_dir contains only kernel (global) mappings while the user pgd
+23: contains only user (non-global) mappings.  The swapper_pg_dir address is
+24: written to TTBR1 and never written to TTBR0.
+
+vendor/linux-framework/arch/arm64/include/asm/memory.h:37-45
+37:  * PAGE_OFFSET - the virtual address of the start of the linear map, at the
+38:  *               start of the TTBR1 address space.
+39:  * PAGE_END - the end of the linear map, where all other kernel mappings begin.
+40:  * KIMAGE_VADDR - the virtual address of the start of the kernel image.
+41:  * VA_BITS - the maximum number of bits for virtual addresses.
+42:  */
+43: #define VA_BITS			(CONFIG_ARM64_VA_BITS)
+44: #define _PAGE_OFFSET(va)	(-(UL(1) << (va)))
+45: #define PAGE_OFFSET		(_PAGE_OFFSET(VA_BITS))
+
+vendor/linux-framework/arch/arm64/include/asm/memory.h:287-309
+287: #define __untagged_addr(addr)	\
+288: 	((__force __typeof__(addr))sign_extend64((__force u64)(addr), 55))
+289: 
+290: #define untagged_addr(addr)	({					\
+291: 	u64 __addr = (__force u64)(addr);					\
+292: 	__addr &= __untagged_addr(__addr);				\
+293: 	(__force __typeof__(addr))__addr;				\
+294: })
+295: 
+296: #if defined(CONFIG_KASAN_SW_TAGS) || defined(CONFIG_KASAN_HW_TAGS)
+297: #define __tag_shifted(tag)	((u64)(tag) << 56)
+298: #define __tag_reset(addr)	__untagged_addr(addr)
+299: #define __tag_get(addr)		(__u8)((u64)(addr) >> 56)
+300: #else
+301: #define __tag_shifted(tag)	0UL
+302: #define __tag_reset(addr)	(addr)
+303: #define __tag_get(addr)		0
+304: #endif /* CONFIG_KASAN_SW_TAGS || CONFIG_KASAN_HW_TAGS */
+305: 
+306: static inline const void *__tag_set(const void *addr, u8 tag)
+307: {
+308: 	u64 __addr = (u64)addr & ~__tag_shifted(0xff);
+309: 	return (const void *)(__addr | __tag_shifted(tag));
+
+vendor/linux-framework/include/linux/kasan-tags.h:5-13
+5: #define KASAN_TAG_KERNEL	0xFF /* native kernel pointers tag */
+6: #define KASAN_TAG_INVALID	0xFE /* inaccessible memory tag */
+7: #define KASAN_TAG_MAX		0xFD /* maximum value for random tags */
+8: 
+9: #ifdef CONFIG_KASAN_HW_TAGS
+10: #define KASAN_TAG_MIN		0xF0 /* minimum value for random tags */
+11: #else
+12: #define KASAN_TAG_MIN		0x00 /* minimum value for random tags */
+13: #endif

@@ -1,0 +1,246 @@
+{
+  "source_commit": "e92bcd50f330335a99d82d4db1cbbd802d39ede0",
+  "kernel_source_commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+  "request": "post-JJoagQ",
+  "retained_source": "5d8324c98e049a00ae456673f9b3b2c090f46cec",
+  "verify_source": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "P_sha256": "e32c7e96a80c4e19eaa0d91d4e869a70cfec2d629060b6e36ca767c2ec274734",
+  "B_sha256": "ae2a8e0346e3add0e60210a6f2b8a7f0eb1848b21d0f9eb5d5e600efc886e22d",
+  "shape": {
+    "name": "process_call_heap",
+    "map_type": 6,
+    "key_size": 4,
+    "value_size": 25632,
+    "max_entries": 1,
+    "map_flags": 0,
+    "value_offset": null
+  },
+  "contract_sources": [
+    {
+      "path": "kprog/docs/design.md",
+      "sha256": "df9e4d8ae624f5ea0a7238f6d4506a4b266e6176093e0815bce84336398a3341",
+      "ranges": [
+        [
+          130,
+          139
+        ],
+        [
+          769,
+          780
+        ]
+      ]
+    },
+    {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64Registers.lean",
+      "sha256": "b49fc2a167dcb24a1989f55179468210f90d6790553c40dc647cd436294fd212",
+      "ranges": [
+        [
+          5,
+          9
+        ],
+        [
+          21,
+          28
+        ]
+      ]
+    },
+    {
+      "path": "kprog/formal/KProgFormal/Reference/Provenance.lean",
+      "sha256": "c36e85defe3dd5a8969039954d64eb9b0a679c4a249adeac49fb95154032eed0",
+      "ranges": [
+        [
+          14,
+          30
+        ]
+      ]
+    },
+    {
+      "path": "kprog/formal/KProgFormal/ClightRefinement/Arm64PointerValueFrame.lean",
+      "sha256": "082d99d927432a98fd287fb062b7e30effcd02b026ac1545384ecbac00efbd1b",
+      "ranges": [
+        [
+          98,
+          113
+        ]
+      ]
+    },
+    {
+      "path": "kprog/arm64/arm64_sim_local_bpf.h",
+      "sha256": "6804fe1cca829980217f6a3df8314ee82d915bbc39b8eb444f8fe1aeb8162a14",
+      "ranges": [
+        [
+          131,
+          141
+        ],
+        [
+          398,
+          412
+        ],
+        [
+          2508,
+          2513
+        ],
+        [
+          2533,
+          2534
+        ]
+      ]
+    },
+    {
+      "path": "kprog/arm64/trusted_specializer.py",
+      "sha256": "b58593dbf3b28f1f6e691c24daf0b31e4859c026ea39a2d01201b3cf76ec4e31",
+      "ranges": [
+        [
+          69,
+          76
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/kernel/bpf/arraymap.c",
+      "sha256": "5db997dc9c39b80d6f84ec6879048f00c54eb1f3f4faa83131d6abecc890d517",
+      "ranges": [
+        [
+          33,
+          46
+        ],
+        [
+          253,
+          262
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/kernel/bpf/syscall.c",
+      "sha256": "df4d48544144fe49d94cb42067fda80ddd3fc90916a2ee4eadf64d68a5b574cf",
+      "ranges": [
+        [
+          577,
+          588
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/mm/percpu.c",
+      "sha256": "74f9accbf557ea5a759aa43afdc65aa2c4d74491bd951351975ffcba41dfb303",
+      "ranges": [
+        [
+          1891,
+          1906
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/Documentation/arch/arm64/memory.rst",
+      "sha256": "454173edd5a2914993f81e92672e73ac2e4566506e0ffd67298d4d4ee573ac40",
+      "ranges": [
+        [
+          21,
+          24
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/arch/arm64/include/asm/memory.h",
+      "sha256": "b93645d20a4c4aea25b6f0625ccd00a8827b01e65cf6f807abd0dc902b743474",
+      "ranges": [
+        [
+          37,
+          45
+        ],
+        [
+          287,
+          309
+        ]
+      ]
+    },
+    {
+      "path": "vendor/linux-framework/include/linux/kasan-tags.h",
+      "sha256": "bf08ef46a05060f9663849cfaee0de419d505e38c90da29c444893b02e5e2844",
+      "ranges": [
+        [
+          5,
+          13
+        ]
+      ]
+    }
+  ],
+  "pointer_representation": "exists base, addresses block = some base and word = base + offset.setWidth 64",
+  "map_materialization": "tag 6 leaves the supplied full word unchanged",
+  "origin": "H = successful process_call_heap lookup result at P0x30, retained in x20 at P0x3c",
+  "argument": "x1 = H + 144 + (recorded_argument_offset & 2047) + delta; delta in {0,4}",
+  "result": "x2 = (H + 152 + delta + d + length) mod 2^64; d in [0,2047], length in [0,4096]",
+  "flags": "PL = (bit63(x2) == 0); TBZ at P0x2fe4 tests the identical bit without an intervening x2 write",
+  "correlation": "Along P0x2fe0 fallthrough N=1, so P0x2fe4 TBZ is untaken.",
+  "relative_interval": [
+    152,
+    6299
+  ],
+  "halfword_end_max": 6301,
+  "origin_witnesses": [
+    {
+      "origin": "0x100000000",
+      "offset_min": 152,
+      "offset_max": 6299,
+      "offsets_checked": 6148,
+      "high_bit": 0,
+      "full_object_does_not_wrap": true,
+      "interpretation": "ValueRep arithmetic witness; not an observed kernel allocation"
+    },
+    {
+      "origin": "0xffff000000000000",
+      "offset_min": 152,
+      "offset_max": 6299,
+      "offsets_checked": 6148,
+      "high_bit": 1,
+      "full_object_does_not_wrap": true,
+      "interpretation": "ValueRep arithmetic witness; not an observed kernel allocation"
+    }
+  ],
+  "tag_witnesses": [
+    {
+      "word": "0xff000000000000",
+      "bit55": 1,
+      "bit63": 0,
+      "interpretation": "Generic representation witness; no claim that this allocator returns this tag"
+    },
+    {
+      "word": "0x7fff000000000000",
+      "bit55": 1,
+      "bit63": 0,
+      "interpretation": "Generic representation witness; no claim that this allocator returns this tag"
+    },
+    {
+      "word": "0x80ff000000000000",
+      "bit55": 1,
+      "bit63": 1,
+      "interpretation": "Generic representation witness; no claim that this allocator returns this tag"
+    },
+    {
+      "word": "0xffff000000000000",
+      "bit55": 1,
+      "bit63": 1,
+      "interpretation": "Generic representation witness; no claim that this allocator returns this tag"
+    }
+  ],
+  "condition_for_constant_one": "Bind this invocation H to a range with bit63(H+offset)=1 for every offset in [152,6299], including tags and nonwrapping object allocation; retain that binding across copies and spills.",
+  "contract_outcome": "The current generic pointer-origin relation has no such target-range premise. The Linux allocator/layout evidence is separate from that relation.",
+  "semantic_verdict": "No new semantic verdict on P",
+  "operations": {
+    "generation": 0,
+    "bsame": 0,
+    "claims": 0,
+    "loads": 0,
+    "lookup": 1
+  },
+  "retained_verdict": {
+    "verdict": "refused",
+    "processed": 702715,
+    "frame_bytes": 504,
+    "first_refusal_instruction": 33804,
+    "typed_pointer_state": "33802: (07) r6 += 8                   ; R6=map_value(map=process_call_he,ks=4,vs=25632,off=152,smin=smin32=0,smax=umax=smax32=umax32=6143,var_off=(0x0; 0x1fff))",
+    "index_key": "02db8711568bb7a94774033cd11a1af869a5a3b38ea9f938c8434aaed0ee89f0",
+    "matching_loads": 1,
+    "log": "/workspaces/kprog-raw/atetframe63/results/atetframe65-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz"
+  }
+}
