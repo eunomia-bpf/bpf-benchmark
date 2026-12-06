@@ -1,0 +1,13 @@
+LSEu4v slots 29 components 913 scalar 356 split 26
+tag cells 192 local byte reads 3458
+LSEu4v mapped 356 exit 0 frame 447
+shadow proof: four definitions, seven remaining full-word uses and 24 stores preserved; one masked use replaced
+register4 proof: one reaching full-word definition; matched byte stores 71 ; mask preserved
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/xlsframe59/pack.py", line 8, in <module>
+    docs[i],report=pack_tag_cells(docs[i],cells);dest=s/'direct-byte.mir';dest.write_text('\n---\n'.join(docs));(r/'direct-byte.json').write_text(json.dumps(report,indent=2)+'\n')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-xlsframe59/kprog/x86/packed_tag_cells.py", line 23, in pack_tag_cells
+    if not re.search(r'size: 1, alignment: 1,', found[slot]):
+                                                ~~~~~^^^^^^
+KeyError: 1023
