@@ -1,6 +1,6 @@
 Proof-only migration of the current byte data selector and context guards.
 e451b199e3 Migrate the byte data selector and its context reads
-Proof changes: 179 additions / 28 deletions in Arm64CiliumCallerConfigByteDataTag.lean. Production changes: 0. Generated B: 0; bytecode comparisons: 0; checker loads: 0; timing runs: 0; new admissions: 0.
+Proof changes: 151 additions / 28 deletions in Arm64CiliumCallerConfigByteDataTag.lean. Production changes: 0. Generated B: 0; bytecode comparisons: 0; checker loads: 0; timing runs: 0; new admissions: 0.
 Application inventory (modules/theorems), before -> after: Cilium 569/4743 -> 569/4750; BCC 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tetragon 0/0 -> 0/0; Tracee 0/0 -> 0/0. These counts hold after the proof commit and receipt-only commit.
 All 14 prior theorem names in the focused file are retained; seven helper statements were added. Scoped O1/O2/O4 witnesses remain 4/1/1. New complete obligations: 0.
 The actual selector loop is extracted beneath the current XDP and ABI context guards. source_run and execute require their real variable bindings and byte reads on the current heap. The 63-step execution composes tag21 + entry2 + guard17 + selector22 + leave1, preserving the original data-read loop and outer continuation.
