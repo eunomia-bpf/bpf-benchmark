@@ -1,0 +1,20 @@
+xtetlimit133: closed-frame scalar/map-value restores.
+
+Production candidates, saved and not landed:
+969fc92bb4 Recover measured 512-byte Tetragon lowering candidate (restores 21262b5265 on 39b266cc2d; nine paths, 2192 insertions and 54 deletions).
+7306ae243a Reduce scalar intermediates at measured word-read and Boolean sites (restores c06c63fa88; two paths, seven insertions and five deletions).
+6ad1250fa6 Preserve native fault handling before narrow word-read fallback (restores bbb6919972; one path, three insertions and one deletion).
+09d4c2f33e Preserve reaching save tags through closed-frame restores (three paths, 32 insertions and two deletions).
+The specialization follows design.md's faithful interpreter sentence and precedes ordinary stock checking.
+
+Tetragon named retained landed acceptances: 0/14 -> 0/14. BCC, Cilium, Katran, OTel and Tracee each have 0/0 -> 0/0 named requests.
+
+The native writer P0x16ed is the unique dominating full-width save of RDX to frame offset -232, saved word 6, in the closed lifetime. Its source tag set is 65 (scalar or map-value). The existing lifetime proof excludes overlapping stores and helper frame aliases. The candidate carries this writer tag set after the general memory analysis forgets its cell fact. The saved representations have tags 9 and 6, respectively; masking by 6 restores architectural tags 0 and 6 while retaining the saved representative. Ten restores qualify, including P0x20cb. Ten guard cases exclude missing writer contexts, zero or other tag sets, narrow source registers and relocations. All 2056 representation comparisons pass. The native fault handler keeps its preceding position.
+
+Both representatives generate at committed source 09d4c2f33e with empty source diffs and a generation-only 6 GiB limit. post-13aOPX takes 106.1 seconds and post-1O5BCt takes 101.9 seconds. Each measures 504 frame bytes and 55450 instruction slots, compared with 512 bytes and 55564 slots at bbb6919972. Packed liveness remains 60 cells / 480 bytes.
+
+Both representative B compare different from the retained bbb6919972 B. post-13aOPX reserves its key, loads once outside the generation limit and durably records a refusal: 16777217 processed instructions, processing limit 16777216, checker stack 504 bytes, first refusal B24999 / P0x1cfa. That instruction restores R9 from saved word 1 at frame offset -272 and still uses the generic representation-tag branch. BTF line and native-label evidence are retained in instruction-evidence.json. post-1O5BCt reuses the indexed refusal with zero second load. Claims: one reserved and one retained; actual loads: one; durable adds: one. Earlier verdicts remain attached to their B and generating commits. verify-identity.json names the launcher source, guest verification source and binary hashes.
+
+No named acceptance gain occurred. The other twelve requests were not generated. No production commit was landed. All generation, analysis and load jobs finished. The task worktree was saved and removed at 2026-12-06T22:36:29Z, at /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit133-20261206T223629Z. Raw objects, logs, contexts, verdicts and source identities remain under /workspaces/kprog-raw/xtetlimit133/. Compiler intermediates are removed after evidence extraction.
+
+Exact next step: restore 969fc92bb4, 7306ae243a, 6ad1250fa6 and 09d4c2f33e in a fresh task worktree on current master. Prove the tag set reaching saved word 1 at the closed-lifetime entry: native stores at P0x516, P0x5c3 and P0x10b5 all have scalar/map-value source tags in the captured analysis, but their dominance and intervening writes still need proof. Carry that entry fact through the immutable lifetime before specializing P0x1cfa and its companion restores. Keep the native recovery path and frame at most 512 bytes. Regenerate both representatives, compare with bsame, claim each changed B and load each reserved B once. Generate the other twelve and land only after a named gain. The measured cause and this step's verdicts are complete; no background jobs or external blockers remain.

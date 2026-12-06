@@ -1,0 +1,38 @@
+{
+  "B": 24999,
+  "source_record": {
+    "B": 24998,
+    "section": "kprobe/trusted",
+    "file": "/var/tmp/kprog-tmp/xtetlimit133/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-bf3386d73546e8341cdb180312a2a4c681cb526ea503780983da161e990af4e1-wkczt_ip/generated/trusted_x86.bpf.c",
+    "text": "\t  if (__tag != X86_SIM_TAG_SCALAR && __tag < X86_SIM_TAG_SPILLED_U8)",
+    "line": 14981
+  },
+  "preceding_native_record": {
+    "B": 24952,
+    "section": "kprobe/trusted",
+    "file": "/var/tmp/kprog-tmp/xtetlimit133/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-bf3386d73546e8341cdb180312a2a4c681cb526ea503780983da161e990af4e1-wkczt_ip/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_X86_JCC(X86_CC_E, 0x1f0d, 0x1cf5, x86_l_1cf5);",
+    "line": 16257
+  },
+  "P": "0x1cfa",
+  "source_context": [
+    "x86_l_1cfa:",
+    "\t__x86_inline_bindings.scalar_first=1U;",
+    "\t__x86_inline_bindings.scalar_last=1U;",
+    "\t__x86_inline_bindings.fixed_stack_sp_known=1U;",
+    "\t__x86_inline_bindings.fixed_stack_sp=-280LL;",
+    "\t__x86_inline_bindings.scalar_word_known=0U;",
+    "\t/* 0x1cfa: live immutable fixed-frame restore. */",
+    "\t{ __u8 __tag = X86_SIM_L_SV_TAG_GET(1);",
+    "\t  if (__tag != X86_SIM_TAG_SCALAR && __tag < X86_SIM_TAG_SPILLED_U8)",
+    "\t    X86_SIM_L_WRITE_REG_PTR_TAG(X86_R9, X86_SIM_L_SV_GET(1, __tag), __tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __tag);",
+    "\t  else {",
+    "\t    __u64 __value = *(__u64 *)X86_SIM_L_STACK_MATERIALIZE(-272LL);",
+    "\t    X86_SIM_L_WRITE_REG_WIDTH(X86_R9, __value, X86_WIDTH_64); } }",
+    "x86_l_1cff:"
+  ],
+  "restore_destination": "X86_R9",
+  "saved_word": 1,
+  "frame_offset": -272,
+  "next_step": "Prove the tag set reaching saved word 1 at the closed-lifetime entry, including stores at P0x516, P0x5c3 and P0x10b5. Carry it through the immutable lifetime before applying the scalar/map-value restore. Keep native recovery and the 512-byte frame bound."
+}
