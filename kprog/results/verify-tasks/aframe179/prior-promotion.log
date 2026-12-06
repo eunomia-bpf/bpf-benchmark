@@ -1,0 +1,36 @@
+Running analysis: InnerAnalysisManagerProxy<FunctionAnalysisManager, Module> on [module]
+Running pass: PromotePass on trusted_arm64_arm64_sim_xdp (6280600 instructions)
+Running analysis: DominatorTreeAnalysis on trusted_arm64_arm64_sim_xdp
+Running analysis: AssumptionAnalysis on trusted_arm64_arm64_sim_xdp
+Running analysis: TargetIRAnalysis on trusted_arm64_arm64_sim_xdp
+LLVM ERROR: out of memory
+Allocation failed
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: /usr/bin/opt-18 -debug-pass-manager -passes=function(mem2reg),default<O2> /var/tmp/kprog-tmp/aframe176/sliced.bc -o /var/tmp/kprog-tmp/aframe176/frontend.bc
+Stack dump without symbol names (ensure you have llvm-symbolizer in your PATH or set the environment var `LLVM_SYMBOLIZER_PATH` to point to it):
+0  libLLVM.so.18.1 0x0000720e217e73bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) + 63
+1  libLLVM.so.18.1 0x0000720e217e54f9 llvm::sys::RunSignalHandlers() + 89
+2  libLLVM.so.18.1 0x0000720e217e7b00
+3  libc.so.6       0x0000720e205f0330
+4  libc.so.6       0x0000720e20649bec pthread_kill + 284
+5  libc.so.6       0x0000720e205f027e gsignal + 30
+6  libc.so.6       0x0000720e205d38ff abort + 223
+7  libLLVM.so.18.1 0x0000720e2173f22d llvm::report_bad_alloc_error(char const*, bool) + 141
+8  libLLVM.so.18.1 0x0000720e2173f289
+9  libstdc++.so.6  0x0000720e2087991f operator new(unsigned long) + 63
+10 libLLVM.so.18.1 0x0000720e22443f89
+11 libLLVM.so.18.1 0x0000720e22440ffa llvm::PromoteMemToReg(llvm::ArrayRef<llvm::AllocaInst*>, llvm::DominatorTree&, llvm::AssumptionCache*) + 554
+12 libLLVM.so.18.1 0x0000720e22431e5f
+13 libLLVM.so.18.1 0x0000720e22431c5c llvm::PromotePass::run(llvm::Function&, llvm::AnalysisManager<llvm::Function>&) + 76
+14 libLLVM.so.18.1 0x0000720e2497af16
+15 libLLVM.so.18.1 0x0000720e21970551 llvm::PassManager<llvm::Function, llvm::AnalysisManager<llvm::Function>>::run(llvm::Function&, llvm::AnalysisManager<llvm::Function>&) + 305
+16 libLLVM.so.18.1 0x0000720e238d4db6
+17 libLLVM.so.18.1 0x0000720e21973d30 llvm::ModuleToFunctionPassAdaptor::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) + 336
+18 libLLVM.so.18.1 0x0000720e238d4ba6
+19 libLLVM.so.18.1 0x0000720e2196f261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) + 401
+20 opt-18          0x000059eae2b7ba1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) + 13196
+21 opt-18          0x000059eae2b88411 main + 6257
+22 libc.so.6       0x0000720e205d51ca
+23 libc.so.6       0x0000720e205d528b __libc_start_main + 139
+24 opt-18          0x000059eae2b75705 _start + 37

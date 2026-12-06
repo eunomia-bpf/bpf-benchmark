@@ -1,0 +1,16 @@
+{
+  "snapshot_utc": "2026-12-06T11:07:09.806067+00:00",
+  "worker": 101976,
+  "processes": [
+    "101976       1 Ss         02:11  3868 bash /workspaces/kprog-raw/aframe179/simplify-state.sh",
+    "102660  101976 S          01:47  1704 /usr/bin/time -v -o /workspaces/kprog-raw/aframe179/promotion.time taskset -c 8-19 /usr/bin/opt-18 -debug-pass-manager -passes=function(mem2reg),default<O2> /var/tmp/kprog-tmp/aframe179/state-simplified.bc -o /var/tmp/kprog-tmp/aframe179/frontend.bc",
+    "102661  102660 R          01:47 1442444 /usr/bin/opt-18 -debug-pass-manager -passes=function(mem2reg),default<O2> /var/tmp/kprog-tmp/aframe179/state-simplified.bc -o /var/tmp/kprog-tmp/aframe179/frontend.bc"
+  ],
+  "expected_outputs": [
+    "/workspaces/kprog-raw/aframe179/promotion.log",
+    "/workspaces/kprog-raw/aframe179/promotion.time",
+    "/workspaces/kprog-raw/aframe179/phases.tsv",
+    "/workspaces/kprog-raw/aframe179/simplify.rc"
+  ],
+  "expected_finish": "Unmeasured; the predecessor promotion took 2:36.26 before allocation failure."
+}

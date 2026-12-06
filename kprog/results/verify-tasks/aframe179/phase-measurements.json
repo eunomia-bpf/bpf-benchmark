@@ -1,0 +1,27 @@
+{
+  "snapshot_utc": "2026-12-06T10:58:29.884396+00:00",
+  "request": "post-5VMIVk",
+  "source_commit": "465f9495fad3d0695068ef58c4e1bc99cd1cd365",
+  "task_checkout_commit": "7730c37fee",
+  "address_space_limit_kib": 6291456,
+  "phases": {
+    "sroa": {
+      "returncode": 0,
+      "status": "completed",
+      "maximum_resident_kib": 2611380,
+      "termination_signal": null,
+      "last_pass": "Running pass: BitcodeWriterPass on [module]",
+      "time_log": "/workspaces/kprog-raw/aframe176/sroa.time",
+      "pass_log": "/workspaces/kprog-raw/aframe176/sroa.log"
+    },
+    "promotion": {
+      "returncode": 134,
+      "status": "failed",
+      "maximum_resident_kib": 6186908,
+      "termination_signal": 6,
+      "last_pass": "Running pass: PromotePass on trusted_arm64_arm64_sim_xdp (6280600 instructions)",
+      "time_log": "/workspaces/kprog-raw/aframe176/promotion.time",
+      "pass_log": "/workspaces/kprog-raw/aframe176/promotion.log"
+    }
+  }
+}
