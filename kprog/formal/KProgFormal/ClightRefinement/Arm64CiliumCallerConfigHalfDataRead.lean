@@ -55,15 +55,15 @@ noncomputable def resultEnv (le : CC.TempEnv) (lo hi : CC.Byte) : CC.TempEnv :=
 The accepted executions and source AST are unchanged. -/
 theorem select_env (le : CC.TempEnv) (xdp abi : BitVec 8) :
     Arm64CiliumCallerConfigHalfDataSelect.resultEnv le xdp abi =
-      let guarded := (((le.set _t'13689 (.Vint (xdp.setWidth 32))).set _t'1468 (.Vint 0)).set
-        _t'13681 (.Vint (abi.setWidth 32))).set _t'1467 (.Vint 0)
+      let guarded := (((le.set _t'13613 (.Vint (xdp.setWidth 32))).set _t'1456 (.Vint 0)).set
+        _t'13605 (.Vint (abi.setWidth 32))).set _t'1455 (.Vint 0)
       let tagged := (Arm64CiliumCallerConfigHalfReadHead.srcEnv guarded).set ___a64_mrd_tag__6 (.Vint 2)
-      let numeric := (tagged.set _t'1466 (.Vint 0)).set _t'1466 (.Vint 0)
-      (((numeric.set _t'1464 (.Vint 0)).set _t'1465 (.Vint 0)).set _t'1462 (.Vint 0)).set _t'1463 (.Vint 0) := rfl
+      let numeric := (tagged.set _t'1454 (.Vint 0)).set _t'1454 (.Vint 0)
+      (((numeric.set _t'1452 (.Vint 0)).set _t'1453 (.Vint 0)).set _t'1450 (.Vint 0)).set _t'1451 (.Vint 0) := rfl
 theorem pointer_env (le : CC.TempEnv) (cell src : CC.Block) :
     Arm64CiliumCallerConfigHalfDataPointer.resultEnv le cell src =
-      ((((((((le.set ___a64_l_reg__214 (.Vlong (9#64))).set _t'13649 (.Vptr cell 0)).set
-        _t'13650 (.Vptr src 0)).set _t'1461 (.Vptr src 0)).set _t'1461 (.Vptr src 0)).set
+      ((((((((le.set ___a64_l_reg__214 (.Vlong (9#64))).set _t'13573 (.Vptr cell 0)).set
+        _t'13574 (.Vptr src 0)).set _t'1449 (.Vptr src 0)).set _t'1449 (.Vptr src 0)).set
         ___a64_mrd_pointer__27 (.Vptr src 0)).set ___kprog_a64_lb_addr__20 (.Vptr src 0)).set
         ___kprog_a64_lb_width__20 (.Vint (2#32))) := rfl
 
