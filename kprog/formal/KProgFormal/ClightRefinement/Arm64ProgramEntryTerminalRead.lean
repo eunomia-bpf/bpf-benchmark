@@ -57,10 +57,10 @@ theorem call_step {initial : CC.Mem} (entry : HeaderLocal initial) (le : CC.Temp
   · rfl
 
 /-- The complete original combined reader returns the genuine terminal scalar
-with tag0; the full helper and true caller take75 source transitions. -/
+with tag0; the full helper and true caller take76 source transitions. -/
 theorem invoke {initial : CC.Mem} (entry : HeaderLocal initial) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (value : BitVec 64)
     (observed : Arm64EntryMemory.gpr m.nextblock m (.Vptr entry.block 0) 0 = some (.Vlong value,.Vint (0#32))) :
-    InternalRun world 75
+    InternalRun world 76
       (.State Arm64ProgramFixture.f_arm64_execute_compile callRead k (allocation initial).1 le m)
       (.State Arm64ProgramFixture.f_arm64_execute_compile .Sskip k (allocation initial).1 (temps le value) m) := by
   let cont := CC.Cont.Kcall (some Arm64ProgramFixture._t'148) Arm64ProgramFixture.f_arm64_execute_compile (allocation initial).1 le k
@@ -85,7 +85,7 @@ theorem execute {initial : CC.Mem} (entry : HeaderLocal initial) (sp : HeaderSou
     (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (value : BitVec 64)
     (spRead : CC.Mem.load .Mint64 m sp.block 0 = some (.Vlong 0))
     (observed : Arm64EntryMemory.gpr m.nextblock m (.Vptr entry.block 0) 0 = some (.Vlong value,.Vint (0#32))) :
-    InternalRun world 85
+    InternalRun world 86
       (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryTerminalStores.tail k (allocation initial).1 le m)
       (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryTerminalLoop.ret (Arm64ProgramEntryTerminalLoop.loopCont k)
         (allocation initial).1 (temps (Arm64ProgramEntryTerminalLoop.temps le) value) m) := by

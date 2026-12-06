@@ -14,7 +14,7 @@ theorem source : Arm64CiliumCallerXDPReadRoute.result =
     .Sset Arm64Program._result (.Etempvar Arm64Program.___a64_memory_value CC.tulong) ∧
     Arm64MemcpyReadSource.result = .Sreturn (some (.Etempvar Arm64Program._result CC.tulong)) := ⟨rfl,rfl⟩
 
-def continuation (k : CC.Cont) : CC.Cont :=
+noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   .Kseq Arm64CiliumCallerXDPReadRoute.result (Arm64MemcpyReadSource.outerCont k)
 
 /-- Execute the real five transitions through result-copy and loop exits;

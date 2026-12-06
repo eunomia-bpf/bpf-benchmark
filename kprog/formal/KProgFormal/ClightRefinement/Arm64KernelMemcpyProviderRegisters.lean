@@ -11,7 +11,7 @@ open Arm64MemsetClobberRegisters (declaration)
 
 /-- The real declaration selects the corresponding register of the SAME
 returned physical machine. Tag0 retains this actual word's numeric bits. -/
-def target (returned : Reference.AArch64.State) (i : Fin 18) : BitVec 64 :=
+noncomputable def target (returned : Reference.AArch64.State) (i : Fin 18) : BitVec 64 :=
   Reference.AArch64.gpr returned (declaration i).reg
 
 /-- Actual kind6 provider outcomes on each visited heap supply the exact
