@@ -1,0 +1,48 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "a781f1c682dc60d30b8e5804383b61cb3f902d27",
+  "object": "/workspaces/kprog-raw/atetframe218/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+  "sha256": "52ddd9c896f1585538cb85ce98f1b11c04bebb21dca3fe137cec20868cac4994",
+  "instructions": 242050,
+  "deepest_direct_access": -584,
+  "first_beyond_512": {
+    "B": 732,
+    "opcode": 123,
+    "registers": 10,
+    "offset": -520,
+    "immediate": 0,
+    "source": {
+      "B": 729,
+      "file": "/var/tmp/kprog-tmp/atetframe218/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-1364620a225559c42da18c4a9553e650f76c3de13ace4e6f2f3f322c4b448b18-wlo3rfoz/generated/trusted_arm64.bpf.c",
+      "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+      "line": 559,
+      "column": 2
+    }
+  },
+  "deepest_first_access": {
+    "B": 28167,
+    "opcode": 123,
+    "registers": 26,
+    "offset": -584,
+    "immediate": 0,
+    "source": {
+      "B": 28162,
+      "file": "/var/tmp/kprog-tmp/atetframe218/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-1364620a225559c42da18c4a9553e650f76c3de13ace4e6f2f3f322c4b448b18-wlo3rfoz/generated/trusted_arm64.bpf.c",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X20, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 112ULL);",
+      "line": 5232,
+      "column": 2
+    }
+  },
+  "out_of_frame_accesses": 2230,
+  "offset_histogram": {
+    "-584": 195,
+    "-576": 16,
+    "-568": 231,
+    "-560": 544,
+    "-552": 146,
+    "-544": 36,
+    "-536": 494,
+    "-528": 286,
+    "-520": 282
+  }
+}
