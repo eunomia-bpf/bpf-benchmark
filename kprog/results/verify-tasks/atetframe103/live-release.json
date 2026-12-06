@@ -1,0 +1,1477 @@
+{
+  "source_mir": "49107",
+  "release_location": 402588,
+  "call": [
+    {
+      "block": 15202,
+      "entry_cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        452,
+        456,
+        457,
+        459,
+        460,
+        461,
+        462,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        478,
+        479,
+        481,
+        490,
+        497,
+        519,
+        533,
+        545,
+        571
+      ],
+      "exit_cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        452,
+        456,
+        457,
+        459,
+        460,
+        461,
+        462,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        478,
+        479,
+        481,
+        490,
+        497,
+        519,
+        533,
+        545,
+        571,
+        663
+      ],
+      "helper": [
+        "    $r2 = LD_imm64 @__a64_stack, debug-location !402588",
+        "    INLINEASM &\"$0 += $1\", 25 /* sideeffect mayload maystore attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, killed $r6, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !402589, debug-location !402588",
+        "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !402588",
+        "    $r1 = LD_imm64 @heap_ro_zero, debug-location !402588",
+        "    JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !402588",
+        "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !402588",
+        "    STD $r0, %stack.663, 0, debug-location !402588",
+        "    $r1 = LDD %stack.466, 0, debug-location !402588",
+        "    $r1 = ADD_ri killed $r1, -80, debug-location !402588",
+        "    JSLT_ri killed $r1, -287, %bb.15278, debug-location !402588",
+        "    JMP %bb.15203, debug-location !402588",
+        "  "
+      ]
+    }
+  ],
+  "region_blocks": [
+    15202,
+    15203,
+    15205,
+    15206,
+    15207,
+    15208,
+    15209,
+    15210,
+    15211,
+    15212,
+    15213,
+    15214,
+    15215,
+    15216,
+    15217,
+    15218,
+    15219,
+    15220,
+    15221,
+    15222,
+    15223,
+    15224,
+    15225,
+    15226,
+    15227,
+    15228,
+    15229,
+    15230,
+    15231,
+    15232,
+    15233,
+    15234,
+    15235,
+    15236,
+    15237,
+    15238,
+    15239,
+    15240,
+    15241,
+    15242,
+    15243,
+    15244,
+    15245,
+    15246,
+    15247,
+    15248,
+    15249,
+    15250,
+    15251,
+    15252,
+    15253,
+    15254,
+    15255,
+    15256,
+    15257,
+    15258,
+    15259,
+    15260,
+    15261,
+    15262,
+    15263,
+    15264,
+    15265,
+    15266,
+    15267,
+    15268,
+    15269,
+    15270,
+    15271,
+    15272,
+    15273,
+    15274,
+    15275,
+    15276,
+    15277
+  ],
+  "cell_examples": {
+    "0": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.0, 0, debug-location !382195 :: (store (s64) into %ir.1, !tbaa !382197)"
+      },
+      {
+        "block": 34,
+        "instruction": "STD killed $r5, %stack.0, 0"
+      },
+      {
+        "block": 1008,
+        "instruction": "$r4 = LDD %stack.0, 0"
+      },
+      {
+        "block": 1022,
+        "instruction": "$r4 = LDD %stack.0, 0"
+      },
+      {
+        "block": 1109,
+        "instruction": "STD $r9, %stack.0, 0"
+      },
+      {
+        "block": 1114,
+        "instruction": "$r6 = LDD %stack.0, 0"
+      }
+    ],
+    "1": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.1, 0, debug-location !382195 :: (store (s64) into %ir.2, !tbaa !382197)"
+      },
+      {
+        "block": 21425,
+        "instruction": "STD $r4, %stack.1, 0, debug-location !415599 :: (volatile store (s64) into %ir.2, !tbaa !382197)"
+      },
+      {
+        "block": 53401,
+        "instruction": "STD $r4, %stack.1, 0, debug-location !415599 :: (volatile store (s64) into %ir.2, !tbaa !382197)"
+      },
+      {
+        "block": 21460,
+        "instruction": "STD killed $r2, %stack.1, 0, debug-location !415599 :: (volatile store (s64) into %ir.2, !tbaa !382197)"
+      },
+      {
+        "block": 53436,
+        "instruction": "STD killed $r2, %stack.1, 0, debug-location !415599 :: (volatile store (s64) into %ir.2, !tbaa !382197)"
+      },
+      {
+        "block": 21722,
+        "instruction": "$r2 = LDD %stack.1, 0, debug-location !390174 :: (dereferenceable load (s64) from %ir.2)"
+      }
+    ],
+    "2": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.2, 0, debug-location !382195 :: (store (s64) into %ir.3, !tbaa !382197)"
+      },
+      {
+        "block": 21426,
+        "instruction": "STD $r4, %stack.2, 0, debug-location !415599 :: (volatile store (s64) into %ir.3, !tbaa !382197)"
+      },
+      {
+        "block": 53402,
+        "instruction": "STD $r4, %stack.2, 0, debug-location !415599 :: (volatile store (s64) into %ir.3, !tbaa !382197)"
+      },
+      {
+        "block": 21461,
+        "instruction": "STD killed $r2, %stack.2, 0, debug-location !415599 :: (volatile store (s64) into %ir.3, !tbaa !382197)"
+      },
+      {
+        "block": 53437,
+        "instruction": "STD killed $r2, %stack.2, 0, debug-location !415599 :: (volatile store (s64) into %ir.3, !tbaa !382197)"
+      },
+      {
+        "block": 21724,
+        "instruction": "$r3 = LDD %stack.2, 0, debug-location !390174 :: (dereferenceable load (s64) from %ir.3)"
+      }
+    ],
+    "3": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.3, 0, debug-location !382195 :: (store (s64) into %ir.4, !tbaa !382197)"
+      },
+      {
+        "block": 2618,
+        "instruction": "STD_imm 0, %stack.3, 0, debug-location !385707 :: (volatile store (s64) into %ir.4, !tbaa !382197)"
+      },
+      {
+        "block": 34813,
+        "instruction": "STD_imm 0, %stack.3, 0, debug-location !385707 :: (volatile store (s64) into %ir.4, !tbaa !382197)"
+      },
+      {
+        "block": 26359,
+        "instruction": "STD_imm 0, %stack.3, 0, debug-location !385707 :: (volatile store (s64) into %ir.4, !tbaa !382197)"
+      },
+      {
+        "block": 34814,
+        "instruction": "STD_imm 0, %stack.3, 0, debug-location !385707 :: (volatile store (s64) into %ir.4, !tbaa !382197)"
+      },
+      {
+        "block": 26360,
+        "instruction": "STD_imm 0, %stack.3, 0, debug-location !385707 :: (volatile store (s64) into %ir.4, !tbaa !382197)"
+      }
+    ],
+    "4": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.4, 0, debug-location !382195 :: (store (s64) into %ir.5, !tbaa !382197)"
+      },
+      {
+        "block": 2619,
+        "instruction": "STD_imm 0, %stack.4, 0, debug-location !385707 :: (volatile store (s64) into %ir.5, !tbaa !382197)"
+      },
+      {
+        "block": 34817,
+        "instruction": "STD_imm 0, %stack.4, 0, debug-location !385707 :: (volatile store (s64) into %ir.5, !tbaa !382197)"
+      },
+      {
+        "block": 26362,
+        "instruction": "STD_imm 0, %stack.4, 0, debug-location !385707 :: (volatile store (s64) into %ir.5, !tbaa !382197)"
+      },
+      {
+        "block": 34818,
+        "instruction": "STD_imm 0, %stack.4, 0, debug-location !385707 :: (volatile store (s64) into %ir.5, !tbaa !382197)"
+      },
+      {
+        "block": 26363,
+        "instruction": "STD_imm 0, %stack.4, 0, debug-location !385707 :: (volatile store (s64) into %ir.5, !tbaa !382197)"
+      }
+    ],
+    "5": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.5, 0, debug-location !382195 :: (store (s64) into %ir.6, !tbaa !382197)"
+      },
+      {
+        "block": 2595,
+        "instruction": "STD_imm 0, %stack.5, 0, debug-location !385633 :: (volatile store (s64) into %ir.6, !tbaa !382197)"
+      },
+      {
+        "block": 34721,
+        "instruction": "STD_imm 0, %stack.5, 0, debug-location !385633 :: (volatile store (s64) into %ir.6, !tbaa !382197)"
+      },
+      {
+        "block": 26290,
+        "instruction": "STD_imm 0, %stack.5, 0, debug-location !385633 :: (volatile store (s64) into %ir.6, !tbaa !382197)"
+      },
+      {
+        "block": 34722,
+        "instruction": "STD_imm 0, %stack.5, 0, debug-location !385633 :: (volatile store (s64) into %ir.6, !tbaa !382197)"
+      },
+      {
+        "block": 26291,
+        "instruction": "STD_imm 0, %stack.5, 0, debug-location !385633 :: (volatile store (s64) into %ir.6, !tbaa !382197)"
+      }
+    ],
+    "6": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.6, 0, debug-location !382195 :: (store (s64) into %ir.7, !tbaa !382197)"
+      },
+      {
+        "block": 2596,
+        "instruction": "STD_imm 0, %stack.6, 0, debug-location !385633 :: (volatile store (s64) into %ir.7, !tbaa !382197)"
+      },
+      {
+        "block": 34725,
+        "instruction": "STD_imm 0, %stack.6, 0, debug-location !385633 :: (volatile store (s64) into %ir.7, !tbaa !382197)"
+      },
+      {
+        "block": 26293,
+        "instruction": "STD_imm 0, %stack.6, 0, debug-location !385633 :: (volatile store (s64) into %ir.7, !tbaa !382197)"
+      },
+      {
+        "block": 34726,
+        "instruction": "STD_imm 0, %stack.6, 0, debug-location !385633 :: (volatile store (s64) into %ir.7, !tbaa !382197)"
+      },
+      {
+        "block": 26294,
+        "instruction": "STD_imm 0, %stack.6, 0, debug-location !385633 :: (volatile store (s64) into %ir.7, !tbaa !382197)"
+      }
+    ],
+    "7": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.7, 0, debug-location !382195 :: (store (s64) into %ir.8, !tbaa !382197)"
+      },
+      {
+        "block": 14364,
+        "instruction": "STD killed $r6, %stack.7, 0, debug-location !401380 :: (volatile store (s64) into %ir.8, !tbaa !382197)"
+      },
+      {
+        "block": 47845,
+        "instruction": "STD killed $r6, %stack.7, 0, debug-location !401380 :: (volatile store (s64) into %ir.8, !tbaa !382197)"
+      },
+      {
+        "block": 14387,
+        "instruction": "STD killed $r2, %stack.7, 0, debug-location !401380 :: (volatile store (s64) into %ir.8, !tbaa !382197)"
+      },
+      {
+        "block": 47868,
+        "instruction": "STD killed $r2, %stack.7, 0, debug-location !401380 :: (volatile store (s64) into %ir.8, !tbaa !382197)"
+      },
+      {
+        "block": 14417,
+        "instruction": "STD killed $r2, %stack.7, 0, debug-location !401467 :: (volatile store (s64) into %ir.8, !tbaa !382197)"
+      }
+    ],
+    "8": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.8, 0, debug-location !382195 :: (store (s64) into %ir.9, !tbaa !382197)"
+      },
+      {
+        "block": 13477,
+        "instruction": "STD killed $r6, %stack.8, 0, debug-location !389893 :: (volatile store (s64) into %ir.9, !tbaa !382197)"
+      },
+      {
+        "block": 47567,
+        "instruction": "STD killed $r6, %stack.8, 0, debug-location !389893 :: (volatile store (s64) into %ir.9, !tbaa !382197)"
+      },
+      {
+        "block": 13498,
+        "instruction": "STD killed $r2, %stack.8, 0, debug-location !400521 :: (volatile store (s64) into %ir.9, !tbaa !382197)"
+      },
+      {
+        "block": 47588,
+        "instruction": "STD killed $r2, %stack.8, 0, debug-location !400521 :: (volatile store (s64) into %ir.9, !tbaa !382197)"
+      },
+      {
+        "block": 13529,
+        "instruction": "STD killed $r2, %stack.8, 0, debug-location !400521 :: (volatile store (s64) into %ir.9, !tbaa !382197)"
+      }
+    ],
+    "9": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.9, 0, debug-location !382195 :: (store (s64) into %ir.10, !tbaa !382197)"
+      },
+      {
+        "block": 12500,
+        "instruction": "STD $r6, %stack.9, 0, debug-location !399679 :: (volatile store (s64) into %ir.10, !tbaa !382197)"
+      },
+      {
+        "block": 47008,
+        "instruction": "STD $r6, %stack.9, 0, debug-location !399679 :: (volatile store (s64) into %ir.10, !tbaa !382197)"
+      },
+      {
+        "block": 13499,
+        "instruction": "STD killed $r2, %stack.9, 0, debug-location !400521 :: (volatile store (s64) into %ir.10, !tbaa !382197)"
+      },
+      {
+        "block": 47589,
+        "instruction": "STD killed $r2, %stack.9, 0, debug-location !400521 :: (volatile store (s64) into %ir.10, !tbaa !382197)"
+      },
+      {
+        "block": 13530,
+        "instruction": "STD killed $r2, %stack.9, 0, debug-location !400521 :: (volatile store (s64) into %ir.10, !tbaa !382197)"
+      }
+    ],
+    "10": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.10, 0, debug-location !382195 :: (store (s64) into %ir.11, !tbaa !382197)"
+      },
+      {
+        "block": 2465,
+        "instruction": "STD_imm 632, %stack.10, 0, debug-location !385392 :: (volatile store (s64) into %ir.11, !tbaa !382197)"
+      },
+      {
+        "block": 34201,
+        "instruction": "STD_imm 632, %stack.10, 0, debug-location !385392 :: (volatile store (s64) into %ir.11, !tbaa !382197)"
+      },
+      {
+        "block": 25900,
+        "instruction": "STD_imm 632, %stack.10, 0, debug-location !385392 :: (volatile store (s64) into %ir.11, !tbaa !382197)"
+      },
+      {
+        "block": 34202,
+        "instruction": "STD_imm 632, %stack.10, 0, debug-location !385392 :: (volatile store (s64) into %ir.11, !tbaa !382197)"
+      },
+      {
+        "block": 25901,
+        "instruction": "STD_imm 632, %stack.10, 0, debug-location !385392 :: (volatile store (s64) into %ir.11, !tbaa !382197)"
+      }
+    ],
+    "11": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.11, 0, debug-location !382195 :: (store (s64) into %ir.12, !tbaa !382197)"
+      },
+      {
+        "block": 12854,
+        "instruction": "STD killed $r7, %stack.11, 0, debug-location !399951 :: (volatile store (s64) into %ir.12, !tbaa !382197)"
+      },
+      {
+        "block": 47360,
+        "instruction": "STD killed $r7, %stack.11, 0, debug-location !399951 :: (volatile store (s64) into %ir.12, !tbaa !382197)"
+      },
+      {
+        "block": 12872,
+        "instruction": "STD killed $r2, %stack.11, 0, debug-location !399951 :: (volatile store (s64) into %ir.12, !tbaa !382197)"
+      },
+      {
+        "block": 47378,
+        "instruction": "STD killed $r2, %stack.11, 0, debug-location !399951 :: (volatile store (s64) into %ir.12, !tbaa !382197)"
+      },
+      {
+        "block": 13258,
+        "instruction": "$r1 = LDD %stack.11, 0, debug-location !384720 :: (dereferenceable load (s64) from %ir.12)"
+      }
+    ],
+    "12": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.12, 0, debug-location !382195 :: (store (s64) into %ir.13, !tbaa !382197)"
+      },
+      {
+        "block": 2483,
+        "instruction": "STD $r1, %stack.12, 0, debug-location !385426 :: (volatile store (s64) into %ir.13, !tbaa !382197)"
+      },
+      {
+        "block": 34273,
+        "instruction": "STD $r1, %stack.12, 0, debug-location !385426 :: (volatile store (s64) into %ir.13, !tbaa !382197)"
+      },
+      {
+        "block": 25954,
+        "instruction": "STD $r1, %stack.12, 0, debug-location !385426 :: (volatile store (s64) into %ir.13, !tbaa !382197)"
+      },
+      {
+        "block": 34274,
+        "instruction": "STD $r1, %stack.12, 0, debug-location !385426 :: (volatile store (s64) into %ir.13, !tbaa !382197)"
+      },
+      {
+        "block": 25955,
+        "instruction": "STD $r1, %stack.12, 0, debug-location !385426 :: (volatile store (s64) into %ir.13, !tbaa !382197)"
+      }
+    ],
+    "13": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.13, 0, debug-location !382195 :: (store (s64) into %ir.14, !tbaa !382197)"
+      },
+      {
+        "block": 2484,
+        "instruction": "STD $r1, %stack.13, 0, debug-location !385426 :: (volatile store (s64) into %ir.14, !tbaa !382197)"
+      },
+      {
+        "block": 34277,
+        "instruction": "STD $r1, %stack.13, 0, debug-location !385426 :: (volatile store (s64) into %ir.14, !tbaa !382197)"
+      },
+      {
+        "block": 25957,
+        "instruction": "STD $r1, %stack.13, 0, debug-location !385426 :: (volatile store (s64) into %ir.14, !tbaa !382197)"
+      },
+      {
+        "block": 34278,
+        "instruction": "STD $r1, %stack.13, 0, debug-location !385426 :: (volatile store (s64) into %ir.14, !tbaa !382197)"
+      },
+      {
+        "block": 25958,
+        "instruction": "STD $r1, %stack.13, 0, debug-location !385426 :: (volatile store (s64) into %ir.14, !tbaa !382197)"
+      }
+    ],
+    "14": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.14, 0, debug-location !382195 :: (store (s64) into %ir.15, !tbaa !382197)"
+      },
+      {
+        "block": 1279,
+        "instruction": "STD killed $r7, %stack.14, 0, debug-location !384219 :: (volatile store (s64) into %ir.15, !tbaa !382197)"
+      },
+      {
+        "block": 32799,
+        "instruction": "STD killed $r7, %stack.14, 0, debug-location !384219 :: (volatile store (s64) into %ir.15, !tbaa !382197)"
+      },
+      {
+        "block": 25653,
+        "instruction": "STD killed $r7, %stack.14, 0, debug-location !384219 :: (volatile store (s64) into %ir.15, !tbaa !382197)"
+      },
+      {
+        "block": 32800,
+        "instruction": "STD killed $r7, %stack.14, 0, debug-location !384219 :: (volatile store (s64) into %ir.15, !tbaa !382197)"
+      },
+      {
+        "block": 1297,
+        "instruction": "STD $r5, %stack.14, 0, debug-location !384219 :: (volatile store (s64) into %ir.15, !tbaa !382197)"
+      }
+    ],
+    "15": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.15, 0, debug-location !382195 :: (store (s64) into %ir.16, !tbaa !382197)"
+      },
+      {
+        "block": 1280,
+        "instruction": "STD killed $r7, %stack.15, 0, debug-location !384219 :: (volatile store (s64) into %ir.16, !tbaa !382197)"
+      },
+      {
+        "block": 32801,
+        "instruction": "STD killed $r7, %stack.15, 0, debug-location !384219 :: (volatile store (s64) into %ir.16, !tbaa !382197)"
+      },
+      {
+        "block": 25654,
+        "instruction": "STD killed $r7, %stack.15, 0, debug-location !384219 :: (volatile store (s64) into %ir.16, !tbaa !382197)"
+      },
+      {
+        "block": 32802,
+        "instruction": "STD killed $r7, %stack.15, 0, debug-location !384219 :: (volatile store (s64) into %ir.16, !tbaa !382197)"
+      },
+      {
+        "block": 1298,
+        "instruction": "STD $r5, %stack.15, 0, debug-location !384219 :: (volatile store (s64) into %ir.16, !tbaa !382197)"
+      }
+    ],
+    "519": [
+      {
+        "block": 186,
+        "instruction": "STD $r9, %stack.519, 0"
+      },
+      {
+        "block": 32530,
+        "instruction": "STD $r9, %stack.519, 0"
+      },
+      {
+        "block": 25585,
+        "instruction": "STD $r9, %stack.519, 0"
+      },
+      {
+        "block": 32531,
+        "instruction": "STD $r9, %stack.519, 0"
+      },
+      {
+        "block": 222,
+        "instruction": "$r9 = LDD %stack.519, 0"
+      },
+      {
+        "block": 32602,
+        "instruction": "$r9 = LDD %stack.519, 0"
+      }
+    ],
+    "17": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.17..sroa.0, 0, debug-location !382230 :: (volatile store (s64) into %ir..sroa.0, !tbaa !382197)"
+      },
+      {
+        "block": 557,
+        "instruction": "dead $r1 = LDD %stack.17..sroa.0, 0, debug-location !383493 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !382197)"
+      },
+      {
+        "block": 561,
+        "instruction": "dead $r1 = LDD %stack.17..sroa.0, 0, debug-location !383493 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !382197)"
+      },
+      {
+        "block": 578,
+        "instruction": "dead $r1 = LDD %stack.17..sroa.0, 0, debug-location !383553 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !382197)"
+      },
+      {
+        "block": 596,
+        "instruction": "dead $r1 = LDD %stack.17..sroa.0, 0, debug-location !383585 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !382197)"
+      },
+      {
+        "block": 600,
+        "instruction": "dead $r1 = LDD %stack.17..sroa.0, 0, debug-location !383585 :: (volatile dereferenceable load (s64) from %ir..sroa.0, !tbaa !382197)"
+      }
+    ],
+    "18": [
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.18, 16, debug-location !382195 :: (store (s64) into %ir.18 + 16)"
+      },
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.18, 8, debug-location !382195 :: (store (s64) into %ir.18 + 8)"
+      },
+      {
+        "block": 0,
+        "instruction": "STD_imm 0, %stack.18, 0, debug-location !382195 :: (store (s64) into %ir.18)"
+      },
+      {
+        "block": 0,
+        "instruction": "$r1 = LDD %stack.18, 8, debug-location !382227 :: (volatile dereferenceable load (s64) from %ir.463, !tbaa !382228)"
+      },
+      {
+        "block": 0,
+        "instruction": "STD killed $r1, %stack.18, 8, debug-location !382227 :: (volatile store (s64) into %ir.463, !tbaa !382228)"
+      },
+      {
+        "block": 0,
+        "instruction": "$r3 = LDD %stack.18, 8, debug-location !382230 :: (volatile dereferenceable load (s64) from %ir.sunkaddr, !tbaa !382228)"
+      }
+    ],
+    "19": [
+      {
+        "block": 14,
+        "instruction": "$r1 = MOV_rr %stack.19"
+      },
+      {
+        "block": 14,
+        "instruction": "$w1 = LDW32 %stack.19, 0, implicit-def $r1, debug-location !382369 :: (dereferenceable load (s32) from %ir.19, align 8)"
+      },
+      {
+        "block": 87,
+        "instruction": "$r1 = MOV_rr %stack.19"
+      },
+      {
+        "block": 87,
+        "instruction": "$w1 = LDW32 %stack.19, 0, implicit-def $r1, debug-location !382438 :: (dereferenceable load (s32) from %ir.19, align 8)"
+      },
+      {
+        "block": 32361,
+        "instruction": "$r1 = MOV_rr %stack.19"
+      },
+      {
+        "block": 32361,
+        "instruction": "$w1 = LDW32 %stack.19, 0, implicit-def $r1, debug-location !382438 :: (dereferenceable load (s32) from %ir.19, align 8)"
+      }
+    ],
+    "533": [
+      {
+        "block": 5,
+        "instruction": "STD $r0, %stack.533, 0"
+      },
+      {
+        "block": 10,
+        "instruction": "$r1 = LDD %stack.533, 0, debug-location !382345"
+      },
+      {
+        "block": 133,
+        "instruction": "$r1 = LDD %stack.533, 0, debug-location !382736"
+      },
+      {
+        "block": 32424,
+        "instruction": "$r1 = LDD %stack.533, 0, debug-location !382736"
+      },
+      {
+        "block": 25532,
+        "instruction": "$r1 = LDD %stack.533, 0, debug-location !382736"
+      },
+      {
+        "block": 32425,
+        "instruction": "$r1 = LDD %stack.533, 0, debug-location !382736"
+      }
+    ],
+    "663": [
+      {
+        "block": 2463,
+        "instruction": "STD $r1, %stack.663, 0"
+      },
+      {
+        "block": 34193,
+        "instruction": "STD $r1, %stack.663, 0"
+      },
+      {
+        "block": 25894,
+        "instruction": "STD $r1, %stack.663, 0"
+      },
+      {
+        "block": 34194,
+        "instruction": "STD $r1, %stack.663, 0"
+      },
+      {
+        "block": 25895,
+        "instruction": "STD $r1, %stack.663, 0"
+      },
+      {
+        "block": 34195,
+        "instruction": "STD $r1, %stack.663, 0"
+      }
+    ],
+    "545": [
+      {
+        "block": 10,
+        "instruction": "STD $r5, %stack.545, 0"
+      },
+      {
+        "block": 11,
+        "instruction": "STD $r5, %stack.545, 0"
+      },
+      {
+        "block": 17,
+        "instruction": "STD $r0, %stack.545, 0"
+      },
+      {
+        "block": 19,
+        "instruction": "$r0 = LDD %stack.545, 0"
+      },
+      {
+        "block": 21,
+        "instruction": "$r0 = LDD %stack.545, 0"
+      },
+      {
+        "block": 22,
+        "instruction": "STD $r3, %stack.545, 0"
+      }
+    ],
+    "571": [
+      {
+        "block": 75,
+        "instruction": "STD $r5, %stack.571, 0"
+      },
+      {
+        "block": 32349,
+        "instruction": "STD $r5, %stack.571, 0"
+      },
+      {
+        "block": 87,
+        "instruction": "$r5 = LDD %stack.571, 0"
+      },
+      {
+        "block": 32361,
+        "instruction": "$r5 = LDD %stack.571, 0"
+      },
+      {
+        "block": 113,
+        "instruction": "$r5 = LDD %stack.571, 0"
+      },
+      {
+        "block": 32390,
+        "instruction": "$r5 = LDD %stack.571, 0"
+      }
+    ],
+    "452": [
+      {
+        "block": 0,
+        "instruction": "STD killed $r3, %stack.452, 0, debug-location !382227"
+      },
+      {
+        "block": 5,
+        "instruction": "$r7 = LDD %stack.452, 0"
+      },
+      {
+        "block": 31,
+        "instruction": "$r7 = LDD %stack.452, 0"
+      },
+      {
+        "block": 33,
+        "instruction": "$r7 = LDD %stack.452, 0"
+      },
+      {
+        "block": 53,
+        "instruction": "$r3 = LDD %stack.452, 0, debug-location !382536"
+      },
+      {
+        "block": 58,
+        "instruction": "$r7 = LDD %stack.452, 0"
+      }
+    ],
+    "456": [
+      {
+        "block": 0,
+        "instruction": "STD $r1, %stack.456, 0"
+      },
+      {
+        "block": 380,
+        "instruction": "$r3 = LDD %stack.456, 0"
+      },
+      {
+        "block": 458,
+        "instruction": "$r1 = LDD %stack.456, 0, debug-location !382465"
+      },
+      {
+        "block": 459,
+        "instruction": "$r1 = LDD %stack.456, 0"
+      },
+      {
+        "block": 930,
+        "instruction": "$r1 = LDD %stack.456, 0"
+      },
+      {
+        "block": 1276,
+        "instruction": "$r0 = LDD %stack.456, 0"
+      }
+    ],
+    "457": [
+      {
+        "block": 0,
+        "instruction": "STD $r1, %stack.457, 0"
+      },
+      {
+        "block": 21,
+        "instruction": "$r2 = LDD %stack.457, 0, debug-location !382460"
+      },
+      {
+        "block": 26,
+        "instruction": "$r1 = LDD %stack.457, 0"
+      },
+      {
+        "block": 33,
+        "instruction": "$r2 = LDD %stack.457, 0, debug-location !382481"
+      },
+      {
+        "block": 42,
+        "instruction": "$r3 = LDD %stack.457, 0, debug-location !382510"
+      },
+      {
+        "block": 49,
+        "instruction": "$r3 = LDD %stack.457, 0, debug-location !382520"
+      }
+    ],
+    "459": [
+      {
+        "block": 104,
+        "instruction": "STD killed $r1, %stack.459, 0"
+      },
+      {
+        "block": 32378,
+        "instruction": "STD killed $r1, %stack.459, 0"
+      },
+      {
+        "block": 105,
+        "instruction": "STD $r7, %stack.459, 0"
+      },
+      {
+        "block": 32379,
+        "instruction": "STD $r7, %stack.459, 0"
+      },
+      {
+        "block": 106,
+        "instruction": "STD $r7, %stack.459, 0"
+      },
+      {
+        "block": 32380,
+        "instruction": "STD $r7, %stack.459, 0"
+      }
+    ],
+    "460": [
+      {
+        "block": 75,
+        "instruction": "STD $r4, %stack.460, 0"
+      },
+      {
+        "block": 32349,
+        "instruction": "STD $r4, %stack.460, 0"
+      },
+      {
+        "block": 87,
+        "instruction": "$r4 = LDD %stack.460, 0"
+      },
+      {
+        "block": 32361,
+        "instruction": "$r4 = LDD %stack.460, 0"
+      },
+      {
+        "block": 113,
+        "instruction": "$r4 = LDD %stack.460, 0"
+      },
+      {
+        "block": 32390,
+        "instruction": "$r4 = LDD %stack.460, 0"
+      }
+    ],
+    "461": [
+      {
+        "block": 10,
+        "instruction": "STD killed $r8, %stack.461, 0"
+      },
+      {
+        "block": 380,
+        "instruction": "$r1 = LDD %stack.461, 0"
+      },
+      {
+        "block": 840,
+        "instruction": "$r1 = LDD %stack.461, 0, debug-location !383838"
+      },
+      {
+        "block": 841,
+        "instruction": "$r1 = LDD %stack.461, 0, debug-location !383838"
+      },
+      {
+        "block": 849,
+        "instruction": "$r3 = LDD %stack.461, 0, debug-location !383838"
+      },
+      {
+        "block": 850,
+        "instruction": "$r1 = LDD %stack.461, 0, debug-location !383838"
+      }
+    ],
+    "462": [
+      {
+        "block": 104,
+        "instruction": "STD killed $r1, %stack.462, 0, debug-location !382652"
+      },
+      {
+        "block": 32378,
+        "instruction": "STD killed $r1, %stack.462, 0, debug-location !382652"
+      },
+      {
+        "block": 105,
+        "instruction": "STD $r7, %stack.462, 0"
+      },
+      {
+        "block": 32379,
+        "instruction": "STD $r7, %stack.462, 0"
+      },
+      {
+        "block": 106,
+        "instruction": "STD $r7, %stack.462, 0"
+      },
+      {
+        "block": 32380,
+        "instruction": "STD $r7, %stack.462, 0"
+      }
+    ],
+    "464": [
+      {
+        "block": 156,
+        "instruction": "STD killed $r1, %stack.464, 0"
+      },
+      {
+        "block": 32470,
+        "instruction": "STD killed $r1, %stack.464, 0"
+      },
+      {
+        "block": 25555,
+        "instruction": "STD killed $r1, %stack.464, 0"
+      },
+      {
+        "block": 32471,
+        "instruction": "STD killed $r1, %stack.464, 0"
+      },
+      {
+        "block": 158,
+        "instruction": "STD killed $r1, %stack.464, 0, debug-location !382750"
+      },
+      {
+        "block": 32474,
+        "instruction": "STD killed $r1, %stack.464, 0, debug-location !382750"
+      }
+    ],
+    "465": [
+      {
+        "block": 10,
+        "instruction": "STD killed $r0, %stack.465, 0"
+      },
+      {
+        "block": 12,
+        "instruction": "$r9 = LDD %stack.465, 0"
+      },
+      {
+        "block": 100,
+        "instruction": "$r1 = LDD %stack.465, 0, debug-location !382646"
+      },
+      {
+        "block": 101,
+        "instruction": "$r2 = LDD %stack.465, 0, debug-location !382646"
+      },
+      {
+        "block": 2498,
+        "instruction": "$r2 = LDD %stack.465, 0, debug-location !385426"
+      },
+      {
+        "block": 25999,
+        "instruction": "$r2 = LDD %stack.465, 0, debug-location !385426"
+      }
+    ],
+    "466": [
+      {
+        "block": 17,
+        "instruction": "STD $r0, %stack.466, 0"
+      },
+      {
+        "block": 19,
+        "instruction": "$r9 = LDD %stack.466, 0"
+      },
+      {
+        "block": 21,
+        "instruction": "$r9 = LDD %stack.466, 0"
+      },
+      {
+        "block": 22,
+        "instruction": "STD $r0, %stack.466, 0"
+      },
+      {
+        "block": 31,
+        "instruction": "$r9 = LDD %stack.466, 0"
+      },
+      {
+        "block": 33,
+        "instruction": "$r9 = LDD %stack.466, 0"
+      }
+    ],
+    "467": [
+      {
+        "block": 234,
+        "instruction": "STD $r1, %stack.467, 0"
+      },
+      {
+        "block": 32624,
+        "instruction": "STD $r1, %stack.467, 0"
+      },
+      {
+        "block": 366,
+        "instruction": "STD $r9, %stack.467, 0"
+      },
+      {
+        "block": 32768,
+        "instruction": "STD $r9, %stack.467, 0"
+      },
+      {
+        "block": 371,
+        "instruction": "STD $r9, %stack.467, 0"
+      },
+      {
+        "block": 32774,
+        "instruction": "STD $r9, %stack.467, 0"
+      }
+    ],
+    "468": [
+      {
+        "block": 186,
+        "instruction": "STD $r3, %stack.468, 0, debug-location !382839"
+      },
+      {
+        "block": 32530,
+        "instruction": "STD $r3, %stack.468, 0, debug-location !382839"
+      },
+      {
+        "block": 25585,
+        "instruction": "STD $r3, %stack.468, 0, debug-location !382839"
+      },
+      {
+        "block": 32531,
+        "instruction": "STD $r3, %stack.468, 0, debug-location !382839"
+      },
+      {
+        "block": 209,
+        "instruction": "$r1 = LDD %stack.468, 0"
+      },
+      {
+        "block": 32576,
+        "instruction": "$r1 = LDD %stack.468, 0"
+      }
+    ],
+    "469": [
+      {
+        "block": 15,
+        "instruction": "STD $r6, %stack.469, 0"
+      },
+      {
+        "block": 94,
+        "instruction": "$r2 = LDD %stack.469, 0, debug-location !382636"
+      },
+      {
+        "block": 32368,
+        "instruction": "$r2 = LDD %stack.469, 0, debug-location !382636"
+      },
+      {
+        "block": 95,
+        "instruction": "$r7 = LDD %stack.469, 0"
+      },
+      {
+        "block": 32369,
+        "instruction": "$r7 = LDD %stack.469, 0"
+      },
+      {
+        "block": 96,
+        "instruction": "$r2 = LDD %stack.469, 0, debug-location !382636"
+      }
+    ],
+    "470": [
+      {
+        "block": 10,
+        "instruction": "STD killed $r1, %stack.470, 0, debug-location !382342"
+      },
+      {
+        "block": 15,
+        "instruction": "STD killed $r1, %stack.470, 0, debug-location !382396"
+      },
+      {
+        "block": 18,
+        "instruction": "STD killed $r9, %stack.470, 0"
+      },
+      {
+        "block": 24,
+        "instruction": "$r9 = LDD %stack.470, 0"
+      },
+      {
+        "block": 30,
+        "instruction": "STD killed $r9, %stack.470, 0"
+      },
+      {
+        "block": 97,
+        "instruction": "STD killed $r6, %stack.470, 0"
+      }
+    ],
+    "471": [
+      {
+        "block": 97,
+        "instruction": "STD killed $r8, %stack.471, 0"
+      },
+      {
+        "block": 32371,
+        "instruction": "STD killed $r8, %stack.471, 0"
+      },
+      {
+        "block": 377,
+        "instruction": "$r8 = LDD %stack.471, 0"
+      },
+      {
+        "block": 32780,
+        "instruction": "$r8 = LDD %stack.471, 0"
+      },
+      {
+        "block": 16842,
+        "instruction": "$r2 = LDD %stack.471, 0, debug-location !404444"
+      },
+      {
+        "block": 16842,
+        "instruction": "STD killed $r1, %stack.471, 0"
+      }
+    ],
+    "472": [
+      {
+        "block": 17,
+        "instruction": "STD $r0, %stack.472, 0"
+      },
+      {
+        "block": 75,
+        "instruction": "$r1 = LDD %stack.472, 0"
+      },
+      {
+        "block": 32349,
+        "instruction": "$r1 = LDD %stack.472, 0"
+      },
+      {
+        "block": 84,
+        "instruction": "$r1 = LDD %stack.472, 0"
+      },
+      {
+        "block": 32358,
+        "instruction": "$r1 = LDD %stack.472, 0"
+      },
+      {
+        "block": 85,
+        "instruction": "$r1 = LDD %stack.472, 0"
+      }
+    ],
+    "473": [
+      {
+        "block": 186,
+        "instruction": "STD killed $r3, %stack.473, 0"
+      },
+      {
+        "block": 32530,
+        "instruction": "STD killed $r3, %stack.473, 0"
+      },
+      {
+        "block": 25585,
+        "instruction": "STD killed $r3, %stack.473, 0"
+      },
+      {
+        "block": 32531,
+        "instruction": "STD killed $r3, %stack.473, 0"
+      },
+      {
+        "block": 209,
+        "instruction": "STD killed $r1, %stack.473, 0"
+      },
+      {
+        "block": 32576,
+        "instruction": "STD killed $r1, %stack.473, 0"
+      }
+    ],
+    "474": [
+      {
+        "block": 17,
+        "instruction": "STD $r0, %stack.474, 0"
+      },
+      {
+        "block": 93,
+        "instruction": "$r2 = LDD %stack.474, 0"
+      },
+      {
+        "block": 32367,
+        "instruction": "$r2 = LDD %stack.474, 0"
+      },
+      {
+        "block": 14369,
+        "instruction": "$r1 = LDD %stack.474, 0"
+      },
+      {
+        "block": 47850,
+        "instruction": "$r1 = LDD %stack.474, 0"
+      },
+      {
+        "block": 14374,
+        "instruction": "$r2 = LDD %stack.474, 0"
+      }
+    ],
+    "475": [
+      {
+        "block": 15,
+        "instruction": "STD $r0, %stack.475, 0"
+      },
+      {
+        "block": 17,
+        "instruction": "STD $r0, %stack.475, 0"
+      },
+      {
+        "block": 31,
+        "instruction": "$r4 = LDD %stack.475, 0"
+      },
+      {
+        "block": 33,
+        "instruction": "$r4 = LDD %stack.475, 0"
+      },
+      {
+        "block": 2471,
+        "instruction": "$r4 = LDD %stack.475, 0"
+      },
+      {
+        "block": 34225,
+        "instruction": "$r4 = LDD %stack.475, 0"
+      }
+    ],
+    "476": [
+      {
+        "block": 186,
+        "instruction": "STD $r0, %stack.476, 0"
+      },
+      {
+        "block": 32530,
+        "instruction": "STD $r0, %stack.476, 0"
+      },
+      {
+        "block": 25585,
+        "instruction": "STD $r0, %stack.476, 0"
+      },
+      {
+        "block": 32531,
+        "instruction": "STD $r0, %stack.476, 0"
+      },
+      {
+        "block": 263,
+        "instruction": "$r2 = LDD %stack.476, 0"
+      },
+      {
+        "block": 32662,
+        "instruction": "$r2 = LDD %stack.476, 0"
+      }
+    ],
+    "478": [
+      {
+        "block": 12,
+        "instruction": "STD killed $r8, %stack.478, 0"
+      },
+      {
+        "block": 31,
+        "instruction": "$r8 = LDD %stack.478, 0"
+      },
+      {
+        "block": 33,
+        "instruction": "$r8 = LDD %stack.478, 0"
+      },
+      {
+        "block": 14433,
+        "instruction": "$r2 = LDD %stack.478, 0, debug-location !401467"
+      },
+      {
+        "block": 14433,
+        "instruction": "STD killed $r1, %stack.478, 0"
+      },
+      {
+        "block": 47914,
+        "instruction": "$r2 = LDD %stack.478, 0, debug-location !401467"
+      }
+    ],
+    "479": [
+      {
+        "block": 17,
+        "instruction": "STD killed $r4, %stack.479, 0"
+      },
+      {
+        "block": 19,
+        "instruction": "$r4 = LDD %stack.479, 0"
+      },
+      {
+        "block": 21,
+        "instruction": "$r4 = LDD %stack.479, 0"
+      },
+      {
+        "block": 14402,
+        "instruction": "$r2 = LDD %stack.479, 0, debug-location !401467"
+      },
+      {
+        "block": 14402,
+        "instruction": "STD killed $r1, %stack.479, 0"
+      },
+      {
+        "block": 47883,
+        "instruction": "$r2 = LDD %stack.479, 0, debug-location !401467"
+      }
+    ],
+    "481": [
+      {
+        "block": 17,
+        "instruction": "STD $r0, %stack.481, 0"
+      },
+      {
+        "block": 18,
+        "instruction": "$r5 = LDD %stack.481, 0"
+      },
+      {
+        "block": 14401,
+        "instruction": "$r1 = LDD %stack.481, 0"
+      },
+      {
+        "block": 47882,
+        "instruction": "$r1 = LDD %stack.481, 0"
+      },
+      {
+        "block": 14406,
+        "instruction": "$r2 = LDD %stack.481, 0"
+      },
+      {
+        "block": 47887,
+        "instruction": "$r2 = LDD %stack.481, 0"
+      }
+    ],
+    "490": [
+      {
+        "block": 1885,
+        "instruction": "STD $r1, %stack.490, 0"
+      },
+      {
+        "block": 33443,
+        "instruction": "STD $r1, %stack.490, 0"
+      },
+      {
+        "block": 1914,
+        "instruction": "$r1 = LDD %stack.490, 0, debug-location !385151"
+      },
+      {
+        "block": 33474,
+        "instruction": "$r1 = LDD %stack.490, 0, debug-location !385151"
+      },
+      {
+        "block": 25704,
+        "instruction": "$r1 = LDD %stack.490, 0, debug-location !385151"
+      },
+      {
+        "block": 33475,
+        "instruction": "$r1 = LDD %stack.490, 0, debug-location !385151"
+      }
+    ],
+    "497": [
+      {
+        "block": 1910,
+        "instruction": "STD killed $r7, %stack.497, 0, debug-location !385144"
+      },
+      {
+        "block": 33468,
+        "instruction": "STD killed $r7, %stack.497, 0, debug-location !385144"
+      },
+      {
+        "block": 1914,
+        "instruction": "$r0 = LDD %stack.497, 0"
+      },
+      {
+        "block": 33474,
+        "instruction": "$r0 = LDD %stack.497, 0"
+      },
+      {
+        "block": 25704,
+        "instruction": "$r0 = LDD %stack.497, 0"
+      },
+      {
+        "block": 33475,
+        "instruction": "$r0 = LDD %stack.497, 0"
+      }
+    ]
+  }
+}
