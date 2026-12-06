@@ -1,0 +1,34 @@
+{
+  "post-BZEDvA": {
+    "source_sha256": "076369ced77c0085f1653be2f0f7ab9f263fcdf7e9c5d2f57ec6bca419706c06",
+    "definitions": [
+      "#define ARM64_SIM_STACK_BYTES 288U",
+      "#define ARM64_SIM_STACK_POINTER_WORDS(M) M(0) M(1) M(2) M(3) M(4) M(5) M(6) M(7) M(8) M(9) M(10) M(11) M(12) M(13) M(14) M(15) M(16)",
+      "#define ARM64_SIM_STACK_POINTER_BINDINGS(M) M(2,0) M(4,1) M(5,2) M(9,3) M(10,4) M(11,5) M(12,6) M(13,7) M(14,8) M(15,9) M(16,10) M(17,11) M(18,12) M(19,13) M(20,14) M(21,15) M(26,16)",
+      "#define ARM64_SIM_STACK_PAYLOAD_WORDS 1U"
+    ],
+    "native_proof_same": true,
+    "source_commit": "b02813f3c07bcdc69216ac6031875b3e6a845a75"
+  },
+  "post-TNNfTY": {
+    "source_sha256": "5f8ecc0bbe64fffb1f1cc1e4fa595896b9b47ee671dfe3c0ca072a5273f7b0d2",
+    "definitions": [
+      "#define ARM64_SIM_STACK_BYTES 400U",
+      "#define ARM64_SIM_STACK_POINTER_WORDS(M) M(0) M(1) M(2) M(3) M(4) M(5) M(6) M(7) M(8) M(9) M(10) M(11) M(12) M(13) M(14) M(15) M(16) M(17) M(18) M(19) M(20)",
+      "#define ARM64_SIM_STACK_POINTER_BINDINGS(M) M(2,10) M(3,12) M(4,16) M(5,13) M(6,14) M(7,11) M(8,10) M(9,0) M(10,1) M(11,8) M(12,15) M(13,16) M(14,14) M(15,15) M(16,17) M(17,9) M(18,11) M(19,12) M(20,2) M(21,3) M(22,4) M(23,5) M(24,6) M(25,18) M(26,19) M(29,13) M(30,20) M(39,8) M(40,7)",
+      "#define ARM64_SIM_STACK_PAYLOAD_WORDS 1U"
+    ],
+    "native_proof_same": true,
+    "source_commit": "b02813f3c07bcdc69216ac6031875b3e6a845a75",
+    "return_source": [
+      {
+        "line": 51001,
+        "text": "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) M(40,7)\n#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS\n#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) \narm64_l_3ac8:\n\t/* 0x3ac8: ldp x30, x28, [sp, #320] */\n\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X28, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 320ULL);\n\tgoto arm64_l_3acc;"
+      },
+      {
+        "line": 51024,
+        "text": "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) \n#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS\n#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) \narm64_l_3ad0:\n\t/* 0x3ad0: ret */\n\tARM64_SIM_A64_RET_TO(ARM64_X30, ARM64_SIM_RET_CASES_3ad0);\n#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+      }
+    ]
+  }
+}
