@@ -1,0 +1,23 @@
+{
+  "request": "post-jFjsww",
+  "native_proof_sha256": "0db34770564e56c510056bb8345c8e04d61a4af30b2c63da0e39ad0d9acc2bf8",
+  "property": "incoming task_info_map string lacks a static terminating-byte invariant",
+  "map_value_bytes": 200,
+  "source_base_offset": 52,
+  "valid_suffix_bytes": 148,
+  "native_instructions": {
+    "0x58": "select task_info_map",
+    "0x5f": "map lookup",
+    "0x8a": "spill pointer to RSP+64",
+    "0x1f05": "reload pointer",
+    "0x1f0a": "add52",
+    "0x1f21": "initialize RCX=0",
+    "0x1f28": "bound RCX by4095",
+    "0x1f39": "read source byte at RDX+RCX",
+    "0x1f3d": "store byte",
+    "0x1f41": "advance index",
+    "0x1f44/0x1f47": "continue on nonzero byte"
+  },
+  "concrete_boundary": "148 nonzero bytes at offsets52..199 permit the next source read at offset200",
+  "retained_record": "kprog/results/verify-tasks/xrange14/post-jFjsww-cause.md"
+}

@@ -1,0 +1,73 @@
+{
+  "request": "post-jFjsww",
+  "object": "/workspaces/kprog-raw/xrest4/gen/x86_kvm_corpus_20261201_143829_608812-post-jFjsww/trusted_x86.bpf.o",
+  "previous": {
+    "key": "da53164615463bd7236ad2c6ce73f576ec29755cf3a45451af8ada3a5b355695",
+    "B_digest": "7f2dbc1c2c3a8b25af46512b0001bc9e5c2b7f295b8ffd16d28f83ffdd8eb40b",
+    "context_digest": "49c01a8eb5a54b7f5145cf50430f854f3318ca2792e31b75864c45d2843c69d2",
+    "verdict": "refused",
+    "log": "/workspaces/kprog-raw/xrest1/verdicts/x86_kvm_corpus_20261201_143829_608812-post-jFjsww.log.gz",
+    "request": "x86_kvm_corpus_20261201_143829_608812-post-jFjsww",
+    "task": "xrest1",
+    "time": "2026-12-06T15:08:36.745412+00:00",
+    "object": "/workspaces/kprog-raw/xrest1/gen/x86_kvm_corpus_20261201_143829_608812-post-jFjsww/trusted_x86.bpf.o"
+  },
+  "comparison": "different: rel .relraw_tracepoint/trusted sec raw_tracepoint/trusted",
+  "candidate_commit": "8e7d5e5d5784f76df16d8991027d508013030db7",
+  "generation": {
+    "run": "x86_kvm_corpus_20261201_143829_608812",
+    "app": "tracee",
+    "post": "post-jFjsww",
+    "entry": "sched_process_exec_event_submit_tail",
+    "status": "generated",
+    "seconds": 269.5,
+    "source_commit": "a2146ed4134aa4795e43b336f972a3e7ad09cdb4",
+    "source_diff": " 1 file changed, 2 insertions(+), 2 deletions(-)",
+    "source_content": "28d28707007787a4ea1c343f814a4b441133feedb0f081d2e426cf5a1652aff2",
+    "tool_sha256": {
+      "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+      "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+    },
+    "error": "",
+    "error_head": "",
+    "source_identity_history": [
+      {
+        "source_commit": "a2146ed4134aa4795e43b336f972a3e7ad09cdb4",
+        "source_diff": " 1 file changed, 2 insertions(+), 2 deletions(-)",
+        "source_content": "28d28707007787a4ea1c343f814a4b441133feedb0f081d2e426cf5a1652aff2",
+        "source_commit_end": "8e7d5e5d5784f76df16d8991027d508013030db7",
+        "source_diff_end": "",
+        "source_content_end": "28d28707007787a4ea1c343f814a4b441133feedb0f081d2e426cf5a1652aff2",
+        "reused": false
+      }
+    ],
+    "source_commit_end": "8e7d5e5d5784f76df16d8991027d508013030db7",
+    "source_diff_end": "",
+    "source_content_end": "28d28707007787a4ea1c343f814a4b441133feedb0f081d2e426cf5a1652aff2",
+    "attempt": 1
+  },
+  "claim_rc": 1,
+  "claim": {
+    "claimed": true,
+    "key": "8a9fd45ae6a6f18804948bc64415dcbd7f512b128d1c451e7ec0b19116413e00",
+    "match": false,
+    "request": "x86_kvm_corpus_20261201_143829_608812-post-jFjsww",
+    "task": "xrest5",
+    "time": "2026-12-06T16:11:42.189972+00:00"
+  },
+  "status": "refused",
+  "mode": "changed-first-load",
+  "loader_result": {
+    "key": "x86_kvm_corpus_20261201_143829_608812-post-jFjsww",
+    "app": "tracee",
+    "entry": "sched_process_exec_event_submit_tail",
+    "rc": 2,
+    "status": "refused"
+  },
+  "log": "/workspaces/kprog-raw/xrest4/verdicts/x86_kvm_corpus_20261201_143829_608812-post-jFjsww.log.gz",
+  "index_add": {
+    "rc": 0,
+    "stdout": "{\"B_digest\":\"5ba4e2270b1c2561f9009f6b70ba45db208cc43c5d54b047b837592d538a1295\",\"added\":true,\"context\":\"{\\\"app\\\":\\\"tracee\\\",\\\"attach_btf_id\\\":0,\\\"expected_attach_type\\\":0,\\\"globals\\\":{\\\"TRACE_EVENT_FL_TRACEPOINT\\\":\\\"10000000\\\",\\\"TRACE_EVENT_FL_TRACEPOINT_BIT\\\":\\\"04000000\\\",\\\"type_size_table\\\":\\\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\\\"},\\\"inner_shapes\\\":{},\\\"maps\\\":[{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":2,\\\"name\\\":\\\"bufs\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32768},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"config_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":272},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"event_data_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":32536},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":4,\\\"max_entries\\\":1024,\\\"name\\\":\\\"events\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":30720,\\\"name\\\":\\\"proc_info_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":368},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":7,\\\"max_entries\\\":1024,\\\"name\\\":\\\"stack_addresses\\\",\\\"value_offset\\\":null,\\\"value_size\\\":160},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":10240,\\\"name\\\":\\\"task_info_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":200}],\\\"prog_type\\\":17,\\\"request\\\":\\\"x86_kvm_corpus_20261201_143829_608812-post-jFjsww\\\",\\\"simulator_program\\\":\\\"trusted_x86_x86_sim_xdp\\\",\\\"verify_b_sha256\\\":\\\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\\\"}\",\"context_digest\":\"49c01a8eb5a54b7f5145cf50430f854f3318ca2792e31b75864c45d2843c69d2\",\"key\":\"8a9fd45ae6a6f18804948bc64415dcbd7f512b128d1c451e7ec0b19116413e00\",\"log\":\"/workspaces/kprog-raw/xrest4/verdicts/x86_kvm_corpus_20261201_143829_608812-post-jFjsww.log.gz\",\"object\":\"/workspaces/kprog-raw/xrest4/gen/x86_kvm_corpus_20261201_143829_608812-post-jFjsww/trusted_x86.bpf.o\",\"request\":\"x86_kvm_corpus_20261201_143829_608812-post-jFjsww\",\"task\":\"xrest5\",\"time\":\"2026-12-06T16:11:46.676612+00:00\",\"verdict\":\"refused\"}\n",
+    "stderr": ""
+  }
+}
