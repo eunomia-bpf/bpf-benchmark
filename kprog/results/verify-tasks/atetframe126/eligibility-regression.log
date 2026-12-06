@@ -1,0 +1,27 @@
+Before proposed correction:
+F
+======================================================================
+FAIL: test_existing_eight_byte_selector_cells_gain_full_width_accesses (builtins.ExistingCellRegression.test_existing_eight_byte_selector_cells_gain_full_width_accesses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "existing-cell-regression", line 26, in test_existing_eight_byte_selector_cells_gain_full_width_accesses
+AssertionError: Lists differ: [] != [0, 1]
+
+Second list contains 2 additional elements.
+First extra element 0:
+0
+
+- []
++ [0, 1]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+After proposed correction:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

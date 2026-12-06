@@ -1,0 +1,432 @@
+{
+  "source_before": "/var/tmp/kprog-tmp/atetframe126/retained/trusted_arm64.bpf.before.mir",
+  "native_save_line": 14495,
+  "selector_components": [
+    {
+      "line": 66852,
+      "instruction": "STD $r2, %stack.401, 0",
+      "value": null,
+      "storage": 401,
+      "declaration": "  - { id: 401, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8, ",
+      "context_selected": true,
+      "promotion_eligible": false,
+      "components": [
+        {
+          "slot": 401,
+          "component": 455829,
+          "scalar": true,
+          "context_tag": true,
+          "sp_alignment": false,
+          "width": 8,
+          "storage": 401,
+          "stores": 1,
+          "reads": 1,
+          "first": 66882,
+          "last": 68494,
+          "evidence": [
+            {
+              "block": 6834,
+              "line": 66882,
+              "slot": 401,
+              "instruction": "STD $r2, %stack.401, 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": 66855,
+      "instruction": "STD $r4, %stack.405, 0",
+      "value": null,
+      "storage": 405,
+      "declaration": "  - { id: 405, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8, ",
+      "context_selected": false,
+      "promotion_eligible": false,
+      "components": [
+        {
+          "slot": 405,
+          "component": 455837,
+          "scalar": false,
+          "context_tag": false,
+          "sp_alignment": false,
+          "width": 8,
+          "storage": 405,
+          "stores": 1,
+          "reads": 1,
+          "first": 66885,
+          "last": 68527,
+          "evidence": [
+            {
+              "block": 6834,
+              "line": 66885,
+              "slot": 405,
+              "instruction": "STD $r4, %stack.405, 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": 66865,
+      "instruction": "STD killed $r3, %stack.10, 0, debug-location !511101 :: (volatile store (s64) into %ir.12, !tbaa !497752)",
+      "value": null,
+      "storage": 10,
+      "declaration": "  - { id: 10, name: '', type: default, offset: 0, size: 8, alignment: 8, ",
+      "context_selected": true,
+      "promotion_eligible": false,
+      "components": [
+        {
+          "slot": 10,
+          "component": 861506,
+          "scalar": false,
+          "context_tag": true,
+          "sp_alignment": true,
+          "width": 8,
+          "storage": 10,
+          "stores": 13,
+          "reads": 22,
+          "first": 30,
+          "last": 126990,
+          "evidence": [
+            {
+              "block": 0,
+              "line": 30,
+              "slot": 10,
+              "instruction": "STD_imm 0, %stack.10, 0, debug-location !497774 :: (store (s64) into %ir.12, !tbaa !497752)"
+            },
+            {
+              "block": 556,
+              "line": 7019,
+              "slot": 10,
+              "instruction": "STD_imm 1476, %stack.10, 0, debug-location !499812 :: (volatile store (s64) into %ir.12, !tbaa !497752)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": 66872,
+      "instruction": "STD killed $r3, %stack.12, 0, debug-location !511103 :: (volatile store (s64) into %ir.14, !tbaa !497752)",
+      "value": null,
+      "storage": 12,
+      "declaration": "  - { id: 12, name: '', type: default, offset: 0, size: 8, alignment: 8, ",
+      "context_selected": true,
+      "promotion_eligible": false,
+      "components": [
+        {
+          "slot": 12,
+          "component": 861510,
+          "scalar": false,
+          "context_tag": true,
+          "sp_alignment": true,
+          "width": 8,
+          "storage": 12,
+          "stores": 11,
+          "reads": 22,
+          "first": 32,
+          "last": 129918,
+          "evidence": [
+            {
+              "block": 0,
+              "line": 32,
+              "slot": 12,
+              "instruction": "STD_imm 0, %stack.12, 0, debug-location !497774 :: (store (s64) into %ir.14, !tbaa !497752)"
+            },
+            {
+              "block": 367,
+              "line": 5115,
+              "slot": 12,
+              "instruction": "STD_imm 1192, %stack.12, 0, debug-location !499215 :: (volatile store (s64) into %ir.14, !tbaa !497752)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": 66932,
+      "instruction": "STD killed $r3, %stack.381, 0",
+      "value": null,
+      "storage": 381,
+      "declaration": "  - { id: 381, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8, ",
+      "context_selected": true,
+      "promotion_eligible": false,
+      "components": [
+        {
+          "slot": 381,
+          "component": 858050,
+          "scalar": false,
+          "context_tag": true,
+          "sp_alignment": true,
+          "width": 8,
+          "storage": 381,
+          "stores": 3,
+          "reads": 1898,
+          "first": 1850,
+          "last": 129499,
+          "evidence": [
+            {
+              "block": 140,
+              "line": 1850,
+              "slot": 381,
+              "instruction": "STD $r5, %stack.381, 0"
+            },
+            {
+              "block": 6842,
+              "line": 66962,
+              "slot": 381,
+              "instruction": "STD killed $r3, %stack.381, 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": 66942,
+      "instruction": "STD killed $r3, %stack.381, 0",
+      "value": null,
+      "storage": 381,
+      "declaration": "  - { id: 381, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8, ",
+      "context_selected": true,
+      "promotion_eligible": false,
+      "components": [
+        {
+          "slot": 381,
+          "component": 858050,
+          "scalar": false,
+          "context_tag": true,
+          "sp_alignment": true,
+          "width": 8,
+          "storage": 381,
+          "stores": 3,
+          "reads": 1898,
+          "first": 1850,
+          "last": 129499,
+          "evidence": [
+            {
+              "block": 140,
+              "line": 1850,
+              "slot": 381,
+              "instruction": "STD $r5, %stack.381, 0"
+            },
+            {
+              "block": 6842,
+              "line": 66962,
+              "slot": 381,
+              "instruction": "STD killed $r3, %stack.381, 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": 66965,
+      "instruction": "STD $r2, %stack.419, 0",
+      "value": null,
+      "storage": 419,
+      "declaration": "  - { id: 419, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8, ",
+      "context_selected": true,
+      "promotion_eligible": false,
+      "components": [
+        {
+          "slot": 371,
+          "component": 455784,
+          "scalar": true,
+          "context_tag": true,
+          "sp_alignment": false,
+          "width": 8,
+          "storage": 419,
+          "stores": 1,
+          "reads": 2,
+          "first": 66995,
+          "last": 68536,
+          "evidence": [
+            {
+              "block": 6846,
+              "line": 66995,
+              "slot": 371,
+              "instruction": "STD $r2, %stack.371, 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": 66968,
+      "instruction": "STD $r5, %stack.406, 0",
+      "value": null,
+      "storage": 406,
+      "declaration": "  - { id: 406, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8, ",
+      "context_selected": false,
+      "promotion_eligible": false,
+      "components": [
+        {
+          "slot": 406,
+          "component": 455839,
+          "scalar": false,
+          "context_tag": false,
+          "sp_alignment": false,
+          "width": 8,
+          "storage": 406,
+          "stores": 1,
+          "reads": 1,
+          "first": 66998,
+          "last": 68598,
+          "evidence": [
+            {
+              "block": 6846,
+              "line": 66998,
+              "slot": 406,
+              "instruction": "STD $r5, %stack.406, 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": 67004,
+      "instruction": "STD killed $r4, %stack.11, 0, debug-location !511118 :: (volatile store (s64) into %ir.13, !tbaa !497752)",
+      "value": null,
+      "storage": 11,
+      "declaration": "  - { id: 11, name: '', type: default, offset: 0, size: 8, alignment: 8, ",
+      "context_selected": true,
+      "promotion_eligible": false,
+      "components": [
+        {
+          "slot": 11,
+          "component": 861508,
+          "scalar": false,
+          "context_tag": true,
+          "sp_alignment": true,
+          "width": 8,
+          "storage": 11,
+          "stores": 11,
+          "reads": 12,
+          "first": 31,
+          "last": 113236,
+          "evidence": [
+            {
+              "block": 0,
+              "line": 31,
+              "slot": 11,
+              "instruction": "STD_imm 0, %stack.11, 0, debug-location !497774 :: (store (s64) into %ir.13, !tbaa !497752)"
+            },
+            {
+              "block": 615,
+              "line": 7653,
+              "slot": 11,
+              "instruction": "STD_imm 0, %stack.11, 0, debug-location !499969 :: (volatile store (s64) into %ir.13, !tbaa !497752)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": 67012,
+      "instruction": "STD killed $r4, %stack.13, 0, debug-location !511120 :: (volatile store (s64) into %ir.15, !tbaa !497752)",
+      "value": null,
+      "storage": 13,
+      "declaration": "  - { id: 13, name: '', type: default, offset: 0, size: 8, alignment: 8, ",
+      "context_selected": true,
+      "promotion_eligible": false,
+      "components": [
+        {
+          "slot": 13,
+          "component": 861512,
+          "scalar": false,
+          "context_tag": true,
+          "sp_alignment": true,
+          "width": 8,
+          "storage": 13,
+          "stores": 11,
+          "reads": 22,
+          "first": 33,
+          "last": 129959,
+          "evidence": [
+            {
+              "block": 0,
+              "line": 33,
+              "slot": 13,
+              "instruction": "STD_imm 0, %stack.13, 0, debug-location !497774 :: (store (s64) into %ir.15, !tbaa !497752)"
+            },
+            {
+              "block": 582,
+              "line": 7305,
+              "slot": 13,
+              "instruction": "STD killed $r1, %stack.13, 0, debug-location !499876 :: (volatile store (s64) into %ir.15, !tbaa !497752)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_components": 330,
+  "context_components": 213,
+  "promoted_components": 50,
+  "measured_selector_components": [
+    {
+      "line": 66852,
+      "instruction": "STD $r2, %stack.401, 0",
+      "value": null,
+      "storage": 401,
+      "declaration": "  - { id: 401, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8, ",
+      "context_selected": true,
+      "promotion_eligible": false,
+      "components": [
+        {
+          "slot": 401,
+          "component": 455829,
+          "scalar": true,
+          "context_tag": true,
+          "sp_alignment": false,
+          "width": 8,
+          "storage": 401,
+          "stores": 1,
+          "reads": 1,
+          "first": 66882,
+          "last": 68494,
+          "evidence": [
+            {
+              "block": 6834,
+              "line": 66882,
+              "slot": 401,
+              "instruction": "STD $r2, %stack.401, 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": 66965,
+      "instruction": "STD $r2, %stack.419, 0",
+      "value": null,
+      "storage": 419,
+      "declaration": "  - { id: 419, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8, ",
+      "context_selected": true,
+      "promotion_eligible": false,
+      "components": [
+        {
+          "slot": 371,
+          "component": 455784,
+          "scalar": true,
+          "context_tag": true,
+          "sp_alignment": false,
+          "width": 8,
+          "storage": 419,
+          "stores": 1,
+          "reads": 2,
+          "first": 66995,
+          "last": 68536,
+          "evidence": [
+            {
+              "block": 6846,
+              "line": 66995,
+              "slot": 371,
+              "instruction": "STD $r2, %stack.371, 0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "correction": "Pass all context-tag storage identities to full_width_slots, including existing full-width cells that need no promotion."
+}
