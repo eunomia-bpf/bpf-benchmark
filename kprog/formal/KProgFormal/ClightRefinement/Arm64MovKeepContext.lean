@@ -8,7 +8,7 @@ namespace KProgFormal.ClightRefinement.Arm64MovKeep
 open Arm64NumericProgram
 open Arm64MovImmediate
 
-/-- The actual 204-step MOVK call in its enclosing caller, with the same stores,
+/-- The actual 206-step MOVK call in its enclosing caller, with the same stores,
 real frame free and all old-block permission maps preserved. -/
 theorem call_scalar_in_context_bound (world : CC.CGenv) (binding : CallBindings world)
     {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal m}
@@ -21,7 +21,7 @@ theorem call_scalar_in_context_bound (world : CC.CGenv) (binding : CallBindings 
     ∃ written after,
       Arm64RegisterWrite.Result (storage.frame (Arm64Nop.entry_frame world before))
         i (merge bits imm column) narrow written ∧
-      InternalRun world 204
+      InternalRun world 206
         (.Callstate (.Internal Arm64Nop.handler)
           (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) k before)
         (.Returnstate .Vundef k after) ∧
@@ -53,7 +53,7 @@ theorem call_scalar_in_context {m before : CC.Mem} {entry : Arm64Producer.Header
     ∃ written after,
       Arm64RegisterWrite.Result (storage.frame (Arm64Nop.entry_frame ge before))
         i (merge bits imm column) narrow written ∧
-      InternalRun ge 204
+      InternalRun ge 206
         (.Callstate (.Internal Arm64Nop.handler)
           (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) k before)
         (.Returnstate .Vundef k after) ∧
@@ -98,7 +98,7 @@ theorem call_scalar_owns_locals {m before : CC.Mem} {entry : Arm64Producer.Heade
     (frontier : (Arm64Producer.allocation m).2.nextblock.toNat ≤ before.nextblock.toNat)
     (owned : ∀ id value, (Arm64Producer.allocation m).1.get id = some value →
       CC.Mem.rangePerm before value.1 0 (CC.sizeof ge.genv_cenv value.2) .Cur .Freeable = true) :
-    ∃ after, InternalRun ge 204
+    ∃ after, InternalRun ge 206
         (.Callstate (.Internal Arm64Nop.handler)
           (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) k before)
         (.Returnstate .Vundef k after) ∧
@@ -131,7 +131,7 @@ theorem call_corresponds_in_context_bound (world : CC.CGenv) (binding : CallBind
     (noError : read_err s.machine = .None)
     (fetched : fetch_inst (read_pc s.machine) s.machine = some instruction.encoding)
     (k : CC.Cont) (valid : CC.isCallCont k = true) :
-    ∃ after, InternalRun world 204
+    ∃ after, InternalRun world 206
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) k before)
       (.Returnstate .Vundef k after) ∧
@@ -172,7 +172,7 @@ theorem call_corresponds_in_context {m before : CC.Mem} {entry : Arm64Producer.H
     (noError : read_err s.machine = .None)
     (fetched : fetch_inst (read_pc s.machine) s.machine = some instruction.encoding)
     (k : CC.Cont) (valid : CC.isCallCont k = true) :
-    ∃ after, InternalRun ge 204
+    ∃ after, InternalRun ge 206
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) k before)
       (.Returnstate .Vundef k after) ∧

@@ -69,7 +69,7 @@ theorem call_scalar_word_returns_bound (world : CC.CGenv) (binding : CallBinding
     ∃ written after,
       Arm64RegisterWrite.Result (storage.frame (Arm64Nop.entry_frame world before))
         i (mergeWord bits imm column) narrow written ∧
-      InternalRun world 204
+      InternalRun world 206
         (.Callstate (.Internal Arm64Nop.handler)
           (Dispatch.Keep.arguments (operandsWord unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
         (.Returnstate .Vundef .Kstop after) ∧
@@ -132,7 +132,7 @@ theorem call_scalar_returns_bound (world : CC.CGenv) (binding : CallBindings wor
     ∃ written after,
       Arm64RegisterWrite.Result (storage.frame (Arm64Nop.entry_frame world before))
         i (merge bits imm column) narrow written ∧
-      InternalRun world 204
+      InternalRun world 206
         (.Callstate (.Internal Arm64Nop.handler)
           (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
         (.Returnstate .Vundef .Kstop after) ∧
@@ -153,7 +153,7 @@ theorem call_scalar_returns {m before : CC.Mem} {entry : Arm64Producer.HeaderLoc
     ∃ written after,
       Arm64RegisterWrite.Result (storage.frame (Arm64Nop.entry_frame ge before))
         i (merge bits imm column) narrow written ∧
-      InternalRun ge 204
+      InternalRun ge 206
         (.Callstate (.Internal Arm64Nop.handler)
           (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
         (.Returnstate .Vundef .Kstop after) ∧
@@ -178,7 +178,7 @@ theorem call_scalar_represents_bound (world : CC.CGenv) (binding : CallBindings 
     (tag : CC.Mem.load .Mint8unsigned before ((storage.tables true).cellBlock i) 0 = some (.Vint 0))
     (represented : Arm64Registers.Represents addresses origins (fun r => r.val)
       before.nextblock before (.Vptr entry.block 0) s) :
-    ∃ after, InternalRun world 204
+    ∃ after, InternalRun world 206
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
       (.Returnstate .Vundef .Kstop after) ∧
@@ -213,7 +213,7 @@ theorem call_scalar_represents {m before : CC.Mem} {entry : Arm64Producer.Header
     (tag : CC.Mem.load .Mint8unsigned before ((storage.tables true).cellBlock i) 0 = some (.Vint 0))
     (represented : Arm64Registers.Represents addresses origins (fun r => r.val)
       before.nextblock before (.Vptr entry.block 0) s) :
-    ∃ after, InternalRun ge 204
+    ∃ after, InternalRun ge 206
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
       (.Returnstate .Vundef .Kstop after) ∧
@@ -236,7 +236,7 @@ theorem call_scalar_all_behaviors_bound (world : CC.CGenv) (binding : CallBindin
     (tag : CC.Mem.load .Mint8unsigned before ((storage.tables true).cellBlock i) 0 = some (.Vint 0))
     (represented : Arm64Registers.Represents addresses origins (fun r => r.val)
       before.nextblock before (.Vptr entry.block 0) s) :
-    ∃ after, InternalRun world 204
+    ∃ after, InternalRun world 206
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
       (.Returnstate .Vundef .Kstop after) ∧
@@ -274,7 +274,7 @@ theorem call_scalar_all_behaviors {m before : CC.Mem} {entry : Arm64Producer.Hea
     (tag : CC.Mem.load .Mint8unsigned before ((storage.tables true).cellBlock i) 0 = some (.Vint 0))
     (represented : Arm64Registers.Represents addresses origins (fun r => r.val)
       before.nextblock before (.Vptr entry.block 0) s) :
-    ∃ after, InternalRun ge 204
+    ∃ after, InternalRun ge 206
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.Keep.arguments (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
       (.Returnstate .Vundef .Kstop after) ∧

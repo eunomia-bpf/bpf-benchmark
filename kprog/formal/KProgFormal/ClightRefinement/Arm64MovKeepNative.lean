@@ -118,7 +118,7 @@ theorem call_corresponds_bound (world : CC.CGenv) (binding : CallBindings world)
     (decoded : instruction.decoded = .DPI (.Move_wide_imm (fields i imm column narrow)))
     (noError : read_err s.machine = .None)
     (fetched : fetch_inst (read_pc s.machine) s.machine = some instruction.encoding) :
-    ∃ after, InternalRun world 204
+    ∃ after, InternalRun world 206
       (.Callstate (.Internal Arm64Nop.handler)
         (Arm64MovImmediate.Dispatch.Keep.arguments
           (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)
@@ -147,7 +147,7 @@ theorem call_corresponds {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal 
     (decoded : instruction.decoded = .DPI (.Move_wide_imm (fields i imm column narrow)))
     (noError : read_err s.machine = .None)
     (fetched : fetch_inst (read_pc s.machine) s.machine = some instruction.encoding) :
-    ∃ after, InternalRun Arm64NumericProgram.ge 204
+    ∃ after, InternalRun Arm64NumericProgram.ge 206
       (.Callstate (.Internal Arm64Nop.handler)
         (Arm64MovImmediate.Dispatch.Keep.arguments
           (operands unused entry.block (BitVec.ofNat 64 i.val) imm column) narrow) .Kstop before)

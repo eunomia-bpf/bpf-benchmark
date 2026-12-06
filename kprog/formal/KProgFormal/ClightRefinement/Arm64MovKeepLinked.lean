@@ -36,7 +36,7 @@ theorem read_scalar {m memory : CC.Mem} {entry : Arm64Producer.HeaderLocal m}
     (addresses : Arm64Registers.PointerOrigins) (i : Fin 31) (bits : BitVec 64) (k : CC.Cont)
     (word : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock i) 0 = some (.Vlong bits))
     (tag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint 0)) :
-    InternalRun ge 74
+    InternalRun ge 76
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
         [.Vptr entry.block 0, .Vlong (BitVec.ofNat 64 i.val)] k memory)
       (.Returnstate (.Vlong bits) (CC.callCont k) memory) :=
@@ -75,7 +75,7 @@ theorem branch_returns {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal m}
     (word : CC.Mem.load .Mint64 before ((storage.tables false).cellBlock i) 0 = some (.Vlong bits))
     (tag : CC.Mem.load .Mint8unsigned before ((storage.tables true).cellBlock i) 0 = some (.Vint 0)) :
     ∃ after, Arm64RegisterWrite.Result storage i (merge bits imm column) narrow after ∧
-      InternalRun ge 176
+      InternalRun ge 178
         (.State Arm64Nop.handler Arm64MovImmediate.Dispatch.Keep.branch
           Arm64MovImmediate.Dispatch.continuation e le before)
         (.State Arm64Nop.handler .Sskip .Kstop e (writerTemps le bits imm column) after) := by
@@ -113,7 +113,7 @@ theorem branch_corresponds {m before : CC.Mem} {entry : Arm64Producer.HeaderLoca
     (noError : read_err s.machine = .None)
     (fetched : fetch_inst (read_pc s.machine) s.machine = some instruction.encoding) :
     ∃ after, Arm64RegisterWrite.Result storage i (merge bits imm column) narrow after ∧
-      InternalRun ge 176
+      InternalRun ge 178
         (.State Arm64Nop.handler Arm64MovImmediate.Dispatch.Keep.branch
           Arm64MovImmediate.Dispatch.continuation e le before)
         (.State Arm64Nop.handler .Sskip .Kstop e (writerTemps le bits imm column) after) ∧
