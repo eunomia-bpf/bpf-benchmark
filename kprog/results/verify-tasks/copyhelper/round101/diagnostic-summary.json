@@ -1,0 +1,192 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "request": "post-fg2gAp",
+  "source_commit": "6708f936d1c0d36799a319982476182b193d862e",
+  "captured_instruction_visits": 559395,
+  "distinct_instructions": 4237,
+  "log_bytes": 1073741823,
+  "tail": [
+    "mark_precise: frame0: last_idx 576100 first_idx 576096 subseq_idx -1",
+    "mark_precise: frame0: regs=r1 stack= before 576099: (b7) r1 = -128",
+    "576101: R1=-128 R2=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=168)",
+    "576101: (b7) r1 = 0                   ; R1=0",
+    "576102: (b4) w3 = 0                   ; R3=0",
+    "576103: (79) r2 = *(u64 *)(r2 +0)     ; R2=scalar()",
+    "576104: (79) r4 = *(u64 *)(r10 -32)   ; R4=0x9140060900900009 R10=fp0 fp-32=0x9140060900900009",
+    "576105: (57) r4 &= 15728640",
+    "BPF program is too large. Processed 16777217 insn",
+    "verification time 264465970 usec",
+    "stack depth 512",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 55 total_states 1318071 peak_states 2511 mark_read 0"
+  ],
+  "hotspots": [
+    {
+      "B": 599478,
+      "visits": 4795,
+      "instruction": "599478: (bc) w8 = w8",
+      "debug": {
+        "row_B": 599478,
+        "line": 14478,
+        "column": 2,
+        "file": "/var/tmp/kprog-tmp/copyhelper98/u32-generation/shared-cache/.build-b605737be5786acac02ca186abf919104916d7babcbc7b68cbf0e56962a22f63-5xve6pvz/generated/trusted_x86.bpf.piece0.c"
+      },
+      "P": "0x4946",
+      "differing_registers_or_slots": [
+        "R8"
+      ]
+    },
+    {
+      "B": 599479,
+      "visits": 4795,
+      "instruction": "599479: (79) r2 = *(u64 *)(r10 -456)",
+      "debug": {
+        "row_B": 599478,
+        "line": 14478,
+        "column": 2,
+        "file": "/var/tmp/kprog-tmp/copyhelper98/u32-generation/shared-cache/.build-b605737be5786acac02ca186abf919104916d7babcbc7b68cbf0e56962a22f63-5xve6pvz/generated/trusted_x86.bpf.piece0.c"
+      },
+      "P": "0x4946",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 599480,
+      "visits": 4795,
+      "instruction": "599480: (67) r2 <<= 32",
+      "debug": {
+        "row_B": 599478,
+        "line": 14478,
+        "column": 2,
+        "file": "/var/tmp/kprog-tmp/copyhelper98/u32-generation/shared-cache/.build-b605737be5786acac02ca186abf919104916d7babcbc7b68cbf0e56962a22f63-5xve6pvz/generated/trusted_x86.bpf.piece0.c"
+      },
+      "P": "0x4946",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 599481,
+      "visits": 4795,
+      "instruction": "599481: (77) r2 >>= 32",
+      "debug": {
+        "row_B": 599478,
+        "line": 14478,
+        "column": 2,
+        "file": "/var/tmp/kprog-tmp/copyhelper98/u32-generation/shared-cache/.build-b605737be5786acac02ca186abf919104916d7babcbc7b68cbf0e56962a22f63-5xve6pvz/generated/trusted_x86.bpf.piece0.c"
+      },
+      "P": "0x4946",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 599482,
+      "visits": 4795,
+      "instruction": "599482: (54) w2 &= 255",
+      "debug": {
+        "row_B": 599482,
+        "line": 14340,
+        "column": 2,
+        "file": "/var/tmp/kprog-tmp/copyhelper98/u32-generation/shared-cache/.build-b605737be5786acac02ca186abf919104916d7babcbc7b68cbf0e56962a22f63-5xve6pvz/generated/trusted_x86.bpf.piece0.c"
+      },
+      "P": "0x48c5",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 599483,
+      "visits": 4795,
+      "instruction": "599483: (56) if w2 != 0x4 goto pc+15",
+      "debug": {
+        "row_B": 599483,
+        "line": 14481,
+        "column": 7,
+        "file": "/var/tmp/kprog-tmp/copyhelper98/u32-generation/shared-cache/.build-b605737be5786acac02ca186abf919104916d7babcbc7b68cbf0e56962a22f63-5xve6pvz/generated/trusted_x86.bpf.piece0.c"
+      },
+      "P": "0x4948",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 599499,
+      "visits": 4795,
+      "instruction": "599499: (b4) w1 = 1",
+      "debug": {
+        "row_B": 599499,
+        "line": 0,
+        "column": 7,
+        "file": "/var/tmp/kprog-tmp/copyhelper98/u32-generation/shared-cache/.build-b605737be5786acac02ca186abf919104916d7babcbc7b68cbf0e56962a22f63-5xve6pvz/generated/trusted_x86.bpf.piece0.c"
+      },
+      "P": null,
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 599500,
+      "visits": 4795,
+      "instruction": "599500: (56) if w2 != 0x0 goto pc+11",
+      "debug": {
+        "row_B": 599500,
+        "line": 14481,
+        "column": 7,
+        "file": "/var/tmp/kprog-tmp/copyhelper98/u32-generation/shared-cache/.build-b605737be5786acac02ca186abf919104916d7babcbc7b68cbf0e56962a22f63-5xve6pvz/generated/trusted_x86.bpf.piece0.c"
+      },
+      "P": "0x4948",
+      "differing_registers_or_slots": []
+    },
+    {
+      "B": 599501,
+      "visits": 4795,
+      "instruction": "599501: (bf) r3 = r8",
+      "debug": {
+        "row_B": 599500,
+        "line": 14481,
+        "column": 7,
+        "file": "/var/tmp/kprog-tmp/copyhelper98/u32-generation/shared-cache/.build-b605737be5786acac02ca186abf919104916d7babcbc7b68cbf0e56962a22f63-5xve6pvz/generated/trusted_x86.bpf.piece0.c"
+      },
+      "P": "0x4948",
+      "differing_registers_or_slots": [
+        "R3",
+        "R8"
+      ]
+    },
+    {
+      "B": 599502,
+      "visits": 4795,
+      "instruction": "599502: (79) r1 = *(u64 *)(r10 -416)",
+      "debug": {
+        "row_B": 599500,
+        "line": 14481,
+        "column": 7,
+        "file": "/var/tmp/kprog-tmp/copyhelper98/u32-generation/shared-cache/.build-b605737be5786acac02ca186abf919104916d7babcbc7b68cbf0e56962a22f63-5xve6pvz/generated/trusted_x86.bpf.piece0.c"
+      },
+      "P": "0x4948",
+      "differing_registers_or_slots": [
+        "R1",
+        "fp-416"
+      ]
+    },
+    {
+      "B": 599503,
+      "visits": 4795,
+      "instruction": "599503: (0f) r3 += r1",
+      "debug": {
+        "row_B": 599500,
+        "line": 14481,
+        "column": 7,
+        "file": "/var/tmp/kprog-tmp/copyhelper98/u32-generation/shared-cache/.build-b605737be5786acac02ca186abf919104916d7babcbc7b68cbf0e56962a22f63-5xve6pvz/generated/trusted_x86.bpf.piece0.c"
+      },
+      "P": "0x4948",
+      "differing_registers_or_slots": [
+        "R1",
+        "R3"
+      ]
+    },
+    {
+      "B": 599504,
+      "visits": 4795,
+      "instruction": "599504: (7a) *(u64 *)(r10 -360) = 0",
+      "debug": {
+        "row_B": 599500,
+        "line": 14481,
+        "column": 7,
+        "file": "/var/tmp/kprog-tmp/copyhelper98/u32-generation/shared-cache/.build-b605737be5786acac02ca186abf919104916d7babcbc7b68cbf0e56962a22f63-5xve6pvz/generated/trusted_x86.bpf.piece0.c"
+      },
+      "P": "0x4948",
+      "differing_registers_or_slots": []
+    }
+  ]
+}
