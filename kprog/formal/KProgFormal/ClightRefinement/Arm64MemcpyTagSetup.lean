@@ -71,7 +71,7 @@ theorem prepared (le : CC.TempEnv) (i : Fin 16) (tags : CC.Block) :
   · simp +decide only [temps,mathTemps,CC.PTree.gso,CC.PTree.gss,(packing i).1]
 
 private theorem math_setup (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (i : Fin 16)
-    (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong (index i))) :
+    (hindex : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong (index i))) :
     InternalRun world 7 (.State handler loop (.Kseq afterTag k) e le m)
       (.State handler address (continuation k) e (mathTemps le i) m) := by
   apply internalRun_of_steps
@@ -149,7 +149,7 @@ tag-word statement after original index, shift, header and pointer casts. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (entry tags : CC.Block) (i : Fin 16)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
-    (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong (BitVec.ofNat 64 (80+i.val))))
+    (hindex : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong (BitVec.ofNat 64 (80+i.val))))
     (read : CC.Mem.load CC.Mptr m entry 648 = some (.Vptr tags 0)) :
     InternalRun world 14 (.State handler Arm64MemcpyStoreAction.write k e le m)
       (.State handler statement (continuation k) e (temps le i tags) m) := by
