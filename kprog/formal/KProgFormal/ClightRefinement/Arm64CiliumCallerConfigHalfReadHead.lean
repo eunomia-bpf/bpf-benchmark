@@ -1,6 +1,8 @@
 import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfPre
 
 set_option Elab.async false
+set_option maxRecDepth 10000
+set_option maxHeartbeats 1000000
 
 namespace KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfReadHead
 open Arm64CiliumCallerUnit
@@ -57,13 +59,13 @@ theorem source : Arm64CiliumCallerConfigHalfPre.access = .Ssequence (.Sloop body
       (.Ssequence (.Ssequence prep route) setValue))) := ⟨rfl,rfl⟩
 
 noncomputable def mboEnv (le : CC.TempEnv) : CC.TempEnv :=
-  let a := (le.set _t'1410 (.Vint 0)).set ___a64_mbo_has_index__28 (.Vint 0)
-  let b := (a.set _t'1411 (.Vint 1)).set ___a64_mbo_isrc__28 (.Vint 1)
+  let a := (le.set _t'1398 (.Vint 0)).set ___a64_mbo_has_index__28 (.Vint 0)
+  let b := (a.set _t'1399 (.Vint 1)).set ___a64_mbo_isrc__28 (.Vint 1)
   let c := (b.set ___a64_mbo_imm__28 (.Vlong 12)).set ___a64_mbo_index__28 (.Vlong 0)
   let d := (c.set ___kprog_a64_mbo_imm__28 (.Vlong 12)).set ___kprog_a64_mbo_index__28 (.Vlong 0)
-  let f := ((d.set _t'1420 (.Vint 0)).set _t'1421 (.Vint 0)).set ___kprog_a64_mbo_prepost__28 (.Vint 0)
-  let g := (f.set _t'1422 (.Vint 0)).set ___kprog_a64_mbo_has_index__28 (.Vint 0)
-  let h := (g.set _t'1423 (.Vlong 12)).set ___kprog_a64_mbo_base__28 (.Vlong 12)
+  let f := ((d.set _t'1408 (.Vint 0)).set _t'1409 (.Vint 0)).set ___kprog_a64_mbo_prepost__28 (.Vint 0)
+  let g := (f.set _t'1410 (.Vint 0)).set ___kprog_a64_mbo_has_index__28 (.Vint 0)
+  let h := (g.set _t'1411 (.Vlong 12)).set ___kprog_a64_mbo_base__28 (.Vlong 12)
   let j := (h.set ___kprog_a64_mbo_result__28 (.Vlong 12)).set ___a64_mbo_result__28 (.Vlong 12)
   j.set ___a64_memory_off__6 (.Vlong 12)
 
@@ -98,16 +100,16 @@ private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bl
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 2))
-    (le : CC.TempEnv) (read : le.get _t'13690 = some (CC.Val.Vptr cell 0)) :
-    CC.doEvalExpr world e le memory (.Ederef (.Etempvar _t'13690 (CC.tptr CC.tuchar)) CC.tuchar) = some (CC.Val.Vint 2) := by
+    (le : CC.TempEnv) (read : le.get _t'13614 = some (CC.Val.Vptr cell 0)) :
+    CC.doEvalExpr world e le memory (.Ederef (.Etempvar _t'13614 (CC.tptr CC.tuchar)) CC.tuchar) = some (CC.Val.Vint 2) := by
   simp only [CC.doEvalExpr,read]
   exact stored
 private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr world e le memory (.Ecast (.Econst_int (CC.Integers.Int.repr 9) CC.tuint) CC.tulong) =
       some (CC.Val.Vlong 9) := rfl
 noncomputable def tagEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
-  let a := (le.set ___a64_l_reg__207 (.Vlong 9)).set _t'13690 (.Vptr cell 0)
-  let b := ((a.set _t'13691 (.Vint 2)).set _t'1424 (.Vint 2)).set _t'1424 (.Vint 2)
+  let a := (le.set ___a64_l_reg__207 (.Vlong 9)).set _t'13614 (.Vptr cell 0)
+  let b := ((a.set _t'13615 (.Vint 2)).set _t'1412 (.Vint 2)).set _t'1412 (.Vint 2)
   b.set ___a64_memory_tag__6 (.Vint 2)
 
 /-- X9's actual tag-cell reader produces the packet-data tag 2. -/
@@ -120,7 +122,7 @@ theorem tag_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (table cell : C
   half_walk [] [CC.PTree.gss,reg_value world,pointer_value world e memory table cell binding slot,tag_value world e memory cell tag] []
 
 noncomputable def srcEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (((le.set _t'1452 (.Vint 0)).set _t'1451 (.Vint 0)).set _t'1450 (.Vint 0)).set
+  (((le.set _t'1440 (.Vint 0)).set _t'1439 (.Vint 0)).set _t'1438 (.Vint 0)).set
     ___kprog_a64_md_src__6 (.Vint 3) |>.set ___a64_memory_source__6 (.Vint 3)
 
 /-- Tag 2 selects the original data-read source 3. -/
