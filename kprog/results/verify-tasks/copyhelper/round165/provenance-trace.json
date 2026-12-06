@@ -1,0 +1,298 @@
+[
+  {
+    "pc": "0xaa4",
+    "op": "mov",
+    "args": [
+      "rdi",
+      "QWORD PTR [rip+0x0]"
+    ],
+    "symbol": "buffer_heap_map",
+    "states": [
+      {
+        "X86_RAX": {
+          "tag": 81,
+          "alias": "PointerAlternatives(offsets=frozenset({-248}), external=True)",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 17,
+          "alias": "-248",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0xab3",
+    "op": "call",
+    "args": [
+      "ab8 <generic_retkprobe_event+0xab8>"
+    ],
+    "symbol": "bpf_map_lookup_elem",
+    "states": [
+      {
+        "X86_RAX": {
+          "tag": 81,
+          "alias": "PointerAlternatives(offsets=frozenset({-248}), external=True)",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 65,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 17,
+          "alias": "-248",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0xac1",
+    "op": "mov",
+    "args": [
+      "r13",
+      "rax"
+    ],
+    "symbol": null,
+    "states": [
+      {
+        "X86_RAX": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 17,
+          "alias": "-248",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0xb61",
+    "op": "lea",
+    "args": [
+      "r15",
+      "[r13+0x1000]"
+    ],
+    "symbol": null,
+    "states": [
+      {
+        "X86_RAX": {
+          "tag": 83,
+          "alias": "PointerAlternatives(offsets=frozenset({-136}), external=True)",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0xc0c",
+    "op": "mov",
+    "args": [
+      "QWORD PTR [rsp+0x40]",
+      "r13"
+    ],
+    "symbol": null,
+    "states": [
+      {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 83,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0xc2c",
+    "op": "mov",
+    "args": [
+      "QWORD PTR [rsp+0x60]",
+      "r15"
+    ],
+    "symbol": null,
+    "states": [
+      {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 83,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R15": {
+          "tag": 65,
+          "alias": "False",
+          "constant": null
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x10b0",
+    "op": "mov",
+    "args": [
+      "rcx",
+      "QWORD PTR [rsp+0x60]"
+    ],
+    "symbol": null,
+    "states": [
+      {
+        "X86_RAX": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 511,
+          "alias": "None",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 1,
+          "alias": "False",
+          "constant": 4
+        },
+        "X86_R15": {
+          "tag": 83,
+          "alias": "False",
+          "constant": null
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x10e4",
+    "op": "mov",
+    "args": [
+      "r15",
+      "rcx"
+    ],
+    "symbol": null,
+    "states": [
+      {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 83,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 1,
+          "alias": "False",
+          "constant": 4
+        },
+        "X86_R15": {
+          "tag": 83,
+          "alias": "False",
+          "constant": null
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x1138",
+    "op": "mov",
+    "args": [
+      "rcx",
+      "QWORD PTR [r15+rcx*1]"
+    ],
+    "symbol": null,
+    "states": [
+      {
+        "X86_RAX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_RCX": {
+          "tag": 1,
+          "alias": "False",
+          "constant": null
+        },
+        "X86_R13": {
+          "tag": 1,
+          "alias": "False",
+          "constant": 4
+        },
+        "X86_R15": {
+          "tag": 83,
+          "alias": "False",
+          "constant": null
+        }
+      }
+    ]
+  }
+]
