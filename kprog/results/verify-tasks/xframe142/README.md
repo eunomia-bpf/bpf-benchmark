@@ -23,15 +23,15 @@ No ordinary load or claim of that retained B was repeated.
 
 Leading BTF source-text groups (visits; representative B):
 - 2,456,156; B6176, empty/line-zero source record.
-- 1,226,229; B432572, deferred-stack POP RBP.
-- 1,151,003; B432414, deferred-stack POP RBX.
-- 1,090,047; B432522, deferred-stack POP R15.
-- 909,580; B432448, deferred-stack POP R13.
+- 1,226,229; B432572, delayed-stack POP RBP.
+- 1,151,003; B432414, delayed-stack POP RBX.
+- 1,090,047; B432522, delayed-stack POP R15.
+- 909,580; B432448, delayed-stack POP R13.
 - 702,580; B432180, map lookup helper call.
-- 682,185; B432438, deferred-stack POP R12.
-- 639,744; B432405, deferred-stack POP RBX, exact P0x157b record.
+- 682,185; B432438, delayed-stack POP R12.
+- 639,744; B432405, delayed-stack POP RBX, exact P0x157b record.
 - 562,804; B432287, map lookup helper call.
-- 499,639; B432511, deferred-stack POP R14.
+- 499,639; B432511, delayed-stack POP R14.
 Repeated epilogue source-line numbers do not establish an exact native address
 for every group. diagnostic-summary.json retains source text and counters;
 profile-groups.json and full per-B counters remain in persistent raw output.

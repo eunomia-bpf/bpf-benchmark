@@ -1,6 +1,6 @@
 Continuation aframe227, recorded 2026-12-06T20:46:01.581592+00:00.
 
-Collected and indexed the reserved first load of B at 48261a485caee08efef5beac942847217f92af2e with /workspaces/kprog-raw/aframe219/driver.py. It was refused at B2608 / P0xd1c after 38,014 processed instructions; stack 368 bytes. The stock checker reached the existing unsupported-return guard. No repeated load was made.
+Collected and indexed the reserved first load of B at 48261a485caee08efef5beac942847217f92af2e with /workspaces/kprog-raw/aframe219/driver.py. It was refused at B2608 / P0xd1c after 38,014 processed instructions; stack 368 bytes. The stock checker reached the existing guard for return targets outside the recorded set. No repeated load was made.
 
 B1945 reads slot22's packed tag word with var_off (0x0; 0xba0b), then extracts a tag in 0..10. That slot supplies x30 at P0xd14. Instruction scheduling gives B1945 the BTF source anchor P0xd04; the return guard's anchor P0xd1c matches the rendered source. instruction-evidence.json records the tag extraction and guard. The independent saved-context candidate moved this request past the earlier scalar-context refusal at B7170/P0xcc4; each B retains its own refusal.
 
