@@ -1,0 +1,173 @@
+{
+  "baseline": "92559dc6f4f30b1269970eb918f1fbe79bb31a5e",
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4798
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4798
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPPostindex.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "zero_source",
+        "condition_value",
+        "condition_type",
+        "zero_value",
+        "pp_value",
+        "nonzero_value",
+        "compare_type",
+        "bools",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_store"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "zero_source",
+        "condition_value",
+        "condition_type",
+        "zero_value",
+        "pp_value",
+        "nonzero_value",
+        "compare_type",
+        "bools",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_store"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPFirstStoreTemps.lean": {
+      "before": [
+        "source_frame",
+        "address_frame",
+        "word_frame",
+        "scalar_frame",
+        "tag_frame",
+        "writer_frame",
+        "reader_frame",
+        "numeric_frame",
+        "combined_frame",
+        "values"
+      ],
+      "after": [
+        "source_frame",
+        "address_frame",
+        "word_frame",
+        "scalar_frame",
+        "tag_frame",
+        "writer_frame",
+        "reader_frame",
+        "numeric_frame",
+        "combined_frame",
+        "values"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPFirstStore.lean": {
+      "before": [
+        "reader_offset",
+        "reader_values",
+        "execute"
+      ],
+      "after": [
+        "reader_offset",
+        "reader_values",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondStore.lean": {
+      "before": [
+        "reader_offset",
+        "reader_values",
+        "numeric_width",
+        "reader_width",
+        "execute"
+      ],
+      "after": [
+        "reader_offset",
+        "reader_values",
+        "numeric_width",
+        "reader_width",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 32,
+  "added_theorems": 0,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Application refinement modules and anchored theorem declarations; changed module theorem names compared with baseline. Scoped witness sources unchanged.",
+  "proof_commits": [
+    "6413f8c78d174788be440825e21349586028aec4",
+    "144192517f088a63cff5a5c6924744944059123b",
+    "efcb42eb0f3a785f46a823cd3ce1d05ad2f1b505",
+    "c97035e9aae467324581e144b8dab4ca76ed378a"
+  ],
+  "proof_lines_added": 26,
+  "proof_lines_removed": 26
+}
