@@ -1,0 +1,82 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "1fedff088d37f96383e694c7ae533b759b6979f4",
+  "restored_candidate": "a5bb422003",
+  "B_digest": "49c36c92473b63b9379cd08ae298aa633f8b850c0f36874e3ad5258c116a3454",
+  "ordinary_loads": 0,
+  "diagnostic_loads": 1,
+  "existing_indexed_verdict": "refused",
+  "instruction_slots": 664499,
+  "rounded_chain": 480,
+  "first_refusal_B": 154350,
+  "refusal_source_region": [
+    154329,
+    154351
+  ],
+  "refusal_native_P": "0x1563",
+  "refusal_operation": "bpf_map_lookup_elem",
+  "refusal_native_stack_origins": [
+    -184,
+    -168
+  ],
+  "before": {
+    "tetragon": {
+      "named": [
+        0,
+        33
+      ],
+      "application": [
+        68,
+        116
+      ]
+    },
+    "tracee": {
+      "named": [
+        0,
+        19
+      ],
+      "application": [
+        132,
+        165
+      ]
+    }
+  },
+  "restored_candidate_full": "a5bb422003cdc21a7e4dc2a3b35440404f0c8143",
+  "verify_source_commit": "02a58d747910ff314d07240da95a31e72c03ae11",
+  "diagnostic_pid": 160915,
+  "generation_source_changed": false,
+  "diagnostic_state": "running",
+  "diagnostic_expected_finish_utc": "2026-12-06T12:08:00Z to 2026-12-06T12:12:00Z",
+  "after": {
+    "tetragon": {
+      "named": [
+        0,
+        33
+      ],
+      "application": [
+        68,
+        116
+      ]
+    },
+    "tracee": {
+      "named": [
+        0,
+        19
+      ],
+      "application": [
+        132,
+        165
+      ]
+    }
+  },
+  "new_production_commits": [],
+  "source_proof_summary": "The helper call at P0x1563 has four native call contexts; SP is -168 in three and -184 in one. B154351-B154522 maps to add rsp,8 at P0x1577; B154523-B155123 maps to pop rbx at P0x157b.",
+  "verify_guest_sha256": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-xframe111-20261206T120528Z",
+  "removed_build_products": [
+    {
+      "path": "/var/tmp/kprog-tmp/xframe111/rendered.c",
+      "bytes": 411609
+    }
+  ]
+}
