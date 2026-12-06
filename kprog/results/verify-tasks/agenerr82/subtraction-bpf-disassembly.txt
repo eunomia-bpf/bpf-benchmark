@@ -1,0 +1,13 @@
+
+/var/tmp/kprog-tmp/agenerr82/subtraction-bpf.o:	file format elf64-bpf
+
+Disassembly of section .text:
+
+0000000000000000 <subtract>:
+       0:	79 12 08 00 00 00 00 00	r2 = *(u64 *)(r1 + 0x8)
+       1:	79 13 00 00 00 00 00 00	r3 = *(u64 *)(r1 + 0x0)
+       2:	1f 23 00 00 00 00 00 00	r3 -= r2
+       3:	67 03 00 00 20 00 00 00	r3 <<= 0x20
+       4:	77 03 00 00 20 00 00 00	r3 >>= 0x20
+       5:	7b 31 00 00 00 00 00 00	*(u64 *)(r1 + 0x0) = r3
+       6:	95 00 00 00 00 00 00 00	exit
