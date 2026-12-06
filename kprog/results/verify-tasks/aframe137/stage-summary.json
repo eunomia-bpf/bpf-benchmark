@@ -1,0 +1,31 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "application": "tracee",
+  "source_commit": "4e4d7979351d97d4b73c1e7ebbac2721a71badcb",
+  "verification_tool_commit": "4e4d7979351d97d4b73c1e7ebbac2721a71badcb",
+  "generation_status": "error",
+  "generation_seconds": 220.0,
+  "generation_exit": 1,
+  "generation_memory_limit_kib": 6291456,
+  "failed_process": "opt-18",
+  "failed_pipeline": "function(simplifycfg),default<O2>",
+  "signal": 6,
+  "diagnostic": "LLVM ERROR: out of memory; Allocation failed",
+  "stack_functions": [
+    "llvm::PromoteMemToReg",
+    "llvm::SROAPass::run"
+  ],
+  "bytecode_produced": false,
+  "new_loads": 0,
+  "new_claims": 0,
+  "retained_verdict": "refused",
+  "retained_source_commit": "c3553ab38683dfb328a77fff09b16fc93d55c50a",
+  "retained_stop_B": 24753,
+  "retained_stop_P": "0x3314",
+  "retained_processed": 16777217,
+  "retained_frame_bytes": 440,
+  "worktree_action": "saved and dropped",
+  "worktree_action_exit": 0,
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-aframe136-20261206T033406Z",
+  "background_jobs": []
+}
