@@ -1,0 +1,7 @@
+Specialize scalar register comparisons during x86 lowering
+
+Follow design step 2: 受保护的 service 把忠实解释器 `I` 特化到 P,得到一份 C 源码,编成直线 eBPF,交 stock verifier 检查.
+
+Continue saved candidate 2bd1998dc1. At retained B32652/P0x1e10, the preceding P0x1e0d compares two values proved scalar in every native call context. Read their numeric cells directly and retain the same subtraction flags, native branches, widths and stack lifetimes. RSP, mixed types, absent contexts and narrower lanes keep their existing lowering.
+
+Checks: 48 scalar comparisons recognized, 12 unsupported cases rejected; all six flags match native subtraction for 200144 input pairs.

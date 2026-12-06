@@ -1,0 +1,360 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "request": "post-13aOPX",
+  "source_commit": "2bd1998dc1482d8ce77f8f1c9d1475052f5c7b27",
+  "B_sha256": "f7bf1889964fa1ca4d9b23cdf1f2c4488f142d93a75a307e376ec668946ca20b",
+  "log_bytes": 1073741823,
+  "captured_instruction_visits": 527577,
+  "distinct_instructions": 2025,
+  "captured_lines": 4424450,
+  "hotspots": [
+    {
+      "B": 33568,
+      "P": "0x1d2c",
+      "visits": 2345,
+      "instruction": "33568: (bc) w1 = w4"
+    },
+    {
+      "B": 33569,
+      "P": "0x1d2c",
+      "visits": 2345,
+      "instruction": "33569: (54) w1 &= 255"
+    },
+    {
+      "B": 33570,
+      "P": "0x1d2c",
+      "visits": 2345,
+      "instruction": "33570: (bc) w1 = w1"
+    },
+    {
+      "B": 33571,
+      "P": "0x1d30",
+      "visits": 2345,
+      "instruction": "33571: (bc) w3 = w1"
+    },
+    {
+      "B": 33572,
+      "P": "0x1d30",
+      "visits": 2345,
+      "instruction": "33572: (bc) w3 = w3"
+    },
+    {
+      "B": 33573,
+      "P": "0x2c56",
+      "visits": 2345,
+      "instruction": "33573: (79) r2 = *(u64 *)(r10 -16)"
+    },
+    {
+      "B": 33574,
+      "P": "0x2c56",
+      "visits": 2345,
+      "instruction": "33574: (79) r5 = *(u64 *)(r10 -344)"
+    },
+    {
+      "B": 33575,
+      "P": "0x1d30",
+      "visits": 2345,
+      "instruction": "33575: (7b) *(u64 *)(r10 -440) = r7"
+    },
+    {
+      "B": 33548,
+      "P": "0x1d1f",
+      "visits": 2299,
+      "instruction": "33548: (bc) w1 = w9"
+    },
+    {
+      "B": 33549,
+      "P": "0x1d1f",
+      "visits": 2299,
+      "instruction": "33549: (bc) w1 = w1"
+    },
+    {
+      "B": 33550,
+      "P": "0x1d1f",
+      "visits": 2299,
+      "instruction": "33550: (a4) w1 ^= 6"
+    },
+    {
+      "B": 33551,
+      "P": "0x1d1f",
+      "visits": 2299,
+      "instruction": "33551: (17) r1 -= 1"
+    },
+    {
+      "B": 33552,
+      "P": "0x1d1f",
+      "visits": 2299,
+      "instruction": "33552: (77) r1 >>= 63"
+    },
+    {
+      "B": 33553,
+      "P": "0x1d22",
+      "visits": 2299,
+      "instruction": "33553: (57) r1 &= 255"
+    },
+    {
+      "B": 33554,
+      "P": "0x1d22",
+      "visits": 2299,
+      "instruction": "33554: (54) w3 &= 255"
+    },
+    {
+      "B": 33555,
+      "P": "0x1d22",
+      "visits": 2278,
+      "instruction": "33555: (56) if w3 != 0x4 goto pc+2"
+    },
+    {
+      "B": 33566,
+      "P": "0x1d25",
+      "visits": 2004,
+      "instruction": "33566: (4f) r4 |= r1"
+    },
+    {
+      "B": 33567,
+      "P": "0x1d25",
+      "visits": 2004,
+      "instruction": "33567: (57) r4 &= 255"
+    },
+    {
+      "B": 33576,
+      "P": "0x1d30",
+      "visits": 1934,
+      "instruction": "33576: (15) if r5 == 0x8 goto pc+16"
+    },
+    {
+      "B": 33421,
+      "P": "0x1cfa",
+      "visits": 1561,
+      "instruction": "33421: (18) r1 = 0xffff8b8285a20130"
+    }
+  ],
+  "targets": [
+    {
+      "B": 32648,
+      "P": "0x1e0d",
+      "visits": 369,
+      "normalized_signatures": 1,
+      "instruction": "32648: (56) if w4 != 0x4 goto pc+3",
+      "annotation_counts": {}
+    },
+    {
+      "B": 32652,
+      "P": "0x1e10",
+      "visits": 369,
+      "normalized_signatures": 2,
+      "instruction": "32652: (1d) if r3 == r1 goto pc+768",
+      "annotation_counts": {
+        "R1": 2,
+        "R3": 1
+      }
+    },
+    {
+      "B": 33421,
+      "P": "0x1cfa",
+      "visits": 1561,
+      "normalized_signatures": 1,
+      "instruction": "33421: (18) r1 = 0xffff8b8285a20130",
+      "annotation_counts": {
+        "R1": 1
+      }
+    },
+    {
+      "B": 33548,
+      "P": "0x1d1f",
+      "visits": 2299,
+      "normalized_signatures": 3,
+      "instruction": "33548: (bc) w1 = w9",
+      "annotation_counts": {
+        "R1": 3,
+        "R9": 3
+      }
+    },
+    {
+      "B": 33549,
+      "P": "0x1d1f",
+      "visits": 2299,
+      "normalized_signatures": 3,
+      "instruction": "33549: (bc) w1 = w1",
+      "annotation_counts": {
+        "R1": 3
+      }
+    },
+    {
+      "B": 33550,
+      "P": "0x1d1f",
+      "visits": 2299,
+      "normalized_signatures": 3,
+      "instruction": "33550: (a4) w1 ^= 6",
+      "annotation_counts": {
+        "R1": 3
+      }
+    },
+    {
+      "B": 33551,
+      "P": "0x1d1f",
+      "visits": 2299,
+      "normalized_signatures": 3,
+      "instruction": "33551: (17) r1 -= 1",
+      "annotation_counts": {
+        "R1": 3
+      }
+    },
+    {
+      "B": 33552,
+      "P": "0x1d1f",
+      "visits": 2299,
+      "normalized_signatures": 3,
+      "instruction": "33552: (77) r1 >>= 63",
+      "annotation_counts": {
+        "R1": 3
+      }
+    },
+    {
+      "B": 33553,
+      "P": "0x1d22",
+      "visits": 2299,
+      "normalized_signatures": 3,
+      "instruction": "33553: (57) r1 &= 255",
+      "annotation_counts": {
+        "R1": 3
+      }
+    },
+    {
+      "B": 33554,
+      "P": "0x1d22",
+      "visits": 2299,
+      "normalized_signatures": 3,
+      "instruction": "33554: (54) w3 &= 255",
+      "annotation_counts": {
+        "R3": 2
+      }
+    },
+    {
+      "B": 33555,
+      "P": "0x1d22",
+      "visits": 2278,
+      "normalized_signatures": 1,
+      "instruction": "33555: (56) if w3 != 0x4 goto pc+2",
+      "annotation_counts": {}
+    },
+    {
+      "B": 33566,
+      "P": "0x1d25",
+      "visits": 2004,
+      "normalized_signatures": 6,
+      "instruction": "33566: (4f) r4 |= r1",
+      "annotation_counts": {
+        "R1": 4,
+        "R4": 3
+      }
+    },
+    {
+      "B": 33567,
+      "P": "0x1d25",
+      "visits": 2004,
+      "normalized_signatures": 4,
+      "instruction": "33567: (57) r4 &= 255",
+      "annotation_counts": {
+        "R4": 3
+      }
+    },
+    {
+      "B": 33568,
+      "P": "0x1d2c",
+      "visits": 2345,
+      "normalized_signatures": 3,
+      "instruction": "33568: (bc) w1 = w4",
+      "annotation_counts": {
+        "R1": 3,
+        "R4": 3
+      }
+    },
+    {
+      "B": 33569,
+      "P": "0x1d2c",
+      "visits": 2345,
+      "normalized_signatures": 3,
+      "instruction": "33569: (54) w1 &= 255",
+      "annotation_counts": {
+        "R1": 3
+      }
+    },
+    {
+      "B": 33570,
+      "P": "0x1d2c",
+      "visits": 2345,
+      "normalized_signatures": 3,
+      "instruction": "33570: (bc) w1 = w1",
+      "annotation_counts": {
+        "R1": 3
+      }
+    },
+    {
+      "B": 33571,
+      "P": "0x1d30",
+      "visits": 2345,
+      "normalized_signatures": 3,
+      "instruction": "33571: (bc) w3 = w1",
+      "annotation_counts": {
+        "R1": 3,
+        "R3": 3
+      }
+    },
+    {
+      "B": 33572,
+      "P": "0x1d30",
+      "visits": 2345,
+      "normalized_signatures": 3,
+      "instruction": "33572: (bc) w3 = w3",
+      "annotation_counts": {
+        "R3": 3
+      }
+    },
+    {
+      "B": 33573,
+      "P": "0x2c56",
+      "visits": 2345,
+      "normalized_signatures": 3,
+      "instruction": "33573: (79) r2 = *(u64 *)(r10 -16)",
+      "annotation_counts": {
+        "R2": 3,
+        "R10": 1,
+        "fp-16": 3
+      }
+    },
+    {
+      "B": 33574,
+      "P": "0x2c56",
+      "visits": 2345,
+      "normalized_signatures": 4,
+      "instruction": "33574: (79) r5 = *(u64 *)(r10 -344)",
+      "annotation_counts": {
+        "R5": 4,
+        "R10": 1,
+        "fp-344": 4
+      }
+    },
+    {
+      "B": 33575,
+      "P": "0x1d30",
+      "visits": 2345,
+      "normalized_signatures": 3,
+      "instruction": "33575: (7b) *(u64 *)(r10 -440) = r7",
+      "annotation_counts": {
+        "R7": 2,
+        "R10": 1,
+        "fp-440": 2
+      }
+    },
+    {
+      "B": 33576,
+      "P": "0x1d30",
+      "visits": 1934,
+      "normalized_signatures": 1,
+      "instruction": "33576: (15) if r5 == 0x8 goto pc+16",
+      "annotation_counts": {}
+    }
+  ]
+}
