@@ -1,0 +1,209 @@
+{
+  "recorded_utc": "2026-12-06T07:21:12.861839+00:00",
+  "proof_commits": [
+    "3b72b538dbdbd7529bde6c1e76a004be5123e051",
+    "94c543a1acded257506812e1de37d5f10451b650"
+  ],
+  "source": "94c543a1acded257506812e1de37d5f10451b650",
+  "checks": {
+    "focused": {
+      "state": "finished",
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal191/focused.log",
+      "errors": []
+    },
+    "read-none": {
+      "state": "finished",
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal191/read-none.log",
+      "errors": []
+    },
+    "make-check": {
+      "state": "finished",
+      "exit": 2,
+      "log": "/workspaces/kprog-raw/formal191/make-check.log",
+      "errors": [
+        {
+          "log_line": 545,
+          "file": "KProgFormal/ClightRefinement/Arm64ReadNone.lean",
+          "line": 14,
+          "column": 2,
+          "message": "Type mismatch"
+        },
+        {
+          "log_line": 6848,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean",
+          "line": 21,
+          "column": 2,
+          "message": "actual label30 halfword copy changed"
+        },
+        {
+          "log_line": 6849,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean",
+          "line": 44,
+          "column": 100,
+          "message": "Application type mismatch: The argument"
+        },
+        {
+          "log_line": 6857,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean",
+          "line": 150,
+          "column": 2,
+          "message": "Tactic `rfl` failed: The left-hand side"
+        },
+        {
+          "log_line": 7507,
+          "file": "KProgFormal/ClightRefinement/Arm64OriginCache.lean",
+          "line": 431,
+          "column": 60,
+          "message": "unsolved goals"
+        },
+        {
+          "log_line": 8817,
+          "file": "KProgFormal/ClightRefinement/Arm64OriginCache.lean",
+          "line": 482,
+          "column": 2,
+          "message": "unsolved goals"
+        },
+        {
+          "log_line": 9622,
+          "file": "KProgFormal/ClightRefinement/Arm64OriginCache.lean",
+          "line": 504,
+          "column": 4,
+          "message": "unsolved goals"
+        }
+      ]
+    },
+    "make-check-2": {
+      "state": "finished",
+      "exit": 2,
+      "log": "/workspaces/kprog-raw/formal191/make-check-2.log",
+      "errors": [
+        {
+          "log_line": 6789,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean",
+          "line": 21,
+          "column": 2,
+          "message": "actual label30 halfword copy changed"
+        },
+        {
+          "log_line": 6790,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean",
+          "line": 44,
+          "column": 100,
+          "message": "Application type mismatch: The argument"
+        },
+        {
+          "log_line": 6798,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean",
+          "line": 150,
+          "column": 2,
+          "message": "Tactic `rfl` failed: The left-hand side"
+        },
+        {
+          "log_line": 7448,
+          "file": "KProgFormal/ClightRefinement/Arm64OriginCache.lean",
+          "line": 431,
+          "column": 60,
+          "message": "unsolved goals"
+        },
+        {
+          "log_line": 8758,
+          "file": "KProgFormal/ClightRefinement/Arm64OriginCache.lean",
+          "line": 482,
+          "column": 2,
+          "message": "unsolved goals"
+        },
+        {
+          "log_line": 9563,
+          "file": "KProgFormal/ClightRefinement/Arm64OriginCache.lean",
+          "line": 504,
+          "column": 4,
+          "message": "unsolved goals"
+        }
+      ]
+    },
+    "predecessor": {
+      "exit": 2,
+      "errors": [
+        {
+          "log_line": 6047,
+          "file": "KProgFormal/ClightRefinement/Arm64MemcpyTransferAdvance.lean",
+          "line": 11,
+          "column": 29,
+          "message": "Unknown identifier `Arm64Program.s_kprog_arm64_program_memcpy_119`"
+        },
+        {
+          "log_line": 6048,
+          "file": "KProgFormal/ClightRefinement/Arm64MemcpyTransferAdvance.lean",
+          "line": 35,
+          "column": 68,
+          "message": "Type mismatch"
+        },
+        {
+          "log_line": 6054,
+          "file": "KProgFormal/ClightRefinement/Arm64MemcpyTransferAdvance.lean",
+          "line": 35,
+          "column": 16,
+          "message": "Not a definitional equality: the left-hand side"
+        },
+        {
+          "log_line": 6060,
+          "file": "KProgFormal/ClightRefinement/Arm64ReadNone.lean",
+          "line": 14,
+          "column": 2,
+          "message": "Type mismatch"
+        },
+        {
+          "log_line": 7921,
+          "file": "KProgFormal/ClightRefinement/Arm64OriginCache.lean",
+          "line": 431,
+          "column": 60,
+          "message": "unsolved goals"
+        },
+        {
+          "log_line": 9231,
+          "file": "KProgFormal/ClightRefinement/Arm64OriginCache.lean",
+          "line": 482,
+          "column": 2,
+          "message": "unsolved goals"
+        },
+        {
+          "log_line": 10036,
+          "file": "KProgFormal/ClightRefinement/Arm64OriginCache.lean",
+          "line": 504,
+          "column": 4,
+          "message": "unsolved goals"
+        },
+        {
+          "log_line": 17363,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean",
+          "line": 21,
+          "column": 2,
+          "message": "actual label30 halfword copy changed"
+        },
+        {
+          "log_line": 17364,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean",
+          "line": 44,
+          "column": 100,
+          "message": "Application type mismatch: The argument"
+        },
+        {
+          "log_line": 17372,
+          "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean",
+          "line": 150,
+          "column": 2,
+          "message": "Tactic `rfl` failed: The left-hand side"
+        }
+      ]
+    }
+  },
+  "driver_pid": 675781,
+  "cpu_affinity": "16-19",
+  "LEAN_NUM_THREADS": 2,
+  "RUSTUP_HOME": "/usr/local/rustup",
+  "CARGO_HOME": "/usr/local/cargo",
+  "lookup_ambiguity": "passed",
+  "expected_finish": "not estimated; read make-check-2.exit"
+}
