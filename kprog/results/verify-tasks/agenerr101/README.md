@@ -7,3 +7,5 @@ A first rotating full-buffer diagnostic for this B is queued as Spark1 relay age
 The clean task worktree was saved and dropped. A trial three-way application of saved predecessor 82587624d4 encountered current-master tag-layout and region-plan changes; the trial was cleared without a production commit. The next correction must preserve those landed changes. No production source changed in this session.
 
 Next: inspect captured states at the hottest B/P entry, implement the measured faithful lowering correction in a fresh task worktree, generate post-xKDiTz under 6 GiB, compare with retained B using bsame.py, then claim and load each changed B once.
+
+Diagnostic completed: 592671 instruction visits over 9023 distinct B indices. The top entries and native attribution are recorded in capture-summary.json. The indexed verdict is unchanged. Full state log remains compressed under /workspaces/kprog-raw/agenerr101/diagnostic/.
