@@ -57,8 +57,8 @@ noncomputable def body : CC.Stmt := parts.unmatBody
 noncomputable def after : CC.Stmt := parts.payload
 noncomputable def continuation (k : CC.Cont) : CC.Cont := .Kseq tags k
 noncomputable def returnBody : CC.Stmt := .Ssequence
-  (.Ssequence (.Sset _t'14540 (.Evar ___a64_numeric_return_valid CC.tuchar))
-    (.Sifthenelse (.Eunop .Onotbool (.Etempvar _t'14540 CC.tuchar) CC.tint) parts.cold .Sskip))
+  (.Ssequence (.Sset _t'14464 (.Evar ___a64_numeric_return_valid CC.tuchar))
+    (.Sifthenelse (.Eunop .Onotbool (.Etempvar _t'14464 CC.tuchar) CC.tint) parts.cold .Sskip))
   (.Sset ___a64_unmat_base__1 (.Evar ___a64_numeric_return CC.tulong))
 
 noncomputable def preparation : CC.Stmt := parts.preparation
@@ -150,8 +150,8 @@ private theorem tag_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem not_valid (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'14540 = some (.Vint (1#32))) :
-    CC.doEvalExpr ge e le memory (.Eunop .Onotbool (.Etempvar _t'14540 CC.tuchar) CC.tint) =
+    (read : le.get _t'14464 = some (.Vint (1#32))) :
+    CC.doEvalExpr ge e le memory (.Eunop .Onotbool (.Etempvar _t'14464 CC.tuchar) CC.tint) =
       some (.Vint (0#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
@@ -186,7 +186,7 @@ private theorem valueTag (le : CC.TempEnv) (value : CC.Val) :
     (CC.PTree.set ___a64_unmat_tag value le).get ___a64_unmat_value = le.get ___a64_unmat_value :=
   CC.PTree.gso _ _ _ _ (by decide +kernel)
 private theorem valueValid (le : CC.TempEnv) (value : CC.Val) :
-    (CC.PTree.set _t'14540 value le).get ___a64_unmat_value = le.get ___a64_unmat_value :=
+    (CC.PTree.set _t'14464 value le).get ___a64_unmat_value = le.get ___a64_unmat_value :=
   CC.PTree.gso _ _ _ _ (by decide +kernel)
 private theorem valueBase (le : CC.TempEnv) (value : CC.Val) :
     (CC.PTree.set ___a64_unmat_base__1 value le).get ___a64_unmat_value = le.get ___a64_unmat_value :=
@@ -218,7 +218,7 @@ noncomputable def resultEnv (le : CC.TempEnv) (base : BitVec 64) : CC.TempEnv :=
   CC.PTree.set ___a64_stw_payload (CC.Val.Vlong (0#64))
     (CC.PTree.set ___a64_unmat_value (CC.Val.Vlong (0#64))
       (CC.PTree.set ___a64_unmat_base__1 (CC.Val.Vlong base)
-        (CC.PTree.set _t'14540 (CC.Val.Vint (1#32))
+        (CC.PTree.set _t'14464 (CC.Val.Vint (1#32))
           (CC.PTree.set ___a64_unmat_tag (CC.Val.Vint (10#32))
             (CC.PTree.set ___a64_unmat_value (CC.Val.Vlong base)
               (CC.PTree.set _t'174 (CC.Val.Vint (1#32)) (preparedEnv le)))))))
@@ -262,13 +262,13 @@ theorem execute {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
 
 theorem temp_frame (le : CC.TempEnv) (base : BitVec 64) (id : CC.Ident)
     (h0 : id ≠ _t'174) (h1 : id ≠ ___a64_unmat_value) (h2 : id ≠ ___a64_unmat_tag)
-    (h3 : id ≠ _t'14540) (h4 : id ≠ ___a64_unmat_base__1) (h5 : id ≠ ___a64_stw_payload) (h6 : id ≠ _t'171) (h7 : id ≠ ___a64_stw_tag) :
+    (h3 : id ≠ _t'14464) (h4 : id ≠ ___a64_unmat_base__1) (h5 : id ≠ ___a64_stw_payload) (h6 : id ≠ _t'171) (h7 : id ≠ ___a64_stw_tag) :
     (resultEnv le base).get id = le.get id := by
   unfold resultEnv preparedEnv
   rw [CC.PTree.gso ___a64_stw_payload id _ _ (Ne.symm h5),
     CC.PTree.gso ___a64_unmat_value id _ _ (Ne.symm h1),
     CC.PTree.gso ___a64_unmat_base__1 id _ _ (Ne.symm h4),
-    CC.PTree.gso _t'14540 id _ _ (Ne.symm h3),
+    CC.PTree.gso _t'14464 id _ _ (Ne.symm h3),
     CC.PTree.gso ___a64_unmat_tag id _ _ (Ne.symm h2),
     CC.PTree.gso ___a64_unmat_value id _ _ (Ne.symm h1),CC.PTree.gso _t'174 id _ _ (Ne.symm h0),
     CC.PTree.gso ___a64_stw_tag id _ _ (Ne.symm h7), CC.PTree.gso _t'171 id _ _ (Ne.symm h6)]
@@ -309,7 +309,7 @@ theorem incoming_tag {m : CC.Mem} (wordCells : Cells false m) (tagCells : Cells 
 Arm64CiliumCallerMemoryWriterMask.temp_frame _ base ___a64_store_tag
       (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMemoryWriterAddress.temp_frame _ Arm64CiliumCallerSPPreindex.delta base ___a64_store_tag
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMemoryWriterSP.temp_frame _ Arm64CiliumCallerSPPreindex.delta ___a64_store_tag
       (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMemoryWriterGuard.temp_frame _ ___a64_store_tag
@@ -318,7 +318,7 @@ Arm64CiliumCallerMemoryWriterMask.temp_frame _ base ___a64_store_tag
       (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)]
   exact (Arm64CiliumCallerStoreTag.values tagCells _).1
 
-/-- The actual129-step word-store route and the actual45-step prepared RETURN
+/-- The actual126-step word-store route and the actual45-step prepared RETURN
 unmaterialization share the SAME real word heap and cache reads. The original
 volatile payload/tag stores are the next boundary, not executed here. -/
 theorem advance {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
@@ -333,7 +333,7 @@ theorem advance {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     (tag : CC.Mem.load .Mint8unsigned supplied (tagCells.block ⟨30,by decide⟩) 0 = some (.Vint (10#32)))
     (le : CC.TempEnv) (width : le.get ___a64_l_width = some (.Vint (8#32))) (k : CC.Cont) :
     ∃ word : Arm64CiliumCallerMemoryWriterWord.Store (before := cache.after) header base,
-      InternalRun ge 168
+      InternalRun ge 171
         (.State procedure .Sskip (Arm64CiliumCallerReturnOutcomes.groupCont k) (allocation m).1
           (Arm64CiliumCallerReturnOutcomes.resultEnv
             (Arm64CiliumCallerReturnOutcomes.reachedEnv wordCells tagCells le) base) cache.after)

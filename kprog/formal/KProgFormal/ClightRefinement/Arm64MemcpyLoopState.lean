@@ -74,7 +74,7 @@ structure Invariant {initial seed : CC.Mem} {entry : HeaderLocal initial}
     (80 + (j.val : Int)) = some (.Vint (byte.setWidth 32))
 
 /-- The preceding same actual packet supplies length16 and source R1/tag4.
-Real memcpy entry, reads, guards and initializer reach iteration0 in119 steps. -/
+Real memcpy entry, reads, guards and initializer reach iteration0 in122 steps. -/
 theorem original {initial seed before : CC.Mem} {entry : HeaderLocal initial}
     {base : Arm64MemsetHeaderView.View initial seed entry} {abi : TailLocal initial 6} {byte : BitVec 8}
     {gprs : Fin 18 → BitVec 64} {flags : Fin 4 → BitVec 64} {values : Fin 64 → BitVec 64}
@@ -82,7 +82,7 @@ theorem original {initial seed before : CC.Mem} {entry : HeaderLocal initial}
     (bound : (allocation initial).2.nextblock.toNat ≤ before.nextblock.toNat) (k : CC.Cont) :
     ∃ le, ∃ _current : Invariant base abi byte (Arm64MemcpyLengthState.words gprs) flags values before 0
         (Arm64MemcpySource.allocation before).2 le,
-      InternalRun world 120 (.Callstate (.Internal Arm64MemcpySource.handler) [.Vptr entry.block 0] k before)
+      InternalRun world 122 (.Callstate (.Internal Arm64MemcpySource.handler) [.Vptr entry.block 0] k before)
         (.State Arm64MemcpySource.handler Arm64MemcpyCopyEntry.loop
           (Arm64MemcpyCopyEntry.continuation (Arm64MemcpySource.continuation k))
           (Arm64MemcpySource.allocation before).1 le (Arm64MemcpySource.allocation before).2) := by
