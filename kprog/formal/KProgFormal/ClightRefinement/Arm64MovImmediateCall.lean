@@ -82,7 +82,7 @@ theorem call_returns {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal m}
     (unused : Arm64Nop.IgnoredArguments) (i : Fin 31) (value : BitVec 64) (narrow : Bool) :
     ∃ written after,
       Arm64RegisterWrite.Result (storage.frame (Arm64Nop.entry_frame ge before)) i value narrow written ∧
-      InternalRun ge 204
+      InternalRun ge 206
         (.Callstate (.Internal Arm64Nop.handler)
           (Dispatch.arguments (operands unused entry.block i value) narrow) .Kstop before)
         (.Returnstate .Vundef .Kstop after) ∧
@@ -113,13 +113,13 @@ theorem call_returns {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal m}
     .step trivial (.skip_call _ _ _ _ _ _ rfl freed) (.refl _)
   exact ⟨written, after, result, (dispatch.trans body).trans leave, freed, frame, contents, next, released⟩
 
-/-- All 175 actual generic-handler transitions for XZR, including real
+/-- All 177 actual generic-handler transitions for XZR, including real
 allocation, NONE read, the no-cell writer, and freeing every generic local.
 Only fresh allocation blocks change; the original caller frontier is framed. -/
 theorem call_zr_returns {m before : CC.Mem} {entry : Arm64Producer.HeaderLocal m}
     (storage : Arm64ProducerRegisterStorage.Storage m before entry)
     (unused : Arm64Nop.IgnoredArguments) (value : BitVec 64) (narrow : Bool) :
-    ∃ after, InternalRun ge 175
+    ∃ after, InternalRun ge 177
       (.Callstate (.Internal Arm64Nop.handler)
         (Dispatch.arguments (zrOperands unused entry.block value) narrow) .Kstop before)
       (.Returnstate .Vundef .Kstop after) ∧
