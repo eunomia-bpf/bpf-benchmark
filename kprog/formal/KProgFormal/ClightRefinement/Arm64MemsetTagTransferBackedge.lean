@@ -79,7 +79,7 @@ private theorem set_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Con
       some (CC.E0,.State handler .Sskip k e (tailTemps le) m) := by
   rcases aligned with rfl | rfl
   all_goals
-    simp only [CC.doStep,setStep,Arm64Program.s_kprog_arm64_program_memset_119,tailTemps,CC.doEvalExpr,hat,CC.Cop.semBinaryOperation,
+    simp only [CC.doStep,setStep,Arm64Program.s_kprog_arm64_program_memset_115,tailTemps,CC.doEvalExpr,hat,CC.Cop.semBinaryOperation,
       CC.Cop.boolVal,CC.Cop.classifyBool,CC.Cop.classifySub,CC.Cop.classifyAdd,CC.Cop.semSub,CC.Cop.semAdd,CC.Cop.semAnd,CC.Cop.semCmp,CC.Cop.classifyCmp,
       CC.Cop.semBinarith,CC.Cop.classifyBinarith,CC.Cop.binarithType,
       CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntLong,CC.typeof,CC.typeconv,
