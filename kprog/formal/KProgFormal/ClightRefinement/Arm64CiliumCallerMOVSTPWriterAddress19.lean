@@ -172,4 +172,13 @@ theorem index24 (le : CC.TempEnv) (value : BitVec 64) :
   rw [(values le (Arm64CiliumCallerSPPreindex.delta + (24#64)) value).2.1]
   rfl
 
+/-- The exported tag-index copy retains the reached second-slot index. -/
+theorem tag_index24 (le : CC.TempEnv) (value : BitVec 64) :
+    (resultEnv le (Arm64CiliumCallerSPPreindex.delta + (24#64)) value).get ___a64_stw_tag_index__4 =
+      some (.Vlong (24#64)) := by
+  unfold resultEnv
+  rw [CC.PTree.gso ___a64_stw_width__4 ___a64_stw_tag_index__4 _ _ (by decide +kernel),
+    CC.PTree.gss]
+  rfl
+
 end KProgFormal.ClightRefinement.Arm64CiliumCallerMOVSTPWriterAddress19
