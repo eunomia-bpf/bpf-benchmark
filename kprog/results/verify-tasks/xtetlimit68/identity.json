@@ -1,0 +1,55 @@
+{
+  "candidate_commit": "299a72e667d6b8d599051863c4e98a94c02cab4c",
+  "before": {
+    "tetragon": {
+      "accepted": 0,
+      "refused": 14
+    }
+  },
+  "raw_directory": "/workspaces/kprog-raw/xtetlimit68",
+  "pipeline_pid": 529926,
+  "retained_diagnostic": "/workspaces/kprog-raw/xtetlimit67/diagnostic/histogram.json",
+  "source_sha256": {
+    "kprog/x86/micro-prog/x86_boolean_reduction.py": "96a96a136c962ebf2e0698db3bd96918b007dc1659325b54f185f147514c7265",
+    "kprog/x86/micro-prog/generate_micro_sim_proofs.py": "d5aa064b5dc7976434887e806185a74b78845f37686e5eae24b2b27ad3172640"
+  },
+  "commit_lines": {
+    "production_added": 1241,
+    "production_removed": 39,
+    "record_added": 320,
+    "record_removed": 0
+  },
+  "status": "refused; candidate saved without landing",
+  "worktree": "/var/tmp/kprog-worktrees/kprog-xtetlimit68",
+  "next_step": "Inspect the indexed B at 299a72e667 around B36680: zero-flag materialization for P0x2264 (cmp esi,edx). Use its retained log and source mapping to select the next source-equivalent flag lowering; if state counts are required, capture that new B once. Restore the saved candidate in the next task worktree. Do not regenerate or reload the indexed B.",
+  "after": {
+    "tetragon": {
+      "accepted": 0,
+      "refused": 14
+    }
+  },
+  "background_jobs": [],
+  "generations": 1,
+  "changed_B_loads": 1,
+  "unchanged_B_loads": 0,
+  "diagnostic_captures": 0,
+  "new_verdict": "refused",
+  "first_refusal_B": 36680,
+  "processed": 16777217,
+  "frame_bytes": 504,
+  "rounded_frame_bytes": 512,
+  "B_sha256": "5b438f74422f85b7e3460ded3124fae679c0f1b260896a24bfe6b8de4b3ea07f",
+  "verify_identity": {
+    "source_commit": "299a72e667d6b8d599051863c4e98a94c02cab4c",
+    "guest_verify_commit": "ce03d1dc984652c0cade5beeb7ecbb5248bb3998",
+    "guest_files_sha256": {
+      "kprog/verify/verify_guest.py": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+      "kprog/verify/inner_shapes.py": "0547bd04cd35cf4493e6f7e6754d2be17abd25e090d7b29ba0a6c54ca7b4e508"
+    },
+    "launcher_commit": "299a72e667d6b8d599051863c4e98a94c02cab4c"
+  },
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit68-20261206T052449Z",
+  "worktree_removed": true,
+  "record_candidate_commit": "04b6ab9adb9ccdecca4fb48f035b8048df73b520",
+  "landed": false
+}
