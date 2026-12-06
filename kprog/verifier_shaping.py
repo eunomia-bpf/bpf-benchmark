@@ -2652,6 +2652,33 @@ class Arm64RangeProvenance:
                                 range_source = (self.isa.reg_const(shift.operands[1]), limit)
                 if range_source is not None and branch.mnemonic in {'b.hi', 'b.ls', 'b.cs', 'b.hs', 'b.cc', 'b.lo'}:
                     source, limit = range_source
+                    if branch.mnemonic == 'b.hi' and index + 2 < len(self.insns):
+                        address = self.insns[index + 2]
+                        if (address.mnemonic == 'add' and len(address.operands) == 3
+                                and all(op.startswith('x') for op in address.operands)
+                                and self.isa.reg_const(address.operands[2]) == source
+                                and address.addr == branch.addr + 4
+                                and address.addr not in self.incoming):
+                            dst, base = map(self.isa.reg_const, address.operands[:2])
+                            failure = self.isa.label(self.isa.branch_target(branch.operands[0]))
+                            lines.extend([
+                                '\t/* Keep the native W guard and full X address on one scalar spill. */',
+                                '\t{',
+                                f'\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({enc.dst}), {enc.imm}, ARM64_WIDTH_32);',
+                                f'\t\tvolatile __u64 __a64_guarded_address_offset = ARM64_SIM_L_READ_REG({source});',
+                                f'{self.isa.label(branch.addr)}:',
+                                f'\t\tif ((__u32)__a64_guarded_address_offset > {limit}U) goto {failure};',
+                                f'{self.isa.label(address.addr)}:',
+                                f'\t\t__u64 __a64_full_address_offset = __a64_guarded_address_offset;',
+                                f'\t\t__u8 __a64_address_tag = ARM64_SIM_L_REG_TAG({base});',
+                                '\t\tif (KPROG_ARM64_ALU_USE_POINTER(ARM64_WIDTH_64, ARM64_ALU_ADD, 0, __a64_address_tag == ARM64_SIM_TAG_SCALAR))',
+                                f'\t\t\tARM64_SIM_L_WRITE_REG_PTR_TAG({dst}, KPROG_PTR_ADD64_BITS(ARM64_SIM_L_READ_REG_PTR({base}), __a64_full_address_offset), KPROG_PTR_ADD64_TAG(__a64_address_tag));',
+                                '\t\telse',
+                                f'\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, ARM64_SIM_L_READ_REG({base}) + __a64_full_address_offset, ARM64_WIDTH_64);',
+                                '\t}',
+                            ])
+                            fused.update((branch.addr, address.addr))
+                            return True
                     lines.extend([f'{self.isa.label(branch.addr)}:',
                                   f'    ARM64_SIM_A64_CMP_LSR32({enc.dst}, {enc.imm}, {source}, {limit}U, '
                                   f'{self.isa.COND[branch.mnemonic[2:]]}, '
