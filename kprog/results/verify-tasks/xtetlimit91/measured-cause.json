@@ -1,0 +1,24 @@
+{
+  "B_commit": "f61df0da2ad737df921427efd750f54c162e3838",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "first_stop_B": 37739,
+  "frame_bytes": 504,
+  "native_P": "0x21c3",
+  "native_instruction": "mov QWORD PTR [rsp+0x40], 0x0",
+  "RSP": -280,
+  "native_cell": -216,
+  "saved_word": 8,
+  "nearest_generated_B": 37735,
+  "generated_line": 16993,
+  "btf_generated_lines_verified": 2698,
+  "stop_instruction": {
+    "operation": "store full-width metadata word",
+    "frame_offset": -16,
+    "source_register": 1
+  },
+  "preceding_operations": "B37735 loads fp-16; B37736/37737 load mask 0xfffffff0ffffffff; B37738 applies it, clearing tag nibble 8; B37739 stores it",
+  "attribution": "The stop is in packed saved-tag invalidation for P0x21c3. The processing-limit verdict alone does not assign the cumulative state count to one instruction.",
+  "next_step": "Derive equivalent metadata publication for full-width zero stores P0x21ba/-208 and P0x21c3/-216, avoiding transient erase-then-save tag work while preserving native writes, both saved alternatives, lifetime, and all final tags. Generate the two refused representatives, bsame-compare to this retained B, claim and first-load changed unindexed B; land on a named gain."
+}
