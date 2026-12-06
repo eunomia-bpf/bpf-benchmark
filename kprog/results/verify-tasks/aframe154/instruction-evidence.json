@@ -1,0 +1,1187 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "source_commit": "b87596916c7ca29a0f4a55df44a4125b9e694a9b",
+  "verify_source_commit": "7557b629fb",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "first_refusal_B": 9785,
+  "P": "0x3318",
+  "native_instruction": "strh w10, [x11, w9, uxtw]",
+  "operation": "packed stack-tag masked update for the halfword write",
+  "B_neighborhood": {
+    "9779": "r6 = *(u64 *)(r10 - 0xd0)",
+    "9780": "r6 &= r7",
+    "9781": "*(u64 *)(r10 - 0xd0) = r6",
+    "9782": "r0 >>= 0x3f",
+    "9783": "r0 += -0x1",
+    "9784": "r6 = r3",
+    "9785": "r6 &= r0",
+    "9786": "r6 ^= -0x1",
+    "9787": "r0 = *(u64 *)(r10 - 0xc8)",
+    "9788": "r0 &= r6",
+    "9789": "*(u64 *)(r10 - 0xc8) = r0"
+  },
+  "status": "diagnostic state histogram complete",
+  "captured_instruction_visits": 817245,
+  "distinct_instructions": 13449,
+  "hot_instructions": [
+    {
+      "B": 12014,
+      "visits": 1331,
+      "instruction": "12014: (79) r3 = *(u64 *)(r10 -296)"
+    },
+    {
+      "B": 12015,
+      "visits": 1331,
+      "instruction": "12015: (79) r1 = *(u64 *)(r10 -320)"
+    },
+    {
+      "B": 12016,
+      "visits": 1232,
+      "instruction": "12016: (15) if r1 == 0x0 goto pc+115"
+    },
+    {
+      "B": 12017,
+      "visits": 1232,
+      "instruction": "12017: (18) r1 = 0xff0fffffffffffff"
+    },
+    {
+      "B": 12019,
+      "visits": 1232,
+      "instruction": "12019: (79) r2 = *(u64 *)(r10 -192)"
+    },
+    {
+      "B": 12020,
+      "visits": 1232,
+      "instruction": "12020: (5f) r2 &= r1"
+    },
+    {
+      "B": 12021,
+      "visits": 1232,
+      "instruction": "12021: (7b) *(u64 *)(r10 -192) = r2"
+    },
+    {
+      "B": 12022,
+      "visits": 1232,
+      "instruction": "12022: (18) r2 = 0xffff0000c2a6b530"
+    },
+    {
+      "B": 12024,
+      "visits": 1232,
+      "instruction": "12024: (79) r3 = *(u64 *)(r10 -360)"
+    },
+    {
+      "B": 12025,
+      "visits": 1232,
+      "instruction": "12025: (73) *(u8 *)(r2 +232) = r3"
+    },
+    {
+      "B": 12026,
+      "visits": 1232,
+      "instruction": "12026: (72) *(u8 *)(r2 +233) = 0"
+    },
+    {
+      "B": 12027,
+      "visits": 1232,
+      "instruction": "12027: (72) *(u8 *)(r2 +234) = 0"
+    }
+  ],
+  "neighborhood": [
+    {
+      "B": 9706,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5,
+        "R8": 5
+      }
+    },
+    {
+      "B": 9707,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5
+      }
+    },
+    {
+      "B": 9708,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5,
+        "R4": 5
+      }
+    },
+    {
+      "B": 9709,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R4": 5
+      }
+    },
+    {
+      "B": 9710,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R0": 5,
+        "R4": 5
+      }
+    },
+    {
+      "B": 9711,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R0": 5
+      }
+    },
+    {
+      "B": 9712,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R0": 5,
+        "R3": 5
+      }
+    },
+    {
+      "B": 9713,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5
+      }
+    },
+    {
+      "B": 9714,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R0": 4,
+        "R3": 5
+      }
+    },
+    {
+      "B": 9715,
+      "visits": 286,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R0": 1
+      }
+    },
+    {
+      "B": 9716,
+      "visits": 286,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R0": 1
+      }
+    },
+    {
+      "B": 9717,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R4": 5,
+        "R6": 5
+      }
+    },
+    {
+      "B": 9718,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R6": 5
+      }
+    },
+    {
+      "B": 9719,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5,
+        "R6": 5
+      }
+    },
+    {
+      "B": 9720,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5
+      }
+    },
+    {
+      "B": 9721,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5,
+        "R6": 3
+      }
+    },
+    {
+      "B": 9722,
+      "visits": 286,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R6": 1
+      }
+    },
+    {
+      "B": 9723,
+      "visits": 286,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R6": 1
+      }
+    },
+    {
+      "B": 9724,
+      "visits": 286,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R0": 1,
+        "R6": 1
+      }
+    },
+    {
+      "B": 9725,
+      "visits": 286,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R6": 1
+      }
+    },
+    {
+      "B": 9726,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R4": 5,
+        "R5": 5
+      }
+    },
+    {
+      "B": 9727,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R5": 5,
+        "R6": 1
+      }
+    },
+    {
+      "B": 9728,
+      "visits": 286,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R3": 1
+      }
+    },
+    {
+      "B": 9729,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R5": 5,
+        "R7": 5
+      }
+    },
+    {
+      "B": 9730,
+      "visits": 286,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R7": 2
+      }
+    },
+    {
+      "B": 9731,
+      "visits": 286,
+      "distinct_state_lines": 1,
+      "field_alternatives": {}
+    },
+    {
+      "B": 9733,
+      "visits": 285,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R5": 5
+      }
+    },
+    {
+      "B": 9734,
+      "visits": 285,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R5": 5,
+        "R7": 5
+      }
+    },
+    {
+      "B": 9735,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R7": 2
+      }
+    },
+    {
+      "B": 9736,
+      "visits": 285,
+      "distinct_state_lines": 4,
+      "field_alternatives": {
+        "R3": 4,
+        "R7": 2
+      }
+    },
+    {
+      "B": 9737,
+      "visits": 285,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R5": 5,
+        "R7": 5
+      }
+    },
+    {
+      "B": 9738,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R7": 2
+      }
+    },
+    {
+      "B": 9739,
+      "visits": 285,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5,
+        "R7": 2
+      }
+    },
+    {
+      "B": 9740,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2
+      }
+    },
+    {
+      "B": 9741,
+      "visits": 285,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5,
+        "R5": 2
+      }
+    },
+    {
+      "B": 9742,
+      "visits": 285,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5,
+        "R5": 5
+      }
+    },
+    {
+      "B": 9743,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2
+      }
+    },
+    {
+      "B": 9744,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2
+      }
+    },
+    {
+      "B": 9745,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2,
+        "R6": 1
+      }
+    },
+    {
+      "B": 9746,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R0": 1
+      }
+    },
+    {
+      "B": 9747,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 1,
+        "R5": 2
+      }
+    },
+    {
+      "B": 9748,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R5": 2
+      }
+    },
+    {
+      "B": 9749,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2
+      }
+    },
+    {
+      "B": 9750,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2,
+        "R6": 2
+      }
+    },
+    {
+      "B": 9751,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R6": 2
+      }
+    },
+    {
+      "B": 9752,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R6": 1
+      }
+    },
+    {
+      "B": 9753,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R6": 1
+      }
+    },
+    {
+      "B": 9754,
+      "visits": 285,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R0": 5,
+        "R3": 5
+      }
+    },
+    {
+      "B": 9755,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R0": 1,
+        "R6": 1
+      }
+    },
+    {
+      "B": 9756,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R0": 1
+      }
+    },
+    {
+      "B": 9757,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R6": 1,
+        "R10": 1,
+        "fp-216": 1
+      }
+    },
+    {
+      "B": 9758,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R0": 1,
+        "R6": 1
+      }
+    },
+    {
+      "B": 9759,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R6": 1,
+        "R10": 1,
+        "fp-216": 1
+      }
+    },
+    {
+      "B": 9760,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2,
+        "R6": 2
+      }
+    },
+    {
+      "B": 9761,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R6": 2
+      }
+    },
+    {
+      "B": 9762,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R6": 2
+      }
+    },
+    {
+      "B": 9763,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2
+      }
+    },
+    {
+      "B": 9764,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R6": 2
+      }
+    },
+    {
+      "B": 9765,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R5": 2
+      }
+    },
+    {
+      "B": 9766,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2
+      }
+    },
+    {
+      "B": 9767,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R7": 2
+      }
+    },
+    {
+      "B": 9768,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R7": 2
+      }
+    },
+    {
+      "B": 9769,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R7": 2
+      }
+    },
+    {
+      "B": 9770,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2
+      }
+    },
+    {
+      "B": 9771,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2,
+        "R7": 2
+      }
+    },
+    {
+      "B": 9772,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R7": 2
+      }
+    },
+    {
+      "B": 9773,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2,
+        "R7": 2
+      }
+    },
+    {
+      "B": 9774,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R6": 1
+      }
+    },
+    {
+      "B": 9775,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R6": 1
+      }
+    },
+    {
+      "B": 9776,
+      "visits": 285,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5,
+        "R7": 5
+      }
+    },
+    {
+      "B": 9777,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R6": 1,
+        "R7": 1
+      }
+    },
+    {
+      "B": 9778,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R7": 1
+      }
+    },
+    {
+      "B": 9779,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R6": 1,
+        "R10": 1,
+        "fp-208": 1
+      }
+    },
+    {
+      "B": 9780,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R6": 1,
+        "R7": 1
+      }
+    },
+    {
+      "B": 9781,
+      "visits": 285,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R6": 1,
+        "R10": 1,
+        "fp-208": 1
+      }
+    },
+    {
+      "B": 9782,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2
+      }
+    },
+    {
+      "B": 9783,
+      "visits": 285,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2
+      }
+    },
+    {
+      "B": 9784,
+      "visits": 285,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5,
+        "R6": 5
+      }
+    },
+    {
+      "B": 9785,
+      "visits": 285,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R0": 2,
+        "R6": 4
+      }
+    },
+    {
+      "B": 9786,
+      "visits": 284,
+      "distinct_state_lines": 4,
+      "field_alternatives": {
+        "R6": 4
+      }
+    },
+    {
+      "B": 9787,
+      "visits": 284,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R10": 1,
+        "fp-200": 2
+      }
+    },
+    {
+      "B": 9788,
+      "visits": 284,
+      "distinct_state_lines": 8,
+      "field_alternatives": {
+        "R0": 8,
+        "R6": 4
+      }
+    },
+    {
+      "B": 9789,
+      "visits": 284,
+      "distinct_state_lines": 8,
+      "field_alternatives": {
+        "R0": 8,
+        "R10": 1,
+        "fp-200": 8
+      }
+    },
+    {
+      "B": 9790,
+      "visits": 284,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2
+      }
+    },
+    {
+      "B": 9791,
+      "visits": 284,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2
+      }
+    },
+    {
+      "B": 9792,
+      "visits": 284,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5,
+        "R5": 3
+      }
+    },
+    {
+      "B": 9793,
+      "visits": 284,
+      "distinct_state_lines": 3,
+      "field_alternatives": {
+        "R5": 3
+      }
+    },
+    {
+      "B": 9794,
+      "visits": 284,
+      "distinct_state_lines": 4,
+      "field_alternatives": {
+        "R3": 4,
+        "R10": 1,
+        "fp-192": 4
+      }
+    },
+    {
+      "B": 9795,
+      "visits": 284,
+      "distinct_state_lines": 10,
+      "field_alternatives": {
+        "R3": 10,
+        "R5": 3
+      }
+    },
+    {
+      "B": 9796,
+      "visits": 284,
+      "distinct_state_lines": 10,
+      "field_alternatives": {
+        "R3": 10,
+        "R10": 1,
+        "fp-192": 10
+      }
+    },
+    {
+      "B": 9797,
+      "visits": 284,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R3": 1,
+        "R10": 1,
+        "fp-184": 1
+      }
+    },
+    {
+      "B": 9798,
+      "visits": 284,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R3": 1,
+        "R10": 1,
+        "fp-184": 1
+      }
+    },
+    {
+      "B": 9799,
+      "visits": 284,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R3": 1,
+        "R10": 1,
+        "fp-176": 1
+      }
+    },
+    {
+      "B": 9800,
+      "visits": 284,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R3": 1,
+        "R10": 1,
+        "fp-176": 1
+      }
+    },
+    {
+      "B": 9801,
+      "visits": 284,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5,
+        "R8": 5
+      }
+    },
+    {
+      "B": 9802,
+      "visits": 284,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5
+      }
+    },
+    {
+      "B": 9803,
+      "visits": 284,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5,
+        "R5": 5
+      }
+    },
+    {
+      "B": 9804,
+      "visits": 284,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R5": 5
+      }
+    },
+    {
+      "B": 9805,
+      "visits": 284,
+      "distinct_state_lines": 1,
+      "field_alternatives": {}
+    },
+    {
+      "B": 9732,
+      "visits": 175,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R3": 1
+      }
+    }
+  ],
+  "task": "aframe154",
+  "measured_cause": "The halfword copy tail selects words 13..17; masked tag clearing combines the existing slot-2 alternative with destination-tag alternatives 13..15 in one packed word.",
+  "P_sources": {
+    "0x3310": "add x11, sp, #0x68",
+    "0x3314": "ldrh w10, [x2, w9, uxtw]",
+    "0x3318": "strh w10, [x11, w9, uxtw]"
+  },
+  "source_stack_bias": 400,
+  "source_x11_alias": -296,
+  "measured_offsets": [
+    104,
+    112,
+    120,
+    128,
+    136
+  ],
+  "measured_words": [
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "proposal": "Use eight four-bit tags per metadata word instead of sixteen; preserve independent slots 9 and 24 and all tag values.",
+  "local_states": [
+    {
+      "B": 9706,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "fields": {
+        "R2": {
+          "8": 29,
+          "16": 60,
+          "24": 82,
+          "0": 27,
+          "32": 88
+        },
+        "R8": {
+          "8": 29,
+          "16": 60,
+          "24": 82,
+          "0": 27,
+          "32": 88
+        }
+      }
+    },
+    {
+      "B": 9709,
+      "visits": 286,
+      "distinct_state_lines": 5,
+      "fields": {
+        "R4": {
+          "14": 29,
+          "15": 60,
+          "16": 82,
+          "13": 27,
+          "17": 88
+        }
+      }
+    },
+    {
+      "B": 9784,
+      "visits": 285,
+      "distinct_state_lines": 5,
+      "fields": {
+        "R3": {
+          "0xf00000000000000": 29,
+          "0xf000000000000000": 60,
+          "15": 82,
+          "0xf0000000000000": 26,
+          "240": 88
+        },
+        "R6": {
+          "0xf00000000000000": 29,
+          "0xf000000000000000": 60,
+          "15": 82,
+          "0xf0000000000000": 26,
+          "240": 88
+        }
+      }
+    },
+    {
+      "B": 9785,
+      "visits": 285,
+      "distinct_state_lines": 5,
+      "fields": {
+        "R0": {
+          "-1": 115,
+          "0": 169
+        },
+        "R6": {
+          "0xf00000000000000": 29,
+          "0xf000000000000000": 60,
+          "0": 169,
+          "0xf0000000000000": 26
+        }
+      }
+    },
+    {
+      "B": 9787,
+      "visits": 284,
+      "distinct_state_lines": 2,
+      "fields": {
+        "R0": {
+          "0xbbb6660166b60b00": 197,
+          "0xbbb6660166b60000": 87
+        },
+        "R10": {
+          "fp0": 284
+        },
+        "fp-200": {
+          "0xbbb6660166b60b00": 197,
+          "0xbbb6660166b60000": 87
+        }
+      }
+    },
+    {
+      "B": 9788,
+      "visits": 284,
+      "distinct_state_lines": 8,
+      "fields": {
+        "R0": {
+          "0xb0b6660166b60b00": 20,
+          "0xbb6660166b60b00": 40,
+          "0xbbb6660166b60b00": 120,
+          "0xbb06660166b60b00": 17,
+          "0xbb06660166b60000": 9,
+          "0xbb6660166b60000": 20,
+          "0xbbb6660166b60000": 49,
+          "0xb0b6660166b60000": 9
+        },
+        "R6": {
+          "0xf0ffffffffffffff": 29,
+          "0xfffffffffffffff": 60,
+          "-1": 169,
+          "0xff0fffffffffffff": 26
+        }
+      }
+    },
+    {
+      "B": 9789,
+      "visits": 284,
+      "distinct_state_lines": 8,
+      "fields": {
+        "R0": {
+          "0xb0b6660166b60b00": 20,
+          "0xbb6660166b60b00": 40,
+          "0xbbb6660166b60b00": 120,
+          "0xbb06660166b60b00": 17,
+          "0xbb06660166b60000": 9,
+          "0xbb6660166b60000": 20,
+          "0xbbb6660166b60000": 49,
+          "0xb0b6660166b60000": 9
+        },
+        "R10": {
+          "fp0": 284
+        },
+        "fp-200": {
+          "0xb0b6660166b60b00": 20,
+          "0xbb6660166b60b00": 40,
+          "0xbbb6660166b60b00": 120,
+          "0xbb06660166b60b00": 17,
+          "0xbb06660166b60000": 9,
+          "0xbb6660166b60000": 20,
+          "0xbbb6660166b60000": 49,
+          "0xb0b6660166b60000": 9
+        }
+      }
+    }
+  ],
+  "slot2_direct_store_sites": {
+    "0xe50": "str x24, [sp, #16]",
+    "0x105c": "str x19, [sp, #16]",
+    "0x1188": "str x19, [sp, #16]",
+    "0x1480": "str x19, [sp, #16]",
+    "0x151c": "str x19, [sp, #16]",
+    "0x1a3c": "str x19, [sp, #16]",
+    "0x1a88": "str x19, [sp, #16]"
+  },
+  "source_slot2_note": "Direct native slot-2 stores are listed; capture field alternatives do not identify which of these sites supplies each visit.",
+  "incoming_tag_nibbles": {
+    "0": {
+      "0": 284
+    },
+    "1": {
+      "0": 284
+    },
+    "2": {
+      "11": 197,
+      "0": 87
+    },
+    "3": {
+      "0": 284
+    },
+    "4": {
+      "6": 284
+    },
+    "5": {
+      "11": 284
+    },
+    "6": {
+      "6": 284
+    },
+    "7": {
+      "6": 284
+    },
+    "8": {
+      "1": 284
+    },
+    "9": {
+      "0": 284
+    },
+    "10": {
+      "6": 284
+    },
+    "11": {
+      "6": 284
+    },
+    "12": {
+      "6": 284
+    },
+    "13": {
+      "11": 284
+    },
+    "14": {
+      "11": 284
+    },
+    "15": {
+      "11": 284
+    }
+  },
+  "diagnostic_scope": "817245 captured visits; the local distinction is measured, not a complete account of the global processing count."
+}

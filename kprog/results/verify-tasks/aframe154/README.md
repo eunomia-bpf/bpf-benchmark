@@ -1,0 +1,18 @@
+aframe154: measured arm64 copy-tail metadata partition
+
+Request: arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY (Tracee).
+Candidate commit: bfd07bc8baa3bdee75de1d8d7beb624db4c3841b — Separate arm64 copy-tail tags into eight-slot metadata groups. Candidate is committed in the task worktree; it has not landed at receipt time.
+Retained B at b87596916c remains refused: 16,777,217 processed instructions, stack 424 bytes, first refusal B9785. Verification source for the candidate: bfd07bc8baa3bdee75de1d8d7beb624db4c3841b.
+
+The aframe153 diagnostic completed at 2026-12-06T05:53:13Z: 817,245 captured visits across 13,449 instructions. Server PID 567346 was checked as aframe153/server.py and stopped. No second diagnostic or ordinary load of the retained B was started.
+P0x3310 sets x11=sp+104; P0x3314 loads a halfword into w10; P0x3318 stores it through x11+w9. Capture values w9=0,8,16,24,32 yield frame offsets 104,112,120,128,136 and words 13..17. B9784 has five lane masks; B9787 has two packed words differing in slot 2; B9788..9789 have eight outgoing packed values after clearing destination tags. The evidence lists direct native slot-2 stores without assigning a reaching site to a captured visit. This is a measured local distinction, not a complete account of the global processing count.
+
+The restored candidate chain keeps independent return/word-9 tags and divides the remaining metadata into eight-slot words, separating slot 2 from slots 13..15. All tag values and native memory operations are preserved. Tag storage for the 400-byte frame changes from 48 to 72 bytes. Validation passed 51,200 updates, 2,560,000 sibling checks and all 50 restored bit-test selection cases.
+
+Tracee named cohort before: 0 accepted / 1 refused. After on landed source: 0 accepted / 1 refused; candidate verdict pending. Other applications: zero generation and zero loads; counts remain with the coordinator census.
+
+Generation completed successfully (generation.rc=0). bsame.py reports different executable bytecode compared with the retained aframe151 B. vindex lookup/claim completed: exit 1 (reserved), key 8bd230e685a7b9dc8b4a79c0715aad79d8b68add889c5852e581b1d8de417b5e. Continuation PID 580731 completed. Relay aframe154-1 is queued for Spark1. Upload server PID 581445 serves port 19954. No candidate verdict exists at receipt time. Expected first-load output: /workspaces/kprog-raw/aframe154/aframe154-batch-154-result.tar.gz and postprocess.done, by about 06:15Z. Generation alone had the 6 GiB limit; the prepared guest driver has no such limit.
+The prepared upload postprocessor indexes the first verdict with vindex add, then lands an accepted candidate with wt.sh land or saves and drops a refused candidate. No image, base or kernel was built.
+
+Exact next step: inspect /workspaces/kprog-raw/aframe154/continue.done, continue.error, generation.rc and claim.rc. If reserved, inspect relay res/aframe154-1.out for the Spark driver PID and await the existing upload without starting another load. Inspect postprocess.done, load-summary.json, verdict-summary.txt and worktree-land.rc or worktree-drop.rc; commit the resulting verdict receipt. If generation fails, continue.error and worktree-drop.log name the saved candidate. If timeout or upload failure leaves the worktree, save and drop it before its 3-hour TTL (created near 05:58Z). Do not repeat an indexed load. No continuation session is needed until the pending output exists.
+Raw outputs and scripts: /workspaces/kprog-raw/aframe154/. The predecessor capture stays in /workspaces/kprog-raw/aframe153/. No timing or paper work.
