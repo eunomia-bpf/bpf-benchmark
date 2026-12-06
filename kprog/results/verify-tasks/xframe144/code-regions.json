@@ -1,0 +1,124 @@
+{
+  "method": "Contiguous B regions beginning at each preceding nonempty generated-source BTF record; intervening header and empty records remain in the same region. Regions describe emitted-code adjacency, without asserting exact native-instruction attribution for reordered code.",
+  "processed": 16777217,
+  "groups": {
+    "other_generated_source": 5902015,
+    "helper_call": 4096652,
+    "POP": 6308659,
+    "SP_guard": 469891
+  },
+  "regions": [
+    {
+      "B": 333062,
+      "line": 5783,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);",
+      "P": "0x156a",
+      "visits": 1401075
+    },
+    {
+      "B": 332942,
+      "line": 5744,
+      "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+      "P": "0x1553",
+      "visits": 716218
+    },
+    {
+      "B": 333086,
+      "line": 5807,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+      "P": "0x157b",
+      "visits": 566352
+    },
+    {
+      "B": 333559,
+      "line": 5908,
+      "text": "\tX86_SIM_L_STACK_VALUES_CALL_FRAME();",
+      "P": "0x1585",
+      "visits": 364493
+    },
+    {
+      "B": 333083,
+      "line": 5797,
+      "text": "\tif (X86_SIM_L_STACK_SP() == -184LL) {",
+      "P": "0x1574",
+      "visits": 356375
+    },
+    {
+      "B": 333052,
+      "line": 5774,
+      "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+      "P": "0x1563",
+      "visits": 342419
+    },
+    {
+      "B": 333238,
+      "line": 5823,
+      "text": "\t\tstruct x86_sim_stack_value __x86_ret_value = X86_SIM_L_STACK_VALUES_READ(120ULL, X86_WIDTH_64);",
+      "P": null,
+      "visits": 303150
+    },
+    {
+      "B": 333109,
+      "line": 5821,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R12);",
+      "P": null,
+      "visits": 295921
+    },
+    {
+      "B": 333130,
+      "line": 5823,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R13);",
+      "P": null,
+      "visits": 293196
+    },
+    {
+      "B": 332852,
+      "line": 5729,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RSI, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+      "P": "0x154e",
+      "visits": 265981
+    },
+    {
+      "B": 332959,
+      "line": 5753,
+      "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_E, 0x155b, 0x1572, x86_l_1572);",
+      "P": "0x155b",
+      "visits": 265914
+    },
+    {
+      "B": 333146,
+      "line": 5815,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R13);",
+      "P": null,
+      "visits": 227217
+    },
+    {
+      "B": 333096,
+      "line": 5823,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+      "P": null,
+      "visits": 188784
+    },
+    {
+      "B": 333098,
+      "line": 5823,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+      "P": null,
+      "visits": 188784
+    },
+    {
+      "B": 333100,
+      "line": 5823,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+      "P": null,
+      "visits": 188784
+    },
+    {
+      "B": 332860,
+      "line": 5736,
+      "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+      "P": "0x1553",
+      "visits": 148820
+    }
+  ]
+}

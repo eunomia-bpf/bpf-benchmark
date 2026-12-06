@@ -1,0 +1,53 @@
+{
+  "request": "post-0s9h2j",
+  "source_commit": "e951bb6775fad352698c8587fb01442325afd99d",
+  "processed": 16777217,
+  "first_refusal_B": 332914,
+  "records": [
+    {
+      "B": 332914,
+      "source": {
+        "B": 332914,
+        "section": "kprobe/trusted",
+        "file": "/var/tmp/kprog-tmp/xframe143/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-09604213fadc01fe735d84f83884e3dbd69a61f793c2de189f2bf9abfb57a1dd-uwcfzvrm/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "line": 5747,
+        "exact_line_text_match": false,
+        "reconstructed_line": 5744,
+        "source_text_match": true,
+        "source_line_delta": 3
+      }
+    },
+    {
+      "B": 333083,
+      "source": {
+        "B": 333083,
+        "section": "kprobe/trusted",
+        "file": "/var/tmp/kprog-tmp/xframe143/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-09604213fadc01fe735d84f83884e3dbd69a61f793c2de189f2bf9abfb57a1dd-uwcfzvrm/generated/trusted_x86.bpf.c",
+        "text": "\tif (X86_SIM_L_STACK_SP() == -184LL) {",
+        "line": 5797,
+        "exact_line_text_match": true,
+        "reconstructed_line": 5797,
+        "source_text_match": true,
+        "source_line_delta": 0,
+        "P": "0x1574"
+      }
+    },
+    {
+      "B": 333086,
+      "source": {
+        "B": 333086,
+        "section": "kprobe/trusted",
+        "file": "/var/tmp/kprog-tmp/xframe143/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-09604213fadc01fe735d84f83884e3dbd69a61f793c2de189f2bf9abfb57a1dd-uwcfzvrm/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "line": 5807,
+        "exact_line_text_match": true,
+        "reconstructed_line": 5807,
+        "source_text_match": true,
+        "source_line_delta": 0,
+        "P": "0x157b"
+      }
+    }
+  ],
+  "mapping_method": "Ordered anchors unique in both BTF source texts and reconstructed source bracket each line. Only one identical reconstructed line in the bracketed offset interval is attributed; records without such a match remain unmapped."
+}
