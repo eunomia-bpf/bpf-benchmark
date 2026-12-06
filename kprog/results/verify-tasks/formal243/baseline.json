@@ -1,0 +1,7116 @@
+{
+  "source_commit": "52f514bd8629decb204eb1f8b3aaa7942f53cb3e",
+  "application_counts": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4798
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "scoped_O1_O2_O4": {
+    "O1": 4,
+    "O2": 1,
+    "O4": 1
+  },
+  "files": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondLabel20.lean": {
+      "theorems": [
+        "found",
+        "goto"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerVectorSequence.lean": {
+      "theorems": [
+        "stored_prefix",
+        "next_source",
+        "visit",
+        "run_from",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpFault.lean": {
+      "theorems": [
+        "temp_value",
+        "pointer_value",
+        "tag_value",
+        "xdp_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "tagExpr",
+        "const_int",
+        "neq4",
+        "neq7",
+        "eq1",
+        "not_one",
+        "bools",
+        "run",
+        "fault_value"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHeaderTailValues.lean": {
+      "theorems": [
+        "resources",
+        "global_found",
+        "symbols",
+        "global_bindings",
+        "union_layout",
+        "casts",
+        "eval_environment",
+        "source_values"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerR30Word.lean": {
+      "theorems": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "gpr_layout",
+        "field_value",
+        "word_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_zero",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerABIBase.lean": {
+      "theorems": [
+        "source",
+        "default_replaced",
+        "storage",
+        "execute",
+        "bound_frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerInvocation.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge0.lean": {
+      "theorems": [
+        "state0_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterWord.lean": {
+      "theorems": [
+        "source",
+        "fast_source",
+        "assignment_source",
+        "stack_lookup",
+        "field_offset",
+        "stack_layout",
+        "field_value_at",
+        "shift_value",
+        "lhs_form",
+        "target_at",
+        "target",
+        "write",
+        "bound_frame",
+        "cache_values",
+        "execute",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVR30Tag.lean": {
+      "theorems": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "after_sp",
+        "temp_frame",
+        "values",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeSTP.lean": {
+      "theorems": [
+        "decoded",
+        "execute_split",
+        "execute_single",
+        "checked_dispatch",
+        "effects",
+        "reference_step",
+        "execute",
+        "permissions",
+        "frame",
+        "fetched",
+        "at_site"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackVectorPointerLoopEntry.lean": {
+      "theorems": [
+        "private_stack_outside",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTail.lean": {
+      "theorems": [
+        "rest_source",
+        "break_source",
+        "sp_read",
+        "loss_offset",
+        "address_offset",
+        "read_step_bound",
+        "read_step",
+        "guard_step",
+        "execute",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerFlags.lean": {
+      "theorems": [
+        "source",
+        "first_source",
+        "chain",
+        "names",
+        "declared",
+        "distinct",
+        "after_source",
+        "unshadowed",
+        "call_ready",
+        "store",
+        "writeback",
+        "input_returns"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPScalar19.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "temp_value",
+        "temp_type",
+        "compare_type",
+        "direct_false",
+        "cast_zero",
+        "stack_false",
+        "return_false",
+        "pair_value",
+        "pair_false",
+        "bool_zero",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_readers"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopy.lean": {
+      "theorems": [
+        "source",
+        "stores",
+        "access",
+        "frontier",
+        "load_frame",
+        "caller",
+        "readback",
+        "arguments_eval",
+        "builtin"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondRegisters.lean": {
+      "theorems": [
+        "native_other",
+        "represents"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDone.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextLabel.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpXdpPointer.lean": {
+      "theorems": [
+        "source",
+        "reg_value",
+        "eq32",
+        "lt31",
+        "cell_value",
+        "cell_lookup",
+        "pointer_layout",
+        "ptr_value",
+        "cast_pointer",
+        "pointer_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperSetup.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpReadHead.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "enter",
+        "mbo_run",
+        "setOff_run",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "tag_run",
+        "tagEnv_memory_tag",
+        "tagEnv_frame",
+        "src_run",
+        "xdp_value",
+        "route_run",
+        "enterSeq",
+        "skipSeq",
+        "head"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerVectorMemory.lean": {
+      "theorems": [
+        "store",
+        "writeback",
+        "input_returns",
+        "named_frame",
+        "stored_read"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen10.lean": {
+      "theorems": [
+        "seen10_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTagIndex19.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "after_source",
+        "index_value",
+        "shift_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_scalar"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterMask20.lean": {
+      "theorems": [
+        "source",
+        "mask_source",
+        "ones_source",
+        "action_source",
+        "choice_source",
+        "width1",
+        "width2",
+        "width4",
+        "width8",
+        "ones_value",
+        "copy_ones",
+        "masked_value",
+        "aligned",
+        "int_one",
+        "bool_one",
+        "uint_zero",
+        "action_value",
+        "choice_true",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "true_value",
+        "false_value",
+        "w169",
+        "wvalue",
+        "i169",
+        "ivalue",
+        "v169",
+        "execute",
+        "temp_frame",
+        "values",
+        "write_and_advance",
+        "from_address"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccFlags.lean": {
+      "theorems": [
+        "eq_byte",
+        "ne_byte",
+        "ge_byte",
+        "four_cases",
+        "stored_value",
+        "native_bits",
+        "bit_byte",
+        "cell_loads"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectorPointerLoopValues.lean": {
+      "theorems": [
+        "base_offsets",
+        "add_index_address",
+        "deref_location",
+        "target_locations",
+        "array_address",
+        "deref_record",
+        "field_address",
+        "source_values",
+        "condition_values",
+        "increment_values"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerContextGPR.lean": {
+      "theorems": [
+        "source",
+        "pointer_layout",
+        "declared",
+        "names_distinct",
+        "modes",
+        "cases3",
+        "storage",
+        "separate",
+        "writable",
+        "lhs_eval",
+        "lhs_type",
+        "casts",
+        "store_row",
+        "visit",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedContextStack.lean": {
+      "theorems": [
+        "stack_permissions",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFaultExit.lean": {
+      "theorems": [
+        "continuation_source",
+        "tail_source",
+        "copy_source",
+        "bools",
+        "guard_value",
+        "bool_int",
+        "sequence_next",
+        "skip_next",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteResultTag.lean": {
+      "theorems": [
+        "source",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "temp_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "binop_type",
+        "temp_type",
+        "bools",
+        "tag_run",
+        "frame651",
+        "frame650",
+        "frame649",
+        "eq_literal",
+        "tag_eq4",
+        "tag_eq1",
+        "tag_eq7",
+        "three",
+        "cast_three",
+        "bool_literal",
+        "source_run",
+        "select_run",
+        "source_value",
+        "continuation_source",
+        "zero_value",
+        "zero_cast",
+        "finish",
+        "execute",
+        "value",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderTailSource.lean": {
+      "theorems": [
+        "composite_members",
+        "fields",
+        "member_maps",
+        "field_map_eq",
+        "offsets_empty",
+        "offsets_generic",
+        "layout",
+        "target_locations"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectorPointerLoopIteration.lean": {
+      "theorems": [
+        "opposite_slots",
+        "different_slots",
+        "iteration",
+        "initialized",
+        "exited"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReaders.lean": {
+      "theorems": [
+        "layout",
+        "pointer_layout",
+        "observation",
+        "helpers",
+        "pointer_cont",
+        "pointer_return",
+        "tag_ready",
+        "tag_return",
+        "writer_ready",
+        "tag_absent",
+        "writer_absent",
+        "unshadowed",
+        "invoke"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackReaderEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectorPointerLoopEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderVectorNullEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackCodeEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackTagEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPPair.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectorEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterAddress.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "inner_source",
+        "offset_value",
+        "width_value",
+        "index_value",
+        "temp_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "index_zero"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPFirstStoreTemps.lean": {
+      "theorems": [
+        "source_frame",
+        "address_frame",
+        "word_frame",
+        "scalar_frame",
+        "tag_frame",
+        "writer_frame",
+        "reader_frame",
+        "numeric_frame",
+        "combined_frame",
+        "values"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedContextGPR.lean": {
+      "theorems": [
+        "composite_members",
+        "pointer_offset",
+        "pointer_layout",
+        "cases3",
+        "modes",
+        "writable",
+        "lhs_eval",
+        "lhs_type",
+        "casts",
+        "store_row",
+        "visit",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerVectorView.lean": {
+      "theorems": [
+        "input_offsets",
+        "data_readbacks",
+        "vector_readbacks",
+        "native_vectors"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataRead.lean": {
+      "theorems": [
+        "continuation_source",
+        "source",
+        "select_env",
+        "pointer_env",
+        "finish",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackABIEntry.lean": {
+      "theorems": [
+        "private_stack_outside",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfResultTag.lean": {
+      "theorems": [
+        "table_value",
+        "tag_value",
+        "reg_value",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTagIndex20.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "after_source",
+        "index_value",
+        "shift_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_scalar"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen01.lean": {
+      "theorems": [
+        "seen1_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord19.lean": {
+      "theorems": [
+        "source",
+        "reader_source",
+        "address_value_bound",
+        "pointer_value_bound",
+        "pointer_value",
+        "gpr_layout",
+        "field_value",
+        "word_value_bound",
+        "word_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_value",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_bound",
+        "execute",
+        "temp_frame",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerTables.lean": {
+      "theorems": [
+        "initializer_source",
+        "names",
+        "table_storage",
+        "cell_storage",
+        "tables_separate",
+        "table_cell_separate",
+        "slot_writable",
+        "initializer_store"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSite.lean": {
+      "theorems": [
+        "label_present",
+        "site_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigCBZ.lean": {
+      "theorems": [
+        "decoded",
+        "execute",
+        "reference_step",
+        "at_site",
+        "frame",
+        "targets",
+        "byte_zero",
+        "after_byte",
+        "context"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondInput.lean": {
+      "theorems": [
+        "continuation_source",
+        "assignment_source",
+        "pointer_not_null",
+        "leave",
+        "double_not",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSecondRead.lean": {
+      "theorems": [
+        "done",
+        "headEnv_off",
+        "headEnv_width",
+        "second_read"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRead.lean": {
+      "theorems": [
+        "continuation_source",
+        "source",
+        "select_env",
+        "pointer_env",
+        "finish",
+        "execute",
+        "value"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerVectorPointerLoopMemory.lean": {
+      "theorems": [
+        "bounds",
+        "tail_lower",
+        "store",
+        "assign",
+        "named_frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSP20.lean": {
+      "theorems": [
+        "source",
+        "sp_value",
+        "pointer_type",
+        "temp_type",
+        "constant_eq",
+        "zero_value",
+        "source_value",
+        "pointer_false",
+        "binop_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_prefix"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVVectorPointerLoopValues.lean": {
+      "theorems": [
+        "offsets",
+        "base_offsets",
+        "add_index_address",
+        "deref_location",
+        "target_locations",
+        "array_address",
+        "deref_record",
+        "field_address",
+        "source_values",
+        "condition_values",
+        "increment_values",
+        "assignment",
+        "initialized",
+        "exited"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge2.lean": {
+      "theorems": [
+        "state2_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZTest.lean": {
+      "theorems": [
+        "body_source",
+        "names",
+        "vars",
+        "params",
+        "result_type",
+        "empty_elements",
+        "comparison_sem",
+        "comparison",
+        "comparison_step",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackGPREntry.lean": {
+      "theorems": [
+        "same_length",
+        "stack_default_names",
+        "defaults_stack_rows",
+        "defaults_stack_frame",
+        "stack_outside",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterSP.lean": {
+      "theorems": [
+        "source",
+        "stack_source",
+        "pointer_source",
+        "resources",
+        "sp_value",
+        "constant_eq",
+        "zero_value",
+        "source_value",
+        "pointer_false",
+        "binop_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "offset_zero",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerXDPSelectedRead.lean": {
+      "theorems": [
+        "allocated_unshadowed",
+        "entered_unshadowed",
+        "pointer_form",
+        "context_form",
+        "observations",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedProgram.lean": {
+      "theorems": [
+        "linked_source",
+        "linked_wellformed",
+        "caller_resolved",
+        "caller_lookup",
+        "writer_resolved",
+        "writer_lookup",
+        "local_layouts",
+        "allocate_sizes",
+        "linked_allocation"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSetup.lean": {
+      "theorems": [
+        "source",
+        "distinct",
+        "run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPMemOffsetNumeric.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "finish_source",
+        "rest_source",
+        "flag",
+        "zero_value",
+        "condition_type",
+        "zero_type",
+        "temp_value",
+        "zero_int",
+        "cast16",
+        "bool_zero",
+        "plus_zero",
+        "flat_read0",
+        "flat_read1",
+        "flat_read2",
+        "flat_read3",
+        "flat_read4",
+        "flat_read5",
+        "flat_read6",
+        "flat_read7",
+        "flat_read8",
+        "flat_read9",
+        "flat_read10",
+        "flat_read11",
+        "flat_read12",
+        "temp_type",
+        "bools",
+        "execute",
+        "advance",
+        "from_alignment",
+        "values"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePrefix.lean": {
+      "theorems": [
+        "source",
+        "width_outside_chunk_0",
+        "width_outside_chunk_1",
+        "width_outside_chunk_2",
+        "width_outside_chunk_3",
+        "width_outside_chunk_4",
+        "width_outside_chunk_5",
+        "width_outside_chunk_6",
+        "width_outside_chunk_7",
+        "width_outside_chunk_8",
+        "width_outside_chunk_9",
+        "width_outside_chunk_10",
+        "width_outside_chunk_11",
+        "width_outside_chunk_12",
+        "width_outside_cached",
+        "width_absent",
+        "unshadowed",
+        "width",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "temp_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "binop_type",
+        "temp_type",
+        "bools",
+        "tag_read",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextImmediate.lean": {
+      "theorems": [
+        "source",
+        "selector_executes",
+        "selector",
+        "execute",
+        "value"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerGPRFrames.lean": {
+      "theorems": [
+        "names",
+        "stored_reads",
+        "stored_frame",
+        "prefix_frame",
+        "stored_prefix",
+        "input_returns",
+        "literal_zero"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean": {
+      "theorems": [
+        "source",
+        "enter",
+        "absent",
+        "unshadowed",
+        "execute",
+        "value",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopyFrames.lean": {
+      "theorems": [
+        "frontier",
+        "access",
+        "caller",
+        "bound_frame",
+        "checked_bound",
+        "header_frame",
+        "header",
+        "table_frame",
+        "table_slots",
+        "cell_names",
+        "source_names",
+        "gpr",
+        "pointers",
+        "checked_vector",
+        "vectors",
+        "borrowed",
+        "sp",
+        "flags",
+        "represents"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkTemps0.lean": {
+      "theorems": [
+        "temps_0_disjoint",
+        "temps_1_disjoint",
+        "temps_2_disjoint",
+        "temps_3_disjoint",
+        "temps_4_disjoint",
+        "temps_5_disjoint",
+        "temps_6_disjoint",
+        "temps_7_disjoint",
+        "temps_8_disjoint",
+        "temps_9_disjoint",
+        "temps_10_disjoint",
+        "temps_11_disjoint",
+        "temps_12_disjoint",
+        "temps_13_disjoint",
+        "temps_14_disjoint",
+        "temps_15_disjoint",
+        "temps_16_disjoint",
+        "temps_17_disjoint",
+        "temps_18_disjoint",
+        "temps_19_disjoint",
+        "temps_20_disjoint",
+        "temps_21_disjoint",
+        "temps_22_disjoint",
+        "temps_23_disjoint",
+        "temps_24_disjoint",
+        "temps_25_disjoint",
+        "temps_26_disjoint",
+        "temps_27_disjoint",
+        "temps_28_disjoint",
+        "temps_29_disjoint",
+        "temps_30_disjoint",
+        "temps_31_disjoint",
+        "temps_32_disjoint",
+        "temps_33_disjoint",
+        "temps_34_disjoint",
+        "temps_35_disjoint",
+        "temps_36_disjoint",
+        "temps_37_disjoint",
+        "temps_38_disjoint",
+        "temps_39_disjoint",
+        "temps_40_disjoint",
+        "temps_41_disjoint",
+        "temps_42_disjoint",
+        "temps_43_disjoint",
+        "temps_44_disjoint",
+        "temps_45_disjoint",
+        "temps_46_disjoint",
+        "temps_47_disjoint",
+        "temps_48_disjoint",
+        "temps_49_disjoint",
+        "temps_50_disjoint",
+        "temps_51_disjoint",
+        "temps_52_disjoint",
+        "temps_53_disjoint",
+        "temps_54_disjoint",
+        "temps_55_disjoint",
+        "temps_56_disjoint",
+        "temps_57_disjoint",
+        "temps_58_disjoint",
+        "temps_59_disjoint",
+        "temps_60_disjoint",
+        "temps_61_disjoint",
+        "temps_62_disjoint",
+        "temps_63_disjoint"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVVectorPointerLoop.lean": {
+      "theorems": [
+        "right_transport",
+        "bounds",
+        "tail_lower",
+        "store",
+        "assign",
+        "opposite_slots",
+        "different_slots",
+        "iteration",
+        "run_from",
+        "execute",
+        "from_tail"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerFragmentResources.lean": {
+      "theorems": [
+        "views",
+        "adrp_right",
+        "mov_right",
+        "region_bound"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedNames.lean": {
+      "theorems": [
+        "renaming_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedFlags.lean": {
+      "theorems": [
+        "unshadowed",
+        "call_ready",
+        "writeback",
+        "input_returns"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReturnCache.lean": {
+      "theorems": [
+        "write",
+        "bound_frame",
+        "return_value_at",
+        "return_value",
+        "valid_value_at",
+        "valid_value",
+        "cast_return",
+        "cast_valid",
+        "execute_at",
+        "cache_execute",
+        "add_value",
+        "materialize",
+        "temp_frame",
+        "values",
+        "input_zero",
+        "advance",
+        "write_and_advance",
+        "provider_returns"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMemoryWriterSuffix.lean": {
+      "theorems": [
+        "resume"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerGPRView.lean": {
+      "theorems": [
+        "table_blocks",
+        "cell_names",
+        "cell_readbacks",
+        "gpr_readbacks"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerABIMemory.lean": {
+      "theorems": [
+        "abi_frame",
+        "abi_checked",
+        "abi_reads",
+        "bound_word",
+        "abi_words"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSuffix19.lean": {
+      "theorems": [
+        "source_values",
+        "word_values",
+        "scalar_values",
+        "prefix_run",
+        "execute",
+        "reads"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataSelect.lean": {
+      "theorems": [
+        "source",
+        "byte_read",
+        "byte_bool",
+        "abi_values",
+        "abi_compare",
+        "tag_eq1",
+        "literal_zero",
+        "temp_value",
+        "bool_int",
+        "bool_literal",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderTailValues.lean": {
+      "theorems": [
+        "declared",
+        "storage",
+        "global_found",
+        "symbols",
+        "not_local",
+        "global_bindings",
+        "union_layout",
+        "global_modes",
+        "source_form",
+        "casts",
+        "eval_environment",
+        "source_values"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedReturnSuffix.lean": {
+      "theorems": [
+        "resume"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPGPRFrame.lean": {
+      "theorems": [
+        "bound_frame",
+        "local_frame",
+        "gpr_names",
+        "table_names",
+        "current_gpr",
+        "table_slots",
+        "gpr_readbacks",
+        "r30_readback"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderSource.lean": {
+      "theorems": [
+        "composite_members",
+        "fields",
+        "offsets_generic",
+        "composite_lookup",
+        "layout",
+        "source_values",
+        "target_locations"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSequence.lean": {
+      "theorems": [
+        "shape",
+        "chain",
+        "stored_prefix",
+        "next_source",
+        "visit",
+        "run_from",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerGOTSource.lean": {
+      "theorems": [
+        "source",
+        "helpers_outside_chunk_0",
+        "helpers_outside_chunk_1",
+        "helpers_outside_chunk_2",
+        "helpers_outside_chunk_3",
+        "helpers_outside_chunk_4",
+        "helpers_outside_chunk_5",
+        "helpers_outside_chunk_6",
+        "helpers_outside_chunk_7",
+        "helpers_outside_chunk_8",
+        "helpers_outside_chunk_9",
+        "helpers_outside_chunk_10",
+        "helpers_outside_chunk_11",
+        "helpers_outside_chunk_12",
+        "helpers_outside_cached",
+        "pointer_absent",
+        "writer_absent",
+        "unshadowed",
+        "read_form",
+        "write_form",
+        "read_ready",
+        "pointer",
+        "read_return",
+        "writer_ready",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtRoute.lean": {
+      "theorems": [
+        "source",
+        "route_stmt",
+        "route_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigNext.lean": {
+      "theorems": [
+        "decoded",
+        "unchanged",
+        "execute",
+        "native_step",
+        "reference_step",
+        "at_site",
+        "result",
+        "frame",
+        "pc",
+        "pointer_result",
+        "pointer_step"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPTag20.lean": {
+      "theorems": [
+        "source",
+        "reader_source",
+        "address_value_bound",
+        "pointer_value_bound",
+        "pointer_value",
+        "tag_value_bound",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "tag_mask",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_bound",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedFlagSequence.lean": {
+      "theorems": [
+        "visit",
+        "run_from",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterRead.lean": {
+      "theorems": [
+        "read_sp_in",
+        "read_sp"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean": {
+      "theorems": [
+        "source",
+        "stores",
+        "access",
+        "frontier",
+        "load_frame",
+        "caller",
+        "readback",
+        "arguments_eval",
+        "builtin"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkTemps1.lean": {
+      "theorems": [
+        "temps_64_disjoint",
+        "temps_65_disjoint",
+        "temps_66_disjoint",
+        "temps_67_disjoint",
+        "temps_68_disjoint",
+        "temps_69_disjoint",
+        "temps_70_disjoint",
+        "temps_71_disjoint",
+        "temps_72_disjoint",
+        "temps_73_disjoint",
+        "temps_74_disjoint",
+        "temps_75_disjoint",
+        "temps_76_disjoint",
+        "temps_77_disjoint",
+        "temps_78_disjoint",
+        "temps_79_disjoint",
+        "temps_80_disjoint",
+        "temps_81_disjoint",
+        "temps_82_disjoint",
+        "temps_83_disjoint",
+        "temps_84_disjoint",
+        "temps_85_disjoint",
+        "temps_86_disjoint",
+        "temps_87_disjoint",
+        "temps_88_disjoint",
+        "temps_89_disjoint",
+        "temps_90_disjoint",
+        "temps_91_disjoint",
+        "temps_92_disjoint",
+        "temps_93_disjoint",
+        "temps_94_disjoint",
+        "temps_95_disjoint",
+        "temps_96_disjoint",
+        "temps_97_disjoint",
+        "temps_98_disjoint",
+        "temps_99_disjoint",
+        "temps_100_disjoint",
+        "temps_101_disjoint",
+        "temps_102_disjoint",
+        "temps_103_disjoint",
+        "temps_104_disjoint",
+        "temps_105_disjoint",
+        "temps_106_disjoint",
+        "temps_107_disjoint",
+        "temps_108_disjoint",
+        "temps_109_disjoint",
+        "temps_110_disjoint",
+        "temps_111_disjoint",
+        "temps_112_disjoint",
+        "temps_113_disjoint",
+        "temps_114_disjoint",
+        "temps_115_disjoint",
+        "temps_116_disjoint",
+        "temps_117_disjoint",
+        "temps_118_disjoint",
+        "temps_119_disjoint",
+        "temps_120_disjoint",
+        "temps_121_disjoint",
+        "temps_122_disjoint",
+        "temps_123_disjoint",
+        "temps_124_disjoint",
+        "temps_125_disjoint",
+        "temps_126_disjoint",
+        "temps_127_disjoint"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen02.lean": {
+      "theorems": [
+        "seen2_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWidth.lean": {
+      "theorems": [
+        "source",
+        "absent",
+        "unshadowed",
+        "execute",
+        "value",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteReadWrite.lean": {
+      "theorems": [
+        "select_width",
+        "pointer_width",
+        "reader_fault",
+        "execute_observed",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderMemory.lean": {
+      "theorems": [
+        "store",
+        "visit",
+        "named_frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextGPR.lean": {
+      "theorems": [
+        "pointer_layout",
+        "modes",
+        "cases3",
+        "resources",
+        "separate",
+        "lhs_eval_at",
+        "lhs_eval",
+        "lhs_type",
+        "casts",
+        "rhs_eval_at",
+        "store_row",
+        "visit",
+        "execute",
+        "from_abi"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkView.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultWrite.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHeader.lean": {
+      "theorems": [
+        "layout",
+        "header_resources",
+        "source_resources",
+        "source_values_at",
+        "source_values",
+        "target_locations_at",
+        "target_locations",
+        "store",
+        "visit",
+        "run_rows",
+        "execute",
+        "from_context"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkLayout.lean": {
+      "theorems": [
+        "disjoint_of_numbers",
+        "vars_norepet",
+        "params_norepet",
+        "disjoint_append"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackScalarEntry.lean": {
+      "theorems": [
+        "private_stack_outside",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedInlineLink.lean": {
+      "theorems": [
+        "shape",
+        "begin_link",
+        "paired"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerGPREntry.lean": {
+      "theorems": [
+        "abi_outside",
+        "defaults_outside",
+        "abi_frame",
+        "defaults_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderMemory.lean": {
+      "theorems": [
+        "visit"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreReturnSuffix.lean": {
+      "theorems": [
+        "incoming_values",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterTail.lean": {
+      "theorems": [
+        "rest_source",
+        "break_source",
+        "sp_read",
+        "loss_offset",
+        "read_step_at",
+        "read_step",
+        "guard_step_at",
+        "guard_step",
+        "execute",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWriterReady.lean": {
+      "theorems": [
+        "source",
+        "op_value",
+        "tag_value",
+        "width_value",
+        "zero_value",
+        "width_eq",
+        "bool_cast",
+        "temp_value",
+        "literal_value",
+        "bools",
+        "gate_run",
+        "frame",
+        "callee_lookup",
+        "absent",
+        "unshadowed",
+        "execute",
+        "from_result"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedGPRSequence.lean": {
+      "theorems": [
+        "visit",
+        "run_from",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddWrite.lean": {
+      "theorems": [
+        "source",
+        "pointer_layout",
+        "pointer_write_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerReturnOutcomes.lean": {
+      "theorems": [
+        "values",
+        "provider_returns",
+        "outcomes"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerContextEntry.lean": {
+      "theorems": [
+        "targets",
+        "observers_outside",
+        "bound_frame",
+        "local_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZContinue.lean": {
+      "theorems": [
+        "source",
+        "nonzero",
+        "found",
+        "zero"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondResultTag.lean": {
+      "theorems": [
+        "tag_source",
+        "source",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "temp_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "binop_type",
+        "temp_type",
+        "bools",
+        "tag_run",
+        "frame651",
+        "frame650",
+        "frame649",
+        "eq_literal",
+        "tag_eq4",
+        "tag_eq1",
+        "tag_eq7",
+        "three",
+        "cast_three",
+        "bool_literal",
+        "source_run",
+        "select_run",
+        "source_value",
+        "continuation_source",
+        "zero_value",
+        "zero_cast",
+        "finish",
+        "execute",
+        "value",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfSequence.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpFlags.lean": {
+      "theorems": [
+        "loop_source",
+        "sub_source",
+        "arm_source",
+        "select_source",
+        "enter",
+        "prepare",
+        "assign_run",
+        "calculate",
+        "execute",
+        "values"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterTagLoop.lean": {
+      "theorems": [
+        "source",
+        "shift_source",
+        "values",
+        "tag_frame",
+        "index_step",
+        "shift_step",
+        "prepare",
+        "advance",
+        "incoming_tag",
+        "data_values",
+        "from_payload"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtHead.lean": {
+      "theorems": [
+        "source",
+        "enter",
+        "addr_run",
+        "off_run",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "tag_run",
+        "src_run",
+        "tagEnv_mrt_tag",
+        "enterSeq",
+        "skipSeq",
+        "head"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPWrite.lean": {
+      "theorems": [
+        "stores",
+        "access",
+        "frontier",
+        "bound_frame",
+        "helper",
+        "leave",
+        "readback",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSource.lean": {
+      "theorems": []
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpPre.lean": {
+      "theorems": [
+        "source",
+        "pre_run",
+        "enterSeq",
+        "skipSeq",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpFlagRun.lean": {
+      "theorems": [
+        "exit_loop",
+        "flag_loop_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVEntryFirstSTR.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerTableEntry.lean": {
+      "theorems": [
+        "observers_outside",
+        "bound_frame",
+        "named_frame",
+        "initialized_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterGuard20.lean": {
+      "theorems": [
+        "source",
+        "guard_source",
+        "branch_source",
+        "sp_source",
+        "reg_present",
+        "reg_sp",
+        "flag_true",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "prefix_stage",
+        "from_prefix"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPGuards.lean": {
+      "theorems": [
+        "source",
+        "first_source",
+        "guard20_source",
+        "guard19_source",
+        "condition_value",
+        "condition_type",
+        "temp_type",
+        "literal_type",
+        "temp_eval",
+        "zero_eval",
+        "bool_zero",
+        "execute",
+        "from_first_str",
+        "temp_frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterPrefix.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "tag_source",
+        "reg_value",
+        "reg_eq",
+        "four_value",
+        "tag_value",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "execute",
+        "temp_frame",
+        "values",
+        "constant_eq",
+        "zero_value",
+        "one_value",
+        "arm_value"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFault.lean": {
+      "theorems": [
+        "absent",
+        "unshadowed",
+        "neq4",
+        "neq7",
+        "eq1",
+        "eq0",
+        "not_zero",
+        "not_cast_zero",
+        "xdp_value",
+        "temp_value",
+        "bool_int",
+        "bool_byte",
+        "bool_int_literal",
+        "frame624",
+        "frame13569",
+        "frame626",
+        "frame627",
+        "frame625",
+        "initial_tag",
+        "initial_fault",
+        "pointer_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "field_value",
+        "eq6",
+        "cast_pointer",
+        "execute",
+        "from_fallthrough"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerReturnMaterialize.lean": {
+      "theorems": [
+        "add_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "input_zero",
+        "advance",
+        "write_and_advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataSelect.lean": {
+      "theorems": [
+        "source",
+        "byte_read",
+        "byte_bool",
+        "abi_values",
+        "abi_compare",
+        "tag_eq1",
+        "literal_zero",
+        "temp_value",
+        "bool_int",
+        "bool_literal",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerVectorPointerLoopIteration.lean": {
+      "theorems": [
+        "opposite_slots",
+        "different_slots",
+        "iteration",
+        "initialized",
+        "exited"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemOffsetPrefix.lean": {
+      "theorems": [
+        "source",
+        "has_source",
+        "source_source",
+        "imm_source",
+        "index_source",
+        "select_source",
+        "temp_value",
+        "has_condition",
+        "zero_value",
+        "one_value",
+        "has_value",
+        "isrc_value",
+        "select_value",
+        "immediate_value",
+        "index_value",
+        "bool_zero",
+        "temp_frame",
+        "values",
+        "selected_after",
+        "execute",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWrite.lean": {
+      "theorems": [
+        "stores",
+        "helper",
+        "call_run",
+        "source",
+        "low_run",
+        "high_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterLocal.lean": {
+      "theorems": [
+        "sp_local",
+        "sp_after_lr"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterWord.lean": {
+      "theorems": [
+        "source",
+        "fast_source",
+        "assignment_source",
+        "stack_lookup",
+        "field_offset",
+        "stack_layout",
+        "field_value_at",
+        "shift_value",
+        "lhs_form",
+        "target_at",
+        "target",
+        "writable",
+        "write",
+        "bound_frame",
+        "cache_values",
+        "execute",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderTailSequence.lean": {
+      "theorems": [
+        "visit",
+        "run_from",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpLabel2c.lean": {
+      "theorems": [
+        "found",
+        "goto",
+        "fall"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerEntryScalars.lean": {
+      "theorems": [
+        "row_source",
+        "source",
+        "after_source",
+        "declared",
+        "names_distinct",
+        "modes",
+        "constants",
+        "local_storage",
+        "locals_separate",
+        "aligned",
+        "writable",
+        "store_row",
+        "first_source",
+        "chain",
+        "visit",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterScalar20.lean": {
+      "theorems": [
+        "source",
+        "tag0",
+        "normalized_zero",
+        "normalized_tag",
+        "normalization_frame",
+        "true_value",
+        "tag4",
+        "tag10",
+        "zero_value",
+        "zero_type",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "false_value",
+        "execute",
+        "temp_frame",
+        "from_mask"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMemory.lean": {
+      "theorems": [
+        "initialized",
+        "init_mem",
+        "initial_next",
+        "initial_frame",
+        "license_found",
+        "license_symbol",
+        "license_bytes"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectorSequence.lean": {
+      "theorems": [
+        "visit",
+        "run_from",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReturnProvider.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "return_source",
+        "valid_frame",
+        "valid_value_at",
+        "valid_value",
+        "temp_value",
+        "tag_survives",
+        "tag_cast",
+        "pair_value",
+        "pair_tag",
+        "eq_zero",
+        "eq_four",
+        "eq_ten",
+        "not_valid",
+        "binop_type",
+        "unop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "resolved",
+        "callee_lookup",
+        "unshadowed",
+        "callee_value_at",
+        "callee_value",
+        "function_class",
+        "callee_type",
+        "arguments_value",
+        "call_ready",
+        "prepared"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderVectorNullSource.lean": {
+      "theorems": [
+        "composite_members",
+        "offsets_generic",
+        "layout",
+        "array_values_bound",
+        "array_values",
+        "add_array_address",
+        "target_locations",
+        "rhs_value"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVCB.lean": {
+      "theorems": [
+        "indices",
+        "array_value_at",
+        "store_row",
+        "run_rows",
+        "execute",
+        "from_callbacks"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackHeaderVectorNullEntry.lean": {
+      "theorems": [
+        "private_stack_outside",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedEntryScalars.lean": {
+      "theorems": [
+        "modes",
+        "constants",
+        "store_row",
+        "visit",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVFirstSTRPair.lean": {
+      "theorems": [
+        "entry_values",
+        "paired"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataRead.lean": {
+      "theorems": [
+        "continuation_source",
+        "source",
+        "select_env",
+        "pointer_env",
+        "finish",
+        "execute",
+        "value"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWriter.lean": {
+      "theorems": [
+        "begin_allocated"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers10.lean": {
+      "theorems": [
+        "number_chunk10_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterTag.lean": {
+      "theorems": [
+        "source",
+        "pointer_source",
+        "load_source",
+        "copy_source",
+        "store_source",
+        "pointer_step_at",
+        "pointer_step",
+        "address_value_at",
+        "address_value",
+        "load_builtin",
+        "store_arguments_at",
+        "store_arguments",
+        "writable",
+        "write",
+        "bound_frame",
+        "store_builtin",
+        "copy_step",
+        "advance",
+        "current_read"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackNativeEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkGPRFrame.lean": {
+      "theorems": [
+        "offsets",
+        "slot",
+        "form",
+        "checked_cell",
+        "other_gpr"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerReturnMemory.lean": {
+      "theorems": [
+        "write",
+        "bound_frame",
+        "return_value_at",
+        "return_value",
+        "valid_value_at",
+        "valid_value",
+        "cast_return",
+        "cast_valid",
+        "execute_at",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPPending.lean": {
+      "theorems": [
+        "native_other",
+        "pending",
+        "source_value"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVRegisters.lean": {
+      "theorems": [
+        "flag_names",
+        "borrowed_form",
+        "sp_frame",
+        "flag_borrowed",
+        "flags_frame",
+        "vector_form",
+        "vectors_frame",
+        "native_sp",
+        "native_vector",
+        "native_flag",
+        "registers",
+        "paired"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteAddress.lean": {
+      "theorems": [
+        "read8",
+        "physical",
+        "base"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerXDPField.lean": {
+      "theorems": [
+        "source",
+        "guarded_source",
+        "start_source",
+        "displacement_self",
+        "guards",
+        "callee_lookup",
+        "call_ready",
+        "adapter",
+        "suffix",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteNativeSecond.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPMemOffset.lean": {
+      "theorems": [
+        "source",
+        "has_source",
+        "source_source",
+        "imm_source",
+        "index_source",
+        "select_source",
+        "temp_value",
+        "has_condition",
+        "zero_value",
+        "one_value",
+        "has_value",
+        "isrc_value",
+        "select_value",
+        "immediate_value",
+        "index_value",
+        "bool_zero",
+        "temp_frame",
+        "values",
+        "selected_after",
+        "execute",
+        "entry_source",
+        "load_type",
+        "ready",
+        "from_alignment"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHeaderVectorNull.lean": {
+      "theorems": [
+        "layout",
+        "allocation_range",
+        "array_values_at",
+        "array_values",
+        "add_array_address",
+        "target_locations_at",
+        "target_locations",
+        "rhs_value",
+        "store",
+        "visit",
+        "run_rows",
+        "execute",
+        "from_header"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPStoreFrames.lean": {
+      "theorems": [
+        "frontier",
+        "access",
+        "caller",
+        "bound_frame",
+        "checked_bound",
+        "header_frame",
+        "header",
+        "table_frame",
+        "table_slots",
+        "cell_names",
+        "source_names"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataPrefix.lean": {
+      "theorems": [
+        "source",
+        "guards_run",
+        "preupdate_run",
+        "offset_run",
+        "enterSeq",
+        "skipSeq",
+        "add_source",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterSuffix.lean": {
+      "theorems": [
+        "selected_access",
+        "source_values",
+        "payload_values",
+        "prefix_run",
+        "resume"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReturnEntry.lean": {
+      "theorems": [
+        "stage_links",
+        "values",
+        "prepared",
+        "outcomes"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderVectorNullMemory.lean": {
+      "theorems": [
+        "visit"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerReturnProvider.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "return_source",
+        "valid_frame",
+        "valid_value_at",
+        "valid_value",
+        "temp_value",
+        "tag_survives",
+        "tag_cast",
+        "pair_value",
+        "pair_tag",
+        "eq_zero",
+        "eq_four",
+        "eq_ten",
+        "not_valid",
+        "binop_type",
+        "unop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "resolved",
+        "callee_lookup",
+        "unshadowed",
+        "callee_value_at",
+        "callee_value",
+        "function_class",
+        "callee_type",
+        "arguments_value",
+        "call_ready",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTail19.lean": {
+      "theorems": [
+        "rest_source",
+        "temp_frame",
+        "sp_read",
+        "loss_offset",
+        "read_step_bound",
+        "read_step",
+        "guard_step",
+        "execute",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterAddress20.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "inner_source",
+        "offset_value",
+        "width_value",
+        "index_value",
+        "temp_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "index16"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondPost.lean": {
+      "theorems": [
+        "source",
+        "guard_value",
+        "zero_value",
+        "zero_cast",
+        "cast_value",
+        "compare_value",
+        "bools",
+        "post_run",
+        "leave",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderVectorNullSequence.lean": {
+      "theorems": [
+        "visit",
+        "run_from",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkVectorFrame.lean": {
+      "theorems": [
+        "form",
+        "pointers",
+        "checked_data",
+        "vectors"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpOverlap.lean": {
+      "theorems": [
+        "source",
+        "distinct",
+        "run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpResult.lean": {
+      "theorems": [
+        "gpr_of_loads",
+        "frame",
+        "readback",
+        "readback3",
+        "post_gpr",
+        "post_register",
+        "events_shape"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers06.lean": {
+      "theorems": [
+        "number_chunk6_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigADRP.lean": {
+      "theorems": [
+        "execute",
+        "reference_step",
+        "at_site",
+        "frame",
+        "target",
+        "context"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPBytes.lean": {
+      "theorems": [
+        "distances",
+        "distance",
+        "word_region",
+        "region"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeSpills.lean": {
+      "theorems": [
+        "first_equation",
+        "profile_equation",
+        "profile_policy",
+        "profile_writable",
+        "first_extra",
+        "first_observations",
+        "first_profile",
+        "sp_read",
+        "aligned_minus32",
+        "address_admission",
+        "alignment_at",
+        "alignment",
+        "str_written",
+        "str_fields",
+        "effects",
+        "steps",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeFirstSTR.lean": {
+      "theorems": [
+        "decoded",
+        "written_equation",
+        "write",
+        "record_fields",
+        "profile_fields",
+        "written_fields",
+        "after_fields",
+        "error",
+        "pre_common",
+        "operation",
+        "execute_written",
+        "execute",
+        "fetched",
+        "checked_dispatch",
+        "info_mem",
+        "info_bytes",
+        "info_profile",
+        "info_record",
+        "info_w",
+        "info_written",
+        "info_after",
+        "info_program",
+        "info_exclusive",
+        "info_atomic",
+        "info_thread",
+        "info_history",
+        "after_history",
+        "after_metadata",
+        "transition",
+        "reference_step",
+        "not_sp",
+        "after_sp",
+        "after_pc",
+        "after_gpr",
+        "after_vector",
+        "flags_congr",
+        "after_flags",
+        "flag_bits",
+        "observations",
+        "written_memory",
+        "after_memory",
+        "profile_w",
+        "written_profile",
+        "memory",
+        "memory_profile"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerFirstSTRPair.lean": {
+      "theorems": [
+        "entry_values",
+        "paired"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopyFrames.lean": {
+      "theorems": [
+        "frontier",
+        "access",
+        "caller",
+        "bound_frame",
+        "checked_bound",
+        "header_frame",
+        "header",
+        "table_frame",
+        "table_slots",
+        "cell_names",
+        "source_names",
+        "gpr",
+        "pointers",
+        "checked_vector",
+        "vectors",
+        "borrowed",
+        "sp",
+        "flags",
+        "represents"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextWrite.lean": {
+      "theorems": [
+        "source",
+        "prepare",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPAlignment.lean": {
+      "theorems": [
+        "source",
+        "alignment_source",
+        "sp_value_at",
+        "sp_value_in",
+        "compare_value",
+        "compare_type",
+        "temp_type",
+        "temp_eval",
+        "bool_one",
+        "bool_zero",
+        "mask_value",
+        "alignment_execute_at",
+        "alignment_execute_in",
+        "execute_in",
+        "sp_value",
+        "alignment_execute",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSequence2c.lean": {
+      "theorems": [
+        "labels_20_2c"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterPrefix19.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "tag_source",
+        "reg_value",
+        "reg_eq",
+        "four_value",
+        "tag_value",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "execute",
+        "temp_frame",
+        "values"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpRhs.lean": {
+      "theorems": [
+        "source",
+        "call_source",
+        "args_eval",
+        "switch_run",
+        "call_run",
+        "setFo_run",
+        "setRhs_run",
+        "rhs_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSequence28.lean": {
+      "theorems": [
+        "labels_20_28"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVAllocation.lean": {
+      "theorems": [
+        "local_layouts",
+        "allocate_sizes",
+        "current_allocation",
+        "allocated",
+        "entry_valid",
+        "entry_step",
+        "storage",
+        "caller_frame",
+        "unshadowed"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers00.lean": {
+      "theorems": [
+        "number_chunk0_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean": {
+      "theorems": [
+        "source",
+        "guard_source",
+        "body_source",
+        "cache_values_at",
+        "cache_values",
+        "zero_type",
+        "zero_expr",
+        "tag4",
+        "tag10",
+        "guard_value",
+        "tag_value",
+        "not_valid",
+        "subtract",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "unop_type",
+        "true_value",
+        "false_value",
+        "stw175",
+        "tag175",
+        "tagcopy",
+        "valueTag",
+        "valueValid",
+        "valueBase",
+        "preparation_source",
+        "preparation_values",
+        "preparation_cast",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "values",
+        "incoming_value",
+        "incoming_tag",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedDefaults.lean": {
+      "theorems": [
+        "access_modes",
+        "constants",
+        "store_row",
+        "run_rows",
+        "execute",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteMetadataWrite.lean": {
+      "theorems": [
+        "read_result",
+        "fault_frame",
+        "execute_observed",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePost.lean": {
+      "theorems": [
+        "source",
+        "input_fault",
+        "guard_value",
+        "zero_value",
+        "zero_cast",
+        "cast_value",
+        "compare_value",
+        "bools",
+        "post_run",
+        "leave",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopyRead.lean": {
+      "theorems": [
+        "source",
+        "decode_bytes",
+        "read_value",
+        "extend_value",
+        "execute",
+        "value",
+        "packet_read"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterUnmaterialize.lean": {
+      "theorems": [
+        "source",
+        "guard_source",
+        "body_source",
+        "cache_values_at",
+        "cache_values",
+        "zero_type",
+        "zero_expr",
+        "tag4",
+        "tag10",
+        "guard_value",
+        "tag_value",
+        "not_valid",
+        "subtract",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "unop_type",
+        "true_value",
+        "false_value",
+        "stw175",
+        "tag175",
+        "tagcopy",
+        "valueTag",
+        "valueValid",
+        "valueBase",
+        "preparation_source",
+        "preparation_values",
+        "preparation_cast",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_mask"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextALU.lean": {
+      "theorems": [
+        "source",
+        "add_source",
+        "execute",
+        "pointer_stuck",
+        "pointer_no_step"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkTemps3.lean": {
+      "theorems": [
+        "temps_192_disjoint",
+        "temps_193_disjoint",
+        "temps_194_disjoint",
+        "temps_195_disjoint",
+        "temps_196_disjoint",
+        "temps_197_disjoint",
+        "temps_198_disjoint",
+        "temps_199_disjoint",
+        "temps_200_disjoint",
+        "temps_201_disjoint",
+        "temps_202_disjoint",
+        "temps_203_disjoint",
+        "temps_204_disjoint",
+        "temps_205_disjoint",
+        "temps_206_disjoint",
+        "temps_207_disjoint",
+        "temps_208_disjoint",
+        "temps_209_disjoint",
+        "temps_210_disjoint",
+        "temps_211_disjoint",
+        "temps_212_disjoint",
+        "temps_213_disjoint",
+        "temps_214_disjoint",
+        "temps_215_disjoint",
+        "temps_216_disjoint",
+        "temps_217_disjoint",
+        "temps_218_disjoint",
+        "temps_219_disjoint",
+        "temps_220_disjoint",
+        "temps_221_disjoint",
+        "temps_222_disjoint",
+        "temps_223_disjoint",
+        "temps_224_disjoint",
+        "temps_225_disjoint",
+        "temps_226_disjoint",
+        "temps_227_disjoint",
+        "temps_228_disjoint",
+        "temps_229_disjoint",
+        "temps_230_disjoint",
+        "temps_231_disjoint",
+        "temps_232_disjoint",
+        "temps_233_disjoint",
+        "temps_234_disjoint",
+        "temps_235_disjoint",
+        "temps_236_disjoint",
+        "temps_237_disjoint",
+        "temps_238_disjoint",
+        "temps_239_disjoint",
+        "temps_240_disjoint",
+        "temps_241_disjoint",
+        "temps_242_disjoint",
+        "temps_243_disjoint",
+        "temps_244_disjoint",
+        "temps_245_disjoint",
+        "temps_246_disjoint",
+        "temps_247_disjoint",
+        "temps_248_disjoint",
+        "temps_249_disjoint",
+        "temps_250_disjoint",
+        "temps_251_disjoint",
+        "temps_252_disjoint",
+        "temps_253_disjoint",
+        "temps_254_disjoint",
+        "temps_255_disjoint"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultRun.lean": {
+      "theorems": [
+        "temp_value",
+        "const_int",
+        "tag_cell",
+        "tag_read",
+        "xdp_value",
+        "absent",
+        "unshadowed",
+        "run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.lean": {
+      "theorems": [
+        "source",
+        "after_source",
+        "layout",
+        "declared",
+        "source_outside",
+        "allocated_names",
+        "header_storage",
+        "source_storage",
+        "source_modes",
+        "source_values",
+        "offsets",
+        "target_locations",
+        "modes"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextTag.lean": {
+      "theorems": [
+        "source",
+        "execute",
+        "value"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedSource.lean": {
+      "theorems": [
+        "types_source",
+        "all_rows",
+        "definitions",
+        "wellformed",
+        "source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkExit.lean": {
+      "theorems": [
+        "finish",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtSwitch.lean": {
+      "theorems": [
+        "cell_lookup",
+        "pointer_layout",
+        "local_byte",
+        "reg_value",
+        "cell_value",
+        "ptr_value",
+        "helper_value",
+        "cast_pointer",
+        "difference_same",
+        "source",
+        "enter",
+        "context_run",
+        "abi_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteInput.lean": {
+      "theorems": [
+        "pointer_not_null",
+        "leave",
+        "double_not",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWordBytes.lean": {
+      "theorems": [
+        "cell",
+        "byte_valid",
+        "decode_byte",
+        "load",
+        "bytes",
+        "outside",
+        "access"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccRun.lean": {
+      "theorems": [
+        "condition_resolved",
+        "condition_lookup",
+        "args_eval",
+        "selector_run",
+        "choice_run",
+        "call_run",
+        "jcc_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPOperands.lean": {
+      "theorems": [
+        "scalar_value",
+        "operands"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerGOTFrames.lean": {
+      "theorems": [
+        "frontier",
+        "access",
+        "caller",
+        "bound_frame",
+        "checked_bound",
+        "header_frame",
+        "header",
+        "table_frame",
+        "table_slots",
+        "cell_names",
+        "source_names",
+        "other_gpr",
+        "gpr8",
+        "pointers",
+        "checked_vector",
+        "vectors",
+        "borrowed",
+        "sp",
+        "flags"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth.lean": {
+      "theorems": [
+        "source",
+        "enter",
+        "absent",
+        "unshadowed",
+        "execute",
+        "value",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPTag19.lean": {
+      "theorems": [
+        "source",
+        "reader_source",
+        "address_value_bound",
+        "pointer_value_bound",
+        "pointer_value",
+        "tag_value_bound",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "tag_mask",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_bound",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpFirstRead.lean": {
+      "theorems": [
+        "done",
+        "headEnv_off",
+        "headEnv_width",
+        "first_read"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedGPREntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTagLoop.lean": {
+      "theorems": [
+        "source",
+        "shift_source",
+        "values",
+        "tag_frame",
+        "index_step",
+        "shift_step",
+        "prepare",
+        "advance",
+        "data_values",
+        "from_payload"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataPointer.lean": {
+      "theorems": [
+        "source",
+        "source_cell",
+        "pointer_layout",
+        "table_value",
+        "pointer_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_pointer",
+        "width_value",
+        "width_eq8",
+        "width_ge4",
+        "temp_value",
+        "bool_int",
+        "execute",
+        "address",
+        "width",
+        "choose_two"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataEntry.lean": {
+      "theorems": [
+        "provider_width",
+        "cached_source",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVPendingCaller.lean": {
+      "theorems": [
+        "source",
+        "start_run",
+        "leave",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkEntry.lean": {
+      "theorems": [
+        "disjoint_var_append",
+        "params_temps_disjoint",
+        "names",
+        "allocated",
+        "entry_valid"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkNative.lean": {
+      "theorems": [
+        "paired"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpXdpCall.lean": {
+      "theorems": [
+        "source",
+        "helper_value",
+        "offset_value",
+        "pointerEnv_ptr",
+        "pointerEnv_off",
+        "pointerEnv_width",
+        "offset_value",
+        "ge0",
+        "lt24",
+        "lt8",
+        "fits",
+        "reach",
+        "callEnv_ctx",
+        "call_ready",
+        "callEnv_width",
+        "finish",
+        "enterSeq",
+        "skipSeq",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfNumericPointer.lean": {
+      "theorems": [
+        "numeric_pointer_cast",
+        "numeric_packet_address",
+        "numeric_memcpy_impossible",
+        "pointer_add34_has_no_sum",
+        "numeric_add34",
+        "pointer_to_unsigned_long",
+        "unsigned_long_pointer_cast",
+        "cast_pointer_add34_has_no_sum",
+        "pointer_cast_is_not_numeric"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSPWriter.lean": {
+      "theorems": [
+        "callee_lookup",
+        "unshadowed",
+        "callee_value_at",
+        "callee_value",
+        "function_class",
+        "callee_type",
+        "call_ready",
+        "layout",
+        "write",
+        "execute",
+        "resume"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerXDPContext.lean": {
+      "theorems": [
+        "source",
+        "after_source",
+        "offset_source",
+        "rest_source",
+        "tail_source",
+        "context_source",
+        "context_field",
+        "layout",
+        "root_step",
+        "load_step",
+        "calculate_step",
+        "context_root_step",
+        "context_load_step",
+        "enter",
+        "after_pointer",
+        "after_stores"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord20.lean": {
+      "theorems": [
+        "source",
+        "reader_source",
+        "address_value_bound",
+        "pointer_value_bound",
+        "pointer_value",
+        "gpr_layout",
+        "field_value",
+        "word_value_bound",
+        "word_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_value",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_bound",
+        "execute",
+        "temp_frame",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackStoreEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterPrefix.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "tag_source",
+        "reg_value",
+        "reg_eq",
+        "four_value",
+        "tag_value",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "execute",
+        "temp_frame",
+        "values",
+        "returned_offset",
+        "offset_zero",
+        "advance",
+        "constant_eq",
+        "zero_value",
+        "one_value",
+        "arm_value"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpEntryTie.lean": {
+      "theorems": [
+        "native_registers"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerVectorPointerLoopValues.lean": {
+      "theorems": [
+        "offsets",
+        "base_offsets",
+        "add_index_address",
+        "deref_location",
+        "target_locations",
+        "array_address",
+        "deref_record",
+        "field_address",
+        "source_values",
+        "condition_values",
+        "increment_values",
+        "assignment"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddResult.lean": {
+      "theorems": [
+        "alu_run",
+        "gates_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers05.lean": {
+      "theorems": [
+        "number_chunk5_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataSelect.lean": {
+      "theorems": [
+        "source",
+        "byte_read",
+        "byte_bool",
+        "abi_values",
+        "abi_compare",
+        "tag_eq1",
+        "literal_zero",
+        "temp_value",
+        "bool_int",
+        "bool_literal",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataTagLoop.lean": {
+      "theorems": [
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "temp_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "binop_type",
+        "temp_type",
+        "bools",
+        "tag_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackFlagEntry.lean": {
+      "theorems": [
+        "stack_outside",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddress.lean": {
+      "theorems": [
+        "base",
+        "permitted"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondExit.lean": {
+      "theorems": [
+        "continuation_source",
+        "tail_source",
+        "copy_source",
+        "bools",
+        "guard_value",
+        "bool_int",
+        "sequence_next",
+        "skip_next",
+        "copy_value",
+        "choose_value",
+        "reach",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVDefaults.lean": {
+      "theorems": [
+        "local_storage",
+        "locals_separate",
+        "abi_separate",
+        "right_transport",
+        "access_modes",
+        "constants",
+        "store_row",
+        "run_rows",
+        "execute",
+        "from_callbacks"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterWord20.lean": {
+      "theorems": [
+        "source",
+        "fast_source",
+        "assignment_source",
+        "stack_lookup",
+        "field_offset",
+        "stack_layout",
+        "field_value_bound",
+        "field_value",
+        "shift_value",
+        "lhs_form",
+        "target",
+        "write",
+        "disjoint_frame",
+        "prior_word",
+        "bound_frame",
+        "execute",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpLink.lean": {
+      "theorems": [
+        "native_step",
+        "loopExit",
+        "leave",
+        "instruction_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperEntry.lean": {
+      "theorems": [
+        "default_replaced",
+        "observers_outside",
+        "bound_frame",
+        "local_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVFirstSTRGuards.lean": {
+      "theorems": [
+        "separation",
+        "suffix_observed",
+        "execute",
+        "result_width",
+        "to_writer",
+        "suffix_to_writer"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerCodeRegisters.lean": {
+      "theorems": [
+        "tag_not_code",
+        "registers"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedFlagEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterSP.lean": {
+      "theorems": [
+        "source",
+        "stack_source",
+        "pointer_source",
+        "resources",
+        "sp_value",
+        "constant_eq",
+        "zero_value",
+        "source_value",
+        "pointer_false",
+        "binop_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_prefix"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean": {
+      "theorems": [
+        "pair_source",
+        "tableWrites_source",
+        "initialize_entry",
+        "cell_writable",
+        "execute_pair",
+        "cells_separate",
+        "guard_values",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultDone.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreReaders.lean": {
+      "theorems": [
+        "gpr",
+        "pointers",
+        "checked_vector",
+        "vectors",
+        "borrowed",
+        "sp",
+        "flags"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFrames.lean": {
+      "theorems": [
+        "frontier",
+        "access",
+        "caller",
+        "bound_frame",
+        "checked_bound",
+        "header_frame",
+        "header",
+        "table_frame",
+        "table_slots",
+        "cell_names",
+        "source_names",
+        "other_gpr",
+        "gpr9",
+        "pointers",
+        "checked_vector",
+        "vectors",
+        "borrowed",
+        "sp",
+        "flags"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteMemory.lean": {
+      "theorems": [
+        "native_view",
+        "source_read",
+        "one_byte",
+        "observed",
+        "step"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriteMemory.lean": {
+      "theorems": [
+        "scalar_source",
+        "scalar_field",
+        "sp_cell",
+        "header_separate",
+        "header_pointer",
+        "write",
+        "borrowed_after"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean": {
+      "theorems": [
+        "source",
+        "enter",
+        "absent",
+        "unshadowed",
+        "execute",
+        "value",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen09.lean": {
+      "theorems": [
+        "seen9_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerXDPReadRoute.lean": {
+      "theorems": [
+        "source",
+        "guarded_source",
+        "head_source",
+        "rest_source",
+        "guard_source",
+        "flag_field",
+        "layout",
+        "root_step",
+        "byte_step",
+        "kept",
+        "read_prefix",
+        "execute",
+        "after_stores"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfWriteSequence.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZEntry.lean": {
+      "theorems": [
+        "source",
+        "found",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerScalarEntry.lean": {
+      "theorems": [
+        "default_replaced",
+        "observers_outside",
+        "bound_frame",
+        "local_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVEntryStorePrefix.lean": {
+      "theorems": [
+        "values",
+        "source_stages",
+        "after_vectors",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeCode.lean": {
+      "theorems": [
+        "decodable",
+        "source_token",
+        "unresolved_link",
+        "continuation"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedABIEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStoreResources.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpPrefix.lean": {
+      "theorems": [
+        "enterSeq",
+        "skipSeq",
+        "pre_run",
+        "pre_access",
+        "entry_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerFlagEntry.lean": {
+      "theorems": [
+        "observers_outside",
+        "bound_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPStores.lean": {
+      "theorems": [
+        "execute",
+        "reads"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHelperSetup.lean": {
+      "theorems": [
+        "resources",
+        "execute",
+        "with_entry_temps",
+        "from_scalars"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondPair.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriterCall.lean": {
+      "theorems": [
+        "call_source",
+        "resolved",
+        "callee_lookup",
+        "unshadowed",
+        "header_value_at",
+        "header_value",
+        "payload_value",
+        "reg_value",
+        "tag_value",
+        "argument_types",
+        "cast_header",
+        "cast_payload",
+        "cast_reg",
+        "cast_tag",
+        "arguments_value",
+        "callee_value_at",
+        "callee_value",
+        "function_class",
+        "callee_type",
+        "call_ready"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedSPCall.lean": {
+      "theorems": [
+        "header_value",
+        "payload_value",
+        "reg_value",
+        "tag_value",
+        "argument_types",
+        "cast_header",
+        "cast_payload",
+        "cast_reg",
+        "cast_tag",
+        "arguments_value",
+        "callee_value",
+        "function_class",
+        "callee_type",
+        "call_ready"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultInput.lean": {
+      "theorems": [
+        "double_not",
+        "leave",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultCall.lean": {
+      "theorems": [
+        "source",
+        "absent",
+        "unshadowed",
+        "execute",
+        "leave"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpStores.lean": {
+      "theorems": [
+        "source",
+        "flag_cast",
+        "assign_byte",
+        "zE_eval",
+        "nE_eval",
+        "cE_eval",
+        "vE_eval",
+        "flag_stores",
+        "stores_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkRegisters.lean": {
+      "theorems": [
+        "indices",
+        "native_gpr",
+        "native_sp",
+        "native_vector",
+        "native_flag",
+        "transport",
+        "paired"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerFirstSTRRegisters.lean": {
+      "theorems": [
+        "represents",
+        "paired"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigGOT.lean": {
+      "theorems": [
+        "execute",
+        "reference_step",
+        "at_site",
+        "frame",
+        "value",
+        "context"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkVariables.lean": {
+      "theorems": [
+        "numbers_checked",
+        "variables_norepet"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataDone.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreTag.lean": {
+      "theorems": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "resources",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers08.lean": {
+      "theorems": [
+        "number_chunk8_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPRegisters.lean": {
+      "theorems": [
+        "represents",
+        "paired"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedSPReturn.lean": {
+      "theorems": [
+        "resume"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerReaderEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackHeaderTailEntry.lean": {
+      "theorems": [
+        "private_stack_outside",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultHelper.lean": {
+      "theorems": [
+        "body_eq",
+        "names",
+        "vars",
+        "params",
+        "result_type",
+        "slot_unsigned",
+        "guard_data",
+        "guards",
+        "cast_index_bits",
+        "tag_zero",
+        "eq_byte_uint",
+        "and_words",
+        "slot_offsets",
+        "add_slot",
+        "low_mask",
+        "full_mask",
+        "ptr_add_zero",
+        "ptr_literals",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVPendingCopy.lean": {
+      "theorems": [
+        "incoming",
+        "native_other",
+        "copy"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers01.lean": {
+      "theorems": [
+        "number_chunk1_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondMetadataWrite.lean": {
+      "theorems": [
+        "read_result",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen05.lean": {
+      "theorems": [
+        "seen5_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVVectorSequence.lean": {
+      "theorems": [
+        "input_visit",
+        "visit_run",
+        "chain_run",
+        "visit_initialized",
+        "chain_initialized",
+        "first_source",
+        "last_source",
+        "whole",
+        "from_lr"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeContextPrefix.lean": {
+      "theorems": [
+        "steps",
+        "values",
+        "frame",
+        "context"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFault.lean": {
+      "theorems": [
+        "source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean": {
+      "theorems": [
+        "source",
+        "choice_source",
+        "cond_source",
+        "call_source",
+        "decision_source",
+        "taken_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerStoreReaders.lean": {
+      "theorems": [
+        "gpr",
+        "pointers",
+        "checked_vector",
+        "vectors",
+        "borrowed",
+        "sp",
+        "flags"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteWriterReady.lean": {
+      "theorems": [
+        "source",
+        "op_value",
+        "tag_value",
+        "width_value",
+        "zero_value",
+        "width_eq",
+        "bool_cast",
+        "temp_value",
+        "literal_value",
+        "bools",
+        "gate_run",
+        "frame",
+        "callee_resolved",
+        "callee_lookup",
+        "writer_outside_chunk_0",
+        "writer_outside_chunk_1",
+        "writer_outside_chunk_2",
+        "writer_outside_chunk_3",
+        "writer_outside_chunk_4",
+        "writer_outside_chunk_5",
+        "writer_outside_chunk_6",
+        "writer_outside_chunk_7",
+        "writer_outside_chunk_8",
+        "writer_outside_chunk_9",
+        "writer_outside_chunk_10",
+        "writer_outside_chunk_11",
+        "writer_outside_chunk_12",
+        "writer_outside_cached",
+        "absent",
+        "unshadowed",
+        "execute",
+        "from_result"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerStackBytes.lean": {
+      "theorems": [
+        "word_region",
+        "stores",
+        "refines"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackLR.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpCalls.lean": {
+      "theorems": [
+        "modified_resolved",
+        "modified_lookup",
+        "source",
+        "readCall_source",
+        "setLhs_source",
+        "args12",
+        "read_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopyRead.lean": {
+      "theorems": [
+        "source",
+        "decode_byte",
+        "widen_byte",
+        "read_value",
+        "extend_value",
+        "execute",
+        "value",
+        "undefined_cast"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedScalarEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedCB.lean": {
+      "theorems": [
+        "indices",
+        "store_row",
+        "run_rows",
+        "execute",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderVectorNullSource.lean": {
+      "theorems": [
+        "source",
+        "shape",
+        "chain",
+        "layout",
+        "offsets",
+        "storage",
+        "first_source",
+        "array_values",
+        "add_array_address",
+        "target_locations",
+        "rhs_value",
+        "assignment"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerStoreSuccessor.lean": {
+      "theorems": [
+        "break_source",
+        "leave",
+        "finish",
+        "outcomes"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWriterCall.lean": {
+      "theorems": [
+        "source",
+        "temp_value",
+        "bools",
+        "frame",
+        "gate_run",
+        "unshadowed",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfNext.lean": {
+      "theorems": [
+        "found",
+        "goto"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemOffset.lean": {
+      "theorems": [
+        "exit",
+        "execute",
+        "offset_zero",
+        "initialized"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterPrefix20.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "tag_source",
+        "abi_source",
+        "reg_value",
+        "reg_eq",
+        "abi_value",
+        "abi_eq",
+        "tag_false",
+        "four_value",
+        "tag_value",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "execute",
+        "temp_frame",
+        "values"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeRegisters.lean": {
+      "theorems": [
+        "tag_value",
+        "value_rep",
+        "registers"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPNativeBytes.lean": {
+      "theorems": [
+        "memory",
+        "byte_separate",
+        "raw_byte",
+        "checked_byte",
+        "readback",
+        "outside",
+        "mode_memory_eq",
+        "written_byte",
+        "low_byte",
+        "high_byte",
+        "initialized",
+        "initialized_inside",
+        "view_outside"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedSPPreindex.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondReadWrite.lean": {
+      "theorems": [
+        "select_width",
+        "pointer_width",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpPost.lean": {
+      "theorems": [
+        "post_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen07.lean": {
+      "theorems": [
+        "seen7_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWrite.lean": {
+      "theorems": [
+        "stores",
+        "access",
+        "frontier",
+        "bound_frame",
+        "helper",
+        "leave",
+        "readback",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthEntry.lean": {
+      "theorems": [
+        "temp_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVLRPlaceholder.lean": {
+      "theorems": [
+        "resources",
+        "execute",
+        "from_flags"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderTailMemory.lean": {
+      "theorems": [
+        "visit"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZSelect.lean": {
+      "theorems": [
+        "source",
+        "guard_value",
+        "flag_value",
+        "first",
+        "execute",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackReturnOutcomes.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderTailMemory.lean": {
+      "theorems": [
+        "bounds",
+        "disjoint",
+        "old_disjoint",
+        "store",
+        "visit",
+        "named_frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPair.lean": {
+      "theorems": [
+        "stores",
+        "readback",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpTie.lean": {
+      "theorems": [
+        "offsets",
+        "fields",
+        "sizeofPtr",
+        "loadPtr",
+        "gpr19"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriteTag20.lean": {
+      "theorems": [
+        "source",
+        "reader_source",
+        "address_value_bound",
+        "pointer_value_bound",
+        "pointer_value",
+        "tag_value_bound",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "tag_mask",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_bound",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSecondXdpCall.lean": {
+      "theorems": [
+        "source",
+        "helper_value",
+        "offset_value",
+        "pointerEnv_ptr",
+        "pointerEnv_off",
+        "pointerEnv_width",
+        "offset_value",
+        "reach",
+        "callEnv_ctx",
+        "call_ready",
+        "callEnv_width",
+        "finish",
+        "enterSeq",
+        "skipSeq",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtSecond.lean": {
+      "theorems": [
+        "source",
+        "enter",
+        "addr_run",
+        "off_run",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "tag_run",
+        "src_run",
+        "cell_lookup",
+        "pointer_layout",
+        "local_byte",
+        "cell_value",
+        "ptr_value",
+        "helper_value",
+        "cast_pointer",
+        "difference_same",
+        "sw_source",
+        "sw_enter",
+        "context_run",
+        "abi_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffset.lean": {
+      "theorems": [
+        "source",
+        "has_source",
+        "source_source",
+        "imm_source",
+        "index_source",
+        "select_source",
+        "temp_value",
+        "has_condition",
+        "zero_value",
+        "one_value",
+        "has_value",
+        "isrc_value",
+        "select_value",
+        "immediate_value",
+        "index_value",
+        "bool_zero",
+        "temp_frame",
+        "values",
+        "selected_after",
+        "execute",
+        "entry_source",
+        "continuation_source",
+        "first_break_source",
+        "second_break_source",
+        "select_step",
+        "ready",
+        "from_first"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectorPointerLoopMemory.lean": {
+      "theorems": [
+        "assign"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVGPRFrames.lean": {
+      "theorems": [
+        "input_returns_initialized",
+        "literal_zero_initialized",
+        "empty",
+        "first_from_defaults"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddStuck.lean": {
+      "theorems": [
+        "pointer_lhs_has_no_sum",
+        "scalar_lhs_sum",
+        "original_sum_stuck"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderTailSymbols.lean": {
+      "theorems": [
+        "symbols"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffsetNumeric.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "finish_source",
+        "rest_source",
+        "flag",
+        "zero_value",
+        "condition_type",
+        "zero_type",
+        "temp_value",
+        "zero_int",
+        "cast16",
+        "bool_zero",
+        "plus_hi",
+        "flat_read0",
+        "flat_read1",
+        "flat_read2",
+        "flat_read3",
+        "flat_read4",
+        "flat_read5",
+        "flat_read6",
+        "flat_read7",
+        "flat_read8",
+        "flat_read9",
+        "flat_read10",
+        "flat_read11",
+        "flat_read12",
+        "temp_type",
+        "bools",
+        "execute",
+        "hi_frame",
+        "advance",
+        "from_first",
+        "values"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultLeave.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZPair.lean": {
+      "theorems": [
+        "physical",
+        "byte_zero",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfWrite.lean": {
+      "theorems": [
+        "start_source",
+        "source",
+        "prepare",
+        "value_frame",
+        "width_frame",
+        "call",
+        "post_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextSequence.lean": {
+      "theorems": [
+        "sequence",
+        "prepare_alu",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge5.lean": {
+      "theorems": [
+        "state5_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPFirstStore.lean": {
+      "theorems": [
+        "reader_offset",
+        "reader_values",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedWidthEntry.lean": {
+      "theorems": [
+        "resolved",
+        "callee_lookup",
+        "execute",
+        "width_value",
+        "outcomes"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterMask.lean": {
+      "theorems": [
+        "source",
+        "mask_source",
+        "ones_source",
+        "action_source",
+        "one_source",
+        "choice_source",
+        "width1",
+        "width2",
+        "width4",
+        "width8",
+        "ones_value",
+        "copy_ones",
+        "masked_value",
+        "aligned",
+        "int_one",
+        "bool_one",
+        "uint_zero",
+        "action_value",
+        "choice_true",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "true_value",
+        "false_value",
+        "w169",
+        "wvalue",
+        "i169",
+        "ivalue",
+        "v169",
+        "execute",
+        "temp_frame",
+        "values",
+        "write_and_advance",
+        "from_address"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedReaderEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge4.lean": {
+      "theorems": [
+        "state4_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataTag.lean": {
+      "theorems": [
+        "source",
+        "frame653",
+        "frame652",
+        "frame651",
+        "eq_literal",
+        "tag_eq4",
+        "tag_eq1",
+        "tag_eq7",
+        "three",
+        "cast_three",
+        "bool_literal",
+        "selector_run",
+        "byte_read",
+        "byte_bool",
+        "abi_values",
+        "abi_compare",
+        "tag_cast_eq1",
+        "literal_zero",
+        "source_run",
+        "execute",
+        "value"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean": {
+      "theorems": [
+        "source",
+        "execute",
+        "width_frame",
+        "fault_frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVGPRFrame.lean": {
+      "theorems": [
+        "names",
+        "offsets",
+        "slot",
+        "checked_bound",
+        "form",
+        "other_gpr",
+        "incoming",
+        "native_names",
+        "gprs"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen06.lean": {
+      "theorems": [
+        "seen6_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondStore.lean": {
+      "theorems": [
+        "reader_offset",
+        "reader_values",
+        "numeric_width",
+        "reader_width",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPPair.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVWidthPrefix.lean": {
+      "theorems": [
+        "resolved",
+        "callee_lookup",
+        "unshadowed",
+        "call_ready",
+        "execute",
+        "result_width",
+        "context_frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerExit.lean": {
+      "theorems": [
+        "finish",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterScalar19.lean": {
+      "theorems": [
+        "source",
+        "tag0",
+        "uint_zero",
+        "byte_zero",
+        "true_value",
+        "tag4",
+        "tag10",
+        "zero_value",
+        "zero_type",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "false_value",
+        "execute",
+        "temp_frame",
+        "from_mask"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSource.lean": {
+      "theorems": [
+        "control_frame",
+        "dispatch_width",
+        "incoming_values",
+        "prefix_run",
+        "loop_exit",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerFlagSequence.lean": {
+      "theorems": [
+        "stored_frame",
+        "stored_prefix",
+        "next_source",
+        "visit",
+        "run_from",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTail20.lean": {
+      "theorems": [
+        "rest_source",
+        "temp_frame",
+        "sp_read",
+        "loss_offset",
+        "read_step_bound",
+        "read_step",
+        "guard_step",
+        "execute",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLR.lean": {
+      "theorems": [
+        "observers_outside",
+        "execute",
+        "local_frame",
+        "bound_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerGPRSource.lean": {
+      "theorems": [
+        "source",
+        "first_source",
+        "last_source",
+        "chain",
+        "indices",
+        "branches",
+        "cell_names",
+        "temporaries_distinct",
+        "resolved",
+        "callee_lookup",
+        "unshadowed",
+        "call_ready"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePair.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedTableEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerR30Tag.lean": {
+      "theorems": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextRead.lean": {
+      "theorems": [
+        "source",
+        "execute",
+        "value"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerDefaults.lean": {
+      "theorems": [
+        "row_source",
+        "source",
+        "after_source",
+        "declared",
+        "names_distinct",
+        "not_abi",
+        "modes",
+        "constants",
+        "local_storage",
+        "locals_separate",
+        "abi_separate",
+        "aligned",
+        "writable",
+        "store_row",
+        "run_rows",
+        "execute",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean": {
+      "theorems": [
+        "positions",
+        "row_source",
+        "tables_source",
+        "last_source",
+        "declared",
+        "cells_storage",
+        "indices",
+        "store_row",
+        "run_rows",
+        "first_thirty",
+        "first_length",
+        "complete_rows",
+        "initialize_group",
+        "execute_framed",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSuffix20.lean": {
+      "theorems": [
+        "source_values",
+        "word_values",
+        "scalar_values",
+        "prefix_run",
+        "execute",
+        "reads"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderTailSequence.lean": {
+      "theorems": [
+        "stored_prefix",
+        "next_source",
+        "visit",
+        "run_from",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPPostindex.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "zero_source",
+        "condition_value",
+        "condition_type",
+        "zero_value",
+        "pp_value",
+        "nonzero_value",
+        "compare_type",
+        "bools",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_store"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderVectorNullSequence.lean": {
+      "theorems": [
+        "stored_prefix",
+        "next_source",
+        "visit",
+        "run_from",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPAlignment.lean": {
+      "theorems": [
+        "source",
+        "alignment_source",
+        "preindex_source",
+        "compare_value",
+        "condition_value",
+        "condition_type",
+        "temp_eval",
+        "temp_type",
+        "mask_value",
+        "mask_type",
+        "compare_type",
+        "sp_type",
+        "zero_value",
+        "cast_type",
+        "pp_value",
+        "nonzero_value",
+        "bool_one",
+        "bool_zero",
+        "execute",
+        "temp_frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextPair.lean": {
+      "theorems": [
+        "execute",
+        "source_result"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondTagPrefix.lean": {
+      "theorems": [
+        "source",
+        "offset_run",
+        "enterSeq",
+        "skipSeq",
+        "add_source",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerGPRMemory.lean": {
+      "theorems": [
+        "layout",
+        "writable",
+        "stores",
+        "writeback",
+        "literal_zero",
+        "input_returns"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderTailSource.lean": {
+      "theorems": [
+        "source",
+        "first_source",
+        "shape",
+        "chain",
+        "loop_start",
+        "layout",
+        "offsets",
+        "storage",
+        "target_locations"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVFirstSTRRegisters.lean": {
+      "theorems": [
+        "represents",
+        "paired"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.lean": {
+      "theorems": [
+        "rest_source",
+        "execute_stored_in",
+        "execute_stored",
+        "execute",
+        "begin_allocated"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopyRead.lean": {
+      "theorems": [
+        "source",
+        "widen_byte",
+        "read_value",
+        "extend_value",
+        "execute",
+        "value",
+        "undefined_cast"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriterExecute.lean": {
+      "theorems": [
+        "layout",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedContext.lean": {
+      "theorems": [
+        "allocated",
+        "entry_valid",
+        "abi_lookup",
+        "abi_size",
+        "field_offset",
+        "cb_offset",
+        "layout",
+        "resolved",
+        "callee_lookup",
+        "unshadowed",
+        "call_ready_at",
+        "call_ready",
+        "writeback_at",
+        "writeback",
+        "execute_pair"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen04.lean": {
+      "theorems": [
+        "seen4_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTag.lean": {
+      "theorems": [
+        "source",
+        "pointer_source",
+        "load_source",
+        "copy_source",
+        "store_source",
+        "pointer_step_at",
+        "pointer_step",
+        "address_value_at",
+        "address_value",
+        "load_builtin",
+        "store_arguments_at",
+        "store_arguments",
+        "write",
+        "bound_frame",
+        "store_builtin",
+        "copy_step",
+        "advance",
+        "current_read"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge3.lean": {
+      "theorems": [
+        "state3_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteWriter.lean": {
+      "theorems": [
+        "body_eq",
+        "names",
+        "vars",
+        "params",
+        "result_type",
+        "slot_unsigned",
+        "guard_data",
+        "guards",
+        "cast_index_bits",
+        "tag_zero",
+        "eq_byte_uint",
+        "and_words",
+        "slot_offsets",
+        "add_slot",
+        "ptr_add_zero",
+        "ptr_literals",
+        "byte_mask",
+        "execute",
+        "layout",
+        "writer"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondTag.lean": {
+      "theorems": [
+        "source",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "temp_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "binop_type",
+        "temp_type",
+        "bools",
+        "tag_read",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRoute.lean": {
+      "theorems": [
+        "source",
+        "guards_run",
+        "preupdate_run",
+        "offset_run",
+        "enterSeq",
+        "skipSeq",
+        "add_source",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerVectorEntry.lean": {
+      "theorems": [
+        "observers_outside",
+        "bound_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPAlignmentEntry.lean": {
+      "theorems": [
+        "temp_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerABIEntry.lean": {
+      "theorems": [
+        "default_replaced",
+        "observers_outside",
+        "bound_frame",
+        "local_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterAddress.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "inner_source",
+        "offset_value",
+        "width_value",
+        "index_value",
+        "temp_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "index_zero",
+        "literal_width",
+        "returned_width",
+        "preindex_width",
+        "stored_value",
+        "width_preserved",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers02.lean": {
+      "theorems": [
+        "number_chunk2_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPFrames.lean": {
+      "theorems": [
+        "frontier",
+        "access",
+        "caller",
+        "bound_frame",
+        "checked_bound",
+        "header_frame",
+        "header",
+        "table_frame",
+        "table_slots",
+        "cell_names",
+        "source_names",
+        "other_gpr",
+        "gpr8",
+        "pointers",
+        "checked_vector",
+        "vectors",
+        "borrowed",
+        "sp",
+        "flags"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigFlow.lean": {
+      "theorems": [
+        "transport",
+        "event_same",
+        "execute",
+        "fallthrough",
+        "context",
+        "fallthrough_context"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSelectedWrite.lean": {
+      "theorems": [
+        "allocated",
+        "write",
+        "finish",
+        "execute",
+        "caller"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedReachedStackTagEntry.lean": {
+      "theorems": [
+        "private_stack_outside",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriterEntry.lean": {
+      "theorems": [
+        "temp_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackSPEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedFunctionPermissions.lean": {
+      "theorems": [
+        "function_permissions"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopy.lean": {
+      "theorems": [
+        "source",
+        "arguments_eval",
+        "builtin"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerXDPReaderEntry.lean": {
+      "theorems": [
+        "allocated",
+        "entry_valid",
+        "enter",
+        "inputs",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpLink.lean": {
+      "theorems": [
+        "setLhs_run",
+        "instruction_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtTag.lean": {
+      "theorems": [
+        "set_run",
+        "skipSeq",
+        "breakSeq",
+        "breakSwitch",
+        "loopExit",
+        "first_tag"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerOutsideMemory.lean": {
+      "theorems": [
+        "native_region",
+        "word_from_bytes",
+        "native_word",
+        "caller_region",
+        "word_binding",
+        "paired"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerContextPrefix.lean": {
+      "theorems": [
+        "first_prefix",
+        "second_stage",
+        "finish_prefix",
+        "execute_from_body",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVInitializerPrefix.lean": {
+      "theorems": [
+        "resources",
+        "right_transport",
+        "rights_frame",
+        "suffix",
+        "after_vectors",
+        "from_flags"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSecondHead.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "enter",
+        "mbo_run",
+        "setOff_run",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "tag_run",
+        "tagEnv_memory_tag",
+        "tagEnv_frame",
+        "src_run",
+        "xdp_value",
+        "route_run",
+        "enterSeq",
+        "skipSeq",
+        "head"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVGPRSequence.lean": {
+      "theorems": [
+        "input_visit",
+        "zero_visit",
+        "visit_run",
+        "chain_run",
+        "visit_initialized",
+        "chain_initialized",
+        "first_source",
+        "last_source",
+        "whole",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVR30Word.lean": {
+      "theorems": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "gpr_layout",
+        "field_value",
+        "word_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_zero",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "after_sp",
+        "temp_frame",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeEntryFlow.lean": {
+      "theorems": [
+        "conditions",
+        "steps",
+        "fallthrough",
+        "context",
+        "memory"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerSPPreindex.lean": {
+      "theorems": [
+        "source",
+        "setup_source",
+        "branch_source",
+        "condition_value_in",
+        "condition_value",
+        "condition_type",
+        "delta_value",
+        "pp_value",
+        "nonzero_value",
+        "compare_value",
+        "branch_type",
+        "compare_type",
+        "bool_one",
+        "execute_at",
+        "execute_in",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.lean": {
+      "theorems": [
+        "source",
+        "call_source",
+        "resolved",
+        "callee_lookup",
+        "unshadowed",
+        "call_ready_in",
+        "call_ready",
+        "helper_in",
+        "helper",
+        "leave_in",
+        "execute_in",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNameCheck.lean": {
+      "theorems": [
+        "variable_keys_checked"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen12.lean": {
+      "theorems": [
+        "seen12_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterSource.lean": {
+      "theorems": [
+        "writer_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataPointer.lean": {
+      "theorems": [
+        "source",
+        "cell_lookup",
+        "pointer_layout",
+        "table_value",
+        "pointer_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_pointer",
+        "width_value",
+        "width_eq8",
+        "width_ge4",
+        "temp_value",
+        "bool_int",
+        "execute",
+        "address",
+        "width"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriteTag19.lean": {
+      "theorems": [
+        "source",
+        "reader_source",
+        "address_value_bound",
+        "pointer_value_bound",
+        "pointer_value",
+        "tag_value_bound",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "tag_mask",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_bound",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedNativeEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderTailEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedPhysicalEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedWholeStoreEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerVectorPointerLoopEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddOperands.lean": {
+      "theorems": [
+        "selector6_executes",
+        "source_resolved",
+        "source_lookup",
+        "selector6",
+        "source",
+        "loopExit",
+        "rhs_run",
+        "setLhs_run",
+        "setTag_run",
+        "setOp_run",
+        "operands_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectors.lean": {
+      "theorems": [
+        "composite_lookup",
+        "layout_data",
+        "layout",
+        "call_ready",
+        "writeback",
+        "input_returns"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerScalarView.lean": {
+      "theorems": [
+        "field_names",
+        "borrowed_readback",
+        "flag_names",
+        "flag_cells",
+        "flags_readbacks",
+        "native_flags"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStackTags.lean": {
+      "theorems": [
+        "resources",
+        "store_run_at",
+        "store_row",
+        "run_rows",
+        "execute",
+        "from_vectors"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerStoreTag.lean": {
+      "theorems": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "resources",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen00.lean": {
+      "theorems": [
+        "seen0_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFrames.lean": {
+      "theorems": [
+        "frontier",
+        "access",
+        "caller",
+        "bound_frame",
+        "checked_bound",
+        "header_frame",
+        "header",
+        "table_frame",
+        "table_slots",
+        "cell_names",
+        "source_names",
+        "other_gpr",
+        "gpr10",
+        "pointers",
+        "checked_vector",
+        "vectors",
+        "borrowed",
+        "sp",
+        "flags"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTag20.lean": {
+      "theorems": [
+        "source",
+        "pointer_source",
+        "load_source",
+        "copy_source",
+        "store_source",
+        "updated_eq",
+        "pointer_step_bound",
+        "pointer_step",
+        "address_value",
+        "load_builtin",
+        "store_arguments",
+        "write",
+        "bound_frame",
+        "store_builtin",
+        "copy_step",
+        "advance",
+        "current_read",
+        "word_values",
+        "from_index"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigByte.lean": {
+      "theorems": [
+        "decoded",
+        "unchanged",
+        "notZR",
+        "notContext",
+        "execute",
+        "reference_step",
+        "at_site",
+        "frame",
+        "context"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerGPRSequence.lean": {
+      "theorems": [
+        "next_source",
+        "visit",
+        "run_from",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterOutcomes.lean": {
+      "theorems": [
+        "outcomes"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContext.lean": {
+      "theorems": [
+        "observation",
+        "register",
+        "paired"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerXDPReaderTag.lean": {
+      "theorems": [
+        "source",
+        "normal_source",
+        "inner_source",
+        "rootRest_source",
+        "slotRest_source",
+        "layout",
+        "root_step",
+        "slot_step",
+        "byte_step",
+        "read",
+        "tag_mask",
+        "select",
+        "leave",
+        "complete",
+        "kept",
+        "observations",
+        "choice_source",
+        "choice_loop",
+        "choice_body",
+        "choice_choose",
+        "source_choice",
+        "to_selected",
+        "input_kept",
+        "allocated_resources",
+        "invoke"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteRegisters.lean": {
+      "theorems": [
+        "native_other",
+        "represents"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedInitializers.lean": {
+      "theorems": [
+        "indices",
+        "store_row",
+        "initializer_store",
+        "run_rows",
+        "first_thirty",
+        "first_length",
+        "complete_rows",
+        "initialize_group",
+        "execute_framed"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFull.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectorPointerLoopSequence.lean": {
+      "theorems": [
+        "run_from",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigBhi.lean": {
+      "theorems": [
+        "decoded",
+        "unchanged",
+        "execute",
+        "reference_step",
+        "at_site",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLink.lean": {
+      "theorems": [
+        "lr_local",
+        "begin_link",
+        "preserves_other_locals",
+        "begin_allocated"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextWriteback.lean": {
+      "theorems": [
+        "abi_storage",
+        "writeback_at",
+        "writeback",
+        "execute_pair",
+        "from_entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataPointer.lean": {
+      "theorems": [
+        "source",
+        "cell_lookup",
+        "pointer_layout",
+        "table_value",
+        "pointer_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_pointer",
+        "width_value",
+        "width_eq8",
+        "width_ge4",
+        "temp_value",
+        "bool_int",
+        "execute",
+        "address",
+        "width"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedReturnOutcomes.lean": {
+      "theorems": [
+        "resume",
+        "cache_region"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers11.lean": {
+      "theorems": [
+        "number_chunk11_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterWord19.lean": {
+      "theorems": [
+        "source",
+        "fast_source",
+        "assignment_source",
+        "stack_lookup",
+        "field_offset",
+        "stack_layout",
+        "field_value_bound",
+        "field_value",
+        "shift_value",
+        "lhs_form",
+        "target",
+        "write",
+        "disjoint_frame",
+        "prior_word",
+        "prior_word16",
+        "bound_frame",
+        "execute",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondAll.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVEntryScalars.lean": {
+      "theorems": [
+        "modes",
+        "constants",
+        "resources",
+        "locals_separate",
+        "store_row",
+        "visit",
+        "execute",
+        "from_tags"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerXDPPointer.lean": {
+      "theorems": [
+        "native_context_pair",
+        "loop_source",
+        "body_source",
+        "tail_source",
+        "ordinary_source",
+        "read_source",
+        "root_rest_source",
+        "slot_rest_source",
+        "enter",
+        "cells_field",
+        "layout",
+        "root_step",
+        "slot_step",
+        "union_layout",
+        "word_step",
+        "read",
+        "finish",
+        "execute",
+        "selected_prefix",
+        "through_context"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZCall.lean": {
+      "theorems": [
+        "source",
+        "resolved",
+        "callee_lookup",
+        "branch_outside_chunk_0",
+        "branch_outside_chunk_1",
+        "branch_outside_chunk_2",
+        "branch_outside_chunk_3",
+        "branch_outside_chunk_4",
+        "branch_outside_chunk_5",
+        "branch_outside_chunk_6",
+        "branch_outside_chunk_7",
+        "branch_outside_chunk_8",
+        "branch_outside_chunk_9",
+        "branch_outside_chunk_10",
+        "branch_outside_chunk_11",
+        "branch_outside_chunk_12",
+        "branch_outside_cached",
+        "absent",
+        "unshadowed",
+        "ready",
+        "leave",
+        "execute",
+        "value"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerCB.lean": {
+      "theorems": [
+        "row_source",
+        "source",
+        "indices",
+        "store_row",
+        "run_rows",
+        "execute",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpBody.lean": {
+      "theorems": [
+        "firstEnv_facts",
+        "secondEnv_facts",
+        "mrtHeadEnv_facts",
+        "body_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers07.lean": {
+      "theorems": [
+        "number_chunk7_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterMask.lean": {
+      "theorems": [
+        "source",
+        "mask_source",
+        "ones_source",
+        "action_source",
+        "one_source",
+        "choice_source",
+        "width1",
+        "width2",
+        "width4",
+        "width8",
+        "ones_value",
+        "copy_ones",
+        "masked_value",
+        "aligned",
+        "int_one",
+        "bool_one",
+        "uint_zero",
+        "action_value",
+        "choice_true",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "true_value",
+        "false_value",
+        "w169",
+        "wvalue",
+        "i169",
+        "ivalue",
+        "v169",
+        "execute",
+        "temp_frame",
+        "values",
+        "write_and_advance",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteTagPrefix.lean": {
+      "theorems": [
+        "source",
+        "offset_run",
+        "enterSeq",
+        "skipSeq",
+        "add_source",
+        "execute_observed",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeSTRBytes.lean": {
+      "theorems": [
+        "wrap",
+        "distance",
+        "byte_memory",
+        "written_byte",
+        "separate",
+        "outside",
+        "view_outside",
+        "unwritten_byte"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextWidth.lean": {
+      "theorems": [
+        "source",
+        "enter",
+        "execute",
+        "value",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkTemps2.lean": {
+      "theorems": [
+        "temps_128_disjoint",
+        "temps_129_disjoint",
+        "temps_130_disjoint",
+        "temps_131_disjoint",
+        "temps_132_disjoint",
+        "temps_133_disjoint",
+        "temps_134_disjoint",
+        "temps_135_disjoint",
+        "temps_136_disjoint",
+        "temps_137_disjoint",
+        "temps_138_disjoint",
+        "temps_139_disjoint",
+        "temps_140_disjoint",
+        "temps_141_disjoint",
+        "temps_142_disjoint",
+        "temps_143_disjoint",
+        "temps_144_disjoint",
+        "temps_145_disjoint",
+        "temps_146_disjoint",
+        "temps_147_disjoint",
+        "temps_148_disjoint",
+        "temps_149_disjoint",
+        "temps_150_disjoint",
+        "temps_151_disjoint",
+        "temps_152_disjoint",
+        "temps_153_disjoint",
+        "temps_154_disjoint",
+        "temps_155_disjoint",
+        "temps_156_disjoint",
+        "temps_157_disjoint",
+        "temps_158_disjoint",
+        "temps_159_disjoint",
+        "temps_160_disjoint",
+        "temps_161_disjoint",
+        "temps_162_disjoint",
+        "temps_163_disjoint",
+        "temps_164_disjoint",
+        "temps_165_disjoint",
+        "temps_166_disjoint",
+        "temps_167_disjoint",
+        "temps_168_disjoint",
+        "temps_169_disjoint",
+        "temps_170_disjoint",
+        "temps_171_disjoint",
+        "temps_172_disjoint",
+        "temps_173_disjoint",
+        "temps_174_disjoint",
+        "temps_175_disjoint",
+        "temps_176_disjoint",
+        "temps_177_disjoint",
+        "temps_178_disjoint",
+        "temps_179_disjoint",
+        "temps_180_disjoint",
+        "temps_181_disjoint",
+        "temps_182_disjoint",
+        "temps_183_disjoint",
+        "temps_184_disjoint",
+        "temps_185_disjoint",
+        "temps_186_disjoint",
+        "temps_187_disjoint",
+        "temps_188_disjoint",
+        "temps_189_disjoint",
+        "temps_190_disjoint",
+        "temps_191_disjoint"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemOffset.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "yes_source",
+        "finish_source",
+        "flag",
+        "read0",
+        "read1",
+        "read2",
+        "read3",
+        "read4",
+        "read5",
+        "read6",
+        "read7",
+        "read8",
+        "read9",
+        "read10",
+        "read11",
+        "flat_read0",
+        "flat_read1",
+        "flat_read2",
+        "flat_read3",
+        "flat_read4",
+        "flat_read5",
+        "flat_read6",
+        "flat_read7",
+        "flat_read8",
+        "flat_read9",
+        "flat_read10",
+        "flat_read11",
+        "temp_type",
+        "condition_type",
+        "unsigned_true",
+        "int_value",
+        "zero_int",
+        "one_int",
+        "zero_long",
+        "bools",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigAdd.lean": {
+      "theorems": [
+        "decoded",
+        "unchanged",
+        "execute",
+        "native_step",
+        "reference_step",
+        "at_site",
+        "gprs",
+        "pc"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderSequence.lean": {
+      "theorems": [
+        "visit",
+        "run_from",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerContext.lean": {
+      "theorems": [
+        "first_stage",
+        "source",
+        "layout",
+        "abi_storage",
+        "resolved",
+        "callee_lookup",
+        "unshadowed",
+        "call_ready",
+        "pointer_writable",
+        "writeback",
+        "execute_pair"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterMask19.lean": {
+      "theorems": [
+        "source",
+        "mask_source",
+        "ones_source",
+        "action_source",
+        "choice_source",
+        "width1",
+        "width2",
+        "width4",
+        "width8",
+        "ones_value",
+        "copy_ones",
+        "masked_value",
+        "aligned",
+        "int_one",
+        "bool_one",
+        "uint_zero",
+        "action_value",
+        "choice_true",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "true_value",
+        "false_value",
+        "w169",
+        "wvalue",
+        "i169",
+        "ivalue",
+        "v169",
+        "execute",
+        "temp_frame",
+        "values",
+        "write_and_advance",
+        "from_address"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadSequence.lean": {
+      "theorems": [
+        "enterSeq",
+        "skipSeq",
+        "execute",
+        "value",
+        "width",
+        "fault"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterGuard19.lean": {
+      "theorems": [
+        "source",
+        "guard_source",
+        "branch_source",
+        "sp_source",
+        "abi_value",
+        "abi_eq",
+        "tag_false",
+        "select_ne",
+        "select_eq",
+        "select_one",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "prefix_stage",
+        "from_prefix"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerXDPReaderReturn.lean": {
+      "theorems": [
+        "source",
+        "suffix",
+        "free",
+        "exit",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerOperandGuard.lean": {
+      "theorems": [
+        "source",
+        "next_source",
+        "guard_source",
+        "condition_type",
+        "temp_type",
+        "condition_value_in",
+        "zero_value",
+        "temp_eval",
+        "literal_zero",
+        "bool_one",
+        "bool_zero",
+        "guard_execute_in",
+        "execute_in",
+        "condition_value",
+        "guard_execute",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTag19.lean": {
+      "theorems": [
+        "source",
+        "pointer_source",
+        "load_source",
+        "copy_source",
+        "store_source",
+        "updated_eq",
+        "previous_byte2",
+        "pointer_step_bound",
+        "pointer_step",
+        "address_value",
+        "load_builtin",
+        "store_arguments",
+        "write",
+        "bound_frame",
+        "store_builtin",
+        "copy_step",
+        "advance",
+        "current_read",
+        "word_values",
+        "word16_value",
+        "from_index"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopyPath.lean": {
+      "theorems": [
+        "source",
+        "condition_value",
+        "condition_type",
+        "bool_zero",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtSecondDone.lean": {
+      "theorems": [
+        "skipSeq",
+        "enterSeq",
+        "breakSeq",
+        "breakSwitch",
+        "set_run",
+        "loopExit",
+        "second_tag"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackVectorEntry.lean": {
+      "theorems": [
+        "stack_outside",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerStackTagEntry.lean": {
+      "theorems": [
+        "observers_outside",
+        "bound_frame",
+        "local_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddCalls.lean": {
+      "theorems": [
+        "read_resolved",
+        "read_lookup",
+        "call_into",
+        "source",
+        "enterSeq",
+        "skipSeq",
+        "seq_run",
+        "setWidth_run",
+        "readCall_source",
+        "setLhs_source",
+        "tagCall_source",
+        "setTag_source",
+        "args9",
+        "read_run",
+        "pointer_layout",
+        "tag_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeEntryContext.lean": {
+      "theorems": [
+        "steps",
+        "values",
+        "context",
+        "memory"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers03.lean": {
+      "theorems": [
+        "number_chunk3_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerGOTRegisters.lean": {
+      "theorems": [
+        "native_other",
+        "represents"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerPostindex.lean": {
+      "theorems": [
+        "source",
+        "condition_value",
+        "condition_type",
+        "zero_value",
+        "pp_value",
+        "nonzero_value",
+        "nonzero_type",
+        "bool_zero",
+        "execute",
+        "temp_frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMOVProgram.lean": {
+      "theorems": [
+        "linked_exists",
+        "linked_source",
+        "wellformed",
+        "caller_resolved",
+        "mov_resolved",
+        "pointer_resolved",
+        "tag_resolved",
+        "writer_resolved",
+        "width_resolved",
+        "caller_lookup",
+        "mov_lookup",
+        "pointer_lookup",
+        "tag_lookup",
+        "writer_lookup",
+        "width_lookup",
+        "selector"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackTableEntry.lean": {
+      "theorems": [
+        "stack_outside",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpDone.lean": {
+      "theorems": [
+        "enterSeq",
+        "skipSeq",
+        "frame",
+        "valid",
+        "writes_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextCall.lean": {
+      "theorems": [
+        "abi_lookup",
+        "abi_size",
+        "field_offset",
+        "cb_offset",
+        "layout",
+        "resolved",
+        "callee_lookup",
+        "unshadowed",
+        "call_ready_at",
+        "call_ready",
+        "from_entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderEntry.lean": {
+      "theorems": [
+        "observers_outside",
+        "bound_frame",
+        "local_frame",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPReaders.lean": {
+      "theorems": [
+        "gpr",
+        "pointers",
+        "checked_vector",
+        "vectors",
+        "borrowed",
+        "sp",
+        "flags"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSequence.lean": {
+      "theorems": [
+        "to_label24",
+        "labels_20_24"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerVectorPointerLoopSource.lean": {
+      "theorems": [
+        "source",
+        "index_declared",
+        "index_not_context",
+        "next_label",
+        "header_slots"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedEntrySPPrefix.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerResourceView.lean": {
+      "theorems": [
+        "source_readback",
+        "scalar_names",
+        "sp_lr_readbacks",
+        "default_names",
+        "default_values",
+        "base_readbacks"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerGOTWrite.lean": {
+      "theorems": [
+        "stores",
+        "access",
+        "frontier",
+        "bound_frame",
+        "helper",
+        "leave",
+        "readback",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextPrefix.lean": {
+      "theorems": [
+        "source_stages",
+        "context_temp",
+        "first_outcome",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedContextPrefix.lean": {
+      "theorems": [
+        "first_prefix",
+        "second_stage",
+        "finish_prefix",
+        "execute_from_body",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVVector.lean": {
+      "theorems": [
+        "layout_data",
+        "layout",
+        "array_size",
+        "resources",
+        "store",
+        "call_ready",
+        "writeback",
+        "input_returns"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVPrefix.lean": {
+      "theorems": [
+        "loop_source",
+        "source",
+        "body_source",
+        "pair_source",
+        "rest_source",
+        "yes_source",
+        "readers_source",
+        "unshadowed",
+        "width_ready",
+        "width_leave",
+        "path_ready",
+        "path_leave",
+        "pointer_ready",
+        "width_absent",
+        "path_absent",
+        "pointer_absent",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPFirstStoreFrame.lean": {
+      "theorems": [
+        "table_names",
+        "cell_names",
+        "scalar_names",
+        "bound_frame",
+        "table_frame",
+        "cell_frame",
+        "scalar_frame",
+        "abi_frame",
+        "selected_access",
+        "second_rights",
+        "reader19_inputs",
+        "sp_abi_inputs",
+        "word_reads",
+        "second_tag_read",
+        "byte2_zero",
+        "byte3_zero",
+        "second_tag_bytes"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVInitializers.lean": {
+      "theorems": [
+        "right_transport",
+        "indices",
+        "store_row",
+        "initializer_store",
+        "run_rows",
+        "first_thirty",
+        "first_length",
+        "complete_rows",
+        "initialize_group",
+        "execute_framed",
+        "from_chain"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterPayload.lean": {
+      "theorems": [
+        "source",
+        "statement_source",
+        "add_nonvolatile",
+        "globals_nonvolatile",
+        "symbols_source",
+        "transfer_nonvolatile",
+        "qualifiers",
+        "nonvolatile_symbols",
+        "nonvolatile",
+        "arguments_value_at",
+        "arguments_value",
+        "writable",
+        "write",
+        "bound_frame",
+        "word_value",
+        "builtin",
+        "advance",
+        "incoming_index",
+        "from_word"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderTailEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpValues.lean": {
+      "theorems": [
+        "rmb_bit",
+        "split16",
+        "values"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkVariableNames.lean": {
+      "theorems": [
+        "variable_names_source",
+        "nodup_of_numbers"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumberAssembly.lean": {
+      "theorems": [
+        "variable_numbers_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerGOTPair.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMergeSeed.lean": {
+      "theorems": [
+        "seed_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLR.lean": {
+      "theorems": [
+        "execute",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterAddress19.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "inner_source",
+        "offset_value",
+        "width_value",
+        "index_value",
+        "temp_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "index24",
+        "tag_index24"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperSetup.lean": {
+      "theorems": [
+        "temporary_separation",
+        "gpr_next",
+        "gpr_temps",
+        "flag_next",
+        "flag_temps",
+        "vector_next",
+        "vector_temps",
+        "reached_context",
+        "storage",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVGPR.lean": {
+      "theorems": [
+        "layout",
+        "resolved",
+        "callee_lookup",
+        "resources",
+        "stores",
+        "call_ready",
+        "writeback",
+        "literal_zero",
+        "input_returns"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHeaderTail.lean": {
+      "theorems": [
+        "layout",
+        "allocation_range",
+        "target_locations_bound",
+        "target_locations",
+        "bounds",
+        "disjoint",
+        "old_disjoint",
+        "store",
+        "visit",
+        "run_rows",
+        "execute",
+        "from_null"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpPayload.lean": {
+      "theorems": [
+        "payload0_stmt",
+        "payload1_stmt",
+        "payload_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterPayload.lean": {
+      "theorems": [
+        "source",
+        "statement_source",
+        "add_nonvolatile",
+        "globals_nonvolatile",
+        "symbols_source",
+        "transfer_nonvolatile",
+        "qualifiers",
+        "nonvolatile_symbols",
+        "nonvolatile",
+        "arguments_value_at",
+        "arguments_value",
+        "write",
+        "bound_frame",
+        "word_value",
+        "builtin",
+        "advance",
+        "from_unmaterialize"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge1.lean": {
+      "theorems": [
+        "state1_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers09.lean": {
+      "theorems": [
+        "number_chunk9_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackHelperEntry.lean": {
+      "theorems": [
+        "private_stack_outside",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkScalarFrame.lean": {
+      "theorems": [
+        "checked_bound",
+        "source_names",
+        "borrowed_form",
+        "borrowed",
+        "sp",
+        "flags"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerVectorSource.lean": {
+      "theorems": [
+        "source",
+        "first_source",
+        "chain",
+        "layout_data",
+        "layout",
+        "array_size",
+        "declared",
+        "storage",
+        "call_ready"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean": {
+      "theorems": [
+        "execute_in",
+        "execute",
+        "begin_allocated"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZRead.lean": {
+      "theorems": [
+        "resolved",
+        "callee_lookup",
+        "reader_outside_chunk_0",
+        "reader_outside_chunk_1",
+        "reader_outside_chunk_2",
+        "reader_outside_chunk_3",
+        "reader_outside_chunk_4",
+        "reader_outside_chunk_5",
+        "reader_outside_chunk_6",
+        "reader_outside_chunk_7",
+        "reader_outside_chunk_8",
+        "reader_outside_chunk_9",
+        "reader_outside_chunk_10",
+        "reader_outside_chunk_11",
+        "reader_outside_chunk_12",
+        "reader_outside_cached",
+        "absent",
+        "unshadowed",
+        "call_source",
+        "set_source",
+        "ready",
+        "helper",
+        "cast_sem",
+        "cast_value",
+        "leave",
+        "execute",
+        "value"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedWriter.lean": {
+      "theorems": [
+        "sp_readable",
+        "advance"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfScalarStore.lean": {
+      "theorems": [
+        "body_eq",
+        "source_layout",
+        "sp_offset",
+        "cells_offset",
+        "tags_offset",
+        "payload_offset",
+        "pointer_size",
+        "names",
+        "vars",
+        "params",
+        "result_type",
+        "slot_unsigned",
+        "guard_data",
+        "guards",
+        "cast_index_bits",
+        "tag_zero",
+        "eq_byte_uint",
+        "and_words",
+        "slot_offsets",
+        "add_slot",
+        "ptr_add_zero",
+        "ptr_literals",
+        "execute",
+        "execute_word"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen11.lean": {
+      "theorems": [
+        "seen11_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerWordBytes.lean": {
+      "theorems": [
+        "byte_repr",
+        "unsigned_shift",
+        "list_encoding",
+        "length_bytes",
+        "byte_at",
+        "encoded",
+        "encoded_byte",
+        "cell",
+        "byte_valid",
+        "decode_byte",
+        "load",
+        "tail"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVWrite.lean": {
+      "theorems": [
+        "layout",
+        "word_size",
+        "allocated",
+        "writable",
+        "write",
+        "finish",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVEntryInitializers.lean": {
+      "theorems": [
+        "store_right",
+        "callbacks",
+        "context_temp",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpComponent.lean": {
+      "theorems": []
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPPrefix.lean": {
+      "theorems": [
+        "source",
+        "call_ready_bound",
+        "call_ready",
+        "width_leave_bound",
+        "width_leave",
+        "width",
+        "dispatch_source",
+        "index_source",
+        "setup_source",
+        "temp_type",
+        "literal_type",
+        "cast_type",
+        "compare_type",
+        "temp_eval",
+        "literal_eval",
+        "index_compare",
+        "temp_compare",
+        "cast_one",
+        "bool_zero",
+        "dispatch",
+        "execute",
+        "values"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteWriterCall.lean": {
+      "theorems": [
+        "source",
+        "temp_value",
+        "bools",
+        "frame",
+        "gate_run",
+        "unshadowed",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpLabel24.lean": {
+      "theorems": [
+        "found",
+        "goto"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopyPath.lean": {
+      "theorems": [
+        "source",
+        "condition_value",
+        "condition_type",
+        "bool_zero",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterGuard.lean": {
+      "theorems": [
+        "source",
+        "guard_source",
+        "branch_source",
+        "sp_source",
+        "resources",
+        "abi_value",
+        "abi_eq",
+        "tag_false",
+        "select_ne",
+        "select_eq",
+        "select_one",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "prefix_stage",
+        "from_prefix",
+        "arm_true"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerADRPMOVGOTFragment.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSecondXdpPointer.lean": {
+      "theorems": [
+        "source",
+        "reg_value",
+        "eq32",
+        "lt31",
+        "cell_value",
+        "cell_lookup",
+        "pointer_layout",
+        "ptr_value",
+        "cast_pointer",
+        "pointer_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen08.lean": {
+      "theorems": [
+        "seen8_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers12.lean": {
+      "theorems": [
+        "number_chunk12_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeStackMemory.lean": {
+      "theorems": [
+        "transport",
+        "header_stack"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddLink.lean": {
+      "theorems": [
+        "post_gpr12",
+        "register12",
+        "native9",
+        "instruction_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkFrame.lean": {
+      "theorems": [
+        "other_blocks",
+        "bound_frame",
+        "cell_names",
+        "cell_frame",
+        "table_frame",
+        "table_slots"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackHeaderEntry.lean": {
+      "theorems": [
+        "private_stack_outside",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackReturnEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSP19.lean": {
+      "theorems": [
+        "source",
+        "sp_value",
+        "pointer_type",
+        "temp_type",
+        "constant_eq",
+        "zero_value",
+        "source_value",
+        "pointer_false",
+        "binop_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_prefix"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackContextEntry.lean": {
+      "theorems": [
+        "private_stack_outside",
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedABIBase.lean": {
+      "theorems": [
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPScalar20.lean": {
+      "theorems": [
+        "source",
+        "body_source",
+        "temp_value",
+        "temp_type",
+        "compare_type",
+        "selector_false",
+        "cast_zero",
+        "stack_false",
+        "return_false",
+        "pair_value",
+        "pair_false",
+        "bool_zero",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_readers"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedGPR.lean": {
+      "theorems": [
+        "layout",
+        "callee_lookup",
+        "unshadowed",
+        "call_ready",
+        "writeback",
+        "memory_literal_zero",
+        "memory_input_returns",
+        "input_returns",
+        "literal_zero"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigHalf.lean": {
+      "theorems": [
+        "decoded",
+        "unchanged",
+        "notZR",
+        "execute",
+        "reference_step",
+        "at_site",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSPInitializer.lean": {
+      "theorems": [
+        "temp_frame",
+        "execute",
+        "after_vectors"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataRoute.lean": {
+      "theorems": [
+        "source",
+        "guards_run",
+        "preupdate_run",
+        "offset_run",
+        "enterSeq",
+        "skipSeq",
+        "add_source",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataTag.lean": {
+      "theorems": [
+        "source",
+        "tag_source",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "temp_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "binop_type",
+        "temp_type",
+        "bools",
+        "tag_run",
+        "frame651",
+        "frame650",
+        "frame649",
+        "eq_literal",
+        "tag_eq4",
+        "tag_eq1",
+        "tag_eq7",
+        "three",
+        "cast_three",
+        "bool_literal",
+        "selector_run",
+        "byte_read",
+        "byte_bool",
+        "abi_values",
+        "abi_compare",
+        "tag_cast_eq1",
+        "literal_zero",
+        "source_run",
+        "execute",
+        "value"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpLabel28.lean": {
+      "theorems": [
+        "found",
+        "goto",
+        "fall"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterGuard.lean": {
+      "theorems": [
+        "source",
+        "guard_source",
+        "branch_source",
+        "sp_source",
+        "resources",
+        "abi_value",
+        "abi_eq",
+        "tag_false",
+        "select_ne",
+        "select_eq",
+        "select_one",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance",
+        "arm_true"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteWrite.lean": {
+      "theorems": [
+        "stores",
+        "access",
+        "frontier",
+        "bound_frame",
+        "helper",
+        "leave",
+        "readback",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpLabel30.lean": {
+      "theorems": [
+        "found",
+        "goto",
+        "fall"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigLdp.lean": {
+      "theorems": [
+        "decoded",
+        "unchanged",
+        "ordinary",
+        "execute_split",
+        "execute_single",
+        "native",
+        "reference_step",
+        "at_site",
+        "read_fields",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreFrames.lean": {
+      "theorems": [
+        "frontier",
+        "access",
+        "caller",
+        "bound_frame",
+        "checked_bound",
+        "header_frame",
+        "header",
+        "table_frame",
+        "table_slots",
+        "cell_names",
+        "source_names"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeContextPair.lean": {
+      "theorems": [
+        "decoded",
+        "execute_split",
+        "execute_single",
+        "checked_dispatch",
+        "reference_step",
+        "fetched",
+        "at_context",
+        "read_fields",
+        "frame",
+        "values"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVFlags.lean": {
+      "theorems": [
+        "resources",
+        "store",
+        "call_ready",
+        "writeback",
+        "input_returns",
+        "input_visit",
+        "visit_run",
+        "chain_run",
+        "visit_initialized",
+        "chain_initialized",
+        "first_source",
+        "last_source",
+        "whole",
+        "after_tables"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderTailValues.lean": {
+      "theorems": [
+        "union_members",
+        "offsets_generic",
+        "union_lookup",
+        "union_layout",
+        "eval_environment",
+        "source_values"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigCmp.lean": {
+      "theorems": [
+        "decoded",
+        "unchanged",
+        "execute",
+        "native_step",
+        "reference_step",
+        "at_site",
+        "registers",
+        "pc"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen03.lean": {
+      "theorems": [
+        "seen3_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderVectorNullEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVABIBase.lean": {
+      "theorems": [
+        "resources",
+        "abi_value_at",
+        "execute",
+        "from_helper"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerStackTags.lean": {
+      "theorems": [
+        "stack_tags_source",
+        "stack_tag_offsets",
+        "stack_tag_local",
+        "stack_tag_write",
+        "run_stack_tags",
+        "stack_tags_initialized_body",
+        "stack_tags_initialized_bound",
+        "sp_zero_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeContextMOV.lean": {
+      "theorems": [
+        "decoded",
+        "execute",
+        "reference_step",
+        "at_site",
+        "frame",
+        "context"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadHead.lean": {
+      "theorems": [
+        "source",
+        "mbo_run",
+        "mbo_value",
+        "mbo_width",
+        "setOff_run",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "tag_run",
+        "src_run"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerNativeMemory.lean": {
+      "theorems": [
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerStoreFrames.lean": {
+      "theorems": [
+        "frontier",
+        "access",
+        "caller",
+        "bound_frame",
+        "checked_bound",
+        "header_frame",
+        "header",
+        "table_frame",
+        "table_slots",
+        "cell_names",
+        "source_names"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedTableWrites.lean": {
+      "theorems": [
+        "pointer_location",
+        "execute_pair",
+        "cells_separate",
+        "guard_values",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerVectorPointerLoopSequence.lean": {
+      "theorems": [
+        "run_from",
+        "execute"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedContextEntry.lean": {
+      "theorems": [
+        "entry"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreSuccessor.lean": {
+      "theorems": [
+        "source",
+        "condition_value",
+        "condition_type",
+        "zero_value",
+        "pp_value",
+        "nonzero_value",
+        "nonzero_type",
+        "bool_zero",
+        "execute",
+        "temp_frame",
+        "break_source",
+        "leave",
+        "finish",
+        "from_tail"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers04.lean": {
+      "theorems": [
+        "number_chunk4_source"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfValue.lean": {
+      "theorems": [
+        "decoded",
+        "masked",
+        "native"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean": {
+      "theorems": [
+        "source",
+        "enter",
+        "absent",
+        "unshadowed",
+        "execute",
+        "value",
+        "frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderVectorNullMemory.lean": {
+      "theorems": [
+        "store",
+        "visit",
+        "named_frame"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPSource.lean": {
+      "theorems": [
+        "source",
+        "width_ready_bound",
+        "width_leave_bound",
+        "width_bound",
+        "width",
+        "tags",
+        "symbol_found",
+        "symbol_lookup",
+        "global_outside_chunk_0",
+        "global_outside_chunk_1",
+        "global_outside_chunk_2",
+        "global_outside_chunk_3",
+        "global_outside_chunk_4",
+        "global_outside_chunk_5",
+        "global_outside_chunk_6",
+        "global_outside_chunk_7",
+        "global_outside_chunk_8",
+        "global_outside_chunk_9",
+        "global_outside_chunk_10",
+        "global_outside_chunk_11",
+        "global_outside_chunk_12",
+        "global_outside_cached",
+        "global_outside",
+        "global_unshadowed",
+        "unshadowed",
+        "call_form",
+        "call_ready_bound",
+        "call_ready"
+      ]
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFault.lean": {
+      "theorems": [
+        "input_outside_chunk_0",
+        "input_outside_chunk_1",
+        "input_outside_chunk_2",
+        "input_outside_chunk_3",
+        "input_outside_chunk_4",
+        "input_outside_chunk_5",
+        "input_outside_chunk_6",
+        "input_outside_chunk_7",
+        "input_outside_chunk_8",
+        "input_outside_chunk_9",
+        "input_outside_chunk_10",
+        "input_outside_chunk_11",
+        "input_outside_chunk_12",
+        "input_outside_cached",
+        "absent",
+        "pointer_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "field_value",
+        "eq6",
+        "temp_value",
+        "cast_pointer",
+        "bools",
+        "initial_tag",
+        "bool_byte",
+        "bool_int",
+        "bool_int_literal",
+        "eq0",
+        "eq1",
+        "frame13607",
+        "frame626",
+        "frame627",
+        "frame628",
+        "frame629",
+        "initial_fault",
+        "neq4",
+        "neq7",
+        "not_cast_zero",
+        "not_zero",
+        "unshadowed",
+        "xdp_value",
+        "execute",
+        "from_got"
+      ]
+    }
+  }
+}
