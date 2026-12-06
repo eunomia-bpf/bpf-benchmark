@@ -1,0 +1,63 @@
+
+/workspaces/kprog-raw/arange134/gen/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/trusted_arm64.proof.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000003420 <generic_retkprobe_event+0x3420>:
+    3420:	9101e3e0 	add	x0, sp, #0x78
+    3424:	52800201 	mov	w1, #0x10                  	// #16
+    3428:	94000000 	bl	0 <bpf_probe_read_user>
+    342c:	37f81860 	tbnz	w0, #31, 3738 <generic_retkprobe_event+0x3738>
+    3430:	f94043e8 	ldr	x8, [sp, #128]
+    3434:	14000011 	b	3478 <generic_retkprobe_event+0x3478>
+    3438:	b8684849 	ldr	w9, [x2, w8, uxtw]
+    343c:	b8284809 	str	w9, [x0, w8, uxtw]
+    3440:	321e0108 	orr	w8, w8, #0x4
+    3444:	360ffd57 	tbz	w23, #1, 33ec <generic_retkprobe_event+0x33ec>
+    3448:	78684849 	ldrh	w9, [x2, w8, uxtw]
+    344c:	78284809 	strh	w9, [x0, w8, uxtw]
+    3450:	11000908 	add	w8, w8, #0x2
+    3454:	3707fcf7 	tbnz	w23, #0, 33f0 <generic_retkprobe_event+0x33f0>
+    3458:	17ffffe8 	b	33f8 <generic_retkprobe_event+0x33f8>
+    345c:	528000bb 	mov	w27, #0x5                   	// #5
+    3460:	14000072 	b	3628 <generic_retkprobe_event+0x3628>
+    3464:	b6f816a2 	tbz	x2, #63, 3738 <generic_retkprobe_event+0x3738>
+    3468:	f9400048 	ldr	x8, [x2]
+    346c:	f9003fe8 	str	x8, [sp, #120]
+    3470:	f9400448 	ldr	x8, [x2, #8]
+    3474:	f90043e8 	str	x8, [sp, #128]
+    3478:	eb1c011f 	cmp	x8, x28
+    347c:	9a9c3109 	csel	x9, x8, x28, cc	// cc = lo, ul, last
+    3480:	f100039f 	cmp	x28, #0x0
+    3484:	9a890118 	csel	x24, x8, x9, eq	// eq = none
+    3488:	f90017e9 	str	x9, [sp, #40]
+    348c:	f13ffb1f 	cmp	x24, #0xffe
+    3490:	54fed368 	b.hi	efc <generic_retkprobe_event+0xefc>  // b.pmore
+    3494:	f9401be9 	ldr	x9, [sp, #48]
+    3498:	f9403fe2 	ldr	x2, [sp, #120]
+    349c:	8b1902f7 	add	x23, x23, x25
+    34a0:	924036e8 	and	x8, x23, #0x3fff
+    34a4:	8b080120 	add	x0, x9, x8
+    34a8:	b6f80142 	tbz	x2, #63, 34d0 <generic_retkprobe_event+0x34d0>
+    34ac:	b6f81402 	tbz	x2, #63, 372c <generic_retkprobe_event+0x372c>
+    34b0:	7100231f 	cmp	w24, #0x8
+    34b4:	54000222 	b.cs	34f8 <generic_retkprobe_event+0x34f8>  // b.hs, b.nlast
+    34b8:	2a1f03e8 	mov	w8, wzr
+    34bc:	14000017 	b	3518 <generic_retkprobe_event+0x3518>
+    34c0:	528000db 	mov	w27, #0x6                   	// #6
+    34c4:	14000059 	b	3628 <generic_retkprobe_event+0x3628>
+    34c8:	528000fb 	mov	w27, #0x7                   	// #7
+    34cc:	14000057 	b	3628 <generic_retkprobe_event+0x3628>
+    34d0:	2a1803e1 	mov	w1, w24
+    34d4:	94000000 	bl	0 <bpf_probe_read_user>
+    34d8:	36f802a0 	tbz	w0, #31, 352c <generic_retkprobe_event+0x352c>
+    34dc:	14000097 	b	3738 <generic_retkprobe_event+0x3738>
+    34e0:	5280011b 	mov	w27, #0x8                   	// #8
+    34e4:	14000051 	b	3628 <generic_retkprobe_event+0x3628>
+    34e8:	5280013b 	mov	w27, #0x9                   	// #9
+    34ec:	1400004f 	b	3628 <generic_retkprobe_event+0x3628>
+    34f0:	5280015b 	mov	w27, #0xa                   	// #10
+    34f4:	1400004d 	b	3628 <generic_retkprobe_event+0x3628>
+    34f8:	2a1f03e9 	mov	w9, wzr
+    34fc:	f8694848 	ldr	x8, [x2, w9, uxtw]

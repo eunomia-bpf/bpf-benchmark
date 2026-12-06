@@ -1,0 +1,56 @@
+
+/workspaces/kprog-raw/arange134/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.proof.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000a60 <generic_kprobe_process_event+0xa60>:
+     a60:	aa1f03e8 	mov	x8, xzr
+     a64:	f9000d3f 	str	xzr, [x9, #24]
+     a68:	f9404fe9 	ldr	x9, [sp, #152]
+     a6c:	eb08013f 	cmp	x9, x8
+     a70:	54000e60 	b.eq	c3c <generic_kprobe_process_event+0xc3c>  // b.none
+     a74:	b10062a2 	adds	x2, x21, #0x18
+     a78:	54fff5e5 	b.pl	934 <generic_kprobe_process_event+0x934>  // b.nfrst
+     a7c:	b6f80082 	tbz	x2, #63, a8c <generic_kprobe_process_event+0xa8c>
+     a80:	f9400048 	ldr	x8, [x2]
+     a84:	f90047e8 	str	x8, [sp, #136]
+     a88:	17ffffae 	b	940 <generic_kprobe_process_event+0x940>
+     a8c:	f90047ff 	str	xzr, [sp, #136]
+     a90:	17ffffac 	b	940 <generic_kprobe_process_event+0x940>
+     a94:	9102e3e8 	add	x8, sp, #0xb8
+     a98:	f900011f 	str	xzr, [x8]
+     a9c:	b1008322 	adds	x2, x25, #0x20
+     aa0:	54000105 	b.pl	ac0 <generic_kprobe_process_event+0xac0>  // b.nfrst
+     aa4:	b6f801a2 	tbz	x2, #63, ad8 <generic_kprobe_process_event+0xad8>
+     aa8:	9102e3e9 	add	x9, sp, #0xb8
+     aac:	f9400048 	ldr	x8, [x2]
+     ab0:	f9000528 	str	x8, [x9, #8]
+     ab4:	f9400448 	ldr	x8, [x2, #8]
+     ab8:	f9000928 	str	x8, [x9, #16]
+     abc:	1400000a 	b	ae4 <generic_kprobe_process_event+0xae4>
+     ac0:	910303e0 	add	x0, sp, #0xc0
+     ac4:	52800201 	mov	w1, #0x10                  	// #16
+     ac8:	94000000 	bl	0 <bpf_probe_read_user>
+     acc:	9102e3e8 	add	x8, sp, #0xb8
+     ad0:	f9400908 	ldr	x8, [x8, #16]
+     ad4:	14000004 	b	ae4 <generic_kprobe_process_event+0xae4>
+     ad8:	9102e3e9 	add	x9, sp, #0xb8
+     adc:	aa1f03e8 	mov	x8, xzr
+     ae0:	a900fd3f 	stp	xzr, xzr, [x9, #8]
+     ae4:	b940c7f5 	ldr	w21, [sp, #196]
+     ae8:	f94043ea 	ldr	x10, [sp, #128]
+     aec:	f94053e9 	ldr	x9, [sp, #160]
+     af0:	cb0a012c 	sub	x12, x9, x10
+     af4:	b940abf8 	ldr	w24, [sp, #168]
+     af8:	6b1802a9 	subs	w9, w21, w24
+     afc:	1a8933eb 	csel	w11, wzr, w9, cc	// cc = lo, ul, last
+     b00:	6b15031f 	cmp	w24, w21
+     b04:	1a953309 	csel	w9, w24, w21, cc	// cc = lo, ul, last
+     b08:	1a89952d 	cinc	w13, w9, hi	// hi = pmore
+     b0c:	4b0d030e 	sub	w14, w24, w13
+     b10:	eb0d018c 	subs	x12, x12, x13
+     b14:	b900abee 	str	w14, [sp, #168]
+     b18:	54000963 	b.cc	c44 <generic_kprobe_process_event+0xc44>  // b.lo, b.ul, b.last
+     b1c:	f13ffd9f 	cmp	x12, #0xfff
+     b20:	54000928 	b.hi	c44 <generic_kprobe_process_event+0xc44>  // b.pmore
