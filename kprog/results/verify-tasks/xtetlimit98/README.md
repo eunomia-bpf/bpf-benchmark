@@ -1,4 +1,4 @@
-Deferred cursor observer: signatures and indexed verdicts
+Cursor reconstruction at the next observer: signatures and indexed verdicts
 
 xtetlimit98 completed the measured cursor-signature step; no named acceptance gained.
 Saved production candidate, not landed: 17634e2119 Delay affine cursor reconstruction until its next observer (+1748/-52 across eight production/proof files and freeze evidence, restoring e07fe17978; the new observer change over it is +35/-2).

@@ -1,4 +1,4 @@
-Measured cursor reconstruction and deferred observer candidate
+Measured cursor reconstruction and next-observer candidate
 
 The retained post-13aOPX B from c8ed5f5ae4 remains refused at processing 16,777,217, first stop B37458, frame 504 B. The xtetlimit97 capture completed at 2026-12-06T11:43:38Z. This task reads that capture; it starts no second capture and no ordinary reload of that B.
 
