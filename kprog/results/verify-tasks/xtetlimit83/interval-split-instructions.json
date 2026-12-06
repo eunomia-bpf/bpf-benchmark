@@ -1,0 +1,62 @@
+[
+  {
+    "B": 34255,
+    "instruction": "34255:\tae 56 02 ff 00 00 00 00\tif w6 < w5 goto -0xfe <LBB0_10421>",
+    "P": "0x2224",
+    "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);"
+  },
+  {
+    "B": 34256,
+    "instruction": "34256:\t05 00 f3 fe 00 00 00 00\tgoto -0x10d <LBB0_10415>",
+    "P": "0x2224",
+    "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);"
+  },
+  {
+    "B": 34257,
+    "instruction": "34257:\tb7 02 00 00 00 00 00 00\tr2 = 0x0",
+    "P": "0x2224",
+    "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);"
+  },
+  {
+    "B": 34258,
+    "instruction": "34258:\t61 a1 98 fe 00 00 00 00\tr1 = *(u32 *)(r10 - 0x168)",
+    "P": "0x223c",
+    "source": "\tX86_SIM_X86_JCC(X86_CC_A, 0x223c, 0x2248, x86_l_2248);"
+  },
+  {
+    "B": 34259,
+    "instruction": "34259:\t26 01 48 01 e8 03 00 00\tif w1 > 0x3e8 goto +0x148 <LBB0_10582>",
+    "P": "0x223c",
+    "source": "\tX86_SIM_X86_JCC(X86_CC_A, 0x223c, 0x2248, x86_l_2248);"
+  },
+  {
+    "B": 34260,
+    "instruction": "34260:\t61 a1 98 fe 00 00 00 00\tr1 = *(u32 *)(r10 - 0x168)",
+    "P": "0x223e",
+    "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDX, X86_R15, X86_WIDTH_32, 0, 0);"
+  },
+  {
+    "B": 34261,
+    "instruction": "34261:\tbc 11 00 00 00 00 00 00\tw1 = w1",
+    "P": "0x223e",
+    "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDX, X86_R15, X86_WIDTH_32, 0, 0);"
+  },
+  {
+    "B": 34262,
+    "instruction": "34262:\t77 01 00 00 02 00 00 00\tr1 >>= 0x2",
+    "P": null,
+    "source": "    __asm__(\"%0 >>= 2\\n\\t%0 <<= 2\" : \"+r\"(word));"
+  },
+  {
+    "B": 34263,
+    "instruction": "34263:\t67 01 00 00 02 00 00 00\tr1 <<= 0x2",
+    "P": null,
+    "source": "    __asm__(\"%0 >>= 2\\n\\t%0 <<= 2\" : \"+r\"(word));"
+  },
+  {
+    "B": 35421,
+    "instruction": "35421:\t26 03 46 01 e8 03 00 00\tif w3 > 0x3e8 goto +0x146 <LBB0_10924>",
+    "P": "0x2321",
+    "source": "\tX86_SIM_X86_JCC(X86_CC_A, 0x2321, 0x232b, x86_l_232b);"
+  }
+]

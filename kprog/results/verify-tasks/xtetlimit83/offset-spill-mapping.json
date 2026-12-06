@@ -1,0 +1,26 @@
+[
+  {
+    "B": 33808,
+    "instruction": "33808:\t63 1a 98 fe 00 00 00 00\t*(u32 *)(r10 - 0x168) = r1",
+    "P": "0x21f1",
+    "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_R15, X86_R10, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 12ULL);"
+  },
+  {
+    "B": 34258,
+    "instruction": "34258:\t61 a1 98 fe 00 00 00 00\tr1 = *(u32 *)(r10 - 0x168)",
+    "P": "0x223c",
+    "source": "\tX86_SIM_X86_JCC(X86_CC_A, 0x223c, 0x2248, x86_l_2248);"
+  },
+  {
+    "B": 34260,
+    "instruction": "34260:\t61 a1 98 fe 00 00 00 00\tr1 = *(u32 *)(r10 - 0x168)",
+    "P": "0x223e",
+    "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDX, X86_R15, X86_WIDTH_32, 0, 0);"
+  },
+  {
+    "B": 35881,
+    "instruction": "35881:\t61 a1 98 fe 00 00 00 00\tr1 = *(u32 *)(r10 - 0x168)",
+    "P": null,
+    "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);"
+  }
+]

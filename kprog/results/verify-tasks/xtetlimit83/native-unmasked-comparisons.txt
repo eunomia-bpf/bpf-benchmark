@@ -1,0 +1,16 @@
+    222e:	e9 1a 01 00 00       	jmp    234d <generic_kprobe_process_filter+0x234d>
+    2233:	31 f6                	xor    esi,esi
+    2235:	41 81 ff e8 03 00 00 	cmp    r15d,0x3e8
+    223c:	77 0a                	ja     2248 <generic_kprobe_process_filter+0x2248>
+    223e:	44 89 fa             	mov    edx,r15d
+    2241:	83 e2 fc             	and    edx,0xfffffffc
+    2244:	41 8b 34 11          	mov    esi,DWORD PTR [r9+rdx*1]
+    2248:	41 8b 54 8e 20       	mov    edx,DWORD PTR [r14+rcx*4+0x20]
+    224d:	48 ff c8             	dec    rax
+    2314:	41 83 c2 18          	add    r10d,0x18
+    2318:	31 c0                	xor    eax,eax
+    231a:	41 81 fa e8 03 00 00 	cmp    r10d,0x3e8
+    2321:	77 08                	ja     232b <generic_kprobe_process_filter+0x232b>
+    2323:	41 83 e2 fc          	and    r10d,0xfffffffc
+    2327:	43 8b 04 11          	mov    eax,DWORD PTR [r9+r10*1]
+    232b:	41 83 fd 05          	cmp    r13d,0x5

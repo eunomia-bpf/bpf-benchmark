@@ -1,0 +1,438 @@
+{
+  "request": "post-13aOPX",
+  "source_commit": "5fc9d038a101ec447fc6ee654b20b9665c11dff2",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "input": "/workspaces/kprog-raw/xtetlimit82/diagnostic/full-state.log.gz",
+  "input_sha256": "5af3f13becfb35f418f007d12bc85a823eecd1262192921847e772043bc5b20d",
+  "class_definition": "Per instruction post-state annotation strings, removing scalar id only; edge states kept separately. No inference for registers omitted by the checker.",
+  "instructions": [
+    {
+      "B": 33669,
+      "visits": 5557,
+      "instruction": "33669: (07) r8 += 1",
+      "class_counts": {
+        "R8": 8
+      }
+    },
+    {
+      "B": 33670,
+      "visits": 5174,
+      "instruction": "33670: (55) if r8 != 0x1 goto pc-4",
+      "class_counts": {}
+    },
+    {
+      "B": 33671,
+      "visits": 1581,
+      "instruction": "33671: (05) goto pc+2219",
+      "class_counts": {}
+    },
+    {
+      "B": 33672,
+      "visits": 1947,
+      "instruction": "33672: (bc) w6 = w3",
+      "class_counts": {
+        "R3": 163,
+        "R6": 163
+      }
+    },
+    {
+      "B": 33673,
+      "visits": 1947,
+      "instruction": "33673: (7b) *(u64 *)(r10 -328) = r6",
+      "class_counts": {
+        "R6": 163,
+        "R10": 1,
+        "fp-328": 163
+      }
+    },
+    {
+      "B": 33674,
+      "visits": 1947,
+      "instruction": "33674: (bc) w6 = w6",
+      "class_counts": {
+        "R6": 163
+      }
+    },
+    {
+      "B": 33675,
+      "visits": 1947,
+      "instruction": "33675: (54) w6 &= 1023",
+      "class_counts": {
+        "R6": 6
+      }
+    },
+    {
+      "B": 33676,
+      "visits": 1947,
+      "instruction": "33676: (bc) w6 = w6",
+      "class_counts": {
+        "R6": 6
+      }
+    },
+    {
+      "B": 33808,
+      "visits": 1069,
+      "instruction": "33808: (63) *(u32 *)(r10 -360) = r1",
+      "class_counts": {
+        "R1": 107,
+        "R10": 1,
+        "fp-360": 107
+      }
+    },
+    {
+      "B": 34258,
+      "visits": 920,
+      "instruction": "34258: (61) r1 = *(u32 *)(r10 -360)",
+      "class_counts": {
+        "R1": 106,
+        "R10": 1,
+        "fp-360": 106
+      }
+    },
+    {
+      "B": 34259,
+      "visits": 855,
+      "instruction": "34259: (26) if w1 > 0x3e8 goto pc+328",
+      "class_counts": {
+        "R1": 8,
+        "fp-360": 8
+      }
+    },
+    {
+      "B": 34260,
+      "visits": 235,
+      "instruction": "34260: (61) r1 = *(u32 *)(r10 -360)",
+      "class_counts": {
+        "R1": 8,
+        "R10": 1,
+        "fp-360": 8
+      }
+    },
+    {
+      "B": 35872,
+      "visits": 3486,
+      "instruction": "35872: (bf) r3 = r4",
+      "class_counts": {
+        "R3": 3,
+        "R4": 3
+      }
+    },
+    {
+      "B": 35873,
+      "visits": 3486,
+      "instruction": "35873: (1f) r7 -= r3",
+      "class_counts": {
+        "R3": 3,
+        "R7": 3
+      }
+    },
+    {
+      "B": 35874,
+      "visits": 3486,
+      "instruction": "35874: (1f) r7 -= r3",
+      "class_counts": {
+        "R3": 3,
+        "R7": 3
+      }
+    },
+    {
+      "B": 35875,
+      "visits": 3486,
+      "instruction": "35875: (1f) r7 -= r3",
+      "class_counts": {
+        "R3": 3,
+        "R7": 3
+      }
+    },
+    {
+      "B": 35876,
+      "visits": 3486,
+      "instruction": "35876: (1f) r7 -= r3",
+      "class_counts": {
+        "R3": 3,
+        "R7": 3
+      }
+    },
+    {
+      "B": 35877,
+      "visits": 3486,
+      "instruction": "35877: (bc) w7 = w7",
+      "class_counts": {
+        "R7": 2
+      }
+    },
+    {
+      "B": 35878,
+      "visits": 3486,
+      "instruction": "35878: (64) w3 <<= 2",
+      "class_counts": {
+        "R3": 3
+      }
+    },
+    {
+      "B": 35879,
+      "visits": 3486,
+      "instruction": "35879: (54) w3 &= 28",
+      "class_counts": {
+        "R3": 3
+      }
+    },
+    {
+      "B": 35880,
+      "visits": 3486,
+      "instruction": "35880: (bc) w3 = w3",
+      "class_counts": {
+        "R3": 3
+      }
+    },
+    {
+      "B": 35881,
+      "visits": 3486,
+      "instruction": "35881: (61) r1 = *(u32 *)(r10 -360)",
+      "class_counts": {
+        "R1": 128,
+        "R10": 1,
+        "fp-360": 128
+      }
+    },
+    {
+      "B": 35882,
+      "visits": 3486,
+      "instruction": "35882: (0c) w3 += w1",
+      "class_counts": {
+        "R1": 128,
+        "R3": 206
+      }
+    },
+    {
+      "B": 35883,
+      "visits": 3486,
+      "instruction": "35883: (bc) w3 = w3",
+      "class_counts": {
+        "R3": 206
+      }
+    },
+    {
+      "B": 35884,
+      "visits": 3486,
+      "instruction": "35884: (04) w7 += -12",
+      "class_counts": {
+        "R7": 2
+      }
+    },
+    {
+      "B": 35885,
+      "visits": 3486,
+      "instruction": "35885: (bc) w7 = w7",
+      "class_counts": {
+        "R7": 1
+      }
+    },
+    {
+      "B": 35886,
+      "visits": 3486,
+      "instruction": "35886: (bc) w3 = w3",
+      "class_counts": {
+        "R3": 206
+      }
+    },
+    {
+      "B": 35887,
+      "visits": 3486,
+      "instruction": "35887: (bf) r1 = r8",
+      "class_counts": {
+        "R1": 9,
+        "R8": 9
+      }
+    },
+    {
+      "B": 35888,
+      "visits": 3486,
+      "instruction": "35888: (87) r1 = -r1",
+      "class_counts": {
+        "R1": 9
+      }
+    },
+    {
+      "B": 35889,
+      "visits": 3486,
+      "instruction": "35889: (bf) r0 = r5",
+      "class_counts": {
+        "R0": 1,
+        "R5": 1
+      }
+    },
+    {
+      "B": 35890,
+      "visits": 3155,
+      "instruction": "35890: (55) if r8 != 0x0 goto pc-2226",
+      "class_counts": {}
+    },
+    {
+      "B": 35891,
+      "visits": 1293,
+      "instruction": "35891: (bc) w1 = w3",
+      "class_counts": {
+        "R1": 200,
+        "R3": 200
+      }
+    },
+    {
+      "B": 35892,
+      "visits": 1292,
+      "instruction": "35892: (bc) w1 = w1",
+      "class_counts": {
+        "R1": 200
+      }
+    },
+    {
+      "B": 35893,
+      "visits": 1292,
+      "instruction": "35893: (54) w1 &= 1023",
+      "class_counts": {
+        "R1": 6
+      }
+    },
+    {
+      "B": 35894,
+      "visits": 1292,
+      "instruction": "35894: (b4) w2 = 1",
+      "class_counts": {
+        "R2": 1
+      }
+    },
+    {
+      "B": 35895,
+      "visits": 946,
+      "instruction": "35895: (16) if w1 == 0x0 goto pc+1",
+      "class_counts": {
+        "R1": 6
+      }
+    },
+    {
+      "B": 35896,
+      "visits": 946,
+      "instruction": "35896: (b4) w2 = 0",
+      "class_counts": {
+        "R2": 1
+      }
+    },
+    {
+      "B": 35897,
+      "visits": 1790,
+      "instruction": "35897: (bc) w1 = w1",
+      "class_counts": {
+        "R1": 7
+      }
+    },
+    {
+      "B": 35898,
+      "visits": 1790,
+      "instruction": "35898: (7b) *(u64 *)(r10 -496) = r3",
+      "class_counts": {
+        "R3": 192,
+        "R10": 1,
+        "fp-496": 192
+      }
+    },
+    {
+      "B": 35899,
+      "visits": 1790,
+      "instruction": "35899: (bc) w6 = w3",
+      "class_counts": {
+        "R3": 192,
+        "R6": 192
+      }
+    },
+    {
+      "B": 35900,
+      "visits": 1790,
+      "instruction": "35900: (04) w6 += 4",
+      "class_counts": {
+        "R6": 192
+      }
+    }
+  ],
+  "edges": [
+    {
+      "edge": "33667->33672",
+      "visits": 2078,
+      "class_counts": {
+        "R0": 1,
+        "R1": 8,
+        "R2": 2,
+        "R3": 163,
+        "R4": 3,
+        "R5": 1,
+        "R6": 3,
+        "R7": 1,
+        "R8": 8,
+        "R9": 1,
+        "R10": 1,
+        "fp-8": 1,
+        "fp-16": 5,
+        "fp-24": 1,
+        "fp-32": 1,
+        "fp-40": 1,
+        "fp-48": 1,
+        "fp-56": 1,
+        "fp-64": 1,
+        "fp-72": 1,
+        "fp-80": 1,
+        "fp-88": 1,
+        "fp-96": 3,
+        "fp-104": 3,
+        "fp-112": 1,
+        "fp-120": 1,
+        "fp-128": 1,
+        "fp-136": 1,
+        "fp-144": 1,
+        "fp-152": 1,
+        "fp-160": 1,
+        "fp-168": 1,
+        "fp-176": 1,
+        "fp-184": 1,
+        "fp-192": 1,
+        "fp-200": 1,
+        "fp-208": 1,
+        "fp-216": 1,
+        "fp-224": 1,
+        "fp-232": 1,
+        "fp-240": 1,
+        "fp-248": 1,
+        "fp-256": 1,
+        "fp-264": 1,
+        "fp-272": 1,
+        "fp-280": 1,
+        "fp-288": 1,
+        "fp-296": 1,
+        "fp-312": 1,
+        "fp-320": 1,
+        "fp-328": 89,
+        "fp-336": 2,
+        "fp-344": 1,
+        "fp-352": 1,
+        "fp-360": 102,
+        "fp-368": 4,
+        "fp-376": 3,
+        "fp-384": 17,
+        "fp-392": 2,
+        "fp-400": 1,
+        "fp-408": 1,
+        "fp-416": 1,
+        "fp-424": 1,
+        "fp-432": 1,
+        "fp-440": 1,
+        "fp-448": 1,
+        "fp-456": 1,
+        "fp-464": 1,
+        "fp-472": 1,
+        "fp-480": 1,
+        "fp-488": 1,
+        "fp-496": 1,
+        "fp-504": 1
+      }
+    }
+  ]
+}

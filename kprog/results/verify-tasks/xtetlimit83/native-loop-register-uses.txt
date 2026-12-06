@@ -1,0 +1,22 @@
+    21a4:	44 89 d0             	mov    eax,r10d
+    21b5:	42 8b 5c 08 08       	mov    ebx,DWORD PTR [rax+r9*1+0x8]
+    21cc:	83 fb 04             	cmp    ebx,0x4
+    21d4:	0f 42 c3             	cmovb  eax,ebx
+    21f1:	45 8d 7a 0c          	lea    r15d,[r10+0xc]
+    21f5:	85 db                	test   ebx,ebx
+    2235:	41 81 ff e8 03 00 00 	cmp    r15d,0x3e8
+    223e:	44 89 fa             	mov    edx,r15d
+    2288:	41 8d 7a 10          	lea    edi,[r10+0x10]
+    22d0:	41 8d 7a 14          	lea    edi,[r10+0x14]
+    2314:	41 83 c2 18          	add    r10d,0x18
+    231a:	41 81 fa e8 03 00 00 	cmp    r10d,0x3e8
+    2323:	41 83 e2 fc          	and    r10d,0xfffffffc
+    2327:	43 8b 04 11          	mov    eax,DWORD PTR [r9+r10*1]
+    2379:	c1 e3 02             	shl    ebx,0x2
+    237c:	29 dd                	sub    ebp,ebx
+    237e:	83 e3 1c             	and    ebx,0x1c
+    2381:	44 01 fb             	add    ebx,r15d
+    2387:	41 89 da             	mov    r10d,ebx
+    238a:	49 ff cc             	dec    r12
+    2393:	44 89 d1             	mov    ecx,r10d
+    239c:	41 8d 5a 04          	lea    ebx,[r10+0x4]
