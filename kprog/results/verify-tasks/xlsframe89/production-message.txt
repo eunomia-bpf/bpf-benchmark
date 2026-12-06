@@ -1,0 +1,10 @@
+Preserve zero-tested private spill identities across control flow
+
+Follows kprog/docs/design.md: 用 eBPF C 写一个目标 ISA 的忠实解释器。
+Carry the saved private spill-layout chain from fe79f859db. Preserve
+full-width snapshots for zero-tested reloads through copies and low-byte
+masks. B185112 loses the alias discriminator at array offset 456;
+B185113 selects scalar clearing before B239373/P0x365d reloads the
+saved pointer as scalar. Values, branches and source accesses stay the
+same. Fourteen discriminator checks, fifteen numeric spill checks,
+fourteen frame-root checks and four integrated layout checks pass.
