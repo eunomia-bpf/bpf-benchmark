@@ -1,0 +1,351 @@
+{
+  "instructions": [
+    {
+      "P": "0x20f",
+      "end": "0x212",
+      "op": "mov",
+      "args": [
+        "r14",
+        "r13"
+      ]
+    },
+    {
+      "P": "0x45a",
+      "end": "0x45d",
+      "op": "mov",
+      "args": [
+        "rax",
+        "r14"
+      ]
+    },
+    {
+      "P": "0x45d",
+      "end": "0x461",
+      "op": "add",
+      "args": [
+        "rax",
+        "0xc"
+      ]
+    },
+    {
+      "P": "0x461",
+      "end": "0x466",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x20]",
+        "rax"
+      ]
+    },
+    {
+      "P": "0x1309",
+      "end": "0x130e",
+      "op": "mov",
+      "args": [
+        "rdi",
+        "QWORD PTR [rsp+0x20]"
+      ]
+    },
+    {
+      "P": "0x130e",
+      "end": "0x1311",
+      "op": "add",
+      "args": [
+        "rdi",
+        "r13"
+      ]
+    },
+    {
+      "P": "0x1311",
+      "end": "0x1316",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x20]",
+        "rdi"
+      ]
+    },
+    {
+      "P": "0x1316",
+      "end": "0x131c",
+      "op": "and",
+      "args": [
+        "edi",
+        "0x3fff"
+      ]
+    },
+    {
+      "P": "0x131c",
+      "end": "0x131f",
+      "op": "add",
+      "args": [
+        "rdi",
+        "r15"
+      ]
+    },
+    {
+      "P": "0x15b8",
+      "end": "0x15bb",
+      "op": "mov",
+      "args": [
+        "esi",
+        "r10d"
+      ]
+    },
+    {
+      "P": "0x15bb",
+      "end": "0x15be",
+      "op": "mov",
+      "args": [
+        "r14",
+        "r8"
+      ]
+    },
+    {
+      "P": "0x15be",
+      "end": "0x15c3",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x28]",
+        "r10"
+      ]
+    },
+    {
+      "P": "0x15c3",
+      "end": "0x15c8",
+      "op": "call",
+      "args": [
+        "15c8 <generic_retkprobe_event+0x15c8>"
+      ]
+    },
+    {
+      "P": "0x15c8",
+      "end": "0x15cd",
+      "op": "mov",
+      "args": [
+        "r10",
+        "QWORD PTR [rsp+0x28]"
+      ]
+    },
+    {
+      "P": "0x15da",
+      "end": "0x15dd",
+      "op": "mov",
+      "args": [
+        "r8",
+        "r14"
+      ]
+    },
+    {
+      "P": "0x15fb",
+      "end": "0x15fe",
+      "op": "mov",
+      "args": [
+        "rbp",
+        "r10"
+      ]
+    },
+    {
+      "P": "0x15fe",
+      "end": "0x1603",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x28]",
+        "r8"
+      ]
+    },
+    {
+      "P": "0x22ba",
+      "end": "0x22bd",
+      "op": "mov",
+      "args": [
+        "rdi",
+        "rbp"
+      ]
+    },
+    {
+      "P": "0x22bd",
+      "end": "0x22c2",
+      "op": "add",
+      "args": [
+        "rdi",
+        "QWORD PTR [rsp+0x20]"
+      ]
+    },
+    {
+      "P": "0x22c2",
+      "end": "0x22c5",
+      "op": "mov",
+      "args": [
+        "rbp",
+        "rdi"
+      ]
+    },
+    {
+      "P": "0x4284",
+      "end": "0x4287",
+      "op": "add",
+      "args": [
+        "r13",
+        "r14"
+      ]
+    },
+    {
+      "P": "0x4379",
+      "end": "0x437c",
+      "op": "mov",
+      "args": [
+        "rdi",
+        "r14"
+      ]
+    },
+    {
+      "P": "0x437c",
+      "end": "0x437f",
+      "op": "add",
+      "args": [
+        "rdi",
+        "rbp"
+      ]
+    },
+    {
+      "P": "0x437f",
+      "end": "0x4382",
+      "op": "mov",
+      "args": [
+        "r14",
+        "rdi"
+      ]
+    },
+    {
+      "P": "0x446f",
+      "end": "0x4474",
+      "op": "add",
+      "args": [
+        "r13",
+        "QWORD PTR [rsp+0x20]"
+      ]
+    },
+    {
+      "P": "0x455a",
+      "end": "0x455f",
+      "op": "mov",
+      "args": [
+        "rdi",
+        "QWORD PTR [rsp+0x20]"
+      ]
+    },
+    {
+      "P": "0x455f",
+      "end": "0x4562",
+      "op": "add",
+      "args": [
+        "rdi",
+        "r14"
+      ]
+    },
+    {
+      "P": "0x4562",
+      "end": "0x4565",
+      "op": "mov",
+      "args": [
+        "r14",
+        "rdi"
+      ]
+    },
+    {
+      "P": "0x4644",
+      "end": "0x4648",
+      "op": "add",
+      "args": [
+        "r13",
+        "QWORD PTR [rsp]"
+      ]
+    },
+    {
+      "P": "0x4648",
+      "end": "0x464e",
+      "op": "cmp",
+      "args": [
+        "QWORD PTR [rsp+0x28]",
+        "0x0"
+      ]
+    },
+    {
+      "P": "0x4650",
+      "end": "0x4655",
+      "op": "sub",
+      "args": [
+        "QWORD PTR [rsp+0x28]",
+        "rbp"
+      ]
+    },
+    {
+      "P": "0x4657",
+      "end": "0x465c",
+      "op": "jmp",
+      "args": [
+        "62c <generic_retkprobe_event+0x62c>"
+      ]
+    },
+    {
+      "P": "0x465e",
+      "end": "0x4663",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x28]",
+        "rax"
+      ]
+    },
+    {
+      "P": "0x4725",
+      "end": "0x4729",
+      "op": "mov",
+      "args": [
+        "rdi",
+        "QWORD PTR [rsp]"
+      ]
+    },
+    {
+      "P": "0x4729",
+      "end": "0x472c",
+      "op": "add",
+      "args": [
+        "rdi",
+        "r14"
+      ]
+    },
+    {
+      "P": "0x472c",
+      "end": "0x472f",
+      "op": "mov",
+      "args": [
+        "r14",
+        "rdi"
+      ]
+    },
+    {
+      "P": "0x47d5",
+      "end": "0x47da",
+      "op": "add",
+      "args": [
+        "r13",
+        "QWORD PTR [rsp+0x20]"
+      ]
+    }
+  ],
+  "source_analysis": {
+    "native_stack_bytes": 296,
+    "source_states": 4311,
+    "disjoint_facts": 3069,
+    "slot20": -264,
+    "budget_slot": -256,
+    "stack_pointer": -296
+  },
+  "unproved_call": {
+    "P": "0x15c3",
+    "symbol": "bpf_probe_read_user",
+    "destination_alias": false,
+    "destination_tags": 95,
+    "source_analysis_length": null,
+    "protected_slot": -264
+  }
+}
