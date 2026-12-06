@@ -1,0 +1,18 @@
+..........E
+======================================================================
+ERROR: test_word_copy_induction (unittest.loader._FailedTest.test_word_copy_induction)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_word_copy_induction
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-atetframe95/kprog/arm64/test_word_copy_induction.py", line 3, in <module>
+    from test_map_value_provenance import isa
+ModuleNotFoundError: No module named 'test_map_value_provenance'
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.019s
+
+FAILED (errors=1)

@@ -1,0 +1,22 @@
+Arm64 Tetragon grouped helper stack release
+
+Candidate de70fd36915b0b3ef95267d4b2dcad0fcc0730eb: Group ordered arm64 helper stack release for Tetragon. Saved prerequisites 456a264250 and 3fbca09a9b were restored in the task worktree. The release macro reuses the ordered 32-byte groups and expanded remainder from 829343184d. No other arange lowering was imported. The new macro delta is 23 insertions and four deletions; the full restored candidate has 1460 insertions and 111 deletions across nine files. Design conformance follows kprog/docs/design.md's faithful interpreter, described as 不插任何检查的纯翻译器. The current freeze row names the measured instruction evidence.
+
+The retained atetframe94 capture at B generated from 5bf92eb910 has 796510 instruction visits; 698069 map to helper expansion at P0x1900. It records stack bytes/bias 288, sampled SP -208 and last B245470. That B retains its indexed processing-limit refusal, with 16777217 processed instructions and stack 504 bytes. Its capture and instruction evidence remain under /workspaces/kprog-raw/atetframe94/. This task performed no additional load of that B.
+
+Validation: 255025 differential endpoint cases passed for the reused release lowering. Three further undefined-behavior-instrumented configurations passed 255509 cases each: stack bytes/bias 288/288, 288/144 and 496/496. These compare independent input count and order, all byte contents, tag values and tag-update order, with clipped boundaries and signed extremes. Fourteen provenance and word-copy tests pass. The initial focused invocation lacked the test directory on the import path; focused-tests-corrected.log records the successful invocation. The first instrumentation link attempt lacked the clang runtime; gcc supplied the instrumentation for the completed cases. Pipeline scripts pass syntax checks.
+
+| Application / scope | Accepted before | Accepted after |
+| --- | --- | --- |
+| Tetragon, post-JJoagQ | 0/1 | 0/1 |
+| BCC, Cilium, Katran, OTel, Tracee | No named requests | No named requests |
+
+These are task counts, recorded before generation finishes; no pending candidate is counted accepted. The other fourteen Tetragon requests are untouched. No production change has landed.
+
+Generation PID 454483 runs the task worktree's gen.py, one worker on CPUs 8-19, with a generation-only 6 GiB limit. Pipeline PID 454799 compares its output with /workspaces/kprog-raw/atetframe86/recovery88/gen using bsame.py, retains a same verdict with zero load, and claims a changed artifact in vindex. Claim exits 0 retained and 3 busy stop before any load; only exit 1 reserved permits its first load. The packaged guest uses kprog/verify at c65d03ba6587a59916d4e33853e8757c12664b10, 16 GiB outside the generation limit. The shared index receives each actual verdict via add. The Spark relay request will be spark-relay/req/atetframe95-1.sh; server port is 19695, with server.pid and pipeline-state.json written when used. Collection validates transfer identities. Packaging then saves/drops the worktree through wt.sh before the guest result arrives; early completion/error also drops it.
+
+At 2026-12-06T04:04Z generation is running. Expected generation finish is approximately 04:10Z–04:15Z, followed by transfer and one guest load if eligible. This is an estimate; generate.rc and pipeline-state.json record actual completion. Raw logs and artifacts remain under /workspaces/kprog-raw/atetframe95/.
+
+Exact next step: read generate.rc, comparison.txt, claim.rc and claim.json, pipeline-state.json, pipeline.done, load-results.json, vlog.txt and worktree-drop.log as present. If pipeline-error.txt exists, resolve that recorded stage; collect an existing Spark result archive without another load. Summarize the checker log with coordinator/tools/vlog.py, reporting verdict, processed count and first refusal index only. If post-JJoagQ gains, restore this candidate in a fresh wt.sh task worktree, refresh freeze evidence as needed, land with wt.sh land, then generate the other fourteen requests. Otherwise preserve the indexed verdict and use the new refusal instruction to choose the next lowering step. Candidate commit remains in the shared object store; worktree-drop.log will name its saved patch stack. No timing or paper work ran.
+
+Blocker to landing: candidate generation and first verdict are pending. The measured cleanup cause and equivalent lowering are recorded; no acceptance is asserted.

@@ -1,0 +1,14 @@
+Group ordered arm64 helper stack release for Tetragon
+
+Restore the measured word-copy prerequisites from 456a264250 and
+3fbca09a9b. At P0x1900 the retained capture records 698069 of 796510
+visits in helper stack cleanup. Reuse the ordered 32-byte release
+groups and expanded remainder from 829343184d, preserving independent
+byte reads, their order, arena clipping, tag updates and stack pointer.
+
+Design conformance: kprog/docs/design.md describes a faithful ISA
+interpreter as 不插任何检查的纯翻译器. This factors interpreter lowering
+before stock static checking with the same source effects.
+
+Validation: 255025 differential release intervals and 14 focused tests
+pass. Per-request generation and stock checking follow.
