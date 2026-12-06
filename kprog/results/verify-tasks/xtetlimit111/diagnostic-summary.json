@@ -1,0 +1,1169 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "request": "post-13aOPX",
+  "source_commit": "bfd35e81f5f4fd62d6de1207cb27c87580531245",
+  "log_bytes": 1073741823,
+  "captured_instruction_visits": 565299,
+  "distinct_instructions": 2351,
+  "hotspots": [
+    {
+      "B": 30332,
+      "visits": 2351,
+      "instruction": "30332: (7b) *(u64 *)(r10 -440) = r7",
+      "nearest_btf_B": 30310,
+      "direct_native_P": "0x16f7",
+      "preceding_native_P": "0x16f7",
+      "native_context": [
+        {
+          "P": "0x16e8",
+          "mnemonic": "mov",
+          "operands": [
+            "QWORD PTR [rsp+0x38]",
+            "r8"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x16ed",
+          "mnemonic": "mov",
+          "operands": [
+            "QWORD PTR [rsp+0x30]",
+            "rdx"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x16f2",
+          "mnemonic": "mov",
+          "operands": [
+            "QWORD PTR [rsp+0x28]",
+            "rsi"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x16f7",
+          "mnemonic": "mov",
+          "operands": [
+            "QWORD PTR [rsp+0x20]",
+            "r11"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x16fc",
+          "mnemonic": "mov",
+          "operands": [
+            "r13",
+            "rcx"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x16ff",
+          "mnemonic": "jmp",
+          "operands": [
+            "1d41 <generic_kprobe_process_filter+0x1d41>"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1704",
+          "mnemonic": "mov",
+          "operands": [
+            "eax",
+            "0x1"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1709",
+          "mnemonic": "jmp",
+          "operands": [
+            "2179 <generic_kprobe_process_filter+0x2179>"
+          ],
+          "reloc_symbol": null
+        }
+      ]
+    },
+    {
+      "B": 30333,
+      "visits": 2351,
+      "instruction": "30333: (bc) w1 = w4",
+      "nearest_btf_B": 30333,
+      "direct_native_P": "0x1d2c",
+      "preceding_native_P": "0x1d2c",
+      "native_context": [
+        {
+          "P": "0x1d1c",
+          "mnemonic": "mov",
+          "operands": [
+            "rcx",
+            "r13"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d1f",
+          "mnemonic": "cmp",
+          "operands": [
+            "edi",
+            "0x6"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d22",
+          "mnemonic": "setne",
+          "operands": [
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d25",
+          "mnemonic": "xor",
+          "operands": [
+            "bpl",
+            "0x1"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d29",
+          "mnemonic": "or",
+          "operands": [
+            "bpl",
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d2c",
+          "mnemonic": "movzx",
+          "operands": [
+            "eax",
+            "bpl"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d30",
+          "mnemonic": "mov",
+          "operands": [
+            "DWORD PTR [rsp+rbx*1+0x40]",
+            "eax"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d34",
+          "mnemonic": "add",
+          "operands": [
+            "rbx",
+            "0x4"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d38",
+          "mnemonic": "cmp",
+          "operands": [
+            "rcx",
+            "rbx"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d3b",
+          "mnemonic": "je",
+          "operands": [
+            "2137 <generic_kprobe_process_filter+0x2137>"
+          ],
+          "reloc_symbol": null
+        }
+      ]
+    },
+    {
+      "B": 30334,
+      "visits": 2351,
+      "instruction": "30334: (54) w1 &= 255",
+      "nearest_btf_B": 30333,
+      "direct_native_P": "0x1d2c",
+      "preceding_native_P": "0x1d2c",
+      "native_context": [
+        {
+          "P": "0x1d1c",
+          "mnemonic": "mov",
+          "operands": [
+            "rcx",
+            "r13"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d1f",
+          "mnemonic": "cmp",
+          "operands": [
+            "edi",
+            "0x6"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d22",
+          "mnemonic": "setne",
+          "operands": [
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d25",
+          "mnemonic": "xor",
+          "operands": [
+            "bpl",
+            "0x1"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d29",
+          "mnemonic": "or",
+          "operands": [
+            "bpl",
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d2c",
+          "mnemonic": "movzx",
+          "operands": [
+            "eax",
+            "bpl"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d30",
+          "mnemonic": "mov",
+          "operands": [
+            "DWORD PTR [rsp+rbx*1+0x40]",
+            "eax"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d34",
+          "mnemonic": "add",
+          "operands": [
+            "rbx",
+            "0x4"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d38",
+          "mnemonic": "cmp",
+          "operands": [
+            "rcx",
+            "rbx"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d3b",
+          "mnemonic": "je",
+          "operands": [
+            "2137 <generic_kprobe_process_filter+0x2137>"
+          ],
+          "reloc_symbol": null
+        }
+      ]
+    },
+    {
+      "B": 30335,
+      "visits": 2351,
+      "instruction": "30335: (bc) w1 = w1",
+      "nearest_btf_B": 30333,
+      "direct_native_P": "0x1d2c",
+      "preceding_native_P": "0x1d2c",
+      "native_context": [
+        {
+          "P": "0x1d1c",
+          "mnemonic": "mov",
+          "operands": [
+            "rcx",
+            "r13"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d1f",
+          "mnemonic": "cmp",
+          "operands": [
+            "edi",
+            "0x6"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d22",
+          "mnemonic": "setne",
+          "operands": [
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d25",
+          "mnemonic": "xor",
+          "operands": [
+            "bpl",
+            "0x1"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d29",
+          "mnemonic": "or",
+          "operands": [
+            "bpl",
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d2c",
+          "mnemonic": "movzx",
+          "operands": [
+            "eax",
+            "bpl"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d30",
+          "mnemonic": "mov",
+          "operands": [
+            "DWORD PTR [rsp+rbx*1+0x40]",
+            "eax"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d34",
+          "mnemonic": "add",
+          "operands": [
+            "rbx",
+            "0x4"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d38",
+          "mnemonic": "cmp",
+          "operands": [
+            "rcx",
+            "rbx"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d3b",
+          "mnemonic": "je",
+          "operands": [
+            "2137 <generic_kprobe_process_filter+0x2137>"
+          ],
+          "reloc_symbol": null
+        }
+      ]
+    },
+    {
+      "B": 30336,
+      "visits": 2351,
+      "instruction": "30336: (07) r6 += 4",
+      "nearest_btf_B": 30336,
+      "direct_native_P": "0x1d30",
+      "preceding_native_P": "0x1d30",
+      "native_context": [
+        {
+          "P": "0x1d1f",
+          "mnemonic": "cmp",
+          "operands": [
+            "edi",
+            "0x6"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d22",
+          "mnemonic": "setne",
+          "operands": [
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d25",
+          "mnemonic": "xor",
+          "operands": [
+            "bpl",
+            "0x1"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d29",
+          "mnemonic": "or",
+          "operands": [
+            "bpl",
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d2c",
+          "mnemonic": "movzx",
+          "operands": [
+            "eax",
+            "bpl"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d30",
+          "mnemonic": "mov",
+          "operands": [
+            "DWORD PTR [rsp+rbx*1+0x40]",
+            "eax"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d34",
+          "mnemonic": "add",
+          "operands": [
+            "rbx",
+            "0x4"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d38",
+          "mnemonic": "cmp",
+          "operands": [
+            "rcx",
+            "rbx"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d3b",
+          "mnemonic": "je",
+          "operands": [
+            "2137 <generic_kprobe_process_filter+0x2137>"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d41",
+          "mnemonic": "lea",
+          "operands": [
+            "rax",
+            "[rsi+rbx*1]"
+          ],
+          "reloc_symbol": null
+        }
+      ]
+    },
+    {
+      "B": 30337,
+      "visits": 2351,
+      "instruction": "30337: (bc) w3 = w6",
+      "nearest_btf_B": 30336,
+      "direct_native_P": "0x1d30",
+      "preceding_native_P": "0x1d30",
+      "native_context": [
+        {
+          "P": "0x1d1f",
+          "mnemonic": "cmp",
+          "operands": [
+            "edi",
+            "0x6"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d22",
+          "mnemonic": "setne",
+          "operands": [
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d25",
+          "mnemonic": "xor",
+          "operands": [
+            "bpl",
+            "0x1"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d29",
+          "mnemonic": "or",
+          "operands": [
+            "bpl",
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d2c",
+          "mnemonic": "movzx",
+          "operands": [
+            "eax",
+            "bpl"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d30",
+          "mnemonic": "mov",
+          "operands": [
+            "DWORD PTR [rsp+rbx*1+0x40]",
+            "eax"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d34",
+          "mnemonic": "add",
+          "operands": [
+            "rbx",
+            "0x4"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d38",
+          "mnemonic": "cmp",
+          "operands": [
+            "rcx",
+            "rbx"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d3b",
+          "mnemonic": "je",
+          "operands": [
+            "2137 <generic_kprobe_process_filter+0x2137>"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d41",
+          "mnemonic": "lea",
+          "operands": [
+            "rax",
+            "[rsi+rbx*1]"
+          ],
+          "reloc_symbol": null
+        }
+      ]
+    },
+    {
+      "B": 30338,
+      "visits": 2351,
+      "instruction": "30338: (74) w3 >>= 2",
+      "nearest_btf_B": 30336,
+      "direct_native_P": "0x1d30",
+      "preceding_native_P": "0x1d30",
+      "native_context": [
+        {
+          "P": "0x1d1f",
+          "mnemonic": "cmp",
+          "operands": [
+            "edi",
+            "0x6"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d22",
+          "mnemonic": "setne",
+          "operands": [
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d25",
+          "mnemonic": "xor",
+          "operands": [
+            "bpl",
+            "0x1"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d29",
+          "mnemonic": "or",
+          "operands": [
+            "bpl",
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d2c",
+          "mnemonic": "movzx",
+          "operands": [
+            "eax",
+            "bpl"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d30",
+          "mnemonic": "mov",
+          "operands": [
+            "DWORD PTR [rsp+rbx*1+0x40]",
+            "eax"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d34",
+          "mnemonic": "add",
+          "operands": [
+            "rbx",
+            "0x4"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d38",
+          "mnemonic": "cmp",
+          "operands": [
+            "rcx",
+            "rbx"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d3b",
+          "mnemonic": "je",
+          "operands": [
+            "2137 <generic_kprobe_process_filter+0x2137>"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d41",
+          "mnemonic": "lea",
+          "operands": [
+            "rax",
+            "[rsi+rbx*1]"
+          ],
+          "reloc_symbol": null
+        }
+      ]
+    },
+    {
+      "B": 30339,
+      "visits": 2351,
+      "instruction": "30339: (54) w3 &= 3",
+      "nearest_btf_B": 30339,
+      "direct_native_P": "0x1d30",
+      "preceding_native_P": "0x1d30",
+      "native_context": [
+        {
+          "P": "0x1d1f",
+          "mnemonic": "cmp",
+          "operands": [
+            "edi",
+            "0x6"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d22",
+          "mnemonic": "setne",
+          "operands": [
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d25",
+          "mnemonic": "xor",
+          "operands": [
+            "bpl",
+            "0x1"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d29",
+          "mnemonic": "or",
+          "operands": [
+            "bpl",
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d2c",
+          "mnemonic": "movzx",
+          "operands": [
+            "eax",
+            "bpl"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d30",
+          "mnemonic": "mov",
+          "operands": [
+            "DWORD PTR [rsp+rbx*1+0x40]",
+            "eax"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d34",
+          "mnemonic": "add",
+          "operands": [
+            "rbx",
+            "0x4"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d38",
+          "mnemonic": "cmp",
+          "operands": [
+            "rcx",
+            "rbx"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d3b",
+          "mnemonic": "je",
+          "operands": [
+            "2137 <generic_kprobe_process_filter+0x2137>"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d41",
+          "mnemonic": "lea",
+          "operands": [
+            "rax",
+            "[rsi+rbx*1]"
+          ],
+          "reloc_symbol": null
+        }
+      ]
+    },
+    {
+      "B": 30340,
+      "visits": 2351,
+      "instruction": "30340: (bc) w2 = w1",
+      "nearest_btf_B": 30340,
+      "direct_native_P": "0x1d30",
+      "preceding_native_P": "0x1d30",
+      "native_context": [
+        {
+          "P": "0x1d1f",
+          "mnemonic": "cmp",
+          "operands": [
+            "edi",
+            "0x6"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d22",
+          "mnemonic": "setne",
+          "operands": [
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d25",
+          "mnemonic": "xor",
+          "operands": [
+            "bpl",
+            "0x1"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d29",
+          "mnemonic": "or",
+          "operands": [
+            "bpl",
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d2c",
+          "mnemonic": "movzx",
+          "operands": [
+            "eax",
+            "bpl"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d30",
+          "mnemonic": "mov",
+          "operands": [
+            "DWORD PTR [rsp+rbx*1+0x40]",
+            "eax"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d34",
+          "mnemonic": "add",
+          "operands": [
+            "rbx",
+            "0x4"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d38",
+          "mnemonic": "cmp",
+          "operands": [
+            "rcx",
+            "rbx"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d3b",
+          "mnemonic": "je",
+          "operands": [
+            "2137 <generic_kprobe_process_filter+0x2137>"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d41",
+          "mnemonic": "lea",
+          "operands": [
+            "rax",
+            "[rsi+rbx*1]"
+          ],
+          "reloc_symbol": null
+        }
+      ]
+    },
+    {
+      "B": 30341,
+      "visits": 2351,
+      "instruction": "30341: (bc) w2 = w2",
+      "nearest_btf_B": 30340,
+      "direct_native_P": "0x1d30",
+      "preceding_native_P": "0x1d30",
+      "native_context": [
+        {
+          "P": "0x1d1f",
+          "mnemonic": "cmp",
+          "operands": [
+            "edi",
+            "0x6"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d22",
+          "mnemonic": "setne",
+          "operands": [
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d25",
+          "mnemonic": "xor",
+          "operands": [
+            "bpl",
+            "0x1"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d29",
+          "mnemonic": "or",
+          "operands": [
+            "bpl",
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d2c",
+          "mnemonic": "movzx",
+          "operands": [
+            "eax",
+            "bpl"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d30",
+          "mnemonic": "mov",
+          "operands": [
+            "DWORD PTR [rsp+rbx*1+0x40]",
+            "eax"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d34",
+          "mnemonic": "add",
+          "operands": [
+            "rbx",
+            "0x4"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d38",
+          "mnemonic": "cmp",
+          "operands": [
+            "rcx",
+            "rbx"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d3b",
+          "mnemonic": "je",
+          "operands": [
+            "2137 <generic_kprobe_process_filter+0x2137>"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d41",
+          "mnemonic": "lea",
+          "operands": [
+            "rax",
+            "[rsi+rbx*1]"
+          ],
+          "reloc_symbol": null
+        }
+      ]
+    },
+    {
+      "B": 30342,
+      "visits": 2351,
+      "instruction": "30342: (6c) w2 <<= w3",
+      "nearest_btf_B": 30342,
+      "direct_native_P": "0x1d30",
+      "preceding_native_P": "0x1d30",
+      "native_context": [
+        {
+          "P": "0x1d1f",
+          "mnemonic": "cmp",
+          "operands": [
+            "edi",
+            "0x6"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d22",
+          "mnemonic": "setne",
+          "operands": [
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d25",
+          "mnemonic": "xor",
+          "operands": [
+            "bpl",
+            "0x1"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d29",
+          "mnemonic": "or",
+          "operands": [
+            "bpl",
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d2c",
+          "mnemonic": "movzx",
+          "operands": [
+            "eax",
+            "bpl"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d30",
+          "mnemonic": "mov",
+          "operands": [
+            "DWORD PTR [rsp+rbx*1+0x40]",
+            "eax"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d34",
+          "mnemonic": "add",
+          "operands": [
+            "rbx",
+            "0x4"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d38",
+          "mnemonic": "cmp",
+          "operands": [
+            "rcx",
+            "rbx"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d3b",
+          "mnemonic": "je",
+          "operands": [
+            "2137 <generic_kprobe_process_filter+0x2137>"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d41",
+          "mnemonic": "lea",
+          "operands": [
+            "rax",
+            "[rsi+rbx*1]"
+          ],
+          "reloc_symbol": null
+        }
+      ]
+    },
+    {
+      "B": 30343,
+      "visits": 2351,
+      "instruction": "30343: (bf) r5 = r4",
+      "nearest_btf_B": 30342,
+      "direct_native_P": "0x1d30",
+      "preceding_native_P": "0x1d30",
+      "native_context": [
+        {
+          "P": "0x1d1f",
+          "mnemonic": "cmp",
+          "operands": [
+            "edi",
+            "0x6"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d22",
+          "mnemonic": "setne",
+          "operands": [
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d25",
+          "mnemonic": "xor",
+          "operands": [
+            "bpl",
+            "0x1"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d29",
+          "mnemonic": "or",
+          "operands": [
+            "bpl",
+            "al"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d2c",
+          "mnemonic": "movzx",
+          "operands": [
+            "eax",
+            "bpl"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d30",
+          "mnemonic": "mov",
+          "operands": [
+            "DWORD PTR [rsp+rbx*1+0x40]",
+            "eax"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d34",
+          "mnemonic": "add",
+          "operands": [
+            "rbx",
+            "0x4"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d38",
+          "mnemonic": "cmp",
+          "operands": [
+            "rcx",
+            "rbx"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d3b",
+          "mnemonic": "je",
+          "operands": [
+            "2137 <generic_kprobe_process_filter+0x2137>"
+          ],
+          "reloc_symbol": null
+        },
+        {
+          "P": "0x1d41",
+          "mnemonic": "lea",
+          "operands": [
+            "rax",
+            "[rsi+rbx*1]"
+          ],
+          "reloc_symbol": null
+        }
+      ]
+    }
+  ]
+}

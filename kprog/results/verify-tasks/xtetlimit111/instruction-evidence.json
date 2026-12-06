@@ -1,0 +1,216 @@
+{
+  "source_commit": "bfd35e81f5f4fd62d6de1207cb27c87580531245",
+  "B_sha256": "5d0ed3fc8874ec1e826531793f098cb0c2ce726d8af88dd4a52780592893bb92",
+  "log": "/workspaces/kprog-raw/xtetlimit110/load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "first_stop_B": 32255,
+  "frame": 512,
+  "btf_generated_lines_verified": 2547,
+  "source_reconstruction": "in-memory rendering from retained proof object; source text aligned locally to BTF line records",
+  "B_to_P": [
+    {
+      "B": 32241,
+      "file": "/var/tmp/kprog-tmp/xtetlimit110/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-74e83832806c3efe8bc692fa9f6d2fc5073788290fe1ecbd7dc0b820de9652da-g683fu_3/generated/trusted_x86.bpf.c",
+      "line": 14990,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_map_lookup_elem);",
+      "rendered_line": 14990,
+      "candidate_lines": [
+        14990
+      ],
+      "P": "0x1d8b"
+    },
+    {
+      "B": 32252,
+      "file": "/var/tmp/kprog-tmp/xtetlimit110/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-74e83832806c3efe8bc692fa9f6d2fc5073788290fe1ecbd7dc0b820de9652da-g683fu_3/generated/trusted_x86.bpf.c",
+      "line": 15006,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x1d93, 0x20fb, x86_l_20fb);",
+      "rendered_line": 15006,
+      "candidate_lines": [
+        15006
+      ],
+      "P": "0x1d93"
+    },
+    {
+      "B": 32253,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit110/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 50,
+      "source": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");"
+    },
+    {
+      "B": 32254,
+      "file": "/var/tmp/kprog-tmp/xtetlimit110/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-74e83832806c3efe8bc692fa9f6d2fc5073788290fe1ecbd7dc0b820de9652da-g683fu_3/generated/trusted_x86.bpf.c",
+      "line": 15015,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "rendered_line": 15015,
+      "candidate_lines": [
+        15015
+      ],
+      "P": "0x1d99"
+    },
+    {
+      "B": 32255,
+      "file": "/var/tmp/kprog-tmp/xtetlimit110/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-74e83832806c3efe8bc692fa9f6d2fc5073788290fe1ecbd7dc0b820de9652da-g683fu_3/generated/trusted_x86.bpf.c",
+      "line": 15035,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x1d9e, 0x1cfa, x86_l_1cfa);",
+      "rendered_line": 15035,
+      "candidate_lines": [
+        15035
+      ],
+      "P": "0x1d9e"
+    },
+    {
+      "B": 32256,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit110/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": 82,
+      "source": "    return kprog_x86_mem_load((const void *)((unsigned long)base +"
+    }
+  ],
+  "native": [
+    {
+      "P": "0x1d71",
+      "mnemonic": "je",
+      "operands": [
+        "1d1f <generic_kprobe_process_filter+0x1d1f>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d73",
+      "mnemonic": "mov",
+      "operands": [
+        "eax",
+        "DWORD PTR [r15+0x10]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d77",
+      "mnemonic": "cmp",
+      "operands": [
+        "r12",
+        "rax"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d7a",
+      "mnemonic": "je",
+      "operands": [
+        "1d1f <generic_kprobe_process_filter+0x1d1f>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d7c",
+      "mnemonic": "mov",
+      "operands": [
+        "rdi",
+        "QWORD PTR [rip+0x4dc1]"
+      ],
+      "reloc_symbol": "execve_map"
+    },
+    {
+      "P": "0x1d83",
+      "mnemonic": "mov",
+      "operands": [
+        "rsi",
+        "QWORD PTR [rsp+0xd8]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d8b",
+      "mnemonic": "call",
+      "operands": [
+        "6b51 <cwd_read_v61+0x4229>"
+      ],
+      "reloc_symbol": "bpf_map_lookup_elem"
+    },
+    {
+      "P": "0x1d90",
+      "mnemonic": "test",
+      "operands": [
+        "rax",
+        "rax"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d93",
+      "mnemonic": "je",
+      "operands": [
+        "20fb <generic_kprobe_process_filter+0x20fb>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d99",
+      "mnemonic": "mov",
+      "operands": [
+        "ecx",
+        "DWORD PTR [rax]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d9b",
+      "mnemonic": "cmp",
+      "operands": [
+        "r12",
+        "rcx"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d9e",
+      "mnemonic": "je",
+      "operands": [
+        "1cfa <generic_kprobe_process_filter+0x1cfa>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1da4",
+      "mnemonic": "mov",
+      "operands": [
+        "ecx",
+        "DWORD PTR [rax+0x10]"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1da7",
+      "mnemonic": "cmp",
+      "operands": [
+        "r12",
+        "rcx"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1daa",
+      "mnemonic": "je",
+      "operands": [
+        "1cfa <generic_kprobe_process_filter+0x1cfa>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1db0",
+      "mnemonic": "add",
+      "operands": [
+        "rax",
+        "0x10"
+      ],
+      "reloc_symbol": null
+    }
+  ],
+  "log_tail": [
+    "verification time 32733867 usec",
+    "stack depth 512",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 58 total_states 762122 peak_states 4905 mark_read 0",
+    ""
+  ]
+}

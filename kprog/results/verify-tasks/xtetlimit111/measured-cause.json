@@ -1,0 +1,38 @@
+{
+  "source_commit": "bfd35e81f5f4fd62d6de1207cb27c87580531245",
+  "B_sha256": "5d0ed3fc8874ec1e826531793f098cb0c2ce726d8af88dd4a52780592893bb92",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "first_stop_B": 32255,
+  "frame": 512,
+  "native_P": "0x1d9e",
+  "native_operation": "CMP R12,RCX; JE P0x1cfa",
+  "diagnostic_captured_visits": 565299,
+  "diagnostic_distinct_instructions": 2351,
+  "hotspot_visits_each": 2351,
+  "hotspot_B": [
+    30332,
+    30333,
+    30334,
+    30335,
+    30336,
+    30337,
+    30338,
+    30339,
+    30340,
+    30341,
+    30342,
+    30343
+  ],
+  "hotspot_native": [
+    "0x1d2c",
+    "0x1d30"
+  ],
+  "hotspot_operations": [
+    "Boolean materialization",
+    "indexed packed-lane publication"
+  ],
+  "next_candidate": "b56d1996ff",
+  "next_lowering": "derive the closed reduction from the retained lane bits and the proved mode copy; retain all native lane bytes"
+}
