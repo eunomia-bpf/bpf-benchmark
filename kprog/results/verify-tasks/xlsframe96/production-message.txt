@@ -1,0 +1,7 @@
+Preserve private spill identity and count clamped native word copies
+
+Restore candidates 6c7433821d and 2762fc0c72 after interrupted generation. Keep ordered source accesses, arithmetic, comparisons, fault dispatch and residual paths; reconstruct copy offsets from the unchanged clamped length.
+
+Design: kprog/docs/design.md: 用一个目标 ISA 的忠实解释器 I. These changes specialize that interpreter before static checking and preserve source memory operations and observable state.
+
+Validation: three focused word-copy checks pass, including 16384 rendered differential cases and 518 recovered-load-fault cases. Named-request generation and frame analysis follow.

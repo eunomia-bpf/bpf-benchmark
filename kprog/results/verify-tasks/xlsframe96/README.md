@@ -1,0 +1,11 @@
+# Counted native word-copy continuation
+
+Candidate d724e528c49d05cc258bdf716af0b423c05105ce: Preserve private spill identity and count clamped native word copies. Restores saved 6c7433821d and interrupted 2762fc0c72. Production landing pending.
+Named request: x86_kvm_corpus_20261201_143829_608812-post-LSEu4v, Tracee.
+Before Tracee: 0 accepted / 1 refused. After on landed source: 0 accepted / 1 refused. Application totals remain with the census. No new verifier verdict yet.
+Checks: 3 word-copy tests pass, covering 16384 rendered differential cases and 518 recovered-load-fault cases. The five private-spill check scripts pass; subset-checks.json retains their summaries. P, the stock checker, benchmark settings, timing paths and paper have no changes.
+Previous B at 06793ca298 retains its refusal at B568275/P0x4831, processed 16777217, rounded frame chain 544 B. No retained B was regenerated or loaded for reconfirmation.
+Current state: generation dispatched. Generation uses this task worktree's gen.py, CPUs 8-11 and 6 GB; guest loads run outside that limit. Raw data and logs: /workspaces/kprog-raw/xlsframe96.
+Background PIDs: pipeline 24675; generation 24677. Started 2026-12-06T15:40:44Z. Expected completion about 2026-12-06T16:15Z; this is an estimate, not a measured duration. The continuation owns /var/tmp/kprog-worktrees/kprog-xlsframe96 and removes it by wt.sh land or drop after its steps.
+Exact next step: read pipeline-status.json and generation output at /workspaces/kprog-raw/xlsframe96/gen. The pipeline automatically measures frames, compares against retained xlsframe92 B with bsame.py, skips same B, and claims only changed B. Claim 1 reserved authorizes its first load; 0 retained and 3 busy stop loading. It adds any first-load verdict, lands only a named acceptance with rounded chain <=512 B, otherwise saves/drops the candidate, removes compiler intermediates and commits its final receipt. Inspect frames.log and summary.log next; on refusal map the first refused instruction and address the measured frame demand before another generation. Never reload this B.
+Blockers: no landed acceptance gain yet; new rounded-frame measurement and bytecode comparison remain in progress. No timing or performance run started.
