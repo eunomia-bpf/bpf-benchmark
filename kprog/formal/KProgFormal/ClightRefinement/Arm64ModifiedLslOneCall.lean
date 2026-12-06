@@ -94,7 +94,7 @@ theorem execute (world : CC.CGenv) (layout : GprLayout world) (i : Fin 31) (b cb
       (CC.Integers.Ptrofs.repr (8 * (i.val : CC.Z))))) = some (.Vptr kb ko))
     (cell : CC.Mem.loadv .Mint64 m (.Vptr vb vo) = some (.Vlong value))
     (kind : CC.Mem.loadv .Mint8unsigned m (.Vptr kb ko) = some (.Vint 0)) :
-    InternalRun world 120
+    InternalRun world 122
       (.Callstate (.Internal Read.handler) (arguments b ofs (BitVec.ofNat 64 i.val)) k m)
       (.Returnstate (.Vlong ((value <<< 1) &&& (4294967295#64))) (CC.callCont k) m) := by
   have entered := enter_read world b ofs (BitVec.ofNat 64 i.val) m k
