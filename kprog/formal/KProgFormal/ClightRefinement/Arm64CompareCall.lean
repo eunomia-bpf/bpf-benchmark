@@ -64,7 +64,7 @@ structure Result {initial before : CC.Mem} {entry : HeaderLocal initial}
     (written after : CC.Mem) (finalStorage : Storage initial after entry) : Prop where
   effect : Stores.Effect (allocatedStorage storage) (Math.left lhs false)
     (Math.right (Body.rhsValue rhs false) false) (Math.result lhs (Body.rhsValue rhs false) false) (Math.sign false) written
-  run : InternalRun world 415 (.Callstate (.Internal Arm64Nop.handler) (arguments entry.block) k before)
+  run : InternalRun world 419 (.Callstate (.Internal Arm64Nop.handler) (arguments entry.block) k before)
     (.Returnstate .Vundef k after)
   free : CC.Mem.freeList written (CC.blocksOfEnv world.genv_cenv (Arm64Nop.allocation world before).1) = some after
   freeFrame : FrameBelow before.nextblock written after
@@ -226,7 +226,7 @@ theorem execute_caller {initial before : CC.Mem} {entry : HeaderLocal initial}
     (le : CC.TempEnv) (k : CC.Cont) :
     ∃ written after, ∃ finalStorage : Storage initial after entry,
       Result storage lhs rhs (Arm64ProgramEntryCompareCall.callCont initial le k) written after finalStorage ∧
-      InternalRun world 419
+      InternalRun world 423
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryMulCall.afterMul k
           (Arm64ProgramEntryAllocation.allocation initial).1 le before)
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryCompareCall.afterCompare k
@@ -266,7 +266,7 @@ theorem execute_caller_from_storage {initial before : CC.Mem} {entry : HeaderLoc
     (le : CC.TempEnv) (k : CC.Cont) :
     ∃ written after, ∃ finalStorage : Storage initial after entry,
       Result storage lhs rhs (Arm64ProgramEntryCompareCall.callCont initial le k) written after finalStorage ∧
-      InternalRun world 419
+      InternalRun world 423
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryMulCall.afterMul k
           (Arm64ProgramEntryAllocation.allocation initial).1 le before)
         (.State Arm64ProgramFixture.f_arm64_execute_compile Arm64ProgramEntryCompareCall.afterCompare k
