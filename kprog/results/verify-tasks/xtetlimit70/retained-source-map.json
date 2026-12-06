@@ -1,0 +1,314 @@
+{
+  "37601": {
+    "P": "/* 0x22e9: setne  dil */",
+    "text": "X86_SIM_RUN_OP(X86_OP_SETCC, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_CC_NE, 0);",
+    "BTF_line": 17618,
+    "rendered_line": 17614
+  },
+  "37602": {
+    "P": "/* 0x22ed: mov    r8d,esi */",
+    "text": "X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_R8, X86_RSI, X86_WIDTH_32, 0, 0);",
+    "BTF_line": 17626,
+    "rendered_line": 17622
+  },
+  "37605": {
+    "P": "/* 0x22f0: xor    r8d,edx */",
+    "text": "X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R8, X86_RDX, X86_WIDTH_32, X86_ALU_XOR, 0);",
+    "BTF_line": 17634,
+    "rendered_line": 17630
+  },
+  "37607": {
+    "P": "/* 0x22f3: cmp    esi,edx */",
+    "text": "__x86_zf = x86_sim_bpf_zero_flag((X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RSI, X86_WIDTH_32, 0) ^ X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RDX, X86_WIDTH_32, 0)));",
+    "BTF_line": 17643,
+    "rendered_line": 17639
+  },
+  "37608": {
+    "P": "/* 0x22f3: cmp    esi,edx */",
+    "text": "__x86_zf = x86_sim_bpf_zero_flag((X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RSI, X86_WIDTH_32, 0) ^ X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RDX, X86_WIDTH_32, 0)));",
+    "BTF_line": 17643,
+    "rendered_line": 17639
+  },
+  "37611": {
+    "P": "/* 0x22e9: setne  dil */",
+    "text": "X86_SIM_RUN_OP(X86_OP_SETCC, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_CC_NE, 0);",
+    "BTF_line": 17618,
+    "rendered_line": 17614
+  },
+  "37613": {
+    "P": null,
+    "text": "",
+    "BTF_line": 0,
+    "rendered_line": 5
+  },
+  "37621": {
+    "P": "/* 0x22f5: sete   sil */",
+    "text": "X86_SIM_RUN_OP(X86_OP_SETCC, X86_RSI, X86_REG_NONE, X86_WIDTH_8, X86_CC_E, 0);",
+    "BTF_line": 17651,
+    "rendered_line": 17647
+  },
+  "37623": {
+    "P": "/* 0x22fc: or     r8d,ecx */",
+    "text": "X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R8, X86_RCX, X86_WIDTH_32, X86_ALU_OR, 0);",
+    "BTF_line": 17668,
+    "rendered_line": 17664
+  },
+  "37624": {
+    "P": "/* 0x22fc: or     r8d,ecx */",
+    "text": "__x86_zf = x86_sim_bpf_zero_flag(X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_R8, X86_WIDTH_32, 0));",
+    "BTF_line": 17669,
+    "rendered_line": 17665
+  },
+  "37630": {
+    "P": "/* 0x22ff: setne  dil */",
+    "text": "X86_SIM_RUN_OP(X86_OP_SETCC, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_CC_NE, 0);",
+    "BTF_line": 17677,
+    "rendered_line": 17673
+  },
+  "37631": {
+    "P": "/* 0x22f9: or     sil,dil */",
+    "text": "X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RSI, X86_RDI, X86_WIDTH_8, X86_ALU_OR, 0);",
+    "BTF_line": 17660,
+    "rendered_line": 17656
+  },
+  "37632": {
+    "P": "/* 0x2303: and    dil,sil */",
+    "text": "X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_RSI, X86_WIDTH_8, X86_ALU_AND, 0);",
+    "BTF_line": 17685,
+    "rendered_line": 17681
+  },
+  "37633": {
+    "P": "/* 0x2306: movzx  esi,dil */",
+    "text": "X86_SIM_RUN_OP(X86_OP_MOVZX_REG, X86_RSI, X86_RDI, X86_WIDTH_32, X86_WIDTH_8, 0);",
+    "BTF_line": 17693,
+    "rendered_line": 17689
+  },
+  "37638": {
+    "P": "/* 0x230a: mov    DWORD PTR [rsp+0x48],esi */",
+    "text": "X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RSI, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 72ULL);",
+    "BTF_line": 17701,
+    "rendered_line": 17697
+  },
+  "37696": {
+    "P": "/* 0x230a: mov    DWORD PTR [rsp+0x48],esi */",
+    "text": "{ __u32 __v = X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RSI, X86_WIDTH_32, 0) & 1U;",
+    "BTF_line": 17702,
+    "rendered_line": 17698
+  },
+  "37697": {
+    "P": "/* 0x230a: mov    DWORD PTR [rsp+0x48],esi */",
+    "text": "__x86_boolean_fold = (__x86_boolean_fold & 2U) | ((__old & __v) | ((__old ^ __v) & ((__x86_boolean_fold >> 1) ^ 1U))); }",
+    "BTF_line": 17704,
+    "rendered_line": 17700
+  },
+  "37700": {
+    "P": "/* 0x230a: mov    DWORD PTR [rsp+0x48],esi */",
+    "text": "{ __u32 __v = X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RSI, X86_WIDTH_32, 0) & 1U;",
+    "BTF_line": 17703,
+    "rendered_line": 17698
+  },
+  "37701": {
+    "P": "/* 0x230a: mov    DWORD PTR [rsp+0x48],esi */",
+    "text": "__x86_boolean_fold = (__x86_boolean_fold & 2U) | ((__old & __v) | ((__old ^ __v) & ((__x86_boolean_fold >> 1) ^ 1U))); }",
+    "BTF_line": 17704,
+    "rendered_line": 17700
+  },
+  "37702": {
+    "P": "/* 0x230a: mov    DWORD PTR [rsp+0x48],esi */",
+    "text": "__x86_boolean_fold = (__x86_boolean_fold & 2U) | ((__old & __v) | ((__old ^ __v) & ((__x86_boolean_fold >> 1) ^ 1U))); }",
+    "BTF_line": 17704,
+    "rendered_line": 17700
+  },
+  "37704": {
+    "P": "/* 0x230a: mov    DWORD PTR [rsp+0x48],esi */",
+    "text": "__x86_boolean_fold = (__x86_boolean_fold & 2U) | ((__old & __v) | ((__old ^ __v) & ((__x86_boolean_fold >> 1) ^ 1U))); }",
+    "BTF_line": 17704,
+    "rendered_line": 17700
+  },
+  "37705": {
+    "P": "/* 0x230a: mov    DWORD PTR [rsp+0x48],esi */",
+    "text": "__x86_boolean_fold = (__x86_boolean_fold & 2U) | ((__old & __v) | ((__old ^ __v) & ((__x86_boolean_fold >> 1) ^ 1U))); }",
+    "BTF_line": 17704,
+    "rendered_line": 17700
+  },
+  "37706": {
+    "P": "/* 0x230a: mov    DWORD PTR [rsp+0x48],esi */",
+    "text": "__x86_boolean_fold = (__x86_boolean_fold & 2U) | ((__old & __v) | ((__old ^ __v) & ((__x86_boolean_fold >> 1) ^ 1U))); }",
+    "BTF_line": 17704,
+    "rendered_line": 17700
+  },
+  "37707": {
+    "P": "/* 0x230a: mov    DWORD PTR [rsp+0x48],esi */",
+    "text": "__x86_boolean_fold = (__x86_boolean_fold & 2U) | ((__old & __v) | ((__old ^ __v) & ((__x86_boolean_fold >> 1) ^ 1U))); }",
+    "BTF_line": 17704,
+    "rendered_line": 17700
+  },
+  "37708": {
+    "P": "/* 0x230a: mov    DWORD PTR [rsp+0x48],esi */",
+    "text": "__x86_boolean_fold = (__x86_boolean_fold & 2U) | ((__old & __v) | ((__old ^ __v) & ((__x86_boolean_fold >> 1) ^ 1U))); }",
+    "BTF_line": 17704,
+    "rendered_line": 17700
+  },
+  "37711": {
+    "P": "/* 0x2312: je     234d <generic_kprobe_process_filter+0x234d> */",
+    "text": "X86_SIM_X86_JCC(X86_CC_E, 0x2312, 0x234d, x86_l_234d);",
+    "BTF_line": 17720,
+    "rendered_line": 17716
+  },
+  "37714": {
+    "P": "/* 0x2314: add    r10d,0x18 */",
+    "text": "X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R10, X86_REG_NONE, X86_WIDTH_32, X86_ALU_ADD, 24ULL);",
+    "BTF_line": 17728,
+    "rendered_line": 17724
+  },
+  "37718": {
+    "P": "/* 0x2321: ja     232b <generic_kprobe_process_filter+0x232b> */",
+    "text": "X86_SIM_X86_JCC(X86_CC_A, 0x2321, 0x232b, x86_l_232b);",
+    "BTF_line": 17752,
+    "rendered_line": 17748
+  },
+  "37720": {
+    "P": "/* 0x2323: and    r10d,0xfffffffc */",
+    "text": "X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R10, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4294967292ULL);",
+    "BTF_line": 17760,
+    "rendered_line": 17756
+  },
+  "37721": {
+    "P": "/* 0x2327: mov    eax,DWORD PTR [r9+r10*1] */",
+    "text": "if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_R9, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R10, 0), x86_simm(0ULL))) {",
+    "BTF_line": 17768,
+    "rendered_line": 17764
+  },
+  "37738": {
+    "P": "/* 0x2327: mov    eax,DWORD PTR [r9+r10*1] */",
+    "text": "if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_R9, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R10, 0), x86_simm(0ULL))) {",
+    "BTF_line": 17768,
+    "rendered_line": 17764
+  },
+  "37739": {
+    "P": "/* 0x21ac: mov    ecx,DWORD PTR [rax+r9*1] */",
+    "text": "if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R9, 0), x86_simm(0ULL))) {",
+    "BTF_line": 16937,
+    "rendered_line": 16933
+  },
+  "37742": {
+    "P": "/* 0x2327: mov    eax,DWORD PTR [r9+r10*1] */",
+    "text": "X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+    "BTF_line": 17769,
+    "rendered_line": 17765
+  },
+  "37761": {
+    "P": "/* 0x21ac: mov    ecx,DWORD PTR [rax+r9*1] */",
+    "text": "if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R9, 0), x86_simm(0ULL))) {",
+    "BTF_line": 16937,
+    "rendered_line": 16933
+  },
+  "37763": {
+    "P": "/* 0x2327: mov    eax,DWORD PTR [r9+r10*1] */",
+    "text": "X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+    "BTF_line": 17769,
+    "rendered_line": 17765
+  },
+  "38039": {
+    "P": "/* 0x232b: cmp    r13d,0x5 */",
+    "text": "__x86_zf = x86_sim_bpf_zero_flag((X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_R13, X86_WIDTH_32, 0) ^ 5ULL));",
+    "BTF_line": 17779,
+    "rendered_line": 17775
+  },
+  "38041": {
+    "P": "/* 0x232b: cmp    r13d,0x5 */",
+    "text": "__x86_zf = x86_sim_bpf_zero_flag((X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_R13, X86_WIDTH_32, 0) ^ 5ULL));",
+    "BTF_line": 17779,
+    "rendered_line": 17775
+  },
+  "38047": {
+    "P": "/* 0x232f: setne  sil */",
+    "text": "X86_SIM_RUN_OP(X86_OP_SETCC, X86_RSI, X86_REG_NONE, X86_WIDTH_8, X86_CC_NE, 0);",
+    "BTF_line": 17787,
+    "rendered_line": 17783
+  },
+  "38048": {
+    "P": "/* 0x2333: mov    edi,eax */",
+    "text": "X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDI, X86_RAX, X86_WIDTH_32, 0, 0);",
+    "BTF_line": 17795,
+    "rendered_line": 17791
+  },
+  "38050": {
+    "P": "/* 0x2335: xor    edi,edx */",
+    "text": "X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_RDX, X86_WIDTH_32, X86_ALU_XOR, 0);",
+    "BTF_line": 17803,
+    "rendered_line": 17799
+  },
+  "38052": {
+    "P": "/* 0x2337: cmp    eax,edx */",
+    "text": "__x86_zf = x86_sim_bpf_zero_flag((X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RAX, X86_WIDTH_32, 0) ^ X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RDX, X86_WIDTH_32, 0)));",
+    "BTF_line": 17812,
+    "rendered_line": 17808
+  },
+  "38053": {
+    "P": "/* 0x2337: cmp    eax,edx */",
+    "text": "__x86_zf = x86_sim_bpf_zero_flag((X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RAX, X86_WIDTH_32, 0) ^ X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RDX, X86_WIDTH_32, 0)));",
+    "BTF_line": 17814,
+    "rendered_line": 17808
+  },
+  "38056": {
+    "P": "/* 0x232f: setne  sil */",
+    "text": "X86_SIM_RUN_OP(X86_OP_SETCC, X86_RSI, X86_REG_NONE, X86_WIDTH_8, X86_CC_NE, 0);",
+    "BTF_line": 17787,
+    "rendered_line": 17783
+  },
+  "38058": {
+    "P": null,
+    "text": "",
+    "BTF_line": 0,
+    "rendered_line": 5
+  },
+  "38066": {
+    "P": "/* 0x2339: sete   al */",
+    "text": "X86_SIM_RUN_OP(X86_OP_SETCC, X86_RAX, X86_REG_NONE, X86_WIDTH_8, X86_CC_E, 0);",
+    "BTF_line": 17820,
+    "rendered_line": 17816
+  },
+  "38068": {
+    "P": "/* 0x233f: or     ecx,edi */",
+    "text": "X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RDI, X86_WIDTH_32, X86_ALU_OR, 0);",
+    "BTF_line": 17837,
+    "rendered_line": 17833
+  },
+  "38069": {
+    "P": "/* 0x233f: or     ecx,edi */",
+    "text": "__x86_zf = x86_sim_bpf_zero_flag(X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RCX, X86_WIDTH_32, 0));",
+    "BTF_line": 17838,
+    "rendered_line": 17834
+  },
+  "38075": {
+    "P": "/* 0x2341: setne  cl */",
+    "text": "X86_SIM_RUN_OP(X86_OP_SETCC, X86_RCX, X86_REG_NONE, X86_WIDTH_8, X86_CC_NE, 0);",
+    "BTF_line": 17846,
+    "rendered_line": 17842
+  },
+  "38076": {
+    "P": "/* 0x233c: or     al,sil */",
+    "text": "X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RAX, X86_RSI, X86_WIDTH_8, X86_ALU_OR, 0);",
+    "BTF_line": 17829,
+    "rendered_line": 17825
+  },
+  "38077": {
+    "P": "/* 0x2344: and    cl,al */",
+    "text": "X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RAX, X86_WIDTH_8, X86_ALU_AND, 0);",
+    "BTF_line": 17855,
+    "rendered_line": 17851
+  },
+  "38078": {
+    "P": "/* 0x2346: movzx  eax,cl */",
+    "text": "X86_SIM_RUN_OP(X86_OP_MOVZX_REG, X86_RAX, X86_RCX, X86_WIDTH_32, X86_WIDTH_8, 0);",
+    "BTF_line": 17863,
+    "rendered_line": 17859
+  },
+  "38083": {
+    "P": "/* 0x2349: mov    DWORD PTR [rsp+0x4c],eax */",
+    "text": "X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 76ULL);",
+    "BTF_line": 17871,
+    "rendered_line": 17867
+  }
+}

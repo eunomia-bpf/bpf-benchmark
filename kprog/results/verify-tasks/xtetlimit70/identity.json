@@ -1,0 +1,38 @@
+{
+  "candidate_commit": "91a5e320ce",
+  "restoration_commit": "b9bf81bc69",
+  "record_commit": "bec3df74561ed4d4b2d184fa195739d5c4b0e23c",
+  "landed": false,
+  "before": {
+    "tetragon": {
+      "accepted": 0,
+      "refused": 14
+    }
+  },
+  "retained_after": {
+    "tetragon": {
+      "accepted": 0,
+      "refused": 14
+    }
+  },
+  "new_verdict": "pending",
+  "generation_status": "0",
+  "diagnostic_captures": 1,
+  "diagnostic_source": "ccc2dd349e",
+  "raw_directory": "/workspaces/kprog-raw/xtetlimit70",
+  "worktree": "/var/tmp/kprog-worktrees/kprog-xtetlimit70",
+  "worktree_ttl_deadline": "2026-12-06T08:42:53.785498+00:00",
+  "background_jobs": [
+    {
+      "pid": 566154,
+      "script": "/workspaces/kprog-raw/xtetlimit70/pipeline.sh",
+      "expected_finish": "2026-12-06T05:55:08+00:00",
+      "outputs": [
+        "/workspaces/kprog-raw/xtetlimit70/pipeline-end.utc",
+        "/workspaces/kprog-raw/xtetlimit70/verdict.json",
+        "/workspaces/kprog-raw/xtetlimit70/load"
+      ]
+    }
+  ],
+  "next_step": "Read /workspaces/kprog-raw/xtetlimit70/pipeline-end.utc and generation.exit, comparison.txt, frames.json, claim.json, guest.exit, load-driver.exit and verdict.json. The existing pipeline already performs bsame, frame check, vindex claim and at most one permitted load; do not start another generation or ordinary load. If accepted, commit final evidence in the task worktree and wt.sh land xtetlimit70. If refused, map its first instruction using retained BTF/source coordinates, commit the verdict evidence, save/drop xtetlimit70 and commit the shared final receipt. Remove compiler scratch after it is no longer needed."
+}
