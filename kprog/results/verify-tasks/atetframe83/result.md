@@ -1,0 +1,7 @@
+Candidate dec93c1916 — Carry arm64 map origin through source calls and exact spill cells (unlanded).
+Candidate 21c6bd440b — Bind configured arm64 allocator ranges to source map predicates (unlanded).
+B differs from atetframe79. One claim exit 1 (reserved), one Spark1 stock-checker load, one vindex add (refused); claim released. No production edits or landing.
+Tetragon post-JJoagQ 0/1 -> 0/1; overlapping retained frame group 0/16 -> 0/16. Other applications/fourteen requests untouched.
+B at 21c6bd440b refused at processing limit: 16777217 processed (limit 16777216), reported stack 504 B, static frame 512 B; last B262946 loads heap_ro_zero+304. BTF/native mapping is P0x1a04 ldr x11,[x20,x10], filter_char_buf_equal copy loop. max_states_per_insn 1407, total_states 288796, peak_states 17307. Verification source c65d03ba6587a59916d4e33853e8757c12664b10. Earlier B at 5d8324c98e stays refused B33804/702715/frame504.
+Exact next: one permitted processing-limit diagnostic for this indexed candidate B with agenerr21 arm64 rotating-state capture; histogram states per instruction, then choose a source-semantics-preserving lowering change for the measured states. Preserve candidate stack dec93c1916 then 21c6bd440b; do not ordinary-reload this B. Only on post-JJoagQ gain restore/land the stack and handle the other fourteen.
+No background jobs or worktrees remain. Raw output /workspaces/kprog-raw/atetframe83/; evidence kprog/results/verify-tasks/atetframe83/. Blocker to landing: processing-limit refusal. Assigned verdict/mapping step complete.

@@ -1,0 +1,58 @@
+{
+  "trusted_arm64.bpf.o": {
+    "path": "/workspaces/kprog-raw/atetframe81/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "sha256": "67b87dd5355c57d6aa30ea09b826c9b324490f23f3895db4f937e4400dca4641",
+    "bytes": 15843232
+  },
+  "trusted_arm64.proof.o": {
+    "path": "/workspaces/kprog-raw/atetframe81/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.proof.o",
+    "sha256": "e32c7e96a80c4e19eaa0d91d4e869a70cfec2d629060b6e36ca767c2ec274734",
+    "bytes": 1202544
+  },
+  "gen.json": {
+    "path": "/workspaces/kprog-raw/atetframe81/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/gen.json",
+    "sha256": "45f6dd3bf06330874274f6a781c277300ff9b36e276cba1e4552dc82bf5b9258",
+    "bytes": 1141
+  },
+  "artifacts.json": {
+    "path": "/workspaces/kprog-raw/atetframe81/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/artifacts.json",
+    "sha256": "c333ff4c0cd8202b901dc5617a8841c0c16d554b8debd88d8b78ade05c5ef8a2",
+    "bytes": 8306
+  },
+  "executable_sections": [
+    {
+      "section": "kprobe/trusted",
+      "instructions": 713390
+    }
+  ],
+  "candidate_source": "21c6bd440b956998cbc496a6c212bbba45f929ec",
+  "verify_source": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+  "claim": {
+    "claimed": true,
+    "key": "35c5c7c0caa523523ad697bd0bbd5d5aaeaca0aa1b9bdd5a8dad7c853c4b39b8",
+    "match": false,
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "task": "atetframe83",
+    "time": "2026-12-06T02:53:09.784519+00:00"
+  },
+  "frame": {
+    "B": "/workspaces/kprog-raw/atetframe81/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "functions": {
+      "trusted_arm64_arm64_sim_xdp": {
+        "section": "kprobe/trusted",
+        "start": 0,
+        "end": 713390,
+        "frame": 512,
+        "rounded": 512,
+        "calls": [],
+        "deepest": [
+          115772,
+          115828,
+          115885
+        ]
+      }
+    },
+    "rounded_chain": 512
+  }
+}
