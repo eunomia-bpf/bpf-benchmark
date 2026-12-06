@@ -1,0 +1,28 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-32eXpP",
+    "B": "/workspaces/kprog-raw/aframe219/candidate-gen/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP/trusted_arm64.bpf.o",
+    "source_commit": "48261a485caee08efef5beac942847217f92af2e",
+    "log": "/workspaces/kprog-raw/aframe219/results/aframe219-000/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP.log.gz",
+    "B_instruction": 2608,
+    "anchor": {
+      "offset": 2606,
+      "file": "/var/tmp/kprog-tmp/aframe219/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP/cache/.build-1e1ca0bfd96e584c5db66f6845e6179130126dd4c313146139ffcc15c6e26b33-59t4qtsw/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_A64_RET_TO(ARM64_X30, ARM64_SIM_RET_CASES_d1c);",
+      "line": 11562,
+      "matches": true,
+      "P": "/* 0xd1c: ret */"
+    },
+    "instruction_context": [
+      "2601: (57) r4 &= -251658241           ; R4=0xb0000000",
+      "2602: (7b) *(u64 *)(r10 -152) = r4    ; R4=0xb0000000 R10=fp0 fp-152=0xb0000000",
+      "2603: (79) r4 = *(u64 *)(r10 -152)    ; R4=0xb0000000 R10=fp0 fp-152=0xb0000000",
+      "2604: (5f) r4 &= r3                   ; R3=0xffffffff0fffffff R4=0",
+      "2605: (7b) *(u64 *)(r10 -152) = r4    ; R4=0 R10=fp0 fp-152=0",
+      "2606: (55) if r1 != 0x0 goto pc+1     ; R1=0",
+      "2607: (16) if w2 == 0xa goto pc+1     ; R2=0",
+      "2608: (85) call unknown#-1",
+      "invalid func unknown#-1"
+    ]
+  }
+]
