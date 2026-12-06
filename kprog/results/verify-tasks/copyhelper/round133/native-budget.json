@@ -1,0 +1,79 @@
+{
+  "native_sha256": "f820943c422950b02d1c888414f01f26209345d05297a52e60316965dde15fd1",
+  "decoded_rows_sha256": "7241d02ede991c0d7cf836e028053def3feefe27b4866e602e5640419e2f7b1c",
+  "regions": [
+    {
+      "entry": "0x2271",
+      "selection_end": "0x22ba",
+      "partitions": 20,
+      "accepted": 16,
+      "native_declines": 4,
+      "nonzero": 13,
+      "sentinel": 3,
+      "paths": 3,
+      "length_operand": "r14",
+      "debit_operand": "QWORD PTR [rsp]",
+      "add": "0x4284",
+      "subtract": "0x4293",
+      "scope": "Selection and update blocks; intervening preservation remains a separate premise."
+    },
+    {
+      "entry": "0x431d",
+      "selection_end": "0x4379",
+      "partitions": 20,
+      "accepted": 16,
+      "native_declines": 4,
+      "nonzero": 13,
+      "sentinel": 3,
+      "paths": 3,
+      "length_operand": "QWORD PTR [rsp+0x20]",
+      "debit_operand": "QWORD PTR [rsp]",
+      "add": "0x446f",
+      "subtract": "0x4480",
+      "scope": "Selection and update blocks; intervening preservation remains a separate premise."
+    },
+    {
+      "entry": "0x4508",
+      "selection_end": "0x455a",
+      "partitions": 20,
+      "accepted": 16,
+      "native_declines": 4,
+      "nonzero": 13,
+      "sentinel": 3,
+      "paths": 3,
+      "length_operand": "QWORD PTR [rsp]",
+      "debit_operand": "rbp",
+      "add": "0x4644",
+      "subtract": "0x4650",
+      "scope": "Selection and update blocks; intervening preservation remains a separate premise."
+    },
+    {
+      "entry": "0x46cf",
+      "selection_end": "0x4725",
+      "partitions": 20,
+      "accepted": 16,
+      "native_declines": 4,
+      "nonzero": 13,
+      "sentinel": 3,
+      "paths": 3,
+      "length_operand": "QWORD PTR [rsp+0x20]",
+      "debit_operand": "rbp",
+      "add": "0x47d5",
+      "subtract": "0x47e2",
+      "scope": "Selection and update blocks; intervening preservation remains a separate premise."
+    }
+  ],
+  "mutations_detected": [
+    "0x2282",
+    "0x4360",
+    "0x4650",
+    "0x47e0"
+  ],
+  "theorem": "For nonzero budget, the selection block's ADD length equals its SUB debit; zero budget skips SUB. Selected length is at most 4094 on each admitted path.",
+  "premises": [
+    "Decoded rows correspond to the identified native object.",
+    "Selected operands and budget survive the intervening copy region.",
+    "A reconstruction separately retains its origin values and sentinel progress."
+  ],
+  "production_transformation": false
+}

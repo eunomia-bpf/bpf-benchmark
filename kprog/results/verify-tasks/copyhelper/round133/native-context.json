@@ -1,0 +1,818 @@
+{
+  "native_sha256": "f820943c422950b02d1c888414f01f26209345d05297a52e60316965dde15fd1",
+  "decoded_fixture_rows_checked": 4311,
+  "source_states": 4311,
+  "source_cfg_edges": 4994,
+  "source_frame_bytes": 296,
+  "saved_root_slot": [
+    -256,
+    -248
+  ],
+  "writes": [
+    {
+      "P": "0x28de",
+      "op": "call",
+      "args": [
+        "28e3 <generic_retkprobe_event+0x28e3>"
+      ],
+      "symbol": "memset",
+      "size_register": "X86_RDX",
+      "constant_sizes": [
+        null
+      ],
+      "decoded_size_bound": {
+        "proved": true,
+        "upper_bound": 4097,
+        "states": 9,
+        "roots": [
+          {
+            "P": "0x28d7",
+            "bound": 4097,
+            "op": "mov",
+            "args": [
+              "edx",
+              "0x1001"
+            ]
+          },
+          {
+            "P": "0x17ea",
+            "bound": 4096,
+            "op": "lea",
+            "args": [
+              "esi",
+              "[rax+0x1]"
+            ],
+            "source_bound": {
+              "proved": true,
+              "upper_bound": 4095,
+              "states": 2,
+              "roots": [
+                {
+                  "P": "0x17dc",
+                  "bound": 4095,
+                  "op": "and",
+                  "args": [
+                    "eax",
+                    "0xfff"
+                  ]
+                }
+              ],
+              "errors": []
+            }
+          }
+        ],
+        "errors": []
+      },
+      "destination_definitions": [
+        {
+          "P": "0x2794",
+          "op": "mov",
+          "args": [
+            "rdi",
+            "QWORD PTR [rsp+0x8]"
+          ],
+          "symbol": null
+        },
+        {
+          "P": "0x2879",
+          "op": "add",
+          "args": [
+            "rdi",
+            "0xa0"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact destination allocation and finite offset/length interval across both setup edges.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0x3d3f",
+      "op": "movbe",
+      "args": [
+        "WORD PTR [rcx+0x9e]",
+        "ax"
+      ],
+      "symbol": null,
+      "base": "X86_RCX",
+      "index": "X86_REG_NONE",
+      "offset": 158,
+      "width_bytes": 2,
+      "exact_stack_location": null,
+      "base_definitions": [
+        {
+          "P": "0x3d34",
+          "op": "mov",
+          "args": [
+            "rcx",
+            "QWORD PTR [rsp]"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact base allocation and finite field interval, independent of saved-root preservation.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0x1188",
+      "op": "call",
+      "args": [
+        "118d <generic_retkprobe_event+0x118d>"
+      ],
+      "symbol": "memset",
+      "size_register": "X86_RDX",
+      "constant_sizes": [
+        null
+      ],
+      "decoded_size_bound": {
+        "proved": true,
+        "upper_bound": 4095,
+        "states": 7,
+        "roots": [
+          {
+            "P": "0x110f",
+            "bound": 4095,
+            "op": "and",
+            "args": [
+              "r12d",
+              "0xfff"
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "destination_definitions": [
+        {
+          "P": "0x1105",
+          "op": "add",
+          "args": [
+            "rdi",
+            "0xa0"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact destination allocation and finite offset/length interval across both setup edges.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0x117c",
+      "op": "call",
+      "args": [
+        "1181 <generic_retkprobe_event+0x1181>"
+      ],
+      "symbol": "bpf_probe_read_user",
+      "size_register": "X86_RSI",
+      "constant_sizes": [
+        null
+      ],
+      "decoded_size_bound": {
+        "proved": true,
+        "upper_bound": 4095,
+        "states": 5,
+        "roots": [
+          {
+            "P": "0x110f",
+            "bound": 4095,
+            "op": "and",
+            "args": [
+              "r12d",
+              "0xfff"
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "destination_definitions": [
+        {
+          "P": "0x1105",
+          "op": "add",
+          "args": [
+            "rdi",
+            "0xa0"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact destination allocation and finite offset/length interval across both setup edges.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0xfdd",
+      "op": "call",
+      "args": [
+        "fe2 <generic_retkprobe_event+0xfe2>"
+      ],
+      "symbol": "bpf_probe_read_user",
+      "size_register": "X86_RSI",
+      "constant_sizes": [
+        null
+      ],
+      "decoded_size_bound": {
+        "proved": true,
+        "upper_bound": 255,
+        "states": 5,
+        "roots": [
+          {
+            "P": "0xf89",
+            "bound": 255,
+            "op": "movzx",
+            "args": [
+              "esi",
+              "al"
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "destination_definitions": [
+        {
+          "P": "0xf8f",
+          "op": "adc",
+          "args": [
+            "rdi",
+            "r15"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact destination allocation and finite offset/length interval across both setup edges.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0xff8",
+      "op": "call",
+      "args": [
+        "ffd <generic_retkprobe_event+0xffd>"
+      ],
+      "symbol": "memset",
+      "size_register": "X86_RDX",
+      "constant_sizes": [
+        null
+      ],
+      "decoded_size_bound": {
+        "proved": true,
+        "upper_bound": 255,
+        "states": 9,
+        "roots": [
+          {
+            "P": "0xf89",
+            "bound": 255,
+            "op": "movzx",
+            "args": [
+              "esi",
+              "al"
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "destination_definitions": [
+        {
+          "P": "0xf8f",
+          "op": "adc",
+          "args": [
+            "rdi",
+            "r15"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact destination allocation and finite offset/length interval across both setup edges.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0x21a3",
+      "op": "call",
+      "args": [
+        "21a8 <generic_retkprobe_event+0x21a8>"
+      ],
+      "symbol": "bpf_probe_read_user_str",
+      "size_register": "X86_RSI",
+      "constant_sizes": [
+        63
+      ],
+      "decoded_size_bound": {
+        "proved": true,
+        "upper_bound": 63,
+        "states": 1,
+        "roots": [
+          {
+            "P": "0x219e",
+            "bound": 63,
+            "op": "mov",
+            "args": [
+              "esi",
+              "0x3f"
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "destination_definitions": [
+        {
+          "P": "0x2199",
+          "op": "mov",
+          "args": [
+            "rdi",
+            "QWORD PTR [rsp+0x8]"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact destination allocation and finite offset/length interval across both setup edges.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0x1e6c",
+      "op": "sete",
+      "args": [
+        "BYTE PTR [rax+0x9e]"
+      ],
+      "symbol": null,
+      "base": "X86_RAX",
+      "index": "X86_REG_NONE",
+      "offset": 158,
+      "width_bytes": 1,
+      "exact_stack_location": null,
+      "base_definitions": [
+        {
+          "P": "0x1e68",
+          "op": "mov",
+          "args": [
+            "rax",
+            "QWORD PTR [rsp]"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact base allocation and finite field interval, independent of saved-root preservation.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0x21e7",
+      "op": "sete",
+      "args": [
+        "BYTE PTR [rax+0x9e]"
+      ],
+      "symbol": null,
+      "base": "X86_RAX",
+      "index": "X86_REG_NONE",
+      "offset": 158,
+      "width_bytes": 1,
+      "exact_stack_location": null,
+      "base_definitions": [
+        {
+          "P": "0x21e3",
+          "op": "mov",
+          "args": [
+            "rax",
+            "QWORD PTR [rsp]"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact base allocation and finite field interval, independent of saved-root preservation.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0x288a",
+      "op": "call",
+      "args": [
+        "288f <generic_retkprobe_event+0x288f>"
+      ],
+      "symbol": "bpf_probe_read_user_str",
+      "size_register": "X86_RSI",
+      "constant_sizes": [
+        null
+      ],
+      "decoded_size_bound": {
+        "proved": true,
+        "upper_bound": 4097,
+        "states": 6,
+        "roots": [
+          {
+            "P": "0x2885",
+            "bound": 4097,
+            "op": "mov",
+            "args": [
+              "esi",
+              "0x1001"
+            ]
+          },
+          {
+            "P": "0x17ea",
+            "bound": 4096,
+            "op": "lea",
+            "args": [
+              "esi",
+              "[rax+0x1]"
+            ],
+            "source_bound": {
+              "proved": true,
+              "upper_bound": 4095,
+              "states": 2,
+              "roots": [
+                {
+                  "P": "0x17dc",
+                  "bound": 4095,
+                  "op": "and",
+                  "args": [
+                    "eax",
+                    "0xfff"
+                  ]
+                }
+              ],
+              "errors": []
+            }
+          },
+          {
+            "P": "0x1d43",
+            "bound": 17,
+            "op": "mov",
+            "args": [
+              "esi",
+              "0x11"
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "destination_definitions": [
+        {
+          "P": "0x1921",
+          "op": "add",
+          "args": [
+            "rdi",
+            "0xa0"
+          ],
+          "symbol": null
+        },
+        {
+          "P": "0x1d5c",
+          "op": "mov",
+          "args": [
+            "rdi",
+            "QWORD PTR [rsp+0x8]"
+          ],
+          "symbol": null
+        },
+        {
+          "P": "0x2879",
+          "op": "add",
+          "args": [
+            "rdi",
+            "0xa0"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact destination allocation and finite offset/length interval across both setup edges.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0x2f6b",
+      "op": "call",
+      "args": [
+        "2f70 <generic_retkprobe_event+0x2f70>"
+      ],
+      "symbol": "bpf_probe_read_user",
+      "size_register": "X86_RSI",
+      "constant_sizes": [
+        8
+      ],
+      "decoded_size_bound": {
+        "proved": true,
+        "upper_bound": 8,
+        "states": 2,
+        "roots": [
+          {
+            "P": "0x2f63",
+            "bound": 8,
+            "op": "mov",
+            "args": [
+              "esi",
+              "0x8"
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "destination_definitions": [
+        {
+          "P": "0x2f3c",
+          "op": "add",
+          "args": [
+            "rdi",
+            "0x124"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact destination allocation and finite offset/length interval across both setup edges.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0x2f29",
+      "op": "call",
+      "args": [
+        "2f2e <generic_retkprobe_event+0x2f2e>"
+      ],
+      "symbol": "bpf_probe_read_user",
+      "size_register": "X86_RSI",
+      "constant_sizes": [
+        8
+      ],
+      "decoded_size_bound": {
+        "proved": true,
+        "upper_bound": 8,
+        "states": 1,
+        "roots": [
+          {
+            "P": "0x2f24",
+            "bound": 8,
+            "op": "mov",
+            "args": [
+              "esi",
+              "0x8"
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "destination_definitions": [
+        {
+          "P": "0x2f04",
+          "op": "lea",
+          "args": [
+            "rdi",
+            "[rax+0x11c]"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact destination allocation and finite offset/length interval across both setup edges.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0x2ef2",
+      "op": "call",
+      "args": [
+        "2ef7 <generic_retkprobe_event+0x2ef7>"
+      ],
+      "symbol": "bpf_probe_read_user",
+      "size_register": "X86_RSI",
+      "constant_sizes": [
+        4
+      ],
+      "decoded_size_bound": {
+        "proved": true,
+        "upper_bound": 4,
+        "states": 2,
+        "roots": [
+          {
+            "P": "0x2eea",
+            "bound": 4,
+            "op": "mov",
+            "args": [
+              "esi",
+              "0x4"
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "destination_definitions": [
+        {
+          "P": "0x2ed1",
+          "op": "lea",
+          "args": [
+            "rdi",
+            "[rax+0x12c]"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact destination allocation and finite offset/length interval across both setup edges.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0x1cbc",
+      "op": "call",
+      "args": [
+        "1cc1 <generic_retkprobe_event+0x1cc1>"
+      ],
+      "symbol": "bpf_probe_read_user_str",
+      "size_register": "X86_RSI",
+      "constant_sizes": [
+        63
+      ],
+      "decoded_size_bound": {
+        "proved": true,
+        "upper_bound": 63,
+        "states": 1,
+        "roots": [
+          {
+            "P": "0x1cb7",
+            "bound": 63,
+            "op": "mov",
+            "args": [
+              "esi",
+              "0x3f"
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "destination_definitions": [
+        {
+          "P": "0x1cb2",
+          "op": "mov",
+          "args": [
+            "rdi",
+            "QWORD PTR [rsp+0x8]"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact destination allocation and finite offset/length interval across both setup edges.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0x3f79",
+      "op": "movbe",
+      "args": [
+        "WORD PTR [rcx]",
+        "ax"
+      ],
+      "symbol": null,
+      "base": "X86_RCX",
+      "index": "X86_REG_NONE",
+      "offset": 0,
+      "width_bytes": 2,
+      "exact_stack_location": null,
+      "base_definitions": [
+        {
+          "P": "0x3f74",
+          "op": "mov",
+          "args": [
+            "rcx",
+            "QWORD PTR [rsp+0x8]"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact base allocation and finite field interval, independent of saved-root preservation.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0x3812",
+      "op": "movbe",
+      "args": [
+        "WORD PTR [rcx]",
+        "ax"
+      ],
+      "symbol": null,
+      "base": "X86_RCX",
+      "index": "X86_REG_NONE",
+      "offset": 0,
+      "width_bytes": 2,
+      "exact_stack_location": null,
+      "base_definitions": [
+        {
+          "P": "0x37dc",
+          "op": "add",
+          "args": [
+            "rcx",
+            "0xbe"
+          ],
+          "symbol": null
+        },
+        {
+          "P": "0x3807",
+          "op": "mov",
+          "args": [
+            "rcx",
+            "r14"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact base allocation and finite field interval, independent of saved-root preservation.",
+      "saved_root_disjoint_proved": false
+    },
+    {
+      "P": "0x4194",
+      "op": "movbe",
+      "args": [
+        "WORD PTR [rdx+0xbe]",
+        "cx"
+      ],
+      "symbol": null,
+      "base": "X86_RDX",
+      "index": "X86_REG_NONE",
+      "offset": 190,
+      "width_bytes": 2,
+      "exact_stack_location": null,
+      "base_definitions": [
+        {
+          "P": "0x4179",
+          "op": "mov",
+          "args": [
+            "rdx",
+            "QWORD PTR [rsp]"
+          ],
+          "symbol": null
+        }
+      ],
+      "missing_premise": "Exact base allocation and finite field interval, independent of saved-root preservation.",
+      "saved_root_disjoint_proved": false
+    }
+  ],
+  "size_mutations": [
+    {
+      "P": "0x17dc",
+      "target": "0x28de",
+      "detected": true
+    },
+    {
+      "P": "0xf89",
+      "target": "0xfdd",
+      "detected": true
+    }
+  ],
+  "origin_lifetimes": [
+    {
+      "name": "native total register",
+      "P": "0x4284",
+      "op": "add",
+      "args": [
+        "r13",
+        "r14"
+      ],
+      "symbol": null,
+      "effect": "updated in place"
+    },
+    {
+      "name": "native remaining-budget cell",
+      "P": "0x4293",
+      "op": "sub",
+      "args": [
+        "QWORD PTR [rsp+0x28]",
+        "rax"
+      ],
+      "symbol": null,
+      "effect": "decremented in place",
+      "stack_location": -256
+    },
+    {
+      "name": "earlier saved cursor cell",
+      "P": "0x42e4",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x20]",
+        "rax"
+      ],
+      "symbol": null,
+      "effect": "overwritten",
+      "stack_location": -264
+    },
+    {
+      "name": "earlier saved cursor cell, direct-read path",
+      "P": "0x4313",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x20]",
+        "rcx"
+      ],
+      "symbol": null,
+      "effect": "overwritten",
+      "stack_location": -264
+    },
+    {
+      "name": "selected length register",
+      "P": "0x437f",
+      "op": "mov",
+      "args": [
+        "r14",
+        "rdi"
+      ],
+      "symbol": null,
+      "effect": "overwritten"
+    },
+    {
+      "name": "declared length cell",
+      "P": "0x4503",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x38]",
+        "rcx"
+      ],
+      "symbol": null,
+      "effect": "overwritten",
+      "stack_location": -240
+    }
+  ],
+  "origin_capture_required": "Capture T0 from native R13 and B0 from private cell -256 at a selected region entry; retain them separately from the native in-place updates. Sentinel progress requires its own representation.",
+  "production_transformation": false
+}
