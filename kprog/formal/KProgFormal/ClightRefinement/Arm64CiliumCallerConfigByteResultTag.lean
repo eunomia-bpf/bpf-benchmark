@@ -26,19 +26,19 @@ theorem source : Arm64CiliumCallerConfigByteTagPrefix.tail = .Ssequence choose r
     rest = .Sset ___a64_load_tag (.Ecast (.Etempvar ___a64_mrt_value_tag__2 CC.tuchar) CC.tuchar) := ⟨rfl,rfl⟩
 noncomputable def tagEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
   let a := le.set ___a64_l_reg__98 (CC.Val.Vlong 8)
-  let b := a.set _t'14157 (CC.Val.Vptr cell 0)
-  let c := b.set _t'14158 (CC.Val.Vint 6)
-  let d := c.set _t'734 (CC.Val.Vint 6)
-  (d.set _t'734 (CC.Val.Vint 6)).set ___a64_mrt_tag__2 (CC.Val.Vint 6)
+  let b := a.set _t'14081 (CC.Val.Vptr cell 0)
+  let c := b.set _t'14082 (CC.Val.Vint 6)
+  let d := c.set _t'730 (CC.Val.Vint 6)
+  (d.set _t'730 (CC.Val.Vint 6)).set ___a64_mrt_tag__2 (CC.Val.Vint 6)
 noncomputable def sourceEnv (le : CC.TempEnv) : CC.TempEnv :=
-  ((((((le.set _t'754 (.Vint 0)).set _t'754 (.Vint 0)).set
-    _t'752 (.Vint 0)).set _t'753 (.Vint 0)).set
-    _t'750 (.Vint 0)).set _t'751 (.Vint 0)).set ___a64_mrt_value_tag__2 (.Vint 0)
+  ((((((le.set _t'748 (.Vint 0)).set _t'748 (.Vint 0)).set
+    _t'746 (.Vint 0)).set _t'747 (.Vint 0)).set
+    _t'744 (.Vint 0)).set _t'745 (.Vint 0)).set ___a64_mrt_value_tag__2 (.Vint 0)
 
 private noncomputable abbrev pointerExpr : CC.Expr := .Ederef
   (.Ebinop .Oadd (.Evar ___a64_tag_cells (CC.tarray (CC.tptr CC.tuchar) 31))
     (.Ecast (.Etempvar ___a64_l_reg__98 CC.tulong) CC.tuchar) (CC.tptr (CC.tptr CC.tuchar))) (CC.tptr CC.tuchar)
-private noncomputable abbrev tagExpr : CC.Expr := .Ederef (.Etempvar _t'14157 (CC.tptr CC.tuchar)) CC.tuchar
+private noncomputable abbrev tagExpr : CC.Expr := .Ederef (.Etempvar _t'14081 (CC.tptr CC.tuchar)) CC.tuchar
 private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_tag_cells = some (table,CC.tarray (CC.tptr CC.tuchar) 31))
     (slot : CC.Mem.load .Mint64 memory table 64 = some (CC.Val.Vptr cell 0))
@@ -49,7 +49,7 @@ private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bl
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 6))
-    (le : CC.TempEnv) (read : le.get _t'14157 = some (CC.Val.Vptr cell 0)) :
+    (le : CC.TempEnv) (read : le.get _t'14081 = some (CC.Val.Vptr cell 0)) :
     CC.doEvalExpr ge e le memory tagExpr = some (CC.Val.Vint 6) := by
   simp only [tagExpr,CC.doEvalExpr,read]
   exact stored
