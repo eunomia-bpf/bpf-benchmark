@@ -1,0 +1,355 @@
+{
+  "before_records": 58,
+  "before_classes": 58,
+  "projected_classes_after_dead_tag_normalization": 43,
+  "projection_only": true,
+  "after_B_capture_classes": null,
+  "normalized_packed_fields": [
+    "fp-120",
+    "fp-144",
+    "fp-152"
+  ],
+  "live_native_words": [
+    -264,
+    -256,
+    -248,
+    -80
+  ],
+  "live_tag_slots": [
+    3,
+    4,
+    5,
+    26
+  ],
+  "fields": {
+    "fp-32": {
+      "entry_classes": 2,
+      "first_reads": [
+        {
+          "B": 21773,
+          "P": "arm64_l_3724"
+        },
+        {
+          "B": 28623,
+          "P": "arm64_l_4c7c"
+        },
+        {
+          "B": 27647,
+          "P": "arm64_l_4a7c"
+        },
+        {
+          "B": 23161,
+          "P": "arm64_l_4cfc"
+        },
+        {
+          "B": 28083,
+          "P": "arm64_l_4ba4"
+        },
+        {
+          "B": 28537,
+          "P": "arm64_l_50d8"
+        }
+      ],
+      "overwrites": [],
+      "role": "saved live value or register state",
+      "entry_action": "preserve",
+      "reason": "reachable later read; no proved recomputation"
+    },
+    "fp-40": {
+      "entry_classes": 5,
+      "first_reads": [
+        {
+          "B": 21546,
+          "P": "arm64_l_35e4"
+        }
+      ],
+      "overwrites": [
+        {
+          "B": 19912,
+          "P": "arm64_l_4e54"
+        },
+        {
+          "B": 20345,
+          "P": "arm64_l_4ee4"
+        }
+      ],
+      "role": "saved live value or register state",
+      "entry_action": "preserve",
+      "reason": "reachable later read; no proved recomputation"
+    },
+    "fp-48": {
+      "entry_classes": 2,
+      "first_reads": [
+        {
+          "B": 21525,
+          "P": "arm64_l_35d8"
+        }
+      ],
+      "overwrites": [],
+      "role": "saved live value or register state",
+      "entry_action": "preserve",
+      "reason": "reachable later read; no proved recomputation"
+    },
+    "fp-88": {
+      "entry_classes": 4,
+      "first_reads": [],
+      "overwrites": [
+        {
+          "B": 19839,
+          "P": "arm64_l_4e24"
+        }
+      ],
+      "role": "saved scalar representative",
+      "entry_action": "preserved in this candidate",
+      "next_step": "clear its auxiliary cell only after mapping every sharing lifetime"
+    },
+    "fp-120": {
+      "entry_classes": 4,
+      "first_reads": [
+        {
+          "B": 19826,
+          "P": "arm64_l_4e18"
+        }
+      ],
+      "overwrites": [],
+      "role": "packed auxiliary tags",
+      "logical_slots": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "live_slots_at_entry": [],
+      "entry_action": "clear dead logical tags, preserve architectural bytes"
+    },
+    "fp-144": {
+      "entry_classes": 2,
+      "first_reads": [
+        {
+          "B": 19706,
+          "P": "arm64_l_4df4"
+        }
+      ],
+      "overwrites": [],
+      "role": "packed auxiliary tags",
+      "logical_slots": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "live_slots_at_entry": [],
+      "entry_action": "clear dead logical tags, preserve architectural bytes"
+    },
+    "fp-152": {
+      "entry_classes": 3,
+      "first_reads": [
+        {
+          "B": 19743,
+          "P": "arm64_l_4dfc"
+        }
+      ],
+      "overwrites": [],
+      "role": "packed auxiliary tags",
+      "logical_slots": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "live_slots_at_entry": [],
+      "entry_action": "clear dead logical tags, preserve architectural bytes"
+    },
+    "fp-208": {
+      "entry_classes": 2,
+      "first_reads": [
+        {
+          "B": 19574,
+          "P": "arm64_l_322c"
+        },
+        {
+          "B": 21684,
+          "P": "arm64_l_366c"
+        },
+        {
+          "B": 22160,
+          "P": "arm64_l_37bc"
+        }
+      ],
+      "overwrites": [
+        {
+          "B": 22307,
+          "P": "arm64_l_3834"
+        }
+      ],
+      "role": "saved live value or register state",
+      "entry_action": "preserve",
+      "reason": "reachable later read; no proved recomputation"
+    },
+    "fp-248": {
+      "entry_classes": 3,
+      "first_reads": [
+        {
+          "B": 19850,
+          "P": "arm64_l_4e28"
+        }
+      ],
+      "overwrites": [],
+      "role": "saved live value or register state",
+      "entry_action": "preserve",
+      "reason": "reachable later read; no proved recomputation"
+    },
+    "fp-256": {
+      "entry_classes": 5,
+      "first_reads": [
+        {
+          "B": 21549,
+          "P": "arm64_l_35e4"
+        }
+      ],
+      "overwrites": [],
+      "role": "saved live value or register state",
+      "entry_action": "preserve",
+      "reason": "reachable later read; no proved recomputation"
+    },
+    "fp-288": {
+      "entry_classes": 2,
+      "first_reads": [
+        {
+          "B": 21817,
+          "P": "arm64_l_3640"
+        },
+        {
+          "B": 22263,
+          "P": "arm64_l_3ac4"
+        },
+        {
+          "B": 22595,
+          "P": "arm64_l_3b20"
+        },
+        {
+          "B": 22927,
+          "P": "arm64_l_3c3c"
+        },
+        {
+          "B": 23202,
+          "P": "arm64_l_4d20"
+        },
+        {
+          "B": 23665,
+          "P": "arm64_l_3f34"
+        },
+        {
+          "B": 23923,
+          "P": "arm64_l_3f80"
+        },
+        {
+          "B": 24330,
+          "P": "arm64_l_409c"
+        },
+        {
+          "B": 24737,
+          "P": "arm64_l_4230"
+        },
+        {
+          "B": 25142,
+          "P": "arm64_l_434c"
+        },
+        {
+          "B": 25549,
+          "P": "arm64_l_4468"
+        },
+        {
+          "B": 26059,
+          "P": "arm64_l_4654"
+        },
+        {
+          "B": 26317,
+          "P": "arm64_l_46a0"
+        },
+        {
+          "B": 26724,
+          "P": "arm64_l_47bc"
+        },
+        {
+          "B": 27131,
+          "P": "arm64_l_48d8"
+        },
+        {
+          "B": 27535,
+          "P": "arm64_l_49f4"
+        },
+        {
+          "B": 27971,
+          "P": "arm64_l_4b1c"
+        },
+        {
+          "B": 28494,
+          "P": "arm64_l_4cc4"
+        }
+      ],
+      "overwrites": [],
+      "role": "saved live value or register state",
+      "entry_action": "preserve",
+      "reason": "reachable later read; no proved recomputation"
+    },
+    "fp-296": {
+      "entry_classes": 2,
+      "first_reads": [
+        {
+          "B": 20267,
+          "P": "arm64_l_3480"
+        }
+      ],
+      "overwrites": [],
+      "role": "saved live value or register state",
+      "entry_action": "preserve",
+      "reason": "reachable later read; no proved recomputation"
+    }
+  },
+  "scope": "Native liveness covers auxiliary saved-value/tag reads; architectural stack bytes are unchanged.",
+  "packed_tag_word_evidence": {
+    "fp-120": {
+      "P": "0x4e24",
+      "architectural_write": "SP+176",
+      "slot": 22,
+      "packed_slots": [
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "fp-144": {
+      "P": "0x4df4",
+      "architectural_write": "SP+128/SP+136",
+      "slots": [
+        16,
+        17
+      ],
+      "B_read_modify_writes": [
+        19706,
+        19709,
+        19712,
+        19715
+      ]
+    },
+    "fp-152": {
+      "P": "0x4dfc",
+      "architectural_write": "SP+112/SP+120",
+      "slots": [
+        14,
+        15
+      ],
+      "B_read_modify_writes": [
+        19743,
+        19746,
+        19750
+      ]
+    }
+  }
+}

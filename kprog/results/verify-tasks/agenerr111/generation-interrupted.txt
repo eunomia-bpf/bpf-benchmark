@@ -1,0 +1,2 @@
+Initial generation at cdf9f34076 stopped before comparison/load: current master lowers P0x346c via append_bounded_copy rather than a planner header. Apply normalization at the emitted copy operation entry. No claim or load was made.
+Second generation at 2127aa1446 stopped before comparison/load: the named copy is composed through ARM64_SIM_L_COPY_SCALAR8_INTO, whose iterator is in the header. Detect the bounded-copy emission result directly rather than source spelling. No claim or load was made.
