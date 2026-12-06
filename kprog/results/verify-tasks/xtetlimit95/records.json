@@ -1,0 +1,105 @@
+{
+  "task": "xtetlimit95",
+  "commits": {
+    "restored": "21eee77278",
+    "representation": "c4c3c58ae6",
+    "empty_edge_premise": "c8ed5f5ae4"
+  },
+  "candidate_commit": "c8ed5f5ae42a5b35d3a5b63eba54548422904bd7",
+  "production_landed": false,
+  "tetragon_before": {
+    "accepted": 0,
+    "total": 14
+  },
+  "tetragon_after_retained": {
+    "accepted": 0,
+    "total": 14
+  },
+  "representatives_before": {
+    "accepted": 0,
+    "total": 2
+  },
+  "representatives_after_retained": {
+    "accepted": 0,
+    "total": 2
+  },
+  "other_applications": "not generated or loaded",
+  "pipeline_pid": 117372,
+  "pipeline_start": "2026-12-06T11:18:42Z",
+  "expected_finish": "2026-12-06T11:24:00Z",
+  "outputs": "/workspaces/kprog-raw/xtetlimit95",
+  "worktree": "/var/tmp/kprog-worktrees/kprog-xtetlimit95",
+  "worktree_ttl_deadline": "2026-12-06T14:05:32.066557+00:00",
+  "tests": {
+    "recognition": {
+      "init": 8589,
+      "header": 8608,
+      "after": 9107,
+      "advance": 9089,
+      "materialize": 8612,
+      "iterations": 10,
+      "max_advance": 40,
+      "max_total": 400,
+      "proof_states": 142
+    },
+    "mutations": [
+      {
+        "mutation": "direct call into loop",
+        "recognized": false
+      },
+      {
+        "mutation": "0x218d",
+        "recognized": false
+      },
+      {
+        "mutation": "0x237e",
+        "recognized": false
+      },
+      {
+        "mutation": "0x21f1",
+        "recognized": false
+      },
+      {
+        "mutation": "0x238a",
+        "recognized": false
+      },
+      {
+        "mutation": "0x2224",
+        "recognized": false
+      },
+      {
+        "mutation": "0x2373{'operands': ('2195 <empty>',), 'reloc_target': 8597}",
+        "recognized": false
+      },
+      {
+        "mutation": "0x21a2{'mnemonic': 'jne'}",
+        "recognized": false
+      },
+      {
+        "mutation": "0x21a4{'operands': ('eax', 'r11d')}",
+        "recognized": false
+      },
+      {
+        "mutation": "0x21a2{'operands': ('2393 <exit>',), 'reloc_target': 9107}",
+        "recognized": false
+      },
+      {
+        "mutation": "initial R10 tag 0",
+        "recognized": false
+      },
+      {
+        "mutation": "initial R10 tag 2",
+        "recognized": false
+      }
+    ],
+    "advance_steps": 106938,
+    "empty_steps": 19564,
+    "early_exits": 6710,
+    "bases": 520,
+    "traces": 16640
+  },
+  "emitted_snippet_cases": 33800,
+  "generation_complete": false,
+  "load_complete": false,
+  "worktree_created": "2026-12-06T11:05:32.066557+00:00"
+}
