@@ -1,0 +1,982 @@
+[
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x165e",
+    "destination": "X86_R15",
+    "offset": -264,
+    "initializers": [
+      {
+        "pc": "0x44d",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r15"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x10c2",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r12"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x2082",
+    "destination": "X86_R15",
+    "offset": -264,
+    "initializers": [
+      {
+        "pc": "0x44d",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r15"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x10c2",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r12"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x1696",
+    "destination": "X86_RDX",
+    "offset": -144,
+    "initializers": [
+      {
+        "pc": "0x110b",
+        "operands": [
+          "QWORD PTR [rsp+0x88]",
+          "rbx"
+        ],
+        "source_tags": [
+          1
+        ]
+      },
+      {
+        "pc": "0x141a",
+        "operands": [
+          "QWORD PTR [rsp+0x88]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x1685",
+        "operands": [
+          "QWORD PTR [rsp+0x88]",
+          "rdx"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x18eb",
+        "operands": [
+          "QWORD PTR [rsp+0x88]",
+          "rbx"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x1994",
+        "operands": [
+          "QWORD PTR [rsp+0x88]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x20ab",
+    "destination": "X86_R15",
+    "offset": -264,
+    "initializers": [
+      {
+        "pc": "0x44d",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r15"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x10c2",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r12"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x20b8",
+    "destination": "X86_R9",
+    "offset": -272,
+    "initializers": [
+      {
+        "pc": "0x516",
+        "operands": [
+          "QWORD PTR [rsp+0x8]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x5c3",
+        "operands": [
+          "QWORD PTR [rsp+0x8]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x10b5",
+        "operands": [
+          "QWORD PTR [rsp+0x8]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x20bd",
+    "destination": "X86_R10",
+    "offset": -256,
+    "initializers": [
+      {
+        "pc": "0x11c1",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "r15"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x146f",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "rsi"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x1556",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "rsi"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x16df",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "r10"
+        ],
+        "source_tags": [
+          1
+        ]
+      },
+      {
+        "pc": "0x198f",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "r12"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x1ec5",
+    "destination": "X86_R15",
+    "offset": -264,
+    "initializers": [
+      {
+        "pc": "0x44d",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r15"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x10c2",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r12"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x20c6",
+    "destination": "X86_R8",
+    "offset": -224,
+    "initializers": [
+      {
+        "pc": "0x16e8",
+        "operands": [
+          "QWORD PTR [rsp+0x38]",
+          "r8"
+        ],
+        "source_tags": [
+          1
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x20cb",
+    "destination": "X86_RDX",
+    "offset": -232,
+    "initializers": [
+      {
+        "pc": "0x16ed",
+        "operands": [
+          "QWORD PTR [rsp+0x30]",
+          "rdx"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x20d0",
+    "destination": "X86_RSI",
+    "offset": -240,
+    "initializers": [
+      {
+        "pc": "0x16f2",
+        "operands": [
+          "QWORD PTR [rsp+0x28]",
+          "rsi"
+        ],
+        "source_tags": [
+          1
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x20d5",
+    "destination": "X86_R11",
+    "offset": -248,
+    "initializers": [
+      {
+        "pc": "0x16f7",
+        "operands": [
+          "QWORD PTR [rsp+0x20]",
+          "r11"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x1cf5",
+    "destination": "X86_R15",
+    "offset": -264,
+    "initializers": [
+      {
+        "pc": "0x44d",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r15"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x10c2",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r12"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x20f6",
+    "destination": "X86_R15",
+    "offset": -264,
+    "initializers": [
+      {
+        "pc": "0x44d",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r15"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x10c2",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r12"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x1cfa",
+    "destination": "X86_R9",
+    "offset": -272,
+    "initializers": [
+      {
+        "pc": "0x516",
+        "operands": [
+          "QWORD PTR [rsp+0x8]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x5c3",
+        "operands": [
+          "QWORD PTR [rsp+0x8]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x10b5",
+        "operands": [
+          "QWORD PTR [rsp+0x8]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x1cff",
+    "destination": "X86_R10",
+    "offset": -256,
+    "initializers": [
+      {
+        "pc": "0x11c1",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "r15"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x146f",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "rsi"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x1556",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "rsi"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x16df",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "r10"
+        ],
+        "source_tags": [
+          1
+        ]
+      },
+      {
+        "pc": "0x198f",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "r12"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x1efd",
+    "destination": "X86_R15",
+    "offset": -264,
+    "initializers": [
+      {
+        "pc": "0x44d",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r15"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x10c2",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r12"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x2104",
+    "destination": "X86_R9",
+    "offset": -272,
+    "initializers": [
+      {
+        "pc": "0x516",
+        "operands": [
+          "QWORD PTR [rsp+0x8]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x5c3",
+        "operands": [
+          "QWORD PTR [rsp+0x8]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x10b5",
+        "operands": [
+          "QWORD PTR [rsp+0x8]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x1d08",
+    "destination": "X86_R8",
+    "offset": -224,
+    "initializers": [
+      {
+        "pc": "0x16e8",
+        "operands": [
+          "QWORD PTR [rsp+0x38]",
+          "r8"
+        ],
+        "source_tags": [
+          1
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x2109",
+    "destination": "X86_R10",
+    "offset": -256,
+    "initializers": [
+      {
+        "pc": "0x11c1",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "r15"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x146f",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "rsi"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x1556",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "rsi"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x16df",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "r10"
+        ],
+        "source_tags": [
+          1
+        ]
+      },
+      {
+        "pc": "0x198f",
+        "operands": [
+          "QWORD PTR [rsp+0x18]",
+          "r12"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x1d0d",
+    "destination": "X86_RDX",
+    "offset": -232,
+    "initializers": [
+      {
+        "pc": "0x16ed",
+        "operands": [
+          "QWORD PTR [rsp+0x30]",
+          "rdx"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x210e",
+    "destination": "X86_R8",
+    "offset": -224,
+    "initializers": [
+      {
+        "pc": "0x16e8",
+        "operands": [
+          "QWORD PTR [rsp+0x38]",
+          "r8"
+        ],
+        "source_tags": [
+          1
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x1d12",
+    "destination": "X86_RSI",
+    "offset": -240,
+    "initializers": [
+      {
+        "pc": "0x16f2",
+        "operands": [
+          "QWORD PTR [rsp+0x28]",
+          "rsi"
+        ],
+        "source_tags": [
+          1
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x2113",
+    "destination": "X86_RDX",
+    "offset": -232,
+    "initializers": [
+      {
+        "pc": "0x16ed",
+        "operands": [
+          "QWORD PTR [rsp+0x30]",
+          "rdx"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x1d17",
+    "destination": "X86_R11",
+    "offset": -248,
+    "initializers": [
+      {
+        "pc": "0x16f7",
+        "operands": [
+          "QWORD PTR [rsp+0x20]",
+          "r11"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x2118",
+    "destination": "X86_RSI",
+    "offset": -240,
+    "initializers": [
+      {
+        "pc": "0x16f2",
+        "operands": [
+          "QWORD PTR [rsp+0x28]",
+          "rsi"
+        ],
+        "source_tags": [
+          1
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x1f19",
+    "destination": "X86_R15",
+    "offset": -264,
+    "initializers": [
+      {
+        "pc": "0x44d",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r15"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x10c2",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r12"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x211d",
+    "destination": "X86_R11",
+    "offset": -248,
+    "initializers": [
+      {
+        "pc": "0x16f7",
+        "operands": [
+          "QWORD PTR [rsp+0x20]",
+          "r11"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x1f53",
+    "destination": "X86_RAX",
+    "offset": -144,
+    "initializers": [
+      {
+        "pc": "0x110b",
+        "operands": [
+          "QWORD PTR [rsp+0x88]",
+          "rbx"
+        ],
+        "source_tags": [
+          1
+        ]
+      },
+      {
+        "pc": "0x141a",
+        "operands": [
+          "QWORD PTR [rsp+0x88]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x1685",
+        "operands": [
+          "QWORD PTR [rsp+0x88]",
+          "rdx"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x18eb",
+        "operands": [
+          "QWORD PTR [rsp+0x88]",
+          "rbx"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x1994",
+        "operands": [
+          "QWORD PTR [rsp+0x88]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x1f82",
+    "destination": "X86_RSI",
+    "offset": -64,
+    "initializers": [
+      {
+        "pc": "0x16c0",
+        "operands": [
+          "QWORD PTR [rsp+0xd8]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-False.json",
+    "pc": "0x1d83",
+    "destination": "X86_RSI",
+    "offset": -64,
+    "initializers": [
+      {
+        "pc": "0x16c0",
+        "operands": [
+          "QWORD PTR [rsp+0xd8]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  },
+  {
+    "lifetime": "fold-True.json",
+    "pc": "0x2229",
+    "destination": "X86_R9",
+    "offset": -272,
+    "initializers": [
+      {
+        "pc": "0x516",
+        "operands": [
+          "QWORD PTR [rsp+0x8]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x5c3",
+        "operands": [
+          "QWORD PTR [rsp+0x8]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      },
+      {
+        "pc": "0x10b5",
+        "operands": [
+          "QWORD PTR [rsp+0x8]",
+          "rax"
+        ],
+        "source_tags": [
+          65
+        ]
+      }
+    ],
+    "tag_rule": "Read current saved tag without narrowing; spilled scalar becomes scalar exactly as in ordinary MOV.",
+    "proof": "No lifetime write, or one exact dominating initializer with no path back to it; no frame alias is passed to a helper."
+  }
+]
