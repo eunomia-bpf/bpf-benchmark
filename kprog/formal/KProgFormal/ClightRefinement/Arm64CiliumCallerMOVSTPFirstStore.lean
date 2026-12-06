@@ -21,7 +21,7 @@ theorem reader_offset {m : CC.Mem} (wordCells : Cells false m) (tagCells : Cells
   rw [Arm64CiliumCallerMOVSTPWriteTag20.temp_frame tagCells (0#8) _ ___a64_mwg_off
       (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMOVSTPScalar20.temp_frame _ value ___a64_mwg_off
-      (by decide +kernel) (by decide +kernel) (by decide +kernel),
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMOVSTPTag20.temp_frame tagCells (0#8) _ ___a64_mwg_off
       (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMOVSTPWord20.temp_frame wordCells value _ ___a64_mwg_off
