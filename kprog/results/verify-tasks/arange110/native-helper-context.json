@@ -1,0 +1,143 @@
+[
+  {
+    "P": "0xab0",
+    "op": "str",
+    "args": [
+      "x8",
+      "[x9, #8]"
+    ],
+    "symbol": null
+  },
+  {
+    "P": "0xab4",
+    "op": "ldr",
+    "args": [
+      "x8",
+      "[x2, #8]"
+    ],
+    "symbol": null
+  },
+  {
+    "P": "0xab8",
+    "op": "str",
+    "args": [
+      "x8",
+      "[x9, #16]"
+    ],
+    "symbol": null
+  },
+  {
+    "P": "0xabc",
+    "op": "b",
+    "args": [
+      "ae4 <generic_kprobe_process_event+0xae4>"
+    ],
+    "symbol": null
+  },
+  {
+    "P": "0xac0",
+    "op": "add",
+    "args": [
+      "x0",
+      "sp",
+      "#0xc0"
+    ],
+    "symbol": null
+  },
+  {
+    "P": "0xac4",
+    "op": "mov",
+    "args": [
+      "w1",
+      "#0x10"
+    ],
+    "symbol": null
+  },
+  {
+    "P": "0xac8",
+    "op": "bl",
+    "args": [
+      "0 <bpf_probe_read_user>"
+    ],
+    "symbol": "bpf_probe_read_user"
+  },
+  {
+    "P": "0xacc",
+    "op": "add",
+    "args": [
+      "x8",
+      "sp",
+      "#0xb8"
+    ],
+    "symbol": null
+  },
+  {
+    "P": "0xad0",
+    "op": "ldr",
+    "args": [
+      "x8",
+      "[x8, #16]"
+    ],
+    "symbol": null
+  },
+  {
+    "P": "0xb50",
+    "op": "cmp",
+    "args": [
+      "w8",
+      "#0x8"
+    ],
+    "symbol": null
+  },
+  {
+    "P": "0xb54",
+    "op": "b.cs",
+    "args": [
+      "b94 <generic_kprobe_process_event+0xb94>"
+    ],
+    "symbol": null
+  },
+  {
+    "P": "0xb58",
+    "op": "mov",
+    "args": [
+      "w10",
+      "wzr"
+    ],
+    "symbol": null
+  },
+  {
+    "P": "0xb5c",
+    "op": "b",
+    "args": [
+      "bb4 <generic_kprobe_process_event+0xbb4>"
+    ],
+    "symbol": null
+  },
+  {
+    "P": "0xb60",
+    "op": "mov",
+    "args": [
+      "w1",
+      "w8"
+    ],
+    "symbol": null
+  },
+  {
+    "P": "0xb64",
+    "op": "bl",
+    "args": [
+      "0 <bpf_probe_read_user>"
+    ],
+    "symbol": "bpf_probe_read_user"
+  },
+  {
+    "P": "0xb68",
+    "op": "cmp",
+    "args": [
+      "w24",
+      "w21"
+    ],
+    "symbol": null
+  }
+]
