@@ -1,0 +1,294 @@
+{
+  "source_commit": "334bc791b2f8b8341658e5397dd199238af77f3f",
+  "request": "post-3JT6pR",
+  "capture": "/workspaces/kprog-raw/arange93/diagnostic/full-state.log.gz",
+  "visits": {
+    "151847": 483,
+    "151892": 454,
+    "151796": 227,
+    "151801": 453,
+    "151817": 453,
+    "151645": 76,
+    "151647": 76,
+    "151648": 76,
+    "151649": 76,
+    "151790": 113,
+    "151792": 113,
+    "151643": 38,
+    "151637": 19,
+    "151638": 19,
+    "151639": 19,
+    "151640": 19,
+    "151606": 9,
+    "151631": 9,
+    "151633": 9,
+    "151635": 9
+  },
+  "normalized_state_counts": {
+    "151847": 12,
+    "151892": 1,
+    "151796": 14,
+    "151801": 12,
+    "151817": 12,
+    "151645": 6,
+    "151647": 2,
+    "151648": 7,
+    "151649": 7,
+    "151790": 1,
+    "151792": 7,
+    "151643": 4,
+    "151637": 2,
+    "151638": 2,
+    "151639": 2,
+    "151640": 2,
+    "151606": 1,
+    "151631": 1,
+    "151633": 1,
+    "151635": 1
+  },
+  "relations": {
+    "151847": {
+      "R1=fp-312:shared_id": 483
+    },
+    "151796": {
+      "R6=fp-264:distinct_repr": 227,
+      "R6=fp-312:shared_id": 113,
+      "R2=fp-264:shared_id": 227,
+      "R2=fp-312:distinct_repr": 113,
+      "R6=fp-312:distinct_repr": 114,
+      "R2=fp-312:shared_id": 114
+    },
+    "151817": {
+      "R2=fp-312:shared_id": 453
+    },
+    "151645": {
+      "R4=fp-312:shared_id": 76
+    },
+    "151792": {
+      "R6=fp-264:distinct_repr": 113,
+      "R6=fp-312:shared_id": 56,
+      "R2=fp-264:shared_id": 113,
+      "R2=fp-312:distinct_repr": 56,
+      "R6=fp-312:distinct_repr": 57,
+      "R2=fp-312:shared_id": 57
+    },
+    "151643": {
+      "R6=fp-264:distinct_repr": 38,
+      "R2=fp-264:shared_id": 38
+    },
+    "151639": {
+      "R6=fp-264:distinct_repr": 19,
+      "R2=fp-264:shared_id": 19
+    },
+    "151606": {
+      "R5=fp-264:shared_id": 9
+    },
+    "151631": {
+      "R2=fp-264:shared_id": 9
+    },
+    "151633": {
+      "R6=fp-264:distinct_repr": 9,
+      "R2=fp-264:shared_id": 9
+    }
+  },
+  "source_instructions": [
+    {
+      "P": "0xaf4",
+      "instruction": "ldr w24, [sp, #168]",
+      "op": "ldr",
+      "args": [
+        "w24",
+        "[sp, #168]"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xaf8",
+      "instruction": "subs w9, w21, w24",
+      "op": "subs",
+      "args": [
+        "w9",
+        "w21",
+        "w24"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xafc",
+      "instruction": "csel w11, wzr, w9, cc",
+      "op": "csel",
+      "args": [
+        "w11",
+        "wzr",
+        "w9",
+        "cc"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb00",
+      "instruction": "cmp w24, w21",
+      "op": "cmp",
+      "args": [
+        "w24",
+        "w21"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb04",
+      "instruction": "csel w9, w24, w21, cc",
+      "op": "csel",
+      "args": [
+        "w9",
+        "w24",
+        "w21",
+        "cc"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb08",
+      "instruction": "cinc w13, w9, hi",
+      "op": "cinc",
+      "args": [
+        "w13",
+        "w9",
+        "hi"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb0c",
+      "instruction": "sub w14, w24, w13",
+      "op": "sub",
+      "args": [
+        "w14",
+        "w24",
+        "w13"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb10",
+      "instruction": "subs x12, x12, x13",
+      "op": "subs",
+      "args": [
+        "x12",
+        "x12",
+        "x13"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb14",
+      "instruction": "str w14, [sp, #168]",
+      "op": "str",
+      "args": [
+        "w14",
+        "[sp, #168]"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb18",
+      "instruction": "b.cc c44 <generic_kprobe_process_event+0xc44>",
+      "op": "b.cc",
+      "args": [
+        "c44 <generic_kprobe_process_event+0xc44>"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb1c",
+      "instruction": "cmp x12, #0xfff",
+      "op": "cmp",
+      "args": [
+        "x12",
+        "#0xfff"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb20",
+      "instruction": "b.hi c44 <generic_kprobe_process_event+0xc44>",
+      "op": "b.hi",
+      "args": [
+        "c44 <generic_kprobe_process_event+0xc44>"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb24",
+      "instruction": "cmp w24, w21",
+      "op": "cmp",
+      "args": [
+        "w24",
+        "w21"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb28",
+      "instruction": "b.ls b34 <generic_kprobe_process_event+0xb34>",
+      "op": "b.ls",
+      "args": [
+        "b34 <generic_kprobe_process_event+0xb34>"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb2c",
+      "instruction": "mov w13, #0x2f",
+      "op": "mov",
+      "args": [
+        "w13",
+        "#0x2f"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb30",
+      "instruction": "strb w13, [x10, x12]",
+      "op": "strb",
+      "args": [
+        "w13",
+        "[x10, x12]"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb34",
+      "instruction": "cmp w24, w21",
+      "op": "cmp",
+      "args": [
+        "w24",
+        "w21"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0xb38",
+      "instruction": "add x25, x10, x12",
+      "op": "add",
+      "args": [
+        "x25",
+        "x10",
+        "x12"
+      ],
+      "symbol": null
+    }
+  ],
+  "mapping": {
+    "B151606": "zero-extended W24 saved to fp-264",
+    "B151645": "minimum of W24 and W21 saved to fp-312",
+    "B151796": "W21 == W24 in CMP NZCV construction",
+    "B151817": "fp-312 reload preserves saved-minimum scalar ID",
+    "B151847": "fp-312 reload preserves saved-minimum scalar ID"
+  },
+  "limits": [
+    "Counts cover the retained captured suffix only, not whole-program frequencies.",
+    "Instruction-local state records do not establish complete state at the processing limit.",
+    "The candidate has not yet established whole-program interval convergence or an acceptance."
+  ]
+}

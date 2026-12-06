@@ -1,0 +1,130 @@
+{
+  "source_comparison": "0xb00",
+  "tail_comparisons": [
+    "0xbc0",
+    "0xc10"
+  ],
+  "covered_P": [
+    "0xb04",
+    "0xb08",
+    "0xb0c",
+    "0xb10",
+    "0xb14",
+    "0xb18",
+    "0xb1c",
+    "0xb20",
+    "0xb24",
+    "0xb28",
+    "0xb2c",
+    "0xb30",
+    "0xb34",
+    "0xb38",
+    "0xb3c",
+    "0xb40",
+    "0xb44",
+    "0xb48",
+    "0xb4c",
+    "0xb50",
+    "0xb54",
+    "0xb58",
+    "0xb5c",
+    "0xb94",
+    "0xb98",
+    "0xb9c",
+    "0xba0",
+    "0xba4",
+    "0xba8",
+    "0xbac",
+    "0xbb0",
+    "0xbb4",
+    "0xbb8",
+    "0xbbc",
+    "0xbc0",
+    "0xbe8",
+    "0xbec",
+    "0xbf0",
+    "0xbf4",
+    "0xbf8",
+    "0xbfc",
+    "0xc00",
+    "0xc04",
+    "0xc08",
+    "0xc0c",
+    "0xc10"
+  ],
+  "mutations": [
+    {
+      "P": "0xb0c",
+      "op": "sub",
+      "args": [
+        "w14",
+        "w24",
+        "w9"
+      ],
+      "result": "declined"
+    },
+    {
+      "P": "0xb1c",
+      "op": "mov",
+      "args": [
+        "w24",
+        "wzr"
+      ],
+      "result": "declined"
+    },
+    {
+      "P": "0xafc",
+      "op": "b",
+      "args": [
+        "b08"
+      ],
+      "result": "declined"
+    },
+    {
+      "P": "0xba8",
+      "op": "add",
+      "args": [
+        "w24",
+        "w24",
+        "#0x8"
+      ],
+      "result": "declined"
+    },
+    {
+      "P": "0xc00",
+      "op": "add",
+      "args": [
+        "w21",
+        "w21",
+        "#0x2"
+      ],
+      "result": "declined"
+    },
+    {
+      "P": "0xb60",
+      "op": "b",
+      "args": [
+        "bc4"
+      ],
+      "result": "declined"
+    },
+    {
+      "P": "0xba0",
+      "op": "str",
+      "args": [
+        "x12",
+        "[x0, x11]!"
+      ],
+      "result": "declined"
+    },
+    {
+      "P": "0xba8",
+      "op": "bl",
+      "args": [
+        "0"
+      ],
+      "result": "declined"
+    }
+  ],
+  "calls_in_covered_region": []
+}
