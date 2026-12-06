@@ -49,8 +49,8 @@ noncomputable def continuation (k : CC.Cont) : CC.Cont := .Kseq tail k
 
 theorem source : Arm64CiliumCallerConfigByteSecondDataRoute.tail = .Ssequence dispatch tail ∧
     choose = .Sloop chooseBody .Sbreak ∧
-    dispatch = .Ssequence xdpGuard (.Sifthenelse (.Etempvar _t'872 CC.tint) xdpHot
-      (.Ssequence abiGuard (.Sifthenelse (.Etempvar _t'871 CC.tint) abiHot (.Ssequence choose rest)))) := ⟨rfl,rfl,rfl⟩
+    dispatch = .Ssequence xdpGuard (.Sifthenelse (.Etempvar _t'866 CC.tint) xdpHot
+      (.Ssequence abiGuard (.Sifthenelse (.Etempvar _t'865 CC.tint) abiHot (.Ssequence choose rest)))) := ⟨rfl,rfl,rfl⟩
 private noncomputable def tagBody : CC.Stmt := by
   run_tac do
     let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerConfigByteSecondDataRoute.tag)) none
@@ -61,20 +61,20 @@ private theorem tag_source : Arm64CiliumCallerConfigByteSecondDataRoute.tag = .S
 
 noncomputable def tagEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
   let a := le.set ___a64_l_reg__115 (CC.Val.Vlong 8)
-  let b := a.set _t'14092 (CC.Val.Vptr cell 0)
-  let c := b.set _t'14093 (CC.Val.Vint 6)
-  let d := c.set _t'828 (CC.Val.Vint 6)
-  (d.set _t'828 (CC.Val.Vint 6)).set ___a64_memory_tag__3 (CC.Val.Vint 6)
+  let b := a.set _t'14016 (CC.Val.Vptr cell 0)
+  let c := b.set _t'14017 (CC.Val.Vint 6)
+  let d := c.set _t'822 (CC.Val.Vint 6)
+  (d.set _t'822 (CC.Val.Vint 6)).set ___a64_memory_tag__3 (CC.Val.Vint 6)
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  let a := le.set _t'856 (CC.Val.Vint 0)
-  let b := a.set _t'855 (CC.Val.Vint 0)
-  let c := b.set _t'854 (CC.Val.Vint 0)
+  let a := le.set _t'850 (CC.Val.Vint 0)
+  let b := a.set _t'849 (CC.Val.Vint 0)
+  let c := b.set _t'848 (CC.Val.Vint 0)
   (c.set ___kprog_a64_md_src__3 (CC.Val.Vint 3)).set ___a64_memory_source__3 (CC.Val.Vint 3)
 
 private noncomputable abbrev pointerExpr : CC.Expr := .Ederef
   (.Ebinop .Oadd (.Evar ___a64_tag_cells (CC.tarray (CC.tptr CC.tuchar) 31))
     (.Ecast (.Etempvar ___a64_l_reg__115 CC.tulong) CC.tuchar) (CC.tptr (CC.tptr CC.tuchar))) (CC.tptr CC.tuchar)
-private noncomputable abbrev tagExpr : CC.Expr := .Ederef (.Etempvar _t'14092 (CC.tptr CC.tuchar)) CC.tuchar
+private noncomputable abbrev tagExpr : CC.Expr := .Ederef (.Etempvar _t'14016 (CC.tptr CC.tuchar)) CC.tuchar
 private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_tag_cells = some (table,CC.tarray (CC.tptr CC.tuchar) 31))
     (slot : CC.Mem.load .Mint64 memory table 64 = some (CC.Val.Vptr cell 0))
@@ -85,7 +85,7 @@ private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bl
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 6))
-    (le : CC.TempEnv) (read : le.get _t'14092 = some (CC.Val.Vptr cell 0)) :
+    (le : CC.TempEnv) (read : le.get _t'14016 = some (CC.Val.Vptr cell 0)) :
     CC.doEvalExpr ge e le memory tagExpr = some (CC.Val.Vint 6) := by
   simp only [tagExpr,CC.doEvalExpr,read]
   exact stored
@@ -154,18 +154,18 @@ theorem tag_run (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
 
 noncomputable def guardEnv (le : CC.TempEnv) (xdp abi : BitVec 8) : CC.TempEnv :=
-  ((((le.set _t'14091 (.Vint (xdp.setWidth 32))).set _t'872 (.Vint (0#32))).set
-    _t'14083 (.Vint (abi.setWidth 32))).set _t'871 (.Vint (0#32)))
+  ((((le.set _t'14015 (.Vint (xdp.setWidth 32))).set _t'866 (.Vint (0#32))).set
+    _t'14007 (.Vint (abi.setWidth 32))).set _t'865 (.Vint (0#32)))
 
 private theorem frame651 (le : CC.TempEnv) (v : CC.Val) :
-    (le.set _t'856 v).get ___a64_memory_tag__3 = le.get ___a64_memory_tag__3 :=
-  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'856 ≠ ___a64_memory_tag__3)
+    (le.set _t'850 v).get ___a64_memory_tag__3 = le.get ___a64_memory_tag__3 :=
+  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'850 ≠ ___a64_memory_tag__3)
 private theorem frame650 (le : CC.TempEnv) (v : CC.Val) :
-    (le.set _t'855 v).get ___a64_memory_tag__3 = le.get ___a64_memory_tag__3 :=
-  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'855 ≠ ___a64_memory_tag__3)
+    (le.set _t'849 v).get ___a64_memory_tag__3 = le.get ___a64_memory_tag__3 :=
+  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'849 ≠ ___a64_memory_tag__3)
 private theorem frame649 (le : CC.TempEnv) (v : CC.Val) :
-    (le.set _t'854 v).get ___a64_memory_tag__3 = le.get ___a64_memory_tag__3 :=
-  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'854 ≠ ___a64_memory_tag__3)
+    (le.set _t'848 v).get ___a64_memory_tag__3 = le.get ___a64_memory_tag__3 :=
+  CC.PTree.gso _ _ _ _ (by decide +kernel : _t'848 ≠ ___a64_memory_tag__3)
 private theorem eq_literal (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Econst_int (CC.Integers.Int.repr 8) CC.tuint)
       (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint) = some (CC.Val.Vint 0) := rfl
@@ -241,8 +241,8 @@ private theorem abi_values (memory : CC.Mem) : ∀ value : BitVec 8,
   decide +kernel
 
 private theorem abi_compare (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (value : BitVec 8)
-    (read : le.get _t'14083 = some (.Vint (value.setWidth 32))) :
-    CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Etempvar _t'14083 CC.tuchar)
+    (read : le.get _t'14007 = some (.Vint (value.setWidth 32))) :
+    CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Etempvar _t'14007 CC.tuchar)
       (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint) =
       some (.Vint (if value == (1#8) then 1 else (0#32))) := by
   simp only [CC.doEvalExpr,read,CC.typeof]
@@ -266,13 +266,13 @@ theorem source_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont
     InternalRun ge 40 (.State procedure dispatch k e le memory)
       (.State procedure rest k e (resultEnv (guardEnv le xdp abi)) memory) := by
   have abiEvaluation := abi_compare e
-    ((((le.set _t'14091 (.Vint (xdp.setWidth 32))).set _t'872 (.Vint (0#32)))).set
-      _t'14083 (.Vint (abi.setWidth 32))) memory abi (CC.PTree.gss _ _ _)
-  have xdpTag : (le.set _t'14091 (.Vint (xdp.setWidth 32))).get ___a64_memory_tag__3 = some (.Vint 6) := by
-    rw [CC.PTree.gso _ _ _ _ (by decide +kernel : _t'14091 ≠ ___a64_memory_tag__3)]
+    ((((le.set _t'14015 (.Vint (xdp.setWidth 32))).set _t'866 (.Vint (0#32)))).set
+      _t'14007 (.Vint (abi.setWidth 32))) memory abi (CC.PTree.gss _ _ _)
+  have xdpTag : (le.set _t'14015 (.Vint (xdp.setWidth 32))).get ___a64_memory_tag__3 = some (.Vint 6) := by
+    rw [CC.PTree.gso _ _ _ _ (by decide +kernel : _t'14015 ≠ ___a64_memory_tag__3)]
     exact read
-  have abiTag : ((((le.set _t'14091 (.Vint (xdp.setWidth 32))).set _t'872 (.Vint (0#32))).set
-      _t'14083 (.Vint (abi.setWidth 32)))).get ___a64_memory_tag__3 = some (.Vint 6) := by
+  have abiTag : ((((le.set _t'14015 (.Vint (xdp.setWidth 32))).set _t'866 (.Vint (0#32))).set
+      _t'14007 (.Vint (abi.setWidth 32)))).get ___a64_memory_tag__3 = some (.Vint 6) := by
     simp (disch := decide +kernel) only [CC.PTree.gso]
     exact read
   have xdpTagEvaluation := tag_cast_eq1 e _ memory xdpTag
