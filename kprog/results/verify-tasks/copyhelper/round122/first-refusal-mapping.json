@@ -1,0 +1,83 @@
+{
+  "120867": {
+    "B": 120867,
+    "line": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_RAX, X86_WIDTH_32, 0, 0);",
+    "source_line": 13928
+  },
+  "120914": {
+    "B": 120910,
+    "line": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RDX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {",
+    "source_line": 13942
+  },
+  "120921": {
+    "B": 120910,
+    "line": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RDX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {",
+    "source_line": 13942
+  },
+  "native_refusal": {
+    "P": "0x463d",
+    "mnemonic": "movzx",
+    "operand": "ecx, BYTE PTR [rdx+rax*1]",
+    "source_line": 13942,
+    "first_refusal_B": 120921,
+    "operation": "one-byte decoded read recovery in residual copy"
+  },
+  "nearby_ops": [
+    {
+      "B": 120867,
+      "source_line": 13928,
+      "tokens": [
+        "X86_SIM_RUN_OP",
+        "X86_OP_MOV_REG",
+        "X86_RAX",
+        "X86_RAX",
+        "X86_WIDTH_32"
+      ]
+    },
+    {
+      "B": 120930,
+      "source_line": 13943,
+      "tokens": [
+        "X86_SIM_RUN_OP",
+        "X86_OP_MOV_LOAD",
+        "X86_RCX",
+        "X86_RDX",
+        "X86_WIDTH_32",
+        "X86_MEM_AUX_FULL",
+        "X86_RAX",
+        "X86_WIDTH_8",
+        "0ULL"
+      ]
+    },
+    {
+      "B": 120949,
+      "source_line": 13943,
+      "tokens": [
+        "X86_SIM_RUN_OP",
+        "X86_OP_MOV_LOAD",
+        "X86_RCX",
+        "X86_RDX",
+        "X86_WIDTH_32",
+        "X86_MEM_AUX_FULL",
+        "X86_RAX",
+        "X86_WIDTH_8",
+        "0ULL"
+      ]
+    },
+    {
+      "B": 120974,
+      "source_line": 13943,
+      "tokens": [
+        "X86_SIM_RUN_OP",
+        "X86_OP_MOV_LOAD",
+        "X86_RCX",
+        "X86_RDX",
+        "X86_WIDTH_32",
+        "X86_MEM_AUX_FULL",
+        "X86_RAX",
+        "X86_WIDTH_8",
+        "0ULL"
+      ]
+    }
+  ]
+}
