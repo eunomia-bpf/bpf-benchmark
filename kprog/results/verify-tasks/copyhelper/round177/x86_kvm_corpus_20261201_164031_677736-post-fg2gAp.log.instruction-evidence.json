@@ -1,0 +1,19 @@
+{
+  "log": "/workspaces/kprog-raw/copyhelper176/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "sha256": "fdec6d9b161ae18888fc30a0a0b264b79d399dfe64ebeef187ce39d5fab623be",
+  "verdict": "refused",
+  "processed": 11132476,
+  "B": 12095,
+  "instructions": [
+    "12079: (67) r2 <<= 32                 ; R2=0x600000000",
+    "12080: (77) r2 >>= 32                 ; R2=6",
+    "12081: (54) w2 &= 255                 ; R2=6",
+    "12082: (bf) r4 = r5                   ; R4=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) R5=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))",
+    "12083: (56) if w2 != 0x4 goto pc+4    ; R2=6",
+    "12088: (0f) r4 += r1                  ; R1=256 R4=map_value(map=buffer_heap_map,ks=4,vs=4352,off=256,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))",
+    "12089: (56) if w2 != 0x1 goto pc+5    ; R2=6",
+    "12095: (79) r2 = *(u64 *)(r4 +0)",
+    "invalid access to map value, value_size=4352 off=4352 size=8",
+    "R4 max value is outside of the allowed memory range"
+  ]
+}
