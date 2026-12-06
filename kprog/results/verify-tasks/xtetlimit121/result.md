@@ -1,0 +1,9 @@
+xtetlimit121: launched one full-run instruction-counter diagnostic of the retained 0ea653a4fb B; analysis pending.
+Production: none; no candidate generation, ordinary load, new ordinary verdict or landing. Task worktree saved and dropped.
+Counts: Tetragon 0/14 -> 0/14 retained landed acceptances. Other applications untouched. Both representative index lookups retain refusal.
+Diagnostic: started 2026-12-06T17:27:28Z, driver PID 126530, vng PID 126532; CPUs 8-11, 16 GB guest. Preflight attached successfully; named diagnostic probe attached. Estimated finish 2026-12-06T17:34Z.
+Observer: read-only kprobe at do_check+0xaf counts every processed B index, including pruned states and the final limit visit. It changes only its own map. Sources compile; preflight passes. Analyzer asserts sum(B counters) = last processed = independently logged terminal total, with zero kernel-read and index-range errors.
+Exact next step: read /workspaces/kprog-raw/xtetlimit121/diagnostic/exit and analyze.exit, then histogram.json and native-counts.tsv; do not start another diagnostic. If automatic analysis failed, inspect analyze.log and correct only the parser using the retained visits.tsv and full-state.log(.gz). Record full-run sites holding most of 16,777,217 visits. Implement their combined equivalent lowering from saved 0ea653a4fb on current master in a new task worktree, preserving comparisons, 32-bit arithmetic and stack lifetimes, frame <=512 B. Generate the two refused representatives, bsame, claim and load changed reserved B once, then land a named gain.
+Background outputs: /workspaces/kprog-raw/xtetlimit121/diagnostic/{visits.tsv,histogram.json,native-counts.tsv,full-state.log.gz,verdicts,exit,analyze.exit,pipeline.log}. Raw and observer identities are in identity.json.
+Blocker: full-run counters are produced when the active diagnostic finishes; no independent work remains in this session.
+Receipt: kprog/results/verify-tasks/xtetlimit121/README.md.

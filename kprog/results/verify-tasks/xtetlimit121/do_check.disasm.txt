@@ -1,0 +1,324 @@
+
+/workspaces/.agent-state/kprog-ck/build-x86/vmlinux:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+ffffffff814b4210 <do_check>:
+ffffffff814b4210:	call   ffffffff8127fb90 <__fentry__>
+ffffffff814b4215:	push   %r15
+ffffffff814b4217:	push   %r14
+ffffffff814b4219:	push   %r13
+ffffffff814b421b:	mov    %rdi,%r13
+ffffffff814b421e:	push   %r12
+ffffffff814b4220:	push   %rbp
+ffffffff814b4221:	push   %rbx
+ffffffff814b4222:	sub    $0x48,%rsp
+ffffffff814b4226:	mov    (%rdi),%edx
+ffffffff814b4228:	mov    0x30(%rdi),%rbp
+ffffffff814b422c:	mov    %gs:0x2dfbdd4(%rip),%rax        # ffffffff842b0008 <__stack_chk_guard>
+ffffffff814b4234:	mov    %rax,0x40(%rsp)
+ffffffff814b4239:	mov    0x898(%rdi),%eax
+ffffffff814b423f:	movb   $0x0,0x1b(%rsp)
+ffffffff814b4244:	movl   $0xffffffff,0x1c(%rsp)
+ffffffff814b424c:	shr    $1,%eax
+ffffffff814b424e:	xor    $0x1,%eax
+ffffffff814b4251:	and    $0x1,%eax
+ffffffff814b4254:	mov    %al,0x13(%rsp)
+ffffffff814b4258:	mov    0x8(%rdi),%rax
+ffffffff814b425c:	mov    0xc(%rax),%r14d
+ffffffff814b4260:	lea    0x60(%rax),%rcx
+ffffffff814b4264:	movl   $0xffffffff,0x4(%rdi)
+ffffffff814b426b:	mov    %rcx,0x8(%rsp)
+ffffffff814b4270:	movq   $0x0,0x6488(%rdi)
+ffffffff814b427b:	cmp    %r14d,%edx
+ffffffff814b427e:	jae    ffffffff814b4626 <do_check+0x416>
+ffffffff814b4284:	mov    %gs:0x2dfbd8c(%rip),%r12        # ffffffff842b0018 <current_task>
+ffffffff814b428c:	mov    $0xffffffff,%r15d
+ffffffff814b4292:	mov    0x8(%rsp),%rax
+ffffffff814b4297:	lea    (%rdx,%rdx,2),%rbx
+ffffffff814b429b:	shl    $0x5,%rbx
+ffffffff814b429f:	add    0x870(%r13),%rbx
+ffffffff814b42a6:	lea    (%rax,%rdx,8),%rax
+ffffffff814b42aa:	mov    %rax,(%rsp)
+ffffffff814b42ae:	mov    0x649c(%r13),%eax
+ffffffff814b42b5:	lea    0x1(%rax),%edx
+ffffffff814b42b8:	mov    %edx,0x649c(%r13)
+ffffffff814b42bf:	cmp    $0x1000000,%edx
+ffffffff814b42c5:	ja     ffffffff814b4726 <do_check+0x516>
+ffffffff814b42cb:	mov    %r15d,0x84(%rbp)
+ffffffff814b42d2:	movslq 0x0(%r13),%rax
+ffffffff814b42d6:	mov    %eax,0x54(%rbp)
+ffffffff814b42d9:	mov    %rax,%rsi
+ffffffff814b42dc:	mov    0x870(%r13),%rdx
+ffffffff814b42e3:	lea    (%rax,%rax,2),%rax
+ffffffff814b42e7:	shl    $0x5,%rax
+ffffffff814b42eb:	cmpb   $0x0,0x51(%rdx,%rax,1)
+ffffffff814b42f0:	jne    ffffffff814b4563 <do_check+0x353>
+ffffffff814b42f6:	movslq 0x0(%r13),%rax
+ffffffff814b42fa:	lea    (%rax,%rax,2),%rax
+ffffffff814b42fe:	shl    $0x5,%rax
+ffffffff814b4302:	cmpb   $0x0,0x50(%rdx,%rax,1)
+ffffffff814b4307:	je     ffffffff814b4322 <do_check+0x112>
+ffffffff814b4309:	xor    %edx,%edx
+ffffffff814b430b:	xor    %ecx,%ecx
+ffffffff814b430d:	mov    %rbp,%rsi
+ffffffff814b4310:	mov    %r13,%rdi
+ffffffff814b4313:	call   ffffffff8148ea60 <push_jmp_history>
+ffffffff814b4318:	mov    %eax,%edx
+ffffffff814b431a:	test   %eax,%eax
+ffffffff814b431c:	jne    ffffffff814b453b <do_check+0x32b>
+ffffffff814b4322:	mov    (%r12),%rax
+ffffffff814b4326:	test   $0x4,%al
+ffffffff814b4328:	jne    ffffffff814b46aa <do_check+0x49a>
+ffffffff814b432e:	mov    (%r12),%rax
+ffffffff814b4332:	test   $0x2,%al
+ffffffff814b4334:	jne    ffffffff814b46aa <do_check+0x49a>
+ffffffff814b433a:	mov    (%r12),%rax
+ffffffff814b433e:	test   $0x10,%al
+ffffffff814b4340:	jne    ffffffff814b46b4 <do_check+0x4a4>
+ffffffff814b4346:	mov    0x898(%r13),%eax
+ffffffff814b434d:	test   $0x2,%al
+ffffffff814b434f:	je     ffffffff814b435c <do_check+0x14c>
+ffffffff814b4351:	cmpb   $0x0,0x1b(%rsp)
+ffffffff814b4356:	jne    ffffffff814b4655 <do_check+0x445>
+ffffffff814b435c:	test   $0x3,%al
+ffffffff814b435e:	je     ffffffff814b440a <do_check+0x1fa>
+ffffffff814b4364:	mov    0x64e0(%r13),%eax
+ffffffff814b436b:	test   %eax,%eax
+ffffffff814b436d:	je     ffffffff814b4642 <do_check+0x432>
+ffffffff814b4373:	mov    0x58(%rbp),%edx
+ffffffff814b4376:	mov    %rbp,%rsi
+ffffffff814b4379:	mov    %r13,%rdi
+ffffffff814b437c:	call   ffffffff814c0d30 <print_insn_state>
+ffffffff814b4381:	mov    0x0(%r13),%esi
+ffffffff814b4385:	mov    $0xffffffff8279cbf6,%rdx
+ffffffff814b438c:	mov    %r13,%rdi
+ffffffff814b438f:	call   ffffffff814bfe20 <verbose_linfo>
+ffffffff814b4394:	mov    0x888(%r13),%rax
+ffffffff814b439b:	mov    0x0(%r13),%edx
+ffffffff814b439f:	mov    %r13,%rdi
+ffffffff814b43a2:	mov    $0xffffffff82792f35,%rsi
+ffffffff814b43a9:	mov    %rax,0x64f0(%r13)
+ffffffff814b43b0:	call   ffffffff8148cc60 <verbose>
+ffffffff814b43b5:	movzbl 0x869(%r13),%edx
+ffffffff814b43bd:	mov    (%rsp),%rsi
+ffffffff814b43c1:	lea    0x20(%rsp),%rdi
+ffffffff814b43c6:	mov    %r13,0x38(%rsp)
+ffffffff814b43cb:	movq   $0x0,0x30(%rsp)
+ffffffff814b43d4:	movq   $0xffffffff8148cc60,0x20(%rsp)
+ffffffff814b43dd:	movq   $0xffffffff8149daa0,0x28(%rsp)
+ffffffff814b43e6:	call   ffffffff814d5bb0 <print_bpf_insn>
+ffffffff814b43eb:	mov    0x888(%r13),%rax
+ffffffff814b43f2:	mov    %rax,%rdx
+ffffffff814b43f5:	sub    0x64f0(%r13),%rdx
+ffffffff814b43fc:	mov    %rax,0x64f0(%r13)
+ffffffff814b4403:	mov    %rdx,0x64f8(%r13)
+ffffffff814b440a:	mov    0x8(%r13),%rax
+ffffffff814b440e:	mov    0x0(%r13),%esi
+ffffffff814b4412:	mov    0x50(%rax),%rax
+ffffffff814b4416:	cmpb   $0x0,0xa2(%rax)
+ffffffff814b441d:	je     ffffffff814b4435 <do_check+0x225>
+ffffffff814b441f:	mov    0x4(%r13),%edx
+ffffffff814b4423:	mov    %r13,%rdi
+ffffffff814b4426:	call   ffffffff814f7640 <bpf_prog_offload_verify_insn>
+ffffffff814b442b:	mov    %eax,%edx
+ffffffff814b442d:	test   %eax,%eax
+ffffffff814b442f:	jne    ffffffff814b453b <do_check+0x32b>
+ffffffff814b4435:	mov    0x30(%r13),%rax
+ffffffff814b4439:	cmpb   $0x0,0x7c(%rax)
+ffffffff814b443d:	jne    ffffffff814b445c <do_check+0x24c>
+ffffffff814b443f:	mov    0x0(%r13),%eax
+ffffffff814b4443:	mov    0x6490(%r13),%edx
+ffffffff814b444a:	lea    (%rax,%rax,2),%rax
+ffffffff814b444e:	shl    $0x5,%rax
+ffffffff814b4452:	add    0x870(%r13),%rax
+ffffffff814b4459:	mov    %edx,0x3c(%rax)
+ffffffff814b445c:	mov    0x0(%r13),%r15d
+ffffffff814b4460:	cmpb   $0x0,0x7c(%rbp)
+ffffffff814b4464:	mov    %r15d,0x1c(%rsp)
+ffffffff814b4469:	je     ffffffff814b4471 <do_check+0x261>
+ffffffff814b446b:	cmpb   $0x0,0x40(%rbx)
+ffffffff814b446f:	jne    ffffffff814b44dc <do_check+0x2cc>
+ffffffff814b4471:	mov    %r15d,%esi
+ffffffff814b4474:	mov    %r13,%rdi
+ffffffff814b4477:	call   ffffffff814c25a0 <bpf_reset_stack_write_marks>
+ffffffff814b447c:	mov    %eax,%edx
+ffffffff814b447e:	test   %eax,%eax
+ffffffff814b4480:	jne    ffffffff814b453b <do_check+0x32b>
+ffffffff814b4486:	lea    0x1b(%rsp),%rsi
+ffffffff814b448b:	mov    %r13,%rdi
+ffffffff814b448e:	call   ffffffff814b3c20 <do_check_insn>
+ffffffff814b4493:	mov    %eax,%edx
+ffffffff814b4495:	test   %eax,%eax
+ffffffff814b4497:	jns    ffffffff814b4586 <do_check+0x376>
+ffffffff814b449d:	lea    0x16(%rax),%eax
+ffffffff814b44a0:	cmp    $0xffffffea,%edx
+ffffffff814b44a3:	jb     ffffffff814b453b <do_check+0x32b>
+ffffffff814b44a9:	mov    $0x200201,%ecx
+ffffffff814b44ae:	bt     %rax,%rcx
+ffffffff814b44b2:	jae    ffffffff814b453b <do_check+0x32b>
+ffffffff814b44b8:	mov    %r13,%rdi
+ffffffff814b44bb:	mov    %edx,(%rsp)
+ffffffff814b44be:	call   ffffffff814c2690 <bpf_commit_stack_write_marks>
+ffffffff814b44c3:	test   %eax,%eax
+ffffffff814b44c5:	jne    ffffffff814b4746 <do_check+0x536>
+ffffffff814b44cb:	cmpb   $0x0,0x7c(%rbp)
+ffffffff814b44cf:	mov    (%rsp),%edx
+ffffffff814b44d2:	je     ffffffff814b453b <do_check+0x32b>
+ffffffff814b44d4:	movb   $0x1,0x40(%rbx)
+ffffffff814b44d8:	movb   $0x0,0x47(%rbx)
+ffffffff814b44dc:	movl   $0xffffffff,0x64e0(%r13)
+ffffffff814b44e7:	mov    0x30(%r13),%rsi
+ffffffff814b44eb:	mov    %r13,%rdi
+ffffffff814b44ee:	movq   $0xffffffffffffffff,0x64e8(%r13)
+ffffffff814b44f9:	call   ffffffff814b00d0 <update_branch_counts.constprop.0>
+ffffffff814b44fe:	mov    %eax,%edx
+ffffffff814b4500:	test   %eax,%eax
+ffffffff814b4502:	jne    ffffffff814b453b <do_check+0x32b>
+ffffffff814b4504:	mov    %r13,%rdi
+ffffffff814b4507:	call   ffffffff814c2790 <bpf_update_live_stack>
+ffffffff814b450c:	mov    %eax,%ebx
+ffffffff814b450e:	test   %eax,%eax
+ffffffff814b4510:	jne    ffffffff814b473f <do_check+0x52f>
+ffffffff814b4516:	movzbl 0x13(%rsp),%ecx
+ffffffff814b451b:	mov    %r13,%rdx
+ffffffff814b451e:	lea    0x1c(%rsp),%rsi
+ffffffff814b4523:	mov    %r13,%rdi
+ffffffff814b4526:	call   ffffffff81495f00 <pop_stack>
+ffffffff814b452b:	mov    %eax,%edx
+ffffffff814b452d:	test   %eax,%eax
+ffffffff814b452f:	jns    ffffffff814b4600 <do_check+0x3f0>
+ffffffff814b4535:	cmp    $0xfffffffe,%eax
+ffffffff814b4538:	cmove  %ebx,%edx
+ffffffff814b453b:	mov    0x40(%rsp),%rax
+ffffffff814b4540:	sub    %gs:0x2dfbac0(%rip),%rax        # ffffffff842b0008 <__stack_chk_guard>
+ffffffff814b4548:	jne    ffffffff814b474d <do_check+0x53d>
+ffffffff814b454e:	add    $0x48,%rsp
+ffffffff814b4552:	mov    %edx,%eax
+ffffffff814b4554:	pop    %rbx
+ffffffff814b4555:	pop    %rbp
+ffffffff814b4556:	pop    %r12
+ffffffff814b4558:	pop    %r13
+ffffffff814b455a:	pop    %r14
+ffffffff814b455c:	pop    %r15
+ffffffff814b455e:	jmp    ffffffff820138b0 <__pi___x86_return_thunk>
+ffffffff814b4563:	mov    %r13,%rdi
+ffffffff814b4566:	call   ffffffff814b0380 <is_state_visited>
+ffffffff814b456b:	mov    %eax,%edx
+ffffffff814b456d:	test   %eax,%eax
+ffffffff814b456f:	js     ffffffff814b453b <do_check+0x32b>
+ffffffff814b4571:	cmp    $0x1,%eax
+ffffffff814b4574:	je     ffffffff814b46be <do_check+0x4ae>
+ffffffff814b457a:	mov    0x870(%r13),%rdx
+ffffffff814b4581:	jmp    ffffffff814b42f6 <do_check+0xe6>
+ffffffff814b4586:	mov    %r13,%rdi
+ffffffff814b4589:	mov    %eax,0x14(%rsp)
+ffffffff814b458d:	call   ffffffff814c2690 <bpf_commit_stack_write_marks>
+ffffffff814b4592:	mov    0x14(%rsp),%edx
+ffffffff814b4596:	test   %eax,%eax
+ffffffff814b4598:	jne    ffffffff814b4746 <do_check+0x536>
+ffffffff814b459e:	cmp    $0x1,%edx
+ffffffff814b45a1:	je     ffffffff814b44dc <do_check+0x2cc>
+ffffffff814b45a7:	test   %edx,%edx
+ffffffff814b45a9:	jne    ffffffff814b4709 <do_check+0x4f9>
+ffffffff814b45af:	cmpb   $0x0,0x7c(%rbp)
+ffffffff814b45b3:	je     ffffffff814b460a <do_check+0x3fa>
+ffffffff814b45b5:	cmpb   $0x0,0x41(%rbx)
+ffffffff814b45b9:	je     ffffffff814b460a <do_check+0x3fa>
+ffffffff814b45bb:	mov    (%rsp),%rax
+ffffffff814b45bf:	movzbl (%rax),%edx
+ffffffff814b45c2:	mov    %edx,%eax
+ffffffff814b45c4:	and    $0x7,%eax
+ffffffff814b45c7:	sub    $0x5,%eax
+ffffffff814b45ca:	cmp    $0x1,%eax
+ffffffff814b45cd:	ja     ffffffff814b44dc <do_check+0x2cc>
+ffffffff814b45d3:	and    $0xfffffff0,%edx
+ffffffff814b45d6:	cmp    $0x80,%dl
+ffffffff814b45d9:	je     ffffffff814b44dc <do_check+0x2cc>
+ffffffff814b45df:	lea    0x24d05da(%rip),%rdi        # ffffffff83984bc0 <__start___bug_table+0xcd80>
+ffffffff814b45e6:	call   ffffffff82013ae8 <__SCT__WARN_trap>
+ffffffff814b45eb:	mov    $0xffffffff827120a8,%rsi
+ffffffff814b45f2:	lea    0x880(%r13),%rdi
+ffffffff814b45f9:	call   ffffffff814bfc20 <bpf_log>
+ffffffff814b45fe:	jmp    ffffffff814b4638 <do_check+0x428>
+ffffffff814b4600:	movb   $0x1,0x1b(%rsp)
+ffffffff814b4605:	mov    0x1c(%rsp),%r15d
+ffffffff814b460a:	mov    0x0(%r13),%edx
+ffffffff814b460e:	mov    %r15d,0x4(%r13)
+ffffffff814b4612:	movq   $0x0,0x6488(%r13)
+ffffffff814b461d:	cmp    %r14d,%edx
+ffffffff814b4620:	jb     ffffffff814b4292 <do_check+0x82>
+ffffffff814b4626:	mov    %r14d,%ecx
+ffffffff814b4629:	mov    $0xffffffff82712050,%rsi
+ffffffff814b4630:	mov    %r13,%rdi
+ffffffff814b4633:	call   ffffffff8148cc60 <verbose>
+ffffffff814b4638:	mov    $0xfffffff2,%edx
+ffffffff814b463d:	jmp    ffffffff814b453b <do_check+0x32b>
+ffffffff814b4642:	cmpq   $0x0,0x64e8(%r13)
+ffffffff814b464a:	je     ffffffff814b4381 <do_check+0x171>
+ffffffff814b4650:	jmp    ffffffff814b4373 <do_check+0x163>
+ffffffff814b4655:	mov    0x30(%r13),%rax
+ffffffff814b4659:	mov    $0xffffffff827992d5,%r8
+ffffffff814b4660:	mov    0x0(%r13),%ecx
+ffffffff814b4664:	mov    $0xffffffff8279d233,%rsi
+ffffffff814b466b:	mov    0x4(%r13),%edx
+ffffffff814b466f:	mov    %r13,%rdi
+ffffffff814b4672:	cmpb   $0x0,0x7c(%rax)
+ffffffff814b4676:	mov    $0xffffffff8279d1f8,%rax
+ffffffff814b467d:	cmovne %rax,%r8
+ffffffff814b4681:	call   ffffffff8148cc60 <verbose>
+ffffffff814b4686:	mov    0x58(%rbp),%edx
+ffffffff814b4689:	mov    $0x1,%ecx
+ffffffff814b468e:	mov    %rbp,%rsi
+ffffffff814b4691:	mov    %r13,%rdi
+ffffffff814b4694:	call   ffffffff814c0860 <print_verifier_state>
+ffffffff814b4699:	mov    0x898(%r13),%eax
+ffffffff814b46a0:	movb   $0x0,0x1b(%rsp)
+ffffffff814b46a5:	jmp    ffffffff814b435c <do_check+0x14c>
+ffffffff814b46aa:	mov    $0xfffffff5,%edx
+ffffffff814b46af:	jmp    ffffffff814b453b <do_check+0x32b>
+ffffffff814b46b4:	call   ffffffff82013f38 <__SCT__cond_resched>
+ffffffff814b46b9:	jmp    ffffffff814b4346 <do_check+0x136>
+ffffffff814b46be:	testb  $0x3,0x898(%r13)
+ffffffff814b46c6:	je     ffffffff814b44dc <do_check+0x2cc>
+ffffffff814b46cc:	cmpb   $0x0,0x1b(%rsp)
+ffffffff814b46d1:	mov    0x0(%r13),%ecx
+ffffffff814b46d5:	je     ffffffff814b4710 <do_check+0x500>
+ffffffff814b46d7:	mov    0x30(%r13),%rax
+ffffffff814b46db:	mov    0x4(%r13),%edx
+ffffffff814b46df:	mov    %r13,%rdi
+ffffffff814b46e2:	mov    $0xffffffff827992d5,%r8
+ffffffff814b46e9:	mov    $0xffffffff8279d211,%rsi
+ffffffff814b46f0:	cmpb   $0x0,0x7c(%rax)
+ffffffff814b46f4:	mov    $0xffffffff8279d1f8,%rax
+ffffffff814b46fb:	cmovne %rax,%r8
+ffffffff814b46ff:	call   ffffffff8148cc60 <verbose>
+ffffffff814b4704:	jmp    ffffffff814b44dc <do_check+0x2cc>
+ffffffff814b4709:	ud2
+ffffffff814b470b:	jmp    ffffffff814b45af <do_check+0x39f>
+ffffffff814b4710:	mov    %ecx,%edx
+ffffffff814b4712:	mov    $0xffffffff8279d229,%rsi
+ffffffff814b4719:	mov    %r13,%rdi
+ffffffff814b471c:	call   ffffffff8148cc60 <verbose>
+ffffffff814b4721:	jmp    ffffffff814b44dc <do_check+0x2cc>
+ffffffff814b4726:	mov    $0xffffffff82712078,%rsi
+ffffffff814b472d:	mov    %r13,%rdi
+ffffffff814b4730:	call   ffffffff8148cc60 <verbose>
+ffffffff814b4735:	mov    $0xfffffff9,%edx
+ffffffff814b473a:	jmp    ffffffff814b453b <do_check+0x32b>
+ffffffff814b473f:	mov    %eax,%edx
+ffffffff814b4741:	jmp    ffffffff814b453b <do_check+0x32b>
+ffffffff814b4746:	mov    %eax,%edx
+ffffffff814b4748:	jmp    ffffffff814b453b <do_check+0x32b>
+ffffffff814b474d:	call   ffffffff82003d20 <__stack_chk_fail>
+
+Disassembly of section .data:
+
+Disassembly of section .init.text:
+
+Disassembly of section .altinstr_aux:
+
+Disassembly of section .altinstr_replacement:
+
+Disassembly of section .exit.text:
