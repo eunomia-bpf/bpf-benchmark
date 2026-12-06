@@ -1,0 +1,14 @@
+[
+  "310637: (16) if w2 == 0x0 goto pc+15          ; R2=6",
+  "310638: (b4) w1 = 0                   ; R1=0",
+  "310639: (63) *(u32 *)(r10 -264) = r1          ; R1=0 R10=fp0 fp-264=mmmm0",
+  "310640: (16) if w2 == 0x9 goto pc+1   ; R2=6",
+  "310639: (63) *(u32 *)(r10 -264) = r1          ; R1=0 R10=fp0 fp-264=mmmm0",
+  "310640: (16) if w2 == 0x9 goto pc+1   ; R2=6",
+  "310641: (63) *(u32 *)(r10 -264) = r2          ; R2=6 R10=fp0 fp-264=mmmm6",
+  "310642: (79) r1 = *(u64 *)(r10 -496)          ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=136) R10=fp0 fp-496=map_value(map=event_data_map,ks=4,vs=32536,off=136)",
+  "468442: (85) call bpf_probe_read_kernel#113   ; R0=scalar() fp-8=mmmmmmmm",
+  "468443: (79) r6 = *(u64 *)(r10 -8)    ; R6=scalar() R10=fp0 fp-8=mmmmmmmm",
+  "468444: (63) *(u32 *)(r10 -264) = r8          ; R8=scalar(id=89465,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-264=mmmmscalar(id=89465,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+  "468445: (18) r1 = 0xff00ffffffffffff          ; R1=0xff00ffffffffffff"
+]

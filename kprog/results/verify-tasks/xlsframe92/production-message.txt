@@ -1,0 +1,10 @@
+Retain discriminator identity through private spill chains
+
+Follows kprog/docs/design.md: 用 eBPF C 写一个目标 ISA 的忠实解释器。
+Restore the saved 0ca2f63939 scalar-layout chain. B310646 reloads a
+tag from array offset 376, forwards it through fp-272 and fp-264, and
+B474765/P0x778e reaches pointer addition after inconsistent tag arms.
+Carry discriminator demand through private spill definitions across CFG
+edges and keep demanded full-width snapshots during frame narrowing.
+The low values and source branches remain unchanged. Four targeted
+spill/narrowing checks and the 47 saved subset checks pass.
