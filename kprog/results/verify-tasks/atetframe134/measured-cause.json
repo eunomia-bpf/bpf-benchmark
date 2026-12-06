@@ -1,0 +1,23 @@
+{
+  "request": "post-JJoagQ",
+  "source_commit": "bdd55ca9c4050ffe27089946a8df18b9b4d241de",
+  "verdict": "refused",
+  "processed": 14496,
+  "frame_bytes": 488,
+  "instruction": 16142,
+  "native_pc": "0x17f4",
+  "native_operation": "str w22, [sp, #12]",
+  "source_line": 17505,
+  "stored_offset": {
+    "instruction": 15937,
+    "value": 92,
+    "map_offset": 272
+  },
+  "reload": {
+    "instruction": 16141,
+    "value": "scalar()",
+    "map_offset": 272
+  },
+  "cause": "The bounded simulator-frame offset is stored in map-backed scalar spill memory before the local-frame address addition. The reload loses its value interval. The frame-address provenance currently starts only at physical stack objects, excluding the map-backed simulator stack global.",
+  "candidate_rule": "Retain interval-bearing scalar spills used to index the simulator stack global, using the existing frame-address dependency closure."
+}

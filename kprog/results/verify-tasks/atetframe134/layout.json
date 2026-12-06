@@ -1,0 +1,101 @@
+{
+  "frame_bytes": 496,
+  "summary": {
+    "zero_frame_cells": [
+      3,
+      14,
+      16,
+      17
+    ],
+    "constants": [],
+    "branch_constants": [
+      {
+        "cells": 43,
+        "stores": 150,
+        "loads": 162,
+        "mixed_zero": false,
+        "clones": 5106,
+        "original_blocks": 13036,
+        "emitted_blocks": 18142
+      }
+    ],
+    "zero_paths": [
+      {
+        "cells": 1,
+        "stores": 57,
+        "loads": 21,
+        "mixed_zero": true,
+        "clones": 14749,
+        "original_blocks": 18142,
+        "emitted_blocks": 32891
+      }
+    ],
+    "rematerialized": [
+      {
+        "slot": 422,
+        "root": 381,
+        "offset": -4088,
+        "bits": 64
+      },
+      {
+        "slot": 461,
+        "root": 381,
+        "offset": 16,
+        "bits": 64
+      },
+      {
+        "slot": 531,
+        "root": 381,
+        "offset": -4088,
+        "bits": 64
+      },
+      {
+        "slot": 593,
+        "root": 592,
+        "offset": 1,
+        "bits": 64
+      },
+      {
+        "slot": 594,
+        "root": 592,
+        "offset": 2,
+        "bits": 64
+      },
+      {
+        "slot": 662,
+        "root": 661,
+        "offset": 29,
+        "bits": 64
+      }
+    ],
+    "scalar_components": 25,
+    "retained_tag_components": 62,
+    "rewritten_accesses": 265,
+    "scratch_saves": 0,
+    "reused": 213
+  },
+  "context_components": 238,
+  "selector": [
+    {
+      "slot": 398,
+      "component": 455825,
+      "scalar": true,
+      "context_tag": true,
+      "sp_alignment": false,
+      "width": 8,
+      "storage": 398,
+      "stores": 1,
+      "reads": 1,
+      "first": 66359,
+      "last": 68713,
+      "evidence": [
+        {
+          "block": 6780,
+          "line": 66359,
+          "slot": 398,
+          "instruction": "STD $r6, %stack.398, 0"
+        }
+      ]
+    }
+  ]
+}
