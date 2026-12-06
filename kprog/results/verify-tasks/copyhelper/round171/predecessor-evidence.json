@@ -1,0 +1,45 @@
+{
+  "source": "dfa4bcc2984829f97aa1ad44f43bd919fa478ca2",
+  "request": "post-fg2gAp",
+  "log": "/workspaces/kprog-raw/copyhelper170/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "verdict": "refused",
+  "processed": 11118948,
+  "frame": 488,
+  "B": 14895,
+  "P": "0x1238",
+  "instructions": [
+    "14892: (79) r1 = *(u64 *)(r10 -376)   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352) R10=fp0 fp-376=map_value(map=buffer_heap_map,ks=4,vs=4352)",
+    "14893: (1f) r1 -= r2                  ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=-1,smax=smax32=0) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+    "14894: (07) r1 += 4094                ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4094,smin=smin32=-1,smax=smax32=0)",
+    "14895: (69) r1 = *(u16 *)(r1 +0)",
+    "R1 unbounded memory access, make sure to bounds check any such access"
+  ],
+  "native_mapping": "halfword endpoint transport recorded in copyhelper170/transport-evidence.json; source starts 4093 and 4094",
+  "btf": [
+    {
+      "B": 14889,
+      "file": "/var/tmp/kprog-tmp/copyhelper170/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-82776b9d8db3203d4abaf628410012e75efa7109f40216d5215d33b648678c40-9f66dv9o/generated/trusted_x86.bpf.c",
+      "source": "\t\tif (X86_SIM_L_REG_TAG(X86_R15) == X86_SIM_TAG_MAP_VALUE) {",
+      "line": 3870
+    },
+    {
+      "B": 14891,
+      "file": "/var/tmp/kprog-tmp/copyhelper170/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-82776b9d8db3203d4abaf628410012e75efa7109f40216d5215d33b648678c40-9f66dv9o/generated/trusted_x86.bpf.c",
+      "source": "\t\t\t__u64 __x86_byte_value = KPROG_X86_MEM_LOAD(KPROG_PTR_ADD64_BITS(__x86_pair_base_10b0, (4094ULL - (__x86_pair_remaining_10b0 & 1ULL))), X86_WIDTH_16);",
+      "line": 3872
+    },
+    {
+      "B": 14892,
+      "file": "/var/tmp/kprog-tmp/copyhelper170/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-82776b9d8db3203d4abaf628410012e75efa7109f40216d5215d33b648678c40-9f66dv9o/generated/trusted_x86.bpf.c",
+      "source": "\t\t\t__u64 __x86_byte_value = KPROG_X86_MEM_LOAD(KPROG_PTR_ADD64_BITS(__x86_pair_base_10b0, (4094ULL - (__x86_pair_remaining_10b0 & 1ULL))), X86_WIDTH_16);",
+      "line": 3872
+    },
+    {
+      "B": 14895,
+      "file": "/var/tmp/kprog-worktrees/kprog-copyhelper170/kprog/x86/../formal/generated/x86_mem_access.h",
+      "source": "        asm volatile(\"%0 = *(u16 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+      "line": 41
+    }
+  ],
+  "object_sha256": "9a57e91cc3170d18a600255bb2e373f2a72ad312fb72d3d1aa2ffd955c1eff88"
+}
