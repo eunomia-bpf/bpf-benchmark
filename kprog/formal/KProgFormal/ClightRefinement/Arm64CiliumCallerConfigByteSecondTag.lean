@@ -42,15 +42,15 @@ noncomputable def checkContinuation (k : CC.Cont) : CC.Cont :=
 noncomputable def resultEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
   let a := (Arm64CiliumCallerConfigByteSecondWidth.resultEnv le).set ___a64_fault_result__2 (.Vint 0)
   let b := a.set ___a64_l_reg__106 (.Vlong 8)
-  let c := b.set _t'14123 (.Vptr cell 0)
-  let d := c.set _t'14124 (.Vint 6)
-  let f := d.set _t'784 (.Vint 6)
-  (f.set _t'784 (.Vint 6)).set ___a64_fault_tag__2 (.Vint 6)
+  let c := b.set _t'14047 (.Vptr cell 0)
+  let d := c.set _t'14048 (.Vint 6)
+  let f := d.set _t'778 (.Vint 6)
+  (f.set _t'778 (.Vint 6)).set ___a64_fault_tag__2 (.Vint 6)
 
 private noncomputable abbrev pointerExpr : CC.Expr := .Ederef
   (.Ebinop .Oadd (.Evar ___a64_tag_cells (CC.tarray (CC.tptr CC.tuchar) 31))
     (.Ecast (.Etempvar ___a64_l_reg__106 CC.tulong) CC.tuchar) (CC.tptr (CC.tptr CC.tuchar))) (CC.tptr CC.tuchar)
-private noncomputable abbrev tagExpr : CC.Expr := .Ederef (.Etempvar _t'14123 (CC.tptr CC.tuchar)) CC.tuchar
+private noncomputable abbrev tagExpr : CC.Expr := .Ederef (.Etempvar _t'14047 (CC.tptr CC.tuchar)) CC.tuchar
 private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_tag_cells = some (table,CC.tarray (CC.tptr CC.tuchar) 31))
     (slot : CC.Mem.load .Mint64 memory table 64 = some (CC.Val.Vptr cell 0))
@@ -61,7 +61,7 @@ private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bl
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 6))
-    (le : CC.TempEnv) (read : le.get _t'14123 = some (CC.Val.Vptr cell 0)) :
+    (le : CC.TempEnv) (read : le.get _t'14047 = some (CC.Val.Vptr cell 0)) :
     CC.doEvalExpr ge e le memory tagExpr = some (CC.Val.Vint 6) := by
   simp only [tagExpr,CC.doEvalExpr,read]
   exact stored
