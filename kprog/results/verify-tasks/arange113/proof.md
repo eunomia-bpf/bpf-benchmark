@@ -1,0 +1,9 @@
+Destination-cursor equivalence
+
+On the matched source-contract path, X0=M+R-N and 0<=N<=R<=4096. Tail entry has i=W10=(N&255)&~7 and remaining=N&7. Thus 0<=R-N+i<=4096-remaining. For a nonempty tail the twelve-bit mask leaves R-N+i unchanged. The local pointer initially equals X0+zero_extend(W10).
+
+A four-byte transfer reads the existing native load, stores through that pointer with the existing store macro, and executes the existing ORR W10,#4. Entry i is divisible by eight, so ORR adds four. Advancing the local pointer by four restores its equality to X0+W10. The two-byte transfer preserves this invariant through the native ADD W10,#2 and a local advance of two. The one-byte transfer uses the same address and leaves W10 unchanged. Each conditional consumes its original count bit; the tail length is at most seven. An empty tail does no pointer construction or memory operation.
+
+No source load, destination store, architectural register write, tag operation, helper or fault choice is removed, combined or reordered relative to another observable operation. The same ARM64_SIM_RUN_KNOWN_OP3 load/update operations and ARM64_SIM_L_STORE_ADDR stores remain, in the same order. The destination-base slot is protected by the existing source certificate. The additional local arithmetic has no architectural effects. The pointer opacity statement is empty inline assembly, with no target instruction or memory effect.
+
+check_cursor.py exhaustively checks 8,394,753 endpoint pairs (0<=N<=R<=4096), 12,584,960 ordered destination addresses, and 336 arena-boundary stores. It checks address equality, per-transfer interval bounds, ORR/ADD equivalence, the final-byte W10 value and empty tails. This is an exhaustive check of the arithmetic lemma; the effect argument above uses the unchanged instruction macros and source certificate.

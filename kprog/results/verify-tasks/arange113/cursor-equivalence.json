@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "stdout": "8394753 endpoint pairs, 12584960 ordered store addresses, 336 boundary stores\n",
+  "domain": "0 <= N <= R <= 4096; W10=N&0xf8; tail=N&7",
+  "checks": [
+    "ordered store addresses and widths",
+    "destination interval",
+    "ORR #4 / ADD #2 W10 equivalence",
+    "unchanged final-byte W10",
+    "empty tail"
+  ],
+  "effects": "existing load and store macros retained in order; helper, source fault, register and tag effects remain in those macros"
+}
