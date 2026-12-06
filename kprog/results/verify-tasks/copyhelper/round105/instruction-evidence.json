@@ -1,0 +1,102 @@
+{
+  "baseline_source": "f0804dedd9dfa320511469a96bd6fb4e9c513f6a",
+  "baseline_B_sha256": "cbeea424bad79665cc9a008731b8ac18a0bb8c0d095036102f0ef7a3bb7034ed",
+  "baseline_B_digest": "2e14095d6dfd3c84d0c57118b104905484b2effc2a18a8f26a95ba358b80b4d8",
+  "first_refusal": {
+    "B": 364,
+    "instruction": "*(u64 *)(r10 -520) = r3",
+    "processed": 328,
+    "checker_message": "invalid write to stack R10 off=-520 size=8",
+    "checker_stack_summary": 512,
+    "measured_frame": 520,
+    "dwarf_line": 0,
+    "P_mapping": {
+      "preceding_B": 363,
+      "preceding_C_line": 325,
+      "preceding_P": "0x176",
+      "following_B": 365,
+      "following_C_line": 329,
+      "following_P": "0x17c",
+      "meaning": "Compiler spill on the fallthrough edge from the conditional branch at P 0x176 to the load at P 0x17c; B364 has no direct source operation."
+    }
+  },
+  "selected_mir": {
+    "original_slot": 327,
+    "packed_slot": 345,
+    "final_slot": 64,
+    "offset": -520,
+    "definition_block": 16,
+    "source_block": 14,
+    "source": "volatile 64-bit load from kprog_unspecified_input after P 0x14f helper call",
+    "first_read_block": 2492,
+    "first_read": "LDD/STD identity pair of the same private cell"
+  },
+  "candidate_source": "5852c0ae4dc7c0cabb629d907c7d3edba7624c07",
+  "removed_identity_pairs": [
+    {
+      "block": 2492,
+      "slot": 327,
+      "register": 1
+    },
+    {
+      "block": 13930,
+      "slot": 330,
+      "register": 2
+    },
+    {
+      "block": 60289,
+      "slot": 325,
+      "register": 1
+    },
+    {
+      "block": 61214,
+      "slot": 325,
+      "register": 1
+    },
+    {
+      "block": 190813,
+      "slot": 325,
+      "register": 1
+    },
+    {
+      "block": 190821,
+      "slot": 325,
+      "register": 1
+    },
+    {
+      "block": 194181,
+      "slot": 325,
+      "register": 1
+    },
+    {
+      "block": 194189,
+      "slot": 325,
+      "register": 1
+    },
+    {
+      "block": 197548,
+      "slot": 325,
+      "register": 1
+    },
+    {
+      "block": 197556,
+      "slot": 325,
+      "register": 1
+    }
+  ],
+  "remaining_reads": [
+    [
+      10805,
+      7,
+      "$r6 = LDD %stack.327, 0"
+    ],
+    [
+      3803,
+      8,
+      "$r6 = LDD %stack.327, 0"
+    ]
+  ],
+  "tests": "8 private-spill identity cases passed",
+  "production_commit": "8c701e32261ef7bb99fa036d79812d9f448fb73a",
+  "test_commit": "5852c0ae4d"
+}
