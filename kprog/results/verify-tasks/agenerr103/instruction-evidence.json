@@ -1,0 +1,31 @@
+{
+  "request": "post-xKDiTz",
+  "source_commit": "f495167f066accbccb08b1d30c40fe029f64e89a",
+  "verdict": "refused",
+  "processed": 3256768,
+  "first_refusal_B": 2952,
+  "first_refusal_P": "0x5048",
+  "source_line": 70238,
+  "source_statement": "ARM64_SIM_A64_RET_TO(ARM64_X30, ARM64_SIM_RET_CASES_5048)",
+  "native_prologue": {
+    "0x0": "sub sp, sp, #0x120",
+    "0x8": "stp x30, x28, [sp, #208]"
+  },
+  "native_epilogue": {
+    "0x5040": "ldp x30, x28, [sp, #208]",
+    "0x5044": "add sp, sp, #0x120",
+    "0x5048": "ret"
+  },
+  "stack_bias": 288,
+  "saved_x30_offset": -80,
+  "saved_x30_slot": 26,
+  "tag_observation": {
+    "B2244": "w3 &= 15; scalar 0..10",
+    "B2251": "if w0 != 0 goto pc+4; R0=0",
+    "B2254": "w2=0; R2=0",
+    "B2950": "if r1 != 0 goto pc+1; R1=0",
+    "B2951": "if w2 == 10 goto pc+1; R2=0"
+  },
+  "candidate": "Give slot 26 an independent physical tag word. Preserve field values, all indexed updates, partial-write clearing and the modeled return checks. This is a representation change; the observed path does not establish a native semantic failure.",
+  "previous_log": "/workspaces/kprog-raw/agenerr102/results/agenerr102-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz"
+}
