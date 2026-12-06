@@ -1,0 +1,21 @@
+{
+  "candidate_commit": "59bd066eb2",
+  "native_pc": "0x216a",
+  "generated_source_line": 8534,
+  "context": [
+    "x86_l_216a:",
+    "\t/* 0x216a: ja     225a <sys_exit_submit+0x225a> */",
+    "\tX86_SIM_X86_JCC(X86_CC_A, 0x216a, 0x225a, x86_l_225a);",
+    "\t{",
+    "\t\t__u64 __x86_cursor = X86_SIM_L_READ_REG(X86_RAX);",
+    "\t\t__u32 __x86_sum = (__u32)X86_SIM_L_READ_REG(X86_R15);",
+    "\t\t__x86_sum = (__u32)X86_SIM_L_TRUNC32(__x86_sum);",
+    "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R15, __x86_sum, X86_WIDTH_32);",
+    "\t\t__u32 __x86_low = __x86_sum - (__u32)X86_SIM_L_READ_REG(X86_RBP);",
+    "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RAX, (__x86_cursor & ~0xffffffffULL) | __x86_low, X86_WIDTH_64);",
+    "\t}",
+    "x86_l_2170:",
+    "\t/* 0x2170: lea    rdi,[r12+rax*1] */",
+    "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_R12, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);"
+  ]
+}
