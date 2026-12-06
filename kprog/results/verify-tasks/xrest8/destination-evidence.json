@@ -1,0 +1,18 @@
+{
+  "request": "post-8wjan3",
+  "retained_first_refusal": 78256,
+  "native_site": "P0x2194 mov    QWORD PTR [rdi+rax*1],rdx",
+  "admitted_cursor": [
+    1,
+    32000
+  ],
+  "constant_pointer_offset": 137,
+  "admitted_copy_index": 392,
+  "write_bytes": 8,
+  "value_bytes": 32536,
+  "independent_interval_exclusive_end": 32537,
+  "native_guard": "P0x215f computes u32(cursor+count); P0x2163/P0x216a retains combined result <=32000",
+  "needed_fact": "retain u32 cursor+count relation through destination pointer formation and the copy induction; preserve wrap behavior and source reads",
+  "native_semantic_refusal": "P0x2190 reads source map value at offset200 on the recorded type14 path; genuine native boundary remains declined",
+  "retained_log": "/workspaces/kprog-raw/sregen2/x86-load-20261205T153837Z/x86_kvm_corpus_20261201_143829_608812-post-8wjan3.log.gz"
+}
