@@ -1,0 +1,43 @@
+{
+  "B": 21949,
+  "source_record": {
+    "B": 21949,
+    "section": "kprobe/trusted",
+    "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit135/kprog/x86/../formal/generated/x86_mem_access.h",
+    "text": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+    "line": 50
+  },
+  "preceding_native_record": {
+    "B": 21945,
+    "section": "kprobe/trusted",
+    "file": "/var/tmp/kprog-tmp/xtetlimit135/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-3c2ecde3d494ee4d05bab45218f8fd8d1fc6ad2e991da60f76a16d088b792bf6-8ktt58hy/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_X86_JCC(X86_CC_E, 0x205a, 0x20fb, x86_l_20fb);",
+    "line": 16973
+  },
+  "exact_native_record": {
+    "B": 21949,
+    "section": "kprobe/trusted",
+    "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit135/kprog/x86/../formal/generated/x86_mem_access.h",
+    "text": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+    "line": 50
+  },
+  "native_instruction": {
+    "P": "0x2060",
+    "mnemonic": "mov",
+    "operands": [
+      "ecx",
+      "DWORD PTR [rax+0x24]"
+    ],
+    "raw": "mov    ecx,DWORD PTR [rax+0x24]"
+  },
+  "following_source_record": {
+    "B": 21950,
+    "section": "kprobe/trusted",
+    "file": "/var/tmp/kprog-tmp/xtetlimit135/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-3c2ecde3d494ee4d05bab45218f8fd8d1fc6ad2e991da60f76a16d088b792bf6-8ktt58hy/generated/trusted_x86.bpf.c",
+    "text": "\t  X86_SIM_L_WRITE_REG_WIDTH(X86_RCX, __word, X86_WIDTH_32); } while (0);",
+    "line": 16991,
+    "exact_line_text_match": false
+  },
+  "native_region": "P0x2060 DWORD read between JCC at P0x205a and CMP at P0x2063",
+  "mapping_basis": "B21949 has the 32-bit memory-read header source record. It lies between the exact JCC P0x205a source record at B21945 and CMP P0x2063 at B21951. The only intervening native instruction is MOV ECX,DWORD PTR [RAX+0x24] at P0x2060. B21950 writes the read word to RCX. Header records do not carry a direct native P mapping."
+}

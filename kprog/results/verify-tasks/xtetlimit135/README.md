@@ -1,0 +1,25 @@
+xtetlimit135: scalar condition representatives with dead upper register lanes.
+
+Saved production candidate, not landed:
+- d295d49346 Canonicalize condition results with unobserved upper register lanes (one production path, 18 additions and four deletions; one freeze-open evidence row).
+- Restored predecessor chain: 24f46c371b, f55bc5bda1, 8a64b0de21, cd39306c6b, 7dbbecd750, e827c6bb26. Original saved chain: 8094ae6d47, 8e08ee7211, e8b85dc464, a15e3aa529, 66068355bb, f2976aac94.
+
+The xtetlimit134 diagnostic covers all 16,777,217 processed visits at f2976aac94. The counter array covers every one of its 55,283 executable slots, including implicit zero counts for unvisited slots. The 8,522 visited slots sum to the complete processed count; four auxiliary entry visits are separately accounted for. Kernel-read failures and out-of-range indices are zero. The leading mapped 64-byte P region 0x1d00 accounts for 2,285,972 visits (13.625%). Its publication at P0x1d30 accounts for 885,620, MOVZX P0x1d2c for 287,309 and SETNE P0x1d22 for 224,192. Unmapped source records account for 4,082,120 visits (24.331%); no native address is assigned to these records.
+
+The existing upper-bit liveness proof now also handles low-byte condition destinations. It checks every native CFG successor, including call/return edges, for an observation before an overwrite. Wider observations, unknown effects, exposed helper arguments and the outer RAX return prevent selection. A selected SETCC materializes the same Boolean condition as a scalar representative and preserves flags. Existing scalar zero-flag expressions are kept where applicable. Native scalar/map-value recovery remains in place. This implements design.md's faithful ISA interpreter sentence before stock checking; the checker and native P have zero changes.
+
+Fourteen condition-result sites qualify, including P0x1d22 in the leading region and P0x1f4a at the prior diagnostic terminal. P0xb38 keeps its prior lowering because upper bits are observed. Fourteen targeted guards, 500 exhaustive branched/cyclic CFG model cases and 2,048 representation comparisons pass. Native rendering checks both measured selected sites and the unselected wider result. Guard scripts and summaries are retained with this receipt.
+
+Both named requests generate from d295d4934699b97662de23855a887d90fb8e0443 with empty source diffs, using the generation-only 6 GiB limit. post-13aOPX takes 100.4 seconds and post-1O5BCt takes 107.2 seconds. Both have 496 frame bytes and 55,205 instruction slots, versus 504 bytes and 55,283 slots at f2976aac94. Both compare different from their retained predecessor B with bsame.py.
+
+post-13aOPX reserves its key and loads once outside the generation limit. B at d295d49346 is refused at the processing limit: 16,777,217 processed instructions, first refusal B21949, frame 496 bytes. B21949 has the 32-bit memory-read header source record. It lies between exact native source records for JCC P0x205a at B21945 and CMP P0x2063 at B21951. The only intervening native instruction is MOV ECX,DWORD PTR [RAX+0x24] at P0x2060; B21950 writes that word to RCX. instruction-evidence.json records these boundaries without attributing a direct P record to the header instruction.
+
+The refusal is durably indexed. post-1O5BCt reuses that indexed refusal with no second load. Claims: one reserved and one retained; actual loads: one; durable adds: one. verify-identity.json records the launch source commit, guest verification source and binary hashes. Earlier B and their verdicts remain recorded alongside these results.
+
+Tetragon retained landed acceptances: 0/14 -> 0/14; measured representatives: 0/2 -> 0/2. BCC, Cilium, Katran, OTel and Tracee each have 0/0 -> 0/0 named requests. The other twelve Tetragon requests were not generated because there was no named gain. No production commit landed.
+
+The worktree was saved and removed at 2026-12-06T23:16:18Z. Saved chain: /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit135-20261206T231618Z. Compiler scratch /var/tmp/kprog-tmp/xtetlimit135 is removed after source mapping. Raw B, logs, contexts, generated identities and instruction evidence remain under /workspaces/kprog-raw/xtetlimit135/. There are no background jobs from this task.
+
+Exact next step: collect one full-run diagnostic for the changed d295d49346 B using the working x86 capture runner and the same request context, alongside its existing indexed refusal; this is a diagnostic, not another verdict load. Group its complete instruction-visit histogram by P region, paying attention to the bracketed P0x2060 word read and the remaining P0x1d00 Boolean publication group. Restore the saved chain in a fresh task worktree and change the measured leading group while preserving native recovery and the 512-byte frame bound. Regenerate only the two still-refused representatives, compare with retained d295d49346 B, and claim/load only changed reserved B once. Generate the other twelve and land only after a named gain.
+
+Blockers: no external blocker. The named requests remain refused at the processing limit.
