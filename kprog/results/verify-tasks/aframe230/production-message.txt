@@ -1,0 +1,7 @@
+Embed private scalar storage in region boundaries
+
+Follow design.md: 把目标程序切成更小的、对 verifier 可处理的 region,并在它们之间 emit 边界 materialization.
+
+Replace directly accessed private scalar pointer captures with boundary storage fields. Preserve cross-invocation writes; retain escaping, volatile, atomic and over-aligned storage. Remove lifetime hints only for embedded objects.
+
+Fifteen semantic fixtures cover 65536 inputs each at O0/O2, including cross-invocation storage and excluded access modes. Frame and LLVM verification diagnostics are recorded separately.
