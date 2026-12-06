@@ -1,0 +1,196 @@
+{
+  "source_commit": "7b3a5c3729ce4b6ff3607666f572f1db6b736ae2",
+  "B_sha256": "08513e52b157165b3495027a32067bac002b3e47a749710085a575a8b9076214",
+  "log": "/workspaces/kprog-raw/xtetlimit114/load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "first_stop_B": 30564,
+  "frame": 504,
+  "btf_generated_lines_verified": 2625,
+  "source_reconstruction": "in-memory rendering from retained proof object; source text aligned locally to BTF line records",
+  "instruction_records": [
+    {
+      "B": 30548,
+      "file": "/var/tmp/kprog-tmp/xtetlimit114/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-8a7e9542ab07238e952ce3016803ea0c9c43a112a2918bd538159a630aae4dad-p_3mx1ll/generated/trusted_x86.bpf.c",
+      "line": 14815,
+      "source": "\t{ __u32 __lane = ((__u32)X86_SIM_L_READ_REG(X86_RBX) >> 2) & 3U;",
+      "rendered_line": 14814,
+      "candidate_lines": [
+        14814
+      ],
+      "P": "0x1d30"
+    },
+    {
+      "B": 30551,
+      "file": "/var/tmp/kprog-tmp/xtetlimit114/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-8a7e9542ab07238e952ce3016803ea0c9c43a112a2918bd538159a630aae4dad-p_3mx1ll/generated/trusted_x86.bpf.c",
+      "line": 14815,
+      "source": "\t{ __u32 __lane = ((__u32)X86_SIM_L_READ_REG(X86_RBX) >> 2) & 3U;",
+      "rendered_line": 14814,
+      "candidate_lines": [
+        14814
+      ],
+      "P": "0x1d30"
+    },
+    {
+      "B": 30552,
+      "file": "/var/tmp/kprog-tmp/xtetlimit114/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-8a7e9542ab07238e952ce3016803ea0c9c43a112a2918bd538159a630aae4dad-p_3mx1ll/generated/trusted_x86.bpf.c",
+      "line": 14819,
+      "source": "\t  __u32 __bit = 1U << __lane;",
+      "rendered_line": 14819,
+      "candidate_lines": [
+        14819
+      ],
+      "P": "0x1d30"
+    },
+    {
+      "B": 30555,
+      "file": "/var/tmp/kprog-tmp/xtetlimit114/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-8a7e9542ab07238e952ce3016803ea0c9c43a112a2918bd538159a630aae4dad-p_3mx1ll/generated/trusted_x86.bpf.c",
+      "line": 14820,
+      "source": "\t  __x86_boolean_lanes = (__x86_boolean_lanes | __bit) ^ ((__value ^ 1U) << __lane);",
+      "rendered_line": 14820,
+      "candidate_lines": [
+        14820
+      ],
+      "P": "0x1d30"
+    },
+    {
+      "B": 30556,
+      "file": "/var/tmp/kprog-tmp/xtetlimit114/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-8a7e9542ab07238e952ce3016803ea0c9c43a112a2918bd538159a630aae4dad-p_3mx1ll/generated/trusted_x86.bpf.c",
+      "line": 14806,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOVZX_REG, X86_RAX, X86_RBP, X86_WIDTH_32, X86_WIDTH_8, 0);",
+      "rendered_line": 14806,
+      "candidate_lines": [
+        14806
+      ],
+      "P": "0x1d2c"
+    },
+    {
+      "B": 30559,
+      "file": "/var/tmp/kprog-tmp/xtetlimit114/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-8a7e9542ab07238e952ce3016803ea0c9c43a112a2918bd538159a630aae4dad-p_3mx1ll/generated/trusted_x86.bpf.c",
+      "line": 14815,
+      "source": "\t  __u32 __value = X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RAX, X86_WIDTH_32, 0);",
+      "rendered_line": 14815,
+      "candidate_lines": [
+        14815
+      ],
+      "P": "0x1d30"
+    },
+    {
+      "B": 30560,
+      "file": "/var/tmp/kprog-tmp/xtetlimit114/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-8a7e9542ab07238e952ce3016803ea0c9c43a112a2918bd538159a630aae4dad-p_3mx1ll/generated/trusted_x86.bpf.c",
+      "line": 14817,
+      "source": "\t  __asm__(\"%0 &= 1\" : \"+r\"(__value));",
+      "rendered_line": 14817,
+      "candidate_lines": [
+        14817
+      ],
+      "P": "0x1d30"
+    },
+    {
+      "B": 30561,
+      "file": "/var/tmp/kprog-tmp/xtetlimit114/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-8a7e9542ab07238e952ce3016803ea0c9c43a112a2918bd538159a630aae4dad-p_3mx1ll/generated/trusted_x86.bpf.c",
+      "line": 14820,
+      "source": "\t  __x86_boolean_lanes = (__x86_boolean_lanes | __bit) ^ ((__value ^ 1U) << __lane);",
+      "rendered_line": 14820,
+      "candidate_lines": [
+        14820
+      ],
+      "P": "0x1d30"
+    },
+    {
+      "B": 30562,
+      "file": "/var/tmp/kprog-tmp/xtetlimit114/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-8a7e9542ab07238e952ce3016803ea0c9c43a112a2918bd538159a630aae4dad-p_3mx1ll/generated/trusted_x86.bpf.c",
+      "line": 14820,
+      "source": "\t  __x86_boolean_lanes = (__x86_boolean_lanes | __bit) ^ ((__value ^ 1U) << __lane);",
+      "rendered_line": 14820,
+      "candidate_lines": [
+        14820
+      ],
+      "P": "0x1d30"
+    },
+    {
+      "B": 30563,
+      "file": "/var/tmp/kprog-tmp/xtetlimit114/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-8a7e9542ab07238e952ce3016803ea0c9c43a112a2918bd538159a630aae4dad-p_3mx1ll/generated/trusted_x86.bpf.c",
+      "line": 14820,
+      "source": "\t  __x86_boolean_lanes = (__x86_boolean_lanes | __bit) ^ ((__value ^ 1U) << __lane);",
+      "rendered_line": 14820,
+      "candidate_lines": [
+        14820
+      ],
+      "P": "0x1d30"
+    },
+    {
+      "B": 30564,
+      "file": "/var/tmp/kprog-tmp/xtetlimit114/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-8a7e9542ab07238e952ce3016803ea0c9c43a112a2918bd538159a630aae4dad-p_3mx1ll/generated/trusted_x86.bpf.c",
+      "line": 14822,
+      "source": "\t  __asm__(\"%0 &= 15\" : \"+r\"(__x86_boolean_lanes));",
+      "rendered_line": 14822,
+      "candidate_lines": [
+        14822
+      ],
+      "P": "0x1d30"
+    },
+    {
+      "B": 30566,
+      "file": "/var/tmp/kprog-tmp/xtetlimit114/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-8a7e9542ab07238e952ce3016803ea0c9c43a112a2918bd538159a630aae4dad-p_3mx1ll/generated/trusted_x86.bpf.c",
+      "line": 14851,
+      "source": "\tif (X86_SIM_L_READ_REG(X86_RBX) >= X86_SIM_L_READ_REG(X86_RCX)) goto x86_l_2137;",
+      "rendered_line": 14851,
+      "candidate_lines": [
+        14851
+      ],
+      "P": "0x1d3b"
+    }
+  ],
+  "native_context": [
+    {
+      "P": "0x1d2c",
+      "mnemonic": "movzx",
+      "operands": [
+        "eax",
+        "bpl"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d30",
+      "mnemonic": "mov",
+      "operands": [
+        "DWORD PTR [rsp+rbx*1+0x40]",
+        "eax"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d34",
+      "mnemonic": "add",
+      "operands": [
+        "rbx",
+        "0x4"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d38",
+      "mnemonic": "cmp",
+      "operands": [
+        "rcx",
+        "rbx"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x1d3b",
+      "mnemonic": "je",
+      "operands": [
+        "2137 <generic_kprobe_process_filter+0x2137>"
+      ],
+      "reloc_symbol": null
+    }
+  ],
+  "diagnostic_pid": 64492,
+  "diagnostic_expected_finish_utc": "2026-12-06T16:25:00Z",
+  "diagnostic_status": "running at handoff",
+  "scope": "Only post-13aOPX diagnostic; post-1O5BCt retained its indexed refusal. No ordinary reload."
+}
