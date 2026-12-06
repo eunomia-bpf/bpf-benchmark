@@ -1,0 +1,378 @@
+
+/workspaces/kprog-raw/aframe120/gen-specialized/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <vfs_writev_magic_return>:
+    2d80:      	cmp	w19, #0x20
+    2d84:      	mov	w8, #0x20               // =32
+    2d88:      	csel	w8, w19, w8, lo
+    2d8c:      	tbnz	x2, #0x3f, 0x2dbc <vfs_writev_magic_return+0x2dbc>
+    2d90:      	b	0x2dfc <vfs_writev_magic_return+0x2dfc>
+    2d94:      	tbz	x2, #0x3f, 0x2de8 <vfs_writev_magic_return+0x2de8>
+    2d98:      	ldr	x8, [x2]
+    2d9c:      	str	x8, [sp, #0xe8]
+    2da0:      	ldr	x8, [x2, #0x8]
+    2da4:      	str	x8, [sp, #0xf0]
+    2da8:      	ldr	x2, [sp, #0xe8]
+    2dac:      	cmp	w19, #0x20
+    2db0:      	mov	w8, #0x20               // =32
+    2db4:      	csel	w8, w19, w8, lo
+    2db8:      	tbz	x2, #0x3f, 0x2dfc <vfs_writev_magic_return+0x2dfc>
+    2dbc:      	tbz	x2, #0x3f, 0x2dd4 <vfs_writev_magic_return+0x2dd4>
+    2dc0:      	mov	x10, x19
+    2dc4:      	cmp	w10, #0x8
+    2dc8:      	b.hs	0x2e9c <vfs_writev_magic_return+0x2e9c>
+    2dcc:      	mov	w9, wzr
+    2dd0:      	b	0x32ec <vfs_writev_magic_return+0x32ec>
+    2dd4:      	add	x0, sp, #0x68
+    2dd8:      	mov	w1, wzr
+    2ddc:      	mov	x2, x8
+    2de0:      	bl	0x2de0 <vfs_writev_magic_return+0x2de0>
+    2de4:      	b	0x2e08 <vfs_writev_magic_return+0x2e08>
+    2de8:      	cmp	w19, #0x20
+    2dec:      	mov	w8, #0x20               // =32
+    2df0:      	mov	x2, xzr
+    2df4:      	stp	xzr, xzr, [sp, #0xe8]
+    2df8:      	csel	w8, w19, w8, lo
+    2dfc:      	add	x0, sp, #0x68
+    2e00:      	mov	w1, w8
+    2e04:      	bl	0x2e04 <vfs_writev_magic_return+0x2e04>
+    2e08:      	cbz	w23, 0x2f54 <vfs_writev_magic_return+0x2f54>
+    2e0c:      	str	w24, [sp, #0xe8]
+    2e10:      	mov	w8, #0x6cfb             // =27899
+    2e14:      	ldrh	w19, [x29, #0xd8a]
+    2e18:      	cmp	x19, x8
+    2e1c:      	b.hi	0x2f54 <vfs_writev_magic_return+0x2f54>
+    2e20:      	add	x8, x20, x19
+    2e24:      	mov	w9, #0x1                // =1
+    2e28:      	cmn	sp, #0xe8
+    2e2c:      	strb	w9, [x8, #0x89]
+    2e30:      	b.pl	0x2e48 <vfs_writev_magic_return+0x2e48>
+    2e34:      	add	x9, sp, #0xe8
+    2e38:      	tbz	x9, #0x3f, 0x2eb4 <vfs_writev_magic_return+0x2eb4>
+    2e3c:      	ldr	w9, [x9]
+    2e40:      	stur	w9, [x8, #0x8a]
+    2e44:      	b	0x2e5c <vfs_writev_magic_return+0x2e5c>
+    2e48:      	add	x0, x8, #0x8a
+    2e4c:      	add	x2, sp, #0xe8
+    2e50:      	mov	w1, #0x4                // =4
+    2e54:      	bl	0x2e54 <vfs_writev_magic_return+0x2e54>
+    2e58:      	cbnz	x0, 0x2f54 <vfs_writev_magic_return+0x2f54>
+    2e5c:      	ldr	w1, [sp, #0xe8]
+    2e60:      	cmp	w1, #0x1, lsl #12       // =0x1000
+    2e64:      	b.lo	0x2e70 <vfs_writev_magic_return+0x2e70>
+    2e68:      	mov	w1, #0xfff              // =4095
+    2e6c:      	str	w1, [sp, #0xe8]
+    2e70:      	add	x19, x19, #0x5
+    2e74:      	cmn	sp, #0x68
+    2e78:      	add	x8, x20, x19
+    2e7c:      	add	x0, x8, #0x89
+    2e80:      	b.pl	0x2ebc <vfs_writev_magic_return+0x2ebc>
+    2e84:      	add	x8, sp, #0x68
+    2e88:      	tbz	x8, #0x3f, 0x2ee4 <vfs_writev_magic_return+0x2ee4>
+    2e8c:      	cmp	w1, #0x8
+    2e90:      	b.hs	0x2f0c <vfs_writev_magic_return+0x2f0c>
+    2e94:      	mov	w9, wzr
+    2e98:      	b	0x2f28 <vfs_writev_magic_return+0x2f28>
+    2e9c:      	cmp	w10, #0x10
+    2ea0:      	ldr	x9, [x2]
+    2ea4:      	str	x9, [sp, #0x68]
+    2ea8:      	b.hs	0x2ecc <vfs_writev_magic_return+0x2ecc>
+    2eac:      	mov	w9, #0x8                // =8
+    2eb0:      	b	0x32ec <vfs_writev_magic_return+0x32ec>
+    2eb4:      	stur	wzr, [x8, #0x8a]
+    2eb8:      	b	0x2f54 <vfs_writev_magic_return+0x2f54>
+    2ebc:      	add	x2, sp, #0x68
+    2ec0:      	bl	0x2ec0 <vfs_writev_magic_return+0x2ec0>
+    2ec4:      	cbnz	x0, 0x2f54 <vfs_writev_magic_return+0x2f54>
+    2ec8:      	b	0x2f3c <vfs_writev_magic_return+0x2f3c>
+    2ecc:      	cmp	w10, #0x18
+    2ed0:      	ldr	x9, [x2, #0x8]
+    2ed4:      	str	x9, [sp, #0x70]
+    2ed8:      	b.hs	0x2ef4 <vfs_writev_magic_return+0x2ef4>
+    2edc:      	mov	w9, #0x10               // =16
+    2ee0:      	b	0x32ec <vfs_writev_magic_return+0x32ec>
+    2ee4:      	mov	w2, w1
+    2ee8:      	mov	w1, wzr
+    2eec:      	bl	0x2eec <vfs_writev_magic_return+0x2eec>
+    2ef0:      	b	0x2f54 <vfs_writev_magic_return+0x2f54>
+    2ef4:      	cmp	w10, #0x20
+    2ef8:      	ldr	x9, [x2, #0x10]
+    2efc:      	str	x9, [sp, #0x78]
+    2f00:      	b.hs	0x32e0 <vfs_writev_magic_return+0x32e0>
+    2f04:      	mov	w9, #0x18               // =24
+    2f08:      	b	0x32ec <vfs_writev_magic_return+0x32ec>
+    2f0c:      	mov	x9, xzr
+    2f10:      	ldr	x10, [x8, x9]
+    2f14:      	str	x10, [x0, x9]
+    2f18:      	add	x9, x9, #0x8
+    2f1c:      	add	w10, w9, #0x8
+    2f20:      	cmp	w10, w1
+    2f24:      	b.ls	0x2f10 <vfs_writev_magic_return+0x2f10>
+    2f28:      	tbnz	w1, #0x2, 0x32b0 <vfs_writev_magic_return+0x32b0>
+    2f2c:      	tbnz	w1, #0x1, 0x32c0 <vfs_writev_magic_return+0x32c0>
+    2f30:      	tbz	w1, #0x0, 0x2f3c <vfs_writev_magic_return+0x2f3c>
+    2f34:      	ldrb	w8, [x8, w9, uxtw]
+    2f38:      	strb	w8, [x0, w9, uxtw]
+    2f3c:      	ldr	w8, [sp, #0xe8]
+    2f40:      	add	w8, w19, w8
+    2f44:      	strh	w8, [x29, #0xd8a]
+    2f48:      	ldrb	w8, [x20, #0x88]
+    2f4c:      	add	w8, w8, #0x1
+    2f50:      	strb	w8, [x20, #0x88]
+    2f54:      	ldrh	w19, [x29, #0xd8a]
+    2f58:      	lsr	w8, w19, #8
+    2f5c:      	cmp	w8, #0x7c
+    2f60:      	b.hi	0x2fc0 <vfs_writev_magic_return+0x2fc0>
+    2f64:      	add	x8, x20, x19
+    2f68:      	mov	w9, #0x2                // =2
+    2f6c:      	strb	w9, [x8, #0x89]
+    2f70:      	mov	w8, #0x7cfb             // =31995
+    2f74:      	cmp	w19, w8
+    2f78:      	b.hi	0x2fc0 <vfs_writev_magic_return+0x2fc0>
+    2f7c:      	add	x8, sp, #0x88
+    2f80:      	add	x2, x8, #0x40
+    2f84:      	add	x8, x19, x20
+    2f88:      	tbz	x2, #0x3f, 0x2f9c <vfs_writev_magic_return+0x2f9c>
+    2f8c:      	tbz	x2, #0x3f, 0x3030 <vfs_writev_magic_return+0x3030>
+    2f90:      	ldr	w9, [x2]
+    2f94:      	stur	w9, [x8, #0x8a]
+    2f98:      	b	0x2fac <vfs_writev_magic_return+0x2fac>
+    2f9c:      	add	x0, x8, #0x8a
+    2fa0:      	mov	w1, #0x4                // =4
+    2fa4:      	bl	0x2fa4 <vfs_writev_magic_return+0x2fa4>
+    2fa8:      	tbnz	x0, #0x3f, 0x2fc0 <vfs_writev_magic_return+0x2fc0>
+    2fac:      	add	w8, w19, #0x5
+    2fb0:      	strh	w8, [x29, #0xd8a]
+    2fb4:      	ldrb	w8, [x20, #0x88]
+    2fb8:      	add	w8, w8, #0x1
+    2fbc:      	strb	w8, [x20, #0x88]
+    2fc0:      	ldrh	w19, [x29, #0xd8a]
+    2fc4:      	lsr	w8, w19, #8
+    2fc8:      	cmp	w8, #0x7c
+    2fcc:      	b.hi	0x304c <vfs_writev_magic_return+0x304c>
+    2fd0:      	add	x8, x20, x19
+    2fd4:      	mov	w9, #0x3                // =3
+    2fd8:      	strb	w9, [x8, #0x89]
+    2fdc:      	lsr	w8, w19, #3
+    2fe0:      	cmp	w8, #0xf9e
+    2fe4:      	b.hi	0x304c <vfs_writev_magic_return+0x304c>
+    2fe8:      	add	x8, sp, #0x88
+    2fec:      	add	x2, x8, #0x48
+    2ff0:      	add	x8, x19, x20
+    2ff4:      	tbz	x2, #0x3f, 0x3008 <vfs_writev_magic_return+0x3008>
+    2ff8:      	tbz	x2, #0x3f, 0x3048 <vfs_writev_magic_return+0x3048>
+    2ffc:      	ldr	x9, [x2]
+    3000:      	stur	x9, [x8, #0x8a]
+    3004:      	b	0x3018 <vfs_writev_magic_return+0x3018>
+    3008:      	add	x0, x8, #0x8a
+    300c:      	mov	w1, #0x8                // =8
+    3010:      	bl	0x3010 <vfs_writev_magic_return+0x3010>
+    3014:      	tbnz	x0, #0x3f, 0x304c <vfs_writev_magic_return+0x304c>
+    3018:      	add	w8, w19, #0x9
+    301c:      	strh	w8, [x29, #0xd8a]
+    3020:      	ldrb	w8, [x20, #0x88]
+    3024:      	add	w8, w8, #0x1
+    3028:      	strb	w8, [x20, #0x88]
+    302c:      	b	0x304c <vfs_writev_magic_return+0x304c>
+    3030:      	stur	wzr, [x8, #0x8a]
+    3034:      	ldrh	w19, [x29, #0xd8a]
+    3038:      	lsr	w8, w19, #8
+    303c:      	cmp	w8, #0x7c
+    3040:      	b.ls	0x2fd0 <vfs_writev_magic_return+0x2fd0>
+    3044:      	b	0x304c <vfs_writev_magic_return+0x304c>
+    3048:      	stur	xzr, [x8, #0x8a]
+    304c:      	ldrh	w19, [x29, #0xd8a]
+    3050:      	lsr	w8, w19, #8
+    3054:      	cmp	w8, #0x7c
+    3058:      	b.hi	0x30bc <vfs_writev_magic_return+0x30bc>
+    305c:      	add	x8, x20, x19
+    3060:      	mov	w9, #0x4                // =4
+    3064:      	strb	w9, [x8, #0x89]
+    3068:      	lsr	w8, w19, #3
+    306c:      	cmp	w8, #0xf9e
+    3070:      	b.hi	0x30bc <vfs_writev_magic_return+0x30bc>
+    3074:      	add	x8, x19, x20
+    3078:      	cmn	sp, #0x13c
+    307c:      	b.pl	0x3094 <vfs_writev_magic_return+0x3094>
+    3080:      	add	x9, sp, #0x13c
+    3084:      	tbz	x9, #0x3f, 0x31b4 <vfs_writev_magic_return+0x31b4>
+    3088:      	ldr	x9, [x9]
+    308c:      	stur	x9, [x8, #0x8a]
+    3090:      	b	0x30a8 <vfs_writev_magic_return+0x30a8>
+    3094:      	add	x0, x8, #0x8a
+    3098:      	add	x2, sp, #0x13c
+    309c:      	mov	w1, #0x8                // =8
+    30a0:      	bl	0x30a0 <vfs_writev_magic_return+0x30a0>
+    30a4:      	tbnz	x0, #0x3f, 0x30bc <vfs_writev_magic_return+0x30bc>
+    30a8:      	add	w8, w19, #0x9
+    30ac:      	strh	w8, [x29, #0xd8a]
+    30b0:      	ldrb	w8, [x20, #0x88]
+    30b4:      	add	w8, w8, #0x1
+    30b8:      	strb	w8, [x20, #0x88]
+    30bc:      	ldr	x27, [x20, #0x7df8]
+    30c0:      	ldr	x23, [x20, #0x7de8]
+    30c4:      	cbz	x27, 0x31c4 <vfs_writev_magic_return+0x31c4>
+    30c8:      	str	wzr, [sp, #0xe8]
+    30cc:      	adrp	x0, 0x3000 <vfs_writev_magic_return+0x3000>
+    30d0:      	ldr	x21, [x20, #0x7df0]
+    30d4:      	add	x1, sp, #0xe8
+    30d8:      	ldr	w24, [x20, #0x70]
+    30dc:      	ldrh	w25, [x20, #0x7e]
+    30e0:      	ldr	x0, [x0]
+    30e4:      	bl	0x30e4 <vfs_writev_magic_return+0x30e4>
+    30e8:      	mov	x8, xzr
+    30ec:      	cbz	x0, 0x34d4 <vfs_writev_magic_return+0x34d4>
+    30f0:      	stp	xzr, xzr, [x0, #0xf0]
+    30f4:      	mov	w10, #0x7cfb            // =31995
+    30f8:      	stp	xzr, xzr, [x0, #0xe0]
+    30fc:      	stp	xzr, xzr, [x0, #0xd0]
+    3100:      	stp	xzr, xzr, [x0, #0xc0]
+    3104:      	stp	xzr, xzr, [x0, #0xb0]
+    3108:      	stp	xzr, xzr, [x0, #0xa0]
+    310c:      	stp	xzr, xzr, [x0, #0x90]
+    3110:      	stp	xzr, xzr, [x0, #0x80]
+    3114:      	stp	xzr, xzr, [x0, #0x70]
+    3118:      	stp	xzr, xzr, [x0, #0x60]
+    311c:      	stp	xzr, xzr, [x0, #0x50]
+    3120:      	stp	xzr, xzr, [x0, #0x40]
+    3124:      	stp	xzr, xzr, [x0, #0x30]
+    3128:      	stp	xzr, xzr, [x0, #0x20]
+    312c:      	stp	xzr, xzr, [x0, #0x10]
+    3130:      	stp	xzr, xzr, [x0]
+    3134:      	ldrh	w9, [x28]
+    3138:      	cmp	w9, w10
+    313c:      	b.hi	0x34d4 <vfs_writev_magic_return+0x34d4>
+    3140:      	add	x8, x9, x20
+    3144:      	ldur	w2, [x8, #0x8a]
+    3148:      	cmp	w2, #0x100
+    314c:      	b.hi	0x34a0 <vfs_writev_magic_return+0x34a0>
+    3150:      	add	x8, x9, #0x5
+    3154:      	mov	w10, #0x7d00            // =32000
+    3158:      	add	w9, w2, w8
+    315c:      	cmp	w9, w10
+    3160:      	b.hi	0x34a0 <vfs_writev_magic_return+0x34a0>
+    3164:      	add	x8, x20, x8
+    3168:      	add	x8, x8, #0x89
+    316c:      	cbz	w2, 0x34a0 <vfs_writev_magic_return+0x34a0>
+    3170:      	str	x28, [sp, #0x38]
+    3174:      	mov	x28, x22
+    3178:      	mov	x22, x29
+    317c:      	str	x0, [sp, #0x60]
+    3180:      	tbz	x8, #0x3f, 0x32d4 <vfs_writev_magic_return+0x32d4>
+    3184:      	mov	x10, xzr
+    3188:      	sub	w9, w2, #0x1
+    318c:      	cmp	x9, x10
+    3190:      	b.eq	0x3350 <vfs_writev_magic_return+0x3350>
+    3194:      	add	x11, x10, #0x1
+    3198:      	ldrb	w12, [x8, x10]
+    319c:      	tst	w12, #0xff
+    31a0:      	strb	w12, [x0, x10]
+    31a4:      	mov	x10, x11
+    31a8:      	b.ne	0x318c <vfs_writev_magic_return+0x318c>
+    31ac:      	cbnz	x11, 0x3354 <vfs_writev_magic_return+0x3354>
+    31b0:      	b	0x341c <vfs_writev_magic_return+0x341c>
+    31b4:      	stur	xzr, [x8, #0x8a]
+    31b8:      	ldr	x27, [x20, #0x7df8]
+    31bc:      	ldr	x23, [x20, #0x7de8]
+    31c0:      	cbnz	x27, 0x30c8 <vfs_writev_magic_return+0x30c8>
+    31c4:      	cbnz	x23, 0x31d0 <vfs_writev_magic_return+0x31d0>
+    31c8:      	ldr	x8, [x20, #0x7df0]
+    31cc:      	cbz	x8, 0x32a8 <vfs_writev_magic_return+0x32a8>
+    31d0:      	mov	w8, #0x7df0             // =32240
+    31d4:      	str	x28, [sp, #0x38]
+    31d8:      	mov	x28, x22
+    31dc:      	mov	x22, x29
+    31e0:      	ldr	w24, [x20, #0x70]
+    31e4:      	ldrh	w25, [x20, #0x7e]
+    31e8:      	mov	x10, xzr
+    31ec:      	add	x29, x20, x8
+    31f0:      	ldr	x8, [x20, #0x7df0]
+    31f4:      	mov	x19, xzr
+    31f8:      	mov	x27, xzr
+    31fc:      	orr	x21, x23, x8
+    3200:      	cbz	x23, 0x3460 <vfs_writev_magic_return+0x3460>
+    3204:      	str	wzr, [sp, #0xe8]
+    3208:      	adrp	x0, 0x3000 <vfs_writev_magic_return+0x3000>
+    320c:      	add	x1, sp, #0xe8
+    3210:      	mov	x23, x10
+    3214:      	ldr	x0, [x0]
+    3218:      	bl	0x3218 <vfs_writev_magic_return+0x3218>
+    321c:      	cbz	x0, 0x341c <vfs_writev_magic_return+0x341c>
+    3220:      	ldr	x8, [sp, #0x38]
+    3224:      	mov	w9, #0x7cfb             // =31995
+    3228:      	ldrh	w8, [x8]
+    322c:      	cmp	w8, w9
+    3230:      	b.hi	0x341c <vfs_writev_magic_return+0x341c>
+    3234:      	add	x10, x8, x20
+    3238:      	add	x9, x8, #0x5
+    323c:      	mov	w11, #0x7d00            // =32000
+    3240:      	ldur	w8, [x10, #0x8a]
+    3244:      	mov	w10, #0x100             // =256
+    3248:      	cmp	w8, #0x100
+    324c:      	csel	w2, w8, w10, lo
+    3250:      	add	w10, w2, w9
+    3254:      	cmp	w10, w11
+    3258:      	b.hi	0x341c <vfs_writev_magic_return+0x341c>
+    325c:      	add	x9, x20, x9
+    3260:      	add	x9, x9, #0x89
+    3264:      	cbz	w8, 0x341c <vfs_writev_magic_return+0x341c>
+    3268:      	add	x8, x0, #0x4
+    326c:      	str	x19, [sp, #0x60]
+    3270:      	tbz	x9, #0x3f, 0x3334 <vfs_writev_magic_return+0x3334>
+    3274:      	mov	x11, xzr
+    3278:      	sub	w10, w2, #0x1
+    327c:      	cmp	x10, x11
+    3280:      	b.eq	0x33cc <vfs_writev_magic_return+0x33cc>
+    3284:      	add	x12, x11, #0x1
+    3288:      	ldrb	w13, [x9, x11]
+    328c:      	tst	w13, #0xff
+    3290:      	strb	w13, [x8, x11]
+    3294:      	mov	x11, x12
+    3298:      	b.ne	0x327c <vfs_writev_magic_return+0x327c>
+    329c:      	mov	w2, w12
+    32a0:      	cbnz	w12, 0x33d4 <vfs_writev_magic_return+0x33d4>
+    32a4:      	b	0x341c <vfs_writev_magic_return+0x341c>
+    32a8:      	ldr	x8, [x20, #0x7ef0]
+    32ac:      	b	0x34d4 <vfs_writev_magic_return+0x34d4>
+    32b0:      	ldr	w10, [x8, w9, uxtw]
+    32b4:      	str	w10, [x0, w9, uxtw]
+    32b8:      	orr	w9, w9, #0x4
+    32bc:      	tbz	w1, #0x1, 0x2f30 <vfs_writev_magic_return+0x2f30>
+    32c0:      	ldrh	w10, [x8, w9, uxtw]
+    32c4:      	strh	w10, [x0, w9, uxtw]
+    32c8:      	add	w9, w9, #0x2
+    32cc:      	tbnz	w1, #0x0, 0x2f34 <vfs_writev_magic_return+0x2f34>
+    32d0:      	b	0x2f3c <vfs_writev_magic_return+0x2f3c>
+    32d4:      	mov	w1, wzr
+    32d8:      	bl	0x32d8 <vfs_writev_magic_return+0x32d8>
+    32dc:      	b	0x3354 <vfs_writev_magic_return+0x3354>
+    32e0:      	ldr	x9, [x2, #0x18]
+    32e4:      	str	x9, [sp, #0x80]
+    32e8:      	mov	w9, #0x20               // =32
+    32ec:      	tbnz	w8, #0x2, 0x32fc <vfs_writev_magic_return+0x32fc>
+    32f0:      	tbnz	w8, #0x1, 0x3310 <vfs_writev_magic_return+0x3310>
+    32f4:      	tbz	w8, #0x0, 0x2e08 <vfs_writev_magic_return+0x2e08>
+    32f8:      	b	0x3324 <vfs_writev_magic_return+0x3324>
+    32fc:      	add	x11, sp, #0x68
+    3300:      	ldr	w10, [x2, w9, uxtw]
+    3304:      	str	w10, [x11, w9, uxtw]
+    3308:      	orr	w9, w9, #0x4
+    330c:      	tbz	w8, #0x1, 0x32f4 <vfs_writev_magic_return+0x32f4>
+    3310:      	add	x11, sp, #0x68
+    3314:      	ldrh	w10, [x2, w9, uxtw]
+    3318:      	strh	w10, [x11, w9, uxtw]
+    331c:      	add	w9, w9, #0x2
+    3320:      	tbz	w8, #0x0, 0x2e08 <vfs_writev_magic_return+0x2e08>
+    3324:      	add	x10, sp, #0x68
+    3328:      	ldrb	w8, [x2, w9, uxtw]
+    332c:      	strb	w8, [x10, w9, uxtw]
+    3330:      	b	0x2e08 <vfs_writev_magic_return+0x2e08>
+    3334:      	mov	x19, x0
+    3338:      	mov	x0, x8
+    333c:      	mov	w1, wzr
+    3340:      	bl	0x3340 <vfs_writev_magic_return+0x3340>
+    3344:      	mov	x0, x19
+    3348:      	mov	w2, #-0x22              // =-34
+    334c:      	b	0x33d4 <vfs_writev_magic_return+0x33d4>

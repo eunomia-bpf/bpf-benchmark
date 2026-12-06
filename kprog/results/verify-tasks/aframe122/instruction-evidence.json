@@ -1,0 +1,120 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "application": "tracee",
+  "source_commit": "2364676b6792f999bc7d43f838792f26c1bf3b52",
+  "verification_tool_commit": "2364676b6792f999bc7d43f838792f26c1bf3b52",
+  "B_sha256": "1ca612ba7f80d71bbdbf1cf26802b265b29d6e6a2006627ab53f97d4278f75a0",
+  "indexed_key": "e27e664dc2d75710f888b53b7c26dcb221032f361636cb433a63c459fbfabac3",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "stack_bytes": 448,
+  "max_states_per_insn": 60,
+  "total_states": 1107648,
+  "peak_states": 207244,
+  "stopping_instruction": 10299,
+  "native_excerpt": [
+    "2da8:\tf94077e2 \tldr\tx2, [sp, #232]",
+    "2dac:\t7100827f \tcmp\tw19, #0x20",
+    "2db0:\t52800408 \tmov\tw8, #0x20                  \t// #32",
+    "2db4:\t1a883268 \tcsel\tw8, w19, w8, cc\t// cc = lo, ul, last",
+    "2db8:\tb6f80222 \ttbz\tx2, #63, 2dfc <vfs_writev_magic_return+0x2dfc>",
+    "2dbc:\tb6f800c2 \ttbz\tx2, #63, 2dd4 <vfs_writev_magic_return+0x2dd4>",
+    "2dc0:\taa1303ea \tmov\tx10, x19",
+    "2dc4:\t7100215f \tcmp\tw10, #0x8",
+    "2dc8:\t540006a2 \tb.cs\t2e9c <vfs_writev_magic_return+0x2e9c>  // b.hs, b.nlast",
+    "2dcc:\t2a1f03e9 \tmov\tw9, wzr",
+    "2dd0:\t14000147 \tb\t32ec <vfs_writev_magic_return+0x32ec>",
+    "2dd4:\t9101a3e0 \tadd\tx0, sp, #0x68"
+  ],
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "diagnostic_identity": {
+    "diagnostic_only": true,
+    "indexed_verdict_unchanged": true,
+    "log_level": 6,
+    "capacity": 1073741823,
+    "log_bytes": 1073741823,
+    "source_commit": "2364676b6792f999bc7d43f838792f26c1bf3b52",
+    "B_sha256": "1ca612ba7f80d71bbdbf1cf26802b265b29d6e6a2006627ab53f97d4278f75a0",
+    "Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "verify_b_sha256": "9e2a2f824b3663bab7ceb995fb6ee0817862ff8cc9a4e8172a2d8ecb537d044e"
+  },
+  "captured_instruction_visits": 669994,
+  "distinct_instructions": 7131,
+  "capture_scope": "Rotating allocated buffer; all bytes scanned, not the complete chronological checker trace",
+  "hotspot": {
+    "B_first": 19546,
+    "B_last": 19552,
+    "visits_each": 2740,
+    "nearest_preceding_BTF_line": {
+      "B": 19541,
+      "file": "/var/tmp/kprog-tmp/aframe120-specialized/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-de0e026353846fed4015f58f825e856eb390325bc83a889585cee75dc79ee093-z70i69xr/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "line": 38852
+    },
+    "native_pc": "0x2f10",
+    "native_instruction": "ldr x10, [x8, x9]",
+    "mapping_evidence": "BTF identifies a 64-bit LOAD from native X8 + X9 into X10; this exact operand tuple occurs once in the retained native proof disassembly, at P0x2f10. Adjacent BTF maps the store from X10 into X0 + X9 to P0x2f14.",
+    "native_loop": [
+      "P0x2f0c mov x9, xzr",
+      "P0x2f10 ldr x10, [x8, x9]",
+      "P0x2f14 str x10, [x0, x9]",
+      "P0x2f18 add x9, x9, #8",
+      "P0x2f1c add w10, w9, #8",
+      "P0x2f20 cmp w10, w1",
+      "P0x2f24 b.ls 0x2f10"
+    ],
+    "normalized_B19547_R3": {
+      "scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))": 1424,
+      "scalar(smin=umin=smin32=umin32=10,smax=umax=smax32=umax32=15,var_off=(0x8; 0x7))": 362,
+      "11": 954
+    },
+    "neighbor_B19500": {
+      "B": 19500,
+      "visits": 2139,
+      "normalized_dimensions": {
+        "R4": {
+          "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16382,var_off=(0x3000; 0xfff))": 598,
+          "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 611,
+          "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff))": 638,
+          "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 292
+        },
+        "R10": {
+          "fp0": 2139
+        },
+        "fp-80": {
+          "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16382,var_off=(0x3000; 0xfff))": 598,
+          "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 611,
+          "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff))": 638,
+          "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 292
+        }
+      }
+    },
+    "stopping_branch_B10299": {
+      "B": 10299,
+      "visits": 56,
+      "normalized_dimensions": {
+        "R1": {
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 55
+        },
+        "R7": {
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 55
+        }
+      }
+    }
+  },
+  "measured_cause": "Repeated checking of the native P0x2f10 indexed word-copy load and adjacent load-selection arithmetic is a measured state-growth site. At B19547, R3 has three normalized interval forms, with 1424, 362 and 954 visits. B19500 also carries four distinct map-pointer intervals. The capture does not establish either site as the sole contributor to the final processing limit.",
+  "checker_tail": [
+    "BPF program is too large. Processed 16777217 insn",
+    "verification time 143196326 usec",
+    "stack depth 448",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 60 total_states 1107648 peak_states 207244 mark_read 0"
+  ],
+  "ordinary_loads": 0,
+  "generations": 0,
+  "new_claims": 0,
+  "diagnostics": 1,
+  "worktree_saved": "/workspaces/kprog-raw/worktrees-saved/kprog-aframe122-20261205T235924Z",
+  "next_step": "Create a fresh task worktree and recover the complete candidate chain through 2364676b67, preserving current master changes. Specialize the measured P0x2f0c-P0x2f24 word-copy loop at its exact native induction offsets and stopping condition, preserving ordered 64-bit memory effects, X9, X10 and flags. Include its relation to B19547 interval selection and B19500 map-pointer intervals. Then generate only post-TNNfTY with a generation-only 6 GB limit, compare against aframe120 with bsame.py, claim/load each different unindexed B once, and land only after a gain. No new diagnostic of the retained B is needed."
+}
