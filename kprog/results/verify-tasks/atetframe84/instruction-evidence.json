@@ -1,0 +1,177 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+  "app": "tetragon",
+  "entry": "generic_kprobe_filter_arg",
+  "source_commit": "d454dcbaf408f766a1693404654414f4520b06d3",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "B": "/workspaces/kprog-raw/atetframe82/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+  "verdict": "refused",
+  "first_refusal_B": 10441,
+  "reason": "R1 bitwise operator ^= on pointer prohibited",
+  "processed": 645438,
+  "reported_stack": 504,
+  "native_instruction": {
+    "address": "0x301c",
+    "instruction": "adds x2, x8, #0x8",
+    "function": "filter_file_type"
+  },
+  "BTF_source": {
+    "B": 10435,
+    "file": "/var/tmp/kprog-tmp/atetframe82/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-5820174f3f683db473511dbaf2cd314b6d3ebc154f9f96b888671cea9a792e8e-zb23ff4y/generated/trusted_arm64.bpf.c",
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_IMM, ARM64_X2, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 8ULL);",
+    "line": 34662,
+    "column": 2
+  },
+  "instructions": [
+    {
+      "B": 10435,
+      "opcode": 121,
+      "dst": 1,
+      "src": 10,
+      "offset": -184,
+      "immediate": 0
+    },
+    {
+      "B": 10436,
+      "opcode": 5,
+      "dst": 0,
+      "src": 0,
+      "offset": 1,
+      "immediate": 0
+    },
+    {
+      "B": 10437,
+      "opcode": 121,
+      "dst": 1,
+      "src": 10,
+      "offset": -208,
+      "immediate": 0
+    },
+    {
+      "B": 10438,
+      "opcode": 15,
+      "dst": 6,
+      "src": 1,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 10439,
+      "opcode": 7,
+      "dst": 6,
+      "src": 0,
+      "offset": 0,
+      "immediate": 8
+    },
+    {
+      "B": 10440,
+      "opcode": 191,
+      "dst": 1,
+      "src": 6,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 10441,
+      "opcode": 167,
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": -1
+    },
+    {
+      "B": 10442,
+      "opcode": 119,
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 63
+    },
+    {
+      "B": 10443,
+      "opcode": 21,
+      "dst": 1,
+      "src": 0,
+      "offset": 1,
+      "immediate": 0
+    },
+    {
+      "B": 10444,
+      "opcode": 6,
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "immediate": 28143
+    },
+    {
+      "B": 10445,
+      "opcode": 101,
+      "dst": 6,
+      "src": 0,
+      "offset": 19,
+      "immediate": -1
+    },
+    {
+      "B": 10446,
+      "opcode": 183,
+      "dst": 7,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 10447,
+      "opcode": 24,
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    }
+  ],
+  "checker_excerpt": [
+    "10431: (79) r1 = *(u64 *)(r10 -328)   ; R1=6 R10=fp0 fp-328=6",
+    "10432: (54) w1 &= 255                 ; R1=6",
+    "10433: (16) if w1 == 0xa goto pc+3    ; R1=6",
+    "10434: (56) if w1 != 0x4 goto pc+4    ; R1=6",
+    "10439: (07) r6 += 8                   ; R6=map_value(map=process_call_he,ks=4,vs=25632,off=152,smin=smin32=0,smax=umax=smax32=umax32=6143,var_off=(0x0; 0x1fff))",
+    "10440: (bf) r1 = r6                   ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=152,smin=smin32=0,smax=umax=smax32=umax32=6143,var_off=(0x0; 0x1fff)) R6=map_value(map=process_call_he,ks=4,vs=25632,off=152,smin=smin32=0,smax=umax=smax32=umax32=6143,var_off=(0x0; 0x1fff))",
+    "10441: (a7) r1 ^= -1",
+    "R1 bitwise operator ^= on pointer prohibited",
+    "verification time 841790 usec",
+    "stack depth 504",
+    "processed 645438 insns (limit 16777216) max_states_per_insn 10 total_states 31054 peak_states 10175 mark_read 0"
+  ],
+  "P_mapping_recovery": {
+    "method": "Render retained native proof with candidate source; no compilation or load",
+    "source_commit": "d454dcbaf408f766a1693404654414f4520b06d3",
+    "proof": "/workspaces/kprog-raw/atetframe82/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.proof.o",
+    "render_sha256": "c743ad51173cb8650c312bf73a4be5b400e09dd020c06b0dcb0a6e10e9ac4892",
+    "generated_line": 34662,
+    "statement": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ADDS_IMM, ARM64_X2, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 8ULL);",
+    "preceding_labels": [
+      [
+        34635,
+        "arm64_l_3014:"
+      ],
+      [
+        34645,
+        "arm64_l_3018:"
+      ],
+      [
+        34646,
+        "/* 0x3018: add x8, x1, x8 */"
+      ],
+      [
+        34660,
+        "arm64_l_301c:"
+      ],
+      [
+        34661,
+        "/* 0x301c: adds x2, x8, #0x8 */"
+      ]
+    ]
+  },
+  "index_key": "90f1740a29b2ce1ed30470cda0841a7c6a11cd68bc4305c901a035bd7afc91e7",
+  "matching_loads": 1,
+  "log": "/workspaces/kprog-raw/atetframe82/results/atetframe82-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz"
+}
