@@ -1,0 +1,11 @@
+Arm64 Tetragon post-JJoagQ, 2026-12-06
+
+Existing B at 35469e8a63: different from retained B; refused at B10094 after 5,244,508 processed instructions, frame 496 B. The existing single indexed verdict was recorded without repeating a claim or load. Receipt 2ec5f301ed records comparison and load results.
+
+Measured cause: a filter_map pointer plus simulator-stack base is computed before the stack-tag branch. Its byte addresses feed the native loads at P0x1b84, P0x1c44 and P0x1c8c (`ldr w9/w8, [x19, #8]`). Integer shaping replaced the dynamic stack-index identity with freeze, allowing address speculation. Candidate ceda645e53 retains the identity through lowering with a memory ordering constraint. Native values and accesses stay unchanged. New regression fails before the change; all nine focused tests pass after. Restored chain is fdec876c9a.
+
+Background jobs: generation 719808, pipeline 719809, finalizer 719810. Generation is under its own 6 GiB limit on CPUs 8-19; guest loads use 16 GiB outside that limit. Raw directory /workspaces/kprog-raw/atetframe137/ contains scripts, PIDs and states. Expected finish approximately 08:10 UTC; pipeline deadline approximately 08:31 UTC. Finalizer lands on acceptance or saves and drops otherwise. Worktree /var/tmp/kprog-worktrees/kprog-atetframe137 was created approximately 07:50 UTC; TTL at most three hours.
+
+Named landed-source counts before -> after: Tetragon post-JJoagQ 0/1 -> 0/1; BCC, Cilium, Katran, OTel, Tracee each 0/0 -> 0/0. Candidate verdict pending. Other fourteen requests follow acceptance and landing of this named request; application totals remain the coordinator census's responsibility.
+
+Exact next step: read final-generate.rc, pipeline-state.json and worktree-finish.json after finalizer exit. Commit comparison.txt, load-results.json, layout.json and vlog.txt, summarizing the indexed load without repeating it. On acceptance and landing, generate only the other fourteen still-refused requests from landed source, compare retained B with bsame.py and use one newly reserved vindex claim per changed B. On refusal, trace its new first refusal to P and continue from saved ceda645e53. On a generation, busy, claim or transfer error, continue the recorded stage and preserve its reservation. No external blocker is established.

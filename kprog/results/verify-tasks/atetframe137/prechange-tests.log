@@ -1,0 +1,13 @@
+.F
+======================================================================
+FAIL: test_dynamic_index_survives_shaping_in_stack_branch (kprog.arm64.test_stack_index_provenance.StackIndexProvenance.test_dynamic_index_survives_shaping_in_stack_branch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/kprog-worktrees/kprog-atetframe137/kprog/arm64/test_stack_index_provenance.py", line 49, in test_dynamic_index_survives_shaping_in_stack_branch
+    self.assertRegex(remainder, r'asm sideeffect "", "=r,0,~\{memory\}"')
+AssertionError: Regex didn't match: 'asm sideeffect "", "=r,0,~\\{memory\\}"' not found in ' %3, label %4, label %9\n\n4:                                                ; preds = %2\n  %5 = add i64 %1, 288\n  %6 = getelementptr inbounds [496 x i8], ptr @arena, i64 0, i64 %5\n  %7 = load i8, ptr %6, align 1, !tbaa !3\n  %8 = zext i8 %7 to i64\n  br label %9\n\n9:                                                ; preds = %4, %2\n  %10 = phi i64 [ %8, %4 ], [ %1, %2 ]\n  ret i64 %10'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.071s
+
+FAILED (failures=1)

@@ -1,0 +1,46 @@
+{
+  "request": "post-JJoagQ",
+  "source_commit": "35469e8a631998460c3b4d66c89be0d01fd40edd",
+  "instruction": 10094,
+  "processed": 5244508,
+  "frame_bytes": 496,
+  "verdict": "refused",
+  "operation": "R3 pointer += pointer prohibited",
+  "hoisted_debug_native_pc": "0x1ac4",
+  "hoisted_debug_source_line": 19620,
+  "consumer_native_pcs": [
+    "0x1b84",
+    "0x1c44",
+    "0x1c8c"
+  ],
+  "consumer_source_lines": [
+    20150,
+    20652,
+    20862
+  ],
+  "consumer_operation": "ldr w9/w8, [x19, #8]",
+  "arena_base": {
+    "instruction": 10092,
+    "map": ".bss.kprog_stac",
+    "offset": 200
+  },
+  "operand": {
+    "instruction": 10087,
+    "type": "filter_map value pointer",
+    "spill": -240
+  },
+  "derived_addresses": [
+    10097,
+    10100,
+    10103,
+    10105
+  ],
+  "first_consumers": [
+    10455,
+    10457,
+    10461,
+    10465
+  ],
+  "cause": "Dynamic arena index identity has constraint =r,0; normalize_live_integer_identities replaces it with freeze. Optimized byte-address calculations then precede the stack-tag branch; stack-only byte reads retain those hoisted addresses.",
+  "candidate": "Retain the dynamic index identity with a memory clobber, preserving value bits and the original tag-controlled access."
+}
