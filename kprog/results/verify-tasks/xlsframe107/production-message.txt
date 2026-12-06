@@ -1,0 +1,7 @@
+Preserve counted byte-copy candidate for instruction attribution
+
+Restore the retained d9ad69347a source in the task checkout for BTF attribution and continuation. The existing B stays refused at 16,777,217 processed instructions, B232421, native P0x32ac. No new B or acceptance is claimed.
+
+Design: the faithful ISA interpreter maps native semantics to the pointer types checked by the standard checker, without sanitization. The source retains ordered recovered reads, stores, the first-zero exit and the completed count.
+
+Validation: eleven focused tests pass, including 735 ordered byte-copy comparisons.

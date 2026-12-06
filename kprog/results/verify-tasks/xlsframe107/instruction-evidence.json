@@ -1,0 +1,33 @@
+{
+  "request": "post-LSEu4v",
+  "source_commit": "d9ad69347ac1f9a3b12aa9ae1f0840e83a9233bd",
+  "B_sha256": "d104634730a12a40cc06f6106b7e18c535edd7212cbac270de4288331a6d2713",
+  "verdict": "refused",
+  "processed": 16777217,
+  "frame": 504,
+  "rounded_chain": 512,
+  "stop_B": 232421,
+  "site": {
+    "B": 232418,
+    "file": "/var/tmp/kprog-tmp/xlsframe106/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-6558edee7137a9a59ba6c030f91dcca3fb91256af0012bf1cd72e3b58a1c632c-sa6xd8hj/generated/trusted_x86.bpf.c",
+    "text": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)(__x86_copy_request_32ac - 1U), X86_WIDTH_32);",
+    "line": 13919,
+    "source_line_matches": false,
+    "P": "0x32aa",
+    "native": "jns    32d6 <trace_security_task_prctl+0x32d6>",
+    "reconstructed_line": 13917,
+    "source_text_matches_nearby": true
+  },
+  "instruction": [
+    "232421: (79) r2 = *(u64 *)(r10 -488)"
+  ],
+  "source_mapping": "Exact BTF text at recorded line or within 32 lines with one native origin; nearest preceding native label; unmatched rows stay unmapped",
+  "generated_source_BTF_rows_matched": 20305,
+  "generated_source_BTF_rows_relocated": 674,
+  "generated_source_BTF_rows_mismatched": 0,
+  "native_origin": {
+    "P": "0x32ac",
+    "instruction": "lea r10d,[r8-0x1]",
+    "reason": "Exact BTF source writes R10 from __x86_copy_request_32ac - 1U; preceding lexical label is P0x32aa."
+  }
+}
