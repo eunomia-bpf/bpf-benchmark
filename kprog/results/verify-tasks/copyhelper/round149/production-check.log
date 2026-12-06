@@ -1,0 +1,30 @@
+loads [('0x4406', -264), ('0x45de', -296), ('0x478d', -264)]
+comparisons [('0x4343', -264), ('0x436a', -264), ('0x4528', -296), ('0x454c', -296), ('0x46f0', -264), ('0x4716', -264)]
+0x4284 emitted 5 lines
+0x446f emitted 6 lines
+0x4644 emitted 6 lines
+0x47d5 emitted 6 lines
+proof nodes 103 open 0 pending 0
+tagged-spill counterexample retained all four decoded ADDs
+CMP with scalar-read recovery retains preceding decoded ADD
+entry ABI-tag input retained; scalar-tag input specialized
+stack-tagged private-word store retains decoded CMP at P0x46f0
+stack-tagged store retains decoded load at P0x478d
+unmatched helper and external entry retain decoded size load
+promoted ['0x4406', '0x45de', '0x478d'] captured 6
+external reload entries retain memory reads
+overlap retains memory reload
+partial-overlap retains memory reload
+unknown-alias retains memory reload
+call retains memory reload
+sp-change retains memory reload
+missing initializing stores retain memory reload
+proved scalar TEST sites 15 target P0x43c1
+TEST tagged initial store and external entry retain decoded operations
+residual candidates [('0x4466', ('X86_RAX', 'DWORD PTR [rsp+0x20]', 4095, 1)), ('0x4440', ('X86_RCX', 'DWORD PTR [rsp+0x20]', 4095, 7)), ('0x4452', ('X86_RCX', 'DWORD PTR [rsp+0x20]', 4095, 3)), ('0x463b', ('X86_RAX', 'DWORD PTR [rsp]', 4095, 1)), ('0x4617', ('X86_RCX', 'DWORD PTR [rsp]', 4095, 7)), ('0x4628', ('X86_RCX', 'DWORD PTR [rsp]', 4095, 3)), ('0x47cc', ('X86_RAX', 'DWORD PTR [rsp+0x20]', 4095, 1)), ('0x47a6', ('X86_RCX', 'DWORD PTR [rsp+0x20]', 4095, 7)), ('0x47b8', ('X86_RCX', 'DWORD PTR [rsp+0x20]', 4095, 3))]
+residual scalar loads [('0x4466', -264), ('0x4440', -264), ('0x4452', -264), ('0x463b', -296), ('0x4617', -296), ('0x4628', -296), ('0x47cc', -264), ('0x47a6', -264), ('0x47b8', -264)]
+tagged private-word store retains residual decoded read
+scalar proof and decoded fallback emission pass
+residual tagged store and external entry counterexamples pass
+residual promotions 9 external entries preserve reloads
+cyclic definition: preserved bytes pass; bypass, external entry, unresolved alias, partial store, missing initialization, call retain reload

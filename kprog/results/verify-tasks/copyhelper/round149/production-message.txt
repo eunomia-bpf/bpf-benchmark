@@ -1,0 +1,7 @@
+Share map-value dispatch across ordered halfword copies
+
+Follow kprog/docs/design.md: "a once-verified, faithful ISA interpreter — specialized to the target program".
+
+Restore scalar and copy-loop specialization from 8f0e336dc1 on current master. At that candidate, post-fg2gAp stops at B84027, mapped to P0x426e, after 16777217 processed instructions with a 512-byte frame. Factor the existing map-value dispatch across its ordered 16-bit load and store, retaining the zero-extended 32-bit destination and decoded paths for other memory domains. Reject unmatched widths, aliased value/index registers, locked operations and direct entries into either operation.
+
+The halfword recognizer identifies 14 pairs, including P0x426a/P0x426e. Counterexamples and inherited scalar, private-word and cycle proofs pass. Native P, memory-operation order and the standard checker stay unchanged.

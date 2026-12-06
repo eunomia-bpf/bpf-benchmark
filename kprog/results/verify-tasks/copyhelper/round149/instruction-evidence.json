@@ -1,0 +1,21 @@
+{
+  "source_commit": "8f0e336dc1b4ce5dcfe0c5648a85f19a59ef5484",
+  "verify_commit": "8f0e336dc1b4ce5dcfe0c5648a85f19a59ef5484",
+  "request": "post-fg2gAp",
+  "other_request": "post-vGBOlO reused indexed refusal",
+  "verdict": "refused",
+  "B": 84027,
+  "P": "0x426e",
+  "native_instruction": "mov WORD PTR [rdi+rcx*1],si",
+  "load_P": "0x426a",
+  "load_instruction": "movzx esi,WORD PTR [rdx+rcx*1]",
+  "BTF_line": 13079,
+  "processed": 16777217,
+  "limit": 16777216,
+  "frame_bytes": 512,
+  "total_states": 1149101,
+  "peak_states": 2722,
+  "log": "/workspaces/kprog-raw/copyhelper148/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "mapping_evidence": "BTF lines 13068 and 13088 name native branches P0x4262 and P0x4279; the ordered intervening load/store maps the store to P0x426e.",
+  "note": "Last processed location; this does not identify the greatest contributor to total checker states."
+}
