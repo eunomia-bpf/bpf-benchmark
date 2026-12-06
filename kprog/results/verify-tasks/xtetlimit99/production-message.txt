@@ -1,0 +1,5 @@
+Encode saved scalar tags with equivalent byte arithmetic
+
+Restore candidate 17634e2119 on current master. Replace the saved-cell tag selection at retained B30414 / native P0x16c0 with arithmetic that maps tag zero to nine and preserves every other byte tag. The exact emitted statements pass all 256 input tags and compile to six instructions without a conditional branch. Native comparisons, modulo-2^32 arithmetic, pointer alternatives and stack lifetimes remain represented. Restored cursor recognition checks pass 17 cases and 106,938 advance steps.
+
+Design sentence, kprog/docs/design.md: 用 eBPF C 写一个目标 ISA 的忠实解释器.
