@@ -13,7 +13,7 @@ open Arm64CiliumCallerConfigLdpCmpFlags (left right result sign)
 open Arm64Compare.Stores (value)
 
 theorem setLhs_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (v : CC.Val)
-    (read : le.get _t'1299 = some v) :
+    (read : le.get _t'1370 = some v) :
     InternalRun ge 1 (.State procedure Arm64CiliumCallerConfigLdpCmpCalls.setLhs k e le m)
       (.State procedure .Sskip k e (le.set ___a64_l_lhs v) m) := by
   rw [Arm64CiliumCallerConfigLdpCmpCalls.setLhs_source]
@@ -56,9 +56,9 @@ theorem instruction_run {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env
   let lenv := Arm64CiliumCallerConfigLdpWidth28.resultEnv le
   let K1 : CC.Cont := .Kloop1 Arm64CiliumCallerConfigLdpWidth28.body .Sbreak k
   let R : CC.Stmt := .Ssequence Arm64CiliumCallerConfigLdpCmpCalls.rhsLoop Arm64CiliumCallerConfigLdpCmpCalls.flagLoop
-  let le1 := lenv.set _t'1299 (.Vlong y12)
+  let le1 := lenv.set _t'1370 (.Vlong y12)
   let le2 := le1.set ___a64_l_lhs (.Vlong y12)
-  let le3 := ((le2.set _t'1300 (.Vlong y8)).set ___kprog_a64_fo_rhs (.Vlong y8)).set ___a64_l_rhs (.Vlong y8)
+  let le3 := ((le2.set _t'1371 (.Vlong y8)).set ___kprog_a64_fo_rhs (.Vlong y8)).set ___a64_l_rhs (.Vlong y8)
   have enter := Arm64CiliumCallerConfigLdpWidth28.enter e le memory k
   have exec := Arm64CiliumCallerConfigLdpWidth28.execute entered le memory k
   have readRun := Arm64CiliumCallerConfigLdpCmpCalls.read_run (frontier := memory.nextblock) e lenv memory

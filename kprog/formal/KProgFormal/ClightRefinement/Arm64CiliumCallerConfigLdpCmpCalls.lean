@@ -59,10 +59,10 @@ noncomputable def flagLoop : CC.Stmt := by run_tac cache (← `(parts.flagLoop))
 
 theorem source : Arm64CiliumCallerConfigLdpWidth28.tail = .Ssequence (.Ssequence readCall setLhs) (.Ssequence rhsLoop flagLoop) := rfl
 
-theorem readCall_source : readCall = .Scall (some _t'1299)
+theorem readCall_source : readCall = .Scall (some _t'1370)
     (.Evar _kprog_arm64_program_read (.Tfunction [CC.tptr entryType,CC.tulong] CC.tulong CC.cc_default))
     [entryArg,.Econst_int (CC.Integers.Int.repr 12) CC.tuint] := rfl
-theorem setLhs_source : setLhs = .Sset ___a64_l_lhs (.Etempvar _t'1299 CC.tulong) := rfl
+theorem setLhs_source : setLhs = .Sset ___a64_l_lhs (.Etempvar _t'1370 CC.tulong) := rfl
 
 theorem args12 (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (entry : CC.Block)
     (entryBinding : e.get ___a64_entry = some (entry,.Tstruct _kprog_arm64_entry CC.noattr)) :
@@ -78,11 +78,11 @@ theorem read_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (m : CC.Me
     (addresses : Arm64Registers.PointerOrigins) (value : CC.Val) (raw : BitVec 64) (tag : BitVec 8)
     (observed : Arm64EntryMemory.gpr frontier m (.Vptr entry 0) 12 = some (value,.Vint (tag.setWidth 32)))
     (represented : Arm64Registers.ValueRep addresses value raw) (notStack : tag ≠ 4) (notReturn : tag ≠ 10) :
-    InternalRun ge (1 + 73 + 1) (.State procedure readCall k e le m)
-      (.State procedure .Sskip k e (le.set _t'1299 value) m) := by
+    InternalRun ge (1 + 74 + 1) (.State procedure readCall k e le m)
+      (.State procedure .Sskip k e (le.set _t'1370 value) m) := by
   have body := Arm64RegisterReads.gpr_read_nonrelative_bound ge Arm64CiliumCallerMOVReaders.layout addresses frontier entry 0 12 m
-    (.Kcall (some _t'1299) procedure e le k) value raw tag observed represented notStack notReturn
+    (.Kcall (some _t'1370) procedure e le k) value raw tag observed represented notStack notReturn
   rw [readCall_source]
-  exact call_into e le m k _ _ 73 value free Arm64CiliumCallerConfigLdpAddCalls.read_lookup rfl (args12 e le m entry entryBinding) body
+  exact call_into e le m k _ _ 74 value free Arm64CiliumCallerConfigLdpAddCalls.read_lookup rfl (args12 e le m entry entryBinding) body
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigLdpCmpCalls

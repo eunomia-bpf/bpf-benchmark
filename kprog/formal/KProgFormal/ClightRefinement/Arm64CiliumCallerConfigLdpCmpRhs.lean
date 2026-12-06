@@ -42,10 +42,10 @@ noncomputable def args : List CC.Expr := by run_tac cache (← `(parts.args))
 
 theorem source : rhsLoop = .Sloop body .Sbreak ∧
     body = .Ssequence (.Ssequence call setFo) (.Ssequence switch setRhs) ∧
-    setFo = .Sset ___kprog_a64_fo_rhs (.Etempvar _t'1300 CC.tulong) ∧
+    setFo = .Sset ___kprog_a64_fo_rhs (.Etempvar _t'1371 CC.tulong) ∧
     setRhs = .Sset ___a64_l_rhs (.Etempvar ___kprog_a64_fo_rhs CC.tulong) := ⟨rfl,rfl,rfl,rfl⟩
 
-theorem call_source : call = .Scall (some _t'1300)
+theorem call_source : call = .Scall (some _t'1371)
     (.Evar _kprog_arm64_program_modified
       (.Tfunction [CC.tptr entryType,CC.tulong,CC.tuchar,CC.tuchar,CC.tuchar] CC.tulong CC.cc_default)) args := rfl
 
@@ -82,15 +82,15 @@ theorem call_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (cell : CC.Mem.loadv .Mint64 m (.Vptr vb vo) = some (.Vlong value))
     (kind : CC.Mem.loadv .Mint8unsigned m (.Vptr kb ko) = some (.Vint 3)) :
     ∃ n, InternalRun ge n (.State procedure call k e le m)
-      (.State procedure .Sskip k e (le.set _t'1300 (.Vlong value)) m) := by
+      (.State procedure .Sskip k e (le.set _t'1371 (.Vlong value)) m) := by
   obtain ⟨count,body⟩ := Arm64Modified.EndCall.execute_end ge Arm64CiliumCallerMOVReaders.layout 8 entry cb vb tb kb
-    0 co vo to ko m (.Kcall (some _t'1300) procedure e le k) value cells cellSlot tags tagSlot cell kind
+    0 co vo to ko m (.Kcall (some _t'1371) procedure e le k) value cells cellSlot tags tagSlot cell kind
   rw [call_source]
   exact ⟨_,call_into e le m k args _ count (.Vlong value) free modified_lookup rfl
     (by simpa using args_eval e le m entry entryBinding width) (by exact body)⟩
 
 theorem setFo_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (v : CC.Val)
-    (read : le.get _t'1300 = some v) (isLong : ∃ x, v = .Vlong x) :
+    (read : le.get _t'1371 = some v) (isLong : ∃ x, v = .Vlong x) :
     InternalRun ge 1 (.State procedure setFo k e le m)
       (.State procedure .Sskip k e (le.set ___kprog_a64_fo_rhs v) m) := by
   rw [source.2.2.1]
@@ -122,10 +122,10 @@ theorem rhs_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (kind : CC.Mem.loadv .Mint8unsigned m (.Vptr kb ko) = some (.Vint 3)) :
     ∃ n, InternalRun ge n (.State procedure rhsLoop k e le m)
       (.State procedure .Sskip k e
-        (((le.set _t'1300 (.Vlong value)).set ___kprog_a64_fo_rhs (.Vlong value)).set ___a64_l_rhs (.Vlong value)) m) := by
+        (((le.set _t'1371 (.Vlong value)).set ___kprog_a64_fo_rhs (.Vlong value)).set ___a64_l_rhs (.Vlong value)) m) := by
   let K1 : CC.Cont := .Kloop1 body .Sbreak k
   let R : CC.Stmt := .Ssequence switch setRhs
-  let le1 := le.set _t'1300 (.Vlong value)
+  let le1 := le.set _t'1371 (.Vlong value)
   let le2 := le1.set ___kprog_a64_fo_rhs (.Vlong value)
   let le3 := le2.set ___a64_l_rhs (.Vlong value)
   obtain ⟨nc,callRun⟩ := call_run e le m (.Kseq setFo (.Kseq R K1)) entry cb vb tb kb co vo to ko value
