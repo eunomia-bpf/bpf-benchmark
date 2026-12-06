@@ -1,0 +1,193 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "source_commit": "b9e5a739789a1b9e9e2ff7e6e489ce0cee8b1bb6",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "checks": {
+    "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.json": true,
+    "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz": true,
+    ".verify-guest-run": true,
+    "retained_object": true,
+    "tag_nibble_at_shift_8": true,
+    "tag_nibble_at_shift_12": true
+  },
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "frame_bytes": 440,
+  "processed": 6043,
+  "first_refusal_B": 1247,
+  "first_refusal_P": "0x138",
+  "selector_stores": [
+    {
+      "B": 31562,
+      "offset": -440,
+      "width": 4,
+      "value": 8
+    },
+    {
+      "B": 31609,
+      "offset": -436,
+      "width": 4,
+      "value": 12
+    }
+  ],
+  "tag_word": "0xbbbbba0b00196666",
+  "selector_reload": {
+    "B": 33744,
+    "offset": -440,
+    "width": 4,
+    "abstract_value": "u32 unknown"
+  },
+  "zero_path": [
+    33809,
+    33810,
+    33811
+  ],
+  "native_save_P": "0x1404",
+  "native_restore_P": "0x14b0",
+  "pointer_reload_B": 1244,
+  "next_memory_use_B": 1247,
+  "instructions": [
+    {
+      "B": 31544,
+      "opcode": "0x79",
+      "dst": 4,
+      "src": 10,
+      "offset": -328,
+      "immediate": 0
+    },
+    {
+      "B": 31545,
+      "opcode": "0x7b",
+      "dst": 10,
+      "src": 5,
+      "offset": -328,
+      "immediate": 0
+    },
+    {
+      "B": 31562,
+      "opcode": "0x63",
+      "dst": 10,
+      "src": 6,
+      "offset": -440,
+      "immediate": 0
+    },
+    {
+      "B": 31609,
+      "opcode": "0x63",
+      "dst": 10,
+      "src": 5,
+      "offset": -436,
+      "immediate": 0
+    },
+    {
+      "B": 33742,
+      "opcode": "0x79",
+      "dst": 3,
+      "src": 10,
+      "offset": -128,
+      "immediate": 0
+    },
+    {
+      "B": 33744,
+      "opcode": "0x61",
+      "dst": 4,
+      "src": 10,
+      "offset": -440,
+      "immediate": 0
+    },
+    {
+      "B": 33745,
+      "opcode": "0x7f",
+      "dst": 1,
+      "src": 4,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 33746,
+      "opcode": "0x54",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 15
+    },
+    {
+      "B": 33763,
+      "opcode": "0x61",
+      "dst": 4,
+      "src": 10,
+      "offset": -436,
+      "immediate": 0
+    },
+    {
+      "B": 33783,
+      "opcode": "0x7b",
+      "dst": 10,
+      "src": 0,
+      "offset": -328,
+      "immediate": 0
+    },
+    {
+      "B": 33809,
+      "opcode": "0x56",
+      "dst": 6,
+      "src": 0,
+      "offset": 2,
+      "immediate": 4
+    },
+    {
+      "B": 33810,
+      "opcode": "0xb7",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 33811,
+      "opcode": "0x7b",
+      "dst": 10,
+      "src": 1,
+      "offset": -328,
+      "immediate": 0
+    },
+    {
+      "B": 1244,
+      "opcode": "0x79",
+      "dst": 3,
+      "src": 10,
+      "offset": -328,
+      "immediate": 0
+    },
+    {
+      "B": 1247,
+      "opcode": "0x61",
+      "dst": 2,
+      "src": 2,
+      "offset": 24224,
+      "immediate": 0
+    }
+  ],
+  "raw_diagnostic": {
+    "host": "spark-9773",
+    "image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "native_link_sha256": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+    "verify_guest_sha256": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "input_archive_sha256": "cbf9776e9efe3e6bef3b639468f38e3a539e749335be8af732dcfde05dedf489",
+    "verified_members": 10,
+    "phase": "atetframe121-diagnostic",
+    "keys": [
+      "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ"
+    ],
+    "files": {
+      "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.json": "90125f32854b45e800c0a81f48e6442bed8dc0e150d746425945df3d04d59570",
+      "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz": "a94376fc2f3e44c8035cf4e80cd5347540ffd2cc04aebfee17c077dfdba151cd",
+      ".verify-guest-run": "d81b41c214c363f8a282d484b0ccc58bd1f5f348fb2d50d0fea07c93ca0accc8"
+    },
+    "diagnostic": true,
+    "indexed_verdict_unchanged": true,
+    "source_commit": "b9e5a739789a1b9e9e2ff7e6e489ce0cee8b1bb6",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10"
+  }
+}
