@@ -1,0 +1,125 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "app": "tracee",
+  "source_commit": "a29ac2f8321f962d915b2729f74561853518b971",
+  "verification_source_commit": "a29ac2f8321f962d915b2729f74561853518b971",
+  "generation": {
+    "status": "generated",
+    "exit": 0,
+    "seconds": 192.3,
+    "address_space_limit_KiB": 6291456,
+    "peak_RSS": "not recorded",
+    "script": "/workspaces/kprog-raw/aframe142/generate.sh"
+  },
+  "bytecode_comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "verdict": "refused",
+  "index_key": "44f5c7be571e4e191a411d77ae3ca71428197936ea38ee27a31f7cdbaf644b74",
+  "B_digest": "99dcb44ed740dd34a63cdd064561d60aeff2da3ff6cb51574aa97b49cc42158c",
+  "B_sha256": "99f65c56ab567de1a00bc30509ace635d084402b6d8082ea2aea5a9928c6c11a",
+  "checker": {
+    "stop_instruction": 25656,
+    "P": "0x35f4",
+    "stop_line": "25656: (65) if r9 s> 0xffffffff goto pc+15 BPF program is too large. Processed 16777217 insn",
+    "statistics": "processed 16777217 insns (limit 16777216) max_states_per_insn 107 total_states 1098660 peak_states 14174 mark_read 0",
+    "stack_depth_bytes": 440,
+    "instruction": {
+      "B": 25656,
+      "opcode": "0x65",
+      "dst": 9,
+      "src": 0,
+      "offset": 15,
+      "immediate": -1
+    }
+  },
+  "mapping": {
+    "method": "Unique six-record BTF source-text neighborhood matched to aframe141 source map; identical native proof .text; direct proof disassembly at P0x35f4.",
+    "reference": "/workspaces/kprog-raw/aframe141/B-source-map.json",
+    "native_text_sha256": "aa09ae4d8a180cd68c268fe2c201d444bbc00cba0f8a824844b82b0b5560f3eb",
+    "source_neighborhood": [
+      {
+        "B": 25647,
+        "file": "/var/tmp/kprog-tmp/aframe142/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-07fa8cf9feef1028db670715768a6f71fa515df9587fb42c9eab8321400e0cf1-yytk3c_1/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_A64_CMP_BRANCH(ARM64_OP_CMP_REG, ARM64_X8, ARM64_XZR, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0, ARM64_COND_EQ, arm64_l_3774);",
+        "line": 44302,
+        "col": 2,
+        "P": "0x35ec",
+        "reference_B": 24995
+      },
+      {
+        "B": 25651,
+        "file": "/var/tmp/kprog-tmp/aframe142/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-07fa8cf9feef1028db670715768a6f71fa515df9587fb42c9eab8321400e0cf1-yytk3c_1/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X20, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 56ULL);",
+        "line": 44342,
+        "col": 2,
+        "P": "0x35f8",
+        "reference_B": 24999
+      },
+      {
+        "B": 25654,
+        "file": "/var/tmp/kprog-tmp/aframe142/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-07fa8cf9feef1028db670715768a6f71fa515df9587fb42c9eab8321400e0cf1-yytk3c_1/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X25, ARM64_X19, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 2896ULL);",
+        "line": 44329,
+        "col": 2,
+        "P": "0x35f4",
+        "reference_B": 25002
+      },
+      {
+        "B": 25657,
+        "file": "/var/tmp/kprog-tmp/aframe142/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-07fa8cf9feef1028db670715768a6f71fa515df9587fb42c9eab8321400e0cf1-yytk3c_1/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 44392,
+        "col": 2,
+        "P": "0x3604",
+        "reference_B": 25005
+      },
+      {
+        "B": 25669,
+        "file": "/var/tmp/kprog-tmp/aframe142/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-07fa8cf9feef1028db670715768a6f71fa515df9587fb42c9eab8321400e0cf1-yytk3c_1/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 24ULL);",
+        "line": 44406,
+        "col": 2,
+        "P": "0x3608",
+        "reference_B": 25017
+      },
+      {
+        "B": 25672,
+        "file": "/var/tmp/kprog-tmp/aframe142/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-07fa8cf9feef1028db670715768a6f71fa515df9587fb42c9eab8321400e0cf1-yytk3c_1/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X20, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 52ULL);",
+        "line": 44491,
+        "col": 2,
+        "P": "0x361c",
+        "reference_B": 25020
+      }
+    ]
+  },
+  "object": "/workspaces/kprog-raw/aframe142/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o",
+  "proof": "/workspaces/kprog-raw/aframe142/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.proof.o",
+  "log": "/workspaces/kprog-raw/aframe142/result/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz",
+  "indexed_at": "2026-12-06T04:24:17.080072+00:00",
+  "worktree": {
+    "status": "saved and dropped",
+    "exit": 0,
+    "record": "saved /workspaces/kprog-raw/worktrees-saved/kprog-aframe142-20261206T042417Z\nremoved /var/tmp/kprog-worktrees/kprog-aframe142"
+  },
+  "candidate_on_origin_master": false,
+  "origin_master_checked": "f966546005762704bae9abcbd755dec4059d532b",
+  "current_task": {
+    "generations": 0,
+    "loads": 0,
+    "claims": 0,
+    "production_changes": 0
+  },
+  "named_counts": {
+    "tracee": {
+      "before": {
+        "accepted": 0,
+        "refused": 1
+      },
+      "after": {
+        "accepted": 0,
+        "refused": 1
+      }
+    }
+  },
+  "next_step": "Run the permitted rotating-state diagnostic once for this candidate B, preserving its indexed refusal; map visit counts and dynamic offset states at native P0x2f34/P0x2f38 and the stop neighborhood P0x35f4 before selecting the next lowering change. Reuse the saved a29ac2f832 candidate rather than regenerate or reconfirm this B."
+}
