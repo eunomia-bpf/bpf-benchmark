@@ -143,14 +143,14 @@ theorem setWidth_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
 
 noncomputable def entryArg : CC.Expr := .Eaddrof (.Evar ___a64_entry entryType) (CC.tptr entryType)
 
-theorem readCall_source : readCall = .Scall (some _t'1272)
+theorem readCall_source : readCall = .Scall (some _t'1343)
     (.Evar _kprog_arm64_program_read (.Tfunction [CC.tptr entryType,CC.tulong] CC.tulong CC.cc_default))
     [entryArg,.Econst_int (CC.Integers.Int.repr 9) CC.tuint] := rfl
-theorem setLhs_source : setLhs = .Sset ___a64_alu_lhs (.Etempvar _t'1272 CC.tulong) := rfl
-theorem tagCall_source : tagCall = .Scall (some _t'1279)
+theorem setLhs_source : setLhs = .Sset ___a64_alu_lhs (.Etempvar _t'1343 CC.tulong) := rfl
+theorem tagCall_source : tagCall = .Scall (some _t'1350)
     (.Evar _kprog_arm64_program_tag (.Tfunction [CC.tptr entryType,CC.tulong] CC.tuint CC.cc_default))
     [entryArg,.Econst_int (CC.Integers.Int.repr 9) CC.tuint] := rfl
-theorem setTag_source : setTag = .Sset ___a64_alu_src_tag (.Ecast (.Etempvar _t'1279 CC.tuint) CC.tuchar) := rfl
+theorem setTag_source : setTag = .Sset ___a64_alu_src_tag (.Ecast (.Etempvar _t'1350 CC.tuint) CC.tuchar) := rfl
 
 theorem args9 (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (entry : CC.Block)
     (entryBinding : e.get ___a64_entry = some (entry,.Tstruct _kprog_arm64_entry CC.noattr)) :
@@ -166,12 +166,12 @@ theorem read_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (m : CC.Me
     (addresses : Arm64Registers.PointerOrigins) (value : CC.Val) (raw : BitVec 64) (tag : BitVec 8)
     (observed : Arm64EntryMemory.gpr frontier m (.Vptr entry 0) 9 = some (value,.Vint (tag.setWidth 32)))
     (represented : Arm64Registers.ValueRep addresses value raw) (notStack : tag ≠ 4) (notReturn : tag ≠ 10) :
-    InternalRun ge (1 + 73 + 1) (.State procedure readCall k e le m)
-      (.State procedure .Sskip k e (le.set _t'1272 value) m) := by
+    InternalRun ge (1 + 74 + 1) (.State procedure readCall k e le m)
+      (.State procedure .Sskip k e (le.set _t'1343 value) m) := by
   have body := Arm64RegisterReads.gpr_read_nonrelative_bound ge Arm64CiliumCallerMOVReaders.layout addresses frontier entry 0 9 m
-    (.Kcall (some _t'1272) procedure e le k) value raw tag observed represented notStack notReturn
+    (.Kcall (some _t'1343) procedure e le k) value raw tag observed represented notStack notReturn
   rw [readCall_source]
-  exact call_into e le m k _ _ 73 value free read_lookup rfl (args9 e le m entry entryBinding) body
+  exact call_into e le m k _ _ 74 value free read_lookup rfl (args9 e le m entry entryBinding) body
 
 private noncomputable def cellComposite : CC.Composite := by
   run_tac do
@@ -192,12 +192,12 @@ theorem tag_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem
     (observed : Arm64EntryMemory.gpr frontier m (.Vptr entry 0) 9 = some (value,.Vint 2))
     (represented : Arm64Registers.ValueRep addresses value raw) :
     InternalRun ge (1 + 28 + 1) (.State procedure tagCall k e le m)
-      (.State procedure .Sskip k e (le.set _t'1279 (.Vint 2)) m) := by
+      (.State procedure .Sskip k e (le.set _t'1350 (.Vint 2)) m) := by
   have observed' : Arm64EntryMemory.gpr frontier m (.Vptr entry 0) (9 : Fin 31).val =
       some (value,.Vint ((2#8).setWidth 32)) := observed
   have body := (Arm64RegisterReads.gpr_calls_bound ge Arm64CiliumCallerMOVReaders.layout
     pointer_layout addresses frontier entry 0 9 m
-    (.Kcall (some _t'1279) procedure e le k) value raw 2 observed' represented).2.1
+    (.Kcall (some _t'1350) procedure e le k) value raw 2 observed' represented).2.1
   rw [tagCall_source]
   exact call_into e le m k _ _ 28 (.Vint 2) free Arm64CiliumCallerLinkedMOVProgram.tag_lookup rfl
     (args9 e le m entry entryBinding) body
