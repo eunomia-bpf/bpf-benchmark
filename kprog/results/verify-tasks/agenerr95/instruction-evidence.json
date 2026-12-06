@@ -1,0 +1,37 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "7358d28a0d279cbc6fa29e53e778191aa635efad",
+  "verify_commit": "7358d28a0d279cbc6fa29e53e778191aa635efad",
+  "B_sha256": "9078034d520aedd6d02464ec08e2b594b8bb8b5b0fe648794fb8c6eff85be4bc",
+  "B_instruction": 26322,
+  "B_byte_offset": 210576,
+  "B_instruction_text": "r7 = *(u64 *)(r10 - 0x8)",
+  "generated_C_line": 58700,
+  "DWARF_preceding_label": {
+    "label": "arm64_l_4ae4",
+    "line": 58696,
+    "B_byte_offset": 210368
+  },
+  "DWARF_next_label": {
+    "label": "arm64_l_4af0",
+    "line": 58734,
+    "B_byte_offset": 210656
+  },
+  "native_P_offset": "0x4ae4",
+  "native_instruction": "ldr x8, [x8]",
+  "native_nearby": [
+    "4adc:\taa0a03e8 \tmov\tx8, x10",
+    "4ae0:\tb6f80068 \ttbz\tx8, #63, 4aec <trace_ret_vfs_writev_tail+0x4aec>",
+    "4ae4:\tf9400108 \tldr\tx8, [x8]",
+    "4ae8:\t14000002 \tb\t4af0 <trace_ret_vfs_writev_tail+0x4af0>",
+    "4aec:\taa1f03e8 \tmov\tx8, xzr",
+    "4af0:\t9100630c \tadd\tx12, x24, #0x18",
+    "4af4:\tb6f8006c \ttbz\tx12, #63, 4b00 <trace_ret_vfs_writev_tail+0x4b00>",
+    "4af8:\tf940018e \tldr\tx14, [x12]"
+  ],
+  "processed": 16777217,
+  "stack_depth": 288,
+  "reason": "processing limit",
+  "mapping_method": "Retained B DWARF source line and label ranges, checked against retained native proof object disassembly.",
+  "next_step": "Capture state visits once for this retained B using agenerr21 diagnose.py/analyze.py on arm64; histogram visits around B26322 and native P 0x4ae4, then choose a semantics-preserving change from that evidence. Preserve the indexed refusal and first-load only a different B."
+}
