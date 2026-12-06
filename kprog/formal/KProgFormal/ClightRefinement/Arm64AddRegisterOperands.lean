@@ -266,7 +266,7 @@ theorem read_stack {initial memory : CC.Mem} {entry : Arm64Producer.HeaderLocal 
     (word : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock i) 0 = some (.Vlong raw))
     (tag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint (4#32)))
     (cache : Arm64RegisterReads.WarmEntryCache false memory.nextblock memory (.Vptr entry.block 0) base) :
-    InternalRun ge 92
+    InternalRun ge 96
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
         [.Vptr entry.block 0, .Vlong (BitVec.ofNat 64 i.val)] k memory)
       (.Returnstate (.Vlong (raw + base)) (CC.callCont k) memory) := by
@@ -290,7 +290,7 @@ theorem rhs_stack {initial memory : CC.Mem} {entry : Arm64Producer.HeaderLocal i
     (word : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock i) 0 = some (.Vlong raw))
     (tag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint (4#32)))
     (cache : Arm64RegisterReads.WarmEntryCache false memory.nextblock memory (.Vptr entry.block 0) base) :
-    InternalRun ge 119 (.State Arm64Nop.handler rhsLoop k e le memory)
+    InternalRun ge 123 (.State Arm64Nop.handler rhsLoop k e le memory)
       (.Returnstate (.Vlong (raw + base)) (readerCont k e le) memory) := by
   have enter := enter_reader entry.block 0 e le memory k (BitVec.ofNat 64 i.val)
     selectorName readerName op entryRead source

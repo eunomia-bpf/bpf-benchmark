@@ -162,7 +162,7 @@ theorem lhs_scalar {initial memory : CC.Mem} {entry : Arm64Producer.HeaderLocal 
     (effective : le.get Arm64Program.___a64_l_width = some (width narrow))
     (word : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock i) 0 = some (.Vlong value))
     (tag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint 0)) :
-    InternalRun Arm64ProgramEntryLinked.ge 86
+    InternalRun Arm64ProgramEntryLinked.ge 88
       (.State Arm64Nop.handler Dispatch.branch k e le memory)
       (.State Arm64Nop.handler rhsLoop (rhsCont k) e (lhsTemps le narrow value) memory) := by
   have observed : Arm64EntryMemory.gpr memory.nextblock memory (.Vptr entry.block 0) i.val =
@@ -193,7 +193,7 @@ theorem evaluate (addresses : Arm64Registers.PointerOrigins) (origins : Referenc
     (effective : le.get Arm64Program.___a64_l_width = some (width narrow))
     (op : le.get Arm64Program._op = some (.Vint (3#32)))
     (immediate : le.get Arm64Program._imm = some (.Vlong imm)) :
-    InternalRun Arm64ProgramEntryLinked.ge 114
+    InternalRun Arm64ProgramEntryLinked.ge 118
       (.State Arm64Nop.handler Dispatch.branch k e le m)
       (.State Arm64Nop.handler tail (tailCont k) e
         (tailTemps le narrow (Reference.AArch64.sp native) imm) m) := by
