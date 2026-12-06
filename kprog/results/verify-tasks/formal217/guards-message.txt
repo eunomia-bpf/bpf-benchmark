@@ -1,0 +1,8 @@
+Align memory-writer guard and SP proofs with current export
+
+Migrate both ordinary and MOV guard ABI temporaries and their branch,
+SP-source and loop fragment references while preserving theorem names.
+
+Validation: ordinary guard build succeeds (382 jobs); both SP paths
+build successfully with their guard imports (391 jobs).
+Proof-only change; production code is unchanged.

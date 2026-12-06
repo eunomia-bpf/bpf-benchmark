@@ -1,0 +1,379 @@
+{
+  "baseline": "3ff715b37ab0356fcf5b249ac9cf5a8c9cc3e4ab",
+  "source_commit": "ca86fd31d365083b38078a0ee5d558fcbc66a719",
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "Arm64CiliumCallerMOVMemoryWriterAddress.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "inner_source",
+        "offset_value",
+        "width_value",
+        "index_value",
+        "temp_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "index_zero"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "inner_source",
+        "offset_value",
+        "width_value",
+        "index_value",
+        "temp_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "index_zero"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVMemoryWriterGuard.lean": {
+      "before": [
+        "source",
+        "guard_source",
+        "branch_source",
+        "sp_source",
+        "resources",
+        "abi_value",
+        "abi_eq",
+        "tag_false",
+        "select_ne",
+        "select_eq",
+        "select_one",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "prefix_stage",
+        "from_prefix",
+        "arm_true"
+      ],
+      "after": [
+        "source",
+        "guard_source",
+        "branch_source",
+        "sp_source",
+        "resources",
+        "abi_value",
+        "abi_eq",
+        "tag_false",
+        "select_ne",
+        "select_eq",
+        "select_one",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "prefix_stage",
+        "from_prefix",
+        "arm_true"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVMemoryWriterSP.lean": {
+      "before": [
+        "source",
+        "stack_source",
+        "pointer_source",
+        "resources",
+        "sp_value",
+        "constant_eq",
+        "zero_value",
+        "source_value",
+        "pointer_false",
+        "binop_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_prefix"
+      ],
+      "after": [
+        "source",
+        "stack_source",
+        "pointer_source",
+        "resources",
+        "sp_value",
+        "constant_eq",
+        "zero_value",
+        "source_value",
+        "pointer_false",
+        "binop_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_prefix"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVStoreTag.lean": {
+      "before": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "resources",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ],
+      "after": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "resources",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMemoryWriterAddress.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "inner_source",
+        "offset_value",
+        "width_value",
+        "index_value",
+        "temp_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "index_zero",
+        "literal_width",
+        "returned_width",
+        "preindex_width",
+        "stored_value",
+        "width_preserved",
+        "advance"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "inner_source",
+        "offset_value",
+        "width_value",
+        "index_value",
+        "temp_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "index_zero",
+        "literal_width",
+        "returned_width",
+        "preindex_width",
+        "stored_value",
+        "width_preserved",
+        "advance"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMemoryWriterGuard.lean": {
+      "before": [
+        "source",
+        "guard_source",
+        "branch_source",
+        "sp_source",
+        "resources",
+        "abi_value",
+        "abi_eq",
+        "tag_false",
+        "select_ne",
+        "select_eq",
+        "select_one",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance",
+        "arm_true"
+      ],
+      "after": [
+        "source",
+        "guard_source",
+        "branch_source",
+        "sp_source",
+        "resources",
+        "abi_value",
+        "abi_eq",
+        "tag_false",
+        "select_ne",
+        "select_eq",
+        "select_one",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance",
+        "arm_true"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMemoryWriterSP.lean": {
+      "before": [
+        "source",
+        "stack_source",
+        "pointer_source",
+        "resources",
+        "sp_value",
+        "constant_eq",
+        "zero_value",
+        "source_value",
+        "pointer_false",
+        "binop_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "offset_zero",
+        "advance"
+      ],
+      "after": [
+        "source",
+        "stack_source",
+        "pointer_source",
+        "resources",
+        "sp_value",
+        "constant_eq",
+        "zero_value",
+        "source_value",
+        "pointer_false",
+        "binop_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "offset_zero",
+        "advance"
+      ],
+      "all_existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 125,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_commits": [
+    "87703010b008958702a96c819aec73d07a8ffc9f",
+    "792bc9e90777998e76692d36b1c8402ba9540619",
+    "ca86fd31d365083b38078a0ee5d558fcbc66a719"
+  ],
+  "proof_lines_added": 103,
+  "proof_lines_removed": 85,
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Recount tracked refinement modules and anchored theorem declarations; compare every changed module with baseline. Scoped witness sources unchanged."
+}

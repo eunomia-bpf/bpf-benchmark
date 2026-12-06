@@ -1,0 +1,10 @@
+Carry exported tag-index assignment through address proofs
+
+Migrate both address decompositions to loop fragments 161/162 and model
+the actual stack-tag-index assignment before the width assignment.
+Carry its value through the result environment and frame proofs, count
+21 setup steps, and use the current preindex temporary.
+
+Validation: both address modules and MemoryWriterWord build successfully.
+LinkedReturnSuffix reaches the next stale MemoryWriterMask obligations.
+Every existing theorem name is retained; production code is unchanged.

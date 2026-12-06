@@ -1,0 +1,11 @@
+error: KProgFormal/ClightRefinement/Arm64MemcpySource.lean:136:2: Type mismatch
+  InternalRun.trans (InternalRun.trans enter reader) leave
+has type
+  InternalRun world (1 + 76 + 1) (CC.State.State handler lengthRead k (allocation before).fst le memory)
+    (CC.State.State handler CC.Stmt.Sskip k (allocation before).fst
+      (CC.PTree.set Arm64Program._t'1 (CC.Val.Vlong length) le) memory)
+but is expected to have type
+  InternalRun world 76 (CC.State.State handler lengthRead k (allocation before).fst le memory)
+    (CC.State.State handler CC.Stmt.Sskip k (allocation before).fst
+      (CC.PTree.set Arm64Program._t'1 (CC.Val.Vlong length) le) memory)
+✖ [2090/2433] Building KProgFormal.ClightRefinement.Arm64CiliumCallerMemoryWriterMask (1.7s)
