@@ -1,0 +1,6 @@
+Preserve integer input types during private spill layout
+
+Follows kprog/docs/design.md: 用 eBPF C 写一个目标 ISA 的忠实解释器。
+Restore 0958163687 and carry the declared integer input's scalar type through direct reads and local address copies. Preserve every volatile read and its full-width value. Clear address provenance at register definitions, calls and block boundaries.
+
+Evidence: post-LSEu4v cell 1292 stores the volatile integer input and has 2094 reloads in the retained pre-color MIR. Fifteen numeric propagation checks and the missing-declaration check pass. The retained B refusal is B3, processed 4, entry-frame initialization at -528 with rounded chain 576 bytes.

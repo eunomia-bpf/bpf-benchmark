@@ -1,0 +1,6 @@
+Reconstruct private snapshots from identical incoming frame roots
+
+Follows kprog/docs/design.md: 用 eBPF C 写一个目标 ISA 的忠实解释器。
+Join identical full-width frame-root expressions across every predecessor, retaining root-write checks, value widths and offsets. Traverse definitions explicitly and keep cyclic or unknown paths unresolved.
+
+Evidence: retained post-LSEu4v MIR predecessors 17693 and 17694 both load cell 1315 before cell 1325 snapshots that value plus 32138. No root write reaches its 469 reloads. Twelve focused checks cover matching and differing roots, offsets, writes, call clobbers, truncation, cycles, and a 1501-block chain.
