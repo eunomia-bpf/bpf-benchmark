@@ -92,7 +92,7 @@ theorem enter (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     InternalRun ge 8 (.State reader pointerLoop k e le m)
       (.State reader inner (continuation k) e (regTemps le) m) := by
   apply internalRun_of_steps
-  · simp +decide [InternalPath,InternalState,steps,loop_source,body_source,tail_source,ordinary_source,choice,small,regSet,Arm64Program.s_kprog_arm64_program_memory_read_19,
+  · simp +decide [InternalPath,InternalState,steps,loop_source,body_source,tail_source,ordinary_source,choice,small,regSet,Arm64Program.s_kprog_arm64_program_memory_read_18,
       CC.doStep,CC.doEvalExpr,hbase,CC.PTree.gss,CC.PTree.gso,
       CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.semBinarith,CC.Cop.classifyCmp,
       CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,CC.Cop.classifyCast,
@@ -102,7 +102,7 @@ theorem enter (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
       CC.Integers.Int64.cmpu,CC.Integers.Int64.cmp,CC.Integers.Int.repr,CC.Integers.Int64.repr,
       CC.Integers.MI.repr,CC.Integers.Int.unsigned,CC.Integers.Int64.unsigned,CC.Integers.MI.unsigned,
       CC.Integers.Int.signed,CC.Integers.MI.signed]
-  · simp +decide [steps,regTemps,continuation,CC.E0,CC.Eapp,loop_source,body_source,tail_source,ordinary_source,choice,small,regSet,Arm64Program.s_kprog_arm64_program_memory_read_19,
+  · simp +decide [steps,regTemps,continuation,CC.E0,CC.Eapp,loop_source,body_source,tail_source,ordinary_source,choice,small,regSet,Arm64Program.s_kprog_arm64_program_memory_read_18,
       CC.doStep,CC.doEvalExpr,hbase,CC.PTree.gss,CC.PTree.gso,
       CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.semBinarith,CC.Cop.classifyCmp,
       CC.Cop.classifyBinarith,CC.Cop.binarithType,CC.Cop.semCast,CC.Cop.classifyCast,
