@@ -54,7 +54,7 @@ noncomputable def thirdChoice : CC.Stmt := by run_tac cache (← `(parts.thirdCh
 noncomputable def restChoice : CC.Stmt := by run_tac cache (← `(parts.restChoice))
 noncomputable def setValue : CC.Stmt := by run_tac cache (← `(parts.setValue))
 
-theorem source : finalIf = .Sifthenelse (.Etempvar _t'1051 CC.tint) thenBranch elseLoop ∧
+theorem source : finalIf = .Sifthenelse (.Etempvar _t'1043 CC.tint) thenBranch elseLoop ∧
     thenBranch = .Ssequence choiceIf widthIf ∧
     choiceIf = .Sifthenelse (.Ebinop .Olt (.Etempvar ___a64_xdp_off__5 CC.tlong) (.Econst_int (CC.Integers.Int.repr 8) CC.tint) CC.tint)
       firstLoop restChoice ∧
@@ -71,11 +71,11 @@ private theorem helper_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (h
 
 private theorem offset_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (ctx : CC.Block) (ofs : CC.Integers.Ptrofs)
     (ptr : le.get ___a64_xdp_pointer__5 = some (.Vptr ctx ofs))
-    (origin : le.get _t'13916 = some (.Vptr ctx ofs))
+    (origin : le.get _t'13840 = some (.Vptr ctx ofs))
     (extra : le.get ___a64_memory_off__5 = some (.Vlong (8#64))) :
     CC.doEvalExpr ge e le memory (.Ebinop .Oadd ((CC.Expr.Ebinop CC.Binop.Osub
       ((CC.Expr.Etempvar ___a64_xdp_pointer__5 (CC.tptr CC.tvoid)).Ecast (CC.tptr CC.tuchar))
-      ((CC.Expr.Etempvar _t'13916 (CC.tptr CC.tvoid)).Ecast (CC.tptr CC.tuchar)) CC.tlong).Ecast CC.tlong)
+      ((CC.Expr.Etempvar _t'13840 (CC.tptr CC.tvoid)).Ecast (CC.tptr CC.tuchar)) CC.tlong).Ecast CC.tlong)
       (.Etempvar ___a64_memory_off__5 CC.tlong) CC.tlong) = some (.Vlong (8#64)) := by
   have oneByte : (1 : Int) ≤ CC.Integers.MI.modulus 64 / 2 - 1 := by decide +kernel
   have hsub : CC.Integers.Ptrofs.sub ofs ofs = (0 : CC.Integers.Ptrofs) := BitVec.sub_self ofs
@@ -107,9 +107,9 @@ private theorem pointerEnv_width (le : CC.TempEnv) (cell ctx : CC.Block) (ofs : 
   exact width
 private theorem offset_value' (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs)
     (moff : le.get ___a64_memory_off__5 = some (.Vlong (8#64))) :
-    CC.doEvalExpr ge e ((pointerEnv le cell ctx ofs).set _t'13916 (.Vptr ctx ofs)) memory (.Ebinop .Oadd ((CC.Expr.Ebinop CC.Binop.Osub
+    CC.doEvalExpr ge e ((pointerEnv le cell ctx ofs).set _t'13840 (.Vptr ctx ofs)) memory (.Ebinop .Oadd ((CC.Expr.Ebinop CC.Binop.Osub
       ((CC.Expr.Etempvar ___a64_xdp_pointer__5 (CC.tptr CC.tvoid)).Ecast (CC.tptr CC.tuchar))
-      ((CC.Expr.Etempvar _t'13916 (CC.tptr CC.tvoid)).Ecast (CC.tptr CC.tuchar)) CC.tlong).Ecast CC.tlong)
+      ((CC.Expr.Etempvar _t'13840 (CC.tptr CC.tvoid)).Ecast (CC.tptr CC.tuchar)) CC.tlong).Ecast CC.tlong)
       (.Etempvar ___a64_memory_off__5 CC.tlong) CC.tlong) = some (.Vlong (8#64)) := by
   apply offset_value
   · rw [CC.PTree.gso _ _ _ _ (by decide +kernel)]; exact pointerEnv_ptr _ _ _ _
@@ -119,8 +119,8 @@ private theorem offset_value' (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (
 /-- The temporaries of the first read once its XDP offset is 0: helper context,
 offset, context pointer, and the two guard results. -/
 noncomputable def callEnv (le : CC.TempEnv) (cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs) : CC.TempEnv :=
-  ((((((pointerEnv le cell ctx ofs).set _t'13916 (.Vptr ctx ofs)).set ___a64_xdp_off__5 (.Vlong (8#64))).set
-    ___a64_xdp_ctx__5 (.Vptr ctx ofs)).set _t'1050 (.Vint (1#32))).set _t'1051 (.Vint (1#32)))
+  ((((((pointerEnv le cell ctx ofs).set _t'13840 (.Vptr ctx ofs)).set ___a64_xdp_off__5 (.Vlong (8#64))).set
+    ___a64_xdp_ctx__5 (.Vptr ctx ofs)).set _t'1042 (.Vint (1#32))).set _t'1043 (.Vint (1#32)))
 
 /-- The XDP offset (pointer minus helper context, plus memory offset 0) is 0, both
 range guards hold for width 8, and the original first branch reaches the context
@@ -149,7 +149,7 @@ theorem call_ready (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (cell ctx : CC.Bl
       (.State procedure callStmt (.Kseq setValue (.Kloop1 callBody .Sbreak (.Kseq widthIf (.Kseq memSet k))))
         e (callEnv le cell ctx ofs) m)
       (.Callstate Arm64CiliumCallerContext.callee [.Vptr ctx ofs,.Vint (0#32),.Vint (CC.Integers.Int.repr 4)]
-        (.Kcall (some _t'1046) procedure e (callEnv le cell ctx ofs)
+        (.Kcall (some _t'1038) procedure e (callEnv le cell ctx ofs)
           (.Kseq setValue (.Kloop1 callBody .Sbreak (.Kseq widthIf (.Kseq memSet k))))) m) := by
   obtain ⟨b,symbol,found⟩ := Arm64CiliumCallerMOVContextCall.callee_lookup
   have fn : CC.doEvalExpr ge e (callEnv le cell ctx ofs) m
@@ -176,7 +176,7 @@ theorem call_ready (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (cell ctx : CC.Bl
 /-- The temporaries after the call returned the context data pointer `result`. -/
 noncomputable def resultEnv (le : CC.TempEnv) (cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs)
     (result : CC.Integers.Int64) : CC.TempEnv :=
-  (((callEnv le cell ctx ofs).set _t'1046 (.Vlong result)).set ___a64_xdp_value__5 (.Vlong result)).set
+  (((callEnv le cell ctx ofs).set _t'1038 (.Vlong result)).set ___a64_xdp_value__5 (.Vlong result)).set
     ___a64_memory_value__5 (.Vlong result)
 
 private theorem callEnv_width (le : CC.TempEnv) (cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs)
@@ -195,17 +195,17 @@ theorem finish (e : CC.Env) (le : CC.TempEnv) (supplied : CC.Mem) (cell ctx : CC
     (width : le.get ___a64_l_width__6 = some (.Vint (8#32))) :
     ∃ n, InternalRun ge n
       (.Returnstate (.Vlong result)
-        (.Kcall (some _t'1046) procedure e (callEnv le cell ctx ofs)
+        (.Kcall (some _t'1038) procedure e (callEnv le cell ctx ofs)
           (.Kseq setValue (.Kloop1 callBody .Sbreak (.Kseq widthIf (.Kseq memSet k))))) supplied)
       (.State procedure .Sskip k e (resultEnv le cell ctx ofs result) supplied) := by
   have r0 : InternalRun ge 1 (.Returnstate (.Vlong result)
-        (.Kcall (some _t'1046) procedure e (callEnv le cell ctx ofs)
+        (.Kcall (some _t'1038) procedure e (callEnv le cell ctx ofs)
           (.Kseq setValue (.Kloop1 callBody .Sbreak (.Kseq widthIf (.Kseq memSet k))))) supplied)
       (.State procedure .Sskip (.Kseq setValue (.Kloop1 callBody .Sbreak (.Kseq widthIf (.Kseq memSet k)))) e
-        ((callEnv le cell ctx ofs).set _t'1046 (.Vlong result)) supplied) :=
+        ((callEnv le cell ctx ofs).set _t'1038 (.Vlong result)) supplied) :=
     .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
   obtain ⟨n,r1⟩ : ∃ n, InternalRun ge n (.State procedure .Sskip (.Kseq setValue (.Kloop1 callBody .Sbreak (.Kseq widthIf (.Kseq memSet k)))) e
-        ((callEnv le cell ctx ofs).set _t'1046 (.Vlong result)) supplied)
+        ((callEnv le cell ctx ofs).set _t'1038 (.Vlong result)) supplied)
       (.State procedure .Sskip k e (resultEnv le cell ctx ofs result) supplied) := by
     ldp_walk [resultEnv] [CC.PTree.gss] [callEnv_width le cell ctx ofs width]
   exact ⟨1+n,r0.trans r1⟩
@@ -244,10 +244,10 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory supplied : CC.Mem) (table
     (r2.trans (call_ready e le memory cell ctx ofs k unshadowed))
   have external : CC.Star (CC.Step2 ge)
       (.Callstate Arm64CiliumCallerContext.callee [.Vptr ctx ofs,.Vint (0#32),.Vint (CC.Integers.Int.repr 4)]
-        (.Kcall (some _t'1046) procedure e (callEnv le cell ctx ofs)
+        (.Kcall (some _t'1038) procedure e (callEnv le cell ctx ofs)
           (.Kseq setValue (.Kloop1 callBody .Sbreak (.Kseq widthIf (.Kseq memSet k))))) memory) trace
       (.Returnstate (.Vlong result)
-        (.Kcall (some _t'1046) procedure e (callEnv le cell ctx ofs)
+        (.Kcall (some _t'1038) procedure e (callEnv le cell ctx ofs)
           (.Kseq setValue (.Kloop1 callBody .Sbreak (.Kseq widthIf (.Kseq memSet k))))) supplied) :=
     .step _ _ _ _ _ _ (.external_function _ _ _ _ _ _ _ _ _ _ outcome) (.refl _) (by simp [CC.E0,CC.Eapp])
   rw [Arm64CiliumCallerConfigLdpSecondXdpPointer.source.1]

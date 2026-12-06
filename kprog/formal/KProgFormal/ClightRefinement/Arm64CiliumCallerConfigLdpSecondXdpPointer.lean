@@ -86,8 +86,8 @@ private theorem cell_lookup : ge.genv_cenv.get _arm64_sim_gpr = some cellComposi
 private theorem pointer_layout : CC.unionFieldOffset ge.genv_cenv _ptr cellComposite.co_members = .OK (0,.Full) := by decide +kernel
 private theorem ptr_value (e : CC.Env) (memory : CC.Mem) (cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs)
     (stored : CC.Mem.load .Mint64 memory cell 0 = some (.Vptr ctx ofs))
-    (le : CC.TempEnv) (read : le.get _t'13917 = some (.Vptr cell 0)) :
-    CC.doEvalExpr ge e le memory (.Efield (.Ederef (.Etempvar _t'13917 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
+    (le : CC.TempEnv) (read : le.get _t'13841 = some (.Vptr cell 0)) :
+    CC.doEvalExpr ge e le memory (.Efield (.Ederef (.Etempvar _t'13841 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
       (.Tunion _arm64_sim_gpr CC.noattr)) _ptr (CC.tptr CC.tvoid)) = some (.Vptr ctx ofs) := by
   simp only [CC.doEvalExpr,read,CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,cell_lookup,pointer_layout]
   change CC.Mem.load .Mint64 memory cell 0 = _
@@ -99,8 +99,8 @@ private theorem cast_pointer (id : CC.Ident) (b : CC.Block) (o : CC.Integers.Ptr
 
 /-- The temporaries the first read's pointer fetch (register 19) sets. -/
 noncomputable def pointerEnv (le : CC.TempEnv) (cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs) : CC.TempEnv :=
-  (((((le.set ___a64_l_reg__153 (.Vlong 19)).set _t'13917 (.Vptr cell 0)).set _t'13918 (.Vptr ctx ofs)).set _t'1044 (.Vptr ctx ofs)).set
-    _t'1044 (.Vptr ctx ofs)).set ___a64_xdp_pointer__5 (.Vptr ctx ofs)
+  (((((le.set ___a64_l_reg__153 (.Vlong 19)).set _t'13841 (.Vptr cell 0)).set _t'13842 (.Vptr ctx ofs)).set _t'1036 (.Vptr ctx ofs)).set
+    _t'1036 (.Vptr ctx ofs)).set ___a64_xdp_pointer__5 (.Vptr ctx ofs)
 
 /-- X19 holds the context pointer: its cell value (register 19 of the cell
 table) becomes the XDP pointer of the first read. -/
