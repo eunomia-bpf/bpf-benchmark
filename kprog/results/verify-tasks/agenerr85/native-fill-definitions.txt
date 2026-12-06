@@ -1,0 +1,75 @@
+
+/workspaces/kprog-raw/agenerr82/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_vfs_writev_tail>:
+    3130:      	ldr	x12, [x9]
+    3134:      	b	0x313c <trace_ret_vfs_writev_tail+0x313c>
+    3138:      	mov	x12, xzr
+    313c:      	sub	x9, x10, #0x10
+    3140:      	cmp	x24, x8
+    3144:      	b.eq	0x3164 <trace_ret_vfs_writev_tail+0x3164>
+    3148:      	cmp	x24, x12
+    314c:      	b.eq	0x3164 <trace_ret_vfs_writev_tail+0x3164>
+    3150:      	add	x13, x24, #0x20
+    3154:      	tbz	x13, #0x3f, 0x31b4 <trace_ret_vfs_writev_tail+0x31b4>
+    3158:      	ldr	x8, [x13]
+    315c:      	ldr	x14, [x13, #0x8]
+    3160:      	b	0x31bc <trace_ret_vfs_writev_tail+0x31bc>
+    3164:      	cmp	x24, x8
+    3168:      	b.ne	0x3374 <trace_ret_vfs_writev_tail+0x3374>
+    316c:      	cmp	x9, x11
+    3170:      	b.eq	0x3374 <trace_ret_vfs_writev_tail+0x3374>
+    3174:      	add	x8, x10, #0x8
+    3178:      	tbz	x8, #0x3f, 0x323c <trace_ret_vfs_writev_tail+0x323c>
+    317c:      	ldr	x12, [x8]
+    3180:      	b	0x3240 <trace_ret_vfs_writev_tail+0x3240>
+    3184:      	adrp	x8, 0x3000 <trace_ret_vfs_writev_tail+0x3000>
+    3188:      	add	x8, x8, #0x0
+    318c:      	tbz	x8, #0x3f, 0x33b4 <trace_ret_vfs_writev_tail+0x33b4>
+    3190:      	mov	x9, xzr
+    3194:      	cmp	x9, #0xfff
+    3198:      	b.eq	0x33d0 <trace_ret_vfs_writev_tail+0x33d0>
+    319c:      	ldrb	w10, [x8, x9]
+    31a0:      	strb	w10, [x0, x9]
+    31a4:      	add	x9, x9, #0x1
+    31a8:      	tst	w10, #0xff
+    31ac:      	b.ne	0x3194 <trace_ret_vfs_writev_tail+0x3194>
+    31b0:      	b	0x33c8 <trace_ret_vfs_writev_tail+0x33c8>
+    31b4:      	mov	x8, xzr
+    31b8:      	mov	x14, xzr
+    31bc:      	lsr	x8, x8, #32
+    31c0:      	add	w8, w8, #0x1
+    31c4:      	and	w13, w8, #0xfff
+    31c8:      	cbz	w13, 0x3374 <trace_ret_vfs_writev_tail+0x3374>
+    31cc:      	neg	w8, w13
+    31d0:      	and	w8, w8, #0x3fff
+    31d4:      	add	x8, x0, x8
+    31d8:      	tbz	x14, #0x3f, 0x320c <trace_ret_vfs_writev_tail+0x320c>
+    31dc:      	mov	x16, xzr
+    31e0:      	sub	w15, w13, #0x1
+    31e4:      	cmp	x15, x16
+    31e8:      	b.eq	0x3344 <trace_ret_vfs_writev_tail+0x3344>
+    31ec:      	add	x17, x16, #0x1
+    31f0:      	ldrb	w18, [x14, x16]
+    31f4:      	tst	w18, #0xff
+    31f8:      	strb	w18, [x8, x16]
+    31fc:      	mov	x16, x17
+    3200:      	b.ne	0x31e4 <trace_ret_vfs_writev_tail+0x31e4>
+    3204:      	mov	w13, w17
+    3208:      	b	0x3348 <trace_ret_vfs_writev_tail+0x3348>
+    320c:      	mov	x23, x0
+    3210:      	mov	w22, #0x4000            // =16384
+    3214:      	mov	w2, w13
+    3218:      	mov	x0, x8
+    321c:      	mov	w1, wzr
+    3220:      	bl	0x3220 <trace_ret_vfs_writev_tail+0x3220>
+    3224:      	mov	x12, x24
+    3228:      	mov	x0, x23
+    322c:      	cmp	w22, #0x4, lsl #12      // =0x4000
+    3230:      	mov	x24, x12
+    3234:      	b.ne	0x4d04 <trace_ret_vfs_writev_tail+0x4d04>
+    3238:      	b	0x3374 <trace_ret_vfs_writev_tail+0x3374>
+    323c:      	mov	x12, xzr
+    3240:      	tbz	x10, #0x3f, 0x324c <trace_ret_vfs_writev_tail+0x324c>

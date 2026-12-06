@@ -1,0 +1,110 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "f90d6ed7965889ef8e78a9b07d759e0ef4dd72e6",
+  "verify_commit": "f90d6ed7965889ef8e78a9b07d759e0ef4dd72e6",
+  "indexed_verdict": "refused",
+  "processed_instructions": 16777217,
+  "first_refusal_B": 23102,
+  "frame_bytes": 288,
+  "new_captures": 0,
+  "new_generations": 0,
+  "new_claims": 0,
+  "new_loads": 0,
+  "landed_production_changes": 0,
+  "counts": {
+    "tracee_named_before": [
+      2,
+      3
+    ],
+    "tracee_named_after": [
+      2,
+      3
+    ],
+    "request_before": [
+      0,
+      1
+    ],
+    "request_after": [
+      0,
+      1
+    ]
+  },
+  "fill": {
+    "B_test": 18905,
+    "snapshots": 352,
+    "value_shapes_ignoring_numeric_identities": 323,
+    "destination_intervals": [
+      [
+        0,
+        16383
+      ],
+      [
+        0,
+        16381
+      ],
+      [
+        8192,
+        16382
+      ],
+      [
+        12288,
+        16383
+      ],
+      [
+        16383,
+        16383
+      ]
+    ],
+    "length_values": [
+      "1..4095",
+      "1"
+    ],
+    "recurrent_scalar_spill": "fp-232",
+    "recurrent_scalar_distinct_intervals": 20,
+    "tag_words": {
+      "fp-112": [
+        "0xbb000b",
+        "0xb0000",
+        "0xbb0000"
+      ],
+      "fp-120": [
+        "0xb0bb006",
+        "0xbbb006",
+        "0xbbbb006"
+      ]
+    }
+  },
+  "stack_reads": [
+    {
+      "P": "0x4a7c",
+      "B": 26034,
+      "visits": 630,
+      "snapshot_value_shapes": 551,
+      "recurrent_scalar_distinct_intervals": 18
+    },
+    {
+      "P": "0x4ba4",
+      "B": 26550,
+      "visits": 679,
+      "snapshot_value_shapes": 594,
+      "recurrent_scalar_distinct_intervals": 19
+    }
+  ],
+  "both_stack_reads": {
+    "tag_word_spill": "fp-128",
+    "word": "0x66bbbb00",
+    "shift": 20,
+    "mask": 15,
+    "result": 11,
+    "result_count": 1309,
+    "saved_value_spill": "fp-32",
+    "saved_value_interval": "scalar(umin=1)"
+  },
+  "native_shared_path": {
+    "fresh_counter_assignment": "P+0x3210: mov w22, #16384",
+    "recurrent_edge": "P+0x4ba8: b P+0x3214",
+    "fill_call": "P+0x3220: memset",
+    "fact": "The recurrent edge skips the fresh counter assignment."
+  },
+  "limits": "The capture is a retained tail. Component and alias histograms identify distinct recorded states; they do not prove state mergeability or a unique cause of the complete processing count."
+}

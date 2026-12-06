@@ -1,0 +1,4591 @@
+{
+  "source_commit": "f90d6ed7965889ef8e78a9b07d759e0ef4dd72e6",
+  "capture": "/workspaces/kprog-raw/agenerr84/diagnostic/full-state.log.gz",
+  "normalization": "Numeric identities removed only from value histograms; alias equivalence patterns retained separately. Snapshot records and instruction records counted separately. These summaries do not assert that checker states can merge.",
+  "instructions": {
+    "18876": {
+      "counts": {
+        "instruction": 62
+      },
+      "instruction": "(07) r1 += -16",
+      "normalized_shapes": {
+        "instruction": 3
+      },
+      "alias_patterns": {
+        "[]": 62
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "scalar(-16,smin=-16,smax=0x7fffffffffffffef)": 18,
+            "-16": 21,
+            "scalar(-16,umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 23
+          }
+        }
+      }
+    },
+    "18877": {
+      "counts": {
+        "instruction": 62,
+        "snapshot": 35
+      },
+      "instruction": "(1d) if r7 == r5 goto pc+40",
+      "normalized_shapes": {
+        "snapshot": 4,
+        "instruction": 8
+      },
+      "alias_patterns": {
+        "[]": 44,
+        "[[\"R3:id\", \"R5:id\"]]": 18
+      },
+      "values": {
+        "snapshot": {
+          "R5": {
+            "0": 6,
+            "scalar(smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 12,
+            "scalar(smin=smin32=-24,smax=smax32=-1,umin=0xffffffffffffffe8,umin32=0xffffffe8,var_off=(0xffffffffffffffe0; 0x1f))": 5,
+            "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))": 12
+          },
+          "R7": {
+            "0": 35
+          }
+        },
+        "instruction": {
+          "R5": {
+            "scalar(smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 6,
+            "scalar(smin=smin32=-24,smax=smax32=-1,umin=0xffffffffffffffe8,umin32=0xffffffe8,var_off=(0xffffffffffffffe0; 0x1f))": 3,
+            "scalar(smin=umin=1,smax=umax=0x7fffffffffffffe7,var_off=(0x0; 0x7fffffffffffffff))": 6,
+            "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))": 6,
+            "scalar(smin=0,smax=umax=0x7fffffffffffffe7,var_off=(0x0; 0x7fffffffffffffff))": 3,
+            "0": 3
+          },
+          "R7": {
+            "scalar()": 18,
+            "0": 6,
+            "scalar(umin=1)": 3
+          },
+          "R3": {
+            "scalar(+24,smin=0x8000000000000018,smax=-1,umin=0x8000000000000018,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 3,
+            "scalar(+24,smin=smin32=0,smax=umax=smax32=umax32=23,var_off=(0x0; 0x1f))": 3,
+            "scalar(+24,smin=umin=25,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 6,
+            "scalar(+24,smax=0x8000000000000017,umin=0x8000000000000000,umax=0x8000000000000017,smin32=0,smax32=umax32=23,var_off=(0x8000000000000000; 0x1f))": 3,
+            "scalar(+24,smin=umin=24,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 3
+          }
+        }
+      }
+    },
+    "18878": {
+      "counts": {
+        "instruction": 44,
+        "snapshot": 23,
+        "note": 12
+      },
+      "instruction": "(1d) if r5 == r9 goto pc+39",
+      "normalized_shapes": {
+        "instruction": 3,
+        "snapshot": 5
+      },
+      "alias_patterns": {
+        "[]": 41,
+        "[[\"R3:id\", \"R5:id\"]]": 3
+      },
+      "values": {
+        "instruction": {
+          "R5": {
+            "scalar(smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 9,
+            "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))": 9,
+            "scalar(smin=umin=1,smax=umax=0x7fffffffffffffe7,var_off=(0x0; 0x7fffffffffffffff))": 3
+          },
+          "R9": {
+            "scalar()": 18,
+            "0": 3
+          },
+          "R3": {
+            "scalar(+24,smin=umin=25,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 3
+          }
+        },
+        "snapshot": {
+          "R5": {
+            "scalar(smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 6,
+            "scalar(smin=smin32=-24,smax=smax32=-1,umin=0xffffffffffffffe8,umin32=0xffffffe8,var_off=(0xffffffffffffffe0; 0x1f))": 6,
+            "scalar(smin=umin=1,smax=umax=0x7fffffffffffffe7,var_off=(0x0; 0x7fffffffffffffff))": 6,
+            "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))": 2,
+            "0": 3
+          },
+          "R9": {
+            "0": 23
+          }
+        }
+      }
+    },
+    "18879": {
+      "counts": {
+        "instruction": 41
+      },
+      "instruction": "(bf) r7 = r5",
+      "normalized_shapes": {
+        "instruction": 4
+      },
+      "alias_patterns": {
+        "[[\"R5:id\", \"R7:id\"]]": 41
+      },
+      "values": {
+        "instruction": {
+          "R5": {
+            "scalar(smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 15,
+            "scalar(smin=smin32=-24,smax=smax32=-1,umin=0xffffffffffffffe8,umin32=0xffffffe8,var_off=(0xffffffffffffffe0; 0x1f))": 6,
+            "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))": 11,
+            "scalar(smin=umin=1,smax=umax=0x7fffffffffffffe7,var_off=(0x0; 0x7fffffffffffffff))": 9
+          },
+          "R7": {
+            "scalar(smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 15,
+            "scalar(smin=smin32=-24,smax=smax32=-1,umin=0xffffffffffffffe8,umin32=0xffffffe8,var_off=(0xffffffffffffffe0; 0x1f))": 6,
+            "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))": 11,
+            "scalar(smin=umin=1,smax=umax=0x7fffffffffffffe7,var_off=(0x0; 0x7fffffffffffffff))": 9
+          }
+        }
+      }
+    },
+    "18880": {
+      "counts": {
+        "instruction": 41
+      },
+      "instruction": "(07) r7 += 32",
+      "normalized_shapes": {
+        "instruction": 4
+      },
+      "alias_patterns": {
+        "[]": 35
+      },
+      "values": {
+        "instruction": {
+          "R7": {
+            "scalar(+32,smin=0x8000000000000020,smax=7)": 15,
+            "scalar(+32,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=31,var_off=(0x0; 0x1f))": 4,
+            "scalar(+32,smin=0x8000000000000008,smax=0x800000000000001f,umin=0x8000000000000008,umax=0x800000000000001f,smin32=umin32=8,smax32=umax32=31,var_off=(0x8000000000000000; 0x1f))": 11,
+            "scalar(+32,umin=33,umax=0x8000000000000007)": 5
+          }
+        }
+      }
+    },
+    "18881": {
+      "counts": {
+        "instruction": 35,
+        "note": 6,
+        "snapshot": 15
+      },
+      "instruction": "(c5) if r7 s< 0x0 goto pc+67",
+      "normalized_shapes": {
+        "instruction": 3,
+        "snapshot": 2
+      },
+      "alias_patterns": {
+        "[[\"R5:id\", \"R7:id\"]]": 9,
+        "[[\"R3:id\", \"R5:id\", \"R7:id\"]]": 11,
+        "[]": 15
+      },
+      "values": {
+        "instruction": {
+          "R5": {
+            "scalar(smin=smin32=-32,smax=smax32=-25,umin=0xffffffffffffffe0,umax=0xffffffffffffffe7,umin32=0xffffffe0,umax32=0xffffffe7,var_off=(0xffffffffffffffe0; 0x7))": 15,
+            "scalar(smin=umin=1,smax=umax=0x7fffffffffffffdf,var_off=(0x0; 0x7fffffffffffffff))": 5
+          },
+          "R7": {
+            "scalar(+32,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 15,
+            "scalar(+32,smin=umin=33,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 5
+          },
+          "R3": {
+            "scalar(+24,smin=smin32=-8,smax=smax32=-1,umin=0xfffffffffffffff8,umin32=0xfffffff8,var_off=(0xfffffffffffffff8; 0x7))": 6,
+            "scalar(+24,smin=umin=25,smax=umax=0x7ffffffffffffff7,var_off=(0x0; 0x7fffffffffffffff))": 5
+          }
+        },
+        "snapshot": {
+          "R7": {
+            "scalar(+32,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=31,var_off=(0x0; 0x1f))": 4,
+            "scalar(+32,smin=0x8000000000000008,smax=0x800000000000001f,umin=0x8000000000000008,umax=0x800000000000001f,smin32=umin32=8,smax32=umax32=31,var_off=(0x8000000000000000; 0x1f))": 11
+          }
+        }
+      }
+    },
+    "18882": {
+      "counts": {
+        "instruction": 24
+      },
+      "instruction": "(b7) r7 = 16384",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 24
+      },
+      "values": {
+        "instruction": {
+          "R7": {
+            "16384": 24
+          }
+        }
+      }
+    },
+    "18883": {
+      "counts": {
+        "instruction": 24
+      },
+      "instruction": "(b7) r1 = 1",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 24
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "1": 24
+          }
+        }
+      }
+    },
+    "18884": {
+      "counts": {
+        "instruction": 24
+      },
+      "instruction": "(7b) *(u64 *)(r10 -224) = r1",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 24
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "1": 24
+          },
+          "R10": {
+            "fp0": 24
+          },
+          "fp-224": {
+            "1": 24
+          }
+        }
+      }
+    },
+    "18885": {
+      "counts": {
+        "instruction": 24
+      },
+      "instruction": "(79) r6 = *(u64 *)(r10 -200)",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 24
+      },
+      "values": {
+        "instruction": {
+          "R6": {
+            "map_value(map=bufs,ks=4,vs=32768)": 24
+          },
+          "R10": {
+            "fp0": 24
+          },
+          "fp-200": {
+            "map_value(map=bufs,ks=4,vs=32768)": 24
+          }
+        }
+      }
+    },
+    "18886": {
+      "counts": {
+        "instruction": 24
+      },
+      "instruction": "(07) r6 += 16383",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "18887": {
+      "counts": {
+        "instruction": 420,
+        "snapshot": 45,
+        "note": 27
+      },
+      "instruction": "(7b) *(u64 *)(r10 -160) = r0",
+      "normalized_shapes": {
+        "instruction": 1,
+        "snapshot": 45
+      },
+      "alias_patterns": {
+        "[[\"R0:id\", \"fp-160:id\"]]": 420,
+        "[[\"R0:id\", \"fp-160:id\"], [\"R1:id\", \"fp-264:id\"], [\"R5:id\", \"R9:id\", \"fp-216:id\"], [\"R7:id\", \"fp-232:id\"]]": 21,
+        "[[\"R0:id\", \"fp-160:id\"], [\"R2:id\", \"R5:id\", \"fp-216:id\"], [\"R3:id\", \"R9:id\"], [\"R4:id\", \"fp-240:id\"], [\"R8:id\", \"fp-224:id\"]]": 3,
+        "[[\"R0:id\", \"fp-160:id\"], [\"R1:id\", \"fp-264:id\"], [\"R5:id\", \"R9:id\", \"fp-216:id\"]]": 6,
+        "[[\"R0:id\", \"fp-160:id\"], [\"R2:id\", \"R5:id\", \"fp-216:id\"], [\"R3:id\", \"R9:id\"], [\"R8:id\", \"fp-224:id\"]]": 3,
+        "[[\"R0:id\", \"fp-160:id\"], [\"R2:id\", \"R5:id\", \"fp-216:id\"], [\"R3:id\", \"R9:id\"], [\"R7:id\", \"fp-232:id\"], [\"R8:id\", \"fp-224:id\"]]": 6,
+        "[[\"R0:id\", \"fp-160:id\"], [\"R1:id\", \"fp-232:id\"], [\"R5:id\", \"fp-216:id\"]]": 3,
+        "[[\"R0:id\", \"fp-160:id\"], [\"R2:id\", \"R5:id\", \"fp-216:id\"], [\"R3:id\", \"R9:id\"], [\"R4:id\", \"fp-240:id\"], [\"R7:id\", \"fp-232:id\"], [\"R8:id\", \"fp-224:id\"]]": 3
+      },
+      "values": {
+        "instruction": {
+          "R0": {
+            "scalar(umin=1)": 420
+          },
+          "R10": {
+            "fp0": 420
+          },
+          "fp-160": {
+            "scalar(umin=1)": 420
+          }
+        },
+        "snapshot": {
+          "R0": {
+            "scalar(umin=1)": 45
+          },
+          "R1": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 30,
+            "map_value(map=bufs,ks=4,vs=32768)": 15
+          },
+          "R5": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 42,
+            "scalar(smax=-41,umin=0x8000000000000000,umax=0xffffffffffffffd7,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 3
+          },
+          "R6": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 21,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 15,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 9
+          },
+          "R7": {
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 21,
+            "16384": 15,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 9
+          },
+          "R8": {
+            "0": 30,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 15
+          },
+          "R9": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 27,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 15,
+            "scalar()": 3
+          },
+          "R10": {
+            "fp0": 45
+          },
+          "fp-8": {
+            "mmmmmmmm": 45
+          },
+          "fp-16": {
+            "scalar()": 30,
+            "scalar(smin=0x8000000000000018,umin=umin32=24)": 15
+          },
+          "fp-24": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 45
+          },
+          "fp-32": {
+            "scalar(umin=1)": 45
+          },
+          "fp-40": {
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 18,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 18,
+            "-16": 9
+          },
+          "fp-48": {
+            "map_value(map=proc_info_map,ks=4,vs=368)": 45
+          },
+          "fp-56": {
+            "map_value(map=config_map,ks=4,vs=272)": 45
+          },
+          "fp-64": {
+            "scalar()": 45
+          },
+          "fp-72": {
+            "mmmm0": 45
+          },
+          "fp-80": {
+            "0": 45
+          },
+          "fp-88": {
+            "0": 45
+          },
+          "fp-96": {
+            "0xbbbb": 45
+          },
+          "fp-104": {
+            "0xbbbbbabb": 45
+          },
+          "fp-112": {
+            "0xbb000b": 30,
+            "0xb0000": 15
+          },
+          "fp-120": {
+            "0xb0bb006": 30,
+            "0xbbb006": 15
+          },
+          "fp-128": {
+            "0x66bbbb00": 45
+          },
+          "fp-144": {
+            "map_value(map=event_data_map,ks=4,vs=32536)": 45
+          },
+          "fp-152": {
+            "mmmm0": 45
+          },
+          "fp-160": {
+            "scalar(umin=1)": 45
+          },
+          "fp-168": {
+            "scalar(smin=0x80000000000000d0,smax=127)": 45
+          },
+          "fp-176": {
+            "scalar()": 45
+          },
+          "fp-184": {
+            "ctx()": 45
+          },
+          "fp-192": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 30,
+            "scalar()": 15
+          },
+          "fp-200": {
+            "map_value(map=bufs,ks=4,vs=32768)": 45
+          },
+          "fp-208": {
+            "mmmm0": 45
+          },
+          "fp-216": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 42,
+            "scalar(smax=-41,umin=0x8000000000000000,umax=0xffffffffffffffd7,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 3
+          },
+          "fp-224": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 45
+          },
+          "fp-232": {
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 21,
+            "16384": 12,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 9,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 3
+          },
+          "fp-240": {
+            "scalar()": 18,
+            "0": 27
+          },
+          "fp-248": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 18,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 18,
+            "0": 9
+          },
+          "fp-256": {
+            "????0": 45
+          },
+          "fp-264": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 27,
+            "????0": 15
+          },
+          "fp-272": {
+            "scalar()": 27,
+            "????0": 6,
+            "mmmm0": 9
+          },
+          "fp-280": {
+            "mmmm0": 15,
+            "????0": 12
+          },
+          "fp-288": {
+            "scalar()": 30
+          },
+          "R2": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 15
+          },
+          "R3": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 15
+          },
+          "R4": {
+            "scalar()": 6,
+            "0": 12
+          }
+        }
+      }
+    },
+    "18888": {
+      "counts": {
+        "instruction": 420
+      },
+      "instruction": "(7b) *(u64 *)(r10 -216) = r5",
+      "normalized_shapes": {
+        "instruction": 2
+      },
+      "alias_patterns": {
+        "[[\"R5:id\", \"fp-216:id\"]]": 378
+      },
+      "values": {
+        "instruction": {
+          "R5": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 375,
+            "scalar(smin=-32,smax=0x7fffffffffffffdf)": 3
+          },
+          "R10": {
+            "fp0": 378
+          },
+          "fp-216": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 375,
+            "scalar(smin=-32,smax=0x7fffffffffffffdf)": 3
+          }
+        }
+      }
+    },
+    "18889": {
+      "counts": {
+        "instruction": 378,
+        "note": 42
+      },
+      "instruction": "(15) if r6 == 0x0 goto pc+86",
+      "normalized_shapes": {
+        "instruction": 6
+      },
+      "alias_patterns": {
+        "[]": 378
+      },
+      "values": {
+        "instruction": {
+          "R6": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 318,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 3,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 21,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 15,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 3
+          }
+        }
+      }
+    },
+    "18890": {
+      "counts": {
+        "instruction": 378
+      },
+      "instruction": "(bf) r9 = r6",
+      "normalized_shapes": {
+        "instruction": 6
+      },
+      "alias_patterns": {
+        "[]": 378
+      },
+      "values": {
+        "instruction": {
+          "R6": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 318,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 3,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 21,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 15,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 3
+          },
+          "R9": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 318,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 3,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 21,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 15,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 3
+          }
+        }
+      }
+    },
+    "18891": {
+      "counts": {
+        "instruction": 378
+      },
+      "instruction": "(bf) r6 = r10",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 378
+      },
+      "values": {
+        "instruction": {
+          "R6": {
+            "fp0": 378
+          },
+          "R10": {
+            "fp0": 378
+          }
+        }
+      }
+    },
+    "18892": {
+      "counts": {
+        "instruction": 378
+      },
+      "instruction": "(07) r6 += -8",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 378
+      },
+      "values": {
+        "instruction": {
+          "R6": {
+            "fp-8": 378
+          }
+        }
+      }
+    },
+    "18893": {
+      "counts": {
+        "instruction": 378
+      },
+      "instruction": "(bf) r1 = r6",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 378
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "fp-8": 378
+          },
+          "R6": {
+            "fp-8": 378
+          }
+        }
+      }
+    },
+    "18894": {
+      "counts": {
+        "instruction": 378
+      },
+      "instruction": "(b4) w2 = 0",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 378
+      },
+      "values": {
+        "instruction": {
+          "R2": {
+            "0": 378
+          }
+        }
+      }
+    },
+    "18895": {
+      "counts": {
+        "instruction": 378
+      },
+      "instruction": "(79) r8 = *(u64 *)(r10 -224)",
+      "normalized_shapes": {
+        "instruction": 2
+      },
+      "alias_patterns": {
+        "[[\"R8:id\", \"fp-224:id\"]]": 375,
+        "[]": 3
+      },
+      "values": {
+        "instruction": {
+          "R8": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 375,
+            "1": 3
+          },
+          "R10": {
+            "fp0": 378
+          },
+          "fp-224": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 375,
+            "1": 3
+          }
+        }
+      }
+    },
+    "18896": {
+      "counts": {
+        "instruction": 378
+      },
+      "instruction": "(bc) w3 = w8",
+      "normalized_shapes": {
+        "instruction": 2
+      },
+      "alias_patterns": {
+        "[[\"R3:id\", \"R8:id\"]]": 375,
+        "[]": 3
+      },
+      "values": {
+        "instruction": {
+          "R3": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 375,
+            "1": 3
+          },
+          "R8": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 375,
+            "1": 3
+          }
+        }
+      }
+    },
+    "18897": {
+      "counts": {
+        "instruction": 378
+      },
+      "instruction": "(85) call bpf_iter_num_new#69614",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 220
+      },
+      "values": {
+        "instruction": {
+          "R0": {
+            "scalar()": 220
+          },
+          "fp-8": {
+            "iter_num(state=active,depth=0)": 220
+          }
+        }
+      }
+    },
+    "18898": {
+      "counts": {
+        "note": 158,
+        "instruction": 220
+      },
+      "instruction": "(bf) r1 = r6",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 220
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "fp-8": 220
+          },
+          "R6": {
+            "fp-8": 220
+          }
+        }
+      }
+    },
+    "18899": {
+      "counts": {
+        "instruction": 220
+      },
+      "instruction": "(bf) r6 = r9",
+      "normalized_shapes": {
+        "instruction": 5
+      },
+      "alias_patterns": {
+        "[]": 220
+      },
+      "values": {
+        "instruction": {
+          "R6": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 190,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 15,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 3
+          },
+          "R9": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 190,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 15,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 3
+          }
+        }
+      }
+    },
+    "18900": {
+      "counts": {
+        "instruction": 220
+      },
+      "instruction": "(85) call bpf_iter_num_next#69615",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 220
+      },
+      "values": {
+        "instruction": {
+          "R0": {
+            "0": 220
+          },
+          "fp-8": {
+            "iter_num(state=drained,depth=0)": 220
+          }
+        }
+      }
+    },
+    "18901": {
+      "counts": {
+        "instruction": 436,
+        "snapshot": 436
+      },
+      "instruction": "(15) if r0 == 0x0 goto pc+4",
+      "normalized_shapes": {
+        "snapshot": 196,
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 436,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R7:id\", \"fp-232:id\"], [\"R8:id\", \"fp-224:id\"], [\"fp-160:id\", \"fp-32:id\"]]": 195,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R7:id\", \"fp-232:id\"], [\"R8:id\", \"fp-224:id\"]]": 12,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R8:id\", \"fp-224:id\"]]": 3,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"]]": 3,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R8:id\", \"fp-224:id\"], [\"fp-160:id\", \"fp-32:id\"]]": 3
+      },
+      "values": {
+        "snapshot": {
+          "R0": {
+            "0": 220,
+            "rdonly_mem(sz=4)": 216
+          },
+          "R6": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 186,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 15,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 3
+          },
+          "R7": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16379,var_off=(0x0; 0xffffffff))": 8,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 9,
+            "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 6,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 15,
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6,
+            "16384": 9,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff3011,smax32=16367,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff4010,smax32=16368,var_off=(0x0; 0xffffffff))": 15,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff500f,smax32=16369,var_off=(0x0; 0xffffffff))": 15,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff600e,smax32=16370,var_off=(0x0; 0xffffffff))": 15,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff700d,smax32=16371,var_off=(0x0; 0xffffffff))": 15,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-32756,smax32=16372,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-28661,smax32=16373,var_off=(0x0; 0xffffffff))": 15,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-24566,smax32=16374,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff1013,smax32=16365,var_off=(0x0; 0xffffffff))": 3,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff2012,smax32=16366,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-20471,smax32=16375,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-16376,smax32=16376,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-12281,smax32=16377,var_off=(0x0; 0xffffffff))": 10,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-8186,smax32=16378,var_off=(0x0; 0xffffffff))": 9
+          },
+          "R8": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 213,
+            "1": 3
+          },
+          "R9": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 186,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 15,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 3
+          },
+          "R10": {
+            "fp0": 216
+          },
+          "fp-8": {
+            "iter_num(state=active,depth=1)": 216
+          },
+          "fp-16": {
+            "scalar()": 143,
+            "scalar(smin=0x8000000000000018,umin=umin32=24)": 73
+          },
+          "fp-24": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 216
+          },
+          "fp-32": {
+            "scalar(umin=1)": 216
+          },
+          "fp-40": {
+            "mmmm0": 57,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 66,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 51,
+            "scalar()": 6,
+            "-16": 24,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 12
+          },
+          "fp-48": {
+            "map_value(map=proc_info_map,ks=4,vs=368)": 216
+          },
+          "fp-56": {
+            "map_value(map=config_map,ks=4,vs=272)": 216
+          },
+          "fp-64": {
+            "scalar()": 216
+          },
+          "fp-72": {
+            "mmmm0": 216
+          },
+          "fp-80": {
+            "0": 216
+          },
+          "fp-88": {
+            "0": 216
+          },
+          "fp-96": {
+            "0xbbbb": 216
+          },
+          "fp-104": {
+            "0xbbbbbabb": 216
+          },
+          "fp-112": {
+            "0xbb000b": 131,
+            "0xb0000": 71,
+            "0xbb0000": 14
+          },
+          "fp-120": {
+            "0xb0bb006": 129,
+            "0xbbb006": 73,
+            "0xbbbb006": 14
+          },
+          "fp-128": {
+            "0x66bbbb00": 216
+          },
+          "fp-144": {
+            "map_value(map=event_data_map,ks=4,vs=32536)": 216
+          },
+          "fp-152": {
+            "mmmm0": 216
+          },
+          "fp-160": {
+            "scalar(umin=1)": 216
+          },
+          "fp-168": {
+            "scalar(smin=0x80000000000000d0,smax=127)": 216
+          },
+          "fp-176": {
+            "scalar()": 216
+          },
+          "fp-184": {
+            "ctx()": 216
+          },
+          "fp-192": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 145,
+            "scalar()": 71
+          },
+          "fp-200": {
+            "map_value(map=bufs,ks=4,vs=32768)": 216
+          },
+          "fp-208": {
+            "mmmm0": 216
+          },
+          "fp-216": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 213,
+            "scalar(smin=-32,smax=0x7fffffffffffffdf)": 3
+          },
+          "fp-224": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 213,
+            "1": 3
+          },
+          "fp-232": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16379,var_off=(0x0; 0xffffffff))": 8,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 9,
+            "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 6,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 15,
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6,
+            "16384": 9,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff3011,smax32=16367,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff4010,smax32=16368,var_off=(0x0; 0xffffffff))": 15,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff500f,smax32=16369,var_off=(0x0; 0xffffffff))": 15,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff600e,smax32=16370,var_off=(0x0; 0xffffffff))": 15,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff700d,smax32=16371,var_off=(0x0; 0xffffffff))": 15,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-32756,smax32=16372,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-28661,smax32=16373,var_off=(0x0; 0xffffffff))": 15,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-24566,smax32=16374,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff1013,smax32=16365,var_off=(0x0; 0xffffffff))": 3,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff2012,smax32=16366,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-20471,smax32=16375,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-16376,smax32=16376,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-12281,smax32=16377,var_off=(0x0; 0xffffffff))": 10,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-8186,smax32=16378,var_off=(0x0; 0xffffffff))": 9
+          },
+          "fp-240": {
+            "scalar()": 118,
+            "0": 98
+          },
+          "fp-248": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 118,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 65,
+            "0": 33
+          },
+          "fp-256": {
+            "mmmm0": 119,
+            "scalar()": 36,
+            "????0": 24,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 15,
+            "-16": 6,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 12,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 4
+          },
+          "fp-264": {
+            "mmmm0": 60,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 108,
+            "????0": 12,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 24,
+            "-16": 3,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 6,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 3
+          },
+          "fp-272": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 183,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 6,
+            "scalar()": 15,
+            "????0": 9
+          },
+          "fp-280": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 186,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 6,
+            "mmmm0": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 3,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 3
+          },
+          "fp-288": {
+            "mmmm0": 189,
+            "scalar()": 24
+          }
+        },
+        "instruction": {
+          "R0": {
+            "rdonly_mem(sz=4)": 216
+          }
+        }
+      }
+    },
+    "18902": {
+      "counts": {
+        "instruction": 383
+      },
+      "instruction": "(61) r1 = *(u32 *)(r0 +0)",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 300
+      },
+      "values": {
+        "instruction": {
+          "R0": {
+            "rdonly_mem(sz=4)": 300
+          },
+          "R1": {
+            "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 300
+          }
+        }
+      }
+    },
+    "18903": {
+      "counts": {
+        "instruction": 383,
+        "snapshot": 83
+      },
+      "instruction": "(76) if w1 s>= 0x0 goto pc+1",
+      "normalized_shapes": {
+        "instruction": 1,
+        "snapshot": 1
+      },
+      "alias_patterns": {
+        "[]": 466
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "scalar(smin=umin=umin32=0x80000000,smax=umax=0xffffffff,smax32=-1,var_off=(0x80000000; 0x7fffffff))": 383
+          }
+        },
+        "snapshot": {
+          "R0": {
+            "rdonly_mem(sz=4)": 83
+          },
+          "R1": {
+            "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 83
+          }
+        }
+      }
+    },
+    "18904": {
+      "counts": {
+        "instruction": 383
+      },
+      "instruction": "(05) goto pc+1",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "18905": {
+      "counts": {
+        "snapshot": 352,
+        "instruction": 352
+      },
+      "instruction": "(ae) if w1 < w8 goto pc+4",
+      "normalized_shapes": {
+        "snapshot": 323,
+        "instruction": 2
+      },
+      "alias_patterns": {
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R7:id\", \"fp-232:id\"], [\"R8:id\", \"fp-224:id\"], [\"fp-160:id\", \"fp-32:id\"]]": 322,
+        "[[\"R8:id\", \"fp-224:id\"]]": 346,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R7:id\", \"fp-232:id\"], [\"R8:id\", \"fp-224:id\"]]": 12,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R8:id\", \"fp-224:id\"]]": 6,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"]]": 6,
+        "[]": 6,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R8:id\", \"fp-224:id\"], [\"fp-160:id\", \"fp-32:id\"]]": 6
+      },
+      "values": {
+        "snapshot": {
+          "R0": {
+            "rdonly_mem(sz=4)": 352
+          },
+          "R1": {
+            "scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))": 352
+          },
+          "R6": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 304,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 6
+          },
+          "R7": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16379,var_off=(0x0; 0xffffffff))": 16,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 12,
+            "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 12,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 18,
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 12,
+            "16384": 18,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff3011,smax32=16367,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff4010,smax32=16368,var_off=(0x0; 0xffffffff))": 17,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff500f,smax32=16369,var_off=(0x0; 0xffffffff))": 27,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff600e,smax32=16370,var_off=(0x0; 0xffffffff))": 20,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff700d,smax32=16371,var_off=(0x0; 0xffffffff))": 20,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-32756,smax32=16372,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-28661,smax32=16373,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-24566,smax32=16374,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff1013,smax32=16365,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff2012,smax32=16366,var_off=(0x0; 0xffffffff))": 14,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-20471,smax32=16375,var_off=(0x0; 0xffffffff))": 23,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-16376,smax32=16376,var_off=(0x0; 0xffffffff))": 20,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-12281,smax32=16377,var_off=(0x0; 0xffffffff))": 15,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-8186,smax32=16378,var_off=(0x0; 0xffffffff))": 18
+          },
+          "R8": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 346,
+            "1": 6
+          },
+          "R9": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 304,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 6
+          },
+          "R10": {
+            "fp0": 352
+          },
+          "fp-8": {
+            "iter_num(state=active,depth=1)": 185,
+            "iter_num(state=active,depth=2)": 167
+          },
+          "fp-16": {
+            "scalar()": 242,
+            "scalar(smin=0x8000000000000018,umin=umin32=24)": 110
+          },
+          "fp-24": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 352
+          },
+          "fp-32": {
+            "scalar(umin=1)": 352
+          },
+          "fp-40": {
+            "mmmm0": 99,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 108,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 80,
+            "scalar()": 12,
+            "-16": 30,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 23
+          },
+          "fp-48": {
+            "map_value(map=proc_info_map,ks=4,vs=368)": 352
+          },
+          "fp-56": {
+            "map_value(map=config_map,ks=4,vs=272)": 352
+          },
+          "fp-64": {
+            "scalar()": 352
+          },
+          "fp-72": {
+            "mmmm0": 352
+          },
+          "fp-80": {
+            "0": 352
+          },
+          "fp-88": {
+            "0": 352
+          },
+          "fp-96": {
+            "0xbbbb": 352
+          },
+          "fp-104": {
+            "0xbbbbbabb": 352
+          },
+          "fp-112": {
+            "0xbb000b": 204,
+            "0xb0000": 120,
+            "0xbb0000": 28
+          },
+          "fp-120": {
+            "0xb0bb006": 214,
+            "0xbbb006": 110,
+            "0xbbbb006": 28
+          },
+          "fp-128": {
+            "0x66bbbb00": 352
+          },
+          "fp-144": {
+            "map_value(map=event_data_map,ks=4,vs=32536)": 352
+          },
+          "fp-152": {
+            "mmmm0": 352
+          },
+          "fp-160": {
+            "scalar(umin=1)": 352
+          },
+          "fp-168": {
+            "scalar(smin=0x80000000000000d0,smax=127)": 352
+          },
+          "fp-176": {
+            "scalar()": 352
+          },
+          "fp-184": {
+            "ctx()": 352
+          },
+          "fp-192": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 232,
+            "scalar()": 120
+          },
+          "fp-200": {
+            "map_value(map=bufs,ks=4,vs=32768)": 352
+          },
+          "fp-208": {
+            "mmmm0": 352
+          },
+          "fp-216": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 346,
+            "scalar(smin=-32,smax=0x7fffffffffffffdf)": 6
+          },
+          "fp-224": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 346,
+            "1": 6
+          },
+          "fp-232": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16379,var_off=(0x0; 0xffffffff))": 16,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 12,
+            "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 12,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 18,
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 12,
+            "16384": 18,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff3011,smax32=16367,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff4010,smax32=16368,var_off=(0x0; 0xffffffff))": 17,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff500f,smax32=16369,var_off=(0x0; 0xffffffff))": 27,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff600e,smax32=16370,var_off=(0x0; 0xffffffff))": 20,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff700d,smax32=16371,var_off=(0x0; 0xffffffff))": 20,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-32756,smax32=16372,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-28661,smax32=16373,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-24566,smax32=16374,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff1013,smax32=16365,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff2012,smax32=16366,var_off=(0x0; 0xffffffff))": 14,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-20471,smax32=16375,var_off=(0x0; 0xffffffff))": 23,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-16376,smax32=16376,var_off=(0x0; 0xffffffff))": 20,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-12281,smax32=16377,var_off=(0x0; 0xffffffff))": 15,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-8186,smax32=16378,var_off=(0x0; 0xffffffff))": 18
+          },
+          "fp-240": {
+            "scalar()": 204,
+            "0": 148
+          },
+          "fp-248": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 204,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 100,
+            "0": 48
+          },
+          "fp-256": {
+            "mmmm0": 205,
+            "scalar()": 56,
+            "????0": 36,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 20,
+            "-16": 12,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 17,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 6
+          },
+          "fp-264": {
+            "mmmm0": 99,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 168,
+            "????0": 24,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 38,
+            "-16": 6,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 11,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 6
+          },
+          "fp-272": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 298,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 12,
+            "scalar()": 18,
+            "????0": 18
+          },
+          "fp-280": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 304,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 12,
+            "mmmm0": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6
+          },
+          "fp-288": {
+            "mmmm0": 310,
+            "scalar()": 36
+          }
+        },
+        "instruction": {
+          "R1": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))": 352
+          },
+          "R8": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 346,
+            "1": 6
+          },
+          "fp-224": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 346
+          }
+        }
+      }
+    },
+    "18906": {
+      "counts": {
+        "instruction": 970,
+        "note": 157
+      },
+      "instruction": "(bf) r1 = r10",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 970
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "fp0": 970
+          },
+          "R10": {
+            "fp0": 970
+          }
+        }
+      }
+    },
+    "18907": {
+      "counts": {
+        "instruction": 970
+      },
+      "instruction": "(07) r1 += -8",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 970
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "fp-8": 970
+          }
+        }
+      }
+    },
+    "18908": {
+      "counts": {
+        "instruction": 970
+      },
+      "instruction": "(85) call bpf_iter_num_destroy#69612",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "18909": {
+      "counts": {
+        "instruction": 419,
+        "note": 551
+      },
+      "instruction": "(05) goto pc+71",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "18910": {
+      "counts": {
+        "snapshot": 343,
+        "instruction": 343
+      },
+      "instruction": "(bf) r2 = r6",
+      "normalized_shapes": {
+        "snapshot": 318,
+        "instruction": 5
+      },
+      "alias_patterns": {
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R7:id\", \"fp-232:id\"], [\"R8:id\", \"fp-224:id\"], [\"fp-160:id\", \"fp-32:id\"]]": 313,
+        "[]": 343,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R7:id\", \"fp-232:id\"], [\"R8:id\", \"fp-224:id\"]]": 12,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R8:id\", \"fp-224:id\"]]": 6,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"]]": 6,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R8:id\", \"fp-224:id\"], [\"fp-160:id\", \"fp-32:id\"]]": 6
+      },
+      "values": {
+        "snapshot": {
+          "R0": {
+            "rdonly_mem(sz=4)": 343
+          },
+          "R1": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 337,
+            "0": 6
+          },
+          "R6": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 295,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 6
+          },
+          "R7": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16379,var_off=(0x0; 0xffffffff))": 16,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 12,
+            "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 12,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 18,
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 12,
+            "16384": 18,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff3011,smax32=16367,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff4010,smax32=16368,var_off=(0x0; 0xffffffff))": 17,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff500f,smax32=16369,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff600e,smax32=16370,var_off=(0x0; 0xffffffff))": 20,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff700d,smax32=16371,var_off=(0x0; 0xffffffff))": 20,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-32756,smax32=16372,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-28661,smax32=16373,var_off=(0x0; 0xffffffff))": 18,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-24566,smax32=16374,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff1013,smax32=16365,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff2012,smax32=16366,var_off=(0x0; 0xffffffff))": 14,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-20471,smax32=16375,var_off=(0x0; 0xffffffff))": 23,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-16376,smax32=16376,var_off=(0x0; 0xffffffff))": 20,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-12281,smax32=16377,var_off=(0x0; 0xffffffff))": 15,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-8186,smax32=16378,var_off=(0x0; 0xffffffff))": 18
+          },
+          "R8": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 337,
+            "1": 6
+          },
+          "R9": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 295,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 6
+          },
+          "R10": {
+            "fp0": 343
+          },
+          "fp-8": {
+            "iter_num(state=active,depth=1)": 176,
+            "iter_num(state=active,depth=2)": 167
+          },
+          "fp-16": {
+            "scalar()": 236,
+            "scalar(smin=0x8000000000000018,umin=umin32=24)": 107
+          },
+          "fp-24": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 343
+          },
+          "fp-32": {
+            "scalar(umin=1)": 343
+          },
+          "fp-40": {
+            "mmmm0": 99,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 102,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 80,
+            "scalar()": 12,
+            "-16": 27,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 23
+          },
+          "fp-48": {
+            "map_value(map=proc_info_map,ks=4,vs=368)": 343
+          },
+          "fp-56": {
+            "map_value(map=config_map,ks=4,vs=272)": 343
+          },
+          "fp-64": {
+            "scalar()": 343
+          },
+          "fp-72": {
+            "mmmm0": 343
+          },
+          "fp-80": {
+            "0": 343
+          },
+          "fp-88": {
+            "0": 343
+          },
+          "fp-96": {
+            "0xbbbb": 343
+          },
+          "fp-104": {
+            "0xbbbbbabb": 343
+          },
+          "fp-112": {
+            "0xbb000b": 198,
+            "0xb0000": 117,
+            "0xbb0000": 28
+          },
+          "fp-120": {
+            "0xb0bb006": 208,
+            "0xbbb006": 107,
+            "0xbbbb006": 28
+          },
+          "fp-128": {
+            "0x66bbbb00": 343
+          },
+          "fp-144": {
+            "map_value(map=event_data_map,ks=4,vs=32536)": 343
+          },
+          "fp-152": {
+            "mmmm0": 343
+          },
+          "fp-160": {
+            "scalar(umin=1)": 343
+          },
+          "fp-168": {
+            "scalar(smin=0x80000000000000d0,smax=127)": 343
+          },
+          "fp-176": {
+            "scalar()": 343
+          },
+          "fp-184": {
+            "ctx()": 343
+          },
+          "fp-192": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 226,
+            "scalar()": 117
+          },
+          "fp-200": {
+            "map_value(map=bufs,ks=4,vs=32768)": 343
+          },
+          "fp-208": {
+            "mmmm0": 343
+          },
+          "fp-216": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 337,
+            "scalar(smin=-32,smax=0x7fffffffffffffdf)": 6
+          },
+          "fp-224": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 337,
+            "1": 6
+          },
+          "fp-232": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16379,var_off=(0x0; 0xffffffff))": 16,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 12,
+            "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 12,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 18,
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 12,
+            "16384": 18,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff3011,smax32=16367,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff4010,smax32=16368,var_off=(0x0; 0xffffffff))": 17,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff500f,smax32=16369,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff600e,smax32=16370,var_off=(0x0; 0xffffffff))": 20,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff700d,smax32=16371,var_off=(0x0; 0xffffffff))": 20,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-32756,smax32=16372,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-28661,smax32=16373,var_off=(0x0; 0xffffffff))": 18,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-24566,smax32=16374,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff1013,smax32=16365,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff2012,smax32=16366,var_off=(0x0; 0xffffffff))": 14,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-20471,smax32=16375,var_off=(0x0; 0xffffffff))": 23,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-16376,smax32=16376,var_off=(0x0; 0xffffffff))": 20,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-12281,smax32=16377,var_off=(0x0; 0xffffffff))": 15,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-8186,smax32=16378,var_off=(0x0; 0xffffffff))": 18
+          },
+          "fp-240": {
+            "scalar()": 198,
+            "0": 145
+          },
+          "fp-248": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 198,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 100,
+            "0": 45
+          },
+          "fp-256": {
+            "mmmm0": 196,
+            "scalar()": 56,
+            "????0": 36,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 20,
+            "-16": 12,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 17,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 6
+          },
+          "fp-264": {
+            "mmmm0": 99,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 159,
+            "????0": 24,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 38,
+            "-16": 6,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 11,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 6
+          },
+          "fp-272": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 289,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 12,
+            "scalar()": 18,
+            "????0": 18
+          },
+          "fp-280": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 295,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 12,
+            "mmmm0": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6
+          },
+          "fp-288": {
+            "mmmm0": 301,
+            "scalar()": 36
+          }
+        },
+        "instruction": {
+          "R2": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 295,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 6
+          },
+          "R6": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 295,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 6
+          }
+        }
+      }
+    },
+    "18911": {
+      "counts": {
+        "instruction": 343
+      },
+      "instruction": "(0f) r2 += r1",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "18912": {
+      "counts": {
+        "snapshot": 343,
+        "instruction": 343
+      },
+      "instruction": "(72) *(u8 *)(r2 +0) = 0",
+      "normalized_shapes": {
+        "snapshot": 5,
+        "instruction": 5
+      },
+      "alias_patterns": {
+        "[]": 686
+      },
+      "values": {
+        "snapshot": {
+          "R1": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 337,
+            "0": 6
+          },
+          "R2": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 295,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20475,var_off=(0x0; 0x7fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 6
+          }
+        },
+        "instruction": {
+          "R2": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 295,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20475,var_off=(0x0; 0x7fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 6
+          }
+        }
+      }
+    },
+    "18913": {
+      "counts": {
+        "instruction": 343
+      },
+      "instruction": "(bf) r1 = r10",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 343
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "fp0": 343
+          },
+          "R10": {
+            "fp0": 343
+          }
+        }
+      }
+    },
+    "18914": {
+      "counts": {
+        "instruction": 343
+      },
+      "instruction": "(07) r1 += -8",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 145
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "fp-8": 145
+          }
+        }
+      }
+    },
+    "18915": {
+      "counts": {
+        "instruction": 172,
+        "note": 171,
+        "snapshot": 27
+      },
+      "instruction": "(85) call bpf_iter_num_next#69615",
+      "normalized_shapes": {
+        "instruction": 1,
+        "snapshot": 1
+      },
+      "alias_patterns": {
+        "[]": 199
+      },
+      "values": {
+        "instruction": {
+          "R0": {
+            "0": 172
+          },
+          "fp-8": {
+            "iter_num(state=drained,depth=1)": 172
+          }
+        },
+        "snapshot": {
+          "R1": {
+            "fp-8": 27
+          }
+        }
+      }
+    },
+    "18916": {
+      "counts": {
+        "instruction": 339,
+        "snapshot": 339
+      },
+      "instruction": "(55) if r0 != 0x0 goto pc-15",
+      "normalized_shapes": {
+        "snapshot": 156,
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 339,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R7:id\", \"fp-232:id\"], [\"R8:id\", \"fp-224:id\"], [\"fp-160:id\", \"fp-32:id\"]]": 152,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R7:id\", \"fp-232:id\"], [\"R8:id\", \"fp-224:id\"]]": 6,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R8:id\", \"fp-224:id\"]]": 3,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"]]": 3,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R8:id\", \"fp-224:id\"], [\"fp-160:id\", \"fp-32:id\"]]": 3
+      },
+      "values": {
+        "snapshot": {
+          "R0": {
+            "0": 172,
+            "rdonly_mem(sz=4)": 167
+          },
+          "R6": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 143,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 9,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 3
+          },
+          "R7": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16379,var_off=(0x0; 0xffffffff))": 8,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 6,
+            "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 6,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 9,
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6,
+            "16384": 9,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff3011,smax32=16367,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff4010,smax32=16368,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff500f,smax32=16369,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff600e,smax32=16370,var_off=(0x0; 0xffffffff))": 10,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff700d,smax32=16371,var_off=(0x0; 0xffffffff))": 10,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-32756,smax32=16372,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-28661,smax32=16373,var_off=(0x0; 0xffffffff))": 9,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-24566,smax32=16374,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff1013,smax32=16365,var_off=(0x0; 0xffffffff))": 3,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff2012,smax32=16366,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-20471,smax32=16375,var_off=(0x0; 0xffffffff))": 11,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-16376,smax32=16376,var_off=(0x0; 0xffffffff))": 10,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-12281,smax32=16377,var_off=(0x0; 0xffffffff))": 7,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-8186,smax32=16378,var_off=(0x0; 0xffffffff))": 9
+          },
+          "R8": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 164,
+            "1": 3
+          },
+          "R9": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 143,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 9,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,off=16383)": 3
+          },
+          "R10": {
+            "fp0": 167
+          },
+          "fp-8": {
+            "iter_num(state=active,depth=2)": 167
+          },
+          "fp-16": {
+            "scalar()": 115,
+            "scalar(smin=0x8000000000000018,umin=umin32=24)": 52
+          },
+          "fp-24": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 167
+          },
+          "fp-32": {
+            "scalar(umin=1)": 167
+          },
+          "fp-40": {
+            "mmmm0": 49,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 49,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 40,
+            "scalar()": 6,
+            "-16": 12,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 11
+          },
+          "fp-48": {
+            "map_value(map=proc_info_map,ks=4,vs=368)": 167
+          },
+          "fp-56": {
+            "map_value(map=config_map,ks=4,vs=272)": 167
+          },
+          "fp-64": {
+            "scalar()": 167
+          },
+          "fp-72": {
+            "mmmm0": 167
+          },
+          "fp-80": {
+            "0": 167
+          },
+          "fp-88": {
+            "0": 167
+          },
+          "fp-96": {
+            "0xbbbb": 167
+          },
+          "fp-104": {
+            "0xbbbbbabb": 167
+          },
+          "fp-112": {
+            "0xbb000b": 96,
+            "0xb0000": 57,
+            "0xbb0000": 14
+          },
+          "fp-120": {
+            "0xb0bb006": 101,
+            "0xbbb006": 52,
+            "0xbbbb006": 14
+          },
+          "fp-128": {
+            "0x66bbbb00": 167
+          },
+          "fp-144": {
+            "map_value(map=event_data_map,ks=4,vs=32536)": 167
+          },
+          "fp-152": {
+            "mmmm0": 167
+          },
+          "fp-160": {
+            "scalar(umin=1)": 167
+          },
+          "fp-168": {
+            "scalar(smin=0x80000000000000d0,smax=127)": 167
+          },
+          "fp-176": {
+            "scalar()": 167
+          },
+          "fp-184": {
+            "ctx()": 167
+          },
+          "fp-192": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 110,
+            "scalar()": 57
+          },
+          "fp-200": {
+            "map_value(map=bufs,ks=4,vs=32768)": 167
+          },
+          "fp-208": {
+            "mmmm0": 167
+          },
+          "fp-216": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 164,
+            "scalar(smin=-32,smax=0x7fffffffffffffdf)": 3
+          },
+          "fp-224": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 164,
+            "1": 3
+          },
+          "fp-232": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16379,var_off=(0x0; 0xffffffff))": 8,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 6,
+            "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 6,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 9,
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6,
+            "16384": 9,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff3011,smax32=16367,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff4010,smax32=16368,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff500f,smax32=16369,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff600e,smax32=16370,var_off=(0x0; 0xffffffff))": 10,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff700d,smax32=16371,var_off=(0x0; 0xffffffff))": 10,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-32756,smax32=16372,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-28661,smax32=16373,var_off=(0x0; 0xffffffff))": 9,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-24566,smax32=16374,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff1013,smax32=16365,var_off=(0x0; 0xffffffff))": 3,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff2012,smax32=16366,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-20471,smax32=16375,var_off=(0x0; 0xffffffff))": 11,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-16376,smax32=16376,var_off=(0x0; 0xffffffff))": 10,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-12281,smax32=16377,var_off=(0x0; 0xffffffff))": 7,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-8186,smax32=16378,var_off=(0x0; 0xffffffff))": 9
+          },
+          "fp-240": {
+            "scalar()": 96,
+            "0": 71
+          },
+          "fp-248": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 96,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 50,
+            "0": 21
+          },
+          "fp-256": {
+            "mmmm0": 94,
+            "scalar()": 28,
+            "????0": 18,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 10,
+            "-16": 6,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 8,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 3
+          },
+          "fp-264": {
+            "mmmm0": 49,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 76,
+            "????0": 12,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 19,
+            "-16": 3,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 5,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 3
+          },
+          "fp-272": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 140,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 6,
+            "scalar()": 9,
+            "????0": 9
+          },
+          "fp-280": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 143,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 6,
+            "mmmm0": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 3,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 3
+          },
+          "fp-288": {
+            "mmmm0": 146,
+            "scalar()": 18
+          }
+        },
+        "instruction": {
+          "R0": {
+            "rdonly_mem(sz=4)": 167
+          }
+        }
+      }
+    },
+    "18917": {
+      "counts": {
+        "instruction": 172
+      },
+      "instruction": "(05) goto pc-12",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "18918": {
+      "counts": {
+        "instruction": 34,
+        "snapshot": 25
+      },
+      "instruction": "(bf) r9 = r6",
+      "normalized_shapes": {
+        "instruction": 3,
+        "snapshot": 25
+      },
+      "alias_patterns": {
+        "[[\"R6:id\", \"R9:id\"]]": 24,
+        "[[\"R0:id\", \"fp-160:id\"]]": 6,
+        "[]": 9,
+        "[[\"R0:id\", \"fp-160:id\"], [\"R1:id\", \"R6:id\", \"fp-248:id\"], [\"R4:id\", \"fp-240:id\"]]": 9,
+        "[[\"R0:id\", \"fp-160:id\"], [\"R1:id\", \"R6:id\", \"fp-248:id\"]]": 6,
+        "[[\"R1:id\", \"R6:id\"], [\"fp-160:id\", \"fp-32:id\"]]": 3,
+        "[[\"R0:id\", \"fp-160:id\"], [\"R1:id\", \"R6:id\", \"fp-248:id\"], [\"R3:id\", \"R5:id\"], [\"R4:id\", \"fp-240:id\"]]": 1
+      },
+      "values": {
+        "instruction": {
+          "R6": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 11,
+            "0": 9,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 13
+          },
+          "R9": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 11,
+            "0": 9,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 13
+          }
+        },
+        "snapshot": {
+          "R0": {
+            "scalar(umin=1)": 25
+          },
+          "R1": {
+            "-16": 6,
+            "scalar(-16,umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 10,
+            "scalar(-16,smin=-16,smax=0x7fffffffffffffef)": 9
+          },
+          "R4": {
+            "0": 15,
+            "scalar()": 10
+          },
+          "R5": {
+            "scalar(smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 11,
+            "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))": 8,
+            "0": 6
+          },
+          "R6": {
+            "0": 6,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 10,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 9
+          },
+          "R7": {
+            "0": 18,
+            "scalar()": 4,
+            "scalar(smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 2,
+            "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))": 1
+          },
+          "R8": {
+            "0": 25
+          },
+          "R9": {
+            "scalar(smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 9,
+            "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))": 7,
+            "0": 7,
+            "scalar()": 2
+          },
+          "R10": {
+            "fp0": 25
+          },
+          "fp-8": {
+            "mmmmmmmm": 25
+          },
+          "fp-16": {
+            "scalar()": 14,
+            "scalar(smin=0x8000000000000018,umin=umin32=24)": 11
+          },
+          "fp-24": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 25
+          },
+          "fp-32": {
+            "scalar(umin=1)": 25
+          },
+          "fp-40": {
+            "0": 25
+          },
+          "fp-48": {
+            "map_value(map=proc_info_map,ks=4,vs=368)": 25
+          },
+          "fp-56": {
+            "map_value(map=config_map,ks=4,vs=272)": 25
+          },
+          "fp-64": {
+            "scalar()": 25
+          },
+          "fp-72": {
+            "mmmm0": 25
+          },
+          "fp-80": {
+            "0": 25
+          },
+          "fp-88": {
+            "0": 25
+          },
+          "fp-96": {
+            "0xbbbb": 25
+          },
+          "fp-104": {
+            "0xbbbbbabb": 25
+          },
+          "fp-112": {
+            "0xbb000b": 17,
+            "0xb0000": 7,
+            "0xbb0000": 1
+          },
+          "fp-120": {
+            "0xb0bb006": 13,
+            "0xbbb006": 11,
+            "0xbbbb006": 1
+          },
+          "fp-128": {
+            "0x66bbbb00": 25
+          },
+          "fp-144": {
+            "map_value(map=event_data_map,ks=4,vs=32536)": 25
+          },
+          "fp-152": {
+            "mmmm0": 25
+          },
+          "fp-160": {
+            "scalar(umin=1)": 25
+          },
+          "fp-168": {
+            "scalar(smin=0x80000000000000d0,smax=127)": 25
+          },
+          "fp-176": {
+            "scalar()": 25
+          },
+          "fp-184": {
+            "ctx()": 25
+          },
+          "fp-192": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 18,
+            "scalar()": 7
+          },
+          "fp-200": {
+            "map_value(map=bufs,ks=4,vs=32768)": 25
+          },
+          "fp-208": {
+            "mmmm0": 25
+          },
+          "fp-216": {
+            "6": 15,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 5,
+            "0": 3,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 2
+          },
+          "fp-224": {
+            "mmmm1": 15,
+            "mmmm0": 10
+          },
+          "fp-232": {
+            "mmmm0": 25
+          },
+          "fp-240": {
+            "????0": 15,
+            "scalar()": 10
+          },
+          "fp-248": {
+            "0": 6,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 10,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 6
+          },
+          "R2": {
+            "0": 3
+          },
+          "R3": {
+            "24": 6,
+            "scalar(+24,smin=0x8000000000000018,smax=-1,umin=0x8000000000000018,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 1
+          }
+        }
+      }
+    },
+    "18919": {
+      "counts": {
+        "instruction": 33,
+        "snapshot": 26,
+        "note": 1
+      },
+      "instruction": "(5d) if r7 != r5 goto pc+90",
+      "normalized_shapes": {
+        "snapshot": 4,
+        "instruction": 3
+      },
+      "alias_patterns": {
+        "[]": 32,
+        "[[\"R3:id\", \"R5:id\"]]": 1
+      },
+      "values": {
+        "snapshot": {
+          "R5": {
+            "0": 15,
+            "scalar(smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 5,
+            "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))": 6
+          },
+          "R7": {
+            "0": 23,
+            "scalar(umin=1)": 3
+          }
+        },
+        "instruction": {
+          "R5": {
+            "scalar(smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 5,
+            "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))": 2
+          },
+          "R7": {
+            "scalar(smax=-25,umin=0x8000000000000000,umax=0xffffffffffffffe7,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 5,
+            "scalar(smin=umin=0x7fffffffffffffe8,umax=0x7fffffffffffffff,smin32=-24,smax32=-1,umin32=0xffffffe8,var_off=(0x7fffffffffffffe0; 0x1f))": 2
+          },
+          "R3": {
+            "scalar(+24,smin=0x8000000000000018,smax=-1,umin=0x8000000000000018,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 1
+          }
+        }
+      }
+    },
+    "18920": {
+      "counts": {
+        "instruction": 15,
+        "snapshot": 3,
+        "note": 4
+      },
+      "instruction": "(1d) if r1 == r4 goto pc+89",
+      "normalized_shapes": {
+        "instruction": 2,
+        "snapshot": 1
+      },
+      "alias_patterns": {
+        "[[\"R1:id\", \"R9:id\"]]": 6,
+        "[[\"R1:id\", \"R9:id\", \"fp-248:id\"], [\"R4:id\", \"fp-240:id\"]]": 6,
+        "[]": 3
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "scalar(-16,smin=-16,smax=0x7fffffffffffffef,umin=1)": 6,
+            "scalar(-16,umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 6
+          },
+          "R4": {
+            "0": 6,
+            "scalar()": 6
+          },
+          "R9": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 6,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 6
+          },
+          "fp-240": {
+            "scalar()": 6
+          },
+          "fp-248": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 6
+          }
+        },
+        "snapshot": {
+          "R1": {
+            "-16": 3
+          },
+          "R4": {
+            "0": 3
+          }
+        }
+      }
+    },
+    "18921": {
+      "counts": {
+        "instruction": 15
+      },
+      "instruction": "(b4) w6 = 0",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 15
+      },
+      "values": {
+        "instruction": {
+          "R6": {
+            "0": 15
+          }
+        }
+      }
+    },
+    "18922": {
+      "counts": {
+        "instruction": 15
+      },
+      "instruction": "(bf) r3 = r9",
+      "normalized_shapes": {
+        "instruction": 3
+      },
+      "alias_patterns": {
+        "[[\"R3:id\", \"R9:id\"]]": 12,
+        "[]": 3
+      },
+      "values": {
+        "instruction": {
+          "R3": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 6,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 6,
+            "0": 3
+          },
+          "R9": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 6,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 6,
+            "0": 3
+          }
+        }
+      }
+    },
+    "18923": {
+      "counts": {
+        "instruction": 15
+      },
+      "instruction": "(07) r3 += 8",
+      "normalized_shapes": {
+        "instruction": 3
+      },
+      "alias_patterns": {
+        "[]": 15
+      },
+      "values": {
+        "instruction": {
+          "R3": {
+            "scalar(+8,umin=8,umax=0x8000000000000007)": 6,
+            "scalar(+8,smin=0x8000000000000008,smax=7)": 6,
+            "8": 3
+          }
+        }
+      }
+    },
+    "18924": {
+      "counts": {
+        "instruction": 15
+      },
+      "instruction": "(b4) w1 = 0",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 15
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "0": 15
+          }
+        }
+      }
+    },
+    "18925": {
+      "counts": {
+        "instruction": 15
+      },
+      "instruction": "(63) *(u32 *)(r10 -72) = r1",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 15
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "0": 15
+          },
+          "R10": {
+            "fp0": 15
+          },
+          "fp-72": {
+            "mmmm0": 15
+          }
+        }
+      }
+    },
+    "23094": {
+      "counts": {
+        "instruction": 77
+      },
+      "instruction": "(85) call bpf_probe_read_kernel#113",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "23095": {
+      "counts": {
+        "snapshot": 77,
+        "instruction": 77
+      },
+      "instruction": "(71) r1 = *(u8 *)(r10 -136)",
+      "normalized_shapes": {
+        "snapshot": 1,
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 154
+      },
+      "values": {
+        "snapshot": {
+          "R0": {
+            "scalar()": 77
+          },
+          "fp-136": {
+            "???????m": 77
+          }
+        },
+        "instruction": {
+          "R1": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))": 77
+          },
+          "R10": {
+            "fp0": 77
+          },
+          "fp-136": {
+            "???????m": 77
+          }
+        }
+      }
+    },
+    "23096": {
+      "counts": {
+        "instruction": 230,
+        "snapshot": 153
+      },
+      "instruction": "(79) r2 = *(u64 *)(r10 -280)",
+      "normalized_shapes": {
+        "instruction": 4,
+        "snapshot": 153
+      },
+      "alias_patterns": {
+        "[]": 230,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R3:id\", \"fp-264:id\"]]": 153
+      },
+      "values": {
+        "instruction": {
+          "R2": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 176,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 18
+          },
+          "R10": {
+            "fp0": 230
+          },
+          "fp-280": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 176,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 18
+          }
+        },
+        "snapshot": {
+          "R0": {
+            "rdonly_mem(sz=4)": 153
+          },
+          "R1": {
+            "0": 153
+          },
+          "R2": {
+            "scalar(umin=1)": 77,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 76
+          },
+          "R3": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 153
+          },
+          "R6": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))": 153
+          },
+          "R7": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 153
+          },
+          "R8": {
+            "0": 153
+          },
+          "R9": {
+            "scalar()": 153
+          },
+          "R10": {
+            "fp0": 153
+          },
+          "fp-8": {
+            "iter_num(state=active,depth=1)": 153
+          },
+          "fp-16": {
+            "scalar()": 103,
+            "scalar(smin=0x8000000000000018,umin=umin32=24)": 50
+          },
+          "fp-24": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 153
+          },
+          "fp-32": {
+            "scalar(umin=1)": 153
+          },
+          "fp-40": {
+            "scalar()": 123,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 12,
+            "-16": 6,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 12
+          },
+          "fp-48": {
+            "map_value(map=proc_info_map,ks=4,vs=368)": 153
+          },
+          "fp-56": {
+            "map_value(map=config_map,ks=4,vs=272)": 153
+          },
+          "fp-64": {
+            "scalar()": 153
+          },
+          "fp-72": {
+            "mmmm0": 153
+          },
+          "fp-80": {
+            "0": 153
+          },
+          "fp-88": {
+            "0": 153
+          },
+          "fp-96": {
+            "0xbbbb": 153
+          },
+          "fp-104": {
+            "0xbbbbbabb": 153
+          },
+          "fp-112": {
+            "0xbb000b": 88,
+            "0xb0000": 50,
+            "0xbb0000": 15
+          },
+          "fp-120": {
+            "0xb0bb006": 88,
+            "0xbbb006": 50,
+            "0xbbbb006": 15
+          },
+          "fp-128": {
+            "0x66bbbb00": 153
+          },
+          "fp-144": {
+            "map_value(map=event_data_map,ks=4,vs=32536)": 153
+          },
+          "fp-152": {
+            "mmmm0": 153
+          },
+          "fp-160": {
+            "mmmm0": 153
+          },
+          "fp-168": {
+            "scalar(smin=0x80000000000000d0,smax=127)": 153
+          },
+          "fp-176": {
+            "scalar()": 153
+          },
+          "fp-184": {
+            "ctx()": 153
+          },
+          "fp-192": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 103,
+            "scalar()": 50
+          },
+          "fp-200": {
+            "map_value(map=bufs,ks=4,vs=32768)": 153
+          },
+          "fp-208": {
+            "mmmm0": 153
+          },
+          "fp-216": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 153
+          },
+          "fp-224": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 153
+          },
+          "fp-232": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-8186,smax32=16378,var_off=(0x0; 0xffffffff))": 14,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16379,var_off=(0x0; 0xffffffff))": 13,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 12,
+            "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 12,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 12,
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 12,
+            "16384": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-20471,smax32=16375,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-24566,smax32=16374,var_off=(0x0; 0xffffffff))": 18,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-16376,smax32=16376,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-12281,smax32=16377,var_off=(0x0; 0xffffffff))": 12
+          },
+          "fp-240": {
+            "0": 80,
+            "scalar()": 73
+          },
+          "fp-248": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 74,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 73,
+            "0": 6
+          },
+          "fp-256": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 153
+          },
+          "fp-264": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 153
+          },
+          "fp-272": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 117,
+            "scalar()": 12,
+            "????0": 12
+          },
+          "fp-280": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 117,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 12
+          },
+          "fp-288": {
+            "mmmm0": 117,
+            "scalar()": 24
+          }
+        }
+      }
+    },
+    "23097": {
+      "counts": {
+        "instruction": 230
+      },
+      "instruction": "(0f) r2 += r6",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "23098": {
+      "counts": {
+        "snapshot": 230,
+        "instruction": 230
+      },
+      "instruction": "(57) r1 &= 255",
+      "normalized_shapes": {
+        "snapshot": 4,
+        "instruction": 2
+      },
+      "alias_patterns": {
+        "[]": 460
+      },
+      "values": {
+        "snapshot": {
+          "R2": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))": 176,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20474,var_off=(0x0; 0x7fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=20475,var_off=(0x0; 0x7fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))": 18
+          },
+          "R6": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))": 230
+          }
+        },
+        "instruction": {
+          "R1": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))": 77,
+            "0": 153
+          }
+        }
+      }
+    },
+    "23099": {
+      "counts": {
+        "instruction": 230
+      },
+      "instruction": "(73) *(u8 *)(r2 +0) = r1",
+      "normalized_shapes": {
+        "instruction": 8
+      },
+      "alias_patterns": {
+        "[]": 230
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))": 77,
+            "0": 153
+          },
+          "R2": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))": 176,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20474,var_off=(0x0; 0x7fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=20475,var_off=(0x0; 0x7fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))": 18
+          }
+        }
+      }
+    },
+    "23100": {
+      "counts": {
+        "instruction": 230,
+        "snapshot": 153
+      },
+      "instruction": "(55) if r1 != 0x0 goto pc+6",
+      "normalized_shapes": {
+        "instruction": 1,
+        "snapshot": 1
+      },
+      "alias_patterns": {
+        "[]": 230
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "0": 77
+          }
+        },
+        "snapshot": {
+          "R1": {
+            "0": 153
+          }
+        }
+      }
+    },
+    "23101": {
+      "counts": {
+        "instruction": 230
+      },
+      "instruction": "(bf) r1 = r10",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 230
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "fp0": 230
+          },
+          "R10": {
+            "fp0": 230
+          }
+        }
+      }
+    },
+    "23102": {
+      "counts": {
+        "instruction": 230
+      },
+      "instruction": "(07) r1 += -8",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 229
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "fp-8": 229
+          }
+        }
+      }
+    },
+    "23103": {
+      "counts": {
+        "instruction": 229
+      },
+      "instruction": "(85) call bpf_iter_num_destroy#69612",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "23104": {
+      "counts": {
+        "instruction": 77,
+        "note": 152
+      },
+      "instruction": "(07) r6 += 1",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 77
+      },
+      "values": {
+        "instruction": {
+          "R6": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 77
+          }
+        }
+      }
+    },
+    "23105": {
+      "counts": {
+        "instruction": 77
+      },
+      "instruction": "(7b) *(u64 *)(r10 -224) = r6",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[[\"R6:id\", \"fp-224:id\"]]": 77
+      },
+      "values": {
+        "instruction": {
+          "R6": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 77
+          },
+          "R10": {
+            "fp0": 77
+          },
+          "fp-224": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 77
+          }
+        }
+      }
+    },
+    "23106": {
+      "counts": {
+        "instruction": 77
+      },
+      "instruction": "(05) goto pc+12",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "23107": {
+      "counts": {
+        "instruction": 154,
+        "snapshot": 77
+      },
+      "instruction": "(bf) r1 = r10",
+      "normalized_shapes": {
+        "instruction": 1,
+        "snapshot": 77
+      },
+      "alias_patterns": {
+        "[]": 231
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "fp0": 154
+          },
+          "R10": {
+            "fp0": 154
+          }
+        },
+        "snapshot": {
+          "R0": {
+            "scalar()": 77
+          },
+          "R1": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))": 77
+          },
+          "R2": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))": 59,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20474,var_off=(0x0; 0x7fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=20475,var_off=(0x0; 0x7fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))": 6
+          },
+          "R6": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))": 77
+          },
+          "R7": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 77
+          },
+          "R8": {
+            "0": 77
+          },
+          "R9": {
+            "scalar()": 77
+          },
+          "R10": {
+            "fp0": 77
+          },
+          "fp-8": {
+            "iter_num(state=active,depth=1)": 77
+          },
+          "fp-16": {
+            "scalar()": 52,
+            "scalar(smin=0x8000000000000018,umin=umin32=24)": 25
+          },
+          "fp-24": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 77
+          },
+          "fp-32": {
+            "scalar(umin=1)": 77
+          },
+          "fp-40": {
+            "scalar()": 62,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 6,
+            "-16": 3,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 6
+          },
+          "fp-48": {
+            "map_value(map=proc_info_map,ks=4,vs=368)": 77
+          },
+          "fp-56": {
+            "map_value(map=config_map,ks=4,vs=272)": 77
+          },
+          "fp-64": {
+            "scalar()": 77
+          },
+          "fp-72": {
+            "mmmm0": 77
+          },
+          "fp-80": {
+            "0": 77
+          },
+          "fp-88": {
+            "0": 77
+          },
+          "fp-96": {
+            "0xbbbb": 77
+          },
+          "fp-104": {
+            "0xbbbbbabb": 77
+          },
+          "fp-112": {
+            "0xbb000b": 44,
+            "0xb0000": 25,
+            "0xbb0000": 8
+          },
+          "fp-120": {
+            "0xb0bb006": 44,
+            "0xbbb006": 25,
+            "0xbbbb006": 8
+          },
+          "fp-128": {
+            "0x66bbbb00": 77
+          },
+          "fp-136": {
+            "???????m": 77
+          },
+          "fp-144": {
+            "map_value(map=event_data_map,ks=4,vs=32536)": 77
+          },
+          "fp-152": {
+            "mmmm0": 77
+          },
+          "fp-160": {
+            "mmmm0": 77
+          },
+          "fp-168": {
+            "scalar(smin=0x80000000000000d0,smax=127)": 77
+          },
+          "fp-176": {
+            "scalar()": 77
+          },
+          "fp-184": {
+            "ctx()": 77
+          },
+          "fp-192": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 52,
+            "scalar()": 25
+          },
+          "fp-200": {
+            "map_value(map=bufs,ks=4,vs=32768)": 77
+          },
+          "fp-208": {
+            "mmmm0": 77
+          },
+          "fp-216": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 77
+          },
+          "fp-224": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 77
+          },
+          "fp-232": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-8186,smax32=16378,var_off=(0x0; 0xffffffff))": 7,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16379,var_off=(0x0; 0xffffffff))": 7,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 6,
+            "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 6,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6,
+            "16384": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-20471,smax32=16375,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-24566,smax32=16374,var_off=(0x0; 0xffffffff))": 9,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-16376,smax32=16376,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-12281,smax32=16377,var_off=(0x0; 0xffffffff))": 6
+          },
+          "fp-240": {
+            "0": 40,
+            "scalar()": 37
+          },
+          "fp-248": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 37,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 37,
+            "0": 3
+          },
+          "fp-256": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 77
+          },
+          "fp-264": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 77
+          },
+          "fp-272": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 59,
+            "scalar()": 6,
+            "????0": 6
+          },
+          "fp-280": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 59,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6
+          },
+          "fp-288": {
+            "mmmm0": 59,
+            "scalar()": 12
+          }
+        }
+      }
+    },
+    "23108": {
+      "counts": {
+        "instruction": 154
+      },
+      "instruction": "(07) r1 += -8",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "23109": {
+      "counts": {
+        "snapshot": 77,
+        "instruction": 77,
+        "note": 77
+      },
+      "instruction": "(85) call bpf_iter_num_next#69615",
+      "normalized_shapes": {
+        "snapshot": 1,
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 154
+      },
+      "values": {
+        "snapshot": {
+          "R1": {
+            "fp-8": 77
+          }
+        },
+        "instruction": {
+          "R0": {
+            "0": 77
+          },
+          "fp-8": {
+            "iter_num(state=drained,depth=0)": 77
+          }
+        }
+      }
+    },
+    "23110": {
+      "counts": {
+        "instruction": 154,
+        "snapshot": 154
+      },
+      "instruction": "(55) if r0 != 0x0 goto pc-35",
+      "normalized_shapes": {
+        "snapshot": 78,
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 154,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"], [\"R6:id\", \"fp-224:id\"]]": 77
+      },
+      "values": {
+        "snapshot": {
+          "R0": {
+            "0": 77,
+            "rdonly_mem(sz=4)": 77
+          },
+          "R6": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 77
+          },
+          "R7": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 77
+          },
+          "R8": {
+            "0": 77
+          },
+          "R9": {
+            "scalar()": 77
+          },
+          "R10": {
+            "fp0": 77
+          },
+          "fp-8": {
+            "iter_num(state=active,depth=1)": 77
+          },
+          "fp-16": {
+            "scalar()": 52,
+            "scalar(smin=0x8000000000000018,umin=umin32=24)": 25
+          },
+          "fp-24": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 77
+          },
+          "fp-32": {
+            "scalar(umin=1)": 77
+          },
+          "fp-40": {
+            "scalar()": 62,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 6,
+            "-16": 3,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 6
+          },
+          "fp-48": {
+            "map_value(map=proc_info_map,ks=4,vs=368)": 77
+          },
+          "fp-56": {
+            "map_value(map=config_map,ks=4,vs=272)": 77
+          },
+          "fp-64": {
+            "scalar()": 77
+          },
+          "fp-72": {
+            "mmmm0": 77
+          },
+          "fp-80": {
+            "0": 77
+          },
+          "fp-88": {
+            "0": 77
+          },
+          "fp-96": {
+            "0xbbbb": 77
+          },
+          "fp-104": {
+            "0xbbbbbabb": 77
+          },
+          "fp-112": {
+            "0xbb000b": 44,
+            "0xb0000": 25,
+            "0xbb0000": 8
+          },
+          "fp-120": {
+            "0xb0bb006": 44,
+            "0xbbb006": 25,
+            "0xbbbb006": 8
+          },
+          "fp-128": {
+            "0x66bbbb00": 77
+          },
+          "fp-144": {
+            "map_value(map=event_data_map,ks=4,vs=32536)": 77
+          },
+          "fp-152": {
+            "mmmm0": 77
+          },
+          "fp-160": {
+            "mmmm0": 77
+          },
+          "fp-168": {
+            "scalar(smin=0x80000000000000d0,smax=127)": 77
+          },
+          "fp-176": {
+            "scalar()": 77
+          },
+          "fp-184": {
+            "ctx()": 77
+          },
+          "fp-192": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 52,
+            "scalar()": 25
+          },
+          "fp-200": {
+            "map_value(map=bufs,ks=4,vs=32768)": 77
+          },
+          "fp-208": {
+            "mmmm0": 77
+          },
+          "fp-216": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 77
+          },
+          "fp-224": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 77
+          },
+          "fp-232": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-8186,smax32=16378,var_off=(0x0; 0xffffffff))": 7,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16379,var_off=(0x0; 0xffffffff))": 7,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 6,
+            "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 6,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6,
+            "16384": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-20471,smax32=16375,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-24566,smax32=16374,var_off=(0x0; 0xffffffff))": 9,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-16376,smax32=16376,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-12281,smax32=16377,var_off=(0x0; 0xffffffff))": 6
+          },
+          "fp-240": {
+            "0": 40,
+            "scalar()": 37
+          },
+          "fp-248": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 37,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 37,
+            "0": 3
+          },
+          "fp-256": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 77
+          },
+          "fp-264": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 77
+          },
+          "fp-272": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 59,
+            "scalar()": 6,
+            "????0": 6
+          },
+          "fp-280": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 59,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6
+          },
+          "fp-288": {
+            "mmmm0": 59,
+            "scalar()": 12
+          }
+        },
+        "instruction": {
+          "R0": {
+            "rdonly_mem(sz=4)": 77
+          }
+        }
+      }
+    },
+    "23111": {
+      "counts": {
+        "instruction": 153,
+        "snapshot": 76
+      },
+      "instruction": "(bf) r1 = r10",
+      "normalized_shapes": {
+        "instruction": 1,
+        "snapshot": 76
+      },
+      "alias_patterns": {
+        "[]": 153,
+        "[[\"R0:ref_obj_id\", \"fp-8:ref_id\"]]": 76
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "fp0": 153
+          },
+          "R10": {
+            "fp0": 153
+          }
+        },
+        "snapshot": {
+          "R0": {
+            "rdonly_mem(sz=4)": 76
+          },
+          "R6": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))": 76
+          },
+          "R7": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))": 76
+          },
+          "R8": {
+            "0": 76
+          },
+          "R9": {
+            "scalar()": 76
+          },
+          "R10": {
+            "fp0": 76
+          },
+          "fp-8": {
+            "iter_num(state=active,depth=1)": 76
+          },
+          "fp-16": {
+            "scalar()": 51,
+            "scalar(smin=0x8000000000000018,umin=umin32=24)": 25
+          },
+          "fp-24": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 76
+          },
+          "fp-32": {
+            "scalar(umin=1)": 76
+          },
+          "fp-40": {
+            "scalar()": 61,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 6,
+            "-16": 3,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 6
+          },
+          "fp-48": {
+            "map_value(map=proc_info_map,ks=4,vs=368)": 76
+          },
+          "fp-56": {
+            "map_value(map=config_map,ks=4,vs=272)": 76
+          },
+          "fp-64": {
+            "scalar()": 76
+          },
+          "fp-72": {
+            "mmmm0": 76
+          },
+          "fp-80": {
+            "0": 76
+          },
+          "fp-88": {
+            "0": 76
+          },
+          "fp-96": {
+            "0xbbbb": 76
+          },
+          "fp-104": {
+            "0xbbbbbabb": 76
+          },
+          "fp-112": {
+            "0xbb000b": 44,
+            "0xb0000": 25,
+            "0xbb0000": 7
+          },
+          "fp-120": {
+            "0xb0bb006": 44,
+            "0xbbb006": 25,
+            "0xbbbb006": 7
+          },
+          "fp-128": {
+            "0x66bbbb00": 76
+          },
+          "fp-144": {
+            "map_value(map=event_data_map,ks=4,vs=32536)": 76
+          },
+          "fp-152": {
+            "mmmm0": 76
+          },
+          "fp-160": {
+            "mmmm0": 76
+          },
+          "fp-168": {
+            "scalar(smin=0x80000000000000d0,smax=127)": 76
+          },
+          "fp-176": {
+            "scalar()": 76
+          },
+          "fp-184": {
+            "ctx()": 76
+          },
+          "fp-192": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 51,
+            "scalar()": 25
+          },
+          "fp-200": {
+            "map_value(map=bufs,ks=4,vs=32768)": 76
+          },
+          "fp-208": {
+            "mmmm0": 76
+          },
+          "fp-216": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 76
+          },
+          "fp-224": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 76
+          },
+          "fp-232": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-8186,smax32=16378,var_off=(0x0; 0xffffffff))": 7,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16379,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 6,
+            "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 6,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6,
+            "16384": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-20471,smax32=16375,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-24566,smax32=16374,var_off=(0x0; 0xffffffff))": 9,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-16376,smax32=16376,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-12281,smax32=16377,var_off=(0x0; 0xffffffff))": 6
+          },
+          "fp-240": {
+            "0": 40,
+            "scalar()": 36
+          },
+          "fp-248": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 37,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 36,
+            "0": 3
+          },
+          "fp-256": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 76
+          },
+          "fp-264": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 76
+          },
+          "fp-272": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 58,
+            "scalar()": 6,
+            "????0": 6
+          },
+          "fp-280": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 58,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6
+          },
+          "fp-288": {
+            "mmmm0": 58,
+            "scalar()": 12
+          }
+        }
+      }
+    },
+    "23112": {
+      "counts": {
+        "instruction": 153
+      },
+      "instruction": "(07) r1 += -8",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 153
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "fp-8": 153
+          }
+        }
+      }
+    },
+    "23113": {
+      "counts": {
+        "instruction": 153
+      },
+      "instruction": "(85) call bpf_iter_num_destroy#69612",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "23114": {
+      "counts": {
+        "instruction": 153
+      },
+      "instruction": "(79) r2 = *(u64 *)(r10 -280)",
+      "normalized_shapes": {
+        "instruction": 4
+      },
+      "alias_patterns": {
+        "[]": 153
+      },
+      "values": {
+        "instruction": {
+          "R2": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 117,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 12
+          },
+          "R10": {
+            "fp0": 153
+          },
+          "fp-280": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 117,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 12
+          }
+        }
+      }
+    },
+    "23115": {
+      "counts": {
+        "instruction": 153
+      },
+      "instruction": "(79) r1 = *(u64 *)(r10 -256)",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[[\"R1:id\", \"fp-256:id\"]]": 153
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 153
+          },
+          "R10": {
+            "fp0": 153
+          },
+          "fp-256": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 153
+          }
+        }
+      }
+    },
+    "23116": {
+      "counts": {
+        "instruction": 153
+      },
+      "instruction": "(0f) r2 += r1",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "23117": {
+      "counts": {
+        "snapshot": 153,
+        "instruction": 153
+      },
+      "instruction": "(b7) r1 = 0",
+      "normalized_shapes": {
+        "snapshot": 4,
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 306
+      },
+      "values": {
+        "snapshot": {
+          "R1": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 153
+          },
+          "R2": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 117,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20475,var_off=(0x0; 0x7fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 12
+          }
+        },
+        "instruction": {
+          "R1": {
+            "0": 153
+          }
+        }
+      }
+    },
+    "23118": {
+      "counts": {
+        "instruction": 153
+      },
+      "instruction": "(73) *(u8 *)(r2 +0) = r1",
+      "normalized_shapes": {
+        "instruction": 4
+      },
+      "alias_patterns": {
+        "[]": 77
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "0": 77
+          },
+          "R2": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 59,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20475,var_off=(0x0; 0x7fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 6
+          }
+        }
+      }
+    },
+    "23119": {
+      "counts": {
+        "instruction": 77,
+        "note": 153
+      },
+      "instruction": "(b4) w1 = 1",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 77
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "1": 77
+          }
+        }
+      }
+    },
+    "26030": {
+      "counts": {
+        "instruction": 125
+      },
+      "instruction": "(b4) w3 = 4094",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 125
+      },
+      "values": {
+        "instruction": {
+          "R3": {
+            "4094": 125
+          }
+        }
+      }
+    },
+    "26031": {
+      "counts": {
+        "instruction": 125
+      },
+      "instruction": "(85) call bpf_iter_num_new#69614",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 125
+      },
+      "values": {
+        "instruction": {
+          "R0": {
+            "scalar()": 125
+          },
+          "fp-8": {
+            "iter_num(state=active,depth=0)": 125
+          }
+        }
+      }
+    },
+    "26032": {
+      "counts": {
+        "instruction": 125
+      },
+      "instruction": "(54) w8 &= 255",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 125
+      },
+      "values": {
+        "instruction": {
+          "R8": {
+            "0": 125
+          }
+        }
+      }
+    },
+    "26033": {
+      "counts": {
+        "instruction": 125
+      },
+      "instruction": "(05) goto pc+61",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "26034": {
+      "counts": {
+        "snapshot": 630,
+        "instruction": 630
+      },
+      "instruction": "(79) r1 = *(u64 *)(r10 -128)",
+      "normalized_shapes": {
+        "snapshot": 551,
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[[\"R1:id\", \"fp-264:id\"], [\"R7:id\", \"fp-224:id\"]]": 323,
+        "[]": 630,
+        "[[\"R7:id\", \"fp-224:id\"]]": 203,
+        "[[\"R1:id\", \"fp-40:id\"], [\"R7:id\", \"fp-224:id\"]]": 71,
+        "[[\"R0:id\", \"fp-160:id\", \"fp-32:id\"], [\"R1:id\", \"fp-272:id\"], [\"R8:id\", \"fp-224:id\"]]": 15,
+        "[[\"R0:id\", \"fp-160:id\"], [\"R1:id\", \"fp-272:id\"], [\"R8:id\", \"fp-224:id\"]]": 18
+      },
+      "values": {
+        "snapshot": {
+          "R0": {
+            "scalar()": 597,
+            "scalar(umin=1)": 33
+          },
+          "R1": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 427,
+            "map_value(map=bufs,ks=4,vs=32768)": 203
+          },
+          "R2": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 471,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 42,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 42,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 42
+          },
+          "R6": {
+            "scalar(smin=0x8000000000000008,smax=7)": 630
+          },
+          "R7": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 597,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 6,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 9
+          },
+          "R8": {
+            "scalar()": 198,
+            "0": 254,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 145,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 33
+          },
+          "R9": {
+            "0": 343,
+            "scalar()": 229,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 58
+          },
+          "R10": {
+            "fp0": 630
+          },
+          "fp-8": {
+            "mmmmmmmm": 630
+          },
+          "fp-16": {
+            "scalar()": 423,
+            "scalar(smin=0x8000000000000018,umin=umin32=24)": 207
+          },
+          "fp-24": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 630
+          },
+          "fp-32": {
+            "scalar(umin=1)": 630
+          },
+          "fp-40": {
+            "scalar()": 381,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 71,
+            "mmmm0": 103,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 30,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 30,
+            "-16": 15
+          },
+          "fp-48": {
+            "map_value(map=proc_info_map,ks=4,vs=368)": 630
+          },
+          "fp-56": {
+            "map_value(map=config_map,ks=4,vs=272)": 630
+          },
+          "fp-64": {
+            "scalar()": 630
+          },
+          "fp-72": {
+            "mmmm0": 630
+          },
+          "fp-80": {
+            "0": 630
+          },
+          "fp-88": {
+            "0": 630
+          },
+          "fp-96": {
+            "0xbbbb": 630
+          },
+          "fp-104": {
+            "0xbbbbbabb": 630
+          },
+          "fp-112": {
+            "0xbb000b": 355,
+            "0xb0000": 207,
+            "0xbb0000": 68
+          },
+          "fp-120": {
+            "0xb0bb006": 355,
+            "0xbbb006": 207,
+            "0xbbbb006": 68
+          },
+          "fp-128": {
+            "0x66bbbb00": 630
+          },
+          "fp-144": {
+            "map_value(map=event_data_map,ks=4,vs=32536)": 630
+          },
+          "fp-152": {
+            "mmmm0": 585,
+            "scalar()": 45
+          },
+          "fp-160": {
+            "mmmm0": 494,
+            "scalar()": 88,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 6,
+            "scalar(umin=1)": 33,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 6,
+            "-16": 3
+          },
+          "fp-168": {
+            "scalar(smin=0x80000000000000d0,smax=127)": 630
+          },
+          "fp-176": {
+            "scalar()": 630
+          },
+          "fp-184": {
+            "ctx()": 630
+          },
+          "fp-192": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 423,
+            "scalar()": 207
+          },
+          "fp-200": {
+            "map_value(map=bufs,ks=4,vs=32768)": 630
+          },
+          "fp-208": {
+            "mmmm0": 630
+          },
+          "fp-216": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 630
+          },
+          "fp-224": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 630
+          },
+          "fp-232": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-8186,smax32=16378,var_off=(0x0; 0xffffffff))": 49,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16379,var_off=(0x0; 0xffffffff))": 47,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 48,
+            "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 51,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 54,
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 48,
+            "16384": 48,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff4010,smax32=16368,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff500f,smax32=16369,var_off=(0x0; 0xffffffff))": 21,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff600e,smax32=16370,var_off=(0x0; 0xffffffff))": 18,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff700d,smax32=16371,var_off=(0x0; 0xffffffff))": 27,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-32756,smax32=16372,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-28661,smax32=16373,var_off=(0x0; 0xffffffff))": 33,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-24566,smax32=16374,var_off=(0x0; 0xffffffff))": 30,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-20471,smax32=16375,var_off=(0x0; 0xffffffff))": 36,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-16376,smax32=16376,var_off=(0x0; 0xffffffff))": 36,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff3011,smax32=16367,var_off=(0x0; 0xffffffff))": 9,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-12281,smax32=16377,var_off=(0x0; 0xffffffff))": 39
+          },
+          "fp-240": {
+            "scalar()": 304,
+            "0": 326
+          },
+          "fp-248": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 304,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 302,
+            "0": 24
+          },
+          "fp-256": {
+            "mmmm0": 439,
+            "scalar()": 143,
+            "????0": 33,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 6,
+            "-16": 3,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 6
+          },
+          "fp-264": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 323,
+            "scalar()": 105,
+            "mmmm0": 94,
+            "????0": 42,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 39,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 6,
+            "-16": 3,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 18
+          },
+          "fp-272": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 471,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 33,
+            "scalar()": 42,
+            "????0": 42
+          },
+          "fp-280": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 480,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 54,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 48,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 48
+          },
+          "fp-288": {
+            "mmmm0": 498,
+            "scalar()": 84,
+            "????0": 6
+          }
+        },
+        "instruction": {
+          "R1": {
+            "0x66bbbb00": 630
+          },
+          "R10": {
+            "fp0": 630
+          },
+          "fp-128": {
+            "0x66bbbb00": 630
+          }
+        }
+      }
+    },
+    "26035": {
+      "counts": {
+        "instruction": 630
+      },
+      "instruction": "(74) w1 >>= 20",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 630
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "1643": 630
+          }
+        }
+      }
+    },
+    "26036": {
+      "counts": {
+        "instruction": 630
+      },
+      "instruction": "(54) w1 &= 15",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 630
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "11": 630
+          }
+        }
+      }
+    },
+    "26037": {
+      "counts": {
+        "instruction": 630,
+        "snapshot": 630
+      },
+      "instruction": "(16) if w1 == 0xb goto pc+6",
+      "normalized_shapes": {
+        "snapshot": 1
+      },
+      "alias_patterns": {
+        "[]": 630
+      },
+      "values": {
+        "snapshot": {
+          "R1": {
+            "11": 630
+          }
+        }
+      }
+    },
+    "26044": {
+      "counts": {
+        "note": 449,
+        "instruction": 181
+      },
+      "instruction": "(79) r0 = *(u64 *)(r10 -32)",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[[\"R0:id\", \"fp-32:id\"]]": 181
+      },
+      "values": {
+        "instruction": {
+          "R0": {
+            "scalar(umin=1)": 181
+          },
+          "R10": {
+            "fp0": 181
+          },
+          "fp-32": {
+            "scalar(umin=1)": 181
+          }
+        }
+      }
+    },
+    "26045": {
+      "counts": {
+        "instruction": 181
+      },
+      "instruction": "(b4) w2 = 0",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 181
+      },
+      "values": {
+        "instruction": {
+          "R2": {
+            "0": 181
+          }
+        }
+      }
+    },
+    "26046": {
+      "counts": {
+        "instruction": 181
+      },
+      "instruction": "(63) *(u32 *)(r10 -152) = r2",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 181
+      },
+      "values": {
+        "instruction": {
+          "R2": {
+            "0": 181
+          },
+          "R10": {
+            "fp0": 181
+          },
+          "fp-152": {
+            "mmmm0": 181
+          }
+        }
+      }
+    },
+    "26047": {
+      "counts": {
+        "instruction": 181,
+        "snapshot": 181
+      },
+      "instruction": "(16) if w1 == 0xc goto pc+1",
+      "normalized_shapes": {
+        "snapshot": 1
+      },
+      "alias_patterns": {
+        "[]": 181
+      },
+      "values": {
+        "snapshot": {
+          "R1": {
+            "11": 181
+          }
+        }
+      }
+    },
+    "26048": {
+      "counts": {
+        "instruction": 181
+      },
+      "instruction": "(bc) w2 = w1",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 181
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "11": 181
+          },
+          "R2": {
+            "11": 181
+          }
+        }
+      }
+    },
+    "26049": {
+      "counts": {
+        "instruction": 181,
+        "snapshot": 181
+      },
+      "instruction": "(16) if w1 == 0xb goto pc+1",
+      "normalized_shapes": {
+        "snapshot": 1
+      },
+      "alias_patterns": {
+        "[]": 181
+      },
+      "values": {
+        "snapshot": {
+          "R1": {
+            "11": 181
+          }
+        }
+      }
+    },
+    "26546": {
+      "counts": {
+        "instruction": 131
+      },
+      "instruction": "(b4) w3 = 4094",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 131
+      },
+      "values": {
+        "instruction": {
+          "R3": {
+            "4094": 131
+          }
+        }
+      }
+    },
+    "26547": {
+      "counts": {
+        "instruction": 131
+      },
+      "instruction": "(85) call bpf_iter_num_new#69614",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 131
+      },
+      "values": {
+        "instruction": {
+          "R0": {
+            "scalar()": 131
+          },
+          "fp-8": {
+            "iter_num(state=active,depth=0)": 131
+          }
+        }
+      }
+    },
+    "26548": {
+      "counts": {
+        "instruction": 131
+      },
+      "instruction": "(54) w9 &= 255",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 131
+      },
+      "values": {
+        "instruction": {
+          "R9": {
+            "0": 131
+          }
+        }
+      }
+    },
+    "26549": {
+      "counts": {
+        "instruction": 131
+      },
+      "instruction": "(05) goto pc+57",
+      "normalized_shapes": {},
+      "alias_patterns": {},
+      "values": {}
+    },
+    "26550": {
+      "counts": {
+        "snapshot": 679,
+        "instruction": 679
+      },
+      "instruction": "(79) r1 = *(u64 *)(r10 -128)",
+      "normalized_shapes": {
+        "snapshot": 594,
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[[\"R1:id\", \"fp-264:id\"], [\"R6:id\", \"fp-224:id\"]]": 354,
+        "[]": 679,
+        "[[\"R1:id\", \"fp-264:id\"], [\"R8:id\", \"fp-224:id\"]]": 131,
+        "[[\"R1:id\", \"fp-256:id\"], [\"R6:id\", \"fp-224:id\"]]": 103,
+        "[[\"R8:id\", \"fp-224:id\"]]": 52,
+        "[[\"R9:id\", \"fp-224:id\"]]": 39
+      },
+      "values": {
+        "snapshot": {
+          "R0": {
+            "scalar()": 679
+          },
+          "R1": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 588,
+            "map_value(map=bufs,ks=4,vs=32768)": 91
+          },
+          "R2": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 535,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 48,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 48,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 48
+          },
+          "R6": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 457,
+            "scalar()": 131,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 91
+          },
+          "R7": {
+            "scalar(smin=0x8000000000000008,smax=7)": 679
+          },
+          "R8": {
+            "scalar()": 278,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 183,
+            "0": 218
+          },
+          "R9": {
+            "0": 461,
+            "scalar()": 179,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 39
+          },
+          "R10": {
+            "fp0": 679
+          },
+          "fp-8": {
+            "mmmmmmmm": 679
+          },
+          "fp-16": {
+            "scalar()": 456,
+            "scalar(smin=0x8000000000000018,umin=umin32=24)": 223
+          },
+          "fp-24": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 679
+          },
+          "fp-32": {
+            "scalar(umin=1)": 679
+          },
+          "fp-40": {
+            "scalar()": 448,
+            "mmmm0": 156,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 30,
+            "-16": 15,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 30
+          },
+          "fp-48": {
+            "map_value(map=proc_info_map,ks=4,vs=368)": 679
+          },
+          "fp-56": {
+            "map_value(map=config_map,ks=4,vs=272)": 679
+          },
+          "fp-64": {
+            "scalar()": 679
+          },
+          "fp-72": {
+            "mmmm0": 679
+          },
+          "fp-80": {
+            "0": 679
+          },
+          "fp-88": {
+            "0": 679
+          },
+          "fp-96": {
+            "0xbbbb": 679
+          },
+          "fp-104": {
+            "0xbbbbbabb": 679
+          },
+          "fp-112": {
+            "0xbb000b": 376,
+            "0xb0000": 223,
+            "0xbb0000": 80
+          },
+          "fp-120": {
+            "0xb0bb006": 376,
+            "0xbbb006": 223,
+            "0xbbbb006": 80
+          },
+          "fp-128": {
+            "0x66bbbb00": 679
+          },
+          "fp-144": {
+            "map_value(map=event_data_map,ks=4,vs=32536)": 679
+          },
+          "fp-152": {
+            "mmmm0": 627,
+            "scalar()": 52
+          },
+          "fp-160": {
+            "mmmm0": 588,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 13,
+            "scalar()": 60,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 12,
+            "-16": 6
+          },
+          "fp-168": {
+            "scalar(smin=0x80000000000000d0,smax=127)": 679
+          },
+          "fp-176": {
+            "scalar()": 679
+          },
+          "fp-184": {
+            "ctx()": 679
+          },
+          "fp-192": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 456,
+            "scalar()": 223
+          },
+          "fp-200": {
+            "map_value(map=bufs,ks=4,vs=32768)": 679
+          },
+          "fp-208": {
+            "mmmm0": 679
+          },
+          "fp-216": {
+            "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffd7)": 679
+          },
+          "fp-224": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 679
+          },
+          "fp-232": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-8186,smax32=16378,var_off=(0x0; 0xffffffff))": 53,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16379,var_off=(0x0; 0xffffffff))": 50,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16380,var_off=(0x0; 0x3fff))": 51,
+            "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 54,
+            "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 48,
+            "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 48,
+            "16384": 48,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff3011,smax32=16367,var_off=(0x0; 0xffffffff))": 12,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff4010,smax32=16368,var_off=(0x0; 0xffffffff))": 21,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff500f,smax32=16369,var_off=(0x0; 0xffffffff))": 18,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff600e,smax32=16370,var_off=(0x0; 0xffffffff))": 27,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff700d,smax32=16371,var_off=(0x0; 0xffffffff))": 24,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-32756,smax32=16372,var_off=(0x0; 0xffffffff))": 30,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-28661,smax32=16373,var_off=(0x0; 0xffffffff))": 30,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-24566,smax32=16374,var_off=(0x0; 0xffffffff))": 39,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-20471,smax32=16375,var_off=(0x0; 0xffffffff))": 36,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-12281,smax32=16377,var_off=(0x0; 0xffffffff))": 42,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0xffff2012,smax32=16366,var_off=(0x0; 0xffffffff))": 9,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=-16376,smax32=16376,var_off=(0x0; 0xffffffff))": 39
+          },
+          "fp-240": {
+            "scalar()": 328,
+            "0": 351
+          },
+          "fp-248": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 328,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 327,
+            "0": 24
+          },
+          "fp-256": {
+            "mmmm0": 472,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 103,
+            "scalar()": 89,
+            "scalar(smin=-16,smax=0x7fffffffffffffef)": 6,
+            "-16": 3,
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 6
+          },
+          "fp-264": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 485,
+            "mmmm0": 170,
+            "????0": 24
+          },
+          "fp-272": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 529,
+            "scalar()": 54,
+            "????0": 48
+          },
+          "fp-280": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 535,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16381,var_off=(0x0; 0x3fff))": 48,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))": 48,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))": 48
+          },
+          "fp-288": {
+            "mmmm0": 529,
+            "scalar()": 102
+          }
+        },
+        "instruction": {
+          "R1": {
+            "0x66bbbb00": 679
+          },
+          "R10": {
+            "fp0": 679
+          },
+          "fp-128": {
+            "0x66bbbb00": 679
+          }
+        }
+      }
+    },
+    "26551": {
+      "counts": {
+        "instruction": 679
+      },
+      "instruction": "(74) w1 >>= 20",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 679
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "1643": 679
+          }
+        }
+      }
+    },
+    "26552": {
+      "counts": {
+        "instruction": 679
+      },
+      "instruction": "(54) w1 &= 15",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 679
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "11": 679
+          }
+        }
+      }
+    },
+    "26553": {
+      "counts": {
+        "instruction": 679,
+        "snapshot": 679
+      },
+      "instruction": "(16) if w1 == 0xb goto pc+6",
+      "normalized_shapes": {
+        "snapshot": 1
+      },
+      "alias_patterns": {
+        "[]": 679
+      },
+      "values": {
+        "snapshot": {
+          "R1": {
+            "11": 679
+          }
+        }
+      }
+    },
+    "26560": {
+      "counts": {
+        "note": 530,
+        "instruction": 149
+      },
+      "instruction": "(79) r0 = *(u64 *)(r10 -32)",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[[\"R0:id\", \"fp-32:id\"]]": 149
+      },
+      "values": {
+        "instruction": {
+          "R0": {
+            "scalar(umin=1)": 149
+          },
+          "R10": {
+            "fp0": 149
+          },
+          "fp-32": {
+            "scalar(umin=1)": 149
+          }
+        }
+      }
+    },
+    "26561": {
+      "counts": {
+        "instruction": 149
+      },
+      "instruction": "(b4) w2 = 0",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 149
+      },
+      "values": {
+        "instruction": {
+          "R2": {
+            "0": 149
+          }
+        }
+      }
+    },
+    "26562": {
+      "counts": {
+        "instruction": 149
+      },
+      "instruction": "(63) *(u32 *)(r10 -152) = r2",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 149
+      },
+      "values": {
+        "instruction": {
+          "R2": {
+            "0": 149
+          },
+          "R10": {
+            "fp0": 149
+          },
+          "fp-152": {
+            "mmmm0": 149
+          }
+        }
+      }
+    },
+    "26563": {
+      "counts": {
+        "instruction": 149,
+        "snapshot": 149
+      },
+      "instruction": "(16) if w1 == 0xc goto pc+1",
+      "normalized_shapes": {
+        "snapshot": 1
+      },
+      "alias_patterns": {
+        "[]": 149
+      },
+      "values": {
+        "snapshot": {
+          "R1": {
+            "11": 149
+          }
+        }
+      }
+    },
+    "26564": {
+      "counts": {
+        "instruction": 149
+      },
+      "instruction": "(bc) w2 = w1",
+      "normalized_shapes": {
+        "instruction": 1
+      },
+      "alias_patterns": {
+        "[]": 149
+      },
+      "values": {
+        "instruction": {
+          "R1": {
+            "11": 149
+          },
+          "R2": {
+            "11": 149
+          }
+        }
+      }
+    },
+    "26565": {
+      "counts": {
+        "instruction": 149,
+        "snapshot": 149
+      },
+      "instruction": "(16) if w1 == 0xb goto pc+1",
+      "normalized_shapes": {
+        "snapshot": 1
+      },
+      "alias_patterns": {
+        "[]": 149
+      },
+      "values": {
+        "snapshot": {
+          "R1": {
+            "11": 149
+          }
+        }
+      }
+    }
+  }
+}

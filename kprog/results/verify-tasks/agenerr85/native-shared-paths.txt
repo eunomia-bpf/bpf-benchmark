@@ -1,0 +1,48 @@
+
+/workspaces/kprog-raw/agenerr82/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_vfs_writev_tail>:
+    4a68:      	strb	w18, [x8, x16]
+    4a6c:      	mov	x16, x17
+    4a70:      	b.ne	0x4a54 <trace_ret_vfs_writev_tail+0x4a54>
+    4a74:      	mov	w13, w17
+    4a78:      	b	0x4ac0 <trace_ret_vfs_writev_tail+0x4ac0>
+    4a7c:      	ldr	x20, [sp, #0x28]
+    4a80:      	mov	x24, x12
+
+
+/workspaces/kprog-raw/agenerr82/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_vfs_writev_tail>:
+    4b90:      	strb	w18, [x8, x16]
+    4b94:      	mov	x16, x17
+    4b98:      	b.ne	0x4b7c <trace_ret_vfs_writev_tail+0x4b7c>
+    4b9c:      	mov	w13, w17
+    4ba0:      	b	0x4c4c <trace_ret_vfs_writev_tail+0x4c4c>
+    4ba4:      	ldr	x20, [sp, #0x28]
+    4ba8:      	b	0x3214 <trace_ret_vfs_writev_tail+0x3214>
+
+
+/workspaces/kprog-raw/agenerr82/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_vfs_writev_tail>:
+    34a8:      	ldr	x9, [sp, #0x18]
+    34ac:      	ldr	x2, [sp, #0xb0]
+    34b0:      	mov	w8, #0x20               // =32
+    34b4:      	cmp	w9, #0x20
+    34b8:      	csel	w8, w9, w8, lo
+    34bc:      	tbz	x2, #0x3f, 0x3538 <trace_ret_vfs_writev_tail+0x3538>
+    34c0:      	tbz	x2, #0x3f, 0x350c <trace_ret_vfs_writev_tail+0x350c>
+    34c4:      	ldr	x10, [sp, #0x18]
+    34c8:      	cmp	w10, #0x8
+    34cc:      	b.hs	0x35b8 <trace_ret_vfs_writev_tail+0x35b8>
+    34d0:      	mov	w9, wzr
+    34d4:      	b	0x3a68 <trace_ret_vfs_writev_tail+0x3a68>
+    34d8:      	mov	x24, xzr
+    34dc:      	add	x8, x9, #0x10
