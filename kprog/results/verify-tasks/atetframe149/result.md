@@ -13,3 +13,5 @@ Generation PID 806547 and pipeline PID 806548 run detached. Generation uses CPUs
 Expected generation completion around 2026-12-06T09:22Z and load/finalization around 09:25Z. Outputs: /workspaces/kprog-raw/atetframe149/candidate-gen/, pipeline-state.json, layout.json, comparison.txt, claim.json, load-results.json, vlog.txt, candidate-instruction-evidence.json and worktree-finish.json. Production source lives in /var/tmp/kprog-worktrees/kprog-atetframe149 until finalization.
 
 Exact next step: read pipeline-state.json and worktree-finish.json after finalizer completion. On landed acceptance generate the other fourteen still-refused requests from landed source, compare retained B and load each changed reserved B once. On refusal use candidate-instruction-evidence.json at its newly measured instruction from saved d72b9011a297; keep this verdict with its B and do not repeat its load. On an error recover only the unfinished step. If the claim is busy, retain its owner and resume after the existing reservation has a verdict.
+
+Detached finalizer PID 807625; source-line capture PID 807624. Exact next step and expected completion remain as recorded above.
