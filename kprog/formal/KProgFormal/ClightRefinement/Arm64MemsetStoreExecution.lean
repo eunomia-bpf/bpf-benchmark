@@ -85,7 +85,7 @@ theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
   obtain ⟨tagged,after,run,tagStored,byteStored,byteRead,tagRead,access,next,outside⟩ :=
     Arm64MemsetStackWrite.execute e (Arm64MemsetStoreRoute.temps le i byte) m
       (Arm64MemsetStoreRoute.continuation k) entry.block view.tags.block view.stack.block (index i) 0 byte
-      observed.1 observed.2.1 observed.2.2.1 observed.2.2.2 view.tagPointer view.stackPointer
+      observed.1 observed.2.1 observed.2.2.1 observed.2.2.2.1 observed.2.2.2.2 view.tagPointer view.stackPointer
       (by rw [word_offset]; exact word) writable.1 writable.2 entrySeparate stackSeparate
   have zeroTagStore : CC.Mem.store .Mint64 m view.tags.block 8 (.Vlong 0) = some tagged := by
     simpa only [word_offset,cleared_zero] using tagStored

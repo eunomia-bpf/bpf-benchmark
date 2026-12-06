@@ -250,14 +250,16 @@ theorem execute {initial m : CC.Mem} {entry : Arm64Producer.HeaderLocal initial}
   have selected := Arm64MemsetStackAction.execute e (preparedTemps le i byte) m (actionCont k) i width index
   exact (prepared.trans selected).trans (finish e _ m k i (Arm64MemsetStackAction.result _ i))
 
+set_option maxRecDepth 4096 in
 /-- Read back the actual source keys consumed by the original two-store body. -/
 theorem observations (le : CC.TempEnv) (i : Fin 16) (byte : BitVec 8) (entry : CC.Block)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0)) :
     (temps le i byte).get Arm64Program._entry = some (.Vptr entry 0) ∧
     (temps le i byte).get Arm64Program.___a64_stw_index = some (.Vlong (Arm64MemsetStackAction.index i)) ∧
+    (temps le i byte).get Arm64Program.___a64_stw_tag_index = some (.Vlong (Arm64MemsetStackAction.index i)) ∧
     (temps le i byte).get Arm64Program.___a64_stw_width = some (.Vint 1) ∧
     (temps le i byte).get Arm64Program.___a64_stw_value = some (.Vlong (byte.setWidth 64)) := by
-  simp +decide only [temps,Arm64MemsetStackAction.temps,preparedTemps,tailTemps,biasTemps,
+  refine ⟨?_,?_,?_,?_,?_⟩ <;> simp +decide only [temps,Arm64MemsetStackAction.temps,preparedTemps,tailTemps,biasTemps,
     CC.PTree.gso,CC.PTree.gss,hentry]
 
 end KProgFormal.ClightRefinement.Arm64MemsetStoreRoute
