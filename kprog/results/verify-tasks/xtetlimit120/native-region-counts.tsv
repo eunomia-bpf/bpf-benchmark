@@ -1,0 +1,179 @@
+P	captured_visits	direct_btf_visits	region_fraction	cumulative_fraction	distinct_B	native_category	native_instruction
+0x1d30	45194	45194	0.07402251	0.07402251	15	native_store	mov DWORD PTR [rsp+rbx*1+0x40], eax
+0x2104	23783	23783	0.03895379	0.11297630	22	native_stack_load	mov r9, QWORD PTR [rsp+0x8]
+0x20b8	18750	10726	0.03071032	0.14368661	24	native_stack_load	mov r9, QWORD PTR [rsp+0x8]
+0x1f5b	17289	14916	0.02831737	0.17200398	27	native_other_load	mov eax, DWORD PTR [rax]
+0x211d	16296	10185	0.02669095	0.19869493	24	native_stack_load	mov r11, QWORD PTR [rsp+0x20]
+0x1f53	15933	14916	0.02609640	0.22479133	25	native_stack_load	mov rax, QWORD PTR [rsp+0x88]
+0x2113	15617	13580	0.02557883	0.25037016	23	native_stack_load	mov rdx, QWORD PTR [rsp+0x30]
+0x20cb	15571	9478	0.02550349	0.27587365	23	native_stack_load	mov rdx, QWORD PTR [rsp+0x30]
+0x1f19	14894	8801	0.02439464	0.30026829	22	native_stack_load	mov r15, QWORD PTR [rsp+0x10]
+0x20d5	14894	8801	0.02439464	0.32466292	22	native_stack_load	mov r11, QWORD PTR [rsp+0x20]
+0x1d22	13500	13500	0.02211143	0.34677435	8	native_boolean	setne al
+0x1f4a	12390	11296	0.02029338	0.36706773	11	native_boolean	setne bpl
+0x1d25	10783	1340	0.01766130	0.38472903	7	native_boolean	xor bpl, 0x1
+0x1d1f	9984	4992	0.01635263	0.40108166	4	native_compare	cmp edi, 0x6
+0x20fd	9808	9808	0.01606436	0.41714602	8	native_stack_load	mov edi, DWORD PTR [rsp+0x4]
+0x1d2c	9039	9039	0.01480483	0.43195085	3	native_other	movzx eax, bpl
+0x1d68	8966	8288	0.01468526	0.44663611	21	native_other_load	mov eax, DWORD PTR [r15]
+0x1d3b	8877	7817	0.01453949	0.46117561	5	native_control	je 2137 <generic_kprobe_process_filter+0x2137>
+0x1f23	8718	8718	0.01427907	0.47545468	25	native_other_load	mov r12d, DWORD PTR [r11+rbx*1]
+0x1d17	8475	8475	0.01388106	0.48933574	25	native_stack_load	mov r11, QWORD PTR [rsp+0x20]
+0x1f82	8475	4068	0.01388106	0.50321680	25	native_stack_load	mov rsi, QWORD PTR [rsp+0xd8]
+0x1ec5	8475	5424	0.01388106	0.51709787	25	native_stack_load	mov r15, QWORD PTR [rsp+0x10]
+0x20ab	8475	8475	0.01388106	0.53097893	25	native_stack_load	mov r15, QWORD PTR [rsp+0x10]
+0x1efd	8475	5424	0.01388106	0.54485999	25	native_stack_load	mov r15, QWORD PTR [rsp+0x10]
+0x2109	8272	8272	0.01354857	0.55840857	11	native_stack_load	mov r10, QWORD PTR [rsp+0x18]
+0x2118	8148	8148	0.01334548	0.57175404	12	native_stack_load	mov rsi, QWORD PTR [rsp+0x28]
+0x20f6	8139	5088	0.01333073	0.58508478	24	native_stack_load	mov r15, QWORD PTR [rsp+0x10]
+0x2082	8136	8136	0.01332582	0.59841060	24	native_stack_load	mov r15, QWORD PTR [rsp+0x10]
+0x20bd	8124	8124	0.01330617	0.61171676	12	native_stack_load	mov r10, QWORD PTR [rsp+0x18]
+0x20d0	8124	8124	0.01330617	0.62502293	12	native_stack_load	mov rsi, QWORD PTR [rsp+0x28]
+0x210e	7733	7733	0.01266575	0.63768868	11	native_stack_load	mov r8, QWORD PTR [rsp+0x38]
+0x1d73	7458	4746	0.01221534	0.64990402	19	native_other_load	mov eax, DWORD PTR [r15+0x10]
+0x20c6	7447	7447	0.01219732	0.66210134	11	native_stack_load	mov r8, QWORD PTR [rsp+0x38]
+0x1d83	7119	7119	0.01166009	0.67376143	21	native_stack_load	mov rsi, QWORD PTR [rsp+0xd8]
+0x1f31	6867	6189	0.01124735	0.68500878	19	native_other_load	mov eax, DWORD PTR [rdx]
+0x1d0d	6780	6780	0.01110485	0.69611363	20	native_stack_load	mov rdx, QWORD PTR [rsp+0x30]
+0x1f47	4504	2252	0.00737703	0.70349066	4	native_compare	cmp edi, 0x6
+0x20dd	4401	4401	0.00720833	0.71069898	7	native_control	je 1d1f <generic_kprobe_process_filter+0x1d1f>
+0x1d12	4068	4068	0.00666291	0.71736189	12	native_stack_load	mov rsi, QWORD PTR [rsp+0x28]
+0x1f5d	4068	4068	0.00666291	0.72402480	6	native_compare	test rax, rax
+0x1f66	4068	4068	0.00666291	0.73068771	6	native_other	mov bpl, 0x1
+0x20c2	4062	4062	0.00665308	0.73734080	6	native_stack_load	mov edi, DWORD PTR [rsp+0x4]
+0x1d08	3729	3729	0.00610767	0.74344847	11	native_stack_load	mov r8, QWORD PTR [rsp+0x38]
+0x2125	2715	2715	0.00444685	0.74789532	5	native_control	jne 1d1f <generic_kprobe_process_filter+0x1d1f>
+0x1f69	2712	2712	0.00444194	0.75233726	4	native_compare	test r12, r12
+0x1d77	2712	1017	0.00444194	0.75677920	8	native_compare	cmp r12, rax
+0x1f72	2373	678	0.00388670	0.76066590	7	native_compare	cmp r12, rax
+0x1d6b	2373	2373	0.00388670	0.76455260	7	native_other	mov bpl, 0x1
+0x1d6e	2373	678	0.00388670	0.76843929	7	native_compare	cmp r12, rax
+0x1ea6	2373	678	0.00388670	0.77232599	7	native_compare	cmp r12, rcx
+0x1ede	2373	678	0.00388670	0.77621269	7	native_compare	cmp r12, rcx
+0x1f38	2324	664	0.00380644	0.78001913	7	native_compare	cmp r12, rax
+0x1f41	2252	2252	0.00368851	0.78370764	3	native_compare	cmp r12, rax
+0x1d62	2151	2151	0.00352309	0.78723073	3	native_control	jne 1f53 <generic_kprobe_process_filter+0x1f53>
+0x1f3b	2122	2122	0.00347559	0.79070632	5	native_control	jne 2130 <generic_kprobe_process_filter+0x2130>
+0x1d41	2120	2120	0.00347231	0.79417863	4	native_other	lea rax, [rsi+rbx*1]
+0x1d04	2034	2034	0.00333146	0.79751009	6	native_stack_load	mov edi, DWORD PTR [rsp+0x4]
+0x1f9b	2034	339	0.00333146	0.80084154	6	native_compare	cmp r12, rcx
+0x1fc3	2034	339	0.00333146	0.80417300	6	native_compare	cmp r12, rcx
+0x1feb	2034	339	0.00333146	0.80750446	6	native_compare	cmp r12, rcx
+0x2013	2034	339	0.00333146	0.81083591	6	native_compare	cmp r12, rcx
+0x203b	2034	339	0.00333146	0.81416737	6	native_compare	cmp r12, rcx
+0x2063	2034	339	0.00333146	0.81749882	6	native_compare	cmp r12, rcx
+0x208c	2034	339	0.00333146	0.82083028	6	native_compare	cmp r12, rcx
+0x1d9b	2034	339	0.00333146	0.82416173	6	native_compare	cmp r12, rcx
+0x1da7	2034	339	0.00333146	0.82749319	6	native_compare	cmp r12, rcx
+0x1dce	2034	339	0.00333146	0.83082464	6	native_compare	cmp r12, rcx
+0x1dda	2034	339	0.00333146	0.83415610	6	native_compare	cmp r12, rcx
+0x1e01	2034	339	0.00333146	0.83748755	6	native_compare	cmp r12, rcx
+0x1e0d	2034	339	0.00333146	0.84081901	6	native_compare	cmp r12, rcx
+0x1e34	2034	339	0.00333146	0.84415046	6	native_compare	cmp r12, rcx
+0x1e40	2034	339	0.00333146	0.84748192	6	native_compare	cmp r12, rcx
+0x1e67	2034	339	0.00333146	0.85081337	6	native_compare	cmp r12, rcx
+0x1e73	2034	339	0.00333146	0.85414483	6	native_compare	cmp r12, rcx
+0x1e9a	2034	339	0.00333146	0.85747628	6	native_compare	cmp r12, rcx
+0x1ed2	2034	339	0.00333146	0.86080774	6	native_compare	cmp r12, rcx
+0x1f0a	2034	339	0.00333146	0.86413919	6	native_compare	cmp r12, rcx
+0x1d4b	1913	1913	0.00313327	0.86727247	4	native_control	jbe 1f23 <generic_kprobe_process_filter+0x1f23>
+0x1d54	1844	1844	0.00302026	0.87029272	4	native_compare	test r8b, 0x2
+0x20b5	1784	1784	0.00292198	0.87321471	3	native_compare	cmp r12, rcx
+0x1f8a	1695	1695	0.00277621	0.87599092	5	native_other	call 6d50 <cwd_read_v61+0x4428>
+0x205a	1695	678	0.00277621	0.87876713	5	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x1d8b	1695	1695	0.00277621	0.88154334	5	native_other	call 6b51 <cwd_read_v61+0x4229>
+0x1d9e	1695	678	0.00277621	0.88431956	5	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x1dd1	1695	678	0.00277621	0.88709577	5	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x1e04	1695	678	0.00277621	0.88987198	5	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x1e37	1695	678	0.00277621	0.89264820	5	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x1e6a	1695	678	0.00277621	0.89542441	5	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x1e9d	1695	678	0.00277621	0.89820062	5	native_control	je 1cf5 <generic_kprobe_process_filter+0x1cf5>
+0x1ed5	1695	678	0.00277621	0.90097683	5	native_control	je 1cf5 <generic_kprobe_process_filter+0x1cf5>
+0x1f0d	1695	678	0.00277621	0.90375305	5	native_control	je 1cf5 <generic_kprobe_process_filter+0x1cf5>
+0x1f60	1356	1356	0.00222097	0.90597402	2	native_control	je 2130 <generic_kprobe_process_filter+0x2130>
+0x1f92	1356	339	0.00222097	0.90819499	4	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x1fba	1356	339	0.00222097	0.91041596	4	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x1fe2	1356	339	0.00222097	0.91263693	4	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x200a	1356	339	0.00222097	0.91485790	4	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x2032	1356	339	0.00222097	0.91707887	4	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x2087	1356	339	0.00222097	0.91929984	4	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x20b0	1356	339	0.00222097	0.92152081	4	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x20f1	1356	1356	0.00222097	0.92374178	4	native_other	call 6eb7 <cwd_read_v61+0x458f>
+0x1f33	1017	1017	0.00166573	0.92540751	3	native_compare	cmp edi, 0x5
+0x1f2b	1017	1017	0.00166573	0.92707323	3	native_control	jne 1d5e <generic_kprobe_process_filter+0x1d5e>
+0x1f75	1017	1017	0.00166573	0.92873896	3	native_control	je 1d1f <generic_kprobe_process_filter+0x1d1f>
+0x1fb2	1017	1017	0.00166573	0.93040469	3	native_other	call 6d78 <cwd_read_v61+0x4450>
+0x1fda	1017	1017	0.00166573	0.93207042	3	native_other	call 6da0 <cwd_read_v61+0x4478>
+0x2002	1017	1017	0.00166573	0.93373614	3	native_other	call 6dc8 <cwd_read_v61+0x44a0>
+0x202a	1017	1017	0.00166573	0.93540187	3	native_other	call 6df0 <cwd_read_v61+0x44c8>
+0x2052	1017	1017	0.00166573	0.93706760	3	native_other	call 6e18 <cwd_read_v61+0x44f0>
+0x207a	1017	1017	0.00166573	0.93873333	3	native_other	call 6e40 <cwd_read_v61+0x4518>
+0x20a3	1017	1017	0.00166573	0.94039905	3	native_other	call 6e69 <cwd_read_v61+0x4541>
+0x1d71	1017	1017	0.00166573	0.94206478	3	native_control	je 1d1f <generic_kprobe_process_filter+0x1d1f>
+0x1d7a	1017	1017	0.00166573	0.94373051	3	native_control	je 1d1f <generic_kprobe_process_filter+0x1d1f>
+0x1e92	1017	678	0.00166573	0.94539624	3	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x1f13	1017	1017	0.00166573	0.94706196	3	native_other_load	mov ecx, DWORD PTR [rax+0x10]
+0x1f16	1017	1017	0.00166573	0.94872769	3	native_compare	cmp r12, rcx
+0x1f6c	678	678	0.00111049	0.94983818	1	native_control	je 1d1f <generic_kprobe_process_filter+0x1d1f>
+0x1f9e	678	678	0.00111049	0.95094866	2	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x1fc6	678	678	0.00111049	0.95205915	2	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x1fee	678	678	0.00111049	0.95316963	2	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x2016	678	678	0.00111049	0.95428012	2	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x203e	678	678	0.00111049	0.95539060	2	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x2066	678	678	0.00111049	0.95650109	2	native_control	je 1cf5 <generic_kprobe_process_filter+0x1cf5>
+0x208f	678	678	0.00111049	0.95761157	2	native_control	je 1cf5 <generic_kprobe_process_filter+0x1cf5>
+0x20b2	678	678	0.00111049	0.95872206	2	native_other_load	mov ecx, DWORD PTR [rax+0x24]
+0x1d93	678	339	0.00111049	0.95983254	2	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x1daa	678	678	0.00111049	0.96094303	2	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x1dbe	678	678	0.00111049	0.96205351	2	native_other	call 6b84 <cwd_read_v61+0x425c>
+0x1dc6	678	339	0.00111049	0.96316400	2	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x1ddd	678	678	0.00111049	0.96427448	2	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x1df1	678	678	0.00111049	0.96538497	2	native_other	call 6bb7 <cwd_read_v61+0x428f>
+0x1df9	678	339	0.00111049	0.96649545	2	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x1e10	678	678	0.00111049	0.96760594	2	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x1e24	678	678	0.00111049	0.96871642	2	native_other	call 6bea <cwd_read_v61+0x42c2>
+0x1e2c	678	339	0.00111049	0.96982691	2	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x1e43	678	678	0.00111049	0.97093739	2	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x1e57	678	678	0.00111049	0.97204788	2	native_other	call 6c1d <cwd_read_v61+0x42f5>
+0x1e5f	678	339	0.00111049	0.97315836	2	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x1e76	678	678	0.00111049	0.97426885	2	native_control	je 1cfa <generic_kprobe_process_filter+0x1cfa>
+0x1e8a	678	678	0.00111049	0.97537933	2	native_other	call 6c50 <cwd_read_v61+0x4328>
+0x1ea9	678	678	0.00111049	0.97648982	2	native_control	je 1cf5 <generic_kprobe_process_filter+0x1cf5>
+0x1ebd	678	678	0.00111049	0.97760030	2	native_other	call 6c83 <cwd_read_v61+0x435b>
+0x1eca	678	339	0.00111049	0.97871079	2	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x1ee1	678	678	0.00111049	0.97982127	2	native_control	je 1cf5 <generic_kprobe_process_filter+0x1cf5>
+0x1ef5	678	678	0.00111049	0.98093176	2	native_other	call 6cbb <cwd_read_v61+0x4393>
+0x1f02	678	339	0.00111049	0.98204224	2	native_control	je 20fb <generic_kprobe_process_filter+0x20fb>
+0x1d58	389	389	0.00063714	0.98267938	1	native_control	je 1f31 <generic_kprobe_process_filter+0x1f31>
+0x1f36	339	339	0.00055524	0.98323462	1	native_control	jne 1f41 <generic_kprobe_process_filter+0x1f41>
+0x1f98	339	339	0.00055524	0.98378987	1	native_other_load	mov ecx, DWORD PTR [rax+0x24]
+0x1fa4	339	339	0.00055524	0.98434511	1	native_other	add rax, 0x10
+0x1fc0	339	339	0.00055524	0.98490035	1	native_other_load	mov ecx, DWORD PTR [rax+0x24]
+0x1fcc	339	339	0.00055524	0.98545559	1	native_other	add rax, 0x10
+0x1fe8	339	339	0.00055524	0.98601084	1	native_other_load	mov ecx, DWORD PTR [rax+0x24]
+0x1ff4	339	339	0.00055524	0.98656608	1	native_other	add rax, 0x10
+0x2010	339	339	0.00055524	0.98712132	1	native_other_load	mov ecx, DWORD PTR [rax+0x24]
+0x201c	339	339	0.00055524	0.98767656	1	native_other	add rax, 0x10
+0x2038	339	339	0.00055524	0.98823181	1	native_other_load	mov ecx, DWORD PTR [rax+0x24]
+0x2044	339	339	0.00055524	0.98878705	1	native_other	add rax, 0x10
+0x2060	339	339	0.00055524	0.98934229	1	native_other_load	mov ecx, DWORD PTR [rax+0x24]
+0x206c	339	339	0.00055524	0.98989753	1	native_other	add rax, 0x10
+0x2089	339	339	0.00055524	0.99045278	1	native_other_load	mov ecx, DWORD PTR [rax+0x24]
+0x2095	339	339	0.00055524	0.99100802	1	native_other	add rax, 0x10
+0x1d99	339	339	0.00055524	0.99156326	1	native_other_load	mov ecx, DWORD PTR [rax]
+0x1da4	339	339	0.00055524	0.99211850	1	native_other_load	mov ecx, DWORD PTR [rax+0x10]
+0x1dcc	339	339	0.00055524	0.99267375	1	native_other_load	mov ecx, DWORD PTR [rax]
+0x1dd7	339	339	0.00055524	0.99322899	1	native_other_load	mov ecx, DWORD PTR [rax+0x10]
+0x1dff	339	339	0.00055524	0.99378423	1	native_other_load	mov ecx, DWORD PTR [rax]
+0x1e0a	339	339	0.00055524	0.99433947	1	native_other_load	mov ecx, DWORD PTR [rax+0x10]
+0x1e32	339	339	0.00055524	0.99489472	1	native_other_load	mov ecx, DWORD PTR [rax]
+0x1e3d	339	339	0.00055524	0.99544996	1	native_other_load	mov ecx, DWORD PTR [rax+0x10]
+0x1e65	339	339	0.00055524	0.99600520	1	native_other_load	mov ecx, DWORD PTR [rax]
+0x1e70	339	339	0.00055524	0.99656044	1	native_other_load	mov ecx, DWORD PTR [rax+0x10]
+0x1e98	339	339	0.00055524	0.99711569	1	native_other_load	mov ecx, DWORD PTR [rax]
+0x1ea3	339	339	0.00055524	0.99767093	1	native_other_load	mov ecx, DWORD PTR [rax+0x10]
+0x1ed0	339	339	0.00055524	0.99822617	1	native_other_load	mov ecx, DWORD PTR [rax]
+0x1edb	339	339	0.00055524	0.99878141	1	native_other_load	mov ecx, DWORD PTR [rax+0x10]
+0x1f08	339	339	0.00055524	0.99933666	1	native_other_load	mov ecx, DWORD PTR [rax]
+0x20e3	339	339	0.00055524	0.99989190	1	native_other	add rax, 0x10
+0x2137	66	42	0.00010810	1.00000000	17	native_stack_load	mov esi, DWORD PTR [rsp+0x40]
