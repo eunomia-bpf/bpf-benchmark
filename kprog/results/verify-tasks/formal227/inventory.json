@@ -1,0 +1,125 @@
+{
+  "baseline": "15b7de7aedcf9f5cab16aa7623673a3c12ed3ef5",
+  "source_commit": "4a213da9b55e89493cce565e4d6947f079a07aba",
+  "proof_commits": [
+    "4a213da9b55e89493cce565e4d6947f079a07aba"
+  ],
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "Arm64CiliumCallerMOVSTPAlignment.lean": {
+      "before": [
+        "source",
+        "alignment_source",
+        "preindex_source",
+        "compare_value",
+        "condition_value",
+        "condition_type",
+        "temp_eval",
+        "temp_type",
+        "mask_value",
+        "mask_type",
+        "compare_type",
+        "sp_type",
+        "zero_value",
+        "cast_type",
+        "pp_value",
+        "nonzero_value",
+        "bool_one",
+        "bool_zero",
+        "execute",
+        "temp_frame"
+      ],
+      "after": [
+        "source",
+        "alignment_source",
+        "preindex_source",
+        "compare_value",
+        "condition_value",
+        "condition_type",
+        "temp_eval",
+        "temp_type",
+        "mask_value",
+        "mask_type",
+        "compare_type",
+        "sp_type",
+        "zero_value",
+        "cast_type",
+        "pp_value",
+        "nonzero_value",
+        "bool_one",
+        "bool_zero",
+        "execute",
+        "temp_frame"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 20,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 6,
+  "proof_lines_removed": 6,
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Count tracked refinement modules and anchored theorem declarations at the check source commit; compare every existing theorem name per changed module with baseline. Scoped witness sources unchanged."
+}
