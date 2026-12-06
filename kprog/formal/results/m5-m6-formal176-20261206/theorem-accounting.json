@@ -1,0 +1,209 @@
+{
+  "baseline": {
+    "Arm64CiliumCallerConfigByteSecondFaultCall": [
+      "source",
+      "absent",
+      "unshadowed",
+      "execute",
+      "leave"
+    ],
+    "Arm64CiliumCallerConfigByteSecondFaultWrite": [
+      "execute"
+    ],
+    "Arm64CiliumCallerConfigByteSecondFaultLeave": [
+      "execute"
+    ],
+    "Arm64CiliumCallerConfigByteSecondFaultDone": [
+      "execute"
+    ],
+    "Arm64CiliumCallerConfigByteSecondAll": [
+      "execute"
+    ],
+    "Arm64CiliumCallerConfigByteSecondFaultHelper": [
+      "body_eq",
+      "names",
+      "vars",
+      "params",
+      "result_type",
+      "slot_unsigned",
+      "guard_data",
+      "guards",
+      "cast_index_bits",
+      "tag_zero",
+      "eq_byte_uint",
+      "and_words",
+      "slot_offsets",
+      "add_slot",
+      "low_mask",
+      "full_mask",
+      "ptr_add_zero",
+      "ptr_literals",
+      "execute"
+    ]
+  },
+  "after": {
+    "Arm64CiliumCallerConfigByteSecondFaultCall": [
+      "source",
+      "absent",
+      "unshadowed",
+      "execute",
+      "leave"
+    ],
+    "Arm64CiliumCallerConfigByteSecondFaultWrite": [
+      "execute"
+    ],
+    "Arm64CiliumCallerConfigByteSecondFaultLeave": [
+      "execute"
+    ],
+    "Arm64CiliumCallerConfigByteSecondFaultDone": [
+      "execute"
+    ],
+    "Arm64CiliumCallerConfigByteSecondAll": [
+      "execute"
+    ],
+    "Arm64CiliumCallerConfigByteSecondFaultHelper": [
+      "body_eq",
+      "names",
+      "vars",
+      "params",
+      "result_type",
+      "slot_unsigned",
+      "guard_data",
+      "guards",
+      "cast_index_bits",
+      "tag_zero",
+      "eq_byte_uint",
+      "and_words",
+      "slot_offsets",
+      "add_slot",
+      "low_mask",
+      "full_mask",
+      "ptr_add_zero",
+      "ptr_literals",
+      "execute"
+    ]
+  },
+  "preserved": true,
+  "commits": [
+    {
+      "stage": "scalar-call",
+      "commit": "f3b9de94543f59a86da7827c234e0af63b0ee8ee",
+      "application_counts": {
+        "Cilium": {
+          "modules": 571,
+          "theorems": 4787
+        },
+        "BCC": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Katran": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "OTel": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tetragon": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tracee": {
+          "modules": 0,
+          "theorems": 0
+        }
+      }
+    },
+    {
+      "stage": "helper-and-zero-write",
+      "commit": "3103b68c5cfaaf9ec3b016ea0ea3b6e7ae6c786d",
+      "application_counts": {
+        "Cilium": {
+          "modules": 571,
+          "theorems": 4787
+        },
+        "BCC": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Katran": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "OTel": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tetragon": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tracee": {
+          "modules": 0,
+          "theorems": 0
+        }
+      }
+    },
+    {
+      "stage": "loop-exit-and-completion",
+      "commit": "eccc56c10bb94b93d5138c1ec5a9b5555aafa94d",
+      "application_counts": {
+        "Cilium": {
+          "modules": 571,
+          "theorems": 4787
+        },
+        "BCC": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Katran": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "OTel": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tetragon": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tracee": {
+          "modules": 0,
+          "theorems": 0
+        }
+      }
+    },
+    {
+      "stage": "current-provider-composition",
+      "commit": "439b3f12e2e868423fb9852d14369e9e5a34fb0e",
+      "application_counts": {
+        "Cilium": {
+          "modules": 571,
+          "theorems": 4787
+        },
+        "BCC": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Katran": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "OTel": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tetragon": {
+          "modules": 0,
+          "theorems": 0
+        },
+        "Tracee": {
+          "modules": 0,
+          "theorems": 0
+        }
+      }
+    }
+  ]
+}
