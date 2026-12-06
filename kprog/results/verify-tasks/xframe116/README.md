@@ -1,0 +1,13 @@
+xframe116: native copy-offset induction
+
+Candidate f725ee303b5c09da080380170872e8f1ef250507: Reconstruct the native copy offset from its loop count. Production and focused tests; not landed. This restores c0840b8a90's saved chain and adds exact offset reconstruction to the two matched copy loops at P0x13eb and P0x143b.
+
+At P0x140e the native loop leaves RCX = length & ~7U. Each iteration copies eight bytes at k, assigns RCX=k+8, and continues iff k+16<=length. The captured count is uint32, so the 64-bit additions do not wrap. The n<8 path leaves zero. The 4/2/1-byte tails retain their original memory accesses and native flag updates. Any extra entry into the recognized region prevents reconstruction. Evidence: /workspaces/kprog-raw/xframe116/native-copy.json and semantic-evidence.json; preceding measured states: /workspaces/kprog-raw/xframe115/diagnostic/histogram.json, B454475-B454620 at P0x1632-P0x1638.
+
+Validation: 197 focused tests pass, including all lengths 0..4095, uint32 boundary exits, alternate entries and changed operations. Rendering matches two copy loops and retains the 54 proved native return assignments.
+
+Counts before -> after: Tetragon named 0/33 -> 0/33; application 68/116 -> 68/116. Tracee named 0/19 -> 0/19; application 132/165 -> 132/165. No new verdict yet. The c0840b8a90 refusal remains indexed and retained.
+
+Background pipeline PID 48592, generation PID 48596; started 2026-12-06T13:52:32Z, expected generation completion about 13:59Z and load completion about 14:00Z. Worktree /var/tmp/kprog-worktrees/kprog-xframe116 is retained for the running job and continuation, with TTL at most 3 hours from creation (approximately 16:43Z). Generation alone is under 6 GB, CPUs 12-19. Guest loading runs outside that limit. Raw output: /workspaces/kprog-raw/xframe116/{generation.log,generation.exit,bsame.log,claim.log,load.json,verdicts/,pipeline.finished}.
+
+Exact next step: read pipeline.finished, generation.exit and load.json. The driver compares against xframe114's retained post-0s9h2j object, stops on bsame same, and stops on claim retained (0) or busy (3). A reserved claim (1) permits one load, followed by vindex add. Never regenerate or reload a completed B. On acceptance, land xframe116 with wt.sh land, then cover the other named requests still refused. On refusal, summarize the new instruction and processed count with vlog.py, save/drop with wt.sh drop, and derive the next lowering from the retained evidence. On a generation or layout error, correct that specific step before another B. Commit an updated receipt and remove scratch after use. No external blocker; the pipeline is running.

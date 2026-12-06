@@ -1,0 +1,26 @@
+{
+  "request": "post-0s9h2j",
+  "prior_commit": "c0840b8a9018cfb541a8245b755a9ef02e0bee64",
+  "equation": "offset = length & ~7U at P0x140e; 4/2/1 tails remain native",
+  "tested_lengths": 4096,
+  "uint32_boundaries": [
+    4294967287,
+    4294967288,
+    4294967294,
+    4294967295
+  ],
+  "focused_tests": 197,
+  "candidate_commit": "f725ee303b5c09da080380170872e8f1ef250507",
+  "recognized_loop_entries": [
+    "0x13eb",
+    "0x143b"
+  ],
+  "proof": {
+    "initial": "RCX=0; n is read as uint32 before the loop",
+    "step": "copy 8 bytes at k, RCX=k+8, continue iff k+16<=n",
+    "exit": "n<8 implies RCX=0; otherwise RCX=8*floor(n/8)",
+    "tails": "4-byte tail uses original bit 2 and ORs RCX with 4; 2-byte tail uses bit 1 and adds 2; byte tail uses bit 0",
+    "flags": "all original instructions remain; offset reconstruction writes the scalar register without a flag operation",
+    "entries": "every extra branch, call, code-table or code-address entry into the recognized region prevents reconstruction"
+  }
+}
