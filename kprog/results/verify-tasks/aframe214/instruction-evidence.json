@@ -1,0 +1,33 @@
+{
+  "baseline_commit": "681581919f",
+  "baseline_optimization": {
+    "returncode": -6,
+    "seconds": 205.16242032599985,
+    "peak_rss_kib": 6182348
+  },
+  "allocations": 341668,
+  "instruction_count": 6504620,
+  "targets": {
+    "__a64_l_next_ptr": {
+      "allocations": 9259,
+      "ordinal": 125,
+      "instruction": "%126 = alloca ptr, align 8",
+      "source_line": 354
+    },
+    "__a64_l_next_tag": {
+      "allocations": 9259,
+      "ordinal": 126,
+      "instruction": "%127 = alloca i8, align 1",
+      "source_line": 354
+    }
+  },
+  "stable_handler_tags": {
+    "__a64_l_pp_tag": "read before writeback; pointer addition uses captured pointer and delta",
+    "__a64_pm_t0": "pair-load tag captured before both destination writes",
+    "__a64_pm_t1": "pair-load tag captured before both destination writes",
+    "__a64_la_tag": "atomic old-value payload and tag captured before register writeback",
+    "__a64_load_tag": "load tag captured before register writeback",
+    "__a64_adrp_tag": "address tag computed before register writeback"
+  },
+  "semantics": "Constant non-SP destinations with a stable tag write VALUE once, then TAG once. General dynamic tags and SP/dynamic destinations keep the original capture sequence. No type or ABI declaration changes."
+}

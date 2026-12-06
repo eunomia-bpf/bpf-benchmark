@@ -1,0 +1,512 @@
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 6e0ed206fb..08e28aa847 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -402,15 +402,13 @@ do { \
+     __u64 __a64_mat_value = (VALUE); \
+     __u8 __a64_mat_tag = (TAG); \
+     /* Group coordinate tags before selecting the numeric base. */ \
+-    __u32 __a64_mat_pair = ((__u32)__a64_mat_tag - ARM64_SIM_TAG_STACK) * \
+-        ((__u32)__a64_mat_tag - ARM64_SIM_TAG_RETURN); \
+-    if (__a64_mat_pair == 0) { \
++    if ((((__u32)__a64_mat_tag - ARM64_SIM_TAG_STACK) * \
++         ((__u32)__a64_mat_tag - ARM64_SIM_TAG_RETURN)) == 0) { \
++    __u64 __a64_mat_base; \
+     if (__a64_mat_tag == ARM64_SIM_TAG_STACK) { \
+-        __u64 __a64_mat_base; \
+         ARM64_SIM_L_STACK_BASE_INTO(__a64_mat_base); \
+         __a64_mat_value += __a64_mat_base; \
+     } else if (__a64_mat_tag == ARM64_SIM_TAG_RETURN) { \
+-        __u64 __a64_mat_base; \
+         ARM64_SIM_L_RETURN_BASE_INTO(__a64_mat_base); \
+         __a64_mat_value += __a64_mat_base; \
+     } \
+@@ -444,47 +442,76 @@ do { \
+    ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_unmat_result, VALUE, TAG); \
+    __a64_unmat_result; })
+ 
++/* Constant decoded registers need no temporary index storage. Dynamic
++ * register expressions keep their single evaluation in the fallback. */
++#define ARM64_SIM_L_READ_REG_RAW_VALUE(REG) \
++    (((__u64)(REG)) == ARM64_SP ? (__u64)__a64_sp : \
++        ((__u64)(REG)) < KPROG_ARM64_GPR_COUNT ? \
++        __a64_cells[KPROG_ARM64_GPR_CELL((__u64)(REG))]->x : 0ULL)
++
+ #define ARM64_SIM_L_READ_REG_RAW_INTO(OUTPUT, REG) \
+ do { \
+-    const __u64 __a64_l_reg = (REG); \
+-    (OUTPUT) = __a64_l_reg == ARM64_SP ? (__u64)__a64_sp : \
+-        __a64_l_reg < KPROG_ARM64_GPR_COUNT ? \
+-        __a64_cells[KPROG_ARM64_GPR_CELL(__a64_l_reg)]->x : 0ULL; \
++    if (__builtin_constant_p(REG)) { \
++        (OUTPUT) = ARM64_SIM_L_READ_REG_RAW_VALUE(REG); \
++    } else { \
++        const __u64 __a64_l_reg = (REG); \
++        (OUTPUT) = ARM64_SIM_L_READ_REG_RAW_VALUE(__a64_l_reg); \
++    } \
+ } while (0)
+ 
+ #define ARM64_SIM_L_READ_REG_RAW(REG) \
+-({ __u64 __a64_read_reg_raw_result; \
+-   ARM64_SIM_L_READ_REG_RAW_INTO(__a64_read_reg_raw_result, REG); \
+-   __a64_read_reg_raw_result; })
++__builtin_choose_expr(__builtin_constant_p(REG), \
++   ARM64_SIM_L_READ_REG_RAW_VALUE(REG), \
++   ({ __u64 __a64_read_reg_raw_result; \
++      ARM64_SIM_L_READ_REG_RAW_INTO(__a64_read_reg_raw_result, REG); \
++      __a64_read_reg_raw_result; }))
++
++#define ARM64_SIM_L_READ_REG_PTR_VALUE(REG) \
++    (((__u64)(REG)) == ARM64_SP ? (void *)(long)__a64_sp : \
++        ((__u64)(REG)) < KPROG_ARM64_GPR_COUNT ? \
++        __a64_cells[KPROG_ARM64_GPR_CELL((__u64)(REG))]->ptr : (void *)0)
+ 
+ #define ARM64_SIM_L_READ_REG_PTR_INTO(OUTPUT, REG) \
+ do { \
+-    const __u64 __a64_l_reg = (REG); \
+-    (OUTPUT) = __a64_l_reg == ARM64_SP ? (void *)(long)__a64_sp : \
+-        __a64_l_reg < KPROG_ARM64_GPR_COUNT ? \
+-        __a64_cells[KPROG_ARM64_GPR_CELL(__a64_l_reg)]->ptr : (void *)0; \
++    if (__builtin_constant_p(REG)) { \
++        (OUTPUT) = ARM64_SIM_L_READ_REG_PTR_VALUE(REG); \
++    } else { \
++        const __u64 __a64_l_reg = (REG); \
++        (OUTPUT) = ARM64_SIM_L_READ_REG_PTR_VALUE(__a64_l_reg); \
++    } \
+ } while (0)
+ 
+ #define ARM64_SIM_L_READ_REG_PTR(REG) \
+-({ void * __a64_read_reg_ptr_result; \
+-   ARM64_SIM_L_READ_REG_PTR_INTO(__a64_read_reg_ptr_result, REG); \
+-   __a64_read_reg_ptr_result; })
++__builtin_choose_expr(__builtin_constant_p(REG), \
++   ARM64_SIM_L_READ_REG_PTR_VALUE(REG), \
++   ({ void * __a64_read_reg_ptr_result; \
++      ARM64_SIM_L_READ_REG_PTR_INTO(__a64_read_reg_ptr_result, REG); \
++      __a64_read_reg_ptr_result; }))
++
++#define ARM64_SIM_L_REG_TAG_VALUE(REG) \
++    (((__u64)(REG)) == ARM64_SP ? ARM64_SIM_TAG_STACK : \
++        ((__u64)(REG)) < KPROG_ARM64_GPR_COUNT ? \
++        *__a64_tag_cells[KPROG_ARM64_GPR_CELL((__u64)(REG))] : ARM64_SIM_TAG_SCALAR)
+ 
+ #define ARM64_SIM_L_REG_TAG_INTO(OUTPUT, REG) \
+ do { \
+-    const __u64 __a64_l_reg = (REG); \
+-    (OUTPUT) = __a64_l_reg == ARM64_SP ? ARM64_SIM_TAG_STACK : \
+-        __a64_l_reg < KPROG_ARM64_GPR_COUNT ? \
+-        *__a64_tag_cells[KPROG_ARM64_GPR_CELL(__a64_l_reg)] : ARM64_SIM_TAG_SCALAR; \
++    if (__builtin_constant_p(REG)) { \
++        (OUTPUT) = ARM64_SIM_L_REG_TAG_VALUE(REG); \
++    } else { \
++        const __u64 __a64_l_reg = (REG); \
++        (OUTPUT) = ARM64_SIM_L_REG_TAG_VALUE(__a64_l_reg); \
++    } \
+ } while (0)
+ 
+ /* Preserve the original ternary expression's unsigned-int promotion type. */
+ #define ARM64_SIM_L_REG_TAG(REG) \
+-({ __u32 __a64_reg_tag_result; \
+-   ARM64_SIM_L_REG_TAG_INTO(__a64_reg_tag_result, REG); \
+-   __a64_reg_tag_result; })
++__builtin_choose_expr(__builtin_constant_p(REG), \
++   ARM64_SIM_L_REG_TAG_VALUE(REG), \
++   ({ __u32 __a64_reg_tag_result; \
++      ARM64_SIM_L_REG_TAG_INTO(__a64_reg_tag_result, REG); \
++      __a64_reg_tag_result; }))
+ 
+-#define ARM64_SIM_L_READ_REG_INTO(OUTPUT, REG) \
++#define ARM64_SIM_L_READ_REG_INTO_CAPTURED(OUTPUT, REG) \
+ do { \
+     __u64 __a64_read_value; \
+     __u8 __a64_read_tag; \
+@@ -494,25 +521,45 @@ do { \
+     else { ARM64_SIM_L_MATERIALIZE_INTO(OUTPUT, __a64_read_value, __a64_read_tag); } \
+ } while (0)
+ 
++/* Decoded indices have no operand effects. Materialization already captures
++ * its value before its tag, so it can read these cells directly. */
++#define ARM64_SIM_L_READ_REG_INTO(OUTPUT, REG) \
++__builtin_choose_expr(__builtin_constant_p(REG), \
++    ({ if ((REG) == ARM64_SIM_L_KNOWN_NONSTACK_BASE) { \
++           (OUTPUT) = ARM64_SIM_L_READ_REG_RAW_VALUE(REG); \
++       } else { \
++           ARM64_SIM_L_MATERIALIZE_INTO(OUTPUT, \
++               ARM64_SIM_L_READ_REG_RAW_VALUE(REG), ARM64_SIM_L_REG_TAG_VALUE(REG)); \
++       } (void)0; }), \
++    ({ ARM64_SIM_L_READ_REG_INTO_CAPTURED(OUTPUT, REG); (void)0; }))
++
+ #define ARM64_SIM_L_READ_REG(REG) \
+ ({ __u64 __a64_read_result; \
+    ARM64_SIM_L_READ_REG_INTO(__a64_read_result, REG); \
+    __a64_read_result; })
+ 
+ 
+-#define ARM64_SIM_L_WRITE_REG_WIDTH(REG, VALUE, WIDTH) \
+-	do { __s64 __a64_write_old_sp=__a64_sp;  const __u64 __a64_l_reg = (REG); \
++/* Constant destination indices use their decoded value directly. The dynamic
++ * capture and old-SP capture have no stores or uses on a constant non-SP path. */
++#define ARM64_SIM_L_WRITE_REG_INDEX(REG) \
++    __builtin_choose_expr(__builtin_constant_p(REG), (__u64)(REG), __a64_write_dynamic_reg)
++
++#define ARM64_SIM_L_WRITE_REG_WIDTH_CAPTURED(REG, VALUE, WIDTH) \
++	do { __s64 __a64_write_old_sp; __u64 __a64_write_dynamic_reg; \
++         if (!__builtin_constant_p(REG) || (__u64)(REG) == ARM64_SP) \
++             __a64_write_old_sp = __a64_sp; \
++         if (!__builtin_constant_p(REG)) __a64_write_dynamic_reg = (REG); \
+ 	     __u64 __a64_l_next = KPROG_ARM64_APPLY_WIDTH((VALUE), (WIDTH)); \
+-	     if (__a64_l_reg == ARM64_SP) { \
++	     if (ARM64_SIM_L_WRITE_REG_INDEX(REG) == ARM64_SP) { \
+ 	       __u64 __a64_write_base; \
+ 	       ARM64_SIM_L_STACK_BASE_INTO(__a64_write_base); \
+ 	       __a64_sp = (__s64)(__a64_l_next - __a64_write_base); \
+-	     } else if (__a64_l_reg < KPROG_ARM64_GPR_COUNT && KPROG_ARM64_REG_WRITABLE(__a64_l_reg)) { \
++	     } else if (ARM64_SIM_L_WRITE_REG_INDEX(REG) < KPROG_ARM64_GPR_COUNT && KPROG_ARM64_REG_WRITABLE(ARM64_SIM_L_WRITE_REG_INDEX(REG))) { \
+ 	       if (KPROG_ARM64_WRITE_ARM((WIDTH) == ARM64_WIDTH_32) == KPROG_ARM64_WRITE_ARM_NARROW) \
+-	         __a64_cells[KPROG_ARM64_GPR_CELL(__a64_l_reg)]->x = (__u32)__a64_l_next; \
++	         __a64_cells[KPROG_ARM64_GPR_CELL(ARM64_SIM_L_WRITE_REG_INDEX(REG))]->x = (__u32)__a64_l_next; \
+ 	       else \
+-	         __a64_cells[KPROG_ARM64_GPR_CELL(__a64_l_reg)]->x = __a64_l_next; \
+-	       *__a64_tag_cells[KPROG_ARM64_GPR_CELL(__a64_l_reg)] = ARM64_SIM_TAG_SCALAR; \
++	         __a64_cells[KPROG_ARM64_GPR_CELL(ARM64_SIM_L_WRITE_REG_INDEX(REG))]->x = __a64_l_next; \
++	       *__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_SIM_L_WRITE_REG_INDEX(REG))] = ARM64_SIM_TAG_SCALAR; \
+ 	     } \
+ 	if ((REG)==ARM64_SP) ARM64_SIM_L_STACK_RELEASE(__a64_write_old_sp); \
+ 	} while (0)
+@@ -520,11 +567,14 @@ do { \
+ #define ARM64_SIM_L_WRITE_REG_PTR(REG, VALUE) \
+ 	ARM64_SIM_L_WRITE_REG_PTR_TAG((REG), (VALUE), ARM64_SIM_TAG_SCALAR)
+ 
+-#define ARM64_SIM_L_WRITE_REG_PTR_TAG(REG, VALUE, TAG) \
+-	do { __s64 __a64_write_old_sp=__a64_sp;  const __u64 __a64_l_reg = (REG); \
++#define ARM64_SIM_L_WRITE_REG_PTR_TAG_CAPTURED(REG, VALUE, TAG) \
++	do { __s64 __a64_write_old_sp; __u64 __a64_write_dynamic_reg; \
++         if (!__builtin_constant_p(REG) || (__u64)(REG) == ARM64_SP) \
++             __a64_write_old_sp = __a64_sp; \
++         if (!__builtin_constant_p(REG)) __a64_write_dynamic_reg = (REG); \
+ 	     void *__a64_l_next_ptr = (void *)(VALUE); \
+ 	     __u8 __a64_l_next_tag = (TAG); \
+-	     if (__a64_l_reg == ARM64_SP) { \
++	     if (ARM64_SIM_L_WRITE_REG_INDEX(REG) == ARM64_SP) { \
+ 	       if (__a64_l_next_tag == ARM64_SIM_TAG_STACK) \
+ 	           __a64_sp = (__s64)(long)__a64_l_next_ptr; \
+ 	       else { \
+@@ -533,13 +583,68 @@ do { \
+ 	           ARM64_SIM_L_STACK_BASE_INTO(__a64_write_base); \
+ 	           __a64_sp = (__s64)(__a64_write_value - __a64_write_base); \
+ 	       } \
+-	     } else if (__a64_l_reg < KPROG_ARM64_GPR_COUNT && KPROG_ARM64_REG_WRITABLE(__a64_l_reg)) { \
+-	       __a64_cells[KPROG_ARM64_GPR_CELL(__a64_l_reg)]->ptr = __a64_l_next_ptr; \
+-	       *__a64_tag_cells[KPROG_ARM64_GPR_CELL(__a64_l_reg)] = __a64_l_next_tag; \
++	     } else if (ARM64_SIM_L_WRITE_REG_INDEX(REG) < KPROG_ARM64_GPR_COUNT && KPROG_ARM64_REG_WRITABLE(ARM64_SIM_L_WRITE_REG_INDEX(REG))) { \
++	       __a64_cells[KPROG_ARM64_GPR_CELL(ARM64_SIM_L_WRITE_REG_INDEX(REG))]->ptr = __a64_l_next_ptr; \
++	       *__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_SIM_L_WRITE_REG_INDEX(REG))] = __a64_l_next_tag; \
+ 	     } \
+ 	if ((REG)==ARM64_SP) ARM64_SIM_L_STACK_RELEASE(__a64_write_old_sp); \
+ 	} while (0)
+ 
++/* A decoded non-SP destination needs neither a dynamic-index capture nor
++ * a saved SP. Select its smaller source expression before frontend IR emission.
++ * Dynamic and SP writes retain their original capture and release sequence. */
++#define ARM64_SIM_L_WRITE_REG_CONSTANT_NONSP(REG) \
++    __builtin_choose_expr(__builtin_constant_p(REG), (__u64)(REG) != ARM64_SP, 0)
++#define ARM64_SIM_L_WRITE_REG_WIDTH_NONSP_CAPTURED(REG, VALUE, WIDTH) \
++    ((void)__builtin_choose_expr(ARM64_SIM_L_WRITE_REG_CONSTANT_NONSP(REG), \
++        ({ __u64 __a64_l_next = KPROG_ARM64_APPLY_WIDTH((VALUE), (WIDTH)); \
++           if ((__u64)(REG) < KPROG_ARM64_GPR_COUNT && KPROG_ARM64_REG_WRITABLE(REG)) { \
++               if (KPROG_ARM64_WRITE_ARM((WIDTH) == ARM64_WIDTH_32) == KPROG_ARM64_WRITE_ARM_NARROW) \
++                   __a64_cells[KPROG_ARM64_GPR_CELL(REG)]->x = (__u32)__a64_l_next; \
++               else __a64_cells[KPROG_ARM64_GPR_CELL(REG)]->x = __a64_l_next; \
++               *__a64_tag_cells[KPROG_ARM64_GPR_CELL(REG)] = ARM64_SIM_TAG_SCALAR; \
++           } }), \
++        ({ ARM64_SIM_L_WRITE_REG_WIDTH_CAPTURED(REG, VALUE, WIDTH); })))
++/* Constant widths and destinations allow the value to feed its final cell
++ * directly. Dynamic operands retain their original capture sequence. */
++#define ARM64_SIM_L_WRITE_REG_DIRECT(REG, WIDTH) \
++    __builtin_choose_expr(__builtin_constant_p(REG) && __builtin_constant_p(WIDTH), \
++                          (__u64)(REG) != ARM64_SP, 0)
++#define ARM64_SIM_L_WRITE_REG_WIDTH(REG, VALUE, WIDTH) \
++    ((void)__builtin_choose_expr(ARM64_SIM_L_WRITE_REG_DIRECT(REG, WIDTH), \
++        ({ if ((__u64)(REG) < KPROG_ARM64_GPR_COUNT && KPROG_ARM64_REG_WRITABLE(REG)) { \
++               if (KPROG_ARM64_WRITE_ARM((WIDTH) == ARM64_WIDTH_32) == KPROG_ARM64_WRITE_ARM_NARROW) \
++                   __a64_cells[KPROG_ARM64_GPR_CELL(REG)]->x = (__u32)KPROG_ARM64_APPLY_WIDTH((VALUE), (WIDTH)); \
++               else __a64_cells[KPROG_ARM64_GPR_CELL(REG)]->x = KPROG_ARM64_APPLY_WIDTH((VALUE), (WIDTH)); \
++               *__a64_tag_cells[KPROG_ARM64_GPR_CELL(REG)] = ARM64_SIM_TAG_SCALAR; \
++           } else { (void)KPROG_ARM64_APPLY_WIDTH((VALUE), (WIDTH)); } }), \
++        ({ ARM64_SIM_L_WRITE_REG_WIDTH_NONSP_CAPTURED(REG, VALUE, WIDTH); })))
++#define ARM64_SIM_L_WRITE_REG_PTR_TAG_NONSP_CAPTURED(REG, VALUE, TAG) \
++    ((void)__builtin_choose_expr(ARM64_SIM_L_WRITE_REG_CONSTANT_NONSP(REG), \
++        ({ void *__a64_l_next_ptr = (void *)(VALUE); \
++           __u8 __a64_l_next_tag = (TAG); \
++           if ((__u64)(REG) < KPROG_ARM64_GPR_COUNT && KPROG_ARM64_REG_WRITABLE(REG)) { \
++               __a64_cells[KPROG_ARM64_GPR_CELL(REG)]->ptr = __a64_l_next_ptr; \
++               *__a64_tag_cells[KPROG_ARM64_GPR_CELL(REG)] = __a64_l_next_tag; \
++           } }), \
++        ({ ARM64_SIM_L_WRITE_REG_PTR_TAG_CAPTURED(REG, VALUE, TAG); })))
++
++/* Decoded handlers may already hold a tag in a local, independent of the
++ * destination cell. Such a tag is stable across the pointer store. Constant
++ * tags have the same property. Dynamic and SP destinations keep the capture
++ * sequence; other tag expressions use the general captured form. */
++#define ARM64_SIM_L_WRITE_REG_PTR_STABLE_TAG(REG, VALUE, TAG) \
++    ((void)__builtin_choose_expr(ARM64_SIM_L_WRITE_REG_CONSTANT_NONSP(REG), \
++        ({ if ((__u64)(REG) < KPROG_ARM64_GPR_COUNT && KPROG_ARM64_REG_WRITABLE(REG)) { \
++               __a64_cells[KPROG_ARM64_GPR_CELL(REG)]->ptr = (void *)(VALUE); \
++               *__a64_tag_cells[KPROG_ARM64_GPR_CELL(REG)] = (__u8)(TAG); \
++           } else { (void)(VALUE); (void)(TAG); } }), \
++        ({ ARM64_SIM_L_WRITE_REG_PTR_TAG_CAPTURED(REG, VALUE, TAG); })))
++#define ARM64_SIM_L_WRITE_REG_PTR_TAG(REG, VALUE, TAG) \
++    ((void)__builtin_choose_expr(__builtin_constant_p(TAG), \
++        ({ ARM64_SIM_L_WRITE_REG_PTR_STABLE_TAG(REG, VALUE, TAG); }), \
++        ({ ARM64_SIM_L_WRITE_REG_PTR_TAG_NONSP_CAPTURED(REG, VALUE, TAG); })))
++
+ #define ARM64_SIM_L_WRITE_REG_MAP_PTR(REG, VALUE)                            \
+ 	ARM64_SIM_L_WRITE_REG_PTR_TAG((REG), (VALUE), ARM64_SIM_TAG_MAP_PTR)
+ 
+@@ -1120,18 +1225,20 @@ typedef void *arm64_sim_unaligned_ptr __attribute__((aligned(1), may_alias));
+ 	do { KPROG_ARM64_STORE_BYTES((ADDR), (WIDTH), (VALUE)); \
+          ARM64_SIM_L_SCALAR_STACK_ALIAS_WRITE(); } while (0)
+ 
++/* The offset contract adds the optional modified register to the immediate
++ * (zero for pre/post writeback). Capture dynamic operands in their original
++ * order and perform the unsigned accumulation without recapturing them. */
+ #define ARM64_SIM_L_MEM_BASE_OFF_INTO(OUTPUT, AUX, INDEX, IMM) \
+     do { \
+         const __u8 __a64_mbo_has_index = KPROG_ARM64_MEM_INDEX_PRESENT(INDEX); \
+-        const __u8 __a64_mbo_isrc = KPROG_ARM64_MEM_INDEX_VALUE(__a64_mbo_has_index); \
+-        __u64 __a64_mbo_imm = (IMM), __a64_mbo_index = 0, __a64_mbo_result; \
+-        if (__a64_mbo_isrc == KPROG_ARM64_MEM_INDEX_VALUE_REGISTER) \
++        __u64 __a64_mbo_imm = (IMM), __a64_mbo_index = 0; \
++        if (KPROG_ARM64_MEM_INDEX_VALUE(__a64_mbo_has_index) == \
++            KPROG_ARM64_MEM_INDEX_VALUE_REGISTER) \
+             ARM64_SIM_L_MOD_VALUE_INTO(__a64_mbo_index, (INDEX), \
+                 ARM64_SIM_L_MOD(AUX), ARM64_SIM_L_SHIFT(AUX), ARM64_WIDTH_64); \
+-        KPROG_ARM64_MEM_OFFSET_INTO(__a64_mbo_result, \
+-            KPROG_ARM64_MEM_PREPOST_SUPPRESS(AUX), __a64_mbo_has_index, \
+-            __a64_mbo_imm, __a64_mbo_index); \
+-        (OUTPUT) = (__s64)__a64_mbo_result; \
++        (OUTPUT) = (__s64)((KPROG_ARM64_MEM_PREPOST_SUPPRESS(AUX) ? \
++            0ULL : __a64_mbo_imm) + \
++            (__a64_mbo_has_index ? __a64_mbo_index : 0ULL)); \
+     } while (0)
+ #define ARM64_SIM_L_MEM_BASE_OFF(AUX, INDEX, IMM) \
+     ({ __s64 __a64_mbo_output; \
+@@ -1159,7 +1266,7 @@ typedef void *arm64_sim_unaligned_ptr __attribute__((aligned(1), may_alias));
+                 void *__a64_l_pp_pointer; __u8 __a64_l_pp_tag; \
+                 ARM64_SIM_L_READ_REG_PTR_INTO(__a64_l_pp_pointer, (BASE)); \
+                 ARM64_SIM_L_REG_TAG_INTO(__a64_l_pp_tag, (BASE)); \
+-                ARM64_SIM_L_WRITE_REG_PTR_TAG((BASE), \
++                ARM64_SIM_L_WRITE_REG_PTR_STABLE_TAG((BASE), \
+                     KPROG_PTR_ADD64_NATIVE(__a64_l_pp_pointer, __a64_l_pp), __a64_l_pp_tag); \
+             } \
+ 		}                                                         \
+@@ -1813,14 +1920,14 @@ arm64_sim_bpf_probe_load_into(
+             ARM64_SIM_L_MEM_PAYLOAD_INTO(__a64_pm_v0, (BASE), (INDEX), (AUX), (IMM), 0, __a64_pm_v0, __a64_pm_t0); \
+             ARM64_SIM_L_MEM_PAYLOAD_INTO(__a64_pm_v1, (BASE), (INDEX), (AUX), (IMM), __a64_pm_hi, __a64_pm_v1, __a64_pm_t1); \
+ 			if (KPROG_ARM64_PAIR_LOAD_TAG_ROUTE_LOW(__a64_pm_mask))\
+-				ARM64_SIM_L_WRITE_REG_PTR_TAG((DST),   \
++				ARM64_SIM_L_WRITE_REG_PTR_STABLE_TAG((DST),   \
+ 					(void *)(long)__a64_pm_v0, \
+ 					__a64_pm_t0);                  \
+ 			else                                           \
+ 				ARM64_SIM_L_WRITE_REG_WIDTH((DST),     \
+ 					__a64_pm_v0, (WIDTH));         \
+ 			if (KPROG_ARM64_PAIR_LOAD_TAG_ROUTE_HIGH(__a64_pm_mask))\
+-				ARM64_SIM_L_WRITE_REG_PTR_TAG((SRC),   \
++				ARM64_SIM_L_WRITE_REG_PTR_STABLE_TAG((SRC),   \
+ 					(void *)(long)__a64_pm_v1, \
+ 					__a64_pm_t1);                  \
+ 			else                                           \
+@@ -2005,7 +2112,7 @@ extern __u64 bpf_arm64_native_lab_atomic16(__u16 *word, __u64 value, __u32 opera
+     __u64 __a64_la_preserve; \
+     KPROG_ARM64_LOAD_TAG_PRESERVE_INTO(__a64_la_preserve, ARM64_OP_LOAD, __a64_la_tag, (WIDTH), ARM64_SIM_L_UNSUPPORTED_OPCODE()); \
+     if (__a64_la_preserve) \
+-        ARM64_SIM_L_WRITE_REG_PTR_TAG((DST), (void *)(long)__a64_la_payload, __a64_la_tag); \
++        ARM64_SIM_L_WRITE_REG_PTR_STABLE_TAG((DST), (void *)(long)__a64_la_payload, __a64_la_tag); \
+     else \
+         ARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_la_old, (WIDTH) == ARM64_WIDTH_64 ? ARM64_WIDTH_64 : ARM64_WIDTH_32); \
+  } while (0)
+@@ -2061,7 +2168,7 @@ extern __u64 bpf_arm64_native_lab_atomic16(__u16 *word, __u64 value, __u32 opera
+                 ARM64_SIM_L_MEM_PAYLOAD_INTO(__a64_load_value, (BASE), (INDEX), (AUX), (IMM), 0, __a64_load_value, __a64_load_tag); \
+         } \
+         if (__a64_load_preserve || (WIDTH) == ARM64_WIDTH_64) \
+-            ARM64_SIM_L_WRITE_REG_PTR_TAG((DST), (void *)(long)__a64_load_value, __a64_load_tag); \
++            ARM64_SIM_L_WRITE_REG_PTR_STABLE_TAG((DST), (void *)(long)__a64_load_value, __a64_load_tag); \
+         else ARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_load_value, (WIDTH)); \
+         if (!__a64_load_fault) ARM64_SIM_L_MEM_POST((BASE), (AUX), (IMM)); \
+     } while (0)
+@@ -2095,7 +2202,7 @@ extern __u64 bpf_arm64_native_lab_atomic16(__u16 *word, __u64 value, __u32 opera
+ do { \
+     __u8 __a64_adrp_tag; \
+     KPROG_ARM64_ADRP_TAG_INTO(__a64_adrp_tag, (OP), ARM64_SIM_L_UNSUPPORTED_OPCODE()); \
+-    ARM64_SIM_L_WRITE_REG_PTR_TAG((DST), (void *)(long)(IMM), __a64_adrp_tag); \
++    ARM64_SIM_L_WRITE_REG_PTR_STABLE_TAG((DST), (void *)(long)(IMM), __a64_adrp_tag); \
+ } while (0)
+ 
+ #define ARM64_SIM_L_EXEC(OP, DST, SRC, SRC2, SRC3, FLAGS, AUX, IMM)         \
+diff --git a/kprog/arm64/trusted_specializer.py b/kprog/arm64/trusted_specializer.py
+index e3e7c2b674..54a5274941 100644
+--- a/kprog/arm64/trusted_specializer.py
++++ b/kprog/arm64/trusted_specializer.py
+@@ -86,8 +86,12 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
+     # Simplify the generated CFG before SROA promotes simulator state. This
+     # avoids constructing PHIs for the frontend's redundant label blocks.
+     unoptimized = source.with_suffix(".unoptimized.bc")
++    # Release macro-expansion source locations before building the entry AST
++    # and IR. Preprocessing preserves the tokens, line markers and BTF types.
++    preprocessed = source.with_suffix(".i")
+     frontend_commands = [
+-        [clang, *b_flags(), "-Xclang", "-disable-llvm-passes", "-emit-llvm", "-c", source, "-o", unoptimized],
++        [clang, *b_flags(), "-E", source, "-o", preprocessed],
++        [clang, *b_flags(), "-Xclang", "-disable-llvm-passes", "-emit-llvm", "-c", preprocessed, "-o", unoptimized],
+         ["opt-18", "-passes=function(simplifycfg),default<O2>", unoptimized, "-o", frontend],
+     ]
+     for frontend_command in frontend_commands:
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 797b57259f..b1cc107967 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -323,3 +323,16 @@ kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/aframe177/results/afr
+ kprog/arm64/arm64_sim_local_bpf.h	2026-12-06	/workspaces/kprog-raw/aframe177/results/aframe177-000/arm64_qemu_corpus_19700101_000003_297251-post-m1Ugyx.log.gz: B at 107179b30b accepted; processed 324767; stack 256 B; preserve computed-address observation and linear packet end ABI from aframe174.	aframe177
+ kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/aframe191/instruction-evidence.json: B3067/P0x474 and B7708/P0x2c08; high-byte comparison bounds full halfword to 31999, retained address remains 0..65535	aframe191
+ kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/aframe191/aframe194/packed-range-evidence.json: B5027 narrows the extracted header; B5028 reloads packed scalar before B5030/P0x608 address and B5034/P0x60c load	aframe194
++kprog/arm64/arm64_sim_local_bpf.h	2026-12-07	/workspaces/kprog-raw/aframe181/measurement-summary.json: promotion exit 134 at 6186540 KiB; candidate-instructions.json: 104780 temporary allocations	aframe184
++kprog/verifier_range_shaping.h	2026-12-07	/workspaces/kprog-raw/aframe184/expression-origins.json: 157864 zero-mask and 118398 lane-factor statement expressions before simplification; aframe181/candidate-instructions.json: 104780 tmp allocations	aframe184
++kprog/arm64/arm64_sim_local_bpf.h	2026-12-07	/workspaces/kprog-raw/aframe186/predecessor-measurement.json: promotion signal 6 at 6186036 KiB; 62250 register-index local allocations	aframe186
++kprog/stock-path/include/stock_native_input.h	2026-12-07	/workspaces/kprog-raw/aframe189/tmp-origins-detailed.json: 45434 temporary slots store volatile kprog_unspecified_input reads; aframe186 promotion exited 134 at 6186960 KiB	aframe189
++kprog/arm64/arm64_sim_local_bpf.h	2026-12-07	/workspaces/kprog-raw/aframe189/write-capture-origins.json: 14236 constant destination captures; promotion exits 134 in PromotePass at 6186064 KiB	aframe192
++kprog/arm64/arm64_sim_local_bpf.h	2026-12-07	/workspaces/kprog-raw/aframe192/candidate-instructions.json: 6000 memory-offset expansions retain eleven capture slots each; promotion exits 134 at 6186296 KiB	aframe196
++kprog/verifier_range_shaping.h	2026-12-07	/workspaces/kprog-raw/aframe196/compact/candidate-instructions.json: 9078 __tp and 9078 __tv allocations; frontend-locus.json generated 81691 at tag update loop	aframe200
++kprog/arm64/trusted_specializer.py	2026-12-07	aframe202 heap-profile.json: 768 MiB live SourceManager macro-argument expansion table at frontend memory failure; preprocess in a separate process preserving tokens and BTF. Design step 2 specializes the interpreter to P.	aframe202
++kprog/verifier_range_shaping.h	2026-12-06	/workspaces/kprog-raw/aframe207/profile.log: entry AST 2616721408 bytes, 1411069 locals; 39450 tag-update expansions; share inline AST	aframe207
++kprog/arm64/arm64_sim_local_bpf.h	2026-12-07	/workspaces/kprog-raw/aframe210/allocations-bound.json: decoded destination capture allocation origins	aframe210
++kprog/arm64/arm64_sim_local_bpf.h	2026-12-06T18:00:00Z	aframe211: 367544 allocations, 10415 value captures; constant destination/width writes retain single value evaluation	coordinator
++kprog/arm64/arm64_sim_local_bpf.h	2026-12-07	aframe213: aframe211 optimizer return -6 at 6182604 KiB; decoded read value/tag captures remain 9977 each	coordinator
++kprog/arm64/arm64_sim_local_bpf.h	2026-12-07	/workspaces/kprog-raw/aframe213/candidate-allocations.json: __a64_l_next_ptr and __a64_l_next_tag each 9259; optimization-candidate.json return -6	aframe214
+diff --git a/kprog/stock-path/include/stock_native_input.h b/kprog/stock-path/include/stock_native_input.h
+index 27ab3b08f0..7dee28148f 100644
+--- a/kprog/stock-path/include/stock_native_input.h
++++ b/kprog/stock-path/include/stock_native_input.h
+@@ -18,7 +18,13 @@
+ #if defined(__bpf__)
+ extern unsigned long long kprog_unspecified_input[] __attribute__((section(".ksyms")));
+ #define KPROG_UNSPECIFIED_WORD() (*(volatile unsigned long long *)&kprog_unspecified_input[0])
++#if defined(__TARGET_ARCH_arm64)
++/* A comma expression preserves the kind evaluation and one volatile read
++ * without a statement-expression result slot in the frontend IR. */
++#define NATIVE_LAB_ENTRY_INPUT(kind) ((void)(kind), (unsigned long)KPROG_UNSPECIFIED_WORD())
++#else
+ #define NATIVE_LAB_ENTRY_INPUT(kind) ({ (void)(kind); (unsigned long)KPROG_UNSPECIFIED_WORD(); })
++#endif
+ #define NATIVE_LAB_NUMERIC(value) ({ \
+   unsigned long __kprog_numeric_bits = (unsigned long)(value); \
+   unsigned long __kprog_numeric_scalar = (unsigned long)KPROG_UNSPECIFIED_WORD(); \
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index d25534a0d4..f9801c9ab0 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -155,48 +155,63 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
+  * Each update preserves every sibling nibble, including the return tag. */
+ /* Emit the completed zero mask as unsigned arithmetic. Keeping both final
+  * operations together retains their value through backend selection. */
+-#define ARM64_SIM_L_TAG_ZERO_MASK(VALUE) \
+-    (__builtin_constant_p((__u64)(VALUE) == 0ULL) ? \
+-     ((__u64)(VALUE) == 0ULL ? ~0ULL : 0ULL) : \
+-     ({ __u64 __tz=(VALUE); __u64 __to=__tz | (0ULL-__tz); \
+-        asm volatile("%0 >>= 63\n\t%0 += -1" : "+r"(__to)); __to; }))
+-/* Form the selected nibble with fixed-position arithmetic. Partial scalar
+- * stores therefore keep their byte-copy index out of a variable shift. */
+-#define ARM64_SIM_L_TAG_LANE_FACTOR(BIT, SCALE) \
+-    ({ __u64 __lf=1ULL+(SCALE)*(BIT); \
+-       asm volatile("" : "+r"(__lf)); __lf; })
+-#define ARM64_SIM_L_TAG_LANE_MASK(INDEX) \
+-    (15ULL * ARM64_SIM_L_TAG_LANE_FACTOR((((__u64)(INDEX))&1ULL), 15ULL) * \
+-     ARM64_SIM_L_TAG_LANE_FACTOR(((((__u64)(INDEX))>>1)&1ULL), 255ULL) * \
+-     ARM64_SIM_L_TAG_LANE_FACTOR(((((__u64)(INDEX))>>2)&1ULL), 65535ULL))
++#define ARM64_SIM_L_TAG_ZERO_MASK_INTO(OUTPUT, VALUE) \
++    do { \
++        if (__builtin_constant_p((__u64)(VALUE) == 0ULL)) { \
++            (OUTPUT) = (__u64)(VALUE) == 0ULL ? ~0ULL : 0ULL; \
++        } else { \
++            (OUTPUT) = (VALUE); \
++            (OUTPUT) |= 0ULL - (OUTPUT); \
++            asm volatile("%0 >>= 63\n\t%0 += -1" : "+r"(OUTPUT)); \
++        } \
++    } while (0)
++/* Form each fixed-position factor in one reusable scalar local. */
++#define ARM64_SIM_L_TAG_LANE_FACTOR_INTO(OUTPUT, BIT, SCALE) \
++    do { (OUTPUT) = 1ULL + (SCALE) * (BIT); \
++         asm volatile("" : "+r"(OUTPUT)); } while (0)
++#define ARM64_SIM_L_TAG_LANE_MASK_INTO(OUTPUT, INDEX) \
++    do { __u64 __a64_lane_factor; \
++         ARM64_SIM_L_TAG_LANE_FACTOR_INTO(__a64_lane_factor, (((__u64)(INDEX))&1ULL), 15ULL); \
++         (OUTPUT) = 15ULL * __a64_lane_factor; \
++         ARM64_SIM_L_TAG_LANE_FACTOR_INTO(__a64_lane_factor, ((((__u64)(INDEX))>>1)&1ULL), 255ULL); \
++         (OUTPUT) *= __a64_lane_factor; \
++         ARM64_SIM_L_TAG_LANE_FACTOR_INTO(__a64_lane_factor, ((((__u64)(INDEX))>>2)&1ULL), 65535ULL); \
++         (OUTPUT) *= __a64_lane_factor; \
++    } while (0)
++/* Share the tag-update AST across decoded operations. The always-inline
++ * body retains constant queries and the fixed-word update after inlining. */
++static __attribute__((always_inline)) inline void
++arm64_sim_local_tag_set(__u8 *__a64_stack_tag, __u64 __ti, __u8 __tag)
++    {
++         __u64 __t9; ARM64_SIM_L_TAG_ZERO_MASK_INTO(__t9, __ti ^ 9ULL);
++         __u64 __tr; ARM64_SIM_L_TAG_ZERO_MASK_INTO(__tr, __ti ^ 24ULL); __tr |= __t9;
++         __u64 __tg; ARM64_SIM_L_TAG_ZERO_MASK_INTO(__tg, (__ti>>3) ^ 2ULL);
++         __u64 __tl=(__ti & 7ULL) & ~(__tg & 4ULL) & ~__tr;
++         __u32 __ts=__tl*4U;
++         __u64 __tf; ARM64_SIM_L_TAG_ZERO_MASK_INTO(__tf, (__ti>>2) ^ 5ULL);
++         __u64 __tn=(((2ULL+(__ti>>3)) & ~__tf) |
++             (ARM64_SIM_L_TAG_EXTRA_WORD(ARM64_SIM_STACK_BYTES) & __tf)) & ~__tr;
++         __tn |= __t9 & 1ULL;
++         __u64 __tb=(__u64)__tag<<__ts;
++         __u64 __tc; ARM64_SIM_L_TAG_LANE_MASK_INTO(__tc, __tl);
++         if (__builtin_constant_p(__tn) &&
++             __tn < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)/8U) {
++             *(volatile arm64_sim_tag_word *)(void *)&__a64_stack_tag[__tn*8U] =
++                 (*(volatile arm64_sim_tag_word *)(void *)&__a64_stack_tag[__tn*8U] & ~__tc) | __tb;
++         } else {
++         _Pragma("unroll")
++         for (__u32 __tw=0; __tw<ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)/8U; ++__tw) {
++             if (__tn == __tw) {
++                 *(volatile arm64_sim_tag_word *)(void *)&__a64_stack_tag[__tw*8U] =
++                 (*(volatile arm64_sim_tag_word *)(void *)&__a64_stack_tag[__tw*8U] & ~__tc) | __tb;
++             }
++         }
++         }
++    }
+ #define ARM64_SIM_L_TAG_SET(INDEX, TAG) \
+-    do { __u64 __ti=(INDEX); \
+-         __u64 __t9=ARM64_SIM_L_TAG_ZERO_MASK(__ti ^ 9ULL); \
+-         __u64 __tr=ARM64_SIM_L_TAG_ZERO_MASK(__ti ^ 24ULL) | __t9; \
+-         __u64 __tg=ARM64_SIM_L_TAG_ZERO_MASK((__ti>>3) ^ 2ULL); \
+-         __u64 __tl=(__ti & 7ULL) & ~(__tg & 4ULL) & ~__tr; \
+-         __u32 __ts=__tl*4U; \
+-         __u64 __tf=ARM64_SIM_L_TAG_ZERO_MASK((__ti>>2) ^ 5ULL); \
+-         __u64 __tn=(((2ULL+(__ti>>3)) & ~__tf) | \
+-             (ARM64_SIM_L_TAG_EXTRA_WORD(ARM64_SIM_STACK_BYTES) & __tf)) & ~__tr; \
+-         __tn |= __t9 & 1ULL; \
+-         __u64 __tb=(__u64)(__u8)(TAG)<<__ts; \
+-         __u64 __tc=ARM64_SIM_L_TAG_LANE_MASK(__tl); \
+-         if (__builtin_constant_p(__tn) && \
+-             __tn < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)/8U) { \
+-             volatile arm64_sim_tag_word *__tp=(arm64_sim_tag_word *)(void *)&__a64_stack_tag[__tn*8U]; \
+-             __u64 __tv=*__tp; \
+-             *__tp=(__tv & ~__tc) | __tb; \
+-         } else { \
+-         _Pragma("unroll") \
+-         for (__u32 __tw=0; __tw<ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)/8U; ++__tw) { \
+-             if (__tn == __tw) { \
+-                 volatile arm64_sim_tag_word *__tp=(arm64_sim_tag_word *)(void *)&__a64_stack_tag[__tw*8U]; \
+-                 __u64 __tv=*__tp; \
+-                 *__tp=(__tv & ~__tc) | __tb; \
+-             } \
+-         } \
+-         } \
++    do { __u64 __a64_tag_index = (INDEX); \
++         __u8 __a64_tag_value = (TAG); \
++         arm64_sim_local_tag_set(__a64_stack_tag, __a64_tag_index, __a64_tag_value); \
+     } while (0)
+ /* Architectural bytes live in a private verification map. Typed pointer
+  * representatives remain local so the stock verifier retains their types.
