@@ -1,0 +1,67 @@
+{
+  "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA": {
+    "spill_offset": 32,
+    "sites": [
+      {
+        "mir_line": 6994,
+        "instructions": [
+          "    $r5 = SRL_rr killed $r5, killed $r0, debug-location !454363",
+          "    $w5 = AND_ri_32 $w5, 15, implicit killed $r5, implicit-def $r5, debug-location !454363",
+          "    $r0 = LD_imm64 @__kprog_scalar_spills",
+          "    STW32 $w7, killed $r0, 32",
+          "    JSGT_ri_32 $w5, 4, %bb.400, debug-location !454363",
+          "    JMP %bb.397, debug-location !454363"
+        ]
+      },
+      {
+        "mir_line": 7688,
+        "instructions": [
+          "    $r2 = ADD_rr killed $r2, killed $r7, debug-location !454363",
+          "    $r8 = LDD killed $r2, 0, debug-location !454363 :: (volatile load (s64) from %ir.2047, !tbaa !453101)",
+          "    $r7 = LD_imm64 @__kprog_scalar_spills",
+          "    $w7 = LDW32 killed $r7, 32",
+          "    JEQ_ri $r5, 9, %bb.480, debug-location !454363",
+          "    JMP %bb.476, debug-location !454363"
+        ]
+      }
+    ]
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY": {
+    "spill_offset": 48,
+    "sites": [
+      {
+        "mir_line": 932,
+        "instructions": [
+          "  ",
+          "    DBG_LABEL !28541, debug-location !525980",
+          "    $r0 = LD_imm64 @__kprog_scalar_spills",
+          "    STW32 $w2, killed $r0, 48",
+          "    $w0 = MOV_rr_32 $w4, implicit-def $r0",
+          "    STW32 $w0, %stack.475, 0"
+        ]
+      },
+      {
+        "mir_line": 947,
+        "instructions": [
+          "  ",
+          "    DBG_LABEL !28597, debug-location !525985",
+          "    $r0 = LD_imm64 @__kprog_scalar_spills",
+          "    STW32 $w2, killed $r0, 48",
+          "    $w0 = MOV_rr_32 $w4, implicit-def $r0",
+          "    STW32 $w0, %stack.475, 0"
+        ]
+      },
+      {
+        "mir_line": 1765,
+        "instructions": [
+          "    $r3 = OR_rr killed $r3, killed $r2, debug-location !526414",
+          "    STD killed $r3, %stack.29, 8, debug-location !526414 :: (volatile store (s64) into %ir.sunkaddr2355, !tbaa !525407)",
+          "    $r3 = LD_imm64 @__kprog_scalar_spills",
+          "    $w3 = LDW32 killed $r3, 48",
+          "    $w2 = COPY $w3, debug-location !526457",
+          "    $w2 = nsw ADD_ri_32 killed $w2, -10, debug-location !526457"
+        ]
+      }
+    ]
+  }
+}

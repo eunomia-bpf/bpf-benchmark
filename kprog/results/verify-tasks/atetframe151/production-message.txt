@@ -1,0 +1,5 @@
+Preserve scalar intervals at control and address uses
+
+Design: kprog/docs/design.md states "a faithful, once-verified ISA simulator" and "ordinary abstract-interpretation analysis". Keep scalar dependency storage local when the existing control or pointer-addition operation needs its value facts. This changes the compiler storage representation while preserving source behavior.
+
+The earlier candidate reads a scalar predicate from externalized storage before B37522, and Tracee reads an address selector before B2530. Retain their control and address dependencies rather than losing their intervals in scalar map storage.

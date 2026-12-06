@@ -1,0 +1,12 @@
+Candidate 07d32c8bfc: preserve scalar intervals at control and address uses. Production is not landed.
+Restored the saved afb2a64743 chain on master 1e82074af4 in the task worktree.
+Scoped application counts: Tetragon 0/1 -> 0/1; Tracee 1/1 -> 1/1. BCC, Cilium, Katran and OTel each 0/0 -> 0/0.
+Prior candidate afb2a64743: post-BZEDvA refused at B37522, processed 4500, frame 504 B; post-TNNfTY refused at B2530, processed 1808, frame 424 B. Both indexed verdicts remain retained. Tracee retains its earlier accepted B on master.
+Measured cause: Tetragon B37478 reads a u32 predicate from __kprog_scalar_spills+32 before B37522; Tracee B2519 reads a u32 selector from __kprog_scalar_spills+48 before the unbounded pointer addition at B2530. prior-scalar-spill-evidence.json records the corresponding MIR accesses.
+The compiler now retains scalar dependencies of existing refusal edges and pointer additions in local storage. Source behavior and checker behavior stay as specified in kprog/docs/design.md.
+Sixteen targeted tests pass. The preceding source fails the two new dependency cases and passes the independent scalar case (prior-source-tests.json).
+Generation pipeline PID 824316; completion PID 825537. Expected generation completion around 2026-12-06 09:41 UTC and comparison/load/receipt completion around 09:45 UTC; actual completion depends on generation and relay availability.
+Raw logs and outputs: /workspaces/kprog-raw/atetframe151/{generate.log,generate.rc,prepare.log,candidate-comparisons.json,candidate-frame-measurements.json,frame.log,finish.log,worktree-finish.json,finish-error.txt,failure-summary.json} as each step completes.
+The 6 GB limit applies to generation only. The guest uses 16 GiB. Tetragon frame measurement precedes claims and loads; frames above 512 B stop this candidate before a load.
+Exact next: read worktree-finish.json and the completion receipt. When absent, inspect finish-error.txt, failure-summary.json and the recorded PIDs. Recover only the unfinished step, preserving existing claims and indexed verdicts. Newly generated B is compared with atetframe148 B using bsame.py; only changed B with claim exit 1 gets its first load. Exit 0 reuses the indexed verdict and exit 3 defers. Land only when post-BZEDvA gains and the changed post-TNNfTY B is accepted; otherwise save and drop the candidate and record the measured instruction or frame cause.
+No external blocker established. The detached completion job updates this receipt, commits it, and removes the task worktree after landing or saving it.
