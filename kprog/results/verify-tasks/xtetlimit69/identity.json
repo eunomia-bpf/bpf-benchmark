@@ -1,0 +1,50 @@
+{
+  "candidate_commit": "ccc2dd349e95626642b35380d7b1d10890d58e71",
+  "landed": false,
+  "raw_directory": "/workspaces/kprog-raw/xtetlimit69",
+  "worktree": "/var/tmp/kprog-worktrees/kprog-xtetlimit69",
+  "restored_candidate": "299a72e667d6b8d599051863c4e98a94c02cab4c",
+  "before": {
+    "tetragon": {
+      "accepted": 0,
+      "refused": 14
+    }
+  },
+  "retained_after": {
+    "tetragon": {
+      "accepted": 0,
+      "refused": 14
+    }
+  },
+  "new_verdict": "pending",
+  "background_jobs": [
+    {
+      "pid": 543695,
+      "kind": "retained-B diagnostic",
+      "expected_output": "/workspaces/kprog-raw/xtetlimit69/diagnostic/exit",
+      "expected_finish": "2026-12-06T05:45:00Z (estimate)"
+    },
+    {
+      "pid": 546678,
+      "kind": "generation, comparison, claim and first permitted load",
+      "expected_output": "/workspaces/kprog-raw/xtetlimit69/pipeline-end.utc",
+      "expected_finish": "2026-12-06T05:45:00Z (estimate)"
+    }
+  ],
+  "worktree_created": "2026-12-06T05:29Z",
+  "worktree_ttl_deadline": "2026-12-06T08:29Z",
+  "next_step": "Read diagnostic/exit and generation.exit/load-driver.exit. Once diagnostic completes, run python3 /workspaces/kprog-raw/xtetlimit69/diagnostic/analyze.py once (retains histogram.json and gzips full-state.log). Read histogram target states at B36665..36690. The running pipeline already performs bsame, frame check, vindex lookup/claim, one changed-B load only on reserved, and add; do not start another generation or ordinary load. Summarize checker logs with vlog.py. If the named group gains, commit the final evidence in this worktree and wt.sh land xtetlimit69; otherwise commit the evidence, wt.sh drop xtetlimit69, and copy the final receipt to the shared tree with csub/commit.sh.",
+  "zero_flag_value_cases": 75728,
+  "equality_cases": 10004,
+  "verification_source": "recorded by load.py in verify-identity.json immediately before a permitted load",
+  "generation_complete": true,
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "frame_bytes": 504,
+  "rounded_frame_bytes": 512,
+  "claim_state": "reserved",
+  "new_zero_flag_instructions": {
+    "shift": 36692,
+    "xor": 36693
+  },
+  "worktree_record_commit": "a72b21a28b"
+}

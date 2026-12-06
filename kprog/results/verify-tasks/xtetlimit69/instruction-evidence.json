@@ -1,0 +1,52 @@
+{
+  "B": 36680,
+  "source_commit": "299a72e667d6b8d599051863c4e98a94c02cab4c",
+  "B_sha256": "5b438f74422f85b7e3460ded3124fae679c0f1b260896a24bfe6b8de4b3ea07f",
+  "verdict": "refused",
+  "processed": 16777217,
+  "reason": "processing limit",
+  "frame_bytes": 504,
+  "rounded_frame_bytes": 512,
+  "instruction_bytes": "65020100ffffffff",
+  "preceding_checker_instructions": [
+    "36678: (87) r2 = -r2                  ; R2=scalar(smin=0xffffffff00000001,smax=0)",
+    "36679: (4f) r2 |= r0                  ; R0=scalar(id=670,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar()"
+  ],
+  "source_records": [
+    {
+      "B": 36674,
+      "file": "/var/tmp/kprog-tmp/xtetlimit68/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-b4808beb4218f6d4beb443df85a686692bbe82c05a13d4790ecd17f40d4fa9df-uixzqhvp/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RSI, X86_RDI, X86_WIDTH_8, X86_ALU_OR, 0);",
+      "source_line": 17322,
+      "column": 2
+    },
+    {
+      "B": 36676,
+      "file": "/var/tmp/kprog-tmp/xtetlimit68/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-b4808beb4218f6d4beb443df85a686692bbe82c05a13d4790ecd17f40d4fa9df-uixzqhvp/generated/trusted_x86.bpf.c",
+      "line": "\t__x86_zf = x86_sim_bpf_zero_flag((X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RSI, X86_WIDTH_32, 0) ^ X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RDX, X86_WIDTH_32, 0)));",
+      "source_line": 17305,
+      "column": 0
+    },
+    {
+      "B": 36677,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit68/kprog/x86/x86_sim_local_bpf.h",
+      "line": "",
+      "source_line": 0,
+      "column": 0
+    },
+    {
+      "B": 36680,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit68/kprog/x86/x86_sim_local_bpf.h",
+      "line": "    return (sign_bits >> 63) ^ 1U;",
+      "source_line": 1073,
+      "column": 30
+    }
+  ],
+  "first_observed_instruction": "36680: (65) if r2 s> 0xffffffff goto pc+1     ; R2=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+  "refusal_instruction": "36680: (65) if r2 s> 0xffffffff goto pc+1 BPF program is too large. Processed 16777217 insn",
+  "native_P": "0x2264",
+  "native_instruction": "cmp esi,edx",
+  "max_states_per_insn": 37,
+  "total_states": 417600,
+  "peak_states": 2075
+}

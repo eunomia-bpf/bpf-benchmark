@@ -1,0 +1,5 @@
+The retained B at 299a72e667 reaches B36680 in the zero-flag operation for P0x2264, cmp esi,edx. The generated instructions negate and OR the XOR of the two 32-bit operands, then branch on the sign of that value to materialize the flag. The candidate preserves the arithmetic operations and explicitly emits the final logical right shift and XOR.
+
+For unsigned 64-bit v=0, v | -v is zero. For 0<v<2^63, -v has bit 63 set; for v>=2^63, v has it set. Thus ((v | -v) >> 63) ^ 1 equals (v == 0) for every input. No source branch, memory operation or semantic refusal changes. The same generated instruction sequence is checked on 75,728 input values and 10,004 32-bit equality pairs, including sign boundaries. The actual application frame is checked after generation.
+
+The saved stack at 299a72e667 is restored unchanged apart from this helper. Its prior guarded reduction checks remain recorded in xtetlimit68. Design: compilation pipeline step 2 specializes the faithful interpreter to P before standard static checking.
