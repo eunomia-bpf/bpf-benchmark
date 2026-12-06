@@ -42,24 +42,24 @@ noncomputable def guard : CC.Stmt := parts.guard
 noncomputable def branch : CC.Stmt := parts.branch
 noncomputable def after : CC.Stmt := parts.sp
 
-theorem source : stage = .Sifthenelse (.Etempvar _t'548 CC.tint) parts.xdp
+theorem source : stage = .Sifthenelse (.Etempvar _t'544 CC.tint) parts.xdp
     (.Ssequence guard branch) := rfl
 theorem guard_source : guard = .Sifthenelse
     (.Ebinop .One (.Econst_int (32#32) CC.tuint)
       (.Eunop .Oneg (.Econst_int (1#32) CC.tint) CC.tint) CC.tint)
     (.Sifthenelse
       (.Ebinop .Oeq (.Econst_int (32#32) CC.tuint) (.Econst_int (32#32) CC.tuint) CC.tint)
-      (.Sset _t'547 (.Ecast (.Econst_int (1#32) CC.tint) CC.tbool)) parts.otherReg)
-    (.Sset _t'547 (.Econst_int (0#32) CC.tint)) := rfl
-theorem branch_source : branch = .Sifthenelse (.Etempvar _t'547 CC.tint)
+      (.Sset _t'543 (.Ecast (.Econst_int (1#32) CC.tint) CC.tbool)) parts.otherReg)
+    (.Sset _t'543 (.Econst_int (0#32) CC.tint)) := rfl
+theorem branch_source : branch = .Sifthenelse (.Etempvar _t'543 CC.tint)
     after parts.pointer := rfl
 
 theorem sp_source : after = .Ssequence
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq (.Econst_int (32#32) CC.tuint) (.Econst_int (32#32) CC.tuint) CC.tint)
-        (.Sset _t'503 (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint))
-        (.Sset _t'503 (.Ecast (.Econst_int (1#32) CC.tuint) CC.tuint)))
-      (.Sset ___a64_mwr_bsrc__1 (.Ecast (.Ecast (.Etempvar _t'503 CC.tuint) CC.tuchar) CC.tuchar)))
+        (.Sset _t'499 (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint))
+        (.Sset _t'499 (.Ecast (.Econst_int (1#32) CC.tuint) CC.tuint)))
+      (.Sset ___a64_mwr_bsrc__1 (.Ecast (.Ecast (.Etempvar _t'499 CC.tuint) CC.tuchar) CC.tuchar)))
     (.Ssequence (.Sset ___a64_mwr_base__1 (.Evar ___a64_sp CC.tlong))
       (.Ssequence (.Sifthenelse (.Ebinop .One (.Etempvar ___a64_mwr_bsrc__1 CC.tuchar)
         (.Econst_int (0#32) CC.tuint) CC.tint) parts.bsrc .Sskip) parts.loss)) := rfl
@@ -87,12 +87,12 @@ private theorem bool_false (memory : CC.Mem) :
     CC.Cop.boolVal (.Vint (0#32)) CC.tint memory = some false := rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  CC.PTree.set _t'547 (CC.Val.Vint (1#32)) le
+  CC.PTree.set _t'543 (CC.Val.Vint (1#32)) le
 
 /-- Seven original steps select the SP branch after the prefix's ABI test.
 The complete heap and both unselected branches remain. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (flag : le.get _t'548 = some (.Vint (0#32))) (k : CC.Cont) :
+    (flag : le.get _t'544 = some (.Vint (0#32))) (k : CC.Cont) :
     InternalRun ge 7 (.State procedure stage k e le memory)
       (.State procedure after k e (resultEnv le) memory) := by
   apply internalRun_of_steps
@@ -102,13 +102,13 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
       bool_true,bool_false,resultEnv,ite_true,ite_false,Bool.false_eq_true,
       eq_self,true_and,and_true,CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
-theorem temp_frame (le : CC.TempEnv) (id : CC.Ident) (h : id ≠ _t'547) :
+theorem temp_frame (le : CC.TempEnv) (id : CC.Ident) (h : id ≠ _t'543) :
     (resultEnv le).get id = le.get id := by
   unfold resultEnv
-  exact CC.PTree.gso _t'547 id _ _ (Ne.symm h)
+  exact CC.PTree.gso _t'543 id _ _ (Ne.symm h)
 
 theorem values (le : CC.TempEnv) :
-    (resultEnv le).get _t'547 = some (.Vint (1#32)) := by
+    (resultEnv le).get _t'543 = some (.Vint (1#32)) := by
   unfold resultEnv
   exact CC.PTree.gss _ _ _
 
