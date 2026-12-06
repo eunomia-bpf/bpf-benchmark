@@ -1,0 +1,10 @@
+Align return-provider dependent frames and store-tag bindings
+
+Update store-tag temporaries and the return-provider frame arguments;
+compose the linked suffix with four additional materialization steps.
+
+Validation: StoreTag and MemoryWriterPrefix build successfully. The
+focused dependent build stops at MemoryWriterGuard.lean:47:72, whose
+exported guard decomposition requires the next proof migration; downstream
+MemoryWriterAddress and LinkedReturnSuffix remain blocked by that import.
+Proof migration only; production sources unchanged.

@@ -1,0 +1,8 @@
+Align return-provider proofs with exported pair materialization
+
+Match both actual statement decompositions, RETURN-valid bindings, and
+24-step executions. Preserve all existing theorem names and account for
+the pair temporary in the environment frame.
+
+Validation: focused build of both provider modules passes (380 jobs).
+Proof migration only; production sources unchanged.

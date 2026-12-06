@@ -1,0 +1,438 @@
+{
+  "baseline": "6f91d60363a9c1515686f87b444430d817777b5d",
+  "source_commit": "bf3c1d01952a1fb81d1293a554ae3b97c07a1722",
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4787
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "changed_module_theorems": {
+    "Arm64CiliumCallerLinkedReturnSuffix.lean": {
+      "before": [
+        "resume"
+      ],
+      "after": [
+        "resume"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVReturnCache.lean": {
+      "before": [
+        "write",
+        "bound_frame",
+        "return_value_at",
+        "return_value",
+        "valid_value_at",
+        "valid_value",
+        "cast_return",
+        "cast_valid",
+        "execute_at",
+        "cache_execute",
+        "add_value",
+        "materialize",
+        "temp_frame",
+        "values",
+        "input_zero",
+        "advance",
+        "write_and_advance",
+        "provider_returns"
+      ],
+      "after": [
+        "write",
+        "bound_frame",
+        "return_value_at",
+        "return_value",
+        "valid_value_at",
+        "valid_value",
+        "cast_return",
+        "cast_valid",
+        "execute_at",
+        "cache_execute",
+        "add_value",
+        "materialize",
+        "temp_frame",
+        "values",
+        "input_zero",
+        "advance",
+        "write_and_advance",
+        "provider_returns"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVReturnEntry.lean": {
+      "before": [
+        "stage_links",
+        "values",
+        "prepared",
+        "outcomes"
+      ],
+      "after": [
+        "stage_links",
+        "values",
+        "prepared",
+        "outcomes"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMOVReturnProvider.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "return_source",
+        "valid_frame",
+        "valid_value_at",
+        "valid_value",
+        "temp_value",
+        "tag_survives",
+        "tag_cast",
+        "eq_four",
+        "eq_ten",
+        "not_valid",
+        "binop_type",
+        "unop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "resolved",
+        "callee_lookup",
+        "unshadowed",
+        "callee_value_at",
+        "callee_value",
+        "function_class",
+        "callee_type",
+        "arguments_value",
+        "call_ready",
+        "prepared"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "return_source",
+        "valid_frame",
+        "valid_value_at",
+        "valid_value",
+        "temp_value",
+        "tag_survives",
+        "tag_cast",
+        "pair_value",
+        "pair_tag",
+        "eq_zero",
+        "eq_four",
+        "eq_ten",
+        "not_valid",
+        "binop_type",
+        "unop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "resolved",
+        "callee_lookup",
+        "unshadowed",
+        "callee_value_at",
+        "callee_value",
+        "function_class",
+        "callee_type",
+        "arguments_value",
+        "call_ready",
+        "prepared"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMemoryWriterAddress.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "inner_source",
+        "offset_value",
+        "width_value",
+        "index_value",
+        "temp_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "index_zero",
+        "literal_width",
+        "returned_width",
+        "preindex_width",
+        "stored_value",
+        "width_preserved",
+        "advance"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "inner_source",
+        "offset_value",
+        "width_value",
+        "index_value",
+        "temp_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "index_zero",
+        "literal_width",
+        "returned_width",
+        "preindex_width",
+        "stored_value",
+        "width_preserved",
+        "advance"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerMemoryWriterPrefix.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "tag_source",
+        "reg_value",
+        "reg_eq",
+        "four_value",
+        "tag_value",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "execute",
+        "temp_frame",
+        "values",
+        "returned_offset",
+        "offset_zero",
+        "advance",
+        "constant_eq",
+        "zero_value",
+        "one_value",
+        "arm_value"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "tag_source",
+        "reg_value",
+        "reg_eq",
+        "four_value",
+        "tag_value",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "execute",
+        "temp_frame",
+        "values",
+        "returned_offset",
+        "offset_zero",
+        "advance",
+        "constant_eq",
+        "zero_value",
+        "one_value",
+        "arm_value"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerReturnMaterialize.lean": {
+      "before": [
+        "add_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "input_zero",
+        "advance",
+        "write_and_advance"
+      ],
+      "after": [
+        "add_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "input_zero",
+        "advance",
+        "write_and_advance"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerReturnProvider.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "return_source",
+        "valid_frame",
+        "valid_value_at",
+        "valid_value",
+        "temp_value",
+        "tag_survives",
+        "tag_cast",
+        "eq_four",
+        "eq_ten",
+        "not_valid",
+        "binop_type",
+        "unop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "resolved",
+        "callee_lookup",
+        "unshadowed",
+        "callee_value_at",
+        "callee_value",
+        "function_class",
+        "callee_type",
+        "arguments_value",
+        "call_ready",
+        "advance"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "return_source",
+        "valid_frame",
+        "valid_value_at",
+        "valid_value",
+        "temp_value",
+        "tag_survives",
+        "tag_cast",
+        "pair_value",
+        "pair_tag",
+        "eq_zero",
+        "eq_four",
+        "eq_ten",
+        "not_valid",
+        "binop_type",
+        "unop_type",
+        "bools",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "resolved",
+        "callee_lookup",
+        "unshadowed",
+        "callee_value_at",
+        "callee_value",
+        "function_class",
+        "callee_type",
+        "arguments_value",
+        "call_ready",
+        "advance"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64CiliumCallerStoreTag.lean": {
+      "before": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "resources",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ],
+      "after": [
+        "source",
+        "reader_source",
+        "address_value_at",
+        "address_value",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "resources",
+        "execute_at",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ],
+      "all_existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_commits": [
+    "26c439644029637770f8957596dca47d1bb25c2c",
+    "63695f99a16f1393e047c13128f9a80eeab4f46b",
+    "bf3c1d01952a1fb81d1293a554ae3b97c07a1722"
+  ],
+  "proof_lines_added": 131,
+  "proof_lines_removed": 53,
+  "method": "Recount Cilium refinement modules and anchored theorem declarations; compare every changed module against baseline; scoped witness sources unchanged."
+}
