@@ -1,0 +1,137 @@
+{
+  "candidate_before": "d5ac77b59a13827741864704df52d9648828b4cd",
+  "request": "post-13aOPX",
+  "first_refusal_B": 36034,
+  "source_load_P": "0x23dc",
+  "native": [
+    {
+      "P": "0x23c0",
+      "mnemonic": "test",
+      "operands": [
+        "edi",
+        "edi"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x23c2",
+      "mnemonic": "je",
+      "operands": [
+        "23d3 <generic_kprobe_process_filter+0x23d3>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x23c4",
+      "mnemonic": "xor",
+      "operands": [
+        "esi",
+        "esi"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x23c6",
+      "mnemonic": "cmp",
+      "operands": [
+        "ecx",
+        "0x2"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x23c9",
+      "mnemonic": "ja",
+      "operands": [
+        "23f6 <generic_kprobe_process_filter+0x23f6>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x23cb",
+      "mnemonic": "cmp",
+      "operands": [
+        "DWORD PTR [r14+0x44]",
+        "edi"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x23cf",
+      "mnemonic": "jne",
+      "operands": [
+        "23dc <generic_kprobe_process_filter+0x23dc>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x23d1",
+      "mnemonic": "jmp",
+      "operands": [
+        "23f6 <generic_kprobe_process_filter+0x23f6>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x23d3",
+      "mnemonic": "cmp",
+      "operands": [
+        "ecx",
+        "0x2"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x23d6",
+      "mnemonic": "jbe",
+      "operands": [
+        "23dc <generic_kprobe_process_filter+0x23dc>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x23d8",
+      "mnemonic": "xor",
+      "operands": [
+        "esi",
+        "esi"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x23da",
+      "mnemonic": "jmp",
+      "operands": [
+        "23f6 <generic_kprobe_process_filter+0x23f6>"
+      ],
+      "reloc_symbol": null
+    },
+    {
+      "P": "0x23dc",
+      "mnemonic": "and",
+      "operands": [
+        "rax",
+        "QWORD PTR [r14+rcx*8+0x48]"
+      ],
+      "reloc_symbol": null
+    }
+  ],
+  "processed": 14143,
+  "frame": 512,
+  "comparison_Ps": [
+    "0x23c6",
+    "0x23d3"
+  ],
+  "observed_index_interval": {
+    "minimum": 2,
+    "maximum": 4294967295
+  },
+  "expected_taken_path_interval": {
+    "minimum": 0,
+    "maximum": 2
+  },
+  "index_scale_bytes": 8,
+  "map_value_bytes": 25632,
+  "cause": "Arithmetic ZF combined with CF leaves an operand upper bound unavailable at the native indexed load.",
+  "change": "Use arithmetic word CMP ZF only before adjacent equality SETcc; retain direct expressions for branch comparisons."
+}

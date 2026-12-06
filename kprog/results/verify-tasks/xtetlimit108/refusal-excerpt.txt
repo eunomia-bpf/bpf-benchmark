@@ -1,0 +1,20 @@
+36012: (17) r2 -= 1                   ; R2=scalar(smin=-1,smax=0xfffffffe)
+36013: (77) r2 >>= 63                 ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+36014: (57) r2 &= 255                 ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+36015: (16) if w6 == 0x0 goto pc+10   ; R6=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+36016: (b7) r9 = 0                    ; R9=0
+36017: (79) r3 = *(u64 *)(r10 -496)   ; R3=scalar(id=547,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff)) R10=fp0 fp-496=scalar(id=547,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1075,var_off=(0x0; 0x7ff))
+36018: (a6) if w7 < 0x2 goto pc+1     ; R7=scalar(smin=umin=umin32=2,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+36019: (15) if r2 == 0x0 goto pc+31   ; R2=1
+36020: (79) r2 = *(u64 *)(r10 -336)   ; R2=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-336=map_value(map=process_call_he,ks=4,vs=25632)
+36021: (07) r2 += 68                  ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=68)
+36022: (61) r2 = *(u32 *)(r2 +0)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+36023: (bc) w2 = w2                   ; R2=scalar(id=548,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+36024: (1d) if r6 == r2 goto pc+26    ; R2=scalar(id=548,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+36025: (05) goto pc+4
+36030: (67) r7 <<= 3                  ; R7=scalar(smin=umin=16,smax=umax=0x7fffffff8,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7fffffff8))
+36031: (79) r2 = *(u64 *)(r10 -336)   ; R2=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-336=map_value(map=process_call_he,ks=4,vs=25632)
+36032: (0f) r2 += r7                  ; R2=map_value(map=process_call_he,ks=4,vs=25632,smin=umin=16,smax=umax=0x7fffffff8,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7fffffff8)) R7=scalar(smin=umin=16,smax=umax=0x7fffffff8,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7fffffff8))
+36033: (07) r2 += 72                  ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=72,smin=umin=16,smax=umax=0x7fffffff8,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7fffffff8))
+36034: (79) r2 = *(u64 *)(r2 +0)
+R2 unbounded memory access, make sure to bounds check any such access
