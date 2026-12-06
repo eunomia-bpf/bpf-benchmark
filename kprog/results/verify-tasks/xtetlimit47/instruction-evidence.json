@@ -76,11 +76,6 @@
     {
       "instructions": "B39390-B39395",
       "native": "P0x1d30: mov DWORD PTR [rsp+rbx*1+0x40],eax",
-      "offsets": [
-        32,
-        64,
-        96
-      ],
       "states": {
         "instruction": "39390: (61) r1 = *(u32 *)(r10 -328)",
         "visits": 1491,
@@ -100,6 +95,67 @@
           ],
           [
             "R1=0 R10=fp0 fp-328=mmmm0",
+            97
+          ]
+        ]
+      },
+      "metadata_values": [
+        32,
+        64,
+        96
+      ],
+      "native_index_values": [
+        4,
+        8,
+        12
+      ],
+      "native_rsp_relative_offsets": [
+        68,
+        72,
+        76
+      ],
+      "index_states": {
+        "instruction": "39393: (bf) r4 = r7",
+        "visits": 1491,
+        "distinct_states": 4,
+        "common": [
+          [
+            "R4=8 R7=8",
+            639
+          ],
+          [
+            "R4=12 R7=12",
+            547
+          ],
+          [
+            "R4=4 R7=4",
+            208
+          ],
+          [
+            "R4=0 R7=0",
+            97
+          ]
+        ]
+      },
+      "effective_offset_states": {
+        "instruction": "39394: (07) r4 += 64",
+        "visits": 1491,
+        "distinct_states": 4,
+        "common": [
+          [
+            "R4=72",
+            639
+          ],
+          [
+            "R4=76",
+            547
+          ],
+          [
+            "R4=68",
+            208
+          ],
+          [
+            "R4=64",
             97
           ]
         ]
