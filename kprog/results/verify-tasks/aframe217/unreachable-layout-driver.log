@@ -1,0 +1,17 @@
+region blocks=2 instructions=4 allocas=0 address_taken=0 outside_predecessors=0
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: /var/tmp/kprog-tmp/aframe217/optimizer-region /var/tmp/kprog-tmp/aframe217/unreachable.ll /var/tmp/kprog-tmp/aframe217/unreachable-split.bc arm64_l_a arm64_l_b
+Stack dump without symbol names (ensure you have llvm-symbolizer in your PATH or set the environment var `LLVM_SYMBOLIZER_PATH` to point to it):
+0  libLLVM.so.18.1  0x00007327923553bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) + 63
+1  libLLVM.so.18.1  0x00007327923534f9 llvm::sys::RunSignalHandlers() + 89
+2  libLLVM.so.18.1  0x0000732792355b00
+3  libc.so.6        0x000073279104c330
+4  libLLVM.so.18.1  0x00007327923d7b42
+5  libLLVM.so.18.1  0x0000732792f06674 llvm::CodeExtractor::emitCallAndSwitchStatement(llvm::Function*, llvm::BasicBlock*, llvm::SetVector<llvm::Value*, llvm::SmallVector<llvm::Value*, 0u>, llvm::DenseSet<llvm::Value*, llvm::DenseMapInfo<llvm::Value*, void>>, 0u>&, llvm::SetVector<llvm::Value*, llvm::SmallVector<llvm::Value*, 0u>, llvm::DenseSet<llvm::Value*, llvm::DenseMapInfo<llvm::Value*, void>>, 0u>&) + 6916
+6  libLLVM.so.18.1  0x0000732792f07f8e llvm::CodeExtractor::extractCodeRegion(llvm::CodeExtractorAnalysisCache const&, llvm::SetVector<llvm::Value*, llvm::SmallVector<llvm::Value*, 0u>, llvm::DenseSet<llvm::Value*, llvm::DenseMapInfo<llvm::Value*, void>>, 0u>&, llvm::SetVector<llvm::Value*, llvm::SmallVector<llvm::Value*, 0u>, llvm::DenseSet<llvm::Value*, llvm::DenseMapInfo<llvm::Value*, void>>, 0u>&) + 3406
+7  libLLVM.so.18.1  0x0000732792f071d4 llvm::CodeExtractor::extractCodeRegion(llvm::CodeExtractorAnalysisCache const&) + 100
+8  optimizer-region 0x000058ad1ecb716c
+9  libc.so.6        0x00007327910311ca
+10 libc.so.6        0x000073279103128b __libc_start_main + 139
+11 optimizer-region 0x000058ad1ecb62f5

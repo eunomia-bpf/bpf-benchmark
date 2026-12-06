@@ -1,0 +1,67 @@
+{
+  "steps": [
+    {
+      "command": [
+        "clang-18",
+        "-target",
+        "bpf",
+        "-g",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-fno-discard-value-names",
+        "-emit-llvm",
+        "-c",
+        "/var/tmp/kprog-tmp/aframe217/bpf-unit.c",
+        "-o",
+        "/var/tmp/kprog-tmp/aframe217/bpf-unit.bc"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/var/tmp/kprog-tmp/aframe217/optimizer-region",
+        "/var/tmp/kprog-tmp/aframe217/bpf-unit.bc",
+        "/var/tmp/kprog-tmp/aframe217/bpf-split.bc",
+        "arm64_l_a",
+        "arm64_l_b"
+      ],
+      "returncode": 0,
+      "stderr": "region before=37 selected=14 caller=30 helper=20 parameters=1\n"
+    },
+    {
+      "command": [
+        "opt-18",
+        "-passes=default<O2>",
+        "/var/tmp/kprog-tmp/aframe217/bpf-split.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/aframe217/bpf-optimized.bc"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "clang-18",
+        "-target",
+        "bpf",
+        "-O2",
+        "-g",
+        "-c",
+        "/var/tmp/kprog-tmp/aframe217/bpf-optimized.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/aframe217/bpf-unit.o"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "frames": {
+    "unit.native_region": 0,
+    "LBB1_2": 0,
+    "unit": 24
+  },
+  "combined_rounded_frame_bytes": 32,
+  "load_count": 0
+}
