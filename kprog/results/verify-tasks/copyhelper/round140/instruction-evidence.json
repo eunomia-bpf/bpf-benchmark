@@ -1,0 +1,60 @@
+{
+  "source_commit": "6f879adc6168a36d801d215db8d0a26f2c604420",
+  "B_stop": 577486,
+  "processed": 16777217,
+  "stack": 512,
+  "mapping": {
+    "B": 577476,
+    "line": 14136,
+    "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 137438957566ULL);",
+    "file": "/var/tmp/kprog-tmp/copyhelper139/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-e0b8c38d285ecc53579eecb04b6f0d5002ec0b6b35e26765b26e0b6963402837-i8ocflpt/generated/trusted_x86.bpf.c"
+  },
+  "nearby_mappings": [
+    {
+      "B": 577427,
+      "line": 14167,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "file": "/var/tmp/kprog-tmp/copyhelper139/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-e0b8c38d285ecc53579eecb04b6f0d5002ec0b6b35e26765b26e0b6963402837-i8ocflpt/generated/trusted_x86.bpf.c"
+    },
+    {
+      "B": 577451,
+      "line": 14127,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 171798691840ULL);",
+      "file": "/var/tmp/kprog-tmp/copyhelper139/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-e0b8c38d285ecc53579eecb04b6f0d5002ec0b6b35e26765b26e0b6963402837-i8ocflpt/generated/trusted_x86.bpf.c"
+    },
+    {
+      "B": 577475,
+      "line": 14130,
+      "text": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x46e9, 0x4709, x86_l_4709);",
+      "file": "/var/tmp/kprog-tmp/copyhelper139/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-e0b8c38d285ecc53579eecb04b6f0d5002ec0b6b35e26765b26e0b6963402837-i8ocflpt/generated/trusted_x86.bpf.c"
+    },
+    {
+      "B": 577476,
+      "line": 14136,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 137438957566ULL);",
+      "file": "/var/tmp/kprog-tmp/copyhelper139/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-e0b8c38d285ecc53579eecb04b6f0d5002ec0b6b35e26765b26e0b6963402837-i8ocflpt/generated/trusted_x86.bpf.c"
+    },
+    {
+      "B": 577508,
+      "line": 14139,
+      "text": "\tX86_SIM_X86_JCC(X86_CC_A, 0x46f9, 0x6a9, x86_l_6a9);",
+      "file": "/var/tmp/kprog-tmp/copyhelper139/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-e0b8c38d285ecc53579eecb04b6f0d5002ec0b6b35e26765b26e0b6963402837-i8ocflpt/generated/trusted_x86.bpf.c"
+    },
+    {
+      "B": 577512,
+      "line": 14171,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_R14, X86_WIDTH_64, X86_ALU_ADD, 0);",
+      "file": "/var/tmp/kprog-tmp/copyhelper139/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-e0b8c38d285ecc53579eecb04b6f0d5002ec0b6b35e26765b26e0b6963402837-i8ocflpt/generated/trusted_x86.bpf.c"
+    }
+  ],
+  "P_stop": "0x46f0",
+  "native_instruction": "cmp QWORD PTR [rsp+0x20],0xffe",
+  "private_offset": -264,
+  "tag_test": {
+    "B": 577484,
+    "mask": "0xf0000",
+    "observed": "0x90000",
+    "branch_B": 577486
+  },
+  "source_mapping_evidence": "B577475 is the P0x46e9 branch; B577508 is the P0x46f9 branch. The CMP between them is P0x46f0."
+}
