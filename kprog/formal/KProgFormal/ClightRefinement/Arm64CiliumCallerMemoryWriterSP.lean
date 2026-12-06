@@ -13,22 +13,22 @@ open Arm64CiliumCallerHeaderTailValues (Storage)
 
 noncomputable def stage : CC.Stmt := Arm64CiliumCallerMemoryWriterGuard.after
 noncomputable def after : CC.Stmt :=
-  .Sloop s_trusted_arm64_arm64_sim_xdp_142 s_trusted_arm64_arm64_sim_xdp_143
+  .Sloop s_trusted_arm64_arm64_sim_xdp_161 s_trusted_arm64_arm64_sim_xdp_162
 
-private noncomputable def pointerBranch : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_75
+private noncomputable def pointerBranch : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_76
 
 theorem source : stage = .Ssequence
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq (.Econst_int (CC.Integers.Int.repr 32) CC.tuint)
         (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint)
-        s_trusted_arm64_arm64_sim_xdp_73 s_trusted_arm64_arm64_sim_xdp_74)
+        s_trusted_arm64_arm64_sim_xdp_74 s_trusted_arm64_arm64_sim_xdp_75)
       (.Sset ___a64_mwr_bsrc (.Ecast (.Ecast (.Etempvar _t'165 CC.tuint) CC.tuchar) CC.tuchar)))
     (.Ssequence (.Sset ___a64_mwr_base (.Evar ___a64_sp CC.tlong))
       (.Ssequence (.Sifthenelse (.Ebinop .One (.Etempvar ___a64_mwr_bsrc CC.tuchar)
           (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint) pointerBranch .Sskip) after)) := rfl
-theorem stack_source : s_trusted_arm64_arm64_sim_xdp_73 =
+theorem stack_source : s_trusted_arm64_arm64_sim_xdp_74 =
     .Sset _t'165 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tuint) := rfl
-theorem pointer_source : pointerBranch = s_trusted_arm64_arm64_sim_xdp_75 := rfl
+theorem pointer_source : pointerBranch = s_trusted_arm64_arm64_sim_xdp_76 := rfl
 
 /-- Only the two actual cache blocks were written. The current supplied SP
 contents remain explicit and are not inferred from pre-provider SP or rights. -/
