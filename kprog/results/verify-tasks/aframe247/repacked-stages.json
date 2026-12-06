@@ -1,0 +1,79 @@
+[
+  {
+    "stage": "repack",
+    "returncode": 0,
+    "seconds": 2.403573954998137,
+    "peak_rss_kib": 419640,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe247/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe245/peak3-compact.bc",
+      "/var/tmp/kprog-tmp/aframe247/repacked.bc",
+      "--repack",
+      "0"
+    ]
+  },
+  {
+    "stage": "schedule",
+    "returncode": 0,
+    "seconds": 2.1255253689996607,
+    "peak_rss_kib": 389856,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe247/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe247/repacked.bc",
+      "/var/tmp/kprog-tmp/aframe247/repacked-scheduled.bc",
+      "--schedule",
+      "0"
+    ]
+  },
+  {
+    "stage": "promote",
+    "returncode": 0,
+    "seconds": 2.687326840001333,
+    "peak_rss_kib": 406960,
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg,dce),globaldce",
+      "/var/tmp/kprog-tmp/aframe247/repacked-scheduled.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe247/repacked-compact.bc"
+    ]
+  },
+  {
+    "stage": "verify",
+    "returncode": 0,
+    "seconds": 1.8689681159994507,
+    "peak_rss_kib": 361752,
+    "command": [
+      "opt-18",
+      "-passes=verify",
+      "/var/tmp/kprog-tmp/aframe247/repacked-compact.bc",
+      "-disable-output"
+    ]
+  },
+  {
+    "stage": "frames",
+    "returncode": 0,
+    "seconds": 17.38016559799871,
+    "peak_rss_kib": 944940,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe230/measure-final-frames",
+      "/var/tmp/kprog-tmp/aframe247/repacked-compact.bc",
+      "-stop-after=prologepilog",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  },
+  {
+    "stage": "live",
+    "returncode": 0,
+    "seconds": 16.292206222002278,
+    "peak_rss_kib": 840068,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe238/segment-bound",
+      "/var/tmp/kprog-tmp/aframe247/repacked-compact.bc",
+      "-stop-before=regallocbasic",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  }
+]

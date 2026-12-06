@@ -1,0 +1,7 @@
+Preserve equal-address merges while scheduling immutable capture fields
+
+Follow kprog/docs/design.md's faithful (no-sanitization) ISA interpreter
+requirement. Address merges participate only when all incoming pointers are
+proven to denote the same field. Other roots and offsets retain the original
+schedule. Forty-seven fixtures of 65536 inputs agree at O0/O2, including
+same-address and distinct-address selects.

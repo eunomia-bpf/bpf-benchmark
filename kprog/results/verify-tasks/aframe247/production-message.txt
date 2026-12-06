@@ -1,0 +1,11 @@
+Schedule private capture fields around their SSA definitions and uses
+
+Follow kprog/docs/design.md: "A once-verified, faithful (no-sanitization)
+ISA interpreter, specialized to P". This pre-check lowering preserves each
+field's value and source memory effects. The explicit --schedule mode uses
+closed address graphs and nonoverlapping writes to prove immutable fields.
+It moves their initialization near definitions and their reads near uses.
+Mutable, escaping, volatile and caller-read fields keep their schedule.
+
+Forty-five fixtures of 65536 inputs agree at O0/O2; LLVM verification passes.
+The retained compact input reschedules 25 stores and 191 uses.

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/var/tmp/kprog-worktrees/kprog-aframe247/kprog/arm64/test_optimizer_region.py", line 615, in <module>
+    result = check(Path(sys.argv[1]), Path(sys.argv[2]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-aframe247/kprog/arm64/test_optimizer_region.py", line 596, in check
+    assert "early capture stores=1" in diagnostic, diagnostic
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: early capture stores=0 late capture uses=0
+

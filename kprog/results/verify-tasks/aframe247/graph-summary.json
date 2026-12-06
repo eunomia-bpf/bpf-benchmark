@@ -1,0 +1,22 @@
+{
+  "line_categories": {
+    "different offset merge": 5554,
+    "caller": 2,
+    "retained merge": 13964
+  },
+  "graph_summaries": [
+    "caller=1 addresses=5561 accesses=23282 merges=13830",
+    "caller=0 addresses=50 accesses=99 merges=60"
+  ],
+  "distinct_offset_examples": [
+    "different offset merge=.sink193384.i",
+    "different offset merge=.sink193384.ph.i",
+    "different offset merge=.sink193382.i"
+  ],
+  "retained_merge_examples": [
+    "retained merge=arrayidx428593.sink.i.i.i.sroa.speculated block=do.body732630.sink.split.i.i.i expected_offset=0 input=__a64_x12.sroa.0 input_known=0",
+    "retained merge=arrayidx428593.sink.i.i.i.sroa.speculated block=do.body732630.sink.split.i.i.i expected_offset=0 input=__a64_x12.sroa.0 input_known=0",
+    "retained merge=arrayidx428594.sink.i.i.i block=do.body732630.sink.split.i.i.i expected_offset=8 input=__a64_tag_cells.sroa.14827 input_known=0"
+  ],
+  "unsupported_examples": []
+}

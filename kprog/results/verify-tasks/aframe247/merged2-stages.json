@@ -1,0 +1,51 @@
+[
+  {
+    "stage": "build",
+    "returncode": 0,
+    "seconds": 4.764681163000205,
+    "peak_rss_kib": 395208,
+    "command": [
+      "bash",
+      "/workspaces/kprog-raw/aframe247/build.sh"
+    ]
+  },
+  {
+    "stage": "tests",
+    "returncode": 0,
+    "seconds": 10.538481594001496,
+    "peak_rss_kib": 100780,
+    "command": [
+      "python3",
+      "/var/tmp/kprog-worktrees/kprog-aframe247/kprog/arm64/test_optimizer_region.py",
+      "/var/tmp/kprog-tmp/aframe247/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe247/tests3",
+      "/workspaces/kprog-raw/aframe247/tests3.json"
+    ]
+  },
+  {
+    "stage": "repack",
+    "returncode": 0,
+    "seconds": 2.5914096269989386,
+    "peak_rss_kib": 417572,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe247/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe245/peak3-compact.bc",
+      "/var/tmp/kprog-tmp/aframe247/merged2.bc",
+      "--repack",
+      "0"
+    ]
+  },
+  {
+    "stage": "schedule",
+    "returncode": 0,
+    "seconds": 2.2672134269996604,
+    "peak_rss_kib": 392784,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe247/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe247/merged2.bc",
+      "/var/tmp/kprog-tmp/aframe247/merged2-scheduled.bc",
+      "--schedule",
+      "0"
+    ]
+  }
+]
