@@ -1,0 +1,65 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "aaeeed4b206430617babf14d3dd25bf39db8b0b1",
+  "object": "/workspaces/kprog-raw/atetframe190/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+  "sha256": "8c18cb8864d94c13c39468ff3bf706f26459a26741ba241d72bba03d4ea8f323",
+  "instructions": 156682,
+  "deepest_direct_access": -592,
+  "first_beyond_512": {
+    "B": 280,
+    "opcode": 123,
+    "registers": 26,
+    "offset": -536,
+    "immediate": 0,
+    "source": {
+      "B": 278,
+      "file": "/var/tmp/kprog-tmp/atetframe190/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-bc24ec6f6239895867d7c5423387538079ce19e3422eb994f35801a1a9e525c1-ch1g5jg1/generated/trusted_arm64.bpf.c",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X23, ARM64_X22, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 63ULL);",
+      "line": 512,
+      "column": 2
+    },
+    "native_label": [
+      507,
+      "arm64_l_4c:"
+    ]
+  },
+  "deepest_first_access": {
+    "B": 58511,
+    "opcode": 123,
+    "registers": 74,
+    "offset": -592,
+    "immediate": 0,
+    "source": {
+      "B": 58449,
+      "file": "/var/tmp/kprog-tmp/atetframe190/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-bc24ec6f6239895867d7c5423387538079ce19e3422eb994f35801a1a9e525c1-ch1g5jg1/generated/trusted_arm64.bpf.c",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X20, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 112ULL);",
+      "line": 5232,
+      "column": 2
+    },
+    "native_label": [
+      5228,
+      "arm64_l_628:"
+    ]
+  },
+  "out_of_frame_accesses": 3882,
+  "offset_histogram": {
+    "-592": 156,
+    "-584": 143,
+    "-576": 88,
+    "-568": 286,
+    "-560": 45,
+    "-552": 138,
+    "-544": 277,
+    "-536": 304,
+    "-528": 801,
+    "-520": 1644
+  },
+  "ordered_mir_stack_objects": {
+    "count": 71,
+    "bytes": 592,
+    "kinds": {
+      "default": 19,
+      "spill-slot": 52
+    }
+  }
+}
