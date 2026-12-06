@@ -1,0 +1,62 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "application": "tracee",
+  "source_commit": "b611f168498f49f3d6ba391fb044ea66700fb4b2",
+  "verification_tool_commit": "b611f168498f49f3d6ba391fb044ea66700fb4b2",
+  "B_sha256": "da0ae1ab8eeacd27a77f3fb2b016066a9b3d5f5d2897284462bbdba38874e5d9",
+  "indexed_key": "56ba25105f2531d122ca3f28417d5c7ec6b37a51ad439f2ae2f209e0eaa61734",
+  "indexed_verdict": "refused",
+  "indexed_log": "/workspaces/kprog-raw/aframe123/result/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz",
+  "processed": 16777217,
+  "limit": 16777216,
+  "stack_bytes": 448,
+  "max_states_per_insn": 86,
+  "total_states": 1133819,
+  "peak_states": 14258,
+  "stopping_instruction": 11900,
+  "stopping_instruction_text": "11900: (a7) r6 ^= 3",
+  "nearest_preceding_BTF_line": {
+    "B": 11868,
+    "file": "/var/tmp/kprog-tmp/aframe123-specialized/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-2455756077ff31a90b33740e61fb61bc7e71c2df9544922396cc94d2c94a37c2-q0n9_qpr/generated/trusted_arm64.bpf.c",
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X10, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+    "line": 42491,
+    "column": 2
+  },
+  "following_BTF_line": {
+    "B": 11955,
+    "file": "/var/tmp/kprog-tmp/aframe123-specialized/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-2455756077ff31a90b33740e61fb61bc7e71c2df9544922396cc94d2c94a37c2-q0n9_qpr/generated/trusted_arm64.bpf.c",
+    "text": "\tARM64_SIM_A64_TBZ(ARM64_X8, 63, 0xc88, 0xc44, arm64_l_c44);",
+    "line": 10621,
+    "column": 2
+  },
+  "native_pc": "0x332c",
+  "native_instruction": "strb w8, [x10, w9, uxtw]",
+  "native_excerpt": [
+    "3314:\t7869484a \tldrh\tw10, [x2, w9, uxtw]",
+    "3318:\t7829496a \tstrh\tw10, [x11, w9, uxtw]",
+    "331c:\t11000929 \tadd\tw9, w9, #0x2",
+    "3320:\t3607d748 \ttbz\tw8, #0, 2e08 <vfs_writev_magic_return+0x2e08>",
+    "3324:\t9101a3ea \tadd\tx10, sp, #0x68",
+    "3328:\t38694848 \tldrb\tw8, [x2, w9, uxtw]",
+    "332c:\t38294948 \tstrb\tw8, [x10, w9, uxtw]",
+    "3330:\t17fffeb6 \tb\t2e08 <vfs_writev_magic_return+0x2e08>"
+  ],
+  "mapping_evidence": "B11868 begins the BTF STORE operation with base X10, value X8, index X9 with UXTW and width 8. The next BTF line begins at B11955. The retained native proof has exactly one matching operand tuple, P0x332c; the preceding LOAD at B11830 matches P0x3328.",
+  "measured_cause": "The ordinary checker reached its instruction-processing limit during indexed stack byte-store lowering. This stopping site does not establish a sole contributor to cumulative state growth.",
+  "checker_tail": [
+    "BPF program is too large. Processed 16777217 insn",
+    "verification time 24146651 usec",
+    "stack depth 448",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 86 total_states 1133819 peak_states 14258 mark_read 0"
+  ],
+  "bsame_against_aframe120": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "aframe123_generation_exit": 0,
+  "aframe123_load_pipeline_exit": 0,
+  "aframe123_drop_exit": 0,
+  "generations_this_task": 0,
+  "claims_this_task": 0,
+  "ordinary_loads_this_task": 0,
+  "diagnostics_this_task": 0,
+  "background_jobs": [],
+  "next_step": "Recover the complete candidate chain through b611f16849 in a fresh wt.sh task worktree, preserving current master changes. Correct the native P0x32ec-P0x3330 copy-tail lowering so its proven X9 induction offsets reach constant stack byte/word selections at P0x332c, including entries derived from the word-copy loop rather than only immediate W9 definitions. Preserve the complete native offset domain, ordered memory effects, X8/X9/X10, flags and branch destinations. Check the exact tail cases, then generate only post-TNNfTY with the generation-only 6 GB limit, compare against aframe123 using bsame.py, and claim/load each different unindexed B once. Land after a named-cohort gain. The retained b611f16849 B needs no repeated ordinary load."
+}
