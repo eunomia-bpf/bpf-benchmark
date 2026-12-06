@@ -1,0 +1,5081 @@
+{
+  "note": "Local inline annotations are exact captured annotations. Full-snapshot values refer to the closest preceding full snapshot, not a reconstructed state at the instruction. Scalar ids normalized for value comparisons.",
+  "instructions": [
+    {
+      "B": 15505,
+      "inline_value_counts": {
+        "R2": {
+          "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 77,
+          "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 77
+        },
+        "R8": {
+          "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 77,
+          "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 77
+        }
+      },
+      "preceding_full_snapshot_varying_fields": {
+        "R0": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar()",
+              78
+            ],
+            [
+              "6",
+              77
+            ]
+          ]
+        },
+        "R1": {
+          "distinct_values": 8,
+          "values": [
+            [
+              "0",
+              78
+            ],
+            [
+              "P0xbc6bb",
+              21
+            ],
+            [
+              "P0xbbc6bb",
+              14
+            ],
+            [
+              "P0xc6bb",
+              14
+            ],
+            [
+              "P0xb0c6bb",
+              8
+            ],
+            [
+              "P0xbb0bc6bb",
+              2
+            ],
+            [
+              "P0xbb00c6bb",
+              1
+            ],
+            [
+              "P0xbbbbc6bb",
+              1
+            ]
+          ]
+        },
+        "R2": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              77
+            ],
+            [
+              "P0",
+              57
+            ],
+            [
+              "0xb0000000",
+              4
+            ],
+            [
+              "0xffffffff0fffffff",
+              1
+            ]
+          ]
+        },
+        "R4": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              77
+            ],
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=496)",
+              57
+            ]
+          ]
+        },
+        "R6": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              77
+            ],
+            [
+              "scalar()",
+              55
+            ],
+            [
+              "scalar(smin=0x8000000000000008,smax=7)",
+              20
+            ],
+            [
+              "32",
+              2
+            ],
+            [
+              "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ]
+          ]
+        },
+        "R7": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              77
+            ],
+            [
+              "0",
+              58
+            ],
+            [
+              "scalar()",
+              20
+            ]
+          ]
+        },
+        "R8": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              77
+            ],
+            [
+              "scalar(id=*)",
+              47
+            ],
+            [
+              "scalar(id=*+40,umin=4096)",
+              20
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              9
+            ],
+            [
+              "0",
+              2
+            ]
+          ]
+        },
+        "fp-64": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*)",
+              80
+            ],
+            [
+              "scalar()",
+              75
+            ]
+          ]
+        },
+        "fp-80": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "scalar()",
+              81
+            ],
+            [
+              "scalar(id=*)",
+              42
+            ],
+            [
+              "0",
+              24
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              6
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              2
+            ]
+          ]
+        },
+        "fp-96": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              89
+            ],
+            [
+              "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              66
+            ]
+          ]
+        },
+        "fp-104": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*)",
+              116
+            ],
+            [
+              "scalar()",
+              39
+            ]
+          ]
+        },
+        "fp-112": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              86
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              69
+            ]
+          ]
+        },
+        "fp-120": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              78
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              77
+            ]
+          ]
+        },
+        "fp-128": {
+          "distinct_values": 7,
+          "values": [
+            [
+              "scalar()",
+              62
+            ],
+            [
+              "scalar(id=*)",
+              60
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              11
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              8
+            ],
+            [
+              "scalar(umin=1)",
+              5
+            ],
+            [
+              "scalar(umin=4056,umax=0xffffffffffffffd7)",
+              5
+            ],
+            [
+              "0",
+              4
+            ]
+          ]
+        },
+        "fp-144": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm40",
+              78
+            ],
+            [
+              "mmmm6",
+              77
+            ]
+          ]
+        },
+        "fp-152": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "mmmm0",
+              78
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              43
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              34
+            ]
+          ]
+        },
+        "fp-224": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "0xbbbabb00",
+              114
+            ],
+            [
+              "0xbbbabb0b",
+              41
+            ]
+          ]
+        },
+        "fp-232": {
+          "distinct_values": 14,
+          "values": [
+            [
+              "0xbc6bb",
+              42
+            ],
+            [
+              "0xc6bb",
+              28
+            ],
+            [
+              "0xbbc6bb",
+              27
+            ],
+            [
+              "0xb0c6bb",
+              16
+            ],
+            [
+              "0xbbbbc6bb",
+              9
+            ],
+            [
+              "0xbb00c6bb",
+              6
+            ],
+            [
+              "0xbbb0c6bb",
+              6
+            ],
+            [
+              "P0xbbbc6bb",
+              4
+            ],
+            [
+              "0xbb0bc6bb",
+              4
+            ],
+            [
+              "P0xbb00c6bb",
+              3
+            ],
+            [
+              "P0xbbb0c6bb",
+              3
+            ],
+            [
+              "P0xbbbbc6bb",
+              3
+            ]
+          ]
+        },
+        "fp-240": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "P0xb6b00000",
+              41
+            ],
+            [
+              "0xb6b00000",
+              39
+            ],
+            [
+              "0x6b00000",
+              38
+            ],
+            [
+              "P0x6b00000",
+              37
+            ]
+          ]
+        },
+        "fp-320": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm0",
+              78
+            ],
+            [
+              "0",
+              77
+            ]
+          ]
+        },
+        "fp-376": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              77
+            ],
+            [
+              "scalar(id=*)",
+              47
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              20
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              9
+            ],
+            [
+              "0",
+              2
+            ]
+          ]
+        },
+        "fp-384": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "mmmm2047",
+              106
+            ],
+            [
+              "mmmm2046",
+              46
+            ],
+            [
+              "mmmm2045",
+              3
+            ]
+          ]
+        },
+        "fp-392": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*)",
+              78
+            ],
+            [
+              "mmmm0",
+              77
+            ]
+          ]
+        },
+        "fp-400": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm0",
+              78
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              77
+            ]
+          ]
+        },
+        "fp-416": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              77
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              44
+            ],
+            [
+              "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              34
+            ]
+          ]
+        },
+        "fp-424": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              77
+            ],
+            [
+              "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              56
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=7,var_off=(0x6; 0x1))",
+              22
+            ]
+          ]
+        },
+        "fp-432": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "scalar(id=*)",
+              76
+            ],
+            [
+              "scalar()",
+              56
+            ],
+            [
+              "mmmm0xfffffff8",
+              22
+            ],
+            [
+              "0",
+              1
+            ]
+          ]
+        },
+        "fp-456": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              121
+            ],
+            [
+              "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              34
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "B": 15515,
+      "inline_value_counts": {
+        "R1": {
+          "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 77,
+          "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 30
+        },
+        "R5": {
+          "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 29,
+          "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))": 30,
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 48
+        },
+        "R7": {
+          "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 77,
+          "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 30
+        },
+        "R8": {
+          "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 77,
+          "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 30
+        },
+        "fp-456": {
+          "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 77,
+          "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 30
+        }
+      },
+      "preceding_full_snapshot_varying_fields": {
+        "R0": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar()",
+              77
+            ],
+            [
+              "6",
+              30
+            ]
+          ]
+        },
+        "R1": {
+          "distinct_values": 8,
+          "values": [
+            [
+              "0",
+              31
+            ],
+            [
+              "P0xbc6bb",
+              21
+            ],
+            [
+              "P0xc6bb",
+              14
+            ],
+            [
+              "P0xbbc6bb",
+              13
+            ],
+            [
+              "P0xb0c6bb",
+              8
+            ],
+            [
+              "P0xbb0bc6bb",
+              2
+            ],
+            [
+              "P0xbb00c6bb",
+              1
+            ],
+            [
+              "P0xbbbbc6bb",
+              1
+            ]
+          ]
+        },
+        "R2": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "P0",
+              56
+            ],
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              30
+            ],
+            [
+              "0xb0000000",
+              4
+            ],
+            [
+              "0xffffffff0fffffff",
+              1
+            ]
+          ]
+        },
+        "R4": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=496)",
+              56
+            ],
+            [
+              "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              30
+            ]
+          ]
+        },
+        "R6": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "scalar()",
+              54
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              30
+            ],
+            [
+              "scalar(smin=0x8000000000000008,smax=7)",
+              20
+            ],
+            [
+              "32",
+              2
+            ],
+            [
+              "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ]
+          ]
+        },
+        "R7": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "0",
+              57
+            ],
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              30
+            ],
+            [
+              "scalar()",
+              20
+            ]
+          ]
+        },
+        "R8": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "scalar(id=*)",
+              46
+            ],
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              30
+            ],
+            [
+              "scalar(id=*+40,umin=4096)",
+              20
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              9
+            ],
+            [
+              "0",
+              2
+            ]
+          ]
+        },
+        "fp-64": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*)",
+              60
+            ],
+            [
+              "scalar()",
+              47
+            ]
+          ]
+        },
+        "fp-80": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "scalar()",
+              56
+            ],
+            [
+              "scalar(id=*)",
+              30
+            ],
+            [
+              "0",
+              14
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              6
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              1
+            ]
+          ]
+        },
+        "fp-96": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              62
+            ],
+            [
+              "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              45
+            ]
+          ]
+        },
+        "fp-104": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*)",
+              87
+            ],
+            [
+              "scalar()",
+              20
+            ]
+          ]
+        },
+        "fp-112": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              68
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              39
+            ]
+          ]
+        },
+        "fp-120": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              77
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              30
+            ]
+          ]
+        },
+        "fp-128": {
+          "distinct_values": 7,
+          "values": [
+            [
+              "scalar(id=*)",
+              47
+            ],
+            [
+              "scalar()",
+              35
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              11
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              7
+            ],
+            [
+              "0",
+              4
+            ],
+            [
+              "scalar(umin=1)",
+              2
+            ],
+            [
+              "scalar(umin=4056,umax=0xffffffffffffffd7)",
+              1
+            ]
+          ]
+        },
+        "fp-144": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm40",
+              77
+            ],
+            [
+              "mmmm6",
+              30
+            ]
+          ]
+        },
+        "fp-152": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "mmmm0",
+              77
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              25
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              5
+            ]
+          ]
+        },
+        "fp-224": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "0xbbbabb00",
+              83
+            ],
+            [
+              "0xbbbabb0b",
+              24
+            ]
+          ]
+        },
+        "fp-232": {
+          "distinct_values": 14,
+          "values": [
+            [
+              "0xbc6bb",
+              33
+            ],
+            [
+              "0xc6bb",
+              20
+            ],
+            [
+              "0xbbc6bb",
+              18
+            ],
+            [
+              "0xb0c6bb",
+              11
+            ],
+            [
+              "P0xbbbc6bb",
+              4
+            ],
+            [
+              "P0xbb00c6bb",
+              3
+            ],
+            [
+              "P0xbbb0c6bb",
+              3
+            ],
+            [
+              "P0xbbbbc6bb",
+              3
+            ],
+            [
+              "P0xbb0c6bb",
+              3
+            ],
+            [
+              "0xbbb0c6bb",
+              2
+            ],
+            [
+              "0xbbbbc6bb",
+              2
+            ],
+            [
+              "0xbb00c6bb",
+              2
+            ]
+          ]
+        },
+        "fp-240": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "P0xb6b00000",
+              40
+            ],
+            [
+              "P0x6b00000",
+              37
+            ],
+            [
+              "0xb6b00000",
+              18
+            ],
+            [
+              "0x6b00000",
+              12
+            ]
+          ]
+        },
+        "fp-320": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm0",
+              77
+            ],
+            [
+              "0",
+              30
+            ]
+          ]
+        },
+        "fp-376": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "scalar(id=*)",
+              46
+            ],
+            [
+              "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              30
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              20
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              9
+            ],
+            [
+              "0",
+              2
+            ]
+          ]
+        },
+        "fp-384": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "mmmm2047",
+              77
+            ],
+            [
+              "mmmm2046",
+              27
+            ],
+            [
+              "mmmm2045",
+              3
+            ]
+          ]
+        },
+        "fp-392": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*)",
+              77
+            ],
+            [
+              "mmmm0",
+              30
+            ]
+          ]
+        },
+        "fp-400": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm0",
+              77
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              30
+            ]
+          ]
+        },
+        "fp-416": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              44
+            ],
+            [
+              "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              33
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              30
+            ]
+          ]
+        },
+        "fp-424": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              55
+            ],
+            [
+              "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              30
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=7,var_off=(0x6; 0x1))",
+              22
+            ]
+          ]
+        },
+        "fp-432": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "scalar()",
+              55
+            ],
+            [
+              "scalar(id=*)",
+              30
+            ],
+            [
+              "mmmm0xfffffff8",
+              22
+            ]
+          ]
+        },
+        "fp-456": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              74
+            ],
+            [
+              "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              33
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "B": 15521,
+      "inline_value_counts": {
+        "R6": {
+          "0": 58
+        },
+        "R10": {
+          "fp0": 58
+        },
+        "fp-440": {
+          "0": 58
+        }
+      },
+      "preceding_full_snapshot_varying_fields": {
+        "R0": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar()",
+              77
+            ],
+            [
+              "6",
+              30
+            ]
+          ]
+        },
+        "R1": {
+          "distinct_values": 8,
+          "values": [
+            [
+              "0",
+              31
+            ],
+            [
+              "P0xbc6bb",
+              21
+            ],
+            [
+              "P0xc6bb",
+              14
+            ],
+            [
+              "P0xbbc6bb",
+              13
+            ],
+            [
+              "P0xb0c6bb",
+              8
+            ],
+            [
+              "P0xbb0bc6bb",
+              2
+            ],
+            [
+              "P0xbb00c6bb",
+              1
+            ],
+            [
+              "P0xbbbbc6bb",
+              1
+            ]
+          ]
+        },
+        "R2": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "P0",
+              56
+            ],
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              30
+            ],
+            [
+              "0xb0000000",
+              4
+            ],
+            [
+              "0xffffffff0fffffff",
+              1
+            ]
+          ]
+        },
+        "R4": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=496)",
+              56
+            ],
+            [
+              "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              30
+            ]
+          ]
+        },
+        "R6": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "scalar()",
+              54
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              30
+            ],
+            [
+              "scalar(smin=0x8000000000000008,smax=7)",
+              20
+            ],
+            [
+              "32",
+              2
+            ],
+            [
+              "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              1
+            ]
+          ]
+        },
+        "R7": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "0",
+              57
+            ],
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              30
+            ],
+            [
+              "scalar()",
+              20
+            ]
+          ]
+        },
+        "R8": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "scalar(id=*)",
+              46
+            ],
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              30
+            ],
+            [
+              "scalar(id=*+40,umin=4096)",
+              20
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              9
+            ],
+            [
+              "0",
+              2
+            ]
+          ]
+        },
+        "fp-64": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*)",
+              60
+            ],
+            [
+              "scalar()",
+              47
+            ]
+          ]
+        },
+        "fp-80": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "scalar()",
+              56
+            ],
+            [
+              "scalar(id=*)",
+              30
+            ],
+            [
+              "0",
+              14
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              6
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              1
+            ]
+          ]
+        },
+        "fp-96": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              62
+            ],
+            [
+              "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              45
+            ]
+          ]
+        },
+        "fp-104": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*)",
+              87
+            ],
+            [
+              "scalar()",
+              20
+            ]
+          ]
+        },
+        "fp-112": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              68
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              39
+            ]
+          ]
+        },
+        "fp-120": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              77
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              30
+            ]
+          ]
+        },
+        "fp-128": {
+          "distinct_values": 7,
+          "values": [
+            [
+              "scalar(id=*)",
+              47
+            ],
+            [
+              "scalar()",
+              35
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              11
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              7
+            ],
+            [
+              "0",
+              4
+            ],
+            [
+              "scalar(umin=1)",
+              2
+            ],
+            [
+              "scalar(umin=4056,umax=0xffffffffffffffd7)",
+              1
+            ]
+          ]
+        },
+        "fp-144": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm40",
+              77
+            ],
+            [
+              "mmmm6",
+              30
+            ]
+          ]
+        },
+        "fp-152": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "mmmm0",
+              77
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              25
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              5
+            ]
+          ]
+        },
+        "fp-224": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "0xbbbabb00",
+              83
+            ],
+            [
+              "0xbbbabb0b",
+              24
+            ]
+          ]
+        },
+        "fp-232": {
+          "distinct_values": 14,
+          "values": [
+            [
+              "0xbc6bb",
+              33
+            ],
+            [
+              "0xc6bb",
+              20
+            ],
+            [
+              "0xbbc6bb",
+              18
+            ],
+            [
+              "0xb0c6bb",
+              11
+            ],
+            [
+              "P0xbbbc6bb",
+              4
+            ],
+            [
+              "P0xbb00c6bb",
+              3
+            ],
+            [
+              "P0xbbb0c6bb",
+              3
+            ],
+            [
+              "P0xbbbbc6bb",
+              3
+            ],
+            [
+              "P0xbb0c6bb",
+              3
+            ],
+            [
+              "0xbbb0c6bb",
+              2
+            ],
+            [
+              "0xbbbbc6bb",
+              2
+            ],
+            [
+              "0xbb00c6bb",
+              2
+            ]
+          ]
+        },
+        "fp-240": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "P0xb6b00000",
+              40
+            ],
+            [
+              "P0x6b00000",
+              37
+            ],
+            [
+              "0xb6b00000",
+              18
+            ],
+            [
+              "0x6b00000",
+              12
+            ]
+          ]
+        },
+        "fp-320": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm0",
+              77
+            ],
+            [
+              "0",
+              30
+            ]
+          ]
+        },
+        "fp-376": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "scalar(id=*)",
+              46
+            ],
+            [
+              "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              30
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              20
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              9
+            ],
+            [
+              "0",
+              2
+            ]
+          ]
+        },
+        "fp-384": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "mmmm2047",
+              77
+            ],
+            [
+              "mmmm2046",
+              27
+            ],
+            [
+              "mmmm2045",
+              3
+            ]
+          ]
+        },
+        "fp-392": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*)",
+              77
+            ],
+            [
+              "mmmm0",
+              30
+            ]
+          ]
+        },
+        "fp-400": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm0",
+              77
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              30
+            ]
+          ]
+        },
+        "fp-416": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              44
+            ],
+            [
+              "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              33
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              30
+            ]
+          ]
+        },
+        "fp-424": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              55
+            ],
+            [
+              "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              30
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=7,var_off=(0x6; 0x1))",
+              22
+            ]
+          ]
+        },
+        "fp-432": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "scalar()",
+              55
+            ],
+            [
+              "scalar(id=*)",
+              30
+            ],
+            [
+              "mmmm0xfffffff8",
+              22
+            ]
+          ]
+        },
+        "fp-456": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              74
+            ],
+            [
+              "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              33
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "B": 19549,
+      "inline_value_counts": {
+        "R2": {
+          "map_value(map=buffer_heap_map,ks=4,vs=4352)": 6919
+        },
+        "R10": {
+          "fp0": 6919
+        },
+        "fp-400": {
+          "map_value(map=buffer_heap_map,ks=4,vs=4352)": 6919
+        }
+      },
+      "preceding_full_snapshot_varying_fields": {
+        "R0": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "scalar()",
+              6904
+            ],
+            [
+              "6",
+              12
+            ],
+            [
+              "0",
+              2
+            ],
+            [
+              "P0",
+              1
+            ]
+          ]
+        },
+        "R1": {
+          "distinct_values": 71,
+          "values": [
+            [
+              "scalar(umin=1)",
+              1642
+            ],
+            [
+              "P0",
+              689
+            ],
+            [
+              "0",
+              555
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=240,smax=umax=smax32=umax32=4087,var_off=(0x0; 0xfff))",
+              422
+            ],
+            [
+              "P4088",
+              288
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=232,smax=umax=smax32=umax32=4087,var_off=(0x0; 0xfff))",
+              246
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=224,smax=umax=smax32=umax32=4087,var_off=(0x0; 0xfff))",
+              238
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=216,smax=umax=smax32=umax32=4087,var_off=(0x0; 0xfff))",
+              198
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=208,smax=umax=smax32=umax32=4087,var_off=(0x0; 0xfff))",
+              100
+            ],
+            [
+              "scalar(id=*+232,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              98
+            ],
+            [
+              "scalar(id=*+216,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              96
+            ],
+            [
+              "scalar(id=*+224,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              94
+            ]
+          ]
+        },
+        "R6": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "0",
+              3947
+            ],
+            [
+              "scalar()",
+              2971
+            ],
+            [
+              "P6",
+              1
+            ]
+          ]
+        },
+        "R7": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "6",
+              5827
+            ],
+            [
+              "P6",
+              1079
+            ],
+            [
+              "Pscalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0x9))",
+              11
+            ],
+            [
+              "P0xfffffff8",
+              1
+            ],
+            [
+              "Pscalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=15,var_off=(0x6; 0x9))",
+              1
+            ]
+          ]
+        },
+        "R8": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "0",
+              6667
+            ],
+            [
+              "P0",
+              239
+            ],
+            [
+              "Pscalar(id=*+0)",
+              11
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "Pscalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              1
+            ]
+          ]
+        },
+        "R9": {
+          "distinct_values": 65,
+          "values": [
+            [
+              "240",
+              654
+            ],
+            [
+              "232",
+              516
+            ],
+            [
+              "224",
+              512
+            ],
+            [
+              "216",
+              486
+            ],
+            [
+              "192",
+              238
+            ],
+            [
+              "208",
+              228
+            ],
+            [
+              "200",
+              204
+            ],
+            [
+              "112",
+              194
+            ],
+            [
+              "184",
+              170
+            ],
+            [
+              "176",
+              168
+            ],
+            [
+              "152",
+              155
+            ],
+            [
+              "96",
+              146
+            ]
+          ]
+        },
+        "fp-40": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              5635
+            ],
+            [
+              "Pscalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1284
+            ]
+          ]
+        },
+        "fp-64": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*)",
+              3866
+            ],
+            [
+              "scalar()",
+              3053
+            ]
+          ]
+        },
+        "fp-72": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar()",
+              6778
+            ],
+            [
+              "Pscalar()",
+              141
+            ]
+          ]
+        },
+        "fp-80": {
+          "distinct_values": 6,
+          "values": [
+            [
+              "scalar()",
+              4155
+            ],
+            [
+              "scalar(id=*)",
+              1835
+            ],
+            [
+              "0",
+              444
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              245
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              123
+            ],
+            [
+              "Pscalar()",
+              117
+            ]
+          ]
+        },
+        "fp-96": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              4099
+            ],
+            [
+              "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              2679
+            ],
+            [
+              "Pscalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              135
+            ],
+            [
+              "Pscalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              6
+            ]
+          ]
+        },
+        "fp-104": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "scalar()",
+              3779
+            ],
+            [
+              "scalar(id=*)",
+              3053
+            ],
+            [
+              "Pscalar()",
+              87
+            ]
+          ]
+        },
+        "fp-112": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              4010
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              2909
+            ]
+          ]
+        },
+        "fp-120": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              5637
+            ],
+            [
+              "Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1282
+            ]
+          ]
+        },
+        "fp-128": {
+          "distinct_values": 7,
+          "values": [
+            [
+              "scalar()",
+              3630
+            ],
+            [
+              "scalar(id=*)",
+              1835
+            ],
+            [
+              "scalar(umin=1)",
+              519
+            ],
+            [
+              "scalar(umin=4056,umax=0xffffffffffffffd7)",
+              369
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              245
+            ],
+            [
+              "0",
+              198
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              123
+            ]
+          ]
+        },
+        "fp-144": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "6",
+              5635
+            ],
+            [
+              "P6",
+              1271
+            ],
+            [
+              "mmmm6",
+              13
+            ]
+          ]
+        },
+        "fp-152": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              6910
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              9
+            ]
+          ]
+        },
+        "fp-176": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "0",
+              5635
+            ],
+            [
+              "P0",
+              1284
+            ]
+          ]
+        },
+        "fp-224": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "0xbbbabb00",
+              3881
+            ],
+            [
+              "0xbbbabb0b",
+              1754
+            ],
+            [
+              "P0xbbbabb00",
+              1194
+            ],
+            [
+              "P0xbbbabb0b",
+              90
+            ]
+          ]
+        },
+        "fp-232": {
+          "distinct_values": 17,
+          "values": [
+            [
+              "0xbbc6bb",
+              1404
+            ],
+            [
+              "0xbbbbc6bb",
+              935
+            ],
+            [
+              "0xc6bb",
+              819
+            ],
+            [
+              "P0xbc6bb",
+              730
+            ],
+            [
+              "0xbc6bb",
+              722
+            ],
+            [
+              "0xb0c6bb",
+              702
+            ],
+            [
+              "0xbbb0c6bb",
+              468
+            ],
+            [
+              "0xbb00c6bb",
+              351
+            ],
+            [
+              "P0xc6bb",
+              267
+            ],
+            [
+              "0xbb0bc6bb",
+              234
+            ],
+            [
+              "P0xbbc6bb",
+              147
+            ],
+            [
+              "P0xbbbbc6bb",
+              48
+            ]
+          ]
+        },
+        "fp-240": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "0x6b00000",
+              3636
+            ],
+            [
+              "0xb6b00000",
+              1999
+            ],
+            [
+              "P0xb6b00000",
+              872
+            ],
+            [
+              "P0x6b00000",
+              412
+            ]
+          ]
+        },
+        "fp-248": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "0xb06660",
+              5635
+            ],
+            [
+              "P0xb06660",
+              1284
+            ]
+          ]
+        },
+        "fp-320": {
+          "distinct_values": 59,
+          "values": [
+            [
+              "scalar(id=*,smax=-241,umin=0x8000000000000000,umax=0xffffffffffffff0f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              331
+            ],
+            [
+              "scalar(smax=-193,umin=0x8000000000000000,umax=0xffffffffffffff3f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              223
+            ],
+            [
+              "scalar(id=*,smax=-233,umin=0x8000000000000000,umax=0xffffffffffffff17,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              198
+            ],
+            [
+              "scalar(smax=-177,umin=0x8000000000000000,umax=0xffffffffffffff4f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              197
+            ],
+            [
+              "scalar(id=*,smin=smin32=-232,smax=smax32=3863)",
+              196
+            ],
+            [
+              "scalar(id=*,smin=smin32=-240,smax=smax32=3855)",
+              190
+            ],
+            [
+              "scalar(id=*,smax=-225,umin=0x8000000000000000,umax=0xffffffffffffff1f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              190
+            ],
+            [
+              "scalar(id=*,smin=smin32=-224,smax=smax32=3871)",
+              188
+            ],
+            [
+              "scalar(smax=-137,umin=0x8000000000000000,umax=0xffffffffffffff77,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              180
+            ],
+            [
+              "scalar(smax=-81,umin=0x8000000000000000,umax=0xffffffffffffffaf,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              173
+            ],
+            [
+              "scalar(smax=-153,umin=0x8000000000000000,umax=0xffffffffffffff67,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              173
+            ],
+            [
+              "scalar(smax=-161,umin=0x8000000000000000,umax=0xffffffffffffff5f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              173
+            ]
+          ]
+        },
+        "fp-352": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              5635
+            ],
+            [
+              "Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1284
+            ]
+          ]
+        },
+        "fp-376": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              6073
+            ],
+            [
+              "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              846
+            ]
+          ]
+        },
+        "fp-384": {
+          "distinct_values": 6,
+          "values": [
+            [
+              "mmmm2047",
+              4349
+            ],
+            [
+              "mmmmP2047",
+              1143
+            ],
+            [
+              "mmmm2046",
+              1052
+            ],
+            [
+              "mmmm2045",
+              234
+            ],
+            [
+              "mmmmP2045",
+              87
+            ],
+            [
+              "mmmmP2046",
+              54
+            ]
+          ]
+        },
+        "fp-392": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm0",
+              4676
+            ],
+            [
+              "mmmmP0",
+              2243
+            ]
+          ]
+        },
+        "fp-416": {
+          "distinct_values": 113,
+          "values": [
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=248,smax=umax=smax32=umax32=255,var_off=(0xf8; 0x7))",
+              570
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=232,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              393
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=240,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf))",
+              365
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=224,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              309
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=224,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              142
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=240,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf))",
+              138
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              110
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=16,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              109
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              109
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=48,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              109
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=56,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              109
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=64,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              109
+            ]
+          ]
+        },
+        "fp-424": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              5635
+            ],
+            [
+              "Pscalar(id=*,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              846
+            ],
+            [
+              "Pscalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              438
+            ]
+          ]
+        },
+        "fp-432": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "mmmm0xfffffff8",
+              5635
+            ],
+            [
+              "mmmmP0xfffffff8",
+              1271
+            ],
+            [
+              "Pscalar()",
+              13
+            ]
+          ]
+        },
+        "fp-440": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              3042
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2593
+            ],
+            [
+              "P0",
+              996
+            ],
+            [
+              "Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              192
+            ],
+            [
+              "Pscalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              96
+            ]
+          ]
+        },
+        "fp-448": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "6",
+              6907
+            ],
+            [
+              "P6",
+              12
+            ]
+          ]
+        },
+        "fp-456": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              6071
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              844
+            ],
+            [
+              "Pscalar(id=*,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              2
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2
+            ]
+          ]
+        },
+        "R2": {
+          "distinct_values": 38,
+          "values": [
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2550
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=240,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf))",
+              236
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=224,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              231
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=232,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              220
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              213
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=248,smax=umax=smax32=umax32=255,var_off=(0xf8; 0x7))",
+              209
+            ],
+            [
+              "P0",
+              175
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=192,smax=umax=smax32=umax32=255,var_off=(0xc0; 0x3f))",
+              142
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=184,smax=umax=smax32=umax32=255,var_off=(0x80; 0x7f))",
+              122
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=168,smax=umax=smax32=umax32=255,var_off=(0x80; 0x7f))",
+              120
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=176,smax=umax=smax32=umax32=255,var_off=(0x80; 0x7f))",
+              120
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=208,smax=umax=smax32=umax32=255,var_off=(0xc0; 0x3f))",
+              120
+            ]
+          ]
+        },
+        "R3": {
+          "distinct_values": 7,
+          "values": [
+            [
+              "0xfffffff6",
+              4420
+            ],
+            [
+              "P64",
+              99
+            ],
+            [
+              "P0",
+              9
+            ],
+            [
+              "64",
+              6
+            ],
+            [
+              "0",
+              3
+            ],
+            [
+              "1",
+              2
+            ],
+            [
+              "P1",
+              1
+            ]
+          ]
+        },
+        "R4": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "40",
+              4424
+            ],
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=496)",
+              12
+            ],
+            [
+              "0xfffffff6",
+              2
+            ],
+            [
+              "P0",
+              1
+            ]
+          ]
+        },
+        "R5": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "P6",
+              12
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2
+            ],
+            [
+              "6",
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "B": 19550,
+      "inline_value_counts": {},
+      "preceding_full_snapshot_varying_fields": {
+        "R0": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "scalar()",
+              6904
+            ],
+            [
+              "6",
+              12
+            ],
+            [
+              "0",
+              2
+            ],
+            [
+              "P0",
+              1
+            ]
+          ]
+        },
+        "R1": {
+          "distinct_values": 71,
+          "values": [
+            [
+              "scalar(umin=1)",
+              1642
+            ],
+            [
+              "P0",
+              689
+            ],
+            [
+              "0",
+              555
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=240,smax=umax=smax32=umax32=4087,var_off=(0x0; 0xfff))",
+              422
+            ],
+            [
+              "P4088",
+              288
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=232,smax=umax=smax32=umax32=4087,var_off=(0x0; 0xfff))",
+              246
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=224,smax=umax=smax32=umax32=4087,var_off=(0x0; 0xfff))",
+              238
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=216,smax=umax=smax32=umax32=4087,var_off=(0x0; 0xfff))",
+              198
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=208,smax=umax=smax32=umax32=4087,var_off=(0x0; 0xfff))",
+              100
+            ],
+            [
+              "scalar(id=*+232,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              98
+            ],
+            [
+              "scalar(id=*+216,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              96
+            ],
+            [
+              "scalar(id=*+224,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              94
+            ]
+          ]
+        },
+        "R6": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "0",
+              3947
+            ],
+            [
+              "scalar()",
+              2971
+            ],
+            [
+              "P6",
+              1
+            ]
+          ]
+        },
+        "R7": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "6",
+              5827
+            ],
+            [
+              "P6",
+              1079
+            ],
+            [
+              "Pscalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0x9))",
+              11
+            ],
+            [
+              "P0xfffffff8",
+              1
+            ],
+            [
+              "Pscalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=15,var_off=(0x6; 0x9))",
+              1
+            ]
+          ]
+        },
+        "R8": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "0",
+              6667
+            ],
+            [
+              "P0",
+              239
+            ],
+            [
+              "Pscalar(id=*+0)",
+              11
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "Pscalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              1
+            ]
+          ]
+        },
+        "R9": {
+          "distinct_values": 65,
+          "values": [
+            [
+              "240",
+              654
+            ],
+            [
+              "232",
+              516
+            ],
+            [
+              "224",
+              512
+            ],
+            [
+              "216",
+              486
+            ],
+            [
+              "192",
+              238
+            ],
+            [
+              "208",
+              228
+            ],
+            [
+              "200",
+              204
+            ],
+            [
+              "112",
+              194
+            ],
+            [
+              "184",
+              170
+            ],
+            [
+              "176",
+              168
+            ],
+            [
+              "152",
+              155
+            ],
+            [
+              "96",
+              146
+            ]
+          ]
+        },
+        "fp-40": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              5635
+            ],
+            [
+              "Pscalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1284
+            ]
+          ]
+        },
+        "fp-64": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*)",
+              3866
+            ],
+            [
+              "scalar()",
+              3053
+            ]
+          ]
+        },
+        "fp-72": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar()",
+              6778
+            ],
+            [
+              "Pscalar()",
+              141
+            ]
+          ]
+        },
+        "fp-80": {
+          "distinct_values": 6,
+          "values": [
+            [
+              "scalar()",
+              4155
+            ],
+            [
+              "scalar(id=*)",
+              1835
+            ],
+            [
+              "0",
+              444
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              245
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              123
+            ],
+            [
+              "Pscalar()",
+              117
+            ]
+          ]
+        },
+        "fp-96": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              4099
+            ],
+            [
+              "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              2679
+            ],
+            [
+              "Pscalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              135
+            ],
+            [
+              "Pscalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              6
+            ]
+          ]
+        },
+        "fp-104": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "scalar()",
+              3779
+            ],
+            [
+              "scalar(id=*)",
+              3053
+            ],
+            [
+              "Pscalar()",
+              87
+            ]
+          ]
+        },
+        "fp-112": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              4010
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              2909
+            ]
+          ]
+        },
+        "fp-120": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              5637
+            ],
+            [
+              "Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1282
+            ]
+          ]
+        },
+        "fp-128": {
+          "distinct_values": 7,
+          "values": [
+            [
+              "scalar()",
+              3630
+            ],
+            [
+              "scalar(id=*)",
+              1835
+            ],
+            [
+              "scalar(umin=1)",
+              519
+            ],
+            [
+              "scalar(umin=4056,umax=0xffffffffffffffd7)",
+              369
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              245
+            ],
+            [
+              "0",
+              198
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              123
+            ]
+          ]
+        },
+        "fp-144": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "6",
+              5635
+            ],
+            [
+              "P6",
+              1271
+            ],
+            [
+              "mmmm6",
+              13
+            ]
+          ]
+        },
+        "fp-152": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              6910
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              9
+            ]
+          ]
+        },
+        "fp-176": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "0",
+              5635
+            ],
+            [
+              "P0",
+              1284
+            ]
+          ]
+        },
+        "fp-224": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "0xbbbabb00",
+              3881
+            ],
+            [
+              "0xbbbabb0b",
+              1754
+            ],
+            [
+              "P0xbbbabb00",
+              1194
+            ],
+            [
+              "P0xbbbabb0b",
+              90
+            ]
+          ]
+        },
+        "fp-232": {
+          "distinct_values": 17,
+          "values": [
+            [
+              "0xbbc6bb",
+              1404
+            ],
+            [
+              "0xbbbbc6bb",
+              935
+            ],
+            [
+              "0xc6bb",
+              819
+            ],
+            [
+              "P0xbc6bb",
+              730
+            ],
+            [
+              "0xbc6bb",
+              722
+            ],
+            [
+              "0xb0c6bb",
+              702
+            ],
+            [
+              "0xbbb0c6bb",
+              468
+            ],
+            [
+              "0xbb00c6bb",
+              351
+            ],
+            [
+              "P0xc6bb",
+              267
+            ],
+            [
+              "0xbb0bc6bb",
+              234
+            ],
+            [
+              "P0xbbc6bb",
+              147
+            ],
+            [
+              "P0xbbbbc6bb",
+              48
+            ]
+          ]
+        },
+        "fp-240": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "0x6b00000",
+              3636
+            ],
+            [
+              "0xb6b00000",
+              1999
+            ],
+            [
+              "P0xb6b00000",
+              872
+            ],
+            [
+              "P0x6b00000",
+              412
+            ]
+          ]
+        },
+        "fp-248": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "0xb06660",
+              5635
+            ],
+            [
+              "P0xb06660",
+              1284
+            ]
+          ]
+        },
+        "fp-320": {
+          "distinct_values": 59,
+          "values": [
+            [
+              "scalar(id=*,smax=-241,umin=0x8000000000000000,umax=0xffffffffffffff0f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              331
+            ],
+            [
+              "scalar(smax=-193,umin=0x8000000000000000,umax=0xffffffffffffff3f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              223
+            ],
+            [
+              "scalar(id=*,smax=-233,umin=0x8000000000000000,umax=0xffffffffffffff17,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              198
+            ],
+            [
+              "scalar(smax=-177,umin=0x8000000000000000,umax=0xffffffffffffff4f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              197
+            ],
+            [
+              "scalar(id=*,smin=smin32=-232,smax=smax32=3863)",
+              196
+            ],
+            [
+              "scalar(id=*,smin=smin32=-240,smax=smax32=3855)",
+              190
+            ],
+            [
+              "scalar(id=*,smax=-225,umin=0x8000000000000000,umax=0xffffffffffffff1f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              190
+            ],
+            [
+              "scalar(id=*,smin=smin32=-224,smax=smax32=3871)",
+              188
+            ],
+            [
+              "scalar(smax=-137,umin=0x8000000000000000,umax=0xffffffffffffff77,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              180
+            ],
+            [
+              "scalar(smax=-81,umin=0x8000000000000000,umax=0xffffffffffffffaf,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              173
+            ],
+            [
+              "scalar(smax=-153,umin=0x8000000000000000,umax=0xffffffffffffff67,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              173
+            ],
+            [
+              "scalar(smax=-161,umin=0x8000000000000000,umax=0xffffffffffffff5f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              173
+            ]
+          ]
+        },
+        "fp-352": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              5635
+            ],
+            [
+              "Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1284
+            ]
+          ]
+        },
+        "fp-376": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              6073
+            ],
+            [
+              "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              846
+            ]
+          ]
+        },
+        "fp-384": {
+          "distinct_values": 6,
+          "values": [
+            [
+              "mmmm2047",
+              4349
+            ],
+            [
+              "mmmmP2047",
+              1143
+            ],
+            [
+              "mmmm2046",
+              1052
+            ],
+            [
+              "mmmm2045",
+              234
+            ],
+            [
+              "mmmmP2045",
+              87
+            ],
+            [
+              "mmmmP2046",
+              54
+            ]
+          ]
+        },
+        "fp-392": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm0",
+              4676
+            ],
+            [
+              "mmmmP0",
+              2243
+            ]
+          ]
+        },
+        "fp-416": {
+          "distinct_values": 113,
+          "values": [
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=248,smax=umax=smax32=umax32=255,var_off=(0xf8; 0x7))",
+              570
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=232,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              393
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=240,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf))",
+              365
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=224,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              309
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=224,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              142
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=240,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf))",
+              138
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              110
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=16,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              109
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              109
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=48,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              109
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=56,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              109
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=64,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              109
+            ]
+          ]
+        },
+        "fp-424": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              5635
+            ],
+            [
+              "Pscalar(id=*,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              846
+            ],
+            [
+              "Pscalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              438
+            ]
+          ]
+        },
+        "fp-432": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "mmmm0xfffffff8",
+              5635
+            ],
+            [
+              "mmmmP0xfffffff8",
+              1271
+            ],
+            [
+              "Pscalar()",
+              13
+            ]
+          ]
+        },
+        "fp-440": {
+          "distinct_values": 5,
+          "values": [
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              3042
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2593
+            ],
+            [
+              "P0",
+              996
+            ],
+            [
+              "Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              192
+            ],
+            [
+              "Pscalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              96
+            ]
+          ]
+        },
+        "fp-448": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "6",
+              6907
+            ],
+            [
+              "P6",
+              12
+            ]
+          ]
+        },
+        "fp-456": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              6071
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              844
+            ],
+            [
+              "Pscalar(id=*,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              2
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2
+            ]
+          ]
+        },
+        "R2": {
+          "distinct_values": 38,
+          "values": [
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2550
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=240,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf))",
+              236
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=224,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              231
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=232,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              220
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              213
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=248,smax=umax=smax32=umax32=255,var_off=(0xf8; 0x7))",
+              209
+            ],
+            [
+              "P0",
+              175
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=192,smax=umax=smax32=umax32=255,var_off=(0xc0; 0x3f))",
+              142
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=184,smax=umax=smax32=umax32=255,var_off=(0x80; 0x7f))",
+              122
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=168,smax=umax=smax32=umax32=255,var_off=(0x80; 0x7f))",
+              120
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=176,smax=umax=smax32=umax32=255,var_off=(0x80; 0x7f))",
+              120
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=208,smax=umax=smax32=umax32=255,var_off=(0xc0; 0x3f))",
+              120
+            ]
+          ]
+        },
+        "R3": {
+          "distinct_values": 7,
+          "values": [
+            [
+              "0xfffffff6",
+              4420
+            ],
+            [
+              "P64",
+              99
+            ],
+            [
+              "P0",
+              9
+            ],
+            [
+              "64",
+              6
+            ],
+            [
+              "0",
+              3
+            ],
+            [
+              "1",
+              2
+            ],
+            [
+              "P1",
+              1
+            ]
+          ]
+        },
+        "R4": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "40",
+              4424
+            ],
+            [
+              "map_value(map=.bss.kprog_stac,ks=4,vs=496)",
+              12
+            ],
+            [
+              "0xfffffff6",
+              2
+            ],
+            [
+              "P0",
+              1
+            ]
+          ]
+        },
+        "R5": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "P6",
+              12
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2
+            ],
+            [
+              "6",
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "B": 19553,
+      "inline_value_counts": {
+        "R3": {
+          "64": 6832
+        },
+        "R7": {
+          "6": 6832
+        }
+      },
+      "preceding_full_snapshot_varying_fields": {
+        "R0": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar()",
+              6830
+            ],
+            [
+              "0",
+              2
+            ]
+          ]
+        },
+        "R1": {
+          "distinct_values": 69,
+          "values": [
+            [
+              "0",
+              1211
+            ],
+            [
+              "scalar(umin=1)",
+              1210
+            ],
+            [
+              "P0",
+              827
+            ],
+            [
+              "4088",
+              533
+            ],
+            [
+              "P232",
+              220
+            ],
+            [
+              "P4088",
+              194
+            ],
+            [
+              "P224",
+              106
+            ],
+            [
+              "scalar(id=*+224,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              92
+            ],
+            [
+              "P216",
+              82
+            ],
+            [
+              "P200",
+              60
+            ],
+            [
+              "P192",
+              50
+            ],
+            [
+              "P208",
+              50
+            ]
+          ]
+        },
+        "R2": {
+          "distinct_values": 34,
+          "values": [
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2060
+            ],
+            [
+              "P0",
+              494
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=240,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf))",
+              239
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=232,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              216
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              214
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=248,smax=umax=smax32=umax32=255,var_off=(0xf8; 0x7))",
+              124
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=184,smax=umax=smax32=umax32=255,var_off=(0x80; 0x7f))",
+              123
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=168,smax=umax=smax32=umax32=255,var_off=(0x80; 0x7f))",
+              118
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=104,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              110
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=112,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              110
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=88,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              109
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=200,smax=umax=smax32=umax32=255,var_off=(0xc0; 0x3f))",
+              108
+            ]
+          ]
+        },
+        "R6": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar()",
+              3456
+            ],
+            [
+              "0",
+              3376
+            ]
+          ]
+        },
+        "R8": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "0",
+              6714
+            ],
+            [
+              "P0",
+              118
+            ]
+          ]
+        },
+        "R9": {
+          "distinct_values": 62,
+          "values": [
+            [
+              "P232",
+              477
+            ],
+            [
+              "240",
+              364
+            ],
+            [
+              "P224",
+              270
+            ],
+            [
+              "P208",
+              264
+            ],
+            [
+              "P216",
+              247
+            ],
+            [
+              "208",
+              204
+            ],
+            [
+              "232",
+              203
+            ],
+            [
+              "200",
+              192
+            ],
+            [
+              "216",
+              190
+            ],
+            [
+              "224",
+              178
+            ],
+            [
+              "192",
+              168
+            ],
+            [
+              "176",
+              156
+            ]
+          ]
+        },
+        "fp-40": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              4915
+            ],
+            [
+              "Pscalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1917
+            ]
+          ]
+        },
+        "fp-64": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*)",
+              3808
+            ],
+            [
+              "scalar()",
+              3024
+            ]
+          ]
+        },
+        "fp-72": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar()",
+              6432
+            ],
+            [
+              "Pscalar()",
+              400
+            ]
+          ]
+        },
+        "fp-80": {
+          "distinct_values": 6,
+          "values": [
+            [
+              "scalar()",
+              3969
+            ],
+            [
+              "scalar(id=*)",
+              1816
+            ],
+            [
+              "0",
+              439
+            ],
+            [
+              "Pscalar()",
+              260
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              226
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              122
+            ]
+          ]
+        },
+        "fp-96": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              3808
+            ],
+            [
+              "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              2624
+            ],
+            [
+              "Pscalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              365
+            ],
+            [
+              "Pscalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              35
+            ]
+          ]
+        },
+        "fp-104": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "scalar()",
+              3723
+            ],
+            [
+              "scalar(id=*)",
+              3024
+            ],
+            [
+              "Pscalar()",
+              85
+            ]
+          ]
+        },
+        "fp-112": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              3959
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              2873
+            ]
+          ]
+        },
+        "fp-120": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              4915
+            ],
+            [
+              "Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1917
+            ]
+          ]
+        },
+        "fp-128": {
+          "distinct_values": 7,
+          "values": [
+            [
+              "scalar()",
+              3595
+            ],
+            [
+              "scalar(id=*)",
+              1816
+            ],
+            [
+              "scalar(umin=1)",
+              512
+            ],
+            [
+              "scalar(umin=4056,umax=0xffffffffffffffd7)",
+              366
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              226
+            ],
+            [
+              "0",
+              195
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              122
+            ]
+          ]
+        },
+        "fp-144": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "6",
+              4915
+            ],
+            [
+              "P6",
+              1917
+            ]
+          ]
+        },
+        "fp-176": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "0",
+              4915
+            ],
+            [
+              "P0",
+              1917
+            ]
+          ]
+        },
+        "fp-224": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "0xbbbabb00",
+              3611
+            ],
+            [
+              "P0xbbbabb00",
+              1392
+            ],
+            [
+              "0xbbbabb0b",
+              1304
+            ],
+            [
+              "P0xbbbabb0b",
+              525
+            ]
+          ]
+        },
+        "fp-232": {
+          "distinct_values": 16,
+          "values": [
+            [
+              "0xbbc6bb",
+              1102
+            ],
+            [
+              "0xbc6bb",
+              1030
+            ],
+            [
+              "0xc6bb",
+              783
+            ],
+            [
+              "0xbbbbc6bb",
+              695
+            ],
+            [
+              "0xb0c6bb",
+              522
+            ],
+            [
+              "P0xbbc6bb",
+              435
+            ],
+            [
+              "P0xbc6bb",
+              387
+            ],
+            [
+              "0xbbb0c6bb",
+              348
+            ],
+            [
+              "P0xc6bb",
+              290
+            ],
+            [
+              "P0xbbbbc6bb",
+              280
+            ],
+            [
+              "0xbb00c6bb",
+              261
+            ],
+            [
+              "P0xb0c6bb",
+              210
+            ]
+          ]
+        },
+        "fp-240": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "0x6b00000",
+              2871
+            ],
+            [
+              "0xb6b00000",
+              2044
+            ],
+            [
+              "P0x6b00000",
+              1140
+            ],
+            [
+              "P0xb6b00000",
+              777
+            ]
+          ]
+        },
+        "fp-248": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "0xb06660",
+              4915
+            ],
+            [
+              "P0xb06660",
+              1917
+            ]
+          ]
+        },
+        "fp-320": {
+          "distinct_values": 41,
+          "values": [
+            [
+              "scalar(smax=-233,umin=0x8000000000000000,umax=0xffffffffffffff17,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              583
+            ],
+            [
+              "scalar(smax=-225,umin=0x8000000000000000,umax=0xffffffffffffff1f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              494
+            ],
+            [
+              "scalar(smax=-209,umin=0x8000000000000000,umax=0xffffffffffffff2f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              489
+            ],
+            [
+              "scalar(smax=-217,umin=0x8000000000000000,umax=0xffffffffffffff27,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              443
+            ],
+            [
+              "scalar(smax=-89,umin=0x8000000000000000,umax=0xffffffffffffffa7,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              217
+            ],
+            [
+              "scalar(smax=-169,umin=0x8000000000000000,umax=0xffffffffffffff57,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              215
+            ],
+            [
+              "scalar(smax=-201,umin=0x8000000000000000,umax=0xffffffffffffff37,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              209
+            ],
+            [
+              "scalar(smax=-185,umin=0x8000000000000000,umax=0xffffffffffffff47,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              192
+            ],
+            [
+              "scalar(smax=-137,umin=0x8000000000000000,umax=0xffffffffffffff77,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              189
+            ],
+            [
+              "scalar(smax=-177,umin=0x8000000000000000,umax=0xffffffffffffff4f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              186
+            ],
+            [
+              "scalar(smax=-193,umin=0x8000000000000000,umax=0xffffffffffffff3f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              176
+            ],
+            [
+              "scalar(smax=-161,umin=0x8000000000000000,umax=0xffffffffffffff5f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              175
+            ]
+          ]
+        },
+        "fp-352": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              4915
+            ],
+            [
+              "Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1917
+            ]
+          ]
+        },
+        "fp-376": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              6021
+            ],
+            [
+              "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              811
+            ]
+          ]
+        },
+        "fp-384": {
+          "distinct_values": 6,
+          "values": [
+            [
+              "mmmm2047",
+              3901
+            ],
+            [
+              "mmmmP2047",
+              1517
+            ],
+            [
+              "mmmm2046",
+              782
+            ],
+            [
+              "mmmmP2046",
+              315
+            ],
+            [
+              "mmmm2045",
+              232
+            ],
+            [
+              "mmmmP2045",
+              85
+            ]
+          ]
+        },
+        "fp-392": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm0",
+              3828
+            ],
+            [
+              "mmmmP0",
+              3004
+            ]
+          ]
+        },
+        "fp-416": {
+          "distinct_values": 87,
+          "values": [
+            [
+              "Pscalar(smin=umin=smin32=umin32=240,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf))",
+              460
+            ],
+            [
+              "Pscalar(smin=umin=smin32=umin32=216,smax=umax=smax32=umax32=255,var_off=(0xc0; 0x3f))",
+              248
+            ],
+            [
+              "Pscalar(smin=umin=smin32=umin32=224,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              240
+            ],
+            [
+              "Pscalar(id=*,smin=umin=smin32=umin32=240,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf))",
+              224
+            ],
+            [
+              "Pscalar(smin=umin=smin32=umin32=232,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              208
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=16,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              155
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=208,smax=umax=smax32=umax32=255,var_off=(0xc0; 0x3f))",
+              145
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=216,smax=umax=smax32=umax32=255,var_off=(0xc0; 0x3f))",
+              144
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=192,smax=umax=smax32=umax32=255,var_off=(0xc0; 0x3f))",
+              143
+            ],
+            [
+              "Pscalar(id=*,smin=umin=smin32=umin32=232,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              143
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=224,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              142
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=184,smax=umax=smax32=umax32=255,var_off=(0x80; 0x7f))",
+              121
+            ]
+          ]
+        },
+        "fp-424": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              4291
+            ],
+            [
+              "Pscalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1730
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              624
+            ],
+            [
+              "Pscalar(id=*,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              187
+            ]
+          ]
+        },
+        "fp-432": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm0xfffffff8",
+              4915
+            ],
+            [
+              "mmmmP0xfffffff8",
+              1917
+            ]
+          ]
+        },
+        "fp-440": {
+          "distinct_values": 6,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2161
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2014
+            ],
+            [
+              "Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1654
+            ],
+            [
+              "P0",
+              930
+            ],
+            [
+              "Pscalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              46
+            ],
+            [
+              "0",
+              27
+            ]
+          ]
+        },
+        "fp-456": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              6021
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              811
+            ]
+          ]
+        },
+        "R3": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "0xfffffff6",
+              3911
+            ],
+            [
+              "P64",
+              12
+            ],
+            [
+              "64",
+              3
+            ],
+            [
+              "0",
+              2
+            ]
+          ]
+        },
+        "R4": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "40",
+              3913
+            ],
+            [
+              "0xfffffff6",
+              2
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "B": 19556,
+      "inline_value_counts": {},
+      "preceding_full_snapshot_varying_fields": {
+        "R0": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar()",
+              6481
+            ],
+            [
+              "0",
+              2
+            ]
+          ]
+        },
+        "R1": {
+          "distinct_values": 67,
+          "values": [
+            [
+              "0",
+              1163
+            ],
+            [
+              "scalar(umin=1)",
+              1116
+            ],
+            [
+              "P0",
+              777
+            ],
+            [
+              "4088",
+              529
+            ],
+            [
+              "P232",
+              220
+            ],
+            [
+              "P4088",
+              192
+            ],
+            [
+              "P216",
+              82
+            ],
+            [
+              "P224",
+              60
+            ],
+            [
+              "P200",
+              60
+            ],
+            [
+              "P192",
+              50
+            ],
+            [
+              "P208",
+              50
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=192,smax=umax=smax32=umax32=4087,var_off=(0x0; 0xfff))",
+              48
+            ]
+          ]
+        },
+        "R2": {
+          "distinct_values": 34,
+          "values": [
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2004
+            ],
+            [
+              "P0",
+              494
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=240,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf))",
+              235
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              205
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=248,smax=umax=smax32=umax32=255,var_off=(0xf8; 0x7))",
+              124
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=232,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              124
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=184,smax=umax=smax32=umax32=255,var_off=(0x80; 0x7f))",
+              122
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=168,smax=umax=smax32=umax32=255,var_off=(0x80; 0x7f))",
+              118
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=104,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              110
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=112,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              110
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=88,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              109
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=224,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              89
+            ]
+          ]
+        },
+        "R6": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar()",
+              3310
+            ],
+            [
+              "0",
+              3173
+            ]
+          ]
+        },
+        "R8": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "0",
+              6419
+            ],
+            [
+              "P0",
+              64
+            ]
+          ]
+        },
+        "R9": {
+          "distinct_values": 62,
+          "values": [
+            [
+              "P232",
+              473
+            ],
+            [
+              "240",
+              362
+            ],
+            [
+              "P224",
+              218
+            ],
+            [
+              "P208",
+              218
+            ],
+            [
+              "P216",
+              201
+            ],
+            [
+              "208",
+              200
+            ],
+            [
+              "200",
+              190
+            ],
+            [
+              "224",
+              178
+            ],
+            [
+              "176",
+              156
+            ],
+            [
+              "184",
+              156
+            ],
+            [
+              "152",
+              155
+            ],
+            [
+              "232",
+              155
+            ]
+          ]
+        },
+        "fp-40": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              4766
+            ],
+            [
+              "Pscalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1717
+            ]
+          ]
+        },
+        "fp-64": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*)",
+              3620
+            ],
+            [
+              "scalar()",
+              2863
+            ]
+          ]
+        },
+        "fp-72": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar()",
+              6127
+            ],
+            [
+              "Pscalar()",
+              356
+            ]
+          ]
+        },
+        "fp-80": {
+          "distinct_values": 6,
+          "values": [
+            [
+              "scalar()",
+              3775
+            ],
+            [
+              "scalar(id=*)",
+              1720
+            ],
+            [
+              "0",
+              418
+            ],
+            [
+              "Pscalar()",
+              232
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              223
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              115
+            ]
+          ]
+        },
+        "fp-96": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              3639
+            ],
+            [
+              "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              2488
+            ],
+            [
+              "Pscalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              325
+            ],
+            [
+              "Pscalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              31
+            ]
+          ]
+        },
+        "fp-104": {
+          "distinct_values": 3,
+          "values": [
+            [
+              "scalar()",
+              3543
+            ],
+            [
+              "scalar(id=*)",
+              2863
+            ],
+            [
+              "Pscalar()",
+              77
+            ]
+          ]
+        },
+        "fp-112": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              3746
+            ],
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              2737
+            ]
+          ]
+        },
+        "fp-120": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              4766
+            ],
+            [
+              "Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1717
+            ]
+          ]
+        },
+        "fp-128": {
+          "distinct_values": 7,
+          "values": [
+            [
+              "scalar()",
+              3401
+            ],
+            [
+              "scalar(id=*)",
+              1720
+            ],
+            [
+              "scalar(umin=1)",
+              491
+            ],
+            [
+              "scalar(umin=4056,umax=0xffffffffffffffd7)",
+              345
+            ],
+            [
+              "scalar(id=*,umin=1)",
+              223
+            ],
+            [
+              "0",
+              188
+            ],
+            [
+              "scalar(id=*,umin=4056,umax=0xffffffffffffffd7)",
+              115
+            ]
+          ]
+        },
+        "fp-144": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "6",
+              4766
+            ],
+            [
+              "P6",
+              1717
+            ]
+          ]
+        },
+        "fp-176": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "0",
+              4766
+            ],
+            [
+              "P0",
+              1717
+            ]
+          ]
+        },
+        "fp-224": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "0xbbbabb00",
+              3507
+            ],
+            [
+              "0xbbbabb0b",
+              1259
+            ],
+            [
+              "P0xbbbabb00",
+              1252
+            ],
+            [
+              "P0xbbbabb0b",
+              465
+            ]
+          ]
+        },
+        "fp-232": {
+          "distinct_values": 16,
+          "values": [
+            [
+              "0xbbc6bb",
+              1066
+            ],
+            [
+              "0xbc6bb",
+              1007
+            ],
+            [
+              "0xc6bb",
+              762
+            ],
+            [
+              "0xbbbbc6bb",
+              671
+            ],
+            [
+              "0xb0c6bb",
+              504
+            ],
+            [
+              "P0xbbc6bb",
+              387
+            ],
+            [
+              "P0xbc6bb",
+              355
+            ],
+            [
+              "0xbbb0c6bb",
+              336
+            ],
+            [
+              "P0xc6bb",
+              262
+            ],
+            [
+              "0xbb00c6bb",
+              252
+            ],
+            [
+              "P0xbbbbc6bb",
+              248
+            ],
+            [
+              "P0xb0c6bb",
+              186
+            ]
+          ]
+        },
+        "fp-240": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "0x6b00000",
+              2776
+            ],
+            [
+              "0xb6b00000",
+              1990
+            ],
+            [
+              "P0x6b00000",
+              1013
+            ],
+            [
+              "P0xb6b00000",
+              704
+            ]
+          ]
+        },
+        "fp-248": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "0xb06660",
+              4766
+            ],
+            [
+              "P0xb06660",
+              1717
+            ]
+          ]
+        },
+        "fp-320": {
+          "distinct_values": 41,
+          "values": [
+            [
+              "scalar(smax=-233,umin=0x8000000000000000,umax=0xffffffffffffff17,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              579
+            ],
+            [
+              "scalar(smax=-225,umin=0x8000000000000000,umax=0xffffffffffffff1f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              488
+            ],
+            [
+              "scalar(smax=-209,umin=0x8000000000000000,umax=0xffffffffffffff2f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              441
+            ],
+            [
+              "scalar(smax=-217,umin=0x8000000000000000,umax=0xffffffffffffff27,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              305
+            ],
+            [
+              "scalar(smax=-89,umin=0x8000000000000000,umax=0xffffffffffffffa7,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              217
+            ],
+            [
+              "scalar(smax=-169,umin=0x8000000000000000,umax=0xffffffffffffff57,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              215
+            ],
+            [
+              "scalar(smax=-201,umin=0x8000000000000000,umax=0xffffffffffffff37,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              203
+            ],
+            [
+              "scalar(smax=-185,umin=0x8000000000000000,umax=0xffffffffffffff47,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              192
+            ],
+            [
+              "scalar(smax=-137,umin=0x8000000000000000,umax=0xffffffffffffff77,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              189
+            ],
+            [
+              "scalar(smax=-177,umin=0x8000000000000000,umax=0xffffffffffffff4f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              185
+            ],
+            [
+              "scalar(smax=-161,umin=0x8000000000000000,umax=0xffffffffffffff5f,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              174
+            ],
+            [
+              "scalar(smax=-81,umin=0x8000000000000000,umax=0xffffffffffffffaf,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              173
+            ]
+          ]
+        },
+        "fp-352": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              4766
+            ],
+            [
+              "Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1717
+            ]
+          ]
+        },
+        "fp-376": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              5675
+            ],
+            [
+              "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              808
+            ]
+          ]
+        },
+        "fp-384": {
+          "distinct_values": 6,
+          "values": [
+            [
+              "mmmm2047",
+              3785
+            ],
+            [
+              "mmmmP2047",
+              1361
+            ],
+            [
+              "mmmm2046",
+              755
+            ],
+            [
+              "mmmmP2046",
+              279
+            ],
+            [
+              "mmmm2045",
+              226
+            ],
+            [
+              "mmmmP2045",
+              77
+            ]
+          ]
+        },
+        "fp-392": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm0",
+              3679
+            ],
+            [
+              "mmmmP0",
+              2804
+            ]
+          ]
+        },
+        "fp-416": {
+          "distinct_values": 87,
+          "values": [
+            [
+              "Pscalar(smin=umin=smin32=umin32=240,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf))",
+              460
+            ],
+            [
+              "Pscalar(id=*,smin=umin=smin32=umin32=240,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf))",
+              220
+            ],
+            [
+              "Pscalar(smin=umin=smin32=umin32=232,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              202
+            ],
+            [
+              "Pscalar(smin=umin=smin32=umin32=216,smax=umax=smax32=umax32=255,var_off=(0xc0; 0x3f))",
+              202
+            ],
+            [
+              "Pscalar(smin=umin=smin32=umin32=224,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f))",
+              194
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=16,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              155
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=192,smax=umax=smax32=umax32=255,var_off=(0xc0; 0x3f))",
+              143
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=208,smax=umax=smax32=umax32=255,var_off=(0xc0; 0x3f))",
+              143
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=216,smax=umax=smax32=umax32=255,var_off=(0xc0; 0x3f))",
+              140
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=184,smax=umax=smax32=umax32=255,var_off=(0x80; 0x7f))",
+              121
+            ],
+            [
+              "scalar(id=*,smin=umin=smin32=umin32=168,smax=umax=smax32=umax32=255,var_off=(0x80; 0x7f))",
+              118
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=32,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+              111
+            ]
+          ]
+        },
+        "fp-424": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              4143
+            ],
+            [
+              "Pscalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1532
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              623
+            ],
+            [
+              "Pscalar(id=*,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              185
+            ]
+          ]
+        },
+        "fp-432": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "mmmm0xfffffff8",
+              4766
+            ],
+            [
+              "mmmmP0xfffffff8",
+              1717
+            ]
+          ]
+        },
+        "fp-440": {
+          "distinct_values": 6,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              2069
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1958
+            ],
+            [
+              "Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1456
+            ],
+            [
+              "P0",
+              927
+            ],
+            [
+              "Pscalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              46
+            ],
+            [
+              "0",
+              27
+            ]
+          ]
+        },
+        "fp-456": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              5675
+            ],
+            [
+              "scalar(id=*,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              808
+            ]
+          ]
+        },
+        "R3": {
+          "distinct_values": 4,
+          "values": [
+            [
+              "0xfffffff6",
+              3662
+            ],
+            [
+              "P64",
+              6
+            ],
+            [
+              "64",
+              3
+            ],
+            [
+              "0",
+              2
+            ]
+          ]
+        },
+        "R4": {
+          "distinct_values": 2,
+          "values": [
+            [
+              "40",
+              3664
+            ],
+            [
+              "0xfffffff6",
+              2
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}
