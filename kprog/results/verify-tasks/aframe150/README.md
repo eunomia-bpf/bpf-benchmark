@@ -17,6 +17,6 @@ Validation: 50 focused selection cases passed. The actual request rendering uses
 Actual first-load result: {"key": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY", "app": "tracee", "entry": "vfs_writev_magic_return", "rc": 2, "status": "refused"}
 Checker summary: /workspaces/kprog-raw/aframe150/result/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz	refused	B18537	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=424
 
-Exact next step: inspect the newly indexed refusal and its stopping instruction; restore candidate 1324c3530c49a5df87c8daee5a95da7bd8b47198 in a fresh task worktree for the next measured compiler change. The saved worktree path is in worktree-drop.log. No repeated load or diagnostic capture of the earlier B.
+Exact next step: restore candidate 1324c3530c49a5df87c8daee5a95da7bd8b47198 through wt.sh in a fresh task worktree; inspect the newly indexed stop B18537, mapped by retained BTF to P0x33d8 (str x0, [sp, #72], source line 43528). Trace the x0 tag and fixed stack-word stores there and make only the next measured lowering change. A first diagnostic of this new B remains available; the aframe149 capture is the sole diagnostic of the earlier B. Saved candidate: /workspaces/kprog-raw/worktrees-saved/kprog-aframe150-20261206T052711Z. Do not repeat this B load.
 
 Raw evidence: /workspaces/kprog-raw/aframe150/; diagnostic archive: /workspaces/kprog-raw/aframe149/aframe149-diagnostic-result.tar.gz. No timing or paper work.
