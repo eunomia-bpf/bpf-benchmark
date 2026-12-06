@@ -36,25 +36,25 @@ theorem source_values (le : CC.TempEnv) (value : BitVec 64)
     exact (Arm64CiliumCallerMOVSTPWriterSP19.values _ delta).2.2
   · unfold sourceEnv
     rw [Arm64CiliumCallerMOVSTPWriterSP19.temp_frame _ delta ___a64_mwr_off__2 (by decide +kernel) (by decide +kernel) (by decide +kernel),
-      Arm64CiliumCallerMOVSTPWriterGuard19.temp_frame _ ___a64_mwr_off__2 (by decide +kernel) (by decide +kernel)]
+      Arm64CiliumCallerMOVSTPWriterGuard19.temp_frame _ ___a64_mwr_off__2 (by decide +kernel) (by decide +kernel) (by decide +kernel)]
     exact (Arm64CiliumCallerMOVSTPWriterPrefix19.values le).1
   · unfold sourceEnv
     rw [Arm64CiliumCallerMOVSTPWriterSP19.temp_frame _ delta ___a64_l_width__1 (by decide +kernel) (by decide +kernel) (by decide +kernel),
-      Arm64CiliumCallerMOVSTPWriterGuard19.temp_frame _ ___a64_l_width__1 (by decide +kernel) (by decide +kernel),
+      Arm64CiliumCallerMOVSTPWriterGuard19.temp_frame _ ___a64_l_width__1 (by decide +kernel) (by decide +kernel) (by decide +kernel),
       Arm64CiliumCallerMOVSTPWriterPrefix19.temp_frame _ ___a64_l_width__1 (by decide +kernel) (by decide +kernel) (by decide +kernel)
-        (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+        (by decide +kernel)]
     exact width
   · unfold sourceEnv
     rw [Arm64CiliumCallerMOVSTPWriterSP19.temp_frame _ delta ___a64_mwg_value__1 (by decide +kernel) (by decide +kernel) (by decide +kernel),
-      Arm64CiliumCallerMOVSTPWriterGuard19.temp_frame _ ___a64_mwg_value__1 (by decide +kernel) (by decide +kernel),
+      Arm64CiliumCallerMOVSTPWriterGuard19.temp_frame _ ___a64_mwg_value__1 (by decide +kernel) (by decide +kernel) (by decide +kernel),
       Arm64CiliumCallerMOVSTPWriterPrefix19.temp_frame _ ___a64_mwg_value__1 (by decide +kernel) (by decide +kernel) (by decide +kernel)
-        (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+        (by decide +kernel)]
     exact stored
   · unfold sourceEnv
     rw [Arm64CiliumCallerMOVSTPWriterSP19.temp_frame _ delta ___a64_mwg_tag__1 (by decide +kernel) (by decide +kernel) (by decide +kernel),
-      Arm64CiliumCallerMOVSTPWriterGuard19.temp_frame _ ___a64_mwg_tag__1 (by decide +kernel) (by decide +kernel),
+      Arm64CiliumCallerMOVSTPWriterGuard19.temp_frame _ ___a64_mwg_tag__1 (by decide +kernel) (by decide +kernel) (by decide +kernel),
       Arm64CiliumCallerMOVSTPWriterPrefix19.temp_frame _ ___a64_mwg_tag__1 (by decide +kernel) (by decide +kernel) (by decide +kernel)
-        (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+        (by decide +kernel)]
     exact tag
 
 /-- Original address and mask outputs supply the exact index/loss/tag inputs. -/
@@ -87,14 +87,16 @@ theorem scalar_values (le : CC.TempEnv) (value : BitVec 64)
     (tag : le.get ___a64_mwg_tag__1 = some (.Vint (0#32))) :
     (scalarEnv le value).get ___a64_stw_index__4 = some (.Vlong (24#64)) ∧
     (scalarEnv le value).get ___a64_loss_off__2 = some (.Vlong (delta + (24#64))) ∧
-    (scalarEnv le value).get ___a64_mwg_tag__1 = some (.Vint (0#32)) := by
+    (scalarEnv le value).get ___a64_stw_tag__4 = some (.Vint (0#32)) := by
   have inputs := word_values le value width stored tag
   refine ⟨?_,?_,?_⟩
-  · exact (Arm64CiliumCallerMOVSTPWriterScalar19.temp_frame _ ___a64_stw_index__4 (by decide +kernel)).trans inputs.1
-  · exact (Arm64CiliumCallerMOVSTPWriterScalar19.temp_frame _ ___a64_loss_off__2 (by decide +kernel)).trans inputs.2.1
-  · exact (Arm64CiliumCallerMOVSTPWriterScalar19.temp_frame _ ___a64_mwg_tag__1 (by decide +kernel)).trans inputs.2.2
+  · exact (Arm64CiliumCallerMOVSTPWriterScalar19.temp_frame _ ___a64_stw_index__4 (by decide +kernel) (by decide +kernel) (by decide +kernel)).trans inputs.1
+  · exact (Arm64CiliumCallerMOVSTPWriterScalar19.temp_frame _ ___a64_loss_off__2 (by decide +kernel) (by decide +kernel) (by decide +kernel)).trans inputs.2.1
+  · unfold scalarEnv Arm64CiliumCallerMOVSTPWriterScalar19.resultEnv
+    rw [CC.PTree.gso _t'583 ___a64_stw_tag__4 _ _ (by decide +kernel)]
+    exact CC.PTree.gss _ _ _
 
-/-- Prefix/ABI/SP50, address/mask/store52 and actual scalar skip10 compose on
+/-- Prefix/ABI/SP44, address/mask/store52 and scalar normalization17 compose on
 one exact wordStore. Reached ABI/SP/scalar inputs remain explicit. -/
 theorem prefix_run {m before : CC.Mem} (header : Storage m)
     (scalars : Arm64CiliumCallerEntryScalars.Locals m) (le : CC.TempEnv) (value : BitVec 64)
@@ -106,7 +108,7 @@ theorem prefix_run {m before : CC.Mem} (header : Storage m)
     (stored : le.get ___a64_mwg_value__1 = some (.Vlong value))
     (tag : le.get ___a64_mwg_tag__1 = some (.Vint (0#32))) (k : CC.Cont) :
     ∃ word : Arm64CiliumCallerMOVSTPWriterWord19.Store (before := before) header value,
-      InternalRun ge 112 (.State procedure Arm64CiliumCallerMOVSTPWriterPrefix19.stage k (allocation m).1 le before)
+      InternalRun ge 113 (.State procedure Arm64CiliumCallerMOVSTPWriterPrefix19.stage k (allocation m).1 le before)
         (.State procedure Arm64CiliumCallerMOVSTPWriterTagIndex19.stage (Arm64CiliumCallerMOVSTPWriterAddress19.continuation (Arm64CiliumCallerMOVSTPWriterPrefix19.continuation k))
           (allocation m).1 (scalarEnv le value) word.after) := by
   have sourceRun := Arm64CiliumCallerMOVSTPWriterSP19.from_prefix (allocation m).1 le before (header.block 6) (scalars.block 0) delta
