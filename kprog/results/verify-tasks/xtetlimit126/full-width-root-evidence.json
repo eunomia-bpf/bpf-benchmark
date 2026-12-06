@@ -1,0 +1,49 @@
+{
+  "slot": 252,
+  "references": [
+    {
+      "block": 10889,
+      "instruction": "STD %54371, %stack.252, 0"
+    },
+    {
+      "block": 10891,
+      "instruction": "%54267:gpr = LDD %stack.252, 0, debug-location !11798"
+    },
+    {
+      "block": 15409,
+      "instruction": "%54372:gpr = LDD %stack.252, 0, debug-location !16912"
+    }
+  ],
+  "stored_values": [
+    "54371"
+  ],
+  "virtual_definitions": {
+    "54371": [
+      {
+        "block": 10889,
+        "instruction": "%54371:gpr = COPY %54270, debug-location !11798"
+      },
+      {
+        "block": 10889,
+        "instruction": "%54371:gpr = nuw nsw SLL_ri %54371, 2, debug-location !11798"
+      }
+    ],
+    "54270": [
+      {
+        "block": 10864,
+        "instruction": "%54270:gpr = LDD %stack.247, 0"
+      },
+      {
+        "block": 10878,
+        "instruction": "%54270:gpr = nsw ADD_ri %54270, -1, debug-location !15579"
+      },
+      {
+        "block": 10879,
+        "instruction": "%54270:gpr = MOV_ri 3"
+      }
+    ]
+  },
+  "store_labels": {
+    "10889": "bb.10889 (%ir-block.30155):"
+  }
+}

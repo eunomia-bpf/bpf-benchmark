@@ -1,0 +1,135 @@
+{
+  "request": "post-13aOPX",
+  "source_commit": "7d9ca41471f55a535f4f68981e91d64b40324859",
+  "frame_bytes": 520,
+  "IR": {
+    "%.fr11023": [
+      "%.fr11023 = freeze ptr %44748, !dbg !18112"
+    ],
+    "%.fr11051": [
+      "%.fr11051 = freeze i32 %47215, !dbg !18659"
+    ],
+    "%29995": [
+      "%29995 = load i64, ptr %2, align 8, !dbg !15489, !tbaa !11735"
+    ],
+    "%29996": [
+      "%29996 = trunc i64 %29995 to i32, !dbg !15489"
+    ],
+    "%29997": [
+      "%29997 = call i32 asm sideeffect \"$0 = $0\", \"=w,0\"(i32 %29996) #7, !dbg !15489, !srcloc !11796"
+    ],
+    "%30002": [
+      "%30002 = call i32 @llvm.umin.i32(i32 %29997, i32 4), !dbg !15498"
+    ],
+    "%30003": [
+      "%30003 = call i32 asm sideeffect \"$0 = $0\", \"=w,0\"(i32 %30002) #7, !dbg !15499, !srcloc !15500"
+    ],
+    "%30004": [
+      "%30004 = zext i32 %30003 to i64, !dbg !15501"
+    ],
+    "%30135": [
+      "%30135 = phi i64 [ %30133, %30131 ], [ %30129, %30127 ]"
+    ],
+    "%44783": [
+      "%44783 = add i32 %44782, 20, !dbg !18167"
+    ],
+    "%44784": [
+      "%44784 = call i32 asm sideeffect \"$0 = $0\", \"=w,0\"(i32 %44783) #7, !dbg !18167, !srcloc !12083"
+    ],
+    "%44794": [
+      "%44794 = ptrtoint ptr %.fr11023 to i64, !dbg !18169"
+    ],
+    "%44799": [
+      "%44799 = load i64, ptr %2, align 8, !dbg !18169, !tbaa !11735"
+    ],
+    "%44800": [
+      "%44800 = trunc i64 %44799 to i32, !dbg !18169"
+    ],
+    "%44801": [
+      "%44801 = call i32 asm sideeffect \"$0 = $0\", \"=w,0\"(i32 %44800) #7, !dbg !18169, !srcloc !11796"
+    ],
+    "%44802": [
+      "%44802 = zext i32 %44801 to i64, !dbg !18169"
+    ],
+    "%44832": [
+      "%44832 = phi i64 [ %44826, %44820 ], [ %44830, %44829 ], [ %44826, %44827 ]"
+    ],
+    "%45111": [
+      "%45111 = select i1 %45109, i64 %45110, i64 %44832, !dbg !18112"
+    ],
+    "%45113": [
+      "%45113 = call i32 asm sideeffect \"$0 = $0\", \"=w,0\"(i32 %45112) #7, !dbg !18112, !srcloc !12674"
+    ],
+    "%45114": [
+      "%45114 = zext i32 %45113 to i64, !dbg !18112"
+    ],
+    "%47218": [
+      "%47218 = zext i32 %.fr11051 to i64, !dbg !18659"
+    ],
+    "%47276": [
+      "%47276 = trunc i64 %47218 to i32"
+    ]
+  },
+  "slots": [
+    {
+      "offset": -512,
+      "frame_slot": 63,
+      "packed_slot": 215,
+      "pair": [
+        215,
+        217
+      ],
+      "greedy_pair": [
+        235,
+        273
+      ],
+      "stores": [
+        15,
+        8
+      ],
+      "loads": [
+        1,
+        2
+      ],
+      "load_blocks": [
+        [
+          16943
+        ],
+        [
+          16199,
+          16203
+        ]
+      ],
+      "consumption_IR": [
+        "%47218",
+        "%47276",
+        "%44794"
+      ],
+      "note": "Only the consumed low words are packed; the incoming expressions include nonzero values."
+    },
+    {
+      "offset": -520,
+      "frame_slot": 64,
+      "packed_slot": 216,
+      "greedy_slot": 247,
+      "stores": 41,
+      "loads": 3,
+      "load_blocks": [
+        10864,
+        16315,
+        16316
+      ],
+      "IR": [
+        "%30002",
+        "%30003",
+        "%30004",
+        "%44802",
+        "%44832",
+        "%45111",
+        "%45113",
+        "%45114"
+      ],
+      "note": "This cell holds a clamped scalar and later generic-read values at separate definitions. It is not the scalar CMOV32 result."
+    }
+  ]
+}
