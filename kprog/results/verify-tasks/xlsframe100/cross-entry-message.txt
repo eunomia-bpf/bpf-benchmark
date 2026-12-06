@@ -1,0 +1,5 @@
+Check cross-function entries in native clamp path proofs
+
+A predecessor path imported from another native body must not bypass the clamp. Include incoming direct branches from every body in the path proof.
+
+Design: kprog/docs/design.md step 2 uses a faithful interpreter specialized to P. Keep the proof conservative across function boundaries. The focused test includes an external direct jump into the post-clamp path. All four tests pass.

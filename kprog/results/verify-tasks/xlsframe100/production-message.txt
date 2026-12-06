@@ -1,0 +1,7 @@
+Prove clamped word-copy lengths along native predecessor paths
+
+P0x418e retains an ordinary copy loop because the lexical scan crosses unrelated arms that write RSI. Prove the existing P0x40bb clamp on every predecessor path to the loop guard, excluding those arms. Preserve the clamp, each ordered native access, fault dispatch, arithmetic, and residual tail.
+
+Design: kprog/docs/design.md step 2 specializes the faithful interpreter to P before the stock static check. This changes only the pre-check representation of an already bounded copy.
+
+Validation: four focused tests pass, including differential copy execution, unrelated-arm matching, reachable length writes, and bypassed clamps. On the named request, rendering changes counted word-copy loops from two to three and removes the P0x419f native backedge. Generation and the indexed first verdict follow.
