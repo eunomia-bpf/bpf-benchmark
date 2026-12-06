@@ -49,20 +49,20 @@ noncomputable def last : CC.Stmt := by run_tac cache (← `(parts.last))
 theorem source : Arm64CiliumCallerConfigLdpWidth.tail = .Sloop (.Ssequence inner rest) .Sbreak := rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (((((((le.set ___kprog_a64_pair_idx__1 (.Vint (0#32))).set ___a64_pm_index__1 (.Vint (0#32))).set _t'885 (.Vint (0#32))).set
+  (((((((le.set ___kprog_a64_pair_idx__1 (.Vint (0#32))).set ___a64_pm_index__1 (.Vint (0#32))).set _t'934 (.Vint (0#32))).set
     ___a64_pm_access__1 (.Vint (0#32))).set ___a64_pm_load__1 (.Vint (1#32))).set ___a64_pm_slots__1 (.Vint (2#32))).set
     ___a64_pm_hi__1 (.Vint (8#32)))
 
 private theorem distinct :
     (___a64_l_width__6 = ___kprog_a64_pair_idx__1) = False ∧ (___kprog_a64_pair_idx__1 = ___a64_l_width__6) = False ∧
     (___a64_l_width__6 = ___a64_pm_index__1) = False ∧ (___a64_pm_index__1 = ___a64_l_width__6) = False ∧
-    (___a64_l_width__6 = _t'885) = False ∧ (_t'885 = ___a64_l_width__6) = False ∧
+    (___a64_l_width__6 = _t'934) = False ∧ (_t'934 = ___a64_l_width__6) = False ∧
     (___a64_l_width__6 = ___a64_pm_access__1) = False ∧ (___a64_pm_access__1 = ___a64_l_width__6) = False ∧
     (___a64_l_width__6 = ___a64_pm_load__1) = False ∧ (___a64_pm_load__1 = ___a64_l_width__6) = False ∧
     (___a64_l_width__6 = ___a64_pm_slots__1) = False ∧ (___a64_pm_slots__1 = ___a64_l_width__6) = False ∧
     (___kprog_a64_pair_idx__1 = ___a64_pm_index__1) = False ∧ (___a64_pm_index__1 = ___kprog_a64_pair_idx__1) = False ∧
-    (___a64_pm_index__1 = _t'885) = False ∧ (_t'885 = ___a64_pm_index__1) = False ∧
-    (___a64_pm_access__1 = _t'885) = False ∧ (_t'885 = ___a64_pm_access__1) = False ∧
+    (___a64_pm_index__1 = _t'934) = False ∧ (_t'934 = ___a64_pm_index__1) = False ∧
+    (___a64_pm_access__1 = _t'934) = False ∧ (_t'934 = ___a64_pm_access__1) = False ∧
     (___a64_pm_access__1 = ___a64_pm_index__1) = False ∧ (___a64_pm_index__1 = ___a64_pm_access__1) = False := by
   refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩ <;> exact eq_false (by decide +kernel)
 
