@@ -1,0 +1,363 @@
+{
+  "candidate": "b73b0764a868d2c9e0559b4893e1a049731ab5d3",
+  "B": "/workspaces/kprog-raw/xtetlimit122/gen/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/attempt-2/trusted_x86.bpf.o",
+  "B_sha256": "9796447f9d309aa781ea8c7a379af67010146b3530987cc6d9664ad1e7217298",
+  "frame_bytes": 520,
+  "instruction_slots": 66609,
+  "ordinary_loads": 0,
+  "index_claims": 0,
+  "deep_frame_references": [
+    {
+      "B": 29688,
+      "P": "0x165e",
+      "source": "\t    __u64 __value = X86_SIM_L_STACK_READ_OWNED(-264LL, X86_WIDTH_64);",
+      "offset": -520,
+      "encoding": "7b5af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 29767,
+      "P": "0x1685",
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RDX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 136ULL);",
+      "offset": -520,
+      "encoding": "79a6f8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 29958,
+      "P": "0x16f7",
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R11, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 32ULL);",
+      "offset": -520,
+      "encoding": "7b4af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33069,
+      "P": "0x216d",
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_R9, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R10, 0), x86_simm(8ULL))) {",
+      "offset": -520,
+      "encoding": "7b1af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33101,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b2af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33110,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b2af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33118,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33125,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33132,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33139,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33146,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33153,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33165,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33176,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33187,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33198,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33209,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33220,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33231,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33242,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33250,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 33259,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b5af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37315,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37323,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37330,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37337,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37344,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37351,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37362,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37373,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37384,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37395,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37406,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37417,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37428,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37439,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37450,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37457,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37464,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37471,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b3af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37473,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b1af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37474,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "79a1f8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37476,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "7b1af8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    },
+    {
+      "B": 37477,
+      "P": "0x216d",
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 8ULL);",
+      "offset": -520,
+      "encoding": "79a4f8fd00000000",
+      "attribution": "nearest preceding native BTF record"
+    }
+  ]
+}
