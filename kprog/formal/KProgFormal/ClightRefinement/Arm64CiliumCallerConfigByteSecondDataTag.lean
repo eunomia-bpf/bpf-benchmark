@@ -153,7 +153,7 @@ theorem tag_run (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
           CC.PTree.gss,CC.PTree.gso,ite_true,ite_false,Bool.false_eq_true] <;> rfl))
     Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
 
-private noncomputable def guardEnv (le : CC.TempEnv) (xdp abi : BitVec 8) : CC.TempEnv :=
+noncomputable def guardEnv (le : CC.TempEnv) (xdp abi : BitVec 8) : CC.TempEnv :=
   ((((le.set _t'14091 (.Vint (xdp.setWidth 32))).set _t'872 (.Vint (0#32))).set
     _t'14083 (.Vint (abi.setWidth 32))).set _t'871 (.Vint (0#32)))
 

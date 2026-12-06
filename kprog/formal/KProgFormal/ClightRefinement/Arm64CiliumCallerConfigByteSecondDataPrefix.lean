@@ -96,7 +96,7 @@ private def proveComponent : Lean.Elab.Tactic.TacticM Unit := do
   let steps ← executePrefix
   Lean.logInfo m!"actual component run finished after {steps}; deriving observation"
   Lean.Elab.Tactic.setGoals [offGoal.mvarId!]
-  Lean.Elab.Tactic.evalTactic (← `(tactic| simp (disch := decide +kernel) only [CC.PTree.gss,CC.PTree.gso] <;> first | exact And.intro rfl rfl | rfl | trivial))
+  Lean.Elab.Tactic.evalTactic (← `(tactic| simp (disch := decide +kernel) only [CC.PTree.gss,CC.PTree.gso] <;> first | exact ⟨rfl,rfl,rfl⟩ | exact And.intro rfl rfl | rfl | trivial))
   let both ← Lean.Meta.mkAppM ``And.intro #[runGoal,offGoal]
   let existsReached ← Lean.Meta.mkAppOptM ``Exists.intro #[some reachedTy,some reachedPred,some reached,some both]
   let proof ← Lean.Meta.mkAppOptM ``Exists.intro #[some (Lean.mkConst ``Nat),some countPred,some count,some existsReached]
@@ -108,15 +108,18 @@ private def proveComponent : Lean.Elab.Tactic.TacticM Unit := do
 
 private theorem guards_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
     ∃ count reached, InternalRun ge count (.State procedure guards k e le memory)
-      (.State procedure .Sskip k e reached memory) ∧ reached.get ___a64_l_width__5 = le.get ___a64_l_width__5 := by run_tac proveComponent
+      (.State procedure .Sskip k e reached memory) ∧ reached.get ___a64_l_width__5 = le.get ___a64_l_width__5 ∧
+      reached.get ___a64_load_fault__1 = le.get ___a64_load_fault__1 := by run_tac proveComponent
 private theorem preupdate_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
     ∃ count reached, InternalRun ge count (.State procedure preupdate k e le memory)
-      (.State procedure .Sskip k e reached memory) ∧ reached.get ___a64_l_width__5 = le.get ___a64_l_width__5 := by run_tac proveComponent
+      (.State procedure .Sskip k e reached memory) ∧ reached.get ___a64_l_width__5 = le.get ___a64_l_width__5 ∧
+      reached.get ___a64_load_fault__1 = le.get ___a64_load_fault__1 := by run_tac proveComponent
 private theorem offset_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
     ∃ count reached, InternalRun ge count (.State procedure offset k e le memory)
       (.State procedure .Sskip k e reached memory) ∧
       reached.get ___a64_memory_off__3 = some (CC.Val.Vlong (0#64)) ∧
-      reached.get ___a64_l_width__5 = le.get ___a64_l_width__5 := by run_tac proveComponent
+      reached.get ___a64_l_width__5 = le.get ___a64_l_width__5 ∧
+      reached.get ___a64_load_fault__1 = le.get ___a64_load_fault__1 := by run_tac proveComponent
 
 private theorem enterSeq (a b : CC.Stmt) (k : CC.Cont) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     InternalRun ge 1 (.State procedure (.Ssequence a b) k e le memory)
@@ -139,15 +142,16 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
       (.State procedure Arm64CiliumCallerConfigByteSecondExit.data k e le memory)
       (.State procedure tag (continuation k) e reached memory) ∧
       reached.get ___a64_memory_off__3 = some (CC.Val.Vlong (0#64)) ∧
-      reached.get ___a64_l_width__5 = le.get ___a64_l_width__5 := by
+      reached.get ___a64_l_width__5 = le.get ___a64_l_width__5 ∧
+      reached.get ___a64_load_fault__1 = le.get ___a64_load_fault__1 := by
   let afterPre := CC.Stmt.Ssequence (.Sloop readBody .Sbreak) rest
   let afterGuard := CC.Stmt.Ssequence preupdate afterPre
   let afterOff := CC.Stmt.Ssequence addOff (.Ssequence tag tail)
   let bodyK := CC.Cont.Kloop1 readBody .Sbreak (.Kseq rest k)
   let offsetK := CC.Cont.Kseq afterOff bodyK
-  obtain ⟨ng,lg,hg,hgw⟩ := guards_run e le memory (.Kseq afterGuard k)
-  obtain ⟨np,lp,hp,hpw⟩ := preupdate_run e lg memory (.Kseq afterPre k)
-  obtain ⟨no,lo,ho,zero,how⟩ := offset_run e lp memory offsetK
+  obtain ⟨ng,lg,hg,hgw,hgf⟩ := guards_run e le memory (.Kseq afterGuard k)
+  obtain ⟨np,lp,hp,hpw,hpf⟩ := preupdate_run e lg memory (.Kseq afterPre k)
+  obtain ⟨no,lo,ho,zero,how,hof⟩ := offset_run e lp memory offsetK
   let finish := lo.set ___a64_memory_off__3 (CC.Val.Vlong (0#64))
   have enterRead : InternalRun ge 2
       (.State procedure (.Sloop readBody .Sbreak) (.Kseq rest k) e lp memory)
@@ -175,8 +179,10 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
           ((enterSeq (.Sloop readBody .Sbreak) rest k e lp memory).trans
             (enterRead.trans (ho.trans afterOffset))))))))
   rw [source.1]
-  refine ⟨_,finish,complete,CC.PTree.gss _ _ _,?_⟩
-  simp (disch := decide +kernel) only [finish,CC.PTree.gso]
-  exact how.trans (hpw.trans hgw)
+  refine ⟨_,finish,complete,CC.PTree.gss _ _ _,?_,?_⟩
+  · simp (disch := decide +kernel) only [finish,CC.PTree.gso]
+    exact how.trans (hpw.trans hgw)
+  · simp (disch := decide +kernel) only [finish,CC.PTree.gso]
+    exact hof.trans (hpf.trans hgf)
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondDataPrefix
