@@ -19,4 +19,4 @@ Design: kprog/docs/design.md specifies a faithful interpreter, 不插任何检�
 Current verdict: pending.
 Next step: Read pipeline-state.json and collect the one reserved first load; never regenerate or reclaim a completed B.
 
-Background PIDs: {"generate": "527571", "pipeline": "528461"}. Generation was started near 05:18 UTC; expected generation and the subsequent Spark first load by about 05:30 UTC. Outputs: /workspaces/kprog-raw/atetframe105/pipeline-state.json, /workspaces/kprog-raw/atetframe105/load-results.json. Worktree remains at /var/tmp/kprog-worktrees/kprog-atetframe105 until the finalizer lands it or saves and drops it.
+Background PIDs: {"generate": "527571", "pipeline": "528461", "finalizer": "530126"}. Generation was started near 05:18 UTC; expected generation and the subsequent Spark first load by about 05:30 UTC. Outputs: /workspaces/kprog-raw/atetframe105/pipeline-state.json, /workspaces/kprog-raw/atetframe105/load-results.json. Worktree remains at /var/tmp/kprog-worktrees/kprog-atetframe105 until the finalizer lands it or saves and drops it.
