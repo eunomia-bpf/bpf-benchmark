@@ -1,0 +1,11 @@
+Select x86 numeric stack cells from finite native loop indices
+
+Recover capped loop limits and zero-based, fixed-step indices only when
+control-flow entries and reaching register definitions establish the bound.
+Use those values to specialize numeric saved-cell dispatch; pointer dispatch,
+architectural bytes, invalidation and lifetime tests retain their semantics.
+
+Follows kprog/docs/design.md step 2: simulator specialization treats native
+instructions as constant data and propagates their constants into handlers.
+Evidence: P16b1/P16d5/P16dd establish the bound and P1d34 advances it;
+P1d30 indices are 0,4,8,12. Thirteen proof-boundary conditions passed.

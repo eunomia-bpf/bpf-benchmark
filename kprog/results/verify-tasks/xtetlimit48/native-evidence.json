@@ -1,0 +1,32 @@
+{
+  "instructions": 2746,
+  "facts": 250,
+  "store_values": [
+    0,
+    4,
+    8,
+    12
+  ],
+  "native_definitions": {
+    "P16b1": "cmp rcx,3; jb join; mov ecx,3 => 0..3",
+    "P16d3": "mov eax,ecx",
+    "P16d5": "lea rcx,[rax*4+4] => 4,8,12,16",
+    "P16dd": "xor ebx,ebx => index 0",
+    "P16fc": "mov r13,rcx => invariant limit",
+    "P1d1c": "mov rcx,r13 => restore comparison limit on paths that overwrite rcx",
+    "P1d30": "mov DWORD PTR [rsp+rbx+64],eax => offsets 64,68,72,76; numeric words 8,9 at native stack storage 280",
+    "P1d34": "add rbx,4",
+    "P1d38": "cmp rcx,rbx; je exit; fallthrough loop body"
+  },
+  "source_proof": "Single entry, positive stride, limit multiple of stride, unchanged index and invariant inside loop; comparison reaching definitions preserve equality with invariant.",
+  "retained_metadata": {
+    "B39390": [
+      0,
+      32,
+      64,
+      96
+    ],
+    "capture": "/workspaces/kprog-raw/xtetlimit46/diagnostic/full-state.log.gz"
+  },
+  "candidate": "49853da477"
+}
