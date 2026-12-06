@@ -1,0 +1,33 @@
+{
+  "task": "xframe125",
+  "request": "post-0s9h2j",
+  "generating_commit": "14127a0b29c63ed6f7bb69f9f88deb533a325775",
+  "verdict": "refused",
+  "processed": 16777217,
+  "first_instruction": 455615,
+  "source": {
+    "B": 455615,
+    "section": ".text",
+    "file": "/var/tmp/kprog-worktrees/kprog-xframe124/kprog/x86/x86_sim_local_bpf.h",
+    "text": "    if ((X86_SIM_STACK_BYTES & 7) == 0 && ((old_sp | new_sp) & 7) == 0) {",
+    "line": 845
+  },
+  "caller_instruction": 67423,
+  "caller_source": {
+    "B": 67420,
+    "section": "kprobe/trusted",
+    "file": "/var/tmp/kprog-tmp/xframe124/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-5ca83a4b0f64b1a9155541d08efac9bc00b01ada2344fb5493811c837e9fd2af-92lvnqw8/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 8ULL);",
+    "line": 5239
+  },
+  "native_instruction": {
+    "P": "0x1577",
+    "operation": "add $8,%rsp"
+  },
+  "entry_frame": 480,
+  "helper_frame": 0,
+  "rounded_chain": 480,
+  "old_sp": -184,
+  "new_sp": -176,
+  "checker_log": "/workspaces/kprog-raw/xframe124/verdicts/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz"
+}

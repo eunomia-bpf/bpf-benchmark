@@ -1,0 +1,20 @@
+67418: (79) r7 = *(u64 *)(r10 -288)   ; R7=72 R10=fp0 fp-288=72
+67419: (79) r3 = *(u64 *)(r10 -464)   ; R3=-176 R10=fp0 fp-464=-176
+67420: (bd) if r3 <= r9 goto pc+67    ; R3=-176 R9=-184
+67421: (bf) r1 = r9                   ; R1=-184 R9=-184
+67422: (bf) r2 = r3                   ; R2=-176 R3=-176
+67423: (85) call pc+388188
+caller:
+ R6=0 R7=72 R8=scalar() R9=-184 R10=fp0 fp-16=0x8966996000000000 fp-24=0x999999009608100 fp-32=0 fp-40=0 fp-48=0 fp-56=0 fp-64=0 fp-72=0 fp-80=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-88=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-96=scalar(smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-104=map_value(map=process_call_he,ks=4,vs=25632) fp-112=map_value(map=filter_map,ks=4,vs=4096) fp-120=5 fp-128=2228 fp-136=0 fp-144=0 fp-152=ctx() fp-160=758 fp-168=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-176=scalar(smin=umin=8,smax=umax=0x100000023,var_off=(0x0; 0x1ffffffff)) fp-184=0 fp-192=0 fp-200=scalar() fp-208=scalar() fp-216=scalar() fp-224=scalar() fp-232=scalar() fp-240=scalar() fp-248=scalar() fp-256=71 fp-264=96 fp-272=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) fp-280=map_value(map=string_maps_hea,ks=4,vs=16384) fp-288=72 fp-296=map_value(map=heap_ro_zero,ks=4,vs=16384) fp-304=map_value(map=.bss.kprog_stac,ks=4,vs=248,off=248) fp-312=50 fp-320=mmmmscalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=511,var_off=(0x0; 0x1ff)) fp-328=104 fp-336=scalar(id=272489) fp-344=80 fp-352=map_value(map=string_maps_hea,ks=4,vs=16384,off=51) fp-360=88 fp-368=-136 fp-376=0 fp-384=mmmm0 fp-392=scalar(id=272490) fp-400=112 fp-408=50 fp-416=scalar(id=272491) fp-424=3 fp-432=mmmmscalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-440=ctx() fp-448=0 fp-456=1 fp-464=-176 fp-472=0 fp-480=scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))
+callee:
+ frame1: R1=-184 R2=-176 R3=-176 R10=fp0
+455612: frame1: R1=-184 R2=-176 R3=-176 R10=fp0
+455612: (bc) w3 = w2                  ; frame1: R2=-176 R3=0xffffff50
+455613: (4c) w3 |= w1                 ; frame1: R1=-184 R3=0xffffff58
+455614: (57) r3 &= 7                  ; frame1: R3=0
+455615: (55) if r3 != 0x0 goto pc+249         ; frame1: R3=0
+BPF program is too large. Processed 16777217 insn
+verification time 31923235 usec
+stack depth 480+0
+processed 16777217 insns (limit 16777216) max_states_per_insn 20 total_states 1715265 peak_states 1756035 mark_read 0
+
