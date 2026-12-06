@@ -1,0 +1,46 @@
+[
+  {
+    "driver_pid": 584387,
+    "pid": 584391,
+    "stage": "reshape",
+    "started": 1796598787.8288276,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe257/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe252/narrow-project.bc",
+      "/var/tmp/kprog-tmp/aframe257/cut64.bc",
+      "--reshape-at",
+      "do.body784364.i.i.i.i",
+      "64"
+    ],
+    "name": "cut64",
+    "snapshot_utc": "2026-12-06T23:16:31.094255+00:00",
+    "expected_finish_utc": "2026-12-06T23:19:00Z",
+    "expected_outputs": [
+      "/workspaces/kprog-raw/aframe257/cut64-stages.json",
+      "/workspaces/kprog-raw/aframe257/cut64-frames.log",
+      "/workspaces/kprog-raw/aframe257/cut64-live.log"
+    ]
+  },
+  {
+    "driver_pid": 584388,
+    "pid": 584390,
+    "stage": "reshape",
+    "started": 1796598787.828885,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe257/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe252/narrow-project.bc",
+      "/var/tmp/kprog-tmp/aframe257/cut96.bc",
+      "--reshape-at",
+      "do.body784364.i.i.i.i",
+      "96"
+    ],
+    "name": "cut96",
+    "snapshot_utc": "2026-12-06T23:16:31.094255+00:00",
+    "expected_finish_utc": "2026-12-06T23:19:00Z",
+    "expected_outputs": [
+      "/workspaces/kprog-raw/aframe257/cut96-stages.json",
+      "/workspaces/kprog-raw/aframe257/cut96-frames.log",
+      "/workspaces/kprog-raw/aframe257/cut96-live.log"
+    ]
+  }
+]
