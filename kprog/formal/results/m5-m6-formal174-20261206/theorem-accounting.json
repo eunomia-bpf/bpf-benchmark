@@ -1,0 +1,5612 @@
+[
+  {
+    "stage": "foundations",
+    "commit": "1054381c485a3ba939c3a7553ab856a56b119efb",
+    "application_counts": {
+      "Cilium": {
+        "modules": 571,
+        "theorems": 4787
+      },
+      "BCC": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Katran": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "OTel": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tetragon": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tracee": {
+        "modules": 0,
+        "theorems": 0
+      }
+    },
+    "scoped_O1_O2_O4": [
+      4,
+      1,
+      1
+    ],
+    "theorem_names": {
+      "Arm64CiliumCallerConfigByteSecondLabel20.lean": {
+        "before": [
+          "found",
+          "goto"
+        ],
+        "after": [
+          "found",
+          "goto"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondRegisters.lean": {
+        "before": [
+          "native_other",
+          "represents"
+        ],
+        "after": [
+          "native_other",
+          "represents"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondInput.lean": {
+        "before": [
+          "continuation_source",
+          "assignment_source",
+          "pointer_not_null",
+          "leave",
+          "double_not",
+          "execute"
+        ],
+        "after": [
+          "continuation_source",
+          "assignment_source",
+          "pointer_not_null",
+          "leave",
+          "double_not",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWidth.lean": {
+        "before": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "value",
+          "frame"
+        ],
+        "after": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "value",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultWrite.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWriterReady.lean": {
+        "before": [
+          "source",
+          "op_value",
+          "tag_value",
+          "width_value",
+          "zero_value",
+          "width_eq",
+          "bool_cast",
+          "temp_value",
+          "literal_value",
+          "bools",
+          "gate_run",
+          "frame",
+          "callee_lookup",
+          "absent",
+          "unshadowed",
+          "execute",
+          "from_result"
+        ],
+        "after": [
+          "source",
+          "op_value",
+          "tag_value",
+          "width_value",
+          "zero_value",
+          "width_eq",
+          "bool_cast",
+          "temp_value",
+          "literal_value",
+          "bools",
+          "gate_run",
+          "frame",
+          "callee_lookup",
+          "absent",
+          "unshadowed",
+          "execute",
+          "from_result"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondResultTag.lean": {
+        "before": [
+          "tag_source",
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "source_run",
+          "select_run",
+          "source_value",
+          "continuation_source",
+          "zero_value",
+          "zero_cast",
+          "finish",
+          "execute",
+          "value",
+          "frame"
+        ],
+        "after": [
+          "tag_source",
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "source_run",
+          "select_run",
+          "source_value",
+          "continuation_source",
+          "zero_value",
+          "zero_cast",
+          "finish",
+          "execute",
+          "value",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondProvider.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFault.lean": {
+        "before": [
+          "absent",
+          "unshadowed",
+          "neq4",
+          "neq7",
+          "eq1",
+          "eq0",
+          "not_zero",
+          "not_cast_zero",
+          "xdp_value",
+          "temp_value",
+          "bool_int",
+          "bool_byte",
+          "bool_int_literal",
+          "frame624",
+          "frame13569",
+          "frame626",
+          "frame627",
+          "frame625",
+          "initial_tag",
+          "initial_fault",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "field_value",
+          "eq6",
+          "cast_pointer",
+          "execute",
+          "from_fallthrough"
+        ],
+        "after": [
+          "absent",
+          "unshadowed",
+          "neq4",
+          "neq7",
+          "eq1",
+          "eq0",
+          "not_zero",
+          "not_cast_zero",
+          "xdp_value",
+          "temp_value",
+          "bool_int",
+          "bool_byte",
+          "bool_int_literal",
+          "frame624",
+          "frame13569",
+          "frame626",
+          "frame627",
+          "frame625",
+          "initial_tag",
+          "initial_fault",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "field_value",
+          "eq6",
+          "cast_pointer",
+          "execute",
+          "from_fallthrough"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataRead.lean": {
+        "before": [
+          "continuation_source",
+          "source",
+          "select_env",
+          "pointer_env",
+          "finish",
+          "execute",
+          "value"
+        ],
+        "after": [
+          "continuation_source",
+          "source",
+          "select_env",
+          "pointer_env",
+          "finish",
+          "execute",
+          "value"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataPrefix.lean": {
+        "before": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondPost.lean": {
+        "before": [
+          "source",
+          "guard_value",
+          "zero_value",
+          "zero_cast",
+          "cast_value",
+          "compare_value",
+          "bools",
+          "post_run",
+          "leave",
+          "frame"
+        ],
+        "after": [
+          "source",
+          "guard_value",
+          "zero_value",
+          "zero_cast",
+          "cast_value",
+          "compare_value",
+          "bools",
+          "post_run",
+          "leave",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyFrames.lean": {
+        "before": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "gpr",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags",
+          "represents"
+        ],
+        "after": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "gpr",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags",
+          "represents"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataEntry.lean": {
+        "before": [
+          "provider_width",
+          "cached_source",
+          "execute"
+        ],
+        "after": [
+          "provider_width",
+          "cached_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataSelect.lean": {
+        "before": [
+          "source",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_eq1",
+          "literal_zero",
+          "temp_value",
+          "bool_int",
+          "bool_literal",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_eq1",
+          "literal_zero",
+          "temp_value",
+          "bool_int",
+          "bool_literal",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondExit.lean": {
+        "before": [
+          "continuation_source",
+          "tail_source",
+          "copy_source",
+          "bools",
+          "guard_value",
+          "bool_int",
+          "sequence_next",
+          "skip_next",
+          "copy_value",
+          "choose_value",
+          "reach",
+          "execute"
+        ],
+        "after": [
+          "continuation_source",
+          "tail_source",
+          "copy_source",
+          "bools",
+          "guard_value",
+          "bool_int",
+          "sequence_next",
+          "skip_next",
+          "copy_value",
+          "choose_value",
+          "reach",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondPair.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultCall.lean": {
+        "before": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "leave"
+        ],
+        "after": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "leave"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultHelper.lean": {
+        "before": [
+          "body_eq",
+          "names",
+          "vars",
+          "params",
+          "result_type",
+          "slot_unsigned",
+          "guard_data",
+          "guards",
+          "cast_index_bits",
+          "tag_zero",
+          "eq_byte_uint",
+          "and_words",
+          "slot_offsets",
+          "add_slot",
+          "low_mask",
+          "full_mask",
+          "ptr_add_zero",
+          "ptr_literals",
+          "execute"
+        ],
+        "after": [
+          "body_eq",
+          "names",
+          "vars",
+          "params",
+          "result_type",
+          "slot_unsigned",
+          "guard_data",
+          "guards",
+          "cast_index_bits",
+          "tag_zero",
+          "eq_byte_uint",
+          "and_words",
+          "slot_offsets",
+          "add_slot",
+          "low_mask",
+          "full_mask",
+          "ptr_add_zero",
+          "ptr_literals",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondMetadataWrite.lean": {
+        "before": [
+          "read_result",
+          "execute"
+        ],
+        "after": [
+          "read_result",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWriterCall.lean": {
+        "before": [
+          "source",
+          "temp_value",
+          "bools",
+          "frame",
+          "gate_run",
+          "unshadowed",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "temp_value",
+          "bools",
+          "frame",
+          "gate_run",
+          "unshadowed",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondReadWrite.lean": {
+        "before": [
+          "select_width",
+          "pointer_width",
+          "execute"
+        ],
+        "after": [
+          "select_width",
+          "pointer_width",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWrite.lean": {
+        "before": [
+          "stores",
+          "access",
+          "frontier",
+          "bound_frame",
+          "helper",
+          "leave",
+          "readback",
+          "execute"
+        ],
+        "after": [
+          "stores",
+          "access",
+          "frontier",
+          "bound_frame",
+          "helper",
+          "leave",
+          "readback",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultLeave.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondTagPrefix.lean": {
+        "before": [
+          "source",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyRead.lean": {
+        "before": [
+          "source",
+          "widen_byte",
+          "read_value",
+          "extend_value",
+          "execute",
+          "value",
+          "undefined_cast"
+        ],
+        "after": [
+          "source",
+          "widen_byte",
+          "read_value",
+          "extend_value",
+          "execute",
+          "value",
+          "undefined_cast"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondTag.lean": {
+        "before": [
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_read",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_read",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopy.lean": {
+        "before": [
+          "source",
+          "arguments_eval",
+          "builtin"
+        ],
+        "after": [
+          "source",
+          "arguments_eval",
+          "builtin"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataPointer.lean": {
+        "before": [
+          "source",
+          "cell_lookup",
+          "pointer_layout",
+          "table_value",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "cast_pointer",
+          "width_value",
+          "width_eq8",
+          "width_ge4",
+          "temp_value",
+          "bool_int",
+          "execute",
+          "address",
+          "width"
+        ],
+        "after": [
+          "source",
+          "cell_lookup",
+          "pointer_layout",
+          "table_value",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "cast_pointer",
+          "width_value",
+          "width_eq8",
+          "width_ge4",
+          "temp_value",
+          "bool_int",
+          "execute",
+          "address",
+          "width"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFrames.lean": {
+        "before": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "other_gpr",
+          "gpr10",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags"
+        ],
+        "after": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "other_gpr",
+          "gpr10",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFull.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondAll.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyPath.lean": {
+        "before": [
+          "source",
+          "condition_value",
+          "condition_type",
+          "bool_zero",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "condition_value",
+          "condition_type",
+          "bool_zero",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataRoute.lean": {
+        "before": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataTag.lean": {
+        "before": [
+          "source",
+          "tag_source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "selector_run",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_cast_eq1",
+          "literal_zero",
+          "source_run",
+          "execute",
+          "value"
+        ],
+        "after": [
+          "source",
+          "tag_source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "selector_run",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_cast_eq1",
+          "literal_zero",
+          "source_run",
+          "execute",
+          "value"
+        ]
+      }
+    }
+  },
+  {
+    "stage": "readwrite",
+    "commit": "a132f862f8b5c10214db8a6a55d0a8cd906a167e",
+    "application_counts": {
+      "Cilium": {
+        "modules": 571,
+        "theorems": 4787
+      },
+      "BCC": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Katran": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "OTel": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tetragon": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tracee": {
+        "modules": 0,
+        "theorems": 0
+      }
+    },
+    "scoped_O1_O2_O4": [
+      4,
+      1,
+      1
+    ],
+    "theorem_names": {
+      "Arm64CiliumCallerConfigByteSecondLabel20.lean": {
+        "before": [
+          "found",
+          "goto"
+        ],
+        "after": [
+          "found",
+          "goto"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondRegisters.lean": {
+        "before": [
+          "native_other",
+          "represents"
+        ],
+        "after": [
+          "native_other",
+          "represents"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondInput.lean": {
+        "before": [
+          "continuation_source",
+          "assignment_source",
+          "pointer_not_null",
+          "leave",
+          "double_not",
+          "execute"
+        ],
+        "after": [
+          "continuation_source",
+          "assignment_source",
+          "pointer_not_null",
+          "leave",
+          "double_not",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWidth.lean": {
+        "before": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "value",
+          "frame"
+        ],
+        "after": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "value",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultWrite.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWriterReady.lean": {
+        "before": [
+          "source",
+          "op_value",
+          "tag_value",
+          "width_value",
+          "zero_value",
+          "width_eq",
+          "bool_cast",
+          "temp_value",
+          "literal_value",
+          "bools",
+          "gate_run",
+          "frame",
+          "callee_lookup",
+          "absent",
+          "unshadowed",
+          "execute",
+          "from_result"
+        ],
+        "after": [
+          "source",
+          "op_value",
+          "tag_value",
+          "width_value",
+          "zero_value",
+          "width_eq",
+          "bool_cast",
+          "temp_value",
+          "literal_value",
+          "bools",
+          "gate_run",
+          "frame",
+          "callee_lookup",
+          "absent",
+          "unshadowed",
+          "execute",
+          "from_result"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondResultTag.lean": {
+        "before": [
+          "tag_source",
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "source_run",
+          "select_run",
+          "source_value",
+          "continuation_source",
+          "zero_value",
+          "zero_cast",
+          "finish",
+          "execute",
+          "value",
+          "frame"
+        ],
+        "after": [
+          "tag_source",
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "source_run",
+          "select_run",
+          "source_value",
+          "continuation_source",
+          "zero_value",
+          "zero_cast",
+          "finish",
+          "execute",
+          "value",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondProvider.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFault.lean": {
+        "before": [
+          "absent",
+          "unshadowed",
+          "neq4",
+          "neq7",
+          "eq1",
+          "eq0",
+          "not_zero",
+          "not_cast_zero",
+          "xdp_value",
+          "temp_value",
+          "bool_int",
+          "bool_byte",
+          "bool_int_literal",
+          "frame624",
+          "frame13569",
+          "frame626",
+          "frame627",
+          "frame625",
+          "initial_tag",
+          "initial_fault",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "field_value",
+          "eq6",
+          "cast_pointer",
+          "execute",
+          "from_fallthrough"
+        ],
+        "after": [
+          "absent",
+          "unshadowed",
+          "neq4",
+          "neq7",
+          "eq1",
+          "eq0",
+          "not_zero",
+          "not_cast_zero",
+          "xdp_value",
+          "temp_value",
+          "bool_int",
+          "bool_byte",
+          "bool_int_literal",
+          "frame624",
+          "frame13569",
+          "frame626",
+          "frame627",
+          "frame625",
+          "initial_tag",
+          "initial_fault",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "field_value",
+          "eq6",
+          "cast_pointer",
+          "execute",
+          "from_fallthrough"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataRead.lean": {
+        "before": [
+          "continuation_source",
+          "source",
+          "select_env",
+          "pointer_env",
+          "finish",
+          "execute",
+          "value"
+        ],
+        "after": [
+          "continuation_source",
+          "source",
+          "select_env",
+          "pointer_env",
+          "finish",
+          "execute",
+          "value"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataPrefix.lean": {
+        "before": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondPost.lean": {
+        "before": [
+          "source",
+          "guard_value",
+          "zero_value",
+          "zero_cast",
+          "cast_value",
+          "compare_value",
+          "bools",
+          "post_run",
+          "leave",
+          "frame"
+        ],
+        "after": [
+          "source",
+          "guard_value",
+          "zero_value",
+          "zero_cast",
+          "cast_value",
+          "compare_value",
+          "bools",
+          "post_run",
+          "leave",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyFrames.lean": {
+        "before": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "gpr",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags",
+          "represents"
+        ],
+        "after": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "gpr",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags",
+          "represents"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataEntry.lean": {
+        "before": [
+          "provider_width",
+          "cached_source",
+          "execute"
+        ],
+        "after": [
+          "provider_width",
+          "cached_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataSelect.lean": {
+        "before": [
+          "source",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_eq1",
+          "literal_zero",
+          "temp_value",
+          "bool_int",
+          "bool_literal",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_eq1",
+          "literal_zero",
+          "temp_value",
+          "bool_int",
+          "bool_literal",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondExit.lean": {
+        "before": [
+          "continuation_source",
+          "tail_source",
+          "copy_source",
+          "bools",
+          "guard_value",
+          "bool_int",
+          "sequence_next",
+          "skip_next",
+          "copy_value",
+          "choose_value",
+          "reach",
+          "execute"
+        ],
+        "after": [
+          "continuation_source",
+          "tail_source",
+          "copy_source",
+          "bools",
+          "guard_value",
+          "bool_int",
+          "sequence_next",
+          "skip_next",
+          "copy_value",
+          "choose_value",
+          "reach",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondPair.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultCall.lean": {
+        "before": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "leave"
+        ],
+        "after": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "leave"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultHelper.lean": {
+        "before": [
+          "body_eq",
+          "names",
+          "vars",
+          "params",
+          "result_type",
+          "slot_unsigned",
+          "guard_data",
+          "guards",
+          "cast_index_bits",
+          "tag_zero",
+          "eq_byte_uint",
+          "and_words",
+          "slot_offsets",
+          "add_slot",
+          "low_mask",
+          "full_mask",
+          "ptr_add_zero",
+          "ptr_literals",
+          "execute"
+        ],
+        "after": [
+          "body_eq",
+          "names",
+          "vars",
+          "params",
+          "result_type",
+          "slot_unsigned",
+          "guard_data",
+          "guards",
+          "cast_index_bits",
+          "tag_zero",
+          "eq_byte_uint",
+          "and_words",
+          "slot_offsets",
+          "add_slot",
+          "low_mask",
+          "full_mask",
+          "ptr_add_zero",
+          "ptr_literals",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondMetadataWrite.lean": {
+        "before": [
+          "read_result",
+          "execute"
+        ],
+        "after": [
+          "read_result",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWriterCall.lean": {
+        "before": [
+          "source",
+          "temp_value",
+          "bools",
+          "frame",
+          "gate_run",
+          "unshadowed",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "temp_value",
+          "bools",
+          "frame",
+          "gate_run",
+          "unshadowed",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondReadWrite.lean": {
+        "before": [
+          "select_width",
+          "pointer_width",
+          "execute"
+        ],
+        "after": [
+          "select_width",
+          "pointer_width",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWrite.lean": {
+        "before": [
+          "stores",
+          "access",
+          "frontier",
+          "bound_frame",
+          "helper",
+          "leave",
+          "readback",
+          "execute"
+        ],
+        "after": [
+          "stores",
+          "access",
+          "frontier",
+          "bound_frame",
+          "helper",
+          "leave",
+          "readback",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultLeave.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondTagPrefix.lean": {
+        "before": [
+          "source",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyRead.lean": {
+        "before": [
+          "source",
+          "widen_byte",
+          "read_value",
+          "extend_value",
+          "execute",
+          "value",
+          "undefined_cast"
+        ],
+        "after": [
+          "source",
+          "widen_byte",
+          "read_value",
+          "extend_value",
+          "execute",
+          "value",
+          "undefined_cast"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondTag.lean": {
+        "before": [
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_read",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_read",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopy.lean": {
+        "before": [
+          "source",
+          "arguments_eval",
+          "builtin"
+        ],
+        "after": [
+          "source",
+          "arguments_eval",
+          "builtin"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataPointer.lean": {
+        "before": [
+          "source",
+          "cell_lookup",
+          "pointer_layout",
+          "table_value",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "cast_pointer",
+          "width_value",
+          "width_eq8",
+          "width_ge4",
+          "temp_value",
+          "bool_int",
+          "execute",
+          "address",
+          "width"
+        ],
+        "after": [
+          "source",
+          "cell_lookup",
+          "pointer_layout",
+          "table_value",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "cast_pointer",
+          "width_value",
+          "width_eq8",
+          "width_ge4",
+          "temp_value",
+          "bool_int",
+          "execute",
+          "address",
+          "width"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFrames.lean": {
+        "before": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "other_gpr",
+          "gpr10",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags"
+        ],
+        "after": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "other_gpr",
+          "gpr10",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFull.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondAll.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyPath.lean": {
+        "before": [
+          "source",
+          "condition_value",
+          "condition_type",
+          "bool_zero",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "condition_value",
+          "condition_type",
+          "bool_zero",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataRoute.lean": {
+        "before": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataTag.lean": {
+        "before": [
+          "source",
+          "tag_source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "selector_run",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_cast_eq1",
+          "literal_zero",
+          "source_run",
+          "execute",
+          "value"
+        ],
+        "after": [
+          "source",
+          "tag_source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "selector_run",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_cast_eq1",
+          "literal_zero",
+          "source_run",
+          "execute",
+          "value"
+        ]
+      }
+    }
+  },
+  {
+    "stage": "pair",
+    "commit": "b3cae195b87691de072820239fa24124ddf02f36",
+    "application_counts": {
+      "Cilium": {
+        "modules": 571,
+        "theorems": 4787
+      },
+      "BCC": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Katran": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "OTel": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tetragon": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tracee": {
+        "modules": 0,
+        "theorems": 0
+      }
+    },
+    "scoped_O1_O2_O4": [
+      4,
+      1,
+      1
+    ],
+    "theorem_names": {
+      "Arm64CiliumCallerConfigByteSecondLabel20.lean": {
+        "before": [
+          "found",
+          "goto"
+        ],
+        "after": [
+          "found",
+          "goto"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondRegisters.lean": {
+        "before": [
+          "native_other",
+          "represents"
+        ],
+        "after": [
+          "native_other",
+          "represents"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondInput.lean": {
+        "before": [
+          "continuation_source",
+          "assignment_source",
+          "pointer_not_null",
+          "leave",
+          "double_not",
+          "execute"
+        ],
+        "after": [
+          "continuation_source",
+          "assignment_source",
+          "pointer_not_null",
+          "leave",
+          "double_not",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWidth.lean": {
+        "before": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "value",
+          "frame"
+        ],
+        "after": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "value",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultWrite.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWriterReady.lean": {
+        "before": [
+          "source",
+          "op_value",
+          "tag_value",
+          "width_value",
+          "zero_value",
+          "width_eq",
+          "bool_cast",
+          "temp_value",
+          "literal_value",
+          "bools",
+          "gate_run",
+          "frame",
+          "callee_lookup",
+          "absent",
+          "unshadowed",
+          "execute",
+          "from_result"
+        ],
+        "after": [
+          "source",
+          "op_value",
+          "tag_value",
+          "width_value",
+          "zero_value",
+          "width_eq",
+          "bool_cast",
+          "temp_value",
+          "literal_value",
+          "bools",
+          "gate_run",
+          "frame",
+          "callee_lookup",
+          "absent",
+          "unshadowed",
+          "execute",
+          "from_result"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondResultTag.lean": {
+        "before": [
+          "tag_source",
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "source_run",
+          "select_run",
+          "source_value",
+          "continuation_source",
+          "zero_value",
+          "zero_cast",
+          "finish",
+          "execute",
+          "value",
+          "frame"
+        ],
+        "after": [
+          "tag_source",
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "source_run",
+          "select_run",
+          "source_value",
+          "continuation_source",
+          "zero_value",
+          "zero_cast",
+          "finish",
+          "execute",
+          "value",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondProvider.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFault.lean": {
+        "before": [
+          "absent",
+          "unshadowed",
+          "neq4",
+          "neq7",
+          "eq1",
+          "eq0",
+          "not_zero",
+          "not_cast_zero",
+          "xdp_value",
+          "temp_value",
+          "bool_int",
+          "bool_byte",
+          "bool_int_literal",
+          "frame624",
+          "frame13569",
+          "frame626",
+          "frame627",
+          "frame625",
+          "initial_tag",
+          "initial_fault",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "field_value",
+          "eq6",
+          "cast_pointer",
+          "execute",
+          "from_fallthrough"
+        ],
+        "after": [
+          "absent",
+          "unshadowed",
+          "neq4",
+          "neq7",
+          "eq1",
+          "eq0",
+          "not_zero",
+          "not_cast_zero",
+          "xdp_value",
+          "temp_value",
+          "bool_int",
+          "bool_byte",
+          "bool_int_literal",
+          "frame624",
+          "frame13569",
+          "frame626",
+          "frame627",
+          "frame625",
+          "initial_tag",
+          "initial_fault",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "field_value",
+          "eq6",
+          "cast_pointer",
+          "execute",
+          "from_fallthrough"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataRead.lean": {
+        "before": [
+          "continuation_source",
+          "source",
+          "select_env",
+          "pointer_env",
+          "finish",
+          "execute",
+          "value"
+        ],
+        "after": [
+          "continuation_source",
+          "source",
+          "select_env",
+          "pointer_env",
+          "finish",
+          "execute",
+          "value"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataPrefix.lean": {
+        "before": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondPost.lean": {
+        "before": [
+          "source",
+          "guard_value",
+          "zero_value",
+          "zero_cast",
+          "cast_value",
+          "compare_value",
+          "bools",
+          "post_run",
+          "leave",
+          "frame"
+        ],
+        "after": [
+          "source",
+          "guard_value",
+          "zero_value",
+          "zero_cast",
+          "cast_value",
+          "compare_value",
+          "bools",
+          "post_run",
+          "leave",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyFrames.lean": {
+        "before": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "gpr",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags",
+          "represents"
+        ],
+        "after": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "gpr",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags",
+          "represents"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataEntry.lean": {
+        "before": [
+          "provider_width",
+          "cached_source",
+          "execute"
+        ],
+        "after": [
+          "provider_width",
+          "cached_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataSelect.lean": {
+        "before": [
+          "source",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_eq1",
+          "literal_zero",
+          "temp_value",
+          "bool_int",
+          "bool_literal",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_eq1",
+          "literal_zero",
+          "temp_value",
+          "bool_int",
+          "bool_literal",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondExit.lean": {
+        "before": [
+          "continuation_source",
+          "tail_source",
+          "copy_source",
+          "bools",
+          "guard_value",
+          "bool_int",
+          "sequence_next",
+          "skip_next",
+          "copy_value",
+          "choose_value",
+          "reach",
+          "execute"
+        ],
+        "after": [
+          "continuation_source",
+          "tail_source",
+          "copy_source",
+          "bools",
+          "guard_value",
+          "bool_int",
+          "sequence_next",
+          "skip_next",
+          "copy_value",
+          "choose_value",
+          "reach",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondPair.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultCall.lean": {
+        "before": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "leave"
+        ],
+        "after": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "leave"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultHelper.lean": {
+        "before": [
+          "body_eq",
+          "names",
+          "vars",
+          "params",
+          "result_type",
+          "slot_unsigned",
+          "guard_data",
+          "guards",
+          "cast_index_bits",
+          "tag_zero",
+          "eq_byte_uint",
+          "and_words",
+          "slot_offsets",
+          "add_slot",
+          "low_mask",
+          "full_mask",
+          "ptr_add_zero",
+          "ptr_literals",
+          "execute"
+        ],
+        "after": [
+          "body_eq",
+          "names",
+          "vars",
+          "params",
+          "result_type",
+          "slot_unsigned",
+          "guard_data",
+          "guards",
+          "cast_index_bits",
+          "tag_zero",
+          "eq_byte_uint",
+          "and_words",
+          "slot_offsets",
+          "add_slot",
+          "low_mask",
+          "full_mask",
+          "ptr_add_zero",
+          "ptr_literals",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondMetadataWrite.lean": {
+        "before": [
+          "read_result",
+          "execute"
+        ],
+        "after": [
+          "read_result",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWriterCall.lean": {
+        "before": [
+          "source",
+          "temp_value",
+          "bools",
+          "frame",
+          "gate_run",
+          "unshadowed",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "temp_value",
+          "bools",
+          "frame",
+          "gate_run",
+          "unshadowed",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondReadWrite.lean": {
+        "before": [
+          "select_width",
+          "pointer_width",
+          "execute"
+        ],
+        "after": [
+          "select_width",
+          "pointer_width",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWrite.lean": {
+        "before": [
+          "stores",
+          "access",
+          "frontier",
+          "bound_frame",
+          "helper",
+          "leave",
+          "readback",
+          "execute"
+        ],
+        "after": [
+          "stores",
+          "access",
+          "frontier",
+          "bound_frame",
+          "helper",
+          "leave",
+          "readback",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultLeave.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondTagPrefix.lean": {
+        "before": [
+          "source",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyRead.lean": {
+        "before": [
+          "source",
+          "widen_byte",
+          "read_value",
+          "extend_value",
+          "execute",
+          "value",
+          "undefined_cast"
+        ],
+        "after": [
+          "source",
+          "widen_byte",
+          "read_value",
+          "extend_value",
+          "execute",
+          "value",
+          "undefined_cast"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondTag.lean": {
+        "before": [
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_read",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_read",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopy.lean": {
+        "before": [
+          "source",
+          "arguments_eval",
+          "builtin"
+        ],
+        "after": [
+          "source",
+          "arguments_eval",
+          "builtin"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataPointer.lean": {
+        "before": [
+          "source",
+          "cell_lookup",
+          "pointer_layout",
+          "table_value",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "cast_pointer",
+          "width_value",
+          "width_eq8",
+          "width_ge4",
+          "temp_value",
+          "bool_int",
+          "execute",
+          "address",
+          "width"
+        ],
+        "after": [
+          "source",
+          "cell_lookup",
+          "pointer_layout",
+          "table_value",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "cast_pointer",
+          "width_value",
+          "width_eq8",
+          "width_ge4",
+          "temp_value",
+          "bool_int",
+          "execute",
+          "address",
+          "width"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFrames.lean": {
+        "before": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "other_gpr",
+          "gpr10",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags"
+        ],
+        "after": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "other_gpr",
+          "gpr10",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFull.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondAll.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyPath.lean": {
+        "before": [
+          "source",
+          "condition_value",
+          "condition_type",
+          "bool_zero",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "condition_value",
+          "condition_type",
+          "bool_zero",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataRoute.lean": {
+        "before": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataTag.lean": {
+        "before": [
+          "source",
+          "tag_source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "selector_run",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_cast_eq1",
+          "literal_zero",
+          "source_run",
+          "execute",
+          "value"
+        ],
+        "after": [
+          "source",
+          "tag_source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "selector_run",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_cast_eq1",
+          "literal_zero",
+          "source_run",
+          "execute",
+          "value"
+        ]
+      }
+    }
+  },
+  {
+    "stage": "done",
+    "commit": "4284e775235413e592e655926b6b232a4a2e71c1",
+    "application_counts": {
+      "Cilium": {
+        "modules": 571,
+        "theorems": 4787
+      },
+      "BCC": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Katran": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "OTel": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tetragon": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tracee": {
+        "modules": 0,
+        "theorems": 0
+      }
+    },
+    "scoped_O1_O2_O4": [
+      4,
+      1,
+      1
+    ],
+    "theorem_names": {
+      "Arm64CiliumCallerConfigByteSecondLabel20.lean": {
+        "before": [
+          "found",
+          "goto"
+        ],
+        "after": [
+          "found",
+          "goto"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondRegisters.lean": {
+        "before": [
+          "native_other",
+          "represents"
+        ],
+        "after": [
+          "native_other",
+          "represents"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondInput.lean": {
+        "before": [
+          "continuation_source",
+          "assignment_source",
+          "pointer_not_null",
+          "leave",
+          "double_not",
+          "execute"
+        ],
+        "after": [
+          "continuation_source",
+          "assignment_source",
+          "pointer_not_null",
+          "leave",
+          "double_not",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWidth.lean": {
+        "before": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "value",
+          "frame"
+        ],
+        "after": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "value",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultWrite.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWriterReady.lean": {
+        "before": [
+          "source",
+          "op_value",
+          "tag_value",
+          "width_value",
+          "zero_value",
+          "width_eq",
+          "bool_cast",
+          "temp_value",
+          "literal_value",
+          "bools",
+          "gate_run",
+          "frame",
+          "callee_lookup",
+          "absent",
+          "unshadowed",
+          "execute",
+          "from_result"
+        ],
+        "after": [
+          "source",
+          "op_value",
+          "tag_value",
+          "width_value",
+          "zero_value",
+          "width_eq",
+          "bool_cast",
+          "temp_value",
+          "literal_value",
+          "bools",
+          "gate_run",
+          "frame",
+          "callee_lookup",
+          "absent",
+          "unshadowed",
+          "execute",
+          "from_result"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondResultTag.lean": {
+        "before": [
+          "tag_source",
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "source_run",
+          "select_run",
+          "source_value",
+          "continuation_source",
+          "zero_value",
+          "zero_cast",
+          "finish",
+          "execute",
+          "value",
+          "frame"
+        ],
+        "after": [
+          "tag_source",
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "source_run",
+          "select_run",
+          "source_value",
+          "continuation_source",
+          "zero_value",
+          "zero_cast",
+          "finish",
+          "execute",
+          "value",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondProvider.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFault.lean": {
+        "before": [
+          "absent",
+          "unshadowed",
+          "neq4",
+          "neq7",
+          "eq1",
+          "eq0",
+          "not_zero",
+          "not_cast_zero",
+          "xdp_value",
+          "temp_value",
+          "bool_int",
+          "bool_byte",
+          "bool_int_literal",
+          "frame624",
+          "frame13569",
+          "frame626",
+          "frame627",
+          "frame625",
+          "initial_tag",
+          "initial_fault",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "field_value",
+          "eq6",
+          "cast_pointer",
+          "execute",
+          "from_fallthrough"
+        ],
+        "after": [
+          "absent",
+          "unshadowed",
+          "neq4",
+          "neq7",
+          "eq1",
+          "eq0",
+          "not_zero",
+          "not_cast_zero",
+          "xdp_value",
+          "temp_value",
+          "bool_int",
+          "bool_byte",
+          "bool_int_literal",
+          "frame624",
+          "frame13569",
+          "frame626",
+          "frame627",
+          "frame625",
+          "initial_tag",
+          "initial_fault",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "field_value",
+          "eq6",
+          "cast_pointer",
+          "execute",
+          "from_fallthrough"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataRead.lean": {
+        "before": [
+          "continuation_source",
+          "source",
+          "select_env",
+          "pointer_env",
+          "finish",
+          "execute",
+          "value"
+        ],
+        "after": [
+          "continuation_source",
+          "source",
+          "select_env",
+          "pointer_env",
+          "finish",
+          "execute",
+          "value"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataPrefix.lean": {
+        "before": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondPost.lean": {
+        "before": [
+          "source",
+          "guard_value",
+          "zero_value",
+          "zero_cast",
+          "cast_value",
+          "compare_value",
+          "bools",
+          "post_run",
+          "leave",
+          "frame"
+        ],
+        "after": [
+          "source",
+          "guard_value",
+          "zero_value",
+          "zero_cast",
+          "cast_value",
+          "compare_value",
+          "bools",
+          "post_run",
+          "leave",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyFrames.lean": {
+        "before": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "gpr",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags",
+          "represents"
+        ],
+        "after": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "gpr",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags",
+          "represents"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataEntry.lean": {
+        "before": [
+          "provider_width",
+          "cached_source",
+          "execute"
+        ],
+        "after": [
+          "provider_width",
+          "cached_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataSelect.lean": {
+        "before": [
+          "source",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_eq1",
+          "literal_zero",
+          "temp_value",
+          "bool_int",
+          "bool_literal",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_eq1",
+          "literal_zero",
+          "temp_value",
+          "bool_int",
+          "bool_literal",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondExit.lean": {
+        "before": [
+          "continuation_source",
+          "tail_source",
+          "copy_source",
+          "bools",
+          "guard_value",
+          "bool_int",
+          "sequence_next",
+          "skip_next",
+          "copy_value",
+          "choose_value",
+          "reach",
+          "execute"
+        ],
+        "after": [
+          "continuation_source",
+          "tail_source",
+          "copy_source",
+          "bools",
+          "guard_value",
+          "bool_int",
+          "sequence_next",
+          "skip_next",
+          "copy_value",
+          "choose_value",
+          "reach",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondPair.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultCall.lean": {
+        "before": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "leave"
+        ],
+        "after": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "leave"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultHelper.lean": {
+        "before": [
+          "body_eq",
+          "names",
+          "vars",
+          "params",
+          "result_type",
+          "slot_unsigned",
+          "guard_data",
+          "guards",
+          "cast_index_bits",
+          "tag_zero",
+          "eq_byte_uint",
+          "and_words",
+          "slot_offsets",
+          "add_slot",
+          "low_mask",
+          "full_mask",
+          "ptr_add_zero",
+          "ptr_literals",
+          "execute"
+        ],
+        "after": [
+          "body_eq",
+          "names",
+          "vars",
+          "params",
+          "result_type",
+          "slot_unsigned",
+          "guard_data",
+          "guards",
+          "cast_index_bits",
+          "tag_zero",
+          "eq_byte_uint",
+          "and_words",
+          "slot_offsets",
+          "add_slot",
+          "low_mask",
+          "full_mask",
+          "ptr_add_zero",
+          "ptr_literals",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondMetadataWrite.lean": {
+        "before": [
+          "read_result",
+          "execute"
+        ],
+        "after": [
+          "read_result",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWriterCall.lean": {
+        "before": [
+          "source",
+          "temp_value",
+          "bools",
+          "frame",
+          "gate_run",
+          "unshadowed",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "temp_value",
+          "bools",
+          "frame",
+          "gate_run",
+          "unshadowed",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondReadWrite.lean": {
+        "before": [
+          "select_width",
+          "pointer_width",
+          "execute"
+        ],
+        "after": [
+          "select_width",
+          "pointer_width",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWrite.lean": {
+        "before": [
+          "stores",
+          "access",
+          "frontier",
+          "bound_frame",
+          "helper",
+          "leave",
+          "readback",
+          "execute"
+        ],
+        "after": [
+          "stores",
+          "access",
+          "frontier",
+          "bound_frame",
+          "helper",
+          "leave",
+          "readback",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultLeave.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondTagPrefix.lean": {
+        "before": [
+          "source",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyRead.lean": {
+        "before": [
+          "source",
+          "widen_byte",
+          "read_value",
+          "extend_value",
+          "execute",
+          "value",
+          "undefined_cast"
+        ],
+        "after": [
+          "source",
+          "widen_byte",
+          "read_value",
+          "extend_value",
+          "execute",
+          "value",
+          "undefined_cast"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondTag.lean": {
+        "before": [
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_read",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_read",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopy.lean": {
+        "before": [
+          "source",
+          "arguments_eval",
+          "builtin"
+        ],
+        "after": [
+          "source",
+          "arguments_eval",
+          "builtin"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataPointer.lean": {
+        "before": [
+          "source",
+          "cell_lookup",
+          "pointer_layout",
+          "table_value",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "cast_pointer",
+          "width_value",
+          "width_eq8",
+          "width_ge4",
+          "temp_value",
+          "bool_int",
+          "execute",
+          "address",
+          "width"
+        ],
+        "after": [
+          "source",
+          "cell_lookup",
+          "pointer_layout",
+          "table_value",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "cast_pointer",
+          "width_value",
+          "width_eq8",
+          "width_ge4",
+          "temp_value",
+          "bool_int",
+          "execute",
+          "address",
+          "width"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFrames.lean": {
+        "before": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "other_gpr",
+          "gpr10",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags"
+        ],
+        "after": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "other_gpr",
+          "gpr10",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFull.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondAll.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyPath.lean": {
+        "before": [
+          "source",
+          "condition_value",
+          "condition_type",
+          "bool_zero",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "condition_value",
+          "condition_type",
+          "bool_zero",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataRoute.lean": {
+        "before": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataTag.lean": {
+        "before": [
+          "source",
+          "tag_source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "selector_run",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_cast_eq1",
+          "literal_zero",
+          "source_run",
+          "execute",
+          "value"
+        ],
+        "after": [
+          "source",
+          "tag_source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "selector_run",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_cast_eq1",
+          "literal_zero",
+          "source_run",
+          "execute",
+          "value"
+        ]
+      }
+    }
+  },
+  {
+    "stage": "entry",
+    "commit": "1bff711f9c67f57ee422e0f852fe5d009af271d8",
+    "application_counts": {
+      "Cilium": {
+        "modules": 571,
+        "theorems": 4787
+      },
+      "BCC": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Katran": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "OTel": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tetragon": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tracee": {
+        "modules": 0,
+        "theorems": 0
+      }
+    },
+    "scoped_O1_O2_O4": [
+      4,
+      1,
+      1
+    ],
+    "theorem_names": {
+      "Arm64CiliumCallerConfigByteSecondLabel20.lean": {
+        "before": [
+          "found",
+          "goto"
+        ],
+        "after": [
+          "found",
+          "goto"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondRegisters.lean": {
+        "before": [
+          "native_other",
+          "represents"
+        ],
+        "after": [
+          "native_other",
+          "represents"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondInput.lean": {
+        "before": [
+          "continuation_source",
+          "assignment_source",
+          "pointer_not_null",
+          "leave",
+          "double_not",
+          "execute"
+        ],
+        "after": [
+          "continuation_source",
+          "assignment_source",
+          "pointer_not_null",
+          "leave",
+          "double_not",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWidth.lean": {
+        "before": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "value",
+          "frame"
+        ],
+        "after": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "value",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultWrite.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWriterReady.lean": {
+        "before": [
+          "source",
+          "op_value",
+          "tag_value",
+          "width_value",
+          "zero_value",
+          "width_eq",
+          "bool_cast",
+          "temp_value",
+          "literal_value",
+          "bools",
+          "gate_run",
+          "frame",
+          "callee_lookup",
+          "absent",
+          "unshadowed",
+          "execute",
+          "from_result"
+        ],
+        "after": [
+          "source",
+          "op_value",
+          "tag_value",
+          "width_value",
+          "zero_value",
+          "width_eq",
+          "bool_cast",
+          "temp_value",
+          "literal_value",
+          "bools",
+          "gate_run",
+          "frame",
+          "callee_lookup",
+          "absent",
+          "unshadowed",
+          "execute",
+          "from_result"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondResultTag.lean": {
+        "before": [
+          "tag_source",
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "source_run",
+          "select_run",
+          "source_value",
+          "continuation_source",
+          "zero_value",
+          "zero_cast",
+          "finish",
+          "execute",
+          "value",
+          "frame"
+        ],
+        "after": [
+          "tag_source",
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "source_run",
+          "select_run",
+          "source_value",
+          "continuation_source",
+          "zero_value",
+          "zero_cast",
+          "finish",
+          "execute",
+          "value",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondProvider.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFault.lean": {
+        "before": [
+          "absent",
+          "unshadowed",
+          "neq4",
+          "neq7",
+          "eq1",
+          "eq0",
+          "not_zero",
+          "not_cast_zero",
+          "xdp_value",
+          "temp_value",
+          "bool_int",
+          "bool_byte",
+          "bool_int_literal",
+          "frame624",
+          "frame13569",
+          "frame626",
+          "frame627",
+          "frame625",
+          "initial_tag",
+          "initial_fault",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "field_value",
+          "eq6",
+          "cast_pointer",
+          "execute",
+          "from_fallthrough"
+        ],
+        "after": [
+          "absent",
+          "unshadowed",
+          "neq4",
+          "neq7",
+          "eq1",
+          "eq0",
+          "not_zero",
+          "not_cast_zero",
+          "xdp_value",
+          "temp_value",
+          "bool_int",
+          "bool_byte",
+          "bool_int_literal",
+          "frame624",
+          "frame13569",
+          "frame626",
+          "frame627",
+          "frame625",
+          "initial_tag",
+          "initial_fault",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "field_value",
+          "eq6",
+          "cast_pointer",
+          "execute",
+          "from_fallthrough"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataRead.lean": {
+        "before": [
+          "continuation_source",
+          "source",
+          "select_env",
+          "pointer_env",
+          "finish",
+          "execute",
+          "value"
+        ],
+        "after": [
+          "continuation_source",
+          "source",
+          "select_env",
+          "pointer_env",
+          "finish",
+          "execute",
+          "value"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataPrefix.lean": {
+        "before": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondPost.lean": {
+        "before": [
+          "source",
+          "guard_value",
+          "zero_value",
+          "zero_cast",
+          "cast_value",
+          "compare_value",
+          "bools",
+          "post_run",
+          "leave",
+          "frame"
+        ],
+        "after": [
+          "source",
+          "guard_value",
+          "zero_value",
+          "zero_cast",
+          "cast_value",
+          "compare_value",
+          "bools",
+          "post_run",
+          "leave",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyFrames.lean": {
+        "before": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "gpr",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags",
+          "represents"
+        ],
+        "after": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "gpr",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags",
+          "represents"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataEntry.lean": {
+        "before": [
+          "provider_width",
+          "cached_source",
+          "execute"
+        ],
+        "after": [
+          "provider_width",
+          "cached_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataSelect.lean": {
+        "before": [
+          "source",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_eq1",
+          "literal_zero",
+          "temp_value",
+          "bool_int",
+          "bool_literal",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_eq1",
+          "literal_zero",
+          "temp_value",
+          "bool_int",
+          "bool_literal",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondExit.lean": {
+        "before": [
+          "continuation_source",
+          "tail_source",
+          "copy_source",
+          "bools",
+          "guard_value",
+          "bool_int",
+          "sequence_next",
+          "skip_next",
+          "copy_value",
+          "choose_value",
+          "reach",
+          "execute"
+        ],
+        "after": [
+          "continuation_source",
+          "tail_source",
+          "copy_source",
+          "bools",
+          "guard_value",
+          "bool_int",
+          "sequence_next",
+          "skip_next",
+          "copy_value",
+          "choose_value",
+          "reach",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondPair.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultCall.lean": {
+        "before": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "leave"
+        ],
+        "after": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "leave"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultHelper.lean": {
+        "before": [
+          "body_eq",
+          "names",
+          "vars",
+          "params",
+          "result_type",
+          "slot_unsigned",
+          "guard_data",
+          "guards",
+          "cast_index_bits",
+          "tag_zero",
+          "eq_byte_uint",
+          "and_words",
+          "slot_offsets",
+          "add_slot",
+          "low_mask",
+          "full_mask",
+          "ptr_add_zero",
+          "ptr_literals",
+          "execute"
+        ],
+        "after": [
+          "body_eq",
+          "names",
+          "vars",
+          "params",
+          "result_type",
+          "slot_unsigned",
+          "guard_data",
+          "guards",
+          "cast_index_bits",
+          "tag_zero",
+          "eq_byte_uint",
+          "and_words",
+          "slot_offsets",
+          "add_slot",
+          "low_mask",
+          "full_mask",
+          "ptr_add_zero",
+          "ptr_literals",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondMetadataWrite.lean": {
+        "before": [
+          "read_result",
+          "execute"
+        ],
+        "after": [
+          "read_result",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWriterCall.lean": {
+        "before": [
+          "source",
+          "temp_value",
+          "bools",
+          "frame",
+          "gate_run",
+          "unshadowed",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "temp_value",
+          "bools",
+          "frame",
+          "gate_run",
+          "unshadowed",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondReadWrite.lean": {
+        "before": [
+          "select_width",
+          "pointer_width",
+          "execute"
+        ],
+        "after": [
+          "select_width",
+          "pointer_width",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWrite.lean": {
+        "before": [
+          "stores",
+          "access",
+          "frontier",
+          "bound_frame",
+          "helper",
+          "leave",
+          "readback",
+          "execute"
+        ],
+        "after": [
+          "stores",
+          "access",
+          "frontier",
+          "bound_frame",
+          "helper",
+          "leave",
+          "readback",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultLeave.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondTagPrefix.lean": {
+        "before": [
+          "source",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyRead.lean": {
+        "before": [
+          "source",
+          "widen_byte",
+          "read_value",
+          "extend_value",
+          "execute",
+          "value",
+          "undefined_cast"
+        ],
+        "after": [
+          "source",
+          "widen_byte",
+          "read_value",
+          "extend_value",
+          "execute",
+          "value",
+          "undefined_cast"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondTag.lean": {
+        "before": [
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_read",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_read",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopy.lean": {
+        "before": [
+          "source",
+          "arguments_eval",
+          "builtin"
+        ],
+        "after": [
+          "source",
+          "arguments_eval",
+          "builtin"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataPointer.lean": {
+        "before": [
+          "source",
+          "cell_lookup",
+          "pointer_layout",
+          "table_value",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "cast_pointer",
+          "width_value",
+          "width_eq8",
+          "width_ge4",
+          "temp_value",
+          "bool_int",
+          "execute",
+          "address",
+          "width"
+        ],
+        "after": [
+          "source",
+          "cell_lookup",
+          "pointer_layout",
+          "table_value",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "cast_pointer",
+          "width_value",
+          "width_eq8",
+          "width_ge4",
+          "temp_value",
+          "bool_int",
+          "execute",
+          "address",
+          "width"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFrames.lean": {
+        "before": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "other_gpr",
+          "gpr10",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags"
+        ],
+        "after": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "other_gpr",
+          "gpr10",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFull.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondAll.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyPath.lean": {
+        "before": [
+          "source",
+          "condition_value",
+          "condition_type",
+          "bool_zero",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "condition_value",
+          "condition_type",
+          "bool_zero",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataRoute.lean": {
+        "before": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataTag.lean": {
+        "before": [
+          "source",
+          "tag_source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "selector_run",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_cast_eq1",
+          "literal_zero",
+          "source_run",
+          "execute",
+          "value"
+        ],
+        "after": [
+          "source",
+          "tag_source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "selector_run",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_cast_eq1",
+          "literal_zero",
+          "source_run",
+          "execute",
+          "value"
+        ]
+      }
+    }
+  },
+  {
+    "stage": "datadone",
+    "commit": "9fe8e1224d85c58eff681195cfd5d53a298ea9c7",
+    "application_counts": {
+      "Cilium": {
+        "modules": 571,
+        "theorems": 4787
+      },
+      "BCC": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Katran": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "OTel": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tetragon": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tracee": {
+        "modules": 0,
+        "theorems": 0
+      }
+    },
+    "scoped_O1_O2_O4": [
+      4,
+      1,
+      1
+    ],
+    "theorem_names": {
+      "Arm64CiliumCallerConfigByteSecondLabel20.lean": {
+        "before": [
+          "found",
+          "goto"
+        ],
+        "after": [
+          "found",
+          "goto"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondRegisters.lean": {
+        "before": [
+          "native_other",
+          "represents"
+        ],
+        "after": [
+          "native_other",
+          "represents"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondInput.lean": {
+        "before": [
+          "continuation_source",
+          "assignment_source",
+          "pointer_not_null",
+          "leave",
+          "double_not",
+          "execute"
+        ],
+        "after": [
+          "continuation_source",
+          "assignment_source",
+          "pointer_not_null",
+          "leave",
+          "double_not",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWidth.lean": {
+        "before": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "value",
+          "frame"
+        ],
+        "after": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "value",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultWrite.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWriterReady.lean": {
+        "before": [
+          "source",
+          "op_value",
+          "tag_value",
+          "width_value",
+          "zero_value",
+          "width_eq",
+          "bool_cast",
+          "temp_value",
+          "literal_value",
+          "bools",
+          "gate_run",
+          "frame",
+          "callee_lookup",
+          "absent",
+          "unshadowed",
+          "execute",
+          "from_result"
+        ],
+        "after": [
+          "source",
+          "op_value",
+          "tag_value",
+          "width_value",
+          "zero_value",
+          "width_eq",
+          "bool_cast",
+          "temp_value",
+          "literal_value",
+          "bools",
+          "gate_run",
+          "frame",
+          "callee_lookup",
+          "absent",
+          "unshadowed",
+          "execute",
+          "from_result"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondResultTag.lean": {
+        "before": [
+          "tag_source",
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "source_run",
+          "select_run",
+          "source_value",
+          "continuation_source",
+          "zero_value",
+          "zero_cast",
+          "finish",
+          "execute",
+          "value",
+          "frame"
+        ],
+        "after": [
+          "tag_source",
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "source_run",
+          "select_run",
+          "source_value",
+          "continuation_source",
+          "zero_value",
+          "zero_cast",
+          "finish",
+          "execute",
+          "value",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondProvider.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFault.lean": {
+        "before": [
+          "absent",
+          "unshadowed",
+          "neq4",
+          "neq7",
+          "eq1",
+          "eq0",
+          "not_zero",
+          "not_cast_zero",
+          "xdp_value",
+          "temp_value",
+          "bool_int",
+          "bool_byte",
+          "bool_int_literal",
+          "frame624",
+          "frame13569",
+          "frame626",
+          "frame627",
+          "frame625",
+          "initial_tag",
+          "initial_fault",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "field_value",
+          "eq6",
+          "cast_pointer",
+          "execute",
+          "from_fallthrough"
+        ],
+        "after": [
+          "absent",
+          "unshadowed",
+          "neq4",
+          "neq7",
+          "eq1",
+          "eq0",
+          "not_zero",
+          "not_cast_zero",
+          "xdp_value",
+          "temp_value",
+          "bool_int",
+          "bool_byte",
+          "bool_int_literal",
+          "frame624",
+          "frame13569",
+          "frame626",
+          "frame627",
+          "frame625",
+          "initial_tag",
+          "initial_fault",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "field_value",
+          "eq6",
+          "cast_pointer",
+          "execute",
+          "from_fallthrough"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataRead.lean": {
+        "before": [
+          "continuation_source",
+          "source",
+          "select_env",
+          "pointer_env",
+          "finish",
+          "execute",
+          "value"
+        ],
+        "after": [
+          "continuation_source",
+          "source",
+          "select_env",
+          "pointer_env",
+          "finish",
+          "execute",
+          "value"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataPrefix.lean": {
+        "before": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondPost.lean": {
+        "before": [
+          "source",
+          "guard_value",
+          "zero_value",
+          "zero_cast",
+          "cast_value",
+          "compare_value",
+          "bools",
+          "post_run",
+          "leave",
+          "frame"
+        ],
+        "after": [
+          "source",
+          "guard_value",
+          "zero_value",
+          "zero_cast",
+          "cast_value",
+          "compare_value",
+          "bools",
+          "post_run",
+          "leave",
+          "frame"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyFrames.lean": {
+        "before": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "gpr",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags",
+          "represents"
+        ],
+        "after": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "gpr",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags",
+          "represents"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataEntry.lean": {
+        "before": [
+          "provider_width",
+          "cached_source",
+          "execute"
+        ],
+        "after": [
+          "provider_width",
+          "cached_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataSelect.lean": {
+        "before": [
+          "source",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_eq1",
+          "literal_zero",
+          "temp_value",
+          "bool_int",
+          "bool_literal",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_eq1",
+          "literal_zero",
+          "temp_value",
+          "bool_int",
+          "bool_literal",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondExit.lean": {
+        "before": [
+          "continuation_source",
+          "tail_source",
+          "copy_source",
+          "bools",
+          "guard_value",
+          "bool_int",
+          "sequence_next",
+          "skip_next",
+          "copy_value",
+          "choose_value",
+          "reach",
+          "execute"
+        ],
+        "after": [
+          "continuation_source",
+          "tail_source",
+          "copy_source",
+          "bools",
+          "guard_value",
+          "bool_int",
+          "sequence_next",
+          "skip_next",
+          "copy_value",
+          "choose_value",
+          "reach",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondPair.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultCall.lean": {
+        "before": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "leave"
+        ],
+        "after": [
+          "source",
+          "absent",
+          "unshadowed",
+          "execute",
+          "leave"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataDone.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultHelper.lean": {
+        "before": [
+          "body_eq",
+          "names",
+          "vars",
+          "params",
+          "result_type",
+          "slot_unsigned",
+          "guard_data",
+          "guards",
+          "cast_index_bits",
+          "tag_zero",
+          "eq_byte_uint",
+          "and_words",
+          "slot_offsets",
+          "add_slot",
+          "low_mask",
+          "full_mask",
+          "ptr_add_zero",
+          "ptr_literals",
+          "execute"
+        ],
+        "after": [
+          "body_eq",
+          "names",
+          "vars",
+          "params",
+          "result_type",
+          "slot_unsigned",
+          "guard_data",
+          "guards",
+          "cast_index_bits",
+          "tag_zero",
+          "eq_byte_uint",
+          "and_words",
+          "slot_offsets",
+          "add_slot",
+          "low_mask",
+          "full_mask",
+          "ptr_add_zero",
+          "ptr_literals",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondMetadataWrite.lean": {
+        "before": [
+          "read_result",
+          "execute"
+        ],
+        "after": [
+          "read_result",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWriterCall.lean": {
+        "before": [
+          "source",
+          "temp_value",
+          "bools",
+          "frame",
+          "gate_run",
+          "unshadowed",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "temp_value",
+          "bools",
+          "frame",
+          "gate_run",
+          "unshadowed",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondReadWrite.lean": {
+        "before": [
+          "select_width",
+          "pointer_width",
+          "execute"
+        ],
+        "after": [
+          "select_width",
+          "pointer_width",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondWrite.lean": {
+        "before": [
+          "stores",
+          "access",
+          "frontier",
+          "bound_frame",
+          "helper",
+          "leave",
+          "readback",
+          "execute"
+        ],
+        "after": [
+          "stores",
+          "access",
+          "frontier",
+          "bound_frame",
+          "helper",
+          "leave",
+          "readback",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFaultLeave.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondTagPrefix.lean": {
+        "before": [
+          "source",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyRead.lean": {
+        "before": [
+          "source",
+          "widen_byte",
+          "read_value",
+          "extend_value",
+          "execute",
+          "value",
+          "undefined_cast"
+        ],
+        "after": [
+          "source",
+          "widen_byte",
+          "read_value",
+          "extend_value",
+          "execute",
+          "value",
+          "undefined_cast"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondTag.lean": {
+        "before": [
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_read",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_read",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopy.lean": {
+        "before": [
+          "source",
+          "arguments_eval",
+          "builtin"
+        ],
+        "after": [
+          "source",
+          "arguments_eval",
+          "builtin"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataPointer.lean": {
+        "before": [
+          "source",
+          "cell_lookup",
+          "pointer_layout",
+          "table_value",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "cast_pointer",
+          "width_value",
+          "width_eq8",
+          "width_ge4",
+          "temp_value",
+          "bool_int",
+          "execute",
+          "address",
+          "width"
+        ],
+        "after": [
+          "source",
+          "cell_lookup",
+          "pointer_layout",
+          "table_value",
+          "pointer_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "cast_pointer",
+          "width_value",
+          "width_eq8",
+          "width_ge4",
+          "temp_value",
+          "bool_int",
+          "execute",
+          "address",
+          "width"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFrames.lean": {
+        "before": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "other_gpr",
+          "gpr10",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags"
+        ],
+        "after": [
+          "frontier",
+          "access",
+          "caller",
+          "bound_frame",
+          "checked_bound",
+          "header_frame",
+          "header",
+          "table_frame",
+          "table_slots",
+          "cell_names",
+          "source_names",
+          "other_gpr",
+          "gpr10",
+          "pointers",
+          "checked_vector",
+          "vectors",
+          "borrowed",
+          "sp",
+          "flags"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondFull.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondAll.lean": {
+        "before": [
+          "execute"
+        ],
+        "after": [
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondCopyPath.lean": {
+        "before": [
+          "source",
+          "condition_value",
+          "condition_type",
+          "bool_zero",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "condition_value",
+          "condition_type",
+          "bool_zero",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataRoute.lean": {
+        "before": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ],
+        "after": [
+          "source",
+          "guards_run",
+          "preupdate_run",
+          "offset_run",
+          "enterSeq",
+          "skipSeq",
+          "add_source",
+          "execute"
+        ]
+      },
+      "Arm64CiliumCallerConfigByteSecondDataTag.lean": {
+        "before": [
+          "source",
+          "tag_source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "selector_run",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_cast_eq1",
+          "literal_zero",
+          "source_run",
+          "execute",
+          "value"
+        ],
+        "after": [
+          "source",
+          "tag_source",
+          "pointer_value",
+          "tag_value",
+          "reg_value",
+          "eq_value",
+          "lt_value",
+          "temp_value",
+          "cast_byte",
+          "cast_uint",
+          "cast_tag",
+          "binop_type",
+          "temp_type",
+          "bools",
+          "tag_run",
+          "frame651",
+          "frame650",
+          "frame649",
+          "eq_literal",
+          "tag_eq4",
+          "tag_eq1",
+          "tag_eq7",
+          "three",
+          "cast_three",
+          "bool_literal",
+          "selector_run",
+          "byte_read",
+          "byte_bool",
+          "abi_values",
+          "abi_compare",
+          "tag_cast_eq1",
+          "literal_zero",
+          "source_run",
+          "execute",
+          "value"
+        ]
+      }
+    }
+  }
+]
