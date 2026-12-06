@@ -1,0 +1,2119 @@
+{
+  "source": "/var/tmp/kprog-tmp/copyhelper107/candidate.mir",
+  "source_sha256": "c998996a8591ce52272fcfb178e2e58b4211d3c2bf9ac01a02c7ffa8be09f8fe",
+  "slots": 183,
+  "colors": 65,
+  "clique_size": 65,
+  "clique_bytes": 520,
+  "members": [
+    {
+      "slot": 0,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 53,
+        "constant": 139,
+        "private_cell_reload": 104,
+        "indirect_or_partial_access": 33,
+        "memory_load_mutability_unproved": 7,
+        "arithmetic_dependencies_unproved": 11,
+        "register_copy_origin_unresolved": 1
+      },
+      "loads": 761,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 2,
+          "instruction": "STD $r0, %stack.0, 0",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 4306,
+          "instruction": "STD killed $r1, %stack.0, 0",
+          "local_definition": "$r1 = MOV_ri 4"
+        },
+        "private_cell_reload": {
+          "block": 7989,
+          "instruction": "STD killed $r3, %stack.0, 0, debug-location !11846",
+          "local_definition": "$r3 = LDD %stack.281, 0, debug-location !11846 :: (volatile dereferenceable load (s64) from %ir.283, !tbaa !10304)"
+        },
+        "indirect_or_partial_access": {
+          "block": 11053,
+          "instruction": "$r1 = MOV_rr %stack.0",
+          "local_definition": "$r1 = MOV_rr %stack.0"
+        },
+        "memory_load_mutability_unproved": {
+          "block": 11614,
+          "instruction": "STD $r3, %stack.0, 0",
+          "local_definition": "$r3 = LDD killed $r3, 0, debug-location !12251 :: (volatile load (s64) from %ir.21931)"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 59699,
+          "instruction": "STD killed $r1, %stack.0, 0",
+          "local_definition": "$r1 = SRL_ri killed $r1, 32"
+        },
+        "register_copy_origin_unresolved": {
+          "block": 80696,
+          "instruction": "STD killed $r1, %stack.0, 0",
+          "local_definition": "$r1 = COPY killed $r3, debug-location !17566"
+        }
+      }
+    },
+    {
+      "slot": 275,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 1,
+        "arithmetic_dependencies_unproved": 16478
+      },
+      "loads": 28362,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.275, 0, debug-location !10301 :: (store (s64) into %ir.277)",
+          "local_definition": "STD_imm 0, %stack.275, 0, debug-location !10301 :: (store (s64) into %ir.277)"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 4,
+          "instruction": "STD killed $r3, %stack.275, 0, debug-location !10524 :: (volatile store (s64) into %ir.277, !tbaa !10378)",
+          "local_definition": "$r3 = AND_ri killed $r3, -251658241, debug-location !10524"
+        }
+      }
+    },
+    {
+      "slot": 276,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 1,
+        "arithmetic_dependencies_unproved": 16271
+      },
+      "loads": 27112,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.276, 0, debug-location !10301 :: (store (s64) into %ir.278)",
+          "local_definition": "STD_imm 0, %stack.276, 0, debug-location !10301 :: (store (s64) into %ir.278)"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 0,
+          "instruction": "STD killed $r2, %stack.276, 0, debug-location !10410 :: (volatile store (s64) into %ir.278, !tbaa !10378)",
+          "local_definition": "$r2 = AND_rr killed $r2, $r3, debug-location !10410"
+        }
+      }
+    },
+    {
+      "slot": 277,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 1,
+        "arithmetic_dependencies_unproved": 5389
+      },
+      "loads": 8965,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.277, 0, debug-location !10301 :: (store (s64) into %ir.279)",
+          "local_definition": "STD_imm 0, %stack.277, 0, debug-location !10301 :: (store (s64) into %ir.279)"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 0,
+          "instruction": "STD killed $r6, %stack.277, 0, debug-location !10399 :: (volatile store (s64) into %ir.279, !tbaa !10378)",
+          "local_definition": "$r6 = AND_ri killed $r6, -983041, debug-location !10399"
+        }
+      }
+    },
+    {
+      "slot": 278,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 995,
+        "reaching_origin_unresolved": 12,
+        "private_cell_reload": 50
+      },
+      "loads": 311,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.278, 0, debug-location !10303 :: (volatile store (s64) into %ir.280, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.278, 0, debug-location !10303 :: (volatile store (s64) into %ir.280, !tbaa !10304)"
+        },
+        "reaching_origin_unresolved": {
+          "block": 587,
+          "instruction": "STD $r0, %stack.278, 0, debug-location !10864 :: (volatile store (s64) into %ir.280, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "private_cell_reload": {
+          "block": 991,
+          "instruction": "STD killed $r1, %stack.278, 0, debug-location !10914 :: (volatile store (s64) into %ir.280, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        }
+      }
+    },
+    {
+      "slot": 279,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 1004,
+        "reaching_origin_unresolved": 8,
+        "private_cell_reload": 48,
+        "arithmetic_dependencies_unproved": 9
+      },
+      "loads": 293,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.279, 0, debug-location !10309 :: (volatile store (s64) into %ir.281, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.279, 0, debug-location !10309 :: (volatile store (s64) into %ir.281, !tbaa !10304)"
+        },
+        "reaching_origin_unresolved": {
+          "block": 587,
+          "instruction": "STD $r0, %stack.279, 0, debug-location !10866 :: (volatile store (s64) into %ir.281, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "private_cell_reload": {
+          "block": 1040,
+          "instruction": "STD killed $r1, %stack.279, 0, debug-location !10914 :: (volatile store (s64) into %ir.281, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 28283,
+          "instruction": "STD killed $r2, %stack.279, 0, debug-location !13972 :: (volatile store (s64) into %ir.281, !tbaa !10304)",
+          "local_definition": "$r2 = ADD_ri killed $r2, 172, debug-location !13972"
+        }
+      }
+    },
+    {
+      "slot": 280,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 995,
+        "arithmetic_dependencies_unproved": 1,
+        "private_cell_reload": 48,
+        "reaching_origin_unresolved": 6
+      },
+      "loads": 259,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.280, 0, debug-location !10311 :: (volatile store (s64) into %ir.282, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.280, 0, debug-location !10311 :: (volatile store (s64) into %ir.282, !tbaa !10304)"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 583,
+          "instruction": "STD killed $r1, %stack.280, 0, debug-location !10858 :: (volatile store (s64) into %ir.282, !tbaa !10304)",
+          "local_definition": "$r1 = ADD_ri killed $r1, 156, debug-location !10856"
+        },
+        "private_cell_reload": {
+          "block": 1088,
+          "instruction": "STD killed $r1, %stack.280, 0, debug-location !10914 :: (volatile store (s64) into %ir.282, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 151577,
+          "instruction": "STD $r3, %stack.280, 0, debug-location !20162 :: (volatile store (s64) into %ir.282, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 281,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 1005,
+        "private_cell_reload": 48,
+        "reaching_origin_unresolved": 11
+      },
+      "loads": 217,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.281, 0, debug-location !10313 :: (volatile store (s64) into %ir.283, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.281, 0, debug-location !10313 :: (volatile store (s64) into %ir.283, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1135,
+          "instruction": "STD killed $r1, %stack.281, 0, debug-location !10914 :: (volatile store (s64) into %ir.283, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 4129,
+          "instruction": "STD killed $r8, %stack.281, 0, debug-location !11213 :: (volatile store (s64) into %ir.283, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 282,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 996,
+        "private_cell_reload": 49,
+        "arithmetic_dependencies_unproved": 1,
+        "reaching_origin_unresolved": 12
+      },
+      "loads": 226,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.282, 0, debug-location !10315 :: (volatile store (s64) into %ir.284, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.282, 0, debug-location !10315 :: (volatile store (s64) into %ir.284, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1168,
+          "instruction": "STD killed $r1, %stack.282, 0, debug-location !10914 :: (volatile store (s64) into %ir.284, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 2849,
+          "instruction": "STD $r3, %stack.282, 0, debug-location !11083 :: (volatile store (s64) into %ir.284, !tbaa !10304)",
+          "local_definition": "$r3 = ADD_ri killed $r3, 12, debug-location !11079"
+        },
+        "reaching_origin_unresolved": {
+          "block": 21497,
+          "instruction": "STD $r1, %stack.282, 0, debug-location !13445 :: (volatile store (s64) into %ir.284, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 283,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 1001,
+        "private_cell_reload": 49,
+        "reaching_origin_unresolved": 8
+      },
+      "loads": 225,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.283, 0, debug-location !10317 :: (volatile store (s64) into %ir.285, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.283, 0, debug-location !10317 :: (volatile store (s64) into %ir.285, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 587,
+          "instruction": "STD killed $r3, %stack.283, 0, debug-location !10868 :: (volatile store (s64) into %ir.285, !tbaa !10304)",
+          "local_definition": "$r3 = LDD %stack.320, 0"
+        },
+        "reaching_origin_unresolved": {
+          "block": 26251,
+          "instruction": "STD killed $r0, %stack.283, 0, debug-location !13823 :: (volatile store (s64) into %ir.285, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 284,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 20,
+        "constant": 1001,
+        "private_cell_reload": 52,
+        "register_copy_origin_unresolved": 2,
+        "arithmetic_dependencies_unproved": 1
+      },
+      "loads": 225,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 4,
+          "instruction": "STD $r2, %stack.284, 0, debug-location !10524 :: (volatile store (s64) into %ir.286, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 29,
+          "instruction": "STD_imm 0, %stack.284, 0, debug-location !10687 :: (volatile store (s64) into %ir.286, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.284, 0, debug-location !10687 :: (volatile store (s64) into %ir.286, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1221,
+          "instruction": "STD killed $r1, %stack.284, 0, debug-location !10914 :: (volatile store (s64) into %ir.286, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "register_copy_origin_unresolved": {
+          "block": 26649,
+          "instruction": "STD $r0, %stack.284, 0, debug-location !13919 :: (volatile store (s64) into %ir.286, !tbaa !10304)",
+          "local_definition": "$r0 = COPY killed $r5"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 30140,
+          "instruction": "STD killed $r0, %stack.284, 0, debug-location !14212 :: (volatile store (s64) into %ir.286, !tbaa !10304)",
+          "local_definition": "$r0 = SRL_ri killed $r0, 32, debug-location !14197"
+        }
+      }
+    },
+    {
+      "slot": 285,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 13,
+        "constant": 1005,
+        "private_cell_reload": 51
+      },
+      "loads": 206,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 4,
+          "instruction": "STD killed $r1, %stack.285, 0, debug-location !10526 :: (volatile store (s64) into %ir.287, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 65,
+          "instruction": "STD_imm 0, %stack.285, 0, debug-location !10719 :: (volatile store (s64) into %ir.287, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.285, 0, debug-location !10719 :: (volatile store (s64) into %ir.287, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1244,
+          "instruction": "STD killed $r1, %stack.285, 0, debug-location !10914 :: (volatile store (s64) into %ir.287, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        }
+      }
+    },
+    {
+      "slot": 286,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 995,
+        "private_cell_reload": 49,
+        "reaching_origin_unresolved": 6
+      },
+      "loads": 199,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.286, 0, debug-location !10323 :: (volatile store (s64) into %ir.288, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.286, 0, debug-location !10323 :: (volatile store (s64) into %ir.288, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1263,
+          "instruction": "STD killed $r1, %stack.286, 0, debug-location !10914 :: (volatile store (s64) into %ir.288, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 151752,
+          "instruction": "STD $r3, %stack.286, 0, debug-location !20162 :: (volatile store (s64) into %ir.288, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 287,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 1000,
+        "private_cell_reload": 48,
+        "reaching_origin_unresolved": 9
+      },
+      "loads": 199,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.287, 0, debug-location !10325 :: (volatile store (s64) into %ir.289, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.287, 0, debug-location !10325 :: (volatile store (s64) into %ir.289, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1278,
+          "instruction": "STD killed $r1, %stack.287, 0, debug-location !10914 :: (volatile store (s64) into %ir.289, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 11968,
+          "instruction": "STD $r3, %stack.287, 0, debug-location !12302 :: (volatile store (s64) into %ir.289, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 288,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 998,
+        "private_cell_reload": 48,
+        "reaching_origin_unresolved": 8
+      },
+      "loads": 200,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.288, 0, debug-location !10327 :: (volatile store (s64) into %ir.290, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.288, 0, debug-location !10327 :: (volatile store (s64) into %ir.290, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1292,
+          "instruction": "STD killed $r1, %stack.288, 0, debug-location !10914 :: (volatile store (s64) into %ir.290, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 12147,
+          "instruction": "STD $r3, %stack.288, 0, debug-location !12337 :: (volatile store (s64) into %ir.290, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 289,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 996,
+        "private_cell_reload": 48,
+        "reaching_origin_unresolved": 8
+      },
+      "loads": 200,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.289, 0, debug-location !10329 :: (volatile store (s64) into %ir.291, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.289, 0, debug-location !10329 :: (volatile store (s64) into %ir.291, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1305,
+          "instruction": "STD killed $r1, %stack.289, 0, debug-location !10914 :: (volatile store (s64) into %ir.291, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 12169,
+          "instruction": "STD killed $r3, %stack.289, 0, debug-location !12357 :: (volatile store (s64) into %ir.291, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 290,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 992,
+        "private_cell_reload": 49,
+        "reaching_origin_unresolved": 10
+      },
+      "loads": 200,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.290, 0, debug-location !10331 :: (volatile store (s64) into %ir.292, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.290, 0, debug-location !10331 :: (volatile store (s64) into %ir.292, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1317,
+          "instruction": "STD killed $r1, %stack.290, 0, debug-location !10914 :: (volatile store (s64) into %ir.292, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 13952,
+          "instruction": "STD killed $r1, %stack.290, 0, debug-location !12826 :: (volatile store (s64) into %ir.292, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 291,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 1011,
+        "private_cell_reload": 49,
+        "reaching_origin_unresolved": 9
+      },
+      "loads": 208,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.291, 0, debug-location !10333 :: (volatile store (s64) into %ir.293, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.291, 0, debug-location !10333 :: (volatile store (s64) into %ir.293, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1329,
+          "instruction": "STD killed $r1, %stack.291, 0, debug-location !10914 :: (volatile store (s64) into %ir.293, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 13366,
+          "instruction": "STD killed $r0, %stack.291, 0, debug-location !12645 :: (volatile store (s64) into %ir.293, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 292,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 997,
+        "private_cell_reload": 48,
+        "reaching_origin_unresolved": 7
+      },
+      "loads": 199,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.292, 0, debug-location !10335 :: (volatile store (s64) into %ir.294, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.292, 0, debug-location !10335 :: (volatile store (s64) into %ir.294, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1340,
+          "instruction": "STD killed $r1, %stack.292, 0, debug-location !10914 :: (volatile store (s64) into %ir.294, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 13534,
+          "instruction": "STD $r3, %stack.292, 0, debug-location !12659 :: (volatile store (s64) into %ir.294, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 293,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 994,
+        "private_cell_reload": 49,
+        "reaching_origin_unresolved": 7,
+        "arithmetic_dependencies_unproved": 1
+      },
+      "loads": 211,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.293, 0, debug-location !10337 :: (volatile store (s64) into %ir.295, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.293, 0, debug-location !10337 :: (volatile store (s64) into %ir.295, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 6,
+          "instruction": "STD killed $r1, %stack.293, 0, debug-location !10600 :: (volatile store (s64) into %ir.295, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.351, 0"
+        },
+        "reaching_origin_unresolved": {
+          "block": 206,
+          "instruction": "STD $r0, %stack.293, 0, debug-location !10740 :: (volatile store (s64) into %ir.295, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 200451,
+          "instruction": "STD killed $r3, %stack.293, 0, debug-location !23202 :: (volatile store (s64) into %ir.295, !tbaa !10304)",
+          "local_definition": "$r3 = ADD_ri killed $r3, 96, debug-location !23202"
+        }
+      }
+    },
+    {
+      "slot": 294,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 1004,
+        "private_cell_reload": 48,
+        "reaching_origin_unresolved": 7,
+        "indirect_or_partial_access": 1
+      },
+      "loads": 203,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.294, 0, debug-location !10339 :: (volatile store (s64) into %ir.296, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.294, 0, debug-location !10339 :: (volatile store (s64) into %ir.296, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1360,
+          "instruction": "STD killed $r1, %stack.294, 0, debug-location !10914 :: (volatile store (s64) into %ir.296, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 12412,
+          "instruction": "STD $r0, %stack.294, 0, debug-location !12437 :: (volatile store (s64) into %ir.296, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "indirect_or_partial_access": {
+          "block": 48749,
+          "instruction": "$r1 = MOV_rr %stack.294",
+          "local_definition": "$r1 = MOV_rr %stack.294"
+        }
+      }
+    },
+    {
+      "slot": 295,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 996,
+        "private_cell_reload": 48,
+        "indirect_or_partial_access": 1,
+        "reaching_origin_unresolved": 8,
+        "arithmetic_dependencies_unproved": 1
+      },
+      "loads": 208,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.295, 0, debug-location !10341 :: (volatile store (s64) into %ir.297, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.295, 0, debug-location !10341 :: (volatile store (s64) into %ir.297, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1369,
+          "instruction": "STD killed $r1, %stack.295, 0, debug-location !10914 :: (volatile store (s64) into %ir.297, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "indirect_or_partial_access": {
+          "block": 10841,
+          "instruction": "$r1 = MOV_rr %stack.295",
+          "local_definition": "$r1 = MOV_rr %stack.295"
+        },
+        "reaching_origin_unresolved": {
+          "block": 10859,
+          "instruction": "STD $r0, %stack.295, 0, debug-location !12047 :: (volatile store (s64) into %ir.297, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 181206,
+          "instruction": "STD killed $r4, %stack.295, 0, debug-location !21839 :: (volatile store (s64) into %ir.297, !tbaa !10304)",
+          "local_definition": "$r4 = ADD_ri killed $r4, 24, debug-location !21839"
+        }
+      }
+    },
+    {
+      "slot": 296,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 1004,
+        "private_cell_reload": 50,
+        "reaching_origin_unresolved": 6
+      },
+      "loads": 202,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.296, 0, debug-location !10343 :: (volatile store (s64) into %ir.298, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.296, 0, debug-location !10343 :: (volatile store (s64) into %ir.298, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1376,
+          "instruction": "STD killed $r1, %stack.296, 0, debug-location !10914 :: (volatile store (s64) into %ir.298, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 151865,
+          "instruction": "STD $r3, %stack.296, 0, debug-location !20162 :: (volatile store (s64) into %ir.298, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 297,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 995,
+        "private_cell_reload": 48,
+        "reaching_origin_unresolved": 7
+      },
+      "loads": 198,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.297, 0, debug-location !10345 :: (volatile store (s64) into %ir.299, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.297, 0, debug-location !10345 :: (volatile store (s64) into %ir.299, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1383,
+          "instruction": "STD killed $r1, %stack.297, 0, debug-location !10914 :: (volatile store (s64) into %ir.299, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 5883,
+          "instruction": "STD killed $r8, %stack.297, 0, debug-location !11346 :: (volatile store (s64) into %ir.299, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 298,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 7,
+        "constant": 994,
+        "private_cell_reload": 48
+      },
+      "loads": 205,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 5,
+          "instruction": "STD $r1, %stack.298, 0, debug-location !10562 :: (volatile store (s64) into %ir.300, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 117,
+          "instruction": "STD_imm 0, %stack.298, 0, debug-location !10719 :: (volatile store (s64) into %ir.300, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.298, 0, debug-location !10719 :: (volatile store (s64) into %ir.300, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1390,
+          "instruction": "STD killed $r1, %stack.298, 0, debug-location !10914 :: (volatile store (s64) into %ir.300, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        }
+      }
+    },
+    {
+      "slot": 299,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 1000,
+        "private_cell_reload": 48,
+        "reaching_origin_unresolved": 7,
+        "indirect_or_partial_access": 1
+      },
+      "loads": 201,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.299, 0, debug-location !10349 :: (volatile store (s64) into %ir.301, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.299, 0, debug-location !10349 :: (volatile store (s64) into %ir.301, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1410,
+          "instruction": "STD killed $r1, %stack.299, 0, debug-location !10914 :: (volatile store (s64) into %ir.301, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 11031,
+          "instruction": "STD $r5, %stack.299, 0, debug-location !12070 :: (volatile store (s64) into %ir.301, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "indirect_or_partial_access": {
+          "block": 66348,
+          "instruction": "$r1 = MOV_rr %stack.299",
+          "local_definition": "$r1 = MOV_rr %stack.299"
+        }
+      }
+    },
+    {
+      "slot": 300,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 995,
+        "private_cell_reload": 50,
+        "reaching_origin_unresolved": 6
+      },
+      "loads": 202,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.300, 0, debug-location !10351 :: (volatile store (s64) into %ir.302, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.300, 0, debug-location !10351 :: (volatile store (s64) into %ir.302, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1428,
+          "instruction": "STD killed $r1, %stack.300, 0, debug-location !10914 :: (volatile store (s64) into %ir.302, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 151917,
+          "instruction": "STD $r3, %stack.300, 0, debug-location !20162 :: (volatile store (s64) into %ir.302, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 301,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 7,
+        "constant": 994,
+        "private_cell_reload": 48
+      },
+      "loads": 201,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 0,
+          "instruction": "STD $r1, %stack.301, 0, debug-location !10422 :: (volatile store (s64) into %ir.303, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 129,
+          "instruction": "STD_imm 0, %stack.301, 0, debug-location !10719 :: (volatile store (s64) into %ir.303, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.301, 0, debug-location !10719 :: (volatile store (s64) into %ir.303, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1444,
+          "instruction": "STD killed $r1, %stack.301, 0, debug-location !10914 :: (volatile store (s64) into %ir.303, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        }
+      }
+    },
+    {
+      "slot": 302,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 998,
+        "private_cell_reload": 48,
+        "reaching_origin_unresolved": 7
+      },
+      "loads": 199,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.302, 0, debug-location !10355 :: (volatile store (s64) into %ir.304, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.302, 0, debug-location !10355 :: (volatile store (s64) into %ir.304, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1459,
+          "instruction": "STD killed $r1, %stack.302, 0, debug-location !10914 :: (volatile store (s64) into %ir.304, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 12807,
+          "instruction": "STD $r0, %stack.302, 0, debug-location !12530 :: (volatile store (s64) into %ir.304, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 303,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 7,
+        "constant": 1018,
+        "private_cell_reload": 48
+      },
+      "loads": 200,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 5,
+          "instruction": "STD killed $r7, %stack.303, 0, debug-location !10594 :: (volatile store (s64) into %ir.305, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 137,
+          "instruction": "STD_imm 0, %stack.303, 0, debug-location !10719 :: (volatile store (s64) into %ir.305, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.303, 0, debug-location !10719 :: (volatile store (s64) into %ir.305, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1473,
+          "instruction": "STD killed $r1, %stack.303, 0, debug-location !10914 :: (volatile store (s64) into %ir.305, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        }
+      }
+    },
+    {
+      "slot": 304,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 996,
+        "private_cell_reload": 49,
+        "reaching_origin_unresolved": 6
+      },
+      "loads": 199,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.304, 0, debug-location !10359 :: (volatile store (s64) into %ir.306, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.304, 0, debug-location !10359 :: (volatile store (s64) into %ir.306, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1486,
+          "instruction": "STD killed $r1, %stack.304, 0, debug-location !10914 :: (volatile store (s64) into %ir.306, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 151975,
+          "instruction": "STD $r3, %stack.304, 0, debug-location !20162 :: (volatile store (s64) into %ir.306, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 305,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 997,
+        "private_cell_reload": 48,
+        "reaching_origin_unresolved": 6
+      },
+      "loads": 198,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD_imm 0, %stack.305, 0, debug-location !10361 :: (volatile store (s64) into %ir.307, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.305, 0, debug-location !10361 :: (volatile store (s64) into %ir.307, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1497,
+          "instruction": "STD killed $r1, %stack.305, 0, debug-location !10914 :: (volatile store (s64) into %ir.307, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "reaching_origin_unresolved": {
+          "block": 151986,
+          "instruction": "STD $r3, %stack.305, 0, debug-location !20162 :: (volatile store (s64) into %ir.307, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 306,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "private_cell_reload": 49,
+        "constant": 1019,
+        "indirect_or_partial_access": 1,
+        "reaching_origin_unresolved": 6
+      },
+      "loads": 202,
+      "examples": {
+        "private_cell_reload": {
+          "block": 5,
+          "instruction": "STD killed $r2, %stack.306, 0, debug-location !10536 :: (volatile store (s64) into %ir.308, !tbaa !10304)",
+          "local_definition": "$r2 = LDD %stack.321, 0"
+        },
+        "constant": {
+          "block": 149,
+          "instruction": "STD_imm 0, %stack.306, 0, debug-location !10719 :: (volatile store (s64) into %ir.308, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.306, 0, debug-location !10719 :: (volatile store (s64) into %ir.308, !tbaa !10304)"
+        },
+        "indirect_or_partial_access": {
+          "block": 14001,
+          "instruction": "$r1 = MOV_rr %stack.306",
+          "local_definition": "$r1 = MOV_rr %stack.306"
+        },
+        "reaching_origin_unresolved": {
+          "block": 151995,
+          "instruction": "STD $r3, %stack.306, 0, debug-location !20162 :: (volatile store (s64) into %ir.308, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 307,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 7,
+        "constant": 995,
+        "private_cell_reload": 48,
+        "indirect_or_partial_access": 5
+      },
+      "loads": 203,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 0,
+          "instruction": "STD killed $r7, %stack.307, 0, debug-location !10410 :: (volatile store (s64) into %ir.309, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 153,
+          "instruction": "STD_imm 0, %stack.307, 0, debug-location !10719 :: (volatile store (s64) into %ir.309, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.307, 0, debug-location !10719 :: (volatile store (s64) into %ir.309, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1514,
+          "instruction": "STD killed $r1, %stack.307, 0, debug-location !10914 :: (volatile store (s64) into %ir.309, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        },
+        "indirect_or_partial_access": {
+          "block": 6394,
+          "instruction": "$r1 = MOV_rr %stack.307",
+          "local_definition": "$r1 = MOV_rr %stack.307"
+        }
+      }
+    },
+    {
+      "slot": 308,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 7,
+        "constant": 995,
+        "private_cell_reload": 48
+      },
+      "loads": 199,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 0,
+          "instruction": "STD killed $r2, %stack.308, 0, debug-location !10408 :: (volatile store (s64) into %ir.310, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 157,
+          "instruction": "STD_imm 0, %stack.308, 0, debug-location !10719 :: (volatile store (s64) into %ir.310, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.308, 0, debug-location !10719 :: (volatile store (s64) into %ir.310, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1520,
+          "instruction": "STD killed $r1, %stack.308, 0, debug-location !10914 :: (volatile store (s64) into %ir.310, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        }
+      }
+    },
+    {
+      "slot": 309,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 7,
+        "constant": 995,
+        "private_cell_reload": 48
+      },
+      "loads": 199,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 0,
+          "instruction": "STD killed $r3, %stack.309, 0, debug-location !10406 :: (volatile store (s64) into %ir.311, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 161,
+          "instruction": "STD_imm 0, %stack.309, 0, debug-location !10719 :: (volatile store (s64) into %ir.311, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.309, 0, debug-location !10719 :: (volatile store (s64) into %ir.311, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1525,
+          "instruction": "STD killed $r1, %stack.309, 0, debug-location !10914 :: (volatile store (s64) into %ir.311, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        }
+      }
+    },
+    {
+      "slot": 310,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 7,
+        "constant": 995,
+        "private_cell_reload": 48
+      },
+      "loads": 199,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 0,
+          "instruction": "STD killed $r4, %stack.310, 0, debug-location !10404 :: (volatile store (s64) into %ir.312, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 165,
+          "instruction": "STD_imm 0, %stack.310, 0, debug-location !10719 :: (volatile store (s64) into %ir.312, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.310, 0, debug-location !10719 :: (volatile store (s64) into %ir.312, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1528,
+          "instruction": "STD killed $r1, %stack.310, 0, debug-location !10914 :: (volatile store (s64) into %ir.312, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        }
+      }
+    },
+    {
+      "slot": 311,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 7,
+        "constant": 995,
+        "private_cell_reload": 48
+      },
+      "loads": 199,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 0,
+          "instruction": "STD killed $r5, %stack.311, 0, debug-location !10402 :: (volatile store (s64) into %ir.313, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 169,
+          "instruction": "STD_imm 0, %stack.311, 0, debug-location !10719 :: (volatile store (s64) into %ir.313, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.311, 0, debug-location !10719 :: (volatile store (s64) into %ir.313, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1530,
+          "instruction": "STD killed $r1, %stack.311, 0, debug-location !10914 :: (volatile store (s64) into %ir.313, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        }
+      }
+    },
+    {
+      "slot": 312,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 7,
+        "constant": 995,
+        "private_cell_reload": 48
+      },
+      "loads": 199,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 0,
+          "instruction": "STD killed $r0, %stack.312, 0, debug-location !10399 :: (volatile store (s64) into %ir.314, !tbaa !10304)",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 173,
+          "instruction": "STD_imm 0, %stack.312, 0, debug-location !10719 :: (volatile store (s64) into %ir.314, !tbaa !10304)",
+          "local_definition": "STD_imm 0, %stack.312, 0, debug-location !10719 :: (volatile store (s64) into %ir.314, !tbaa !10304)"
+        },
+        "private_cell_reload": {
+          "block": 1531,
+          "instruction": "STD killed $r1, %stack.312, 0, debug-location !10914 :: (volatile store (s64) into %ir.314, !tbaa !10304)",
+          "local_definition": "$r1 = LDD %stack.314, 0, debug-location !10914"
+        }
+      }
+    },
+    {
+      "slot": 314,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 9,
+        "indirect_or_partial_access": 15,
+        "memory_load_mutability_unproved": 8,
+        "constant": 9,
+        "private_cell_reload": 88,
+        "arithmetic_dependencies_unproved": 4
+      },
+      "loads": 276,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 779,
+          "instruction": "STD killed $r4, %stack.314, 0, debug-location !10914",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "indirect_or_partial_access": {
+          "block": 21530,
+          "instruction": "$r1 = MOV_rr %stack.314",
+          "local_definition": "$r1 = MOV_rr %stack.314"
+        },
+        "memory_load_mutability_unproved": {
+          "block": 30158,
+          "instruction": "STD killed $r2, %stack.314, 0, debug-location !14250",
+          "local_definition": "$r2 = LDD $r1, 0, debug-location !14250 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !10378)"
+        },
+        "constant": {
+          "block": 66552,
+          "instruction": "STD killed $r1, %stack.314, 0",
+          "local_definition": "$r1 = MOV_ri 0"
+        },
+        "private_cell_reload": {
+          "block": 66554,
+          "instruction": "STD killed $r3, %stack.314, 0, debug-location !16767",
+          "local_definition": "$r3 = LDD %stack.284, 0, debug-location !16767 :: (volatile dereferenceable load (s64) from %ir.286, !tbaa !10304)"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 160068,
+          "instruction": "STD killed $r1, %stack.314, 0",
+          "local_definition": "$r1 = ADD_ri killed $r1, 12, debug-location !20692"
+        }
+      }
+    },
+    {
+      "slot": 320,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 1,
+        "constant": 1,
+        "indirect_or_partial_access": 1
+      },
+      "loads": 15,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 1,
+          "instruction": "STD killed $r0, %stack.320, 0",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 6437,
+          "instruction": "STD_imm 0, %stack.320, 0, debug-location !11660 :: (store (s64) into %ir.2)",
+          "local_definition": "STD_imm 0, %stack.320, 0, debug-location !11660 :: (store (s64) into %ir.2)"
+        },
+        "indirect_or_partial_access": {
+          "block": 6437,
+          "instruction": "$r1 = MOV_rr %stack.320",
+          "local_definition": "$r1 = MOV_rr %stack.320"
+        }
+      }
+    },
+    {
+      "slot": 321,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 1
+      },
+      "loads": 4,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 0,
+          "instruction": "STD $r1, %stack.321, 0",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 322,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 1,
+        "arithmetic_dependencies_unproved": 331
+      },
+      "loads": 942,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD killed $r0, %stack.322, 0",
+          "local_definition": "$r0 = MOV_ri 0"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 25,
+          "instruction": "STD killed $r4, %stack.322, 0",
+          "local_definition": "$r4 = OR_rr killed $r4, killed $r5"
+        }
+      }
+    },
+    {
+      "slot": 328,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 1
+      },
+      "loads": 2,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 4,
+          "instruction": "STD $r9, %stack.328, 0",
+          "local_definition": "value enters instruction neighborhood"
+        }
+      }
+    },
+    {
+      "slot": 329,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 1,
+        "arithmetic_dependencies_unproved": 228
+      },
+      "loads": 735,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD killed $r0, %stack.329, 0",
+          "local_definition": "$r0 = MOV_ri 0"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 190,
+          "instruction": "STD killed $r4, %stack.329, 0",
+          "local_definition": "$r4 = OR_rr killed $r4, killed $r6"
+        }
+      }
+    },
+    {
+      "slot": 331,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 2,
+        "arithmetic_dependencies_unproved": 275,
+        "indirect_or_partial_access": 1
+      },
+      "loads": 648,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD killed $r0, %stack.331, 0",
+          "local_definition": "$r0 = MOV_ri 0"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 25,
+          "instruction": "STD killed $r4, %stack.331, 0",
+          "local_definition": "$r4 = OR_rr killed $r4, killed $r5"
+        },
+        "indirect_or_partial_access": {
+          "block": 1550,
+          "instruction": "$r1 = MOV_rr %stack.331",
+          "local_definition": "$r1 = MOV_rr %stack.331"
+        }
+      }
+    },
+    {
+      "slot": 334,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 1,
+        "arithmetic_dependencies_unproved": 376
+      },
+      "loads": 834,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD killed $r0, %stack.334, 0",
+          "local_definition": "$r0 = MOV_ri 0"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 777,
+          "instruction": "STD killed $r0, %stack.334, 0",
+          "local_definition": "$r0 = OR_rr killed $r0, killed $r2"
+        }
+      }
+    },
+    {
+      "slot": 335,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 230,
+        "indirect_or_partial_access": 2,
+        "register_copy_origin_unresolved": 1,
+        "constant": 135,
+        "private_cell_reload": 1248,
+        "arithmetic_dependencies_unproved": 38,
+        "memory_load_mutability_unproved": 27
+      },
+      "loads": 1498,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 209,
+          "instruction": "STD killed $r1, %stack.335, 0, debug-location !10751",
+          "local_definition": "$r1 = LD_imm64 4294967294"
+        },
+        "indirect_or_partial_access": {
+          "block": 2496,
+          "instruction": "$r1 = MOV_rr %stack.335",
+          "local_definition": "$r1 = MOV_rr %stack.335"
+        },
+        "register_copy_origin_unresolved": {
+          "block": 2867,
+          "instruction": "STW32 $w1, %stack.335, 0",
+          "local_definition": "$w1 = COPY $w7, implicit $r7, debug-location !10662"
+        },
+        "constant": {
+          "block": 7450,
+          "instruction": "STD killed $r1, %stack.335, 0, debug-location !11740",
+          "local_definition": "$r1 = MOV_ri 0"
+        },
+        "private_cell_reload": {
+          "block": 13934,
+          "instruction": "STD killed $r2, %stack.335, 0",
+          "local_definition": "$r2 = LDD %stack.335, 0, debug-location !12822"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 25921,
+          "instruction": "STD killed $r3, %stack.335, 0, debug-location !13791",
+          "local_definition": "$r3 = ADD_ri killed $r3, 296, debug-location !13791"
+        },
+        "memory_load_mutability_unproved": {
+          "block": 56488,
+          "instruction": "STD killed $r1, %stack.335, 0",
+          "local_definition": "$r1 = LDD killed $r1, 0, debug-location !16038 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !10378)"
+        }
+      }
+    },
+    {
+      "slot": 339,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 10,
+        "constant": 11,
+        "arithmetic_dependencies_unproved": 5,
+        "register_copy_origin_unresolved": 1,
+        "private_cell_reload": 43,
+        "memory_load_mutability_unproved": 2
+      },
+      "loads": 79,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 406,
+          "instruction": "STW32 killed $w4, %stack.339, 0",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 3803,
+          "instruction": "STD killed $r2, %stack.339, 0",
+          "local_definition": "$r2 = MOV_ri 0"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 3815,
+          "instruction": "STD killed $r4, %stack.339, 0",
+          "local_definition": "$r4 = SUB_rr killed $r4, $r2, debug-location !11158"
+        },
+        "register_copy_origin_unresolved": {
+          "block": 60290,
+          "instruction": "STW32 $w1, %stack.339, 0",
+          "local_definition": "$w1 = COPY $w7, implicit killed $r7, debug-location !10662"
+        },
+        "private_cell_reload": {
+          "block": 190777,
+          "instruction": "STD killed $r3, %stack.339, 0",
+          "local_definition": "$r3 = LDD %stack.340, 0"
+        },
+        "memory_load_mutability_unproved": {
+          "block": 197112,
+          "instruction": "STD $r4, %stack.339, 0",
+          "local_definition": "$r4 = LDD killed $r4, 0, debug-location !22917 :: (volatile load (s64) from %ir.331361)"
+        }
+      }
+    },
+    {
+      "slot": 340,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "arithmetic_dependencies_unproved": 4,
+        "reaching_origin_unresolved": 12,
+        "constant": 8,
+        "private_cell_reload": 3,
+        "register_copy_origin_unresolved": 1
+      },
+      "loads": 58,
+      "examples": {
+        "arithmetic_dependencies_unproved": {
+          "block": 610,
+          "instruction": "STD killed $r1, %stack.340, 0",
+          "local_definition": "$r1 = ADD_ri killed $r1, 296"
+        },
+        "reaching_origin_unresolved": {
+          "block": 2862,
+          "instruction": "STD killed $r3, %stack.340, 0",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 3803,
+          "instruction": "STW32 killed $w2, %stack.340, 0",
+          "local_definition": "$w2 = MOV_ri_32 0"
+        },
+        "private_cell_reload": {
+          "block": 58406,
+          "instruction": "STD killed $r1, %stack.340, 0, debug-location !16156",
+          "local_definition": "$r1 = LDD %stack.278, 0, debug-location !16156 :: (volatile dereferenceable load (s64) from %ir.280, !tbaa !10304)"
+        },
+        "register_copy_origin_unresolved": {
+          "block": 194100,
+          "instruction": "STW32 killed $w1, %stack.340, 0",
+          "local_definition": "$w1 = COPY $w2, implicit killed $r2"
+        }
+      }
+    },
+    {
+      "slot": 341,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 19,
+        "memory_load_mutability_unproved": 7,
+        "arithmetic_dependencies_unproved": 4,
+        "register_copy_origin_unresolved": 1,
+        "constant": 15,
+        "private_cell_reload": 158
+      },
+      "loads": 109,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 2865,
+          "instruction": "STD $r9, %stack.341, 0",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "memory_load_mutability_unproved": {
+          "block": 7450,
+          "instruction": "STD killed $r2, %stack.341, 0, debug-location !11736",
+          "local_definition": "$r2 = LDD $r1, 0, debug-location !11736 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !10378)"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 15396,
+          "instruction": "STD killed $r1, %stack.341, 0",
+          "local_definition": "$r1 = ADD_ri killed $r1, 296"
+        },
+        "register_copy_origin_unresolved": {
+          "block": 21530,
+          "instruction": "STD $r3, %stack.341, 0",
+          "local_definition": "$r3 = COPY killed $r0"
+        },
+        "constant": {
+          "block": 26455,
+          "instruction": "STD killed $r2, %stack.341, 0",
+          "local_definition": "$r2 = MOV_ri 0"
+        },
+        "private_cell_reload": {
+          "block": 26457,
+          "instruction": "STD killed $r3, %stack.341, 0, debug-location !13883",
+          "local_definition": "$r3 = LDD %stack.285, 0, debug-location !13883 :: (volatile dereferenceable load (s64) from %ir.287, !tbaa !10304)"
+        }
+      }
+    },
+    {
+      "slot": 343,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "constant": 2,
+        "arithmetic_dependencies_unproved": 9,
+        "indirect_or_partial_access": 1
+      },
+      "loads": 24,
+      "examples": {
+        "constant": {
+          "block": 0,
+          "instruction": "STD killed $r0, %stack.343, 0",
+          "local_definition": "$r0 = MOV_ri 0"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 21482,
+          "instruction": "STD killed $r0, %stack.343, 0",
+          "local_definition": "$r0 = OR_rr killed $r0, killed $r1"
+        },
+        "indirect_or_partial_access": {
+          "block": 203423,
+          "instruction": "$r1 = MOV_rr %stack.343",
+          "local_definition": "$r1 = MOV_rr %stack.343"
+        }
+      }
+    },
+    {
+      "slot": 348,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 78,
+        "memory_load_mutability_unproved": 66,
+        "constant": 32,
+        "private_cell_reload": 239,
+        "indirect_or_partial_access": 28,
+        "arithmetic_dependencies_unproved": 12
+      },
+      "loads": 581,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 16,
+          "instruction": "STD killed $r3, %stack.348, 0",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "memory_load_mutability_unproved": {
+          "block": 209,
+          "instruction": "STD killed $r2, %stack.348, 0, debug-location !10759",
+          "local_definition": "$r2 = LDD killed $r2, 0, debug-location !10751 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !10378)"
+        },
+        "constant": {
+          "block": 404,
+          "instruction": "STD killed $r3, %stack.348, 0, debug-location !10824",
+          "local_definition": "$r3 = MOV_ri 4095"
+        },
+        "private_cell_reload": {
+          "block": 3819,
+          "instruction": "STD killed $r2, %stack.348, 0",
+          "local_definition": "$r2 = LDD %stack.348, 0, debug-location !11164"
+        },
+        "indirect_or_partial_access": {
+          "block": 5898,
+          "instruction": "$r1 = MOV_rr %stack.348",
+          "local_definition": "$r1 = MOV_rr %stack.348"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 8773,
+          "instruction": "STD killed $r2, %stack.348, 0",
+          "local_definition": "$r2 = ADD_ri killed $r2, 194"
+        }
+      }
+    },
+    {
+      "slot": 349,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "memory_load_mutability_unproved": 1
+      },
+      "loads": 886,
+      "examples": {
+        "memory_load_mutability_unproved": {
+          "block": 0,
+          "instruction": "STD killed $r6, %stack.349, 0, debug-location !10399",
+          "local_definition": "$r6 = LDD killed $r6, 0, debug-location !10396 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !10378)"
+        }
+      }
+    },
+    {
+      "slot": 351,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "arithmetic_dependencies_unproved": 44,
+        "reaching_origin_unresolved": 51,
+        "constant": 71,
+        "private_cell_reload": 613,
+        "memory_load_mutability_unproved": 19,
+        "indirect_or_partial_access": 22
+      },
+      "loads": 1466,
+      "examples": {
+        "arithmetic_dependencies_unproved": {
+          "block": 5,
+          "instruction": "STD killed $r1, %stack.351, 0, debug-location !10553",
+          "local_definition": "$r1 = ADD_ri killed $r1, 8, debug-location !10547"
+        },
+        "reaching_origin_unresolved": {
+          "block": 22,
+          "instruction": "STD killed $r6, %stack.351, 0",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 218,
+          "instruction": "STD killed $r1, %stack.351, 0",
+          "local_definition": "$r1 = MOV_ri 0"
+        },
+        "private_cell_reload": {
+          "block": 220,
+          "instruction": "STD killed $r3, %stack.351, 0, debug-location !10767",
+          "local_definition": "$r3 = LDD %stack.293, 0, debug-location !10767 :: (volatile dereferenceable load (s64) from %ir.295, !tbaa !10304)"
+        },
+        "memory_load_mutability_unproved": {
+          "block": 24952,
+          "instruction": "STD killed $r2, %stack.351, 0, debug-location !13691",
+          "local_definition": "$r2 = LDD $r1, 0, debug-location !13691 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !10378)"
+        },
+        "indirect_or_partial_access": {
+          "block": 52240,
+          "instruction": "$r1 = MOV_rr %stack.351",
+          "local_definition": "$r1 = MOV_rr %stack.351"
+        }
+      }
+    },
+    {
+      "slot": 353,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "memory_load_mutability_unproved": 74,
+        "reaching_origin_unresolved": 110,
+        "indirect_or_partial_access": 34,
+        "private_cell_reload": 645,
+        "constant": 64,
+        "arithmetic_dependencies_unproved": 10
+      },
+      "loads": 826,
+      "examples": {
+        "memory_load_mutability_unproved": {
+          "block": 5,
+          "instruction": "STD killed $r2, %stack.353, 0, debug-location !10567",
+          "local_definition": "$r2 = LDD $r1, 0, debug-location !10567 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !10378)"
+        },
+        "reaching_origin_unresolved": {
+          "block": 33,
+          "instruction": "STD killed $r0, %stack.353, 0",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "indirect_or_partial_access": {
+          "block": 2868,
+          "instruction": "$r1 = MOV_rr %stack.353",
+          "local_definition": "$r1 = MOV_rr %stack.353"
+        },
+        "private_cell_reload": {
+          "block": 8005,
+          "instruction": "STD $r3, %stack.353, 0",
+          "local_definition": "$r3 = LDD %stack.348, 0, debug-location !11850"
+        },
+        "constant": {
+          "block": 9085,
+          "instruction": "STD_imm 0, %stack.353, 0, debug-location !11901 :: (store (s64) into %ir.2)",
+          "local_definition": "STD_imm 0, %stack.353, 0, debug-location !11901 :: (store (s64) into %ir.2)"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 67396,
+          "instruction": "STD killed $r2, %stack.353, 0",
+          "local_definition": "$r2 = ADD_ri killed $r2, 214"
+        }
+      }
+    },
+    {
+      "slot": 355,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 59,
+        "arithmetic_dependencies_unproved": 11,
+        "constant": 36,
+        "private_cell_reload": 277,
+        "register_copy_origin_unresolved": 1,
+        "indirect_or_partial_access": 5,
+        "memory_load_mutability_unproved": 7
+      },
+      "loads": 822,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 5,
+          "instruction": "STD $r8, %stack.355, 0",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 430,
+          "instruction": "STD killed $r2, %stack.355, 0",
+          "local_definition": "$r2 = ADD_ri killed $r2, 12, debug-location !10662"
+        },
+        "constant": {
+          "block": 15338,
+          "instruction": "STD killed $r3, %stack.355, 0",
+          "local_definition": "$r3 = MOV_ri 0"
+        },
+        "private_cell_reload": {
+          "block": 15340,
+          "instruction": "STD killed $r5, %stack.355, 0, debug-location !12982",
+          "local_definition": "$r5 = LDD %stack.280, 0, debug-location !12982 :: (volatile dereferenceable load (s64) from %ir.282, !tbaa !10304)"
+        },
+        "register_copy_origin_unresolved": {
+          "block": 29210,
+          "instruction": "STD $r6, %stack.355, 0, debug-location !14170",
+          "local_definition": "$r6 = COPY $r0, debug-location !14167"
+        },
+        "indirect_or_partial_access": {
+          "block": 79450,
+          "instruction": "$r1 = MOV_rr %stack.355",
+          "local_definition": "$r1 = MOV_rr %stack.355"
+        },
+        "memory_load_mutability_unproved": {
+          "block": 79455,
+          "instruction": "STD $r5, %stack.355, 0",
+          "local_definition": "$r5 = LDD killed $r5, 0, debug-location !17503 :: (volatile load (s64) from %ir.151824)"
+        }
+      }
+    },
+    {
+      "slot": 356,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 69,
+        "memory_load_mutability_unproved": 5,
+        "constant": 29,
+        "private_cell_reload": 113,
+        "register_copy_origin_unresolved": 1,
+        "arithmetic_dependencies_unproved": 13
+      },
+      "loads": 685,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 19,
+          "instruction": "STD killed $r5, %stack.356, 0, debug-location !10643",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "memory_load_mutability_unproved": {
+          "block": 228,
+          "instruction": "STD killed $r2, %stack.356, 0, debug-location !10662",
+          "local_definition": "$r2 = LDD $r1, 0, debug-location !10662 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !10378)"
+        },
+        "constant": {
+          "block": 4300,
+          "instruction": "STD killed $r2, %stack.356, 0",
+          "local_definition": "$r2 = MOV_ri 0"
+        },
+        "private_cell_reload": {
+          "block": 4302,
+          "instruction": "STD killed $r3, %stack.356, 0, debug-location !11280",
+          "local_definition": "$r3 = LDD %stack.278, 0, debug-location !11280 :: (volatile dereferenceable load (s64) from %ir.280, !tbaa !10304)"
+        },
+        "register_copy_origin_unresolved": {
+          "block": 13744,
+          "instruction": "STD killed $r5, %stack.356, 0",
+          "local_definition": "$r5 = COPY $r3, debug-location !12749"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 13746,
+          "instruction": "STD killed $r4, %stack.356, 0",
+          "local_definition": "$r4 = ADD_rr killed $r4, $r1"
+        }
+      }
+    },
+    {
+      "slot": 357,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 16,
+        "memory_load_mutability_unproved": 22,
+        "constant": 4,
+        "private_cell_reload": 8,
+        "arithmetic_dependencies_unproved": 7
+      },
+      "loads": 293,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 33,
+          "instruction": "STD killed $r3, %stack.357, 0",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "memory_load_mutability_unproved": {
+          "block": 10842,
+          "instruction": "STD killed $r2, %stack.357, 0, debug-location !12036",
+          "local_definition": "$r2 = LDD $r1, 0, debug-location !12036 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !10378)"
+        },
+        "constant": {
+          "block": 28875,
+          "instruction": "STD killed $r1, %stack.357, 0",
+          "local_definition": "$r1 = MOV_ri 0"
+        },
+        "private_cell_reload": {
+          "block": 28877,
+          "instruction": "STD killed $r3, %stack.357, 0, debug-location !14135",
+          "local_definition": "$r3 = LDD %stack.279, 0, debug-location !14135 :: (volatile dereferenceable load (s64) from %ir.281, !tbaa !10304)"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 49273,
+          "instruction": "STD killed $r2, %stack.357, 0",
+          "local_definition": "$r2 = ADD_ri killed $r2, 2, debug-location !15400"
+        }
+      }
+    },
+    {
+      "slot": 359,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "arithmetic_dependencies_unproved": 3,
+        "indirect_or_partial_access": 13,
+        "constant": 2,
+        "reaching_origin_unresolved": 6,
+        "private_cell_reload": 1
+      },
+      "loads": 270,
+      "examples": {
+        "arithmetic_dependencies_unproved": {
+          "block": 190,
+          "instruction": "STD killed $r2, %stack.359, 0",
+          "local_definition": "$r2 = ADD_ri killed $r2, 4"
+        },
+        "indirect_or_partial_access": {
+          "block": 612,
+          "instruction": "$r1 = MOV_rr %stack.359",
+          "local_definition": "$r1 = MOV_rr %stack.359"
+        },
+        "constant": {
+          "block": 5883,
+          "instruction": "STD killed $r1, %stack.359, 0, debug-location !11349",
+          "local_definition": "$r1 = MOV_ri -144"
+        },
+        "reaching_origin_unresolved": {
+          "block": 7447,
+          "instruction": "STD $r1, %stack.359, 0",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "private_cell_reload": {
+          "block": 181392,
+          "instruction": "STD killed $r2, %stack.359, 0, debug-location !21869",
+          "local_definition": "$r2 = LDD %stack.278, 0, debug-location !21869 :: (volatile dereferenceable load (s64) from %ir.280, !tbaa !10304)"
+        }
+      }
+    },
+    {
+      "slot": 360,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 10,
+        "arithmetic_dependencies_unproved": 11,
+        "constant": 4,
+        "private_cell_reload": 5
+      },
+      "loads": 167,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 2181,
+          "instruction": "STD $r5, %stack.360, 0",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 11048,
+          "instruction": "STD killed $r2, %stack.360, 0",
+          "local_definition": "$r2 = ADD_ri killed $r2, 4096"
+        },
+        "constant": {
+          "block": 15296,
+          "instruction": "STD killed $r3, %stack.360, 0",
+          "local_definition": "$r3 = MOV_ri 0"
+        },
+        "private_cell_reload": {
+          "block": 15298,
+          "instruction": "STD killed $r4, %stack.360, 0, debug-location !12931",
+          "local_definition": "$r4 = LDD %stack.300, 0, debug-location !12931 :: (volatile dereferenceable load (s64) from %ir.302, !tbaa !10304)"
+        }
+      }
+    },
+    {
+      "slot": 361,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 31,
+        "arithmetic_dependencies_unproved": 19,
+        "memory_load_mutability_unproved": 16,
+        "private_cell_reload": 599,
+        "constant": 48
+      },
+      "loads": 135,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 2842,
+          "instruction": "STD killed $r7, %stack.361, 0",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 31469,
+          "instruction": "STD killed $r1, %stack.361, 0, debug-location !14325",
+          "local_definition": "$r1 = ADD_ri killed $r1, 296, debug-location !14325"
+        },
+        "memory_load_mutability_unproved": {
+          "block": 31470,
+          "instruction": "STD killed $r1, %stack.361, 0",
+          "local_definition": "$r1 = LDD killed $r1, 0, debug-location !14325 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !10378)"
+        },
+        "private_cell_reload": {
+          "block": 31471,
+          "instruction": "STD killed $r1, %stack.361, 0",
+          "local_definition": "$r1 = LDD %stack.361, 0, debug-location !14325"
+        },
+        "constant": {
+          "block": 31478,
+          "instruction": "STD killed $r1, %stack.361, 0",
+          "local_definition": "$r1 = MOV_ri 0"
+        }
+      }
+    },
+    {
+      "slot": 362,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 8,
+        "private_cell_reload": 6,
+        "arithmetic_dependencies_unproved": 6,
+        "constant": 2
+      },
+      "loads": 76,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 430,
+          "instruction": "STD killed $r3, %stack.362, 0, debug-location !10841",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "private_cell_reload": {
+          "block": 10841,
+          "instruction": "STD $r3, %stack.362, 0",
+          "local_definition": "$r3 = LDD %stack.295, 0, debug-location !12024 :: (dereferenceable load (s64) from %ir.2)"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 60280,
+          "instruction": "STD killed $r2, %stack.362, 0, debug-location !16323",
+          "local_definition": "$r2 = ADD_rr killed $r2, killed $r1, debug-location !10662"
+        },
+        "constant": {
+          "block": 194078,
+          "instruction": "STD killed $r1, %stack.362, 0",
+          "local_definition": "$r1 = MOV_ri 0"
+        }
+      }
+    },
+    {
+      "slot": 364,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 4,
+        "constant": 2,
+        "private_cell_reload": 4,
+        "arithmetic_dependencies_unproved": 2
+      },
+      "loads": 13,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 21514,
+          "instruction": "STD killed $r9, %stack.364, 0",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 190812,
+          "instruction": "STD killed $r3, %stack.364, 0",
+          "local_definition": "$r3 = MOV_ri 0"
+        },
+        "private_cell_reload": {
+          "block": 191746,
+          "instruction": "STD killed $r3, %stack.364, 0, debug-location !22508",
+          "local_definition": "$r3 = LDD %stack.282, 0, debug-location !22508 :: (volatile dereferenceable load (s64) from %ir.284, !tbaa !10304)"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 194153,
+          "instruction": "STD killed $r3, %stack.364, 0",
+          "local_definition": "$r3 = ADD_rr killed $r3, killed $r1, debug-location !22729"
+        }
+      }
+    },
+    {
+      "slot": 369,
+      "bytes": 8,
+      "classification": "multiple stored values; local definition evidence",
+      "observed_definition_classes": {
+        "reaching_origin_unresolved": 30,
+        "constant": 31,
+        "indirect_or_partial_access": 9,
+        "register_copy_origin_unresolved": 5,
+        "arithmetic_dependencies_unproved": 6,
+        "memory_load_mutability_unproved": 3,
+        "private_cell_reload": 3
+      },
+      "loads": 358,
+      "examples": {
+        "reaching_origin_unresolved": {
+          "block": 430,
+          "instruction": "STW32 killed $w9, %stack.369, 0, debug-location !10841",
+          "local_definition": "value enters instruction neighborhood"
+        },
+        "constant": {
+          "block": 10500,
+          "instruction": "STD_imm 0, %stack.369, 0, debug-location !11943 :: (store (s64) into %ir.2)",
+          "local_definition": "STD_imm 0, %stack.369, 0, debug-location !11943 :: (store (s64) into %ir.2)"
+        },
+        "indirect_or_partial_access": {
+          "block": 10500,
+          "instruction": "$r1 = MOV_rr %stack.369",
+          "local_definition": "$r1 = MOV_rr %stack.369"
+        },
+        "register_copy_origin_unresolved": {
+          "block": 26460,
+          "instruction": "STW32 killed $w1, %stack.369, 0",
+          "local_definition": "$w1 = COPY $w2, implicit killed $r2"
+        },
+        "arithmetic_dependencies_unproved": {
+          "block": 28845,
+          "instruction": "STW32 killed $w4, %stack.369, 0",
+          "local_definition": "$w4 = AND_ri_32 $w4, 4095, implicit killed $r4, implicit-def $r4, debug-location !14105"
+        },
+        "memory_load_mutability_unproved": {
+          "block": 30187,
+          "instruction": "STW32 killed $w1, %stack.369, 0, debug-location !14280",
+          "local_definition": "$w1 = LDW32 $r2, 0, implicit-def $r1, debug-location !14280 :: (volatile load (s32) from %ir.60714)"
+        },
+        "private_cell_reload": {
+          "block": 118513,
+          "instruction": "STW32 killed $w1, %stack.369, 0, debug-location !18919",
+          "local_definition": "$w1 = LDW32 %stack.369, 0, debug-location !18915"
+        }
+      }
+    }
+  ],
+  "method": "Classify defining stores using their saved five-line neighborhood. Categories describe observed local definitions, not a complete reaching-definition proof. No load is classified as immutable; no arithmetic value is classified as safely recomputable without a dependency proof."
+}
