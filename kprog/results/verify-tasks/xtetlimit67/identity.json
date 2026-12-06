@@ -1,0 +1,44 @@
+{
+  "diagnostic_only": true,
+  "ordinary_loads": 0,
+  "source_commit": "9f281725ed4d788d9f91111df85e119b5f07f856",
+  "B": "/workspaces/kprog-raw/xtetlimit66/gen/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/trusted_x86.bpf.o",
+  "B_sha256": "ef4e0ceb1c60fdb748f7f6d8ce5d98c51246e7279c1a158803cf8c472b8992f0",
+  "retained_verdict": "refused",
+  "verify_commit": "11a1e917156b24390f6284cb15e0698b34ee300b",
+  "task": "xtetlimit67",
+  "state": "diagnostic running; continuation required",
+  "before": {
+    "tetragon": {
+      "accepted": 0,
+      "refused": 14
+    }
+  },
+  "after": {
+    "tetragon": {
+      "accepted": 0,
+      "refused": 14
+    }
+  },
+  "new_generations": 0,
+  "diagnostic_launches": 1,
+  "background_jobs": [
+    {
+      "pid": 516008,
+      "qemu_pid": 516077,
+      "start": "2026-12-06T05:07:53Z",
+      "estimated_finish": "2026-12-06T05:25:00Z",
+      "output": "/workspaces/kprog-raw/xtetlimit67/diagnostic/histogram.json",
+      "runner_log": "/workspaces/kprog-raw/xtetlimit67/diagnostic/runner.log"
+    }
+  ],
+  "restored_candidates": [
+    "d0c3f23e80",
+    "4812619b5d",
+    "dbe19d06fe"
+  ],
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit67-20261206T051145Z",
+  "worktree_removed": true,
+  "matcher_negative_cases": 13,
+  "landed": false
+}
