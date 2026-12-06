@@ -1,0 +1,56 @@
+{
+  "request": "post-BZEDvA",
+  "app": "tetragon",
+  "source_commit": "d75956a405a4152942064f39a31af7737f9a3134",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "object": "/workspaces/kprog-raw/atetframe163/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+  "sha256": "0acbcefae2e60898cf47a196254d6cb02e5f9dd3b14e6421feece37a9d03f79a",
+  "comparison": "different: btf rel .relkprobe/trusted sec .rodata sec kprobe/trusted",
+  "generation_exit": 0,
+  "preparation_exit": 1,
+  "check": "static frame bound exceeded before claim or guest load",
+  "load_count": 0,
+  "claim_created": false,
+  "sections": {
+    ".text": {
+      "instructions": 0,
+      "deepest_direct_access": null,
+      "first_beyond_512": null
+    },
+    "kprobe/trusted": {
+      "instructions": 531203,
+      "deepest_direct_access": {
+        "B": 55182,
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 9,
+        "offset": -816,
+        "imm": 0,
+        "source": {
+          "B": 55169,
+          "file": "/var/tmp/kprog-tmp/atetframe163/generate/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-6cf3412f1acdd74788d55df0ac3533c78a388da4bdb37fdabf24411ca0513e2f-rq00_xxo/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDRSB, ARM64_X10, ARM64_X1, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+          "line": 31361,
+          "col": 2
+        }
+      },
+      "first_beyond_512": {
+        "B": 2680,
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 8,
+        "offset": -520,
+        "imm": 0,
+        "source": {
+          "B": 1973,
+          "file": "/var/tmp/kprog-tmp/atetframe163/generate/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-6cf3412f1acdd74788d55df0ac3533c78a388da4bdb37fdabf24411ca0513e2f-rq00_xxo/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STP, ARM64_SP, ARM64_X30, ARM64_X19, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_PRE), 18446744073709551600ULL);",
+          "line": 3611,
+          "col": 2
+        }
+      }
+    }
+  },
+  "relay_request_present": false,
+  "relay_result_present": false
+}
