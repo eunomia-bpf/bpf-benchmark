@@ -44,16 +44,16 @@ private theorem body_source : body =
         (.Ssequence
           (.Ssequence (.Sifthenelse condition parts.yes parts.no)
             (.Sifthenelse (.Etempvar _t'150 CC.tint)
-              s_trusted_arm64_arm64_sim_xdp_47 s_trusted_arm64_arm64_sim_xdp_48))
+              s_trusted_arm64_arm64_sim_xdp_49 s_trusted_arm64_arm64_sim_xdp_50))
           (.Sset ___kprog_a64_mbo_prepost (.Etempvar _t'151 CC.tint)))
         (.Ssequence
           (.Ssequence (.Sifthenelse (.Etempvar ___a64_mbo_has_index CC.tuchar)
-              s_trusted_arm64_arm64_sim_xdp_49 s_trusted_arm64_arm64_sim_xdp_50)
+              s_trusted_arm64_arm64_sim_xdp_51 s_trusted_arm64_arm64_sim_xdp_52)
             (.Sset ___kprog_a64_mbo_has_index (.Etempvar _t'152 CC.tint)))
           (.Ssequence
-            (.Ssequence s_trusted_arm64_arm64_sim_xdp_51
+            (.Ssequence s_trusted_arm64_arm64_sim_xdp_53
               (.Sset ___kprog_a64_mbo_base (.Etempvar _t'153 CC.tulong)))
-            (.Ssequence s_trusted_arm64_arm64_sim_xdp_52 s_trusted_arm64_arm64_sim_xdp_53))))) := rfl
+            (.Ssequence s_trusted_arm64_arm64_sim_xdp_54 s_trusted_arm64_arm64_sim_xdp_55))))) := rfl
 private theorem yes_source : parts.yes = .Sset _t'150 (.Econst_int (1#32) CC.tint) := rfl
 private theorem finish_source : parts.finish = .Sset ___a64_store_off
     (.Ecast (.Etempvar ___a64_mbo_result CC.tulong) CC.tlong) := rfl
@@ -258,9 +258,9 @@ theorem execute (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.M
   apply internalRun_of_steps
   all_goals
     simp only [source,body_source,yes_source,finish_source,
-      s_trusted_arm64_arm64_sim_xdp_47,s_trusted_arm64_arm64_sim_xdp_48,
       s_trusted_arm64_arm64_sim_xdp_49,s_trusted_arm64_arm64_sim_xdp_50,
-      s_trusted_arm64_arm64_sim_xdp_51,s_trusted_arm64_arm64_sim_xdp_52,s_trusted_arm64_arm64_sim_xdp_53,
+      s_trusted_arm64_arm64_sim_xdp_51,s_trusted_arm64_arm64_sim_xdp_52,
+      s_trusted_arm64_arm64_sim_xdp_53,s_trusted_arm64_arm64_sim_xdp_54,s_trusted_arm64_arm64_sim_xdp_55,
       steps,InternalPath,InternalState,CC.doStep,temp_type,
       int_value,flag,condition_type,unsigned_true,zero_int,one_int,zero_long,flat_read0,flat_read1,flat_read2,flat_read3,flat_read4,flat_read5,flat_read6,flat_read7,flat_read8,flat_read9,flat_read10,flat_read11,
       (bools memory).1,(bools memory).2.1,(bools memory).2.2,
