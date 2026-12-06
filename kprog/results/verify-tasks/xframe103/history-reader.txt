@@ -1,0 +1,25 @@
+4142: static int get_prev_insn_idx(struct bpf_verifier_state *st, int i,
+4143: 			     u32 *history)
+4144: {
+4145: 	u32 cnt = *history;
+4146: 
+4147: 	if (i == st->first_insn_idx) {
+4148: 		if (cnt == 0)
+4149: 			return -ENOENT;
+4150: 		if (cnt == 1 && st->jmp_history[0].idx == i)
+4151: 			return -ENOENT;
+4152: 	}
+4153: 
+4154: 	if (cnt && st->jmp_history[cnt - 1].idx == i) {
+4155: 		i = st->jmp_history[cnt - 1].prev_idx;
+4156: 		(*history)--;
+4157: 	} else {
+4158: 		i--;
+4159: 	}
+4160: 	return i;
+4161: }
+4162: 
+4163: static const char *disasm_kfunc_name(void *data, const struct bpf_insn *insn)
+4164: {
+4165: 	const struct btf_type *func;
+4166: 	struct btf *desc_btf;

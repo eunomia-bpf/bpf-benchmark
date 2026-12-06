@@ -1,0 +1,43 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "c37449a5f1056cd381c722aa2e6f6315392bca56",
+  "status": "refused",
+  "checker_loads": 1,
+  "first_refusal_instruction": 1074442,
+  "processed": 676,
+  "frames": [
+    504
+  ],
+  "rounded_chain": 512,
+  "P": {
+    "proof_object": "/workspaces/kprog-raw/xframe101/gen/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.proof.o",
+    "pc": "0x3e7",
+    "operation": "32-bit store from R12 to memory at R14 + 24320"
+  },
+  "source_mapping": "BTF.ext: generated C line 822, X86_OP_MOV_STORE_REG, X86_WIDTH_32",
+  "precision_definition": {
+    "load_instruction": 1074440,
+    "stack_offset": -312,
+    "store_instruction": 624,
+    "constant_instruction": 623,
+    "constant": 6
+  },
+  "history_representation": {
+    "kernel_commit": "7647a62dea39f0515785a55c1afd64ba8b1456bf",
+    "header": "include/linux/bpf_verifier.h:348-353",
+    "index_width": 32,
+    "previous_index_width": 20,
+    "representable_previous_max": 1048575,
+    "example_actual_previous": 1074213,
+    "example_stored_previous": 25637,
+    "writer": "kernel/bpf/verifier.c:4114-4116",
+    "reader": "kernel/bpf/verifier.c:4155-4160"
+  },
+  "observation": "The emitted instructions include addresses beyond the previous-index representation. This structural limit is present beside the indexed backtracking refusal; the checker is unchanged.",
+  "instruction_slots": 1116311,
+  "kernel_source_sha256": {
+    "include/linux/bpf_verifier.h": "b70f7a45026e93a3d40fccaa56530baa0b957f0fc11052bac1e16d8f944f4b8f",
+    "kernel/bpf/verifier.c": "4aa7ca7d0744a6ed29037731384151385007f4abda3f871f5112024e3acd02ca"
+  },
+  "slots_above_20bit_range": 67735
+}

@@ -1,0 +1,16 @@
+4109: 
+4110: 	p = &cur->jmp_history[cnt - 1];
+4111: 	p->idx = env->insn_idx;
+4112: 	p->prev_idx = env->prev_insn_idx;
+4113: 	p->flags = insn_flags;
+4114: 	p->linked_regs = linked_regs;
+4115: 	cur->jmp_history_cnt = cnt;
+4116: 	env->cur_hist_ent = p;
+4117: 
+4118: 	return 0;
+4119: }
+4120: 
+4121: static struct bpf_jmp_history_entry *get_jmp_hist_entry(struct bpf_verifier_state *st,
+4122: 						        u32 hist_end, int insn_idx)
+4123: {
+4124: 	if (hist_end > 0 && st->jmp_history[hist_end - 1].idx == insn_idx)

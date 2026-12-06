@@ -1,0 +1,11 @@
+348: struct bpf_jmp_history_entry {
+349: 	u32 idx;
+350: 	/* insn idx can't be bigger than 1 million */
+351: 	u32 prev_idx : 20;
+352: 	/* special INSN_F_xxx flags */
+353: 	u32 flags : 12;
+354: 	/* additional registers that need precision tracking when this
+355: 	 * jump is backtracked, vector of six 10-bit records
+356: 	 */
+357: 	u64 linked_regs;
+358: };
