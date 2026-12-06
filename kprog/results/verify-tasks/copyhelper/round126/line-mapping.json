@@ -1,0 +1,82 @@
+[
+  {
+    "B": 125828,
+    "line": "",
+    "source_line": 0
+  },
+  {
+    "B": 125844,
+    "line": "\tX86_SIM_X86_JCC(X86_CC_S, 0x480d, 0x483a, x86_l_483a);",
+    "source_line": 14399
+  },
+  {
+    "B": 125847,
+    "line": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 128ULL);",
+    "source_line": 14409
+  },
+  {
+    "B": 125859,
+    "line": "\tX86_SIM_RUN_OP(X86_OP_TEST_MEM_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 137438953476ULL);",
+    "source_line": 14240
+  },
+  {
+    "B": 125871,
+    "line": "",
+    "source_line": 0
+  },
+  {
+    "B": 125876,
+    "line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x476f, 0x47a6, x86_l_47a6);",
+    "source_line": 14243
+  },
+  {
+    "B": 125878,
+    "line": "\tX86_SIM_RUN_OP(X86_OP_TEST_MEM_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 137438953474ULL);",
+    "source_line": 14246
+  },
+  {
+    "B": 125885,
+    "line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x4776, 0x47b8, x86_l_47b8);",
+    "source_line": 14249
+  },
+  {
+    "B": 125886,
+    "line": "\tX86_SIM_RUN_OP(X86_OP_TEST_MEM_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 137438953473ULL);",
+    "source_line": 14252
+  },
+  {
+    "B": 125902,
+    "line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x477d, 0x47cc, x86_l_47cc);",
+    "source_line": 14255
+  },
+  {
+    "B": 125904,
+    "line": "\tX86_SIM_L_WRITE_REG_WIDTH(X86_RCX, (X86_SIM_L_READ_MEM_VALUE(X86_RSP, X86_MEM_AUX(X86_REG_NONE, 0), 32ULL, X86_WIDTH_32, 0) & 4095U) & ~7U, X86_WIDTH_32);",
+    "source_line": 14292
+  },
+  {
+    "B": 125905,
+    "line": "\tX86_SIM_L_WRITE_REG_WIDTH(X86_RCX, (X86_SIM_L_READ_MEM_VALUE(X86_RSP, X86_MEM_AUX(X86_REG_NONE, 0), 32ULL, X86_WIDTH_32, 0) & 4095U) & ~7U, X86_WIDTH_32);",
+    "source_line": 14292
+  },
+  {
+    "B": 125910,
+    "line": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RSI, X86_RDX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {",
+    "source_line": 14299
+  },
+  {
+    "B": 125931,
+    "line": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RSI, X86_RDX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {",
+    "source_line": 14299
+  },
+  {
+    "B": 125935,
+    "line": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RDX, X86_RDX, X86_WIDTH_64, 0, 0);",
+    "source_line": 14155
+  },
+  {
+    "B": 125937,
+    "line": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RDX, X86_WIDTH_32, X86_MEM_AUX(X86_RCX, 0), 0ULL);",
+    "source_line": 14300
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "source_commit": "74134bdd449cba86c6efd66358e49c30e7ea74ba",
+  "production_commit": "8388da9e66",
+  "verify_commit": "74134bdd449cba86c6efd66358e49c30e7ea74ba",
+  "request": "post-fg2gAp",
+  "second_request": "post-vGBOlO",
+  "object": "/workspaces/kprog-raw/copyhelper125/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+  "object_sha256": "4e7eb5b304115717c82d6536187ff19a3ba917d5e1cb9c97fbca70f8cec01e49",
+  "log": "/workspaces/kprog-raw/copyhelper125/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "stack": 512,
+  "max_states_per_insn": 14,
+  "total_states": 1193863,
+  "peak_states": 2871,
+  "B": 125895,
+  "P": "0x4778",
+  "native_instruction": "testb $0x1,0x20(%rsp)",
+  "source_mapping": {
+    "B": 125886,
+    "source_line": 14252,
+    "line": "X86_SIM_RUN_OP(X86_OP_TEST_MEM_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 137438953473ULL);"
+  },
+  "checker_instruction": "if r3 != 0xa0000 goto pc+1",
+  "ordinary_loads": 1,
+  "second_decision": "retained-index",
+  "second_loads": 0,
+  "diagnostic_captures": 0,
+  "note": "The stop is within the residual-count bit test, after a byte read. The final stop establishes the processing-limit refusal, not the source of aggregate state growth."
+}
