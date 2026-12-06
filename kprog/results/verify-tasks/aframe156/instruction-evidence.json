@@ -1,0 +1,1550 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "app": "Tracee",
+  "source_commit": "bfd07bc8baa3bdee75de1d8d7beb624db4c3841b",
+  "verify_source_commit": "bfd07bc8baa3bdee75de1d8d7beb624db4c3841b",
+  "B_sha256": "7abed72a9f54e371749bb6cb62842e080cf9b11ba741d4e0eeba3057c5f999ba",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "status": "diagnostic state histogram complete",
+  "first_refusal_B": 11031,
+  "P": "0x3318",
+  "native_instruction": "strh w10, [x11, w9, uxtw]",
+  "lowering_operation": "ARM64_SIM_L_STACK_WRITE and packed stack tag metadata update",
+  "B11031_operation": "r1 ^= 9, followed by the all-zero mask for selection of independent word-9 metadata",
+  "source_line": 42759,
+  "source_line_matches_BTF": true,
+  "ordinary_loads": 0,
+  "diagnostic_captures_started": 1,
+  "histogram_neighborhood": [
+    11020,
+    11199
+  ],
+  "captured_instruction_visits": 859906,
+  "distinct_instructions": 17164,
+  "hot_instructions": [
+    {
+      "B": 20161,
+      "visits": 1121,
+      "instruction": "20161: (67) r9 <<= 32"
+    },
+    {
+      "B": 20162,
+      "visits": 1121,
+      "instruction": "20162: (77) r9 >>= 32"
+    },
+    {
+      "B": 20163,
+      "visits": 1121,
+      "instruction": "20163: (0f) r8 += r9"
+    },
+    {
+      "B": 20164,
+      "visits": 1121,
+      "instruction": "20164: (18) r1 = 0xffff0000c2572930"
+    },
+    {
+      "B": 20166,
+      "visits": 1121,
+      "instruction": "20166: (0f) r9 += r1"
+    },
+    {
+      "B": 20167,
+      "visits": 1121,
+      "instruction": "20167: (71) r1 = *(u8 *)(r9 +104)"
+    },
+    {
+      "B": 20168,
+      "visits": 1121,
+      "instruction": "20168: (57) r1 &= 255"
+    },
+    {
+      "B": 20169,
+      "visits": 1121,
+      "instruction": "20169: (73) *(u8 *)(r8 +0) = r1"
+    },
+    {
+      "B": 20170,
+      "visits": 1121,
+      "instruction": "20170: (05) goto pc+122"
+    },
+    {
+      "B": 12827,
+      "visits": 1006,
+      "instruction": "12827: (79) r3 = *(u64 *)(r10 -328)"
+    },
+    {
+      "B": 12828,
+      "visits": 1006,
+      "instruction": "12828: (79) r1 = *(u64 *)(r10 -400)"
+    },
+    {
+      "B": 12829,
+      "visits": 904,
+      "instruction": "12829: (15) if r1 == 0x0 goto pc+109"
+    }
+  ],
+  "neighborhood": [
+    {
+      "B": 11020,
+      "visits": 119,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R3": 1
+      }
+    },
+    {
+      "B": 11021,
+      "visits": 119,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R3": 1
+      }
+    },
+    {
+      "B": 11022,
+      "visits": 119,
+      "distinct_state_lines": 1,
+      "field_alternatives": {}
+    },
+    {
+      "B": 11026,
+      "visits": 421,
+      "distinct_state_lines": 111,
+      "field_alternatives": {
+        "R4": 111,
+        "R10": 1,
+        "fp-288": 111
+      }
+    },
+    {
+      "B": 11027,
+      "visits": 421,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R6": 5
+      }
+    },
+    {
+      "B": 11028,
+      "visits": 421,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R4": 5,
+        "R6": 5
+      }
+    },
+    {
+      "B": 11029,
+      "visits": 421,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R4": 5
+      }
+    },
+    {
+      "B": 11030,
+      "visits": 421,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R1": 5,
+        "R4": 5
+      }
+    },
+    {
+      "B": 11031,
+      "visits": 421,
+      "distinct_state_lines": 6,
+      "field_alternatives": {
+        "R1": 5
+      }
+    },
+    {
+      "B": 11032,
+      "visits": 420,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R1": 5,
+        "R2": 5
+      }
+    },
+    {
+      "B": 11033,
+      "visits": 420,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5
+      }
+    },
+    {
+      "B": 11034,
+      "visits": 420,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R1": 4,
+        "R2": 5
+      }
+    },
+    {
+      "B": 11035,
+      "visits": 420,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1
+      }
+    },
+    {
+      "B": 11036,
+      "visits": 420,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1
+      }
+    },
+    {
+      "B": 11037,
+      "visits": 420,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5,
+        "R4": 5
+      }
+    },
+    {
+      "B": 11038,
+      "visits": 420,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5
+      }
+    },
+    {
+      "B": 11039,
+      "visits": 420,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5,
+        "R3": 5
+      }
+    },
+    {
+      "B": 11040,
+      "visits": 420,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5
+      }
+    },
+    {
+      "B": 11041,
+      "visits": 420,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 3,
+        "R3": 5
+      }
+    },
+    {
+      "B": 11042,
+      "visits": 420,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R2": 1
+      }
+    },
+    {
+      "B": 11043,
+      "visits": 420,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R2": 1
+      }
+    },
+    {
+      "B": 11044,
+      "visits": 420,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1,
+        "R2": 1
+      }
+    },
+    {
+      "B": 11045,
+      "visits": 420,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R2": 1
+      }
+    },
+    {
+      "B": 11046,
+      "visits": 420,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R4": 5,
+        "R10": 1,
+        "fp-320": 5
+      }
+    },
+    {
+      "B": 11047,
+      "visits": 420,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 1,
+        "R4": 5
+      }
+    },
+    {
+      "B": 11048,
+      "visits": 420,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R3": 1
+      }
+    },
+    {
+      "B": 11049,
+      "visits": 420,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R4": 5,
+        "R5": 5
+      }
+    },
+    {
+      "B": 11050,
+      "visits": 420,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2
+      }
+    },
+    {
+      "B": 11051,
+      "visits": 420,
+      "distinct_state_lines": 1,
+      "field_alternatives": {}
+    },
+    {
+      "B": 11052,
+      "visits": 266,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R3": 1
+      }
+    },
+    {
+      "B": 11053,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R4": 5
+      }
+    },
+    {
+      "B": 11054,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R4": 5,
+        "R5": 5
+      }
+    },
+    {
+      "B": 11055,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2
+      }
+    },
+    {
+      "B": 11056,
+      "visits": 245,
+      "distinct_state_lines": 4,
+      "field_alternatives": {
+        "R3": 4,
+        "R5": 2
+      }
+    },
+    {
+      "B": 11057,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R4": 2
+      }
+    },
+    {
+      "B": 11058,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5,
+        "R4": 2
+      }
+    },
+    {
+      "B": 11059,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R3": 5,
+        "R10": 1,
+        "fp-272": 5
+      }
+    },
+    {
+      "B": 11060,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R6": 5,
+        "R10": 1,
+        "fp-304": 5
+      }
+    },
+    {
+      "B": 11061,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R5": 5,
+        "R6": 5
+      }
+    },
+    {
+      "B": 11062,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2
+      }
+    },
+    {
+      "B": 11063,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2
+      }
+    },
+    {
+      "B": 11064,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R2": 1,
+        "R5": 2
+      }
+    },
+    {
+      "B": 11065,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1
+      }
+    },
+    {
+      "B": 11066,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 1,
+        "R5": 2
+      }
+    },
+    {
+      "B": 11067,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2,
+        "R5": 2
+      }
+    },
+    {
+      "B": 11068,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2
+      }
+    },
+    {
+      "B": 11069,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R2": 2,
+        "R5": 2
+      }
+    },
+    {
+      "B": 11070,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2,
+        "R2": 2
+      }
+    },
+    {
+      "B": 11071,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R2": 1
+      }
+    },
+    {
+      "B": 11072,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R2": 1
+      }
+    },
+    {
+      "B": 11073,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R1": 5,
+        "R3": 5
+      }
+    },
+    {
+      "B": 11074,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1,
+        "R2": 1
+      }
+    },
+    {
+      "B": 11075,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1
+      }
+    },
+    {
+      "B": 11076,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R2": 2,
+        "R10": 1,
+        "fp-240": 2
+      }
+    },
+    {
+      "B": 11077,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 1,
+        "R2": 2
+      }
+    },
+    {
+      "B": 11078,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R2": 2,
+        "R10": 1,
+        "fp-240": 2
+      }
+    },
+    {
+      "B": 11079,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R4": 2,
+        "R5": 2
+      }
+    },
+    {
+      "B": 11080,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R4": 2
+      }
+    },
+    {
+      "B": 11081,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2,
+        "R4": 2
+      }
+    },
+    {
+      "B": 11082,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2
+      }
+    },
+    {
+      "B": 11083,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2,
+        "R4": 2
+      }
+    },
+    {
+      "B": 11084,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R2": 2,
+        "R5": 2
+      }
+    },
+    {
+      "B": 11085,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R2": 2
+      }
+    },
+    {
+      "B": 11086,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2,
+        "R2": 2
+      }
+    },
+    {
+      "B": 11087,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2
+      }
+    },
+    {
+      "B": 11088,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2,
+        "R2": 2
+      }
+    },
+    {
+      "B": 11089,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R4": 1
+      }
+    },
+    {
+      "B": 11090,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R4": 1
+      }
+    },
+    {
+      "B": 11091,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2,
+        "R6": 2
+      }
+    },
+    {
+      "B": 11092,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R6": 2
+      }
+    },
+    {
+      "B": 11093,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2,
+        "R6": 2
+      }
+    },
+    {
+      "B": 11094,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2
+      }
+    },
+    {
+      "B": 11095,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2,
+        "R6": 2
+      }
+    },
+    {
+      "B": 11096,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2,
+        "R5": 2
+      }
+    },
+    {
+      "B": 11097,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2
+      }
+    },
+    {
+      "B": 11098,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R1": 2
+      }
+    },
+    {
+      "B": 11099,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2
+      }
+    },
+    {
+      "B": 11100,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R1": 2
+      }
+    },
+    {
+      "B": 11101,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2,
+        "R8": 2
+      }
+    },
+    {
+      "B": 11102,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R8": 2
+      }
+    },
+    {
+      "B": 11103,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R8": 2
+      }
+    },
+    {
+      "B": 11104,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2
+      }
+    },
+    {
+      "B": 11105,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R8": 2
+      }
+    },
+    {
+      "B": 11106,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2,
+        "R7": 2
+      }
+    },
+    {
+      "B": 11107,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R7": 2
+      }
+    },
+    {
+      "B": 11108,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R7": 2
+      }
+    },
+    {
+      "B": 11109,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2
+      }
+    },
+    {
+      "B": 11110,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R7": 2
+      }
+    },
+    {
+      "B": 11111,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R3": 2,
+        "R5": 2
+      }
+    },
+    {
+      "B": 11112,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R3": 2
+      }
+    },
+    {
+      "B": 11113,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R3": 2
+      }
+    },
+    {
+      "B": 11114,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2
+      }
+    },
+    {
+      "B": 11115,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R3": 2
+      }
+    },
+    {
+      "B": 11116,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R5": 2
+      }
+    },
+    {
+      "B": 11117,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R5": 2
+      }
+    },
+    {
+      "B": 11118,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2
+      }
+    },
+    {
+      "B": 11119,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R0": 2,
+        "R5": 2
+      }
+    },
+    {
+      "B": 11120,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R0": 5,
+        "R10": 1,
+        "fp-272": 5
+      }
+    },
+    {
+      "B": 11121,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R0": 1,
+        "R4": 1
+      }
+    },
+    {
+      "B": 11122,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R0": 1
+      }
+    },
+    {
+      "B": 11123,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R4": 1,
+        "R10": 1,
+        "fp-232": 1
+      }
+    },
+    {
+      "B": 11124,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R0": 1,
+        "R4": 1
+      }
+    },
+    {
+      "B": 11125,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R4": 1,
+        "R10": 1,
+        "fp-232": 1
+      }
+    },
+    {
+      "B": 11126,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R2": 1
+      }
+    },
+    {
+      "B": 11127,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R2": 1
+      }
+    },
+    {
+      "B": 11128,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R0": 5,
+        "R10": 1,
+        "fp-272": 5
+      }
+    },
+    {
+      "B": 11129,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R0": 5,
+        "R4": 5
+      }
+    },
+    {
+      "B": 11130,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R2": 1,
+        "R4": 1
+      }
+    },
+    {
+      "B": 11131,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R4": 1
+      }
+    },
+    {
+      "B": 11132,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R2": 2,
+        "R10": 1,
+        "fp-224": 2
+      }
+    },
+    {
+      "B": 11133,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R2": 2,
+        "R4": 1
+      }
+    },
+    {
+      "B": 11134,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R2": 2,
+        "R10": 1,
+        "fp-224": 2
+      }
+    },
+    {
+      "B": 11135,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R6": 2
+      }
+    },
+    {
+      "B": 11136,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R6": 2
+      }
+    },
+    {
+      "B": 11137,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R0": 5,
+        "R6": 4
+      }
+    },
+    {
+      "B": 11138,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R0": 5,
+        "R4": 5
+      }
+    },
+    {
+      "B": 11139,
+      "visits": 245,
+      "distinct_state_lines": 4,
+      "field_alternatives": {
+        "R6": 4
+      }
+    },
+    {
+      "B": 11140,
+      "visits": 245,
+      "distinct_state_lines": 4,
+      "field_alternatives": {
+        "R2": 4,
+        "R10": 1,
+        "fp-216": 4
+      }
+    },
+    {
+      "B": 11141,
+      "visits": 245,
+      "distinct_state_lines": 4,
+      "field_alternatives": {
+        "R2": 4,
+        "R6": 4
+      }
+    },
+    {
+      "B": 11142,
+      "visits": 245,
+      "distinct_state_lines": 4,
+      "field_alternatives": {
+        "R2": 4,
+        "R10": 1,
+        "fp-216": 4
+      }
+    },
+    {
+      "B": 11143,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2
+      }
+    },
+    {
+      "B": 11144,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2
+      }
+    },
+    {
+      "B": 11145,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R1": 3,
+        "R4": 5
+      }
+    },
+    {
+      "B": 11146,
+      "visits": 245,
+      "distinct_state_lines": 3,
+      "field_alternatives": {
+        "R1": 3
+      }
+    },
+    {
+      "B": 11147,
+      "visits": 245,
+      "distinct_state_lines": 8,
+      "field_alternatives": {
+        "R2": 8,
+        "R10": 1,
+        "fp-208": 8
+      }
+    },
+    {
+      "B": 11148,
+      "visits": 245,
+      "distinct_state_lines": 8,
+      "field_alternatives": {
+        "R1": 3,
+        "R2": 8
+      }
+    },
+    {
+      "B": 11149,
+      "visits": 245,
+      "distinct_state_lines": 8,
+      "field_alternatives": {
+        "R2": 8,
+        "R10": 1,
+        "fp-208": 8
+      }
+    },
+    {
+      "B": 11150,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R8": 1
+      }
+    },
+    {
+      "B": 11151,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R8": 1
+      }
+    },
+    {
+      "B": 11152,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R4": 5,
+        "R8": 1
+      }
+    },
+    {
+      "B": 11153,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5,
+        "R4": 5
+      }
+    },
+    {
+      "B": 11154,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R8": 1
+      }
+    },
+    {
+      "B": 11155,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2,
+        "R10": 1,
+        "fp-200": 2
+      }
+    },
+    {
+      "B": 11156,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2,
+        "R8": 1
+      }
+    },
+    {
+      "B": 11157,
+      "visits": 245,
+      "distinct_state_lines": 2,
+      "field_alternatives": {
+        "R1": 2,
+        "R10": 1,
+        "fp-200": 2
+      }
+    },
+    {
+      "B": 11158,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R7": 1
+      }
+    },
+    {
+      "B": 11159,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R7": 1
+      }
+    },
+    {
+      "B": 11160,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5,
+        "R7": 1
+      }
+    },
+    {
+      "B": 11161,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R7": 1
+      }
+    },
+    {
+      "B": 11162,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1,
+        "R10": 1,
+        "fp-192": 1
+      }
+    },
+    {
+      "B": 11163,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1,
+        "R7": 1
+      }
+    },
+    {
+      "B": 11164,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1,
+        "R10": 1,
+        "fp-192": 1
+      }
+    },
+    {
+      "B": 11165,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R3": 1
+      }
+    },
+    {
+      "B": 11166,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R3": 1
+      }
+    },
+    {
+      "B": 11167,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5,
+        "R3": 1
+      }
+    },
+    {
+      "B": 11168,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R3": 1
+      }
+    },
+    {
+      "B": 11169,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1,
+        "R10": 1,
+        "fp-184": 1
+      }
+    },
+    {
+      "B": 11170,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1,
+        "R3": 1
+      }
+    },
+    {
+      "B": 11171,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1,
+        "R10": 1,
+        "fp-184": 1
+      }
+    },
+    {
+      "B": 11172,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R5": 1
+      }
+    },
+    {
+      "B": 11173,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R5": 1
+      }
+    },
+    {
+      "B": 11174,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5,
+        "R5": 1
+      }
+    },
+    {
+      "B": 11175,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R5": 1
+      }
+    },
+    {
+      "B": 11176,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1,
+        "R10": 1,
+        "fp-176": 1
+      }
+    },
+    {
+      "B": 11177,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1,
+        "R5": 1
+      }
+    },
+    {
+      "B": 11178,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {
+        "R1": 1,
+        "R10": 1,
+        "fp-176": 1
+      }
+    },
+    {
+      "B": 11179,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R6": 5,
+        "R10": 1,
+        "fp-264": 5
+      }
+    },
+    {
+      "B": 11180,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5,
+        "R6": 5
+      }
+    },
+    {
+      "B": 11181,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5
+      }
+    },
+    {
+      "B": 11182,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5,
+        "R10": 1,
+        "fp-272": 5
+      }
+    },
+    {
+      "B": 11183,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R2": 5
+      }
+    },
+    {
+      "B": 11184,
+      "visits": 245,
+      "distinct_state_lines": 5,
+      "field_alternatives": {
+        "R1": 5,
+        "R10": 1,
+        "fp-320": 5
+      }
+    },
+    {
+      "B": 11185,
+      "visits": 245,
+      "distinct_state_lines": 1,
+      "field_alternatives": {}
+    }
+  ],
+  "measurement": {
+    "B11029_index_counts": {
+      "13": 48,
+      "14": 46,
+      "15": 92,
+      "16": 109,
+      "17": 126
+    },
+    "B11036_word9_mask_counts": {
+      "0": 420
+    },
+    "B11044_special_masks_counts": {
+      "R1": {
+        "0": 420
+      },
+      "R2": {
+        "0": 420
+      }
+    },
+    "B11147_group16_23_values": {
+      "0xbb6b": 16,
+      "0xbb60": 10,
+      "0xbb0b": 12,
+      "0xbbbbbb6b": 44,
+      "0xbbbbbb60": 33,
+      "0xbbbbbb0b": 74,
+      "0xbbbbbbbb": 32,
+      "0xbbbbbbb0": 24
+    },
+    "B11149_group16_23_values": {
+      "0xbb6b": 16,
+      "0xbb60": 10,
+      "0xbb0b": 12,
+      "0xbbbbbb6b": 44,
+      "0xbbbbbb60": 33,
+      "0xbbbbbb0b": 74,
+      "0xbbbbbbbb": 32,
+      "0xbbbbbbb0": 24
+    }
+  },
+  "measured_cause": "The halfword-store lowering carries five destination-word alternatives and eight packed metadata alternatives in words 16..23; both independent-word selector masks are zero at this site.",
+  "limitation": "The rotating capture is a retained window and this local distinction does not establish the cause of the complete processing count.",
+  "next_lowering_step": "Separate copy-destination metadata slots 16..19 from neighboring slots 20..23 in packed storage, preserving each tag and native store; account for added stack storage before generation.",
+  "capture_finished_UTC": "2026-12-06T06:15:08Z"
+}
