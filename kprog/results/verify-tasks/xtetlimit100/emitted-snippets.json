@@ -1,0 +1,7 @@
+{
+  "capture": "__x86_cursor_base = (__u32)X86_SIM_L_READ_REG(X86_R10);\n\t__x86_cursor_advance = 0;",
+  "header": "X86_SIM_L_WRITE_REG_WIDTH(X86_R10, __x86_cursor_base, X86_WIDTH_32);",
+  "materialize": "{ __u64 __cursor = __x86_cursor_base;\n#if defined(__bpf__) || defined(__BPF__)\n\t  __asm__(\"%0 += %1\\n\t%0 &= 1023\" : \"+r\"(__cursor) : \"r\"((__u64)__x86_cursor_advance));\n#else\n\t  __cursor = (__cursor + __x86_cursor_advance) & 1023U;\n#endif\n\t  X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __cursor, X86_WIDTH_32); }",
+  "advance": "{ __u64 __advance = __x86_cursor_advance;\n\t  __u64 __word = (__u32)X86_SIM_L_READ_REG(X86_RBX);\n#if defined(__bpf__) || defined(__BPF__)\n\t  __asm__(\"%0 += %1\\n\t%0 += 12\\n\t%0 &= 511\" : \"+r\"(__advance) : \"r\"(__word));\n#else\n\t  __advance = (__advance + __word + 12U) & 511U;\n#endif\n\t  __x86_cursor_advance = (__u32)__advance; }",
+  "finalize": "{ __u64 __cursor = __x86_cursor_base;\n#if defined(__bpf__) || defined(__BPF__)\n\t  __asm__(\"%0 += %1\" : \"+r\"(__cursor) : \"r\"((__u64)__x86_cursor_advance));\n#else\n\t  __cursor += __x86_cursor_advance;\n#endif\n\t  X86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)__cursor, X86_WIDTH_32); }"
+}

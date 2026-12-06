@@ -1,0 +1,103 @@
+{
+  "recognition": {
+    "init": 8589,
+    "header": 8608,
+    "after": 9107,
+    "advance": 9089,
+    "materialize": 8612,
+    "masked_use": 8615,
+    "materialize_mask": 1023,
+    "delayed_materialize": 8689,
+    "iterations": 10,
+    "max_advance": 40,
+    "max_total": 400,
+    "proof_states": 142
+  },
+  "mutations": [
+    {
+      "mutation": "direct call into loop",
+      "recognized": false
+    },
+    {
+      "mutation": "0x21a7",
+      "recognized": false
+    },
+    {
+      "mutation": "0x21a7",
+      "recognized": false
+    },
+    {
+      "mutation": "0x21a7",
+      "recognized": false
+    },
+    {
+      "mutation": "0x218d",
+      "recognized": false
+    },
+    {
+      "mutation": "0x237e",
+      "recognized": false
+    },
+    {
+      "mutation": "0x21f1",
+      "recognized": false
+    },
+    {
+      "mutation": "0x238a",
+      "recognized": false
+    },
+    {
+      "mutation": "0x2224",
+      "recognized": false
+    },
+    {
+      "mutation": "0x21db{'operands': ('2393 <exit>',), 'reloc_target': 9107}",
+      "recognized": false
+    },
+    {
+      "mutation": "0x21c3{'mnemonic': 'call', 'reloc_symbol': 'memset'}",
+      "recognized": false
+    },
+    {
+      "mutation": "0x2373{'operands': ('21f1 <late>',), 'reloc_target': 8689}",
+      "recognized": false
+    },
+    {
+      "mutation": "0x2373{'operands': ('2195 <empty>',), 'reloc_target': 8597}",
+      "recognized": false
+    },
+    {
+      "mutation": "0x21a2{'mnemonic': 'jne'}",
+      "recognized": false
+    },
+    {
+      "mutation": "0x21a4{'operands': ('eax', 'r11d')}",
+      "recognized": false
+    },
+    {
+      "mutation": "0x21a2{'operands': ('2393 <exit>',), 'reloc_target': 9107}",
+      "recognized": false
+    },
+    {
+      "mutation": "initial R10 tag 0",
+      "recognized": false
+    },
+    {
+      "mutation": "initial R10 tag 2",
+      "recognized": false
+    },
+    {
+      "mutation": "delayed implicit cursor reads",
+      "recognized": false
+    },
+    {
+      "mutation": "delayed implicit cursor writes",
+      "recognized": false
+    }
+  ],
+  "advance_steps": 106938,
+  "empty_steps": 19564,
+  "early_exits": 6710,
+  "bases": 520,
+  "traces": 16640
+}

@@ -1,0 +1,7 @@
+Fuse the bounded cursor copy with its native low-bit use
+
+Restore candidate cef130f822 and recognize the sole-entry MOV/AND pair at P0x21a4. Emit the masked modulo-2^32 sum at its first use; retain the native AND for flags, full-width later comparisons and existing stack lifetimes. No runtime check is added.
+
+Design: "A once-verified, faithful (no-sanitization) ISA interpreter, specialized to P" (kprog/docs/design.md).
+
+Checks: 20 rejected recognition variants, 106938 advance steps, 821248 boundary equivalence cases; exact emitted BPF fragment compiles without conditional branches.
