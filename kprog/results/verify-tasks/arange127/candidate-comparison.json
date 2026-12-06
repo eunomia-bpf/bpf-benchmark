@@ -1,0 +1,58 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "status": "generated",
+    "source_commit": "c94fccd758e8149a3f23c9a928313310d4e8bdbb",
+    "previous": {
+      "B": "/workspaces/kprog-raw/aframe161/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.bpf.o",
+      "verdict": "refused",
+      "task": "aframe161"
+    },
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "sections": [
+      {
+        "section": ".text",
+        "frame": 0,
+        "instructions": 0
+      },
+      {
+        "section": "kprobe/trusted",
+        "frame": 504,
+        "instructions": 551233
+      }
+    ],
+    "rounded_chain": 512,
+    "frame_fits": true,
+    "context": "/workspaces/kprog-raw/arange126/contexts/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.json",
+    "lookup_rc": 1,
+    "lookup": "{\"key\":\"131ee07d7012ad0bdc24aa77970824d13dc4d8bcbce6d2dd900f46597a110607\",\"match\":false}"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "status": "generated",
+    "source_commit": "c94fccd758e8149a3f23c9a928313310d4e8bdbb",
+    "previous": {
+      "B": "/workspaces/kprog-raw/aframe161/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/trusted_arm64.bpf.o",
+      "verdict": "refused",
+      "task": "aframe161"
+    },
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "sections": [
+      {
+        "section": ".text",
+        "frame": 0,
+        "instructions": 0
+      },
+      {
+        "section": "kprobe/trusted",
+        "frame": 504,
+        "instructions": 551233
+      }
+    ],
+    "rounded_chain": 512,
+    "frame_fits": true,
+    "context": "/workspaces/kprog-raw/arange126/contexts/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.json",
+    "lookup_rc": 1,
+    "lookup": "{\"key\":\"e7d495e9f79e384c6f4f1435c955911ef7444facf63bacd21d2927f937ca73bb\",\"match\":false}"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "candidate": "c94fccd758e8149a3f23c9a928313310d4e8bdbb",
+  "request_suffixes": [
+    "3JT6pR",
+    "7d0EC6"
+  ],
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "bytecode_instruction": 15505,
+  "bytecode_operation": "w2 = w8",
+  "generated_line": 8181,
+  "generated_expression": "__u32 __a64_difference = __a64_left - __a64_right;",
+  "native_pc": "0xb00",
+  "native_region": [
+    "0xb00",
+    "0xb04",
+    "0xb08",
+    "0xb0c"
+  ],
+  "native_instructions": [
+    "b00: 6b15031f     \tcmp\tw24, w21",
+    "b04: 1a953309     \tcsel\tw9, w24, w21, lo",
+    "b08: 1a89952d     \tcinc\tw13, w9, hi",
+    "b0c: 4b0d030e     \tsub\tw14, w24, w13"
+  ],
+  "candidate_lowering": "kprog/verifier_shaping.py:arm64_reuse_copy_compare",
+  "measured_cause": "checker instruction-processing limit during three-way unsigned copy-count selection",
+  "attribution_limit": "The log locates the limit at this instruction; it does not identify which earlier paths account for the accumulated states.",
+  "native_proof_object": "/workspaces/kprog-raw/arange126/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/trusted_arm64.proof.o"
+}
