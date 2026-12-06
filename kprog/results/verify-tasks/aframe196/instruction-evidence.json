@@ -1,0 +1,55 @@
+{
+  "prior_commit": "fee79ceb0f",
+  "prior_request": "post-5VMIVk",
+  "prior_allocations": 445152,
+  "prior_instructions": {
+    "trusted_arm64_arm64_sim_xdp": 4243669,
+    "arm64_width_effective": 7,
+    "arm64_sim_bpf_probe_read_into": 51,
+    "arm64_sim_bpf_probe_load_into": 168,
+    "arm64_sim_bpf_copy_scalar8": 107
+  },
+  "last_pass": "PromotePass on trusted_arm64_arm64_sim_xdp (4243670 instructions)",
+  "promotion_peak_kib": 6186296,
+  "locus": {
+    "generated_line": 117952,
+    "declaration": "ARM64_SIM_LICENSE();"
+  },
+  "locus_interpretation": "Final license declaration, not a memory-offset allocation site. Allocation evidence is the diagnostic instruction histogram.",
+  "memory_offset_allocations_in_top20": {
+    "%__a64_mbo_has_index": 6000,
+    "%__a64_mbo_isrc": 6000,
+    "%__a64_mbo_imm": 6000,
+    "%__a64_mbo_index": 6000,
+    "%__a64_mbo_result": 6000,
+    "%__kprog_a64_mbo_imm": 6000,
+    "%__kprog_a64_mbo_index": 6000,
+    "%__kprog_a64_mbo_prepost": 6000,
+    "%__kprog_a64_mbo_has_index": 6000,
+    "%__kprog_a64_mbo_base": 6000
+  },
+  "top20_family_subtotal": 60000,
+  "source": "kprog/arm64/arm64_sim_local_bpf.h: ARM64_SIM_L_MEM_BASE_OFF_INTO and kprog/formal/generated/arm64_mem_offset.h: KPROG_ARM64_MEM_OFFSET_INTO",
+  "candidate_commit": "d6b217dda8",
+  "semantics": "Capture index-presence, immediate and optional modified index in their original order, then use unsigned 64-bit accumulation directly without nested recaptures.",
+  "first_candidate_frontend": {
+    "commit": "1ac8877fe4",
+    "returncode": -6,
+    "seconds": 70.1,
+    "peak_kib": 5470532,
+    "preprocessed_bytes": 387305324,
+    "active_generated_line": 11592,
+    "active_instruction": "ARM64_OP_LDP",
+    "active_allocation": "ARM64_SIM_L_TAG_SET: __ti at verifier_range_shaping.h:182, through stack write tag updates"
+  },
+  "current_candidate_frontend": {
+    "commit": "d6b217dda8",
+    "returncode": -6,
+    "seconds": 77.6,
+    "peak_kib": 6117760,
+    "active_generated_line": 81691,
+    "active_instruction": "ARM64_OP_STORE, ARM64_SP, offset 156, width 32",
+    "active_allocation": "ARM64_SIM_L_TAG_SET dynamic tag-word update loop, verifier_range_shaping.h:201 through stack write update",
+    "full_locus": "compact/frontend-locus.json"
+  }
+}
