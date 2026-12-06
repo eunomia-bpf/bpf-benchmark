@@ -1,0 +1,183 @@
+{
+  "request": "post-0s9h2j",
+  "source_commit": "246ccd400a0e9db06854b6b0d51f2303d4e0e3ce",
+  "B_sha256": "e48b9eef307cf20bd422d6bbca839c5b54080d22541d247529518ce5b602d58e",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "terminal": {
+    "processed": 16777217,
+    "limit": 16777216,
+    "max_states_per_insn": 45,
+    "total_states": 755413,
+    "peak_states": 884088,
+    "mark_read": 0,
+    "frame_bytes": "456+0",
+    "last_logged_B": 431616
+  },
+  "probe": "do_check+0xaf, r13=env, *(u32 *)env=insn_idx, edx=insn_processed",
+  "kernel_read_failures": 0,
+  "out_of_range_indices": 0,
+  "raw_process_counter_visits": 16777221,
+  "auxiliary_entry_visits": {
+    "0": 2,
+    "1": 2
+  },
+  "total_counter_visits": 16777217,
+  "distinct_B": 19989,
+  "scope": "All processed visits, including state-cache pruning and final limit increment",
+  "mapping_method": "preceding executable BTF record, native attribution only for an exact reconstructed source line/text match; unmatched records remain unmapped",
+  "generated_categories": {
+    "arithmetic_or_move": 7775491,
+    "frame_store": 2969479,
+    "immediate_load": 733842,
+    "other_load": 1401366,
+    "frame_load": 1491289,
+    "other_store": 735611,
+    "control": 1670139
+  },
+  "counter_sum_check": true,
+  "leading_source_groups": [
+    {
+      "visits": 2456156,
+      "B": 6176,
+      "file": "trusted_x86.bpf.c",
+      "line": 0,
+      "text": ""
+    },
+    {
+      "visits": 1226229,
+      "B": 432572,
+      "file": "trusted_x86.bpf.c",
+      "line": 5823,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBP);"
+    },
+    {
+      "visits": 1151003,
+      "B": 432414,
+      "file": "trusted_x86.bpf.c",
+      "line": 5823,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);"
+    },
+    {
+      "visits": 1090047,
+      "B": 432522,
+      "file": "trusted_x86.bpf.c",
+      "line": 5823,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R15);"
+    },
+    {
+      "visits": 909580,
+      "B": 432448,
+      "file": "trusted_x86.bpf.c",
+      "line": 5823,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R13);"
+    },
+    {
+      "visits": 702580,
+      "B": 432180,
+      "file": "trusted_x86.bpf.c",
+      "line": 5736,
+      "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();"
+    },
+    {
+      "visits": 682185,
+      "B": 432438,
+      "file": "trusted_x86.bpf.c",
+      "line": 5823,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R12);"
+    },
+    {
+      "visits": 639744,
+      "B": 432405,
+      "file": "trusted_x86.bpf.c",
+      "line": 5807,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);"
+    },
+    {
+      "visits": 562804,
+      "B": 432287,
+      "file": "trusted_x86.bpf.c",
+      "line": 5766,
+      "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();"
+    },
+    {
+      "visits": 499639,
+      "B": 432511,
+      "file": "trusted_x86.bpf.c",
+      "line": 5823,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R14);"
+    },
+    {
+      "visits": 491806,
+      "B": 432194,
+      "file": "trusted_x86.bpf.c",
+      "line": 5739,
+      "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();"
+    },
+    {
+      "visits": 454790,
+      "B": 432474,
+      "file": "trusted_x86.bpf.c",
+      "line": 5815,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R13);"
+    },
+    {
+      "visits": 454790,
+      "B": 432512,
+      "file": "trusted_x86.bpf.c",
+      "line": 5815,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R14);"
+    },
+    {
+      "visits": 454160,
+      "B": 432538,
+      "file": "trusted_x86.bpf.c",
+      "line": 5815,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R15);"
+    },
+    {
+      "visits": 409311,
+      "B": 432439,
+      "file": "trusted_x86.bpf.c",
+      "line": 5813,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R12);"
+    },
+    {
+      "visits": 358148,
+      "B": 432303,
+      "file": "trusted_x86.bpf.c",
+      "line": 5767,
+      "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();"
+    },
+    {
+      "visits": 356313,
+      "B": 432616,
+      "file": "trusted_x86.bpf.c",
+      "line": 5827,
+      "text": "\tX86_SIM_L_STACK_VALUES_CALL_FRAME();"
+    },
+    {
+      "visits": 229630,
+      "B": 432374,
+      "file": "trusted_x86.bpf.c",
+      "line": 5774,
+      "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();"
+    },
+    {
+      "visits": 227075,
+      "B": 432611,
+      "file": "trusted_x86.bpf.c",
+      "line": 5823,
+      "text": "\t\tstruct x86_sim_stack_value __x86_ret_value = X86_SIM_L_STACK_VALUES_READ(120ULL, X86_WIDTH_64);"
+    },
+    {
+      "visits": 217722,
+      "B": 422569,
+      "file": "trusted_x86.bpf.c",
+      "line": 2175,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);"
+    }
+  ],
+  "pop_macro_visits": 8755586,
+  "attribution": "BTF source text groups; repeated epilogue line numbers do not provide exact P attribution"
+}
