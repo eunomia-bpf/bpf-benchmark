@@ -1,0 +1,20 @@
+548: a8c14ffe     	ldp	x30, x19, [sp], #0x10
+1900: 94000000     	bl	0x1900 <filter_char_buf_equal+0x3e8>
+1904: b4ffe1c0     	cbz	x0, 0x153c <filter_char_buf_equal+0x24>
+1908: aa1303e1     	mov	x1, x19
+190c: 94000000     	bl	0x190c <filter_char_buf_equal+0x3f4>
+1910: f100001f     	cmp	x0, #0x0
+1914: 1a9f07e0     	cset	w0, ne
+1918: a9444ff4     	ldp	x20, x19, [sp, #0x40]
+191c: a94357f6     	ldp	x22, x21, [sp, #0x30]
+1920: a9425ff8     	ldp	x24, x23, [sp, #0x20]
+1924: a94167fe     	ldp	x30, x25, [sp, #0x10]
+1928: 910143ff     	add	sp, sp, #0x50
+192c: d65f03c0     	ret
+1930: 2a1f03e9     	mov	w9, wzr
+1934: d503201f     	nop
+1938: f8694848     	ldr	x8, [x2, w9, uxtw]
+193c: f8294808     	str	x8, [x0, w9, uxtw]
+1940: 11002128     	add	w8, w9, #0x8
+1944: 11004129     	add	w9, w9, #0x10
+1948: 6b01013f     	cmp	w9, w1
