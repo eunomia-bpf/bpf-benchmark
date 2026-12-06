@@ -1,0 +1,33 @@
+{
+  "snapshot_utc": "2026-12-06T11:51:42.682622+00:00",
+  "expected_finish_utc": "2026-12-06T11:55:00Z (estimate)",
+  "processes": {
+    "147335": {
+      "command": "bash /workspaces/kprog-raw/aframe186/start.sh ",
+      "state": "State:\tS (sleeping)"
+    },
+    "147423": {
+      "command": "bash /workspaces/kprog-raw/aframe186/measure-candidate.sh ",
+      "state": "State:\tS (sleeping)"
+    },
+    "147424": {
+      "command": "python3 /workspaces/kprog-raw/aframe186/measure-candidate.py ",
+      "state": "State:\tS (sleeping)"
+    },
+    "150406": {
+      "command": "/usr/bin/time -v -o /workspaces/kprog-raw/aframe186/promotion.time opt-18 -debug-pass-manager -passes=function(mem2reg),default<O2> /var/tmp/kprog-tmp/aframe186/candidate-sliced.bc -o /var/tmp/kprog-tmp/aframe186/candidate-frontend.bc ",
+      "state": "State:\tS (sleeping)"
+    },
+    "150407": {
+      "command": "opt-18 -debug-pass-manager -passes=function(mem2reg),default<O2> /var/tmp/kprog-tmp/aframe186/candidate-sliced.bc -o /var/tmp/kprog-tmp/aframe186/candidate-frontend.bc ",
+      "state": "State:\tR (running)"
+    }
+  },
+  "outputs": [
+    "measurement.rc",
+    "promotion.time",
+    "promotion.log",
+    "measurement-summary.json"
+  ],
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-aframe186-20261206T115018Z"
+}
