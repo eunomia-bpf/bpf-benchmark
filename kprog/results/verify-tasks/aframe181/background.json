@@ -1,0 +1,18 @@
+{
+  "snapshot_utc": "2026-12-06T11:21:03.953699+00:00",
+  "processes": [
+    "118527       1 Ss         02:40  3816 bash /workspaces/kprog-raw/aframe181/measure-candidate.sh",
+    "118528  118527 S          02:40 48140 python3 /workspaces/kprog-raw/aframe181/measure-candidate.py",
+    "122647  118528 S          00:23  1704 /usr/bin/time -v -o /workspaces/kprog-raw/aframe181/promotion.time opt-18 -debug-pass-manager -passes=function(mem2reg),default<O2> /var/tmp/kprog-tmp/aframe181/candidate-sliced.bc -o /var/tmp/kprog-tmp/aframe181/candidate-frontend.bc",
+    "122648  122647 R          00:23 1720056 opt-18 -debug-pass-manager -passes=function(mem2reg),default<O2> /var/tmp/kprog-tmp/aframe181/candidate-sliced.bc -o /var/tmp/kprog-tmp/aframe181/candidate-frontend.bc"
+  ],
+  "expected_finish_utc": "2026-12-06T11:25:00Z (estimate; completion unmeasured)",
+  "outputs": [
+    "/workspaces/kprog-raw/aframe181/phases.tsv",
+    "/workspaces/kprog-raw/aframe181/measurement.rc",
+    "/workspaces/kprog-raw/aframe181/candidate-instructions.json",
+    "/workspaces/kprog-raw/aframe181/promotion.time",
+    "/workspaces/kprog-raw/aframe181/promotion.log"
+  ],
+  "worktree": "saved and removed 2026-12-06T11:20:37Z"
+}
