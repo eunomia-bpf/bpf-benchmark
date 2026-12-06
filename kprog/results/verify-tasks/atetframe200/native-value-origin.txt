@@ -1,0 +1,12 @@
+      88:      	ldr	w9, [x8, x0]
+      8c:      	add	x8, x8, x9
+      90:      	add	x25, x8, #0x4
+      94:      	and	x24, x25, #0x3ff
+      98:      	add	x27, x0, x24
+      9c:      	ldr	w8, [x27]
+      a0:      	cmp	w8, #0x19
+      a4:      	b.hs	0xfc <generic_retkprobe_filter_arg+0xfc>
+    13fc:      	str	x30, [sp, #-0x30]!
+    1400:      	stp	x22, x21, [sp, #0x10]
+    1404:      	stp	x20, x19, [sp, #0x20]
+    1408:      	stp	wzr, w0, [sp, #0x8]
