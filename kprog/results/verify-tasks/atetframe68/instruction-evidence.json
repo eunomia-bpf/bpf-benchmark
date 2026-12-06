@@ -1,0 +1,92 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "app": "tetragon",
+    "entry": "generic_kprobe_filter_arg",
+    "source_commit": "06450c92b6992504dd61b8c4acf7409813094fcb",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "verdict": "refused",
+    "B": "/workspaces/kprog-raw/atetframe66/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "log": "/workspaces/kprog-raw/atetframe66/results/atetframe66-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz",
+    "context": "/workspaces/kprog-raw/atetframe66/BZEDvA.context.json",
+    "first_refusal_B": 594709,
+    "first_refusal": "R1 invalid mem access 'scalar'",
+    "instructions": [
+      "632166: (06) gotol pc-37460",
+      "594707: (79) r1 = *(u64 *)(r10 -472)          ; R1=0 R10=fp0 fp-472=0",
+      "594708: (07) r1 += 63                 ; R1=63",
+      "594709: (63) *(u32 *)(r1 +0) = r2"
+    ],
+    "processed": [
+      59158
+    ],
+    "line_mappings": [
+      {
+        "section": "kprobe/trusted",
+        "B": 594708,
+        "file": "/var/tmp/kprog-tmp/atetframe66/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-6c0a22681eaca4dfd461c16bb75fcc2a6a2c339b83459f9e241b386bc310231c-rrsdmy1c/generated/trusted_arm64.bpf.c",
+        "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X22, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 63ULL);",
+        "line": 3743,
+        "column": 2
+      }
+    ],
+    "section_instructions": {
+      ".text": 0,
+      "kprobe/trusted": 663284
+    },
+    "index_key": "f27d708f70d8da48cc932448f34a1e55c3768eb4506887d055b681d95cac3bd0",
+    "frame_cell_writes_in_retained_log": [
+      "600: (7b) *(u64 *)(r10 -472) = r3     ; R3=map_value(map=process_call_he,ks=4,vs=25632,off=24257) R10=fp0 fp-472=map_value(map=process_call_he,ks=4,vs=25632,off=24257)",
+      "168141: (7b) *(u64 *)(r10 -472) = r2          ; R2=0 R10=fp0 fp-472=0",
+      "562882: (7b) *(u64 *)(r10 -472) = r3          ; R3=0 R10=fp0 fp-472=0"
+    ],
+    "native_store": {
+      "P": "0x430",
+      "instruction": "stur w8, [x22, #0x3f]",
+      "preceding_value_definition": {
+        "P": "0x42c",
+        "instruction": "mov w8, #5"
+      }
+    },
+    "related_line_mappings": {
+      "594707": {
+        "B": 594660,
+        "line": 3685,
+        "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X22, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 5ULL);"
+      },
+      "594708": {
+        "B": 594708,
+        "line": 3743,
+        "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X22, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 63ULL);"
+      },
+      "594709": {
+        "B": 594708,
+        "line": 3743,
+        "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X22, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 63ULL);"
+      },
+      "600": {
+        "B": 598,
+        "line": 552,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+      },
+      "168141": {
+        "B": 168141,
+        "line": 15191,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+      },
+      "562882": {
+        "B": 562831,
+        "line": 15662,
+        "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);"
+      }
+    },
+    "native_x22_definitions": [
+      "40: 8b080016     \tadd\tx22, x0, x8",
+      "83c: aa0003f6     \tmov\tx22, x0",
+      "938: aa0003f6     \tmov\tx22, x0",
+      "148c: aa0803f6     \tmov\tx22, x8",
+      "1b2c: f94002d6     \tldr\tx22, [x22]",
+      "1bf8: f94002d6     \tldr\tx22, [x22]"
+    ]
+  }
+]
