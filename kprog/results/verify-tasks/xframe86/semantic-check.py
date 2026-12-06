@@ -1,0 +1,48 @@
+import json,random,re,sys,time
+from pathlib import Path
+w=Path('/var/tmp/kprog-worktrees/kprog-xframe86');sys.path[:0]=[str(w/'kprog'),str(w/'kprog/verify')]
+import verifier_shaping as v
+from test_comparison_rematerialize import split_example,snapshot_example
+MASK=(1<<64)-1
+def signed(x):return (x+(1<<63))%(1<<64)-(1<<63)
+def run(text,value):
+ blocks=v.machine_blocks(text.split('body:             |')[1]);keys=list(blocks);n=keys[0];regs=dict.fromkeys(range(11),0);regs[5]=value;memory={1:value}
+ for _ in range(20):
+  target=None
+  for line in blocks[n]['lines']:
+   line=line.strip().replace('killed ','')
+   m=re.fullmatch(r'(STD|STW32) \$[rw](\d+), %stack\.(\d+), 0',line)
+   if m:
+    mask=MASK if m[1]=='STD' else (1<<32)-1;slot=int(m[3]);memory[slot]=memory.get(slot,0)&~mask|regs[int(m[2])]&mask;continue
+   m=re.fullmatch(r'\$([rw])(\d+) = (\w+) (.*)',line)
+   if m:
+    lane,dst,op,args=m.groups();mask=MASK if lane=='r' else (1<<32)-1
+    if op in ('LDD','LDW32'):result=memory[int(re.search(r'%stack\.(\d+)',args)[1])]
+    elif op in ('MOV_ri','MOV_ri_32'):result=int(args)
+    elif op in ('MOV_rr_32','MOV_rr'):result=regs[int(re.search(r'\$[rw](\d+)',args)[1])]
+    else:
+     src,imm=re.fullmatch(r'\$[rw](\d+), (-?\d+)',args).groups();a=regs[int(src)];imm=int(imm)
+     if op=='ADD_ri':result=a+imm
+     elif op=='SRA_ri':result=signed(a)>>imm
+     elif op=='AND_ri_32':result=a&imm
+     else:raise AssertionError(op)
+    regs[int(dst)]=result&mask;continue
+   m=re.fullmatch(r'JSLT_ri \$r(\d+), (-?\d+), %bb\.(\d+)',line)
+   if m and signed(regs[int(m[1])])<int(m[2]):target=int(m[3]);break
+   if line.startswith('RET'):return regs[0]
+  n=target if target is not None else keys[keys.index(n)+1]
+ raise AssertionError('step bound')
+rng=random.Random(86);start=time.time();runs=changes=0
+for case in range(1000):
+ text=split_example() if case%2 else snapshot_example()
+ shift=rng.choice([1,3,7,31,63]);bound=rng.choice([-2147483647,-17,0,1,17,2147483647]);offset=rng.choice([-2147483648,-172,0,172,2147483647])
+ text=text.replace('SRA_ri killed $r5, 3',f'SRA_ri killed $r5, {shift}').replace('JSLT_ri $r5, 17,',f'JSLT_ri $r5, {bound},')
+ if case%3:
+  text=text.replace('STD $r5, %stack.1, 0',f'$r5 = LDD %stack.1, 0\n    $r5 = ADD_ri killed $r5, {offset}')
+ output,records=v.rematerialize_comparison_spills(text);changes+=len(records)
+ for x in [0,1,7,(1<<63)-1,1<<63,MASK,MASK-171,171,rng.getrandbits(64)]:
+  a,b=run(text,x),run(output,x)
+  if a!=b:raise AssertionError((case,x,a,b,records))
+  runs+=1
+report=dict(cfgs=1000,executions=runs,reconstructed_lifetimes=changes,differences=0,seconds=time.time()-start)
+Path('/workspaces/kprog-raw/xframe86/semantic-check.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

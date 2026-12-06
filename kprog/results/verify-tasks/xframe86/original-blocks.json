@@ -1,0 +1,61 @@
+{
+  "192773": [
+    "bb.192773 (%ir-block.323066):",
+    "successors: %bb.192774(0x40000000), %bb.192775(0x40000000)",
+    "liveins: $r1, $w2",
+    "$w3 = MOV_ri_32 1",
+    "STW32 killed $w3, %stack.292, 0",
+    "JSGT_ri $r1, 200, %bb.192775"
+  ],
+  "192774": [
+    "bb.192774 (%ir-block.323066):",
+    "successors: %bb.192775(0x80000000)",
+    "liveins: $r1, $w2",
+    "$w3 = MOV_ri_32 0",
+    "STW32 killed $w3, %stack.292, 0"
+  ],
+  "192823": [
+    "bb.192823 (%ir-block.323066):",
+    "successors: %bb.192824(0x40000000), %bb.192825(0x40000000)",
+    "liveins: $w1, $w3, $w4, $w5, $w7",
+    "STW32 killed $w4, %stack.253, 0",
+    "STW32 killed $w1, %stack.307, 0",
+    "$r9 = LDD %stack.243, 0",
+    "$r9 = ADD_ri killed $r9, 172",
+    "STD $r9, %stack.319, 0",
+    "$r9 = SRA_ri killed $r9, 3",
+    "$w1 = MOV_ri_32 1",
+    "JSLT_ri $r9, 6, %bb.192825"
+  ],
+  "192824": [
+    "bb.192824 (%ir-block.323066):",
+    "successors: %bb.192825(0x80000000)",
+    "liveins: $r9, $w3, $w5, $w7",
+    "$w1 = MOV_ri_32 0"
+  ],
+  "192839": [
+    "bb.192839 (%ir-block.323066):",
+    "successors: %bb.192840(0x40000000), %bb.192841(0x40000000)",
+    "liveins: $r9, $w1, $w3, $w5, $w6, $w7",
+    "STW32 killed $w1, %stack.339, 0",
+    "$w8 = MOV_ri_32 1",
+    "STW32 killed $w8, %stack.312, 0",
+    "JSLT_ri $r9, 13, %bb.192841"
+  ],
+  "192840": [
+    "bb.192840 (%ir-block.323066):",
+    "successors: %bb.192841(0x80000000)",
+    "liveins: $r9, $w3, $w5, $w6, $w7",
+    "$w8 = MOV_ri_32 0",
+    "STW32 killed $w8, %stack.312, 0"
+  ],
+  "192841": [
+    "bb.192841 (%ir-block.323066):",
+    "successors: %bb.192842(0x40000000), %bb.192843(0x40000000)",
+    "liveins: $r9, $w3, $w5, $w6, $w7",
+    "$w1 = COPY killed $w7",
+    "STW32 killed $w5, %stack.303, 0",
+    "$w8 = MOV_ri_32 1",
+    "JSLT_ri $r9, 12, %bb.192843"
+  ]
+}
