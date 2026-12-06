@@ -1,0 +1,190 @@
+{
+  "request": "post-JJoagQ",
+  "retained_source": "5d8324c98e049a00ae456673f9b3b2c090f46cec",
+  "restored_source": "aa107a7731c2376b5136593e2ea1023c89ea6994",
+  "verify_source": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "B_sha256": "ae2a8e0346e3add0e60210a6f2b8a7f0eb1848b21d0f9eb5d5e600efc886e22d",
+  "P_sha256": "e32c7e96a80c4e19eaa0d91d4e869a70cfec2d629060b6e36ca767c2ec274734",
+  "verdict": "refused",
+  "index_key": "02db8711568bb7a94774033cd11a1af869a5a3b38ea9f938c8434aaed0ee89f0",
+  "matching_loads": 1,
+  "processed": 702715,
+  "frame_bytes": 504,
+  "P_pc": "0x2fdc",
+  "first_refusal_B": 33804,
+  "B_disassembly": "\n/workspaces/kprog-raw/atetframe63/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o:\tfile format elf64-bpf\n\nDisassembly of section kprobe/trusted:\n\n0000000000042050 <LBB_END0_4784>:\n   33802:\tr6 += 0x8\n   33803:\tr1 = r6\n   33804:\tr1 ^= -0x1\n   33805:\tr1 >>= 0x3f\n   33806:\tif r1 == 0x0 goto +0x1 <LBB_END0_4785>\n   33807:\tgotol +0x3e17 <LBB_END0_9893>\n\n0000000000042080 <LBB_END0_4785>:\n   33808:\tif r6 s> -0x1 goto +0x13 <LBB_END0_4791>\n\n0000000000042088 <LBB_END0_4786>:\n   33809:\tr7 = 0x0\n   33810:\tr1 = 0x0 ll\n",
+  "P_disassembly": "\n/workspaces/kprog-raw/atetframe63/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.proof.o:\tfile format elf64-littleaarch64\n\nDisassembly of section .text:\n\n0000000000002fc0 <filter_file_type>:\n    2fd0:      \tcmp\tw8, #0x1, lsl #12       // =0x1000\n    2fd4:      \tb.hi\t0x30bc <filter_file_type+0xfc>\n    2fd8:      \tadd\tx8, x1, x8\n    2fdc:      \tadds\tx2, x8, #0x8\n    2fe0:      \tb.pl\t0x2ff8 <filter_file_type+0x38>\n    2fe4:      \ttbz\tx2, #0x3f, 0x301c <filter_file_type+0x5c>\n    2fe8:      \tldrh\tw8, [x2]\n    2fec:      \tldr\tw9, [x0, #0x10]\n    2ff0:      \tcbnz\tw9, 0x3028 <filter_file_type+0x68>\n    2ff4:      \tb\t0x30bc <filter_file_type+0xfc>\n    2ff8:      \tmov\tx19, x0\n    2ffc:      \tadd\tx0, sp, #0xc\n    3000:      \tmov\tw1, #0x2                // =2\n    3004:      \tbl\t0x3004 <filter_file_type+0x44>\n    3008:      \tldrh\tw8, [sp, #0xc]\n",
+  "interpretation": "B33804 complements the addition result and B33805 shifts by 63: this is PL = !N, consumed at B33806. P0x2fe4 then tests the same result bit 63 with TBZ. The V expression is not the cause identified by this instruction sequence.",
+  "representation": "arm64_sim_gpr is a union of ptr/x/w, not an independent numeric shadow. MAP_VALUE helper results write ptr and tag. Materialization supplies numeric bases only for STACK and RETURN.",
+  "source_sha256": {
+    "kprog/arm64/arm64_sim_direct.h": "d368066ad4b8221db3095d0114fdf4112303f229035580156d9cb357fe4d256c",
+    "kprog/arm64/arm64_sim_local_bpf.h": "6804fe1cca829980217f6a3df8314ee82d915bbc39b8eb444f8fe1aeb8162a14",
+    "kprog/formal/generated/arm64_flags.h": "6e19692d7e8af016b99e2f30bb7508fead052e7f903c41171251b17850bf6e93",
+    "kprog/formal/generated/arm64_cond.h": "2b81d2e273495985471ae865136ddd3f4f422067b81789a0a2cce34052617168",
+    "kprog/formal/generated/arm64_branch.h": "55c536d50553aceaf96b61148c8cc2a73f4f4a7506304036dc3cf14ca13ebb39",
+    "kprog/verifier_shaping.py": "b239725d13bb79e76061106bf0cb6d9ba8e84146c060f0ec3e078ba251233ce5"
+  },
+  "numeric_cases": [
+    {
+      "base": "0x0",
+      "offset": 0,
+      "result": "0x8",
+      "N": 0,
+      "PL": 1,
+      "offset_PL": 1
+    },
+    {
+      "base": "0x0",
+      "offset": 1,
+      "result": "0x9",
+      "N": 0,
+      "PL": 1,
+      "offset_PL": 1
+    },
+    {
+      "base": "0x0",
+      "offset": 144,
+      "result": "0x98",
+      "N": 0,
+      "PL": 1,
+      "offset_PL": 1
+    },
+    {
+      "base": "0x0",
+      "offset": 2191,
+      "result": "0x897",
+      "N": 0,
+      "PL": 1,
+      "offset_PL": 1
+    },
+    {
+      "base": "0x0",
+      "offset": 6287,
+      "result": "0x1897",
+      "N": 0,
+      "PL": 1,
+      "offset_PL": 1
+    },
+    {
+      "base": "0x100000000",
+      "offset": 0,
+      "result": "0x100000008",
+      "N": 0,
+      "PL": 1,
+      "offset_PL": 1
+    },
+    {
+      "base": "0x100000000",
+      "offset": 1,
+      "result": "0x100000009",
+      "N": 0,
+      "PL": 1,
+      "offset_PL": 1
+    },
+    {
+      "base": "0x100000000",
+      "offset": 144,
+      "result": "0x100000098",
+      "N": 0,
+      "PL": 1,
+      "offset_PL": 1
+    },
+    {
+      "base": "0x100000000",
+      "offset": 2191,
+      "result": "0x100000897",
+      "N": 0,
+      "PL": 1,
+      "offset_PL": 1
+    },
+    {
+      "base": "0x100000000",
+      "offset": 6287,
+      "result": "0x100001897",
+      "N": 0,
+      "PL": 1,
+      "offset_PL": 1
+    },
+    {
+      "base": "0x7ffffffffffff000",
+      "offset": 0,
+      "result": "0x7ffffffffffff008",
+      "N": 0,
+      "PL": 1,
+      "offset_PL": 1
+    },
+    {
+      "base": "0x7ffffffffffff000",
+      "offset": 1,
+      "result": "0x7ffffffffffff009",
+      "N": 0,
+      "PL": 1,
+      "offset_PL": 1
+    },
+    {
+      "base": "0x7ffffffffffff000",
+      "offset": 144,
+      "result": "0x7ffffffffffff098",
+      "N": 0,
+      "PL": 1,
+      "offset_PL": 1
+    },
+    {
+      "base": "0x7ffffffffffff000",
+      "offset": 2191,
+      "result": "0x7ffffffffffff897",
+      "N": 0,
+      "PL": 1,
+      "offset_PL": 1
+    },
+    {
+      "base": "0x7ffffffffffff000",
+      "offset": 6287,
+      "result": "0x8000000000000897",
+      "N": 1,
+      "PL": 0,
+      "offset_PL": 1
+    },
+    {
+      "base": "0xffff000000000000",
+      "offset": 0,
+      "result": "0xffff000000000008",
+      "N": 1,
+      "PL": 0,
+      "offset_PL": 1
+    },
+    {
+      "base": "0xffff000000000000",
+      "offset": 1,
+      "result": "0xffff000000000009",
+      "N": 1,
+      "PL": 0,
+      "offset_PL": 1
+    },
+    {
+      "base": "0xffff000000000000",
+      "offset": 144,
+      "result": "0xffff000000000098",
+      "N": 1,
+      "PL": 0,
+      "offset_PL": 1
+    },
+    {
+      "base": "0xffff000000000000",
+      "offset": 2191,
+      "result": "0xffff000000000897",
+      "N": 1,
+      "PL": 0,
+      "offset_PL": 1
+    },
+    {
+      "base": "0xffff000000000000",
+      "offset": 6287,
+      "result": "0xffff000000001897",
+      "N": 1,
+      "PL": 0,
+      "offset_PL": 1
+    }
+  ],
+  "measurements": "Retained load only; this analysis performs zero generation, claim and load operations."
+}

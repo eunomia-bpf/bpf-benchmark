@@ -1,0 +1,7 @@
+Candidate aa107a7731 — Retain pointer-cell selection intervals through spill lowering (restored 5d8324c98e; saved and dropped, unlanded).
+Tetragon post-JJoagQ 0/1 -> 0/1; retained frame group 0/16 -> 0/16. Other applications: zero generation and zero loads.
+Retained B at 5d8324c98e: refused B33804, P0x2fdc, 702715 processed, frame504 B; verification source c65d03ba6587a59916d4e33853e8757c12664b10. Index lookup finds its one completed load. No new generation, bsame comparison, claim or load this session.
+Instruction evidence refines the cause: B33804 complement plus B33805 shift computes PL=!N, not V. P0x2fe4 also reads result bit63 with TBZ (B33808 signed comparison, present but not separately reached by recorded check).
+20 arithmetic cases confirm sign-predicate identity; six show offset-only PL differs from full-address PL. Register union has no separate full numeric map-value address. No production edit or landing; task ends at measured-cause condition.
+Next: establish the scalar full-address representation at the defining map-value result, propagate it through addition/spills/reloads and use it for PL and TBZ while retaining the memory pointer. Then regenerate post-JJoagQ, bsame, claim/load changed B once, land on gain before other fourteen.
+Saved /workspaces/kprog-raw/worktrees-saved/kprog-atetframe69-20261206T012719Z; worktree removed. No background PIDs. Blocker: full numeric address representation needed to preserve sign semantics.
