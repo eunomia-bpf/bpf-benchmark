@@ -1,6 +1,7 @@
 import bisect
 import collections
 import csv
+import gzip
 import hashlib
 import json
 import re
@@ -17,22 +18,49 @@ assert not rows.get(65536, 0), 'kernel read failures'
 assert not rows.get(65537, 0), 'index outside counter array'
 assert (R/'preflight.tsv').read_text() == 'B\tvisits\n'
 processed = rows.get(65538, 0)
+raw_counter_sum = sum(counts.values())
+B = Path('/workspaces/kprog-raw/xtetlimit117/gen/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/trusted_x86.bpf.o')
+with B.open('rb') as stream:
+    code = ELFFile(stream).get_section_by_name('kprobe/trusted').data()
+# B0 and B1 are straight-line entry stores and have no branch/call ingress.
+# Each target entry therefore visits them exactly once. The process also
+# performs auxiliary two-instruction loading probes before the target load.
+assert struct.unpack_from('<BBhi', code, 0)[0] == 0x7b
+assert struct.unpack_from('<BBhi', code, 8)[0] == 0x7a
+for i in range(len(code)//8):
+    op, regs, off, imm = struct.unpack_from('<BBhi', code, i*8)
+    if op & 7 in (5, 6) and op & 0xf0 not in (0x80, 0x90):
+        assert i+off+1 not in (0, 1), (i, 'entry branch')
+    if op == 0x85 and regs >> 4 == 1:
+        assert i+imm+1 not in (0, 1), (i, 'entry call')
+assert counts[0] == counts[1] == 3
+auxiliary = {0: counts[0]-1, 1: counts[1]-1}
+counts[0] = counts[1] = 1
+assert raw_counter_sum == processed+sum(auxiliary.values())
 assert sum(counts.values()) == processed == 16777217, (sum(counts.values()), processed)
-# The end of this buffer has terminal statistics; only its last 8 KiB are read.
-with (R/'full-state.log').open('rb') as f:
-    f.seek(-8192, 2)
-    tail = f.read().split(b'\0', 1)[0].decode(errors='replace')
-# The logger may leave zero padding after its final string.
-if 'processed ' not in tail:
-    data = (R/'full-state.log').read_bytes().rstrip(b'\0')
-    tail = data[-8192:].decode(errors='replace')
+terminal_file = R/'terminal.json'
+if not terminal_file.exists():
+    full = R/'full-state.log'
+    compressed = R/'full-state.log.gz'
+    stream = full.open('rb') if full.exists() else gzip.open(compressed, 'rb')
+    terminal_lines = []
+    last_b = None
+    with stream:
+        for raw in stream:
+            m = re.match(rb'^(\d+): \([0-9a-f]{2}\)', raw)
+            if m: last_b = int(m[1])
+            if raw.startswith((b'processed ', b'stack depth ', b'BPF program is too large.', b'verification time ')):
+                terminal_lines.append(raw.decode().strip())
+    terminal_file.write_text(json.dumps(dict(last_logged_B=last_b, lines=terminal_lines), indent=2)+'\n')
+tail = '\n'.join(json.loads(terminal_file.read_text())['lines'])
 match = re.search(r'processed (\d+) insns \(limit (\d+)\) max_states_per_insn (\d+) total_states (\d+) peak_states (\d+) mark_read (\d+)', tail)
 assert match, 'terminal statistics missing'
 fields = ['processed', 'limit', 'max_states_per_insn', 'total_states', 'peak_states', 'mark_read']
 terminal = dict(zip(fields, map(int, match.groups())))
 assert terminal['processed'] == processed
 frame = re.search(r'stack depth ([0-9+]+)', tail)
-terminal['frame_bytes'] = frame[1] if frame else None
+terminal['frame_bytes'] = int(frame[1]) if frame and '+' not in frame[1] else frame[1] if frame else None
+terminal['last_logged_B'] = json.loads(terminal_file.read_text())['last_logged_B']
 records = sorted(mapping['B_to_P'], key=lambda r: r['B'])
 indices = [r['B'] for r in records]
 native_records = [r for r in records if 'P' in r]
@@ -87,7 +115,7 @@ report = dict(request='post-13aOPX', source_commit=mapping['source_commit'],
     B_sha256=mapping['B_sha256'], diagnostic_only=True, indexed_verdict_unchanged=True,
     terminal=terminal, probe='do_check+0xaf, r13=env, *(u32 *)env=insn_idx, edx=insn_processed',
     kernel_read_failures=rows.get(65536, 0), out_of_range_indices=rows.get(65537, 0),
-    total_counter_visits=sum(counts.values()), distinct_B=len(counts),
+    raw_process_counter_visits=raw_counter_sum, auxiliary_entry_visits=auxiliary, total_counter_visits=sum(counts.values()), distinct_B=len(counts),
     scope='All processed visits, including state-cache pruning and final limit increment',
     mapping_method='nearest preceding BTF native record; immediate native records separately counted as direct',
     generated_categories=dict(generated_categories), sites=sites, all_B_counts=counts)
