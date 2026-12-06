@@ -26,7 +26,8 @@ private noncomputable def parts : Parts := by
     let outer ← peel value[1]! ``CC.Stmt.Ssequence 2
     let loop ← peel outer[0]! ``CC.Stmt.Sloop 2
     let index ← peel loop[0]! ``CC.Stmt.Ssequence 2
-    let storeWidth ← peel index[1]! ``CC.Stmt.Ssequence 2
+    let tagIndex ← peel index[1]! ``CC.Stmt.Ssequence 2
+    let storeWidth ← peel tagIndex[1]! ``CC.Stmt.Ssequence 2
     Lean.Elab.Tactic.closeMainGoal `actual_stack_store_address
       (← Lean.Meta.mkAppM ``Parts.mk #[group[0]!,loop[0]!,outer[1]!,storeWidth[1]!])
 
@@ -49,8 +50,9 @@ theorem inner_source : innerBody = .Ssequence
     (.Sset ___a64_stw_index__2 (.Ebinop .Oadd
       (.Ecast (.Econst_long (CC.Integers.Int64.repr 32) CC.tlong) CC.tulong)
       (.Ecast (.Etempvar ___a64_loss_off__1 CC.tlong) CC.tulong) CC.tulong))
-    (.Ssequence (.Sset ___a64_stw_width__2 (.Ecast (.Etempvar ___a64_loss_width__1 CC.tuchar) CC.tuchar))
-      after) := rfl
+    (.Ssequence (.Sset ___a64_stw_tag_index__2 (.Etempvar ___a64_stw_index__2 CC.tulong))
+      (.Ssequence (.Sset ___a64_stw_width__2 (.Ecast (.Etempvar ___a64_loss_width__1 CC.tuchar) CC.tuchar))
+        after)) := rfl
 
 private theorem offset_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (sp : BitVec 64)
     (base : le.get ___a64_mwr_base__1 = some (.Vlong sp))
@@ -77,19 +79,20 @@ private theorem temp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (id 
 
 noncomputable def resultEnv (le : CC.TempEnv) (sp value : BitVec 64) : CC.TempEnv :=
   CC.PTree.set ___a64_stw_width__2 (CC.Val.Vint (8#32))
-    (CC.PTree.set ___a64_stw_index__2 (CC.Val.Vlong ((32#64) + sp))
+    (CC.PTree.set ___a64_stw_tag_index__2 (CC.Val.Vlong ((32#64) + sp))
+      (CC.PTree.set ___a64_stw_index__2 (CC.Val.Vlong ((32#64) + sp))
       (CC.PTree.set ___a64_loss_value__1 (CC.Val.Vlong value)
         (CC.PTree.set ___a64_loss_width__1 (CC.Val.Vint (8#32))
-          (CC.PTree.set ___a64_loss_off__1 (CC.Val.Vlong sp) le))))
+          (CC.PTree.set ___a64_loss_off__1 (CC.Val.Vlong sp) le)))))
 
-/-- Eighteen original STP steps derive signed SP+16, width and numeric value,
-then the stack index and width. No data store or alternative body is replaced. -/
+/-- Twenty-one original STP steps derive signed SP+16, width and numeric value,
+then the stack index, tag index and width. No data store or alternative body is replaced. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (sp value : BitVec 64)
     (base : le.get ___a64_mwr_base__1 = some (.Vlong sp))
     (offset : le.get ___a64_mwr_off__1 = some (.Vlong (16#64)))
     (width : le.get ___a64_l_width__1 = some (.Vint (8#32)))
     (stored : le.get ___a64_mwg_value = some (.Vlong value)) (k : CC.Cont) :
-    InternalRun ge 18 (.State procedure stage k e le memory)
+    InternalRun ge 21 (.State procedure stage k e le memory)
       (.State procedure after (continuation k) e (resultEnv le (sp + (16#64)) value) memory) := by
   have offsetEval := offset_value e le memory sp base offset
   have indexEval (temps : CC.TempEnv) (read : temps.get ___a64_loss_off__1 = some (.Vlong (sp + (16#64)))) :
@@ -110,11 +113,13 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (sp value : Bit
     intro a b c
     rw [CC.PTree.gso ___a64_loss_value__1 ___a64_loss_off__1 _ _ (by decide +kernel),
       CC.PTree.gso ___a64_loss_width__1 ___a64_loss_off__1 _ _ (by decide +kernel),CC.PTree.gss]
-  have lossWidthFrame : ∀ a b c d, (CC.PTree.set ___a64_stw_index__2 d
+  have lossWidthFrame : ∀ a b c d, (CC.PTree.set ___a64_stw_tag_index__2 d
+      (CC.PTree.set ___a64_stw_index__2 d
       (CC.PTree.set ___a64_loss_value__1 c (CC.PTree.set ___a64_loss_width__1 b
-        (CC.PTree.set ___a64_loss_off__1 a le)))).get ___a64_loss_width__1 = some b := by
+        (CC.PTree.set ___a64_loss_off__1 a le))))).get ___a64_loss_width__1 = some b := by
     intro a b c d
-    rw [CC.PTree.gso ___a64_stw_index__2 ___a64_loss_width__1 _ _ (by decide +kernel),
+    rw [CC.PTree.gso ___a64_stw_tag_index__2 ___a64_loss_width__1 _ _ (by decide +kernel),
+      CC.PTree.gso ___a64_stw_index__2 ___a64_loss_width__1 _ _ (by decide +kernel),
       CC.PTree.gso ___a64_loss_value__1 ___a64_loss_width__1 _ _ (by decide +kernel),CC.PTree.gss]
   apply internalRun_of_steps
   all_goals
@@ -125,10 +130,12 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (sp value : Bit
 
 theorem temp_frame (le : CC.TempEnv) (sp value : BitVec 64) (id : CC.Ident)
     (h0 : id ≠ ___a64_loss_off__1) (h1 : id ≠ ___a64_loss_width__1) (h2 : id ≠ ___a64_loss_value__1)
-    (h3 : id ≠ ___a64_stw_index__2) (h4 : id ≠ ___a64_stw_width__2) :
+    (h3 : id ≠ ___a64_stw_index__2) (h4 : id ≠ ___a64_stw_width__2)
+    (h5 : id ≠ ___a64_stw_tag_index__2) :
     (resultEnv le sp value).get id = le.get id := by
   unfold resultEnv
   rw [CC.PTree.gso ___a64_stw_width__2 id _ _ (Ne.symm h4),
+    CC.PTree.gso ___a64_stw_tag_index__2 id _ _ (Ne.symm h5),
     CC.PTree.gso ___a64_stw_index__2 id _ _ (Ne.symm h3),
     CC.PTree.gso ___a64_loss_value__1 id _ _ (Ne.symm h2),
     CC.PTree.gso ___a64_loss_width__1 id _ _ (Ne.symm h1),CC.PTree.gso ___a64_loss_off__1 id _ _ (Ne.symm h0)]
@@ -141,17 +148,20 @@ theorem values (le : CC.TempEnv) (sp value : BitVec 64) :
   refine ⟨?_,?_,?_,?_⟩
   · unfold resultEnv
     rw [CC.PTree.gso ___a64_stw_width__2 ___a64_loss_off__1 _ _ (by decide +kernel),
+      CC.PTree.gso ___a64_stw_tag_index__2 ___a64_loss_off__1 _ _ (by decide +kernel),
       CC.PTree.gso ___a64_stw_index__2 ___a64_loss_off__1 _ _ (by decide +kernel),
       CC.PTree.gso ___a64_loss_value__1 ___a64_loss_off__1 _ _ (by decide +kernel),
       CC.PTree.gso ___a64_loss_width__1 ___a64_loss_off__1 _ _ (by decide +kernel)]
     exact CC.PTree.gss _ _ _
   · unfold resultEnv
-    rw [CC.PTree.gso ___a64_stw_width__2 ___a64_stw_index__2 _ _ (by decide +kernel)]
+    rw [CC.PTree.gso ___a64_stw_width__2 ___a64_stw_index__2 _ _ (by decide +kernel),
+      CC.PTree.gso ___a64_stw_tag_index__2 ___a64_stw_index__2 _ _ (by decide +kernel)]
     exact CC.PTree.gss _ _ _
   · unfold resultEnv
     exact CC.PTree.gss _ _ _
   · unfold resultEnv
     rw [CC.PTree.gso ___a64_stw_width__2 ___a64_loss_value__1 _ _ (by decide +kernel),
+      CC.PTree.gso ___a64_stw_tag_index__2 ___a64_loss_value__1 _ _ (by decide +kernel),
       CC.PTree.gso ___a64_stw_index__2 ___a64_loss_value__1 _ _ (by decide +kernel)]
     exact CC.PTree.gss _ _ _
 
