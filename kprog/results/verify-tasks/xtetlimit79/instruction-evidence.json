@@ -1,0 +1,20 @@
+{
+  "source_commit": "fe349d6a9c07625c03eeddb7ad779a82826c5494",
+  "request": "post-13aOPX",
+  "verdict": "refused",
+  "processed": 16777217,
+  "first_stop_B": 36782,
+  "instruction": "r4 = *(u64 *)(r10 -8)",
+  "frame_bytes": 504,
+  "rounded_combined_frame": 512,
+  "source_record": {
+    "B": 36770,
+    "file": "/var/tmp/kprog-tmp/xtetlimit78/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-cf06c1e99d6bad56557c9b29c7c3a309b6122c1f1a05619a75bb22fdcd0bf0af-2pdgmmq5/generated/trusted_x86.bpf.c",
+    "line": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RBX, X86_RAX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R9, 0), x86_simm(8ULL))) {",
+    "source_line": 16957,
+    "column": 7,
+    "P": "0x21ba"
+  },
+  "mapping_basis": "The nearest preceding BTF line record at B36770 maps the inline 32-bit load to native P0x21ba; B36781 calls probe_read_kernel and B36782 reads the temporary stack word. This is the processing-limit stop, without a semantic error asserted.",
+  "diagnostic_pid": 697491
+}
