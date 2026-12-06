@@ -1,0 +1,32 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+  "app": "tetragon",
+  "retained_source": "8630d602241f5616ae8f996d7c17a8b1ffee0b62",
+  "retained_verdict": "refused",
+  "retained_processed": 2775142,
+  "retained_first_refusal_B": 681589,
+  "native_definition": {
+    "P": "0x4c",
+    "instruction": "ldur w23, [x22, #0x3f]"
+  },
+  "native_comparison": {
+    "P": "0xf0",
+    "instruction": "cmp w23, #0x1"
+  },
+  "retained_path": [
+    "B668359: R2 reloads scalar -112 from fp-448",
+    "B668361: R9 reloads filter_map pointer from fp-304",
+    "B668362: R2 copies R9",
+    "B668366: tag word W3=0 takes the non-4 branch",
+    "B681589: R2 <<= 32 is refused"
+  ],
+  "source_state_at_comparison": {
+    "X23_aliases": false,
+    "X23_maximum": null,
+    "X23_ghost": false
+  },
+  "candidate_source": "be073653d8df42ac1fb7c8886fd2bb14694878b0",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "candidate_status": "generation pending",
+  "new_loads_at_receipt": 0
+}
