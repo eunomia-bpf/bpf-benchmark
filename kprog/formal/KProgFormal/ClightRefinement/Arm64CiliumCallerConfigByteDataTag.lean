@@ -24,27 +24,11 @@ noncomputable def rest : CC.Stmt := by run_tac cache (← `(parts.rest))
 
 theorem source : Arm64CiliumCallerConfigByteDataRoute.tail = .Ssequence choose rest ∧
     choose = .Sloop s_trusted_arm64_arm64_sim_xdp_637 s_trusted_arm64_arm64_sim_xdp_638 := ⟨rfl,rfl⟩
-noncomputable abbrev tagEnv := Arm64CiliumCallerConfigByteDataTagLoop.tagEnv
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
   let a := le.set _t'653 (CC.Val.Vint 0)
   let b := a.set _t'652 (CC.Val.Vint 0)
   let c := b.set _t'651 (CC.Val.Vint 0)
   (c.set ___kprog_a64_md_src__2 (CC.Val.Vint 3)).set ___a64_memory_source__2 (CC.Val.Vint 3)
-
-private theorem temp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (id : CC.Ident) (ty : CC.Ty) :
-    CC.doEvalExpr ge e le memory (.Etempvar id ty) = le.get id := rfl
-
-private theorem bools (memory : CC.Mem) :
-    CC.Cop.boolVal (CC.Val.Vint 0) CC.tint memory = some false ∧
-    CC.Cop.boolVal (CC.Val.Vint 1) CC.tint memory = some true := ⟨rfl,rfl⟩
-
-theorem tag_run (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
-    (binding : e.get ___a64_tag_cells = some (table,CC.tarray (CC.tptr CC.tuchar) 31))
-    (slot : CC.Mem.load .Mint64 memory table 64 = some (CC.Val.Vptr cell 0))
-    (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 6))
-    (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun ge 21 (.State procedure Arm64CiliumCallerConfigByteDataRoute.tag k e le memory)
-      (.State procedure .Sskip k e (tagEnv le cell) memory) := Arm64CiliumCallerConfigByteDataTagLoop.tag_run e memory table cell binding slot stored le k
 
 private theorem frame653 (le : CC.TempEnv) (v : CC.Val) :
     (le.set _t'653 v).get ___a64_memory_tag__2 = le.get ___a64_memory_tag__2 :=

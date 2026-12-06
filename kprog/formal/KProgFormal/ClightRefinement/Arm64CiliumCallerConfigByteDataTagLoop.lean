@@ -2,7 +2,7 @@ import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataRoute
 
 set_option Elab.async false
 
-namespace KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataTagLoop
+namespace KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataTag
 open Arm64CiliumCallerUnit
 open Arm64CiliumCallerLink (procedure)
 open Arm64CiliumCallerLinkedMOVProgram (ge)
@@ -47,7 +47,7 @@ private theorem lt_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
       (.Econst_int (CC.Integers.Int.repr 31) CC.tuint) CC.tint) = some (CC.Val.Vint 1) := by
   simp only [CC.doEvalExpr,read]
   rfl
-private theorem temp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (id : CC.Ident) (ty : CC.Ty) :
+theorem temp_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (id : CC.Ident) (ty : CC.Ty) :
     CC.doEvalExpr ge e le memory (.Etempvar id ty) = le.get id := rfl
 private theorem cast_byte (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (id : CC.Ident)
     (read : le.get id = some (CC.Val.Vint 6)) :
@@ -67,7 +67,7 @@ private theorem cast_tag (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (id : 
 
 private theorem binop_type (op : CC.Binop) (left right : CC.Expr) (ty : CC.Ty) : CC.typeof (.Ebinop op left right ty) = ty := rfl
 private theorem temp_type (id : CC.Ident) (ty : CC.Ty) : CC.typeof (.Etempvar id ty) = ty := rfl
-private theorem bools (memory : CC.Mem) :
+theorem bools (memory : CC.Mem) :
     CC.Cop.boolVal (CC.Val.Vint 0) CC.tint memory = some false ∧
     CC.Cop.boolVal (CC.Val.Vint 1) CC.tint memory = some true := ⟨rfl,rfl⟩
 
@@ -97,4 +97,4 @@ theorem tag_run (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
 
 
-end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataTagLoop
+end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataTag
