@@ -58,12 +58,13 @@ theorem mask_source : mask = .Ssequence
         (.Econst_int (CC.Integers.Int.repr 2) CC.tuint) CC.tint) parts.two
         (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_stw_width CC.tuchar)
           (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint) parts.four
-          (.Ssequence s_trusted_arm64_arm64_sim_xdp_77
-            (.Sset _t'167 (.Ecast (.Etempvar _t'167 CC.tulong) CC.tulong))))))
+          s_trusted_arm64_arm64_sim_xdp_78)))
     (.Sset ___a64_stw_value (.Ebinop .Oand (.Etempvar ___a64_loss_value CC.tulong)
       (.Etempvar _t'167 CC.tulong) CC.tulong)) := rfl
-theorem ones_source : s_trusted_arm64_arm64_sim_xdp_77 = .Ssequence
-    (.Sset _t'167 (.Ecast (.Econst_long (CC.Integers.Int64.repr (-1)) CC.tulong) CC.tulong))
+theorem ones_source : s_trusted_arm64_arm64_sim_xdp_78 = .Ssequence
+    (.Ssequence
+      (.Sset _t'167 (.Ecast (.Econst_long (CC.Integers.Int64.repr (-1)) CC.tulong) CC.tulong))
+      (.Sset _t'167 (.Ecast (.Etempvar _t'167 CC.tulong) CC.tulong)))
     (.Sset _t'167 (.Ecast (.Etempvar _t'167 CC.tulong) CC.tulong)) := rfl
 theorem action_source : action = .Ssequence
     (.Ssequence
@@ -73,14 +74,14 @@ theorem action_source : action = .Ssequence
           (.Ebinop .Oand (.Ecast (.Etempvar ___a64_stw_index CC.tulong) CC.tuint)
             (.Econst_int (CC.Integers.Int.repr 7) CC.tuint) CC.tuint)
           (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint)
-          (.Ssequence s_trusted_arm64_arm64_sim_xdp_78
-            (.Sset _t'168 (.Ecast (.Etempvar _t'168 CC.tint) CC.tbool))) parts.unaligned) parts.narrow)
+          s_trusted_arm64_arm64_sim_xdp_79 parts.unaligned) parts.narrow)
       (.Sifthenelse (.Etempvar _t'168 CC.tint)
         (.Sset _t'169 (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tuint))
         parts.otherAction))
     (.Sset ___a64_stw_action (.Ecast (.Ecast (.Etempvar _t'169 CC.tuint) CC.tuchar) CC.tuchar)) := rfl
-theorem one_source : s_trusted_arm64_arm64_sim_xdp_78 =
-    .Sset _t'168 (.Ecast (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tint) := rfl
+theorem one_source : s_trusted_arm64_arm64_sim_xdp_79 = .Ssequence
+    (.Sset _t'168 (.Ecast (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tint))
+    (.Sset _t'168 (.Ecast (.Etempvar _t'168 CC.tint) CC.tbool)) := rfl
 theorem choice_source : choice = .Sifthenelse
     (.Ebinop .Oeq (.Etempvar ___a64_stw_action CC.tuchar)
       (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint)
@@ -257,7 +258,7 @@ theorem write_and_advance {m before : CC.Mem} (header : Storage m) (value : BitV
     (resultEnv le value) reachedIndex (values le value).1 k
   exact ⟨result,routed.trans written⟩
 
-/-- Actual address95 + original mask/action31 + real word store3 =129.
+/-- Actual address92 + original mask/action31 + real word store3 =126.
 The supplied post-provider SP=-32 and incoming width8 remain explicit; no
 provider purity, tag completion or native whole-state refinement is inferred. -/
 theorem advance {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
@@ -272,7 +273,7 @@ theorem advance {m supplied : CC.Mem} {locals : Locals m} {base : BitVec 64}
     (tag : CC.Mem.load .Mint8unsigned supplied (tagCells.block ⟨30,by decide⟩) 0 = some (.Vint (10#32)))
     (le : CC.TempEnv) (width : le.get ___a64_l_width = some (.Vint (8#32))) (k : CC.Cont) :
     ∃ result : Arm64CiliumCallerMemoryWriterWord.Store (before := cache.after) header base,
-      InternalRun ge 123
+      InternalRun ge 126
         (.State procedure .Sskip (Arm64CiliumCallerReturnOutcomes.groupCont k) (allocation m).1
           (Arm64CiliumCallerReturnOutcomes.resultEnv
             (Arm64CiliumCallerReturnOutcomes.reachedEnv wordCells tagCells le) base) cache.after)
