@@ -1,0 +1,10 @@
+Restrict arm64 operand provenance refinements to actual inputs
+
+Pure destination definitions replace their old payload and tag. Exclude
+those definitions when emitting input type facts, retaining aliased source
+operands, memory bases and indexes, and read-modify-write insertions. The
+native operations and their output tags remain unchanged. The measured
+post-BZEDvA source contained 254 refinements on overwritten destinations.
+
+Design: kprog/docs/design.md step 2: simulator 在编译期针对这份数据做特化.
+Refinement placement precedes the standard static checker.

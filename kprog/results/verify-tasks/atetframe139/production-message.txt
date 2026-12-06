@@ -1,0 +1,9 @@
+Compact destination-local arm64 tag words to their used width
+
+Each selected metadata word holds at most eight four-bit tags. Store it
+in 32 bits while preserving its destination group, sibling nibbles, all
+tag values and scalar invalidation. Form update masks in the selected
+word branch. Native payload cells retain their original representation.
+
+Design: kprog/docs/design.md step 2: simulator 在编译期针对这份数据做特化.
+This representation change precedes the standard static checker.

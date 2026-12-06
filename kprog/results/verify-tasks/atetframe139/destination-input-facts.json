@@ -1,0 +1,312 @@
+{
+  "total": 254,
+  "by_opcode": {
+    "adrp": 11,
+    "ldr": 20,
+    "cset": 6,
+    "mov": 155,
+    "ldp": 35,
+    "add": 6,
+    "csel": 16,
+    "ldrb": 3,
+    "sub": 1,
+    "ldrh": 1
+  },
+  "examples": [
+    {
+      "P": "0x24",
+      "op": "adrp",
+      "register": "ARM64_X0",
+      "proof": [
+        "context"
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X0)] = ARM64_SIM_TAG_ABI;"
+      ]
+    },
+    {
+      "P": "0x44",
+      "op": "adrp",
+      "register": "ARM64_X0",
+      "proof": [
+        "value",
+        48,
+        25632,
+        0,
+        0,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X0)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x1a0",
+      "op": "ldr",
+      "register": "ARM64_X8",
+      "proof": [
+        "value",
+        48,
+        25632,
+        0,
+        2047,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X8)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x308",
+      "op": "cset",
+      "register": "ARM64_X0",
+      "proof": [
+        "value",
+        88,
+        4096,
+        0,
+        1023,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X0)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x448",
+      "op": "ldr",
+      "register": "ARM64_X19",
+      "proof": [
+        "context"
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X19)] = ARM64_SIM_TAG_ABI;"
+      ]
+    },
+    {
+      "P": "0x488",
+      "op": "mov",
+      "register": "ARM64_X19",
+      "proof": [
+        "context"
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X19)] = ARM64_SIM_TAG_ABI;"
+      ]
+    },
+    {
+      "P": "0x49c",
+      "op": "mov",
+      "register": "ARM64_X0",
+      "proof": [
+        "value",
+        88,
+        4096,
+        0,
+        1023,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X0)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x4a0",
+      "op": "ldp",
+      "register": "ARM64_X19",
+      "proof": [
+        "value",
+        88,
+        4096,
+        0,
+        1023,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X19)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x4f0",
+      "op": "mov",
+      "register": "ARM64_X0",
+      "proof": [
+        "value",
+        88,
+        4096,
+        0,
+        1023,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X0)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x518",
+      "op": "mov",
+      "register": "ARM64_X0",
+      "proof": [
+        "value",
+        88,
+        4096,
+        0,
+        1023,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X0)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x530",
+      "op": "ldr",
+      "register": "ARM64_X0",
+      "proof": [
+        "value",
+        88,
+        4096,
+        0,
+        1023,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X0)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x54c",
+      "op": "ldr",
+      "register": "ARM64_X0",
+      "proof": [
+        "value",
+        88,
+        4096,
+        0,
+        1023,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X0)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x568",
+      "op": "mov",
+      "register": "ARM64_X0",
+      "proof": [
+        "value",
+        88,
+        4096,
+        0,
+        1023,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X0)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x598",
+      "op": "ldp",
+      "register": "ARM64_X19",
+      "proof": [
+        "value",
+        88,
+        4096,
+        0,
+        1023,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X19)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x5a8",
+      "op": "mov",
+      "register": "ARM64_X0",
+      "proof": [
+        "value",
+        88,
+        4096,
+        0,
+        1023,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X0)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x6fc",
+      "op": "add",
+      "register": "ARM64_X1",
+      "proof": [
+        "value",
+        48,
+        25632,
+        144,
+        2191,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X1)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x774",
+      "op": "mov",
+      "register": "ARM64_X19",
+      "proof": [
+        "context"
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X19)] = ARM64_SIM_TAG_ABI;"
+      ]
+    },
+    {
+      "P": "0x778",
+      "op": "mov",
+      "register": "ARM64_X20",
+      "proof": [
+        "value",
+        48,
+        25632,
+        0,
+        0,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X20)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x77c",
+      "op": "mov",
+      "register": "ARM64_X21",
+      "proof": [
+        "value",
+        88,
+        4096,
+        0,
+        0,
+        true
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X21)] = ARM64_SIM_TAG_MAP_VALUE;"
+      ]
+    },
+    {
+      "P": "0x7d4",
+      "op": "ldp",
+      "register": "ARM64_X19",
+      "proof": [
+        "context"
+      ],
+      "emitted": [
+        "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X19)] = ARM64_SIM_TAG_ABI;"
+      ]
+    }
+  ]
+}
