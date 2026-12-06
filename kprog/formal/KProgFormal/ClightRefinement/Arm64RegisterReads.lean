@@ -157,7 +157,9 @@ private theorem gpr_executes (world : CC.CGenv) (layout : GprLayout world)
       CC.createUndefTemps, CC.PTree.gso, CC.doEvalExpr, CC.lvalOfField,
       CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
       layout.entry, layout.cell, layout.cells, layout.tags, layout.payload,
-      CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
+      CC.Cop.semBinaryOperation, CC.Cop.semSub, CC.Cop.classifySub, CC.Cop.semMul,
+    CC.Integers.Int.sub, CC.Integers.MI.sub, CC.Integers.Int.mul, CC.Integers.MI.mul,
+    CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
       CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semAdd, CC.Cop.classifyAdd,
       CC.Cop.semAddPtrInt, CC.Cop.ptrofsOfInt, index_offset, cast,
       CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.castIntLong,
@@ -219,7 +221,9 @@ theorem gpr_tag_bound (world : CC.CGenv) (layout : GprLayout world) (i : Fin 31)
         CC.createUndefTemps, CC.PTree.gso, CC.doEvalExpr, CC.lvalOfField,
         CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
         layout.entry, layout.cell, layout.cells, layout.tags, layout.payload,
-        CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
+        CC.Cop.semBinaryOperation, CC.Cop.semSub, CC.Cop.classifySub, CC.Cop.semMul,
+    CC.Integers.Int.sub, CC.Integers.MI.sub, CC.Integers.Int.mul, CC.Integers.MI.mul,
+    CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
         CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semAdd, CC.Cop.classifyAdd,
         CC.Cop.semAddPtrInt, CC.Cop.ptrofsOfInt, index_offset, cast,
         CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.castIntLong,
@@ -371,7 +375,9 @@ private theorem sp_executes (pointers : Bool) (b sb : CC.Block)
       CC.doAllocVariables, CC.bindParameterTemps, CC.createUndefTemps, CC.PTree.gso,
       CC.doEvalExpr, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv,
       CC.removeAttributes, CC.tattr, CC.accessMode, layouts.1, sp_offset,
-      CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
+      CC.Cop.semBinaryOperation, CC.Cop.semSub, CC.Cop.classifySub, CC.Cop.semMul,
+    CC.Integers.Int.sub, CC.Integers.MI.sub, CC.Integers.Int.mul, CC.Integers.MI.mul,
+    CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
       CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast,
       CC.Cop.castIntInt, CC.Cop.castIntLong, CC.Cop.boolVal, CC.Cop.classifyBool,
       CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse,
@@ -394,7 +400,9 @@ theorem sp_tag_executes (entry : CC.Val) (m : CC.Mem) (k : CC.Cont) :
     Arm64Program.f_kprog_arm64_program_tag, CC.doAllocVariables, CC.bindParameterTemps,
     CC.createUndefTemps, CC.PTree.gso, CC.doEvalExpr, CC.typeof, CC.typeconv,
     CC.removeAttributes, CC.tattr,
-    CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
+    CC.Cop.semBinaryOperation, CC.Cop.semSub, CC.Cop.classifySub, CC.Cop.semMul,
+    CC.Integers.Int.sub, CC.Integers.MI.sub, CC.Integers.Int.mul, CC.Integers.MI.mul,
+    CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
     CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast,
     CC.Cop.castIntInt, CC.Cop.castIntLong, CC.Cop.boolVal, CC.Cop.classifyBool,
     CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse,
@@ -635,7 +643,9 @@ theorem gpr_read_prefix_bound (world : CC.CGenv) (layout : GprLayout world) (i :
     CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
     layout.entry, layout.cell, layout.cells, layout.tags, layout.payload,
     CC.Cop.semUnaryOperation, CC.Cop.semNeg, CC.Cop.classifyNeg,
-    CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
+    CC.Cop.semBinaryOperation, CC.Cop.semSub, CC.Cop.classifySub, CC.Cop.semMul,
+    CC.Integers.Int.sub, CC.Integers.MI.sub, CC.Integers.Int.mul, CC.Integers.MI.mul,
+    CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
     CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semAdd, CC.Cop.classifyAdd,
     CC.Cop.semAddPtrInt, CC.Cop.ptrofsOfInt, index_offset, cast,
     CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.castIntLong,
@@ -673,6 +683,10 @@ theorem gpr_read_prefix (i : Fin 31) (b cb vb tb kb : CC.Block)
   gpr_read_prefix_bound ge program_layout i b cb vb tb kb ofs co vo to ko m k value tag
     cells cellSlot tags tagSlot cell kind valueCast
 
+private theorem materialize_pair_nonzero (tag : BitVec 8) (hs : tag ≠ 4) (hr : tag ≠ 10) :
+    (tag.setWidth 32 - (4#32)) * (tag.setWidth 32 - (10#32)) ≠ (0#32) := by
+  bv_decide
+
 private theorem read_return_type : readHandler.fn_return = CC.tulong := rfl
 
 private theorem read_inert_tail_bound (world : CC.CGenv) (m : CC.Mem) (k : CC.Cont) (le : CC.TempEnv)
@@ -681,15 +695,16 @@ private theorem read_inert_tail_bound (world : CC.CGenv) (m : CC.Mem) (k : CC.Co
     (tagRead : le.get Arm64Program.___a64_read_tag = some (.Vint (tag.setWidth 32)))
     (hs : tag ≠ 4) (hr : tag ≠ 10)
     (valueCast : CC.Cop.semCast value CC.tulong CC.tulong m = some value) :
-    steps world 18 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) =
+    steps world 20 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) =
       some (CC.E0, .Returnstate value (CC.callCont k) m) ∧
-    InternalPath world 18 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) := by
+    InternalPath world 20 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) := by
   have notStack : tag.setWidth 32 ≠ (4#32) := by
     intro h; apply hs
     simpa using congrArg (fun x : BitVec 32 => x.setWidth 8) h
   have notReturn : tag.setWidth 32 ≠ (10#32) := by
     intro h; apply hr
     simpa using congrArg (fun x : BitVec 32 => x.setWidth 8) h
+  have pairNonzero := materialize_pair_nonzero tag hs hr
   have empty : (CC.PTree.empty : CC.Env).elements = [] := rfl
   simp only [CC.Cop.semCast, CC.Cop.classifyCast, CC.tulong, CC.Archi.ptr64,
     ↓reduceIte] at valueCast
@@ -697,7 +712,9 @@ private theorem read_inert_tail_bound (world : CC.CGenv) (m : CC.Mem) (k : CC.Co
     step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if,
     step_return, read_return_type, CC.PTree.gso, CC.doEvalExpr, CC.typeof,
     CC.typeconv, CC.removeAttributes, CC.tattr,
-    CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
+    CC.Cop.semBinaryOperation, CC.Cop.semSub, CC.Cop.classifySub, CC.Cop.semMul,
+    CC.Integers.Int.sub, CC.Integers.MI.sub, CC.Integers.Int.mul, CC.Integers.MI.mul,
+    CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
     CC.Cop.classifyBinarith, CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast,
     CC.Cop.castIntInt, CC.Cop.boolVal, CC.Cop.classifyBool,
     CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.cmpu, CC.Integers.MI.cmpu,
@@ -706,11 +723,11 @@ private theorem read_inert_tail_bound (world : CC.CGenv) (m : CC.Mem) (k : CC.Co
     CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, read_tag_mask,
     CC.tuchar, CC.tint, CC.tuint, CC.tulong, CC.Archi.ptr64,
     CC.blocksOfEnv, CC.Mem.freeList, CC.emptyEnv, CC.E0, CC.Eapp,
-    valueRead, tagRead, valueCast, notStack, notReturn, empty]
+    valueRead, tagRead, valueCast, notStack, notReturn, empty, pairNonzero]
 
 
 /-- The complete exported combined reader returns the same scalar or bound
-pointer for every non-relative tag. It executes 74 internal transitions and
+pointer for every non-relative tag. It executes 76 internal transitions and
 preserves all memory, without any cache/provider premise. -/
 theorem gpr_read_nonrelative_bound (world : CC.CGenv) (layout : GprLayout world) (addresses : Arm64Registers.PointerOrigins)
     (frontier b : CC.Block) (ofs : CC.Integers.Ptrofs) (i : Fin 31)
@@ -719,7 +736,7 @@ theorem gpr_read_nonrelative_bound (world : CC.CGenv) (layout : GprLayout world)
       some (value, .Vint (tag.setWidth 32)))
     (represented : Arm64Registers.ValueRep addresses value raw)
     (notStack : tag ≠ 4) (notReturn : tag ≠ 10) :
-    InternalRun world 74 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
+    InternalRun world 76 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
       [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k m)
       (.Returnstate value (CC.callCont k) m) := by
   have valueCast : CC.Cop.semCast value CC.tulong CC.tulong m = some value := by
@@ -752,7 +769,7 @@ theorem gpr_read_nonrelative (addresses : Arm64Registers.PointerOrigins)
       some (value, .Vint (tag.setWidth 32)))
     (represented : Arm64Registers.ValueRep addresses value raw)
     (notStack : tag ≠ 4) (notReturn : tag ≠ 10) :
-    InternalRun ge 74 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
+    InternalRun ge 76 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
       [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k m)
       (.Returnstate value (CC.callCont k) m) :=
   gpr_read_nonrelative_bound ge program_layout addresses frontier b ofs i m k value raw tag
@@ -826,6 +843,8 @@ private theorem borrowed_loads {frontier : CC.Block} {chunk : CC.Chunk} {m : CC.
   obtain ⟨block, offset, rfl, _, actual⟩ := Arm64EntryMemory.load_pointer cell
   exact ⟨block, offset, header, actual⟩
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 1200000 in
 private theorem read_warm_tail_stack_bound (world : CC.CGenv) (layout : StackLayout world) (b vb bb : CC.Block)
     (ofs vo bo : CC.Integers.Ptrofs) (m : CC.Mem) (k : CC.Cont) (le : CC.TempEnv)
     (value base : BitVec 64) (valid : BitVec 8) (nonzero : valid ≠ 0)
@@ -839,10 +858,10 @@ private theorem read_warm_tail_stack_bound (world : CC.CGenv) (layout : StackLay
     (baseHeader : CC.Mem.loadv CC.Mptr m (.Vptr b (CC.Integers.Ptrofs.add ofs
       (CC.Integers.Ptrofs.repr 16))) = some (.Vptr bb bo))
     (baseRead : CC.Mem.loadv .Mint64 m (.Vptr bb bo) = some (.Vlong base)) :
-    steps world 36
+    steps world 40
       (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) =
       some (CC.E0, .Returnstate (.Vlong (value + base)) (CC.callCont k) m) ∧
-    InternalPath world 36
+    InternalPath world 40
       (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) := by
   have widened : valid.setWidth 32 ≠ (0#32) := by
     intro h; apply nonzero
@@ -857,7 +876,9 @@ private theorem read_warm_tail_stack_bound (world : CC.CGenv) (layout : StackLay
       CC.doEvalExpr, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv,
       CC.removeAttributes, CC.tattr, CC.accessMode, layout.entry, layout.valid, layout.base,
       CC.Cop.semUnaryOperation, CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool,
-      CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp,
+      CC.Cop.semBinaryOperation, CC.Cop.semSub, CC.Cop.classifySub, CC.Cop.semMul,
+    CC.Integers.Int.sub, CC.Integers.MI.sub, CC.Integers.Int.mul, CC.Integers.MI.mul,
+    CC.Cop.semCmp, CC.Cop.classifyCmp,
       CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
       CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
       CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
@@ -882,14 +903,16 @@ private theorem read_warm_tail_stack (b vb bb : CC.Block)
     (baseHeader : CC.Mem.loadv CC.Mptr m (.Vptr b (CC.Integers.Ptrofs.add ofs
       (CC.Integers.Ptrofs.repr 16))) = some (.Vptr bb bo))
     (baseRead : CC.Mem.loadv .Mint64 m (.Vptr bb bo) = some (.Vlong base)) :
-    steps ge 36
+    steps ge 40
       (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) =
       some (CC.E0, .Returnstate (.Vlong (value + base)) (CC.callCont k) m) ∧
-    InternalPath ge 36
+    InternalPath ge 40
       (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) :=
   read_warm_tail_stack_bound ge program_stack_layout b vb bb ofs vo bo m k le value base valid nonzero
     entryRead valueRead tagRead validHeader validRead baseHeader baseRead
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 1200000 in
 private theorem read_warm_tail_return (b vb bb : CC.Block)
     (ofs vo bo : CC.Integers.Ptrofs) (m : CC.Mem) (k : CC.Cont) (le : CC.TempEnv)
     (value base : BitVec 64) (valid : BitVec 8) (nonzero : valid ≠ 0)
@@ -903,10 +926,10 @@ private theorem read_warm_tail_return (b vb bb : CC.Block)
     (baseHeader : CC.Mem.loadv CC.Mptr m (.Vptr b (CC.Integers.Ptrofs.add ofs
       (CC.Integers.Ptrofs.repr 24))) = some (.Vptr bb bo))
     (baseRead : CC.Mem.loadv .Mint64 m (.Vptr bb bo) = some (.Vlong base)) :
-    steps ge 37
+    steps ge 41
       (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) =
       some (CC.E0, .Returnstate (.Vlong (value + base)) (CC.callCont k) m) ∧
-    InternalPath ge 37
+    InternalPath ge 41
       (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) := by
   have widened : valid.setWidth 32 ≠ (0#32) := by
     intro h; apply nonzero
@@ -923,7 +946,9 @@ private theorem read_warm_tail_return (b vb bb : CC.Block)
       CC.doEvalExpr, CC.lvalOfField, CC.doDerefLoc, CC.typeof, CC.typeconv,
       CC.removeAttributes, CC.tattr, CC.accessMode, layouts.1, offsets.1, offsets.2,
       CC.Cop.semUnaryOperation, CC.Cop.semNotbool, CC.Cop.boolVal, CC.Cop.classifyBool,
-      CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp,
+      CC.Cop.semBinaryOperation, CC.Cop.semSub, CC.Cop.classifySub, CC.Cop.semMul,
+    CC.Integers.Int.sub, CC.Integers.MI.sub, CC.Integers.Int.mul, CC.Integers.MI.mul,
+    CC.Cop.semCmp, CC.Cop.classifyCmp,
       CC.Cop.semAdd, CC.Cop.classifyAdd, CC.Cop.semBinarith, CC.Cop.classifyBinarith,
       CC.Cop.binarithType, CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
       CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
@@ -948,10 +973,10 @@ private theorem read_warm_tail (returns : Bool) (b vb bb : CC.Block)
     (baseHeader : CC.Mem.loadv CC.Mptr m (.Vptr b (CC.Integers.Ptrofs.add ofs
       (CC.Integers.Ptrofs.repr (if returns then 24 else 16)))) = some (.Vptr bb bo))
     (baseRead : CC.Mem.loadv .Mint64 m (.Vptr bb bo) = some (.Vlong base)) :
-    steps ge (if returns then 37 else 36)
+    steps ge (if returns then 41 else 40)
       (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) =
       some (CC.E0, .Returnstate (.Vlong (value + base)) (CC.callCont k) m) ∧
-    InternalPath ge (if returns then 37 else 36)
+    InternalPath ge (if returns then 41 else 40)
       (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) := by
   cases returns
   · exact read_warm_tail_stack b vb bb ofs vo bo m k le value base valid nonzero
@@ -967,7 +992,7 @@ private theorem warm_entry_finishes (returns : Bool) (frontier b : CC.Block)
     (tagRead : le.get Arm64Program.___a64_read_tag =
       some (.Vint (if returns then 10#32 else 4#32)))
     (cache : WarmEntryCache returns frontier m (.Vptr b ofs) base) :
-    InternalRun ge (if returns then 37 else 36)
+    InternalRun ge (if returns then 41 else 40)
       (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m)
       (.Returnstate (.Vlong (value + base)) (CC.callCont k) m) := by
   obtain ⟨valid, nz, validObserved, baseObserved⟩ := cache
@@ -989,7 +1014,7 @@ theorem gpr_read_stack_bound (world : CC.CGenv) (gprLayout : GprLayout world)
     (observed : Arm64EntryMemory.gpr frontier m (.Vptr b ofs) i.val =
       some (.Vlong value, .Vint ((4#8).setWidth 32)))
     (cache : WarmEntryCache false frontier m (.Vptr b ofs) base) :
-    InternalRun world 92
+    InternalRun world 96
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
         [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k m)
       (.Returnstate (.Vlong (value + base)) (CC.callCont k) m) := by
@@ -1027,15 +1052,15 @@ theorem gpr_read_stack_bound (world : CC.CGenv) (gprLayout : GprLayout world)
 
 
 /-- The complete actual combined reader materializes a relative GPR word
-through its selected borrowed warm cache. STACK takes 92 transitions and RETURN
-93. All header/cell loads are imported Clight loads; the entire memory is kept. -/
+through its selected borrowed warm cache. STACK takes 96 transitions and RETURN
+97. All header/cell loads are imported Clight loads; the entire memory is kept. -/
 theorem gpr_read_warm (returns : Bool) (frontier b : CC.Block)
     (ofs : CC.Integers.Ptrofs) (i : Fin 31) (m : CC.Mem) (k : CC.Cont)
     (value base : BitVec 64)
     (observed : Arm64EntryMemory.gpr frontier m (.Vptr b ofs) i.val =
       some (.Vlong value, .Vint ((if returns then 10#8 else 4#8).setWidth 32)))
     (cache : WarmEntryCache returns frontier m (.Vptr b ofs) base) :
-    InternalRun ge (if returns then 93 else 92)
+    InternalRun ge (if returns then 97 else 96)
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
         [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k m)
       (.Returnstate (.Vlong (value + base)) (CC.callCont k) m) := by
@@ -1078,7 +1103,7 @@ theorem gpr_read_materializes (addresses : Arm64Registers.PointerOrigins)
     (stack : tag = 4 → WarmEntryCache false frontier m (.Vptr b ofs) origins.stack)
     (ret : tag = 10 → WarmEntryCache true frontier m (.Vptr b ofs) origins.returnAddress) :
     ∃ result,
-      InternalRun ge (if tag = 4 then 92 else if tag = 10 then 93 else 74)
+      InternalRun ge (if tag = 4 then 96 else if tag = 10 then 97 else 76)
         (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
           [.Vptr b ofs, .Vlong (BitVec.ofNat 64 i.val)] k m)
         (.Returnstate result (CC.callCont k) m) ∧
@@ -1156,7 +1181,9 @@ theorem sp_read_prefix_bound (world : CC.CGenv) (layout : StackLayout world) (b 
     readTemps, spReadTemps, CC.PTree.gso, CC.doEvalExpr, CC.lvalOfField, CC.doDerefLoc,
     CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode, layout.entry, layout.sp,
     CC.Cop.semUnaryOperation, CC.Cop.semNeg, CC.Cop.classifyNeg,
-    CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
+    CC.Cop.semBinaryOperation, CC.Cop.semSub, CC.Cop.classifySub, CC.Cop.semMul,
+    CC.Integers.Int.sub, CC.Integers.MI.sub, CC.Integers.Int.mul, CC.Integers.MI.mul,
+    CC.Cop.semCmp, CC.Cop.classifyCmp, CC.Cop.semBinarith,
     CC.Cop.classifyBinarith, CC.Cop.binarithType,
     CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.castIntLong,
     CC.Cop.boolVal, CC.Cop.classifyBool, CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse,
@@ -1189,7 +1216,7 @@ theorem sp_read_warm_bound (world : CC.CGenv) (layout : StackLayout world)
     (observed : Arm64EntryMemory.borrowed frontier .Mint64 m (.Vptr b ofs) Arm64Program._sp =
       some (.Vlong offset))
     (cache : WarmEntryCache false frontier m (.Vptr b ofs) base) :
-    InternalRun world 72 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
+    InternalRun world 76 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
       [.Vptr b ofs, .Vlong (32#64)] k m)
       (.Returnstate (.Vlong (offset + base)) (CC.callCont k) m) := by
   obtain ⟨sb, so, header, cell⟩ := borrowed_loads observed
@@ -1221,7 +1248,7 @@ theorem sp_read_warm (frontier b : CC.Block) (ofs : CC.Integers.Ptrofs)
     (observed : Arm64EntryMemory.borrowed frontier .Mint64 m (.Vptr b ofs) Arm64Program._sp =
       some (.Vlong offset))
     (cache : WarmEntryCache false frontier m (.Vptr b ofs) base) :
-    InternalRun ge 72 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
+    InternalRun ge 76 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
       [.Vptr b ofs, .Vlong (32#64)] k m)
       (.Returnstate (.Vlong (offset + base)) (CC.callCont k) m) :=
   sp_read_warm_bound ge program_stack_layout frontier b ofs m k offset base observed cache
@@ -1295,8 +1322,10 @@ private def unpackColdParts (returns : Bool) : Option CacheColdParts := do
   let (body, _) ← loopParts readParts.materialize
   let (_, rest) ← sequenceParts body
   let (_, rest) ← sequenceParts rest
+  let (_, rest) ← sequenceParts rest
   let (branch, result) ← sequenceParts rest
-  let (stack, rest) ← branchParts branch
+  let (relative, _) ← branchParts branch
+  let (stack, rest) ← branchParts relative
   let selected ← if returns then do
     let (ret, _) ← branchParts rest
     pure ret
@@ -1319,8 +1348,8 @@ private def stackColdParts : CacheColdParts := by
     Lean.Elab.Tactic.closeMainGoal `stack_cold_parts value
 
 private def stackColdTemps (le : CC.TempEnv) (value : BitVec 64) (valid : CC.Val) : CC.TempEnv :=
-  (((le.set Arm64Program.___a64_mat_value (.Vlong value)).set
-    Arm64Program.___a64_mat_tag (.Vint (4#32))).set Arm64Program._t'11 valid).set
+  ((((le.set Arm64Program.___a64_mat_value (.Vlong value)).set
+    Arm64Program.___a64_mat_tag (.Vint (4#32))).set Arm64Program.___a64_mat_pair (.Vint (0#32))).set Arm64Program._t'11 valid).set
     Arm64Program._t'12 (.Vint (0#32))
 
 private def stackInputContinuation (le : CC.TempEnv) (value : BitVec 64)
@@ -1339,8 +1368,8 @@ private def returnColdParts : CacheColdParts := by
     Lean.Elab.Tactic.closeMainGoal `return_cold_parts value
 
 private def returnColdTemps (le : CC.TempEnv) (value : BitVec 64) (valid : CC.Val) : CC.TempEnv :=
-  (((le.set Arm64Program.___a64_mat_value (.Vlong value)).set
-    Arm64Program.___a64_mat_tag (.Vint (10#32))).set Arm64Program._t'6 valid).set
+  ((((le.set Arm64Program.___a64_mat_value (.Vlong value)).set
+    Arm64Program.___a64_mat_tag (.Vint (10#32))).set Arm64Program.___a64_mat_pair (.Vint (0#32))).set Arm64Program._t'6 valid).set
     Arm64Program._t'7 (.Vint (0#32))
 
 private def returnInputContinuation (le : CC.TempEnv) (value : BitVec 64)
@@ -1351,6 +1380,8 @@ private def returnInputContinuation (le : CC.TempEnv) (value : BitVec 64)
       (.Kloop1 p.cacheBody .Sbreak (.Kseq p.add (.Kseq p.result
         (.Kloop1 p.materializeBody .Sbreak (readCont k))))))))
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 1200000 in
 /-- The cold STACK branch reaches the actual native-input external boundary.
 It retains the exact pending stores and both enclosing loops. -/
 theorem stack_read_cold_prefix_bound (world : CC.CGenv) (layout : StackLayout world) (inputBlock : CC.Block)
@@ -1363,18 +1394,21 @@ theorem stack_read_cold_prefix_bound (world : CC.CGenv) (layout : StackLayout wo
     (header : CC.Mem.loadv CC.Mptr m (.Vptr b (CC.Integers.Ptrofs.add ofs
       (CC.Integers.Ptrofs.repr 48))) = some (.Vptr vb vo))
     (cold : CC.Mem.loadv .Mint8unsigned m (.Vptr vb vo) = some (.Vint (0#32))) :
-    steps world 22 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) =
+    steps world 26 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) =
       some (CC.E0, .Callstate Arm64OriginCache.inputFunction [.Vint (1#32)]
         (stackInputContinuation le value (.Vptr vb vo) k) m) ∧
-    InternalPath world 22 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) := by
+    InternalPath world 26 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) := by
   simp only [CC.Mptr, CC.Archi.ptr64, ↓reduceIte] at header
   simp +decide [steps, InternalPath, InternalState, readParts, readCont,
     step_seq, step_loop, step_skip_seq, step_skip_loop, step_break_loop, step_set, step_if,
     CC.doStep, Arm64Program.s_kprog_arm64_program_read_0,
+    Arm64Program.s_kprog_arm64_program_read_1,
     CC.doEvalExpr, CC.doEvalLvalue, CC.doEvalExprlist, CC.lvalOfField, CC.lvalOfVar,
     CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
     layout.entry, layout.valid, CC.Cop.semUnaryOperation, CC.Cop.semNotbool,
-    CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp,
+    CC.Cop.semBinaryOperation, CC.Cop.semSub, CC.Cop.classifySub, CC.Cop.semMul,
+    CC.Integers.Int.sub, CC.Integers.MI.sub, CC.Integers.Int.mul, CC.Integers.MI.mul,
+    CC.Cop.semCmp, CC.Cop.classifyCmp,
     CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
     CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.boolVal, CC.Cop.classifyBool,
     CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
@@ -1395,10 +1429,10 @@ theorem stack_read_cold_prefix (b vb : CC.Block) (ofs vo : CC.Integers.Ptrofs)
     (header : CC.Mem.loadv CC.Mptr m (.Vptr b (CC.Integers.Ptrofs.add ofs
       (CC.Integers.Ptrofs.repr 48))) = some (.Vptr vb vo))
     (cold : CC.Mem.loadv .Mint8unsigned m (.Vptr vb vo) = some (.Vint (0#32))) :
-    steps ge 22 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) =
+    steps ge 26 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) =
       some (CC.E0, .Callstate Arm64OriginCache.inputFunction [.Vint (1#32)]
         (stackInputContinuation le value (.Vptr vb vo) k) m) ∧
-    InternalPath ge 22 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) :=
+    InternalPath ge 26 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) :=
   stack_read_cold_prefix_bound ge program_stack_layout (CC.Positive.ofNat 64) program_input_binding b vb ofs vo m k le value entryRead valueRead tagRead header cold
 
 private theorem field_store_distinct (frontier b wb : CC.Block) (ofs : CC.Integers.Ptrofs)
@@ -1506,7 +1540,8 @@ private theorem stack_read_cold_suffix_bound (world : CC.CGenv) (layout : StackL
       (.Returnstate (.Vlong base) (stackInputContinuation le value oldValid k) supplied) := by
   have empty : (CC.PTree.empty : CC.Env).elements = [] := rfl
   simp only [CC.Mptr, CC.Archi.ptr64, ↓reduceIte] at baseHeader validHeader baseHeaderAfter
-  simp +decide [Arm64Program.s_kprog_arm64_program_read_1, steps, InternalPath, InternalState, CC.doStep, read_return_type,
+  simp +decide [Arm64Program.s_kprog_arm64_program_read_1,
+    Arm64Program.s_kprog_arm64_program_read_2, Arm64Program.s_kprog_arm64_program_read_3, steps, InternalPath, InternalState, CC.doStep, read_return_type,
     stackInputContinuation, stackColdTemps, stackColdParts, readParts, readCont,
     CC.setOpttemp, CC.PTree.gso, CC.doEvalExpr, CC.doEvalLvalue, CC.doDerefLoc,
     CC.doAssignLoc, CC.lvalOfField, CC.typeof, CC.accessMode, layout.entry, layout.valid, layout.base,
@@ -1759,10 +1794,10 @@ theorem return_read_cold_prefix (b vb : CC.Block) (ofs vo : CC.Integers.Ptrofs)
     (header : CC.Mem.loadv CC.Mptr m (.Vptr b (CC.Integers.Ptrofs.add ofs
       (CC.Integers.Ptrofs.repr 56))) = some (.Vptr vb vo))
     (cold : CC.Mem.loadv .Mint8unsigned m (.Vptr vb vo) = some (.Vint (0#32))) :
-    steps ge 23 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) =
+    steps ge 27 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) =
       some (CC.E0, .Callstate Arm64OriginCache.inputFunction [.Vint (3#32)]
         (returnInputContinuation le value (.Vptr vb vo) k) m) ∧
-    InternalPath ge 23 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) := by
+    InternalPath ge 27 (.State readHandler readParts.materialize (readCont k) CC.emptyEnv le m) := by
   have offsets := cache_offsets true
   simp only [Bool.false_eq_true, ↓reduceIte] at offsets
   simp only [CC.Mptr, CC.Archi.ptr64, ↓reduceIte] at header
@@ -1772,7 +1807,9 @@ theorem return_read_cold_prefix (b vb : CC.Block) (ofs vo : CC.Integers.Ptrofs)
     CC.doEvalExpr, CC.doEvalLvalue, CC.doEvalExprlist, CC.lvalOfField, CC.lvalOfVar,
     CC.doDerefLoc, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr, CC.accessMode,
     layouts.1, offsets.1, CC.Cop.semUnaryOperation, CC.Cop.semNotbool,
-    CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp,
+    CC.Cop.semBinaryOperation, CC.Cop.semSub, CC.Cop.classifySub, CC.Cop.semMul,
+    CC.Integers.Int.sub, CC.Integers.MI.sub, CC.Integers.Int.mul, CC.Integers.MI.mul,
+    CC.Cop.semCmp, CC.Cop.classifyCmp,
     CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
     CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Cop.boolVal, CC.Cop.classifyBool,
     CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.Integers.Int.eq, CC.Integers.MI.eq,
