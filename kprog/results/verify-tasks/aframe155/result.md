@@ -1,0 +1,17 @@
+aframe155: completed packed stack-tag update verdict
+
+Request: arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY (Tracee).
+
+The predecessor completed the measured lowering, generation, executable-bytecode comparison, first load and index update before this session. Candidate bfd07bc8baa3bdee75de1d8d7beb624db4c3841b (Separate arm64 copy-tail tags into eight-slot metadata groups) remains saved and unlanded. Its B was refused: 16,777,217 processed instructions, first refusal B11031, stack 456 bytes. The retained B at b87596916c7ca29a0f4a55df44a4125b9e694a9b remains refused: 16,777,217 processed instructions, first refusal B9785, stack 424 bytes. Each verdict stays with its own source and B.
+
+Measured P sources: P0x3310 sets x11=sp+104; P0x3314 reads a halfword through x2+w9; P0x3318 writes it through x11+w9. Captured w9 values 0,8,16,24,32 select source-frame offsets 104,112,120,128,136 (words 13..17). B9784 has five lane masks. At B9787, the incoming packed word has slot-2 tag 11 on 197 visits and tag 0 on 87 visits. B9788..9789 have eight outgoing packed values combining that alternative with destination tags in slots 13..15. The direct native slot-2 stores are listed in measured-summary.json; the capture does not identify which store reaches each visit. This measured local distinction does not account for the complete global processing count.
+
+The candidate divides metadata into eight-slot groups, keeping independent return and word-9 tags and preserving tag values and native memory operations. Its recorded unit checks passed 51,200 updates, 2,560,000 sibling checks and 50 bit-test cases. Generation returned 0 under its 6 GiB process limit; the executable B comparison was different (26,703 to 27,425 instruction slots). Claim exit 1 reserved the first load. The indexed verdict was added at 2026-12-06T06:02:48Z. Read-only lookup in this session reports match=true, matching_loads=1, verdict=refused. Verification source: bfd07bc8baa3bdee75de1d8d7beb624db4c3841b.
+
+Tracee named cohort before: 0 accepted / 1 refused; after: 0 accepted / 1 refused. Other applications: zero generations and zero loads; their counts remain with the coordinator census. This session performed zero generations, zero claims, zero loads and zero diagnostic captures.
+
+The refused candidate was saved and dropped at /workspaces/kprog-raw/worktrees-saved/kprog-aframe154-20261206T060248Z. Its committed source remains available by hash. The inspection worktree aframe155 was created through wt.sh and dropped without edits. Server PID 567346 and predecessor upload server PID 581445 have exited. No task worktree or pending background job remains. No production change landed; the named request did not gain.
+
+Exact next step: use the retained candidate object /workspaces/kprog-raw/aframe154/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o and its artifacts.json to map B11031 to its native P instruction and lowering operation. If state distinctions need measurement, take the candidate B's first diagnostic capture; keep the b87596916c diagnostic and both indexed refusals. Select any further lowering from that evidence in a fresh short-lived task worktree. The current measured-update step is complete with its recorded cause and first candidate verdict; acceptance remains unresolved at the processing limit.
+
+Raw outputs: /workspaces/kprog-raw/aframe154/. Diagnostic data: /workspaces/kprog-raw/aframe153/. Candidate source commit bfd07bc8ba and prior receipt 9a579bcc9b remain retained.
