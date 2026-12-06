@@ -9,7 +9,7 @@ open Arm64CiliumCallerLinkedMOVProgram (ge)
 
 private structure Parts where
   data : CC.Stmt
-  writeFault : CC.Stmt
+  after : CC.Stmt
   mainBody : CC.Stmt
   copyFault : CC.Stmt
   faultBody : CC.Stmt
@@ -24,128 +24,83 @@ private noncomputable def parts : Parts := by
     let copy ← peel original ``CC.Cont.Kseq 2
     let loop ← peel copy[1]! ``CC.Cont.Kloop1 3
     let next ← peel loop[2]! ``CC.Cont.Kseq 2
-    let body ← peel next[0]! ``CC.Stmt.Ssequence 2
+    let value ← peel next[0]! ``CC.Stmt.Ssequence 2
+    let preserve ← peel value[1]! ``CC.Stmt.Ssequence 2
+    let tag ← peel preserve[1]! ``CC.Stmt.Ssequence 2
+    let body ← peel tag[1]! ``CC.Stmt.Ssequence 2
     let choose ← peel body[0]! ``CC.Stmt.Sifthenelse 3
-    let fault ← peel choose[1]! ``CC.Stmt.Ssequence 2
     let main ← peel next[1]! ``CC.Cont.Kloop1 3
     Lean.Elab.Tactic.closeMainGoal `actual_byte_fault_exit_parts
-      (← Lean.Meta.mkAppM ``Parts.mk #[body[1]!,fault[0]!,main[0]!,copy[0]!,loop[0]!,next[0]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[choose[1]!,body[1]!,main[0]!,copy[0]!,loop[0]!,next[0]!])
 private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_byte_fault_exit_part (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
 noncomputable def data : CC.Stmt := by run_tac cache (← `(parts.data))
-noncomputable def writeFault : CC.Stmt := by run_tac cache (← `(parts.writeFault))
+private noncomputable def after : CC.Stmt := by run_tac cache (← `(parts.after))
 private noncomputable def mainBody : CC.Stmt := by run_tac cache (← `(parts.mainBody))
 private noncomputable def copyFault : CC.Stmt := by run_tac cache (← `(parts.copyFault))
 private noncomputable def faultBody : CC.Stmt := by run_tac cache (← `(parts.faultBody))
 private noncomputable def mainTail : CC.Stmt := by run_tac cache (← `(parts.mainTail))
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
-  .Kloop1 mainBody .Sbreak (Arm64CiliumCallerConfigBytePrefix.continuation k)
-noncomputable def faultContinuation (k : CC.Cont) : CC.Cont :=
-  .Kseq .Sbreak (.Kseq data (continuation k))
-noncomputable def resultEnv (le : CC.TempEnv) (cell : CC.Block) (answer : BitVec 64) : CC.TempEnv :=
-  (Arm64CiliumCallerConfigByteInput.resultEnv le cell answer).set ___a64_load_fault
-    (CC.Val.Vint (if answer = (0#64) then 0 else 1))
+  .Kseq after (.Kloop1 mainBody .Sbreak (Arm64CiliumCallerConfigBytePrefix.continuation k))
+noncomputable def resultEnv (le : CC.TempEnv) (cell word target : CC.Block) : CC.TempEnv :=
+  let a := (Arm64CiliumCallerConfigByteInput.resultEnv le cell word target).set ___a64_load_fault (CC.Val.Vint 0)
+  let b := a.set ___a64_load_value (CC.Val.Vlong 0)
+  let c := b.set ___a64_load_preserve (CC.Val.Vlong 0)
+  c.set ___a64_load_tag (CC.Val.Vint 0)
 
 private theorem continuation_source (k : CC.Cont) :
     Arm64CiliumCallerConfigBytePrefix.checkContinuation k =
-      .Kseq copyFault (.Kloop1 faultBody .Sbreak (.Kseq mainTail (continuation k))) := rfl
+      .Kseq copyFault (.Kloop1 faultBody .Sbreak (.Kseq mainTail
+        (.Kloop1 mainBody .Sbreak (Arm64CiliumCallerConfigBytePrefix.continuation k)))) := rfl
+private theorem tail_source : mainTail =
+    .Ssequence (.Sset ___a64_load_value (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tint) CC.tulong))
+      (.Ssequence (.Sset ___a64_load_preserve (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tint) CC.tulong))
+        (.Ssequence (.Sset ___a64_load_tag (.Ecast (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tuchar))
+          (.Ssequence (.Sifthenelse (.Eunop .Onotbool (.Etempvar ___a64_load_fault CC.tint) CC.tint)
+            data .Sskip) after))) := rfl
 private theorem copy_source : copyFault =
     .Sset ___a64_load_fault (.Etempvar ___a64_fault_result__1 CC.tint) := rfl
-private theorem tail_source : mainTail =
-    .Ssequence (.Sifthenelse (.Etempvar ___a64_load_fault CC.tint)
-      (.Ssequence writeFault .Sbreak) .Sskip) data := rfl
 
-private theorem copy_value (e : CC.Env) (le : CC.TempEnv) (cell : CC.Block)
-    (memory : CC.Mem) (answer : BitVec 64) :
-    CC.doEvalExpr ge e (Arm64CiliumCallerConfigByteInput.resultEnv le cell answer) memory
-      (.Etempvar ___a64_fault_result__1 CC.tint) =
-      some (CC.Val.Vint (if answer = (0#64) then 0 else 1)) := by
-  simp only [CC.doEvalExpr,Arm64CiliumCallerConfigByteInput.resultEnv,CC.PTree.gss]
-
-private theorem choose_value (le : CC.TempEnv) (cell : CC.Block)
-    (answer : BitVec 64) :
-    (resultEnv le cell answer).get ___a64_load_fault =
-      some (CC.Val.Vint (if answer = (0#64) then 0 else 1)) := CC.PTree.gss _ _ _
-private theorem bool_int (memory : CC.Mem) :
+private theorem bools (memory : CC.Mem) :
     CC.Cop.boolVal (CC.Val.Vint 0) CC.tint memory = some false ∧
     CC.Cop.boolVal (CC.Val.Vint 1) CC.tint memory = some true := ⟨rfl,rfl⟩
 
-private theorem reach (e : CC.Env) (le : CC.TempEnv) (cell : CC.Block) (k : CC.Cont)
-    (memory : CC.Mem) (answer : BitVec 64) :
-    InternalRun ge 6
-      (.State procedure .Sskip (Arm64CiliumCallerConfigBytePrefix.checkContinuation k) e
-        (Arm64CiliumCallerConfigByteInput.resultEnv le cell answer) memory)
-      (.State procedure (.Sifthenelse (.Etempvar ___a64_load_fault CC.tint)
-        (.Ssequence writeFault .Sbreak) .Sskip) (.Kseq data (continuation k)) e
-        (resultEnv le cell answer) memory) := by
-  let start := Arm64CiliumCallerConfigByteInput.resultEnv le cell answer
-  let finish := resultEnv le cell answer
-  let outer := CC.Cont.Kseq mainTail (continuation k)
-  let loop := CC.Cont.Kloop1 faultBody .Sbreak outer
-  rw [continuation_source]
-  refine InternalRun.step (mid := .State procedure copyFault loop e start memory)
-    trivial (CC.doStep_sound _ _ _ _ rfl) ?_
-  refine InternalRun.step (mid := .State procedure .Sskip loop e finish memory)
-    trivial ?_ ?_
-  · apply CC.doStep_sound
-    rw [copy_source]
-    simp only [CC.doStep,start,copy_value e le cell memory answer]
-    rfl
-  refine InternalRun.step (mid := .State procedure .Sbreak
-    (.Kloop2 faultBody .Sbreak outer) e finish memory)
-    trivial (CC.doStep_sound _ _ _ _ rfl) ?_
-  refine InternalRun.step (mid := .State procedure .Sskip outer e finish memory)
-    trivial (CC.doStep_sound _ _ _ _ rfl) ?_
-  refine InternalRun.step (mid := .State procedure mainTail (continuation k) e finish memory)
-    trivial (CC.doStep_sound _ _ _ _ rfl) ?_
-  rw [tail_source]
-  exact InternalRun.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
+private theorem guard_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
+    (read : le.get ___a64_load_fault = some (CC.Val.Vint 0)) :
+    CC.doEvalExpr ge e le memory
+      (.Eunop .Onotbool (.Etempvar ___a64_load_fault CC.tint) CC.tint) = some (CC.Val.Vint 1) := by
+  simp only [CC.doEvalExpr,read]
+  rfl
 
-private theorem skip_next (f : CC.Function) (statement : CC.Stmt) (k : CC.Cont)
-    (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
-    InternalRun ge 1 (.State f .Sskip (.Kseq statement k) e le memory)
-      (.State f statement k e le memory) :=
-  .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
-private theorem sequence_next (f : CC.Function) (a b : CC.Stmt) (k : CC.Cont)
-    (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
-    InternalRun ge 1 (.State f (.Ssequence a b) k e le memory)
-      (.State f a (.Kseq b k) e le memory) :=
-  .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
-
-/-- The actual post-provider loop exit copies the derived fault bit and reaches
-EITHER the unchanged byte-load body OR the original fault writer. The returned
-heap is arbitrary in both cases. -/
-theorem execute (e : CC.Env) (le : CC.TempEnv) (cell : CC.Block) (k : CC.Cont)
-    (supplied : CC.Mem) (answer : BitVec 64) :
-    InternalRun ge 8
+/-- Copy the reached pointer-path fault flag, initialize the actual load temporaries,
+and enter the guarded byte-load body on the same memory. -/
+theorem execute (e : CC.Env) (le : CC.TempEnv) (cell word target : CC.Block) (k : CC.Cont)
+    (memory : CC.Mem) :
+    InternalRun ge 16
       (.State procedure .Sskip (Arm64CiliumCallerConfigBytePrefix.checkContinuation k) e
-        (Arm64CiliumCallerConfigByteInput.resultEnv le cell answer) supplied)
-      (if answer = (0#64) then
-        .State procedure data (continuation k) e (resultEnv le cell answer) supplied
-       else
-        .State procedure writeFault (faultContinuation k) e (resultEnv le cell answer) supplied) := by
-  have beginning := reach e le cell k supplied answer
-  refine beginning.trans (m := 2) ?_
-  by_cases zero : answer = (0#64)
-  · rw [if_pos zero]
-    have read : (resultEnv le cell answer).get ___a64_load_fault = some (CC.Val.Vint 0) := by
-      simpa only [if_pos zero] using choose_value le cell answer
-    refine InternalRun.step (mid := .State procedure .Sskip (.Kseq data (continuation k)) e
-      (resultEnv le cell answer) supplied) trivial ?_ ?_
-    · apply CC.doStep_sound
-      simp only [CC.doStep,CC.doEvalExpr,read,CC.typeof,(bool_int supplied).1]
-      rfl
-    exact skip_next procedure data (continuation k) e (resultEnv le cell answer) supplied
-  · rw [if_neg zero]
-    have read : (resultEnv le cell answer).get ___a64_load_fault = some (CC.Val.Vint 1) := by
-      simpa only [if_neg zero] using choose_value le cell answer
-    refine InternalRun.step (mid := .State procedure (.Ssequence writeFault .Sbreak)
-      (.Kseq data (continuation k)) e (resultEnv le cell answer) supplied) trivial ?_ ?_
-    · apply CC.doStep_sound
-      simp only [CC.doStep,CC.doEvalExpr,read,CC.typeof,(bool_int supplied).2]
-      rfl
-    exact sequence_next procedure writeFault .Sbreak (.Kseq data (continuation k)) e
-      (resultEnv le cell answer) supplied
+        (Arm64CiliumCallerConfigByteInput.resultEnv le cell word target) memory)
+      (.State procedure data (continuation k) e (resultEnv le cell word target) memory) := by
+  run_tac do
+    for _ in [:15] do
+      Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
+      Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
+      Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
+      Lean.Elab.Tactic.evalTactic (← `(tactic|
+        simp only [continuation_source,copy_source,tail_source,
+          CC.doStep,guard_value,CC.doEvalExpr,CC.typeof,Arm64CiliumCallerConfigByteInput.resultEnv,
+          CC.PTree.gss,CC.PTree.gso,ite_true,ite_false,Bool.false_eq_true,
+          (bools $(Lean.mkIdent `memory)).1,(bools $(Lean.mkIdent `memory)).2] <;> rfl))
+  have read : (resultEnv le cell word target).get ___a64_load_fault = some (CC.Val.Vint 0) := by
+    unfold resultEnv
+    rw [CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_load_tag ≠ ___a64_load_fault),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_load_preserve ≠ ___a64_load_fault),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_load_value ≠ ___a64_load_fault)]
+    exact CC.PTree.gss _ _ _
+  refine InternalRun.step (mid := .State procedure data (continuation k) e (resultEnv le cell word target) memory)
+    trivial ?_ (.refl _)
+  apply CC.Step.ifthenelse (v1 := CC.Val.Vint 1) (b := true)
+  · exact CC.doEvalExpr_sound _ _ _ _ _ _ (guard_value e _ memory read)
+  · rfl
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteFaultExit
