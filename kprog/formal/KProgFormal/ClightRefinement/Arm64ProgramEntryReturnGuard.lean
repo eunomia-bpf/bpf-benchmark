@@ -38,7 +38,7 @@ def perform : CC.Stmt := by run_tac cachePart (← `(parts.perform))
 theorem source : Arm64ProgramEntryReturnRaw.tail = .Ssequence (.Ssequence guard choose) fallback := rfl
 theorem guard_source : guard = .Ssequence readLR condition := rfl
 theorem read_source : readLR = .Sset Arm64ProgramFixture._t'156 (.Evar Arm64ProgramFixture.___a64_lr CC.tulong) := rfl
-theorem perform_source : perform = Arm64ProgramFixture.s_arm64_execute_compile_60 := rfl
+theorem perform_source : perform = Arm64ProgramFixture.s_arm64_execute_compile_69 := rfl
 
 def cont (k : CC.Cont) : CC.Cont := .Kseq fallback (Arm64ProgramEntryReturnRaw.outerCont k)
 def temps (le : CC.TempEnv) : CC.TempEnv :=
