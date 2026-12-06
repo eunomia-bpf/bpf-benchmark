@@ -1,0 +1,92 @@
+commit b2812cfb46533c978b5c50658a8fe45058d11511
+Author:     Yunwei 123 <yunwei356@gmail.com>
+AuthorDate: Sun Dec 6 05:11:34 2026 +0000
+Commit:     Yunwei 123 <yunwei356@gmail.com>
+CommitDate: Sun Dec 6 05:11:34 2026 +0000
+
+    Lower private packed-tag writes directly to byte stores
+    
+    Follows kprog/docs/design.md: 用 eBPF C 写一个目标 ISA 的忠实解释器。针对某个具体目标程序特化,把解释器坍缩成 straight-line eBPF,交给 stock eBPF verifier 做它平常那套安全分析。 Retain initialized packed words and original masked reads; direct byte writes preserve their memory values without scratch allocation. Evidence: xlsframe58 eight byte-offset equivalence proofs.
+
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 1d156e8097..c5a2e46a86 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -315,3 +315,4 @@ kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/xlimit45/wordguard/in
+ kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/cparm15/instruction-evidence.json: measured byte-copy induction and exact source bound	cparm15
+ kprog/verifier_range_shaping.h	2026-12-06	/workspaces/kprog-raw/cparm15/instruction-evidence.json: measured byte-copy induction and exact source bound	cparm15
+ kprog/arm64/arm64_sim_local_bpf.h	2026-12-06	/workspaces/kprog-raw/cparm15/instruction-evidence.json: measured byte-copy induction and exact source bound	cparm15
++kprog/x86/packed_tag_cells.py	2026-12-06	/workspaces/kprog-raw/xlsframe58/byte-store-proof.json: eight byte-offset equivalence queries unsat; deepest frame scratch pairs	xlsframe59
+diff --git a/kprog/x86/packed_tag_cells.py b/kprog/x86/packed_tag_cells.py
+new file mode 100644
+index 0000000000..33e170079f
+--- /dev/null
++++ b/kprog/x86/packed_tag_cells.py
+@@ -0,0 +1,67 @@
++"""Pack private byte cells without a read/modify/write scratch register."""
++import re
++
++
++def pack_tag_cells(document, cells):
++    """Keep word initialization and masked reads; lower writes to byte stores.
++
++    Cells must be private scalar byte slots after lifetime coloring. Each
++    initialized word contains eight cells in the little-endian BPF layout.
++    """
++    head, body = document.split('body:             |', 1)
++    cells = sorted(set(cells))
++    if not cells:
++        return document, dict(stores=0, loads=0, words=[], location={})
++    next_slot = max(map(int, re.findall(r'id: (\d+)', head))) + 1
++    words = list(range(next_slot, next_slot + (len(cells) + 7) // 8))
++    location = {slot: (words[i // 8], i % 8) for i, slot in enumerate(cells)}
++    declaration = re.compile(
++        r'^  - \{ id: (\d+),[^\n]*type: spill-slot,[^\n]*\n'
++        r'(?:[^\n]*\n)*?[^\n]*\}\n', re.M)
++    found = {int(m[1]): m[0] for m in declaration.finditer(head)}
++    for slot in cells:
++        if not re.search(r'size: 1, alignment: 1,', found[slot]):
++            raise ValueError('Expected private byte slot ' + str(slot))
++    head = declaration.sub(lambda m: '' if int(m[1]) in location else m[0], head)
++    end = list(declaration.finditer(head))[-1].end()
++    extra = ''.join(
++        "  - { id: %d, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n"
++        "      stack-id: default, callee-saved-register: '', callee-saved-restored: true,\n"
++        "      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }\n"
++        % slot for slot in words)
++    head = head[:end] + extra + head[end:]
++    access = re.compile(
++        r'\s*(?:STB32 (?:killed )?\$w(\d+), %stack\.(\d+), 0|'
++        r'(?:dead )?\$w(\d+) = LDB32 %stack\.(\d+), 0)'
++        r'(?:, debug-location !\d+)?(?: :: .*)?')
++    out = []
++    initialized = False
++    stores = loads = 0
++    for line in body.splitlines():
++        if not initialized and re.match(r'    (?:\$|(?:ST|J|CALL|ADJ))', line):
++            out.extend(f'    STD_imm 0, %stack.{slot}, 0' for slot in words)
++            initialized = True
++        m = access.fullmatch(line)
++        selected = set(map(int, re.findall(r'%stack\.(\d+)', line))) & location.keys()
++        if not selected:
++            out.append(line)
++            continue
++        if not m:
++            raise ValueError('Unsupported private byte access: ' + line.strip())
++        word, byte = location[int(m[2] or m[4])]
++        if m[1] is not None:
++            # Store truncation is exactly the original low-byte mask/insert.
++            out.append(f'    STB32 $w{m[1]}, %stack.{word}, {byte}')
++            stores += 1
++        else:
++            reg = m[3]
++            out.append(f'    $r{reg} = LDD %stack.{word}, 0')
++            if byte:
++                out.append(f'    $r{reg} = SRL_ri $r{reg}, {byte * 8}')
++            out.append(f'    $w{reg} = AND_ri_32 $w{reg}, 255')
++            loads += 1
++    if not initialized:
++        raise ValueError('Missing entry instruction for packed-word initialization')
++    return head + 'body:             |' + '\n'.join(out) + '\n', dict(
++        stores=stores, loads=loads, words=words, location=location,
++        initialized=initialized, scratch=[])
