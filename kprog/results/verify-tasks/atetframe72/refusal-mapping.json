@@ -1,0 +1,29 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+  "source_commit": "704b3db24cca60f5cea064abc8949bd97cef8f3c",
+  "B": 290402,
+  "verdict": "refused",
+  "processed": 56311,
+  "stack_depth_reported": 488,
+  "instruction": {
+    "code": "0x7b",
+    "dst": 10,
+    "src": 6,
+    "offset": -520,
+    "immediate": 0
+  },
+  "mapping": {
+    "B": 289971,
+    "file": "/var/tmp/kprog-tmp/atetframe70/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-f33f09a4b1c71837b2111e886cc7665bdc1ee680f93bc21ec269b7b0fb8f57fe-4f_ueuau/generated/trusted_arm64.bpf.c",
+    "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+    "line": 15191
+  },
+  "next_mapping_B": 292946,
+  "object": "/workspaces/kprog-raw/atetframe70/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+  "log": "/workspaces/kprog-raw/atetframe70/results/atetframe70-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz",
+  "native_P": "0x1470",
+  "native_instruction": "bl bpf_map_lookup_elem",
+  "source_mapping_check": "Re-rendered source from retained proof object with candidate generator; line 15191 matches the BTF call macro.",
+  "direct_fp_min_offset": -528,
+  "direct_fp_below_minus_512_count": 1578
+}

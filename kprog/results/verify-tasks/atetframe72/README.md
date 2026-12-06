@@ -1,0 +1,15 @@
+# atetframe72: arm64 frame refusal at native helper call
+
+Request `post-BZEDvA` (Tetragon `generic_kprobe_filter_arg`, run `arm64_qemu_corpus_19700101_000003_665543`) has B generated at candidate `704b3db24cca60f5cea064abc8949bd97cef8f3c`. The predecessor compared it with the retained atetframe66 object using `bsame.py`: different. Its reserved claim received one stock-checker load, recorded as refused by the shared verdict index at 2026-12-06T01:43:57Z. The load used verification source `c65d03ba6587a59916d4e33853e8757c12664b10`. This continuation read the comparison, indexed verdict and retained log; it made zero claims, generations or loads.
+
+The first refusal is B290402 after 56,311 processed instructions; reported stack depth is 488. The instruction is `*(u64 *)(r10 -520) = r6`. BTF maps B289971 through B292945 to generated source line 15191, `ARM64_SIM_BPF_CALL_bpf_map_lookup_elem()`. Re-rendering source from the retained native proof object with the candidate generator matches that line and identifies native P0x1470 (`bl bpf_map_lookup_elem`). `source-mapping.txt` records the label, native instruction and call macro. The retained instruction trace is in `refusal-path.txt`.
+
+The predecessor's preliminary placement check reported a 504-byte frame. The emitted object's direct frame accesses reach fp-528, with 1,578 direct accesses below fp-512 across the program. B290402 reaches fp-520 on the recorded path. These observations identify a final frame-allocation overflow; they do not establish a source semantic error. `refusal-mapping.json` and `frame-access-summary.json` retain the instruction evidence.
+
+Retained acceptance counts: Tetragon named request 0/1 before and 0/1 after; Tetragon frame group 0/16 before and 0/16 after. The other fifteen requests received zero generation and zero loads. Other applications received zero generation and zero loads; their retained verdicts stay recorded with their generating source.
+
+Candidate `704b3db24c` remains unlanded. Worktree `atetframe70` was saved and dropped at 2026-12-06T01:47:45Z. All ten candidate commits are listed in `candidate-commits.txt`, with patches under `/workspaces/kprog-raw/worktrees-saved/kprog-atetframe70-20261206T014745Z/`. Transfer server PID 241359 was stopped after checking its exact command line and completed collection. No background jobs remain for this step.
+
+Next step: restore the saved candidate chain in one fresh task worktree, reproduce final frame placement from the retained candidate MIR and trace the frame objects assigned fp-520/fp-528 around P0x1470. Adjust final spill placement within the existing typed-storage representation, preserving branch-selector intervals and pointer spills; check final emitted frame offsets before generating a changed B. Compare the new B with the retained 704b3db24c object, claim and load only a changed B once. Process the other fifteen requests only after a gaining candidate lands.
+
+Raw evidence: `/workspaces/kprog-raw/atetframe70/` and `/workspaces/kprog-raw/atetframe72/`. The new refusal remains indexed alongside the earlier candidate verdicts.
