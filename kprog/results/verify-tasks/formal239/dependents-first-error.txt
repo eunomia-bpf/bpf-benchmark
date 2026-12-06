@@ -1,0 +1,18 @@
+error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePrefix.lean:124:4: Tactic `apply` failed: could not unify the conclusion of `fun f optid a al k e le m =>
+  CC.Step.call f optid a al k e le m [CC.tuchar] CC.tuchar CC.cc_default (CC.Val.Vptr b 0)`
+  CC.Step ?m.255 ?m.256 (CC.State.State ?f (CC.Stmt.Scall ?optid ?a ?al) ?k ?e ?le ?m) CC.E0
+    (CC.State.Callstate ?fd ?vargs (CC.Cont.Kcall ?optid ?f ?e ?le ?k) ?m)
+with the goal
+  CC.Step2 ge
+    (CC.State.State procedure widthCall
+      (CC.Cont.Kseq setWidth (CC.Cont.Kseq main (CC.Cont.Kloop1 body CC.Stmt.Sbreak (CC.Cont.Kseq rest k)))) e le
+      memory)
+    CC.E0
+    (CC.State.Callstate (CC.FunDef.Internal f_arm64_width_effective) [CC.Val.Vint 1]
+      (CC.Cont.Kcall (some _t'630) procedure e le (CC.Cont.Kseq setWidth (CC.Cont.Kseq main (continuation k)))) memory)
+
+Note: The full type of `fun f optid a al k e le m =>
+  CC.Step.call f optid a al k e le m [CC.tuchar] CC.tuchar CC.cc_default (CC.Val.Vptr b 0)` is
+  ∀ (f : CC.Function) (optid : Option CC.Ident) (a : CC.Expr) (al : List CC.Expr) (k : CC.Cont) (e : CC.Env)
+    (le : CC.TempEnv) (m : CC.Mem) (vargs : List CC.Val) (fd : CC.FunDef),
+    CC.Cop.classifyFun (CC.typeof a) = CC.Cop.FunCase.f [CC.tuchar] CC.tuchar CC.cc_default →
