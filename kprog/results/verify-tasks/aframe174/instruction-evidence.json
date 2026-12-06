@@ -1,0 +1,27 @@
+{
+  "request": "post-m1Ugyx",
+  "prior_source": "a6606c2c8b",
+  "B_refusal": 7208,
+  "processed": 4415,
+  "frame_bytes": 248,
+  "P_refusal": "0xbf8: ldaddal x9,x8,[x8]",
+  "P_previous_atomic": "0xbec: ldaddal x9,x8,[x8]",
+  "P_addresses": [
+    "0xbe4: x8=x22+16",
+    "0xbf0: x8=x22+24"
+  ],
+  "lookup": "0xa1c/0xa48: bpf_map_lookup_elem; nonzero edges 0xa28/0xa54; 0xa60: x22=x0",
+  "B_path": [
+    "B7194 tests map value r0 against -16",
+    "B7197 sets r2=8",
+    "B7198 branches to B7206",
+    "B7208 uses scalar r2 as atomic address"
+  ],
+  "cause": "LLVM reassociates computed map-address null observation across +16; the checker explores a scalar address on that path",
+  "change": "Keep the computed address at the existing null observation with the existing tied-register identity operation; preserve atomic and recovery effects",
+  "unit": {
+    "linear_end_cases": 7,
+    "modular_address_observations": 6,
+    "B_comparison": "computed r1+16 compared to zero"
+  }
+}

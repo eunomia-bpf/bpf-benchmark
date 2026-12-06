@@ -1,0 +1,13 @@
+
+/var/tmp/pointer-aframe174.o:	file format elf64-bpf
+
+Disassembly of section .text:
+
+0000000000000000 <observe>:
+       0:	07 01 00 00 10 00 00 00	r1 += 0x10
+       1:	b4 00 00 00 01 00 00 00	w0 = 0x1
+       2:	15 01 01 00 00 00 00 00	if r1 == 0x0 goto +0x1 <LBB0_2>
+       3:	b4 00 00 00 00 00 00 00	w0 = 0x0
+
+0000000000000020 <LBB0_2>:
+       4:	95 00 00 00 00 00 00 00	exit
