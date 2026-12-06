@@ -63,16 +63,16 @@ noncomputable def checkContinuation (k : CC.Cont) : CC.Cont :=
         Lean.Elab.Tactic.closeMainGoal `actual_byte_main_tail source.getAppArgs[1]!)
       (.Kloop1 mainBody .Sbreak (continuation k))))
 private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'630) procedure e le (.Kseq setWidth (.Kseq main (continuation k)))
+  .Kcall (some _t'626) procedure e le (.Kseq setWidth (.Kseq main (continuation k)))
 noncomputable def widthEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'630 (CC.Val.Vint (1#32))).set ___a64_l_width__4 (CC.Val.Vint (1#32))
+  (le.set _t'626 (CC.Val.Vint (1#32))).set ___a64_l_width__4 (CC.Val.Vint (1#32))
 noncomputable def resultEnv (le : CC.TempEnv) (cell : CC.Block) : CC.TempEnv :=
   let a := (widthEnv le).set ___a64_fault_result__1 (CC.Val.Vint 0)
   let b := a.set ___a64_l_reg__79 (CC.Val.Vlong 8)
-  let c := b.set _t'14241 (CC.Val.Vptr cell 0)
-  let d := c.set _t'14242 (CC.Val.Vint 6)
-  let f := d.set _t'631 (CC.Val.Vint 6)
-  (f.set _t'631 (CC.Val.Vint 6)).set ___a64_fault_tag__1 (CC.Val.Vint 6)
+  let c := b.set _t'14165 (CC.Val.Vptr cell 0)
+  let d := c.set _t'14166 (CC.Val.Vint 6)
+  let f := d.set _t'627 (CC.Val.Vint 6)
+  (f.set _t'627 (CC.Val.Vint 6)).set ___a64_fault_tag__1 (CC.Val.Vint 6)
 
 private theorem width_outside_chunk_0 : _arm64_width_effective ∉ [___a64_sim_abi,___a64_sim_skb_ctx,___a64_sim_abi_kind,___a64_numeric_sp,___a64_numeric_return,___a64_numeric_sp_valid,___a64_numeric_return_valid,___a64_sim_is_xdp,___a64_sim_helper_ctx,___a64_sim_helper_abi_base,___a64_x0,___a64_x0_tag,___a64_x1,___a64_x1_tag,___a64_x2,___a64_x2_tag,___a64_x3,___a64_x3_tag,___a64_x4,___a64_x4_tag,___a64_x5,___a64_x5_tag,___a64_x6,___a64_x6_tag,___a64_x7,___a64_x7_tag,___a64_x8,___a64_x8_tag,___a64_x9,___a64_x9_tag,___a64_x10,___a64_x10_tag,___a64_x11,___a64_x11_tag,___a64_x12,___a64_x12_tag,___a64_x13,___a64_x13_tag,___a64_x14,___a64_x14_tag,___a64_x15,___a64_x15_tag,___a64_x16,___a64_x16_tag,___a64_x17,___a64_x17_tag,___a64_x18,___a64_x18_tag,___a64_x19,___a64_x19_tag,___a64_x20,___a64_x20_tag,___a64_x21,___a64_x21_tag,___a64_x22,___a64_x22_tag,___a64_x23,___a64_x23_tag,___a64_x24,___a64_x24_tag,___a64_x25,___a64_x25_tag,___a64_x26,___a64_x26_tag] := by decide +kernel
 private theorem width_outside_chunk_1 : _arm64_width_effective ∉ [___a64_x27,___a64_x27_tag,___a64_x28,___a64_x28_tag,___a64_x29,___a64_x29_tag,___a64_x30,___a64_x30_tag,___a64_cells,___a64_tag_cells,___a64_n,___a64_z,___a64_c,___a64_v,___a64_lr,___a64_vectors,___a64_stack,___a64_stack_payload,___a64_stack_tag,___a64_sp,___a64_entry,___kprog_c_store_value,___kprog_c_store_value__1,___kprog_c_store_value__2,___kprog_c_store_value__3,___kprog_c_store_value__4,___kprog_c_store_value__5,___kprog_c_store_value__6,___kprog_c_store_value__7,___kprog_c_load_value,___kprog_c_load_value__1,___kprog_c_load_value__2,___kprog_c_load_value__3,___kprog_c_load_value__4,___kprog_c_load_value__5,___kprog_c_load_value__6,___kprog_c_load_value__7,___kprog_c_load_value__8,___kprog_c_load_value__9,___kprog_c_load_value__10,___kprog_c_load_value__11,___kprog_c_load_value__12,___kprog_c_load_value__13,___kprog_c_load_value__14,___kprog_c_load_value__15,___kprog_c_load_value__16,___kprog_c_load_value__17,___kprog_c_load_value__18,___kprog_c_load_value__19,___kprog_c_load_value__20,___kprog_c_load_value__21,___kprog_c_load_value__22,___kprog_c_load_value__23,___kprog_c_load_value__24,___kprog_c_load_value__25,___kprog_c_store_value__8,___kprog_c_store_value__9,___kprog_c_store_value__10,___kprog_c_store_value__11,___kprog_c_store_value__12,___kprog_c_store_value__13,___kprog_c_store_value__14,___kprog_c_store_value__15,___kprog_c_store_value__16] := by decide +kernel
@@ -162,7 +162,7 @@ theorem width {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps :
 private noncomputable abbrev pointerExpr : CC.Expr := .Ederef
   (.Ebinop .Oadd (.Evar ___a64_tag_cells (CC.tarray (CC.tptr CC.tuchar) 31))
     (.Ecast (.Etempvar ___a64_l_reg__79 CC.tulong) CC.tuchar) (CC.tptr (CC.tptr CC.tuchar))) (CC.tptr CC.tuchar)
-private noncomputable abbrev tagExpr : CC.Expr := .Ederef (.Etempvar _t'14241 (CC.tptr CC.tuchar)) CC.tuchar
+private noncomputable abbrev tagExpr : CC.Expr := .Ederef (.Etempvar _t'14165 (CC.tptr CC.tuchar)) CC.tuchar
 private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_tag_cells = some (table,CC.tarray (CC.tptr CC.tuchar) 31))
     (slot : CC.Mem.load .Mint64 memory table 64 = some (CC.Val.Vptr cell 0))
@@ -173,7 +173,7 @@ private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bl
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 6))
-    (le : CC.TempEnv) (read : le.get _t'14241 = some (CC.Val.Vptr cell 0)) :
+    (le : CC.TempEnv) (read : le.get _t'14165 = some (CC.Val.Vptr cell 0)) :
     CC.doEvalExpr ge e le memory tagExpr = some (CC.Val.Vint 6) := by
   simp only [tagExpr,CC.doEvalExpr,read]
   exact stored
@@ -231,7 +231,7 @@ theorem tag_read (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
       Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
       Lean.Elab.Tactic.evalTactic (← `(tactic|
-        simp only [s_trusted_arm64_arm64_sim_xdp_625,CC.doStep,reg_value,eq_value,lt_value,temp_value,cast_byte,cast_uint,cast_tag,binop_type,temp_type,
+        simp only [s_trusted_arm64_arm64_sim_xdp_630,CC.doStep,reg_value,eq_value,lt_value,temp_value,cast_byte,cast_uint,cast_tag,binop_type,temp_type,
           (bools $(Lean.mkIdent `memory)).1,(bools $(Lean.mkIdent `memory)).2,
           pointer_value $(Lean.mkIdent `e) $(Lean.mkIdent `memory) $(Lean.mkIdent `table) $(Lean.mkIdent `cell) $(Lean.mkIdent `binding) $(Lean.mkIdent `slot),
           tag_value $(Lean.mkIdent `e) $(Lean.mkIdent `memory) $(Lean.mkIdent `cell) $(Lean.mkIdent `stored),CC.PTree.gss,CC.PTree.gso,ite_true,ite_false,Bool.false_eq_true] <;> rfl))
