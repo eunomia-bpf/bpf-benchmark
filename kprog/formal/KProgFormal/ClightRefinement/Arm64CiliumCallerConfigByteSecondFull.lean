@@ -10,13 +10,8 @@ open Arm64CiliumCallerHeaderSource (Header Sources)
 open Arm64CiliumCallerTables (Table)
 open Arm64CiliumCallerInitializers (Cells)
 
-/-- Compose the original second-byte prefix, actual kind6 external execution
-with its FULL trace and arbitrary returned heap, BOTH fault outcomes, and the
-actual data/native completion when the real result is zero. All post-call
-loads/rights/Region/input representation refer to the actual returned heap;
-no provider purity, frame, selected answer or native agreement is assumed.
-For a nonzero result this reaches the original fault writer; its execution and
-native fault agreement remain separate obligations. -/
+/-- Compose second-byte pointer resolution and the data/native completion on
+the current heap, preserving the zero-fault continuation. -/
 theorem execute {m before : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem} {temps : CC.TempEnv}
     (entered : CC.FunctionEntry2 ge procedure args initial (allocation m).1 temps heap)
     (entry : Header m) (sources : Sources m) (words : Table false m) (tags : Table true m)
@@ -39,7 +34,7 @@ theorem execute {m before : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
     (read : CC.Mem.loadbytes before src 0 1 = some [.Byte byte])
     (right : CC.Mem.validAccess before .Mint8unsigned dst 0 .Writable = true)
     (localBinding : (allocation m).1.get ___kprog_c_load_value__51 = some (dst,CC.tuchar))
-    (le : CC.TempEnv) (providerCell : CC.Block) (answer : BitVec 64) (k : CC.Cont)
+    (le : CC.TempEnv) (providerCell providerWord target : CC.Block) (k : CC.Cont)
     {labels addresses origins} (origin : BitVec 64) (s : Reference.AArch64.State)
     (profile : MemoryProfile) (address : BitVec 64)
     (input : Arm64CodeRegisters.Represents labels addresses origins (fun i => i.val)
@@ -54,24 +49,21 @@ theorem execute {m before : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
     (priorProfile : read_memory_profile prior.machine = some profile)
     (noError : read_err prior.machine = .None)
     (nonzero : read_mem_bytes 1 address prior.machine ≠ (0#8))
-    (beforeProvider : CC.Mem)
-    (preSlot : CC.Mem.load .Mint64 beforeProvider tags.block 64 = some (.Vptr providerCell 0))
-    (preTag : CC.Mem.load .Mint8unsigned beforeProvider providerCell 0 = some (.Vint 6))
-    (preXdp : CC.Mem.load .Mint8unsigned beforeProvider xdpBlock 0 = some (.Vint 1))
-    (trace : CC.Trace)
-    (external : CC.externalCall Arm64OriginCache.inputEF (CC.Genv.toSenv ge.genv_genv)
-      [.Vint 6] beforeProvider trace (.Vlong answer) before) :
-    if answer = (0#64) then
-      (∃ copied : Arm64CiliumCallerConfigByteCopy.Stores before src dst,
+    (preSlot : CC.Mem.load .Mint64 before tags.block 64 = some (.Vptr providerCell 0))
+    (preTag : CC.Mem.load .Mint8unsigned before providerCell 0 = some (.Vint 6))
+    (preWordSlot : CC.Mem.load .Mint64 before words.block 64 = some (.Vptr providerWord 0))
+    (preStored : CC.Mem.load .Mint64 before providerWord 0 = some (.Vptr target 0))
+    (valid : CC.Val.weakValidPtr (CC.Mem.validPointer before) target 0 = true) :
+      ∃ copied : Arm64CiliumCallerConfigByteCopy.Stores before src dst,
       ∃ written : Arm64CiliumCallerConfigByteSecondWrite.Stores copied.after wordCells tagCells byte,
       ∃ reached : CC.TempEnv,
       copied.value = .Byte byte ∧
       CC.Star (CC.Step2 ge)
         (.State procedure Arm64CiliumCallerConfigByteCBZContinue.fallCall
-          (Arm64CiliumCallerConfigByteCBZContinue.fallCont k) (allocation m).1 le beforeProvider) trace
+          (Arm64CiliumCallerConfigByteCBZContinue.fallCont k) (allocation m).1 le before) CC.E0
         (.State procedure (.Sgoto _arm64_l_20) (.Kseq Arm64CiliumCallerConfigByteSecondPost.rest
           (Arm64CiliumCallerConfigByteCBZContinue.outer (CC.callCont k))) (allocation m).1
-          (Arm64CiliumCallerConfigByteSecondPost.resultEnv (Arm64CiliumCallerConfigByteSecondWriterReady.resultEnv
+          (Arm64CiliumCallerConfigByteSecondPost.resultEnv (Arm64CiliumCallerConfigByteSecondWriterCall.resultEnv
             (Arm64CiliumCallerConfigByteSecondResultTag.resultEnv reached (tagCells.block 8)))) written.after) ∧
       Reference.AArch64.step s = ⟨Arm64CiliumCallerNativeConfigByte.after s 1 profile address,
         [.memory .read address [byte] true],none⟩ ∧
@@ -80,27 +72,18 @@ theorem execute {m before : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
         (Arm64CiliumCallerNativeConfigByte.after s 1 profile address) ∧
       (Arm64CiliumCallerNativeConfigByte.after s 1 profile address).machine.mem = s.machine.mem ∧
       (Arm64CiliumCallerNativeConfigByte.after s 1 profile address).machine.memoryProfile = s.machine.memoryProfile ∧
-      (Arm64CiliumCallerNativeConfigByte.after s 1 profile address).machine.program = s.machine.program)
-    else
-      CC.Star (CC.Step2 ge)
-        (.State procedure Arm64CiliumCallerConfigByteCBZContinue.fallCall
-          (Arm64CiliumCallerConfigByteCBZContinue.fallCont k) (allocation m).1 le beforeProvider) trace
-        (.State procedure Arm64CiliumCallerConfigByteSecondExit.writeFault
-          (Arm64CiliumCallerConfigByteSecondExit.faultContinuation k) (allocation m).1
-          (Arm64CiliumCallerConfigByteSecondExit.resultEnv le providerCell answer) before) := by
-  have returned := Arm64CiliumCallerConfigByteSecondProvider.execute entered beforeProvider before
-    tags.block providerCell xdpBlock tags.binding preSlot preTag xdpBinding preXdp le k trace answer external
-  by_cases zero : answer = (0#64)
-  · rw [if_pos zero] at returned ⊢
-    obtain ⟨copied,written,reached,actualByte,run,native,related,memory,profileSame,program⟩ :=
-      Arm64CiliumCallerConfigByteSecondDataDone.execute entered entry sources words tags wordCells tagCells
-        headerReads wordSlots tagSlots vectors vectorPointers tag8 oldSP spRead wordRight tagRight
-        xdpBlock abiBlock src dst xdp abi byte xdpBinding xdpRead abiBinding abiRead stored read right localBinding
-        le providerCell answer k origin s profile address input addressBinding region
-        prior atBranch pc code priorProfile noError nonzero
-    refine ⟨copied,written,reached,actualByte,?_,native,related,memory,profileSame,program⟩
-    simpa only [CC.E0,CC.Eapp,List.nil_append,List.append_nil] using star_trans returned run
-  · rw [if_neg zero] at returned ⊢
-    exact returned
+      (Arm64CiliumCallerNativeConfigByte.after s 1 profile address).machine.program = s.machine.program
+    := by
+  have returned := Arm64CiliumCallerConfigByteSecondProvider.execute entered before
+    tags.block words.block providerCell providerWord target tags.binding preSlot preTag
+    words.binding preWordSlot preStored valid le k
+  obtain ⟨copied,written,reached,actualByte,run,native,related,memory,profileSame,program⟩ :=
+    Arm64CiliumCallerConfigByteSecondDataDone.execute entered entry sources words tags wordCells tagCells
+      headerReads wordSlots tagSlots vectors vectorPointers tag8 oldSP spRead wordRight tagRight
+      xdpBlock abiBlock src dst xdp abi byte xdpBinding xdpRead abiBinding abiRead stored read right localBinding
+      le providerCell providerWord target k origin s profile address input addressBinding region
+      prior atBranch pc code priorProfile noError nonzero
+  refine ⟨copied,written,reached,actualByte,?_,native,related,memory,profileSame,program⟩
+  simpa only [CC.E0,CC.Eapp,List.nil_append,List.append_nil] using star_trans returned run
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondFull
