@@ -1,0 +1,256 @@
+{
+  "candidate": "49abb1c9b491277ad5becbb5ad2553d861b1f562",
+  "request": "post-fg2gAp",
+  "verdict": "refused",
+  "B": 14706,
+  "P": "0x1238",
+  "native": "movzx esi, WORD PTR [r15+rdx*1]",
+  "processed": 7604110,
+  "frame": 496,
+  "object_sha256": "b311e9d0760ece5d8b031a3412d882cdfac9b26a0315f5343a8c963cdd25c0e2",
+  "log_sha256": "136c4c4da9796a0c0ca6227216ae0b9e4e2c366b8e3fc9fee8cb81826f4f9b7b",
+  "log": "/workspaces/kprog-raw/copyhelper168/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "instructions": [
+    "14698: (bc) w6 = w8                   ; R6=256 R8=256",
+    "14699: (bc) w6 = w6                   ; R6=256",
+    "14700: (bc) w1 = w5                   ; R1=6 R5=6",
+    "14701: (54) w1 &= 255                 ; R1=6",
+    "14702: (56) if w1 != 0x6 goto pc+255          ; R1=6",
+    "14703: (bf) r1 = r6                   ; R1=256 R6=256",
+    "14704: (79) r2 = *(u64 *)(r10 -352)   ; R2=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) R10=fp0 fp-352=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))",
+    "14705: (0f) r1 += r2                  ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=256,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) R2=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))",
+    "14706: (69) r9 = *(u16 *)(r1 +0)",
+    "invalid access to map value, value_size=4352 off=4352 size=2",
+    "R1 max value is outside of the allowed memory range"
+  ],
+  "btf": [
+    {
+      "B": 14693,
+      "file": "/var/tmp/kprog-tmp/copyhelper168/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-5ad23a95a46f691de0d1e20a749d6c546cf78c5022a23a18210a285a0c2209a9-v4mn3ohq/generated/trusted_x86.bpf.c",
+      "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_OR, 4ULL);",
+      "line": 3857
+    },
+    {
+      "B": 14695,
+      "file": "/var/tmp/kprog-tmp/copyhelper168/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-5ad23a95a46f691de0d1e20a749d6c546cf78c5022a23a18210a285a0c2209a9-v4mn3ohq/generated/trusted_x86.bpf.c",
+      "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_IMM, X86_RAX, X86_REG_NONE, X86_WIDTH_8, 0, 2ULL);",
+      "line": 3860
+    },
+    {
+      "B": 14697,
+      "file": "/var/tmp/kprog-tmp/copyhelper168/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-5ad23a95a46f691de0d1e20a749d6c546cf78c5022a23a18210a285a0c2209a9-v4mn3ohq/generated/trusted_x86.bpf.c",
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x1230, 0x115d, x86_l_115d);",
+      "line": 3863
+    },
+    {
+      "B": 14698,
+      "file": "/var/tmp/kprog-tmp/copyhelper168/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-5ad23a95a46f691de0d1e20a749d6c546cf78c5022a23a18210a285a0c2209a9-v4mn3ohq/generated/trusted_x86.bpf.c",
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDX, X86_RCX, X86_WIDTH_32, 0, 0);",
+      "line": 3866
+    },
+    {
+      "B": 14700,
+      "file": "/var/tmp/kprog-tmp/copyhelper168/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-5ad23a95a46f691de0d1e20a749d6c546cf78c5022a23a18210a285a0c2209a9-v4mn3ohq/generated/trusted_x86.bpf.c",
+      "source": "\t\tif (X86_SIM_L_REG_TAG(X86_R15) == X86_SIM_TAG_MAP_VALUE) {",
+      "line": 3870
+    },
+    {
+      "B": 14702,
+      "file": "/var/tmp/kprog-tmp/copyhelper168/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-5ad23a95a46f691de0d1e20a749d6c546cf78c5022a23a18210a285a0c2209a9-v4mn3ohq/generated/trusted_x86.bpf.c",
+      "source": "\t\tif (X86_SIM_L_REG_TAG(X86_R15) == X86_SIM_TAG_MAP_VALUE) {",
+      "line": 3870
+    },
+    {
+      "B": 14703,
+      "file": "/var/tmp/kprog-tmp/copyhelper168/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-5ad23a95a46f691de0d1e20a749d6c546cf78c5022a23a18210a285a0c2209a9-v4mn3ohq/generated/trusted_x86.bpf.c",
+      "source": "\t\t\t__u64 __x86_byte_value = KPROG_X86_MEM_LOAD(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR(X86_R15), __x86_byte_offset), X86_WIDTH_16);",
+      "line": 3872
+    },
+    {
+      "B": 14706,
+      "file": "/var/tmp/kprog-worktrees/kprog-copyhelper168/kprog/x86/../formal/generated/x86_mem_access.h",
+      "source": "        asm volatile(\"%0 = *(u16 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+      "line": 41
+    },
+    {
+      "B": 14707,
+      "file": "/var/tmp/kprog-tmp/copyhelper168/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-5ad23a95a46f691de0d1e20a749d6c546cf78c5022a23a18210a285a0c2209a9-v4mn3ohq/generated/trusted_x86.bpf.c",
+      "source": "\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RSI, __x86_byte_value, X86_WIDTH_32);",
+      "line": 3875
+    }
+  ],
+  "decisions": [
+    {
+      "request": "post-fg2gAp",
+      "decision": "reserved",
+      "verdict": "refused",
+      "frame": {
+        ".text": 0,
+        "kprobe/trusted": 496
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+    },
+    {
+      "request": "post-vGBOlO",
+      "decision": "retained-index",
+      "verdict": "refused",
+      "frame": {
+        ".text": 0,
+        "kprobe/trusted": 496
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+    }
+  ],
+  "native_instructions": [
+    {
+      "P": "0x1222",
+      "op": "mov",
+      "operands": [
+        "edx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x1224",
+      "op": "mov",
+      "operands": [
+        "esi",
+        "DWORD PTR [r15+rdx*1]"
+      ]
+    },
+    {
+      "P": "0x1228",
+      "op": "mov",
+      "operands": [
+        "DWORD PTR [rdi+rdx*1]",
+        "esi"
+      ]
+    },
+    {
+      "P": "0x122b",
+      "op": "or",
+      "operands": [
+        "ecx",
+        "0x4"
+      ]
+    },
+    {
+      "P": "0x122e",
+      "op": "test",
+      "operands": [
+        "al",
+        "0x2"
+      ]
+    },
+    {
+      "P": "0x1230",
+      "op": "je",
+      "operands": [
+        "115d <generic_retkprobe_event+0x115d>"
+      ]
+    },
+    {
+      "P": "0x1236",
+      "op": "mov",
+      "operands": [
+        "edx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x1238",
+      "op": "movzx",
+      "operands": [
+        "esi",
+        "WORD PTR [r15+rdx*1]"
+      ]
+    },
+    {
+      "P": "0x123d",
+      "op": "mov",
+      "operands": [
+        "WORD PTR [rdi+rdx*1]",
+        "si"
+      ]
+    },
+    {
+      "P": "0x1241",
+      "op": "add",
+      "operands": [
+        "ecx",
+        "0x2"
+      ]
+    },
+    {
+      "P": "0x1244",
+      "op": "mov",
+      "operands": [
+        "rdx",
+        "QWORD PTR [rsp]"
+      ]
+    },
+    {
+      "P": "0x1248",
+      "op": "test",
+      "operands": [
+        "al",
+        "0x1"
+      ]
+    },
+    {
+      "P": "0x124a",
+      "op": "je",
+      "operands": [
+        "1169 <generic_retkprobe_event+0x1169>"
+      ]
+    },
+    {
+      "P": "0x1250",
+      "op": "mov",
+      "operands": [
+        "eax",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x1252",
+      "op": "movzx",
+      "operands": [
+        "ecx",
+        "BYTE PTR [r15+rax*1]"
+      ]
+    },
+    {
+      "P": "0x1257",
+      "op": "mov",
+      "operands": [
+        "BYTE PTR [rdi+rax*1]",
+        "cl"
+      ]
+    }
+  ],
+  "seven_loop_recognized": true,
+  "endpoint_facts": {
+    "4690": {
+      "root": 4272,
+      "endpoint": 4095,
+      "cases": 2048,
+      "loops": [
+        4405
+      ],
+      "source": "X86_R15"
+    }
+  },
+  "halfword_pair_recognized": true,
+  "conditional_halfword_arithmetic": {
+    "cases": 2048,
+    "source_start_offsets": [
+      4093,
+      4094
+    ],
+    "max_last_byte": 4095,
+    "limitation": "Arithmetic assumes all-path cursor/count transport and residual-index construction; this diagnostic supplies no new transport fact or emitter rule."
+  },
+  "cause": "B14704 reloads a map cursor with interval 0..4096; B14703 supplies index 256; B14705 adds them. A two-byte read can start at offset 4352 in a 4352-byte map value. The endpoint transfer proof selects byte pairs only; the recognized halfword pair is emitted with its separate cursor and index.",
+  "next_step": "Extend the all-path endpoint transport proof to the halfword residual copy and preserve its equal source address in lowering. Its conditional arithmetic has two source starts, 4093 and 4094, so the current single-constant endpoint rule is insufficient. Prove both bytes lie within the source interval on every reaching path; retain native reads, tags, flags and destination writes. Check unknown entries, clobbers, count construction and boundaries before regenerating only the two still-refused requests."
+}

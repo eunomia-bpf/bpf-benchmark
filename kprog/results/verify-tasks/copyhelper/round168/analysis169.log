@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/copyhelper168/analyze169.py", line 54, in <module>
+    source_lines = source.read_text().splitlines()
+                   ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/copyhelper168/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/generated/trusted_x86.bpf.c'
