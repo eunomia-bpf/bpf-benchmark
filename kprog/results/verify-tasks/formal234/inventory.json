@@ -1,0 +1,395 @@
+{
+  "baseline": "41c01cb2dfc79d40bcd40dfc20b4f5dd62c0177e",
+  "proof_commits": [
+    "df4c2712b1e1765130b4abd571b950d900317741",
+    "a8703a34d35dfb706f6be726bd04b1730c09bd0c",
+    "33d8fe731cdcd763bb8f9fa3087ab607c08589f6",
+    "b2ae4eef9646e16ec0de206dc3124ce1d4da3491",
+    "a2384a89bffc91e06600f904277cb25f2d1125e4",
+    "c13a1eea578cfe149193220edeecdc520f34890b",
+    "3e007557c7ba1ccf9759a8b6b936ee1f8c8732f9"
+  ],
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4797
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4797
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriteTag19.lean": {
+      "before": [
+        "source",
+        "reader_source",
+        "address_value_bound",
+        "pointer_value_bound",
+        "pointer_value",
+        "tag_value_bound",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "tag_mask",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_bound",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ],
+      "after": [
+        "source",
+        "reader_source",
+        "address_value_bound",
+        "pointer_value_bound",
+        "pointer_value",
+        "tag_value_bound",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "tag_mask",
+        "cast_tag",
+        "temp_value",
+        "binop_type",
+        "bools",
+        "execute_bound",
+        "execute",
+        "temp_frame",
+        "values",
+        "advance"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterAddress19.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "inner_source",
+        "offset_value",
+        "width_value",
+        "index_value",
+        "temp_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "index24"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "inner_source",
+        "offset_value",
+        "width_value",
+        "index_value",
+        "temp_value",
+        "execute",
+        "temp_frame",
+        "values",
+        "index24"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterGuard19.lean": {
+      "before": [
+        "source",
+        "guard_source",
+        "branch_source",
+        "sp_source",
+        "abi_value",
+        "abi_eq",
+        "tag_false",
+        "select_ne",
+        "select_eq",
+        "select_one",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "prefix_stage",
+        "from_prefix"
+      ],
+      "after": [
+        "source",
+        "guard_source",
+        "branch_source",
+        "sp_source",
+        "abi_value",
+        "abi_eq",
+        "tag_false",
+        "select_ne",
+        "select_eq",
+        "select_one",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "prefix_stage",
+        "from_prefix"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterMask19.lean": {
+      "before": [
+        "source",
+        "mask_source",
+        "ones_source",
+        "action_source",
+        "choice_source",
+        "width1",
+        "width2",
+        "width4",
+        "width8",
+        "ones_value",
+        "copy_ones",
+        "masked_value",
+        "aligned",
+        "int_one",
+        "bool_one",
+        "uint_zero",
+        "action_value",
+        "choice_true",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "true_value",
+        "false_value",
+        "w169",
+        "wvalue",
+        "i169",
+        "ivalue",
+        "v169",
+        "execute",
+        "temp_frame",
+        "values",
+        "write_and_advance",
+        "from_address"
+      ],
+      "after": [
+        "source",
+        "mask_source",
+        "ones_source",
+        "action_source",
+        "choice_source",
+        "width1",
+        "width2",
+        "width4",
+        "width8",
+        "ones_value",
+        "copy_ones",
+        "masked_value",
+        "aligned",
+        "int_one",
+        "bool_one",
+        "uint_zero",
+        "action_value",
+        "choice_true",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "true_value",
+        "false_value",
+        "w169",
+        "wvalue",
+        "i169",
+        "ivalue",
+        "v169",
+        "execute",
+        "temp_frame",
+        "values",
+        "write_and_advance",
+        "from_address"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterPrefix19.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "tag_source",
+        "reg_value",
+        "reg_eq",
+        "four_value",
+        "tag_value",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "execute",
+        "temp_frame",
+        "values"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "tag_source",
+        "reg_value",
+        "reg_eq",
+        "four_value",
+        "tag_value",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "bool_true",
+        "execute",
+        "temp_frame",
+        "values"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSP19.lean": {
+      "before": [
+        "source",
+        "sp_value",
+        "pointer_type",
+        "temp_type",
+        "constant_eq",
+        "zero_value",
+        "source_value",
+        "pointer_false",
+        "binop_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_prefix"
+      ],
+      "after": [
+        "source",
+        "sp_value",
+        "pointer_type",
+        "temp_type",
+        "constant_eq",
+        "zero_value",
+        "source_value",
+        "pointer_false",
+        "binop_type",
+        "bool_true",
+        "bool_false",
+        "execute",
+        "temp_frame",
+        "values",
+        "from_prefix"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterScalar19.lean": {
+      "before": [
+        "source",
+        "tag0",
+        "uint_zero",
+        "byte_zero",
+        "true_value",
+        "tag4",
+        "tag10",
+        "zero_value",
+        "zero_type",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "false_value",
+        "execute",
+        "temp_frame",
+        "from_mask"
+      ],
+      "after": [
+        "source",
+        "tag0",
+        "uint_zero",
+        "byte_zero",
+        "true_value",
+        "tag4",
+        "tag10",
+        "zero_value",
+        "zero_type",
+        "temp_value",
+        "binop_type",
+        "temp_type",
+        "false_value",
+        "execute",
+        "temp_frame",
+        "from_mask"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 131,
+  "added_theorems": 0,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 143,
+  "proof_lines_removed": 133,
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Application refinement modules and anchored theorem declarations; changed module theorem names compared with baseline. Scoped witness sources unchanged."
+}
