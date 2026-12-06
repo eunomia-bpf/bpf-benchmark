@@ -1,0 +1,88 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+  "source_commit": "c52bd2a3750e6e8b1a4934fed90d2091b406e658",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "verdict": "refused",
+  "B": 1348,
+  "processed": 5122,
+  "reached_stack_bytes": 512,
+  "direct_frame_minimum": -560,
+  "native_pc": "0x18c",
+  "native_instruction": "add x8, x20, x8, lsl #3",
+  "native_instructions": [
+    "     16c:      \tcmp\tw9, #0x23",
+    "     170:      \tb.eq\t0xf0 <generic_kprobe_filter_arg+0xf0>",
+    "     174:      \tldr\tw8, [x0]",
+    "     178:      \tcmp\tw8, #0x4",
+    "     17c:      \tb.hi\t0xf0 <generic_kprobe_filter_arg+0xf0>",
+    "     180:      \tadd\tx10, x20, x8, lsl #2",
+    "     184:      \tldr\tw10, [x10, x29]",
+    "     188:      \tcbnz\tw10, 0xf0 <generic_kprobe_filter_arg+0xf0>",
+    "     18c:      \tadd\tx8, x20, x8, lsl #3",
+    "     190:      \tldr\tx8, [x8, #0x5e78]",
+    "     194:      \tand\tx8, x8, #0x7ff"
+  ],
+  "native_index_interval": [
+    0,
+    4
+  ],
+  "native_scaled_index_interval": [
+    0,
+    32
+  ],
+  "native_proof_sha256": "2e2568322fe9e2455ac90d90893e9dccf3e7fb420350fce62d3c11567244b20a",
+  "native_mapping_basis": "BTF line 1600 at B1345 has ADD x8,x20,x8,lsl #3; neighboring line 1562 at B1344 has ADD x10,x20,x8,lsl #2. Native P0x180/P0x18c match this pair; the other ADD at P0x2ec follows ADD x9 rather than x10.",
+  "btf_records": [
+    {
+      "B": 1344,
+      "file": "/var/tmp/kprog-tmp/atetframe110/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-f800a91be37769e2c208d08b9069b66af964e30def7c05dda0118694968d3910-qp55u6cx/generated/trusted_arm64.bpf.c",
+      "line": 1562,
+      "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X10, ARM64_X20, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_LSL, 2), 0);"
+    },
+    {
+      "B": 1345,
+      "file": "/var/tmp/kprog-tmp/atetframe110/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-f800a91be37769e2c208d08b9069b66af964e30def7c05dda0118694968d3910-qp55u6cx/generated/trusted_arm64.bpf.c",
+      "line": 1600,
+      "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X8, ARM64_X20, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_LSL, 3), 0);"
+    }
+  ],
+  "checker_excerpt": [
+    "40: (7b) *(u64 *)(r10 -184) = r3      ; R3=scalar(id=1) R10=fp0 fp-184=scalar(id=1)",
+    "696: (79) r7 = *(u64 *)(r10 -184)     ; R7=scalar(id=23) R10=fp0 fp-184=scalar(id=23)",
+    "705: (63) *(u32 *)(r10 -484) = r0     ; R0=6 R10=fp0 fp-488=mmmm????",
+    "1343: (61) r1 = *(u32 *)(r10 -484)    ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-488=mmmm0",
+    "1344: (54) w1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "1345: (56) if w1 != 0x4 goto pc+7     ; R1=4",
+    "1346: (bf) r1 = r7                    ; R1=scalar(id=23) R7=scalar(id=23)",
+    "1347: (79) r2 = *(u64 *)(r10 -464)    ; R2=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-464=map_value(map=process_call_he,ks=4,vs=25632)",
+    "1348: (0f) r1 += r2"
+  ],
+  "tag_store": {
+    "B": 705,
+    "offset": -484,
+    "value": 6
+  },
+  "tag_reload": {
+    "B": 1343,
+    "offset": -484,
+    "interval": [
+      0,
+      4294967295
+    ]
+  },
+  "tag_branch": {
+    "B": 1345,
+    "value": 4,
+    "meaning": "ARM64_SIM_TAG_STACK"
+  },
+  "offset_spill": {
+    "B": 40,
+    "offset": -184,
+    "kind": "unbounded scalar"
+  },
+  "index_key": "3116394cebf2d74b317c7c0b718e41041b1745579b9195258ad3cea24e9c832d",
+  "matching_loads": 1,
+  "task_generations": 0,
+  "task_claims": 0,
+  "task_loads": 0
+}
