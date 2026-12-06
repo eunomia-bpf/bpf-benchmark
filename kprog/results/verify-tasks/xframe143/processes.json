@@ -1,0 +1,26 @@
+[
+  {
+    "pid": 355357,
+    "ppid": 1,
+    "state": "Ss",
+    "command": "bash /workspaces/kprog-raw/xframe143/pipeline.sh"
+  },
+  {
+    "pid": 355360,
+    "ppid": 355357,
+    "state": "Sl",
+    "command": "python3 /var/tmp/kprog-worktrees/kprog-xframe143/kprog/verify/gen.py /workspaces/kprog-raw/xframe143/pilot.tsv /workspaces/kprog-raw/xframe143/gen /var/tmp/kprog-tmp/xframe143 1"
+  },
+  {
+    "pid": 355390,
+    "ppid": 355360,
+    "state": "S",
+    "command": "python3 /var/tmp/kprog-worktrees/kprog-xframe143/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-0s9h2j/generated/request.native.o generic_retkprobe_filter_arg /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-0s9h2j/metadata.json /var/tmp/kprog-tmp/xframe143/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/generated /var/tmp/kprog-worktrees/kprog-xframe143/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xframe143/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache"
+  },
+  {
+    "pid": 356779,
+    "ppid": 355390,
+    "state": "R",
+    "command": "/usr/bin/llc-18 -O1 -march=bpf -mcpu=v4 -bpf-stack-size=4096 -start-before=prologepilog -filetype=obj /var/tmp/kprog-tmp/xframe143/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-09604213fadc01fe735d84f83884e3dbd69a61f793c2de189f2bf9abfb57a1dd-uwcfzvrm/generated/trusted_x86.bpf.packed.mir -o /var/tmp/kprog-tmp/xframe143/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-09604213fadc01fe735d84f83884e3dbd69a61f793c2de189f2bf9abfb57a1dd-uwcfzvrm/generated/trusted_x86.bpf.o"
+  }
+]
