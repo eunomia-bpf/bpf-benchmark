@@ -1,6 +1,6 @@
 Arm64 manifest-only request reconciliation
 
-Snapshot 2026-12-06T09:15:33.862548+00:00. Generation and verification source 6b88f118bfa96ac8fc76387ab478c7f69a4f9873, already on master. Production changes: zero. The cohort is the 24 manifest requests absent from the indexed 325-request set in aframe162.
+Snapshot 2026-12-06T09:16:40.811658+00:00. Generation and verification source 6b88f118bfa96ac8fc76387ab478c7f69a4f9873, already on master. Production changes: zero. The cohort is the 24 manifest requests absent from the indexed 325-request set in aframe162.
 
 All 24 original manifest rows have empty entry and native-object fields. The earlier existence check used Path("") and therefore tested the current directory; the metadata paths and raw source bytecode files exist, while those rows do not identify native ELF files. Twenty-two captures record a successful native-link proof step followed by a frontend compile ending with exit status -9. Their failed-generation cleanup removed the generated native ELF and B. Two captures, Tetragon post-zI4Shd and Cilium post-m1Ugyx, contain raw source bytecode and metadata with no generation record. No checker instruction exists for these historical failures. inventory.json records each request, original log, failed command, return code, raw instruction count and content digests.
 
@@ -20,11 +20,12 @@ Accepted / total, fixed aframe162 snapshot before this cohort -> after this coho
 | otel | 6/13 | 6/13 | 6/6 |
 | tetragon | 66/115 | 66/115 | 66/114 |
 | tracee | 137/169 | 137/169 | 137/154 |
-| all | 260/349 | 260/349 | 260/325 |
-| All | 520/349 | 520/349 | 520/325 |
+| All | 260/349 | 260/349 | 260/325 |
+
+Arithmetic correction: the total sums the six application rows. The README total row in receipt 2d60aa3e counted the baseline total row a second time; the per-application counts in that receipt are unchanged.
 
 Background processes: {"cleanup": "802994", "driver": "798746", "generate": "798744", "server": "798745"}. Raw output: /workspaces/kprog-raw/aframe165/. Generation timeout is 6000 seconds from launch; launch.json records expected finish and cleanup deadlines. Relay requests aframe165-001 and aframe165-002 start Spark workers and record their remote PIDs in spark-relay/res/aframe165-00N.out. The driver removes the unchanged task worktree after generation and packaging. The cleanup process bounds its lifetime.
 
 Exact next step: After driver.done appears, read generate.rc, records.json, jobs.json and pipeline-error.txt if present; run report.py --commit to capture the final cohort counts and first-load summaries. The driver owns collection and index additions; do not repeat claims or loads. For post-zI4Shd and post-m1Ugyx, recover the original native ELF and exact entry from retained artifacts, then generate only those two inputs. Their raw bytecode hashes and instruction counts are recorded; matching instruction counts alone does not identify P.
 
-Blockers: the two never-generated captures have no recorded native ELF or entry. The remaining 22 requests are owned by the background pipeline until completion. No performance or paper work ran.
+Blockers: the two never-generated captures have no recorded native ELF or entry. Completed generation errors remain recorded with their compiler diagnostics; unfinished requests are owned by the background pipeline until completion. No performance or paper work ran.
