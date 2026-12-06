@@ -49,7 +49,7 @@ theorem keep_corresponds {initial before : CC.Mem} {entry : HeaderLocal initial}
       CC.Mem.load .Mint64 after ((finalStorage.tables false).cellBlock 1) 0 =
         some (.Vlong (Arm64MovKeep.mergeWord bits (priority.setWidth 64) 1)) ∧
       CC.Mem.load .Mint8unsigned after ((finalStorage.tables true).cellBlock 1) 0 = some (.Vint 0) ∧
-      InternalRun world 207
+      InternalRun world 209
         (.State Arm64ProgramFixture.f_arm64_execute_compile nextCall (.Kseq afterKeep k)
           (Arm64ProgramEntryAllocation.allocation initial).1 le before)
         (.State Arm64ProgramFixture.f_arm64_execute_compile afterKeep k

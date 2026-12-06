@@ -42,7 +42,7 @@ theorem to_writer (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (entry : CC.Block)
     (hop : le.get Arm64Program._op = some (.Vint 1))
     (himm : le.get Arm64Program._imm = some (.Vlong value))
     (hwidth : le.get Arm64Program.___a64_l_width = some (Arm64RegisterWrite.width false)) :
-    InternalRun world 79
+    InternalRun world 81
       (.State Arm64Nop.handler Dispatch.scalarBranch Dispatch.continuation e le m)
       (.Callstate (.Internal Arm64RegisterWrite.procedure)
         (Arm64RegisterWrite.arguments entry i value false)
@@ -63,7 +63,7 @@ theorem execute {initial before : CC.Mem} {entry : Arm64Producer.HeaderLocal ini
     (i : Fin 31) (value : BitVec 64) (k : CC.Cont) (valid : CC.isCallCont k = true) :
     ∃ written after,
       Arm64RegisterWrite.Result (storage.frame (Arm64Nop.entry_frame world before)) i value false written ∧
-      InternalRun world 204
+      InternalRun world 206
         (.Callstate (.Internal Arm64Nop.handler) (Dispatch.arguments (operands entry.block i value) false) k before)
         (.Returnstate .Vundef k after) ∧
       CC.Mem.freeList written (CC.blocksOfEnv world.genv_cenv (Arm64Nop.allocation world before).1) = some after ∧
@@ -99,7 +99,7 @@ theorem execute {initial before : CC.Mem} {entry : Arm64Producer.HeaderLocal ini
       (.State Arm64Nop.handler .Sskip .Kstop e (Suffix.writerTemps le value) written)
       (.Returnstate .Vundef .Kstop after) :=
     .step trivial (.skip_call _ _ _ _ _ _ rfl freed) (.refl _)
-  have run : InternalRun world 204
+  have run : InternalRun world 206
       (.Callstate (.Internal Arm64Nop.handler) (Dispatch.arguments (operands entry.block i value) false) .Kstop before)
       (.Returnstate .Vundef .Kstop after) := (((dispatch.trans call).trans write).trans finish).trans leave
   refine ⟨written,after,effect,?_,freed,frame,contents,next,released⟩

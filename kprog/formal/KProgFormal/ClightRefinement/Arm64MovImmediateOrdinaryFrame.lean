@@ -22,7 +22,7 @@ structure Result {initial before : CC.Mem} {entry : Arm64Producer.HeaderLocal in
     (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Provenance.AArch64.Origins)
     (s : Reference.AArch64.State) (k : CC.Cont) (written after : CC.Mem) : Prop where
   effect : Arm64RegisterWrite.Result (allocatedStorage storage) i value false written
-  run : InternalRun world 204
+  run : InternalRun world 206
     (.Callstate (.Internal Arm64Nop.handler) (Dispatch.arguments (operands entry.block i value) false) k before)
     (.Returnstate .Vundef k after)
   freed : CC.Mem.freeList written (CC.blocksOfEnv world.genv_cenv (Arm64Nop.allocation world before).1) = some after
