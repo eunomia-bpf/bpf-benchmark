@@ -57,9 +57,9 @@ noncomputable def conditionType : CC.Ty :=
 
 theorem choice_source : choice = .Sifthenelse cond thenB (.Sloop (.Ssequence (.Ssequence call decision)
     (.Ssequence taken (.Slabel ___a64_sim_jcc_fallthrough_70_forward .Sskip))) .Sbreak) := rfl
-theorem cond_source : cond = .Ecast (.Etempvar _t'1378 CC.tint) CC.tuchar := rfl
-theorem call_source : call = .Scall (some _t'1377) (.Evar _kprog_arm64_program_condition conditionType) args := rfl
-theorem decision_source : decision = .Sifthenelse (.Eunop .Onotbool (.Etempvar _t'1377 CC.tint) CC.tint)
+theorem cond_source : cond = .Ecast (.Etempvar _t'1366 CC.tint) CC.tuchar := rfl
+theorem call_source : call = .Scall (some _t'1365) (.Evar _kprog_arm64_program_condition conditionType) args := rfl
+theorem decision_source : decision = .Sifthenelse (.Eunop .Onotbool (.Etempvar _t'1365 CC.tint) CC.tint)
     (.Sgoto ___a64_sim_jcc_fallthrough_70_forward) .Sskip := rfl
 theorem taken_source : taken = .Sgoto _arm64_l_44 := rfl
 

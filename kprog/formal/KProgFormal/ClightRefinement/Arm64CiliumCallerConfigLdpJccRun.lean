@@ -51,11 +51,11 @@ noncomputable def forwardLoop : CC.Stmt := .Sloop forwardBody .Sbreak
 /-- The constant forward-branch test (target 0x44 not below 0x2c) selects the register-condition path. -/
 theorem selector_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) :
     InternalRun ge 2 (.State procedure selector k e le m)
-      (.State procedure .Sskip k e (le.set _t'1378 (.Vint 0)) m) :=
+      (.State procedure .Sskip k e (le.set _t'1366 (.Vint 0)) m) :=
   .step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _))
 
 theorem choice_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
-    (selected : le.get _t'1378 = some (.Vint 0)) :
+    (selected : le.get _t'1366 = some (.Vint 0)) :
     InternalRun ge 1 (.State procedure choice k e le m)
       (.State procedure forwardLoop k e le m) := by
   rw [choice_source]
@@ -76,8 +76,8 @@ theorem call_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (bn b
     (nativeC : read_flag .C s.machine = c) (nativeV : read_flag .V s.machine = v) :
     ∃ count, InternalRun ge count (.State procedure call k e le m)
       (.State procedure .Sskip k e
-        (le.set _t'1377 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m) := by
-  obtain ⟨count,body⟩ := Arm64ConditionAll.internal ge m (.Kcall (some _t'1377) procedure e le k) 8
+        (le.set _t'1365 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m) := by
+  obtain ⟨count,body⟩ := Arm64ConditionAll.internal ge m (.Kcall (some _t'1365) procedure e le k) 8
     (blocks bn bz bc bv) s n z c v readN readZ readC readV nativeN nativeZ nativeC nativeV
   rw [call_source]
   exact ⟨_,call_into e le m k args _ count _ free condition_lookup rfl (args_eval e le m bn bz bc bv nBinding zBinding cBinding vBinding)
@@ -110,7 +110,7 @@ theorem jcc_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (bn bz
   let K1 : CC.Cont := .Kloop1 body .Sbreak k
   let K2 : CC.Cont := .Kloop1 forwardBody .Sbreak K1
   let K3 : CC.Cont := .Kseq forwardRest K2
-  let le1 := le.set _t'1378 (.Vint 0)
+  let le1 := le.set _t'1366 (.Vint 0)
   have enter : InternalRun ge 1 (.State procedure Arm64CiliumCallerConfigLdpLabel2c.landed k e le m)
       (.State procedure body K1 e le m) := by
     rw [source.1]
@@ -129,10 +129,10 @@ theorem jcc_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (bn bz
   constructor
   · intro holds
     have reached : InternalRun ge 3 (.State procedure decision K3 e
-        (le1.set _t'1377 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m)
+        (le1.set _t'1365 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m)
         (.State procedure (.Sgoto _arm64_l_44)
           (.Kseq (.Slabel ___a64_sim_jcc_fallthrough_70_forward .Sskip) K2) e
-          (le1.set _t'1377 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m) := by
+          (le1.set _t'1365 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m) := by
       rw [decision_source]
       simp only [holds,ite_true]
       apply InternalRun.step
@@ -150,9 +150,9 @@ theorem jcc_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (bn bz
     exact ⟨_,_,prefixRun.trans reached⟩
   · intro fails
     have reached : InternalRun ge 1 (.State procedure decision K3 e
-        (le1.set _t'1377 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m)
+        (le1.set _t'1365 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m)
         (.State procedure (.Sgoto ___a64_sim_jcc_fallthrough_70_forward) K3 e
-          (le1.set _t'1377 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m) := by
+          (le1.set _t'1365 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m) := by
       rw [decision_source]
       simp only [fails]
       exact .step trivial (CC.doStep_sound _ _ _ _ (by simp only [CC.doStep,CC.doEvalExpr,CC.PTree.gss,CC.typeof]; rfl)) (.refl _)

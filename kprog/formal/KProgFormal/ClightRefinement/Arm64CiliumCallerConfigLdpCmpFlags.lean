@@ -72,11 +72,11 @@ noncomputable def result (lhs rhs : BitVec 64) : BitVec 64 :=
   (left lhs - right rhs) &&& mask
 
 noncomputable def readyTemps (le : CC.TempEnv) : CC.TempEnv :=
-  (((((((le.set _t'1374 (.Vlong (mask))).set
-    _t'1374 (.Vlong (mask))).set _t'1374 (.Vlong (mask))).set
+  (((((((le.set _t'1362 (.Vlong (mask))).set
+    _t'1362 (.Vlong (mask))).set _t'1362 (.Vlong (mask))).set
     ___kprog_a64_sub_mask (.Vlong (mask))).set
-    _t'1375 (.Vlong (sign))).set _t'1375 (.Vlong (sign))).set
-    _t'1375 (.Vlong (sign))).set ___kprog_a64_sub_sign (.Vlong (sign))
+    _t'1363 (.Vlong (sign))).set _t'1363 (.Vlong (sign))).set
+    _t'1363 (.Vlong (sign))).set ___kprog_a64_sub_sign (.Vlong (sign))
 noncomputable def temps (le : CC.TempEnv) (lhs rhs : BitVec 64) : CC.TempEnv :=
   (((readyTemps le).set ___kprog_a64_sub_lhs (.Vlong (left lhs))).set
     ___kprog_a64_sub_rhs (.Vlong (right rhs))).set
