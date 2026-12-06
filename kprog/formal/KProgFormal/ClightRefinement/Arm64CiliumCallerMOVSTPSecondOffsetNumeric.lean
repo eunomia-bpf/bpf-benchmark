@@ -48,23 +48,23 @@ private theorem body_source : body =
     (.Ssequence (.Sset ___kprog_a64_mbo_index__9 (.Etempvar ___a64_mbo_index__9 CC.tulong))
       (.Ssequence
         (.Ssequence (.Ssequence
-          (.Sifthenelse condition (.Sset _t'559 (.Econst_int (1#32) CC.tint)) (.Sset _t'559 zero))
-          (.Sifthenelse (.Etempvar _t'559 CC.tint)
-            (.Sset _t'560 (.Ecast (.Econst_int (1#32) CC.tint) CC.tint))
-            (.Sset _t'560 (.Ecast (.Econst_int (0#32) CC.tint) CC.tint))))
-          (.Sset ___kprog_a64_mbo_prepost__9 (.Etempvar _t'560 CC.tint)))
+          (.Sifthenelse condition (.Sset _t'555 (.Econst_int (1#32) CC.tint)) (.Sset _t'555 zero))
+          (.Sifthenelse (.Etempvar _t'555 CC.tint)
+            (.Sset _t'556 (.Ecast (.Econst_int (1#32) CC.tint) CC.tint))
+            (.Sset _t'556 (.Ecast (.Econst_int (0#32) CC.tint) CC.tint))))
+          (.Sset ___kprog_a64_mbo_prepost__9 (.Etempvar _t'556 CC.tint)))
         (.Ssequence
           (.Ssequence (.Sifthenelse (.Etempvar ___a64_mbo_has_index__9 CC.tuchar)
-            (.Sset _t'561 (.Ecast (.Econst_int (1#32) CC.tint) CC.tint))
-            (.Sset _t'561 (.Ecast (.Econst_int (0#32) CC.tint) CC.tint)))
-            (.Sset ___kprog_a64_mbo_has_index__9 (.Etempvar _t'561 CC.tint)))
+            (.Sset _t'557 (.Ecast (.Econst_int (1#32) CC.tint) CC.tint))
+            (.Sset _t'557 (.Ecast (.Econst_int (0#32) CC.tint) CC.tint)))
+            (.Sset ___kprog_a64_mbo_has_index__9 (.Etempvar _t'557 CC.tint)))
           (.Ssequence
             (.Ssequence (.Sifthenelse (.Etempvar ___kprog_a64_mbo_prepost__9 CC.tint)
-              s_trusted_arm64_arm64_sim_xdp_510 s_trusted_arm64_arm64_sim_xdp_511)
-              (.Sset ___kprog_a64_mbo_base__9 (.Etempvar _t'562 CC.tulong)))
+              s_trusted_arm64_arm64_sim_xdp_524 s_trusted_arm64_arm64_sim_xdp_525)
+              (.Sset ___kprog_a64_mbo_base__9 (.Etempvar _t'558 CC.tulong)))
             (.Ssequence (.Sset ___kprog_a64_mbo_result__9 (.Etempvar ___kprog_a64_mbo_base__9 CC.tulong))
               (.Ssequence (.Sifthenelse (.Etempvar ___kprog_a64_mbo_has_index__9 CC.tint)
-                s_trusted_arm64_arm64_sim_xdp_512 .Sskip)
+                s_trusted_arm64_arm64_sim_xdp_526 .Sskip)
                 (.Sset ___a64_mbo_result__9 (.Etempvar ___kprog_a64_mbo_result__9 CC.tulong)))))))) := rfl
 private theorem finish_source : finish =
     .Sset ___a64_mwg_off__1 (.Ecast (.Etempvar ___a64_mbo_result__9 CC.tulong) CC.tlong) := rfl
@@ -101,12 +101,12 @@ private theorem plus_hi (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
   let a := (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le).set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64))
   let b := a.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64))
-  let c := b.set _t'559 (CC.Val.Vint (0#32))
-  let d := c.set _t'560 (CC.Val.Vint (0#32))
+  let c := b.set _t'555 (CC.Val.Vint (0#32))
+  let d := c.set _t'556 (CC.Val.Vint (0#32))
   let e := d.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32))
-  let f := e.set _t'561 (CC.Val.Vint (0#32))
+  let f := e.set _t'557 (CC.Val.Vint (0#32))
   let g := f.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32))
-  let h := g.set _t'562 (CC.Val.Vlong (16#64))
+  let h := g.set _t'558 (CC.Val.Vlong (16#64))
   let i := h.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64))
   let j := i.set ___kprog_a64_mbo_result__9 (CC.Val.Vlong (16#64))
   let k := j.set ___a64_mbo_result__9 (CC.Val.Vlong (16#64))
@@ -129,81 +129,81 @@ private theorem flat_read1 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
   simp only [CC.doEvalExpr,lookup]
 
 private theorem flat_read2 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
-    CC.doEvalExpr ge e (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))) memory (.Etempvar _t'559 CC.tint) = some (CC.Val.Vint (0#32)) := by
-  have lookup : (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))).get _t'559 = some (CC.Val.Vint (0#32)) := by
+    CC.doEvalExpr ge e (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))) memory (.Etempvar _t'555 CC.tint) = some (CC.Val.Vint (0#32)) := by
+  have lookup : (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))).get _t'555 = some (CC.Val.Vint (0#32)) := by
     unfold Arm64CiliumCallerMOVSTPSecondOffset.resultEnv
     rw [CC.PTree.gss]
   simp only [CC.doEvalExpr,lookup]
 
 private theorem flat_read3 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
-    CC.doEvalExpr ge e (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))) memory (.Etempvar _t'560 CC.tint) = some (CC.Val.Vint (0#32)) := by
-  have lookup : (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))).get _t'560 = some (CC.Val.Vint (0#32)) := by
+    CC.doEvalExpr ge e (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))) memory (.Etempvar _t'556 CC.tint) = some (CC.Val.Vint (0#32)) := by
+  have lookup : (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))).get _t'556 = some (CC.Val.Vint (0#32)) := by
     unfold Arm64CiliumCallerMOVSTPSecondOffset.resultEnv
     rw [CC.PTree.gss]
   simp only [CC.doEvalExpr,lookup]
 
 private theorem flat_read4 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
-    CC.doEvalExpr ge e (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))) memory (.Etempvar ___a64_mbo_has_index__9 CC.tuchar) = some (CC.Val.Vint (0#32)) := by
-  have lookup : (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))).get ___a64_mbo_has_index__9 = some (CC.Val.Vint (0#32)) := by
+    CC.doEvalExpr ge e (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))) memory (.Etempvar ___a64_mbo_has_index__9 CC.tuchar) = some (CC.Val.Vint (0#32)) := by
+  have lookup : (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))).get ___a64_mbo_has_index__9 = some (CC.Val.Vint (0#32)) := by
     unfold Arm64CiliumCallerMOVSTPSecondOffset.resultEnv
-    rw [CC.PTree.gso ___kprog_a64_mbo_prepost__9 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso _t'560 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso _t'559 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_index__9 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_imm__9 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mbo_index__9 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mbo_imm__9 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mbo_isrc__9 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso _t'550 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gss]
+    rw [CC.PTree.gso ___kprog_a64_mbo_prepost__9 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso _t'556 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso _t'555 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_index__9 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_imm__9 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mbo_index__9 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mbo_imm__9 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mbo_isrc__9 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso _t'546 ___a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gss]
   simp only [CC.doEvalExpr,lookup]
 
 private theorem flat_read5 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
-    CC.doEvalExpr ge e (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))) memory (.Etempvar _t'561 CC.tint) = some (CC.Val.Vint (0#32)) := by
-  have lookup : (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))).get _t'561 = some (CC.Val.Vint (0#32)) := by
+    CC.doEvalExpr ge e (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))) memory (.Etempvar _t'557 CC.tint) = some (CC.Val.Vint (0#32)) := by
+  have lookup : (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))).get _t'557 = some (CC.Val.Vint (0#32)) := by
     unfold Arm64CiliumCallerMOVSTPSecondOffset.resultEnv
     rw [CC.PTree.gss]
   simp only [CC.doEvalExpr,lookup]
 
 private theorem flat_read6 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
-    CC.doEvalExpr ge e (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))) memory (.Etempvar ___kprog_a64_mbo_prepost__9 CC.tint) = some (CC.Val.Vint (0#32)) := by
-  have lookup : (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))).get ___kprog_a64_mbo_prepost__9 = some (CC.Val.Vint (0#32)) := by
+    CC.doEvalExpr ge e (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))) memory (.Etempvar ___kprog_a64_mbo_prepost__9 CC.tint) = some (CC.Val.Vint (0#32)) := by
+  have lookup : (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))).get ___kprog_a64_mbo_prepost__9 = some (CC.Val.Vint (0#32)) := by
     unfold Arm64CiliumCallerMOVSTPSecondOffset.resultEnv
-    rw [CC.PTree.gso ___kprog_a64_mbo_has_index__9 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso _t'561 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gss]
+    rw [CC.PTree.gso ___kprog_a64_mbo_has_index__9 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso _t'557 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gss]
   simp only [CC.doEvalExpr,lookup]
 
 private theorem flat_read7 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
-    CC.doEvalExpr ge e (CC.PTree.set _t'562 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))))) memory (.Etempvar _t'562 CC.tulong) = some (CC.Val.Vlong (16#64)) := by
-  have lookup : (CC.PTree.set _t'562 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))))).get _t'562 = some (CC.Val.Vlong (16#64)) := by
+    CC.doEvalExpr ge e (CC.PTree.set _t'558 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))))) memory (.Etempvar _t'558 CC.tulong) = some (CC.Val.Vlong (16#64)) := by
+  have lookup : (CC.PTree.set _t'558 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))))).get _t'558 = some (CC.Val.Vlong (16#64)) := by
     unfold Arm64CiliumCallerMOVSTPSecondOffset.resultEnv
     rw [CC.PTree.gss]
   simp only [CC.doEvalExpr,lookup]
 
 private theorem flat_read8 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
-    CC.doEvalExpr ge e (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'562 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))))) memory (.Etempvar ___kprog_a64_mbo_base__9 CC.tulong) = some (CC.Val.Vlong (16#64)) := by
-  have lookup : (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'562 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))))).get ___kprog_a64_mbo_base__9 = some (CC.Val.Vlong (16#64)) := by
+    CC.doEvalExpr ge e (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'558 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))))) memory (.Etempvar ___kprog_a64_mbo_base__9 CC.tulong) = some (CC.Val.Vlong (16#64)) := by
+  have lookup : (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'558 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))))).get ___kprog_a64_mbo_base__9 = some (CC.Val.Vlong (16#64)) := by
     unfold Arm64CiliumCallerMOVSTPSecondOffset.resultEnv
     rw [CC.PTree.gss]
   simp only [CC.doEvalExpr,lookup]
 
 private theorem flat_read9 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
-    CC.doEvalExpr ge e (CC.PTree.set ___kprog_a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'562 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))))))) memory (.Etempvar ___kprog_a64_mbo_has_index__9 CC.tint) = some (CC.Val.Vint (0#32)) := by
-  have lookup : (CC.PTree.set ___kprog_a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'562 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))))))).get ___kprog_a64_mbo_has_index__9 = some (CC.Val.Vint (0#32)) := by
+    CC.doEvalExpr ge e (CC.PTree.set ___kprog_a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'558 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))))))) memory (.Etempvar ___kprog_a64_mbo_has_index__9 CC.tint) = some (CC.Val.Vint (0#32)) := by
+  have lookup : (CC.PTree.set ___kprog_a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'558 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))))))).get ___kprog_a64_mbo_has_index__9 = some (CC.Val.Vint (0#32)) := by
     unfold Arm64CiliumCallerMOVSTPSecondOffset.resultEnv
-    rw [CC.PTree.gso ___kprog_a64_mbo_result__9 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_base__9 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso _t'562 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gss]
+    rw [CC.PTree.gso ___kprog_a64_mbo_result__9 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_base__9 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso _t'558 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gss]
   simp only [CC.doEvalExpr,lookup]
 
 private theorem flat_read10 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
-    CC.doEvalExpr ge e (CC.PTree.set ___kprog_a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'562 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))))))) memory (.Etempvar ___kprog_a64_mbo_result__9 CC.tulong) = some (CC.Val.Vlong (16#64)) := by
-  have lookup : (CC.PTree.set ___kprog_a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'562 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))))))).get ___kprog_a64_mbo_result__9 = some (CC.Val.Vlong (16#64)) := by
+    CC.doEvalExpr ge e (CC.PTree.set ___kprog_a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'558 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))))))) memory (.Etempvar ___kprog_a64_mbo_result__9 CC.tulong) = some (CC.Val.Vlong (16#64)) := by
+  have lookup : (CC.PTree.set ___kprog_a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'558 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le))))))))))).get ___kprog_a64_mbo_result__9 = some (CC.Val.Vlong (16#64)) := by
     unfold Arm64CiliumCallerMOVSTPSecondOffset.resultEnv
     rw [CC.PTree.gss]
   simp only [CC.doEvalExpr,lookup]
 
 private theorem flat_read11 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
-    CC.doEvalExpr ge e (CC.PTree.set ___a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'562 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))))))) memory (.Ecast (.Etempvar ___a64_mbo_result__9 CC.tulong) CC.tlong) = some (CC.Val.Vlong (16#64)) := by
-  have lookup : (CC.PTree.set ___a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'562 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))))))).get ___a64_mbo_result__9 = some (CC.Val.Vlong (16#64)) := by
+    CC.doEvalExpr ge e (CC.PTree.set ___a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'558 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))))))) memory (.Ecast (.Etempvar ___a64_mbo_result__9 CC.tulong) CC.tlong) = some (CC.Val.Vlong (16#64)) := by
+  have lookup : (CC.PTree.set ___a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_result__9 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_base__9 (CC.Val.Vlong (16#64)) (CC.PTree.set _t'558 (CC.Val.Vlong (16#64)) (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))))))).get ___a64_mbo_result__9 = some (CC.Val.Vlong (16#64)) := by
     unfold Arm64CiliumCallerMOVSTPSecondOffset.resultEnv
     rw [CC.PTree.gss]
   simp only [CC.doEvalExpr,lookup]
   rfl
 
 private theorem flat_read12 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
-    CC.doEvalExpr ge e (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))) memory (.Ecast (.Etempvar ___kprog_a64_mbo_imm__9 CC.tulong) CC.tulong) = some (CC.Val.Vlong (16#64)) := by
-  have lookup : (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'561 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'560 (CC.Val.Vint (0#32)) (CC.PTree.set _t'559 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))).get ___kprog_a64_mbo_imm__9 = some (CC.Val.Vlong (16#64)) := by
+    CC.doEvalExpr ge e (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))) memory (.Ecast (.Etempvar ___kprog_a64_mbo_imm__9 CC.tulong) CC.tulong) = some (CC.Val.Vlong (16#64)) := by
+  have lookup : (CC.PTree.set ___kprog_a64_mbo_has_index__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'557 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_prepost__9 (CC.Val.Vint (0#32)) (CC.PTree.set _t'556 (CC.Val.Vint (0#32)) (CC.PTree.set _t'555 (CC.Val.Vint (0#32)) (CC.PTree.set ___kprog_a64_mbo_index__9 (CC.Val.Vlong (0#64)) (CC.PTree.set ___kprog_a64_mbo_imm__9 (CC.Val.Vlong (16#64)) (Arm64CiliumCallerMOVSTPSecondOffset.resultEnv le)))))))).get ___kprog_a64_mbo_imm__9 = some (CC.Val.Vlong (16#64)) := by
     unfold Arm64CiliumCallerMOVSTPSecondOffset.resultEnv
-    rw [CC.PTree.gso ___kprog_a64_mbo_has_index__9 ___kprog_a64_mbo_imm__9 _ _ (by decide +kernel), CC.PTree.gso _t'561 ___kprog_a64_mbo_imm__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_prepost__9 ___kprog_a64_mbo_imm__9 _ _ (by decide +kernel), CC.PTree.gso _t'560 ___kprog_a64_mbo_imm__9 _ _ (by decide +kernel), CC.PTree.gso _t'559 ___kprog_a64_mbo_imm__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_index__9 ___kprog_a64_mbo_imm__9 _ _ (by decide +kernel), CC.PTree.gss]
+    rw [CC.PTree.gso ___kprog_a64_mbo_has_index__9 ___kprog_a64_mbo_imm__9 _ _ (by decide +kernel), CC.PTree.gso _t'557 ___kprog_a64_mbo_imm__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_prepost__9 ___kprog_a64_mbo_imm__9 _ _ (by decide +kernel), CC.PTree.gso _t'556 ___kprog_a64_mbo_imm__9 _ _ (by decide +kernel), CC.PTree.gso _t'555 ___kprog_a64_mbo_imm__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_index__9 ___kprog_a64_mbo_imm__9 _ _ (by decide +kernel), CC.PTree.gss]
   simp only [CC.doEvalExpr,lookup]
   rfl
 
@@ -222,7 +222,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
       (.State procedure .Sskip k e (resultEnv le) memory) := by
   apply internalRun_of_steps
   all_goals
-    simp only [source,body_source,finish_source,s_trusted_arm64_arm64_sim_xdp_511,
+    simp only [source,body_source,finish_source,s_trusted_arm64_arm64_sim_xdp_525,
       steps,InternalPath,InternalState,CC.doStep,condition_type,zero_type,temp_type,
       flag,zero_value,zero_int,flat_read0,flat_read1,flat_read2,flat_read3,flat_read4,flat_read5,flat_read6,flat_read7,flat_read8,flat_read9,flat_read10,flat_read11,flat_read12,
       (bools memory).1,(bools memory).2.1,(bools memory).2.2,resultEnv,
@@ -236,12 +236,12 @@ private theorem hi_frame (le : CC.TempEnv) :
     CC.PTree.gso ___a64_mbo_result__9 ___a64_pm_hi _ _ (by decide +kernel),
     CC.PTree.gso ___kprog_a64_mbo_result__9 ___a64_pm_hi _ _ (by decide +kernel),
     CC.PTree.gso ___kprog_a64_mbo_base__9 ___a64_pm_hi _ _ (by decide +kernel),
-    CC.PTree.gso _t'562 ___a64_pm_hi _ _ (by decide +kernel),
+    CC.PTree.gso _t'558 ___a64_pm_hi _ _ (by decide +kernel),
     CC.PTree.gso ___kprog_a64_mbo_has_index__9 ___a64_pm_hi _ _ (by decide +kernel),
-    CC.PTree.gso _t'561 ___a64_pm_hi _ _ (by decide +kernel),
+    CC.PTree.gso _t'557 ___a64_pm_hi _ _ (by decide +kernel),
     CC.PTree.gso ___kprog_a64_mbo_prepost__9 ___a64_pm_hi _ _ (by decide +kernel),
-    CC.PTree.gso _t'560 ___a64_pm_hi _ _ (by decide +kernel),
-    CC.PTree.gso _t'559 ___a64_pm_hi _ _ (by decide +kernel),
+    CC.PTree.gso _t'556 ___a64_pm_hi _ _ (by decide +kernel),
+    CC.PTree.gso _t'555 ___a64_pm_hi _ _ (by decide +kernel),
     CC.PTree.gso ___kprog_a64_mbo_index__9 ___a64_pm_hi _ _ (by decide +kernel),
     CC.PTree.gso ___kprog_a64_mbo_imm__9 ___a64_pm_hi _ _ (by decide +kernel)]
   exact Arm64CiliumCallerMOVSTPSecondOffset.temp_frame le ___a64_pm_hi
@@ -292,8 +292,8 @@ theorem values (le : CC.TempEnv) :
     (finalEnv le).get ___a64_mwg_off__1 = some (.Vlong (24#64)) := by
   unfold finalEnv resultEnv
   refine ⟨?_,?_,?_,?_,?_⟩
-  · rw [CC.PTree.gso ___a64_mwg_off__1 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mwg_off__1 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mbo_result__9 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_result__9 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_base__9 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso _t'562 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_has_index__9 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso _t'561 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gss]
-  · rw [CC.PTree.gso ___a64_mwg_off__1 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mwg_off__1 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mbo_result__9 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_result__9 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_base__9 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso _t'562 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gss]
+  · rw [CC.PTree.gso ___a64_mwg_off__1 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mwg_off__1 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mbo_result__9 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_result__9 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_base__9 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso _t'558 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_has_index__9 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gso _t'557 ___kprog_a64_mbo_prepost__9 _ _ (by decide +kernel), CC.PTree.gss]
+  · rw [CC.PTree.gso ___a64_mwg_off__1 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mwg_off__1 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mbo_result__9 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_result__9 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_base__9 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gso _t'558 ___kprog_a64_mbo_has_index__9 _ _ (by decide +kernel), CC.PTree.gss]
   · rw [CC.PTree.gso ___a64_mwg_off__1 ___kprog_a64_mbo_base__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mwg_off__1 ___kprog_a64_mbo_base__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mbo_result__9 ___kprog_a64_mbo_base__9 _ _ (by decide +kernel), CC.PTree.gso ___kprog_a64_mbo_result__9 ___kprog_a64_mbo_base__9 _ _ (by decide +kernel), CC.PTree.gss]
   · rw [CC.PTree.gso ___a64_mwg_off__1 ___a64_mbo_result__9 _ _ (by decide +kernel), CC.PTree.gso ___a64_mwg_off__1 ___a64_mbo_result__9 _ _ (by decide +kernel), CC.PTree.gss]
   · rw [CC.PTree.gss]
