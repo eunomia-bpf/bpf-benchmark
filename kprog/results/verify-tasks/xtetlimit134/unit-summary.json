@@ -1,0 +1,69 @@
+{
+  "selected": {
+    "0x165e": 65,
+    "0x2082": 65,
+    "0x1696": 65,
+    "0x20ab": 65,
+    "0x20b8": 65,
+    "0x1ec5": 65,
+    "0x20cb": 65,
+    "0x20d5": 65,
+    "0x1cf5": 65,
+    "0x20f6": 65,
+    "0x1cfa": 65,
+    "0x1efd": 65,
+    "0x2104": 65,
+    "0x1d0d": 65,
+    "0x2113": 65,
+    "0x1d17": 65,
+    "0x1f19": 65,
+    "0x211d": 65,
+    "0x1f53": 65,
+    "0x1f82": 65,
+    "0x1d83": 65
+  },
+  "guard_cases": [
+    {
+      "writer_tag": 0,
+      "selected": false
+    },
+    {
+      "writer_tag": 1,
+      "selected": false
+    },
+    {
+      "writer_tag": 64,
+      "selected": false
+    },
+    {
+      "writer_tag": 17,
+      "selected": false
+    },
+    {
+      "writer_tag": 3,
+      "selected": false
+    },
+    {
+      "writer_tag": 511,
+      "selected": false
+    },
+    {
+      "source": "edx",
+      "selected": false
+    },
+    {
+      "source": "dx",
+      "selected": false
+    },
+    {
+      "writer_context": "missing",
+      "selected": false
+    },
+    {
+      "relocation": true,
+      "selected": false
+    }
+  ],
+  "differential_cases": 2056,
+  "measured_route": "\n\t__x86_inline_bindings.scalar_first=6U;\n\t__x86_inline_bindings.scalar_last=6U;\n\t__x86_inline_bindings.fixed_stack_sp_known=1U;\n\t__x86_inline_bindings.fixed_stack_sp=-280LL;\n\t__x86_inline_bindings.scalar_word_known=0U;\n\t/* 0x20cb: live immutable fixed-frame restore. */\n\t{ __u8 __tag = X86_SIM_L_SV_TAG_GET(6);\n\t  X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDX, X86_SIM_L_SV_GET(6, __tag), __tag & X86_SIM_TAG_MAP_VALUE); }\n"
+}
