@@ -1,0 +1,94 @@
+[
+  {
+    "stage": "reshape",
+    "returncode": 0,
+    "seconds": 293.27821033299915,
+    "peak_rss_kib": 436120,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe257/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe252/narrow-project.bc",
+      "/var/tmp/kprog-tmp/aframe257/cut96.bc",
+      "--reshape-at",
+      "do.body784364.i.i.i.i",
+      "96"
+    ]
+  },
+  {
+    "stage": "repack",
+    "returncode": 0,
+    "seconds": 2.3502399300014076,
+    "peak_rss_kib": 418532,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe257/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe257/cut96.bc",
+      "/var/tmp/kprog-tmp/aframe257/cut96-repacked.bc",
+      "--repack",
+      "0"
+    ]
+  },
+  {
+    "stage": "schedule",
+    "returncode": 0,
+    "seconds": 2.24599028800003,
+    "peak_rss_kib": 393408,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe257/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe257/cut96-repacked.bc",
+      "/var/tmp/kprog-tmp/aframe257/cut96-scheduled.bc",
+      "--schedule",
+      "0"
+    ]
+  },
+  {
+    "stage": "promote",
+    "returncode": 0,
+    "seconds": 3.010249227998429,
+    "peak_rss_kib": 407516,
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg,dce,sink),globaldce",
+      "/var/tmp/kprog-tmp/aframe257/cut96-scheduled.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe257/cut96-compact.bc"
+    ]
+  },
+  {
+    "stage": "project",
+    "returncode": 0,
+    "seconds": 2.678205723997962,
+    "peak_rss_kib": 408232,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe257/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe257/cut96-compact.bc",
+      "/var/tmp/kprog-tmp/aframe257/cut96-project.bc",
+      "--scalar-late",
+      "0"
+    ]
+  },
+  {
+    "stage": "frames",
+    "returncode": 0,
+    "seconds": 17.220953477000876,
+    "peak_rss_kib": 960592,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe230/measure-final-frames",
+      "/var/tmp/kprog-tmp/aframe257/cut96-project.bc",
+      "-stop-after=prologepilog",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  },
+  {
+    "stage": "live",
+    "returncode": 0,
+    "seconds": 16.228390393000154,
+    "peak_rss_kib": 852020,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe238/segment-bound",
+      "/var/tmp/kprog-tmp/aframe257/cut96-project.bc",
+      "-stop-before=regallocbasic",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  }
+]

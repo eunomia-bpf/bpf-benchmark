@@ -1,0 +1,53 @@
+[
+  {
+    "stage": "project",
+    "returncode": 0,
+    "seconds": 2.868593196002621,
+    "peak_rss_kib": 407596,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe262/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe257/cut64-project.bc",
+      "/var/tmp/kprog-tmp/aframe262/local.bc",
+      "--scalar-late",
+      "0"
+    ]
+  },
+  {
+    "stage": "verify",
+    "returncode": 0,
+    "seconds": 1.913548370001081,
+    "peak_rss_kib": 358364,
+    "command": [
+      "opt-18",
+      "-passes=verify",
+      "/var/tmp/kprog-tmp/aframe262/local.bc",
+      "-disable-output"
+    ]
+  },
+  {
+    "stage": "frames",
+    "returncode": 0,
+    "seconds": 17.495708022001054,
+    "peak_rss_kib": 950308,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe230/measure-final-frames",
+      "/var/tmp/kprog-tmp/aframe262/local.bc",
+      "-stop-after=prologepilog",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  },
+  {
+    "stage": "live",
+    "returncode": 0,
+    "seconds": 16.971826730998146,
+    "peak_rss_kib": 842704,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe238/segment-bound",
+      "/var/tmp/kprog-tmp/aframe262/local.bc",
+      "-stop-before=regallocbasic",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  }
+]
