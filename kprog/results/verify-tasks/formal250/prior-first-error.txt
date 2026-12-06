@@ -1,0 +1,4 @@
+kprog/formal/Makefile:49: ./build/test_x86_alu_memory_frame_host
+kprog/formal/oracles/test_x86_alu_memory_frame_host.c:84: CPU comparison failed
+CPU op=0 width=8 profile=0 flags=0 li=0 ri=20 got=4 native=202 mask=8d5
+Fixture stack-tagged register initialization at lines 49 and 53 used host addresses rather than signed entry-base offsets.
