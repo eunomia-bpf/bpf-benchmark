@@ -1,0 +1,446 @@
+[
+  {
+    "P": "0x13fc",
+    "mnemonic": "str",
+    "operands": [
+      "x30",
+      "[sp, #-48]!"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1400",
+    "mnemonic": "stp",
+    "operands": [
+      "x22",
+      "x21",
+      "[sp, #16]"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1404",
+    "mnemonic": "stp",
+    "operands": [
+      "x20",
+      "x19",
+      "[sp, #32]"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1408",
+    "mnemonic": "stp",
+    "operands": [
+      "wzr",
+      "w0",
+      "[sp, #8]"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x140c",
+    "mnemonic": "adrp",
+    "operands": [
+      "x0",
+      "0 <string_prefix_maps>"
+    ],
+    "relocation": "string_prefix_maps"
+  },
+  {
+    "P": "0x1410",
+    "mnemonic": "mov",
+    "operands": [
+      "x19",
+      "x1"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1414",
+    "mnemonic": "add",
+    "operands": [
+      "x1",
+      "sp",
+      "#0xc"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1418",
+    "mnemonic": "ldr",
+    "operands": [
+      "x0",
+      "[x0]"
+    ],
+    "relocation": "string_prefix_maps"
+  },
+  {
+    "P": "0x141c",
+    "mnemonic": "mov",
+    "operands": [
+      "w21",
+      "w2"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1420",
+    "mnemonic": "bl",
+    "operands": [
+      "0 <bpf_map_lookup_elem>"
+    ],
+    "relocation": "bpf_map_lookup_elem"
+  },
+  {
+    "P": "0x1424",
+    "mnemonic": "mov",
+    "operands": [
+      "x8",
+      "x0"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1428",
+    "mnemonic": "mov",
+    "operands": [
+      "x0",
+      "xzr"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x142c",
+    "mnemonic": "cbz",
+    "operands": [
+      "w21",
+      "14b0 <filter_char_buf_prefix+0xb4>"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1430",
+    "mnemonic": "cbz",
+    "operands": [
+      "x8",
+      "14b0 <filter_char_buf_prefix+0xb4>"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1434",
+    "mnemonic": "adrp",
+    "operands": [
+      "x0",
+      "0 <string_prefix_maps_heap>"
+    ],
+    "relocation": "string_prefix_maps_heap"
+  },
+  {
+    "P": "0x1438",
+    "mnemonic": "add",
+    "operands": [
+      "x1",
+      "sp",
+      "#0x8"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x143c",
+    "mnemonic": "mov",
+    "operands": [
+      "x22",
+      "x8"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1440",
+    "mnemonic": "ldr",
+    "operands": [
+      "x0",
+      "[x0]"
+    ],
+    "relocation": "string_prefix_maps_heap"
+  },
+  {
+    "P": "0x1444",
+    "mnemonic": "bl",
+    "operands": [
+      "0 <bpf_map_lookup_elem>"
+    ],
+    "relocation": "bpf_map_lookup_elem"
+  },
+  {
+    "P": "0x1448",
+    "mnemonic": "cbz",
+    "operands": [
+      "x0",
+      "14b0 <filter_char_buf_prefix+0xb4>"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x144c",
+    "mnemonic": "cmp",
+    "operands": [
+      "w21",
+      "#0xff"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1450",
+    "mnemonic": "mov",
+    "operands": [
+      "w8",
+      "#0xff"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1454",
+    "mnemonic": "mov",
+    "operands": [
+      "x20",
+      "x0"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1458",
+    "mnemonic": "csel",
+    "operands": [
+      "w2",
+      "w21",
+      "w8",
+      "cc"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x145c",
+    "mnemonic": "lsl",
+    "operands": [
+      "w8",
+      "w2",
+      "#3"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1460",
+    "mnemonic": "str",
+    "operands": [
+      "w8",
+      "[x0]",
+      "#4"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1464",
+    "mnemonic": "tbz",
+    "operands": [
+      "x19",
+      "#63",
+      "1480 <filter_char_buf_prefix+0x84>"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1468",
+    "mnemonic": "tbz",
+    "operands": [
+      "x19",
+      "#63",
+      "1490 <filter_char_buf_prefix+0x94>"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x146c",
+    "mnemonic": "cmp",
+    "operands": [
+      "w21",
+      "#0x8"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1470",
+    "mnemonic": "mov",
+    "operands": [
+      "x8",
+      "x22"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1474",
+    "mnemonic": "b.cs",
+    "operands": [
+      "14c0 <filter_char_buf_prefix+0xc4>"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1478",
+    "mnemonic": "mov",
+    "operands": [
+      "w9",
+      "wzr"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x147c",
+    "mnemonic": "b",
+    "operands": [
+      "14dc <filter_char_buf_prefix+0xe0>"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1480",
+    "mnemonic": "mov",
+    "operands": [
+      "w1",
+      "w2"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1484",
+    "mnemonic": "mov",
+    "operands": [
+      "x2",
+      "x19"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1488",
+    "mnemonic": "bl",
+    "operands": [
+      "0 <bpf_probe_read_user>"
+    ],
+    "relocation": "bpf_probe_read_user"
+  },
+  {
+    "P": "0x148c",
+    "mnemonic": "b",
+    "operands": [
+      "1498 <filter_char_buf_prefix+0x9c>"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1490",
+    "mnemonic": "mov",
+    "operands": [
+      "w1",
+      "wzr"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x1494",
+    "mnemonic": "bl",
+    "operands": [
+      "0 <memset>"
+    ],
+    "relocation": "memset"
+  },
+  {
+    "P": "0x1498",
+    "mnemonic": "mov",
+    "operands": [
+      "x8",
+      "x22"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x149c",
+    "mnemonic": "mov",
+    "operands": [
+      "x0",
+      "x8"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x14a0",
+    "mnemonic": "mov",
+    "operands": [
+      "x1",
+      "x20"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x14a4",
+    "mnemonic": "bl",
+    "operands": [
+      "0 <bpf_map_lookup_elem>"
+    ],
+    "relocation": "bpf_map_lookup_elem"
+  },
+  {
+    "P": "0x14a8",
+    "mnemonic": "cmp",
+    "operands": [
+      "x0",
+      "#0x0"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x14ac",
+    "mnemonic": "cset",
+    "operands": [
+      "w0",
+      "ne"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x14b0",
+    "mnemonic": "ldp",
+    "operands": [
+      "x20",
+      "x19",
+      "[sp, #32]"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x14b4",
+    "mnemonic": "ldp",
+    "operands": [
+      "x22",
+      "x21",
+      "[sp, #16]"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x14b8",
+    "mnemonic": "ldr",
+    "operands": [
+      "x30",
+      "[sp]",
+      "#48"
+    ],
+    "relocation": null
+  },
+  {
+    "P": "0x14bc",
+    "mnemonic": "ret",
+    "operands": [],
+    "relocation": null
+  }
+]

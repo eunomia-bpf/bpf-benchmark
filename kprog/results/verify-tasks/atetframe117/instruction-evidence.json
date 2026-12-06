@@ -1,0 +1,182 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "source_commit": "0641e38aac437e541c673a2c083c453ba7611c2c",
+  "B": 1247,
+  "P": "0x138",
+  "line_record": {
+    "B": 1246,
+    "file": "/var/tmp/kprog-tmp/atetframe115/candidate-gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-689f635a70d4916f11d44c451b062df9125db41ff70f2a5990b650f45a088130-jbevy3a8/generated/trusted_arm64.bpf.c",
+    "line": 1290,
+    "statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X10, ARM64_X29, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X29, ARM64_MOD_NONE, 0, 0), 0ULL);"
+  },
+  "native_instructions": [
+    {
+      "P": "0x118",
+      "mnemonic": "add",
+      "operands": [
+        "x0",
+        "x21",
+        "x8"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x11c",
+      "mnemonic": "ldr",
+      "operands": [
+        "w9",
+        "[x0, #4]"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x120",
+      "mnemonic": "cmp",
+      "operands": [
+        "w9",
+        "#0x23"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x124",
+      "mnemonic": "b.eq",
+      "operands": [
+        "b4 <generic_retkprobe_filter_arg+0xb4>"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x128",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x0]"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x12c",
+      "mnemonic": "cmp",
+      "operands": [
+        "w8",
+        "#0x4"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x130",
+      "mnemonic": "b.hi",
+      "operands": [
+        "b4 <generic_retkprobe_filter_arg+0xb4>"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x134",
+      "mnemonic": "add",
+      "operands": [
+        "x10",
+        "x20",
+        "x8",
+        "lsl #2"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x138",
+      "mnemonic": "ldr",
+      "operands": [
+        "w10",
+        "[x10, x29]"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x13c",
+      "mnemonic": "cbnz",
+      "operands": [
+        "w10",
+        "b4 <generic_retkprobe_filter_arg+0xb4>"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x140",
+      "mnemonic": "add",
+      "operands": [
+        "x8",
+        "x20",
+        "x8",
+        "lsl #3"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x144",
+      "mnemonic": "ldr",
+      "operands": [
+        "x8",
+        "[x8, #24184]"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x148",
+      "mnemonic": "and",
+      "operands": [
+        "x8",
+        "x8",
+        "#0x7ff"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x14c",
+      "mnemonic": "add",
+      "operands": [
+        "x8",
+        "x20",
+        "x8"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x150",
+      "mnemonic": "add",
+      "operands": [
+        "x1",
+        "x8",
+        "#0x90"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x154",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x0, #12]"
+      ],
+      "relocation": null
+    },
+    {
+      "P": "0x158",
+      "mnemonic": "cmp",
+      "operands": [
+        "w8",
+        "#0x1b"
+      ],
+      "relocation": null
+    }
+  ],
+  "source_block": [
+    "arm64_l_138:",
+    "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+    "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X10",
+    "\t/* 0x138: ldr w10, [x10, x29] */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X10, ARM64_X10, ARM64_X29, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X29, ARM64_MOD_NONE, 0, 0), 0ULL);"
+  ],
+  "btf_window_records": 4,
+  "source_mapping_method": "Re-render retained native proof with exact candidate source; assert every BTF line record in bounded source window matches its line and statement."
+}
