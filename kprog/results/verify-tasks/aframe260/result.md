@@ -1,0 +1,7 @@
+Completed the assigned native source-invariant step for seven requests.
+Native P admits an 88-byte CRED_T default copy from argument slot 5 at map offset 152. The native loop includes offset 48, yielding the retained 8-byte read at map offset 200 of a 200-byte value. The declared configuration-map schema has no narrower field-type/length contract. This is static reachability under that schema, not an observation that the captured workload selected CRED_T.
+All seven original native instruction windows match their linked proof bytes. Native type layouts, exact table bytes, hashes and instruction evidence are in kprog/results/verify-tasks/aframe260/native-records.json. Raw disassemblies and analysis output are in /workspaces/kprog-raw/aframe260/.
+Production changes: none. Generation: zero. Loads: zero. Retained B source/verification commit: d7844ef4468f18f074776998da6181850ad20e7b; all seven remain refused. No changed B requires comparison or indexing.
+Assigned snapshot counts: Tracee 140/169 -> 140/169; arm64 total 264/349 -> 264/349; named group 0/7 -> 0/7. Other applications retain their census counts.
+Exact next step: coordinator carries these seven native semantic records into the verification census with their existing B identities and verdicts. This path analysis supports no compiler correction. A future narrower configuration contract requires independent source evidence.
+No active jobs, PIDs, task worktree or blockers.

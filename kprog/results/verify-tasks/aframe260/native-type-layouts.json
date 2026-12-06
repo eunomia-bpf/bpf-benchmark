@@ -1,0 +1,60 @@
+[
+  {
+    "name": "args",
+    "size": 48,
+    "fields": {
+      "args": 0
+    }
+  },
+  {
+    "name": "task_info",
+    "size": 200,
+    "fields": {
+      "context": 0,
+      "syscall_data": 104,
+      "syscall_traced": 176,
+      "container_state": 177,
+      "stack": 184
+    }
+  },
+  {
+    "name": "syscall_data",
+    "size": 72,
+    "fields": {
+      "id": 0,
+      "args": 8,
+      "ts": 56,
+      "ret": 64
+    }
+  },
+  {
+    "name": "cred",
+    "size": 88,
+    "fields": {
+      "uid": 0,
+      "gid": 4,
+      "suid": 8,
+      "sgid": 12,
+      "euid": 16,
+      "egid": 20,
+      "fsuid": 24,
+      "fsgid": 28,
+      "securebits": 32,
+      "cap_inheritable": 40,
+      "cap_permitted": 48,
+      "cap_effective": 56,
+      "cap_bset": 64,
+      "cap_ambient": 72,
+      "user_ns": 80
+    }
+  },
+  {
+    "name": "event_config",
+    "size": 64,
+    "fields": {
+      "submit_for_policies": 0,
+      "field_types": 8,
+      "data_filter": 16
+    }
+  }
+]
