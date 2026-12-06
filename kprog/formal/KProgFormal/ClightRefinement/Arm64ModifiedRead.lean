@@ -172,8 +172,9 @@ theorem prefix_bound (world : CC.CGenv) (layout : GprLayout world) (i : Fin 31) 
     CC.E0, CC.Eapp, cells, cellSlot, tags, tagSlot, cell, kind, valueCast]
 
 def finishTemps (le : CC.TempEnv) (value : BitVec 64) : CC.TempEnv :=
-  ((le.set Arm64Program.___a64_mat_value (.Vlong value)).set
-    Arm64Program.___a64_mat_tag (.Vint 0)).set Arm64Program.___a64_modified_input (.Vlong value)
+  (((le.set Arm64Program.___a64_mat_value (.Vlong value)).set
+    Arm64Program.___a64_mat_tag (.Vint 0)).set Arm64Program.___a64_mat_pair (.Vint 40)).set
+    Arm64Program.___a64_modified_input (.Vlong value)
 
 set_option hygiene false in
 private theorem materialize_scalar (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv)
@@ -182,14 +183,14 @@ private theorem materialize_scalar (world : CC.CGenv) (e : CC.Env) (le : CC.Temp
     (tagRead : le.get Arm64Program.___a64_read_tag = some (.Vint 0))
     (reg : BitVec 64) (regRead : le.get Arm64Program._reg = some (.Vlong reg))
     (regNot : reg ≠ BitVec.allOnes 64) :
-    InternalRun world 17 (.State handler materialize (readCont k) e le m)
+    InternalRun world 19 (.State handler materialize (readCont k) e le m)
       (.State handler .Sskip k e (finishTemps le value) m) := by
   have reg_cmp : CC.Integers.Int64.cmpu .Ceq reg
       (CC.Integers.Int64.repr (CC.Integers.Int.signed (-BitVec.ofInt 32 1))) = false := by
     change decide (reg = BitVec.allOnes 64) = false
     simp only [regNot, decide_false]
   run_tac do
-    for _ in [:17] do
+    for _ in [:19] do
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
       Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
@@ -226,7 +227,7 @@ theorem scalar_bound (world : CC.CGenv) (layout : GprLayout world) (i : Fin 31) 
     (cell : CC.Mem.loadv .Mint64 m (.Vptr vb vo) = some (.Vlong value))
     (kind : CC.Mem.loadv .Mint8unsigned m (.Vptr kb ko) = some (.Vint 0))
  :
-    InternalRun world 70 (.State handler readLoop k e le m)
+    InternalRun world 72 (.State handler readLoop k e le m)
       (.State handler .Sskip k e
         (finishTemps (prefixTemps le (.Vptr b ofs) (.Vptr cb co) (.Vptr vb vo)
           (.Vptr tb to) (.Vptr kb ko) (.Vlong value) (BitVec.ofNat 64 i.val) 0) value) m) := by

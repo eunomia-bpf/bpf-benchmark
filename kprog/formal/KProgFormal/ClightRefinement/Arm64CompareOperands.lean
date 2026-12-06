@@ -122,7 +122,7 @@ theorem lhs_scalar {initial memory : CC.Mem} {entry : Arm64Producer.HeaderLocal 
     (source : le.get Arm64Program._dst = some (.Vlong (BitVec.ofNat 64 i.val)))
     (word : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock i) 0 = some (.Vlong value))
     (tag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint 0)) :
-    InternalRun Arm64ProgramEntryLinked.ge 81
+    InternalRun Arm64ProgramEntryLinked.ge 83
       (.State Arm64Nop.handler Dispatch.branch k e le memory)
       (.State Arm64Nop.handler rhs k e (lhsTemps le value) memory) := by
   have observed : Arm64EntryMemory.gpr memory.nextblock memory (.Vptr entry.block 0) i.val =
