@@ -53,22 +53,22 @@ theorem source : xdp = .Ssequence ptrLoop afterPtr ∧ afterPtr = .Ssequence off
 private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory (.Ecast (.Econst_int (CC.Integers.Int.repr 19) CC.tuint) CC.tulong) = some (CC.Val.Vlong 19) := rfl
 private theorem eq32 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get ___a64_l_reg__149 = some (CC.Val.Vlong 19)) :
-    CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Etempvar ___a64_l_reg__149 CC.tulong)
+    (read : le.get ___a64_l_reg__153 = some (CC.Val.Vlong 19)) :
+    CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Etempvar ___a64_l_reg__153 CC.tulong)
       (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint) = some (CC.Val.Vint 0) := by
   simp only [CC.doEvalExpr,read]; rfl
 private theorem lt31 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get ___a64_l_reg__149 = some (CC.Val.Vlong 19)) :
-    CC.doEvalExpr ge e le memory (.Ebinop .Olt (.Etempvar ___a64_l_reg__149 CC.tulong)
+    (read : le.get ___a64_l_reg__153 = some (CC.Val.Vlong 19)) :
+    CC.doEvalExpr ge e le memory (.Ebinop .Olt (.Etempvar ___a64_l_reg__153 CC.tulong)
       (.Econst_int (CC.Integers.Int.repr 31) CC.tuint) CC.tint) = some (CC.Val.Vint 1) := by
   simp only [CC.doEvalExpr,read]; rfl
 private theorem cell_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_cells = some (table,CC.tarray (CC.tptr (CC.Ty.Tunion _arm64_sim_gpr CC.noattr)) 31))
     (slot : CC.Mem.load .Mint64 memory table 152 = some (CC.Val.Vptr cell 0))
-    (le : CC.TempEnv) (reg : le.get ___a64_l_reg__149 = some (CC.Val.Vlong 19)) :
+    (le : CC.TempEnv) (reg : le.get ___a64_l_reg__153 = some (CC.Val.Vlong 19)) :
     CC.doEvalExpr ge e le memory (.Ederef
   (.Ebinop .Oadd (.Evar ___a64_cells (CC.tarray (CC.tptr (CC.Ty.Tunion _arm64_sim_gpr CC.noattr)) 31))
-    (.Ecast (.Etempvar ___a64_l_reg__149 CC.tulong) CC.tuchar)
+    (.Ecast (.Etempvar ___a64_l_reg__153 CC.tulong) CC.tuchar)
     (CC.tptr (CC.tptr (CC.Ty.Tunion _arm64_sim_gpr CC.noattr))))
   (CC.tptr (CC.Ty.Tunion _arm64_sim_gpr CC.noattr))) = some (CC.Val.Vptr cell 0) := by
   simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true,reg]
@@ -86,8 +86,8 @@ private theorem cell_lookup : ge.genv_cenv.get _arm64_sim_gpr = some cellComposi
 private theorem pointer_layout : CC.unionFieldOffset ge.genv_cenv _ptr cellComposite.co_members = .OK (0,.Full) := by decide +kernel
 private theorem ptr_value (e : CC.Env) (memory : CC.Mem) (cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs)
     (stored : CC.Mem.load .Mint64 memory cell 0 = some (.Vptr ctx ofs))
-    (le : CC.TempEnv) (read : le.get _t'13299 = some (.Vptr cell 0)) :
-    CC.doEvalExpr ge e le memory (.Efield (.Ederef (.Etempvar _t'13299 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
+    (le : CC.TempEnv) (read : le.get _t'13917 = some (.Vptr cell 0)) :
+    CC.doEvalExpr ge e le memory (.Efield (.Ederef (.Etempvar _t'13917 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
       (.Tunion _arm64_sim_gpr CC.noattr)) _ptr (CC.tptr CC.tvoid)) = some (.Vptr ctx ofs) := by
   simp only [CC.doEvalExpr,read,CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,cell_lookup,pointer_layout]
   change CC.Mem.load .Mint64 memory cell 0 = _
@@ -99,8 +99,8 @@ private theorem cast_pointer (id : CC.Ident) (b : CC.Block) (o : CC.Integers.Ptr
 
 /-- The temporaries the first read's pointer fetch (register 19) sets. -/
 noncomputable def pointerEnv (le : CC.TempEnv) (cell ctx : CC.Block) (ofs : CC.Integers.Ptrofs) : CC.TempEnv :=
-  (((((le.set ___a64_l_reg__149 (.Vlong 19)).set _t'13299 (.Vptr cell 0)).set _t'13300 (.Vptr ctx ofs)).set _t'992 (.Vptr ctx ofs)).set
-    _t'992 (.Vptr ctx ofs)).set ___a64_xdp_pointer__5 (.Vptr ctx ofs)
+  (((((le.set ___a64_l_reg__153 (.Vlong 19)).set _t'13917 (.Vptr cell 0)).set _t'13918 (.Vptr ctx ofs)).set _t'1044 (.Vptr ctx ofs)).set
+    _t'1044 (.Vptr ctx ofs)).set ___a64_xdp_pointer__5 (.Vptr ctx ofs)
 
 /-- X19 holds the context pointer: its cell value (register 19 of the cell
 table) becomes the XDP pointer of the first read. -/
