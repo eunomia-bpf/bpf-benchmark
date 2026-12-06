@@ -11,13 +11,19 @@ open Arm64CiliumCallerTables
 noncomputable def pair (tags : Bool) : CC.Stmt := by
   cases tags with
   | false => run_tac do
-      let source ← Lean.getConstInfo ``Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_1725
-      Lean.Elab.Tactic.closeMainGoal `original_word_pair source.value!.getAppArgs[0]!
+      let term ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerWriterGuard.tableWrites)) none
+      let source ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
+      unless source.isAppOfArity ``CC.Stmt.Ssequence 2 do
+        throwError "actual table writes sequence changed"
+      Lean.Elab.Tactic.closeMainGoal `original_word_pair source.getAppArgs[0]!
   | true => run_tac do
-      let source ← Lean.getConstInfo ``Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_1725
-      Lean.Elab.Tactic.closeMainGoal `original_tag_pair source.value!.getAppArgs[1]!
+      let term ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerWriterGuard.tableWrites)) none
+      let source ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
+      unless source.isAppOfArity ``CC.Stmt.Ssequence 2 do
+        throwError "actual table writes sequence changed"
+      Lean.Elab.Tactic.closeMainGoal `original_tag_pair source.getAppArgs[1]!
 
-noncomputable def tempName (tags : Bool) : CC.Ident := if tags then _t'13547 else _t'13548
+noncomputable def tempName (tags : Bool) : CC.Ident := if tags then _t'13471 else _t'13472
 noncomputable def valueType (tags : Bool) : CC.Ty := if tags then CC.tuchar else CC.tptr CC.tvoid
 noncomputable def valueName (tags : Bool) : CC.Ident :=
   if tags then ___a64_l_next_tag else ___a64_l_next_ptr
@@ -195,24 +201,24 @@ private theorem guard_values (le : CC.TempEnv) :
     (Arm64CiliumCallerWriterGuard.temps le).get ___a64_l_next_tag = some (.Vint (9#32)) := by
   unfold Arm64CiliumCallerWriterGuard.temps Arm64CiliumCallerWriterPrefix.temps
   refine ⟨?_,?_,?_⟩
-  · rw [CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1685 ≠ ___a64_l_reg__239),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1687 ≠ ___a64_l_reg__239),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1686 ≠ ___a64_l_reg__239),
+  · rw [CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1671 ≠ ___a64_l_reg__239),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1673 ≠ ___a64_l_reg__239),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1672 ≠ ___a64_l_reg__239),
       CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_l_next_tag ≠ ___a64_l_reg__239),
       CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_l_next_ptr ≠ ___a64_l_reg__239),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13552 ≠ ___a64_l_reg__239),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13476 ≠ ___a64_l_reg__239),
       CC.PTree.gss]
-  · rw [CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1685 ≠ ___a64_l_next_ptr),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1687 ≠ ___a64_l_next_ptr),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1686 ≠ ___a64_l_next_ptr),
+  · rw [CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1671 ≠ ___a64_l_next_ptr),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1673 ≠ ___a64_l_next_ptr),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1672 ≠ ___a64_l_next_ptr),
       CC.PTree.gso _ _ _ _ (by decide +kernel : ___a64_l_next_tag ≠ ___a64_l_next_ptr),
       CC.PTree.gss]
-  · rw [CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1685 ≠ ___a64_l_next_tag),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1687 ≠ ___a64_l_next_tag),
-      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1686 ≠ ___a64_l_next_tag),
+  · rw [CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1671 ≠ ___a64_l_next_tag),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1673 ≠ ___a64_l_next_tag),
+      CC.PTree.gso _ _ _ _ (by decide +kernel : _t'1672 ≠ ___a64_l_next_tag),
       CC.PTree.gss]
 
-/-- The two real pairs are consecutive in1701. Each input table resource
+/-- The two real pairs are consecutive in the exported table writes. Each input table resource
 retains its OWN genuine earlier initializer trace;no adjacency of those
 initializers or entry-to-site reachability is asserted. -/
 theorem execute {m before : CC.Mem} (words : Table false m) (tags : Table true m)
@@ -226,8 +232,8 @@ theorem execute {m before : CC.Mem} (words : Table false m) (tags : Table true m
         (.State procedure Arm64CiliumCallerWriterGuard.tableWrites k (allocation m).1
           (Arm64CiliumCallerWriterGuard.temps le) before)
         (.State procedure .Sskip k (allocation m).1
-          (((Arm64CiliumCallerWriterGuard.temps le).set _t'13548 (.Vptr word.block 0)).set
-            _t'13547 (.Vptr tag.block 0)) after) ∧
+          (((Arm64CiliumCallerWriterGuard.temps le).set _t'13472 (.Vptr word.block 0)).set
+            _t'13471 (.Vptr tag.block 0)) after) ∧
       CC.Mem.store .Mint64 before word.block 0 (.Vlong token) = some afterWord ∧
       CC.Mem.store .Mint8unsigned afterWord tag.block 0 (.Vint (9#32)) = some after ∧
       CC.Mem.load .Mint64 after word.block 0 = some (.Vlong token) ∧
@@ -240,7 +246,7 @@ theorem execute {m before : CC.Mem} (words : Table false m) (tags : Table true m
   obtain ⟨afterWord,wordRun,wordStore,wordRead,_,wordFrame,wordAccess,wordNext⟩ :=
     execute_pair false words word wordEntry access
       (Arm64CiliumCallerWriterGuard.temps le) (.Kseq (pair true) k) reg ptr
-  let middle := (Arm64CiliumCallerWriterGuard.temps le).set _t'13548 (.Vptr word.block 0)
+  let middle := (Arm64CiliumCallerWriterGuard.temps le).set _t'13472 (.Vptr word.block 0)
   have middleReg : middle.get ___a64_l_reg__239 = some (.Vlong (30#64)) := by
     rw [CC.PTree.gso _ _ _ _ (by decide +kernel)]
     exact reg
@@ -260,7 +266,7 @@ theorem execute {m before : CC.Mem} (words : Table false m) (tags : Table true m
       (.State procedure Arm64CiliumCallerWriterGuard.tableWrites k (allocation m).1
         (Arm64CiliumCallerWriterGuard.temps le) before)
       (.State procedure .Sskip k (allocation m).1
-        (middle.set _t'13547 (.Vptr tag.block 0)) after) := by
+        (middle.set _t'13471 (.Vptr tag.block 0)) after) := by
     dsimp only [tempName] at wordRun tagRun
     have resume : InternalRun ge 1
         (.State procedure .Sskip (.Kseq (pair true) k) (allocation m).1 middle afterWord)
@@ -270,7 +276,7 @@ theorem execute {m before : CC.Mem} (words : Table false m) (tags : Table true m
     have combined : InternalRun ge 9
         (.State procedure (pair false) (.Kseq (pair true) k) (allocation m).1
           (Arm64CiliumCallerWriterGuard.temps le) before)
-        (.State procedure .Sskip k (allocation m).1 (middle.set _t'13547 (.Vptr tag.block 0)) after) := by
+        (.State procedure .Sskip k (allocation m).1 (middle.set _t'13471 (.Vptr tag.block 0)) after) := by
       run_tac Lean.Elab.Tactic.withMainContext do
         let first ← Lean.Elab.Term.elabTerm (Lean.mkIdent `wordRun) none
         let second ← Lean.Elab.Term.elabTerm (Lean.mkIdent `suffix) none
@@ -285,7 +291,7 @@ theorem execute {m before : CC.Mem} (words : Table false m) (tags : Table true m
     change InternalRun ge 10
       (.State procedure (.Ssequence (pair false) (pair true)) k (allocation m).1
         (Arm64CiliumCallerWriterGuard.temps le) before)
-      (.State procedure .Sskip k (allocation m).1 (middle.set _t'13547 (.Vptr tag.block 0)) after)
+      (.State procedure .Sskip k (allocation m).1 (middle.set _t'13471 (.Vptr tag.block 0)) after)
     exact .step trivial
       (CC.Step.seq procedure (pair false) (pair true) k (allocation m).1
         (Arm64CiliumCallerWriterGuard.temps le) before)
