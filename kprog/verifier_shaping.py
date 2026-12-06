@@ -2312,6 +2312,15 @@ class Arm64RangeProvenance:
                             or any(i.addr != load.addr + 4 * n
                                    for n, i in enumerate(self.insns[load_index:index + 1]))):
                         continue
+                    if index + 2 >= len(self.insns):
+                        continue
+                    address = self.insns[index + 2]
+                    if (address.mnemonic != 'add' or len(address.operands) != 3
+                            or not all(op.startswith('x') for op in address.operands)
+                            or self.isa.reg_const(address.operands[2]) != source
+                            or address.addr != branch.addr + 4 or address.addr in self.incoming):
+                        continue
+                    dst, base = map(self.isa.reg_const, address.operands[:2])
                     limit = ((bound + 1) << amount) - 1
                     failure = self.isa.label(self.isa.branch_target(branch.operands[0]))
                     lines.extend([
@@ -2328,10 +2337,15 @@ class Arm64RangeProvenance:
                         f'\t\t\tgoto {failure};',
                         '#endif',
                         '\t\t}',
-                        f'\t\tARM64_SIM_L_WRITE_REG_WIDTH({source}, __a64_header_offset, ARM64_WIDTH_64);',
+                        f'{self.isa.label(address.addr)}:',
+                        f'\t\t__u8 __a64_header_tag = ARM64_SIM_L_REG_TAG({base});',
+                        '\t\tif (KPROG_ARM64_ALU_USE_POINTER(ARM64_WIDTH_64, ARM64_ALU_ADD, 0, __a64_header_tag == ARM64_SIM_TAG_SCALAR))',
+                        f'\t\t\tARM64_SIM_L_WRITE_REG_PTR_TAG({dst}, KPROG_PTR_ADD64_BITS(ARM64_SIM_L_READ_REG_PTR({base}), __a64_header_offset), KPROG_PTR_ADD64_TAG(__a64_header_tag));',
+                        '\t\telse',
+                        f'\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, ARM64_SIM_L_READ_REG({base}) + __a64_header_offset, ARM64_WIDTH_64);',
                         '\t}',
                     ])
-                    fused.add(branch.addr)
+                    fused.update((branch.addr, address.addr))
                     return True
         # Keep a native W mask as the scalar operand of its next ADD.
         # This retains the mask's nonnegative range at memory-call sites.
