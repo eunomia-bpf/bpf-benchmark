@@ -1,0 +1,400 @@
+{
+  "request": "post-BZEDvA",
+  "candidate_commit": "f05859694d657050d2b6f64ac4da6ec596c70f34",
+  "object": "/workspaces/kprog-raw/atetframe171/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+  "object_sha256": "22cbbdef41afee75e82e3c2e8c9689c8603c1e2b1497401e60c5951c925c5a17",
+  "frame_bytes": 816,
+  "records": [
+    {
+      "offset": -520,
+      "colored_slot": 495,
+      "greedy_slot": 1663,
+      "machine_store": {
+        "block": 4594,
+        "before": "STD $r8, %stack.495, 0",
+        "greedy": "STD %514901, %stack.1663, 0"
+      },
+      "llvm_value": "%21529",
+      "llvm_byte_index": "%21526",
+      "llvm_ir": [
+        "%.4904989 = phi i64 [ %.7904992, %2967 ], [ -112, %.preheader1038344.preheader ], !dbg !505971",
+        "%.7904992 = phi i64 [ %.69049911041774, %2964 ], [ %.4904989, %2949 ], [ %.4904989, %2198 ], [ %.4904989, %2213 ], [ %.4904989, %2936 ], [ %.4904989, %2175 ], [ %.4904989, %2227 ], [ %.4904989, %2258 ], [ %.4904989, %2264 ], !dbg !505971",
+        "%21526 = add i64 %.4904989, 272, !dbg !508259",
+        "%21529 = lshr i64 %21526, 3, !dbg !508260",
+        "%21530 = xor i64 %21529, 9, !dbg !508261",
+        "%21534 = xor i64 %21529, 24, !dbg !508261",
+        "%21539 = lshr i64 %21526, 6, !dbg !508261",
+        "%21544 = and i64 %21529, 7, !dbg !508261",
+        "%21550 = lshr i64 %21526, 5, !dbg !508261",
+        "%21574 = getelementptr inbounds [36 x i64], ptr @__a64_stack, i64 0, i64 %21529, !dbg !508273",
+        "switch i64 %21529, label %.preheader1038062 [",
+        "%21577 = xor i64 %21529, 9, !dbg !508279",
+        "%21581 = xor i64 %21529, 24, !dbg !508279",
+        "%21586 = lshr i64 %21526, 6, !dbg !508279",
+        "%21591 = and i64 %21529, 7, !dbg !508279",
+        "%21598 = lshr i64 %21526, 5, !dbg !508279",
+        "%.not1007955 = icmp eq i64 %21678, %21529, !dbg !508294",
+        "%21747 = getelementptr inbounds [288 x i8], ptr @__a64_stack, i64 0, i64 %21526, !dbg !508308",
+        "%22150 = icmp eq i64 %21526, 192, !dbg !508497",
+        "%22151 = icmp eq i64 %21526, 72, !dbg !508497",
+        "%.mask1009991 = and i64 %21526, -64, !dbg !508497",
+        "%22155 = and i64 %22154, %21529, !dbg !508497",
+        "%22159 = icmp eq i64 %21526, 192, !dbg !508497",
+        "switch i64 %21529, label %22160 [",
+        "%.mask1009992 = and i64 %21526, -32, !dbg !508497",
+        "%22162 = lshr i64 %21526, 6, !dbg !508497",
+        "%.not1039407 = icmp eq i64 %21526, 160, !dbg !508499",
+        "%.not1039408 = icmp eq i64 %21526, 168, !dbg !508502",
+        "%22177 = getelementptr inbounds [36 x i64], ptr @__a64_stack, i64 0, i64 %21529, !dbg !508498",
+        "%22210 = icmp eq i64 %21526, 72, !dbg !508497",
+        "%22211 = icmp eq i64 %21526, 192, !dbg !508497",
+        "%22213 = lshr exact i64 %21526, 1, !dbg !508511",
+        "%.mask1010007 = and i64 %21526, -64, !dbg !508511",
+        "switch i64 %21529, label %22219 [",
+        "%.mask1010008 = and i64 %21526, -32, !dbg !508511",
+        "%22221 = lshr i64 %21526, 6, !dbg !508511",
+        "%22225 = getelementptr inbounds [288 x i8], ptr @__a64_stack, i64 0, i64 %21526, !dbg !508512",
+        "%.mask1010017 = and i64 %21526, -8, !dbg !508554",
+        "- { id: 110411, class: gpr, preferred-register: '%21526' }",
+        "- { id: 110433, class: gpr, preferred-register: '%21526' }"
+      ],
+      "virtual_definitions": {
+        "514901": [
+          {
+            "block": 4594,
+            "instruction": "%514901:gpr = COPY %512341, debug-location !508260"
+          },
+          {
+            "block": 4594,
+            "instruction": "%514901:gpr = SRL_ri %514901, 3, debug-location !508260"
+          }
+        ],
+        "512341": [
+          {
+            "block": 4594,
+            "instruction": "%512341:gpr = COPY %310767, debug-location !508259"
+          },
+          {
+            "block": 4594,
+            "instruction": "%512341:gpr = ADD_ri %512341, 272, debug-location !508259"
+          },
+          {
+            "block": 4646,
+            "instruction": "%512341:gpr = LDD %stack.1617, 0"
+          },
+          {
+            "block": 4648,
+            "instruction": "%512341:gpr = LDD %stack.1617, 0"
+          },
+          {
+            "block": 4651,
+            "instruction": "%512341:gpr = LDD %stack.1617, 0"
+          },
+          {
+            "block": 4653,
+            "instruction": "%512341:gpr = LDD %stack.1617, 0"
+          }
+        ],
+        "310767": [
+          {
+            "block": 4594,
+            "instruction": "%310767:gpr = LDD %stack.470, 0"
+          }
+        ]
+      },
+      "debug_metadata": {
+        "508260": "!508260 = !DILocation(line: 3611, column: 2, scope: !44933)",
+        "508259": "!508259 = !DILocation(line: 3611, column: 2, scope: !44926)"
+      },
+      "greedy_references": [
+        {
+          "block": 4594,
+          "index": 11,
+          "instruction": "STD %514901, %stack.1663, 0"
+        },
+        {
+          "block": 4789,
+          "index": 2,
+          "instruction": "%514903:gpr = LDD %stack.1663, 0, debug-location !508497"
+        },
+        {
+          "block": 4792,
+          "index": 2,
+          "instruction": "%514904:gpr = LDD %stack.1663, 0, debug-location !508497"
+        },
+        {
+          "block": 4793,
+          "index": 2,
+          "instruction": "%514905:gpr = LDD %stack.1663, 0, debug-location !508497"
+        },
+        {
+          "block": 4805,
+          "index": 2,
+          "instruction": "%88557:gpr = LDD %stack.1663, 0, debug-location !508498"
+        },
+        {
+          "block": 4833,
+          "index": 2,
+          "instruction": "%514902:gpr = LDD %stack.1663, 0"
+        }
+      ],
+      "colored_accesses": {
+        "STD": 3,
+        "LDD": 104,
+        "STW32": 5296,
+        "LDW32": 74
+      },
+      "lifetime": null
+    },
+    {
+      "offset": -816,
+      "colored_slot": 532,
+      "greedy_slot": 888,
+      "machine_store": {
+        "block": 10823,
+        "before": "STD killed $r9, %stack.532, 0",
+        "greedy": "STD %388489, %stack.888, 0"
+      },
+      "llvm_value": "%35466",
+      "llvm_byte_index": "%35465",
+      "llvm_ir": [
+        "%.4904989 = phi i64 [ %.7904992, %2967 ], [ -112, %.preheader1038344.preheader ], !dbg !505971",
+        "%.7904992 = phi i64 [ %.69049911041774, %2964 ], [ %.4904989, %2949 ], [ %.4904989, %2198 ], [ %.4904989, %2213 ], [ %.4904989, %2936 ], [ %.4904989, %2175 ], [ %.4904989, %2227 ], [ %.4904989, %2258 ], [ %.4904989, %2264 ], !dbg !505971",
+        "%35465 = add i64 %.4904989, 248, !dbg !510182",
+        "%35466 = lshr i64 %35465, 3, !dbg !510183",
+        "%35467 = xor i64 %35466, 9, !dbg !510183",
+        "%35471 = xor i64 %35466, 24, !dbg !510183",
+        "%35476 = lshr i64 %35465, 6, !dbg !510183",
+        "%35481 = and i64 %35466, 7, !dbg !510183",
+        "%35487 = lshr i64 %35465, 5, !dbg !510183",
+        "%.not1002206 = icmp eq i64 %35535, %35466, !dbg !510197",
+        "%35604 = getelementptr inbounds [288 x i8], ptr @__a64_stack, i64 0, i64 %35465, !dbg !510211",
+        "%57201 = icmp eq i64 %35535, %35466, !dbg !510197",
+        "%61793 = icmp eq i64 %35535, %35466, !dbg !510197",
+        "- { id: 80353, class: gpr, preferred-register: '%35466' }"
+      ],
+      "virtual_definitions": {
+        "388489": [
+          {
+            "block": 10780,
+            "instruction": "%388489:gpr = COPY %7654, debug-location !510183"
+          },
+          {
+            "block": 10780,
+            "instruction": "%388489:gpr = SRL_ri %388489, 3, debug-location !510183"
+          }
+        ],
+        "7654": [
+          {
+            "block": 10780,
+            "instruction": "%7654:gpr = LDD %stack.470, 0, debug-location !510182"
+          },
+          {
+            "block": 10780,
+            "instruction": "%7654:gpr = ADD_ri %7654, 248, debug-location !510182"
+          }
+        ]
+      },
+      "debug_metadata": {
+        "510182": "!510182 = !DILocation(line: 4826, column: 2, scope: !65791)",
+        "510183": "!510183 = !DILocation(line: 4826, column: 2, scope: !65858)"
+      },
+      "greedy_references": [
+        {
+          "block": 10823,
+          "index": 2,
+          "instruction": "STD %388489, %stack.888, 0"
+        },
+        {
+          "block": 18334,
+          "index": 3,
+          "instruction": "%388490:gpr = LDD %stack.888, 0"
+        },
+        {
+          "block": 18336,
+          "index": 3,
+          "instruction": "%388490:gpr = LDD %stack.888, 0"
+        },
+        {
+          "block": 18339,
+          "index": 3,
+          "instruction": "%388490:gpr = LDD %stack.888, 0"
+        },
+        {
+          "block": 18341,
+          "index": 3,
+          "instruction": "%388490:gpr = LDD %stack.888, 0"
+        },
+        {
+          "block": 18342,
+          "index": 6,
+          "instruction": "%388490:gpr = LDD %stack.888, 0"
+        },
+        {
+          "block": 18344,
+          "index": 6,
+          "instruction": "%388490:gpr = LDD %stack.888, 0"
+        },
+        {
+          "block": 18346,
+          "index": 6,
+          "instruction": "%388490:gpr = LDD %stack.888, 0"
+        },
+        {
+          "block": 18348,
+          "index": 6,
+          "instruction": "%388490:gpr = LDD %stack.888, 0"
+        },
+        {
+          "block": 20756,
+          "index": 3,
+          "instruction": "%388491:gpr = LDD %stack.888, 0, debug-location !513955"
+        }
+      ],
+      "colored_accesses": {
+        "STD": 1,
+        "LDD": 9
+      },
+      "lifetime": {
+        "references": [
+          {
+            "block": 10823,
+            "index": 3,
+            "instruction": "STD killed $r9, %stack.532, 0"
+          },
+          {
+            "block": 18334,
+            "index": 4,
+            "instruction": "$r3 = LDD %stack.532, 0"
+          },
+          {
+            "block": 18336,
+            "index": 4,
+            "instruction": "$r3 = LDD %stack.532, 0"
+          },
+          {
+            "block": 18339,
+            "index": 4,
+            "instruction": "$r3 = LDD %stack.532, 0"
+          },
+          {
+            "block": 18341,
+            "index": 4,
+            "instruction": "$r3 = LDD %stack.532, 0"
+          },
+          {
+            "block": 18342,
+            "index": 7,
+            "instruction": "$r3 = LDD %stack.532, 0"
+          },
+          {
+            "block": 18344,
+            "index": 7,
+            "instruction": "$r3 = LDD %stack.532, 0"
+          },
+          {
+            "block": 18346,
+            "index": 7,
+            "instruction": "$r3 = LDD %stack.532, 0"
+          },
+          {
+            "block": 18348,
+            "index": 7,
+            "instruction": "$r3 = LDD %stack.532, 0"
+          },
+          {
+            "block": 20756,
+            "index": 4,
+            "instruction": "$r2 = LDD %stack.532, 0, debug-location !513955"
+          }
+        ],
+        "reachable_states_at_loads": [
+          {
+            "block": 18334,
+            "index": 4,
+            "states": [
+              1
+            ]
+          },
+          {
+            "block": 18336,
+            "index": 4,
+            "states": [
+              1
+            ]
+          },
+          {
+            "block": 18339,
+            "index": 4,
+            "states": [
+              1
+            ]
+          },
+          {
+            "block": 18341,
+            "index": 4,
+            "states": [
+              1
+            ]
+          },
+          {
+            "block": 18342,
+            "index": 7,
+            "states": [
+              1
+            ]
+          },
+          {
+            "block": 18344,
+            "index": 7,
+            "states": [
+              1
+            ]
+          },
+          {
+            "block": 18346,
+            "index": 7,
+            "states": [
+              1
+            ]
+          },
+          {
+            "block": 18348,
+            "index": 7,
+            "states": [
+              1
+            ]
+          },
+          {
+            "block": 20756,
+            "index": 4,
+            "states": [
+              1
+            ]
+          }
+        ],
+        "root_writes_reachable_after_store": [
+          {
+            "block": 68690,
+            "instruction": "STD $r1, %stack.457, 0"
+          },
+          {
+            "block": 1425,
+            "instruction": "STD killed $r5, %stack.457, 0"
+          },
+          {
+            "block": 1426,
+            "instruction": "STD killed $r5, %stack.457, 0"
+          },
+          {
+            "block": 3880,
+            "instruction": "STW32 killed $w2, %stack.457, 0"
+          }
+        ],
+        "blocks_reachable_after_store": 82202,
+        "unchanged_root_at_every_load": true
+      }
+    }
+  ],
+  "correction": "Greedy spill IDs are matched through block store order, not equated to colored IDs."
+}
