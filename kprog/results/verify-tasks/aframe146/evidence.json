@@ -1,0 +1,51 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "candidate_commit": "5244693ff99860b1d476e76d666ce3c78032d51f",
+  "retained_source_commit": "a29ac2f8321f962d915b2729f74561853518b971",
+  "generation": {
+    "exit": 0,
+    "seconds": 193.1,
+    "address_space_limit_KiB": 6291456,
+    "peak_memory_recorded": false
+  },
+  "comparison": "same 99dcb44ed740dd34a63cdd064561d60aeff2da3ff6cb51574aa97b49cc42158c",
+  "verdict": "refused",
+  "key": "44f5c7be571e4e191a411d77ae3ca71428197936ea38ee27a31f7cdbaf644b74",
+  "matching_loads": 1,
+  "first_refusal_instruction": 25656,
+  "P": "0x35f4",
+  "instruction": "25656: (65) if r9 s> 0xffffffff goto pc+15",
+  "source_mapping": {
+    "B": 25654,
+    "file": "/var/tmp/kprog-tmp/aframe142/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-07fa8cf9feef1028db670715768a6f71fa515df9587fb42c9eab8321400e0cf1-yytk3c_1/generated/trusted_arm64.bpf.c",
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X25, ARM64_X19, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 2896ULL);",
+    "line": 44329,
+    "col": 2,
+    "P": "0x35f4",
+    "method": "exact BTF source statement and reconstructed native comment",
+    "reference_B": 25002
+  },
+  "processed": 16777217,
+  "frame_bytes": 440,
+  "retained_capture": {
+    "task": "aframe144",
+    "tail_interval": "0x3300-0x333f",
+    "tail_visits": 221710,
+    "store_visits": {
+      "0x3304": 78054,
+      "0x3318": 64971,
+      "0x332c": 35547
+    }
+  },
+  "postprocess_done_present": false,
+  "completion_path": "bsame same branch; saved and dropped",
+  "worktree_drop_exit": 0,
+  "saved_tree": "/workspaces/kprog-raw/worktrees-saved/kprog-aframe145-20261206T044723Z",
+  "candidate_on_origin_master": false,
+  "origin_master_at_check": "8edbd3a694d72d3ea3518ac36ba1cac779d26890",
+  "new_generations": 0,
+  "new_loads": 0,
+  "new_claims": 0,
+  "new_index_adds": 0,
+  "background_jobs_remaining": []
+}
