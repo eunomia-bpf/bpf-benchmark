@@ -1113,7 +1113,7 @@ def main():
     encoder.render_program("wide_alias", "entry", encoder.OrderedDict(entry=positive), "xdp")
     clobber = encoder.parse_flat_instructions("0: 10000081 \tadr x1, 10\n4: d2800022 \tmovz x2, #1\n8: eb0203e1 \tnegs x1, x2\nc: d61f0020 \tbr x1\n10: 52800040 \tmov w0, #2\n14: d65f03c0 \tret\n")
     try:
-        encoder.indirect_targets(clobber)
+        encoder.render_program("clobbered_alias", "entry", encoder.OrderedDict(entry=clobber), "xdp")
     except ValueError as error:
         assert "unbounded indirect target at 0xc" in str(error), error
     else:
