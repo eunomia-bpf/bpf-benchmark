@@ -9,7 +9,7 @@ try:
   if (R/'generate.rc').exists() and rec and all(v.get('status') not in ('claimed-for-first-load',) for v in rec.values()):break
   if time.monotonic()>deadline:raise TimeoutError('Pipeline polling limit; preserve current job, claim and output paths for continuation')
   time.sleep(5)
- gain=any(v.get('status')=='accepted' for v in rec.values())
+ gain=any(v.get('status')=='accepted' and v.get('B') for v in rec.values())
  cmd=['bash','/workspaces/.agent-state/kprog-lanes/coordinator/wt.sh','land' if gain else 'drop','aframe190']
  p=subprocess.run(cmd,stdin=subprocess.DEVNULL,capture_output=True,text=True);(R/'worktree-removal.log').write_text(p.stdout+p.stderr);p.check_returncode()
  (R/'worktree-removed.txt').write_text('removed\n')
