@@ -4,7 +4,7 @@ Named request: arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r.
 Production candidate from aframe232: 5d5d3d54a4f60c6469a749317395cf8ad854c60b — Use a constant iterator extent for counted byte copies (unlanded).
 No production change was made or landed in aframe233. The empty task worktree was dropped at 2026-12-06T20:16:38Z.
 
-The aframe232 driver completed and its transfer server had exited. Its indexed refusal was read using vlog.py without a new claim or verdict load: B11524; processed 16777217; stack 464+40 B (rounded call-chain total 512 B); max_states_per_insn 85; total_states 1460664; peak_states 35076. B at 5d5d3d54a4 keeps that refusal. Verification source is the verify_commit field in prior-records.json.
+The aframe232 driver completed and its transfer server had exited. Its indexed refusal was read using vlog.py without a new claim or verdict load: B11524; processed 16777217; stack 464+40 B; max_states_per_insn 85; total_states 1460664; peak_states 35076. B at 5d5d3d54a4 keeps that refusal. Verification source is the verify_commit field in prior-records.json.
 
 BTF maps B11524 to generated line 61571, a 16-bit load into X8 from X27+3466. The retained native proof identifies P0x4b3c: ldrh w8, [x27, #0xd8a]. The preceding BTF branch is P0x4b14 and the subsequent pre-indexed byte load matches P0x4b4c. native-field.txt and btf-nearby.json preserve this mapping. The final instruction is an AND by 65535 following the typed load. The retained log identifies the stopping path; it contains 2115 instruction records with one visit each, so it does not establish the dominant state-growth sites of this B. The earlier aframe223 histogram belongs to B at b6ed7bcda4 and remains with that B.
 
