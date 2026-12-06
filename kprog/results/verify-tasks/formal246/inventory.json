@@ -1,0 +1,373 @@
+{
+  "baseline": "e75fc8040a39e710723b7202a3e09559400a88c7",
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4798
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4798
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddCalls.lean": {
+      "before": [
+        "read_resolved",
+        "read_lookup",
+        "call_into",
+        "source",
+        "enterSeq",
+        "skipSeq",
+        "seq_run",
+        "setWidth_run",
+        "readCall_source",
+        "setLhs_source",
+        "tagCall_source",
+        "setTag_source",
+        "args9",
+        "read_run",
+        "pointer_layout",
+        "tag_run"
+      ],
+      "after": [
+        "read_resolved",
+        "read_lookup",
+        "call_into",
+        "source",
+        "enterSeq",
+        "skipSeq",
+        "seq_run",
+        "setWidth_run",
+        "readCall_source",
+        "setLhs_source",
+        "tagCall_source",
+        "setTag_source",
+        "args9",
+        "read_run",
+        "pointer_layout",
+        "tag_run"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddLink.lean": {
+      "before": [
+        "post_gpr12",
+        "register12",
+        "native9",
+        "instruction_run"
+      ],
+      "after": [
+        "post_gpr12",
+        "register12",
+        "native9",
+        "instruction_run"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddOperands.lean": {
+      "before": [
+        "selector6_executes",
+        "source_resolved",
+        "source_lookup",
+        "selector6",
+        "source",
+        "loopExit",
+        "rhs_run",
+        "setLhs_run",
+        "setTag_run",
+        "setOp_run",
+        "operands_run"
+      ],
+      "after": [
+        "selector6_executes",
+        "source_resolved",
+        "source_lookup",
+        "selector6",
+        "source",
+        "loopExit",
+        "rhs_run",
+        "setLhs_run",
+        "setTag_run",
+        "setOp_run",
+        "operands_run"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddResult.lean": {
+      "before": [
+        "alu_run",
+        "gates_run"
+      ],
+      "after": [
+        "alu_run",
+        "gates_run"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddWrite.lean": {
+      "before": [
+        "source",
+        "pointer_layout",
+        "pointer_write_run"
+      ],
+      "after": [
+        "source",
+        "pointer_layout",
+        "pointer_write_run"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpCalls.lean": {
+      "before": [
+        "modified_resolved",
+        "modified_lookup",
+        "source",
+        "readCall_source",
+        "setLhs_source",
+        "args12",
+        "read_run"
+      ],
+      "after": [
+        "modified_resolved",
+        "modified_lookup",
+        "source",
+        "readCall_source",
+        "setLhs_source",
+        "args12",
+        "read_run"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpFlags.lean": {
+      "before": [
+        "loop_source",
+        "sub_source",
+        "arm_source",
+        "select_source",
+        "enter",
+        "prepare",
+        "assign_run",
+        "calculate",
+        "execute",
+        "values"
+      ],
+      "after": [
+        "loop_source",
+        "sub_source",
+        "arm_source",
+        "select_source",
+        "enter",
+        "prepare",
+        "assign_run",
+        "calculate",
+        "execute",
+        "values"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpLink.lean": {
+      "before": [
+        "setLhs_run",
+        "instruction_run"
+      ],
+      "after": [
+        "setLhs_run",
+        "instruction_run"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpRhs.lean": {
+      "before": [
+        "source",
+        "call_source",
+        "args_eval",
+        "switch_run",
+        "call_run",
+        "setFo_run",
+        "setRhs_run",
+        "rhs_run"
+      ],
+      "after": [
+        "source",
+        "call_source",
+        "args_eval",
+        "switch_run",
+        "call_run",
+        "setFo_run",
+        "setRhs_run",
+        "rhs_run"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean": {
+      "before": [
+        "source",
+        "choice_source",
+        "cond_source",
+        "call_source",
+        "decision_source",
+        "taken_source"
+      ],
+      "after": [
+        "source",
+        "choice_source",
+        "cond_source",
+        "call_source",
+        "decision_source",
+        "taken_source"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccRun.lean": {
+      "before": [
+        "condition_resolved",
+        "condition_lookup",
+        "args_eval",
+        "selector_run",
+        "choice_run",
+        "call_run",
+        "jcc_run"
+      ],
+      "after": [
+        "condition_resolved",
+        "condition_lookup",
+        "args_eval",
+        "selector_run",
+        "choice_run",
+        "call_run",
+        "jcc_run"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean": {
+      "before": [
+        "source",
+        "enter",
+        "absent",
+        "unshadowed",
+        "execute",
+        "value",
+        "frame"
+      ],
+      "after": [
+        "source",
+        "enter",
+        "absent",
+        "unshadowed",
+        "execute",
+        "value",
+        "frame"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean": {
+      "before": [
+        "source",
+        "enter",
+        "absent",
+        "unshadowed",
+        "execute",
+        "value",
+        "frame"
+      ],
+      "after": [
+        "source",
+        "enter",
+        "absent",
+        "unshadowed",
+        "execute",
+        "value",
+        "frame"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean": {
+      "before": [
+        "source",
+        "enter",
+        "absent",
+        "unshadowed",
+        "execute",
+        "value",
+        "frame"
+      ],
+      "after": [
+        "source",
+        "enter",
+        "absent",
+        "unshadowed",
+        "execute",
+        "value",
+        "frame"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 97,
+  "added_theorems": 0,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 92,
+  "proof_lines_removed": 92,
+  "scoped_O1_O2_O4_before": {
+    "O1": 4,
+    "O2": 1,
+    "O4": 1
+  },
+  "scoped_O1_O2_O4_after": {
+    "O1": 4,
+    "O2": 1,
+    "O4": 1
+  },
+  "method": "Application refinement modules and anchored theorem declarations; changed modules compared with baseline. Scoped witness sources unchanged.",
+  "proof_commits": [
+    "acb39ba52745c97fd2fb80bc7b805406c9500a78",
+    "4720e9c3ed41d25b7d01c3244f1f03124ef606a5",
+    "fca86aa073257603464af0d95cefd8a8c66dc718",
+    "76ccc986e8e8ce8b52a0831d37e7afce0dbfce23"
+  ]
+}

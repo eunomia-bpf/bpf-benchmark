@@ -1,0 +1,589 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddCalls.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddCalls.lean
+index fbf4dc3ea5..d764abcbc5 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddCalls.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddCalls.lean
+@@ -143,14 +143,14 @@ theorem setWidth_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
+ 
+ noncomputable def entryArg : CC.Expr := .Eaddrof (.Evar ___a64_entry entryType) (CC.tptr entryType)
+ 
+-theorem readCall_source : readCall = .Scall (some _t'1343)
++theorem readCall_source : readCall = .Scall (some _t'1331)
+     (.Evar _kprog_arm64_program_read (.Tfunction [CC.tptr entryType,CC.tulong] CC.tulong CC.cc_default))
+     [entryArg,.Econst_int (CC.Integers.Int.repr 9) CC.tuint] := rfl
+-theorem setLhs_source : setLhs = .Sset ___a64_alu_lhs (.Etempvar _t'1343 CC.tulong) := rfl
+-theorem tagCall_source : tagCall = .Scall (some _t'1350)
++theorem setLhs_source : setLhs = .Sset ___a64_alu_lhs (.Etempvar _t'1331 CC.tulong) := rfl
++theorem tagCall_source : tagCall = .Scall (some _t'1338)
+     (.Evar _kprog_arm64_program_tag (.Tfunction [CC.tptr entryType,CC.tulong] CC.tuint CC.cc_default))
+     [entryArg,.Econst_int (CC.Integers.Int.repr 9) CC.tuint] := rfl
+-theorem setTag_source : setTag = .Sset ___a64_alu_src_tag (.Ecast (.Etempvar _t'1350 CC.tuint) CC.tuchar) := rfl
++theorem setTag_source : setTag = .Sset ___a64_alu_src_tag (.Ecast (.Etempvar _t'1338 CC.tuint) CC.tuchar) := rfl
+ 
+ theorem args9 (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (entry : CC.Block)
+     (entryBinding : e.get ___a64_entry = some (entry,.Tstruct _kprog_arm64_entry CC.noattr)) :
+@@ -167,9 +167,9 @@ theorem read_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (m : CC.Me
+     (observed : Arm64EntryMemory.gpr frontier m (.Vptr entry 0) 9 = some (value,.Vint (tag.setWidth 32)))
+     (represented : Arm64Registers.ValueRep addresses value raw) (notStack : tag ≠ 4) (notReturn : tag ≠ 10) :
+     InternalRun ge (1 + 76 + 1) (.State procedure readCall k e le m)
+-      (.State procedure .Sskip k e (le.set _t'1343 value) m) := by
++      (.State procedure .Sskip k e (le.set _t'1331 value) m) := by
+   have body := Arm64RegisterReads.gpr_read_nonrelative_bound ge Arm64CiliumCallerMOVReaders.layout addresses frontier entry 0 9 m
+-    (.Kcall (some _t'1343) procedure e le k) value raw tag observed represented notStack notReturn
++    (.Kcall (some _t'1331) procedure e le k) value raw tag observed represented notStack notReturn
+   rw [readCall_source]
+   exact call_into e le m k _ _ 76 value free read_lookup rfl (args9 e le m entry entryBinding) body
+ 
+@@ -192,12 +192,12 @@ theorem tag_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem
+     (observed : Arm64EntryMemory.gpr frontier m (.Vptr entry 0) 9 = some (value,.Vint 2))
+     (represented : Arm64Registers.ValueRep addresses value raw) :
+     InternalRun ge (1 + 28 + 1) (.State procedure tagCall k e le m)
+-      (.State procedure .Sskip k e (le.set _t'1350 (.Vint 2)) m) := by
++      (.State procedure .Sskip k e (le.set _t'1338 (.Vint 2)) m) := by
+   have observed' : Arm64EntryMemory.gpr frontier m (.Vptr entry 0) (9 : Fin 31).val =
+       some (value,.Vint ((2#8).setWidth 32)) := observed
+   have body := (Arm64RegisterReads.gpr_calls_bound ge Arm64CiliumCallerMOVReaders.layout
+     pointer_layout addresses frontier entry 0 9 m
+-    (.Kcall (some _t'1350) procedure e le k) value raw 2 observed' represented).2.1
++    (.Kcall (some _t'1338) procedure e le k) value raw 2 observed' represented).2.1
+   rw [tagCall_source]
+   exact call_into e le m k _ _ 28 (.Vint 2) free Arm64CiliumCallerLinkedMOVProgram.tag_lookup rfl
+     (args9 e le m entry entryBinding) body
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddLink.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddLink.lean
+index 0a81524156..3e9b74e78e 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddLink.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddLink.lean
+@@ -108,8 +108,8 @@ theorem instruction_run {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env
+   have exec := Arm64CiliumCallerConfigLdpWidth24.execute entered le memory k
+   obtain ⟨n1,ops⟩ := Arm64CiliumCallerConfigLdpAddOperands.operands_run (frontier := memory.nextblock) e lenv memory K1 entry
+     (.Vlong x) (fun _ => none) x (Arm64CiliumCallerConfigLdpWidth24.value le) entryBinding freeRead freeSource freeTag observed rfl
+-  let le5 := ((((((((lenv.set ___a64_alu_width (.Vint 8)).set _t'1343 (.Vlong x)).set ___a64_alu_lhs (.Vlong x)).set _t'1349 (.Vint 1)).set
+-          ___a64_alu_rhs (.Vlong 14)).set ___a64_alu_op (.Vint 0)).set _t'1350 (.Vint 2)).set ___a64_alu_src_tag (.Vint 2))
++  let le5 := ((((((((lenv.set ___a64_alu_width (.Vint 8)).set _t'1331 (.Vlong x)).set ___a64_alu_lhs (.Vlong x)).set _t'1337 (.Vint 1)).set
++          ___a64_alu_rhs (.Vlong 14)).set ___a64_alu_op (.Vint 0)).set _t'1338 (.Vint 2)).set ___a64_alu_src_tag (.Vint 2))
+   have op5 : le5.get ___a64_alu_op = some (.Vint 0) := by
+     simp (disch := decide +kernel) only [le5,CC.PTree.gss,CC.PTree.gso]
+   have lhs5 : le5.get ___a64_alu_lhs = some (.Vlong x) := by
+@@ -132,10 +132,10 @@ theorem instruction_run {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env
+   obtain ⟨n4,write⟩ := Arm64CiliumCallerConfigLdpAddWrite.pointer_write_run (frontier := memory.nextblock) e (gatesEnv le6) memory K0 x
+     (fun _ => none) entry sp wordTable tagTable wordCell tagCell oldSP entryBinding freePointer freeWrite rhs7 tag7 observed effect
+     spPointer spRead wordRoot wordSlot tagRoot tagSlot wordHeader wordTableOther
+-  refine ⟨effect,(gatesEnv le6).set _t'1356 (.Vlong x),?_⟩
+-  have exit1 := Arm64CiliumCallerConfigLdpAddOperands.loopExit body K1 e ((gatesEnv le6).set _t'1356 (.Vlong x)) effect.after
++  refine ⟨effect,(gatesEnv le6).set _t'1344 (.Vlong x),?_⟩
++  have exit1 := Arm64CiliumCallerConfigLdpAddOperands.loopExit body K1 e ((gatesEnv le6).set _t'1344 (.Vlong x)) effect.after
+   have exit2 := Arm64CiliumCallerConfigLdpAddOperands.loopExit Arm64CiliumCallerConfigLdpWidth24.body k e
+-    ((gatesEnv le6).set _t'1356 (.Vlong x)) effect.after
++    ((gatesEnv le6).set _t'1344 (.Vlong x)) effect.after
+   have all := star_trans enter.sound (star_trans exec.sound (star_trans ops.sound (star_trans (seq_run alu).sound
+     (star_trans gates.sound (star_trans write.sound (star_trans exit1.sound exit2.sound))))))
+   simpa only [CC.E0,CC.Eapp,List.nil_append,List.append_nil] using all
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddOperands.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddOperands.lean
+index 9172795864..d8d320937c 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddOperands.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddOperands.lean
+@@ -85,10 +85,10 @@ noncomputable def immediate : CC.Stmt := by run_tac cache (← `(parts.immediate
+ noncomputable def other : CC.Stmt := by run_tac cache (← `(parts.other))
+ 
+ theorem source : rhsLoop = .Sloop rhsBody .Sbreak ∧ rhsBody = .Ssequence sourceCall choose ∧
+-    sourceCall = .Scall (some _t'1349)
++    sourceCall = .Scall (some _t'1337)
+       (.Evar _kprog_arm64_alu_source (.Tfunction [CC.tulong] CC.tuchar CC.cc_default))
+       [.Econst_int (CC.Integers.Int.repr 6) CC.tuint] ∧
+-    choose = .Sifthenelse (.Etempvar _t'1349 CC.tuchar) immediate other ∧
++    choose = .Sifthenelse (.Etempvar _t'1337 CC.tuchar) immediate other ∧
+     immediate = .Sset ___a64_alu_rhs (.Ecast (.Econst_long (CC.Integers.Int64.repr 14) CC.tulong) CC.tulong) :=
+   ⟨rfl,rfl,rfl,rfl,rfl⟩
+ 
+@@ -103,39 +103,39 @@ immediate opcode and the immediate 14 becomes the right operand. -/
+ theorem rhs_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
+     (free : e.get _kprog_arm64_alu_source = none) :
+     InternalRun ge (1 + (1 + (1 + 20 + 1) + 1 + 1 + 1 + 2)) (.State procedure rhsLoop k e le m)
+-      (.State procedure .Sskip k e ((le.set _t'1349 (.Vint 1)).set ___a64_alu_rhs (.Vlong 14)) m) := by
++      (.State procedure .Sskip k e ((le.set _t'1337 (.Vint 1)).set ___a64_alu_rhs (.Vlong 14)) m) := by
+   have call : InternalRun ge (1 + 20 + 1)
+       (.State procedure sourceCall (.Kseq choose (.Kloop1 rhsBody .Sbreak k)) e le m)
+-      (.State procedure .Sskip (.Kseq choose (.Kloop1 rhsBody .Sbreak k)) e (le.set _t'1349 (.Vint 1)) m) := by
++      (.State procedure .Sskip (.Kseq choose (.Kloop1 rhsBody .Sbreak k)) e (le.set _t'1337 (.Vint 1)) m) := by
+     rw [source.2.2.1]
+     exact call_into e le m _ _ _ 20 (.Vint 1) free source_lookup rfl rfl (selector6 ge m _)
+   have first : InternalRun ge 1 (.State procedure rhsLoop k e le m)
+       (.State procedure rhsBody (.Kloop1 rhsBody .Sbreak k) e le m) := by
+     rw [source.1]
+     exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
+-  have select : InternalRun ge 1 (.State procedure choose (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1349 (.Vint 1)) m)
+-      (.State procedure immediate (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1349 (.Vint 1)) m) := by
++  have select : InternalRun ge 1 (.State procedure choose (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1337 (.Vint 1)) m)
++      (.State procedure immediate (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1337 (.Vint 1)) m) := by
+     rw [source.2.2.2.1]
+     exact .step trivial (CC.doStep_sound _ _ _ _ (by simp only [CC.doStep,CC.doEvalExpr,CC.PTree.gss]; rfl)) (.refl _)
+-  have assign : InternalRun ge 1 (.State procedure immediate (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1349 (.Vint 1)) m)
+-      (.State procedure .Sskip (.Kloop1 rhsBody .Sbreak k) e ((le.set _t'1349 (.Vint 1)).set ___a64_alu_rhs (.Vlong 14)) m) := by
++  have assign : InternalRun ge 1 (.State procedure immediate (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1337 (.Vint 1)) m)
++      (.State procedure .Sskip (.Kloop1 rhsBody .Sbreak k) e ((le.set _t'1337 (.Vint 1)).set ___a64_alu_rhs (.Vlong 14)) m) := by
+     rw [source.2.2.2.2]
+     exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
+   have body : InternalRun ge (1 + (1 + 20 + 1) + 1)
+       (.State procedure rhsBody (.Kloop1 rhsBody .Sbreak k) e le m)
+-      (.State procedure choose (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1349 (.Vint 1)) m) := by
++      (.State procedure choose (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1337 (.Vint 1)) m) := by
+     rw [source.2.1]
+     exact seq_run call
+   exact first.trans ((body.trans (select.trans assign)).trans (loopExit _ k e _ m))
+ 
+ theorem setLhs_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (v : CC.Val)
+-    (read : le.get _t'1343 = some v) :
++    (read : le.get _t'1331 = some v) :
+     InternalRun ge 1 (.State procedure setLhs k e le m) (.State procedure .Sskip k e (le.set ___a64_alu_lhs v) m) := by
+   rw [Arm64CiliumCallerConfigLdpAddCalls.setLhs_source]
+   exact .step trivial (CC.doStep_sound _ _ _ _ (by simp only [CC.doStep,CC.doEvalExpr,read])) (.refl _)
+ 
+ theorem setTag_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
+-    (read : le.get _t'1350 = some (.Vint 2)) :
++    (read : le.get _t'1338 = some (.Vint 2)) :
+     InternalRun ge 1 (.State procedure setTag k e le m) (.State procedure .Sskip k e (le.set ___a64_alu_src_tag (.Vint 2)) m) := by
+   rw [Arm64CiliumCallerConfigLdpAddCalls.setTag_source]
+   exact .step trivial (CC.doStep_sound _ _ _ _ (by simp only [CC.doStep,CC.doEvalExpr,read]; rfl)) (.refl _)
+@@ -159,8 +159,8 @@ theorem operands_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (m : C
+     (represented : Arm64Registers.ValueRep addresses value raw) :
+     ∃ n, InternalRun ge n (.State procedure Arm64CiliumCallerConfigLdpWidth24.tail k e le m)
+       (.State procedure (.Ssequence aluLoop tests) (.Kloop1 body .Sbreak k) e
+-        ((((((((le.set ___a64_alu_width (.Vint 8)).set _t'1343 value).set ___a64_alu_lhs value).set _t'1349 (.Vint 1)).set
+-          ___a64_alu_rhs (.Vlong 14)).set ___a64_alu_op (.Vint 0)).set _t'1350 (.Vint 2)).set ___a64_alu_src_tag (.Vint 2)) m) := by
++        ((((((((le.set ___a64_alu_width (.Vint 8)).set _t'1331 value).set ___a64_alu_lhs value).set _t'1337 (.Vint 1)).set
++          ___a64_alu_rhs (.Vlong 14)).set ___a64_alu_op (.Vint 0)).set _t'1338 (.Vint 2)).set ___a64_alu_src_tag (.Vint 2)) m) := by
+   have bodyEq := (Arm64CiliumCallerConfigLdpAddCalls.source).2
+   have enter : InternalRun ge 1 (.State procedure Arm64CiliumCallerConfigLdpWidth24.tail k e le m)
+       (.State procedure body (.Kloop1 body .Sbreak k) e le m) := by
+@@ -174,17 +174,17 @@ theorem operands_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (m : C
+   let R2 : CC.Stmt := .Ssequence (.Ssequence Arm64CiliumCallerConfigLdpAddCalls.readCall setLhs) R3
+   let K0 : CC.Cont := .Kloop1 body .Sbreak k
+   let le1 := le.set ___a64_alu_width (.Vint 8)
+-  let le2 := (le1.set _t'1343 value).set ___a64_alu_lhs value
+-  let le3 := (le2.set _t'1349 (.Vint 1)).set ___a64_alu_rhs (.Vlong 14)
++  let le2 := (le1.set _t'1331 value).set ___a64_alu_lhs value
++  let le3 := (le2.set _t'1337 (.Vint 1)).set ___a64_alu_rhs (.Vlong 14)
+   let le4 := le3.set ___a64_alu_op (.Vint 0)
+-  let le5 := (le4.set _t'1350 (.Vint 2)).set ___a64_alu_src_tag (.Vint 2)
++  let le5 := (le4.set _t'1338 (.Vint 2)).set ___a64_alu_src_tag (.Vint 2)
+   have a : ∃ n, InternalRun ge n (.State procedure body K0 e le m) (.State procedure R2 K0 e le1 m) := by
+     rw [bodyEq]
+     exact ⟨_,seq_run (Arm64CiliumCallerConfigLdpAddCalls.setWidth_run e le m (.Kseq R2 K0) width)⟩
+   have b : ∃ n, InternalRun ge n (.State procedure R2 K0 e le1 m) (.State procedure R3 K0 e le2 m) :=
+     ⟨_,seq_run ((seq_run (read_run (frontier := frontier) e le1 m (.Kseq setLhs (.Kseq R3 K0)) entry entryBinding freeRead
+       addresses value raw 2 observed represented (by decide) (by decide))).trans
+-      (setLhs_run e (le1.set _t'1343 value) m (.Kseq R3 K0) value (CC.PTree.gss _ _ _)))⟩
++      (setLhs_run e (le1.set _t'1331 value) m (.Kseq R3 K0) value (CC.PTree.gss _ _ _)))⟩
+   have c : ∃ n, InternalRun ge n (.State procedure R3 K0 e le2 m) (.State procedure R4 K0 e le3 m) :=
+     ⟨_,seq_run (rhs_run e le2 m (.Kseq R4 K0) freeSource)⟩
+   have d : ∃ n, InternalRun ge n (.State procedure R4 K0 e le3 m) (.State procedure R5 K0 e le4 m) :=
+@@ -192,7 +192,7 @@ theorem operands_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (m : C
+   have f : ∃ n, InternalRun ge n (.State procedure R5 K0 e le4 m) (.State procedure R6 K0 e le5 m) :=
+     ⟨_,seq_run ((seq_run (tag_run (frontier := frontier) e le4 m (.Kseq setTag (.Kseq R6 K0)) entry entryBinding freeTag
+       addresses value raw observed represented)).trans
+-      (setTag_run e (le4.set _t'1350 (.Vint 2)) m (.Kseq R6 K0) (CC.PTree.gss _ _ _)))⟩
++      (setTag_run e (le4.set _t'1338 (.Vint 2)) m (.Kseq R6 K0) (CC.PTree.gss _ _ _)))⟩
+   obtain ⟨na,a⟩ := a
+   obtain ⟨nb,b⟩ := b
+   obtain ⟨nc,c⟩ := c
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddResult.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddResult.lean
+index 3ce3bb1461..b73396a65e 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddResult.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddResult.lean
+@@ -30,7 +30,7 @@ private partial def findPointerPath (term : Expr) : MetaM (Option (Array Expr))
+   if node.isAppOfArity ``CC.Stmt.Ssequence 2 then
+     let first ← withTransparency .all (whnf node.getAppArgs[0]!)
+     if first.isAppOfArity ``CC.Stmt.Scall 3 && first.getAppArgs[0]!.isAppOfArity ``Option.some 2 &&
+-        first.getAppArgs[0]!.getAppArgs[1]!.isConstOf ``Arm64CiliumCallerUnit._t'1356 then
++        first.getAppArgs[0]!.getAppArgs[1]!.isConstOf ``Arm64CiliumCallerUnit._t'1344 then
+       return some #[first,node.getAppArgs[1]!]
+     match ← findPointerPath node.getAppArgs[0]! with
+     | some r => pure (some r)
+@@ -88,9 +88,9 @@ elab_rules : tactic
+ /-- The gate temporaries the original selection chain sets on its way to the pointer path
+ (opcode 0, width 8, destination 12, source tag 2). -/
+ noncomputable def gatesEnv (le : CC.TempEnv) : CC.TempEnv :=
+-  ((((((((((((le.set _t'1366 (.Vint 0)).set _t'1367 (.Vint 0)).set _t'1368 (.Vint 0)).set _t'1363 (.Vint 0)).set
+-    _t'1364 (.Vint 0)).set _t'1365 (.Vint 0)).set _t'1360 (.Vint 0)).set _t'1361 (.Vint 0)).set _t'1362 (.Vint 0)).set
+-    _t'1357 (.Vint 1)).set _t'1358 (.Vint 1)).set _t'1359 (.Vint 1))
++  ((((((((((((le.set _t'1354 (.Vint 0)).set _t'1355 (.Vint 0)).set _t'1356 (.Vint 0)).set _t'1351 (.Vint 0)).set
++    _t'1352 (.Vint 0)).set _t'1353 (.Vint 0)).set _t'1348 (.Vint 0)).set _t'1349 (.Vint 0)).set _t'1350 (.Vint 0)).set
++    _t'1345 (.Vint 1)).set _t'1346 (.Vint 1)).set _t'1347 (.Vint 1))
+ 
+ /-- With opcode 0, width 8, destination 12 and source tag 2, the original gate chain selects
+ the pointer path: control reaches the read of the register pointer. -/
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddWrite.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddWrite.lean
+index 1cc0fcfff3..b3871a920c 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddWrite.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddWrite.lean
+@@ -12,11 +12,11 @@ open Arm64CiliumCallerConfigLdpWrite (Stores)
+ 
+ noncomputable def writeArgs : List CC.Expr :=
+   [entryArg,.Econst_int (CC.Integers.Int.repr 12) CC.tuint,
+-    .Ecast (.Ecast (.Ebinop .Oadd (.Ecast (.Ecast (.Etempvar _t'1356 (CC.tptr CC.tvoid)) CC.tulong) CC.tulong)
++    .Ecast (.Ecast (.Ebinop .Oadd (.Ecast (.Ecast (.Etempvar _t'1344 (CC.tptr CC.tvoid)) CC.tulong) CC.tulong)
+       (.Ecast (.Etempvar ___a64_alu_rhs CC.tulong) CC.tulong) CC.tulong) CC.tulong) (CC.tptr CC.tuchar),
+     .Etempvar ___a64_alu_src_tag CC.tuchar]
+ 
+-theorem source : ptrCall = .Scall (some _t'1356)
++theorem source : ptrCall = .Scall (some _t'1344)
+       (.Evar _kprog_arm64_program_pointer (.Tfunction [CC.tptr entryType,CC.tulong] (CC.tptr CC.tvoid) CC.cc_default))
+       [entryArg,.Econst_int (CC.Integers.Int.repr 9) CC.tuint] ∧
+     writeCall = .Scall none (.Evar _kprog_arm64_program_write_pointer Arm64CiliumCallerConfigLdpWrite.functionType) writeArgs :=
+@@ -54,24 +54,24 @@ theorem pointer_write_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (
+     (tagSlot : CC.Mem.load .Mint64 m tagTable 96 = some (.Vptr tagCell 0))
+     (wordHeader : entry ≠ wordCell) (wordTableOther : tagTable ≠ wordCell) :
+     ∃ n, InternalRun ge n (.State procedure ptrCall (.Kseq writeCall k) e le m)
+-      (.State procedure .Sskip k e (le.set _t'1356 (.Vlong x)) effect.after) := by
++      (.State procedure .Sskip k e (le.set _t'1344 (.Vlong x)) effect.after) := by
+   have observed' : Arm64EntryMemory.gpr frontier m (.Vptr entry 0) (9 : Fin 31).val =
+       some (.Vlong x,.Vint ((2#8).setWidth 32)) := observed
+   have read := (Arm64RegisterReads.gpr_calls_bound ge Arm64CiliumCallerMOVReaders.layout pointer_layout addresses frontier entry 0 9 m
+-    (.Kcall (some _t'1356) procedure e le (.Kseq writeCall k)) (.Vlong x) x 2 observed' rfl).2.2
++    (.Kcall (some _t'1344) procedure e le (.Kseq writeCall k)) (.Vlong x) x 2 observed' rfl).2.2
+   have first : InternalRun ge (1 + 28 + 1) (.State procedure ptrCall (.Kseq writeCall k) e le m)
+-      (.State procedure .Sskip (.Kseq writeCall k) e (le.set _t'1356 (.Vlong x)) m) := by
++      (.State procedure .Sskip (.Kseq writeCall k) e (le.set _t'1344 (.Vlong x)) m) := by
+     rw [(source).1]
+     exact call_into e le m _ _ _ 28 (.Vlong x) freePointer Arm64CiliumCallerLinkedMOVProgram.pointer_lookup rfl
+       (args9 e le m entry entryBinding) read
+-  have skip : InternalRun ge 1 (.State procedure .Sskip (.Kseq writeCall k) e (le.set _t'1356 (.Vlong x)) m)
+-      (.State procedure writeCall k e (le.set _t'1356 (.Vlong x)) m) :=
++  have skip : InternalRun ge 1 (.State procedure .Sskip (.Kseq writeCall k) e (le.set _t'1344 (.Vlong x)) m)
++      (.State procedure writeCall k e (le.set _t'1344 (.Vlong x)) m) :=
+     .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
+-  have argsEval : CC.doEvalExprlist ge e (le.set _t'1356 (.Vlong x)) m writeArgs
++  have argsEval : CC.doEvalExprlist ge e (le.set _t'1344 (.Vlong x)) m writeArgs
+       [CC.tptr (.Tstruct _kprog_arm64_entry CC.noattr),CC.tulong,CC.tptr CC.tvoid,CC.tuchar] =
+       some (Arm64PointerWrite.valueArguments entry 12 (.Vlong (x+14)) 2) := by
+-    have ids : _t'1356 ≠ ___a64_alu_rhs := by decide +kernel
+-    have ids' : _t'1356 ≠ ___a64_alu_src_tag := by decide +kernel
++    have ids : _t'1344 ≠ ___a64_alu_rhs := by decide +kernel
++    have ids' : _t'1344 ≠ ___a64_alu_src_tag := by decide +kernel
+     simp only [writeArgs,entryType,CC.doEvalExprlist,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,entryBinding,
+       CC.PTree.gss,CC.PTree.gso _ _ _ _ ids,CC.PTree.gso _ _ _ _ ids',rhs,srcTag,entryArg]
+     simp [CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semBinarith,CC.Cop.classifyBinarith,
+@@ -79,8 +79,8 @@ theorem pointer_write_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (
+       CC.tptr,CC.tuchar,CC.tuint,CC.tvoid,Arm64PointerWrite.valueArguments,rhs,srcTag,CC.PTree.gss]
+     exact ⟨rfl,rfl,rfl,rfl⟩
+   have body := Arm64CiliumCallerConfigLdpWrite.helper effect entry sp wordTable tagTable oldSP 12 spPointer spRead wordRoot
+-    wordSlot tagRoot tagSlot wordHeader wordTableOther (fun _ => rfl) (.Kcall none procedure e (le.set _t'1356 (.Vlong x)) k) rfl
+-  have call := Arm64CiliumCallerConfigLdpWrite.call_run e (le.set _t'1356 (.Vlong x)) m effect.after k writeArgs _ 53 freeWrite argsEval body
++    wordSlot tagRoot tagSlot wordHeader wordTableOther (fun _ => rfl) (.Kcall none procedure e (le.set _t'1344 (.Vlong x)) k) rfl
++  have call := Arm64CiliumCallerConfigLdpWrite.call_run e (le.set _t'1344 (.Vlong x)) m effect.after k writeArgs _ 53 freeWrite argsEval body
+   rw [(source).2]
+   exact ⟨_,first.trans (skip.trans call)⟩
+ 
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpCalls.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpCalls.lean
+index 33eb7d191b..15d4cbd248 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpCalls.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpCalls.lean
+@@ -59,10 +59,10 @@ noncomputable def flagLoop : CC.Stmt := by run_tac cache (← `(parts.flagLoop))
+ 
+ theorem source : Arm64CiliumCallerConfigLdpWidth28.tail = .Ssequence (.Ssequence readCall setLhs) (.Ssequence rhsLoop flagLoop) := rfl
+ 
+-theorem readCall_source : readCall = .Scall (some _t'1370)
++theorem readCall_source : readCall = .Scall (some _t'1358)
+     (.Evar _kprog_arm64_program_read (.Tfunction [CC.tptr entryType,CC.tulong] CC.tulong CC.cc_default))
+     [entryArg,.Econst_int (CC.Integers.Int.repr 12) CC.tuint] := rfl
+-theorem setLhs_source : setLhs = .Sset ___a64_l_lhs (.Etempvar _t'1370 CC.tulong) := rfl
++theorem setLhs_source : setLhs = .Sset ___a64_l_lhs (.Etempvar _t'1358 CC.tulong) := rfl
+ 
+ theorem args12 (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (entry : CC.Block)
+     (entryBinding : e.get ___a64_entry = some (entry,.Tstruct _kprog_arm64_entry CC.noattr)) :
+@@ -79,9 +79,9 @@ theorem read_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (m : CC.Me
+     (observed : Arm64EntryMemory.gpr frontier m (.Vptr entry 0) 12 = some (value,.Vint (tag.setWidth 32)))
+     (represented : Arm64Registers.ValueRep addresses value raw) (notStack : tag ≠ 4) (notReturn : tag ≠ 10) :
+     InternalRun ge (1 + 76 + 1) (.State procedure readCall k e le m)
+-      (.State procedure .Sskip k e (le.set _t'1370 value) m) := by
++      (.State procedure .Sskip k e (le.set _t'1358 value) m) := by
+   have body := Arm64RegisterReads.gpr_read_nonrelative_bound ge Arm64CiliumCallerMOVReaders.layout addresses frontier entry 0 12 m
+-    (.Kcall (some _t'1370) procedure e le k) value raw tag observed represented notStack notReturn
++    (.Kcall (some _t'1358) procedure e le k) value raw tag observed represented notStack notReturn
+   rw [readCall_source]
+   exact call_into e le m k _ _ 76 value free Arm64CiliumCallerConfigLdpAddCalls.read_lookup rfl (args12 e le m entry entryBinding) body
+ 
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpFlags.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpFlags.lean
+index b67bb18c38..378a089e79 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpFlags.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpFlags.lean
+@@ -72,11 +72,11 @@ noncomputable def result (lhs rhs : BitVec 64) : BitVec 64 :=
+   (left lhs - right rhs) &&& mask
+ 
+ noncomputable def readyTemps (le : CC.TempEnv) : CC.TempEnv :=
+-  (((((((le.set _t'1374 (.Vlong (mask))).set
+-    _t'1374 (.Vlong (mask))).set _t'1374 (.Vlong (mask))).set
++  (((((((le.set _t'1362 (.Vlong (mask))).set
++    _t'1362 (.Vlong (mask))).set _t'1362 (.Vlong (mask))).set
+     ___kprog_a64_sub_mask (.Vlong (mask))).set
+-    _t'1375 (.Vlong (sign))).set _t'1375 (.Vlong (sign))).set
+-    _t'1375 (.Vlong (sign))).set ___kprog_a64_sub_sign (.Vlong (sign))
++    _t'1363 (.Vlong (sign))).set _t'1363 (.Vlong (sign))).set
++    _t'1363 (.Vlong (sign))).set ___kprog_a64_sub_sign (.Vlong (sign))
+ noncomputable def temps (le : CC.TempEnv) (lhs rhs : BitVec 64) : CC.TempEnv :=
+   (((readyTemps le).set ___kprog_a64_sub_lhs (.Vlong (left lhs))).set
+     ___kprog_a64_sub_rhs (.Vlong (right rhs))).set
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpLink.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpLink.lean
+index ab34f0c81a..098e250fcb 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpLink.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpLink.lean
+@@ -13,7 +13,7 @@ open Arm64CiliumCallerConfigLdpCmpFlags (left right result sign)
+ open Arm64Compare.Stores (value)
+ 
+ theorem setLhs_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (v : CC.Val)
+-    (read : le.get _t'1370 = some v) :
++    (read : le.get _t'1358 = some v) :
+     InternalRun ge 1 (.State procedure Arm64CiliumCallerConfigLdpCmpCalls.setLhs k e le m)
+       (.State procedure .Sskip k e (le.set ___a64_l_lhs v) m) := by
+   rw [Arm64CiliumCallerConfigLdpCmpCalls.setLhs_source]
+@@ -56,9 +56,9 @@ theorem instruction_run {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env
+   let lenv := Arm64CiliumCallerConfigLdpWidth28.resultEnv le
+   let K1 : CC.Cont := .Kloop1 Arm64CiliumCallerConfigLdpWidth28.body .Sbreak k
+   let R : CC.Stmt := .Ssequence Arm64CiliumCallerConfigLdpCmpCalls.rhsLoop Arm64CiliumCallerConfigLdpCmpCalls.flagLoop
+-  let le1 := lenv.set _t'1370 (.Vlong y12)
++  let le1 := lenv.set _t'1358 (.Vlong y12)
+   let le2 := le1.set ___a64_l_lhs (.Vlong y12)
+-  let le3 := ((le2.set _t'1371 (.Vlong y8)).set ___kprog_a64_fo_rhs (.Vlong y8)).set ___a64_l_rhs (.Vlong y8)
++  let le3 := ((le2.set _t'1359 (.Vlong y8)).set ___kprog_a64_fo_rhs (.Vlong y8)).set ___a64_l_rhs (.Vlong y8)
+   have enter := Arm64CiliumCallerConfigLdpWidth28.enter e le memory k
+   have exec := Arm64CiliumCallerConfigLdpWidth28.execute entered le memory k
+   have readRun := Arm64CiliumCallerConfigLdpCmpCalls.read_run (frontier := memory.nextblock) e lenv memory
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpRhs.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpRhs.lean
+index 5652c21da5..39200f6f80 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpRhs.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpRhs.lean
+@@ -42,10 +42,10 @@ noncomputable def args : List CC.Expr := by run_tac cache (← `(parts.args))
+ 
+ theorem source : rhsLoop = .Sloop body .Sbreak ∧
+     body = .Ssequence (.Ssequence call setFo) (.Ssequence switch setRhs) ∧
+-    setFo = .Sset ___kprog_a64_fo_rhs (.Etempvar _t'1371 CC.tulong) ∧
++    setFo = .Sset ___kprog_a64_fo_rhs (.Etempvar _t'1359 CC.tulong) ∧
+     setRhs = .Sset ___a64_l_rhs (.Etempvar ___kprog_a64_fo_rhs CC.tulong) := ⟨rfl,rfl,rfl,rfl⟩
+ 
+-theorem call_source : call = .Scall (some _t'1371)
++theorem call_source : call = .Scall (some _t'1359)
+     (.Evar _kprog_arm64_program_modified
+       (.Tfunction [CC.tptr entryType,CC.tulong,CC.tuchar,CC.tuchar,CC.tuchar] CC.tulong CC.cc_default)) args := rfl
+ 
+@@ -82,15 +82,15 @@ theorem call_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
+     (cell : CC.Mem.loadv .Mint64 m (.Vptr vb vo) = some (.Vlong value))
+     (kind : CC.Mem.loadv .Mint8unsigned m (.Vptr kb ko) = some (.Vint 3)) :
+     ∃ n, InternalRun ge n (.State procedure call k e le m)
+-      (.State procedure .Sskip k e (le.set _t'1371 (.Vlong value)) m) := by
++      (.State procedure .Sskip k e (le.set _t'1359 (.Vlong value)) m) := by
+   obtain ⟨count,body⟩ := Arm64Modified.EndCall.execute_end ge Arm64CiliumCallerMOVReaders.layout 8 entry cb vb tb kb
+-    0 co vo to ko m (.Kcall (some _t'1371) procedure e le k) value cells cellSlot tags tagSlot cell kind
++    0 co vo to ko m (.Kcall (some _t'1359) procedure e le k) value cells cellSlot tags tagSlot cell kind
+   rw [call_source]
+   exact ⟨_,call_into e le m k args _ count (.Vlong value) free modified_lookup rfl
+     (by simpa using args_eval e le m entry entryBinding width) (by exact body)⟩
+ 
+ theorem setFo_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (v : CC.Val)
+-    (read : le.get _t'1371 = some v) (isLong : ∃ x, v = .Vlong x) :
++    (read : le.get _t'1359 = some v) (isLong : ∃ x, v = .Vlong x) :
+     InternalRun ge 1 (.State procedure setFo k e le m)
+       (.State procedure .Sskip k e (le.set ___kprog_a64_fo_rhs v) m) := by
+   rw [source.2.2.1]
+@@ -122,10 +122,10 @@ theorem rhs_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
+     (kind : CC.Mem.loadv .Mint8unsigned m (.Vptr kb ko) = some (.Vint 3)) :
+     ∃ n, InternalRun ge n (.State procedure rhsLoop k e le m)
+       (.State procedure .Sskip k e
+-        (((le.set _t'1371 (.Vlong value)).set ___kprog_a64_fo_rhs (.Vlong value)).set ___a64_l_rhs (.Vlong value)) m) := by
++        (((le.set _t'1359 (.Vlong value)).set ___kprog_a64_fo_rhs (.Vlong value)).set ___a64_l_rhs (.Vlong value)) m) := by
+   let K1 : CC.Cont := .Kloop1 body .Sbreak k
+   let R : CC.Stmt := .Ssequence switch setRhs
+-  let le1 := le.set _t'1371 (.Vlong value)
++  let le1 := le.set _t'1359 (.Vlong value)
+   let le2 := le1.set ___kprog_a64_fo_rhs (.Vlong value)
+   let le3 := le2.set ___a64_l_rhs (.Vlong value)
+   obtain ⟨nc,callRun⟩ := call_run e le m (.Kseq setFo (.Kseq R K1)) entry cb vb tb kb co vo to ko value
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean
+index 5d7fd8dcd5..a23a2d4aa5 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean
+@@ -57,9 +57,9 @@ noncomputable def conditionType : CC.Ty :=
+ 
+ theorem choice_source : choice = .Sifthenelse cond thenB (.Sloop (.Ssequence (.Ssequence call decision)
+     (.Ssequence taken (.Slabel ___a64_sim_jcc_fallthrough_70_forward .Sskip))) .Sbreak) := rfl
+-theorem cond_source : cond = .Ecast (.Etempvar _t'1378 CC.tint) CC.tuchar := rfl
+-theorem call_source : call = .Scall (some _t'1377) (.Evar _kprog_arm64_program_condition conditionType) args := rfl
+-theorem decision_source : decision = .Sifthenelse (.Eunop .Onotbool (.Etempvar _t'1377 CC.tint) CC.tint)
++theorem cond_source : cond = .Ecast (.Etempvar _t'1366 CC.tint) CC.tuchar := rfl
++theorem call_source : call = .Scall (some _t'1365) (.Evar _kprog_arm64_program_condition conditionType) args := rfl
++theorem decision_source : decision = .Sifthenelse (.Eunop .Onotbool (.Etempvar _t'1365 CC.tint) CC.tint)
+     (.Sgoto ___a64_sim_jcc_fallthrough_70_forward) .Sskip := rfl
+ theorem taken_source : taken = .Sgoto _arm64_l_44 := rfl
+ 
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccRun.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccRun.lean
+index dddf1da2a9..7d904f8b54 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccRun.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccRun.lean
+@@ -51,11 +51,11 @@ noncomputable def forwardLoop : CC.Stmt := .Sloop forwardBody .Sbreak
+ /-- The constant forward-branch test (target 0x44 not below 0x2c) selects the register-condition path. -/
+ theorem selector_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) :
+     InternalRun ge 2 (.State procedure selector k e le m)
+-      (.State procedure .Sskip k e (le.set _t'1378 (.Vint 0)) m) :=
++      (.State procedure .Sskip k e (le.set _t'1366 (.Vint 0)) m) :=
+   .step trivial (CC.doStep_sound _ _ _ _ rfl) (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _))
+ 
+ theorem choice_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
+-    (selected : le.get _t'1378 = some (.Vint 0)) :
++    (selected : le.get _t'1366 = some (.Vint 0)) :
+     InternalRun ge 1 (.State procedure choice k e le m)
+       (.State procedure forwardLoop k e le m) := by
+   rw [choice_source]
+@@ -76,8 +76,8 @@ theorem call_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (bn b
+     (nativeC : read_flag .C s.machine = c) (nativeV : read_flag .V s.machine = v) :
+     ∃ count, InternalRun ge count (.State procedure call k e le m)
+       (.State procedure .Sskip k e
+-        (le.set _t'1377 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m) := by
+-  obtain ⟨count,body⟩ := Arm64ConditionAll.internal ge m (.Kcall (some _t'1377) procedure e le k) 8
++        (le.set _t'1365 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m) := by
++  obtain ⟨count,body⟩ := Arm64ConditionAll.internal ge m (.Kcall (some _t'1365) procedure e le k) 8
+     (blocks bn bz bc bv) s n z c v readN readZ readC readV nativeN nativeZ nativeC nativeV
+   rw [call_source]
+   exact ⟨_,call_into e le m k args _ count _ free condition_lookup rfl (args_eval e le m bn bz bc bv nBinding zBinding cBinding vBinding)
+@@ -110,7 +110,7 @@ theorem jcc_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (bn bz
+   let K1 : CC.Cont := .Kloop1 body .Sbreak k
+   let K2 : CC.Cont := .Kloop1 forwardBody .Sbreak K1
+   let K3 : CC.Cont := .Kseq forwardRest K2
+-  let le1 := le.set _t'1378 (.Vint 0)
++  let le1 := le.set _t'1366 (.Vint 0)
+   have enter : InternalRun ge 1 (.State procedure Arm64CiliumCallerConfigLdpLabel2c.landed k e le m)
+       (.State procedure body K1 e le m) := by
+     rw [source.1]
+@@ -129,10 +129,10 @@ theorem jcc_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (bn bz
+   constructor
+   · intro holds
+     have reached : InternalRun ge 3 (.State procedure decision K3 e
+-        (le1.set _t'1377 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m)
++        (le1.set _t'1365 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m)
+         (.State procedure (.Sgoto _arm64_l_44)
+           (.Kseq (.Slabel ___a64_sim_jcc_fallthrough_70_forward .Sskip) K2) e
+-          (le1.set _t'1377 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m) := by
++          (le1.set _t'1365 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m) := by
+       rw [decision_source]
+       simp only [holds,ite_true]
+       apply InternalRun.step
+@@ -150,9 +150,9 @@ theorem jcc_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (bn bz
+     exact ⟨_,_,prefixRun.trans reached⟩
+   · intro fails
+     have reached : InternalRun ge 1 (.State procedure decision K3 e
+-        (le1.set _t'1377 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m)
++        (le1.set _t'1365 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m)
+         (.State procedure (.Sgoto ___a64_sim_jcc_fallthrough_70_forward) K3 e
+-          (le1.set _t'1377 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m) := by
++          (le1.set _t'1365 (.Vint (if ConditionHolds (8#4) s.machine then 1#32 else 0#32))) m) := by
+       rw [decision_source]
+       simp only [fails]
+       exact .step trivial (CC.doStep_sound _ _ _ _ (by simp only [CC.doStep,CC.doEvalExpr,CC.PTree.gss,CC.typeof]; rfl)) (.refl _)
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean
+index 9db28626ba..7e9de1c13b 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean
+@@ -37,9 +37,9 @@ noncomputable def callCont (k : CC.Cont) : CC.Cont :=
+ 
+ theorem source : Arm64CiliumCallerConfigLdpLabel24.landed = .Sloop body .Sbreak ∧
+     body = .Ssequence (.Ssequence call setWidth) tail ∧
+-    call = .Scall (some _t'1342) (.Evar _arm64_width_effective widthType)
++    call = .Scall (some _t'1330) (.Evar _arm64_width_effective widthType)
+       [.Econst_int (CC.Integers.Int.repr 8) CC.tuint] ∧
+-    setWidth = .Sset ___a64_l_width__7 (.Ecast (.Etempvar _t'1342 CC.tuchar) CC.tuchar) := ⟨rfl,rfl,rfl,rfl⟩
++    setWidth = .Sset ___a64_l_width__7 (.Ecast (.Etempvar _t'1330 CC.tuchar) CC.tuchar) := ⟨rfl,rfl,rfl,rfl⟩
+ 
+ /-- The goto-resolved label24 statement enters its original width call. -/
+ theorem enter (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
+@@ -56,9 +56,9 @@ theorem enter (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
+     Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
+ 
+ private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+-  .Kcall (some _t'1342) procedure e le (callCont k)
++  .Kcall (some _t'1330) procedure e le (callCont k)
+ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
+-  (le.set _t'1342 (.Vint (8#32))).set ___a64_l_width__7 (.Vint (8#32))
++  (le.set _t'1330 (.Vint (8#32))).set ___a64_l_width__7 (.Vint (8#32))
+ private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
+   Arm64CiliumCallerConfigBytePrefix.width_absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+@@ -127,7 +127,7 @@ theorem execute {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps
+ 
+ theorem value (le : CC.TempEnv) :
+     (resultEnv le).get ___a64_l_width__7 = some (.Vint (8#32)) := CC.PTree.gss _ _ _
+-theorem frame (le : CC.TempEnv) (id : CC.Ident) (notReturn : id ≠ _t'1342) (notWidth : id ≠ ___a64_l_width__7) :
++theorem frame (le : CC.TempEnv) (id : CC.Ident) (notReturn : id ≠ _t'1330) (notWidth : id ≠ ___a64_l_width__7) :
+     (resultEnv le).get id = le.get id := by
+   simp only [resultEnv,CC.PTree.gso _ _ _ _ notWidth.symm,CC.PTree.gso _ _ _ _ notReturn.symm]
+ 
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean
+index 43877c3a13..bc62b20f0f 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean
+@@ -37,9 +37,9 @@ noncomputable def callCont (k : CC.Cont) : CC.Cont :=
+ 
+ theorem source : Arm64CiliumCallerConfigLdpLabel28.landed = .Sloop body .Sbreak ∧
+     body = .Ssequence (.Ssequence call setWidth) tail ∧
+-    call = .Scall (some _t'1369) (.Evar _arm64_width_effective widthType)
++    call = .Scall (some _t'1357) (.Evar _arm64_width_effective widthType)
+       [.Econst_int (CC.Integers.Int.repr 8) CC.tuint] ∧
+-    setWidth = .Sset ___a64_l_width__8 (.Ecast (.Etempvar _t'1369 CC.tuchar) CC.tuchar) := ⟨rfl,rfl,rfl,rfl⟩
++    setWidth = .Sset ___a64_l_width__8 (.Ecast (.Etempvar _t'1357 CC.tuchar) CC.tuchar) := ⟨rfl,rfl,rfl,rfl⟩
+ 
+ /-- The goto-resolved label28 statement enters its original width call. -/
+ theorem enter (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
+@@ -56,9 +56,9 @@ theorem enter (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
+     Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
+ 
+ private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+-  .Kcall (some _t'1369) procedure e le (callCont k)
++  .Kcall (some _t'1357) procedure e le (callCont k)
+ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
+-  (le.set _t'1369 (.Vint (8#32))).set ___a64_l_width__8 (.Vint (8#32))
++  (le.set _t'1357 (.Vint (8#32))).set ___a64_l_width__8 (.Vint (8#32))
+ private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
+   Arm64CiliumCallerConfigBytePrefix.width_absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+@@ -127,7 +127,7 @@ theorem execute {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps
+ 
+ theorem value (le : CC.TempEnv) :
+     (resultEnv le).get ___a64_l_width__8 = some (.Vint (8#32)) := CC.PTree.gss _ _ _
+-theorem frame (le : CC.TempEnv) (id : CC.Ident) (notReturn : id ≠ _t'1369) (notWidth : id ≠ ___a64_l_width__8) :
++theorem frame (le : CC.TempEnv) (id : CC.Ident) (notReturn : id ≠ _t'1357) (notWidth : id ≠ ___a64_l_width__8) :
+     (resultEnv le).get id = le.get id := by
+   simp only [resultEnv,CC.PTree.gso _ _ _ _ notWidth.symm,CC.PTree.gso _ _ _ _ notReturn.symm]
+ 
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean
+index fbeb2c1bf6..b23efe873a 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean
+@@ -37,9 +37,9 @@ noncomputable def callCont (k : CC.Cont) : CC.Cont :=
+ 
+ theorem source : Arm64CiliumCallerConfigLdpLabel30.landed = .Sloop body .Sbreak ∧
+     body = .Ssequence (.Ssequence call setWidth) tail ∧
+-    call = .Scall (some _t'1379) (.Evar _arm64_width_effective widthType)
++    call = .Scall (some _t'1367) (.Evar _arm64_width_effective widthType)
+       [.Econst_int (CC.Integers.Int.repr 2) CC.tuint] ∧
+-    setWidth = .Sset ___a64_l_width__9 (.Ecast (.Etempvar _t'1379 CC.tuchar) CC.tuchar) := ⟨rfl,rfl,rfl,rfl⟩
++    setWidth = .Sset ___a64_l_width__9 (.Ecast (.Etempvar _t'1367 CC.tuchar) CC.tuchar) := ⟨rfl,rfl,rfl,rfl⟩
+ 
+ /-- The goto-resolved label30 statement enters its original width call. -/
+ theorem enter (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
+@@ -56,9 +56,9 @@ theorem enter (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
+     Lean.Elab.Tactic.evalTactic (← `(tactic| exact InternalRun.refl _))
+ 
+ private noncomputable def widthCont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
+-  .Kcall (some _t'1379) procedure e le (callCont k)
++  .Kcall (some _t'1367) procedure e le (callCont k)
+ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
+-  (le.set _t'1379 (.Vint (2#32))).set ___a64_l_width__9 (.Vint (2#32))
++  (le.set _t'1367 (.Vint (2#32))).set ___a64_l_width__9 (.Vint (2#32))
+ private theorem absent : _arm64_width_effective ∉ CC.varNames procedure.fn_vars :=
+   Arm64CiliumCallerConfigBytePrefix.width_absent
+ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+@@ -127,7 +127,7 @@ theorem execute {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps
+ 
+ theorem value (le : CC.TempEnv) :
+     (resultEnv le).get ___a64_l_width__9 = some (.Vint (2#32)) := CC.PTree.gss _ _ _
+-theorem frame (le : CC.TempEnv) (id : CC.Ident) (notReturn : id ≠ _t'1379) (notWidth : id ≠ ___a64_l_width__9) :
++theorem frame (le : CC.TempEnv) (id : CC.Ident) (notReturn : id ≠ _t'1367) (notWidth : id ≠ ___a64_l_width__9) :
+     (resultEnv le).get id = le.get id := by
+   simp only [resultEnv,CC.PTree.gso _ _ _ _ notWidth.symm,CC.PTree.gso _ _ _ _ notReturn.symm]
+ 
