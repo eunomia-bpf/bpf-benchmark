@@ -1,0 +1,5 @@
+Share arm64 stack restore slot and packed-tag decoding
+
+Restore a48f8cc47c on current master. For SP-based doubleword pair loads, decode each arena index and saved tag once across the value, metadata and relative payload routes. Retain owned reads, environment inputs below SP, pointer representatives and all tag values.
+
+Follows kprog/docs/design.md compilation pipeline step 2: specialize faithful interpreter I to P, compile C to B, and submit B to the stock checker. Evidence: atetframe167 P0x1920 B120067-B120082 repeatedly decode the same slot.
