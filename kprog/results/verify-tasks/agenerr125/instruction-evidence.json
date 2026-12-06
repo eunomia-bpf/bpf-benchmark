@@ -1,0 +1,63 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "app": "tracee",
+  "source_commit": "90fc14e2e0ac6807aa81e9ca31ae69298ff1480d",
+  "verify_commit": "90fc14e2e0ac6807aa81e9ca31ae69298ff1480d",
+  "B_sha256": "033f87e729e7da24979330e74b7279fa05f23d3814a3baaa35d719c0d6af417f",
+  "retained_index": {
+    "key": "44aab9639e57fe71a71f3f88174badd890f7fd236d78cb8241be89f1680ea82e",
+    "verdict": "refused",
+    "matching_loads": 1,
+    "task": "agenerr123",
+    "time": "2026-12-06T23:22:53.054014+00:00",
+    "log": "/workspaces/kprog-raw/agenerr123/results/agenerr123-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz"
+  },
+  "processed": 321777,
+  "frame_static_bytes": 368,
+  "frame_reported_bytes": 344,
+  "first_refusal_B": 2352,
+  "first_refusal": "invalid func unknown#-1",
+  "native_PC": "0x5048",
+  "source_mapping": {
+    "B": 2352,
+    "file": "/var/tmp/kprog-tmp/agenerr123/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-dbcaf798d9a102270af7eae449de3cccf908784ae354cff32b638a965aa7e2c8-5iks3xfo/generated/trusted_arm64.bpf.c",
+    "text": "\tARM64_SIM_A64_RET_TO(ARM64_X30, ARM64_SIM_RET_CASES_5048);",
+    "line": 66907,
+    "P": "0x5048",
+    "section": "kprobe/trusted"
+  },
+  "restore_mapping": {
+    "B": 1614,
+    "file": "/var/tmp/kprog-tmp/agenerr123/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-dbcaf798d9a102270af7eae449de3cccf908784ae354cff32b638a965aa7e2c8-5iks3xfo/generated/trusted_arm64.bpf.c",
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X28, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 208ULL);",
+    "line": 66884,
+    "P": "0x5040",
+    "section": "kprobe/trusted"
+  },
+  "abstract_restore_state": {
+    "B1614": "R3 range 0..2560; var_off=(0x0;0xa00)",
+    "B1615_1616": "extract shift 8, mask 15; tag range 0..10",
+    "B1654": "R2=0",
+    "B2350": "R1=0",
+    "B2351": "R2=0"
+  },
+  "native_restore": "0x5040: ldp x30, x28, [sp, #0xd0]",
+  "native_stack_bytes": 288,
+  "logical_saved_link_slot": 26,
+  "return_contract": "ARM64_SIM_A64_RET_TO: raw return 0 requires tag ARM64_SIM_TAG_RETURN (10); other returns require CODE (9) and a listed target.",
+  "new_generation_count": 0,
+  "new_claim_count": 0,
+  "new_load_count": 0,
+  "new_index_add_count": 0,
+  "counts": {
+    "tracee_named": {
+      "before": "2/3",
+      "after": "2/3"
+    },
+    "post-xKDiTz": {
+      "before": "0/1",
+      "after": "0/1"
+    }
+  },
+  "classification": "Return-tag abstract state permits scalar tag zero at the native return. This observation alone does not establish whether P has a semantic violation or the lowering lost a preserved tag."
+}
