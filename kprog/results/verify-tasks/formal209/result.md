@@ -10,6 +10,6 @@ Scoped O1/O2/O4: 4/1/1 -> 4/1/1; scoped witness sources unchanged.
 Make check is running; wrapper PID 210245; source commit faec1894642dece175c3a408ae707ef1beb8a49d. Estimated finish 2026-12-06T12:45:19+00:00.
 Full-check environment: RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH starts /usr/local/cargo/bin; taskset CPUs 16-19, LEAN_NUM_THREADS=2.
 Outputs: /workspaces/kprog-raw/formal209/make-check.{log,exit,commit,started,finished}; first-obligation.txt is written when the stage exits.
-Exact next step: read make-check.exit and first-obligation.txt after PID 210245 exits, without repeating this run. If exit 0, record full-check success with the existing inventory; otherwise migrate the first recorded file/line and its successors in dependency order, focused-build and commit each group, then run make check on the changed proofs.
-Completion blocker: full-check verdict pending at 2026-12-06T12:42:47.828163+00:00.
+Exact next step: read make-check.exit and first-obligation.txt after PID 210245 exits, without repeating this run. First observed obligation: KProgFormal/ClightRefinement/Arm64ProgramEntryOrdinaryMovePath.lean:78:30 (application type mismatch after the ordinary-move transition count migration); also reported at :124:27 and Arm64MemsetSource.lean:166:2. Migrate the first recorded obligation and its successors in dependency order, focused-build and commit each group, then run make check on the changed proofs.
+Completion blocker: next proof obligation recorded; full-check process still running at 2026-12-06T12:42:47.828163+00:00.
 Raw evidence: /workspaces/kprog-raw/formal209/. This proof-only task has no production worktree, B generation, byte comparison, checker load or timing run.
