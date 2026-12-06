@@ -1,0 +1,345 @@
+[
+  {
+    "pc": "0x4284",
+    "instruction": "add    r13,r14",
+    "effects": {
+      "reads": [
+        [
+          "X86_R13",
+          18446744073709551615
+        ],
+        [
+          "X86_R14",
+          18446744073709551615
+        ]
+      ],
+      "writes": [
+        [
+          "X86_R13",
+          18446744073709551615
+        ]
+      ],
+      "flags_read": 0,
+      "flags_written": 63
+    },
+    "states": [
+      {
+        "context": [],
+        "dst_tag_mask": 95,
+        "src_tag_mask": 95,
+        "rsp_alias": "-296",
+        "stack_source_offset": null
+      }
+    ],
+    "next": {
+      "pc": "0x4287",
+      "instruction": "cmp    QWORD PTR [rsp+0x28],0x0",
+      "effects": {
+        "reads": [
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    "flags_killed_on_normal_successor": true,
+    "all_path_scalar_proven": false,
+    "lowering": "retained",
+    "reaching_r13_definitions": [
+      {
+        "pc": "0x1375",
+        "text": "add    r13,r10",
+        "effects": {
+          "reads": [
+            [
+              "X86_R10",
+              18446744073709551615
+            ],
+            [
+              "X86_R13",
+              18446744073709551615
+            ]
+          ],
+          "writes": [
+            [
+              "X86_R13",
+              18446744073709551615
+            ]
+          ],
+          "flags_read": 0,
+          "flags_written": 63
+        }
+      },
+      {
+        "pc": "0x15dd",
+        "text": "add    r13,r10",
+        "effects": {
+          "reads": [
+            [
+              "X86_R10",
+              18446744073709551615
+            ],
+            [
+              "X86_R13",
+              18446744073709551615
+            ]
+          ],
+          "writes": [
+            [
+              "X86_R13",
+              18446744073709551615
+            ]
+          ],
+          "flags_read": 0,
+          "flags_written": 63
+        }
+      },
+      {
+        "pc": "0x1dd3",
+        "text": "add    r13,r10",
+        "effects": {
+          "reads": [
+            [
+              "X86_R10",
+              18446744073709551615
+            ],
+            [
+              "X86_R13",
+              18446744073709551615
+            ]
+          ],
+          "writes": [
+            [
+              "X86_R13",
+              18446744073709551615
+            ]
+          ],
+          "flags_read": 0,
+          "flags_written": 63
+        }
+      }
+    ],
+    "reaching_r14_definitions": [
+      {
+        "pc": "0x1631",
+        "text": "mov    r14,QWORD PTR [rsp+0x38]",
+        "effects": {
+          "reads": [
+            [
+              "X86_RSP",
+              18446744073709551615
+            ]
+          ],
+          "writes": [
+            [
+              "X86_R14",
+              18446744073709551615
+            ]
+          ],
+          "flags_read": 0,
+          "flags_written": 0
+        }
+      },
+      {
+        "pc": "0x2269",
+        "text": "mov    r14,rax",
+        "effects": {
+          "reads": [
+            [
+              "X86_RAX",
+              18446744073709551615
+            ]
+          ],
+          "writes": [
+            [
+              "X86_R14",
+              18446744073709551615
+            ]
+          ],
+          "flags_read": 0,
+          "flags_written": 0
+        }
+      },
+      {
+        "pc": "0x22a4",
+        "text": "mov    r14,QWORD PTR [rsp]",
+        "effects": {
+          "reads": [
+            [
+              "X86_RSP",
+              18446744073709551615
+            ]
+          ],
+          "writes": [
+            [
+              "X86_R14",
+              18446744073709551615
+            ]
+          ],
+          "flags_read": 0,
+          "flags_written": 0
+        }
+      }
+    ]
+  },
+  {
+    "pc": "0x446f",
+    "instruction": "add    r13,QWORD PTR [rsp+0x20]",
+    "effects": {
+      "reads": [
+        [
+          "X86_R13",
+          18446744073709551615
+        ],
+        [
+          "X86_RSP",
+          18446744073709551615
+        ]
+      ],
+      "writes": [
+        [
+          "X86_R13",
+          18446744073709551615
+        ]
+      ],
+      "flags_read": 0,
+      "flags_written": 63
+    },
+    "states": [
+      {
+        "context": [],
+        "dst_tag_mask": 95,
+        "src_tag_mask": null,
+        "rsp_alias": "-296",
+        "stack_source_offset": -264
+      }
+    ],
+    "next": {
+      "pc": "0x4474",
+      "instruction": "cmp    QWORD PTR [rsp+0x28],0x0",
+      "effects": {
+        "reads": [
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    "flags_killed_on_normal_successor": true,
+    "all_path_scalar_proven": false,
+    "lowering": "retained",
+    "reaching_r13_definitions": [
+      {
+        "pc": "0x4284",
+        "text": "add    r13,r14",
+        "effects": {
+          "reads": [
+            [
+              "X86_R13",
+              18446744073709551615
+            ],
+            [
+              "X86_R14",
+              18446744073709551615
+            ]
+          ],
+          "writes": [
+            [
+              "X86_R13",
+              18446744073709551615
+            ]
+          ],
+          "flags_read": 0,
+          "flags_written": 63
+        }
+      }
+    ],
+    "reaching_r14_definitions": null
+  },
+  {
+    "pc": "0x47d5",
+    "instruction": "add    r13,QWORD PTR [rsp+0x20]",
+    "effects": {
+      "reads": [
+        [
+          "X86_R13",
+          18446744073709551615
+        ],
+        [
+          "X86_RSP",
+          18446744073709551615
+        ]
+      ],
+      "writes": [
+        [
+          "X86_R13",
+          18446744073709551615
+        ]
+      ],
+      "flags_read": 0,
+      "flags_written": 63
+    },
+    "states": [
+      {
+        "context": [],
+        "dst_tag_mask": 95,
+        "src_tag_mask": null,
+        "rsp_alias": "-296",
+        "stack_source_offset": -264
+      }
+    ],
+    "next": {
+      "pc": "0x47da",
+      "instruction": "cmp    QWORD PTR [rsp+0x28],0x0",
+      "effects": {
+        "reads": [
+          [
+            "X86_RSP",
+            18446744073709551615
+          ]
+        ],
+        "writes": [],
+        "flags_read": 0,
+        "flags_written": 63
+      }
+    },
+    "flags_killed_on_normal_successor": true,
+    "all_path_scalar_proven": false,
+    "lowering": "retained",
+    "reaching_r13_definitions": [
+      {
+        "pc": "0x4644",
+        "text": "add    r13,QWORD PTR [rsp]",
+        "effects": {
+          "reads": [
+            [
+              "X86_R13",
+              18446744073709551615
+            ],
+            [
+              "X86_RSP",
+              18446744073709551615
+            ]
+          ],
+          "writes": [
+            [
+              "X86_R13",
+              18446744073709551615
+            ]
+          ],
+          "flags_read": 0,
+          "flags_written": 63
+        }
+      }
+    ],
+    "reaching_r14_definitions": null
+  }
+]
