@@ -1,0 +1,7 @@
+Production candidate: 0a729cae70049a0ed1b629c76df117cde1b3e4ce — Allow joined word comparisons to simplify directly; saved/dropped, not landed.
+Predecessor receipt: 74d097e37c578e0fd90efe9b3bdf5dc4a008596d — Record Tracee joined comparison candidate and measured state growth.
+Tracee named cohort: 2/3 accepted before -> 2/3 after. Requested post-xKDiTz: 0/1 -> 0/1.
+Completed agenerr79 pipeline: bsame different; claim exit 1; one changed-B Spark load; refused; indexed; saved/dropped. Processed 16,777,217, frame 288 B, first refusal B22005 / P+0x3f34 (sub w22, w22, w13), generated word reconstruction at line 50376; 3,950 direct source rows match, zero mismatches.
+agenerr80: zero B generations, claims, loads, captures; no new production changes. Temporary source-mapping worktree saved/dropped. No background jobs remain.
+Exact next step: Restore candidate 0a729cae70049a0ed1b629c76df117cde1b3e4ce in the next task worktree. Use the retained post-xKDiTz B from /workspaces/kprog-raw/agenerr79/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o for its single permitted rotating state diagnostic on Spark with the agenerr21 diagnostic path. Histogram B21993-B22007 / P+0x3f34 and the most visited instructions, map both direct and expansion source rows, and select the next semantics-preserving lowering change from that distribution. Keep its indexed refusal; perform zero ordinary reloads and zero regeneration of this retained B.
+Blockers: none for completed task; processing-limit refusal remains.

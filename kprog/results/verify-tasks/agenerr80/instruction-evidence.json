@@ -1,0 +1,121 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "0a729cae70049a0ed1b629c76df117cde1b3e4ce",
+  "B": "/workspaces/kprog-raw/agenerr79/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "B_sha256": "3732bc9c655246cdb3dab8136789eda94dc438ae4c6244cc8581173be2a41dce",
+  "verify_commit": "0a729cae70049a0ed1b629c76df117cde1b3e4ce",
+  "verdict": "refused",
+  "processed": 16777217,
+  "frame_bytes": 288,
+  "first_refusal_B": 22005,
+  "instruction": "r2 = *(u64 *)(r10 -256)",
+  "main_length": 30741,
+  "source_rendering": "candidate source at 0a729cae70 and retained proof.o; no generation or load of B",
+  "source_line_check": {
+    "matched": 3950,
+    "mismatched": 0
+  },
+  "native_instruction": "sub w22, w22, w13",
+  "P_offset": "0x3f34",
+  "mapping": [
+    {
+      "B": 21999,
+      "file": "/var/tmp/kprog-tmp/agenerr79/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8a9de9d52d9c359d22483f56a8a4ad06cebe66a9f9d58147463f6dbee237a882-rcgml9au/generated/trusted_arm64.bpf.c",
+      "text": "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+      "line": 50376,
+      "col": 38,
+      "source_line_matches": true,
+      "P": "/* 0x3f34: exact recurrent word subtraction */",
+      "line_record_B": 21993,
+      "section": "kprobe/trusted"
+    },
+    {
+      "B": 22000,
+      "file": "/var/tmp/kprog-tmp/agenerr79/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8a9de9d52d9c359d22483f56a8a4ad06cebe66a9f9d58147463f6dbee237a882-rcgml9au/generated/trusted_arm64.bpf.c",
+      "text": "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+      "line": 50376,
+      "col": 38,
+      "source_line_matches": true,
+      "P": "/* 0x3f34: exact recurrent word subtraction */",
+      "line_record_B": 21993,
+      "section": "kprobe/trusted"
+    },
+    {
+      "B": 22001,
+      "file": "/var/tmp/kprog-tmp/agenerr79/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8a9de9d52d9c359d22483f56a8a4ad06cebe66a9f9d58147463f6dbee237a882-rcgml9au/generated/trusted_arm64.bpf.c",
+      "text": "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+      "line": 50376,
+      "col": 38,
+      "source_line_matches": true,
+      "P": "/* 0x3f34: exact recurrent word subtraction */",
+      "line_record_B": 21993,
+      "section": "kprobe/trusted"
+    },
+    {
+      "B": 22002,
+      "file": "/var/tmp/kprog-tmp/agenerr79/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8a9de9d52d9c359d22483f56a8a4ad06cebe66a9f9d58147463f6dbee237a882-rcgml9au/generated/trusted_arm64.bpf.c",
+      "text": "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+      "line": 50376,
+      "col": 38,
+      "source_line_matches": true,
+      "P": "/* 0x3f34: exact recurrent word subtraction */",
+      "line_record_B": 21993,
+      "section": "kprobe/trusted"
+    },
+    {
+      "B": 22003,
+      "file": "/var/tmp/kprog-tmp/agenerr79/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8a9de9d52d9c359d22483f56a8a4ad06cebe66a9f9d58147463f6dbee237a882-rcgml9au/generated/trusted_arm64.bpf.c",
+      "text": "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+      "line": 50376,
+      "col": 38,
+      "source_line_matches": true,
+      "P": "/* 0x3f34: exact recurrent word subtraction */",
+      "line_record_B": 21993,
+      "section": "kprobe/trusted"
+    },
+    {
+      "B": 22004,
+      "file": "/var/tmp/kprog-tmp/agenerr79/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8a9de9d52d9c359d22483f56a8a4ad06cebe66a9f9d58147463f6dbee237a882-rcgml9au/generated/trusted_arm64.bpf.c",
+      "text": "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+      "line": 50376,
+      "col": 38,
+      "source_line_matches": true,
+      "P": "/* 0x3f34: exact recurrent word subtraction */",
+      "line_record_B": 21993,
+      "section": "kprobe/trusted"
+    },
+    {
+      "B": 22005,
+      "file": "/var/tmp/kprog-tmp/agenerr79/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8a9de9d52d9c359d22483f56a8a4ad06cebe66a9f9d58147463f6dbee237a882-rcgml9au/generated/trusted_arm64.bpf.c",
+      "text": "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+      "line": 50376,
+      "col": 38,
+      "source_line_matches": true,
+      "P": "/* 0x3f34: exact recurrent word subtraction */",
+      "line_record_B": 21993,
+      "section": "kprobe/trusted"
+    },
+    {
+      "B": 22006,
+      "file": "/var/tmp/kprog-tmp/agenerr79/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8a9de9d52d9c359d22483f56a8a4ad06cebe66a9f9d58147463f6dbee237a882-rcgml9au/generated/trusted_arm64.bpf.c",
+      "text": "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+      "line": 50376,
+      "col": 38,
+      "source_line_matches": true,
+      "P": "/* 0x3f34: exact recurrent word subtraction */",
+      "line_record_B": 21993,
+      "section": "kprobe/trusted"
+    },
+    {
+      "B": 22007,
+      "file": "/var/tmp/kprog-tmp/agenerr79/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8a9de9d52d9c359d22483f56a8a4ad06cebe66a9f9d58147463f6dbee237a882-rcgml9au/generated/trusted_arm64.bpf.c",
+      "text": "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+      "line": 50376,
+      "col": 38,
+      "source_line_matches": true,
+      "P": "/* 0x3f34: exact recurrent word subtraction */",
+      "line_record_B": 21993,
+      "section": "kprobe/trusted"
+    }
+  ]
+}
