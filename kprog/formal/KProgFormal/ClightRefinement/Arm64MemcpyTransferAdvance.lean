@@ -8,7 +8,7 @@ noncomputable section
 namespace KProgFormal.ClightRefinement.Arm64MemcpyTransferAdvance
 
 def position (i : Fin 16) : BitVec 64 := (80#64) + BitVec.ofNat 64 i.val
-def advanceBody : CC.Stmt := Arm64Program.s_kprog_arm64_program_memcpy_119
+def advanceBody : CC.Stmt := Arm64Program.s_kprog_arm64_program_memcpy_112
 private def loopContinuation (body : CC.Stmt) (k : CC.Cont) : CC.Cont := .Kloop1 body .Sskip k
 def continuation (body : CC.Stmt) (k : CC.Cont) : CC.Cont := .Kseq advanceBody (loopContinuation body k)
 
