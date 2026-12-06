@@ -1,0 +1,79 @@
+[
+  {
+    "stage": "peak3-tests",
+    "returncode": 0,
+    "seconds": 9.883018328000617,
+    "peak_rss_kib": 100764,
+    "command": [
+      "python3",
+      "/var/tmp/kprog-worktrees/kprog-aframe245/kprog/arm64/test_optimizer_region.py",
+      "/var/tmp/kprog-tmp/aframe245/optimizer-region-peak3",
+      "/var/tmp/kprog-tmp/aframe245/peak3-tests",
+      "/workspaces/kprog-raw/aframe245/peak3-tests.json"
+    ]
+  },
+  {
+    "stage": "peak3-reshape",
+    "returncode": 0,
+    "seconds": 303.3966541109985,
+    "peak_rss_kib": 425884,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe245/optimizer-region-peak3",
+      "/var/tmp/kprog-tmp/aframe245/compact.bc",
+      "/var/tmp/kprog-tmp/aframe245/peak3-snapshots.bc",
+      "--reshape-at",
+      "do.body784364.i.i.i"
+    ]
+  },
+  {
+    "stage": "peak3-promote",
+    "returncode": 0,
+    "seconds": 3.047261689000152,
+    "peak_rss_kib": 407256,
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg),globaldce",
+      "/var/tmp/kprog-tmp/aframe245/peak3-snapshots.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe245/peak3-compact.bc"
+    ]
+  },
+  {
+    "stage": "peak3-verify",
+    "returncode": 0,
+    "seconds": 1.9952700089997961,
+    "peak_rss_kib": 361260,
+    "command": [
+      "opt-18",
+      "-passes=verify",
+      "/var/tmp/kprog-tmp/aframe245/peak3-compact.bc",
+      "-disable-output"
+    ]
+  },
+  {
+    "stage": "peak3-frames",
+    "returncode": 0,
+    "seconds": 17.63602306699977,
+    "peak_rss_kib": 939552,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe230/measure-final-frames",
+      "/var/tmp/kprog-tmp/aframe245/peak3-compact.bc",
+      "-stop-after=prologepilog",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  },
+  {
+    "stage": "peak3-live",
+    "returncode": 0,
+    "seconds": 16.017181627001264,
+    "peak_rss_kib": 831996,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe238/segment-bound",
+      "/var/tmp/kprog-tmp/aframe245/peak3-compact.bc",
+      "-stop-before=regallocbasic",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  }
+]

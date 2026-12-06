@@ -1,0 +1,28 @@
+[
+  {
+    "stage": "peak-tests",
+    "returncode": 0,
+    "seconds": 10.623371960999066,
+    "peak_rss_kib": 100792,
+    "command": [
+      "python3",
+      "/var/tmp/kprog-worktrees/kprog-aframe245/kprog/arm64/test_optimizer_region.py",
+      "/var/tmp/kprog-tmp/aframe245/optimizer-region-peak",
+      "/var/tmp/kprog-tmp/aframe245/peak-tests",
+      "/workspaces/kprog-raw/aframe245/peak-tests.json"
+    ]
+  },
+  {
+    "stage": "peak-reshape",
+    "returncode": 6,
+    "seconds": 3.3741138350014808,
+    "peak_rss_kib": 357664,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe245/optimizer-region-peak",
+      "/var/tmp/kprog-tmp/aframe245/compact.bc",
+      "/var/tmp/kprog-tmp/aframe245/peak-snapshots.bc",
+      "--reshape-at",
+      "do.body784364.i.i.i"
+    ]
+  }
+]
