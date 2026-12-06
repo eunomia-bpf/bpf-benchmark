@@ -14,6 +14,7 @@ private structure Parts where
   offset : CC.Stmt
   addOff : CC.Stmt
   tag : CC.Stmt
+  tagBody : CC.Stmt
   tail : CC.Stmt
   writer : CC.Stmt
 private noncomputable def parts : Parts := by
@@ -31,8 +32,9 @@ private noncomputable def parts : Parts := by
     let body ← peel loop[0]! ``CC.Stmt.Ssequence 2
     let offRest ← peel body[1]! ``CC.Stmt.Ssequence 2
     let tagRest ← peel offRest[1]! ``CC.Stmt.Ssequence 2
+    let tagLoop ← peel tagRest[0]! ``CC.Stmt.Sloop 2
     Lean.Elab.Tactic.closeMainGoal `actual_metadata_prefix_parts
-      (← Lean.Meta.mkAppM ``Parts.mk #[readLoop[0]!,next[0]!,loop[0]!,body[0]!,offRest[0]!,tagRest[0]!,tagRest[1]!,rest[1]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[readLoop[0]!,next[0]!,loop[0]!,body[0]!,offRest[0]!,tagRest[0]!,tagLoop[0]!,tagRest[1]!,rest[1]!])
 private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_metadata_prefix_part (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
@@ -42,6 +44,7 @@ private noncomputable def metadataBody : CC.Stmt := by run_tac cache (← `(part
 private noncomputable def offset : CC.Stmt := by run_tac cache (← `(parts.offset))
 private noncomputable def addOff : CC.Stmt := by run_tac cache (← `(parts.addOff))
 noncomputable def tag : CC.Stmt := by run_tac cache (← `(parts.tag))
+noncomputable def tagBody : CC.Stmt := by run_tac cache (← `(parts.tagBody))
 noncomputable def tail : CC.Stmt := by run_tac cache (← `(parts.tail))
 noncomputable def writer : CC.Stmt := by run_tac cache (← `(parts.writer))
 noncomputable def afterRead (k : CC.Cont) : CC.Cont := .Kloop1 readBody .Sbreak (.Kseq rest k)
@@ -51,7 +54,7 @@ theorem source (k : CC.Cont) :
     Arm64CiliumCallerConfigByteDataRoute.continuation k = .Kseq Arm64CiliumCallerConfigByteDataRoute.tail (afterRead k) ∧
     rest = .Ssequence (.Sloop metadataBody .Sbreak) writer ∧
     metadataBody = .Ssequence offset (.Ssequence addOff (.Ssequence tag tail)) ∧
-    tag = .Sloop s_trusted_arm64_arm64_sim_xdp_691 s_trusted_arm64_arm64_sim_xdp_692 := ⟨rfl,rfl,rfl,rfl⟩
+    tag = .Sloop tagBody .Sbreak := ⟨rfl,rfl,rfl,rfl⟩
 
 private def proveOffset : Lean.Elab.Tactic.TacticM Unit := do
   let originalGoal ← Lean.Elab.Tactic.getMainGoal
