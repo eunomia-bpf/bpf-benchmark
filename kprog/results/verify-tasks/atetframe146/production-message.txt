@@ -1,0 +1,15 @@
+Retain source-bounded byte comparison induction through lowering
+
+Follow design.md step 2: the service specializes the faithful interpreter I
+to P and compiles that C into B for the stock checker. Restore the saved
+arm64 source-provenance and exact uint32 select chain, then retain a
+zero-initialized counter with its original unsigned upper-bound exit in a
+numeric iterator. Every original read, early exit, increment and final CMP
+executes in order; exhaustion follows an already-taken native exit. P and
+post-verification LTO retain their semantics.
+
+Evidence: atetframe144 B at a17243ff55 is refused at B10181 after 6852354
+processed instructions with a 400-byte frame. The mapped P comparison is
+0x1b74/0x1b78. Three induction tests cover exact access traces, final counter
+and flags, alternate entries and counter writes; four ASCII tests and four
+word-copy induction tests pass.
