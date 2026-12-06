@@ -1,16 +1,13 @@
 # Immutable frame definitions
 
-Candidate commits:
-- b7e7d46208 Reuse discriminator frame cells with saturation ordering (restores 4a2155af77 on current master).
-- 0f1b358e2d Rematerialize identical immutable frame definitions (production candidate; 31 additions, 26 deletions).
-Tracee post-LSEu4v named cohort: before 0 accepted / 1 refused; retained after 0 accepted / 1 refused; candidate verdict pending. Application totals belong to census.
-Retained B digest: 2719271b673151983841ceefae9555ed6166a67306b70d9294f9c4cd34737c40. Index task xlsframe77 records one refusal; this session performs no repeated claim or load of it.
-Retained first refusal: B3, processed 4; generated entry-frame initialization writes an eight-byte cell at offset -528 before P begins, so it has no individual P instruction. Measured rounded call-chain frame: 576 bytes.
-Measured retained-MIR cause: the 399-cell interference graph contains a 44-cell clique of eight-byte cells, totaling 352 bytes. Existing coloring and 64 alternate saturation orders each allocate 352 bytes. This lower bound applies to this offline retained MIR, not the newly generated B. The clique contains 23 original default cells and 21 fresh scalar-layout cells.
-Next measured lowering change: rematerialize a private spill when all stores define the same immutable immediate or address, and every entry path to a load executes a store. Eleven focused cases pass; differing values, missing initialization and volatile access retain frame storage.
-Production landed: no; generation pending.
-Background PIDs: generation 124273; candidate measurement 124567; finish pipeline 125078. Started 2026-12-06T11:22:51Z; expected completion around 2026-12-06T11:45Z (not a deadline).
-Expected outputs: /workspaces/kprog-raw/xlsframe83/gen/*/gen.json; candidate-measurements.json; rematerialized-1.json; pipeline-status.json; frames.log; bsame.log; summary.log; verdicts/ when a first load is needed; receipt-commit.log.
-Exact next step: let finish.py complete the missing generation, compare with xlsframe82 B using bsame.py, and load only changed unindexed B once. It checks vindex claim (0 retained, 1 reserved, 3 busy), durably adds an actual verdict, summarizes with vlog.py, lands with wt.sh on a named gain, otherwise saves and drops the worktree, then commits the final receipt and overwrites coordinator/cx/xlsframe83/result.md. If the pipeline stops, inspect pipeline-status.json and the existing comparison, claim, and verdict files first; continue only its missing step without repeating a claim or load. If B stays refused, use the candidate rematerialization report and clique-origin.json to target the simultaneous frame lifetimes rather than another coloring order.
-Blockers: candidate generation and its first verdict are unfinished.
-Raw evidence: /workspaces/kprog-raw/xlsframe83.
+Candidate 0f1b358e2dd23252e0dcf5269f5fce311872319b: rematerialize identical immutable definitions of a private frame cell after checking every entry path to a load executes a store. Restores saturation-order candidate 4a2155af77.
+Tracee post-LSEu4v: before 0 accepted / 1 refused; after 0 accepted / 1 refused (named cohort; application totals belong to census).
+Outcome: same B; retained refusal; zero loads.
+Frames: {"object": "/workspaces/kprog-raw/xlsframe83/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o", "frames": {".text": {"bytes": 9, "rounded": 32}, "kprobe/trusted": {"bytes": 528, "rounded": 544}}, "rounded_chain": 576}. First refusal B3; processed 4.
+Measured cause: B3 is generated entry-frame initialization before P begins; no individual P instruction. The measured rounded call-chain frame exceeds 512 bytes.
+Retained-input coloring measurement: {"input": "retained xlsframe79 pre-layout MIR; offline allocation estimate, not new generated B frame size", "source": "4a2155af77", "request": "post-LSEu4v", "layout": [{"document": 1, "components": 482, "scalar_components": 101, "full_scalar_components": 7, "numeric_proof_iterations": 2, "discriminator_components": 104, "accesses": 15425, "scratch": 1290}, {"document": 2, "components": 1, "scalar_components": 1, "full_scalar_components": 0, "numeric_proof_iterations": 1, "discriminator_components": 0, "accesses": 3, "scratch": 3}], "allocation": [{"cells": 399, "edges": 13462, "degree_bytes": 352, "saturation_bytes": 352, "selected_bytes": 352, "degree_colors": 44, "selected_colors": 44, "document": 2, "reused_cells": 0}]}. This estimate is distinct from the newly generated B frame measurement.
+Checks: eleven focused immutable-definition cases passed. The retained-input graph has a 44-cell clique totaling 352 bytes, equal to its existing allocation; 64 alternate saturation orders each use 352 bytes. This graph bound applies to the offline retained MIR, not the new generated B.
+Production landed: False. Raw evidence: /workspaces/kprog-raw/xlsframe83.
+Exact next step: Read the indexed retained verdict and map its first instruction to P. Use graph-analysis.json, candidate-measurements.json, rematerialized-1.json and frames.log to target the simultaneously live cells rather than change coloring order. Restore candidate 0f1b358e2dd23252e0dcf5269f5fce311872319b in a fresh wt.sh worktree; generate only post-LSEu4v, compare with this retained B, and load only changed unindexed B once.
+Blocker: no landed acceptance gain.
+No generation or load remains in this pipeline after this receipt is written.
