@@ -1,0 +1,187 @@
+{
+  "baseline": "0d6e00e32dc91a4274302f243bcc1f7b4e79537e",
+  "source_commit": "bb85f7490b5e9490d3f5c3db5f5dc5304948dd56",
+  "proof_commits": [
+    "32d34c3e99d874ea616c1924ef8c0b610d8847bf",
+    "bb85f7490b5e9490d3f5c3db5f5dc5304948dd56"
+  ],
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "Arm64CiliumCallerMOVSTPPrefix.lean": {
+      "before": [
+        "source",
+        "call_ready_bound",
+        "call_ready",
+        "width_leave_bound",
+        "width_leave",
+        "width",
+        "dispatch_source",
+        "index_source",
+        "setup_source",
+        "temp_type",
+        "literal_type",
+        "cast_type",
+        "compare_type",
+        "temp_eval",
+        "literal_eval",
+        "index_compare",
+        "temp_compare",
+        "cast_one",
+        "bool_zero",
+        "dispatch",
+        "execute",
+        "values"
+      ],
+      "after": [
+        "source",
+        "call_ready_bound",
+        "call_ready",
+        "width_leave_bound",
+        "width_leave",
+        "width",
+        "dispatch_source",
+        "index_source",
+        "setup_source",
+        "temp_type",
+        "literal_type",
+        "cast_type",
+        "compare_type",
+        "temp_eval",
+        "literal_eval",
+        "index_compare",
+        "temp_compare",
+        "cast_one",
+        "bool_zero",
+        "dispatch",
+        "execute",
+        "values"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64CiliumCallerXDPReaderTag.lean": {
+      "before": [
+        "source",
+        "normal_source",
+        "inner_source",
+        "rootRest_source",
+        "slotRest_source",
+        "layout",
+        "root_step",
+        "slot_step",
+        "byte_step",
+        "read",
+        "tag_mask",
+        "select",
+        "leave",
+        "complete",
+        "kept",
+        "observations",
+        "choice_source",
+        "choice_loop",
+        "choice_body",
+        "choice_choose",
+        "source_choice",
+        "to_selected",
+        "input_kept",
+        "allocated_resources",
+        "invoke"
+      ],
+      "after": [
+        "source",
+        "normal_source",
+        "inner_source",
+        "rootRest_source",
+        "slotRest_source",
+        "layout",
+        "root_step",
+        "slot_step",
+        "byte_step",
+        "read",
+        "tag_mask",
+        "select",
+        "leave",
+        "complete",
+        "kept",
+        "observations",
+        "choice_source",
+        "choice_loop",
+        "choice_body",
+        "choice_choose",
+        "source_choice",
+        "to_selected",
+        "input_kept",
+        "allocated_resources",
+        "invoke"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 47,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 2,
+  "proof_lines_removed": 2,
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Count tracked refinement modules and anchored theorem declarations at the check source commit; compare every existing theorem name per changed module with baseline. Scoped witness sources unchanged."
+}
