@@ -1,4 +1,4 @@
-Arm64 post-JJoagQ: pending
+Arm64 post-JJoagQ: completed
 
 Tetragon named cohort: 0/1 accepted before; 0/1 after at landed source. BCC, Cilium, Katran, OTel and Tracee: zero named requests. The other fourteen requests remain conditional on a gained named verdict.
 
@@ -15,8 +15,19 @@ Source analysis at P0x13fc gives SP -144 or -128; its original -48-byte pre-inde
 
 Design: kprog/docs/design.md specifies a faithful interpreter, 不插任何检查的纯翻译器. Twenty-eight focused tests passed.
 
+comparison.txt: different: btf rel .relkprobe/trusted sec kprobe/trusted
+vlog.txt: /workspaces/kprog-raw/atetframe105/results/atetframe105-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz	refused	B97079	invalid func unknown#-1	processed=1852	stack=400
+emitted-frame.json: {
+  "sections": {
+    ".text": {
+      "deepest_direct_access": 0
+    },
+    "kprobe/trusted": {
+      "deepest_direct_access": -432
+    }
+  },
+  "below_fp512": []
+}
 
-Current verdict: pending.
-Next step: Read pipeline-state.json and collect the one reserved first load; never regenerate or reclaim a completed B.
-
-Background PIDs: {"generate": "527571", "pipeline": "528461", "finalizer": "530126"}. Generation was started near 05:18 UTC; expected generation and the subsequent Spark first load by about 05:30 UTC. Outputs: /workspaces/kprog-raw/atetframe105/pipeline-state.json, /workspaces/kprog-raw/atetframe105/load-results.json. Worktree remains at /var/tmp/kprog-worktrees/kprog-atetframe105 until the finalizer lands it or saves and drops it.
+Current verdict: refused.
+Next step: Read instruction-evidence.json and its native label, restore the saved candidate chain in a fresh task worktree, and address the newly measured first refusal. Keep all indexed verdicts; do not reload this B.
