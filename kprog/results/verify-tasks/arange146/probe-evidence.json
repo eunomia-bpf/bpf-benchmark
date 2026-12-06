@@ -1,0 +1,10 @@
+{
+  "kernel_image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+  "function": "do_check",
+  "offset": "0xa4",
+  "instruction": "ldr w2, [x21, #0x249c]",
+  "env_register": "x28",
+  "index_offset": 0,
+  "processed_offset": 25756,
+  "evidence": "pahole bpf_verifier_env insn_idx=0, insn_processed=25756; do_check disassembly loads insn_processed before increment and the processing-limit branch"
+}
