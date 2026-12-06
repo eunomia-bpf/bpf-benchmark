@@ -1,0 +1,63 @@
+[
+  {
+    "stage": "forward",
+    "returncode": 0,
+    "seconds": 7.574567491999915,
+    "peak_rss_kib": 953864,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe229/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe228/compact-v2.bc",
+      "/var/tmp/kprog-tmp/aframe229/dedup-forward.bc",
+      "--repack",
+      "0"
+    ]
+  },
+  {
+    "stage": "promote",
+    "returncode": 0,
+    "seconds": 9.431437182000082,
+    "peak_rss_kib": 964084,
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg),globaldce",
+      "/var/tmp/kprog-tmp/aframe229/dedup-forward.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe229/dedup-compact.bc"
+    ]
+  },
+  {
+    "stage": "verify",
+    "returncode": 0,
+    "seconds": 6.124813013999301,
+    "peak_rss_kib": 863604,
+    "command": [
+      "opt-18",
+      "-passes=verify",
+      "/var/tmp/kprog-tmp/aframe229/dedup-compact.bc",
+      "-disable-output"
+    ]
+  },
+  {
+    "stage": "inventory",
+    "returncode": 0,
+    "seconds": 9.944630735000828,
+    "peak_rss_kib": 857436,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe229/inspect",
+      "/var/tmp/kprog-tmp/aframe229/dedup-compact.bc"
+    ]
+  },
+  {
+    "stage": "frames",
+    "returncode": 0,
+    "seconds": 70.3265759879996,
+    "peak_rss_kib": 2278212,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe229/measure-final-frames",
+      "/var/tmp/kprog-tmp/aframe229/dedup-compact.bc",
+      "-stop-after=prologepilog",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  }
+]

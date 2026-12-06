@@ -1,0 +1,7 @@
+Reduce captured storage at native-region boundaries
+
+Follow design.md: 把目标程序切成更小的、对 verifier 可处理的 region,并在它们之间 emit 边界 materialization.
+
+Propagate immutable pointer-table values through the capture, share identical inputs, and discard private aggregate storage proven write-only across the unique capture. Preserve volatile, atomic, escaped and mutable storage.
+
+Ten semantic fixtures cover 65536 inputs each at O0/O2; LLVM verifies transformed typed input. Final frame diagnostics and stock verdicts remain separately recorded.

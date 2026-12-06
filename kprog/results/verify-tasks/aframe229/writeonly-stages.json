@@ -1,0 +1,63 @@
+[
+  {
+    "stage": "forward",
+    "returncode": 0,
+    "seconds": 7.55160624599921,
+    "peak_rss_kib": 958456,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe229/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe228/compact-v2.bc",
+      "/var/tmp/kprog-tmp/aframe229/writeonly-forward.bc",
+      "--repack",
+      "0"
+    ]
+  },
+  {
+    "stage": "promote",
+    "returncode": 0,
+    "seconds": 9.06795244299974,
+    "peak_rss_kib": 898808,
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg),globaldce",
+      "/var/tmp/kprog-tmp/aframe229/writeonly-forward.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe229/writeonly-compact.bc"
+    ]
+  },
+  {
+    "stage": "verify",
+    "returncode": 0,
+    "seconds": 6.177091714000198,
+    "peak_rss_kib": 853684,
+    "command": [
+      "opt-18",
+      "-passes=verify",
+      "/var/tmp/kprog-tmp/aframe229/writeonly-compact.bc",
+      "-disable-output"
+    ]
+  },
+  {
+    "stage": "inventory",
+    "returncode": 0,
+    "seconds": 9.601423380001506,
+    "peak_rss_kib": 846304,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe229/inspect",
+      "/var/tmp/kprog-tmp/aframe229/writeonly-compact.bc"
+    ]
+  },
+  {
+    "stage": "frames",
+    "returncode": 0,
+    "seconds": 70.13184832099978,
+    "peak_rss_kib": 2254912,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe229/measure-final-frames",
+      "/var/tmp/kprog-tmp/aframe229/writeonly-compact.bc",
+      "-stop-after=prologepilog",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096"
+    ]
+  }
+]
