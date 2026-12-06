@@ -8,7 +8,7 @@ noncomputable section
 
 namespace KProgFormal.ClightRefinement.Arm64Cnt.ReadEntry
 
-private def pointerKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2967 else Arm64Program._t'2965
+private def pointerKey (upper : Bool) : CC.Ident := if upper then Arm64Program._t'2951 else Arm64Program._t'2949
 private def field (upper : Bool) : CC.Ident := if upper then Arm64Program._vector_hi else Arm64Program._vector_lo
 private def fieldOffset (upper : Bool) : Int := if upper then 352 else 96
 
