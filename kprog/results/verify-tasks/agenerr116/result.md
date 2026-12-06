@@ -1,0 +1,10 @@
+agenerr116 completed the measured-cause endpoint; production changes zero.
+Named post-fSeJSO and post-pzCbRM: accepted 0/2 -> 0/2; refused 2/2 -> 2/2.
+Canonical comparisons with existing aframe178/post-zI4Shd capture: same for both, digest 4e15acc9d5c85f48ab07a469ab531f21a5d95caaf6c1c668f7561398440fde4b. Zero generation, claims, ordinary loads or diagnostic loads.
+B generation source 465f9495fad3d0695068ef58c4e1bc99cd1cd365; verification source c65d03ba6587a59916d4e33853e8757c12664b10. Original refusals remain B38282/P0x36c4, processed 16777217, stack 432.
+Existing captured segment: 659163 visits across 950 B indices. B39427-B39431/P0x3784-P0x3788 each have 13639 visits. B39483/P0x37e4 has 6830 complete records and 2054 normalized classes; R6/R7 each have 1023 numeric values 4..4092. B38287/P0x366c has 56 records, 28 classes, R7 0..62. Both named B/proof files were independently mapped.
+Context difference retained: socktrack_map.max_entries 32000 for both named requests versus 1 for diagnostic; all other recorded fields except request name match. Diagnostic remains attached to its own context.
+Per-application carried counts before -> after: BCC 23/23 -> 23/23; Cilium 27/28 -> 27/28; Katran 1/1 -> 1/1; OTel 6/13 -> 6/13; Tetragon 66/115 -> 66/115; Tracee 137/169 -> 137/169; all 260/349 -> 260/349.
+Exact next step: extend arange134 counted range-copy/coordinate materialization to post-fSeJSO, post-pzCbRM and post-zI4Shd; prove outcomes, overlap behavior and live coordinates for P0x36bc-P0x36c8 and P0x3784-P0x37e4, implement in a fresh current-master task worktree with freeze-open evidence, preserve one-helper layout and combined frames <=512 B, generate only still-refused requests, compare canonical B, claim, load reserved different B once in a 16 GiB guest, index verdicts and land on a named gain. No repeat capture of this digest.
+Receipt: kprog/results/verify-tasks/agenerr116/. Raw evidence: /workspaces/kprog-raw/agenerr116/ and existing /workspaces/kprog-raw/aframe178/post-zI4Shd/.
+Blockers for measured-cause endpoint: none. Background jobs/PIDs/expected finishes: none. Lowering change and new acceptances remain outstanding.
