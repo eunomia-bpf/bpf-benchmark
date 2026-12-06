@@ -1,6 +1,6 @@
 Arm64 manifest-only request reconciliation
 
-Snapshot 2026-12-06T09:16:59.624506+00:00. Generation and verification source 6b88f118bfa96ac8fc76387ab478c7f69a4f9873, already on master. Production changes: zero. The cohort is the 24 manifest requests absent from the indexed 325-request set in aframe162.
+Snapshot 2026-12-06T09:36:07.579633+00:00. Generation and verification source 6b88f118bfa96ac8fc76387ab478c7f69a4f9873, already on master. Production changes: zero. The cohort is the 24 manifest requests absent from the indexed 325-request set in aframe162.
 
 All 24 original manifest rows have empty entry and native-object fields. The earlier existence check used Path("") and therefore tested the current directory; the metadata paths and raw source bytecode files exist, while those rows do not identify native ELF files. Twenty-two captures record a successful native-link proof step followed by a frontend compile ending with exit status -9. Their failed-generation cleanup removed the generated native ELF and B. Two captures, Tetragon post-zI4Shd and Cilium post-m1Ugyx, contain raw source bytecode and metadata with no generation record. No checker instruction exists for these historical failures. inventory.json records each request, original log, failed command, return code, raw instruction count and content digests.
 
@@ -8,7 +8,7 @@ For the 22 historical generation errors, the recorded native-link command suppli
 
 Generation runs with two workers on CPUs 8-19. Only generation inherits the 6 GiB address-space bound. Changed B uses bsame.py canonical identity and the shared vindex claim/add protocol; there is no earlier B for these request ids to compare. Retained and busy claims stop before a load. First loads run in 16 GiB Spark KVM guests. Each completed load is summarized with vlog.py. programs.tsv and records.json retain verdict and generating source identities.
 
-Statuses: {"generation-error": 3, "generation-pending": 19, "native-input-missing": 2}. Actual first loads: 0. Retained verdict reuse: 0.
+Statuses: {"generation-error": 21, "native-input-missing": 2, "refused": 1}. Actual first loads: 1. Retained verdict reuse: 0.
 
 Accepted / total, fixed aframe162 snapshot before this cohort -> after this cohort. The 325-request column is the explicitly named indexed baseline set; concurrent tasks retain their separate measurements.
 
