@@ -1,0 +1,125 @@
+{
+  "retained_candidate_source": "5852c0ae4dc7c0cabb629d907c7d3edba7624c07",
+  "retained_first_refusal": {
+    "B": 364,
+    "instruction": "*(u64 *)(r10 -520) = r3",
+    "processed": 328,
+    "checker_message": "invalid write to stack R10 off=-520 size=8",
+    "checker_stack_summary": 512,
+    "measured_frame": 520,
+    "dwarf_line": 0,
+    "P_mapping": {
+      "preceding_B": 363,
+      "preceding_C_line": 325,
+      "preceding_P": "0x176",
+      "following_B": 365,
+      "following_C_line": 329,
+      "following_P": "0x17c",
+      "meaning": "Compiler spill on the fallthrough edge from the conditional branch at P 0x176 to the load at P 0x17c; B364 has no direct source operation."
+    }
+  },
+  "new_candidate_source": "ccd11b241e",
+  "reaching_definitions": {
+    "3803": {
+      "instruction": "    $r6 = LDD %stack.327, 0",
+      "reaching": [
+        {
+          "block": 16,
+          "index": 4,
+          "line": "    STD killed $r3, %stack.327, 0"
+        },
+        {
+          "block": 30,
+          "index": 5,
+          "line": "    STD killed $r0, %stack.327, 0"
+        },
+        {
+          "block": 209,
+          "index": 28,
+          "line": "    STD killed $r2, %stack.327, 0, debug-location !10759"
+        },
+        {
+          "block": 218,
+          "index": 5,
+          "line": "    STD killed $r3, %stack.327, 0"
+        },
+        {
+          "block": 228,
+          "index": 10,
+          "line": "    STD killed $r1, %stack.327, 0"
+        },
+        {
+          "block": 18105,
+          "index": 3,
+          "line": "    STD killed $r7, %stack.327, 0"
+        }
+      ],
+      "undefined_entry": false
+    },
+    "10805": {
+      "instruction": "    $r6 = LDD %stack.327, 0",
+      "reaching": [
+        {
+          "block": 16,
+          "index": 4,
+          "line": "    STD killed $r3, %stack.327, 0"
+        },
+        {
+          "block": 30,
+          "index": 5,
+          "line": "    STD killed $r0, %stack.327, 0"
+        },
+        {
+          "block": 209,
+          "index": 28,
+          "line": "    STD killed $r2, %stack.327, 0, debug-location !10759"
+        },
+        {
+          "block": 218,
+          "index": 5,
+          "line": "    STD killed $r3, %stack.327, 0"
+        },
+        {
+          "block": 228,
+          "index": 10,
+          "line": "    STD killed $r1, %stack.327, 0"
+        },
+        {
+          "block": 18105,
+          "index": 3,
+          "line": "    STD killed $r7, %stack.327, 0"
+        }
+      ],
+      "undefined_entry": false
+    }
+  },
+  "copy_chain": [
+    {
+      "block": 7785,
+      "instruction": "$r9 = COPY killed $r6"
+    },
+    {
+      "block": 21450,
+      "instruction": "$r4 = COPY killed $r9"
+    }
+  ],
+  "full_width_consumers": [
+    {
+      "block": 21452,
+      "operation": "64-bit store of r1 derived from r4 into simulated stack arena +56"
+    },
+    {
+      "block": 21454,
+      "operation": "64-bit volatile store of r4 into simulator cell285"
+    },
+    {
+      "block": 21465,
+      "operation": "unsigned 64-bit r2 < 4095 comparison; r2 is r4 or r4 plus frame base"
+    }
+  ],
+  "tests": {
+    "cases": 5,
+    "status": "passed"
+  },
+  "next": "Finish probe, generation, bsame comparison, indexed first loads, and landing decision."
+}
