@@ -7,3 +7,7 @@ Native P0x4cf0 masks W13 to 4095; P0x4cf8 transfers to the cold preheader P0x506
 Current master has a composing region implementation and unsigned saved-tag normalization. The candidate restores predecessor byte-copy composition within that implementation and follows the unique live reaching path across the cold preheader to its masked length definition. Existing independent structured operations remain. Plan checks cover the measured header, removed zero guard, removed length bound, nonzero counter initialization, a zero edge into the preheader, and an alternate reaching path. The plan exposes 43 iterator regions, including P0x507c; the starting master plan has 3.
 
 Generation is restricted to the named request and 6 GiB. A changed B receives bsame comparison and an indexed first load only. The indexed retained B verdict remains associated with its source commit.
+
+B at f495167f066accbccb08b1d30c40fe029f64e89a: refused; processed=3256768; first refusal=B2952. Comparison: different: rel .relkprobe/trusted sec kprobe/trusted; claim exit=1; mode=one-changed-B-load. Verification source: f495167f066accbccb08b1d30c40fe029f64e89a. Tracee 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
+
+Next: Restore candidate f495167f066accbccb08b1d30c40fe029f64e89a, map refusal B2952 to P and inspect its measured source facts; preserve this verdict and generate only a changed B. No duplicate ordinary load or second capture of the retained B.
