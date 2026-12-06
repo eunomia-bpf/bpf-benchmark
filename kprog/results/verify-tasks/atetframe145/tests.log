@@ -1,0 +1,21 @@
+E..
+======================================================================
+ERROR: test_fixed_cell_reads_keep_the_complete_word (kprog.arm64.test_destination_tag_storage.DestinationTagStorage.test_fixed_cell_reads_keep_the_complete_word)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/kprog-worktrees/kprog-atetframe139/kprog/arm64/test_destination_tag_storage.py", line 77, in test_fixed_cell_reads_keep_the_complete_word
+    result = subprocess.run(['clang', '-O2', '-S', '-emit-llvm', str(c), '-o', '-'],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'clang'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.986s
+
+FAILED (errors=1)

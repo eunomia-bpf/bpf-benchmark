@@ -1,0 +1,44 @@
+{
+  "phase": "atetframe142-001",
+  "keys": [
+    "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY"
+  ],
+  "files": {
+    "kprog-raw/atetframe142/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/gen.json": "769f2c832a6e32582c20c9083b42eebb17286b1940ef9e5c0526722c663b69a6",
+    "kprog-raw/atetframe142/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/artifacts.json": "23ea7e4db265ea26424db4f1dca4e4df91b543fd0466b6f1c9f91ad9de5b6fcb",
+    "kprog-raw/atetframe142/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o": "0956b39381480a4eeca306ff97d28003d8a09b4019255f36847e170062cbe04a",
+    "kprog-raw/atetframe142/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.proof.o": "2e2568322fe9e2455ac90d90893e9dccf3e7fb420350fce62d3c11567244b20a",
+    "repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-BZEDvA/generated/request.native.o": "62694554652ddaea980838110d578945f372da720479cb6df9046b72509bbd6f",
+    "repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-BZEDvA/metadata.json": "786fa5a6e236da8069a31d13ddc85ccce0c778f9e5365d6e0957762903c3bb5a",
+    "kprog-raw/verify-arm64-20261202/inner/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.json": "261d7b2fbbb0992ade69dd148bd543352dc469929cfbe621b9a9e69d31105a68",
+    "kprog-raw/atetframe142/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/gen.json": "ee164192a5f87f23d055a93bd9b3ec84b7301cfe80d2d3f054e11c68e1827d25",
+    "kprog-raw/atetframe142/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/artifacts.json": "ee236f82460408eed762a78f7c73ce68674156801017e082f08d0f30f9f15f64",
+    "kprog-raw/atetframe142/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o": "a0cc2376ffd6bd0874f8c8b2e9a570cb40c4ea2b5e6ca076ad72b9e718622952",
+    "kprog-raw/atetframe142/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.proof.o": "366b9816b9d19b4f1830d77db2e2bc6647c7108e94c154b876f6fe6bd39e9ea4",
+    "repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-TNNfTY/generated/request.native.o": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+    "repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shim-logs/kprog-verdicts/post-TNNfTY/metadata.json": "26415b889c3e9dfb179601d529f2513a8c83952898d617657e986ac1e3713321",
+    "kprog-raw/verify-arm64-20261202/inner/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.json": "b63652ddca19f572bbea6ce1884859fb4fc0ab9bfcaa45aa6e04c33dc7df6ed1",
+    "kprog-raw/atetframe142/atetframe142-001.tsv": "0e395c8a0e131f6089f075c717f181c713f2b2c95bed37f12a5a5d6775bfb1e6",
+    "repository/kprog/verify/verify_guest.py": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+    "kprog-raw/verify-arm64-20261202/bin/verify-b": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+  },
+  "records": [
+    {
+      "key": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+      "post": "post-BZEDvA",
+      "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+      "claim_exit": 1,
+      "source_commit": "193b38c1b816689c738c4de0ea08ab69576cbca0",
+      "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10"
+    },
+    {
+      "key": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+      "post": "post-TNNfTY",
+      "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+      "claim_exit": 1,
+      "source_commit": "193b38c1b816689c738c4de0ea08ab69576cbca0",
+      "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10"
+    }
+  ]
+}

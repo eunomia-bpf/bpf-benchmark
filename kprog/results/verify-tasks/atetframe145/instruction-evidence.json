@@ -1,0 +1,118 @@
+{
+  "post-BZEDvA": {
+    "B": 349,
+    "source": {
+      "B": 347,
+      "file": "/var/tmp/kprog-tmp/atetframe142/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-83d2db033cec8efc66ac22f3f59eab03f6e062987608b4ce61fbce03f1719f1d-r5p2_cwl/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X23, ARM64_X22, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 63ULL);",
+      "line": 512
+    },
+    "P": [
+      "0x4c",
+      "ldur w23, [x22, #63]"
+    ],
+    "checker_path": [
+      "317: (79) r2 = *(u64 *)(r10 -152)     ; R2=0xbbbbba0000000000 R10=fp0 fp-152=0xbbbbba0000000000",
+      "318: (57) r2 &= -16                   ; R2=0xbbbbba0000000000",
+      "319: (7b) *(u64 *)(r10 -152) = r2     ; R2=0xbbbbba0000000000 R10=fp0 fp-152=0xbbbbba0000000000",
+      "320: (79) r2 = *(u64 *)(r10 -152)     ; R2=0xbbbbba0000000000 R10=fp0 fp-152=0xbbbbba0000000000",
+      "321: (57) r2 &= -241                  ; R2=0xbbbbba0000000000",
+      "322: (7b) *(u64 *)(r10 -152) = r2     ; R2=0xbbbbba0000000000 R10=fp0 fp-152=0xbbbbba0000000000",
+      "323: (79) r2 = *(u64 *)(r10 -152)     ; R2=0xbbbbba0000000000 R10=fp0 fp-152=0xbbbbba0000000000",
+      "324: (57) r2 &= -3841                 ; R2=0xbbbbba0000000000",
+      "325: (7b) *(u64 *)(r10 -152) = r2     ; R2=0xbbbbba0000000000 R10=fp0 fp-152=0xbbbbba0000000000",
+      "326: (79) r2 = *(u64 *)(r10 -152)     ; R2=0xbbbbba0000000000 R10=fp0 fp-152=0xbbbbba0000000000",
+      "327: (57) r2 &= -61441                ; R2=0xbbbbba0000000000",
+      "328: (7b) *(u64 *)(r10 -152) = r2     ; R2=0xbbbbba0000000000 R10=fp0 fp-152=0xbbbbba0000000000",
+      "329: (79) r2 = *(u64 *)(r10 -144)     ; R2=0xbbbb R10=fp0 fp-144=0xbbbb",
+      "330: (5f) r2 &= r1                    ; R1=0xfffffff0ffffffff R2=0xbbbb",
+      "331: (7b) *(u64 *)(r10 -144) = r2     ; R2=0xbbbb R10=fp0 fp-144=0xbbbb",
+      "332: (18) r1 = 0xffffff0fffffffff     ; R1=0xffffff0fffffffff",
+      "334: (79) r2 = *(u64 *)(r10 -144)     ; R2=0xbbbb R10=fp0 fp-144=0xbbbb",
+      "335: (5f) r2 &= r1                    ; R1=0xffffff0fffffffff R2=0xbbbb",
+      "336: (7b) *(u64 *)(r10 -144) = r2     ; R2=0xbbbb R10=fp0 fp-144=0xbbbb",
+      "337: (b7) r7 = -112                   ; R7=-112",
+      "338: (b7) r1 = 272                    ; R1=272",
+      "339: (b4) w6 = 1                      ; R6=1",
+      "340: (15) if r0 == 0x0 goto pc+1      ; R0=map_value(map=process_call_he,ks=4,vs=25632)",
+      "341: (05) goto pc+1",
+      "343: (b7) r7 = 0                      ; R7=0",
+      "344: (bf) r1 = r0                     ; R0=map_value(map=process_call_he,ks=4,vs=25632) R1=map_value(map=process_call_he,ks=4,vs=25632)",
+      "345: (07) r1 += 24257                 ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=24257)",
+      "346: (b7) r6 = 0                      ; R6=0",
+      "347: (15) if r1 == 0x0 goto pc+1      ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=24257)",
+      "348: (61) r6 = *(u32 *)(r1 +63)       ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=24257) R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "349: (7b) *(u64 *)(r10 -608) = r1",
+      "invalid write to stack R10 off=-608 size=8",
+      "verification time 24512 usec",
+      "stack depth 200"
+    ],
+    "nearby_source": [
+      "arm64_l_4c:",
+      "\t*__a64_tag_cells[KPROG_ARM64_GPR_CELL(ARM64_X22)] = ARM64_SIM_TAG_MAP_VALUE;",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X22",
+      "\t/* 0x4c: ldur w23, [x22, #63] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X23, ARM64_X22, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 63ULL);",
+      "\tgoto arm64_l_50;"
+    ]
+  },
+  "post-TNNfTY": {
+    "B": 9776,
+    "source": {
+      "B": 9765,
+      "file": "/var/tmp/kprog-tmp/atetframe142/diagnostic/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-6c0bd35635b29517a1bba85979ded166ac20ce4a459c32c422fe2a609ecfe00a-xinxnz8k/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X21, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 88ULL);",
+      "line": 37636
+    },
+    "P": [
+      "0x2c64",
+      "str x21, [sp, #88]"
+    ],
+    "checker_path": [
+      "9733: (b4) w1 = 1                     ; R1=1",
+      "9734: (6c) w1 <<= w2                  ; R1=scalar() R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))",
+      "9735: (54) w1 &= 108                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=108,var_off=(0x0; 0x6c))",
+      "9736: (56) if w1 != 0x0 goto pc+15    ; R1=0",
+      "9737: (bf) r1 = r10                   ; R1=fp0 R10=fp0",
+      "9738: (07) r1 += -8                   ; R1=fp-8",
+      "9739: (b7) r2 = 8                     ; R2=8",
+      "9740: (bf) r3 = r9                    ; R3=scalar(id=174,smin=smin32=-40,smax=smax32=-33,umin=0xffffffffffffffd8,umax=0xffffffffffffffdf,umin32=0xffffffd8,umax32=0xffffffdf,var_off=(0xffffffffffffffd8; 0x7)) R9=scalar(id=174,smin=smin32=-40,smax=smax32=-33,umin=0xffffffffffffffd8,umax=0xffffffffffffffdf,umin32=0xffffffd8,umax32=0xffffffdf,var_off=(0xffffffffffffffd8; 0x7))",
+      "9741: (85) call bpf_probe_read_kernel#113     ; R0=scalar() fp-8=mmmmmmmm",
+      "9742: (79) r5 = *(u64 *)(r10 -224)    ; R5=map_value(map=config_map,ks=4,vs=272) R10=fp0 fp-224=map_value(map=config_map,ks=4,vs=272)",
+      "9743: (61) r4 = *(u32 *)(r10 -344)    ; R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-344=0000mmmm",
+      "9744: (79) r3 = *(u64 *)(r10 -8)      ; R3=scalar() R10=fp0 fp-8=mmmmmmmm",
+      "9745: (05) goto pc+7",
+      "9753: (61) r1 = *(u32 *)(r10 -232)    ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-232=0000mmmm",
+      "9754: (54) w1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "9755: (16) if w1 == 0x1 goto pc+7     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "9756: (16) if w1 == 0x7 goto pc+3     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+      "9757: (b4) w6 = 0                     ; R6=0",
+      "9758: (07) r3 += 64                   ; R3=scalar()",
+      "9759: (05) goto pc+5",
+      "9765: (bc) w1 = w4                    ; R1=scalar(id=175,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(id=175,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "9766: (04) w1 += -10                  ; R1=scalar(id=175-10,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "9767: (bc) w2 = w4                    ; R2=scalar(id=175,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(id=175,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "9768: (04) w2 += -4                   ; R2=scalar(id=175-4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "9769: (2c) w2 *= w1                   ; R1=scalar(id=175-10,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "9770: (56) if w2 != 0x0 goto pc+7     ; R2=0",
+      "9771: (16) if w4 == 0xa goto pc+3     ; R4=scalar(id=175,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "9772: (56) if w4 != 0x4 goto pc+5     ; R4=4",
+      "9773: (79) r1 = *(u64 *)(r10 -144)    ; R1=scalar(id=176,smin=0x8000000000000108,smax=159) R10=fp0 fp-144=scalar(id=176,smin=0x8000000000000108,smax=159)",
+      "9774: (05) goto pc+1",
+      "9776: (0f) r1 += r5",
+      "value -9223372036854775544 makes map_value pointer be out of bounds",
+      "verification time 7683 usec",
+      "stack depth 344"
+    ],
+    "nearby_source": [
+      "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+      "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+      "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) M(11,8)",
+      "arm64_l_2c64:",
+      "\t/* 0x2c64: str x21, [sp, #88] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X21, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 88ULL);",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+    ]
+  }
+}
