@@ -1,0 +1,13 @@
+# xframe127 result
+
+Production candidate: 0d9a8cf0b7 — Specialize aligned stack release masks before byte-prefix lowering (19 insertions in two files). Recovered candidate chain on current master: bb9194703c, 871ff71c14, ec50c26309, 0cbec7ba3f, c5e651c1c6. These commits are unlanded in /var/tmp/kprog-worktrees/kprog-xframe127.
+
+Completed predecessor B at 5364e16c9c for post-0s9h2j is refused at B456912 after 16,777,217 processed instructions. Combined rounded frame: 480 bytes; slots: 457,173. The existing indexed load was summarized with vlog.py; no repeated comparison, claim, ordinary load or diagnostic was performed. Verification source: 42fcceacadeccb063f960d8a1beeaca6b036c403.
+
+BTF maps B456912 to upper_mask construction in the shared release helper. Its last captured caller B67167 maps to P0x1553 (bpf_map_lookup_elem), with endpoints -248 and -184. The reconstructed generated source matches the BTF source text at line 5203. Candidate 0d9a8cf0b7 specializes aligned endpoints with bounded whole-word masks while retaining the partial-byte and partial-arena paths. All 133 focused tests pass, including exhaustive interval and signed-extreme cases with undefined-behavior instrumentation. Standalone helper slots: 1531 -> 1939 across both paths; conditional jumps: 4 -> 5. The additional path uses whole-word arithmetic for aligned calls.
+
+Counts before -> after: Tetragon named 0/33 -> 0/33, application 68/116 -> 68/116; Tracee named 0/19 -> 0/19, application 132/165 -> 132/165.
+
+Active pipeline PID 95612; generation PID 95616. Started 2026-12-06T16:49:43Z; generation expected about 16:58Z and one changed-B load about 16:59Z. Outputs: /workspaces/kprog-raw/xframe127/next/. Generation alone uses 6 GB on CPUs 12-19; the 24G guest on CPUs 12-15 runs outside that limit. Worktree created about 16:46Z; land or save/drop by 19:15Z. Predecessor worktree xframe126 was saved and dropped.
+
+Exact next step: read next/generation.exit, next/pipeline.finished and next/load.json, then summarize its checker log with coordinator/tools/vlog.py. Repeat no completed comparison, claim or load. If accepted, land xframe127 with wt.sh land, and generate only the other requests in the recovered 52-request cohort still lacking a retained acceptance at the landed source. If refused, map the new first stop, retain the verdict next to 5364e16c9c, and save/drop the worktree before the next measured lowering. If generation or layout failed, finish only the missing step. Driver next/load.py compares with the retained 5364e16c9c B, stops on same/retained/busy, and adds each actual verdict to vindex. The measured cause is recorded; generation and its one changed-B verdict remain in progress. No external blocker was found.
