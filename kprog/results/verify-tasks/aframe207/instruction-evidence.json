@@ -1,0 +1,1413 @@
+{
+  "request": "post-5VMIVk",
+  "baseline_source_commit": "a014373f18",
+  "candidate_source_commit": "fd92be3c11",
+  "entry": "trusted_arm64_arm64_sim_xdp",
+  "locals": 1411069,
+  "statement_nodes": 67944077,
+  "AST_allocated_bytes": 2616721408,
+  "AST_side_table_bytes": 33784,
+  "source_manager_structure_bytes": 1104,
+  "entry_pre_codegen_rss_kib": 3369696,
+  "profile": {
+    "seconds": 77.08163964300002,
+    "peak_rss_kib": 6098664,
+    "returncode": 1
+  },
+  "preprocessed_bytes": 366962692,
+  "macro_tag_set_expansions": 39450,
+  "sampled_attribution_bytes": {
+    "AST_and_Sema": 3048802619,
+    "IR_and_codegen": 332726240,
+    "debug_metadata": 337230832
+  },
+  "profile_method": {
+    "large_min_bytes": 4096,
+    "small_probability": "1/64 based on pointer hash",
+    "aligned_allocations": true,
+    "backtrace_group_capacity": 4096,
+    "groups_serialized_above_bytes": 1048576
+  },
+  "completed_module_debug_metadata_nodes": null,
+  "completed_module_debug_metadata_note": "Frontend allocation failure occurred before module emission; no completed module exists for counting unique metadata nodes.",
+  "largest_sampled_groups": [
+    {
+      "id": 262,
+      "live_bytes": 115818496,
+      "total_bytes": 115818496,
+      "frames": [
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x1395",
+          "symbol": "?"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x18a0",
+          "symbol": "memalign"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x18d3",
+          "symbol": "posix_memalign"
+        },
+        {
+          "module": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "offset": "0xbb9f6",
+          "symbol": "operator new(unsigned long, std::align_val_t)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xa1f504",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xe132ab",
+          "symbol": "clang::VarDecl::Create(clang::ASTContext&, clang::DeclContext*, clang::SourceLocation, clang::SourceLocation, clang::IdentifierInfo const*, clang::QualType, clang::TypeSourceInfo*, clang::StorageClass)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1583ed6",
+          "symbol": "clang::Sema::ActOnVariableDeclarator(clang::Scope*, clang::Declarator&, clang::DeclContext*, clang::TypeSourceInfo*, clang::LookupResult&, llvm::MutableArrayRef<clang::TemplateParameterList*>, bool&, llvm::ArrayRef<clang::BindingDecl*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x157cda8",
+          "symbol": "clang::Sema::HandleDeclarator(clang::Scope*, clang::Declarator&, llvm::MutableArrayRef<clang::TemplateParameterList*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x157c2bc",
+          "symbol": "clang::Sema::ActOnDeclarator(clang::Scope*, clang::Declarator&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbae243",
+          "symbol": "clang::Parser::ParseDeclarationAfterDeclaratorAndAttributes(clang::Declarator&, clang::Parser::ParsedTemplateInfo const&, clang::Parser::ForRangeInit*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbac512",
+          "symbol": "clang::Parser::ParseDeclGroup(clang::ParsingDeclSpec&, clang::DeclaratorContext, clang::ParsedAttributes&, clang::SourceLocation*, clang::Parser::ForRangeInit*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbaba55",
+          "symbol": "clang::Parser::ParseSimpleDeclaration(clang::DeclaratorContext, clang::SourceLocation&, clang::ParsedAttributes&, clang::ParsedAttributes&, bool, clang::Parser::ForRangeInit*, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbab59c",
+          "symbol": "clang::Parser::ParseDeclaration(clang::DeclaratorContext, clang::SourceLocation&, clang::ParsedAttributes&, clang::ParsedAttributes&, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3f8de",
+          "symbol": "clang::Parser::ParseStatementOrDeclarationAfterAttributes(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*, clang::ParsedAttributes&, clang::ParsedAttributes&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3edfc",
+          "symbol": "clang::Parser::ParseStatementOrDeclaration(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc47aa2",
+          "symbol": "clang::Parser::ParseCompoundStatementBody(bool)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc4014f",
+          "symbol": "clang::Parser::ParseStatementOrDeclarationAfterAttributes(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*, clang::ParsedAttributes&, clang::ParsedAttributes&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3edfc",
+          "symbol": "clang::Parser::ParseStatementOrDeclaration(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc4371f",
+          "symbol": "clang::Parser::ParseDoStatement()"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc4062b",
+          "symbol": "clang::Parser::ParseStatementOrDeclarationAfterAttributes(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*, clang::ParsedAttributes&, clang::ParsedAttributes&)"
+        }
+      ]
+    },
+    {
+      "id": 457,
+      "live_bytes": 59867136,
+      "total_bytes": 59867136,
+      "frames": [
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x1395",
+          "symbol": "?"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x16d0",
+          "symbol": "malloc"
+        },
+        {
+          "module": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "offset": "0xbb904",
+          "symbol": "operator new(unsigned long)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xa28d37",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x103c177",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x171d81d",
+          "symbol": "clang::Sema::DiagIfReachable(clang::SourceLocation, llvm::ArrayRef<clang::Stmt const*>, clang::PartialDiagnostic const&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16da422",
+          "symbol": "clang::Sema::DiagRuntimeBehavior(clang::SourceLocation, clang::Stmt const*, clang::PartialDiagnostic const&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x149fd3a",
+          "symbol": "clang::Sema::CheckArrayAccess(clang::Expr const*, clang::Expr const*, clang::ArraySubscriptExpr const*, bool, bool)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x149ad07",
+          "symbol": "clang::Sema::CheckArrayAccess(clang::Expr const*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x149ade0",
+          "symbol": "clang::Sema::CheckArrayAccess(clang::Expr const*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16f04d0",
+          "symbol": "clang::Sema::CreateBuiltinBinOp(clang::SourceLocation, clang::BinaryOperatorKind, clang::Expr*, clang::Expr*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x170fb9d",
+          "symbol": "clang::Sema::BuildBinOp(clang::Scope*, clang::SourceLocation, clang::BinaryOperatorKind, clang::Expr*, clang::Expr*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16dd1ea",
+          "symbol": "clang::Sema::ActOnBinOp(clang::Scope*, clang::SourceLocation, clang::tok::TokenKind, clang::Expr*, clang::Expr*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdfe6d",
+          "symbol": "clang::Parser::ParseRHSOfBinaryExpression(clang::ActionResult<clang::Expr*, true>, clang::prec::Level)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdeccc",
+          "symbol": "clang::Parser::ParseAssignmentExpression(clang::Parser::TypeCastState)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdeaf2",
+          "symbol": "clang::Parser::ParseExpression(clang::Parser::TypeCastState)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc41239",
+          "symbol": "clang::Parser::ParseExprStatement(clang::Parser::ParsedStmtContext)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3f471",
+          "symbol": "clang::Parser::ParseStatementOrDeclarationAfterAttributes(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*, clang::ParsedAttributes&, clang::ParsedAttributes&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3edfc",
+          "symbol": "clang::Parser::ParseStatementOrDeclaration(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc47aa2",
+          "symbol": "clang::Parser::ParseCompoundStatementBody(bool)"
+        }
+      ]
+    },
+    {
+      "id": 318,
+      "live_bytes": 59095040,
+      "total_bytes": 59095040,
+      "frames": [
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x1395",
+          "symbol": "?"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x16d0",
+          "symbol": "malloc"
+        },
+        {
+          "module": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "offset": "0xbb904",
+          "symbol": "operator new(unsigned long)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xa28d37",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x103c177",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x171d81d",
+          "symbol": "clang::Sema::DiagIfReachable(clang::SourceLocation, llvm::ArrayRef<clang::Stmt const*>, clang::PartialDiagnostic const&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16da422",
+          "symbol": "clang::Sema::DiagRuntimeBehavior(clang::SourceLocation, clang::Stmt const*, clang::PartialDiagnostic const&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x149fee0",
+          "symbol": "clang::Sema::CheckArrayAccess(clang::Expr const*, clang::Expr const*, clang::ArraySubscriptExpr const*, bool, bool)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x149ad07",
+          "symbol": "clang::Sema::CheckArrayAccess(clang::Expr const*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x149ade0",
+          "symbol": "clang::Sema::CheckArrayAccess(clang::Expr const*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16f04d0",
+          "symbol": "clang::Sema::CreateBuiltinBinOp(clang::SourceLocation, clang::BinaryOperatorKind, clang::Expr*, clang::Expr*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x170fb9d",
+          "symbol": "clang::Sema::BuildBinOp(clang::Scope*, clang::SourceLocation, clang::BinaryOperatorKind, clang::Expr*, clang::Expr*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16dd1ea",
+          "symbol": "clang::Sema::ActOnBinOp(clang::Scope*, clang::SourceLocation, clang::tok::TokenKind, clang::Expr*, clang::Expr*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdfe6d",
+          "symbol": "clang::Parser::ParseRHSOfBinaryExpression(clang::ActionResult<clang::Expr*, true>, clang::prec::Level)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdeccc",
+          "symbol": "clang::Parser::ParseAssignmentExpression(clang::Parser::TypeCastState)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdeaf2",
+          "symbol": "clang::Parser::ParseExpression(clang::Parser::TypeCastState)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc41239",
+          "symbol": "clang::Parser::ParseExprStatement(clang::Parser::ParsedStmtContext)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3f471",
+          "symbol": "clang::Parser::ParseStatementOrDeclarationAfterAttributes(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*, clang::ParsedAttributes&, clang::ParsedAttributes&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3edfc",
+          "symbol": "clang::Parser::ParseStatementOrDeclaration(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc47aa2",
+          "symbol": "clang::Parser::ParseCompoundStatementBody(bool)"
+        }
+      ]
+    },
+    {
+      "id": 1353,
+      "live_bytes": 39467520,
+      "total_bytes": 39467520,
+      "frames": [
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x1395",
+          "symbol": "?"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x16d0",
+          "symbol": "malloc"
+        },
+        {
+          "module": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "offset": "0xbb904",
+          "symbol": "operator new(unsigned long)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1",
+          "offset": "0xf4e05a",
+          "symbol": "llvm::User::operator new(unsigned long, unsigned int, unsigned int)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1",
+          "offset": "0xdf7e6b",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1",
+          "offset": "0xdf7ba0",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1",
+          "offset": "0xe4ded3",
+          "symbol": "llvm::DIBuilder::insertDeclare(llvm::Value*, llvm::DILocalVariable*, llvm::DIExpression*, llvm::DILocation const*, llvm::BasicBlock*, llvm::Instruction*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1",
+          "offset": "0xe4df8d",
+          "symbol": "llvm::DIBuilder::insertDeclare(llvm::Value*, llvm::DILocalVariable*, llvm::DIExpression*, llvm::DILocation const*, llvm::BasicBlock*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1d90feb",
+          "symbol": "clang::CodeGen::CGDebugInfo::EmitDeclare(clang::VarDecl const*, llvm::Value*, std::optional<unsigned int>, clang::CodeGen::CGBuilderTy&, bool)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1ddaff2",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitAutoVarAlloca(clang::VarDecl const&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1dd7597",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitVarDecl(clang::VarDecl const&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1dd7193",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitDecl(clang::Decl const&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4abdb",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitSimpleStmt(clang::Stmt const*, llvm::ArrayRef<clang::Attr const*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4a073",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitStmt(clang::Stmt const*, llvm::ArrayRef<clang::Attr const*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4a9d1",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitSimpleStmt(clang::Stmt const*, llvm::ArrayRef<clang::Attr const*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4a073",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitStmt(clang::Stmt const*, llvm::ArrayRef<clang::Attr const*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4c354",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitDoStmt(clang::DoStmt const&, llvm::ArrayRef<clang::Attr const*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4a411",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitStmt(clang::Stmt const*, llvm::ArrayRef<clang::Attr const*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4a9d1",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitSimpleStmt(clang::Stmt const*, llvm::ArrayRef<clang::Attr const*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4a073",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitStmt(clang::Stmt const*, llvm::ArrayRef<clang::Attr const*>)"
+        }
+      ]
+    },
+    {
+      "id": 479,
+      "live_bytes": 37781504,
+      "total_bytes": 37781504,
+      "frames": [
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x1395",
+          "symbol": "?"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x18a0",
+          "symbol": "memalign"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x18d3",
+          "symbol": "posix_memalign"
+        },
+        {
+          "module": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "offset": "0xbb9f6",
+          "symbol": "operator new(unsigned long, std::align_val_t)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xa1f504",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xe9a37f",
+          "symbol": "clang::BinaryOperator::Create(clang::ASTContext const&, clang::Expr*, clang::Expr*, clang::BinaryOperatorKind, clang::QualType, clang::ExprValueKind, clang::ExprObjectKind, clang::SourceLocation, clang::FPOptionsOverride)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16f0948",
+          "symbol": "clang::Sema::CreateBuiltinBinOp(clang::SourceLocation, clang::BinaryOperatorKind, clang::Expr*, clang::Expr*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x170fb9d",
+          "symbol": "clang::Sema::BuildBinOp(clang::Scope*, clang::SourceLocation, clang::BinaryOperatorKind, clang::Expr*, clang::Expr*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16dd1ea",
+          "symbol": "clang::Sema::ActOnBinOp(clang::Scope*, clang::SourceLocation, clang::tok::TokenKind, clang::Expr*, clang::Expr*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdfe6d",
+          "symbol": "clang::Parser::ParseRHSOfBinaryExpression(clang::ActionResult<clang::Expr*, true>, clang::prec::Level)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdeccc",
+          "symbol": "clang::Parser::ParseAssignmentExpression(clang::Parser::TypeCastState)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbe6d59",
+          "symbol": "clang::Parser::ParseParenExpression(clang::Parser::ParenParseOption&, bool, bool, clang::OpaquePtr<clang::QualType>&, clang::SourceLocation&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbe541c",
+          "symbol": "clang::Parser::ParseCastExpression(clang::Parser::CastParseKind, bool, bool&, clang::Parser::TypeCastState, bool, bool*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdec24",
+          "symbol": "clang::Parser::ParseAssignmentExpression(clang::Parser::TypeCastState)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbe6d59",
+          "symbol": "clang::Parser::ParseParenExpression(clang::Parser::ParenParseOption&, bool, bool, clang::OpaquePtr<clang::QualType>&, clang::SourceLocation&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbe541c",
+          "symbol": "clang::Parser::ParseCastExpression(clang::Parser::CastParseKind, bool, bool&, clang::Parser::TypeCastState, bool, bool*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdf67e",
+          "symbol": "clang::Parser::ParseRHSOfBinaryExpression(clang::ActionResult<clang::Expr*, true>, clang::prec::Level)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdfc6e",
+          "symbol": "clang::Parser::ParseRHSOfBinaryExpression(clang::ActionResult<clang::Expr*, true>, clang::prec::Level)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdfc6e",
+          "symbol": "clang::Parser::ParseRHSOfBinaryExpression(clang::ActionResult<clang::Expr*, true>, clang::prec::Level)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdeccc",
+          "symbol": "clang::Parser::ParseAssignmentExpression(clang::Parser::TypeCastState)"
+        }
+      ]
+    },
+    {
+      "id": 334,
+      "live_bytes": 36429824,
+      "total_bytes": 36429824,
+      "frames": [
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x1395",
+          "symbol": "?"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x18a0",
+          "symbol": "memalign"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x18d3",
+          "symbol": "posix_memalign"
+        },
+        {
+          "module": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "offset": "0xbb9f6",
+          "symbol": "operator new(unsigned long, std::align_val_t)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xa1f504",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xe8b428",
+          "symbol": "clang::DeclRefExpr::Create(clang::ASTContext const&, clang::NestedNameSpecifierLoc, clang::SourceLocation, clang::ValueDecl*, bool, clang::DeclarationNameInfo const&, clang::QualType, clang::ExprValueKind, clang::NamedDecl*, clang::TemplateArgumentListInfo const*, clang::NonOdrUseReason)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16e1101",
+          "symbol": "clang::Sema::BuildDeclRefExpr(clang::ValueDecl*, clang::QualType, clang::ExprValueKind, clang::DeclarationNameInfo const&, clang::NestedNameSpecifierLoc, clang::NamedDecl*, clang::SourceLocation, clang::TemplateArgumentListInfo const*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16e1005",
+          "symbol": "clang::Sema::BuildDeclRefExpr(clang::ValueDecl*, clang::QualType, clang::ExprValueKind, clang::DeclarationNameInfo const&, clang::CXXScopeSpec const*, clang::NamedDecl*, clang::SourceLocation, clang::TemplateArgumentListInfo const*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16e533c",
+          "symbol": "clang::Sema::BuildDeclarationNameExpr(clang::CXXScopeSpec const&, clang::DeclarationNameInfo const&, clang::NamedDecl*, clang::NamedDecl*, clang::TemplateArgumentListInfo const*, bool)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16e35cc",
+          "symbol": "clang::Sema::BuildDeclarationNameExpr(clang::CXXScopeSpec const&, clang::LookupResult&, bool, bool)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16db0fc",
+          "symbol": "clang::Sema::ActOnIdExpression(clang::Scope*, clang::CXXScopeSpec&, clang::SourceLocation, clang::UnqualifiedId&, bool, bool, clang::CorrectionCandidateCallback*, bool, clang::Token*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbe5ff4",
+          "symbol": "clang::Parser::ParseCastExpression(clang::Parser::CastParseKind, bool, bool&, clang::Parser::TypeCastState, bool, bool*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdec24",
+          "symbol": "clang::Parser::ParseAssignmentExpression(clang::Parser::TypeCastState)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbe6d59",
+          "symbol": "clang::Parser::ParseParenExpression(clang::Parser::ParenParseOption&, bool, bool, clang::OpaquePtr<clang::QualType>&, clang::SourceLocation&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbe541c",
+          "symbol": "clang::Parser::ParseCastExpression(clang::Parser::CastParseKind, bool, bool&, clang::Parser::TypeCastState, bool, bool*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdec24",
+          "symbol": "clang::Parser::ParseAssignmentExpression(clang::Parser::TypeCastState)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdeaf2",
+          "symbol": "clang::Parser::ParseExpression(clang::Parser::TypeCastState)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc41239",
+          "symbol": "clang::Parser::ParseExprStatement(clang::Parser::ParsedStmtContext)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3f471",
+          "symbol": "clang::Parser::ParseStatementOrDeclarationAfterAttributes(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*, clang::ParsedAttributes&, clang::ParsedAttributes&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3edfc",
+          "symbol": "clang::Parser::ParseStatementOrDeclaration(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*)"
+        }
+      ]
+    },
+    {
+      "id": 335,
+      "live_bytes": 35932160,
+      "total_bytes": 35932160,
+      "frames": [
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x1395",
+          "symbol": "?"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x16d0",
+          "symbol": "malloc"
+        },
+        {
+          "module": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "offset": "0xbb904",
+          "symbol": "operator new(unsigned long)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xa28d37",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x103c177",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x171d81d",
+          "symbol": "clang::Sema::DiagIfReachable(clang::SourceLocation, llvm::ArrayRef<clang::Stmt const*>, clang::PartialDiagnostic const&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16da422",
+          "symbol": "clang::Sema::DiagRuntimeBehavior(clang::SourceLocation, clang::Stmt const*, clang::PartialDiagnostic const&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x14aa8a0",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x14a7d47",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x149b75f",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x149e0f1",
+          "symbol": "clang::Sema::CheckCompletedExpr(clang::Expr*, clang::SourceLocation, bool)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x181251b",
+          "symbol": "clang::Sema::ActOnFinishFullExpr(clang::Expr*, clang::SourceLocation, bool, bool, bool)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x159481c",
+          "symbol": "clang::Sema::AddInitializerToDecl(clang::Decl*, clang::Expr*, bool)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbaefb7",
+          "symbol": "clang::Parser::ParseDeclarationAfterDeclaratorAndAttributes(clang::Declarator&, clang::Parser::ParsedTemplateInfo const&, clang::Parser::ForRangeInit*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbac512",
+          "symbol": "clang::Parser::ParseDeclGroup(clang::ParsingDeclSpec&, clang::DeclaratorContext, clang::ParsedAttributes&, clang::SourceLocation*, clang::Parser::ForRangeInit*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbaba55",
+          "symbol": "clang::Parser::ParseSimpleDeclaration(clang::DeclaratorContext, clang::SourceLocation&, clang::ParsedAttributes&, clang::ParsedAttributes&, bool, clang::Parser::ForRangeInit*, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbab59c",
+          "symbol": "clang::Parser::ParseDeclaration(clang::DeclaratorContext, clang::SourceLocation&, clang::ParsedAttributes&, clang::ParsedAttributes&, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3f8de",
+          "symbol": "clang::Parser::ParseStatementOrDeclarationAfterAttributes(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*, clang::ParsedAttributes&, clang::ParsedAttributes&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3edfc",
+          "symbol": "clang::Parser::ParseStatementOrDeclaration(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc47aa2",
+          "symbol": "clang::Parser::ParseCompoundStatementBody(bool)"
+        }
+      ]
+    },
+    {
+      "id": 1164,
+      "live_bytes": 33554432,
+      "total_bytes": 34152448,
+      "frames": [
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x1395",
+          "symbol": "?"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x18a0",
+          "symbol": "memalign"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x18d3",
+          "symbol": "posix_memalign"
+        },
+        {
+          "module": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "offset": "0xbb9f6",
+          "symbol": "operator new(unsigned long, std::align_val_t)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1",
+          "offset": "0xf16320",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1",
+          "offset": "0xf1629b",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1",
+          "offset": "0xf057af",
+          "symbol": "llvm::MetadataAsValue::get(llvm::LLVMContext&, llvm::Metadata*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1",
+          "offset": "0xe4ddce",
+          "symbol": "llvm::DIBuilder::insertDeclare(llvm::Value*, llvm::DILocalVariable*, llvm::DIExpression*, llvm::DILocation const*, llvm::BasicBlock*, llvm::Instruction*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1",
+          "offset": "0xe4df8d",
+          "symbol": "llvm::DIBuilder::insertDeclare(llvm::Value*, llvm::DILocalVariable*, llvm::DIExpression*, llvm::DILocation const*, llvm::BasicBlock*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1d90feb",
+          "symbol": "clang::CodeGen::CGDebugInfo::EmitDeclare(clang::VarDecl const*, llvm::Value*, std::optional<unsigned int>, clang::CodeGen::CGBuilderTy&, bool)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1ddaff2",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitAutoVarAlloca(clang::VarDecl const&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1dd7597",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitVarDecl(clang::VarDecl const&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1dd7193",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitDecl(clang::Decl const&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4abdb",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitSimpleStmt(clang::Stmt const*, llvm::ArrayRef<clang::Attr const*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4a073",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitStmt(clang::Stmt const*, llvm::ArrayRef<clang::Attr const*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4a9d1",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitSimpleStmt(clang::Stmt const*, llvm::ArrayRef<clang::Attr const*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4a073",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitStmt(clang::Stmt const*, llvm::ArrayRef<clang::Attr const*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4c354",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitDoStmt(clang::DoStmt const&, llvm::ArrayRef<clang::Attr const*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4a411",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitStmt(clang::Stmt const*, llvm::ArrayRef<clang::Attr const*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1f4a9d1",
+          "symbol": "clang::CodeGen::CodeGenFunction::EmitSimpleStmt(clang::Stmt const*, llvm::ArrayRef<clang::Attr const*>)"
+        }
+      ]
+    },
+    {
+      "id": 286,
+      "live_bytes": 28483584,
+      "total_bytes": 28483584,
+      "frames": [
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x1395",
+          "symbol": "?"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x18a0",
+          "symbol": "memalign"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x18d3",
+          "symbol": "posix_memalign"
+        },
+        {
+          "module": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "offset": "0xbb9f6",
+          "symbol": "operator new(unsigned long, std::align_val_t)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xa1f504",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc866ed",
+          "symbol": "clang::ASTContext::CreateTypeSourceInfo(clang::QualType, unsigned int) const"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1bffaf2",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x1bf737e",
+          "symbol": "clang::Sema::GetTypeForDeclarator(clang::Declarator&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x157c76c",
+          "symbol": "clang::Sema::HandleDeclarator(clang::Scope*, clang::Declarator&, llvm::MutableArrayRef<clang::TemplateParameterList*>)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x157c2bc",
+          "symbol": "clang::Sema::ActOnDeclarator(clang::Scope*, clang::Declarator&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbae243",
+          "symbol": "clang::Parser::ParseDeclarationAfterDeclaratorAndAttributes(clang::Declarator&, clang::Parser::ParsedTemplateInfo const&, clang::Parser::ForRangeInit*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbac512",
+          "symbol": "clang::Parser::ParseDeclGroup(clang::ParsingDeclSpec&, clang::DeclaratorContext, clang::ParsedAttributes&, clang::SourceLocation*, clang::Parser::ForRangeInit*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbaba55",
+          "symbol": "clang::Parser::ParseSimpleDeclaration(clang::DeclaratorContext, clang::SourceLocation&, clang::ParsedAttributes&, clang::ParsedAttributes&, bool, clang::Parser::ForRangeInit*, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbab59c",
+          "symbol": "clang::Parser::ParseDeclaration(clang::DeclaratorContext, clang::SourceLocation&, clang::ParsedAttributes&, clang::ParsedAttributes&, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3f8de",
+          "symbol": "clang::Parser::ParseStatementOrDeclarationAfterAttributes(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*, clang::ParsedAttributes&, clang::ParsedAttributes&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3edfc",
+          "symbol": "clang::Parser::ParseStatementOrDeclaration(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc47aa2",
+          "symbol": "clang::Parser::ParseCompoundStatementBody(bool)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc4014f",
+          "symbol": "clang::Parser::ParseStatementOrDeclarationAfterAttributes(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*, clang::ParsedAttributes&, clang::ParsedAttributes&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3edfc",
+          "symbol": "clang::Parser::ParseStatementOrDeclaration(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc4371f",
+          "symbol": "clang::Parser::ParseDoStatement()"
+        }
+      ]
+    },
+    {
+      "id": 344,
+      "live_bytes": 28311552,
+      "total_bytes": 28311552,
+      "frames": [
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x1395",
+          "symbol": "?"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x18a0",
+          "symbol": "memalign"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x18d3",
+          "symbol": "posix_memalign"
+        },
+        {
+          "module": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "offset": "0xbb9f6",
+          "symbol": "operator new(unsigned long, std::align_val_t)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xa1f504",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xe9a37f",
+          "symbol": "clang::BinaryOperator::Create(clang::ASTContext const&, clang::Expr*, clang::Expr*, clang::BinaryOperatorKind, clang::QualType, clang::ExprValueKind, clang::ExprObjectKind, clang::SourceLocation, clang::FPOptionsOverride)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16f0948",
+          "symbol": "clang::Sema::CreateBuiltinBinOp(clang::SourceLocation, clang::BinaryOperatorKind, clang::Expr*, clang::Expr*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x170fb9d",
+          "symbol": "clang::Sema::BuildBinOp(clang::Scope*, clang::SourceLocation, clang::BinaryOperatorKind, clang::Expr*, clang::Expr*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16dd1ea",
+          "symbol": "clang::Sema::ActOnBinOp(clang::Scope*, clang::SourceLocation, clang::tok::TokenKind, clang::Expr*, clang::Expr*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdfe6d",
+          "symbol": "clang::Parser::ParseRHSOfBinaryExpression(clang::ActionResult<clang::Expr*, true>, clang::prec::Level)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdeccc",
+          "symbol": "clang::Parser::ParseAssignmentExpression(clang::Parser::TypeCastState)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbeb24f",
+          "symbol": "clang::Parser::ParseSimpleExpressionList(llvm::SmallVectorImpl<clang::Expr*>&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbe6a33",
+          "symbol": "clang::Parser::ParseParenExpression(clang::Parser::ParenParseOption&, bool, bool, clang::OpaquePtr<clang::QualType>&, clang::SourceLocation&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbe541c",
+          "symbol": "clang::Parser::ParseCastExpression(clang::Parser::CastParseKind, bool, bool&, clang::Parser::TypeCastState, bool, bool*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbe0535",
+          "symbol": "clang::Parser::ParseCastExpression(clang::Parser::CastParseKind, bool, clang::Parser::TypeCastState, bool, bool*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbe762c",
+          "symbol": "clang::Parser::ParseParenExpression(clang::Parser::ParenParseOption&, bool, bool, clang::OpaquePtr<clang::QualType>&, clang::SourceLocation&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbe541c",
+          "symbol": "clang::Parser::ParseCastExpression(clang::Parser::CastParseKind, bool, bool&, clang::Parser::TypeCastState, bool, bool*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdf67e",
+          "symbol": "clang::Parser::ParseRHSOfBinaryExpression(clang::ActionResult<clang::Expr*, true>, clang::prec::Level)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdeccc",
+          "symbol": "clang::Parser::ParseAssignmentExpression(clang::Parser::TypeCastState)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdeaf2",
+          "symbol": "clang::Parser::ParseExpression(clang::Parser::TypeCastState)"
+        }
+      ]
+    },
+    {
+      "id": 417,
+      "live_bytes": 26886144,
+      "total_bytes": 26886144,
+      "frames": [
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x1395",
+          "symbol": "?"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x18a0",
+          "symbol": "memalign"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x18d3",
+          "symbol": "posix_memalign"
+        },
+        {
+          "module": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "offset": "0xbb9f6",
+          "symbol": "operator new(unsigned long, std::align_val_t)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xa1f504",
+          "symbol": "?"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x16e848d",
+          "symbol": "clang::Sema::ActOnParenExpr(clang::SourceLocation, clang::SourceLocation, clang::Expr*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbe6f83",
+          "symbol": "clang::Parser::ParseParenExpression(clang::Parser::ParenParseOption&, bool, bool, clang::OpaquePtr<clang::QualType>&, clang::SourceLocation&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbe541c",
+          "symbol": "clang::Parser::ParseCastExpression(clang::Parser::CastParseKind, bool, bool&, clang::Parser::TypeCastState, bool, bool*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbdec24",
+          "symbol": "clang::Parser::ParseAssignmentExpression(clang::Parser::TypeCastState)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbaf0fa",
+          "symbol": "clang::Parser::ParseDeclarationAfterDeclaratorAndAttributes(clang::Declarator&, clang::Parser::ParsedTemplateInfo const&, clang::Parser::ForRangeInit*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbac512",
+          "symbol": "clang::Parser::ParseDeclGroup(clang::ParsingDeclSpec&, clang::DeclaratorContext, clang::ParsedAttributes&, clang::SourceLocation*, clang::Parser::ForRangeInit*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbaba55",
+          "symbol": "clang::Parser::ParseSimpleDeclaration(clang::DeclaratorContext, clang::SourceLocation&, clang::ParsedAttributes&, clang::ParsedAttributes&, bool, clang::Parser::ForRangeInit*, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xbab59c",
+          "symbol": "clang::Parser::ParseDeclaration(clang::DeclaratorContext, clang::SourceLocation&, clang::ParsedAttributes&, clang::ParsedAttributes&, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3f8de",
+          "symbol": "clang::Parser::ParseStatementOrDeclarationAfterAttributes(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*, clang::ParsedAttributes&, clang::ParsedAttributes&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3edfc",
+          "symbol": "clang::Parser::ParseStatementOrDeclaration(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc47aa2",
+          "symbol": "clang::Parser::ParseCompoundStatementBody(bool)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc4014f",
+          "symbol": "clang::Parser::ParseStatementOrDeclarationAfterAttributes(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*, clang::ParsedAttributes&, clang::ParsedAttributes&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc3edfc",
+          "symbol": "clang::Parser::ParseStatementOrDeclaration(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc4371f",
+          "symbol": "clang::Parser::ParseDoStatement()"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0xc4062b",
+          "symbol": "clang::Parser::ParseStatementOrDeclarationAfterAttributes(llvm::SmallVector<clang::Stmt*, 32u>&, clang::Parser::ParsedStmtContext, clang::SourceLocation*, clang::ParsedAttributes&, clang::ParsedAttributes&)"
+        }
+      ]
+    },
+    {
+      "id": 1115,
+      "live_bytes": 25690096,
+      "total_bytes": 50570944,
+      "frames": [
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x1395",
+          "symbol": "?"
+        },
+        {
+          "module": "/var/tmp/kprog-tmp/aframe207/heap.so",
+          "offset": "0x1811",
+          "symbol": "realloc"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1",
+          "offset": "0xd3d83a",
+          "symbol": "llvm::SmallVectorBase<unsigned int>::grow_pod(void*, unsigned long, unsigned long)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bc33d",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Decl const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bc043",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        },
+        {
+          "module": "/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1",
+          "offset": "0x20bbfa2",
+          "symbol": "clang::CodeGen::VarBypassDetector::BuildScopeInformation(clang::Stmt const*, unsigned int&)"
+        }
+      ]
+    }
+  ],
+  "candidate_frontend": {
+    "returncode": 0,
+    "peak_rss_kib": 4740992,
+    "seconds": 62.45723472699956,
+    "locals": 1016569,
+    "statement_nodes": 45888847,
+    "AST_allocated_bytes": 1777860608,
+    "pre_codegen_rss_kib": 2377148
+  },
+  "candidate_module": {
+    "module": "/var/tmp/kprog-tmp/aframe207/gen/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-3090438ac9953852dcc99cd3fa97a5a85154434943d5f2d1ae6aa189be78d273-6wt7ruv0/generated/trusted_arm64.bpf.unoptimized.bc",
+    "returncode": 0,
+    "seconds": 32.86534258099982,
+    "peak_rss_kib": 2925180,
+    "debug_metadata": {
+      "DIGlobalVariableExpression": 42,
+      "DIGlobalVariable": 42,
+      "DICompileUnit": 1,
+      "DIFile": 13,
+      "DIDerivedType": 158,
+      "DICompositeType": 37,
+      "DIBasicType": 9,
+      "DISubrange": 16,
+      "DISubroutineType": 19,
+      "DISubprogram": 9,
+      "DILocalVariable": 384155,
+      "DILabel": 9626,
+      "DILexicalBlock": 841941,
+      "DILocation": 4825691
+    },
+    "local_variables_by_function": {
+      "trusted_arm64_arm64_sim_xdp": 384100,
+      "arm64_width_effective": 1,
+      "arm64_sim_local_tag_set": 14,
+      "arm64_sim_bpf_probe_read_into": 5,
+      "arm64_sim_bpf_probe_load_into": 17,
+      "arm64_sim_bpf_copy_scalar8": 13,
+      "bpf_iter_num_destroy": 1,
+      "bpf_iter_num_new": 3,
+      "bpf_iter_num_next": 1
+    },
+    "entry_instructions": 6969071,
+    "entry_alloca": 406872,
+    "entry_operations": {
+      "alloca": 406872,
+      "store": 733149,
+      "call": 1317613,
+      "load": 1338640,
+      "getelementptr": 193489,
+      "and": 39112,
+      "trunc": 61075,
+      "br": 1685543,
+      "zext": 344896,
+      "sub": 84941,
+      "mul": 14561,
+      "icmp": 409049,
+      "add": 126231,
+      "select": 29684,
+      "phi": 47618,
+      "inttoptr": 11362,
+      "ptrtoint": 26228,
+      "xor": 6386,
+      "lshr": 45239,
+      "sext": 4535,
+      "switch": 8951,
+      "extractvalue": 10096,
+      "shl": 11503,
+      "or": 11903,
+      "callbr": 393,
+      "ret": 1,
+      "unreachable": 1
+    }
+  },
+  "candidate_optimization": {
+    "returncode": -6,
+    "stage": "SROAPass -> PromoteMemToReg",
+    "rss_sample": {
+      "pid": 50977,
+      "sampled_peak_rss_kib": 5993580,
+      "samples": 395,
+      "complete": true
+    },
+    "final_B": false
+  },
+  "phase_accounting": {
+    "baseline_pre_codegen_rss_kib": 3369696,
+    "baseline_end_rss_kib": 6098664,
+    "baseline_post_parse_rss_increment_kib": 2728968,
+    "candidate_pre_codegen_rss_kib": 2377148,
+    "candidate_end_frontend_rss_kib": 4740992,
+    "candidate_post_parse_rss_increment_kib": 2363844,
+    "scope": "Post-parse increments combine local-variable IR and debug metadata; sampled heap categories are separate estimated attribution."
+  },
+  "exact_entry_debug_scope_analysis": "The module was removed by gen.py cleanup before the additional scope analysis opened it; module-wide node counts and exact entry-local metadata counts were retained by the completed first analysis."
+}

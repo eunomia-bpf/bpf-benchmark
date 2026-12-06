@@ -1,0 +1,31 @@
+LLVM ERROR: out of memory
+Allocation failed
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt-18 -passes=function(simplifycfg),default<O2> /var/tmp/kprog-tmp/aframe207/gen/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-3090438ac9953852dcc99cd3fa97a5a85154434943d5f2d1ae6aa189be78d273-6wt7ruv0/generated/trusted_arm64.bpf.unoptimized.bc -o /var/tmp/kprog-tmp/aframe207/gen/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-3090438ac9953852dcc99cd3fa97a5a85154434943d5f2d1ae6aa189be78d273-6wt7ruv0/generated/trusted_arm64.bpf.frontend.bc
+Stack dump without symbol names (ensure you have llvm-symbolizer in your PATH or set the environment var `LLVM_SYMBOLIZER_PATH` to point to it):
+0  libLLVM.so.18.1 0x000077bc2d4923bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) + 63
+1  libLLVM.so.18.1 0x000077bc2d4904f9 llvm::sys::RunSignalHandlers() + 89
+2  libLLVM.so.18.1 0x000077bc2d492b00
+3  libc.so.6       0x000077bc2c29b330
+4  libc.so.6       0x000077bc2c2f4bec pthread_kill + 284
+5  libc.so.6       0x000077bc2c29b27e gsignal + 30
+6  libc.so.6       0x000077bc2c27e8ff abort + 223
+7  libLLVM.so.18.1 0x000077bc2d3ea22d llvm::report_bad_alloc_error(char const*, bool) + 141
+8  libLLVM.so.18.1 0x000077bc2d3ea289
+9  libstdc++.so.6  0x000077bc2c52491f operator new(unsigned long) + 63
+10 libLLVM.so.18.1 0x000077bc2e0eef89
+11 libLLVM.so.18.1 0x000077bc2e0ebffa llvm::PromoteMemToReg(llvm::ArrayRef<llvm::AllocaInst*>, llvm::DominatorTree&, llvm::AssumptionCache*) + 554
+12 libLLVM.so.18.1 0x000077bc2e4a8499
+13 libLLVM.so.18.1 0x000077bc2e4a730e llvm::SROAPass::run(llvm::Function&, llvm::AnalysisManager<llvm::Function>&) + 558
+14 libLLVM.so.18.1 0x000077bc30633096
+15 libLLVM.so.18.1 0x000077bc2d61b551 llvm::PassManager<llvm::Function, llvm::AnalysisManager<llvm::Function>>::run(llvm::Function&, llvm::AnalysisManager<llvm::Function>&) + 305
+16 libLLVM.so.18.1 0x000077bc2f57fdb6
+17 libLLVM.so.18.1 0x000077bc2d61ed30 llvm::ModuleToFunctionPassAdaptor::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) + 336
+18 libLLVM.so.18.1 0x000077bc2f57fba6
+19 libLLVM.so.18.1 0x000077bc2d61a261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) + 401
+20 opt-18          0x0000605eff767a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) + 13196
+21 opt-18          0x0000605eff774411 main + 6257
+22 libc.so.6       0x000077bc2c2801ca
+23 libc.so.6       0x000077bc2c28028b __libc_start_main + 139
+24 opt-18          0x0000605eff761705 _start + 37
