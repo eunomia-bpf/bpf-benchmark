@@ -10,7 +10,7 @@ open Arm64CiliumCallerConfigHalfCopy (procedure)
 
 variable (world : CC.CGenv)
 
-noncomputable def faultLoop : CC.Stmt := .Sloop s_trusted_arm64_arm64_sim_xdp_1404 .Sbreak
+noncomputable def faultLoop : CC.Stmt := .Sloop s_trusted_arm64_arm64_sim_xdp_1408 .Sbreak
 
 private theorem temp_value (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (id : CC.Ident) (ty : CC.Ty) :
     CC.doEvalExpr world e le m (.Etempvar id ty) = le.get id := rfl
@@ -46,21 +46,21 @@ register 9 read from the tag table, tag 2, and the non-XDP-context-tag checks. -
 noncomputable def resultEnv (tagCell : CC.Block) (le : CC.TempEnv) : CC.TempEnv :=
   let a := (le.set ___a64_fault_result__4 (.Vint (CC.Integers.Int.repr 0))).set ___a64_l_reg__198
     (.Vlong (CC.Cop.castIntLong .Unsigned (CC.Integers.Int.repr 9)))
-  let b := (a.set _t'13721 (.Vptr tagCell 0)).set _t'13722 (.Vint 2)
-  let c := ((b.set _t'1380 (.Vint 2)).set _t'1380 (.Vint 2)).set ___a64_fault_tag__4 (.Vint (CC.Integers.Int.zero_ext 8 2))
-  let checked := (c.set _t'1399 (.Vint CC.Integers.Int.one)).set _t'1400 (.Vint CC.Integers.Int.one)
-  let d := (checked.set _t'13716 (.Vint 1)).set _t'1402 (.Vint (CC.Integers.Int.repr 1))
-  (d.set _t'1403 (.Vint CC.Integers.Int.zero)).set _t'1401 (.Vint CC.Integers.Int.one)
+  let b := (a.set _t'13645 (.Vptr tagCell 0)).set _t'13646 (.Vint 2)
+  let c := ((b.set _t'1368 (.Vint 2)).set _t'1368 (.Vint 2)).set ___a64_fault_tag__4 (.Vint (CC.Integers.Int.zero_ext 8 2))
+  let checked := (c.set _t'1387 (.Vint CC.Integers.Int.one)).set _t'1388 (.Vint CC.Integers.Int.one)
+  let d := (checked.set _t'13640 (.Vint 1)).set _t'1390 (.Vint (CC.Integers.Int.repr 1))
+  (d.set _t'1391 (.Vint CC.Integers.Int.zero)).set _t'1389 (.Vint CC.Integers.Int.one)
 
 noncomputable def setFault : CC.Stmt := .Sset ___a64_fault_result__4
-  (.Eunop .Onotbool (.Eunop .Onotbool (.Etempvar _t'1398 CC.tulong) CC.tint) CC.tint)
+  (.Eunop .Onotbool (.Eunop .Onotbool (.Etempvar _t'1386 CC.tulong) CC.tint) CC.tint)
 noncomputable def setLoad : CC.Stmt := .Sset ___a64_load_fault__2 (.Etempvar ___a64_fault_result__4 CC.tint)
 
 /-- The continuation of the kind 6 input call: its result sets the fault result, which is
 copied into the load-fault flag, and the fault loop leaves for the rest of the access. -/
 noncomputable def continuation (e : CC.Env) (tagCell : CC.Block) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'1398) procedure e (resultEnv tagCell le)
-    (.Kseq setFault (.Kseq setLoad (.Kloop1 s_trusted_arm64_arm64_sim_xdp_1404 .Sbreak k)))
+  .Kcall (some _t'1386) procedure e (resultEnv tagCell le)
+    (.Kseq setFault (.Kseq setLoad (.Kloop1 s_trusted_arm64_arm64_sim_xdp_1408 .Sbreak k)))
 
 private theorem absent : _native_lab_entry_input ∉ CC.varNames procedure.fn_vars :=
   Arm64CiliumCallerConfigByteFault.absent
