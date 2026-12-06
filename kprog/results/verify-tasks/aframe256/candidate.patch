@@ -1,0 +1,113 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 648964f8fc..a2816ccab3 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -325,3 +325,4 @@ kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/aframe191/instruction
+ kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/aframe191/aframe194/packed-range-evidence.json: B5027 narrows the extracted header; B5028 reloads packed scalar before B5030/P0x608 address and B5034/P0x60c load	aframe194
+ kprog/verifier_range_shaping.h	2026-12-07	/workspaces/kprog-raw/aframe227/results/aframe227-000/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP.log.gz: B at 16f2749ea8 accepted, processed 220453, stack 376 B; restore c521873e07 independent saved tag storage.	aframe239 2026-12-06
+ kprog/verifier_range_shaping.h	2026-12-07	/workspaces/kprog-raw/aframe227/results/aframe227-000/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP.log.gz: B at 16f2749ea8 accepted, processed 220453, stack 376 B; restore 16f2749ea8 independent saved tag storage.	aframe239 2026-12-06
++kprog/verifier_shaping.py	2026-12-07	/workspaces/repository/kprog/results/verify-tasks/aframe254/instruction-evidence.json: native 0x3cc4 retains X10=X9+16 on all incoming paths; preserve typed X10 and reconstruct X9 with its saved tag.	aframe256 2026-12-06
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 46535c9f20..40a7d92d30 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -2803,6 +2803,65 @@ def append_x86_unsigned_cap(lines, insn, cap, *, isa, rodata_idents):
+     ])
+ 
+ 
++def arm64_copy_register_pairs(insns, address, *, isa):
++    """Prove full-width ADD/SUB pairs on every native path to a copy loop.
++
++    (low, high, delta) retains high's typed payload and low's tag. A
++    non-scalar low has high's tag; scalar low uses high's native value.
++    Calls, unknown control flow and register writes end the relation.
++    """
++    if not insns or any(i.mnemonic in {'br', 'blr'} for i in insns):
++        return set()
++    by = {i.addr: i for i in insns}
++    following = {i.addr: j.addr for i, j in zip(insns, insns[1:])}
++    registers = lambda text: set(re.findall(r'\b[xw](\d+)\b', text))
++    readonly = set('cmp cmn tst b ret cbz cbnz tbz tbnz str strb strh stur sturb sturh stp nop'.split())
++    successors, effects, established = {}, {}, {}
++    for i in insns:
++        args = ', '.join(i.operands)
++        written = set()
++        if i.mnemonic in isa.GPR_WRITE_OPS:
++            written = registers(', '.join(i.operands[:2 if i.mnemonic == 'ldp' else 1]))
++        elif i.mnemonic not in readonly and not i.mnemonic.startswith('b.'):
++            written = registers(args)
++        if '[' in args and (']!' in args or '],' in args):
++            written |= registers(args[args.index('['):].split(',')[0])
++        effects[i.addr] = written
++        pair = None
++        if (i.mnemonic in {'add', 'sub'} and len(i.operands) == 3
++                and all(re.fullmatch(r'x(?:[12]?\d|30)', r) for r in i.operands[:2])
++                and i.operands[0] != i.operands[1] and i.operands[2].startswith('#')):
++            delta = isa.parse_imm(i.operands[2])
++            low, high = i.operands[:2] if i.mnemonic == 'sub' else i.operands[1::-1]
++            if 0 < delta <= 4095:
++                pair = (low, high, delta)
++        established[i.addr] = pair
++        edges = [following[i.addr]] if i.addr in following else []
++        if i.mnemonic == 'ret':
++            edges = []
++        if i.mnemonic == 'b' or i.mnemonic.startswith('b.') or i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}:
++            target = isa.branch_target(i.operands[-1])
++            if target not in by:
++                return set()
++            edges = [target] + ([] if i.mnemonic == 'b' else edges)
++        successors[i.addr] = edges
++    before = {insns[0].addr: set()}
++    pending = deque(before)
++    while pending:
++        pc = pending.popleft()
++        out = {p for p in before[pc] if not effects[pc] & {p[0][1:], p[1][1:]}}
++        if by[pc].mnemonic == 'bl':
++            out.clear()
++        if established[pc] is not None:
++            out.add(established[pc])
++        for target in successors[pc]:
++            merged = before[target] & out if target in before else out.copy()
++            if target not in before or merged != before[target]:
++                before[target] = merged
++                pending.append(target)
++    return before.get(address, set())
++
++
+ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_incoming, all_addrs, source_states=None):
+     """Pass 4: preserve the native byte-copy bound, exits and flags."""
+     original = insns
+@@ -3086,9 +3145,32 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
+                                   '    }'])
+                     fused.update(i.addr for i in window[3:])
+                     return True
++                # These registers are absent from the copy's native body. Keep
++                # one typed payload across the helper, then restore its paired
++                # register before either exit or the unhandled fallback.
++                mentioned = set(re.findall(r'\b[xw](\d+)\b',
++                                           ', '.join(op for i in window for op in i.operands)))
++                pairs = sorted(p for p in arm64_copy_register_pairs(original, compare.addr, isa=isa)
++                               if not mentioned & {p[0][1:], p[1][1:]})
++                save_pair, restore_pair = [], []
++                if pairs:
++                    low, high, delta = pairs[0]
++                    low, high = isa.reg_const(low), isa.reg_const(high)
++                    save_pair = [f'        __u8 __a64_copy_pair_tag = ARM64_SIM_L_REG_TAG({low});',
++                                 f'        ARM64_SIM_L_WRITE_REG_WIDTH({low}, 0, ARM64_WIDTH_64);']
++                    restore_pair = ['        if (__a64_copy_pair_tag == ARM64_SIM_TAG_SCALAR) {',
++                                    '            __u64 __a64_copy_pair_native;',
++                                    f'            ARM64_SIM_L_READ_REG_INTO(__a64_copy_pair_native, {high});',
++                                    f'            ARM64_SIM_L_WRITE_REG_WIDTH({low}, __a64_copy_pair_native - {delta}ULL, ARM64_WIDTH_64);',
++                                    '        } else {',
++                                    '            void *__a64_copy_pair_ptr;',
++                                    f'            ARM64_SIM_L_READ_REG_PTR_INTO(__a64_copy_pair_ptr, {high});',
++                                    f'            ARM64_SIM_L_WRITE_REG_PTR_TAG({low}, KPROG_PTR_ADD64_BITS(__a64_copy_pair_ptr, -{delta}ULL), __a64_copy_pair_tag);',
++                                    '        }']
+                 lines.extend(['    {', '        int __a64_copy_handled;',
+-                              '        __u64 __a64_copy_result;',
++                              '        __u64 __a64_copy_result;', *save_pair,
+                               f'        ARM64_SIM_L_COPY_SCALAR8_INTO(__a64_copy_handled, __a64_copy_result, {isa.reg_const(bound)}, {isa.reg_const(src_base)}, {isa.reg_const(dst_base)});',
++                              *restore_pair,
+                               '        if (__a64_copy_handled) {',
+                               '            __u64 __a64_copy_byte = __a64_copy_result & 255ULL;',
+                               # Keep the two native exits separate through register lowering.
