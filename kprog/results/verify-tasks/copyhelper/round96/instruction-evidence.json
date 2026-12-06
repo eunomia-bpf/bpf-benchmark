@@ -1,0 +1,67 @@
+{
+  "source_commit": "29c24ce75f9cd975968dff05a5b2293610c53541",
+  "native_store": "0x4758",
+  "B_store": 576408,
+  "operation": "64-bit store to destination plus zero-based stride-eight copy counter",
+  "count_guards": [
+    {
+      "P": "0x46f0",
+      "bound": 4094,
+      "refusal_edge": "0x46f9 ja 0x6a9"
+    },
+    {
+      "P": "0x4716",
+      "bound": 4094,
+      "refusal_edge": "0x471f ja 0x6a9"
+    }
+  ],
+  "destination_mask": {
+    "P": "0x472f",
+    "mask": 16383
+  },
+  "destination_type": {
+    "name": "msg_generic_kprobe.args",
+    "offset_bytes": 144,
+    "size_bytes": 24000,
+    "map_value_bytes": 25632,
+    "debug_metadata": [
+      "!31255",
+      "!31294"
+    ]
+  },
+  "source_bound": {
+    "maximum_relative_end_exclusive": 20477,
+    "maximum_map_end_exclusive": 20621,
+    "map_limit": 25632
+  },
+  "retained_checker": {
+    "verdict": "refused",
+    "first_instruction": 576408,
+    "processed": 1651603,
+    "stack_depth": 512,
+    "reported_max_store_offset": 25625,
+    "width": 8
+  },
+  "candidate_analysis": {
+    "bounds": {
+      "0x43b9": 4095,
+      "0x459b": 4095,
+      "0x4762": 4095
+    },
+    "loops": {
+      "0x43a9": 4095,
+      "0x458b": 4095,
+      "0x4752": 4095
+    }
+  },
+  "unit_results": {
+    "recognizer_cases": 5,
+    "equivalent_lengths": 4087,
+    "loops": [
+      "0x43a9",
+      "0x458b",
+      "0x4752"
+    ],
+    "status": "passed"
+  }
+}
