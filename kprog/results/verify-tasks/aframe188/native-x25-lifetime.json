@@ -1,0 +1,127 @@
+[
+  {
+    "register": 25,
+    "entry": "0x133c",
+    "reachable_before_definition": 548,
+    "reads": [
+      {
+        "P": "0x1518",
+        "mnemonic": "cbnz",
+        "operands": [
+          "x25",
+          "5494 <trace_security_mmap_file+0x5494>"
+        ]
+      },
+      {
+        "P": "0x54c8",
+        "mnemonic": "tbz",
+        "operands": [
+          "x25",
+          "#63",
+          "54f8 <trace_security_mmap_file+0x54f8>"
+        ]
+      },
+      {
+        "P": "0x54cc",
+        "mnemonic": "tbz",
+        "operands": [
+          "x25",
+          "#63",
+          "5514 <trace_security_mmap_file+0x5514>"
+        ]
+      },
+      {
+        "P": "0x54e0",
+        "mnemonic": "ldrb",
+        "operands": [
+          "w10",
+          "[x25, x9]"
+        ]
+      },
+      {
+        "P": "0x5500",
+        "mnemonic": "mov",
+        "operands": [
+          "x2",
+          "x25"
+        ]
+      },
+      {
+        "P": "0x5520",
+        "mnemonic": "bl",
+        "operands": [
+          "0 <memset>"
+        ]
+      }
+    ],
+    "definitions": [
+      {
+        "P": "0x1540",
+        "mnemonic": "ldr",
+        "operands": [
+          "x25",
+          "[x8]"
+        ]
+      },
+      {
+        "P": "0x1600",
+        "mnemonic": "mov",
+        "operands": [
+          "x25",
+          "xzr"
+        ]
+      },
+      {
+        "P": "0x1608",
+        "mnemonic": "mov",
+        "operands": [
+          "x25",
+          "xzr"
+        ]
+      },
+      {
+        "P": "0x5860",
+        "mnemonic": "ldrh",
+        "operands": [
+          "w25",
+          "[x20, #126]"
+        ]
+      },
+      {
+        "P": "0x5944",
+        "mnemonic": "ldrh",
+        "operands": [
+          "w25",
+          "[x20, #126]"
+        ]
+      },
+      {
+        "P": "0x5cb0",
+        "mnemonic": "add",
+        "operands": [
+          "x25",
+          "x19",
+          "#0xb50"
+        ]
+      },
+      {
+        "P": "0x5d34",
+        "mnemonic": "ldp",
+        "operands": [
+          "x27",
+          "x25",
+          "[sp, #224]"
+        ]
+      },
+      {
+        "P": "0x5e94",
+        "mnemonic": "add",
+        "operands": [
+          "x25",
+          "x19",
+          "#0xb50"
+        ]
+      }
+    ]
+  }
+]

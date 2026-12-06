@@ -1,0 +1,844 @@
+{
+  "request": "post-HZ4h1r",
+  "source_commit": "aa16b20cc85dd01d59865685080d5d5ba25441ab",
+  "B": "/workspaces/kprog-raw/aframe180/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.bpf.o",
+  "B_sha256": "4001f1400273f075ba621fb5b25e38e673c7cecfbfaf6b707d026f76e78f24f9",
+  "native_sha256": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+  "retained_verdict": "refused",
+  "processed": 16777217,
+  "stop_B": 22095,
+  "native_regions": [
+    {
+      "P": "0x2bc",
+      "mnemonic": "ldr",
+      "operands": [
+        "x8",
+        "[x28]"
+      ]
+    },
+    {
+      "P": "0x2c0",
+      "mnemonic": "cbz",
+      "operands": [
+        "x8",
+        "5d20 <trace_security_mmap_file+0x5d20>"
+      ]
+    },
+    {
+      "P": "0x2c4",
+      "mnemonic": "str",
+      "operands": [
+        "x8",
+        "[sp, #40]"
+      ]
+    },
+    {
+      "P": "0x2c8",
+      "mnemonic": "add",
+      "operands": [
+        "x8",
+        "x8",
+        "#0x20"
+      ]
+    },
+    {
+      "P": "0x2cc",
+      "mnemonic": "mov",
+      "operands": [
+        "x9",
+        "x8"
+      ]
+    },
+    {
+      "P": "0x2d0",
+      "mnemonic": "tbz",
+      "operands": [
+        "x9",
+        "#63",
+        "32c <trace_security_mmap_file+0x32c>"
+      ]
+    },
+    {
+      "P": "0x2d4",
+      "mnemonic": "ldr",
+      "operands": [
+        "x9",
+        "[x9]"
+      ]
+    },
+    {
+      "P": "0x1500",
+      "mnemonic": "and",
+      "operands": [
+        "x9",
+        "x8",
+        "x29"
+      ]
+    },
+    {
+      "P": "0x1504",
+      "mnemonic": "ldr",
+      "operands": [
+        "x8",
+        "[x20, #128]"
+      ]
+    },
+    {
+      "P": "0x1508",
+      "mnemonic": "ldr",
+      "operands": [
+        "x29",
+        "[sp, #48]"
+      ]
+    },
+    {
+      "P": "0x150c",
+      "mnemonic": "ands",
+      "operands": [
+        "x8",
+        "x8",
+        "x9"
+      ]
+    },
+    {
+      "P": "0x1510",
+      "mnemonic": "str",
+      "operands": [
+        "x8",
+        "[x20, #128]"
+      ]
+    },
+    {
+      "P": "0x1514",
+      "mnemonic": "b.eq",
+      "operands": [
+        "5d20 <trace_security_mmap_file+0x5d20>"
+      ]
+    },
+    {
+      "P": "0x1518",
+      "mnemonic": "cbnz",
+      "operands": [
+        "x25",
+        "5494 <trace_security_mmap_file+0x5494>"
+      ]
+    },
+    {
+      "P": "0x151c",
+      "mnemonic": "str",
+      "operands": [
+        "wzr",
+        "[sp, #120]"
+      ]
+    },
+    {
+      "P": "0x1520",
+      "mnemonic": "adrp",
+      "operands": [
+        "x0",
+        "0 <bufs>"
+      ]
+    },
+    {
+      "P": "0x1524",
+      "mnemonic": "add",
+      "operands": [
+        "x1",
+        "sp",
+        "#0x78"
+      ]
+    },
+    {
+      "P": "0x1528",
+      "mnemonic": "ldr",
+      "operands": [
+        "x0",
+        "[x0]"
+      ]
+    },
+    {
+      "P": "0x152c",
+      "mnemonic": "bl",
+      "operands": [
+        "0 <bpf_map_lookup_elem>"
+      ]
+    },
+    {
+      "P": "0x1530",
+      "mnemonic": "cbz",
+      "operands": [
+        "x0",
+        "1600 <trace_security_mmap_file+0x1600>"
+      ]
+    },
+    {
+      "P": "0x1534",
+      "mnemonic": "ldr",
+      "operands": [
+        "x9",
+        "[sp, #40]"
+      ]
+    },
+    {
+      "P": "0x1538",
+      "mnemonic": "add",
+      "operands": [
+        "x8",
+        "x9",
+        "#0x48"
+      ]
+    },
+    {
+      "P": "0x153c",
+      "mnemonic": "tbz",
+      "operands": [
+        "x8",
+        "#63",
+        "1608 <trace_security_mmap_file+0x1608>"
+      ]
+    },
+    {
+      "P": "0x1540",
+      "mnemonic": "ldr",
+      "operands": [
+        "x25",
+        "[x8]"
+      ]
+    },
+    {
+      "P": "0x1ae0",
+      "mnemonic": "add",
+      "operands": [
+        "x13",
+        "x12",
+        "#0x20"
+      ]
+    },
+    {
+      "P": "0x1ae4",
+      "mnemonic": "tbz",
+      "operands": [
+        "x13",
+        "#63",
+        "1b14 <trace_security_mmap_file+0x1b14>"
+      ]
+    },
+    {
+      "P": "0x1ae8",
+      "mnemonic": "ldr",
+      "operands": [
+        "x8",
+        "[x13]"
+      ]
+    },
+    {
+      "P": "0x1aec",
+      "mnemonic": "ldr",
+      "operands": [
+        "x14",
+        "[x13, #8]"
+      ]
+    },
+    {
+      "P": "0x1af0",
+      "mnemonic": "b",
+      "operands": [
+        "1b1c <trace_security_mmap_file+0x1b1c>"
+      ]
+    },
+    {
+      "P": "0x1af4",
+      "mnemonic": "cmp",
+      "operands": [
+        "x12",
+        "x8"
+      ]
+    },
+    {
+      "P": "0x1af8",
+      "mnemonic": "b.ne",
+      "operands": [
+        "1878 <trace_security_mmap_file+0x1878>"
+      ]
+    },
+    {
+      "P": "0x1afc",
+      "mnemonic": "cmp",
+      "operands": [
+        "x9",
+        "x11"
+      ]
+    },
+    {
+      "P": "0x3814",
+      "mnemonic": "lsr",
+      "operands": [
+        "x8",
+        "x8",
+        "#32"
+      ]
+    },
+    {
+      "P": "0x3818",
+      "mnemonic": "add",
+      "operands": [
+        "w8",
+        "w8",
+        "#0x1"
+      ]
+    },
+    {
+      "P": "0x381c",
+      "mnemonic": "and",
+      "operands": [
+        "w13",
+        "w8",
+        "#0xfff"
+      ]
+    },
+    {
+      "P": "0x3820",
+      "mnemonic": "subs",
+      "operands": [
+        "w8",
+        "w25",
+        "w13"
+      ]
+    },
+    {
+      "P": "0x3824",
+      "mnemonic": "b.cc",
+      "operands": [
+        "4a64 <trace_security_mmap_file+0x4a64>"
+      ]
+    },
+    {
+      "P": "0x3828",
+      "mnemonic": "cbz",
+      "operands": [
+        "w13",
+        "49d8 <trace_security_mmap_file+0x49d8>"
+      ]
+    },
+    {
+      "P": "0x382c",
+      "mnemonic": "and",
+      "operands": [
+        "w15",
+        "w8",
+        "#0x3fff"
+      ]
+    },
+    {
+      "P": "0x3830",
+      "mnemonic": "ldr",
+      "operands": [
+        "x8",
+        "[sp, #32]"
+      ]
+    },
+    {
+      "P": "0x3834",
+      "mnemonic": "add",
+      "operands": [
+        "x8",
+        "x8",
+        "x15"
+      ]
+    },
+    {
+      "P": "0x3838",
+      "mnemonic": "tbz",
+      "operands": [
+        "x14",
+        "#63",
+        "45ec <trace_security_mmap_file+0x45ec>"
+      ]
+    },
+    {
+      "P": "0x383c",
+      "mnemonic": "mov",
+      "operands": [
+        "x16",
+        "xzr"
+      ]
+    },
+    {
+      "P": "0x3840",
+      "mnemonic": "sub",
+      "operands": [
+        "w15",
+        "w13",
+        "#0x1"
+      ]
+    },
+    {
+      "P": "0x3844",
+      "mnemonic": "cmp",
+      "operands": [
+        "x15",
+        "x16"
+      ]
+    },
+    {
+      "P": "0x3848",
+      "mnemonic": "b.eq",
+      "operands": [
+        "39bc <trace_security_mmap_file+0x39bc>"
+      ]
+    },
+    {
+      "P": "0x384c",
+      "mnemonic": "add",
+      "operands": [
+        "x17",
+        "x16",
+        "#0x1"
+      ]
+    },
+    {
+      "P": "0x3850",
+      "mnemonic": "ldrb",
+      "operands": [
+        "w18",
+        "[x14, x16]"
+      ]
+    },
+    {
+      "P": "0x3854",
+      "mnemonic": "tst",
+      "operands": [
+        "w18",
+        "#0xff"
+      ]
+    },
+    {
+      "P": "0x3858",
+      "mnemonic": "strb",
+      "operands": [
+        "w18",
+        "[x8, x16]"
+      ]
+    },
+    {
+      "P": "0x385c",
+      "mnemonic": "mov",
+      "operands": [
+        "x16",
+        "x17"
+      ]
+    },
+    {
+      "P": "0x3860",
+      "mnemonic": "b.ne",
+      "operands": [
+        "3844 <trace_security_mmap_file+0x3844>"
+      ]
+    },
+    {
+      "P": "0x3864",
+      "mnemonic": "mov",
+      "operands": [
+        "w13",
+        "w17"
+      ]
+    },
+    {
+      "P": "0x54c0",
+      "mnemonic": "add",
+      "operands": [
+        "x8",
+        "x8",
+        "x20"
+      ]
+    },
+    {
+      "P": "0x54c4",
+      "mnemonic": "add",
+      "operands": [
+        "x8",
+        "x8",
+        "#0x8e"
+      ]
+    },
+    {
+      "P": "0x54c8",
+      "mnemonic": "tbz",
+      "operands": [
+        "x25",
+        "#63",
+        "54f8 <trace_security_mmap_file+0x54f8>"
+      ]
+    },
+    {
+      "P": "0x54cc",
+      "mnemonic": "tbz",
+      "operands": [
+        "x25",
+        "#63",
+        "5514 <trace_security_mmap_file+0x5514>"
+      ]
+    },
+    {
+      "P": "0x54d0",
+      "mnemonic": "mov",
+      "operands": [
+        "x9",
+        "xzr"
+      ]
+    },
+    {
+      "P": "0x54d4",
+      "mnemonic": "cmp",
+      "operands": [
+        "x9",
+        "#0xfff"
+      ]
+    },
+    {
+      "P": "0x54d8",
+      "mnemonic": "b.eq",
+      "operands": [
+        "5528 <trace_security_mmap_file+0x5528>"
+      ]
+    },
+    {
+      "P": "0x54dc",
+      "mnemonic": "add",
+      "operands": [
+        "x0",
+        "x9",
+        "#0x1"
+      ]
+    },
+    {
+      "P": "0x54e0",
+      "mnemonic": "ldrb",
+      "operands": [
+        "w10",
+        "[x25, x9]"
+      ]
+    },
+    {
+      "P": "0x54e4",
+      "mnemonic": "tst",
+      "operands": [
+        "w10",
+        "#0xff"
+      ]
+    },
+    {
+      "P": "0x54e8",
+      "mnemonic": "strb",
+      "operands": [
+        "w10",
+        "[x8, x9]"
+      ]
+    },
+    {
+      "P": "0x54ec",
+      "mnemonic": "mov",
+      "operands": [
+        "x9",
+        "x0"
+      ]
+    },
+    {
+      "P": "0x54f0",
+      "mnemonic": "b.ne",
+      "operands": [
+        "54d4 <trace_security_mmap_file+0x54d4>"
+      ]
+    },
+    {
+      "P": "0x54f4",
+      "mnemonic": "b",
+      "operands": [
+        "5508 <trace_security_mmap_file+0x5508>"
+      ]
+    },
+    {
+      "P": "0x54f8",
+      "mnemonic": "mov",
+      "operands": [
+        "x0",
+        "x8"
+      ]
+    },
+    {
+      "P": "0x54fc",
+      "mnemonic": "mov",
+      "operands": [
+        "w1",
+        "#0x1000"
+      ]
+    },
+    {
+      "P": "0x5500",
+      "mnemonic": "mov",
+      "operands": [
+        "x2",
+        "x25"
+      ]
+    },
+    {
+      "P": "0x5504",
+      "mnemonic": "bl",
+      "operands": [
+        "0 <bpf_probe_read_user_str>"
+      ]
+    },
+    {
+      "P": "0x5508",
+      "mnemonic": "cmp",
+      "operands": [
+        "w0",
+        "#0x1"
+      ]
+    },
+    {
+      "P": "0x550c",
+      "mnemonic": "b.ge",
+      "operands": [
+        "5530 <trace_security_mmap_file+0x5530>"
+      ]
+    },
+    {
+      "P": "0x5510",
+      "mnemonic": "b",
+      "operands": [
+        "5568 <trace_security_mmap_file+0x5568>"
+      ]
+    },
+    {
+      "P": "0x5514",
+      "mnemonic": "mov",
+      "operands": [
+        "x0",
+        "x8"
+      ]
+    },
+    {
+      "P": "0x5518",
+      "mnemonic": "mov",
+      "operands": [
+        "w1",
+        "wzr"
+      ]
+    },
+    {
+      "P": "0x551c",
+      "mnemonic": "mov",
+      "operands": [
+        "w2",
+        "#0x1000"
+      ]
+    },
+    {
+      "P": "0x5520",
+      "mnemonic": "bl",
+      "operands": [
+        "0 <memset>"
+      ]
+    }
+  ],
+  "bytecode": {
+    "8593": {
+      "op": 121,
+      "dst": 8,
+      "src": 10,
+      "off": -320,
+      "imm": 0
+    },
+    "8599": {
+      "op": 97,
+      "dst": 4,
+      "src": 10,
+      "off": -312,
+      "imm": 0
+    },
+    "8600": {
+      "op": 188,
+      "dst": 1,
+      "src": 4,
+      "off": 0,
+      "imm": 0
+    },
+    "8601": {
+      "op": 4,
+      "dst": 1,
+      "src": 0,
+      "off": 0,
+      "imm": -10
+    },
+    "8602": {
+      "op": 188,
+      "dst": 2,
+      "src": 4,
+      "off": 0,
+      "imm": 0
+    },
+    "8603": {
+      "op": 4,
+      "dst": 2,
+      "src": 0,
+      "off": 0,
+      "imm": -4
+    },
+    "8604": {
+      "op": 44,
+      "dst": 2,
+      "src": 1,
+      "off": 0,
+      "imm": 0
+    },
+    "8605": {
+      "op": 191,
+      "dst": 1,
+      "src": 8,
+      "off": 0,
+      "imm": 0
+    },
+    "8608": {
+      "op": 86,
+      "dst": 2,
+      "src": 0,
+      "off": 7,
+      "imm": 0
+    },
+    "8609": {
+      "op": 22,
+      "dst": 4,
+      "src": 0,
+      "off": 4,
+      "imm": 10
+    },
+    "8610": {
+      "op": 191,
+      "dst": 1,
+      "src": 8,
+      "off": 0,
+      "imm": 0
+    },
+    "8611": {
+      "op": 86,
+      "dst": 4,
+      "src": 0,
+      "off": 4,
+      "imm": 4
+    },
+    "8612": {
+      "op": 121,
+      "dst": 1,
+      "src": 10,
+      "off": -232,
+      "imm": 0
+    },
+    "8613": {
+      "op": 5,
+      "dst": 0,
+      "src": 0,
+      "off": 1,
+      "imm": 0
+    },
+    "8614": {
+      "op": 121,
+      "dst": 1,
+      "src": 10,
+      "off": -240,
+      "imm": 0
+    },
+    "8615": {
+      "op": 15,
+      "dst": 1,
+      "src": 8,
+      "off": 0,
+      "imm": 0
+    },
+    "8616": {
+      "op": 85,
+      "dst": 1,
+      "src": 0,
+      "off": 1187,
+      "imm": 0
+    },
+    "8648": {
+      "op": 121,
+      "dst": 7,
+      "src": 10,
+      "off": -16,
+      "imm": 0
+    },
+    "9608": {
+      "op": 191,
+      "dst": 1,
+      "src": 10,
+      "off": 0,
+      "imm": 0
+    },
+    "9609": {
+      "op": 7,
+      "dst": 1,
+      "src": 0,
+      "off": 0,
+      "imm": -192
+    },
+    "9610": {
+      "op": 183,
+      "dst": 2,
+      "src": 0,
+      "off": 0,
+      "imm": 1
+    },
+    "9611": {
+      "op": 133,
+      "dst": 0,
+      "src": 0,
+      "off": 0,
+      "imm": 113
+    },
+    "9612": {
+      "op": 113,
+      "dst": 1,
+      "src": 10,
+      "off": -192,
+      "imm": 0
+    },
+    "10517": {
+      "op": 99,
+      "dst": 10,
+      "src": 8,
+      "off": -376,
+      "imm": 0
+    },
+    "11264": {
+      "op": 97,
+      "dst": 8,
+      "src": 10,
+      "off": -376,
+      "imm": 0
+    },
+    "22095": {
+      "op": 180,
+      "dst": 2,
+      "src": 0,
+      "off": 0,
+      "imm": 1
+    }
+  },
+  "kernel_output_contract": {
+    "path": "vendor/linux-framework/include/linux/bpf.h",
+    "function": "bpf_probe_read_kernel_common",
+    "line": 3381,
+    "description": "copy_from_kernel_nofault copies size bytes on success; negative return zeros size bytes at dst"
+  },
+  "loop_invariants": {
+    "bound": "P0x381c w13 = (w8 + 1) & 4095; P0x3828 fallthrough excludes zero; P0x3840 w15 = w13 - 1, hence 0..4094",
+    "destination": "P0x382c w15 = w8 & 16383; P0x3830 reads saved native pointer at SP+32; P0x3834 adds the offset",
+    "source": "P0x3838 tests bit 63 of x14; P0x3850 reads a byte at x14+x16",
+    "zero_exit": "P0x3858 stores the zero byte; P0x385c advances x16; P0x3860 falls through with TST flags and x17 equal to the advanced counter",
+    "bound_exit": "P0x3848 exits before a load when x16 equals x15; CMP flags are retained. With bound zero, x17 and w18 retain their incoming values.",
+    "later_observation": "P0x3864 copies w17 into w13 after the zero-byte exit"
+  },
+  "proof_boundary": "Per-byte results cover direct and constant-resolved frame accesses and fixed-size output helpers. Unknown memory bases and pseudo-call bodies require a separate alias/effect proof. No field normalization is established."
+}
