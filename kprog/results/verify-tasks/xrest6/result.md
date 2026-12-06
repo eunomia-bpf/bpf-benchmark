@@ -1,0 +1,7 @@
+Completed the Cilium-five measured-cause diagnosis. All five reported R0 scalar stores belong to the existing native division-fault arm; none is a lost pointer dereference. P0xc96/P0xdcd divides a fresh16-bit service count, with EDX=0. The retained state admits a zero divisor. Earlier count tests exist, but a stability/nonzero contract for the later read is not established. Genuine semantic refusals remain declined.
+
+Five direct proof/bytecode checks, five bsame same comparisons and five read-only indexed refused lookups passed. New generations0; new loads0; claims0; production changes0; no production landing. post-PuYq2a/post-a8QccF/post-jh6Quu retain B2145, processed1468; post-e5xyPj/post-m1VTfF retain B2054, processed864.
+
+Counts before -> after: Cilium0/5 ->0/5; OTel1/2 ->1/2; Tracee2/15 ->2/15; total3/22 ->3/22. These are predecessor reference counts, with the Cilium five inspected here; no census.
+
+Exact next step: close this pointer-type diagnosis. Any interval-lowering follow-up first needs a source-derived later-read stability/nonzero contract tied to these native proofs; preserve the fault arm without it. The independent post-jFjsww frame follow-up stays in xrest5/result.md. Blocker to acceptance: no established invariant excludes the later zero divisor. No running task jobs, background PIDs, worktree or pending candidate remains. Receipt and focused instruction evidence: kprog/results/verify-tasks/xrest6/. Raw output: /workspaces/kprog-raw/xrest6/.

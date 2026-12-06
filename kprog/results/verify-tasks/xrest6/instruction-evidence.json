@@ -1,0 +1,1141 @@
+{
+  "inspection_commit": "c383128dcba7c91d02fccc98811f786d7926ae80",
+  "requests": [
+    {
+      "request": "post-PuYq2a",
+      "application": "cilium",
+      "classification": "native division-fault arm; no lost pointer type at reported site",
+      "B": "/workspaces/kprog-raw/xrest1/gen/x86_kvm_corpus_20261201_172035_497709-post-PuYq2a/trusted_x86.bpf.o",
+      "B_sha256": "d07622ac46cb6e50aa4951d9f3c111b97e1e06d5aa80f15ceceee44abc96799a",
+      "B_section": "classifier",
+      "B_instructions": [
+        {
+          "B": 2138,
+          "bytes": "8500000007000000",
+          "fields": [
+            133,
+            0,
+            0,
+            7
+          ]
+        },
+        {
+          "B": 2139,
+          "bytes": "6961000000000000",
+          "fields": [
+            105,
+            97,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2140,
+          "bytes": "54010000ffff0000",
+          "fields": [
+            84,
+            1,
+            0,
+            65535
+          ]
+        },
+        {
+          "B": 2141,
+          "bytes": "bc11000000000000",
+          "fields": [
+            188,
+            17,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2142,
+          "bytes": "bc11000000000000",
+          "fields": [
+            188,
+            17,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2143,
+          "bytes": "5601030000000000",
+          "fields": [
+            86,
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "B": 2144,
+          "bytes": "b700000000000000",
+          "fields": [
+            183,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2145,
+          "bytes": "7b00000000000000",
+          "fields": [
+            123,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "native_proof": "/workspaces/kprog-raw/xrest1/gen/x86_kvm_corpus_20261201_172035_497709-post-PuYq2a/trusted_x86.proof.o",
+      "native_proof_sha256": "0f285d38f2156f6d3c6997876c5c5bf5ecb27f286cb7071f3329e59e7e949deb",
+      "P_instructions": {
+        "0xc8a": "call\t0xa653 <tail_handle_ipv4_from_netdev+0xa653>",
+        "0xc8f": "movzx\tecx, word ptr [r13 + 0x4]",
+        "0xc94": "xor\tedx, edx",
+        "0xc96": "div\tecx"
+      },
+      "prior_nonzero_tests": [
+        {
+          "P": "0x929",
+          "instruction": "cmp\tword ptr [r13 + 0x4], 0x0",
+          "next_instruction": "je\t0xd63 <tail_handle_ipv4_from_netdev+0xd63>"
+        },
+        {
+          "P": "0xb48",
+          "instruction": "cmp\tword ptr [r13 + 0x4], 0x0",
+          "next_instruction": "je\t0xd63 <tail_handle_ipv4_from_netdev+0xd63>"
+        }
+      ],
+      "map": {
+        "name": "cilium_lb4_services_v2",
+        "value_offset": null,
+        "value_size": 12,
+        "map_flags": 128,
+        "key_size": 12,
+        "max_entries": 65536,
+        "map_type": 1
+      },
+      "generation_commit": "d1be2d95a77d003d86f5fdfe0adff32583e9f942",
+      "verdict_generation_commit": "e5269a26719876276a0d0706dac846c272e3fd10",
+      "verdict": "refused",
+      "first_refusal": 2145,
+      "processed": 1468,
+      "retained_log": "/workspaces/kprog-raw/sregen1/x86-load-20261205T150912Z/x86_kvm_corpus_20261201_172035_497709-post-PuYq2a.log.gz",
+      "retained_log_sha256": "794111051e631c8351869a826aa0d3945298d01b8132c8031119b41b6e27cbc4",
+      "retained_verdict": {
+        "B_digest": "bf7a86cff80838204900c1fa5e94409b96330c0bb16dbd3012cffa82816b933c",
+        "context": "{\"app\":\"cilium\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"__config_allow_icmp_frag_needed\":\"01\",\"__config_cilium_host_ifindex\":\"05000000\",\"__config_cilium_host_mac\":\"aef725b837730000\",\"__config_cilium_net_ifindex\":\"04000000\",\"__config_cilium_net_mac\":\"be5d3bdc26130000\",\"__config_cluster_id\":\"00000000\",\"__config_cluster_id_bits\":\"08000000\",\"__config_debug_lb\":\"00\",\"__config_device_mtu\":\"dc05\",\"__config_direct_routing_dev_ifindex\":\"00000000\",\"__config_enable_arp_responder\":\"00\",\"__config_enable_conntrack_accounting\":\"01\",\"__config_enable_endpoint_routes\":\"00\",\"__config_enable_extended_ip_protocols\":\"01\",\"__config_enable_icmp_rule\":\"01\",\"__config_enable_identity_mark\":\"01\",\"__config_enable_ipv4_fragments\":\"01\",\"__config_enable_ipv6_fragments\":\"00\",\"__config_enable_jiffies\":\"01\",\"__config_enable_l2_announcements\":\"00\",\"__config_enable_netkit\":\"00\",\"__config_enable_no_service_endpoints_routable\":\"01\",\"__config_enable_nodeport_source_lookup\":\"00\",\"__config_enable_policy_accounting\":\"01\",\"__config_enable_remote_node_masquerade\":\"00\",\"__config_enable_tproxy\":\"00\",\"__config_ephemeral_min\":\"0080\",\"__config_eth_header_length\":\"0e\",\"__config_events_map_burst_limit\":\"00000000\",\"__config_events_map_rate_limit\":\"00000000\",\"__config_hash_init4_seed\":\"46dadc71\",\"__config_hash_init6_seed\":\"88565092\",\"__config_host_ep_id\":\"2d06\",\"__config_hybrid_routing_enabled\":\"00\",\"__config_interface_ifindex\":\"0b000000\",\"__config_interface_mac\":\"26009c28ae790000\",\"__config_kernel_hz\":\"64000000\",\"__config_l2_announcements_max_liveness\":\"0000000000000000\",\"__config_nat_46x64_prefix\":\"00000000\",\"__config_nat_ipv4_masquerade\":\"c6120001\",\"__config_nat_ipv6_masquerade\":\"00000000000000000000000000000000\",\"__config_nodeport_port_max\":\"ff7f\",\"__config_nodeport_port_min\":\"3075\",\"__config_policy_deny_response_enabled\":\"00\",\"__config_proxy_redirect_via_cilium_net\":\"00\",\"__config_router_ipv6\":\"00000000000000000000000000000000\",\"__config_security_label\":\"01000000\",\"__config_service_loopback_ipv4\":\"a9fe2a01\",\"__config_service_loopback_ipv6\":\"00000000000000000000000000000000\",\"__config_supports_fib_lookup_skip_neigh\":\"01\",\"__config_supports_fib_lookup_src\":\"01\",\"__config_trace_payload_len\":\"80000000\",\"__config_trace_payload_len_overlay\":\"c0000000\",\"__config_tracing_ip_option_type\":\"00\",\"__config_tunnel_port\":\"0000\",\"__config_tunnel_protocol\":\"00\",\"__config_vtep_mask\":\"00000000\",\"__config_wg_ifindex\":\"00000000\",\"__config_wg_port\":\"0000\",\"_aux_max_off\":\"0000000000000000\",\"_aux_stride\":\"0000000000000000\"},\"inner_shapes\":{},\"maps\":[{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_debug_lb\",\"value_offset\":109,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_conntrack_accounting\",\"value_offset\":108,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_ipv4_fragments\",\"value_offset\":163,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_jiffies\",\"value_offset\":8,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_no_service_endpoints_routable\",\"value_offset\":197,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_eth_header_length\",\"value_offset\":4,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_kernel_hz\",\"value_offset\":12,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_trace_payload_len\",\"value_offset\":84,\"value_size\":221},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":50,\"name\":\"cilium_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":14,\"map_flags\":0,\"map_type\":9,\"max_entries\":147061,\"name\":\"cilium_ct4_global\",\"value_offset\":null,\"value_size\":56},{\"key_size\":14,\"map_flags\":0,\"map_type\":9,\"max_entries\":73530,\"name\":\"cilium_ct_any4_global\",\"value_offset\":null,\"value_size\":56},{\"key_size\":12,\"map_flags\":0,\"map_type\":9,\"max_entries\":8192,\"name\":\"cilium_ipv4_frag_datagrams\",\"value_offset\":null,\"value_size\":4},{\"key_size\":16,\"map_flags\":0,\"map_type\":9,\"max_entries\":65536,\"name\":\"cilium_lb4_affinity\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb4_backends_v3\",\"value_offset\":null,\"value_size\":12},{\"key_size\":12,\"map_flags\":128,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb4_services_v2\",\"value_offset\":null,\"value_size\":12},{\"key_size\":12,\"map_flags\":129,\"map_type\":11,\"max_entries\":65536,\"name\":\"cilium_lb4_source_range\",\"value_offset\":null,\"value_size\":1},{\"key_size\":8,\"map_flags\":128,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb_affinity_match\",\"value_offset\":null,\"value_size\":1},{\"key_size\":20,\"map_flags\":128,\"map_type\":1,\"max_entries\":65535,\"name\":\"cilium_lxc\",\"value_offset\":null,\"value_size\":48},{\"key_size\":8,\"map_flags\":0,\"map_type\":5,\"max_entries\":1024,\"name\":\"cilium_metrics\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":147061,\"name\":\"cilium_nodeport_neigh4\",\"value_offset\":null,\"value_size\":8}],\"prog_type\":3,\"request\":\"x86_kvm_corpus_20261201_172035_497709-post-PuYq2a\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}",
+        "context_digest": "d462564a74cf2770de67ebe8ec335d62d67020bee5e4289929aaf03ef60b9a0f",
+        "key": "1b7905872800d5dc8deac22bf56785d764c4b2a56dafe7004d3213070e39a660",
+        "log": "/workspaces/kprog-raw/sregen1/x86-load-20261205T150912Z/x86_kvm_corpus_20261201_172035_497709-post-PuYq2a.log.gz",
+        "match": true,
+        "matching_loads": 1,
+        "object": "/workspaces/kprog-raw/sregen1/gen-x86/x86_kvm_corpus_20261201_172035_497709-post-PuYq2a/trusted_x86.bpf.o",
+        "request": "x86_kvm_corpus_20261201_172035_497709-post-PuYq2a",
+        "task": "sregen1",
+        "time": "2026-12-05T15:09:17.516346+00:00",
+        "verdict": "refused"
+      },
+      "comparison": "same bf7a86cff80838204900c1fa5e94409b96330c0bb16dbd3012cffa82816b933c",
+      "previous_generated_source": [
+        {
+          "line": 2521,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDX, X86_RDX, X86_WIDTH_32, X86_ALU_XOR, 0);"
+        },
+        {
+          "line": 2522,
+          "text": "x86_l_c96:"
+        },
+        {
+          "line": 2523,
+          "text": "\t/* 0xc96: div    ecx */"
+        },
+        {
+          "line": 2524,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_DIV, X86_REG_NONE, X86_RCX, X86_WIDTH_32, 0, 0);"
+        },
+        {
+          "line": 2525,
+          "text": "x86_l_c98:"
+        },
+        {
+          "line": 2526,
+          "text": "\t/* 0xc98: inc    edx */"
+        }
+      ],
+      "new_generations": 0,
+      "new_loads": 0
+    },
+    {
+      "request": "post-a8QccF",
+      "application": "cilium",
+      "classification": "native division-fault arm; no lost pointer type at reported site",
+      "B": "/workspaces/kprog-raw/xrest1/gen/x86_kvm_corpus_20261201_172035_497709-post-a8QccF/trusted_x86.bpf.o",
+      "B_sha256": "89d6d366c87593d224c03bc1904daf2939163bd52166469f4698d26e7e778812",
+      "B_section": "classifier",
+      "B_instructions": [
+        {
+          "B": 2138,
+          "bytes": "8500000007000000",
+          "fields": [
+            133,
+            0,
+            0,
+            7
+          ]
+        },
+        {
+          "B": 2139,
+          "bytes": "6961000000000000",
+          "fields": [
+            105,
+            97,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2140,
+          "bytes": "54010000ffff0000",
+          "fields": [
+            84,
+            1,
+            0,
+            65535
+          ]
+        },
+        {
+          "B": 2141,
+          "bytes": "bc11000000000000",
+          "fields": [
+            188,
+            17,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2142,
+          "bytes": "bc11000000000000",
+          "fields": [
+            188,
+            17,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2143,
+          "bytes": "5601030000000000",
+          "fields": [
+            86,
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "B": 2144,
+          "bytes": "b700000000000000",
+          "fields": [
+            183,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2145,
+          "bytes": "7b00000000000000",
+          "fields": [
+            123,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "native_proof": "/workspaces/kprog-raw/xrest1/gen/x86_kvm_corpus_20261201_172035_497709-post-a8QccF/trusted_x86.proof.o",
+      "native_proof_sha256": "0f285d38f2156f6d3c6997876c5c5bf5ecb27f286cb7071f3329e59e7e949deb",
+      "P_instructions": {
+        "0xc8a": "call\t0xa653 <tail_handle_ipv4_from_netdev+0xa653>",
+        "0xc8f": "movzx\tecx, word ptr [r13 + 0x4]",
+        "0xc94": "xor\tedx, edx",
+        "0xc96": "div\tecx"
+      },
+      "prior_nonzero_tests": [
+        {
+          "P": "0x929",
+          "instruction": "cmp\tword ptr [r13 + 0x4], 0x0",
+          "next_instruction": "je\t0xd63 <tail_handle_ipv4_from_netdev+0xd63>"
+        },
+        {
+          "P": "0xb48",
+          "instruction": "cmp\tword ptr [r13 + 0x4], 0x0",
+          "next_instruction": "je\t0xd63 <tail_handle_ipv4_from_netdev+0xd63>"
+        }
+      ],
+      "map": {
+        "name": "cilium_lb4_services_v2",
+        "value_offset": null,
+        "map_type": 1,
+        "map_flags": 128,
+        "value_size": 12,
+        "max_entries": 65536,
+        "key_size": 12
+      },
+      "generation_commit": "d1be2d95a77d003d86f5fdfe0adff32583e9f942",
+      "verdict_generation_commit": "e5269a26719876276a0d0706dac846c272e3fd10",
+      "verdict": "refused",
+      "first_refusal": 2145,
+      "processed": 1468,
+      "retained_log": "/workspaces/kprog-raw/sregen1/x86-load-20261205T150912Z/x86_kvm_corpus_20261201_172035_497709-post-PuYq2a.log.gz",
+      "retained_log_sha256": "794111051e631c8351869a826aa0d3945298d01b8132c8031119b41b6e27cbc4",
+      "retained_verdict": {
+        "B_digest": "bf7a86cff80838204900c1fa5e94409b96330c0bb16dbd3012cffa82816b933c",
+        "context": "{\"app\":\"cilium\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"__config_allow_icmp_frag_needed\":\"01\",\"__config_cilium_host_ifindex\":\"05000000\",\"__config_cilium_host_mac\":\"aef725b837730000\",\"__config_cilium_net_ifindex\":\"04000000\",\"__config_cilium_net_mac\":\"be5d3bdc26130000\",\"__config_cluster_id\":\"00000000\",\"__config_cluster_id_bits\":\"08000000\",\"__config_debug_lb\":\"00\",\"__config_device_mtu\":\"dc05\",\"__config_direct_routing_dev_ifindex\":\"00000000\",\"__config_enable_arp_responder\":\"00\",\"__config_enable_conntrack_accounting\":\"01\",\"__config_enable_endpoint_routes\":\"00\",\"__config_enable_extended_ip_protocols\":\"01\",\"__config_enable_icmp_rule\":\"01\",\"__config_enable_identity_mark\":\"01\",\"__config_enable_ipv4_fragments\":\"01\",\"__config_enable_ipv6_fragments\":\"00\",\"__config_enable_jiffies\":\"01\",\"__config_enable_l2_announcements\":\"00\",\"__config_enable_netkit\":\"00\",\"__config_enable_no_service_endpoints_routable\":\"01\",\"__config_enable_nodeport_source_lookup\":\"00\",\"__config_enable_policy_accounting\":\"01\",\"__config_enable_remote_node_masquerade\":\"00\",\"__config_enable_tproxy\":\"00\",\"__config_ephemeral_min\":\"0080\",\"__config_eth_header_length\":\"0e\",\"__config_events_map_burst_limit\":\"00000000\",\"__config_events_map_rate_limit\":\"00000000\",\"__config_hash_init4_seed\":\"46dadc71\",\"__config_hash_init6_seed\":\"88565092\",\"__config_host_ep_id\":\"2d06\",\"__config_hybrid_routing_enabled\":\"00\",\"__config_interface_ifindex\":\"0b000000\",\"__config_interface_mac\":\"26009c28ae790000\",\"__config_kernel_hz\":\"64000000\",\"__config_l2_announcements_max_liveness\":\"0000000000000000\",\"__config_nat_46x64_prefix\":\"00000000\",\"__config_nat_ipv4_masquerade\":\"c6120001\",\"__config_nat_ipv6_masquerade\":\"00000000000000000000000000000000\",\"__config_nodeport_port_max\":\"ff7f\",\"__config_nodeport_port_min\":\"3075\",\"__config_policy_deny_response_enabled\":\"00\",\"__config_proxy_redirect_via_cilium_net\":\"00\",\"__config_router_ipv6\":\"00000000000000000000000000000000\",\"__config_security_label\":\"01000000\",\"__config_service_loopback_ipv4\":\"a9fe2a01\",\"__config_service_loopback_ipv6\":\"00000000000000000000000000000000\",\"__config_supports_fib_lookup_skip_neigh\":\"01\",\"__config_supports_fib_lookup_src\":\"01\",\"__config_trace_payload_len\":\"80000000\",\"__config_trace_payload_len_overlay\":\"c0000000\",\"__config_tracing_ip_option_type\":\"00\",\"__config_tunnel_port\":\"0000\",\"__config_tunnel_protocol\":\"00\",\"__config_vtep_mask\":\"00000000\",\"__config_wg_ifindex\":\"00000000\",\"__config_wg_port\":\"0000\",\"_aux_max_off\":\"0000000000000000\",\"_aux_stride\":\"0000000000000000\"},\"inner_shapes\":{},\"maps\":[{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_debug_lb\",\"value_offset\":109,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_conntrack_accounting\",\"value_offset\":108,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_ipv4_fragments\",\"value_offset\":163,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_jiffies\",\"value_offset\":8,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_no_service_endpoints_routable\",\"value_offset\":197,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_eth_header_length\",\"value_offset\":4,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_kernel_hz\",\"value_offset\":12,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_trace_payload_len\",\"value_offset\":84,\"value_size\":221},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":50,\"name\":\"cilium_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":14,\"map_flags\":0,\"map_type\":9,\"max_entries\":147061,\"name\":\"cilium_ct4_global\",\"value_offset\":null,\"value_size\":56},{\"key_size\":14,\"map_flags\":0,\"map_type\":9,\"max_entries\":73530,\"name\":\"cilium_ct_any4_global\",\"value_offset\":null,\"value_size\":56},{\"key_size\":12,\"map_flags\":0,\"map_type\":9,\"max_entries\":8192,\"name\":\"cilium_ipv4_frag_datagrams\",\"value_offset\":null,\"value_size\":4},{\"key_size\":16,\"map_flags\":0,\"map_type\":9,\"max_entries\":65536,\"name\":\"cilium_lb4_affinity\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb4_backends_v3\",\"value_offset\":null,\"value_size\":12},{\"key_size\":12,\"map_flags\":128,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb4_services_v2\",\"value_offset\":null,\"value_size\":12},{\"key_size\":12,\"map_flags\":129,\"map_type\":11,\"max_entries\":65536,\"name\":\"cilium_lb4_source_range\",\"value_offset\":null,\"value_size\":1},{\"key_size\":8,\"map_flags\":128,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb_affinity_match\",\"value_offset\":null,\"value_size\":1},{\"key_size\":20,\"map_flags\":128,\"map_type\":1,\"max_entries\":65535,\"name\":\"cilium_lxc\",\"value_offset\":null,\"value_size\":48},{\"key_size\":8,\"map_flags\":0,\"map_type\":5,\"max_entries\":1024,\"name\":\"cilium_metrics\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":147061,\"name\":\"cilium_nodeport_neigh4\",\"value_offset\":null,\"value_size\":8}],\"prog_type\":3,\"request\":\"x86_kvm_corpus_20261201_172035_497709-post-PuYq2a\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}",
+        "context_digest": "d462564a74cf2770de67ebe8ec335d62d67020bee5e4289929aaf03ef60b9a0f",
+        "key": "1b7905872800d5dc8deac22bf56785d764c4b2a56dafe7004d3213070e39a660",
+        "log": "/workspaces/kprog-raw/sregen1/x86-load-20261205T150912Z/x86_kvm_corpus_20261201_172035_497709-post-PuYq2a.log.gz",
+        "match": true,
+        "matching_loads": 1,
+        "object": "/workspaces/kprog-raw/sregen1/gen-x86/x86_kvm_corpus_20261201_172035_497709-post-PuYq2a/trusted_x86.bpf.o",
+        "request": "x86_kvm_corpus_20261201_172035_497709-post-PuYq2a",
+        "task": "sregen1",
+        "time": "2026-12-05T15:09:17.516346+00:00",
+        "verdict": "refused"
+      },
+      "comparison": "same bf7a86cff80838204900c1fa5e94409b96330c0bb16dbd3012cffa82816b933c",
+      "previous_generated_source": [
+        {
+          "line": 2521,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDX, X86_RDX, X86_WIDTH_32, X86_ALU_XOR, 0);"
+        },
+        {
+          "line": 2522,
+          "text": "x86_l_c96:"
+        },
+        {
+          "line": 2523,
+          "text": "\t/* 0xc96: div    ecx */"
+        },
+        {
+          "line": 2524,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_DIV, X86_REG_NONE, X86_RCX, X86_WIDTH_32, 0, 0);"
+        },
+        {
+          "line": 2525,
+          "text": "x86_l_c98:"
+        },
+        {
+          "line": 2526,
+          "text": "\t/* 0xc98: inc    edx */"
+        }
+      ],
+      "new_generations": 0,
+      "new_loads": 0
+    },
+    {
+      "request": "post-e5xyPj",
+      "application": "cilium",
+      "classification": "native division-fault arm; no lost pointer type at reported site",
+      "B": "/workspaces/kprog-raw/xrest1/gen/x86_kvm_corpus_20261201_172035_497709-post-e5xyPj/trusted_x86.bpf.o",
+      "B_sha256": "685a96fe3ceec7ad2ac4468b37869350b7381b5e3118770794b1f985ada73b61",
+      "B_section": "classifier",
+      "B_instructions": [
+        {
+          "B": 2047,
+          "bytes": "8500000007000000",
+          "fields": [
+            133,
+            0,
+            0,
+            7
+          ]
+        },
+        {
+          "B": 2048,
+          "bytes": "6991000000000000",
+          "fields": [
+            105,
+            145,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2049,
+          "bytes": "54010000ffff0000",
+          "fields": [
+            84,
+            1,
+            0,
+            65535
+          ]
+        },
+        {
+          "B": 2050,
+          "bytes": "bc11000000000000",
+          "fields": [
+            188,
+            17,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2051,
+          "bytes": "bc11000000000000",
+          "fields": [
+            188,
+            17,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2052,
+          "bytes": "5601030000000000",
+          "fields": [
+            86,
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "B": 2053,
+          "bytes": "b700000000000000",
+          "fields": [
+            183,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2054,
+          "bytes": "7b00000000000000",
+          "fields": [
+            123,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "native_proof": "/workspaces/kprog-raw/xrest1/gen/x86_kvm_corpus_20261201_172035_497709-post-e5xyPj/trusted_x86.proof.o",
+      "native_proof_sha256": "3773fc0917d88223a3c66d5f6ae4d674ba10a773ecc73dc295f069116492a3e1",
+      "P_instructions": {
+        "0xdc1": "call\t0x9762 <tail_handle_ipv4+0x9762>",
+        "0xdc6": "movzx\tecx, word ptr [r15 + 0x4]",
+        "0xdcb": "xor\tedx, edx",
+        "0xdcd": "div\tecx"
+      },
+      "prior_nonzero_tests": [
+        {
+          "P": "0xa3e",
+          "instruction": "cmp\tword ptr [r15 + 0x4], 0x0",
+          "next_instruction": "je\t0xe9e <tail_handle_ipv4+0xe9e>"
+        },
+        {
+          "P": "0xc89",
+          "instruction": "cmp\tword ptr [r15 + 0x4], 0x0",
+          "next_instruction": "je\t0xe9e <tail_handle_ipv4+0xe9e>"
+        }
+      ],
+      "map": {
+        "name": "cilium_lb4_services_v2",
+        "value_offset": null,
+        "max_entries": 65536,
+        "map_type": 1,
+        "value_size": 12,
+        "key_size": 12,
+        "map_flags": 128
+      },
+      "generation_commit": "d1be2d95a77d003d86f5fdfe0adff32583e9f942",
+      "verdict_generation_commit": "e5269a26719876276a0d0706dac846c272e3fd10",
+      "verdict": "refused",
+      "first_refusal": 2054,
+      "processed": 864,
+      "retained_log": "/workspaces/kprog-raw/sregen1/x86-load-20261205T150912Z/x86_kvm_corpus_20261201_172035_497709-post-e5xyPj.log.gz",
+      "retained_log_sha256": "ce44e7864132498936012a914a9c9950bac87f102dfe0a802895fd1c2de15ac3",
+      "retained_verdict": {
+        "B_digest": "0ff8e98eddc34781b5b55753fd009f21d41c60007ac64c654489bc093e9bbcbf",
+        "context": "{\"app\":\"cilium\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"__config_allow_icmp_frag_needed\":\"01\",\"__config_cilium_host_ifindex\":\"05000000\",\"__config_cilium_host_mac\":\"aef725b837730000\",\"__config_cilium_net_ifindex\":\"04000000\",\"__config_cilium_net_mac\":\"be5d3bdc26130000\",\"__config_cluster_id\":\"00000000\",\"__config_cluster_id_bits\":\"08000000\",\"__config_debug_lb\":\"00\",\"__config_device_mtu\":\"dc05\",\"__config_direct_routing_dev_ifindex\":\"00000000\",\"__config_enable_arp_responder\":\"01\",\"__config_enable_conntrack_accounting\":\"01\",\"__config_enable_endpoint_routes\":\"00\",\"__config_enable_extended_ip_protocols\":\"01\",\"__config_enable_icmp_rule\":\"01\",\"__config_enable_identity_mark\":\"01\",\"__config_enable_ipv4_fragments\":\"01\",\"__config_enable_ipv6_fragments\":\"00\",\"__config_enable_jiffies\":\"01\",\"__config_enable_lrp\":\"00\",\"__config_enable_netkit\":\"00\",\"__config_enable_no_service_endpoints_routable\":\"01\",\"__config_enable_nodeport_source_lookup\":\"00\",\"__config_enable_policy_accounting\":\"01\",\"__config_enable_remote_node_masquerade\":\"00\",\"__config_enable_tproxy\":\"00\",\"__config_endpoint_id\":\"0b07\",\"__config_endpoint_ipv4\":\"0af40008\",\"__config_endpoint_ipv6\":\"00000000000000000000000000000000\",\"__config_endpoint_netns_cookie\":\"0000000000000000\",\"__config_ephemeral_min\":\"0080\",\"__config_events_map_burst_limit\":\"00000000\",\"__config_events_map_rate_limit\":\"00000000\",\"__config_hash_init4_seed\":\"46dadc71\",\"__config_hash_init6_seed\":\"88565092\",\"__config_host_ep_id\":\"2d06\",\"__config_hybrid_routing_enabled\":\"00\",\"__config_interface_ifindex\":\"0d000000\",\"__config_interface_mac\":\"427415e010b50000\",\"__config_kernel_hz\":\"64000000\",\"__config_nat_46x64_prefix\":\"00000000\",\"__config_nat_ipv4_masquerade\":\"00000000\",\"__config_nat_ipv6_masquerade\":\"00000000000000000000000000000000\",\"__config_nodeport_port_max\":\"ff7f\",\"__config_nodeport_port_min\":\"3075\",\"__config_policy_deny_response_enabled\":\"00\",\"__config_policy_verdict_log_filter\":\"03000000\",\"__config_proxy_redirect_via_cilium_net\":\"00\",\"__config_router_ipv6\":\"00000000000000000000000000000000\",\"__config_rt_info\":\"00000000\",\"__config_security_label\":\"a81c0000\",\"__config_service_loopback_ipv4\":\"a9fe2a01\",\"__config_service_loopback_ipv6\":\"00000000000000000000000000000000\",\"__config_supports_fib_lookup_skip_neigh\":\"01\",\"__config_supports_fib_lookup_src\":\"01\",\"__config_trace_payload_len\":\"80000000\",\"__config_trace_payload_len_overlay\":\"c0000000\",\"__config_tracing_ip_option_type\":\"00\",\"__config_tunnel_port\":\"0000\",\"__config_tunnel_protocol\":\"00\",\"__config_vtep_mask\":\"00000000\",\"_aux_max_off\":\"0000000000000000\",\"_aux_stride\":\"0000000000000000\"},\"inner_shapes\":{},\"maps\":[{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_debug_lb\",\"value_offset\":109,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_conntrack_accounting\",\"value_offset\":108,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_ipv4_fragments\",\"value_offset\":201,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_jiffies\",\"value_offset\":6,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_lrp\",\"value_offset\":205,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_no_service_endpoints_routable\",\"value_offset\":236,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_endpoint_netns_cookie\",\"value_offset\":184,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_kernel_hz\",\"value_offset\":8,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_nodeport_port_max\",\"value_offset\":112,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_nodeport_port_min\",\"value_offset\":110,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_security_label\",\"value_offset\":152,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_service_loopback_ipv4\",\"value_offset\":48,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_trace_payload_len\",\"value_offset\":84,\"value_size\":249},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":50,\"name\":\"cilium_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":14,\"map_flags\":0,\"map_type\":9,\"max_entries\":147061,\"name\":\"cilium_ct4_global\",\"value_offset\":null,\"value_size\":56},{\"key_size\":14,\"map_flags\":0,\"map_type\":9,\"max_entries\":73530,\"name\":\"cilium_ct_any4_global\",\"value_offset\":null,\"value_size\":56},{\"key_size\":24,\"map_flags\":129,\"map_type\":11,\"max_entries\":512000,\"name\":\"cilium_ipcache_v2\",\"value_offset\":null,\"value_size\":24},{\"key_size\":12,\"map_flags\":0,\"map_type\":9,\"max_entries\":8192,\"name\":\"cilium_ipv4_frag_datagrams\",\"value_offset\":null,\"value_size\":4},{\"key_size\":16,\"map_flags\":0,\"map_type\":9,\"max_entries\":65536,\"name\":\"cilium_lb4_affinity\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb4_backends_v3\",\"value_offset\":null,\"value_size\":12},{\"key_size\":12,\"map_flags\":128,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb4_services_v2\",\"value_offset\":null,\"value_size\":12},{\"key_size\":8,\"map_flags\":128,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb_affinity_match\",\"value_offset\":null,\"value_size\":1},{\"key_size\":8,\"map_flags\":0,\"map_type\":5,\"max_entries\":1024,\"name\":\"cilium_metrics\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"cilium_nodeport_nat_buffer\",\"value_offset\":null,\"value_size\":18},{\"key_size\":16,\"map_flags\":129,\"map_type\":1,\"max_entries\":100,\"name\":\"cilium_skip_lb4\",\"value_offset\":null,\"value_size\":1}],\"prog_type\":3,\"request\":\"x86_kvm_corpus_20261201_172035_497709-post-e5xyPj\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}",
+        "context_digest": "f0106e948cf01e52e2ae3f2e3ce5bb633d143fc92d46a6220104255b61a00d7a",
+        "key": "32de6853943abea1a48680951cd6f606ad8b76d1acf938a52c87a50823d8e9fa",
+        "log": "/workspaces/kprog-raw/sregen1/x86-load-20261205T150912Z/x86_kvm_corpus_20261201_172035_497709-post-e5xyPj.log.gz",
+        "match": true,
+        "matching_loads": 1,
+        "object": "/workspaces/kprog-raw/sregen1/gen-x86/x86_kvm_corpus_20261201_172035_497709-post-e5xyPj/trusted_x86.bpf.o",
+        "request": "x86_kvm_corpus_20261201_172035_497709-post-e5xyPj",
+        "task": "sregen1",
+        "time": "2026-12-05T15:09:17.512346+00:00",
+        "verdict": "refused"
+      },
+      "comparison": "same 0ff8e98eddc34781b5b55753fd009f21d41c60007ac64c654489bc093e9bbcbf",
+      "previous_generated_source": [
+        {
+          "line": 2750,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDX, X86_RDX, X86_WIDTH_32, X86_ALU_XOR, 0);"
+        },
+        {
+          "line": 2751,
+          "text": "x86_l_dcd:"
+        },
+        {
+          "line": 2752,
+          "text": "\t/* 0xdcd: div    ecx */"
+        },
+        {
+          "line": 2753,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_DIV, X86_REG_NONE, X86_RCX, X86_WIDTH_32, 0, 0);"
+        },
+        {
+          "line": 2754,
+          "text": "x86_l_dcf:"
+        },
+        {
+          "line": 2755,
+          "text": "\t/* 0xdcf: inc    edx */"
+        }
+      ],
+      "new_generations": 0,
+      "new_loads": 0
+    },
+    {
+      "request": "post-jh6Quu",
+      "application": "cilium",
+      "classification": "native division-fault arm; no lost pointer type at reported site",
+      "B": "/workspaces/kprog-raw/xrest1/gen/x86_kvm_corpus_20261201_172035_497709-post-jh6Quu/trusted_x86.bpf.o",
+      "B_sha256": "a1bc68c56b7d208e969235c48d75a0086d6f0b0dbfc892a87e1f7786935333cb",
+      "B_section": "classifier",
+      "B_instructions": [
+        {
+          "B": 2138,
+          "bytes": "8500000007000000",
+          "fields": [
+            133,
+            0,
+            0,
+            7
+          ]
+        },
+        {
+          "B": 2139,
+          "bytes": "6961000000000000",
+          "fields": [
+            105,
+            97,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2140,
+          "bytes": "54010000ffff0000",
+          "fields": [
+            84,
+            1,
+            0,
+            65535
+          ]
+        },
+        {
+          "B": 2141,
+          "bytes": "bc11000000000000",
+          "fields": [
+            188,
+            17,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2142,
+          "bytes": "bc11000000000000",
+          "fields": [
+            188,
+            17,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2143,
+          "bytes": "5601030000000000",
+          "fields": [
+            86,
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "B": 2144,
+          "bytes": "b700000000000000",
+          "fields": [
+            183,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2145,
+          "bytes": "7b00000000000000",
+          "fields": [
+            123,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "native_proof": "/workspaces/kprog-raw/xrest1/gen/x86_kvm_corpus_20261201_172035_497709-post-jh6Quu/trusted_x86.proof.o",
+      "native_proof_sha256": "0f285d38f2156f6d3c6997876c5c5bf5ecb27f286cb7071f3329e59e7e949deb",
+      "P_instructions": {
+        "0xc8a": "call\t0xa653 <tail_handle_ipv4_from_netdev+0xa653>",
+        "0xc8f": "movzx\tecx, word ptr [r13 + 0x4]",
+        "0xc94": "xor\tedx, edx",
+        "0xc96": "div\tecx"
+      },
+      "prior_nonzero_tests": [
+        {
+          "P": "0x929",
+          "instruction": "cmp\tword ptr [r13 + 0x4], 0x0",
+          "next_instruction": "je\t0xd63 <tail_handle_ipv4_from_netdev+0xd63>"
+        },
+        {
+          "P": "0xb48",
+          "instruction": "cmp\tword ptr [r13 + 0x4], 0x0",
+          "next_instruction": "je\t0xd63 <tail_handle_ipv4_from_netdev+0xd63>"
+        }
+      ],
+      "map": {
+        "name": "cilium_lb4_services_v2",
+        "value_offset": null,
+        "map_type": 1,
+        "max_entries": 65536,
+        "map_flags": 128,
+        "key_size": 12,
+        "value_size": 12
+      },
+      "generation_commit": "d1be2d95a77d003d86f5fdfe0adff32583e9f942",
+      "verdict_generation_commit": "e5269a26719876276a0d0706dac846c272e3fd10",
+      "verdict": "refused",
+      "first_refusal": 2145,
+      "processed": 1468,
+      "retained_log": "/workspaces/kprog-raw/sregen1/x86-load-20261205T150912Z/x86_kvm_corpus_20261201_172035_497709-post-jh6Quu.log.gz",
+      "retained_log_sha256": "2984c534eeb2b015ad26f7a315a60c5669117acba52fa979cee87c2a00c15a71",
+      "retained_verdict": {
+        "B_digest": "bf7a86cff80838204900c1fa5e94409b96330c0bb16dbd3012cffa82816b933c",
+        "context": "{\"app\":\"cilium\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"__config_allow_icmp_frag_needed\":\"01\",\"__config_cilium_host_ifindex\":\"05000000\",\"__config_cilium_host_mac\":\"aef725b837730000\",\"__config_cilium_net_ifindex\":\"04000000\",\"__config_cilium_net_mac\":\"be5d3bdc26130000\",\"__config_cluster_id\":\"00000000\",\"__config_cluster_id_bits\":\"08000000\",\"__config_debug_lb\":\"00\",\"__config_device_mtu\":\"dc05\",\"__config_direct_routing_dev_ifindex\":\"00000000\",\"__config_enable_arp_responder\":\"00\",\"__config_enable_conntrack_accounting\":\"01\",\"__config_enable_endpoint_routes\":\"00\",\"__config_enable_extended_ip_protocols\":\"00\",\"__config_enable_icmp_rule\":\"01\",\"__config_enable_identity_mark\":\"01\",\"__config_enable_ipv4_fragments\":\"01\",\"__config_enable_ipv6_fragments\":\"00\",\"__config_enable_jiffies\":\"01\",\"__config_enable_l2_announcements\":\"00\",\"__config_enable_netkit\":\"00\",\"__config_enable_no_service_endpoints_routable\":\"00\",\"__config_enable_nodeport_source_lookup\":\"00\",\"__config_enable_policy_accounting\":\"01\",\"__config_enable_remote_node_masquerade\":\"00\",\"__config_enable_tproxy\":\"00\",\"__config_ephemeral_min\":\"0080\",\"__config_eth_header_length\":\"0e\",\"__config_events_map_burst_limit\":\"00000000\",\"__config_events_map_rate_limit\":\"00000000\",\"__config_hash_init4_seed\":\"46dadc71\",\"__config_hash_init6_seed\":\"88565092\",\"__config_host_ep_id\":\"2d06\",\"__config_hybrid_routing_enabled\":\"00\",\"__config_interface_ifindex\":\"05000000\",\"__config_interface_mac\":\"aef725b837730000\",\"__config_kernel_hz\":\"64000000\",\"__config_l2_announcements_max_liveness\":\"0000000000000000\",\"__config_nat_46x64_prefix\":\"00000000\",\"__config_nat_ipv4_masquerade\":\"00000000\",\"__config_nat_ipv6_masquerade\":\"00000000000000000000000000000000\",\"__config_nodeport_port_max\":\"ff7f\",\"__config_nodeport_port_min\":\"3075\",\"__config_policy_deny_response_enabled\":\"00\",\"__config_proxy_redirect_via_cilium_net\":\"00\",\"__config_router_ipv6\":\"00000000000000000000000000000000\",\"__config_security_label\":\"01000000\",\"__config_service_loopback_ipv4\":\"a9fe2a01\",\"__config_service_loopback_ipv6\":\"00000000000000000000000000000000\",\"__config_supports_fib_lookup_skip_neigh\":\"01\",\"__config_supports_fib_lookup_src\":\"01\",\"__config_trace_payload_len\":\"80000000\",\"__config_trace_payload_len_overlay\":\"c0000000\",\"__config_tracing_ip_option_type\":\"00\",\"__config_tunnel_port\":\"0000\",\"__config_tunnel_protocol\":\"00\",\"__config_vtep_mask\":\"00000000\",\"__config_wg_ifindex\":\"00000000\",\"__config_wg_port\":\"0000\",\"_aux_max_off\":\"0000000000000000\",\"_aux_stride\":\"0000000000000000\"},\"inner_shapes\":{},\"maps\":[{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_debug_lb\",\"value_offset\":109,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_conntrack_accounting\",\"value_offset\":108,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_ipv4_fragments\",\"value_offset\":163,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_jiffies\",\"value_offset\":8,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_no_service_endpoints_routable\",\"value_offset\":197,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_eth_header_length\",\"value_offset\":4,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_kernel_hz\",\"value_offset\":12,\"value_size\":221},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_trace_payload_len\",\"value_offset\":84,\"value_size\":221},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":50,\"name\":\"cilium_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":14,\"map_flags\":0,\"map_type\":9,\"max_entries\":147061,\"name\":\"cilium_ct4_global\",\"value_offset\":null,\"value_size\":56},{\"key_size\":14,\"map_flags\":0,\"map_type\":9,\"max_entries\":73530,\"name\":\"cilium_ct_any4_global\",\"value_offset\":null,\"value_size\":56},{\"key_size\":12,\"map_flags\":0,\"map_type\":9,\"max_entries\":8192,\"name\":\"cilium_ipv4_frag_datagrams\",\"value_offset\":null,\"value_size\":4},{\"key_size\":16,\"map_flags\":0,\"map_type\":9,\"max_entries\":65536,\"name\":\"cilium_lb4_affinity\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb4_backends_v3\",\"value_offset\":null,\"value_size\":12},{\"key_size\":12,\"map_flags\":128,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb4_services_v2\",\"value_offset\":null,\"value_size\":12},{\"key_size\":12,\"map_flags\":129,\"map_type\":11,\"max_entries\":65536,\"name\":\"cilium_lb4_source_range\",\"value_offset\":null,\"value_size\":1},{\"key_size\":8,\"map_flags\":128,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb_affinity_match\",\"value_offset\":null,\"value_size\":1},{\"key_size\":20,\"map_flags\":128,\"map_type\":1,\"max_entries\":65535,\"name\":\"cilium_lxc\",\"value_offset\":null,\"value_size\":48},{\"key_size\":8,\"map_flags\":0,\"map_type\":5,\"max_entries\":1024,\"name\":\"cilium_metrics\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":147061,\"name\":\"cilium_nodeport_neigh4\",\"value_offset\":null,\"value_size\":8}],\"prog_type\":3,\"request\":\"x86_kvm_corpus_20261201_172035_497709-post-jh6Quu\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}",
+        "context_digest": "0430156684a65ccd1e50a9e7ed6cbcae1d80e7fb254e1767640ee77dee8f973d",
+        "key": "b8cfadb65155d7f0fc132095f1736221119b814432679574ec31bd49eeef9111",
+        "log": "/workspaces/kprog-raw/sregen1/x86-load-20261205T150912Z/x86_kvm_corpus_20261201_172035_497709-post-jh6Quu.log.gz",
+        "match": true,
+        "matching_loads": 1,
+        "object": "/workspaces/kprog-raw/sregen1/gen-x86/x86_kvm_corpus_20261201_172035_497709-post-jh6Quu/trusted_x86.bpf.o",
+        "request": "x86_kvm_corpus_20261201_172035_497709-post-jh6Quu",
+        "task": "sregen1",
+        "time": "2026-12-05T15:09:17.512346+00:00",
+        "verdict": "refused"
+      },
+      "comparison": "same bf7a86cff80838204900c1fa5e94409b96330c0bb16dbd3012cffa82816b933c",
+      "previous_generated_source": [
+        {
+          "line": 2521,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDX, X86_RDX, X86_WIDTH_32, X86_ALU_XOR, 0);"
+        },
+        {
+          "line": 2522,
+          "text": "x86_l_c96:"
+        },
+        {
+          "line": 2523,
+          "text": "\t/* 0xc96: div    ecx */"
+        },
+        {
+          "line": 2524,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_DIV, X86_REG_NONE, X86_RCX, X86_WIDTH_32, 0, 0);"
+        },
+        {
+          "line": 2525,
+          "text": "x86_l_c98:"
+        },
+        {
+          "line": 2526,
+          "text": "\t/* 0xc98: inc    edx */"
+        }
+      ],
+      "new_generations": 0,
+      "new_loads": 0
+    },
+    {
+      "request": "post-m1VTfF",
+      "application": "cilium",
+      "classification": "native division-fault arm; no lost pointer type at reported site",
+      "B": "/workspaces/kprog-raw/xrest1/gen/x86_kvm_corpus_20261201_172035_497709-post-m1VTfF/trusted_x86.bpf.o",
+      "B_sha256": "8c77046c89e55812eda4228d96e2c4c3696a0e046a9b53df35203489b85d09b4",
+      "B_section": "classifier",
+      "B_instructions": [
+        {
+          "B": 2047,
+          "bytes": "8500000007000000",
+          "fields": [
+            133,
+            0,
+            0,
+            7
+          ]
+        },
+        {
+          "B": 2048,
+          "bytes": "6991000000000000",
+          "fields": [
+            105,
+            145,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2049,
+          "bytes": "54010000ffff0000",
+          "fields": [
+            84,
+            1,
+            0,
+            65535
+          ]
+        },
+        {
+          "B": 2050,
+          "bytes": "bc11000000000000",
+          "fields": [
+            188,
+            17,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2051,
+          "bytes": "bc11000000000000",
+          "fields": [
+            188,
+            17,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2052,
+          "bytes": "5601030000000000",
+          "fields": [
+            86,
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "B": 2053,
+          "bytes": "b700000000000000",
+          "fields": [
+            183,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "B": 2054,
+          "bytes": "7b00000000000000",
+          "fields": [
+            123,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "native_proof": "/workspaces/kprog-raw/xrest1/gen/x86_kvm_corpus_20261201_172035_497709-post-m1VTfF/trusted_x86.proof.o",
+      "native_proof_sha256": "3773fc0917d88223a3c66d5f6ae4d674ba10a773ecc73dc295f069116492a3e1",
+      "P_instructions": {
+        "0xdc1": "call\t0x9762 <tail_handle_ipv4+0x9762>",
+        "0xdc6": "movzx\tecx, word ptr [r15 + 0x4]",
+        "0xdcb": "xor\tedx, edx",
+        "0xdcd": "div\tecx"
+      },
+      "prior_nonzero_tests": [
+        {
+          "P": "0xa3e",
+          "instruction": "cmp\tword ptr [r15 + 0x4], 0x0",
+          "next_instruction": "je\t0xe9e <tail_handle_ipv4+0xe9e>"
+        },
+        {
+          "P": "0xc89",
+          "instruction": "cmp\tword ptr [r15 + 0x4], 0x0",
+          "next_instruction": "je\t0xe9e <tail_handle_ipv4+0xe9e>"
+        }
+      ],
+      "map": {
+        "name": "cilium_lb4_services_v2",
+        "value_offset": null,
+        "value_size": 12,
+        "map_type": 1,
+        "map_flags": 128,
+        "max_entries": 65536,
+        "key_size": 12
+      },
+      "generation_commit": "d1be2d95a77d003d86f5fdfe0adff32583e9f942",
+      "verdict_generation_commit": "e5269a26719876276a0d0706dac846c272e3fd10",
+      "verdict": "refused",
+      "first_refusal": 2054,
+      "processed": 864,
+      "retained_log": "/workspaces/kprog-raw/sregen1/x86-load-20261205T150912Z/x86_kvm_corpus_20261201_172035_497709-post-m1VTfF.log.gz",
+      "retained_log_sha256": "73b320f89bdedf1fa30a1c166dfa415d0a105c1d0c6781ed240e21cf89e45259",
+      "retained_verdict": {
+        "B_digest": "0ff8e98eddc34781b5b55753fd009f21d41c60007ac64c654489bc093e9bbcbf",
+        "context": "{\"app\":\"cilium\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"__config_allow_icmp_frag_needed\":\"01\",\"__config_cilium_host_ifindex\":\"05000000\",\"__config_cilium_host_mac\":\"aef725b837730000\",\"__config_cilium_net_ifindex\":\"04000000\",\"__config_cilium_net_mac\":\"be5d3bdc26130000\",\"__config_cluster_id\":\"00000000\",\"__config_cluster_id_bits\":\"08000000\",\"__config_debug_lb\":\"00\",\"__config_device_mtu\":\"dc05\",\"__config_direct_routing_dev_ifindex\":\"00000000\",\"__config_enable_arp_responder\":\"01\",\"__config_enable_conntrack_accounting\":\"01\",\"__config_enable_endpoint_routes\":\"00\",\"__config_enable_extended_ip_protocols\":\"01\",\"__config_enable_icmp_rule\":\"01\",\"__config_enable_identity_mark\":\"01\",\"__config_enable_ipv4_fragments\":\"01\",\"__config_enable_ipv6_fragments\":\"00\",\"__config_enable_jiffies\":\"01\",\"__config_enable_lrp\":\"00\",\"__config_enable_netkit\":\"00\",\"__config_enable_no_service_endpoints_routable\":\"01\",\"__config_enable_nodeport_source_lookup\":\"00\",\"__config_enable_policy_accounting\":\"01\",\"__config_enable_remote_node_masquerade\":\"00\",\"__config_enable_tproxy\":\"00\",\"__config_endpoint_id\":\"7101\",\"__config_endpoint_ipv4\":\"0af400db\",\"__config_endpoint_ipv6\":\"00000000000000000000000000000000\",\"__config_endpoint_netns_cookie\":\"0000000000000000\",\"__config_ephemeral_min\":\"0080\",\"__config_events_map_burst_limit\":\"00000000\",\"__config_events_map_rate_limit\":\"00000000\",\"__config_hash_init4_seed\":\"46dadc71\",\"__config_hash_init6_seed\":\"88565092\",\"__config_host_ep_id\":\"2d06\",\"__config_hybrid_routing_enabled\":\"00\",\"__config_interface_ifindex\":\"0f000000\",\"__config_interface_mac\":\"322f70cba57e0000\",\"__config_kernel_hz\":\"64000000\",\"__config_nat_46x64_prefix\":\"00000000\",\"__config_nat_ipv4_masquerade\":\"00000000\",\"__config_nat_ipv6_masquerade\":\"00000000000000000000000000000000\",\"__config_nodeport_port_max\":\"ff7f\",\"__config_nodeport_port_min\":\"3075\",\"__config_policy_deny_response_enabled\":\"00\",\"__config_policy_verdict_log_filter\":\"03000000\",\"__config_proxy_redirect_via_cilium_net\":\"00\",\"__config_router_ipv6\":\"00000000000000000000000000000000\",\"__config_rt_info\":\"00000000\",\"__config_security_label\":\"c6340000\",\"__config_service_loopback_ipv4\":\"a9fe2a01\",\"__config_service_loopback_ipv6\":\"00000000000000000000000000000000\",\"__config_supports_fib_lookup_skip_neigh\":\"01\",\"__config_supports_fib_lookup_src\":\"01\",\"__config_trace_payload_len\":\"80000000\",\"__config_trace_payload_len_overlay\":\"c0000000\",\"__config_tracing_ip_option_type\":\"00\",\"__config_tunnel_port\":\"0000\",\"__config_tunnel_protocol\":\"00\",\"__config_vtep_mask\":\"00000000\",\"_aux_max_off\":\"0000000000000000\",\"_aux_stride\":\"0000000000000000\"},\"inner_shapes\":{},\"maps\":[{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_debug_lb\",\"value_offset\":109,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_conntrack_accounting\",\"value_offset\":108,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_ipv4_fragments\",\"value_offset\":201,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_jiffies\",\"value_offset\":6,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_lrp\",\"value_offset\":205,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_enable_no_service_endpoints_routable\",\"value_offset\":236,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_endpoint_netns_cookie\",\"value_offset\":184,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_kernel_hz\",\"value_offset\":8,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_nodeport_port_max\",\"value_offset\":112,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_nodeport_port_min\",\"value_offset\":110,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_security_label\",\"value_offset\":152,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_service_loopback_ipv4\",\"value_offset\":48,\"value_size\":249},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"__config_trace_payload_len\",\"value_offset\":84,\"value_size\":249},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":50,\"name\":\"cilium_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":14,\"map_flags\":0,\"map_type\":9,\"max_entries\":147061,\"name\":\"cilium_ct4_global\",\"value_offset\":null,\"value_size\":56},{\"key_size\":14,\"map_flags\":0,\"map_type\":9,\"max_entries\":73530,\"name\":\"cilium_ct_any4_global\",\"value_offset\":null,\"value_size\":56},{\"key_size\":24,\"map_flags\":129,\"map_type\":11,\"max_entries\":512000,\"name\":\"cilium_ipcache_v2\",\"value_offset\":null,\"value_size\":24},{\"key_size\":12,\"map_flags\":0,\"map_type\":9,\"max_entries\":8192,\"name\":\"cilium_ipv4_frag_datagrams\",\"value_offset\":null,\"value_size\":4},{\"key_size\":16,\"map_flags\":0,\"map_type\":9,\"max_entries\":65536,\"name\":\"cilium_lb4_affinity\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb4_backends_v3\",\"value_offset\":null,\"value_size\":12},{\"key_size\":12,\"map_flags\":128,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb4_services_v2\",\"value_offset\":null,\"value_size\":12},{\"key_size\":8,\"map_flags\":128,\"map_type\":1,\"max_entries\":65536,\"name\":\"cilium_lb_affinity_match\",\"value_offset\":null,\"value_size\":1},{\"key_size\":8,\"map_flags\":0,\"map_type\":5,\"max_entries\":1024,\"name\":\"cilium_metrics\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"cilium_nodeport_nat_buffer\",\"value_offset\":null,\"value_size\":18},{\"key_size\":16,\"map_flags\":129,\"map_type\":1,\"max_entries\":100,\"name\":\"cilium_skip_lb4\",\"value_offset\":null,\"value_size\":1}],\"prog_type\":3,\"request\":\"x86_kvm_corpus_20261201_172035_497709-post-m1VTfF\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}",
+        "context_digest": "66ae08a0df1f9e3fd6a485d6e7ec8e99a1d518d2e055459a6ccbfc0c083e193c",
+        "key": "cc01c95c7367a9fec05bb7142615d5ac698934e044569ec73a4d5cba1b9a2d48",
+        "log": "/workspaces/kprog-raw/sregen1/x86-load-20261205T150912Z/x86_kvm_corpus_20261201_172035_497709-post-m1VTfF.log.gz",
+        "match": true,
+        "matching_loads": 1,
+        "object": "/workspaces/kprog-raw/sregen1/gen-x86/x86_kvm_corpus_20261201_172035_497709-post-m1VTfF/trusted_x86.bpf.o",
+        "request": "x86_kvm_corpus_20261201_172035_497709-post-m1VTfF",
+        "task": "sregen1",
+        "time": "2026-12-05T15:09:17.799352+00:00",
+        "verdict": "refused"
+      },
+      "comparison": "same 0ff8e98eddc34781b5b55753fd009f21d41c60007ac64c654489bc093e9bbcbf",
+      "previous_generated_source": [
+        {
+          "line": 2750,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDX, X86_RDX, X86_WIDTH_32, X86_ALU_XOR, 0);"
+        },
+        {
+          "line": 2751,
+          "text": "x86_l_dcd:"
+        },
+        {
+          "line": 2752,
+          "text": "\t/* 0xdcd: div    ecx */"
+        },
+        {
+          "line": 2753,
+          "text": "\tX86_SIM_RUN_OP(X86_OP_DIV, X86_REG_NONE, X86_RCX, X86_WIDTH_32, 0, 0);"
+        },
+        {
+          "line": 2754,
+          "text": "x86_l_dcf:"
+        },
+        {
+          "line": 2755,
+          "text": "\t/* 0xdcf: inc    edx */"
+        }
+      ],
+      "new_generations": 0,
+      "new_loads": 0
+    }
+  ],
+  "source_evidence": {
+    "kprog/x86/x86_sim_local_bpf.h": {
+      "sha256": "a543ffecea61d9b710448ac3534d1d06255026eb32bb2db0c286aadf4dc4bb54",
+      "excerpts": [
+        [
+          {
+            "line": 3003,
+            "text": "/* Native architectural faults reach the verifier-visible fault arm. Native"
+          },
+          {
+            "line": 3004,
+            "text": " * #DE and UD2/#UD keep their faulting control paths. In B the arm stores"
+          },
+          {
+            "line": 3005,
+            "text": " * through the null value it computes, so the stock verifier rejects every B"
+          },
+          {
+            "line": 3006,
+            "text": " * whose native program can reach a processor fault (a divide by zero or a"
+          },
+          {
+            "line": 3007,
+            "text": " * quotient overflow, an invalid opcode, a faulting RSP): B simulates P"
+          },
+          {
+            "line": 3008,
+            "text": " * faithfully, and P faults there. An arm the verifier proves unreachable stays"
+          },
+          {
+            "line": 3009,
+            "text": " * out of its analysis. Native compilation assumes the arm false only after"
+          },
+          {
+            "line": 3010,
+            "text": " * stock B acceptance (kprog/x86/compile_sim_ir.cpp). */"
+          },
+          {
+            "line": 3011,
+            "text": "#if defined(__bpf__)"
+          },
+          {
+            "line": 3012,
+            "text": "#define X86_SIM_L_ARCHITECTURAL_FAULT() do {                                    \\"
+          },
+          {
+            "line": 3013,
+            "text": "    __asm__ volatile(\"r0 = 0; *(u64 *)(r0 + 0) = r0; exit;\" ::: \"r0\", \"memory\");                   \\"
+          },
+          {
+            "line": 3014,
+            "text": "    __builtin_unreachable();                                             \\"
+          },
+          {
+            "line": 3015,
+            "text": "} while (0)"
+          },
+          {
+            "line": 3016,
+            "text": "#else"
+          },
+          {
+            "line": 3017,
+            "text": "#define X86_SIM_L_ARCHITECTURAL_FAULT() KPROG_C_TRAP()"
+          },
+          {
+            "line": 3018,
+            "text": "#endif"
+          },
+          {
+            "line": 3019,
+            "text": ""
+          },
+          {
+            "line": 3020,
+            "text": "#define X86_SIM_L_DIVIDE_FAULT() X86_SIM_L_ARCHITECTURAL_FAULT()"
+          },
+          {
+            "line": 3021,
+            "text": "#define X86_SIM_L_INVALID_OPCODE_FAULT() X86_SIM_L_ARCHITECTURAL_FAULT()"
+          }
+        ],
+        [
+          {
+            "line": 3624,
+            "text": "            } else if (KPROG_X86_DIV_ARM(__x86_l_width) == KPROG_X86_DIV_ARM_B32) { \\"
+          },
+          {
+            "line": 3625,
+            "text": "                __u64 __x86_l_dividend = ((__u64)(__u32)__x86_l_rdx << 32) | (__u32)__x86_l_rax; \\"
+          },
+          {
+            "line": 3626,
+            "text": "                __u32 __x86_l_div = X86_SIM_L_TRUNC32(__x86_l_divisor); \\"
+          },
+          {
+            "line": 3627,
+            "text": "                if (__x86_l_div == 0 || (__u32)__x86_l_rdx >= __x86_l_div) \\"
+          },
+          {
+            "line": 3628,
+            "text": "                    X86_SIM_L_DIVIDE_FAULT(); \\"
+          },
+          {
+            "line": 3629,
+            "text": "                X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_l_dividend / __x86_l_div, X86_WIDTH_32); \\"
+          },
+          {
+            "line": 3630,
+            "text": "                X86_SIM_L_WRITE_REG_WIDTH(X86_RDX, __x86_l_dividend % __x86_l_div, X86_WIDTH_32); \\"
+          }
+        ]
+      ]
+    },
+    "vendor/repos/cilium/bpf/lib/lb.h": {
+      "sha256": "d73e0af5251087a4dd29ffd3870649e6579ad25b5b3dd65059e235eff0567d0b",
+      "excerpts": [
+        [
+          {
+            "line": 275,
+            "text": "struct {"
+          },
+          {
+            "line": 276,
+            "text": "\t__uint(type, BPF_MAP_TYPE_HASH);"
+          },
+          {
+            "line": 277,
+            "text": "\t__type(key, struct lb4_key);"
+          },
+          {
+            "line": 278,
+            "text": "\t__type(value, struct lb4_service);"
+          },
+          {
+            "line": 279,
+            "text": "\t__uint(pinning, LIBBPF_PIN_BY_NAME);"
+          },
+          {
+            "line": 280,
+            "text": "\t__uint(max_entries, CILIUM_LB_SERVICE_MAP_MAX_ENTRIES);"
+          },
+          {
+            "line": 281,
+            "text": "\t__uint(map_flags, CONDITIONAL_PREALLOC | BPF_F_RDONLY_PROG_COND);"
+          },
+          {
+            "line": 282,
+            "text": "} cilium_lb4_services_v2 __section_maps_btf;"
+          }
+        ],
+        [
+          {
+            "line": 1889,
+            "text": "#if defined(LB_SELECTION_PER_SERVICE) || LB_SELECTION == LB_SELECTION_RANDOM"
+          },
+          {
+            "line": 1890,
+            "text": "static __always_inline __u32"
+          },
+          {
+            "line": 1891,
+            "text": "lb4_select_backend_id_random(struct __ctx_buff *ctx,"
+          },
+          {
+            "line": 1892,
+            "text": "\t\t\t     struct lb4_key *key,"
+          },
+          {
+            "line": 1893,
+            "text": "\t\t\t     const struct ipv4_ct_tuple *tuple __maybe_unused,"
+          },
+          {
+            "line": 1894,
+            "text": "\t\t\t     const struct lb4_service *svc)"
+          },
+          {
+            "line": 1895,
+            "text": "{"
+          },
+          {
+            "line": 1896,
+            "text": "\t/* Backend slot 0 is always reserved for the service frontend. */"
+          },
+          {
+            "line": 1897,
+            "text": "\t__u16 slot = (get_prandom_u32() % svc->count) + 1;"
+          },
+          {
+            "line": 1898,
+            "text": "\tconst struct lb4_service *be = lb4_lookup_backend_slot(ctx, key, slot);"
+          },
+          {
+            "line": 1899,
+            "text": ""
+          },
+          {
+            "line": 1900,
+            "text": "\treturn be ? be->backend_id : 0;"
+          }
+        ],
+        [
+          {
+            "line": 2165,
+            "text": "\tswitch (ret) {"
+          },
+          {
+            "line": 2166,
+            "text": "\tcase CT_NEW:"
+          },
+          {
+            "line": 2167,
+            "text": "\t\tif (unlikely(svc->count == 0))"
+          },
+          {
+            "line": 2168,
+            "text": "\t\t\tgoto no_service;"
+          },
+          {
+            "line": 2169,
+            "text": ""
+          }
+        ]
+      ]
+    },
+    "vendor/linux-framework/include/uapi/linux/bpf.h": {
+      "sha256": "d0cbf6f3a30b085dfb341a583d570e7ce87159d38f1dc2f6adcb0fac0c0f6ed2",
+      "excerpts": [
+        [
+          {
+            "line": 1415,
+            "text": ""
+          },
+          {
+            "line": 1416,
+            "text": "/* Flags for accessing BPF object from syscall side. */"
+          },
+          {
+            "line": 1417,
+            "text": "\tBPF_F_RDONLY\t\t= (1U << 3),"
+          },
+          {
+            "line": 1418,
+            "text": "\tBPF_F_WRONLY\t\t= (1U << 4),"
+          },
+          {
+            "line": 1419,
+            "text": ""
+          },
+          {
+            "line": 1420,
+            "text": "/* Flag for stack_map, store build_id+offset instead of pointer */"
+          },
+          {
+            "line": 1421,
+            "text": "\tBPF_F_STACK_BUILD_ID\t= (1U << 5),"
+          },
+          {
+            "line": 1422,
+            "text": ""
+          },
+          {
+            "line": 1423,
+            "text": "/* Zero-initialize hash function seed. This should only be used for testing. */"
+          },
+          {
+            "line": 1424,
+            "text": "\tBPF_F_ZERO_SEED\t\t= (1U << 6),"
+          },
+          {
+            "line": 1425,
+            "text": ""
+          },
+          {
+            "line": 1426,
+            "text": "/* Flags for accessing BPF object from program side. */"
+          },
+          {
+            "line": 1427,
+            "text": "\tBPF_F_RDONLY_PROG\t= (1U << 7),"
+          },
+          {
+            "line": 1428,
+            "text": "\tBPF_F_WRONLY_PROG\t= (1U << 8),"
+          }
+        ]
+      ]
+    }
+  },
+  "scope": "Retained-object measured-cause diagnosis; no generator or native program change. No claim or load.",
+  "interpretation": "P divides a fresh scalar service count; it does not dereference an integer address at this site. R0=0 is the generated encoding of the native division fault. The retained state admits a zero divisor. An earlier count check refers to an earlier load; this diagnosis establishes no stability or nonzero contract for the later load. Genuine semantic refusals remain declined."
+}
