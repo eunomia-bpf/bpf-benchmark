@@ -1,0 +1,10 @@
+Preserve snapshot intervals with 32-bit moves
+
+Follows kprog/docs/design.md: 用 eBPF C 写一个目标 ISA 的忠实解释器。
+Restore the saved a654d6a846 private spill-layout chain. Truncate
+full-width discriminator snapshots and paired scalar reloads with MOV32
+instead of AND32 -1. B185071 has interval 1..4095; B185072 loses
+the lower bound, admits a zero branch and clears saved metadata before
+B239283/P0x365d. Both instructions preserve the same low 32-bit value
+and zero-extension. Numeric, CFG, frame-root and integrated checks pass;
+a small MIR fixture emits the expected physical MOV32 instruction.

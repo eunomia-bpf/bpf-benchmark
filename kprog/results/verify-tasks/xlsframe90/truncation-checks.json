@@ -1,0 +1,59 @@
+{
+  "cases": [
+    {
+      "input": 0,
+      "and32": 0,
+      "mov32": 0,
+      "passed": true
+    },
+    {
+      "input": 1,
+      "and32": 1,
+      "mov32": 1,
+      "passed": true
+    },
+    {
+      "input": 4095,
+      "and32": 4095,
+      "mov32": 4095,
+      "passed": true
+    },
+    {
+      "input": 2147483648,
+      "and32": 2147483648,
+      "mov32": 2147483648,
+      "passed": true
+    },
+    {
+      "input": 4294967295,
+      "and32": 4294967295,
+      "mov32": 4294967295,
+      "passed": true
+    },
+    {
+      "input": 4294967296,
+      "and32": 0,
+      "mov32": 0,
+      "passed": true
+    },
+    {
+      "input": 4294967297,
+      "and32": 1,
+      "mov32": 1,
+      "passed": true
+    },
+    {
+      "input": 9223372036854775808,
+      "and32": 0,
+      "mov32": 0,
+      "passed": true
+    },
+    {
+      "input": 18446744073709551615,
+      "and32": 4294967295,
+      "mov32": 4294967295,
+      "passed": true
+    }
+  ],
+  "emission": "llc-18 emitted opcode 0xbc, w0 = w0, for physical MOV_rr_32 self move"
+}

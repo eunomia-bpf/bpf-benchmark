@@ -1,0 +1,68 @@
+{
+  "request": "x86_kvm_corpus_20261201_143829_608812-post-LSEu4v",
+  "application": "tracee",
+  "source_commit": "a654d6a84608010df3fff2ba328b0a1fe0919831",
+  "binary": "/workspaces/kprog-raw/xlsframe89/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+  "sha256": "e662e171596fda3814805b0c36d4ecedd7857cc948ad3d8af0adfc1980abe7fa",
+  "verdict": "refused",
+  "first_refusal": 239283,
+  "processed": 34139,
+  "P": "0x365d",
+  "instruction": "movb $0x12,0x89(%rcx,%rax,1)",
+  "checker_evidence": [
+    "185062: (bc) w4 = w2                  ; R2=0 R4=0",
+    "185063: (54) w4 &= 255                ; R4=0",
+    "185064: (bf) r3 = r1                  ; R1=scalar(id=1410,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar(id=1410,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "185065: (56) if w4 != 0x4 goto pc+5   ; R4=0",
+    "185071: (79) r4 = *(u64 *)(r10 -488)          ; R4=scalar(id=1400,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-488=scalar(id=1400,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+    "185072: (54) w4 &= -1                 ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+    "185073: (56) if w4 != 0x0 goto pc+82          ; R4=0",
+    "185074: (79) r5 = *(u64 *)(r10 -40)   ; R5=0x94009606906969 R10=fp0 fp-40=0x94009606906969",
+    "185075: (bf) r4 = r5                  ; R4=0x94009606906969 R5=0x94009606906969",
+    "185076: (18) r0 = 0xfff0f000f00f0000          ; R0=0xfff0f000f00f0000",
+    "185078: (5f) r4 &= r0                 ; R0=0xfff0f000f00f0000 R4=0x90000000000000",
+    "185079: (7b) *(u64 *)(r10 -40) = r4   ; R4=0x90000000000000 R10=fp0 fp-40=0x90000000000000",
+    "185080: (18) r4 = 0xff00f000f00f0000          ; R4=0xff00f000f00f0000",
+    "185082: (5f) r5 &= r4                 ; R4=0xff00f000f00f0000 R5=0",
+    "185083: (79) r4 = *(u64 *)(r10 -32)   ; R4=0x9999991699000000 R10=fp0 fp-32=0x9999991699000000",
+    "185084: (bf) r0 = r4                  ; R0=0x9999991699000000 R4=0x9999991699000000",
+    "185085: (57) r0 &= -267386881         ; R0=0x9999991690000000",
+    "185086: (7b) *(u64 *)(r10 -32) = r0   ; R0=0x9999991690000000 R10=fp0 fp-32=0x9999991690000000",
+    "185087: (7b) *(u64 *)(r10 -40) = r5   ; R5=0 R10=fp0 fp-40=0",
+    "238943: (18) r1 = 0xffff8946c64ec308          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=736,off=472)",
+    "238945: (07) r1 += 264                ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=736,off=736)",
+    "238946: (b7) r2 = -216                ; R2=-216",
+    "238947: (0f) r1 += r2                 ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=736,off=520) R2=-216",
+    "238948: (b7) r8 = 0                   ; R8=0",
+    "238949: (b4) w2 = 0                   ; R2=0",
+    "238950: (79) r1 = *(u64 *)(r1 +0)     ; R1=scalar()",
+    "238951: (79) r3 = *(u64 *)(r10 -40)   ; R3=0x99090000000000 R10=fp0 fp-40=0x99090000000000",
+    "238952: (bc) w4 = w3                  ; R3=0x99090000000000 R4=0",
+    "238953: (74) w4 >>= 24                ; R4=0",
+    "238954: (54) w4 &= 15                 ; R4=0",
+    "238955: (04) w4 += -1                 ; R4=0xffffffff",
+    "238956: (26) if w4 > 0x8 goto pc+4    ; R4=0xffffffff",
+    "238961: (16) if w2 == 0x0 goto pc+4   ; R2=0",
+    "238966: (b4) w0 = 0                   ; R0=0",
+    "238967: (bf) r8 = r1                  ; R1=scalar(id=1444) R8=scalar(id=1444)",
+    "239282: (b7) r4 = 18                  ; R4=18",
+    "239283: (73) *(u8 *)(r2 +0) = r4"
+  ],
+  "measured_cause": "B185071 LDD fp-488 has interval 1..4095. B185072 AND32 -1 yields 0..4095, and B185073 enters its zero arm. B185079 clears the packed tag nibble at bit 24. B238950 reloads a scalar payload; B238951-B238955 extract tag zero. B239283 refuses the resulting byte store.",
+  "next_change": "Use MOV32 for full-width snapshot truncations in scalar payload layout and paired scalar reloads. The low 32-bit value and zero-extension are unchanged.",
+  "frame": {
+    "object": "/workspaces/kprog-raw/xlsframe89/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+    "frames": {
+      ".text": {
+        "bytes": 9,
+        "rounded": 32
+      },
+      "kprobe/trusted": {
+        "bytes": 512,
+        "rounded": 512
+      }
+    },
+    "rounded_chain": 544
+  },
+  "semantic_boundary": "These records establish interval loss during lowering; they do not establish a genuine semantic defect in P."
+}
