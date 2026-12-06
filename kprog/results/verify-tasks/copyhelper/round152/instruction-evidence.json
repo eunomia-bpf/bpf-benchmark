@@ -1,0 +1,20 @@
+{
+  "source_commit": "75fd152ba7a3ab8a83b4253db5a97a0c1341b597",
+  "native_address_path": [
+    "P0x14f map lookup defines RAX",
+    "P0x32f saves RAX in private slot -288",
+    "P0x1100 reloads slot -288 into RDI",
+    "P0x1105 adds 160",
+    "P0x113c stores through RDI+RSI"
+  ],
+  "previous_proof": "walk crossed map lookup, reaching older P0xfe scalar definition",
+  "corrected_proof": "helper ABI register definition stops reaching-definition proof; private-word reload remains decoded",
+  "previous_B": {
+    "commit": "9f2fedb9d7",
+    "request": "post-fg2gAp",
+    "instruction": 9686,
+    "processed": 7517333,
+    "verdict": "refused",
+    "frame": 480
+  }
+}

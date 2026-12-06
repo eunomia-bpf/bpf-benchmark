@@ -1,0 +1,42 @@
+[
+  {
+    "node": "0x1100:m-288",
+    "instruction": "mov    rdi,QWORD PTR [rsp+0x8]",
+    "deps": [
+      "0x32f:X86_RAX"
+    ],
+    "defs": [
+      [
+        "0xdc9",
+        "call   dce <generic_retkprobe_event+0xdce>",
+        "bpf_probe_read_user",
+        false
+      ],
+      [
+        "0xd04",
+        "call   d09 <generic_retkprobe_event+0xd09>",
+        "bpf_probe_read_user",
+        false
+      ],
+      [
+        "0xcd2",
+        "call   cd7 <generic_retkprobe_event+0xcd7>",
+        "bpf_probe_read_user",
+        false
+      ]
+    ]
+  },
+  {
+    "node": "0x32f:X86_RAX",
+    "instruction": "mov    QWORD PTR [rsp+0x8],rax",
+    "deps": [],
+    "defs": [
+      [
+        "0xfe",
+        "mov    eax,DWORD PTR [r15+0x58]",
+        null,
+        null
+      ]
+    ]
+  }
+]
