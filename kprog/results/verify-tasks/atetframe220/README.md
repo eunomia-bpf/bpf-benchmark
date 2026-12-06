@@ -6,10 +6,12 @@ Restored the e15887d196 ordered byte-release route. Each tag update uses one pac
 Read predecessor complete.json once: 47d5384cb9 measured 600 B, 258058 instructions, 3664 accesses below fp-512; no claim or load. Its captured ordered MIR contains 72 objects totaling 600 B; e15887d196 contains 60 totaling 504 B. The increase consists of 12 unnamed 8 B objects. predecessor-frame-objects.json names every MIR object by id, size, reference count and first reference. The candidate removes the separate endpoint temporaries in the tag update.
 
 Named counts: Tetragon 0/1 -> 0/1; BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tracee 0/0 -> 0/0. Application totals belong to the coordinator census.
-Pipeline state: generation.
+Pipeline state: complete.
+Generated frame 600 B; instructions 234657; accesses below fp-512 1805.
+Worktree outcome: drop; landing hash: none.
 
 Raw outputs: /workspaces/kprog-raw/atetframe220.
-Active processes: generate PID 394678, driver PID 397399.
+Active processes: driver PID 397399.
 Generation launched 2026-12-06T21:30:5xZ; expected within 15 minutes. Driver completion expected within 30 minutes of launch. Outputs: generate.rc, frame-evidence.json, complete.json; eligible changed B additionally gets candidate-comparisons.json, atetframe220-001-result.tar.gz, load-results.json and diagnostic-summary.json.
-Exact next step: Read complete.json or pipeline.error. Read frame-evidence.json and post-BZEDvA.bsame.txt. The completion driver compares the B, claims only a changed eligible B, loads it once with full-state capture, indexes the verdict, and lands on acceptance or saves and drops otherwise. Do not repeat a claim or ordinary load.
+Exact next step: Read frame-evidence.json and diagnostic-captured-mir.json. Compare the endpoint-packed frame objects with the 60-object 504 B baseline in predecessor-frame-objects.json. Start the next change from e15887d196 and remove the measured additional spills; this candidate was not claimed or loaded.
 Blocker: post-BZEDvA has no accepted landed B.
