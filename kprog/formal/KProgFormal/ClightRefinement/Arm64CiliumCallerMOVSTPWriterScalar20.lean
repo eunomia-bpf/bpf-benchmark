@@ -33,19 +33,19 @@ theorem source : stage = .Ssequence
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_mwg_tag CC.tuchar)
         (.Econst_int (0#32) CC.tuint) CC.tint)
-        (.Sset _t'509 (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint))
-        (.Sset _t'509 (.Ecast (.Etempvar ___a64_mwg_tag CC.tuchar) CC.tuint)))
-      (.Sset ___a64_stw_tag__2 (.Ecast (.Etempvar _t'509 CC.tuint) CC.tuchar)))
+        (.Sset _t'505 (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint))
+        (.Sset _t'505 (.Ecast (.Etempvar ___a64_mwg_tag CC.tuchar) CC.tuint)))
+      (.Sset ___a64_stw_tag__2 (.Ecast (.Etempvar _t'505 CC.tuint) CC.tuchar)))
     (.Ssequence (.Sifthenelse (.Econst_int (CC.Integers.Int.repr 0) CC.tint) .Sskip .Sskip)
     (.Ssequence
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq (.Etempvar ___a64_mwg_tag CC.tuchar)
         (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint)
-        (.Sset _t'512 (.Econst_int (CC.Integers.Int.repr 1) CC.tint))
-        (.Sset _t'512 (.Ecast
+        (.Sset _t'508 (.Econst_int (CC.Integers.Int.repr 1) CC.tint))
+        (.Sset _t'508 (.Ecast
           (.Ebinop .Oeq (.Etempvar ___a64_mwg_tag CC.tuchar)
             (.Econst_int (CC.Integers.Int.repr 10) CC.tuint) CC.tint) CC.tbool)))
-      (.Sifthenelse (.Etempvar _t'512 CC.tint) parts.tagged .Sskip)) after)) := rfl
+      (.Sifthenelse (.Etempvar _t'508 CC.tint) parts.tagged .Sskip)) after)) := rfl
 
 private theorem tag0 (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (tag : le.get ___a64_mwg_tag = some (.Vint (0#32))) :
@@ -57,16 +57,16 @@ private theorem normalized_zero (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     CC.doEvalExpr ge e le memory (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint) =
       some (.Vint (0#32)) := rfl
 private theorem normalized_tag (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'509 = some (.Vint (0#32))) :
-    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'509 CC.tuint) CC.tuchar) =
+    (read : le.get _t'505 = some (.Vint (0#32))) :
+    CC.doEvalExpr ge e le memory (.Ecast (.Etempvar _t'505 CC.tuint) CC.tuchar) =
       some (.Vint (0#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
 private theorem normalization_frame (le : CC.TempEnv) (v w : CC.Val) :
-    (CC.PTree.set ___a64_stw_tag__2 w (CC.PTree.set _t'509 v le)).get ___a64_mwg_tag =
+    (CC.PTree.set ___a64_stw_tag__2 w (CC.PTree.set _t'505 v le)).get ___a64_mwg_tag =
       le.get ___a64_mwg_tag := by
   rw [CC.PTree.gso ___a64_stw_tag__2 ___a64_mwg_tag _ _ (by decide +kernel),
-    CC.PTree.gso _t'509 ___a64_mwg_tag _ _ (by decide +kernel)]
+    CC.PTree.gso _t'505 ___a64_mwg_tag _ _ (by decide +kernel)]
 private theorem true_value (memory : CC.Mem) :
     CC.Cop.boolVal (.Vint (1#32)) CC.tint memory = some true := rfl
 
@@ -100,9 +100,9 @@ private theorem false_value (memory : CC.Mem) :
     CC.Cop.boolVal (.Vint (0#32)) CC.tint memory = some false := rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  CC.PTree.set _t'512 (CC.Val.Vint (0#32))
+  CC.PTree.set _t'508 (CC.Val.Vint (0#32))
     (CC.PTree.set ___a64_stw_tag__2 (CC.Val.Vint (0#32))
-      (CC.PTree.set _t'509 (CC.Val.Vint (0#32)) le))
+      (CC.PTree.set _t'505 (CC.Val.Vint (0#32)) le))
 
 /-- A reached scalar tag0 skips the complete original tagged unmaterialization
 and payload-write branch after normalizing the scalar tag. The whole heap is preserved. -/
@@ -116,13 +116,13 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
       true_value,tag4,tag10,temp_value,
       tag,CC.PTree.gss,binop_type,temp_type,false_value,ite_true,ite_false,Bool.false_eq_true,resultEnv,eq_self,true_and,and_true,CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
-theorem temp_frame (le : CC.TempEnv) (id : CC.Ident) (different : id ≠ _t'512)
-    (tag : id ≠ ___a64_stw_tag__2) (temporary : id ≠ _t'509) :
+theorem temp_frame (le : CC.TempEnv) (id : CC.Ident) (different : id ≠ _t'508)
+    (tag : id ≠ ___a64_stw_tag__2) (temporary : id ≠ _t'505) :
     (resultEnv le).get id = le.get id := by
   unfold resultEnv
-  rw [CC.PTree.gso _t'512 id _ _ (Ne.symm different),
+  rw [CC.PTree.gso _t'508 id _ _ (Ne.symm different),
     CC.PTree.gso ___a64_stw_tag__2 id _ _ (Ne.symm tag),
-    CC.PTree.gso _t'509 id _ _ (Ne.symm temporary)]
+    CC.PTree.gso _t'505 id _ _ (Ne.symm temporary)]
 
 /-- The same selected word store and original mask/action compose with the
 actual scalar skip, without a payload store, callback purity or final-state premise. -/
