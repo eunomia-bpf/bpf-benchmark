@@ -1,0 +1,47 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+  "source_commit": "77caa26f579465b6a39a5e5f59a423d739b938fe",
+  "B": "/workspaces/kprog-raw/aframe244/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.bpf.o",
+  "B_sha256": "a44992f04ff14eb86e6a103f658e7e74cdca2539f6e6fba3aaea7b94c0471779",
+  "retained_verdict": "refused",
+  "processed": 16777217,
+  "first_refusal_instruction": 19573,
+  "generated_source_line": 45079,
+  "BTF_line_records": 4682,
+  "BTF_line_records_matched": 4492,
+  "source_match": true,
+  "native_comments": [
+    [
+      "0x35f4",
+      "add x8, x8, x15"
+    ],
+    [
+      "0x35f8",
+      "tbz x14, #63, 45f0 <trace_security_mmap_file+0x45f0>"
+    ],
+    [
+      "0x35fc",
+      "mov x16, xzr"
+    ],
+    [
+      "0x3600",
+      "sub w15, w13, #0x1"
+    ]
+  ],
+  "static_counts": {
+    "helper": 93,
+    "main": 35959,
+    "total": 36052
+  },
+  "frames": [
+    464,
+    32
+  ],
+  "candidate_change": "Produce the 20-bit packed value only at a native exit, with no loop-carried result.",
+  "generated_source_records": 4656,
+  "generated_source_all_records_match": false,
+  "frames_32_byte_rounding": 512,
+  "frames_16_byte_rounding": 496,
+  "native_loop_entry": "0x3604",
+  "native_context": "At 0x3600, sub w15, w13, #1 precedes the bounded loop; B19573 is in its copy-call expansion."
+}
