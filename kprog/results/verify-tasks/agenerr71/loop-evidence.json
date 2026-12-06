@@ -1,0 +1,409 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "63d7fd1305dc101e0e323f663976d6c4ec1d8ea3",
+  "B_sha256": "3a70d4e9e12142240c146de6ede2bbf67d1c1ae53cd431e8e55976d3ab6b93b3",
+  "diagnostic_identity": {
+    "diagnostic": true,
+    "indexed_verdict_unchanged": true,
+    "source_commit": "63d7fd1305dc101e0e323f663976d6c4ec1d8ea3",
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+    "log_level": 6,
+    "capacity": 1073741823,
+    "Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "log_bytes": 1073741823
+  },
+  "instructions": [
+    {
+      "B": 21228,
+      "visits": 195,
+      "instruction": "21228: (61) r1 = *(u32 *)(r10 -72)",
+      "mapping": {
+        "B": 21228,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "\tif (ARM64_SIM_L_REG_TAG(ARM64_X12) == ARM64_SIM_TAG_SCALAR) {",
+        "line": 48672,
+        "col": 37
+      },
+      "samples": [
+        "R1=0 R10=fp0 fp-72=mmmm0"
+      ]
+    },
+    {
+      "B": 21233,
+      "visits": 195,
+      "instruction": "21233: (7b) *(u64 *)(r10 -256) = r1",
+      "mapping": {
+        "B": 21231,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "\t\tasm volatile(\"%0 |= 0\" : \"+r\"(__a64_join_value));",
+        "line": 48674,
+        "col": 3
+      },
+      "samples": [
+        "R1=scalar(id=1322111) R10=fp0 fp-256=scalar(id=1322111)",
+        "R1=scalar(id=1322157) R10=fp0 fp-256=scalar(id=1322157)",
+        "R1=scalar(id=1322267) R10=fp0 fp-256=scalar(id=1322267)",
+        "R1=scalar(id=1322409) R10=fp0 fp-256=scalar(id=1322409)",
+        "R1=scalar(id=1323067) R10=fp0 fp-256=scalar(id=1323067)",
+        "R1=scalar(id=1323135) R10=fp0 fp-256=scalar(id=1323135)",
+        "R1=scalar(id=1323382) R10=fp0 fp-256=scalar(id=1323382)",
+        "R1=scalar(id=1323424) R10=fp0 fp-256=scalar(id=1323424)",
+        "R1=scalar(id=1323717) R10=fp0 fp-256=scalar(id=1323717)",
+        "R1=scalar(id=1324564) R10=fp0 fp-256=scalar(id=1324564)",
+        "R1=scalar(id=1324783) R10=fp0 fp-256=scalar(id=1324783)",
+        "R1=scalar(id=1325086) R10=fp0 fp-256=scalar(id=1325086)"
+      ]
+    },
+    {
+      "B": 21300,
+      "visits": 0,
+      "instruction": null,
+      "mapping": {
+        "B": 21295,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 8ULL);",
+        "line": 48823,
+        "col": 2
+      },
+      "samples": []
+    },
+    {
+      "B": 21320,
+      "visits": 380,
+      "instruction": "21320: (7b) *(u64 *)(r10 -224) = r9",
+      "mapping": {
+        "B": 21318,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X13, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_AND, ARM64_MOD_NONE, 0), 4095ULL);",
+        "line": 49049,
+        "col": 2
+      },
+      "samples": [
+        "R9=scalar(id=1321968,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1321968,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R9=scalar(id=1322119,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322119,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R9=scalar(id=1322151,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322151,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R9=scalar(id=1322164,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322164,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R9=scalar(id=1322192,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322192,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R9=scalar(id=1322274,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322274,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R9=scalar(id=1322328,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322328,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R9=scalar(id=1322417,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322417,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R9=scalar(id=1322422,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322422,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R9=scalar(id=1322424,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322424,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R9=scalar(id=1323074,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1323074,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R9=scalar(id=1323104,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1323104,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+      ]
+    },
+    {
+      "B": 21330,
+      "visits": 173,
+      "instruction": "21330: (1c) w2 -= w1",
+      "mapping": {
+        "B": 21329,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X8, (__a64_capacity - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13)) & 16383U, ARM64_WIDTH_32); }",
+        "line": 49090,
+        "col": 1
+      },
+      "samples": [
+        "R1=scalar(id=1322119,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=scalar(smin=0,smax=umax=0xffffffff,smin32=-4095,smax32=16382,var_off=(0x0; 0xffffffff))",
+        "R1=scalar(id=1322164,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=scalar(smin=0,smax=umax=0xffffffff,smin32=-4095,smax32=16382,var_off=(0x0; 0xffffffff))",
+        "R1=scalar(id=1322274,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=scalar(smin=0,smax=umax=0xffffffff,smin32=-4095,smax32=16382,var_off=(0x0; 0xffffffff))",
+        "R1=scalar(id=1322417,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=scalar(smin=umin=smin32=umin32=4097,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff))",
+        "R1=scalar(id=1323074,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=scalar(smin=umin=smin32=umin32=4097,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff))",
+        "R1=1 R2=scalar(id=1323108-1,smin=umin=smin32=umin32=8191,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff))",
+        "R1=scalar(id=1323142,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=scalar(smin=0,smax=umax=0xffffffff,smin32=-4095,smax32=16382,var_off=(0x0; 0xffffffff))",
+        "R1=scalar(id=1323390,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=scalar(smin=umin=smin32=umin32=8193,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))",
+        "R1=scalar(id=1323431,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=scalar(smin=umin=smin32=umin32=8193,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))",
+        "R1=scalar(id=1323724,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=scalar(smin=umin=umin32=0xfffff001,smax=umax=0xffffffff,smin32=-4095,smax32=-1,var_off=(0xfffff000; 0xfff))",
+        "R1=scalar(id=1324570,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=scalar(smin=umin=umin32=0xfffff001,smax=umax=0xffffffff,smin32=-4095,smax32=-1,var_off=(0xfffff000; 0xfff))",
+        "R1=scalar(id=1324790,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=scalar(smin=0,smax=umax=0xffffffff,smin32=-4095,smax32=16382,var_off=(0x0; 0xffffffff))"
+      ]
+    },
+    {
+      "B": 21345,
+      "visits": 224,
+      "instruction": "21345: (61) r9 = *(u32 *)(r0 +0)",
+      "mapping": {
+        "B": 21345,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "        bpf_for(__a64_copy_iter, 0, 4094) {",
+        "line": 49155,
+        "col": 9
+      },
+      "samples": [
+        "R0=rdonly_mem(id=1320021,ref_obj_id=1320020,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1320020",
+        "R0=rdonly_mem(id=1321957,ref_obj_id=1320020,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1320020",
+        "R0=rdonly_mem(id=1322123,ref_obj_id=1322122,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1322122",
+        "R0=rdonly_mem(id=1322140,ref_obj_id=1322122,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1322122",
+        "R0=rdonly_mem(id=1322168,ref_obj_id=1322167,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1322167",
+        "R0=rdonly_mem(id=1322182,ref_obj_id=1322167,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1322167",
+        "R0=rdonly_mem(id=1322278,ref_obj_id=1322277,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1322277",
+        "R0=rdonly_mem(id=1322317,ref_obj_id=1322277,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1322277",
+        "R0=rdonly_mem(id=1323078,ref_obj_id=1323077,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1323077",
+        "R0=rdonly_mem(id=1323094,ref_obj_id=1323077,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1323077",
+        "R0=rdonly_mem(id=1323146,ref_obj_id=1323145,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1323145",
+        "R0=rdonly_mem(id=1323181,ref_obj_id=1323145,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1323145"
+      ]
+    },
+    {
+      "B": 21352,
+      "visits": 218,
+      "instruction": "21352: (a5) if r2 < 0x1000 goto pc+11",
+      "mapping": {
+        "B": 21349,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X18, ARM64_X14, ARM64_X16, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 49163,
+        "col": 13
+      },
+      "samples": [
+        "R2=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1320020",
+        "R2=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1322122",
+        "R2=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1322167",
+        "R2=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1322277",
+        "R2=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1323077",
+        "R2=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1323145",
+        "R2=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1323725",
+        "R2=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1324571",
+        "R2=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1324793",
+        "R2=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1325096",
+        "R2=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1325397",
+        "R2=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1325578"
+      ]
+    },
+    {
+      "B": 21364,
+      "visits": 262,
+      "instruction": "21364: (79) r2 = *(u64 *)(r10 -40)",
+      "mapping": {
+        "B": 21364,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X18, ARM64_X16, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 49165,
+        "col": 13
+      },
+      "samples": [
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1320020",
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1322122",
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1322167",
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1322277",
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff)) refs=1323077",
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1323145",
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff)) refs=1323725",
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff)) refs=1324571",
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1324793",
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1325096",
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1325397",
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1325578"
+      ]
+    },
+    {
+      "B": 21368,
+      "visits": 248,
+      "instruction": "21368: (55) if r1 != 0x0 goto pc+6",
+      "mapping": {
+        "B": 21368,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "            if (ARM64_SIM_L_EVAL_COND(ARM64_COND_EQ)) goto arm64_l_3cac;",
+        "line": 49167,
+        "col": 17
+      },
+      "samples": [
+        "R1=0 refs=1320020",
+        "R1=0 refs=1322122",
+        "R1=0 refs=1322167",
+        "R1=0 refs=1322277",
+        "R1=0 refs=1323077",
+        "R1=0 refs=1323145",
+        "R1=0 refs=1323725",
+        "R1=0 refs=1324571",
+        "R1=0 refs=1324793",
+        "R1=0 refs=1325096",
+        "R1=0 refs=1325397",
+        "R1=0 refs=1325578"
+      ]
+    },
+    {
+      "B": 21375,
+      "visits": 333,
+      "instruction": "21375: (bf) r1 = r10",
+      "mapping": {
+        "B": 21370,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "        bpf_for(__a64_copy_iter, 0, 4094) {",
+        "line": 49155,
+        "col": 9
+      },
+      "samples": [
+        "R1=fp0 R10=fp0 refs=1320020",
+        "R1=fp0 R10=fp0 refs=1322122",
+        "R1=fp0 R10=fp0 refs=1322167",
+        "R1=fp0 R10=fp0 refs=1322277",
+        "R1=fp0 R10=fp0 refs=1323077",
+        "R1=fp0 R10=fp0 refs=1323145",
+        "R1=fp0 R10=fp0 refs=1323725",
+        "R1=fp0 R10=fp0 refs=1324571",
+        "R1=fp0 R10=fp0 refs=1324793",
+        "R1=fp0 R10=fp0 refs=1325096",
+        "R1=fp0 R10=fp0 refs=1325397",
+        "R1=fp0 R10=fp0 refs=1325578"
+      ]
+    },
+    {
+      "B": 21378,
+      "visits": 447,
+      "instruction": "21378: (55) if r0 != 0x0 goto pc-34",
+      "mapping": {
+        "B": 21370,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "        bpf_for(__a64_copy_iter, 0, 4094) {",
+        "line": 49155,
+        "col": 9
+      },
+      "samples": [
+        "R0=rdonly_mem(id=1320021,ref_obj_id=1320020,sz=4) refs=1320020",
+        "R0=rdonly_mem(id=1321957,ref_obj_id=1320020,sz=4) refs=1320020",
+        "R0=rdonly_mem(id=1322123,ref_obj_id=1322122,sz=4) refs=1322122",
+        "R0=rdonly_mem(id=1322140,ref_obj_id=1322122,sz=4) refs=1322122",
+        "R0=rdonly_mem(id=1322168,ref_obj_id=1322167,sz=4) refs=1322167",
+        "R0=rdonly_mem(id=1322182,ref_obj_id=1322167,sz=4) refs=1322167",
+        "R0=rdonly_mem(id=1322278,ref_obj_id=1322277,sz=4) refs=1322277",
+        "R0=rdonly_mem(id=1322317,ref_obj_id=1322277,sz=4) refs=1322277",
+        "R0=rdonly_mem(id=1323078,ref_obj_id=1323077,sz=4) refs=1323077",
+        "R0=rdonly_mem(id=1323094,ref_obj_id=1323077,sz=4) refs=1323077",
+        "R0=rdonly_mem(id=1323146,ref_obj_id=1323145,sz=4) refs=1323145",
+        "R0=rdonly_mem(id=1323181,ref_obj_id=1323145,sz=4) refs=1323145"
+      ]
+    },
+    {
+      "B": 21379,
+      "visits": 671,
+      "instruction": "21379: (bf) r1 = r10",
+      "mapping": {
+        "B": 21370,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "        bpf_for(__a64_copy_iter, 0, 4094) {",
+        "line": 49155,
+        "col": 9
+      },
+      "samples": [
+        "R1=fp0 R10=fp0 refs=1320020",
+        "R1=fp0 R10=fp0 refs=1322122",
+        "R1=fp0 R10=fp0 refs=1322167",
+        "R1=fp0 R10=fp0 refs=1322277",
+        "R1=fp0 R10=fp0 refs=1323077",
+        "R1=fp0 R10=fp0 refs=1323145",
+        "R1=fp0 R10=fp0 refs=1323725",
+        "R1=fp0 R10=fp0 refs=1324571",
+        "R1=fp0 R10=fp0 refs=1324793",
+        "R1=fp0 R10=fp0 refs=1325096",
+        "R1=fp0 R10=fp0 refs=1325397",
+        "R1=fp0 R10=fp0 refs=1325578"
+      ]
+    },
+    {
+      "B": 21381,
+      "visits": 671,
+      "instruction": "21381: (85) call bpf_iter_num_destroy#69612",
+      "mapping": {
+        "B": 21370,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "        bpf_for(__a64_copy_iter, 0, 4094) {",
+        "line": 49155,
+        "col": 9
+      },
+      "samples": []
+    },
+    {
+      "B": 21382,
+      "visits": 671,
+      "instruction": "21382: (79) r2 = *(u64 *)(r10 -40)",
+      "mapping": {
+        "B": 21370,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "        bpf_for(__a64_copy_iter, 0, 4094) {",
+        "line": 49155,
+        "col": 9
+      },
+      "samples": [
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff))",
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+        "R2=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff)) R10=fp0 fp-40=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))"
+      ]
+    },
+    {
+      "B": 21385,
+      "visits": 671,
+      "instruction": "21385: (73) *(u8 *)(r2 +0) = r1",
+      "mapping": {
+        "B": 21383,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 49379,
+        "col": 2
+      },
+      "samples": [
+        "R1=0 R2=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))",
+        "R1=0 R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))",
+        "R1=0 R2=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))",
+        "R1=0 R2=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))",
+        "R1=0 R2=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))",
+        "R1=0 R2=map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=20476,var_off=(0x0; 0x7fff))"
+      ]
+    },
+    {
+      "B": 21386,
+      "visits": 319,
+      "instruction": "21386: (79) r1 = *(u64 *)(r10 -224)",
+      "mapping": {
+        "B": 21386,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "\t\t__u64 __a64_join_lhs = (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+        "line": 49396,
+        "col": 26
+      },
+      "samples": [
+        "R1=scalar(id=1321950,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1321950,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+        "R1=scalar(id=1320017,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1320017,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R1=scalar(id=1322119,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322119,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R1=scalar(id=1322133,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322133,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+        "R1=scalar(id=1322119,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322119,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R1=scalar(id=1322164,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322164,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R1=scalar(id=1322176,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322176,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+        "R1=scalar(id=1322164,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322164,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R1=scalar(id=1322274,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322274,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R1=scalar(id=1322310,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322310,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+        "R1=scalar(id=1322274,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1322274,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+        "R1=scalar(id=1323074,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-224=scalar(id=1323074,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+      ]
+    },
+    {
+      "B": 21815,
+      "visits": 505,
+      "instruction": "21815: (bf) r1 = r10",
+      "mapping": {
+        "B": 21806,
+        "file": "/var/tmp/kprog-tmp/agenerr69/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-930d8f4b950eb0ad83b6afcf9c2fdc23f3fb82fd4cb0ee2887e12a6cd1bb1b88-hgd2ayc7/generated/trusted_arm64.bpf.c",
+        "text": "        bpf_for(__a64_copy_iter, 0, 4094) {",
+        "line": 49971,
+        "col": 9
+      },
+      "samples": [
+        "R1=fp0 R10=fp0 refs=1320044",
+        "R1=fp0 R10=fp0 refs=1321993",
+        "R1=fp0 R10=fp0 refs=1322046",
+        "R1=fp0 R10=fp0 refs=1322295",
+        "R1=fp0 R10=fp0 refs=1322358",
+        "R1=fp0 R10=fp0 refs=1323163",
+        "R1=fp0 R10=fp0 refs=1323759",
+        "R1=fp0 R10=fp0 refs=1324547",
+        "R1=fp0 R10=fp0 refs=1324811",
+        "R1=fp0 R10=fp0 refs=1325450",
+        "R1=fp0 R10=fp0 refs=1325502",
+        "R1=fp0 R10=fp0 refs=1325749"
+      ]
+    }
+  ]
+}

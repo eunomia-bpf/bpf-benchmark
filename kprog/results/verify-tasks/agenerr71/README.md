@@ -1,0 +1,9 @@
+# Tracee live copy-bound normalization
+
+The existing diagnostic of B at 63d7fd1305 is complete. Its identity matches the retained source and verifier binary. `instruction-evidence.json` preserves the histogram and BTF mapping; `loop-evidence.json` records selected loop-body states. Counts cover the retained diagnostic records. B21347 shows the live bound related to the spilled source length; B21379-B21385 is the largest retained visit region, with 671 records per instruction. These measurements identify the target region and preserve the processing-limit refusal with its original B.
+
+Candidate c5da14efe2 restores predecessor 63d7fd1305 as b9ee3c03b2 and adds an OR-zero scalar normalization of the live bound before the constant-endpoint iterator. This is an identity on every bound value. The native equality exit, first-zero exit, per-byte recovered loads, stores, registers and flags are retained. Design sentence: `simulator 在编译期针对这份数据做特化。逐指令 handler 内部的内存访问走普通 BPF 指针类型。` The evidence row is in the candidate freeze-open.tsv. Focused checks pass for 2,826 native exit/register cases and four emitter maxima.
+
+One generation of post-xKDiTz is running from the task worktree, with the 6 GiB limit confined to generation. The completion pipeline compares against retained B, claims before loading, reuses retained verdicts, and starts one changed-B Spark guest load when reserved. Its collector records that result before landing or saving/dropping. The two accepted named requests retain their verdicts without generation or reload. Current named Tracee counts are 2/3 retained accepted before and after; the changed candidate verdict remains pending. Full application totals remain with the census.
+
+`result.md` gives the running PIDs, expected output paths, estimated finish and exact continuation. No timing or paper work was performed.
