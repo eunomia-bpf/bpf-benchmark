@@ -1,0 +1,1052 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "source_commit": "334bc791b2f8b8341658e5397dd199238af77f3f",
+    "verdict": "refused",
+    "processed": 16777217,
+    "first_refusal_B": 151926,
+    "P": "0xb64",
+    "native_operation": "bpf_probe_read_user",
+    "generated_source_line": 8487,
+    "generated_source": "ARM64_SIM_BPF_CALL_bpf_probe_read_user();",
+    "first_refusal_instruction": "151926: (5f) r1 &= r2",
+    "logged_visits_at_first_refusal": 71,
+    "observed_region": [
+      {
+        "B": 151866,
+        "logged_visits": 71,
+        "instruction": "151866: (67) r2 <<= 32"
+      },
+      {
+        "B": 151867,
+        "logged_visits": 71,
+        "instruction": "151867: (77) r2 >>= 32"
+      },
+      {
+        "B": 151868,
+        "logged_visits": 71,
+        "instruction": "151868: (bf) r3 = r4"
+      },
+      {
+        "B": 151869,
+        "logged_visits": 71,
+        "instruction": "151869: (85) call bpf_probe_read_user#112"
+      },
+      {
+        "B": 151870,
+        "logged_visits": 71,
+        "instruction": "151870: (b7) r1 = 0"
+      },
+      {
+        "B": 151871,
+        "logged_visits": 1562,
+        "instruction": "151871: (18) r2 = 0xffff0000c2bc8930"
+      },
+      {
+        "B": 151873,
+        "logged_visits": 1562,
+        "instruction": "151873: (0f) r2 += r1"
+      },
+      {
+        "B": 151874,
+        "logged_visits": 1562,
+        "instruction": "151874: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151875,
+        "logged_visits": 1562,
+        "instruction": "151875: (73) *(u8 *)(r2 +0) = r3"
+      },
+      {
+        "B": 151876,
+        "logged_visits": 1562,
+        "instruction": "151876: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151877,
+        "logged_visits": 1562,
+        "instruction": "151877: (73) *(u8 *)(r2 +1) = r3"
+      },
+      {
+        "B": 151878,
+        "logged_visits": 1562,
+        "instruction": "151878: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151879,
+        "logged_visits": 1562,
+        "instruction": "151879: (73) *(u8 *)(r2 +2) = r3"
+      },
+      {
+        "B": 151880,
+        "logged_visits": 1562,
+        "instruction": "151880: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151881,
+        "logged_visits": 1562,
+        "instruction": "151881: (73) *(u8 *)(r2 +3) = r3"
+      },
+      {
+        "B": 151882,
+        "logged_visits": 1562,
+        "instruction": "151882: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151883,
+        "logged_visits": 1562,
+        "instruction": "151883: (73) *(u8 *)(r2 +4) = r3"
+      },
+      {
+        "B": 151884,
+        "logged_visits": 1562,
+        "instruction": "151884: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151885,
+        "logged_visits": 1562,
+        "instruction": "151885: (73) *(u8 *)(r2 +5) = r3"
+      },
+      {
+        "B": 151886,
+        "logged_visits": 1562,
+        "instruction": "151886: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151887,
+        "logged_visits": 1562,
+        "instruction": "151887: (73) *(u8 *)(r2 +6) = r3"
+      },
+      {
+        "B": 151888,
+        "logged_visits": 1562,
+        "instruction": "151888: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151889,
+        "logged_visits": 1562,
+        "instruction": "151889: (73) *(u8 *)(r2 +7) = r3"
+      },
+      {
+        "B": 151890,
+        "logged_visits": 1562,
+        "instruction": "151890: (07) r1 += 8"
+      },
+      {
+        "B": 151891,
+        "logged_visits": 1562,
+        "instruction": "151891: (55) if r1 != 0xb0 goto pc-21"
+      },
+      {
+        "B": 151892,
+        "logged_visits": 71,
+        "instruction": "151892: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151893,
+        "logged_visits": 71,
+        "instruction": "151893: (57) r1 &= -16"
+      },
+      {
+        "B": 151894,
+        "logged_visits": 71,
+        "instruction": "151894: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151895,
+        "logged_visits": 71,
+        "instruction": "151895: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151896,
+        "logged_visits": 71,
+        "instruction": "151896: (57) r1 &= -241"
+      },
+      {
+        "B": 151897,
+        "logged_visits": 71,
+        "instruction": "151897: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151898,
+        "logged_visits": 71,
+        "instruction": "151898: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151899,
+        "logged_visits": 71,
+        "instruction": "151899: (57) r1 &= -3841"
+      },
+      {
+        "B": 151900,
+        "logged_visits": 71,
+        "instruction": "151900: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151901,
+        "logged_visits": 71,
+        "instruction": "151901: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151902,
+        "logged_visits": 71,
+        "instruction": "151902: (57) r1 &= -61441"
+      },
+      {
+        "B": 151903,
+        "logged_visits": 71,
+        "instruction": "151903: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151904,
+        "logged_visits": 71,
+        "instruction": "151904: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151905,
+        "logged_visits": 71,
+        "instruction": "151905: (57) r1 &= -983041"
+      },
+      {
+        "B": 151906,
+        "logged_visits": 71,
+        "instruction": "151906: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151907,
+        "logged_visits": 71,
+        "instruction": "151907: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151908,
+        "logged_visits": 71,
+        "instruction": "151908: (57) r1 &= -15728641"
+      },
+      {
+        "B": 151909,
+        "logged_visits": 71,
+        "instruction": "151909: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151910,
+        "logged_visits": 71,
+        "instruction": "151910: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151911,
+        "logged_visits": 71,
+        "instruction": "151911: (57) r1 &= -251658241"
+      },
+      {
+        "B": 151912,
+        "logged_visits": 71,
+        "instruction": "151912: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151913,
+        "logged_visits": 71,
+        "instruction": "151913: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151914,
+        "logged_visits": 71,
+        "instruction": "151914: (18) r2 = 0xffffffff0fffffff"
+      },
+      {
+        "B": 151916,
+        "logged_visits": 71,
+        "instruction": "151916: (5f) r1 &= r2"
+      },
+      {
+        "B": 151917,
+        "logged_visits": 71,
+        "instruction": "151917: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151918,
+        "logged_visits": 71,
+        "instruction": "151918: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151919,
+        "logged_visits": 71,
+        "instruction": "151919: (18) r2 = 0xfffffff0ffffffff"
+      },
+      {
+        "B": 151921,
+        "logged_visits": 71,
+        "instruction": "151921: (5f) r1 &= r2"
+      },
+      {
+        "B": 151922,
+        "logged_visits": 71,
+        "instruction": "151922: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151923,
+        "logged_visits": 71,
+        "instruction": "151923: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151924,
+        "logged_visits": 71,
+        "instruction": "151924: (18) r2 = 0xffffff0fffffffff"
+      },
+      {
+        "B": 151926,
+        "logged_visits": 71,
+        "instruction": "151926: (5f) r1 &= r2"
+      },
+      {
+        "B": 151927,
+        "logged_visits": 70,
+        "instruction": "151927: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151928,
+        "logged_visits": 70,
+        "instruction": "151928: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151929,
+        "logged_visits": 70,
+        "instruction": "151929: (18) r2 = 0xfffff0ffffffffff"
+      },
+      {
+        "B": 151931,
+        "logged_visits": 70,
+        "instruction": "151931: (5f) r1 &= r2"
+      },
+      {
+        "B": 151932,
+        "logged_visits": 70,
+        "instruction": "151932: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151933,
+        "logged_visits": 70,
+        "instruction": "151933: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151934,
+        "logged_visits": 70,
+        "instruction": "151934: (18) r2 = 0xffff0fffffffffff"
+      },
+      {
+        "B": 151936,
+        "logged_visits": 70,
+        "instruction": "151936: (5f) r1 &= r2"
+      },
+      {
+        "B": 151937,
+        "logged_visits": 70,
+        "instruction": "151937: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151938,
+        "logged_visits": 70,
+        "instruction": "151938: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151939,
+        "logged_visits": 70,
+        "instruction": "151939: (18) r2 = 0xfff0ffffffffffff"
+      },
+      {
+        "B": 151941,
+        "logged_visits": 70,
+        "instruction": "151941: (5f) r1 &= r2"
+      },
+      {
+        "B": 151942,
+        "logged_visits": 70,
+        "instruction": "151942: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151943,
+        "logged_visits": 70,
+        "instruction": "151943: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151944,
+        "logged_visits": 70,
+        "instruction": "151944: (18) r2 = 0xff0fffffffffffff"
+      },
+      {
+        "B": 151946,
+        "logged_visits": 70,
+        "instruction": "151946: (5f) r1 &= r2"
+      },
+      {
+        "B": 151947,
+        "logged_visits": 70,
+        "instruction": "151947: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151948,
+        "logged_visits": 70,
+        "instruction": "151948: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151949,
+        "logged_visits": 70,
+        "instruction": "151949: (18) r2 = 0xf0ffffffffffffff"
+      },
+      {
+        "B": 151951,
+        "logged_visits": 70,
+        "instruction": "151951: (5f) r1 &= r2"
+      },
+      {
+        "B": 151952,
+        "logged_visits": 70,
+        "instruction": "151952: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151953,
+        "logged_visits": 70,
+        "instruction": "151953: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151954,
+        "logged_visits": 70,
+        "instruction": "151954: (18) r2 = 0xfffffffffffffff"
+      },
+      {
+        "B": 151956,
+        "logged_visits": 70,
+        "instruction": "151956: (5f) r1 &= r2"
+      },
+      {
+        "B": 151957,
+        "logged_visits": 70,
+        "instruction": "151957: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151958,
+        "logged_visits": 70,
+        "instruction": "151958: (79) r1 = *(u64 *)(r10 -200)"
+      },
+      {
+        "B": 151959,
+        "logged_visits": 70,
+        "instruction": "151959: (57) r1 &= -16"
+      },
+      {
+        "B": 151960,
+        "logged_visits": 70,
+        "instruction": "151960: (7b) *(u64 *)(r10 -200) = r1"
+      },
+      {
+        "B": 151961,
+        "logged_visits": 70,
+        "instruction": "151961: (79) r1 = *(u64 *)(r10 -200)"
+      },
+      {
+        "B": 151962,
+        "logged_visits": 70,
+        "instruction": "151962: (57) r1 &= -241"
+      },
+      {
+        "B": 151963,
+        "logged_visits": 70,
+        "instruction": "151963: (7b) *(u64 *)(r10 -200) = r1"
+      },
+      {
+        "B": 151964,
+        "logged_visits": 70,
+        "instruction": "151964: (79) r1 = *(u64 *)(r10 -200)"
+      },
+      {
+        "B": 151965,
+        "logged_visits": 70,
+        "instruction": "151965: (57) r1 &= -3841"
+      },
+      {
+        "B": 151966,
+        "logged_visits": 70,
+        "instruction": "151966: (7b) *(u64 *)(r10 -200) = r1"
+      },
+      {
+        "B": 151967,
+        "logged_visits": 70,
+        "instruction": "151967: (79) r1 = *(u64 *)(r10 -200)"
+      },
+      {
+        "B": 151968,
+        "logged_visits": 70,
+        "instruction": "151968: (57) r1 &= -61441"
+      },
+      {
+        "B": 151969,
+        "logged_visits": 70,
+        "instruction": "151969: (7b) *(u64 *)(r10 -200) = r1"
+      },
+      {
+        "B": 151970,
+        "logged_visits": 70,
+        "instruction": "151970: (79) r1 = *(u64 *)(r10 -200)"
+      },
+      {
+        "B": 151971,
+        "logged_visits": 70,
+        "instruction": "151971: (57) r1 &= -983041"
+      },
+      {
+        "B": 151972,
+        "logged_visits": 70,
+        "instruction": "151972: (7b) *(u64 *)(r10 -200) = r1"
+      },
+      {
+        "B": 151973,
+        "logged_visits": 70,
+        "instruction": "151973: (79) r1 = *(u64 *)(r10 -200)"
+      },
+      {
+        "B": 151974,
+        "logged_visits": 70,
+        "instruction": "151974: (57) r1 &= -15728641"
+      },
+      {
+        "B": 151975,
+        "logged_visits": 70,
+        "instruction": "151975: (7b) *(u64 *)(r10 -200) = r1"
+      },
+      {
+        "B": 151976,
+        "logged_visits": 70,
+        "instruction": "151976: (18) r0 = 0xffff0000c2bc8930"
+      },
+      {
+        "B": 151978,
+        "logged_visits": 70,
+        "instruction": "151978: (61) r3 = *(u32 *)(r10 -136)"
+      }
+    ]
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "source_commit": "334bc791b2f8b8341658e5397dd199238af77f3f",
+    "verdict": "refused",
+    "processed": 16777217,
+    "first_refusal_B": 151926,
+    "P": "0xb64",
+    "native_operation": "bpf_probe_read_user",
+    "generated_source_line": 8487,
+    "generated_source": "ARM64_SIM_BPF_CALL_bpf_probe_read_user();",
+    "first_refusal_instruction": "151926: (5f) r1 &= r2",
+    "logged_visits_at_first_refusal": 71,
+    "observed_region": [
+      {
+        "B": 151866,
+        "logged_visits": 71,
+        "instruction": "151866: (67) r2 <<= 32"
+      },
+      {
+        "B": 151867,
+        "logged_visits": 71,
+        "instruction": "151867: (77) r2 >>= 32"
+      },
+      {
+        "B": 151868,
+        "logged_visits": 71,
+        "instruction": "151868: (bf) r3 = r4"
+      },
+      {
+        "B": 151869,
+        "logged_visits": 71,
+        "instruction": "151869: (85) call bpf_probe_read_user#112"
+      },
+      {
+        "B": 151870,
+        "logged_visits": 71,
+        "instruction": "151870: (b7) r1 = 0"
+      },
+      {
+        "B": 151871,
+        "logged_visits": 1562,
+        "instruction": "151871: (18) r2 = 0xffff0000c249a930"
+      },
+      {
+        "B": 151873,
+        "logged_visits": 1562,
+        "instruction": "151873: (0f) r2 += r1"
+      },
+      {
+        "B": 151874,
+        "logged_visits": 1562,
+        "instruction": "151874: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151875,
+        "logged_visits": 1562,
+        "instruction": "151875: (73) *(u8 *)(r2 +0) = r3"
+      },
+      {
+        "B": 151876,
+        "logged_visits": 1562,
+        "instruction": "151876: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151877,
+        "logged_visits": 1562,
+        "instruction": "151877: (73) *(u8 *)(r2 +1) = r3"
+      },
+      {
+        "B": 151878,
+        "logged_visits": 1562,
+        "instruction": "151878: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151879,
+        "logged_visits": 1562,
+        "instruction": "151879: (73) *(u8 *)(r2 +2) = r3"
+      },
+      {
+        "B": 151880,
+        "logged_visits": 1562,
+        "instruction": "151880: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151881,
+        "logged_visits": 1562,
+        "instruction": "151881: (73) *(u8 *)(r2 +3) = r3"
+      },
+      {
+        "B": 151882,
+        "logged_visits": 1562,
+        "instruction": "151882: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151883,
+        "logged_visits": 1562,
+        "instruction": "151883: (73) *(u8 *)(r2 +4) = r3"
+      },
+      {
+        "B": 151884,
+        "logged_visits": 1562,
+        "instruction": "151884: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151885,
+        "logged_visits": 1562,
+        "instruction": "151885: (73) *(u8 *)(r2 +5) = r3"
+      },
+      {
+        "B": 151886,
+        "logged_visits": 1562,
+        "instruction": "151886: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151887,
+        "logged_visits": 1562,
+        "instruction": "151887: (73) *(u8 *)(r2 +6) = r3"
+      },
+      {
+        "B": 151888,
+        "logged_visits": 1562,
+        "instruction": "151888: (79) r3 = *(u64 *)(r7 +0)"
+      },
+      {
+        "B": 151889,
+        "logged_visits": 1562,
+        "instruction": "151889: (73) *(u8 *)(r2 +7) = r3"
+      },
+      {
+        "B": 151890,
+        "logged_visits": 1562,
+        "instruction": "151890: (07) r1 += 8"
+      },
+      {
+        "B": 151891,
+        "logged_visits": 1562,
+        "instruction": "151891: (55) if r1 != 0xb0 goto pc-21"
+      },
+      {
+        "B": 151892,
+        "logged_visits": 71,
+        "instruction": "151892: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151893,
+        "logged_visits": 71,
+        "instruction": "151893: (57) r1 &= -16"
+      },
+      {
+        "B": 151894,
+        "logged_visits": 71,
+        "instruction": "151894: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151895,
+        "logged_visits": 71,
+        "instruction": "151895: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151896,
+        "logged_visits": 71,
+        "instruction": "151896: (57) r1 &= -241"
+      },
+      {
+        "B": 151897,
+        "logged_visits": 71,
+        "instruction": "151897: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151898,
+        "logged_visits": 71,
+        "instruction": "151898: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151899,
+        "logged_visits": 71,
+        "instruction": "151899: (57) r1 &= -3841"
+      },
+      {
+        "B": 151900,
+        "logged_visits": 71,
+        "instruction": "151900: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151901,
+        "logged_visits": 71,
+        "instruction": "151901: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151902,
+        "logged_visits": 71,
+        "instruction": "151902: (57) r1 &= -61441"
+      },
+      {
+        "B": 151903,
+        "logged_visits": 71,
+        "instruction": "151903: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151904,
+        "logged_visits": 71,
+        "instruction": "151904: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151905,
+        "logged_visits": 71,
+        "instruction": "151905: (57) r1 &= -983041"
+      },
+      {
+        "B": 151906,
+        "logged_visits": 71,
+        "instruction": "151906: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151907,
+        "logged_visits": 71,
+        "instruction": "151907: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151908,
+        "logged_visits": 71,
+        "instruction": "151908: (57) r1 &= -15728641"
+      },
+      {
+        "B": 151909,
+        "logged_visits": 71,
+        "instruction": "151909: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151910,
+        "logged_visits": 71,
+        "instruction": "151910: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151911,
+        "logged_visits": 71,
+        "instruction": "151911: (57) r1 &= -251658241"
+      },
+      {
+        "B": 151912,
+        "logged_visits": 71,
+        "instruction": "151912: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151913,
+        "logged_visits": 71,
+        "instruction": "151913: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151914,
+        "logged_visits": 71,
+        "instruction": "151914: (18) r2 = 0xffffffff0fffffff"
+      },
+      {
+        "B": 151916,
+        "logged_visits": 71,
+        "instruction": "151916: (5f) r1 &= r2"
+      },
+      {
+        "B": 151917,
+        "logged_visits": 71,
+        "instruction": "151917: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151918,
+        "logged_visits": 71,
+        "instruction": "151918: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151919,
+        "logged_visits": 71,
+        "instruction": "151919: (18) r2 = 0xfffffff0ffffffff"
+      },
+      {
+        "B": 151921,
+        "logged_visits": 71,
+        "instruction": "151921: (5f) r1 &= r2"
+      },
+      {
+        "B": 151922,
+        "logged_visits": 71,
+        "instruction": "151922: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151923,
+        "logged_visits": 71,
+        "instruction": "151923: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151924,
+        "logged_visits": 71,
+        "instruction": "151924: (18) r2 = 0xffffff0fffffffff"
+      },
+      {
+        "B": 151926,
+        "logged_visits": 71,
+        "instruction": "151926: (5f) r1 &= r2"
+      },
+      {
+        "B": 151927,
+        "logged_visits": 70,
+        "instruction": "151927: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151928,
+        "logged_visits": 70,
+        "instruction": "151928: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151929,
+        "logged_visits": 70,
+        "instruction": "151929: (18) r2 = 0xfffff0ffffffffff"
+      },
+      {
+        "B": 151931,
+        "logged_visits": 70,
+        "instruction": "151931: (5f) r1 &= r2"
+      },
+      {
+        "B": 151932,
+        "logged_visits": 70,
+        "instruction": "151932: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151933,
+        "logged_visits": 70,
+        "instruction": "151933: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151934,
+        "logged_visits": 70,
+        "instruction": "151934: (18) r2 = 0xffff0fffffffffff"
+      },
+      {
+        "B": 151936,
+        "logged_visits": 70,
+        "instruction": "151936: (5f) r1 &= r2"
+      },
+      {
+        "B": 151937,
+        "logged_visits": 70,
+        "instruction": "151937: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151938,
+        "logged_visits": 70,
+        "instruction": "151938: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151939,
+        "logged_visits": 70,
+        "instruction": "151939: (18) r2 = 0xfff0ffffffffffff"
+      },
+      {
+        "B": 151941,
+        "logged_visits": 70,
+        "instruction": "151941: (5f) r1 &= r2"
+      },
+      {
+        "B": 151942,
+        "logged_visits": 70,
+        "instruction": "151942: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151943,
+        "logged_visits": 70,
+        "instruction": "151943: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151944,
+        "logged_visits": 70,
+        "instruction": "151944: (18) r2 = 0xff0fffffffffffff"
+      },
+      {
+        "B": 151946,
+        "logged_visits": 70,
+        "instruction": "151946: (5f) r1 &= r2"
+      },
+      {
+        "B": 151947,
+        "logged_visits": 70,
+        "instruction": "151947: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151948,
+        "logged_visits": 70,
+        "instruction": "151948: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151949,
+        "logged_visits": 70,
+        "instruction": "151949: (18) r2 = 0xf0ffffffffffffff"
+      },
+      {
+        "B": 151951,
+        "logged_visits": 70,
+        "instruction": "151951: (5f) r1 &= r2"
+      },
+      {
+        "B": 151952,
+        "logged_visits": 70,
+        "instruction": "151952: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151953,
+        "logged_visits": 70,
+        "instruction": "151953: (79) r1 = *(u64 *)(r10 -208)"
+      },
+      {
+        "B": 151954,
+        "logged_visits": 70,
+        "instruction": "151954: (18) r2 = 0xfffffffffffffff"
+      },
+      {
+        "B": 151956,
+        "logged_visits": 70,
+        "instruction": "151956: (5f) r1 &= r2"
+      },
+      {
+        "B": 151957,
+        "logged_visits": 70,
+        "instruction": "151957: (7b) *(u64 *)(r10 -208) = r1"
+      },
+      {
+        "B": 151958,
+        "logged_visits": 70,
+        "instruction": "151958: (79) r1 = *(u64 *)(r10 -200)"
+      },
+      {
+        "B": 151959,
+        "logged_visits": 70,
+        "instruction": "151959: (57) r1 &= -16"
+      },
+      {
+        "B": 151960,
+        "logged_visits": 70,
+        "instruction": "151960: (7b) *(u64 *)(r10 -200) = r1"
+      },
+      {
+        "B": 151961,
+        "logged_visits": 70,
+        "instruction": "151961: (79) r1 = *(u64 *)(r10 -200)"
+      },
+      {
+        "B": 151962,
+        "logged_visits": 70,
+        "instruction": "151962: (57) r1 &= -241"
+      },
+      {
+        "B": 151963,
+        "logged_visits": 70,
+        "instruction": "151963: (7b) *(u64 *)(r10 -200) = r1"
+      },
+      {
+        "B": 151964,
+        "logged_visits": 70,
+        "instruction": "151964: (79) r1 = *(u64 *)(r10 -200)"
+      },
+      {
+        "B": 151965,
+        "logged_visits": 70,
+        "instruction": "151965: (57) r1 &= -3841"
+      },
+      {
+        "B": 151966,
+        "logged_visits": 70,
+        "instruction": "151966: (7b) *(u64 *)(r10 -200) = r1"
+      },
+      {
+        "B": 151967,
+        "logged_visits": 70,
+        "instruction": "151967: (79) r1 = *(u64 *)(r10 -200)"
+      },
+      {
+        "B": 151968,
+        "logged_visits": 70,
+        "instruction": "151968: (57) r1 &= -61441"
+      },
+      {
+        "B": 151969,
+        "logged_visits": 70,
+        "instruction": "151969: (7b) *(u64 *)(r10 -200) = r1"
+      },
+      {
+        "B": 151970,
+        "logged_visits": 70,
+        "instruction": "151970: (79) r1 = *(u64 *)(r10 -200)"
+      },
+      {
+        "B": 151971,
+        "logged_visits": 70,
+        "instruction": "151971: (57) r1 &= -983041"
+      },
+      {
+        "B": 151972,
+        "logged_visits": 70,
+        "instruction": "151972: (7b) *(u64 *)(r10 -200) = r1"
+      },
+      {
+        "B": 151973,
+        "logged_visits": 70,
+        "instruction": "151973: (79) r1 = *(u64 *)(r10 -200)"
+      },
+      {
+        "B": 151974,
+        "logged_visits": 70,
+        "instruction": "151974: (57) r1 &= -15728641"
+      },
+      {
+        "B": 151975,
+        "logged_visits": 70,
+        "instruction": "151975: (7b) *(u64 *)(r10 -200) = r1"
+      },
+      {
+        "B": 151976,
+        "logged_visits": 70,
+        "instruction": "151976: (18) r0 = 0xffff0000c249a930"
+      },
+      {
+        "B": 151978,
+        "logged_visits": 70,
+        "instruction": "151978: (61) r3 = *(u32 *)(r10 -136)"
+      }
+    ]
+  }
+]
