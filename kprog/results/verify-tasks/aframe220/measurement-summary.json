@@ -1,0 +1,34 @@
+{
+  "optimizer_runs": [
+    {
+      "instructions": 2220489,
+      "returncode": 0,
+      "seconds": 339.14184343399984,
+      "peak_rss_kib": 2984896,
+      "command": [
+        "opt-18",
+        "-passes=function(simplifycfg),default<O2>",
+        "/var/tmp/kprog-tmp/aframe220/piece-2220489.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/aframe220/piece-2220489-O2.bc"
+      ]
+    },
+    {
+      "instructions": 908443,
+      "returncode": 0,
+      "seconds": 70.42673670199974,
+      "peak_rss_kib": 583872,
+      "command": [
+        "opt-18",
+        "-passes=function(simplifycfg),default<O2>",
+        "/var/tmp/kprog-tmp/aframe220/piece-908443.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/aframe220/piece-908443-O2.bc"
+      ]
+    }
+  ],
+  "chosen_max_instructions": 900000,
+  "selection_allowance": 450000,
+  "generation_source_commit": "df8ec3f55c",
+  "generation_pid": 62779
+}
