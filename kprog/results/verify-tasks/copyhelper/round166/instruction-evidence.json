@@ -1,0 +1,23 @@
+{
+  "candidate": "6c8af516c7274c59515a187144832ab9f0e1b4f9",
+  "request": "post-fg2gAp",
+  "verdict": "refused",
+  "B": 11988,
+  "P": "0x1138",
+  "native": "mov rcx, QWORD PTR [r15+rcx*1]",
+  "processed": 5087180,
+  "frame": 480,
+  "instructions": [
+    "11970: (16) if w9 == 0x0 goto pc+386          ; R9=6",
+    "11971: (79) r2 = *(u64 *)(r10 -440)   ; R2=0x600000006 R10=fp0 fp-440=0x600000006",
+    "11972: (77) r2 >>= 32                 ; R2=6",
+    "11973: (54) w2 &= 255                 ; R2=6",
+    "11974: (79) r4 = *(u64 *)(r10 -8)     ; R4=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-8=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "11975: (56) if w2 != 0x4 goto pc+5    ; R2=6",
+    "11981: (0f) r4 += r1                  ; R1=0 R4=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "11982: (56) if w2 != 0x1 goto pc+5    ; R2=6",
+    "11988: (79) r2 = *(u64 *)(r4 +0)",
+    "R4 unbounded memory access, make sure to bounds check any such access"
+  ],
+  "cause": "saved base retains buffer_heap_map pointer; captured remaining reload retains unsigned 32-bit interval; source-bound relation proves 0 <= remaining <= 4096"
+}
