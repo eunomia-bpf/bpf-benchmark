@@ -1,0 +1,11 @@
+# Paired arm64 metadata predicate sharing
+
+Request post-JJoagQ (Tetragon). Source candidate 8fbcedb05c57564f4429ced59f1fa094930704cd restores saved 993630883e and shares the metadata address and shift predicates in each sequential packed-slot read. The group predicate for slots 20..23 is derived from the slots 16..23 predicate and index bit 2. This follows design.md: compile-time specialization of trusted interpreter I to P produces B.
+
+At 993630883e, the indexed verdict remains refused at B111146 / P0x1918, processed=16777217, frame=432 bytes. The metadata decoder computed equal zero masks independently for address and shift. The new source preserves the selected word, nibble, and value/payload/environment read order. All 14 focused suites pass (69 tests), including 15,616 packed pairs and 65,536 selector inputs.
+
+Scoped retained acceptances: Tetragon 0/1 before, 0/1 recorded after; the new candidate verdict is pending. BCC, Cilium, Katran, OTel and Tracee each 0/0 before and after. Application-wide counts belong to the coordinator census.
+
+Generation PID 127741; line-map PID 127742; comparison/load pipeline PID 127743; finalizer PID 128558. Expected completion by 2026-12-06T15:22:00Z. Generation alone is limited to 6 GiB; the Spark guest uses 16 GiB. Raw logs and results: /workspaces/kprog-raw/atetframe185/. The pipeline compares with atetframe184 using bsame.py; a same B retains its verdict, claim exit 0 retains and exit 3 defers, and only exit 1 schedules a first load. The finalizer records the indexed verdict and instruction evidence, then lands on acceptance or saves and drops on refusal. It commits the completion receipt.
+
+Exact next step: read /workspaces/kprog-raw/atetframe185/finalizer.done, pipeline-state.json, worktree-finish.json and candidate-instruction-evidence.json, recovering only an incomplete step. On acceptance confirm landing or resolve its recorded landing failure, then generate the other fourteen named Tetragon requests lacking retained acceptance at the landed source and load only changed reserved B once. On refusal use the newly mapped instruction for the next source-preserving lowering change. Preserve the sequential decoder and shared predicates unless the measured expansion identifies them. Blockers: none recorded; generation and its first verdict are pending.

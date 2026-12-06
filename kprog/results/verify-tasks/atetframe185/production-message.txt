@@ -1,0 +1,5 @@
+Share paired arm64 metadata address and shift predicates
+
+Follow design.md safety argument: compile-time specialization of trusted interpreter I to P produces B. Restore saved candidate 993630883e and dependencies; share the pure exceptional-slot predicates within each sequential packed metadata decode. Derive slots 20..23 from the slots 16..23 predicate and index bit 2. Preserve selected words, nibble shifts, value and payload reads, and environment input order.
+
+Evidence: post-JJoagQ at 993630883e was refused at B111146 / P0x1918 after 16777217 processed instructions with a 432-byte frame. The paired decoder previously recomputed equal zero masks separately for address and shift. All 14 focused suites pass, including exhaustive packed-slot comparisons.
