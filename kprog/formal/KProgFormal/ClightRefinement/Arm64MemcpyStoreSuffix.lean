@@ -16,7 +16,7 @@ open Arm64MemcpySource (handler)
 
 private def inputs : List CC.Ident :=
   [Arm64Program._entry,Arm64Program.___a64_lib_len,Arm64Program.___a64_lib_i,
-   Arm64Program.___a64_lib_src_tag,Arm64Program.___a64_stw_index,Arm64Program.___a64_stw_width,
+   Arm64Program.___a64_lib_src_tag,Arm64Program.___a64_stw_index,Arm64Program.___a64_stw_tag_index,Arm64Program.___a64_stw_width,
    Arm64Program.___a64_stw_value,Arm64Program.___a64_loss_off]
 private def Same (le next : CC.TempEnv) : Prop := ∀ id ∈ inputs, next.get id = le.get id
 
@@ -52,7 +52,7 @@ private theorem byte_same (le : CC.TempEnv) (byte : BitVec 8) (stack : CC.Block)
 private theorem lanes_same (le : CC.TempEnv) : Same le (Arm64MemcpyLaneGates.temps le) := by
   intro id member
   simp only [inputs,List.mem_cons,List.not_mem_nil,or_false] at member
-  rcases member with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+  rcases member with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp +decide [Arm64MemcpyLaneGates.temps,CC.PTree.gso]
 
 private theorem post_same (le : CC.TempEnv) (sp : CC.Block) :
@@ -101,6 +101,7 @@ theorem execute_framed {initial seed calleeBefore before : CC.Mem} {entry : Arm6
     (producerBound : (Arm64Producer.allocation initial).2.nextblock.toNat ≤ before.nextblock.toNat)
     (callerBound : (Arm64MemcpySource.allocation calleeBefore).2.nextblock.toNat ≤ before.nextblock.toNat)
     (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong (BitVec.ofNat 64 (80+i.val))))
+    (htagIndex : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong (BitVec.ofNat 64 (80+i.val))))
     (hwidth : le.get Arm64Program.___a64_stw_width = some (.Vint 1))
     (hvalue : le.get Arm64Program.___a64_stw_value = some (.Vlong (byte.setWidth 64)))
     (hoff : le.get Arm64Program.___a64_loss_off = some (.Vlong ((-16#64)+BitVec.ofNat 64 i.val)))
@@ -124,10 +125,10 @@ theorem execute_framed {initial seed calleeBefore before : CC.Mem} {entry : Arm6
   let cont := Arm64MemcpyStoreIndex.continuation (Arm64MemcpyReadCaller.continuation k)
   let tagLe := Arm64MemcpyTagLoop.temps le i base.tags.block
   obtain ⟨tagged,tagCurrent,tagRun,tagStore,_tagFrame,tagFlag,tagNext⟩ :=
-    Arm64MemcpyTagLoop.current le cont i prior producerBound callerBound hindex cell flagValue flag
+    Arm64MemcpyTagLoop.current le cont i prior producerBound callerBound htagIndex cell flagValue flag
   have tagSame := tag_same le i base.tags.block
   have tagWidth := (tagSame Arm64Program.___a64_stw_width (by decide +kernel)).trans hwidth
-  have tagIndex := (tagSame Arm64Program.___a64_stw_index (by decide +kernel)).trans hindex
+  have tagIndex := (tagSame Arm64Program.___a64_stw_tag_index (by decide +kernel)).trans htagIndex
   have gatesRun := Arm64MemcpyByteGates.to_byte e tagLe tagged cont (BitVec.ofNat 64 (80+i.val)) tagWidth tagIndex
   let gateLe := Arm64MemcpyByteGates.temps tagLe (BitVec.ofNat 64 (80+i.val))
   have gatesSame := gates_same tagLe (BitVec.ofNat 64 (80+i.val))
@@ -195,6 +196,7 @@ theorem execute {initial seed calleeBefore before : CC.Mem} {entry : Arm64Produc
     (producerBound : (Arm64Producer.allocation initial).2.nextblock.toNat ≤ before.nextblock.toNat)
     (callerBound : (Arm64MemcpySource.allocation calleeBefore).2.nextblock.toNat ≤ before.nextblock.toNat)
     (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong (BitVec.ofNat 64 (80+i.val))))
+    (htagIndex : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong (BitVec.ofNat 64 (80+i.val))))
     (hwidth : le.get Arm64Program.___a64_stw_width = some (.Vint 1))
     (hvalue : le.get Arm64Program.___a64_stw_value = some (.Vlong (byte.setWidth 64)))
     (hoff : le.get Arm64Program.___a64_loss_off = some (.Vlong ((-16#64)+BitVec.ofNat 64 i.val)))
@@ -212,7 +214,7 @@ theorem execute {initial seed calleeBefore before : CC.Mem} {entry : Arm64Produc
       CC.Mem.load .Mint8unsigned after base.stack.block (80+(i.val : Int)) = some (.Vint (byte.setWidth 32)) ∧
       Arm64MemcpyReadCurrent.Flag entry cell flagValue after ∧
       FrameBelow initial.nextblock before after ∧ after.nextblock = before.nextblock := by
-  obtain ⟨tagged,after,nextLe,next,run,tagStore,byteStore,read,flagAfter,frame,nextBlock,_kept⟩ := execute_framed le k i prior producerBound callerBound hindex hwidth hvalue hoff cell flagValue flag
+  obtain ⟨tagged,after,nextLe,next,run,tagStore,byteStore,read,flagAfter,frame,nextBlock,_kept⟩ := execute_framed le k i prior producerBound callerBound hindex htagIndex hwidth hvalue hoff cell flagValue flag
   exact ⟨tagged,after,nextLe,next,run,tagStore,byteStore,read,flagAfter,frame,nextBlock⟩
 
 end KProgFormal.ClightRefinement.Arm64MemcpyStoreSuffix

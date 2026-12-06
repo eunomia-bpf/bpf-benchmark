@@ -82,7 +82,7 @@ theorem execute {initial seed calleeBefore before : CC.Mem} {entry : Arm64Produc
     (Arm64MemcpyStorePrefix.kept le byte i _ (by decide +kernel)).trans hoff
   obtain ⟨tagged,after,nextLe,next,suffixRun,tagStored,byteStored,read,flagAfter,frame,nextblock⟩ :=
     Arm64MemcpyStoreSuffix.execute prefixLe k i prefixCurrent producerBound callerBound
-      outputs.1 outputs.2.1 outputs.2.2 prefixOff cell flagValue flag
+      outputs.1 (Arm64MemcpyStorePrefix.tag_index le byte i) outputs.2.1 outputs.2.2 prefixOff cell flagValue flag
   have allocation := CC.doAllocVariables_sound _ _ _ _ _ _ (Prod.eta (Arm64Producer.allocation initial)).symm
   have separate : base.tags.block ≠ base.stack.block :=
     (allocated_local_storage allocation).2 _ _ _ _ base.tags.binding base.stack.binding (by decide +kernel)

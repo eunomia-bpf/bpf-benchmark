@@ -45,6 +45,7 @@ theorem body_framed {initial seed calleeBefore before : CC.Mem} {entry : Arm64Pr
     (Arm64MemcpyStorePrefix.kept readLe byte i _ (by decide +kernel)).trans off
   obtain ⟨_tagged,after,nextLe,next,suffixRun,_tagStore,_byteStore,read,flagAfter,writeFrame,nextblock,writeGprs⟩ :=
     Arm64MemcpyStoreSuffix.execute_framed prefixLe k i prefixCurrent pbound cbound outputs.1
+      (Arm64MemcpyStorePrefix.tag_index readLe byte i)
       outputs.2.1 outputs.2.2 prefixOff cell flagValue readFlag
   have oldBound : initial.nextblock.toNat ≤ before.nextblock.toNat := by
     have owned := ((allocated_local_storage (CC.doAllocVariables_sound _ _ _ _ _ _
