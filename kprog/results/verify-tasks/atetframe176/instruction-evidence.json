@@ -1,0 +1,80 @@
+{
+  "request": "post-BZEDvA",
+  "previous_candidate": "914f70a9765aa366e427030052aa9bb68f94fe1f",
+  "previous_frame": {
+    "frame_bytes": 776,
+    "first_beyond_512": {
+      "section": "kprobe/trusted",
+      "instruction": 2678,
+      "offset": -520
+    },
+    "deepest": {
+      "section": "kprobe/trusted",
+      "instruction": 22410,
+      "offset": -776
+    }
+  },
+  "cells": [
+    {
+      "slot": 527,
+      "offset": -768
+    },
+    {
+      "slot": 528,
+      "offset": -776
+    }
+  ],
+  "references": [
+    {
+      "block": 10780,
+      "instruction": "STD $r4, %stack.527, 0"
+    },
+    {
+      "block": 10780,
+      "instruction": "STD $r5, %stack.528, 0"
+    },
+    {
+      "block": 18329,
+      "instruction": "$r0 = LDD %stack.527, 0"
+    },
+    {
+      "block": 18329,
+      "instruction": "$r1 = LDD %stack.528, 0"
+    },
+    {
+      "block": 20735,
+      "instruction": "$r2 = LDD %stack.527, 0"
+    },
+    {
+      "block": 20735,
+      "instruction": "$r3 = LDD %stack.528, 0"
+    }
+  ],
+  "reconstructions": [
+    {
+      "slot": 527,
+      "root": 457,
+      "offset": 248,
+      "bits": 64,
+      "shift": 3,
+      "bitfold_xor": 24,
+      "scratch_registers": [
+        0,
+        1
+      ]
+    },
+    {
+      "slot": 528,
+      "root": 457,
+      "offset": 248,
+      "bits": 64,
+      "shift": 6,
+      "bitfold_xor": 2,
+      "scratch_registers": [
+        0,
+        2
+      ]
+    }
+  ],
+  "proof": "The exact tied-register sequence computes (v >> 63) - 1 in its declared full-width operand. Every other register and all frame cells remain unchanged. Origin tracing crosses it only for another register. The existing all-path root-write proof and CFG liveness proof still apply. Reloads recompute every 64-bit bit, including wrapping addition, XOR, negation and OR."
+}
