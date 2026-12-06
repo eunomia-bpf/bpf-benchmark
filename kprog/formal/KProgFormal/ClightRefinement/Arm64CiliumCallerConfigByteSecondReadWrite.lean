@@ -18,10 +18,10 @@ private theorem pointer_width (le : CC.TempEnv) (cell src : CC.Block) :
     (Arm64CiliumCallerConfigByteSecondDataPointer.resultEnv le cell src).get ___a64_l_width__5 = le.get ___a64_l_width__5 ∧
     (Arm64CiliumCallerConfigByteSecondDataPointer.resultEnv le cell src).get ___a64_load_fault__1 = le.get ___a64_load_fault__1 := by
   let a := le.set ___a64_l_reg__122 (.Vlong (8#64))
-  let b := a.set _t'14051 (.Vptr cell 0)
-  let c := b.set _t'14052 (.Vptr src 0)
-  let d := c.set _t'865 (.Vptr src 0)
-  let f := (d.set _t'865 (.Vptr src 0)).set ___a64_mrd_pointer__15 (.Vptr src 0)
+  let b := a.set _t'13975 (.Vptr cell 0)
+  let c := b.set _t'13976 (.Vptr src 0)
+  let d := c.set _t'859 (.Vptr src 0)
+  let f := (d.set _t'859 (.Vptr src 0)).set ___a64_mrd_pointer__15 (.Vptr src 0)
   constructor
   · change ((f.set ___kprog_a64_lb_addr__11 (.Vptr src 0)).set
       ___kprog_a64_lb_width__11 (.Vint (1#32))).get ___a64_l_width__5 = _
