@@ -19,8 +19,17 @@ private noncomputable def parts : Parts := by
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ctor arity do throwError "actual original width1 byte copy changed"
       pure node.getAppArgs
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_671)) none
-    let choice ← peel original ``CC.Stmt.Sifthenelse 3
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_698)) none
+    let root ← peel original ``CC.Stmt.Ssequence 2
+    let memoryChoice ← peel root[1]! ``CC.Stmt.Sifthenelse 3
+    let memoryBody ← peel memoryChoice[2]! ``CC.Stmt.Ssequence 2
+    let loadLoop ← peel memoryBody[1]! ``CC.Stmt.Sloop 2
+    let address ← peel loadLoop[0]! ``CC.Stmt.Ssequence 2
+    let width ← peel address[1]! ``CC.Stmt.Ssequence 2
+    let load ← peel width[1]! ``CC.Stmt.Ssequence 2
+    let eight ← peel load[0]! ``CC.Stmt.Sifthenelse 3
+    let four ← peel eight[2]! ``CC.Stmt.Sifthenelse 3
+    let choice ← peel four[2]! ``CC.Stmt.Sifthenelse 3
     let loop ← peel choice[2]! ``CC.Stmt.Sloop 2
     let body ← peel loop[0]! ``CC.Stmt.Ssequence 2
     let copy ← peel body[0]! ``CC.Stmt.Sbuiltin 4
