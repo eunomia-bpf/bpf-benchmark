@@ -1,0 +1,83 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "f90d6ed7965889ef8e78a9b07d759e0ef4dd72e6",
+  "verify_commit": "f90d6ed7965889ef8e78a9b07d759e0ef4dd72e6",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "captured_instruction_visits": 597838,
+  "distinct_instructions": 9815,
+  "state_log_bytes": 1073741823,
+  "capture_scope": "retained tail of rotating full-buffer state log",
+  "observations": [
+    {
+      "B_range": [
+        18892,
+        18921
+      ],
+      "P": "0x3220",
+      "operation": "bounded memset, maximum 4095",
+      "peak_B": [
+        18906,
+        18907,
+        18908
+      ],
+      "peak_visits_each": 970,
+      "range_B": [
+        18880,
+        18943
+      ],
+      "range_visits": 13042,
+      "sample_difference": "Iterator reference identities; B18906/B18907 have no semantic register difference after identity normalization."
+    },
+    {
+      "B_range": [
+        26550,
+        26553
+      ],
+      "P": "0x4ba4",
+      "operation": "ldr x20, [sp, #40], packed tag decode",
+      "peak_visits_each": 679
+    },
+    {
+      "B_range": [
+        26034,
+        26037
+      ],
+      "P": "0x4a7c",
+      "operation": "ldr x20, [sp, #40], packed tag decode",
+      "peak_visits_each": 630
+    },
+    {
+      "B": 23102,
+      "P_range": [
+        "0x4290",
+        "0x42ac"
+      ],
+      "operation": "copy-loop iterator setup r1 += -8",
+      "visits": 230,
+      "sample_difference": "R1 remains fp-8 after reference identity normalization."
+    },
+    {
+      "B": 23096,
+      "P_range": [
+        "0x4290",
+        "0x42ac"
+      ],
+      "visits": 230,
+      "semantic_difference": "bufs map-value offset intervals vary (0..16381, 0..16383, 8192..16382, 12288..16383)."
+    },
+    {
+      "B": 23115,
+      "P": "0x42ec",
+      "operation": "copy-bound spill reload",
+      "visits": 153,
+      "interval": [
+        0,
+        4094
+      ],
+      "sample_difference": "Scalar interval unchanged after identity normalization."
+    }
+  ],
+  "conclusion": "The captured tail repeatedly traverses the bounded fill iterator and packed-tag stack reads. The first-refusal copy-loop setup is visited less often than the hottest region; this capture does not establish it as the sole source of processing growth.",
+  "next_lowering_focus": "Measure live state at P+0x3220 and packed stack-tag decoding at P+0x4a7c/P+0x4ba4 from this retained capture before selecting a semantics-preserving lowering change."
+}

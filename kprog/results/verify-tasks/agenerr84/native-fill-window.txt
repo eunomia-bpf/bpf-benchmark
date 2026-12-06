@@ -1,0 +1,14 @@
+
+/workspaces/kprog-raw/agenerr82/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_vfs_writev_tail>:
+    320c: aa0003f7     	mov	x23, x0
+    3210: 52880016     	mov	w22, #0x4000            // =16384
+    3214: 2a0d03e2     	mov	w2, w13
+    3218: aa0803e0     	mov	x0, x8
+    321c: 2a1f03e1     	mov	w1, wzr
+    3220: 94000000     	bl	0x3220 <trace_ret_vfs_writev_tail+0x3220>
+		0000000000003220:  R_AARCH64_CALL26	memset
+    3224: aa1803ec     	mov	x12, x24
