@@ -1,1 +1,36 @@
-{}
+{
+  "arm64_qemu_corpus_19700101_000002_713901-post-32eXpP": {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-32eXpP",
+    "post": "post-32eXpP",
+    "app": "tracee",
+    "source_commit": "aa16b20cc85dd01d59865685080d5d5ba25441ab",
+    "verify_commit": "aa16b20cc85dd01d59865685080d5d5ba25441ab",
+    "generation": "/workspaces/kprog-raw/aframe180/gen/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP/gen.json",
+    "B": "/workspaces/kprog-raw/aframe180/gen/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP/trusted_arm64.bpf.o",
+    "context": "/workspaces/kprog-raw/aframe180/contexts/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP.json",
+    "previous_B": "/workspaces/kprog-raw/aframe161/gen/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP/trusted_arm64.bpf.o",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "previous_log": "/workspaces/kprog-raw/aframe161/results/aframe161-000/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP.log.gz",
+    "B_sha256": "70f227ad6aea3a53c8cc8bcf6ce498583944aadfbb56612e656a88a2ad2f64b6",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "claim_rc": 1,
+    "claim": "{\"claimed\":true,\"key\":\"e34e8e8a671960aad79f6c484f83bd3ddca7110c5a64282e0af07e04181fc24a\",\"match\":false,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-32eXpP\",\"task\":\"aframe180\",\"time\":\"2026-12-06T11:11:00.395968+00:00\"}",
+    "status": "refused",
+    "batch": "aframe180-000",
+    "log": "/workspaces/kprog-raw/aframe180/results/aframe180-000/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP.log.gz",
+    "mode": "one-changed-B-load",
+    "index": {
+      "B_digest": "c7be6bc37cdcad696b183b401f59ed0661743aa90f93d3e9e04608936b54faea",
+      "added": true,
+      "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"events_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":794,\"value_size\":64}},\"maps\":[{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":272},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"containers_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"event_data_map\",\"value_offset\":null,\"value_size\":32536},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"events\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"events_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":64,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"ksymbols_map\",\"value_offset\":null,\"value_size\":8},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":30720,\"name\":\"proc_info_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"scratch_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":7,\"max_entries\":1024,\"name\":\"stack_addresses\",\"value_offset\":null,\"value_size\":160},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"sys_32_to_64_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":10240,\"name\":\"task_info_map\",\"value_offset\":null,\"value_size\":200}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-32eXpP\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+      "context_digest": "1e6117a4838c9f7a980c8e297e3d39d258dbbd65e3247a1ea40278324df7fc17",
+      "key": "e34e8e8a671960aad79f6c484f83bd3ddca7110c5a64282e0af07e04181fc24a",
+      "log": "/workspaces/kprog-raw/aframe180/results/aframe180-000/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP.log.gz",
+      "object": "/workspaces/kprog-raw/aframe180/gen/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP/trusted_arm64.bpf.o",
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-32eXpP",
+      "task": "aframe180",
+      "time": "2026-12-06T11:11:16.331440+00:00",
+      "verdict": "refused"
+    }
+  }
+}

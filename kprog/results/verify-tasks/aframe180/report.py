@@ -11,7 +11,7 @@ with (D/'programs.tsv').open('w') as f:
  w=csv.writer(f,delimiter='\t');w.writerow(['request','application','source_commit','status','comparison','mode','B','previous_B','log'])
  for k in b['selected']:
   x=rec.get(k,{});w.writerow([k,rows[k][1],source,x.get('status','pending-generation'),x.get('comparison',''),x.get('mode',''),x.get('B',''),x.get('previous_B',b['previous'][k]['object']),x.get('log','')])
-for n in ('before.json','records.json','jobs.json','claims-at-selection.json','native-aliases.json','setup-check.json','source-commit.txt','verify-commit.txt','generate.sh','driver.py','load.py','server.py','report.py','cleanup-guard.py','launch.py','generate.log','driver.log','generate.rc','worktree-removal.log','relay-status.json'):
+for n in ('before.json','records.json','jobs.json','claims-at-selection.json','native-aliases.json','setup-check.json','archive-check.json','source-commit.txt','verify-commit.txt','generate.sh','driver.py','load.py','server.py','report.py','cleanup-guard.py','launch.py','generate.log','driver.log','generate.rc','worktree-removal.log','relay-status.json'):
  if (R/n).is_file():(D/n).write_bytes((R/n).read_bytes())
 pids={p.stem:p.read_text().strip() for p in R.glob('*.pid')};(D/'processes.json').write_text(json.dumps(pids,indent=2)+'\n')
 for job in jobs:
@@ -39,6 +39,6 @@ Blockers: {error}
 (D/'README.md').write_text(text);(D/'result.md').write_text(text);(R/'result.md').write_text(text);C=Path('/workspaces/.agent-state/kprog-lanes/coordinator/cx/aframe180');C.mkdir(parents=True,exist_ok=True);(C/'result.md').write_text(text)
 print('snapshot',len(before),len(after),len(rows),'states',dict(counts),'returned loads',len(actual),flush=True)
 if '--commit' in sys.argv:
- msg=R/'receipt-message.txt';msg.write_text('Record arm64 refused-request refresh verdicts\n' if complete else 'Record arm64 refused-request refresh launch\n');paths=[str(p.relative_to('/workspaces/repository')) for p in sorted(D.rglob('*')) if p.is_file()]
+ msg=R/'receipt-message.txt';msg.write_text('Record arm64 refused-request refresh verdicts\n' if complete else 'Record arm64 refresh dispatch and transfer checks\n');paths=[str(p.relative_to('/workspaces/repository')) for p in sorted(D.rglob('*')) if p.is_file()]
  with (R/('final-commit.log' if complete else 'launch-commit.log')).open('w') as f:p=subprocess.run(['bash','/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh','aframe180',str(msg),*paths],stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT)
  p.check_returncode();print('receipt committed; see commit log',flush=True)
