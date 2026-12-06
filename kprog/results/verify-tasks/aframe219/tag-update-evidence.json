@@ -1,0 +1,28 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-32eXpP",
+    "B": "/workspaces/kprog-raw/aframe206/candidate-gen/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP/trusted_arm64.bpf.o",
+    "source_commit": "6cdf9b6c62969018ae6b1d593f64a27a9cb5680f",
+    "log": "/workspaces/kprog-raw/aframe206/results/aframe206-000/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP.log.gz",
+    "B_instruction": 3301,
+    "anchor": {
+      "offset": 3225,
+      "file": "/var/tmp/kprog-tmp/aframe206-candidate/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP/cache/.build-1e1ca0bfd96e584c5db66f6845e6179130126dd4c313146139ffcc15c6e26b33-bp7rmdns/generated/trusted_arm64.bpf.c",
+      "text": "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X10, ARM64_X11, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "line": 3536,
+      "matches": true,
+      "P": "/* 0x3dc: nop */"
+    },
+    "instruction_context": [
+      "7157: (15) if r1 == 0x0 goto pc+22    ; R1=8",
+      "7158: (61) r2 = *(u32 *)(r10 -272)    ; R2=0 R10=fp0 fp-272=mmmm0",
+      "7159: (54) w2 &= 255                  ; R2=0",
+      "7160: (bf) r1 = r6                    ; R1=scalar(id=877) R6=scalar(id=877)",
+      "7161: (56) if w2 != 0x4 goto pc+5     ; R2=0",
+      "7167: (18) r2 = 0xffff0000c2524000    ; R2=map_ptr(map=stack_addresses,ks=4,vs=160)",
+      "7169: (b7) r3 = 256                   ; R3=256",
+      "7170: (85) call bpf_get_stackid#27",
+      "R1 type=scalar expected=ctx"
+    ]
+  }
+]
