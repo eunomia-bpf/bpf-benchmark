@@ -1,0 +1,700 @@
+{
+  "B": 36536,
+  "source_commit": "91a5e320ceb3339bb321cffcacf8068bac817eb6",
+  "B_sha256": "dcff8ef552435599fd084c59a8f2c0c635635e31c6ad6320d4dc884c31e240fe",
+  "verdict": "refused",
+  "processed": 16777217,
+  "reason": "processing limit",
+  "frame_bytes": 504,
+  "rounded_frame_bytes": 512,
+  "instruction_bytes": "54010000fcffffff",
+  "checker_instruction": "36536: (54) w1 &= -4",
+  "source_records": [
+    {
+      "B": 36515,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit70/kprog/x86/../formal/generated/x86_mem_access.h",
+      "line": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "source_line": 93,
+      "column": 9
+    },
+    {
+      "B": 36517,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "source_line": 17160,
+      "column": 2
+    },
+    {
+      "B": 36531,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_X86_JCC(X86_CC_A, 0x223c, 0x2248, x86_l_2248);",
+      "source_line": 17203,
+      "column": 251
+    },
+    {
+      "B": 36534,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDX, X86_R15, X86_WIDTH_32, 0, 0);",
+      "source_line": 17211,
+      "column": 2
+    },
+    {
+      "B": 36536,
+      "file": "/var/tmp/kprog-worktrees/kprog-xtetlimit70/kprog/x86/x86_sim.h",
+      "line": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+      "source_line": 269,
+      "column": 336
+    }
+  ],
+  "instructions": [
+    {
+      "B": 36531,
+      "opcode": "0x61",
+      "dst": 1,
+      "src": 10,
+      "offset": -344,
+      "immediate": 0
+    },
+    {
+      "B": 36532,
+      "opcode": "0x63",
+      "dst": 10,
+      "src": 3,
+      "offset": -376,
+      "immediate": 0
+    },
+    {
+      "B": 36533,
+      "opcode": "0x26",
+      "dst": 1,
+      "src": 0,
+      "offset": 328,
+      "immediate": 1000
+    },
+    {
+      "B": 36534,
+      "opcode": "0x61",
+      "dst": 1,
+      "src": 10,
+      "offset": -344,
+      "immediate": 0
+    },
+    {
+      "B": 36535,
+      "opcode": "0xbc",
+      "dst": 1,
+      "src": 1,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 36536,
+      "opcode": "0x54",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": -4
+    },
+    {
+      "B": 36537,
+      "opcode": "0xbc",
+      "dst": 1,
+      "src": 1,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 36538,
+      "opcode": "0x7b",
+      "dst": 10,
+      "src": 1,
+      "offset": -368,
+      "immediate": 0
+    },
+    {
+      "B": 36539,
+      "opcode": "0x61",
+      "dst": 8,
+      "src": 10,
+      "offset": -400,
+      "immediate": 0
+    },
+    {
+      "B": 36540,
+      "opcode": "0x54",
+      "dst": 8,
+      "src": 0,
+      "offset": 0,
+      "immediate": 255
+    },
+    {
+      "B": 36541,
+      "opcode": "0x56",
+      "dst": 8,
+      "src": 0,
+      "offset": 15,
+      "immediate": 0
+    },
+    {
+      "B": 36542,
+      "opcode": "0x79",
+      "dst": 3,
+      "src": 10,
+      "offset": -368,
+      "immediate": 0
+    },
+    {
+      "B": 36543,
+      "opcode": "0xf",
+      "dst": 3,
+      "src": 5,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 36544,
+      "opcode": "0x7a",
+      "dst": 10,
+      "src": 0,
+      "offset": -8,
+      "immediate": 0
+    }
+  ],
+  "paired_invert_sources": [
+    {
+      "B": 33200,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RAX, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 14578,
+      "column": 369
+    },
+    {
+      "B": 33201,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RAX, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 14578,
+      "column": 994
+    },
+    {
+      "B": 33202,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RAX, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 14578,
+      "column": 976
+    },
+    {
+      "B": 33203,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RAX, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 14579,
+      "column": 58
+    },
+    {
+      "B": 33204,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RAX, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 14578,
+      "column": 0
+    },
+    {
+      "B": 33205,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RAX, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 14579,
+      "column": 250
+    },
+    {
+      "B": 33206,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RAX, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 14579,
+      "column": 477
+    },
+    {
+      "B": 33207,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RAX, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 14579,
+      "column": 612
+    },
+    {
+      "B": 33208,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RAX, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 14579,
+      "column": 690
+    },
+    {
+      "B": 36877,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RDI, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 17264,
+      "column": 369
+    },
+    {
+      "B": 36908,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RDI, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 17339,
+      "column": 369
+    },
+    {
+      "B": 37355,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RDI, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 17449,
+      "column": 369
+    },
+    {
+      "B": 37381,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RDI, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 17508,
+      "column": 369
+    },
+    {
+      "B": 37800,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RDI, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 17618,
+      "column": 369
+    },
+    {
+      "B": 37826,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RDI, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 17677,
+      "column": 369
+    },
+    {
+      "B": 38241,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RSI, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 17787,
+      "column": 369
+    },
+    {
+      "B": 38267,
+      "file": "/var/tmp/kprog-tmp/xtetlimit70/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d138f637d9339cc1e15c1c893ce394bba1153f96a8e7b4e317b61e422d570c80-me8kyxx5/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RCX, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+      "source_line": 17846,
+      "column": 369
+    }
+  ],
+  "native_context": [
+    {
+      "P": "0x2233",
+      "op": "xor",
+      "operands": [
+        "esi",
+        "esi"
+      ]
+    },
+    {
+      "P": "0x2235",
+      "op": "cmp",
+      "operands": [
+        "r15d",
+        "0x3e8"
+      ]
+    },
+    {
+      "P": "0x223c",
+      "op": "ja",
+      "operands": [
+        "2248 <generic_kprobe_process_filter+0x2248>"
+      ]
+    },
+    {
+      "P": "0x223e",
+      "op": "mov",
+      "operands": [
+        "edx",
+        "r15d"
+      ]
+    },
+    {
+      "P": "0x2241",
+      "op": "and",
+      "operands": [
+        "edx",
+        "0xfffffffc"
+      ]
+    },
+    {
+      "P": "0x2244",
+      "op": "mov",
+      "operands": [
+        "esi",
+        "DWORD PTR [r9+rdx*1]"
+      ]
+    },
+    {
+      "P": "0x2248",
+      "op": "mov",
+      "operands": [
+        "edx",
+        "DWORD PTR [r14+rcx*4+0x20]"
+      ]
+    },
+    {
+      "P": "0x224d",
+      "op": "dec",
+      "operands": [
+        "rax"
+      ]
+    },
+    {
+      "P": "0x2250",
+      "op": "cmp",
+      "operands": [
+        "r13d",
+        "0x5"
+      ]
+    },
+    {
+      "P": "0x2254",
+      "op": "setne",
+      "operands": [
+        "dil"
+      ]
+    }
+  ],
+  "stop_source": {
+    "P": "0x2241",
+    "op": "and edx,0xfffffffc",
+    "evidence": "B36536 is 32-bit AND immediate -4, between the BTF-mapped P0x223e MOV and P0x2244 load in this native instruction sequence."
+  },
+  "new_target_materialization": [
+    {
+      "source": {
+        "P": "/* 0x232f: setne  sil */",
+        "text": "X86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RSI, x86_sim_bpf_invert_flag(__x86_zf), X86_WIDTH_8, 0U);",
+        "BTF_line": 17787,
+        "rendered_line": 17783
+      },
+      "instructions": [
+        {
+          "B": 38235,
+          "opcode": "0xa4",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 5
+        },
+        {
+          "B": 38236,
+          "opcode": "0xbf",
+          "dst": 1,
+          "src": 3,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38237,
+          "opcode": "0x87",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38238,
+          "opcode": "0x4f",
+          "dst": 1,
+          "src": 3,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38239,
+          "opcode": "0x77",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 63
+        },
+        {
+          "B": 38240,
+          "opcode": "0xa7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 1
+        },
+        {
+          "B": 38241,
+          "opcode": "0x57",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 255
+        },
+        {
+          "B": 38242,
+          "opcode": "0xbc",
+          "dst": 3,
+          "src": 2,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38243,
+          "opcode": "0xbc",
+          "dst": 3,
+          "src": 3,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38244,
+          "opcode": "0x79",
+          "dst": 4,
+          "src": 10,
+          "offset": -368,
+          "immediate": 0
+        },
+        {
+          "B": 38245,
+          "opcode": "0xac",
+          "dst": 3,
+          "src": 4,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38246,
+          "opcode": "0xbc",
+          "dst": 3,
+          "src": 3,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38247,
+          "opcode": "0xbc",
+          "dst": 2,
+          "src": 2,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38248,
+          "opcode": "0xbc",
+          "dst": 4,
+          "src": 4,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38249,
+          "opcode": "0xac",
+          "dst": 4,
+          "src": 2,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38250,
+          "opcode": "0xbf",
+          "dst": 2,
+          "src": 4,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38251,
+          "opcode": "0x87",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38252,
+          "opcode": "0x4f",
+          "dst": 2,
+          "src": 4,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38253,
+          "opcode": "0x77",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 63
+        },
+        {
+          "B": 38254,
+          "opcode": "0xa7",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 1
+        },
+        {
+          "B": 38255,
+          "opcode": "0x61",
+          "dst": 4,
+          "src": 10,
+          "offset": -384,
+          "immediate": 0
+        },
+        {
+          "B": 38256,
+          "opcode": "0x4c",
+          "dst": 3,
+          "src": 4,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38257,
+          "opcode": "0xa7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 1
+        },
+        {
+          "B": 38258,
+          "opcode": "0x4f",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38259,
+          "opcode": "0x57",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 255
+        },
+        {
+          "B": 38260,
+          "opcode": "0xbc",
+          "dst": 3,
+          "src": 3,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38261,
+          "opcode": "0xbc",
+          "dst": 3,
+          "src": 3,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38262,
+          "opcode": "0xbf",
+          "dst": 1,
+          "src": 3,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38263,
+          "opcode": "0x87",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38264,
+          "opcode": "0x4f",
+          "dst": 1,
+          "src": 3,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38265,
+          "opcode": "0x77",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 63
+        },
+        {
+          "B": 38266,
+          "opcode": "0xa7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 1
+        },
+        {
+          "B": 38267,
+          "opcode": "0x57",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 255
+        },
+        {
+          "B": 38268,
+          "opcode": "0xa7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 1
+        },
+        {
+          "B": 38269,
+          "opcode": "0x5f",
+          "dst": 1,
+          "src": 2,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38270,
+          "opcode": "0xbc",
+          "dst": 1,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38271,
+          "opcode": "0xb4",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 38272,
+          "opcode": "0x79",
+          "dst": 3,
+          "src": 10,
+          "offset": -16,
+          "immediate": 0
+        },
+        {
+          "B": 38273,
+          "opcode": "0x77",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 36
+        },
+        {
+          "B": 38274,
+          "opcode": "0x54",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 15
+        }
+      ]
+    }
+  ]
+}

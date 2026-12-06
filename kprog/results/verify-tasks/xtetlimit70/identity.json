@@ -15,24 +15,46 @@
       "refused": 14
     }
   },
-  "new_verdict": "pending",
-  "generation_status": "0",
+  "new_verdict": "refused",
+  "generation_status": "complete",
   "diagnostic_captures": 1,
   "diagnostic_source": "ccc2dd349e",
   "raw_directory": "/workspaces/kprog-raw/xtetlimit70",
   "worktree": "/var/tmp/kprog-worktrees/kprog-xtetlimit70",
   "worktree_ttl_deadline": "2026-12-06T08:42:53.785498+00:00",
-  "background_jobs": [
-    {
-      "pid": 566154,
-      "script": "/workspaces/kprog-raw/xtetlimit70/pipeline.sh",
-      "expected_finish": "2026-12-06T05:55:08+00:00",
-      "outputs": [
-        "/workspaces/kprog-raw/xtetlimit70/pipeline-end.utc",
-        "/workspaces/kprog-raw/xtetlimit70/verdict.json",
-        "/workspaces/kprog-raw/xtetlimit70/load"
-      ]
+  "background_jobs": [],
+  "next_step": "Restore candidate 91a5e320ce in the next task worktree. Its changed B is indexed refused at B36536 / P0x2241 (and edx,0xfffffffc), with a 504-byte frame rounded to 512. Inspect the neighboring P0x223c address-bound branch and its incoming scalar/stack states; the current B has no diagnostic capture, so take its one diagnostic if those differences are needed. Keep the P0x232f paired SETNE arithmetic lowering. Do not repeat generation or ordinary loading of this retained B.",
+  "after": {
+    "tetragon": {
+      "accepted": 0,
+      "refused": 14
     }
+  },
+  "comparison": "different",
+  "claim_state": "reserved",
+  "frame_bytes": 504,
+  "rounded_frame_bytes": 512,
+  "first_refusal_B": 36536,
+  "first_refusal_P": "0x2241",
+  "processed": 16777217,
+  "generations": 1,
+  "changed_B_loads": 1,
+  "unchanged_B_loads": 0,
+  "verification_source": {
+    "source_commit": "91a5e320ceb3339bb321cffcacf8068bac817eb6",
+    "guest_verify_commit": "895941bf5cbefbf1275b32e3a41bc63e656c57fa",
+    "guest_files_sha256": {
+      "kprog/verify/verify_guest.py": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+      "kprog/verify/inner_shapes.py": "0547bd04cd35cf4493e6f7e6754d2be17abd25e090d7b29ba0a6c54ca7b4e508"
+    },
+    "launcher_commit": "bec3df74561ed4d4b2d184fa195739d5c4b0e23c"
+  },
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit70-20261206T055415Z",
+  "worktree_removed": true,
+  "candidate_state": "saved; not landed",
+  "record_commits": [
+    "bec3df7456",
+    "8138dd44d4"
   ],
-  "next_step": "Read /workspaces/kprog-raw/xtetlimit70/pipeline-end.utc and generation.exit, comparison.txt, frames.json, claim.json, guest.exit, load-driver.exit and verdict.json. The existing pipeline already performs bsame, frame check, vindex claim and at most one permitted load; do not start another generation or ordinary load. If accepted, commit final evidence in the task worktree and wt.sh land xtetlimit70. If refused, map its first instruction using retained BTF/source coordinates, commit the verdict evidence, save/drop xtetlimit70 and commit the shared final receipt. Remove compiler scratch after it is no longer needed."
+  "initial_shared_receipt": "16a7a93b89"
 }
