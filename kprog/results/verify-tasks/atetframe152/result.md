@@ -1,0 +1,13 @@
+Arm64 Tetragon post-JJoagQ, 2026-12-06
+
+Retained candidate c6d73952c0e09c3f463cb267a4ab8b94b9f0fd13 B is refused at B10310 after 6,596,427 processed instructions; maximum direct frame offset is 400 bytes. The indexed stock-checker load reports its jump-sequence limit at the byte-comparison backedge corresponding to P0x1b78. This session made zero additional loads of that B. The predecessor finalizer saved and dropped its worktree successfully.
+
+Candidate 9f773316caa27a90768c5f1dbdd4fb30051857f1 restores that saved source-provenance chain and uses the existing numeric iterator over the comparison's source-proven range 0..bound+1. Native byte reads, early exits, counter updates and flags retain their order. The original unsigned HI exit proves exhaustion cannot replace native continuation. This follows design.md step 2: specialize faithful interpreter I to P and compile C into B for the stock checker. All 64 focused tests pass. Verification code commit: c65d03ba6587a59916d4e33853e8757c12664b10.
+
+Named request counts before -> after: Tetragon 0/1 -> 0/1 pending candidate verification. BCC, Cilium, Katran, OTel and Tracee each 0/0 -> 0/0. Application totals remain with the coordinator census. The other fourteen still-refused requests follow a landed acceptance of post-JJoagQ.
+
+Generation PID 826962, pipeline PID 826964, source-line capture PID 826963 run detached. Generation uses CPUs 8-19 under 6 GiB; the guest load runs outside that memory limit. The pipeline compares against retained atetframe150 B with bsame.py, stops for same B or retained/busy claims, and loads a different reserved B once in a fresh 16 GiB Spark guest. The finalizer records instruction evidence and lands an acceptance, or saves and drops a completed refusal candidate. An unfinished error preserves the candidate for recovery.
+
+Expected completion around 2026-12-06T09:47:06.629518+00:00. Outputs: /workspaces/kprog-raw/atetframe152/candidate-gen/, pipeline-state.json, layout.json, comparison.txt, claim.json, load-results.json, vlog.txt, candidate-instruction-evidence.json, worktree-finish.json and finalize.log. Worktree: /var/tmp/kprog-worktrees/kprog-atetframe152. Recorded at 2026-12-06T09:35:35.361807+00:00.
+
+Exact next step: read pipeline-state.json and worktree-finish.json after the finalizer exits. On landed acceptance generate the other fourteen still-refused requests from landed source, compare retained B and load each changed reserved B once. On refusal continue from candidate-instruction-evidence.json at its newly measured instruction using saved 9f773316caa27a90768c5f1dbdd4fb30051857f1; do not repeat its indexed load. On error recover only the unfinished step. A busy claim stays with its owner.
