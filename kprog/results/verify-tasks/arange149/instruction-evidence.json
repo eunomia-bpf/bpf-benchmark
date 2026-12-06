@@ -1,0 +1,149 @@
+[
+  {
+    "task": "arange148",
+    "source_commit": "53597ad5d658a929d1765e71a74c26c89c2dc213",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "total_instruction_visits": 16777217,
+    "sequence_gaps": 0,
+    "distinct_instructions": 14368,
+    "unmapped_visits": 227507,
+    "top_native_groups": [
+      {
+        "instruction": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+        "visits": 2409313
+      },
+      {
+        "instruction": "/* 0xb64: bl 0 <bpf_probe_read_user> */",
+        "visits": 1986723
+      },
+      {
+        "instruction": "/* 0x9e8: bl 0 <bpf_probe_read_user> */",
+        "visits": 1358370
+      },
+      {
+        "instruction": "/* 0xac8: bl 0 <bpf_probe_read_user> */",
+        "visits": 1355290
+      },
+      {
+        "instruction": "/* 0xa08: bl 0 <bpf_probe_read_user> */",
+        "visits": 1141140
+      },
+      {
+        "instruction": "/* 0xbd0: ldr x8, [x8] */",
+        "visits": 813921
+      },
+      {
+        "instruction": "/* 0xbd4: str x8, [sp, #136] */",
+        "visits": 689332
+      },
+      {
+        "instruction": "/* 0xb9c: ldr x12, [x2, x11] */",
+        "visits": 583893
+      },
+      {
+        "instruction": "/* 0x93c: bl 0 <bpf_probe_read_user> */",
+        "visits": 500244
+      },
+      {
+        "instruction": "/* 0xafc: csel w11, wzr, w9, cc */",
+        "visits": 421034
+      },
+      {
+        "instruction": "/* 0xb98: and w10, w9, #0xf8 */",
+        "visits": 359567
+      },
+      {
+        "instruction": "/* 0xc44: ldr x9, [sp, #160] */",
+        "visits": 356223
+      }
+    ],
+    "source_line_mismatches": 72,
+    "total_B_instructions": 551252,
+    "visited_B_instructions": 14368,
+    "zero_visit_B_instructions": 536884,
+    "first_sequence": 0,
+    "last_sequence": 16777216,
+    "trace_drops": 0,
+    "overrun": 0,
+    "diagnostic_archive": "/workspaces/kprog-raw/arange148/arange148-diagnostic-result.tar.gz"
+  },
+  {
+    "task": "arange146",
+    "source_commit": "8f244f9015b2b20fe476884a6a73717c14e442c4",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+    "total_instruction_visits": 16777217,
+    "sequence_gaps": 0,
+    "distinct_instructions": 6411,
+    "unmapped_visits": 141764,
+    "top_native_groups": [
+      {
+        "instruction": "/* 0x1680: ldrb w9, [x2, w8, uxtw] */",
+        "visits": 2780824
+      },
+      {
+        "instruction": "/* 0x16d4: ldrh w9, [x2, w8, uxtw] */",
+        "visits": 1472722
+      },
+      {
+        "instruction": "/* 0x1684: strb w9, [x0, w8, uxtw] */",
+        "visits": 1226943
+      },
+      {
+        "instruction": "/* 0x1688: add x29, x24, x29 */",
+        "visits": 1146579
+      },
+      {
+        "instruction": "/* 0x16c4: ldr w9, [x2, w8, uxtw] */",
+        "visits": 717855
+      },
+      {
+        "instruction": "/* 0x16d8: strh w9, [x0, w8, uxtw] */",
+        "visits": 654267
+      },
+      {
+        "instruction": "/* 0x714: ldrb w9, [x2, w8, uxtw] */",
+        "visits": 553566
+      },
+      {
+        "instruction": "/* 0x1668: CMP across a flag-preserving MOV. */",
+        "visits": 416304
+      },
+      {
+        "instruction": "/* 0x3784: ldrb w9, [x2, w8, uxtw] */",
+        "visits": 380683
+      },
+      {
+        "instruction": "/* 0x1658: ldr x8, [x2, w9, uxtw] */",
+        "visits": 377259
+      },
+      {
+        "instruction": "/* 0x16c8: str w9, [x0, w8, uxtw] */",
+        "visits": 347312
+      },
+      {
+        "instruction": "/* 0x3664: ldrb w9, [x2, w8, uxtw] */",
+        "visits": 337593
+      }
+    ],
+    "source_line_mismatches": 91,
+    "B_sha256": "d24abe6891b5ff6dc31879e8d02d958a5dfe30cc46bf98ff05468159dc56a4fb",
+    "sections": [
+      [
+        ".text",
+        0
+      ],
+      [
+        "kprobe/trusted",
+        48996
+      ]
+    ],
+    "total_B_instructions": 48996,
+    "visited_B_instructions": 6411,
+    "zero_visit_B_instructions": 42585,
+    "total_visits": 16777217,
+    "first_sequence": 0,
+    "last_sequence": 16777216,
+    "trace_drops": 0,
+    "scope": "Full-run counters for post-fSeJSO only; no full-run counters collected for the distinct post-3JT6pR/post-7d0EC6 B."
+  }
+]
