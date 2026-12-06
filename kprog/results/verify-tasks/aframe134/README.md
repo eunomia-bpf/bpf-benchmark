@@ -23,4 +23,4 @@ Completed outputs: /workspaces/kprog-raw/aframe134/generation.rc, bytecode-evide
 
 Exact next step: Use the retained c3553ab386 B for one permitted processing-limit state diagnostic using agenerr21. Source-map B24753 / P0x3314 and the measured repeated states, then choose the next lowering change from that evidence. Keep the indexed refusal and do not repeat an ordinary verifier load.
 Blocker: the named request has no landed acceptance at this receipt.
-Raw evidence: /workspaces/kprog-raw/aframe134. No timing or performance work.
+Raw evidence: /workspaces/kprog-raw/aframe134. Compiler records and compressed generated source are retained there; scratch compiler products were removed after the step (cleanup.json). No timing or performance work.
