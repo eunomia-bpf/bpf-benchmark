@@ -1,0 +1,172 @@
+{
+  "request": "post-JJoagQ",
+  "source_commit": "372c25c62976baf7f0f410393dcb56bd6dd70219",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "B_sha256": "8255742fd212a12cc45ad9f8b58c422f1a5173bec2e1957f6ad805f091f08d50",
+  "B_instructions": 79187,
+  "indexed_verdict": "refused",
+  "processed": 16777217,
+  "processing_limit": 16777216,
+  "last_instruction": 28630,
+  "stack_bytes": 368,
+  "captured_instruction_records": 848340,
+  "captured_distinct_instructions": 3117,
+  "captured_bytes": 1073741823,
+  "coverage": "final rotating-buffer window; prefix absent",
+  "full_run_counters_available": false,
+  "new_generations": 0,
+  "new_loads": 0,
+  "production_change": false,
+  "groups": [
+    {
+      "line": 18545,
+      "native": "/* 0x1928: add sp, sp, #0x50 */",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+      "visits": 120120,
+      "distinct_B": 280,
+      "first_B": 28938,
+      "last_B": 29421,
+      "max_visits_per_B": 429
+    },
+    {
+      "line": 18423,
+      "native": "/* 0x1900: bl 0 <bpf_map_lookup_elem> */",
+      "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+      "visits": 91377,
+      "distinct_B": 213,
+      "first_B": 24181,
+      "last_B": 24428,
+      "max_visits_per_B": 429
+    },
+    {
+      "line": 18458,
+      "native": "/* 0x190c: bl 0 <bpf_map_lookup_elem> */",
+      "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+      "visits": 88803,
+      "distinct_B": 207,
+      "first_B": 24429,
+      "last_B": 24669,
+      "max_visits_per_B": 429
+    },
+    {
+      "line": 18494,
+      "native": "/* 0x1918: ldp x20, x19, [sp, #64] */",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "visits": 75708,
+      "distinct_B": 283,
+      "first_B": 24673,
+      "last_B": 25927,
+      "max_visits_per_B": 429
+    },
+    {
+      "line": 18533,
+      "native": "/* 0x1924: ldp x30, x25, [sp, #16] */",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X25, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+      "visits": 73782,
+      "distinct_B": 172,
+      "first_B": 28464,
+      "last_B": 29152,
+      "max_visits_per_B": 429
+    },
+    {
+      "line": 18520,
+      "native": "/* 0x1920: ldp x24, x23, [sp, #32] */",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X24, ARM64_X23, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 32ULL);",
+      "visits": 69498,
+      "distinct_B": 162,
+      "first_B": 27977,
+      "last_B": 28461,
+      "max_visits_per_B": 429
+    },
+    {
+      "line": 15710,
+      "native": "/* 0x153c: ldp x20, x19, [sp, #64] */",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "visits": 68688,
+      "distinct_B": 162,
+      "first_B": 18853,
+      "last_B": 20047,
+      "max_visits_per_B": 429
+    },
+    {
+      "line": 18507,
+      "native": "/* 0x191c: ldp x22, x21, [sp, #48] */",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+      "visits": 68211,
+      "distinct_B": 159,
+      "first_B": 25935,
+      "last_B": 27969,
+      "max_visits_per_B": 429
+    },
+    {
+      "line": 15723,
+      "native": "/* 0x1540: ldp x22, x21, [sp, #48] */",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+      "visits": 48009,
+      "distinct_B": 161,
+      "first_B": 19182,
+      "last_B": 21576,
+      "max_visits_per_B": 429
+    },
+    {
+      "line": 4422,
+      "native": "/* 0x548: ldp x30, x19, [sp], #16 */",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_POST), 16ULL);",
+      "visits": 43498,
+      "distinct_B": 63,
+      "first_B": 75833,
+      "last_B": 75901,
+      "max_visits_per_B": 1287
+    },
+    {
+      "line": 18100,
+      "native": "/* 0x1894: ldp x20, x19, [sp, #64] */",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "visits": 27974,
+      "distinct_B": 161,
+      "first_B": 32733,
+      "last_B": 35319,
+      "max_visits_per_B": 215
+    },
+    {
+      "line": 18126,
+      "native": "/* 0x189c: ldp x24, x23, [sp, #32] */",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X24, ARM64_X23, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 32ULL);",
+      "visits": 7776,
+      "distinct_B": 162,
+      "first_B": 33631,
+      "last_B": 34113,
+      "max_visits_per_B": 48
+    },
+    {
+      "line": 18113,
+      "native": "/* 0x1898: ldp x22, x21, [sp, #48] */",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+      "visits": 7728,
+      "distinct_B": 161,
+      "first_B": 33083,
+      "last_B": 33624,
+      "max_visits_per_B": 48
+    },
+    {
+      "line": 17733,
+      "native": "/* 0x17f4: str w22, [sp, #12] */",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X22, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 12ULL);",
+      "visits": 7338,
+      "distinct_B": 80,
+      "first_B": 24011,
+      "last_B": 24130,
+      "max_visits_per_B": 123
+    },
+    {
+      "line": 18556,
+      "native": "/* 0x192c: ret */",
+      "source": "\tARM64_SIM_A64_RET_TO(ARM64_X30, ARM64_SIM_RET_CASES_192c);",
+      "visits": 7293,
+      "distinct_B": 17,
+      "first_B": 27845,
+      "last_B": 29441,
+      "max_visits_per_B": 429
+    }
+  ]
+}

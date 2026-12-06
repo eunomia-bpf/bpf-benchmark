@@ -1,0 +1,224 @@
+{
+  "source_commit": "372c25c62976baf7f0f410393dcb56bd6dd70219",
+  "diagnostic_only": true,
+  "log_bytes": 1073741823,
+  "instruction_records": 848340,
+  "distinct_instructions": 3117,
+  "first_lines": [
+    "P0xbbb90000 R6=24 R7=-1 R8=14 R9=P0 R10=fp0 fp-8=0 fp-16=0 fp-24=0 fp-32=0 fp-40=0 fp-48=1232 fp-56=scalar(smin=umin=8,smax=umax=0x100000023,var_off=(0x0; 0x1ffffffff)) fp-64=scalar(id=81112,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-72=scalar(smin=0,smax=umax=0xffffffff,var",
+    "mark_precise: frame0: last_idx 28368 first_idx 28115 subseq_idx 28369 \n",
+    "mark_precise: frame0: regs= stack=-152 before 28368: (5c) w4 &= w2\n",
+    "mark_precise: frame0: regs= stack=-152 before 28367: (c4) w4 s>>= 31\n",
+    "mark_precise: frame0: regs= stack=-152 before 28366: (4c) w4 |= w1\n"
+  ],
+  "last_lines": [
+    "28630: (7f) r0 >>= r6\n",
+    "BPF program is too large. Processed 16777217 insn\n",
+    "verification time 104408240 usec\n",
+    "stack depth 368\n",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 55 total_states 505252 peak_states 573494 mark_read 0\n",
+    "\u0000"
+  ],
+  "top": [
+    {
+      "B": 75833,
+      "visits": 1287,
+      "instruction": "75833: (79) r7 = *(u64 *)(r10 -120)"
+    },
+    {
+      "B": 75834,
+      "visits": 1287,
+      "instruction": "75834: (bc) w1 = w7"
+    },
+    {
+      "B": 75835,
+      "visits": 1287,
+      "instruction": "75835: (54) w1 &= 15"
+    },
+    {
+      "B": 75836,
+      "visits": 1287,
+      "instruction": "75836: (16) if w1 == 0xb goto pc+8"
+    },
+    {
+      "B": 75837,
+      "visits": 1287,
+      "instruction": "75837: (26) if w1 > 0x9 goto pc+1"
+    },
+    {
+      "B": 75838,
+      "visits": 1287,
+      "instruction": "75838: (05) goto pc+1"
+    },
+    {
+      "B": 75840,
+      "visits": 1287,
+      "instruction": "75840: (b4) w3 = 1"
+    },
+    {
+      "B": 75841,
+      "visits": 1287,
+      "instruction": "75841: (6c) w3 <<= w1"
+    },
+    {
+      "B": 75842,
+      "visits": 1287,
+      "instruction": "75842: (54) w3 &= 622"
+    },
+    {
+      "B": 75843,
+      "visits": 1287,
+      "instruction": "75843: (56) if w3 != 0x0 goto pc+1"
+    },
+    {
+      "B": 75845,
+      "visits": 858,
+      "instruction": "75845: (79) r4 = *(u64 *)(r10 -336)"
+    },
+    {
+      "B": 75846,
+      "visits": 858,
+      "instruction": "75846: (79) r3 = *(u64 *)(r10 -344)"
+    },
+    {
+      "B": 75847,
+      "visits": 858,
+      "instruction": "75847: (b4) w5 = 12"
+    },
+    {
+      "B": 75848,
+      "visits": 858,
+      "instruction": "75848: (1c) w5 -= w1"
+    },
+    {
+      "B": 75849,
+      "visits": 858,
+      "instruction": "75849: (bc) w2 = w1"
+    },
+    {
+      "B": 75850,
+      "visits": 858,
+      "instruction": "75850: (04) w2 += -11"
+    },
+    {
+      "B": 75851,
+      "visits": 858,
+      "instruction": "75851: (4c) w2 |= w5"
+    },
+    {
+      "B": 75852,
+      "visits": 858,
+      "instruction": "75852: (c4) w2 s>>= 31"
+    },
+    {
+      "B": 75853,
+      "visits": 858,
+      "instruction": "75853: (5c) w2 &= w1"
+    },
+    {
+      "B": 75854,
+      "visits": 858,
+      "instruction": "75854: (b7) r1 = 0"
+    },
+    {
+      "B": 75855,
+      "visits": 858,
+      "instruction": "75855: (b7) r5 = 0"
+    },
+    {
+      "B": 75856,
+      "visits": 858,
+      "instruction": "75856: (16) if w2 == 0xa goto pc+1"
+    },
+    {
+      "B": 75857,
+      "visits": 858,
+      "instruction": "75857: (bf) r5 = r4"
+    },
+    {
+      "B": 75858,
+      "visits": 858,
+      "instruction": "75858: (16) if w2 == 0x4 goto pc+1"
+    },
+    {
+      "B": 75859,
+      "visits": 858,
+      "instruction": "75859: (bf) r1 = r5"
+    },
+    {
+      "B": 75860,
+      "visits": 858,
+      "instruction": "75860: (7b) *(u64 *)(r10 -344) = r3"
+    },
+    {
+      "B": 75861,
+      "visits": 858,
+      "instruction": "75861: (74) w7 >>= 4"
+    },
+    {
+      "B": 75862,
+      "visits": 858,
+      "instruction": "75862: (54) w7 &= 15"
+    },
+    {
+      "B": 75863,
+      "visits": 858,
+      "instruction": "75863: (18) r3 = 0xffff0000c28a5130"
+    },
+    {
+      "B": 75865,
+      "visits": 858,
+      "instruction": "75865: (7b) *(u64 *)(r3 +64) = r6"
+    },
+    {
+      "B": 75866,
+      "visits": 858,
+      "instruction": "75866: (16) if w7 == 0xb goto pc+8"
+    },
+    {
+      "B": 75867,
+      "visits": 858,
+      "instruction": "75867: (26) if w7 > 0x9 goto pc+1"
+    },
+    {
+      "B": 75868,
+      "visits": 858,
+      "instruction": "75868: (05) goto pc+1"
+    },
+    {
+      "B": 75870,
+      "visits": 858,
+      "instruction": "75870: (b4) w4 = 1"
+    },
+    {
+      "B": 75871,
+      "visits": 858,
+      "instruction": "75871: (6c) w4 <<= w7"
+    },
+    {
+      "B": 75872,
+      "visits": 858,
+      "instruction": "75872: (54) w4 &= 622"
+    },
+    {
+      "B": 75873,
+      "visits": 858,
+      "instruction": "75873: (56) if w4 != 0x0 goto pc+1"
+    },
+    {
+      "B": 28637,
+      "visits": 429,
+      "instruction": "28637: (26) if w0 > 0x9 goto pc+204"
+    },
+    {
+      "B": 28638,
+      "visits": 429,
+      "instruction": "28638: (b4) w1 = 1"
+    },
+    {
+      "B": 28639,
+      "visits": 429,
+      "instruction": "28639: (6c) w1 <<= w0"
+    }
+  ]
+}
