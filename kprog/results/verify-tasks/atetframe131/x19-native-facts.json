@@ -1,0 +1,5110 @@
+{
+  "native_entry": 0,
+  "instructions": [
+    {
+      "P": "0x18",
+      "mnemonic": "stp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #96]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X0": [
+          "context"
+        ],
+        "ARM64_SP": [
+          "stack",
+          -112
+        ]
+      }
+    },
+    {
+      "P": "0x3b0",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #96]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_SP": [
+          "stack",
+          -112
+        ]
+      }
+    },
+    {
+      "P": "0x448",
+      "mnemonic": "ldr",
+      "operands": [
+        "x19",
+        "[x20, #96]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_SP": [
+          "stack",
+          -112
+        ],
+        "ARM64_X19": [
+          "context"
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x450",
+      "mnemonic": "stp",
+      "operands": [
+        "x19",
+        "x0",
+        "[sp]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_SP": [
+          "stack",
+          -112
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x47c",
+      "mnemonic": "stp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp, #-16]!"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_SP": [
+          "stack",
+          -112
+        ],
+        "ARM64_X19": [
+          "context"
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x4a0",
+      "mnemonic": "ldp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp]",
+        "#16"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X9": [
+          "scalar",
+          0,
+          4294967294
+        ],
+        "flags": [
+          "ARM64_X9",
+          36,
+          [
+            "scalar",
+            0,
+            4294967294
+          ]
+        ]
+      }
+    },
+    {
+      "P": "0x4f8",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x19, #4]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X28": [
+          "scalar",
+          4,
+          4
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1272
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ]
+      }
+    },
+    {
+      "P": "0x510",
+      "mnemonic": "b.cs",
+      "operands": [
+        "568 <filter_file_buf+0xec>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "flags": [
+          "ARM64_X9",
+          2,
+          null
+        ]
+      }
+    },
+    {
+      "P": "0x514",
+      "mnemonic": "add",
+      "operands": [
+        "x1",
+        "x1",
+        "#0x4"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "flags": [
+          "ARM64_X9",
+          2,
+          null
+        ]
+      }
+    },
+    {
+      "P": "0x518",
+      "mnemonic": "mov",
+      "operands": [
+        "x0",
+        "x19"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "flags": [
+          "ARM64_X9",
+          2,
+          null
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          148,
+          2199,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x51c",
+      "mnemonic": "bl",
+      "operands": [
+        "1568 <filter_char_buf_equal>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "flags": [
+          "ARM64_X9",
+          2,
+          null
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          148,
+          2199,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x520",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x19, #4]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X30": [
+          "return",
+          1312
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ]
+      }
+    },
+    {
+      "P": "0x524",
+      "mnemonic": "cmp",
+      "operands": [
+        "w8",
+        "#0x25"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X30": [
+          "return",
+          1312
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x528",
+      "mnemonic": "b.ls",
+      "operands": [
+        "574 <filter_file_buf+0xf8>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X30": [
+          "return",
+          1312
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "flags": [
+          "ARM64_X8",
+          37,
+          [
+            "scalar",
+            0,
+            4294967295
+          ]
+        ]
+      }
+    },
+    {
+      "P": "0x52c",
+      "mnemonic": "b",
+      "operands": [
+        "598 <filter_file_buf+0x11c>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X30": [
+          "return",
+          1312
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X8": [
+          "scalar",
+          38,
+          4294967295
+        ],
+        "flags": [
+          "ARM64_X8",
+          37,
+          [
+            "scalar",
+            0,
+            4294967295
+          ]
+        ]
+      }
+    },
+    {
+      "P": "0x530",
+      "mnemonic": "ldr",
+      "operands": [
+        "w0",
+        "[x19, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          37
+        ]
+      }
+    },
+    {
+      "P": "0x534",
+      "mnemonic": "add",
+      "operands": [
+        "x1",
+        "x1",
+        "#0x4"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          37
+        ],
+        "ARM64_X0": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x538",
+      "mnemonic": "bl",
+      "operands": [
+        "1384 <filter_char_buf_postfix>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          37
+        ],
+        "ARM64_X0": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          148,
+          2199,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x53c",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x19, #4]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X28": [
+          "scalar",
+          4,
+          4
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1340
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ]
+      }
+    },
+    {
+      "P": "0x540",
+      "mnemonic": "cmp",
+      "operands": [
+        "w8",
+        "#0x25"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X28": [
+          "scalar",
+          4,
+          4
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1340
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x544",
+      "mnemonic": "b.ls",
+      "operands": [
+        "574 <filter_file_buf+0xf8>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X28": [
+          "scalar",
+          4,
+          4
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1340
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "flags": [
+          "ARM64_X8",
+          37,
+          [
+            "scalar",
+            0,
+            4294967295
+          ]
+        ]
+      }
+    },
+    {
+      "P": "0x548",
+      "mnemonic": "b",
+      "operands": [
+        "598 <filter_file_buf+0x11c>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X28": [
+          "scalar",
+          4,
+          4
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1340
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X8": [
+          "scalar",
+          38,
+          4294967295
+        ],
+        "flags": [
+          "ARM64_X8",
+          37,
+          [
+            "scalar",
+            0,
+            4294967295
+          ]
+        ]
+      }
+    },
+    {
+      "P": "0x54c",
+      "mnemonic": "ldr",
+      "operands": [
+        "w0",
+        "[x19, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          37
+        ]
+      }
+    },
+    {
+      "P": "0x550",
+      "mnemonic": "add",
+      "operands": [
+        "x1",
+        "x1",
+        "#0x4"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          37
+        ],
+        "ARM64_X0": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x554",
+      "mnemonic": "bl",
+      "operands": [
+        "144c <filter_char_buf_prefix>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          37
+        ],
+        "ARM64_X0": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          148,
+          2199,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x558",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x19, #4]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X28": [
+          "scalar",
+          4,
+          4
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1368
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ]
+      }
+    },
+    {
+      "P": "0x55c",
+      "mnemonic": "cmp",
+      "operands": [
+        "w8",
+        "#0x25"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X28": [
+          "scalar",
+          4,
+          4
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1368
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x560",
+      "mnemonic": "b.ls",
+      "operands": [
+        "574 <filter_file_buf+0xf8>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X28": [
+          "scalar",
+          4,
+          4
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1368
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "flags": [
+          "ARM64_X8",
+          37,
+          [
+            "scalar",
+            0,
+            4294967295
+          ]
+        ]
+      }
+    },
+    {
+      "P": "0x564",
+      "mnemonic": "b",
+      "operands": [
+        "598 <filter_file_buf+0x11c>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X28": [
+          "scalar",
+          4,
+          4
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1368
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X8": [
+          "scalar",
+          38,
+          4294967295
+        ],
+        "flags": [
+          "ARM64_X8",
+          37,
+          [
+            "scalar",
+            0,
+            4294967295
+          ]
+        ]
+      }
+    },
+    {
+      "P": "0x568",
+      "mnemonic": "mov",
+      "operands": [
+        "x0",
+        "xzr"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "flags": [
+          "ARM64_X9",
+          2,
+          null
+        ]
+      }
+    },
+    {
+      "P": "0x56c",
+      "mnemonic": "cmp",
+      "operands": [
+        "w8",
+        "#0x25"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "flags": [
+          "ARM64_X9",
+          2,
+          null
+        ]
+      }
+    },
+    {
+      "P": "0x570",
+      "mnemonic": "b.hi",
+      "operands": [
+        "598 <filter_file_buf+0x11c>"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x574",
+      "mnemonic": "mov",
+      "operands": [
+        "w8",
+        "w8"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x578",
+      "mnemonic": "mov",
+      "operands": [
+        "w9",
+        "#0x1"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ]
+      }
+    },
+    {
+      "P": "0x57c",
+      "mnemonic": "lsl",
+      "operands": [
+        "x8",
+        "x9",
+        "x8"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X9": [
+          "scalar",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "P": "0x598",
+      "mnemonic": "ldp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp]",
+        "#16"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ]
+      }
+    },
+    {
+      "P": "0x628",
+      "mnemonic": "stp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #112]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X19": [
+          "context"
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2191,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          708
+        ],
+        "ARM64_SP": [
+          "stack",
+          -240
+        ]
+      }
+    },
+    {
+      "P": "0x8c0",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #112]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X30": [
+          "return",
+          708
+        ],
+        "ARM64_SP": [
+          "stack",
+          -240
+        ]
+      }
+    },
+    {
+      "P": "0x8dc",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #112]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -240
+        ]
+      }
+    },
+    {
+      "P": "0x8fc",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #112]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X30": [
+          "return",
+          708
+        ],
+        "ARM64_SP": [
+          "stack",
+          -240
+        ],
+        "ARM64_X9": [
+          "scalar",
+          0,
+          25
+        ],
+        "ARM64_X12": [
+          "scalar",
+          5242880,
+          5242880
+        ],
+        "flags": [
+          "ARM64_X10",
+          1024,
+          null
+        ]
+      }
+    },
+    {
+      "P": "0x91c",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #112]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X30": [
+          "return",
+          708
+        ],
+        "ARM64_SP": [
+          "stack",
+          -240
+        ],
+        "ARM64_X9": [
+          "scalar",
+          0,
+          25
+        ],
+        "ARM64_X12": [
+          "scalar",
+          10485760,
+          10485760
+        ],
+        "flags": [
+          "ARM64_X10",
+          1023,
+          null
+        ]
+      }
+    },
+    {
+      "P": "0x998",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #112]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X30": [
+          "return",
+          2456
+        ],
+        "ARM64_SP": [
+          "stack",
+          -240
+        ]
+      }
+    },
+    {
+      "P": "0x9c0",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #112]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -240
+        ]
+      }
+    },
+    {
+      "P": "0xa00",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #112]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X19": [
+          "context"
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X30": [
+          "return",
+          708
+        ],
+        "ARM64_SP": [
+          "stack",
+          -240
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X9": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "flags": [
+          "ARM64_X10",
+          7,
+          [
+            "scalar",
+            0,
+            4294967295
+          ]
+        ]
+      }
+    },
+    {
+      "P": "0xa1c",
+      "mnemonic": "stp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X19": [
+          "context"
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X9": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2191,
+          true
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X30": [
+          "return",
+          804
+        ],
+        "ARM64_SP": [
+          "stack",
+          -144
+        ]
+      }
+    },
+    {
+      "P": "0xa2c",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x19, #4]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X9": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2191,
+          true
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X30": [
+          "return",
+          804
+        ],
+        "ARM64_SP": [
+          "stack",
+          -144
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          255
+        ]
+      }
+    },
+    {
+      "P": "0xa50",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x19, #4]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X30": [
+          "return",
+          2640
+        ],
+        "ARM64_SP": [
+          "stack",
+          -144
+        ]
+      }
+    },
+    {
+      "P": "0xa7c",
+      "mnemonic": "ldp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -144
+        ]
+      }
+    },
+    {
+      "P": "0xaa4",
+      "mnemonic": "ldr",
+      "operands": [
+        "w0",
+        "[x19, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2191,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          804
+        ],
+        "ARM64_SP": [
+          "stack",
+          -144
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          255
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0xab0",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x19, #4]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X28": [
+          "scalar",
+          4,
+          4
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          2736
+        ],
+        "ARM64_SP": [
+          "stack",
+          -144
+        ]
+      }
+    },
+    {
+      "P": "0xadc",
+      "mnemonic": "ldp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X28": [
+          "scalar",
+          4,
+          4
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          2736
+        ],
+        "ARM64_SP": [
+          "stack",
+          -144
+        ]
+      }
+    },
+    {
+      "P": "0xafc",
+      "mnemonic": "ldp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          2812
+        ],
+        "ARM64_SP": [
+          "stack",
+          -144
+        ]
+      }
+    },
+    {
+      "P": "0xc00",
+      "mnemonic": "stp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp, #-16]!"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_SP": [
+          "stack",
+          -112
+        ],
+        "ARM64_X19": [
+          "context"
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2191,
+          true
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X2": [
+          "scalar",
+          4,
+          18446744073709551615
+        ],
+        "ARM64_X30": [
+          "return",
+          852
+        ]
+      }
+    },
+    {
+      "P": "0xc60",
+      "mnemonic": "ldr",
+      "operands": [
+        "w0",
+        "[x19, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X30": [
+          "return",
+          852
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0xc88",
+      "mnemonic": "ldr",
+      "operands": [
+        "w0",
+        "[x19, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X30": [
+          "return",
+          852
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0xcac",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x19, #4]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ]
+      }
+    },
+    {
+      "P": "0xce0",
+      "mnemonic": "ldp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp]",
+        "#16"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -128
+        ]
+      }
+    },
+    {
+      "P": "0x1308",
+      "mnemonic": "stp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #32]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X19": [
+          "context"
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2191,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          3420
+        ],
+        "ARM64_X9": [
+          "scalar",
+          0,
+          32
+        ],
+        "ARM64_X11": [
+          "scalar",
+          4126,
+          4126
+        ],
+        "ARM64_SP": [
+          "stack",
+          -176
+        ]
+      }
+    },
+    {
+      "P": "0x1340",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x19, #4]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -176
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          144,
+          2191,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x1374",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #32]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -176
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          144,
+          2191,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x138c",
+      "mnemonic": "stp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #32]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X0": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_SP": [
+          "stack",
+          -176
+        ]
+      }
+    },
+    {
+      "P": "0x1418",
+      "mnemonic": "ldrb",
+      "operands": [
+        "w11",
+        "[x19, x11]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -176
+        ],
+        "ARM64_X0": [
+          "value",
+          5064,
+          132,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X1": [
+          "value",
+          5064,
+          132,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X11": [
+          "scalar",
+          0,
+          4095
+        ]
+      }
+    },
+    {
+      "P": "0x143c",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #32]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -176
+        ]
+      }
+    },
+    {
+      "P": "0x1454",
+      "mnemonic": "stp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #32]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          18446744073709551615
+        ],
+        "ARM64_X0": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x1500",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #32]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ]
+      }
+    },
+    {
+      "P": "0x1514",
+      "mnemonic": "ldr",
+      "operands": [
+        "x10",
+        "[x19, x9]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          5268,
+          260,
+          0,
+          0,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x153c",
+      "mnemonic": "ldr",
+      "operands": [
+        "w10",
+        "[x19, w9, uxtw]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          5268,
+          260,
+          0,
+          0,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x154c",
+      "mnemonic": "ldrh",
+      "operands": [
+        "w10",
+        "[x19, w9, uxtw]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          5268,
+          260,
+          0,
+          0,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x155c",
+      "mnemonic": "ldrb",
+      "operands": [
+        "w10",
+        "[x19, w9, uxtw]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X20": [
+          "value",
+          5268,
+          260,
+          0,
+          0,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x1578",
+      "mnemonic": "stp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #64]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x158c",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #64]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ]
+      }
+    },
+    {
+      "P": "0x18e4",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #64]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X22": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x1968",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #64]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X22": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X19": [
+          "value",
+          5920,
+          16384,
+          0,
+          0,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x1b04",
+      "mnemonic": "stp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #64]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X30": [
+          "return",
+          3244
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_SP": [
+          "stack",
+          -208
+        ]
+      }
+    },
+    {
+      "P": "0x1bc4",
+      "mnemonic": "ldr",
+      "operands": [
+        "w9",
+        "[x19, #8]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -208
+        ],
+        "ARM64_X21": [
+          "scalar",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "P": "0x1c84",
+      "mnemonic": "ldr",
+      "operands": [
+        "w9",
+        "[x19, #8]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -208
+        ],
+        "ARM64_X21": [
+          "scalar",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "P": "0x1cb4",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x19, x21]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_SP": [
+          "stack",
+          -208
+        ]
+      }
+    },
+    {
+      "P": "0x1ccc",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x19, #8]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -208
+        ]
+      }
+    },
+    {
+      "P": "0x1cf8",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x19, x21]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_SP": [
+          "stack",
+          -208
+        ]
+      }
+    },
+    {
+      "P": "0x1d10",
+      "mnemonic": "ldr",
+      "operands": [
+        "w8",
+        "[x19, #8]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -208
+        ]
+      }
+    },
+    {
+      "P": "0x1d34",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #64]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -208
+        ]
+      }
+    },
+    {
+      "P": "0x22f0",
+      "mnemonic": "stp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #32]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X19": [
+          "context"
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2191,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          3064
+        ],
+        "ARM64_X9": [
+          "scalar",
+          0,
+          32
+        ],
+        "ARM64_X11": [
+          "scalar",
+          4126,
+          4126
+        ],
+        "ARM64_SP": [
+          "stack",
+          -176
+        ]
+      }
+    },
+    {
+      "P": "0x2328",
+      "mnemonic": "ldr",
+      "operands": [
+        "w9",
+        "[x19, #4]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -176
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          144,
+          2191,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x2378",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #32]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -176
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          144,
+          2191,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x292c",
+      "mnemonic": "stp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #32]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ]
+      }
+    },
+    {
+      "P": "0x2964",
+      "mnemonic": "ldr",
+      "operands": [
+        "w9",
+        "[x19, #4]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ]
+      }
+    },
+    {
+      "P": "0x29b4",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #32]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ]
+      }
+    },
+    {
+      "P": "0x2f68",
+      "mnemonic": "stp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #32]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X19": [
+          "context"
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2191,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1556
+        ],
+        "ARM64_X9": [
+          "scalar",
+          0,
+          32
+        ],
+        "ARM64_X11": [
+          "scalar",
+          4126,
+          4126
+        ],
+        "ARM64_SP": [
+          "stack",
+          -176
+        ]
+      }
+    },
+    {
+      "P": "0x2fa0",
+      "mnemonic": "ldr",
+      "operands": [
+        "w9",
+        "[x19, #4]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -176
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          144,
+          2191,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x2ff0",
+      "mnemonic": "ldp",
+      "operands": [
+        "x20",
+        "x19",
+        "[sp, #32]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -176
+        ],
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          144,
+          2191,
+          true
+        ]
+      }
+    },
+    {
+      "P": "0x3004",
+      "mnemonic": "stp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X1": [
+          "value",
+          48,
+          25632,
+          144,
+          2195,
+          true
+        ],
+        "ARM64_X30": [
+          "return",
+          1272
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          37
+        ],
+        "ARM64_SP": [
+          "stack",
+          -160
+        ]
+      }
+    },
+    {
+      "P": "0x3050",
+      "mnemonic": "ldr",
+      "operands": [
+        "w9",
+        "[x19, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -160
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          65535
+        ]
+      }
+    },
+    {
+      "P": "0x3078",
+      "mnemonic": "ldp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -160
+        ],
+        "ARM64_X9": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          61440
+        ],
+        "ARM64_X0": [
+          "scalar",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "P": "0x30a4",
+      "mnemonic": "ldp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -160
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          61440
+        ],
+        "ARM64_X9": [
+          "scalar",
+          13,
+          4294967295
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X0": [
+          "scalar",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "P": "0x30cc",
+      "mnemonic": "ldp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -160
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          61440
+        ],
+        "ARM64_X9": [
+          "scalar",
+          13,
+          4294967295
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X0": [
+          "scalar",
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "P": "0x30f0",
+      "mnemonic": "ldp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -160
+        ],
+        "ARM64_X8": [
+          "scalar",
+          0,
+          61440
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X9": [
+          "scalar",
+          0,
+          4294967295
+        ]
+      }
+    },
+    {
+      "P": "0x3100",
+      "mnemonic": "ldp",
+      "operands": [
+        "x30",
+        "x19",
+        "[sp, #16]"
+      ],
+      "relocation": null,
+      "facts": {
+        "ARM64_X20": [
+          "value",
+          48,
+          25632,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X22": [
+          "value",
+          48,
+          25632,
+          24257,
+          24257,
+          true
+        ],
+        "ARM64_X23": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X24": [
+          "scalar",
+          0,
+          1023
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -160
+        ]
+      }
+    }
+  ]
+}
