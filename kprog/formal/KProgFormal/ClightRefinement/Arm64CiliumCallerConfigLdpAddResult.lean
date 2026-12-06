@@ -30,7 +30,7 @@ private partial def findPointerPath (term : Expr) : MetaM (Option (Array Expr)) 
   if node.isAppOfArity ``CC.Stmt.Ssequence 2 then
     let first ← withTransparency .all (whnf node.getAppArgs[0]!)
     if first.isAppOfArity ``CC.Stmt.Scall 3 && first.getAppArgs[0]!.isAppOfArity ``Option.some 2 &&
-        first.getAppArgs[0]!.getAppArgs[1]!.isConstOf ``Arm64CiliumCallerUnit._t'1356 then
+        first.getAppArgs[0]!.getAppArgs[1]!.isConstOf ``Arm64CiliumCallerUnit._t'1344 then
       return some #[first,node.getAppArgs[1]!]
     match ← findPointerPath node.getAppArgs[0]! with
     | some r => pure (some r)
@@ -88,9 +88,9 @@ elab_rules : tactic
 /-- The gate temporaries the original selection chain sets on its way to the pointer path
 (opcode 0, width 8, destination 12, source tag 2). -/
 noncomputable def gatesEnv (le : CC.TempEnv) : CC.TempEnv :=
-  ((((((((((((le.set _t'1366 (.Vint 0)).set _t'1367 (.Vint 0)).set _t'1368 (.Vint 0)).set _t'1363 (.Vint 0)).set
-    _t'1364 (.Vint 0)).set _t'1365 (.Vint 0)).set _t'1360 (.Vint 0)).set _t'1361 (.Vint 0)).set _t'1362 (.Vint 0)).set
-    _t'1357 (.Vint 1)).set _t'1358 (.Vint 1)).set _t'1359 (.Vint 1))
+  ((((((((((((le.set _t'1354 (.Vint 0)).set _t'1355 (.Vint 0)).set _t'1356 (.Vint 0)).set _t'1351 (.Vint 0)).set
+    _t'1352 (.Vint 0)).set _t'1353 (.Vint 0)).set _t'1348 (.Vint 0)).set _t'1349 (.Vint 0)).set _t'1350 (.Vint 0)).set
+    _t'1345 (.Vint 1)).set _t'1346 (.Vint 1)).set _t'1347 (.Vint 1))
 
 /-- With opcode 0, width 8, destination 12 and source tag 2, the original gate chain selects
 the pointer path: control reaches the read of the register pointer. -/

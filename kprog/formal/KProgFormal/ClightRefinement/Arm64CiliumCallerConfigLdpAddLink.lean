@@ -108,8 +108,8 @@ theorem instruction_run {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env
   have exec := Arm64CiliumCallerConfigLdpWidth24.execute entered le memory k
   obtain ⟨n1,ops⟩ := Arm64CiliumCallerConfigLdpAddOperands.operands_run (frontier := memory.nextblock) e lenv memory K1 entry
     (.Vlong x) (fun _ => none) x (Arm64CiliumCallerConfigLdpWidth24.value le) entryBinding freeRead freeSource freeTag observed rfl
-  let le5 := ((((((((lenv.set ___a64_alu_width (.Vint 8)).set _t'1343 (.Vlong x)).set ___a64_alu_lhs (.Vlong x)).set _t'1349 (.Vint 1)).set
-          ___a64_alu_rhs (.Vlong 14)).set ___a64_alu_op (.Vint 0)).set _t'1350 (.Vint 2)).set ___a64_alu_src_tag (.Vint 2))
+  let le5 := ((((((((lenv.set ___a64_alu_width (.Vint 8)).set _t'1331 (.Vlong x)).set ___a64_alu_lhs (.Vlong x)).set _t'1337 (.Vint 1)).set
+          ___a64_alu_rhs (.Vlong 14)).set ___a64_alu_op (.Vint 0)).set _t'1338 (.Vint 2)).set ___a64_alu_src_tag (.Vint 2))
   have op5 : le5.get ___a64_alu_op = some (.Vint 0) := by
     simp (disch := decide +kernel) only [le5,CC.PTree.gss,CC.PTree.gso]
   have lhs5 : le5.get ___a64_alu_lhs = some (.Vlong x) := by
@@ -132,10 +132,10 @@ theorem instruction_run {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env
   obtain ⟨n4,write⟩ := Arm64CiliumCallerConfigLdpAddWrite.pointer_write_run (frontier := memory.nextblock) e (gatesEnv le6) memory K0 x
     (fun _ => none) entry sp wordTable tagTable wordCell tagCell oldSP entryBinding freePointer freeWrite rhs7 tag7 observed effect
     spPointer spRead wordRoot wordSlot tagRoot tagSlot wordHeader wordTableOther
-  refine ⟨effect,(gatesEnv le6).set _t'1356 (.Vlong x),?_⟩
-  have exit1 := Arm64CiliumCallerConfigLdpAddOperands.loopExit body K1 e ((gatesEnv le6).set _t'1356 (.Vlong x)) effect.after
+  refine ⟨effect,(gatesEnv le6).set _t'1344 (.Vlong x),?_⟩
+  have exit1 := Arm64CiliumCallerConfigLdpAddOperands.loopExit body K1 e ((gatesEnv le6).set _t'1344 (.Vlong x)) effect.after
   have exit2 := Arm64CiliumCallerConfigLdpAddOperands.loopExit Arm64CiliumCallerConfigLdpWidth24.body k e
-    ((gatesEnv le6).set _t'1356 (.Vlong x)) effect.after
+    ((gatesEnv le6).set _t'1344 (.Vlong x)) effect.after
   have all := star_trans enter.sound (star_trans exec.sound (star_trans ops.sound (star_trans (seq_run alu).sound
     (star_trans gates.sound (star_trans write.sound (star_trans exit1.sound exit2.sound))))))
   simpa only [CC.E0,CC.Eapp,List.nil_append,List.append_nil] using all
