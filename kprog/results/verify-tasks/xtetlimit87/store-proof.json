@@ -1,0 +1,107 @@
+{
+  "fact": {
+    "init": 5723,
+    "seed": 5733,
+    "mode": "X86_RDI",
+    "publication": 7472,
+    "publications": {
+      "7472": "X86_RAX"
+    },
+    "zero_call": null,
+    "loads": {
+      "8503": "X86_RSI",
+      "8507": "X86_RCX",
+      "8511": "X86_RAX",
+      "8515": "X86_RDX"
+    },
+    "result": 8503,
+    "after": 8540,
+    "live_instructions": 297,
+    "proof_states": 293,
+    "indexed_store_base": -216
+  },
+  "guards": [
+    {
+      "index_values": [
+        0,
+        4,
+        8,
+        16
+      ],
+      "recognized": false
+    },
+    {
+      "index_values": [
+        0,
+        4,
+        8
+      ],
+      "recognized": false
+    },
+    {
+      "index_values": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "recognized": false
+    },
+    {
+      "mutation": "unknown publication RSP alias",
+      "recognized": false
+    }
+  ],
+  "store_equivalence_cases": 8,
+  "native_stores_preserved": true,
+  "full_comparisons_preserved": true,
+  "native_result_slots": [
+    {
+      "output_index": 0,
+      "native_frame_bytes": [
+        -216,
+        -213
+      ],
+      "store_width": 32
+    },
+    {
+      "output_index": 4,
+      "native_frame_bytes": [
+        -212,
+        -209
+      ],
+      "store_width": 32
+    },
+    {
+      "output_index": 8,
+      "native_frame_bytes": [
+        -208,
+        -205
+      ],
+      "store_width": 32
+    },
+    {
+      "output_index": 12,
+      "native_frame_bytes": [
+        -204,
+        -201
+      ],
+      "store_width": 32
+    }
+  ],
+  "carried_checker_slots": {
+    "fp-96": "0/1/0x100000001/[0,1]",
+    "fp-104": "0/1/0x100000001/[0,1]",
+    "fp-368": "5/6/u32",
+    "fp-400": "0/4/8/12/[8,15]"
+  },
+  "retained_evidence": "/workspaces/kprog-raw/xtetlimit86/join-profile.json",
+  "native_boolean_region": {
+    "start": "0x1d1f",
+    "publication": "0x1d30",
+    "formula": "(edi != 6) | (bpl ^ 1)",
+    "stores": "all four proved 32-bit output destinations preserved"
+  },
+  "scope": "No equivalence between native frame offsets and checker spill offsets is presumed. Constant native addresses follow source-state aliases, not checker spill identities."
+}
