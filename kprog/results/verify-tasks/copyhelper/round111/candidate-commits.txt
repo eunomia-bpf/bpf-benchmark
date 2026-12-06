@@ -1,0 +1,8 @@
+4801dd566d2d0b7d7a3ca009835f083e103612ad Lower guarded register-count qword copies with exact iterator indices
+aef16da07acec6c69f24849a7ccd886d89111caf Require the register copy guard to retain its original entry
+4bbf9ca1a038d49f6816e83095943486dbb982d2 Reconstruct the register-count copy exit index from its invariant length
+d8df885575b92eacc41d4f7c6696fb03c42d5a91 Remove dead private spill identity roundtrips before storage reuse
+07bd7b6b669613f1dc9ef5bc8ba166fe9256773a Test dead private spill roundtrip removal and register liveness
+e83787ad9c6d81075777629f11a04492a7e93d5c Separate disconnected private spill lifetimes before frame reuse
+64a451329077e4915a0949805413c68391ae9a9f Trace guarded copy lengths through full register moves
+9a5369f651f74b45a009ab7ec74140da79ff3ed0 Reconstruct masked private snapshots from unchanged frame roots

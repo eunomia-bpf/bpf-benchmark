@@ -1,0 +1,33 @@
+{
+  "candidate_commit": "9a5369f651f74b45a009ab7ec74140da79ff3ed0",
+  "tests": [
+    {
+      "command": "python3 kprog/results/verify-tasks/copyhelper/round111/rematerialize_unit.py",
+      "exit": 0,
+      "coverage": "ordered ADD/AND reconstruction; changing root; cyclic root redefinition; 64-bit wraparound"
+    },
+    {
+      "command": "python3 kprog/results/verify-tasks/copyhelper109/register_provenance_unit.py RETAINED_PROOF_DIRECTORY",
+      "exit": 0,
+      "cases": 11
+    }
+  ],
+  "tail_static_facts": [
+    {
+      "P": "0x4466",
+      "rax": null
+    },
+    {
+      "P": "0x4468",
+      "rax": null
+    },
+    {
+      "P": "0x446c",
+      "rax": null
+    },
+    {
+      "P": "0x446f",
+      "rax": null
+    }
+  ]
+}
