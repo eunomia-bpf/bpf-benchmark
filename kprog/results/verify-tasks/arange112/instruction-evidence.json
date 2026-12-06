@@ -1,0 +1,961 @@
+{
+  "source_commit": "829343184d02d7738efa5cd05bf8e4bf89294693",
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+  "diagnostic_only": true,
+  "instructions": [
+    {
+      "B": 167138,
+      "visits": 7383,
+      "instruction": "r2 = *(u64 *)(r10 -400)",
+      "source": {
+        "B": 167138,
+        "line": "    __a64_store_offset += ARM64_SIM_L_READ_REG(ARM64_X10);",
+        "line_number": 8848
+      },
+      "native_candidates": [],
+      "next_source": {
+        "B": 167140,
+        "line": "    __a64_store_offset &= 4095ULL;",
+        "line_number": 8850
+      }
+    },
+    {
+      "B": 167139,
+      "visits": 7383,
+      "instruction": "w7 += w2",
+      "source": {
+        "B": 167138,
+        "line": "    __a64_store_offset += ARM64_SIM_L_READ_REG(ARM64_X10);",
+        "line_number": 8848
+      },
+      "native_candidates": [],
+      "next_source": {
+        "B": 167140,
+        "line": "    __a64_store_offset &= 4095ULL;",
+        "line_number": 8850
+      }
+    },
+    {
+      "B": 167140,
+      "visits": 7383,
+      "instruction": "r7 &= 4095",
+      "source": {
+        "B": 167140,
+        "line": "    __a64_store_offset &= 4095ULL;",
+        "line_number": 8850
+      },
+      "native_candidates": [],
+      "next_source": {
+        "B": 167141,
+        "line": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_8, ARM64_SIM_L_READ_REG(ARM64_X8));",
+        "line_number": 8852
+      }
+    },
+    {
+      "B": 167141,
+      "visits": 7383,
+      "instruction": "r6 += r7",
+      "source": {
+        "B": 167141,
+        "line": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_8, ARM64_SIM_L_READ_REG(ARM64_X8));",
+        "line_number": 8852
+      },
+      "native_candidates": [],
+      "next_source": {
+        "B": 167142,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line_number": 8845
+      }
+    },
+    {
+      "B": 167142,
+      "visits": 7383,
+      "instruction": "r1 &= 255",
+      "source": {
+        "B": 167142,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X2, ARM64_X10, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X10, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line_number": 8845
+      },
+      "native_candidates": [
+        {
+          "P": "0xc08",
+          "mnemonic": "ldrb",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167143,
+        "line": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_8, ARM64_SIM_L_READ_REG(ARM64_X8));",
+        "line_number": 8852
+      }
+    },
+    {
+      "B": 167143,
+      "visits": 7383,
+      "instruction": "*(u8 *)(r6 +0) = r1",
+      "source": {
+        "B": 167143,
+        "line": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_8, ARM64_SIM_L_READ_REG(ARM64_X8));",
+        "line_number": 8852
+      },
+      "native_candidates": [],
+      "next_source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      }
+    },
+    {
+      "B": 167144,
+      "visits": 4533,
+      "instruction": "r2 = *(u32 *)(r10 -328)",
+      "source": {
+        "B": 167143,
+        "line": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_8, ARM64_SIM_L_READ_REG(ARM64_X8));",
+        "line_number": 8852
+      },
+      "native_candidates": [],
+      "next_source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      }
+    },
+    {
+      "B": 167145,
+      "visits": 4533,
+      "instruction": "if w2 != 0x4 goto pc+4",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167150,
+      "visits": 4533,
+      "instruction": "r6 = 0xffff0000c2657930",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167152,
+      "visits": 4533,
+      "instruction": "if w2 != 0xa goto pc+2",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167155,
+      "visits": 4533,
+      "instruction": "*(u64 *)(r6 +336) = r5",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167156,
+      "visits": 4533,
+      "instruction": "w1 = 11",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167157,
+      "visits": 4533,
+      "instruction": "if w2 == 0x0 goto pc+1",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167158,
+      "visits": 4533,
+      "instruction": "w1 = w2",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167159,
+      "visits": 4533,
+      "instruction": "if w1 == 0xb goto pc+8",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167160,
+      "visits": 4533,
+      "instruction": "w2 = w1",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167161,
+      "visits": 4533,
+      "instruction": "w2 &= 255",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167162,
+      "visits": 4533,
+      "instruction": "if w2 > 0x9 goto pc+6",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167163,
+      "visits": 4533,
+      "instruction": "w3 = 1",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167164,
+      "visits": 4533,
+      "instruction": "w3 <<= w2",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167165,
+      "visits": 4533,
+      "instruction": "w3 &= 622",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167166,
+      "visits": 4533,
+      "instruction": "if w3 != 0x0 goto pc+1",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167168,
+      "visits": 4533,
+      "instruction": "*(u64 *)(r10 -104) = r5",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    },
+    {
+      "B": 167169,
+      "visits": 4533,
+      "instruction": "r1 &= 255",
+      "source": {
+        "B": 167145,
+        "line": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X25, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 160ULL);",
+        "line_number": 8887
+      },
+      "native_candidates": [
+        {
+          "P": "0xb6c",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xb88",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xbc4",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        },
+        {
+          "P": "0xc14",
+          "mnemonic": "str",
+          "operands": [
+            "x25",
+            "[sp, #160]"
+          ]
+        }
+      ],
+      "next_source": {
+        "B": 167172,
+        "line": "if ((__a64_copy_nzcv & 6U) != 2U) goto arm64_l_c44_inline;",
+        "line_number": 8888
+      }
+    }
+  ]
+}

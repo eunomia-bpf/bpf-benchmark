@@ -1,0 +1,39 @@
+{
+  "source_commit": "829343184d02d7738efa5cd05bf8e4bf89294693",
+  "diagnostic_only": true,
+  "captured_visits": 711664,
+  "distinct_B": 2596,
+  "tail_loads": [
+    {
+      "P": "0xbe8",
+      "width": 32,
+      "captured_visits": 28371,
+      "distinct_B": 48,
+      "peak_B": 166970,
+      "peak_visits": 1408
+    },
+    {
+      "P": "0xbf8",
+      "width": 16,
+      "captured_visits": 58238,
+      "distinct_B": 46,
+      "peak_B": 167066,
+      "peak_visits": 3311
+    },
+    {
+      "P": "0xc08",
+      "width": 8,
+      "captured_visits": 105904,
+      "distinct_B": 36,
+      "peak_B": 167142,
+      "peak_visits": 7383
+    }
+  ],
+  "B166857_visits": 556,
+  "B167138_visits": 7383,
+  "B167143_visits": 7383,
+  "checker_statistics": [
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 28 total_states 576579 peak_states 750119 mark_read 0"
+  ],
+  "interpretation": "The captured tail repeatedly revisits the destination-address calculation and byte store. The sampled fp-400/R2 scalar identities differ; the capture does not establish this as the sole processing-limit cause."
+}

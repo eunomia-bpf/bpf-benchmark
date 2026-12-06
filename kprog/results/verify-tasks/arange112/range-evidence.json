@@ -1,0 +1,990 @@
+[
+  {
+    "start": 166912,
+    "end": 167935,
+    "visits": 396521,
+    "top": [
+      {
+        "B": 167138,
+        "visits": 7383,
+        "source": {
+          "B": 167138,
+          "line": "    __a64_store_offset += ARM64_SIM_L_READ_REG(ARM64_X10);",
+          "line_number": 8848
+        },
+        "native_candidates": [],
+        "nearby_native": [
+          {
+            "B": 167142,
+            "native_candidates": [
+              {
+                "P": "0xc08",
+                "mnemonic": "ldrb",
+                "operands": [
+                  "w8",
+                  "[x2, w10, uxtw]"
+                ]
+              }
+            ],
+            "relationship": "nearest BTF row with exact native instruction-form match; contextual mapping only"
+          }
+        ]
+      },
+      {
+        "B": 167139,
+        "visits": 7383,
+        "source": {
+          "B": 167138,
+          "line": "    __a64_store_offset += ARM64_SIM_L_READ_REG(ARM64_X10);",
+          "line_number": 8848
+        },
+        "native_candidates": [],
+        "nearby_native": [
+          {
+            "B": 167142,
+            "native_candidates": [
+              {
+                "P": "0xc08",
+                "mnemonic": "ldrb",
+                "operands": [
+                  "w8",
+                  "[x2, w10, uxtw]"
+                ]
+              }
+            ],
+            "relationship": "nearest BTF row with exact native instruction-form match; contextual mapping only"
+          }
+        ]
+      },
+      {
+        "B": 167140,
+        "visits": 7383,
+        "source": {
+          "B": 167140,
+          "line": "    __a64_store_offset &= 4095ULL;",
+          "line_number": 8850
+        },
+        "native_candidates": [],
+        "nearby_native": [
+          {
+            "B": 167142,
+            "native_candidates": [
+              {
+                "P": "0xc08",
+                "mnemonic": "ldrb",
+                "operands": [
+                  "w8",
+                  "[x2, w10, uxtw]"
+                ]
+              }
+            ],
+            "relationship": "nearest BTF row with exact native instruction-form match; contextual mapping only"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "start": 165888,
+    "end": 166911,
+    "visits": 118502,
+    "top": [
+      {
+        "B": 166755,
+        "visits": 1522,
+        "source": {
+          "B": 166755,
+          "line": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+          "line_number": 8933
+        },
+        "native_candidates": [
+          {
+            "P": "0x1b8",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x6e4",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x81c",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x8bc",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x920",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x9cc",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0xbd0",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0xd08",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0xf3c",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x10c8",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x11e0",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x14c4",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x17ac",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x295c",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x29f8",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x2cf4",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x3108",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x389c",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x3980",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          }
+        ],
+        "nearby_native": []
+      },
+      {
+        "B": 166756,
+        "visits": 1522,
+        "source": {
+          "B": 166755,
+          "line": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+          "line_number": 8933
+        },
+        "native_candidates": [
+          {
+            "P": "0x1b8",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x6e4",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x81c",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x8bc",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x920",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x9cc",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0xbd0",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0xd08",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0xf3c",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x10c8",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x11e0",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x14c4",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x17ac",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x295c",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x29f8",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x2cf4",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x3108",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x389c",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x3980",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          }
+        ],
+        "nearby_native": []
+      },
+      {
+        "B": 166757,
+        "visits": 1522,
+        "source": {
+          "B": 166755,
+          "line": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+          "line_number": 8933
+        },
+        "native_candidates": [
+          {
+            "P": "0x1b8",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x6e4",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x81c",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x8bc",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x920",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x9cc",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0xbd0",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0xd08",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0xf3c",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x10c8",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x11e0",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x14c4",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x17ac",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x295c",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x29f8",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x2cf4",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x3108",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x389c",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          },
+          {
+            "P": "0x3980",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x8]"
+            ]
+          }
+        ],
+        "nearby_native": []
+      }
+    ]
+  },
+  {
+    "start": 163840,
+    "end": 164863,
+    "visits": 108635,
+    "top": [
+      {
+        "B": 164818,
+        "visits": 1150,
+        "source": {
+          "B": 164814,
+          "line": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();",
+          "line_number": 8491
+        },
+        "native_candidates": [
+          {
+            "P": "0xb64",
+            "mnemonic": "bl",
+            "relocation": "bpf_probe_read_user",
+            "evidence": "retained proof relocation in the matched copy region"
+          }
+        ],
+        "nearby_native": [
+          {
+            "B": 164784,
+            "native_candidates": [
+              {
+                "P": "0xb50",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              },
+              {
+                "P": "0x3c10",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              },
+              {
+                "P": "0x3e14",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              }
+            ],
+            "relationship": "nearest BTF row with exact native instruction-form match; contextual mapping only"
+          }
+        ]
+      },
+      {
+        "B": 164820,
+        "visits": 1150,
+        "source": {
+          "B": 164814,
+          "line": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();",
+          "line_number": 8491
+        },
+        "native_candidates": [
+          {
+            "P": "0xb64",
+            "mnemonic": "bl",
+            "relocation": "bpf_probe_read_user",
+            "evidence": "retained proof relocation in the matched copy region"
+          }
+        ],
+        "nearby_native": [
+          {
+            "B": 164784,
+            "native_candidates": [
+              {
+                "P": "0xb50",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              },
+              {
+                "P": "0x3c10",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              },
+              {
+                "P": "0x3e14",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              }
+            ],
+            "relationship": "nearest BTF row with exact native instruction-form match; contextual mapping only"
+          }
+        ]
+      },
+      {
+        "B": 164821,
+        "visits": 1150,
+        "source": {
+          "B": 164814,
+          "line": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();",
+          "line_number": 8491
+        },
+        "native_candidates": [
+          {
+            "P": "0xb64",
+            "mnemonic": "bl",
+            "relocation": "bpf_probe_read_user",
+            "evidence": "retained proof relocation in the matched copy region"
+          }
+        ],
+        "nearby_native": [
+          {
+            "B": 164784,
+            "native_candidates": [
+              {
+                "P": "0xb50",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              },
+              {
+                "P": "0x3c10",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              },
+              {
+                "P": "0x3e14",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              }
+            ],
+            "relationship": "nearest BTF row with exact native instruction-form match; contextual mapping only"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "start": 164864,
+    "end": 165887,
+    "visits": 85884,
+    "top": [
+      {
+        "B": 164864,
+        "visits": 1150,
+        "source": {
+          "B": 164814,
+          "line": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();",
+          "line_number": 8491
+        },
+        "native_candidates": [
+          {
+            "P": "0xb64",
+            "mnemonic": "bl",
+            "relocation": "bpf_probe_read_user",
+            "evidence": "retained proof relocation in the matched copy region"
+          }
+        ],
+        "nearby_native": [
+          {
+            "B": 164784,
+            "native_candidates": [
+              {
+                "P": "0xb50",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              },
+              {
+                "P": "0x3c10",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              },
+              {
+                "P": "0x3e14",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              }
+            ],
+            "relationship": "nearest BTF row with exact native instruction-form match; contextual mapping only"
+          }
+        ]
+      },
+      {
+        "B": 164865,
+        "visits": 1150,
+        "source": {
+          "B": 164814,
+          "line": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();",
+          "line_number": 8491
+        },
+        "native_candidates": [
+          {
+            "P": "0xb64",
+            "mnemonic": "bl",
+            "relocation": "bpf_probe_read_user",
+            "evidence": "retained proof relocation in the matched copy region"
+          }
+        ],
+        "nearby_native": [
+          {
+            "B": 164784,
+            "native_candidates": [
+              {
+                "P": "0xb50",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              },
+              {
+                "P": "0x3c10",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              },
+              {
+                "P": "0x3e14",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              }
+            ],
+            "relationship": "nearest BTF row with exact native instruction-form match; contextual mapping only"
+          }
+        ]
+      },
+      {
+        "B": 164866,
+        "visits": 1150,
+        "source": {
+          "B": 164814,
+          "line": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();",
+          "line_number": 8491
+        },
+        "native_candidates": [
+          {
+            "P": "0xb64",
+            "mnemonic": "bl",
+            "relocation": "bpf_probe_read_user",
+            "evidence": "retained proof relocation in the matched copy region"
+          }
+        ],
+        "nearby_native": [
+          {
+            "B": 164784,
+            "native_candidates": [
+              {
+                "P": "0xb50",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              },
+              {
+                "P": "0x3c10",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              },
+              {
+                "P": "0x3e14",
+                "mnemonic": "cmp",
+                "operands": [
+                  "w8",
+                  "#0x8"
+                ]
+              }
+            ],
+            "relationship": "nearest BTF row with exact native instruction-form match; contextual mapping only"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "start": 162816,
+    "end": 163839,
+    "visits": 1866,
+    "top": [
+      {
+        "B": 163644,
+        "visits": 56,
+        "source": {
+          "B": 163644,
+          "line": "\tARM64_SIM_A64_JCC(ARM64_COND_EQ, 0x958, 0xc44, arm64_l_c44_inline);",
+          "line_number": 6987
+        },
+        "native_candidates": [
+          {
+            "P": "0x958",
+            "mnemonic": "b.eq",
+            "target": "0xc44",
+            "evidence": "explicit source PC and target in generated conditional emitter"
+          }
+        ],
+        "nearby_native": [
+          {
+            "B": 163642,
+            "native_candidates": [
+              {
+                "P": "0x95c",
+                "mnemonic": "ldp",
+                "operands": [
+                  "x25",
+                  "x2",
+                  "[sp, #136]"
+                ]
+              }
+            ],
+            "relationship": "nearest BTF row with exact native instruction-form match; contextual mapping only"
+          }
+        ]
+      },
+      {
+        "B": 163645,
+        "visits": 56,
+        "source": {
+          "B": 163644,
+          "line": "\tARM64_SIM_A64_JCC(ARM64_COND_EQ, 0x958, 0xc44, arm64_l_c44_inline);",
+          "line_number": 6987
+        },
+        "native_candidates": [
+          {
+            "P": "0x958",
+            "mnemonic": "b.eq",
+            "target": "0xc44",
+            "evidence": "explicit source PC and target in generated conditional emitter"
+          }
+        ],
+        "nearby_native": [
+          {
+            "B": 163646,
+            "native_candidates": [
+              {
+                "P": "0x95c",
+                "mnemonic": "ldp",
+                "operands": [
+                  "x25",
+                  "x2",
+                  "[sp, #136]"
+                ]
+              }
+            ],
+            "relationship": "nearest BTF row with exact native instruction-form match; contextual mapping only"
+          }
+        ]
+      },
+      {
+        "B": 163646,
+        "visits": 27,
+        "source": {
+          "B": 163646,
+          "line": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X25, ARM64_X2, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 136ULL);",
+          "line_number": 7018
+        },
+        "native_candidates": [
+          {
+            "P": "0x95c",
+            "mnemonic": "ldp",
+            "operands": [
+              "x25",
+              "x2",
+              "[sp, #136]"
+            ]
+          }
+        ],
+        "nearby_native": []
+      }
+    ]
+  }
+]
