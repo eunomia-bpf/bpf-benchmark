@@ -54,12 +54,12 @@ def record(n):
   matches=list(tokens.finditer(state))
   for i,m in enumerate(matches):values[m[1]].add(state[m.end():matches[i+1].start() if i+1<len(matches) else len(state)].strip())
  return dict(B=n,visits=counts[n],instruction=inst.get(n),mapping=mapping(n),sample_states=samples.get(n,[]),differing={k:sorted(v) for k,v in values.items() if len(v)>1})
-report=dict(diagnostic_only=True,indexed_verdicts_unchanged=True,identity=json.loads((out/'identity.json').read_text()),finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),captured_instruction_visits=sum(counts.values()),distinct_instructions=len(counts),statistics=stats,endpoint=record(endpoint),hottest=[record(n) for n in hot],near_P0xbd0=[record(n) for n in sorted(near)],ranges=[dict(first_B=n,last_B=n+127,visits=c,first_mapping=mapping(n)) for n,c in bins.most_common(20)])
+report=dict(diagnostic_only=True,indexed_verdicts_unchanged=True,identity=json.loads((out/'identity.json').read_text()),finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),captured_instruction_visits=sum(counts.values()),distinct_instructions=len(counts),statistics=stats,endpoint=record(endpoint),hottest=[record(n) for n in hot],near_endpoint=[record(n) for n in sorted(near)],ranges=[dict(first_B=n,last_B=n+127,visits=c,first_mapping=mapping(n)) for n,c in bins.most_common(20)])
 (R/'histogram.json').write_text(json.dumps({str(n):c for n,c in sorted(counts.items())})+'\n')
 (R/'instruction-evidence.json').write_text(json.dumps(report,indent=2)+'\n')
-summary={k:v for k,v in report.items() if k not in ['hottest','near_P0xbd0']}
+summary={k:v for k,v in report.items() if k not in ['hottest','near_endpoint']}
 summary['hottest']=[{k:v for k,v in r.items() if k not in ['sample_states','differing']} for r in report['hottest']]
-summary['near_P0xbd0']=[{k:v for k,v in r.items() if k not in ['sample_states','differing']} for r in report['near_P0xbd0']]
+summary['near_endpoint']=[{k:v for k,v in r.items() if k not in ['sample_states','differing']} for r in report['near_endpoint']]
 (R/'analysis-summary.json').write_text(json.dumps(summary,indent=2)+'\n');(R/'analysis.done').write_text(report['finished_utc']+'\n')
 print('captured visits',sum(counts.values()),'distinct B',len(counts),'endpoint B',endpoint)
 for n in hot[:6]:print('B',n,'visits',counts[n],'P',mapping(n).get('native',{}).get('P','see mapping'))
