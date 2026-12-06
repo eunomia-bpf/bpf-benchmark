@@ -1,4 +1,4 @@
-No production commit. Receipt: pending commit.
+No production commit. Evidence receipt: bcf5522f7014d01b29cf4c6fa969ee2d1dd954cc Record Tracee diagnostic suffix coverage and repeated-state instruction groups.
 Counts: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
 
 Collected the existing diagnostic, verified B identity and 4,328 generated-C source records, and recorded counts across all 32,917 static instruction slots. The retained suffix contains 787,174 records at 11,157 distinct B indexes. Its 1 GiB circular buffer overwrote earlier records; full-run counters cannot be recovered from this archive. The original B at 5a67c1f398 remains refused at 16,777,217 processed instructions, B31566 / P0x34b8, frame 360 B.
