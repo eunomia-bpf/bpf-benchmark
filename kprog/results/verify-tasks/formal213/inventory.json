@@ -1,0 +1,140 @@
+{
+  "baseline": "78a61ee9c0fd1d668e91462ba03bc895278215f8",
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4787
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4787
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "changed_module_theorems": {
+    "Arm64MemsetStoreRoute.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "index_source",
+        "rest_source",
+        "value_action_source",
+        "mask_source",
+        "action_rest_source",
+        "action_source",
+        "index_add",
+        "value_mask",
+        "layout",
+        "bias_step",
+        "tail",
+        "prepare",
+        "finish",
+        "temps_inputs",
+        "temps_loop",
+        "execute",
+        "observations"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "index_source",
+        "rest_source",
+        "width_rest_source",
+        "value_action_source",
+        "mask_source",
+        "action_rest_source",
+        "action_source",
+        "index_add",
+        "value_mask",
+        "layout",
+        "bias_step",
+        "tail",
+        "prepare",
+        "finish",
+        "temps_inputs",
+        "temps_loop",
+        "execute",
+        "observations"
+      ],
+      "all_existing_names_preserved": true
+    },
+    "Arm64MemsetStoreExecution.lean": {
+      "before": [
+        "word_offset",
+        "cleared_zero",
+        "ranges",
+        "execute"
+      ],
+      "after": [
+        "word_offset",
+        "cleared_zero",
+        "ranges",
+        "execute"
+      ],
+      "all_existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "added_proof_placeholders": 0,
+  "method": "Recount anchored Cilium module theorem declarations; compare changed-module theorem names with baseline; retain predecessor scoped witness counts because witness sources are unchanged.",
+  "proof_diff": [
+    "1\t1\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetStoreExecution.lean",
+    "22\t13\tkprog/formal/KProgFormal/ClightRefinement/Arm64MemsetStoreRoute.lean"
+  ],
+  "proof_commits": [
+    "f158877a419de8339619f1fff35419dda2dd15b1",
+    "0b5a3f82db03caf65ae2d92741959739a41e874f"
+  ],
+  "production_lines_changed": 0
+}
