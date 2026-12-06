@@ -1,0 +1,49 @@
+{
+  "frame_cases": {
+    "passed": 6,
+    "cases": [
+      "disjoint private spill lifetimes share storage",
+      "overlapping private spill lifetimes stay separate",
+      "unchanged frame root rematerializes its derived spill",
+      "changed frame root keeps its derived spill",
+      "read before a full definition keeps its original cell",
+      "address-observed cells stay separate"
+    ]
+  },
+  "typed_state_checks": [
+    {
+      "layout": "named representatives",
+      "compiler_flags": [
+        "-O2",
+        "-Wall",
+        "-Wextra"
+      ],
+      "exit_status": 0,
+      "cases": 6144
+    },
+    {
+      "layout": "named representatives",
+      "compiler_flags": [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-DX86_SIM_STACK_VALUE_TAG_WORDS"
+      ],
+      "exit_status": 0,
+      "cases": 6144,
+      "note": "The additional definition does not select a distinct header branch."
+    },
+    {
+      "layout": "array",
+      "compiler_flags": [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-DARRAY_STORAGE"
+      ],
+      "exit_status": 0,
+      "cases": 6144,
+      "compiler_note": "unknown unroll pragma warning"
+    }
+  ]
+}
