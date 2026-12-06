@@ -1,0 +1,67 @@
+{
+  "source_commit": "92c892c641491f401a9cb58589cb7c04b84e4212",
+  "verify_commit": "92c892c641491f401a9cb58589cb7c04b84e4212",
+  "object": "/workspaces/kprog-raw/copyhelper96/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+  "object_sha256": "542fdfbe1fa4a25fc2e0d718e8ea5d3d7e75e7cb575359b3ec910f22eafa6b1e",
+  "log": "/workspaces/kprog-raw/copyhelper96/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "verdict": "refused",
+  "first_instruction": 475427,
+  "instruction_bytes": "7b3af8fd00000000",
+  "operation": "64-bit compiler stack store at frame offset -520",
+  "processed": 230503,
+  "checker_stack_depth": 512,
+  "measured_frames": {
+    ".text": 0,
+    "kprobe/trusted": 520
+  },
+  "frame_choices": [
+    {
+      "copy_tag_storage": false,
+      "tag_word_storage": false,
+      "frames": [
+        528
+      ]
+    },
+    {
+      "copy_tag_storage": true,
+      "tag_word_storage": false,
+      "frames": [
+        528
+      ]
+    },
+    {
+      "copy_tag_storage": false,
+      "tag_word_storage": true,
+      "frames": [
+        520
+      ]
+    }
+  ],
+  "btf_record": {
+    "B": 475418,
+    "file": "/var/tmp/kprog-tmp/copyhelper96/generation/shared-cache/.build-4066d76ba638b67ea72326025bc8b91aafe38c216a6e2a77dbd69d9a5efa47c9-pvx6vjqd/generated/trusted_x86.bpf.c",
+    "line": 13604,
+    "column": 2,
+    "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);"
+  },
+  "next_btf_record": {
+    "B": 475432,
+    "file": "/var/tmp/kprog-tmp/copyhelper96/generation/shared-cache/.build-4066d76ba638b67ea72326025bc8b91aafe38c216a6e2a77dbd69d9a5efa47c9-pvx6vjqd/generated/trusted_x86.bpf.c",
+    "line": 13607,
+    "column": 251,
+    "source": "\tX86_SIM_X86_JCC(X86_CC_B, 0x4587, 0x45a2, x86_l_45a2);"
+  },
+  "native_context": {
+    "13602": "x86_l_4583:",
+    "13603": "\t/* 0x4583: cmp    DWORD PTR [rsp],0x8 */",
+    "13604": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+    "13605": "x86_l_4587:"
+  },
+  "P": "0x4583",
+  "mapping": "The compiler-generated store carries the debug attribution of the private-stack comparison at P 0x4583.",
+  "checker_summary": [
+    "475427: (7b) *(u64 *)(r10 -520) = r3",
+    "invalid write to stack R10 off=-520 size=8",
+    "processed 230503 insns (limit 16777216) max_states_per_insn 4 total_states 17574 peak_states 462 mark_read 0"
+  ]
+}
