@@ -29,10 +29,10 @@ noncomputable def call : CC.Stmt := by run_tac cache (← `(parts.call))
 private noncomputable def setFault : CC.Stmt := by run_tac cache (← `(parts.setFault))
 noncomputable def resultEnv (le : CC.TempEnv) (cell word target : CC.Block) : CC.TempEnv :=
   let a := (Arm64CiliumCallerConfigByteSecondTag.resultEnv le cell).set ___a64_l_reg__107 (CC.Val.Vlong 8)
-  let b := a.set _t'14120 (CC.Val.Vptr word 0)
-  let c := b.set _t'14121 (CC.Val.Vptr target 0)
-  let d := c.set _t'785 (CC.Val.Vptr target 0)
-  (d.set _t'785 (CC.Val.Vptr target 0)).set ___a64_fault_pointer__2 (CC.Val.Vptr target 0)
+  let b := a.set _t'14044 (CC.Val.Vptr word 0)
+  let c := b.set _t'14045 (CC.Val.Vptr target 0)
+  let d := c.set _t'779 (CC.Val.Vptr target 0)
+  (d.set _t'779 (CC.Val.Vptr target 0)).set ___a64_fault_pointer__2 (CC.Val.Vptr target 0)
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   Arm64CiliumCallerConfigByteSecondTag.checkContinuation k
 
@@ -148,11 +148,11 @@ private theorem lt_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
   simp only [CC.doEvalExpr,read]
   rfl
 private noncomputable abbrev fieldExpr : CC.Expr := .Efield
-  (.Ederef (.Etempvar _t'14120 (CC.tptr (CC.Ty.Tunion _arm64_sim_gpr CC.noattr)))
+  (.Ederef (.Etempvar _t'14044 (CC.tptr (CC.Ty.Tunion _arm64_sim_gpr CC.noattr)))
     (CC.Ty.Tunion _arm64_sim_gpr CC.noattr)) _ptr (CC.tptr CC.tvoid)
 private theorem field_value (e : CC.Env) (memory : CC.Mem) (word target : CC.Block)
     (stored : CC.Mem.load .Mint64 memory word 0 = some (CC.Val.Vptr target 0))
-    (le : CC.TempEnv) (read : le.get _t'14120 = some (CC.Val.Vptr word 0)) :
+    (le : CC.TempEnv) (read : le.get _t'14044 = some (CC.Val.Vptr word 0)) :
     CC.doEvalExpr ge e le memory fieldExpr = some (CC.Val.Vptr target 0) := by
   simp only [fieldExpr,CC.doEvalExpr,CC.doEvalLvalue,read,CC.lvalOfField,CC.typeof,
     Arm64CiliumCallerMOVContextGPR.pointer_layout.1,Arm64CiliumCallerMOVContextGPR.pointer_layout.2]
