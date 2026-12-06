@@ -1,0 +1,14 @@
+{
+  "f": {
+    "instructions": 13,
+    "conditional_branches": 2
+  },
+  "j": {
+    "instructions": 15,
+    "conditional_branches": 1
+  },
+  "compiler": "clang-18 -target bpf -O2",
+  "valid_domain": "1..9",
+  "reference": "tag==9U ? 0U : tag",
+  "candidate": "tag - 9U*((tag+7U)>>4)"
+}

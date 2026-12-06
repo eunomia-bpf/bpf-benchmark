@@ -1,0 +1,26 @@
+{
+  "first": {
+    "tests": 192,
+    "errors": 5,
+    "cause": "sibling test modules absent from PYTHONPATH",
+    "modules": [
+      "test_fixed_helper_stack_release",
+      "test_frame_release_groups",
+      "test_local_word_lifetimes",
+      "test_pop_release_groups",
+      "test_word_lifetime_webs"
+    ],
+    "evidence": "command output"
+  },
+  "second": {
+    "tests": 224,
+    "errors": 0,
+    "PYTHONPATH": "worktree kprog/verify",
+    "log": "/workspaces/kprog-raw/xframe148/focused-tests.log"
+  },
+  "pop_only": {
+    "tests": 2,
+    "errors": 0,
+    "saved_cell_cases": 491520
+  }
+}
