@@ -1,0 +1,27 @@
+{
+  "request": "post-JJoagQ",
+  "source_commit": "ceda645e53316390d08b13df1183e29a85dba535",
+  "instruction": 118668,
+  "processed": 4564,
+  "frame_bytes": 400,
+  "source_line": 15039,
+  "native_operation": "ldp x20, x19, [sp, #32]",
+  "arena": {
+    "symbol": "__a64_stack",
+    "map_offset": 264
+  },
+  "index_producer": {
+    "instruction": 118605,
+    "storage": "__kprog_scalar_spills",
+    "map_offset": 160
+  },
+  "cause": "The empty tied-register identity with a memory clobber is classified as an implicit register definition. Its arena-index dependencies are absent from physical_spill_provenance, so interval-carrying scalar spills are externalized to map storage.",
+  "correction": "Retain dependency transport for the exact empty single tied-register identity; other assembly definitions remain clobbers.",
+  "regression": "New identity regression fails before; 37 focused tests pass after.",
+  "native_pc": "0x14b0",
+  "native_stack_interval": [
+    -192,
+    -161
+  ],
+  "interval_source": "Generated source before P0x14b0: SP = -192 + ((SP + 192) & 31). The LDP displacement is 32 bytes."
+}
