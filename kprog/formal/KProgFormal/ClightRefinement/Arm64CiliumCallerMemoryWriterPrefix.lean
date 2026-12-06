@@ -147,7 +147,7 @@ theorem offset_zero {m : CC.Mem} (wordCells : Cells false m) (tagCells : Cells t
       (by decide +kernel) (by decide +kernel) (by decide +kernel),
     returned_offset,
     Arm64CiliumCallerReturnProvider.temp_frame _ ___a64_store_off
-      (by decide +kernel) (by decide +kernel) (by decide +kernel),
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerR30Tag.temp_frame tagCells _ ___a64_store_off
       (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerR30Word.temp_frame wordCells _ ___a64_store_off

@@ -217,7 +217,7 @@ theorem width_preserved {m : CC.Mem} (wordCells : Cells false m) (tagCells : Cel
       (by decide +kernel) (by decide +kernel) (by decide +kernel),
     returned_width,
     Arm64CiliumCallerReturnProvider.temp_frame _ ___a64_l_width
-      (by decide +kernel) (by decide +kernel) (by decide +kernel),
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerR30Tag.temp_frame tagCells _ ___a64_l_width
       (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerR30Word.temp_frame wordCells _ ___a64_l_width

@@ -39,7 +39,7 @@ theorem resume {m before : CC.Mem} {header : Header m} {sources : Sources m} {sc
     (locals : Arm64CiliumCallerDefaults.Locals m)
     (zero : CC.Mem.load .Mint8unsigned before (locals.block 5) 0 = some (.Vint (0#32)))
     (le : CC.TempEnv) (k : CC.Cont) :
-    InternalRun ge 144
+    InternalRun ge 148
       (.State procedure .Sskip (Arm64CiliumCallerLinkedEntrySPPrefix.continuation k) (allocation m).1 le result.after)
       (.Callstate Arm64OriginCache.inputFunction [.Vint (3#32)]
         (continuation wordCells tagCells le k) result.after) := by
