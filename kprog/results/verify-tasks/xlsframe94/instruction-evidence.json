@@ -1,0 +1,624 @@
+{
+  "source_commit": "06793ca298",
+  "request": "x86_kvm_corpus_20261201_143829_608812-post-LSEu4v",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "source_mapping": [
+    {
+      "original_BTF_line": 16808,
+      "P": "/* 0x4601: cmp    r13,0x6cfb */",
+      "reconstructed_source": "X86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R13, X86_REG_NONE, X86_WIDTH_64, 0, 27899ULL);",
+      "BTF_source": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R13, X86_REG_NONE, X86_WIDTH_64, 0, 27899ULL);",
+      "source_line_matches": true
+    },
+    {
+      "original_BTF_line": 17322,
+      "P": "/* 0x4831: mov    ecx,eax */",
+      "reconstructed_source": "X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RAX, X86_WIDTH_32, 0, 0);",
+      "BTF_source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RAX, X86_WIDTH_32, 0, 0);",
+      "source_line_matches": true
+    },
+    {
+      "original_BTF_line": 17362,
+      "P": "/* 0x485b: mov    eax,eax */",
+      "reconstructed_source": "X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_RAX, X86_WIDTH_32, 0, 0);",
+      "BTF_source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_RAX, X86_WIDTH_32, 0, 0);",
+      "source_line_matches": true
+    },
+    {
+      "original_BTF_line": 17365,
+      "P": "/* 0x485d: movzx  ecx,BYTE PTR [rbp+rax*1+0x0] */",
+      "reconstructed_source": "if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBP, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {",
+      "BTF_source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBP, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {",
+      "source_line_matches": true
+    },
+    {
+      "original_BTF_line": 17373,
+      "P": "/* 0x4865: add    r13,0x5 */",
+      "reconstructed_source": "X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R13, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 5ULL);",
+      "BTF_source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R13, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 5ULL);",
+      "source_line_matches": true
+    }
+  ],
+  "visits": [
+    {
+      "B": 293627,
+      "count": 4533,
+      "instruction": "293627: (61) r2 = *(u32 *)(r10 -272)",
+      "states": [
+        "R2=0 R10=fp0 fp-272=mmmm0"
+      ],
+      "BTF": {
+        "B": 293627,
+        "line": 16808,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R13, X86_REG_NONE, X86_WIDTH_64, 0, 27899ULL);"
+      },
+      "native": "/* 0x4601: cmp    r13,0x6cfb */",
+      "source_line_matches": true
+    },
+    {
+      "B": 293629,
+      "count": 4533,
+      "instruction": "293629: (79) r1 = *(u64 *)(r10 -392)",
+      "states": [
+        "R1=scalar(id=1072934,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-392=scalar(id=1072934,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+        "R1=scalar(id=1072938,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-392=scalar(id=1072938,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+        "R1=scalar(id=1072944,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-392=scalar(id=1072944,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+        "R1=scalar(id=1072954,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-392=scalar(id=1072954,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+        "R1=scalar(id=1072957,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R10=fp0 fp-392=scalar(id=1072957,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))"
+      ],
+      "BTF": {
+        "B": 293627,
+        "line": 16808,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R13, X86_REG_NONE, X86_WIDTH_64, 0, 27899ULL);"
+      },
+      "native": "/* 0x4601: cmp    r13,0x6cfb */",
+      "source_line_matches": true
+    },
+    {
+      "B": 293636,
+      "count": 4534,
+      "instruction": "293636: (bc) w3 = w2",
+      "states": [
+        "R2=0 R3=0"
+      ],
+      "BTF": {
+        "B": 293630,
+        "line": 17373,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R13, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 5ULL);"
+      },
+      "native": "/* 0x4865: add    r13,0x5 */",
+      "source_line_matches": true
+    },
+    {
+      "B": 293637,
+      "count": 4534,
+      "instruction": "293637: (04) w3 += -1",
+      "states": [
+        "R3=0xffffffff"
+      ],
+      "BTF": {
+        "B": 293630,
+        "line": 17373,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R13, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 5ULL);"
+      },
+      "native": "/* 0x4865: add    r13,0x5 */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568274,
+      "count": 1133,
+      "instruction": "568274: (bc) w8 = w9",
+      "states": [
+        "R8=1016 R9=1016",
+        "R8=1024 R9=1024",
+        "R8=1032 R9=1032",
+        "R8=1040 R9=1040",
+        "R8=1048 R9=1048"
+      ],
+      "BTF": {
+        "B": 568274,
+        "line": 17322,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RAX, X86_WIDTH_32, 0, 0);"
+      },
+      "native": "/* 0x4831: mov    ecx,eax */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568275,
+      "count": 1133,
+      "instruction": "568275: (bc) w8 = w8",
+      "states": [
+        "R8=1016",
+        "R8=1024",
+        "R8=1032",
+        "R8=1040",
+        "R8=1048"
+      ],
+      "BTF": {
+        "B": 568274,
+        "line": 17322,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RAX, X86_WIDTH_32, 0, 0);"
+      },
+      "native": "/* 0x4831: mov    ecx,eax */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568276,
+      "count": 1132,
+      "instruction": "568276: (61) r6 = *(u32 *)(r10 -240)",
+      "states": [
+        "R6=0 R10=fp0 fp-240=mmmm0"
+      ],
+      "BTF": {
+        "B": 568276,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568277,
+      "count": 1132,
+      "instruction": "568277: (54) w6 &= 255",
+      "states": [
+        "R6=0"
+      ],
+      "BTF": {
+        "B": 568276,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568278,
+      "count": 1132,
+      "instruction": "568278: (56) if w6 != 0x0 goto pc+11",
+      "states": [],
+      "BTF": {
+        "B": 568276,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568279,
+      "count": 1132,
+      "instruction": "568279: (bf) r3 = r8",
+      "states": [
+        "R3=1016 R8=1016",
+        "R3=1024 R8=1024",
+        "R3=1032 R8=1032",
+        "R3=1040 R8=1040",
+        "R3=1048 R8=1048"
+      ],
+      "BTF": {
+        "B": 568276,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568280,
+      "count": 1132,
+      "instruction": "568280: (79) r1 = *(u64 *)(r10 -368)",
+      "states": [
+        "R1=scalar(id=1072945,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-368=scalar(id=1072945,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+        "R1=scalar(id=1072968,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-368=scalar(id=1072968,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+        "R1=scalar(id=1072990,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-368=scalar(id=1072990,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+        "R1=scalar(id=1073013,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-368=scalar(id=1073013,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+        "R1=scalar(id=1073036,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-368=scalar(id=1073036,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+      ],
+      "BTF": {
+        "B": 568276,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568281,
+      "count": 1132,
+      "instruction": "568281: (0f) r3 += r1",
+      "states": [
+        "R1=scalar(id=1072945,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R3=scalar(smin=0x80000000000003f8,smax=1015)",
+        "R1=scalar(id=1072968,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R3=scalar(smin=0x8000000000000400,smax=1023)",
+        "R1=scalar(id=1072990,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R3=scalar(smin=0x8000000000000408,smax=1031)",
+        "R1=scalar(id=1073013,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R3=scalar(smin=0x8000000000000410,smax=1039)",
+        "R1=scalar(id=1073036,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R3=scalar(smin=0x8000000000000418,smax=1047)"
+      ],
+      "BTF": {
+        "B": 568276,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568282,
+      "count": 1132,
+      "instruction": "568282: (7a) *(u64 *)(r10 -8) = 0",
+      "states": [
+        "R10=fp0 fp-8=0"
+      ],
+      "BTF": {
+        "B": 568276,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568283,
+      "count": 1132,
+      "instruction": "568283: (bf) r1 = r10",
+      "states": [
+        "R1=fp0 R10=fp0"
+      ],
+      "BTF": {
+        "B": 568276,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568284,
+      "count": 1132,
+      "instruction": "568284: (07) r1 += -8",
+      "states": [
+        "R1=fp-8"
+      ],
+      "BTF": {
+        "B": 568276,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568285,
+      "count": 1132,
+      "instruction": "568285: (b7) r2 = 4",
+      "states": [
+        "R2=4"
+      ],
+      "BTF": {
+        "B": 568276,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568286,
+      "count": 1132,
+      "instruction": "568286: (85) call bpf_probe_read_kernel#113",
+      "states": [],
+      "BTF": {
+        "B": 568276,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568287,
+      "count": 1132,
+      "instruction": "568287: (79) r1 = *(u64 *)(r10 -8)",
+      "states": [
+        "R1=scalar() R10=fp0 fp-8=mmmmmmmm"
+      ],
+      "BTF": {
+        "B": 568276,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568288,
+      "count": 1132,
+      "instruction": "568288: (bc) w1 = w1",
+      "states": [
+        "R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+      ],
+      "BTF": {
+        "B": 568276,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568289,
+      "count": 1132,
+      "instruction": "568289: (7b) *(u64 *)(r10 -288) = r1",
+      "states": [
+        "R1=scalar(id=1072946,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-288=scalar(id=1072946,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "R1=scalar(id=1072969,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-288=scalar(id=1072969,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "R1=scalar(id=1072991,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-288=scalar(id=1072991,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "R1=scalar(id=1073014,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-288=scalar(id=1073014,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "R1=scalar(id=1073037,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-288=scalar(id=1073037,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+      ],
+      "BTF": {
+        "B": 568276,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 568290,
+      "count": 1132,
+      "instruction": "568290: (16) if w6 == 0x0 goto pc+25",
+      "states": [],
+      "BTF": {
+        "B": 568290,
+        "line": 17325,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x4833: mov    edx,DWORD PTR [rbp+rcx*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 569218,
+      "count": 4525,
+      "instruction": "569218: (bc) w9 = w9",
+      "states": [
+        "R9=1012",
+        "R9=1016",
+        "R9=1018",
+        "R9=1022",
+        "R9=1020"
+      ],
+      "BTF": {
+        "B": 569218,
+        "line": 17362,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_RAX, X86_WIDTH_32, 0, 0);"
+      },
+      "native": "/* 0x485b: mov    eax,eax */",
+      "source_line_matches": true
+    },
+    {
+      "B": 569219,
+      "count": 4525,
+      "instruction": "569219: (61) r2 = *(u32 *)(r10 -240)",
+      "states": [
+        "R2=0 R10=fp0 fp-240=mmmm0"
+      ],
+      "BTF": {
+        "B": 569219,
+        "line": 16902,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RBP, X86_RBP, X86_WIDTH_64, 0, 0);"
+      },
+      "native": "/* 0x4686: test   rbp,rbp */",
+      "source_line_matches": true
+    },
+    {
+      "B": 569221,
+      "count": 4525,
+      "instruction": "569221: (56) if w2 != 0x4 goto pc+15",
+      "states": [],
+      "BTF": {
+        "B": 569221,
+        "line": 17365,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBP, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x485d: movzx  ecx,BYTE PTR [rbp+rax*1+0x0] */",
+      "source_line_matches": true
+    },
+    {
+      "B": 569237,
+      "count": 4525,
+      "instruction": "569237: (b4) w1 = 1",
+      "states": [
+        "R1=1"
+      ],
+      "BTF": {
+        "B": 569235,
+        "line": 17365,
+        "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBP, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {"
+      },
+      "native": "/* 0x485d: movzx  ecx,BYTE PTR [rbp+rax*1+0x0] */",
+      "source_line_matches": true
+    }
+  ],
+  "original_indexed_refusal": {
+    "B": 568275,
+    "P": "0x4831",
+    "processed": 16777217,
+    "reason": "instruction processing limit",
+    "source_commit": "06793ca298"
+  },
+  "native_copy_region": {
+    "length_clamp": "P0x4661 cmp esi,0x1000; P0x4669 store 0xfff; P0x4671 mov esi,0xfff",
+    "loop": [
+      "P0x469d qword load",
+      "P0x46a2 qword store",
+      "P0x46a6 add rax,8",
+      "P0x46aa lea ecx,[rax+8]",
+      "P0x46ad cmp ecx,esi",
+      "P0x46af jbe 0x469d"
+    ],
+    "tail": [
+      "P0x4831 mov ecx,eax",
+      "P0x4833 dword load",
+      "P0x4837 dword store",
+      "P0x4849 word load",
+      "P0x484e word store",
+      "P0x485d byte load",
+      "P0x4862 byte store"
+    ],
+    "source_length_upper_bound": 4095
+  },
+  "interpretation": "The retained capture reaches the residual copy with multiple concrete offsets inherited from the qword copy loop. The tag at fp-240 is zero in captured samples; discriminator uncertainty is not required for these sampled visits. Repeated concrete induction offsets and tail paths account for the measured state multiplicity. Scalar identity changes are recorded without attributing an independent cause to identity numbers.",
+  "frame": {
+    "source": "06793ca298",
+    "request": "x86_kvm_corpus_20261201_143829_608812-post-LSEu4v",
+    "sections": [
+      {
+        "section": ".text",
+        "instructions": 50,
+        "max_frame_offset": 9,
+        "deepest_accesses": [
+          {
+            "B": 3,
+            "depth": 9,
+            "opcode": 114,
+            "dst": 10,
+            "src": 0
+          },
+          {
+            "B": 21,
+            "depth": 9,
+            "opcode": 113,
+            "dst": 1,
+            "src": 10
+          },
+          {
+            "B": 39,
+            "depth": 9,
+            "opcode": 113,
+            "dst": 2,
+            "src": 10
+          }
+        ],
+        "pseudo_calls": [
+          {
+            "B": 7,
+            "relative_target": -1
+          },
+          {
+            "B": 15,
+            "relative_target": -1
+          },
+          {
+            "B": 26,
+            "relative_target": -1
+          }
+        ],
+        "pseudo_call_count": 3
+      },
+      {
+        "section": "kprobe/trusted",
+        "instructions": 569799,
+        "max_frame_offset": 504,
+        "deepest_accesses": [
+          {
+            "B": 336433,
+            "depth": 504,
+            "opcode": 123,
+            "dst": 10,
+            "src": 2
+          },
+          {
+            "B": 336724,
+            "depth": 504,
+            "opcode": 123,
+            "dst": 10,
+            "src": 1
+          },
+          {
+            "B": 336726,
+            "depth": 504,
+            "opcode": 123,
+            "dst": 10,
+            "src": 4
+          },
+          {
+            "B": 336757,
+            "depth": 504,
+            "opcode": 121,
+            "dst": 3,
+            "src": 10
+          },
+          {
+            "B": 336891,
+            "depth": 504,
+            "opcode": 121,
+            "dst": 1,
+            "src": 10
+          },
+          {
+            "B": 342400,
+            "depth": 504,
+            "opcode": 123,
+            "dst": 10,
+            "src": 2
+          },
+          {
+            "B": 342691,
+            "depth": 504,
+            "opcode": 123,
+            "dst": 10,
+            "src": 1
+          },
+          {
+            "B": 342693,
+            "depth": 504,
+            "opcode": 123,
+            "dst": 10,
+            "src": 4
+          }
+        ],
+        "pseudo_calls": [
+          {
+            "B": 472,
+            "relative_target": -1
+          },
+          {
+            "B": 479,
+            "relative_target": -1
+          },
+          {
+            "B": 523,
+            "relative_target": -1
+          },
+          {
+            "B": 1541,
+            "relative_target": -1
+          },
+          {
+            "B": 1548,
+            "relative_target": -1
+          },
+          {
+            "B": 1577,
+            "relative_target": -1
+          },
+          {
+            "B": 6851,
+            "relative_target": -1
+          },
+          {
+            "B": 6858,
+            "relative_target": -1
+          }
+        ],
+        "pseudo_call_count": 327
+      }
+    ],
+    "rounded_chain": 544,
+    "limit": 512
+  },
+  "candidate_restored_as": "6c7433821da135d2de45e2314aa47dedb52858a9",
+  "retained_object_sha256": "f435488590be9c19cfc4a9e08477497defa8c1558c2615591baf1bcda4418638"
+}
