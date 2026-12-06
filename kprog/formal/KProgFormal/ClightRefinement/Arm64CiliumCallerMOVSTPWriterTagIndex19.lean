@@ -30,7 +30,7 @@ noncomputable def continuation (k : CC.Cont) : CC.Cont := .Kloop1 body .Sbreak k
 
 theorem source : stage = .Sloop body .Sbreak := rfl
 theorem body_source : body = .Ssequence
-    (.Sset ___ti__16 (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_index__4 CC.tulong) CC.tulong)
+    (.Sset ___ti__16 (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_tag_index__4 CC.tulong) CC.tulong)
       (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong))
     (.Ssequence (.Sset ___ts__12 (.Ecast
       (.Ebinop .Omul (.Ebinop .Oand (.Etempvar ___ti__16 CC.tulong)
@@ -46,13 +46,13 @@ theorem after_source : after =
                 (CC.tptr CC.tuchar)).Ecast
             (CC.tptr CC.tvoid)).Ecast
         (CC.tptr CC.tulong))).Ssequence
-  (((CC.Stmt.Sbuiltin (some Arm64CiliumCallerUnit._t'584) (CC.ExtFun.EF_vload CC.Chunk.Mint64)
+  (((CC.Stmt.Sbuiltin (some Arm64CiliumCallerUnit._t'580) (CC.ExtFun.EF_vload CC.Chunk.Mint64)
             [CC.tptr (CC.tvolatile CC.tulong)]
             [((CC.Expr.Etempvar Arm64CiliumCallerUnit.___tp__12 (CC.tptr (CC.tvolatile CC.tulong))).Ederef
                     (CC.tvolatile CC.tulong)).Eaddrof
                 (CC.tptr (CC.tvolatile CC.tulong))]).Ssequence
         (CC.Stmt.Sset Arm64CiliumCallerUnit.___tv__12
-          (CC.Expr.Etempvar Arm64CiliumCallerUnit._t'584 (CC.tvolatile CC.tulong)))).Ssequence
+          (CC.Expr.Etempvar Arm64CiliumCallerUnit._t'580 (CC.tvolatile CC.tulong)))).Ssequence
     (CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64)
       [CC.tptr (CC.tvolatile CC.tulong), CC.tvolatile CC.tulong]
       [((CC.Expr.Etempvar Arm64CiliumCallerUnit.___tp__12 (CC.tptr (CC.tvolatile CC.tulong))).Ederef
@@ -71,8 +71,8 @@ theorem after_source : after =
           CC.tulong])) := rfl
 
 private theorem index_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (index : le.get ___a64_stw_index__4 = some (.Vlong (24#64))) :
-    CC.doEvalExpr ge e le memory (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_index__4 CC.tulong) CC.tulong)
+    (index : le.get ___a64_stw_tag_index__4 = some (.Vlong (24#64))) :
+    CC.doEvalExpr ge e le memory (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_tag_index__4 CC.tulong) CC.tulong)
       (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong) = some (.Vlong (3#64)) := by
   simp only [CC.doEvalExpr,index]
   rfl
@@ -91,7 +91,7 @@ noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
 /-- The original index34 computes tag-word index3 and byte shift24 in seven
 internal steps, preserving the whole heap and the exact loop continuation. -/
 theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (index : le.get ___a64_stw_index__4 = some (.Vlong (24#64))) (k : CC.Cont) :
+    (index : le.get ___a64_stw_tag_index__4 = some (.Vlong (24#64))) (k : CC.Cont) :
     InternalRun ge 7 (.State procedure stage k e le memory)
       (.State procedure after (continuation k) e (resultEnv le) memory) := by
   apply internalRun_of_steps
@@ -117,12 +117,12 @@ theorem values (le : CC.TempEnv) :
 heap, retaining the complete tagged branch and all real tag-store source. -/
 theorem from_scalar (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (tag : le.get ___a64_mwg_tag__1 = some (.Vint (0#32)))
-    (index : le.get ___a64_stw_index__4 = some (.Vlong (24#64))) (k : CC.Cont) :
+    (index : le.get ___a64_stw_tag_index__4 = some (.Vlong (24#64))) (k : CC.Cont) :
     InternalRun ge 24
       (.State procedure Arm64CiliumCallerMOVSTPWriterScalar19.stage k e le memory)
       (.State procedure after (continuation k) e
         (resultEnv (Arm64CiliumCallerMOVSTPWriterScalar19.resultEnv le)) memory) := by
-  have reached := (Arm64CiliumCallerMOVSTPWriterScalar19.temp_frame le ___a64_stw_index__4
+  have reached := (Arm64CiliumCallerMOVSTPWriterScalar19.temp_frame le ___a64_stw_tag_index__4
     (by decide +kernel) (by decide +kernel) (by decide +kernel)).trans index
   exact (Arm64CiliumCallerMOVSTPWriterScalar19.execute e le memory tag k).trans
     (execute e _ memory reached k)
