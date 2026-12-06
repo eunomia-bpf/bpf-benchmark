@@ -15,7 +15,7 @@ The xtetlimit136 full-run diagnostic completed successfully at 2026-12-06T23:28:
 | 0x2080 | 761,850 | 850,433 | 957,129 |
 | unmapped | 2,892,494 | 4,082,120 | 4,174,836 |
 
-The last round reduced mapped visits most in 0x2100 (-569,851), 0x1d00 (-343,506) and 0x1f40 (-194,383). The leading mapped group remains 0x1d00 (11.578%), followed by 0x20c0 (10.541%). Unmapped records account for 24.883% and keep no native attribution. The leading group's P0x1d30 word publication accounts for 820,290 visits, MOVZX P0x1d2c for 263,787 and CMP P0x1d38 for 164,058. The runs reached their processing limits at their respective traversal positions.
+The last round reduced mapped visits most in 0x2100 (-569,851), 0x1d00 (-343,506) and 0x1f40 (-194,383). The leading mapped group remains 0x1d00 (11.578%), followed by 0x20c0 (10.541%). Unmapped records account for 24.884% and keep no native attribution. The leading group's P0x1d30 word publication accounts for 820,290 visits, MOVZX P0x1d2c for 263,787 and CMP P0x1d38 for 164,058. The runs reached their processing limits at their respective traversal positions.
 
 The existing closed-lifetime proof selects the indexed publication group, proves its four lane indices and Boolean source, and preserves native scalar/map-value recovery. The candidate uses clear-and-insert bit assignment, preserving all other lanes including the all-one seed, and removes the redundant source-value mask. The existing final interval identity stays in place. This follows design.md's faithful ISA interpreter sentence without inserted checks. Native P, the checker and the loader have zero changes. A freeze-open row names the measured P0x1d30 evidence before the production change.
 
