@@ -1,0 +1,235 @@
+[
+  {
+    "P": "0x22a2",
+    "operation": "je",
+    "operands": [
+      "228b <generic_retkprobe_event+0x228b>"
+    ]
+  },
+  {
+    "P": "0x22a4",
+    "operation": "mov",
+    "operands": [
+      "r14",
+      "QWORD PTR [rsp]"
+    ]
+  },
+  {
+    "P": "0x22a8",
+    "operation": "mov",
+    "operands": [
+      "ecx",
+      "0xfffffffd"
+    ]
+  },
+  {
+    "P": "0x22ad",
+    "operation": "cmp",
+    "operands": [
+      "r14",
+      "0xffe"
+    ]
+  },
+  {
+    "P": "0x22b4",
+    "operation": "ja",
+    "operands": [
+      "6a9 <generic_retkprobe_event+0x6a9>"
+    ]
+  },
+  {
+    "P": "0x22ba",
+    "operation": "mov",
+    "operands": [
+      "rdi",
+      "rbp"
+    ]
+  },
+  {
+    "P": "0x22bd",
+    "operation": "add",
+    "operands": [
+      "rdi",
+      "QWORD PTR [rsp+0x20]"
+    ]
+  },
+  {
+    "P": "0x22c2",
+    "operation": "mov",
+    "operands": [
+      "rbp",
+      "rdi"
+    ]
+  },
+  {
+    "P": "0x22c5",
+    "operation": "and",
+    "operands": [
+      "edi",
+      "0x3fff"
+    ]
+  },
+  {
+    "P": "0x22cb",
+    "operation": "add",
+    "operands": [
+      "rdi",
+      "r15"
+    ]
+  },
+  {
+    "P": "0x22ce",
+    "operation": "mov",
+    "operands": [
+      "rdx",
+      "QWORD PTR [rsp+0x30]"
+    ]
+  },
+  {
+    "P": "0x22d3",
+    "operation": "test",
+    "operands": [
+      "rdx",
+      "rdx"
+    ]
+  },
+  {
+    "P": "0x22d6",
+    "operation": "jns",
+    "operands": [
+      "3558 <generic_retkprobe_event+0x3558>"
+    ]
+  },
+  {
+    "P": "0x22dc",
+    "operation": "test",
+    "operands": [
+      "rdx",
+      "rdx"
+    ]
+  },
+  {
+    "P": "0x22df",
+    "operation": "jns",
+    "operands": [
+      "3dd5 <generic_retkprobe_event+0x3dd5>"
+    ]
+  },
+  {
+    "P": "0x22e5",
+    "operation": "xor",
+    "operands": [
+      "eax",
+      "eax"
+    ]
+  },
+  {
+    "P": "0x22e7",
+    "operation": "mov",
+    "operands": [
+      "r8",
+      "r14"
+    ]
+  },
+  {
+    "P": "0x22ea",
+    "operation": "cmp",
+    "operands": [
+      "r8d",
+      "0x8"
+    ]
+  },
+  {
+    "P": "0x22ee",
+    "operation": "jb",
+    "operands": [
+      "2309 <generic_retkprobe_event+0x2309>"
+    ]
+  },
+  {
+    "P": "0x22f0",
+    "operation": "xor",
+    "operands": [
+      "ecx",
+      "ecx"
+    ]
+  },
+  {
+    "P": "0x22f2",
+    "operation": "mov",
+    "operands": [
+      "eax",
+      "ecx"
+    ]
+  },
+  {
+    "P": "0x22f4",
+    "operation": "mov",
+    "operands": [
+      "rsi",
+      "QWORD PTR [rdx+rax*1]"
+    ]
+  },
+  {
+    "P": "0x22f8",
+    "operation": "mov",
+    "operands": [
+      "QWORD PTR [rdi+rax*1]",
+      "rsi"
+    ]
+  },
+  {
+    "P": "0x22fc",
+    "operation": "lea",
+    "operands": [
+      "eax",
+      "[rcx+0x8]"
+    ]
+  },
+  {
+    "P": "0x22ff",
+    "operation": "add",
+    "operands": [
+      "ecx",
+      "0x10"
+    ]
+  },
+  {
+    "P": "0x2302",
+    "operation": "cmp",
+    "operands": [
+      "ecx",
+      "r8d"
+    ]
+  },
+  {
+    "P": "0x2305",
+    "operation": "mov",
+    "operands": [
+      "ecx",
+      "eax"
+    ]
+  },
+  {
+    "P": "0x2307",
+    "operation": "jbe",
+    "operands": [
+      "22f2 <generic_retkprobe_event+0x22f2>"
+    ]
+  },
+  {
+    "P": "0x2309",
+    "operation": "test",
+    "operands": [
+      "r8b",
+      "0x4"
+    ]
+  },
+  {
+    "P": "0x230d",
+    "operation": "jne",
+    "operands": [
+      "4253 <generic_retkprobe_event+0x4253>"
+    ]
+  }
+]
