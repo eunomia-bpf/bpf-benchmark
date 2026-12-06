@@ -1,0 +1,11 @@
+# atetframe82: final-source generation restart
+
+The inherited pipeline ended before comparison, index claim or guest loading. Both exit records contain 1. The wrapper preserved its scratch directory after an earlier generated attempt, then gen.py tried to create that directory and raised FileExistsError. The inherited error log and the first attempt identity are retained here. That first attempt spans source commits 175b61555c and d454dcbaf4; its object remains under atetframe80/gen with no new load or verdict.
+
+The restart uses the unchanged gen.py from worktree atetframe80 at d454dcbaf4, one named request, CPUs 8-10, a fresh scratch/output directory and a six-GiB generation limit. The harness first compares with the retained object using bsame.py. A same comparison keeps the earlier verdict. A different object is claimed through vindex.py; reserved permits one guest load, retained and busy stop without loading. The guest runs outside the generation memory limit. The relay phase name is atetframe82-001, and the collection step records its verdict through vindex.py add. All harness Python files passed syntax compilation before dispatch.
+
+The four latest candidate commits remain 9c8a81a991, 5eee10772d, 175b61555c and d454dcbaf4; candidate-commits.tsv lists the entire fourteen-commit chain. This continuation changes no production source. The predecessor's masked-root proof and transformation evidence are retained as congruence-proof.txt and masked-changes.json. Final frame placement and the generated object's direct frame accesses remain pending.
+
+Tetragon named-request acceptances remain 0/1 to 0/1; the frame-group count remains 0/16 to 0/16. Other applications received no generation or loads and no measured count changes. B at 704b3db24c retains its refusal: B290402, fp-520, P0x1470, 56,311 processed instructions. There is no verdict for the final-source candidate yet.
+
+checkpoint.json and result.md name process ids, raw output paths, source and verification commits, the worktree TTL, expected finish and the exact continuation. The inherited server was checked and stopped; the new server serves this run on port 19682. Raw data lives in /workspaces/kprog-raw/atetframe82/. The task ends while its detached jobs continue.

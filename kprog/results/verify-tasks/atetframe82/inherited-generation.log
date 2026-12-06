@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/atetframe80/generate-preserve.py", line 12, in <module>
+    runpy.run_path(sys.argv[0],run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/var/tmp/kprog-worktrees/kprog-atetframe80/kprog/verify/gen.py", line 141, in <module>
+    for key, status in pool.map(lambda r: one(r, out, scratch), rows):
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-atetframe80/kprog/verify/gen.py", line 141, in <lambda>
+    for key, status in pool.map(lambda r: one(r, out, scratch), rows):
+                                          ^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-atetframe80/kprog/verify/gen.py", line 43, in one
+    key, status = one_unlocked(row, out, scratch, before)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-atetframe80/kprog/verify/gen.py", line 96, in one_unlocked
+    shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1313, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '/var/tmp/kprog-tmp/atetframe80/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA'
