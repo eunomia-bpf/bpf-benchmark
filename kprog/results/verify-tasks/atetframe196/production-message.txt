@@ -1,0 +1,5 @@
+Lower arm64 release tails with binary-sized prefix groups
+
+Follow design.md step 2: specialize faithful interpreter I to P, compile B, and submit B to the stock checker. Carry 322143ecda and its restored-frame-base transport onto current master. Replace the 31 tail-byte interval tests with bounded groups of 16, 8, 4, 2 and 1 bytes. Each byte keeps its ordered independent environment read and store, and intersecting-word tags remain unchanged. No iterator storage is introduced.
+
+Evidence: atetframe195 B13768/P0x190c reaches the processing limit with a 416-byte frame. Fifteen focused suites pass, 73 tests, including exhaustive clipped release intervals and signed endpoints.
