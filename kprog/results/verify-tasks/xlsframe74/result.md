@@ -1,0 +1,7 @@
+Candidate commit: cdbe6c87b9c251e3b8a1bb28c0dbd1f9ce5e9617 Lower initialized scalar spill lifetimes into private payload storage (262 production lines; 2 freeze-opening lines). Not landed.
+Inherited candidate e3faafa342: generated B is same as retained xlsframe71 refusal; zero reloads. Entry 512 B, helper 16 B, rounded chain 544 B; B561274, processed 16777217.
+Tracee post-LSEu4v: before 0 accepted / 1 refused; completed after 0 / 1; new candidate verdict/frame pending.
+Checks: six memory-model cases, 3072 equivalent executions; 1000 seeded sequences, 16000 equivalent executions. Production MIR now contains 330 scalar-array words; complete diagnostic byte/discriminator layout is not yet integrated.
+Running PID 704388: generate.sh -> gen/, generate.log, generate.exit. Expected finish 2026-12-06 07:54–08:00 UTC. No new load/claim is running.
+Exact next step: inspect marker/gen.json; if generated invoke check_payload.py once as documented in README (frame, compare, claim, one reserved load outside generation limit, add, lookup, vlog). On gain land xlsframe72; on refusal record the first instruction and frame then save/drop it; on generation error record its compiler stage then save/drop.
+Worktree /var/tmp/kprog-worktrees/kprog-xlsframe72, TTL ends 10:21 UTC. Source candidate is committed. Raw output /workspaces/kprog-raw/xlsframe74/. Receipt kprog/results/verify-tasks/xlsframe74/README.md.
