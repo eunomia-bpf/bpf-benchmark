@@ -1,0 +1,14 @@
+{
+  "native_guard": "u32(cursor+count) <= 32000",
+  "identity": "cursor = (cursor & ~UINT32_MAX) | u32(u32(cursor+count)-count)",
+  "identity_cases": 48,
+  "wrap_counterexample": {
+    "cursor": 4294967295,
+    "count": 1,
+    "wrapped_sum": 0,
+    "native_guard": true,
+    "unwrapped_cursor_bound": false
+  },
+  "retained_destination_record": "B at 008a123d48: B72832, exclusive end 32537, map value 32536",
+  "scope": "No new guard or native operation was introduced; guarded destination reconstruction remains the next compiler step."
+}

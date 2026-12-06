@@ -1,0 +1,66 @@
+[
+  {
+    "request": "post-jFjsww",
+    "commit": "2c12265395f100d7dfed1979367eab6a2bb1670a",
+    "object": "/workspaces/kprog-raw/xpair3/load-jFjsww/candidate-gen/x86_kvm_corpus_20261201_143829_608812-post-jFjsww/trusted_x86.bpf.o",
+    "object_sha256": "fdf9512790a446603b9d73d2b304a6832dbbba60a89a6e962b4b286104464355",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "0db34770564e56c510056bb8345c8e04d61a4af30b2c63da0e39ad0d9acc2bf8",
+    "native_pc": "0x1f39",
+    "generated_source_line": 8714,
+    "generated_context": [
+      "\t\t\tbpf_for(__x86_position, 0, 4095) {",
+      "\t\t\t\t__x86_count = (__u32)__x86_position % 4095U;",
+      "\t\t\t\t__x86_byte = KPROG_X86_MEM_LOAD(__x86_src + __x86_count, X86_WIDTH_8);",
+      "\t\t\t\tKPROG_X86_MEM_STORE(__x86_dst + __x86_count, X86_WIDTH_8, __x86_byte);"
+    ],
+    "last_checker_context": [
+      "60411: (bf) r1 = r2                   ; R1=map_value(map=task_info_map,ks=4,vs=200,off=52) R2=map_value(map=task_info_map,ks=4,vs=200,off=52) refs=94",
+      "60412: (0f) r1 += r6                  ; R1=map_value(map=task_info_map,ks=4,vs=200,off=52,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=94",
+      "60413: (71) r9 = *(u8 *)(r1 +0)",
+      "invalid access to map value, value_size=200 off=4146 size=1",
+      "R1 max value is outside of the allowed memory range",
+      "verification time 1051081 usec",
+      "stack depth 464+16",
+      "processed 371055 insns (limit 16777216) max_states_per_insn 8 total_states 28495 peak_states 6443 mark_read 0"
+    ],
+    "b_index": 60413,
+    "log": "/workspaces/kprog-raw/xpair3/load-jFjsww/verdicts/x86_kvm_corpus_20261201_143829_608812-post-jFjsww.log.gz",
+    "verdict": "refused",
+    "native_record_reached": true,
+    "mapping": "; /var/tmp/kprog-tmp/xpair3/x86_kvm_corpus_20261201_143829_608812-post-jFjsww/cache/.build-fc66743ac41a254273ebafbb3ee291cae04e3f106395d2f9a9eca90438e2b6dc-1bm90dgt/generated/trusted_x86.bpf.c:8713\n   60408:\tr1 = *(u32 *)(r10 - 0x40)\n   60409:\tw6 = w1\n   60410:\tw6 %= 0xfff\n; /var/tmp/kprog-tmp/xpair3/x86_kvm_corpus_20261201_143829_608812-post-jFjsww/cache/.build-fc66743ac41a254273ebafbb3ee291cae04e3f106395d2f9a9eca90438e2b6dc-1bm90dgt/generated/trusted_x86.bpf.c:8714\n   60411:\tr1 = r2\n   60412:\tr1 += r6\n; /var/tmp/kprog-worktrees/kprog-xpair3/kprog/x86/../formal/generated/x86_mem_access.h:32\n   60413:\tr9 = *(u8 *)(r1 + 0x0)\n; /var/tmp/kprog-worktrees/kprog-xpair3/kprog/x86/../formal/generated/x86_mem_access.h:33\n",
+    "native_instructions": "\n/var/tmp/kprog-tmp/xpair3/x86_kvm_corpus_20261201_143829_608812-post-jFjsww/cache/fc66743ac41a254273ebafbb3ee291cae04e3f106395d2f9a9eca90438e2b6dc/generated/trusted_x86.proof.o:     file format elf64-x86-64\n\n\nDisassembly of section .text:\n\n0000000000001f2d <sched_process_exec_event_submit_tail+0x1f2d>:\n    1f2d:\t00 00                \tadd    BYTE PTR [rax],al\n    1f2f:\t0f 84 7c 00 00 00    \tje     1fb1 <sched_process_exec_event_submit_tail+0x1fb1>\n    1f35:\t48 8d 41 01          \tlea    rax,[rcx+0x1]\n    1f39:\t0f b6 34 0a          \tmovzx  esi,BYTE PTR [rdx+rcx*1]\n    1f3d:\t40 88 34 0f          \tmov    BYTE PTR [rdi+rcx*1],sil\n    1f41:\t48 89 c1             \tmov    rcx,rax\n    1f44:\t40 84 f6             \ttest   sil,sil\n    1f47:\t75 df                \tjne    1f28 <sched_process_exec_event_submit_tail+0x1f28>\n    1f49:\teb 17                \tjmp    1f62 <sched_process_exec_event_submit_tail+0x1f62>\n"
+  },
+  {
+    "request": "post-8wjan3",
+    "commit": "2c12265395f100d7dfed1979367eab6a2bb1670a",
+    "object": "/workspaces/kprog-raw/xpair3/load-8wjan3/candidate-gen/x86_kvm_corpus_20261201_143829_608812-post-8wjan3/trusted_x86.bpf.o",
+    "object_sha256": "9a34a59b1424f6f740b23bad4856e62c07b2f91db93e76eaef9e11918eb31d67",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "proof_sha256": "17b5927aa7bbef636d133e894d335ceae57694f8f339bb492c050ef722624fcc",
+    "native_pc": "0x2194",
+    "generated_source_line": 8545,
+    "generated_context": [
+      "x86_l_2194:",
+      "\t/* 0x2194: mov    QWORD PTR [rdi+rax*1],rdx */",
+      "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RDX, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);",
+      "x86_l_2198:"
+    ],
+    "last_checker_context": [
+      "51319: (56) if w4 != 0x0 goto pc+10   ; R4=6",
+      "51330: (0f) r2 += r7                  ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=529,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff)) R7=392",
+      "51331: (7b) *(u64 *)(r2 +0) = r3",
+      "invalid access to map value, value_size=32536 off=32529 size=8",
+      "R2 max value is outside of the allowed memory range",
+      "verification time 62141 usec",
+      "stack depth 400",
+      "processed 28101 insns (limit 16777216) max_states_per_insn 4 total_states 2312 peak_states 950 mark_read 0"
+    ],
+    "b_index": 51331,
+    "log": "/workspaces/kprog-raw/xpair3/load-8wjan3/verdicts/x86_kvm_corpus_20261201_143829_608812-post-8wjan3.log.gz",
+    "verdict": "refused",
+    "native_record_reached": false,
+    "mapping": "   51328:\tr4 &= r0\n   51329:\t*(u64 *)(r10 - 0x18) = r4\n\n0000000000064410 <LBB0_17191>:\n; LBB0_17191():\n; /var/tmp/kprog-tmp/xpair3/x86_kvm_corpus_20261201_143829_608812-post-8wjan3/cache/.build-6d74cddc8f587e3c3fdd9d94047fac588cc07159a73124407c15021929d253a7-ckv0akg7/generated/trusted_x86.bpf.c:8545\n   51330:\tr2 += r7\n; /var/tmp/kprog-worktrees/kprog-xpair3/kprog/x86/../formal/generated/x86_mem_access.h:120\n   51331:\t*(u64 *)(r2 + 0x0) = r3\n   51332:\tr3 = *(u32 *)(r10 - 0x30)\n",
+    "native_instructions": "\n/var/tmp/kprog-tmp/xpair3/x86_kvm_corpus_20261201_143829_608812-post-8wjan3/cache/6d74cddc8f587e3c3fdd9d94047fac588cc07159a73124407c15021929d253a7/generated/trusted_x86.proof.o:     file format elf64-x86-64\n\n\nDisassembly of section .text:\n\n0000000000002188 <sys_exit_submit+0x2188>:\n    2188:\tfd                   \tstd\n    2189:\t08 72 18             \tor     BYTE PTR [rdx+0x18],dh\n    218c:\t31 c9                \txor    ecx,ecx\n    218e:\t89 c8                \tmov    eax,ecx\n    2190:\t48 8b 14 03          \tmov    rdx,QWORD PTR [rbx+rax*1]\n    2194:\t48 89 14 07          \tmov    QWORD PTR [rdi+rax*1],rdx\n    2198:\t8d 41 08             \tlea    eax,[rcx+0x8]\n    219b:\t83 c1 10             \tadd    ecx,0x10\n    219e:\t39 e9                \tcmp    ecx,ebp\n    21a0:\t89 c1                \tmov    ecx,eax\n    21a2:\t76 ea                \tjbe    218e <sys_exit_submit+0x218e>\n    21a4:\t40                   \trex\n    21a5:\tf6                   \t.byte 0xf6\n"
+  }
+]
