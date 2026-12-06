@@ -1,0 +1,37 @@
+{
+  "request": "post-0s9h2j",
+  "B": 69701,
+  "source_commit": "a307b24f61",
+  "source": {
+    "B": 69701,
+    "section": "kprobe/trusted",
+    "file": "/var/tmp/kprog-tmp/xframe134/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-942ef2ef066f5227ccec832004975190ed8d749bcee2c1b91aff91fcdc8938c6-5mvkzbc7/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_map_lookup_elem);",
+    "line": 5569,
+    "exact_line_text_match": true,
+    "P": "0x1563",
+    "dwarf_candidates": [
+      [
+        5569,
+        2
+      ]
+    ],
+    "exact_dwarf_text_match": true
+  },
+  "native": [
+    {
+      "P": "0x1563",
+      "mnemonic": "call",
+      "operands": [
+        "3157 <filter_file_type+0xbd9>"
+      ],
+      "raw": "call   3157 <filter_file_type+0xbd9>"
+    }
+  ],
+  "processed": 16777217,
+  "frames": [
+    464,
+    0
+  ],
+  "rounded_chain": 480
+}
