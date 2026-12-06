@@ -1,0 +1,290 @@
+{
+  "source_commit": "c3553ab38683dfb328a77fff09b16fc93d55c50a",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "diagnostic_only": true,
+  "captured_instruction_visits": 768633,
+  "distinct_instructions": 13238,
+  "leading_native_ranges": [
+    {
+      "P": "0x332c",
+      "visits": 58917
+    },
+    {
+      "P": "0x3318",
+      "visits": 56547
+    },
+    {
+      "P": "0x2e04",
+      "visits": 55269
+    },
+    {
+      "P": "0x3304",
+      "visits": 36494
+    },
+    {
+      "P": null,
+      "visits": 15034
+    },
+    {
+      "P": "0x32b0",
+      "visits": 14000
+    },
+    {
+      "P": "0x2f0c",
+      "visits": 13292
+    },
+    {
+      "P": "0x3328",
+      "visits": 11870
+    },
+    {
+      "P": "0x333c",
+      "visits": 10118
+    },
+    {
+      "P": "0x3300",
+      "visits": 9357
+    },
+    {
+      "P": "0x2f34",
+      "visits": 8412
+    },
+    {
+      "P": "0x382c",
+      "visits": 7808
+    },
+    {
+      "P": "0x36fc",
+      "visits": 7636
+    },
+    {
+      "P": "0x36d4",
+      "visits": 7470
+    },
+    {
+      "P": "0x3314",
+      "visits": 7364
+    },
+    {
+      "P": "0x32c0",
+      "visits": 7020
+    },
+    {
+      "P": "0x365c",
+      "visits": 5900
+    },
+    {
+      "P": "0x2e0c",
+      "visits": 5536
+    },
+    {
+      "P": "0x36c8",
+      "visits": 5395
+    },
+    {
+      "P": "0x2fc0",
+      "visits": 5364
+    }
+  ],
+  "leading_B_ranges": [
+    {
+      "start": 25856,
+      "end": 25983,
+      "visits": 49820
+    },
+    {
+      "start": 25600,
+      "end": 25727,
+      "visits": 46176
+    },
+    {
+      "start": 19072,
+      "end": 19199,
+      "visits": 43658
+    },
+    {
+      "start": 16896,
+      "end": 17023,
+      "visits": 34632
+    },
+    {
+      "start": 9344,
+      "end": 9471,
+      "visits": 33876
+    },
+    {
+      "start": 27136,
+      "end": 27263,
+      "visits": 33158
+    },
+    {
+      "start": 19200,
+      "end": 19327,
+      "visits": 26568
+    },
+    {
+      "start": 18944,
+      "end": 19071,
+      "visits": 26145
+    },
+    {
+      "start": 25728,
+      "end": 25855,
+      "visits": 23503
+    },
+    {
+      "start": 26368,
+      "end": 26495,
+      "visits": 22795
+    },
+    {
+      "start": 9472,
+      "end": 9599,
+      "visits": 22760
+    },
+    {
+      "start": 16768,
+      "end": 16895,
+      "visits": 21986
+    },
+    {
+      "start": 26496,
+      "end": 26623,
+      "visits": 18343
+    },
+    {
+      "start": 25344,
+      "end": 25471,
+      "visits": 17678
+    },
+    {
+      "start": 9600,
+      "end": 9727,
+      "visits": 17240
+    },
+    {
+      "start": 25216,
+      "end": 25343,
+      "visits": 17036
+    },
+    {
+      "start": 27264,
+      "end": 27391,
+      "visits": 16102
+    },
+    {
+      "start": 25472,
+      "end": 25599,
+      "visits": 15336
+    },
+    {
+      "start": 26624,
+      "end": 26751,
+      "visits": 12934
+    },
+    {
+      "start": 18816,
+      "end": 18943,
+      "visits": 12701
+    }
+  ],
+  "repeated_state_examples": [
+    {
+      "B": 16887,
+      "visits": 1402,
+      "instruction": "16887: (67) r9 <<= 32",
+      "source": {
+        "B": 16887,
+        "section": "kprobe/trusted",
+        "P": "0x2f34",
+        "file": "/var/tmp/kprog-tmp/aframe134/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-f94e182fc8f14555024285392bcf6a5ea4f14875432cf14d7a9d551f672bcd46-fovv1kpa/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 38599
+      },
+      "differing": {
+        "R9": [
+          "0",
+          "0x1000000000",
+          "0x1200000000",
+          "0x1400000000",
+          "0x1600000000",
+          "0x1800000000",
+          "0x1a00000000",
+          "0x1c00000000",
+          "0x1e00000000",
+          "0x200000000",
+          "0x400000000",
+          "0x600000000",
+          "0x800000000",
+          "0xa00000000",
+          "0xc00000000",
+          "0xe00000000"
+        ]
+      }
+    },
+    {
+      "B": 16893,
+      "visits": 1402,
+      "instruction": "16893: (71) r1 = *(u8 *)(r9 +104)",
+      "source": {
+        "B": 16890,
+        "section": "kprobe/trusted",
+        "P": "0x2f34",
+        "file": "/var/tmp/kprog-tmp/aframe134/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-f94e182fc8f14555024285392bcf6a5ea4f14875432cf14d7a9d551f672bcd46-fovv1kpa/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 38599
+      },
+      "differing": {
+        "R9": [
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=10)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=12)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=14)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=16)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=18)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=2)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=20)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=22)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=24)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=26)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=28)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=30)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=4)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=6)",
+          "map_value(map=.bss.kprog_stac,ks=4,vs=400,off=8)"
+        ]
+      }
+    },
+    {
+      "B": 25327,
+      "visits": 928,
+      "instruction": "25327: (79) r2 = *(u64 *)(r10 -232)",
+      "source": {
+        "B": 25327,
+        "section": "kprobe/trusted",
+        "P": "0x3304",
+        "file": "/var/tmp/kprog-tmp/aframe134/gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-f94e182fc8f14555024285392bcf6a5ea4f14875432cf14d7a9d551f672bcd46-fovv1kpa/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X11, ARM64_X10, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+        "line": 46181
+      },
+      "differing": {
+        "R2": [
+          "0",
+          "16",
+          "24",
+          "32",
+          "8"
+        ],
+        "fp-232": [
+          "0",
+          "16",
+          "24",
+          "32",
+          "8"
+        ]
+      }
+    }
+  ],
+  "cause": "The specialized tail emits its constant-offset load through append_insn, whose explicit PC+4 goto enters the generic store. The specialized immediate store following the goto is unreachable. B25327 reloads offsets 0, 8, 16, 24, 32 from fp-232 at generic P0x3304; the leading generic halfword and byte stores are P0x3318 and P0x332c.",
+  "change": "Emit the embedded constant-offset load directly so its continuation is the adjacent specialized store. Preserve the load handler, fault behavior, store ordering, register updates and final native exit."
+}
