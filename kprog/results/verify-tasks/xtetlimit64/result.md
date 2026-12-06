@@ -1,4 +1,4 @@
-Production commits: none. Receipt commit: pending.
+Production commits: none. Receipt commit: 8a5fe62bb3cf458171414e88cebbe5d908b37d17 Record branch joins and Boolean cache state growth (2114 receipt lines, zero production lines).
 Tetragon named shared-B group: accepted 0/14 -> 0/14; refused 14/14 -> 14/14.
 Retained B at 3c17c36b19: refused; processed 16,777,217; first refusal B30518/P0x1f31; frame 504 B rounded 512 B.
 Measured at B29998/B30037/B30468/B30494: cache-pair shapes 2 -> 6 -> 18 -> 54 as R8 advances 0/4/8/12; one packed-stack-tag shape throughout.
