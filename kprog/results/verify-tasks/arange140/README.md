@@ -24,3 +24,5 @@ Existing candidate commits:
 - 28dd46957a — Keep discarded-register forms outside counted copy matching.
 
 The indexed verdicts name task arange138; `identity-audit.json` retains the Spark identity and verification-runner hashes. The original source-generation comparison is in `candidate-comparison.json`. Raw collection and indexed logs remain under `/workspaces/kprog-raw/arange138/`; this receipt retains the three compressed checker logs and guest results.
+
+The verification files bundled for these loads match `kprog/verify` at commit `28dd46957ace44631d070c3739abecccc08d9f62`; `verify-source.json` records the source-hash comparison.
