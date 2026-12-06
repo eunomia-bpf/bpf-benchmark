@@ -1,0 +1,3 @@
+Derive finite arm64 comparison induction from stable source length
+
+Follow design.md step 2: specialize faithful interpreter I to P and compile C into B for the stock checker. Restore saved source-provenance changes and use min(source length, source bound + 2) for a byte-comparison trip count. Preserve each original byte read and early exit, the unsigned HI exit, counter state and NZCV. The final length equality CMP follows induction exhaustion; changing length registers retains the original guard. This addresses B10310 at P0x1b78 measured for 5553722193. All 66 focused tests pass, including source-length boundaries through UINT64_MAX and changed-register exclusions.
