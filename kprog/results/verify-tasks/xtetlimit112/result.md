@@ -1,0 +1,10 @@
+xtetlimit112: predecessor verdicts mapped; next identity-mask candidate committed, validation running.
+Production (unlanded): 1b51c97f5c Expose closed Boolean publication bit bounds (9 paths, +1927/-54, includes inherited b56d1996ff candidate).
+Counts: Tetragon 0/14 -> 0/14 retained landed acceptances. Other applications untouched.
+B at b56d1996ff: post-13aOPX refused at B32444/P0x208f after 16,777,217 processed instructions; frame 504 B. post-1O5BCt reused its indexed refusal. No repeated verdict load.
+Evidence: all 2,542 generated-source BTF records matched; P0x208f follows CMP R12,RCX of the P0x2089 DWORD load. Publication B30326 carries eight bits for a proved Boolean.
+Candidate: expose identity one-bit Boolean and four-bit packed-lane masks; preserve native comparisons, modulo arithmetic and sixteen lane bytes. Focused checks: 217 prefix/mode cases and 128 lane-update cases pass; BPF-target mask assembly compiles.
+Background pipeline PID 30079, started 15:43:14Z, expected finish about 15:55Z. Script /workspaces/kprog-raw/xtetlimit112/run.sh; outputs generation.exit, frames.json, load-results-all.json, load-driver.exit, comparisons/claims/logs in that directory. Uses worktree /var/tmp/kprog-worktrees/kprog-xtetlimit112; candidate verdict and frame pending.
+Diagnostic PID 26230, started 15:41:16Z, expected finish about 15:55Z. Outputs /workspaces/kprog-raw/xtetlimit112/diagnostic/{exit,analyze.exit,histogram.json,diagnostic-summary.json,full-state.log.gz}; indexed verdict unchanged.
+Exact next step: inspect both outputs and summarize each actual new load with vlog.py, retaining same/indexed B without a load. After a representative gain generate the remaining twelve refused requests and index/load each changed B once, then wt.sh land xtetlimit112. Otherwise map the candidate refusal and wt.sh drop xtetlimit112. Finish land/drop within 3 h of creation (~15:37Z); candidate commit survives in the object store.
+Blockers: none external; background completion remains. No waiting session remains after this receipt.
