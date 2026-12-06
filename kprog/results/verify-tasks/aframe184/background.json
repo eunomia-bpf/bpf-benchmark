@@ -1,0 +1,41 @@
+{
+  "worker_pid": 137071,
+  "started_utc": "2026-12-06T11:34:24.600455+00:00",
+  "expected_finish_utc": "2026-12-06T11:42:00Z",
+  "outputs": [
+    "measurement.rc",
+    "phases.tsv",
+    "candidate-instructions.json",
+    "promotion.time"
+  ],
+  "generation_pid": 137276,
+  "generation_outputs": [
+    "generation.rc",
+    "generation.time",
+    "gen/"
+  ],
+  "process_snapshot": {
+    "137071": {
+      "parent": 1,
+      "state": "S",
+      "command": "bash /workspaces/kprog-raw/aframe184/measure-candidate.sh "
+    },
+    "137073": {
+      "parent": 137071,
+      "state": "S",
+      "command": "python3 /workspaces/kprog-raw/aframe184/measure-candidate.py "
+    },
+    "138361": {
+      "parent": 137073,
+      "state": "S",
+      "command": "/usr/bin/time -v -o /workspaces/kprog-raw/aframe184/promotion.time opt-18 -debug-pass-manager -passes=function(mem2reg),default<O2> /var/tmp/kprog-tmp/aframe184/candidate-sliced.bc -o /var/tmp/kprog-tmp/aframe184/candidate-frontend.bc "
+    },
+    "138362": {
+      "parent": 138361,
+      "state": "R",
+      "command": "opt-18 -debug-pass-manager -passes=function(mem2reg),default<O2> /var/tmp/kprog-tmp/aframe184/candidate-sliced.bc -o /var/tmp/kprog-tmp/aframe184/candidate-frontend.bc "
+    }
+  },
+  "worktree_saved": "/workspaces/kprog-raw/worktrees-saved/kprog-aframe184-20261206T113637Z",
+  "worktree_removed_utc": "2026-12-06T11:36:37Z"
+}

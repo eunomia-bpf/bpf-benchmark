@@ -1,0 +1,156 @@
+{
+  "snapshot_utc": "2026-12-06T11:36:53.461519+00:00",
+  "source_commit": "cb46104d9c",
+  "request": "post-5VMIVk",
+  "address_space_limit_kib": 6291456,
+  "phases": {
+    "generation": {
+      "returncode": 1,
+      "elapsed": "1:15.23",
+      "maximum_resident_kib": 5850152
+    },
+    "preprocess": {
+      "returncode": 0,
+      "elapsed": "0:15.18",
+      "maximum_resident_kib": 724388
+    },
+    "diagnostic-frontend": {
+      "returncode": 0,
+      "elapsed": "0:54.58",
+      "maximum_resident_kib": 5061760
+    },
+    "state-simplify": {
+      "returncode": 0,
+      "elapsed": "0:43.70",
+      "maximum_resident_kib": 2835152,
+      "last_pass": "Running pass: BitcodeWriterPass on [module]"
+    },
+    "promotion": {
+      "returncode": null,
+      "last_pass": "Running pass: PromotePass on trusted_arm64_arm64_sim_xdp (4543877 instructions)"
+    }
+  },
+  "candidate_instructions": {
+    "request": "post-5VMIVk",
+    "source_commit": "cb46104d9c",
+    "debug_mode": "g0 diagnostic, not B",
+    "instructions": {
+      "alloca": 580642,
+      "store": 1001669,
+      "call": 197511,
+      "load": 870095,
+      "and": 93726,
+      "trunc": 45087,
+      "zext": 188068,
+      "sub": 75080,
+      "mul": 54084,
+      "icmp": 299290,
+      "br": 579965,
+      "switch": 45653,
+      "add": 92803,
+      "select": 126123,
+      "inttoptr": 4757,
+      "ptrtoint": 17637,
+      "getelementptr": 62105,
+      "xor": 50847,
+      "or": 52737,
+      "lshr": 58701,
+      "phi": 21582,
+      "shl": 13086,
+      "extractvalue": 10096,
+      "sext": 2473,
+      "callbr": 391,
+      "ret": 5
+    },
+    "allocations": 580642,
+    "allocation_names": [
+      [
+        "%tmp",
+        73007
+      ],
+      [
+        "%__a64_l_reg",
+        62250
+      ],
+      [
+        "%__a64_write_old_sp",
+        14236
+      ],
+      [
+        "%__a64_l_next",
+        10391
+      ],
+      [
+        "%__tp",
+        9078
+      ],
+      [
+        "%__tv",
+        9078
+      ],
+      [
+        "%__a64_read_value",
+        8968
+      ],
+      [
+        "%__a64_read_tag",
+        8968
+      ],
+      [
+        "%__a64_mat_value",
+        8171
+      ],
+      [
+        "%__a64_mat_tag",
+        8171
+      ],
+      [
+        "%__a64_mat_base",
+        8171
+      ],
+      [
+        "%__a64_read_result",
+        6636
+      ],
+      [
+        "%__a64_mbo_has_index",
+        6000
+      ],
+      [
+        "%__a64_mbo_isrc",
+        6000
+      ],
+      [
+        "%__a64_mbo_imm",
+        6000
+      ],
+      [
+        "%__a64_mbo_index",
+        6000
+      ],
+      [
+        "%__a64_mbo_result",
+        6000
+      ],
+      [
+        "%__kprog_a64_mbo_imm",
+        6000
+      ],
+      [
+        "%__kprog_a64_mbo_index",
+        6000
+      ],
+      [
+        "%__kprog_a64_mbo_prepost",
+        6000
+      ]
+    ],
+    "functions": {
+      "trusted_arm64_arm64_sim_xdp": 4543876,
+      "arm64_width_effective": 7,
+      "arm64_sim_bpf_probe_read_into": 51,
+      "arm64_sim_bpf_probe_load_into": 170,
+      "arm64_sim_bpf_copy_scalar8": 109
+    }
+  }
+}
