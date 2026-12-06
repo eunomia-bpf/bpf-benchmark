@@ -1,0 +1,10 @@
+Production commits: none. Saved candidate: 3c17c36b197203ab2901e8c2cf3b1bc2caaa93e7 Preserve cached scalar ranges across partial x86 stores.
+Tetragon named group accepted 0/14 -> 0/14; retained refused 14/14 -> 14/14.
+B at 3c17c36b19 remains indexed refused: 16,777,217 processed, B30518/P0x1f31; frame 504 B rounded 512 B.
+This task generated zero B, ran zero ordinary loads, and started one diagnostic capture of that indexed B.
+B30516 loads u32; B30517/B30518 shift left/right by 32; B30519 reads the metadata word at fp-448; B30520 masks its low byte; B30521 tests stack tag 4. BTF maps the load to x86_mem_access.h:50 and its return to line 51. The caller is generated C line 15632, P0x1f31.
+Diagnostic PID 420336; started 2026-12-06T03:31:30Z; expected finish 2026-12-06T03:41:30Z (estimate). Output: /workspaces/kprog-raw/xtetlimit61/diagnostic/full-state.log, then full-state.log.gz; histogram.json; analyze.log; verdicts/; exit and analyze.exit.
+The diagnostic runner automatically analyzes the capture and gzips full-state.log. Its result is diagnostic evidence beside the existing indexed refusal, with no vindex add or ordinary reload.
+The task worktree was restored from the saved patch, then saved and removed by wt.sh drop: saved /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit61-20261206T033423Z.
+Exact next step: inspect diagnostic/exit and analyze.exit; read histogram.json targets B30516-B30519 and metadata fp-448, then compare target visits with hotspot source records. Record the measured intervals and tag joins. If they identify a source-faithful lowering change, restore 3c17c36b19 in the next task worktree, add the evidenced freeze-open rows, implement that change with the 512-byte frame bound, generate only the representative refused request, run bsame.py, and load a different unrecorded B once through vindex claim/add. Land only on a named acceptance gain. Do not repeat this diagnostic capture or the retained B's ordinary load.
+Blocker to a measured lowering change and landing: diagnostic state capture is running; no interval/tag join counts are available at this snapshot.
