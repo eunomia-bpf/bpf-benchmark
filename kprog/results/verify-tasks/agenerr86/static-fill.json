@@ -1,0 +1,438 @@
+{
+  "request": "post-xKDiTz",
+  "P_sha256": "77db13eefc5342822a66ba6d85d6dfeed7acb23767d22670fab3c86c629e40fa",
+  "instructions": 5201,
+  "recurrence_sites": [
+    "0x35e4",
+    "0x3730",
+    "0x3ac4",
+    "0x3be0",
+    "0x3cfc",
+    "0x3e18",
+    "0x3f34",
+    "0x4050",
+    "0x41e4",
+    "0x4300",
+    "0x441c",
+    "0x4538",
+    "0x4654",
+    "0x4770",
+    "0x488c",
+    "0x49a8",
+    "0x4ad0",
+    "0x4c5c",
+    "0x5128"
+  ],
+  "recurrence": "W22_next = (W22 - W13_returned) modulo 2^32; W writes zero extend; SUB retains NZCV",
+  "fill_entries": {
+    "0x3210": {
+      "instruction": [
+        "mov",
+        "w22, #0x4000"
+      ],
+      "predecessors": [
+        "0x320c"
+      ],
+      "reaching_defs": {
+        "x22": [
+          "0x48",
+          "0xc7c",
+          "0x1994",
+          "0x2c98",
+          "0x2cb0",
+          "0x2dfc",
+          "0x3884",
+          "0x3978"
+        ],
+        "x13": [
+          "0x31c4"
+        ]
+      },
+      "live_in": [
+        "x13"
+      ]
+    },
+    "0x3214": {
+      "instruction": [
+        "mov",
+        "w2, w13"
+      ],
+      "predecessors": [
+        "0x3210",
+        "0x35b4",
+        "0x36f8",
+        "0x4a84",
+        "0x4ba8",
+        "0x50e0"
+      ],
+      "reaching_defs": {
+        "x22": [
+          "0x3210",
+          "0x3260",
+          "0x326c",
+          "0x3360",
+          "0x35e4",
+          "0x3730",
+          "0x3ac4",
+          "0x3be0",
+          "0x3cfc",
+          "0x3e18",
+          "0x3f34",
+          "0x4050",
+          "0x41e4",
+          "0x4300",
+          "0x441c",
+          "0x4538",
+          "0x4654",
+          "0x4770",
+          "0x488c",
+          "0x49a8",
+          "0x4ad0",
+          "0x4c5c"
+        ],
+        "x13": [
+          "0x31c4",
+          "0x3448",
+          "0x366c",
+          "0x37bc",
+          "0x3b4c",
+          "0x3c68",
+          "0x3d84",
+          "0x3ea0",
+          "0x3fbc",
+          "0x40d8",
+          "0x426c",
+          "0x4388",
+          "0x44a4",
+          "0x45c0",
+          "0x46dc",
+          "0x47f8",
+          "0x4914",
+          "0x4a30",
+          "0x4b58",
+          "0x4cf0"
+        ]
+      },
+      "live_in": [
+        "x13",
+        "x22"
+      ]
+    },
+    "0x3220": {
+      "instruction": [
+        "bl",
+        "0x3220 <trace_ret_vfs_writev_tail+0x3220>"
+      ],
+      "predecessors": [
+        "0x321c"
+      ],
+      "reaching_defs": {
+        "x22": [
+          "0x3210",
+          "0x3260",
+          "0x326c",
+          "0x3360",
+          "0x35e4",
+          "0x3730",
+          "0x3ac4",
+          "0x3be0",
+          "0x3cfc",
+          "0x3e18",
+          "0x3f34",
+          "0x4050",
+          "0x41e4",
+          "0x4300",
+          "0x441c",
+          "0x4538",
+          "0x4654",
+          "0x4770",
+          "0x488c",
+          "0x49a8",
+          "0x4ad0",
+          "0x4c5c"
+        ],
+        "x13": [
+          "0x31c4",
+          "0x3448",
+          "0x366c",
+          "0x37bc",
+          "0x3b4c",
+          "0x3c68",
+          "0x3d84",
+          "0x3ea0",
+          "0x3fbc",
+          "0x40d8",
+          "0x426c",
+          "0x4388",
+          "0x44a4",
+          "0x45c0",
+          "0x46dc",
+          "0x47f8",
+          "0x4914",
+          "0x4a30",
+          "0x4b58",
+          "0x4cf0"
+        ]
+      },
+      "live_in": [
+        "x22"
+      ]
+    },
+    "0x322c": {
+      "instruction": [
+        "cmp",
+        "w22, #0x4, lsl #12"
+      ],
+      "predecessors": [
+        "0x3228",
+        "0x341c",
+        "0x3424",
+        "0x3454",
+        "0x35d8",
+        "0x36bc",
+        "0x378c",
+        "0x3794",
+        "0x37c8",
+        "0x4c80"
+      ],
+      "reaching_defs": {
+        "x22": [
+          "0x3210",
+          "0x3260",
+          "0x326c",
+          "0x3360",
+          "0x35e4",
+          "0x3730",
+          "0x3ac4",
+          "0x3be0",
+          "0x3cfc",
+          "0x3e18",
+          "0x3f34",
+          "0x4050",
+          "0x41e4",
+          "0x4300",
+          "0x441c",
+          "0x4538",
+          "0x4654",
+          "0x4770",
+          "0x488c",
+          "0x49a8",
+          "0x4ad0",
+          "0x4c5c",
+          "0x5128"
+        ],
+        "x13": [
+          "0x3220",
+          "0x33e0",
+          "0x3448",
+          "0x348c",
+          "0x366c",
+          "0x36b0",
+          "0x3750",
+          "0x37bc",
+          "0x3804",
+          "0x3b4c",
+          "0x3b90",
+          "0x3c00",
+          "0x3c68",
+          "0x3cac",
+          "0x3d84",
+          "0x3dc8",
+          "0x3e38",
+          "0x3ea0",
+          "0x3ee4",
+          "0x3fbc",
+          "0x4000",
+          "0x4070",
+          "0x40d8",
+          "0x411c",
+          "0x426c",
+          "0x42b0",
+          "0x4320",
+          "0x4388",
+          "0x43cc",
+          "0x44a4",
+          "0x44e8",
+          "0x4558",
+          "0x45c0",
+          "0x4604",
+          "0x46dc",
+          "0x4720",
+          "0x4790",
+          "0x47f8",
+          "0x483c",
+          "0x4914",
+          "0x4958",
+          "0x49c8",
+          "0x4a30",
+          "0x4a74",
+          "0x4b58",
+          "0x4b9c",
+          "0x4cf0",
+          "0x509c"
+        ]
+      },
+      "live_in": [
+        "x22"
+      ]
+    },
+    "0x4a7c": {
+      "instruction": [
+        "ldr",
+        "x20, [sp, #0x28]"
+      ],
+      "predecessors": [
+        "0x37d8",
+        "0x3c80",
+        "0x3eb8",
+        "0x40f0",
+        "0x43a0",
+        "0x45d8",
+        "0x4810",
+        "0x4a48"
+      ],
+      "reaching_defs": {
+        "x22": [
+          "0x3260",
+          "0x326c",
+          "0x3360",
+          "0x35e4",
+          "0x3730",
+          "0x3ac4",
+          "0x3be0",
+          "0x3cfc",
+          "0x3e18",
+          "0x3f34",
+          "0x4050",
+          "0x41e4",
+          "0x4300",
+          "0x441c",
+          "0x4538",
+          "0x4654",
+          "0x4770",
+          "0x488c",
+          "0x49a8"
+        ],
+        "x13": [
+          "0x37bc",
+          "0x3c68",
+          "0x3ea0",
+          "0x40d8",
+          "0x4388",
+          "0x45c0",
+          "0x47f8",
+          "0x4a30"
+        ]
+      },
+      "live_in": [
+        "x13",
+        "x22"
+      ]
+    },
+    "0x4ba4": {
+      "instruction": [
+        "ldr",
+        "x20, [sp, #0x28]"
+      ],
+      "predecessors": [
+        "0x3b64",
+        "0x3d9c",
+        "0x3fd4",
+        "0x4284",
+        "0x44bc",
+        "0x46f4",
+        "0x492c",
+        "0x4b70"
+      ],
+      "reaching_defs": {
+        "x22": [
+          "0x3260",
+          "0x326c",
+          "0x3360",
+          "0x35e4",
+          "0x3730",
+          "0x3ac4",
+          "0x3be0",
+          "0x3cfc",
+          "0x3e18",
+          "0x3f34",
+          "0x4050",
+          "0x41e4",
+          "0x4300",
+          "0x441c",
+          "0x4538",
+          "0x4654",
+          "0x4770",
+          "0x488c",
+          "0x49a8",
+          "0x4ad0"
+        ],
+        "x13": [
+          "0x3b4c",
+          "0x3d84",
+          "0x3fbc",
+          "0x426c",
+          "0x44a4",
+          "0x46dc",
+          "0x4914",
+          "0x4b58"
+        ]
+      },
+      "live_in": [
+        "x13",
+        "x22"
+      ]
+    },
+    "0x4ba8": {
+      "instruction": [
+        "b",
+        "0x3214 <trace_ret_vfs_writev_tail+0x3214>"
+      ],
+      "predecessors": [
+        "0x4ba4"
+      ],
+      "reaching_defs": {
+        "x22": [
+          "0x3260",
+          "0x326c",
+          "0x3360",
+          "0x35e4",
+          "0x3730",
+          "0x3ac4",
+          "0x3be0",
+          "0x3cfc",
+          "0x3e18",
+          "0x3f34",
+          "0x4050",
+          "0x41e4",
+          "0x4300",
+          "0x441c",
+          "0x4538",
+          "0x4654",
+          "0x4770",
+          "0x488c",
+          "0x49a8",
+          "0x4ad0"
+        ],
+        "x13": [
+          "0x3b4c",
+          "0x3d84",
+          "0x3fbc",
+          "0x426c",
+          "0x44a4",
+          "0x46dc",
+          "0x4914",
+          "0x4b58"
+        ]
+      },
+      "live_in": [
+        "x13",
+        "x22"
+      ]
+    }
+  },
+  "fill_bound": "At P+0x4a30/0x4b58 W13 = (low32((X8>>32)+1)) & 4095. Successful unsigned SUBS guard ensures W22 >= W13. CBZ excludes zero. Destination offset is (W22-W13)&16383. Entry P+0x4ba8 preserves W22 and W13, and bypasses P+0x3210.",
+  "liveness": "X13 is consumed by P+0x3214 into W2 and caller-clobbered at memset; X22 is callee-saved and read by P+0x322c after the fill. Never replace W22 with W13 or a fresh capacity.",
+  "tag_treatment": "Tag loads retained; measured tag 11 alone is not used as a source proof.",
+  "lowering": "For limit=(u32)displacement&4095, fixed iterator 0..4094 with exit next>=limit writes exactly byte positions 0..limit-1. No outer register or flag is modified."
+}
