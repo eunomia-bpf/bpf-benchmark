@@ -1,9 +1,10 @@
 Candidate: 3c17c36b197203ab2901e8c2cf3b1bc2caaa93e7 Preserve cached scalar ranges across partial x86 stores.
-Production landed: none. Tetragon named group accepted 0/14 -> 0/14; retained B refused 14/14 -> 14/14; candidate verdict pending.
+Production landed: none. Tetragon named group accepted 0/14 -> 0/14; retained B refused 14/14 -> 14/14; candidate first load pending.
 Retained B at 21fa46ce4a: refused, 16,777,217 processed at B38037/P0x2361; frame 504 B rounded 512 B. No new capture.
 Measured joins: B38008/B38026 tag nibble 0 or 9; B38007 cached low lane [0,1], B38018 raw fallback [0,4294967295], B38034 high lane [0,1] or [0,4294967295]. B38037 visited 1,219 times in 716,750 captured records.
 P sources: selector P0x21b0/P0x235d/P0x2361; stores P0x227b/P0x22c2/P0x230a/P0x2349; loads P0x234d/P0x2351/P0x2355/P0x2359. source-joins.json retains flag producers.
 Candidate keeps a valid full scalar cache before partial stores. 26,000 native-byte replacement equivalence cases pass. New source delta from retained candidate: 6 additions, 1 deletion; full commit restores 8-path candidate stack.
 Background pipeline PID 401055; expected finish 2026-12-06T03:23:00Z (estimate); outputs /workspaces/kprog-raw/xtetlimit59. Generation alone has the 6 GB limit; guest loads are outside it.
 Exact next step: Read pipeline.log, generation.exit, comparison.txt, frames.json, claim.json and verdict.json after PID 401055 exits. A different B receives one indexed load from this pipeline; reuse that verdict. If accepted, land xtetlimit59 with wt.sh land and update the receipt counts. If refused or the frame exceeds 512 bytes, record the result and save/drop xtetlimit59 with wt.sh drop. A same B or retained claim keeps its verdict; a busy claim defers. Preserve logs and remove only completed compiler intermediates. The worktree remains in use by the pipeline, with TTL ending near 06:09 UTC.
-Blocker to landing: candidate generation/frame comparison/indexed verdict pending; no named acceptance gain established.
+Blocker to landing: first indexed checker verdict pending; no named acceptance gain established.
+Generation completed: one B; bsame different; frame 504 B rounded 512 B; vindex claim reserved; first load running, no verdict at snapshot.

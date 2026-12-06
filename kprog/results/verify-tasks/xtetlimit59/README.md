@@ -1,6 +1,6 @@
 # xtetlimit59: scalar interval joins before the selector reduction
 
-Tetragon named group accepted 0/14 before and 0/14 at this snapshot. The retained B generated at 21fa46ce4a remains refused at 16,777,217 processed instructions, B38037/P0x2361, with a 504-byte frame rounded to 512 bytes. Candidate generation and its first indexed verdict are pending.
+Tetragon named group accepted 0/14 before and 0/14 at this snapshot. The retained B generated at 21fa46ce4a remains refused at 16,777,217 processed instructions, B38037/P0x2361, with a 504-byte frame rounded to 512 bytes. One candidate B was generated, bsame reports different, and its frame is 504 bytes rounded to 512 bytes. The verdict index reserved its first load, which is running at this snapshot.
 
 The completed xtetlimit58/diagnostic2 capture contains 716,750 instruction visits at 2,800 distinct instructions. B38037 occurs 1,219 times. The hottest sampled instruction is B45856/P0x26c4, with 5,620 visits. Target samples show metadata nibble 0 or 9 at B38008/B38026; 0 selects native-byte reconstruction and 9 selects a saved full scalar word. B38007 retains a low lane in [0,1], B38018's raw fallback is [0,4294967295], and B38034's high lane includes both intervals. The 128-state sample limit applies to each instruction. These samples identify range widening and metadata joins; they do not establish the dominant cause of the global processing limit.
 

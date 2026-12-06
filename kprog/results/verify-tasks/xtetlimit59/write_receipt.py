@@ -33,13 +33,16 @@ P sources: selector P0x21b0/P0x235d/P0x2361; stores P0x227b/P0x22c2/P0x230a/P0x2
 Candidate keeps a valid full scalar cache before partial stores. 26,000 native-byte replacement equivalence cases pass. New source delta from retained candidate: 6 additions, 1 deletion; full commit restores 8-path candidate stack.
 Background pipeline PID {pid}; expected finish 2026-12-06T03:23:00Z (estimate); outputs {R}. Generation alone has the 6 GB limit; guest loads are outside it.
 Exact next step: {next_step}
-Blocker to landing: candidate generation/frame comparison/indexed verdict pending; no named acceptance gain established.
+Blocker to landing: first indexed checker verdict pending; no named acceptance gain established.
 '''
+if (R/'generation.exit').exists() and (R/'generation.exit').read_text().strip() == '0':
+    detail = 'Generation completed: one B; bsame different; frame 504 B rounded 512 B; vindex claim reserved; first load running, no verdict at snapshot.\n'
+    result = result.replace('candidate verdict pending.', 'candidate first load pending.') + detail
 (R/'result.md').write_text(result)
 (C/'result.md').write_text(result)
 (D/'README.md').write_text('''# xtetlimit59: scalar interval joins before the selector reduction
 
-Tetragon named group accepted 0/14 before and 0/14 at this snapshot. The retained B generated at 21fa46ce4a remains refused at 16,777,217 processed instructions, B38037/P0x2361, with a 504-byte frame rounded to 512 bytes. Candidate generation and its first indexed verdict are pending.
+Tetragon named group accepted 0/14 before and 0/14 at this snapshot. The retained B generated at 21fa46ce4a remains refused at 16,777,217 processed instructions, B38037/P0x2361, with a 504-byte frame rounded to 512 bytes. One candidate B was generated, bsame reports different, and its frame is 504 bytes rounded to 512 bytes. The verdict index reserved its first load, which is running at this snapshot.
 
 The completed xtetlimit58/diagnostic2 capture contains 716,750 instruction visits at 2,800 distinct instructions. B38037 occurs 1,219 times. The hottest sampled instruction is B45856/P0x26c4, with 5,620 visits. Target samples show metadata nibble 0 or 9 at B38008/B38026; 0 selects native-byte reconstruction and 9 selects a saved full scalar word. B38007 retains a low lane in [0,1], B38018's raw fallback is [0,4294967295], and B38034's high lane includes both intervals. The 128-state sample limit applies to each instruction. These samples identify range widening and metadata joins; they do not establish the dominant cause of the global processing limit.
 
