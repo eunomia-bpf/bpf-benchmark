@@ -50,7 +50,7 @@ theorem mrtHeadEnv_facts (reached : CC.TempEnv) (cell : CC.Block) :
     (Arm64CiliumCallerConfigLdpMrtHead.headEnv reached cell).get ___a64_l_width__6 = reached.get ___a64_l_width__6 ∧
     (Arm64CiliumCallerConfigLdpMrtHead.headEnv reached cell).get ___a64_pm_v0__1 = reached.get ___a64_pm_v0__1 ∧
     (Arm64CiliumCallerConfigLdpMrtHead.headEnv reached cell).get ___a64_pm_v1__1 = reached.get ___a64_pm_v1__1 ∧
-    (Arm64CiliumCallerConfigLdpMrtHead.headEnv reached cell).get ___a64_mrt_src__4 = some (.Vint 1) ∧
+    (Arm64CiliumCallerConfigLdpMrtHead.headEnv reached cell).get ___a64_mrt_tag__4 = some (.Vint 1) ∧
     (Arm64CiliumCallerConfigLdpMrtHead.headEnv reached cell).get ___a64_mrt_off__4 = some (.Vlong (0#64)) := by
   refine ⟨?_,?_,?_,?_,?_,?_,?_⟩ <;>
   simp (disch := decide +kernel) only [Arm64CiliumCallerConfigLdpMrtHead.headEnv,Arm64CiliumCallerConfigLdpMrtHead.srcEnv,
@@ -105,11 +105,11 @@ theorem body_run (e : CC.Env) (le : CC.TempEnv) (memory supplied1 supplied2 : CC
   have widthE2 : E2.get ___a64_l_width__6 = some (.Vint 8) := c0w.trans w2
   obtain ⟨n3,reached3,r3,w3,sl3,hi3,v03,v13⟩ := Arm64CiliumCallerConfigLdpMrtHead.head e E2 supplied2 tagTable tagCell
     (.Kseq post k) tagBinding f2.tagSlot f2.tag widthE2
-  obtain ⟨m0s,m0h,m0w,m0v0,m0v1,msrc,moff⟩ := mrtHeadEnv_facts reached3 tagCell
+  obtain ⟨m0s,m0h,m0w,m0v0,m0v1,mtag,moff⟩ := mrtHeadEnv_facts reached3 tagCell
   obtain ⟨n4,reached4,r4,t0,q4s,q4h,q4w,q4v0,q4v1⟩ := Arm64CiliumCallerConfigLdpMrtTag.first_tag e
     (Arm64CiliumCallerConfigLdpMrtHead.headEnv reached3 tagCell) supplied2 (.Kseq post k)
     abiB xdpBlock cellsTable regCell ctx hb ofs abiBinding f2.abiRead xdpBinding f2.xdpRead cellsBinding f2.cellsSlot
-    f2.stored helperBinding f2.helperRead msrc moff
+    f2.stored helperBinding f2.helperRead mtag (m0w.trans w3) moff
   have slots4 : reached4.get ___a64_pm_slots__1 = some (.Vint 2) :=
     q4s.trans (m0s.trans (sl3.trans (c0s.trans (sl2.trans (hs1.trans (sl1.trans slots))))))
   have hi4 : reached4.get ___a64_pm_hi__1 = some (.Vint 8) :=
