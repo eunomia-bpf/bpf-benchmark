@@ -12,14 +12,15 @@ private noncomputable def writerType : CC.Ty := .Tfunction
 private noncomputable def entryExpr : CC.Expr := .Eaddrof
   (.Evar ___a64_entry (.Tstruct _kprog_arm64_entry CC.noattr)) (CC.tptr (.Tstruct _kprog_arm64_entry CC.noattr))
 
-/-- The actual second fault branch writes a full zero to register10 at width8.
-It does not call the width1 byte path or assert that a native fault occurred. -/
-theorem source : Arm64CiliumCallerConfigByteSecondExit.writeFault =
+/-- The current scalar writer call reads its value and width from the reached temporaries. -/
+theorem source : Arm64CiliumCallerConfigByteSecondWriterCall.call =
     .Scall none (.Evar _kprog_arm64_program_write writerType)
-      [entryExpr,.Econst_int (10#32) CC.tuint,.Econst_long (0#64) CC.tulong,.Econst_int (8#32) CC.tuint] := rfl
+      [entryExpr,.Econst_int (10#32) CC.tuint,.Etempvar ___a64_load_value__1 CC.tulong,
+        .Etempvar ___a64_l_width__5 CC.tuchar] := rfl
 
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
-  .Kcall none procedure e le (Arm64CiliumCallerConfigByteSecondExit.faultContinuation k)
+  .Kcall none procedure e le ((.Kseq Arm64CiliumCallerConfigByteSecondWriterCall.post
+    (Arm64CiliumCallerConfigByteSecondWriterCall.tail k)))
 
 private theorem absent : _kprog_arm64_program_write ∉ CC.varNames procedure.fn_vars :=
   Arm64CiliumCallerConfigByteWriterReady.absent
@@ -29,17 +30,17 @@ private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.
   | intro _ _ _ allocated _ =>
     simpa only [CC.emptyEnv,CC.PTree.gempty] using CC.allocVariables_env_other allocated absent
 
-/-- Execute the actual fault-path call in the CURRENT three-unit environment,
-using the already accepted callee lookup and real local entry binding. Caller
-heap and temporaries stay at the actual reached values; no helper Run or
-callee-return/frame/purity oracle is supplied. -/
+/-- Execute the current scalar call when the reached temporaries hold zero and width8. -/
 theorem execute {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
     (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) (entry : CC.Block)
     (binding : e.get ___a64_entry = some (entry,.Tstruct _kprog_arm64_entry CC.noattr))
-    (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
+    (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
+    (zero : le.get ___a64_load_value__1 = some (.Vlong (0#64)))
+    (width : le.get ___a64_l_width__5 = some (.Vint (8#32))) :
     InternalRun ge 1
-      (.State procedure Arm64CiliumCallerConfigByteSecondExit.writeFault
-        (Arm64CiliumCallerConfigByteSecondExit.faultContinuation k) e le memory)
+      (.State procedure Arm64CiliumCallerConfigByteSecondWriterCall.call
+        ((.Kseq Arm64CiliumCallerConfigByteSecondWriterCall.post
+    (Arm64CiliumCallerConfigByteSecondWriterCall.tail k))) e le memory)
       (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_write)
         [.Vptr entry 0,.Vlong (10#64),.Vlong (0#64),.Vint (8#32)] (continuation e le k) memory) := by
   obtain ⟨b,symbol,found⟩ := Arm64CiliumCallerConfigByteWriterReady.callee_lookup
@@ -47,10 +48,11 @@ theorem execute {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps
     simp only [CC.doEvalExpr,CC.lvalOfVar,unshadowed entered,symbol]
     rfl
   have arguments : CC.doEvalExprlist ge e le memory
-      [entryExpr,.Econst_int (10#32) CC.tuint,.Econst_long (0#64) CC.tulong,.Econst_int (8#32) CC.tuint]
+      [entryExpr,.Econst_int (10#32) CC.tuint,.Etempvar ___a64_load_value__1 CC.tulong,
+        .Etempvar ___a64_l_width__5 CC.tuchar]
       [CC.tptr (.Tstruct _kprog_arm64_entry CC.noattr),CC.tulong,CC.tulong,CC.tuchar] =
       some [.Vptr entry 0,.Vlong (10#64),.Vlong (0#64),.Vint (8#32)] := by
-    simp only [entryExpr,CC.doEvalExprlist,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,binding]
+    simp only [entryExpr,CC.doEvalExprlist,CC.doEvalExpr,CC.doEvalLvalue,CC.lvalOfVar,binding,zero,width]
     rfl
   apply InternalRun.step
   · trivial
@@ -67,7 +69,8 @@ theorem execute {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps
 Executing the helper and remaining fault-loop exits is a separate obligation. -/
 theorem leave (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) :
     InternalRun ge 1 (.Returnstate .Vundef (continuation e le k) memory)
-      (.State procedure .Sskip (Arm64CiliumCallerConfigByteSecondExit.faultContinuation k) e le memory) := by
+      (.State procedure .Sskip ((.Kseq Arm64CiliumCallerConfigByteSecondWriterCall.post
+    (Arm64CiliumCallerConfigByteSecondWriterCall.tail k))) e le memory) := by
   exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteSecondFaultCall
