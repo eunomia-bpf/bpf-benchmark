@@ -1,0 +1,9 @@
+Candidate 91b6ec8aaf — Retain pointer-cell selection intervals through spill lowering (restored aa107a7731; saved and dropped, unlanded). Restored production: 827 additions/14 deletions across shaping and its existing freeze row; zero new production edits.
+Tetragon post-JJoagQ 0/1 -> 0/1; retained frame group 0/16 -> 0/16 (earlier scope, no new census). Other applications: zero generation and loads.
+Retained B at 5d8324c98e: refused B33804, 702715 processed, frame504 B; verification source c65d03ba6587a59916d4e33853e8757c12664b10. Index lookup finds its one completed load. Zero generation, bsame, claim and load operations this session.
+Origin: H is process_call_heap lookup result at P0x30, preserved in x20. P0x144-150 and callsites give x1=H+144+d+delta, d in [0,2047], delta in {0,4}. P0x2fdc gives x2=(H+152+d+delta+length) mod 2^64 with length<=4096. Offset interval [152,6299]; map value size25632. B33792 reloads the typed pointer at r10-0x148; B33802 has the recorded delta=0 map-value interval.
+PL and TBZ both test bit63(x2)==0 without an intervening x2 write; TBZ is untaken on PL fallthrough. 32 arithmetic cases checked; 12 distinguish offset-only flags. These bases are arithmetic witnesses, not observed allocations.
+Blocker: no independent scalar full-address H binding/equality has been established. The existing union/copy/spill keeps pointer provenance. No predicate replacement or landing; no genuine semantic refusal of P inferred. The measured-cause condition is complete.
+Next: prove the target map-value address/high-bit contract including tags for H plus this displacement; if using a full numeric shadow, prove equality to H through spills/reloads. Lower both predicates from the proven value, generate post-JJoagQ, bsame, claim/load different B once, land on gain, then other fourteen.
+Saved /workspaces/kprog-raw/worktrees-saved/kprog-atetframe71-20261206T013730Z; worktree removed. No background PIDs.
+Receipt commit: see final response.
