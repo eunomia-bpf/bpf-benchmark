@@ -1,0 +1,48 @@
+{
+  "request": "post-13aOPX",
+  "B_commit": "3f9e5f2f82ee0c352c6a2f9094c29bf34a3b10f1",
+  "verdict": "refused",
+  "processed": 16777217,
+  "first_stop_B": 36873,
+  "first_stop_operation": "w1 &= 15",
+  "source_P": "0x2200",
+  "mapping_basis": "header BTF record at B36873 followed by generated source record B36874 for AND ECX,15",
+  "source_records": [
+    {
+      "B": 36874,
+      "file": "/var/tmp/kprog-tmp/xtetlimit77/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-34ff93d5d3ef2d79913f8ef7946acf26aa7f56708694ac0fd651cab77483ee61-2qedt6lm/generated/trusted_x86.bpf.c",
+      "line": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 15ULL);",
+      "source_line": 17072,
+      "column": 2,
+      "P": "0x2200"
+    }
+  ],
+  "fold_initialization_records": [
+    {
+      "B": 36824,
+      "file": "/var/tmp/kprog-tmp/xtetlimit77/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-34ff93d5d3ef2d79913f8ef7946acf26aa7f56708694ac0fd651cab77483ee61-2qedt6lm/generated/trusted_x86.bpf.c",
+      "line": "\t__x86_boolean_fold = (X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_R13, X86_WIDTH_32, 0) == 6U) ? 2U : 0U;",
+      "source_line": 17006,
+      "column": 971,
+      "P": "0x21db"
+    }
+  ],
+  "last_instruction_annotation": "36873: (54) w1 &= 15",
+  "retained_peer": "post-1O5BCt reused same indexed refusal; zero additional loads",
+  "named_application_counts_before": {
+    "tetragon": {
+      "accepted": 0,
+      "total": 14
+    }
+  },
+  "named_application_counts_after": {
+    "tetragon": {
+      "accepted": 0,
+      "total": 14
+    }
+  },
+  "log": "/workspaces/kprog-raw/xtetlimit77/load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "log_sha256": "c229a9d052f25f0cce2831dd2705caa26cfaef8b2cd96a0a4e225e789f33adfc",
+  "change": "fold init uses zero_flag32(mode XOR 6) shifted left 1; result is exactly 2 when mode equals 6 and 0 otherwise",
+  "evidence_origin": "xtetlimit76 state classes at P0x2351 and this candidate initializer at P0x21db"
+}

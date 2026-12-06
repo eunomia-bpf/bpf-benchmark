@@ -1,0 +1,15 @@
+xtetlimit78: narrow zero-flag verdicts and Boolean fold initialization
+
+B at unlanded 3f9e5f2f82: post-13aOPX refused after 16777217 processed instructions, first stop B36873. post-1O5BCt reused that indexed refusal, with no additional load. Each object differs from its retained xtetlimit75 object. Both have a 504-byte frame, rounded to 512, and 69150 instruction slots. The ordinary first-load log and verification identities remain under /workspaces/kprog-raw/xtetlimit77/.
+
+B36873 is w1 &= 15 in the inline ALU body. The generated source record at B36874 maps that operation to P0x2200, AND ECX,15. instruction-evidence.json records this mapping basis. The earlier P0x2351 capture has Boolean fold classes [0,1], [2,3], and constant 2. At this candidate's P0x21db initializer, B36828 still conditionally compares the mode with 6; fold-init-instructions.json records its instruction window.
+
+Candidate fe349d6a9c uses zero_flag32(mode XOR 6) shifted left by one for that initializer. Its value is 2 exactly when the 32-bit mode is 6, and 0 otherwise. The actual compiled expression passed 165540 semantic cases including all 16-bit inputs, unsigned boundaries, deterministic 32-bit inputs, and arbitrary upper ABI bits. Python compilation passed. The change follows design.md, 按程序特化 step 2: simulator 在编译期针对这份数据做特化. It changes one generator line and adds one evidence row. Candidates 496285097b, 7a78381bc4 and 3f9e5f2f82 remain its unlanded ancestors.
+
+Tetragon accepted 0/14 -> 0/14; refused 14/14 -> 14/14 on retained landed source. No census ran and the twelve other requests were neither regenerated nor loaded. Candidate fe349d6a9c has no asserted verdict yet.
+
+Pipeline PID 690625 started at approximately 2026-12-06T07:32Z, generating the two refused representatives with one worker on CPUs 8-19. Only generation has the 6 GB limit. The load driver records each frame and checks the rounded combined frame against 512 bytes, compares each object with xtetlimit77 using bsame.py, and stops at a same object or a retained index claim. Each reserved changed object receives one ordinary first load outside the generation memory limit.
+
+Outputs: /workspaces/kprog-raw/xtetlimit78/{generation.exit,generation.log,gen/,frames.json,load-driver.exit,load-driver.log,load-results-all.json,*-comparison.txt,*-claim.json,verify-identity.json}. Expected completion by about 2026-12-06T07:37Z. The worktree /var/tmp/kprog-worktrees/kprog-xtetlimit77 remains for this job; it was created around 07:17Z and expires by 10:17Z.
+
+Exact next step: consume those outputs without repeating any claim or load, summarize first-load logs with vlog.py, and preserve verdicts with generating commit fe349d6a9c. On a named acceptance gain, land with wt.sh land xtetlimit77 and then cover the twelve other refused requests. On refusal, map its first stop and measure the remaining fold state classes before the next lowering change; save/drop with wt.sh drop xtetlimit77 when no job uses the worktree. Remove compiler intermediates once their mapping step ends. The current blocker is the running generation/load pipeline.
