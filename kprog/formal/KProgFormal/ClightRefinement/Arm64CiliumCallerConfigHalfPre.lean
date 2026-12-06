@@ -52,7 +52,7 @@ private noncomputable def parts : Parts := by
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ``CC.Stmt.Ssequence 2 do throwError "actual label30 load prefix changed"
       pure node.getAppArgs
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1518)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1519)) none
     let init1 ← peel original
     let init2 ← peel init1[1]!
     let init3 ← peel init2[1]!
