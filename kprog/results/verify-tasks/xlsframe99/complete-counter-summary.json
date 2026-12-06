@@ -1,0 +1,770 @@
+{
+  "request": "post-LSEu4v",
+  "source_commit": "f47f805798580cb374e8725aeba0450e66f299af",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "probe": "do_check+0x9e",
+  "counter_domain": "All do_check loop visits while current comm is verify-b",
+  "counter_slots": 1048576,
+  "total_visits": 16777221,
+  "target_reported_processed": 16777217,
+  "excess_visits": 4,
+  "distinct_visited_B": 60256,
+  "first_stopping_B": 202006,
+  "top_instruction_counts": [
+    [
+      570592,
+      24606
+    ],
+    [
+      194853,
+      18478
+    ],
+    [
+      346854,
+      15747
+    ],
+    [
+      567444,
+      12300
+    ],
+    [
+      567445,
+      12300
+    ],
+    [
+      567446,
+      12300
+    ],
+    [
+      569256,
+      12300
+    ],
+    [
+      569257,
+      12300
+    ],
+    [
+      569258,
+      12300
+    ],
+    [
+      569259,
+      12300
+    ],
+    [
+      569260,
+      12300
+    ],
+    [
+      569261,
+      12300
+    ],
+    [
+      569262,
+      12300
+    ],
+    [
+      569263,
+      12300
+    ],
+    [
+      569264,
+      12300
+    ],
+    [
+      569265,
+      12300
+    ],
+    [
+      569266,
+      12300
+    ],
+    [
+      569267,
+      12294
+    ],
+    [
+      569268,
+      12294
+    ],
+    [
+      569271,
+      12294
+    ],
+    [
+      569272,
+      12294
+    ],
+    [
+      569273,
+      12294
+    ],
+    [
+      569274,
+      12294
+    ],
+    [
+      569552,
+      12294
+    ],
+    [
+      569553,
+      12294
+    ],
+    [
+      569560,
+      12294
+    ],
+    [
+      569561,
+      12294
+    ],
+    [
+      569562,
+      12294
+    ],
+    [
+      569563,
+      12294
+    ],
+    [
+      569564,
+      12294
+    ]
+  ],
+  "top_sites": [
+    {
+      "BTF_B": 570592,
+      "line": 14402,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R13, X86_REG_NONE, X86_WIDTH_64, 0, 27899ULL);",
+      "P": "/* 0x3a04: cmp    r13,0x6cfb */",
+      "resolved_line": 14402,
+      "mapping_basis": "same line and source",
+      "peak_visits": 24606,
+      "total_visits": 24666,
+      "first_B": 570592,
+      "last_B": 570594,
+      "instruction_fields": {
+        "opcode": "0x61",
+        "dst": 2,
+        "src": 10,
+        "offset": -264,
+        "immediate": 0
+      },
+      "request_peak_visit_lower_bound": 24602,
+      "request_peak_visit_upper_bound": 24606
+    },
+    {
+      "BTF_B": 194853,
+      "line": 13203,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R13, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+      "P": "/* 0x349a: mov    r13,QWORD PTR [rsp+0x8] */",
+      "resolved_line": 13203,
+      "mapping_basis": "same line and source",
+      "peak_visits": 18478,
+      "total_visits": 65302,
+      "first_B": 194853,
+      "last_B": 194878,
+      "instruction_fields": {
+        "opcode": "0x18",
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 424
+      },
+      "request_peak_visit_lower_bound": 18474,
+      "request_peak_visit_upper_bound": 18478
+    },
+    {
+      "BTF_B": 346854,
+      "line": 29820,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "P": "/* 0x74d6: mov    rax,QWORD PTR [rsp] */",
+      "resolved_line": 29820,
+      "mapping_basis": "same line and source",
+      "peak_visits": 15747,
+      "total_visits": 104979,
+      "first_B": 346854,
+      "last_B": 346887,
+      "instruction_fields": {
+        "opcode": "0x18",
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 424
+      },
+      "request_peak_visit_lower_bound": 15743,
+      "request_peak_visit_upper_bound": 15747
+    },
+    {
+      "BTF_B": 569257,
+      "line": 15960,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {",
+      "P": "/* 0x41bd: movzx  ecx,BYTE PTR [rbx+rax*1] */",
+      "resolved_line": 15960,
+      "mapping_basis": "same line and source",
+      "peak_visits": 12300,
+      "total_visits": 184470,
+      "first_B": 569257,
+      "last_B": 569273,
+      "instruction_fields": {
+        "opcode": "0x56",
+        "dst": 2,
+        "src": 0,
+        "offset": 16,
+        "immediate": 0
+      },
+      "request_peak_visit_lower_bound": 12296,
+      "request_peak_visit_upper_bound": 12300
+    },
+    {
+      "BTF_B": 569041,
+      "line": 18345,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RDX, X86_WIDTH_32, X86_MEM_AUX(X86_RCX, 0), 0ULL);",
+      "P": "/* 0x4bd5: mov    DWORD PTR [rdi+rcx*1],edx */",
+      "resolved_line": 18345,
+      "mapping_basis": "same line and source",
+      "peak_visits": 12300,
+      "total_visits": 46158,
+      "first_B": 569041,
+      "last_B": 569256,
+      "instruction_fields": {
+        "opcode": "0x54",
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 255
+      },
+      "request_peak_visit_lower_bound": 12296,
+      "request_peak_visit_upper_bound": 12300
+    },
+    {
+      "BTF_B": 567444,
+      "line": 15957,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_RAX, X86_WIDTH_32, 0, 0);",
+      "P": "/* 0x41bb: mov    eax,eax */",
+      "resolved_line": 15957,
+      "mapping_basis": "same line and source",
+      "peak_visits": 12300,
+      "total_visits": 12300,
+      "first_B": 567444,
+      "last_B": 567444,
+      "instruction_fields": {
+        "opcode": "0xbc",
+        "dst": 8,
+        "src": 8,
+        "offset": 0,
+        "immediate": 0
+      },
+      "request_peak_visit_lower_bound": 12296,
+      "request_peak_visit_upper_bound": 12300
+    },
+    {
+      "BTF_B": 567445,
+      "line": 15757,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RBX, X86_RBX, X86_WIDTH_64, 0, 0);",
+      "P": "/* 0x40e0: test   rbx,rbx */",
+      "resolved_line": 15757,
+      "mapping_basis": "same line and source",
+      "peak_visits": 12300,
+      "total_visits": 12300,
+      "first_B": 567445,
+      "last_B": 567445,
+      "instruction_fields": {
+        "opcode": "0x54",
+        "dst": 2,
+        "src": 0,
+        "offset": 0,
+        "immediate": 255
+      },
+      "request_peak_visit_lower_bound": 12296,
+      "request_peak_visit_upper_bound": 12300
+    },
+    {
+      "BTF_B": 567446,
+      "line": 15960,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {",
+      "P": "/* 0x41bd: movzx  ecx,BYTE PTR [rbx+rax*1] */",
+      "resolved_line": 15960,
+      "mapping_basis": "same line and source",
+      "peak_visits": 12300,
+      "total_visits": 12300,
+      "first_B": 567446,
+      "last_B": 567446,
+      "instruction_fields": {
+        "opcode": "0x56",
+        "dst": 2,
+        "src": 0,
+        "offset": 1809,
+        "immediate": 4
+      },
+      "request_peak_visit_lower_bound": 12296,
+      "request_peak_visit_upper_bound": 12300
+    },
+    {
+      "BTF_B": 569552,
+      "line": 15965,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RCX, X86_WIDTH_8, X86_MEM_AUX(X86_RAX, 0), 0ULL);",
+      "P": "/* 0x41c1: mov    BYTE PTR [rdi+rax*1],cl */",
+      "resolved_line": 15965,
+      "mapping_basis": "same line and source",
+      "peak_visits": 12294,
+      "total_visits": 116802,
+      "first_B": 569552,
+      "last_B": 569766,
+      "instruction_fields": {
+        "opcode": "0x54",
+        "dst": 7,
+        "src": 0,
+        "offset": 0,
+        "immediate": 255
+      },
+      "request_peak_visit_lower_bound": 12290,
+      "request_peak_visit_upper_bound": 12294
+    },
+    {
+      "BTF_B": 570166,
+      "line": 18365,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RDX, X86_WIDTH_16, X86_MEM_AUX(X86_RCX, 0), 0ULL);",
+      "P": "/* 0x4beb: mov    WORD PTR [rdi+rcx*1],dx */",
+      "resolved_line": 18365,
+      "mapping_basis": "same line and source",
+      "peak_visits": 12294,
+      "total_visits": 92238,
+      "first_B": 570166,
+      "last_B": 570382,
+      "instruction_fields": {
+        "opcode": "0x54",
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 255
+      },
+      "request_peak_visit_lower_bound": 12290,
+      "request_peak_visit_upper_bound": 12294
+    },
+    {
+      "BTF_B": 570467,
+      "line": 93,
+      "source": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "P": null,
+      "resolved_line": null,
+      "mapping_basis": "unresolved",
+      "peak_visits": 12294,
+      "total_visits": 49176,
+      "first_B": 570467,
+      "last_B": 570470,
+      "instruction_fields": {
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -400,
+        "immediate": 0
+      },
+      "request_peak_visit_lower_bound": 12290,
+      "request_peak_visit_upper_bound": 12294
+    },
+    {
+      "BTF_B": 570471,
+      "line": 15965,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RCX, X86_WIDTH_8, X86_MEM_AUX(X86_RAX, 0), 0ULL);",
+      "P": "/* 0x41c1: mov    BYTE PTR [rdi+rax*1],cl */",
+      "resolved_line": 15965,
+      "mapping_basis": "same line and source",
+      "peak_visits": 12294,
+      "total_visits": 36888,
+      "first_B": 570471,
+      "last_B": 570482,
+      "instruction_fields": {
+        "opcode": "0x54",
+        "dst": 2,
+        "src": 0,
+        "offset": 0,
+        "immediate": 255
+      },
+      "request_peak_visit_lower_bound": 12290,
+      "request_peak_visit_upper_bound": 12294
+    },
+    {
+      "BTF_B": 570383,
+      "line": 15965,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RCX, X86_WIDTH_8, X86_MEM_AUX(X86_RAX, 0), 0ULL);",
+      "P": "/* 0x41c1: mov    BYTE PTR [rdi+rax*1],cl */",
+      "resolved_line": 15965,
+      "mapping_basis": "same line and source",
+      "peak_visits": 12294,
+      "total_visits": 24588,
+      "first_B": 570383,
+      "last_B": 570384,
+      "instruction_fields": {
+        "opcode": "0x54",
+        "dst": 2,
+        "src": 0,
+        "offset": 0,
+        "immediate": 255
+      },
+      "request_peak_visit_lower_bound": 12290,
+      "request_peak_visit_upper_bound": 12294
+    },
+    {
+      "BTF_B": 569274,
+      "line": 15960,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {",
+      "P": "/* 0x41bd: movzx  ecx,BYTE PTR [rbx+rax*1] */",
+      "resolved_line": 15960,
+      "mapping_basis": "same line and source",
+      "peak_visits": 12294,
+      "total_visits": 12294,
+      "first_B": 569274,
+      "last_B": 569274,
+      "instruction_fields": {
+        "opcode": "0x16",
+        "dst": 1,
+        "src": 0,
+        "offset": 277,
+        "immediate": 0
+      },
+      "request_peak_visit_lower_bound": 12290,
+      "request_peak_visit_upper_bound": 12294
+    },
+    {
+      "BTF_B": 256486,
+      "line": 14251,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 72ULL);",
+      "P": "/* 0x3920: mov    rax,QWORD PTR [rsp+0x48] */",
+      "resolved_line": 14251,
+      "mapping_basis": "same line and source",
+      "peak_visits": 8028,
+      "total_visits": 94061,
+      "first_B": 256486,
+      "last_B": 256510,
+      "instruction_fields": {
+        "opcode": "0x18",
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 424
+      },
+      "request_peak_visit_lower_bound": 8024,
+      "request_peak_visit_upper_bound": 8028
+    },
+    {
+      "BTF_B": 352862,
+      "line": 30912,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+      "P": "/* 0x7962: mov    rax,QWORD PTR [rsp] */",
+      "resolved_line": 30912,
+      "mapping_basis": "same line and source",
+      "peak_visits": 7859,
+      "total_visits": 35814,
+      "first_B": 352862,
+      "last_B": 352894,
+      "instruction_fields": {
+        "opcode": "0x18",
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 424
+      },
+      "request_peak_visit_lower_bound": 7855,
+      "request_peak_visit_upper_bound": 7859
+    },
+    {
+      "BTF_B": 569883,
+      "line": 18357,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RAX, X86_WIDTH_32, 0, 0);",
+      "P": "/* 0x4be5: mov    ecx,eax */",
+      "resolved_line": 18357,
+      "mapping_basis": "same line and source",
+      "peak_visits": 6156,
+      "total_visits": 30756,
+      "first_B": 569883,
+      "last_B": 569887,
+      "instruction_fields": {
+        "opcode": "0xbc",
+        "dst": 1,
+        "src": 8,
+        "offset": 0,
+        "immediate": 0
+      },
+      "request_peak_visit_lower_bound": 6152,
+      "request_peak_visit_upper_bound": 6156
+    },
+    {
+      "BTF_B": 569888,
+      "line": 18360,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBX, X86_WIDTH_16, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {",
+      "P": "/* 0x4be7: movzx  edx,WORD PTR [rbx+rcx*1] */",
+      "resolved_line": 18360,
+      "mapping_basis": "same line and source",
+      "peak_visits": 6150,
+      "total_visits": 92250,
+      "first_B": 569888,
+      "last_B": 569902,
+      "instruction_fields": {
+        "opcode": "0x54",
+        "dst": 6,
+        "src": 0,
+        "offset": 0,
+        "immediate": 255
+      },
+      "request_peak_visit_lower_bound": 6146,
+      "request_peak_visit_upper_bound": 6150
+    },
+    {
+      "BTF_B": 570583,
+      "line": 18368,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RAX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_ADD, 2ULL);",
+      "P": "/* 0x4bef: add    eax,0x2 */",
+      "resolved_line": 18368,
+      "mapping_basis": "same line and source",
+      "peak_visits": 6150,
+      "total_visits": 24600,
+      "first_B": 570583,
+      "last_B": 570586,
+      "instruction_fields": {
+        "opcode": "0x4",
+        "dst": 8,
+        "src": 0,
+        "offset": 0,
+        "immediate": 2
+      },
+      "request_peak_visit_lower_bound": 6146,
+      "request_peak_visit_upper_bound": 6150
+    },
+    {
+      "BTF_B": 567440,
+      "line": 15954,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x41b9, 0x41c4, x86_l_41c4);",
+      "P": "/* 0x41b9: je     41c4 <trace_security_task_prctl+0x41c4> */",
+      "resolved_line": 15954,
+      "mapping_basis": "same line and source",
+      "peak_visits": 6150,
+      "total_visits": 18450,
+      "first_B": 567440,
+      "last_B": 567442,
+      "instruction_fields": {
+        "opcode": "0x57",
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 1
+      },
+      "request_peak_visit_lower_bound": 6146,
+      "request_peak_visit_upper_bound": 6150
+    },
+    {
+      "BTF_B": 570567,
+      "line": 102,
+      "source": "        asm volatile(\"*(u16 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "P": null,
+      "resolved_line": null,
+      "mapping_basis": "unresolved",
+      "peak_visits": 6150,
+      "total_visits": 18450,
+      "first_B": 570567,
+      "last_B": 570569,
+      "instruction_fields": {
+        "opcode": "0x6b",
+        "dst": 1,
+        "src": 2,
+        "offset": 0,
+        "immediate": 0
+      },
+      "request_peak_visit_lower_bound": 6146,
+      "request_peak_visit_upper_bound": 6150
+    },
+    {
+      "BTF_B": 570587,
+      "line": 18374,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x4bf6, 0x41bb, x86_l_41bb);",
+      "P": "/* 0x4bf6: jne    41bb <trace_security_task_prctl+0x41bb> */",
+      "resolved_line": 18374,
+      "mapping_basis": "same line and source",
+      "peak_visits": 6150,
+      "total_visits": 18450,
+      "first_B": 570587,
+      "last_B": 570589,
+      "instruction_fields": {
+        "opcode": "0x57",
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 1
+      },
+      "request_peak_visit_lower_bound": 6146,
+      "request_peak_visit_upper_bound": 6150
+    },
+    {
+      "BTF_B": 569933,
+      "line": 18361,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RCX, 0, X86_WIDTH_16), 0ULL);",
+      "P": "/* 0x4be7: movzx  edx,WORD PTR [rbx+rcx*1] */",
+      "resolved_line": 18361,
+      "mapping_basis": "same line and source",
+      "peak_visits": 6150,
+      "total_visits": 12300,
+      "first_B": 570164,
+      "last_B": 570165,
+      "instruction_fields": {
+        "opcode": "0x56",
+        "dst": 2,
+        "src": 0,
+        "offset": 223,
+        "immediate": 4
+      },
+      "request_peak_visit_lower_bound": 6146,
+      "request_peak_visit_upper_bound": 6150
+    },
+    {
+      "BTF_B": 570483,
+      "line": 18365,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RDX, X86_WIDTH_16, X86_MEM_AUX(X86_RCX, 0), 0ULL);",
+      "P": "/* 0x4beb: mov    WORD PTR [rdi+rcx*1],dx */",
+      "resolved_line": 18365,
+      "mapping_basis": "same line and source",
+      "peak_visits": 6150,
+      "total_visits": 12300,
+      "first_B": 570483,
+      "last_B": 570484,
+      "instruction_fields": {
+        "opcode": "0x54",
+        "dst": 3,
+        "src": 0,
+        "offset": 0,
+        "immediate": 255
+      },
+      "request_peak_visit_lower_bound": 6146,
+      "request_peak_visit_upper_bound": 6150
+    },
+    {
+      "BTF_B": 570570,
+      "line": 18365,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RDX, X86_WIDTH_16, X86_MEM_AUX(X86_RCX, 0), 0ULL);",
+      "P": "/* 0x4beb: mov    WORD PTR [rdi+rcx*1],dx */",
+      "resolved_line": 18365,
+      "mapping_basis": "same line and source",
+      "peak_visits": 6150,
+      "total_visits": 12300,
+      "first_B": 570570,
+      "last_B": 570571,
+      "instruction_fields": {
+        "opcode": "0x54",
+        "dst": 2,
+        "src": 0,
+        "offset": 0,
+        "immediate": 255
+      },
+      "request_peak_visit_lower_bound": 6146,
+      "request_peak_visit_upper_bound": 6150
+    },
+    {
+      "BTF_B": 570590,
+      "line": 18374,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x4bf6, 0x41bb, x86_l_41bb);",
+      "P": "/* 0x4bf6: jne    41bb <trace_security_task_prctl+0x41bb> */",
+      "resolved_line": 18374,
+      "mapping_basis": "same line and source",
+      "peak_visits": 6150,
+      "total_visits": 12300,
+      "first_B": 570590,
+      "last_B": 570591,
+      "instruction_fields": {
+        "opcode": "0x15",
+        "dst": 1,
+        "src": 0,
+        "offset": 1,
+        "immediate": 0
+      },
+      "request_peak_visit_lower_bound": 6146,
+      "request_peak_visit_upper_bound": 6150
+    },
+    {
+      "BTF_B": 567438,
+      "line": 15948,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x41af, 0x4be5, x86_l_4be5);",
+      "P": "/* 0x41af: jne    4be5 <trace_security_task_prctl+0x4be5> */",
+      "resolved_line": 15948,
+      "mapping_basis": "same line and source",
+      "peak_visits": 6150,
+      "total_visits": 9228,
+      "first_B": 567438,
+      "last_B": 567439,
+      "instruction_fields": {
+        "opcode": "0x55",
+        "dst": 1,
+        "src": 0,
+        "offset": 2444,
+        "immediate": 0
+      },
+      "request_peak_visit_lower_bound": 6146,
+      "request_peak_visit_upper_bound": 6150
+    },
+    {
+      "BTF_B": 567443,
+      "line": 15954,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x41b9, 0x41c4, x86_l_41c4);",
+      "P": "/* 0x41b9: je     41c4 <trace_security_task_prctl+0x41c4> */",
+      "resolved_line": 15954,
+      "mapping_basis": "same line and source",
+      "peak_visits": 6150,
+      "total_visits": 6150,
+      "first_B": 567443,
+      "last_B": 567443,
+      "instruction_fields": {
+        "opcode": "0x15",
+        "dst": 1,
+        "src": 0,
+        "offset": 3148,
+        "immediate": 0
+      },
+      "request_peak_visit_lower_bound": 6146,
+      "request_peak_visit_upper_bound": 6150
+    },
+    {
+      "BTF_B": 569903,
+      "line": 18360,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBX, X86_WIDTH_16, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {",
+      "P": "/* 0x4be7: movzx  edx,WORD PTR [rbx+rcx*1] */",
+      "resolved_line": 18360,
+      "mapping_basis": "same line and source",
+      "peak_visits": 6150,
+      "total_visits": 6150,
+      "first_B": 569903,
+      "last_B": 569903,
+      "instruction_fields": {
+        "opcode": "0x16",
+        "dst": 6,
+        "src": 0,
+        "offset": 260,
+        "immediate": 0
+      },
+      "request_peak_visit_lower_bound": 6146,
+      "request_peak_visit_upper_bound": 6150
+    },
+    {
+      "BTF_B": 567466,
+      "line": 15919,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {",
+      "P": "/* 0x418e: mov    rcx,QWORD PTR [rbx+rax*1] */",
+      "resolved_line": 15919,
+      "mapping_basis": "same line and source",
+      "peak_visits": 6144,
+      "total_visits": 67572,
+      "first_B": 567466,
+      "last_B": 567476,
+      "instruction_fields": {
+        "opcode": "0x56",
+        "dst": 6,
+        "src": 0,
+        "offset": 10,
+        "immediate": 0
+      },
+      "request_peak_visit_lower_bound": 6140,
+      "request_peak_visit_upper_bound": 6144
+    }
+  ],
+  "coverage": "Probe counts across the full collection; additional verify-b loads share this aggregate. Per-request attribution of the excess is unresolved.",
+  "attribution_note": "The aggregate exceeds the target processing count by four. For each instruction, subtracting four gives a conservative target lower bound when all target loop visits are represented; no setup visit is assigned to a target instruction."
+}

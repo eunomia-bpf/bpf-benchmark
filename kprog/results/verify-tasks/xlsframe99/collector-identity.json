@@ -1,0 +1,19 @@
+{
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "request": "post-LSEu4v",
+  "source_commit": "f47f805798580cb374e8725aeba0450e66f299af",
+  "purpose": "Recover per-instruction visit counts missing from rotating text capture",
+  "probe": "do_check+0x9e",
+  "index_source": "u32 at r13; instruction index in verifier environment",
+  "filter": "current comm equals verify-b",
+  "counter_entries": 1048576,
+  "expected_processed": 16777217,
+  "kernel_disassembly": "/workspaces/kprog-raw/xlsframe99/do_check.disassembly.txt",
+  "driver_commit": "5d3cf93a5fa97c136877deb0dad2cc1079424fb1",
+  "visits.bpf.c_sha256": "800c9c3cbf7d3c1e693fe906b547a343d5bc86fab0518de87753ff6e5cef9054",
+  "visits.c_sha256": "b23343b0e8a5804c4d02a761c8bf5fc75b62adf20bc2ca6b3df6fc7b743b84f8",
+  "bzImage_sha256": "e7544773c1b4cbc7983f08c422b8de108ebc5070cfef43a8334a8cb41f84598a",
+  "offset_validation": "Runtime instruction bytes from /proc/kcore; read processed count at do_check+0x9e, index from r13+0.",
+  "visits_c_sha256": "894ad3ac125c3285f936ed04846cc972d435d7d370fe638ff37ab11c9d059e03"
+}

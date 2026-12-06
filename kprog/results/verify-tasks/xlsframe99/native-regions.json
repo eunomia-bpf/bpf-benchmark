@@ -1,0 +1,835 @@
+[
+  {
+    "start": "0x39e0",
+    "end": "0x3a20",
+    "instructions": [
+      {
+        "P": "0x39e1",
+        "op": "cmp",
+        "args": [
+          "rax",
+          "0x1a0"
+        ]
+      },
+      {
+        "P": "0x39e7",
+        "op": "jb",
+        "args": [
+          "39ee <trace_security_task_prctl+0x39ee>"
+        ]
+      },
+      {
+        "P": "0x39e9",
+        "op": "mov",
+        "args": [
+          "eax",
+          "0x1a0"
+        ]
+      },
+      {
+        "P": "0x39ee",
+        "op": "test",
+        "args": [
+          "rax",
+          "rax"
+        ]
+      },
+      {
+        "P": "0x39f1",
+        "op": "je",
+        "args": [
+          "7d61 <trace_security_task_prctl+0x7d61>"
+        ]
+      },
+      {
+        "P": "0x39f7",
+        "op": "mov",
+        "args": [
+          "rbx",
+          "QWORD PTR [rsp+0x28]"
+        ]
+      },
+      {
+        "P": "0x39fc",
+        "op": "mov",
+        "args": [
+          "DWORD PTR [rsp+0x60]",
+          "eax"
+        ]
+      },
+      {
+        "P": "0x3a00",
+        "op": "movzx",
+        "args": [
+          "r13d",
+          "WORD PTR [r15]"
+        ]
+      },
+      {
+        "P": "0x3a04",
+        "op": "cmp",
+        "args": [
+          "r13",
+          "0x6cfb"
+        ]
+      },
+      {
+        "P": "0x3a0b",
+        "op": "ja",
+        "args": [
+          "41d8 <trace_security_task_prctl+0x41d8>"
+        ]
+      },
+      {
+        "P": "0x3a11",
+        "op": "mov",
+        "args": [
+          "BYTE PTR [rbp+r13*1+0x89]",
+          "0x22"
+        ]
+      },
+      {
+        "P": "0x3a1a",
+        "op": "mov",
+        "args": [
+          "rax",
+          "QWORD PTR [rsp+0x18]"
+        ]
+      },
+      {
+        "P": "0x3a1f",
+        "op": "lea",
+        "args": [
+          "rdi",
+          "[rax+r13*1]"
+        ]
+      }
+    ]
+  },
+  {
+    "start": "0x3480",
+    "end": "0x34c0",
+    "instructions": [
+      {
+        "P": "0x3480",
+        "op": "mov",
+        "args": [
+          "BYTE PTR [rbp+rsi*1+0x0]",
+          "0x2f"
+        ]
+      },
+      {
+        "P": "0x3485",
+        "op": "sub",
+        "args": [
+          "eax",
+          "r8d"
+        ]
+      },
+      {
+        "P": "0x3488",
+        "op": "mov",
+        "args": [
+          "QWORD PTR [rsp+0x10]",
+          "rax"
+        ]
+      },
+      {
+        "P": "0x348d",
+        "op": "test",
+        "args": [
+          "rcx",
+          "rcx"
+        ]
+      },
+      {
+        "P": "0x3490",
+        "op": "jns",
+        "args": [
+          "34a9 <trace_security_task_prctl+0x34a9>"
+        ]
+      },
+      {
+        "P": "0x3492",
+        "op": "mov",
+        "args": [
+          "rcx",
+          "QWORD PTR [rcx]"
+        ]
+      },
+      {
+        "P": "0x3495",
+        "op": "jmp",
+        "args": [
+          "34ab <trace_security_task_prctl+0x34ab>"
+        ]
+      },
+      {
+        "P": "0x3497",
+        "op": "mov",
+        "args": [
+          "rsi",
+          "r12"
+        ]
+      },
+      {
+        "P": "0x349a",
+        "op": "mov",
+        "args": [
+          "r13",
+          "QWORD PTR [rsp+0x8]"
+        ]
+      },
+      {
+        "P": "0x349f",
+        "op": "mov",
+        "args": [
+          "r14",
+          "QWORD PTR [rsp+0x10]"
+        ]
+      },
+      {
+        "P": "0x34a4",
+        "op": "jmp",
+        "args": [
+          "1b37 <trace_security_task_prctl+0x1b37>"
+        ]
+      },
+      {
+        "P": "0x34a9",
+        "op": "xor",
+        "args": [
+          "ecx",
+          "ecx"
+        ]
+      },
+      {
+        "P": "0x34ab",
+        "op": "lea",
+        "args": [
+          "rsi",
+          "[r9+0x18]"
+        ]
+      },
+      {
+        "P": "0x34af",
+        "op": "test",
+        "args": [
+          "rsi",
+          "rsi"
+        ]
+      },
+      {
+        "P": "0x34b2",
+        "op": "jns",
+        "args": [
+          "34b9 <trace_security_task_prctl+0x34b9>"
+        ]
+      },
+      {
+        "P": "0x34b4",
+        "op": "mov",
+        "args": [
+          "rsi",
+          "QWORD PTR [rsi]"
+        ]
+      },
+      {
+        "P": "0x34b7",
+        "op": "jmp",
+        "args": [
+          "34bb <trace_security_task_prctl+0x34bb>"
+        ]
+      },
+      {
+        "P": "0x34b9",
+        "op": "xor",
+        "args": [
+          "esi",
+          "esi"
+        ]
+      },
+      {
+        "P": "0x34bb",
+        "op": "cmp",
+        "args": [
+          "r9",
+          "rcx"
+        ]
+      },
+      {
+        "P": "0x34be",
+        "op": "je",
+        "args": [
+          "6cdf <trace_security_task_prctl+0x6cdf>"
+        ]
+      }
+    ]
+  },
+  {
+    "start": "0x74b0",
+    "end": "0x74f0",
+    "instructions": [
+      {
+        "P": "0x74b1",
+        "op": "jl",
+        "args": [
+          "74d3 <trace_security_task_prctl+0x74d3>"
+        ]
+      },
+      {
+        "P": "0x74b3",
+        "op": "lea",
+        "args": [
+          "ecx",
+          "[r12-0x1]"
+        ]
+      },
+      {
+        "P": "0x74b8",
+        "op": "and",
+        "args": [
+          "ecx",
+          "0x7fff"
+        ]
+      },
+      {
+        "P": "0x74be",
+        "op": "mov",
+        "args": [
+          "rdi",
+          "QWORD PTR [rsp]"
+        ]
+      },
+      {
+        "P": "0x74c2",
+        "op": "mov",
+        "args": [
+          "BYTE PTR [rdi+rcx*1]",
+          "0x2f"
+        ]
+      },
+      {
+        "P": "0x74c6",
+        "op": "sub",
+        "args": [
+          "r12d",
+          "r9d"
+        ]
+      },
+      {
+        "P": "0x74c9",
+        "op": "test",
+        "args": [
+          "rdx",
+          "rdx"
+        ]
+      },
+      {
+        "P": "0x74cc",
+        "op": "jns",
+        "args": [
+          "74e4 <trace_security_task_prctl+0x74e4>"
+        ]
+      },
+      {
+        "P": "0x74ce",
+        "op": "mov",
+        "args": [
+          "rdx",
+          "QWORD PTR [rdx]"
+        ]
+      },
+      {
+        "P": "0x74d1",
+        "op": "jmp",
+        "args": [
+          "74e6 <trace_security_task_prctl+0x74e6>"
+        ]
+      },
+      {
+        "P": "0x74d3",
+        "op": "mov",
+        "args": [
+          "r8",
+          "rbp"
+        ]
+      },
+      {
+        "P": "0x74d6",
+        "op": "mov",
+        "args": [
+          "rax",
+          "QWORD PTR [rsp]"
+        ]
+      },
+      {
+        "P": "0x74da",
+        "op": "mov",
+        "args": [
+          "r13",
+          "QWORD PTR [rsp+0x8]"
+        ]
+      },
+      {
+        "P": "0x74df",
+        "op": "jmp",
+        "args": [
+          "4d04 <trace_security_task_prctl+0x4d04>"
+        ]
+      },
+      {
+        "P": "0x74e4",
+        "op": "xor",
+        "args": [
+          "edx",
+          "edx"
+        ]
+      },
+      {
+        "P": "0x74e6",
+        "op": "lea",
+        "args": [
+          "rdi",
+          "[rax+0x18]"
+        ]
+      },
+      {
+        "P": "0x74ea",
+        "op": "test",
+        "args": [
+          "rdi",
+          "rdi"
+        ]
+      },
+      {
+        "P": "0x74ed",
+        "op": "jns",
+        "args": [
+          "74f4 <trace_security_task_prctl+0x74f4>"
+        ]
+      },
+      {
+        "P": "0x74ef",
+        "op": "mov",
+        "args": [
+          "r8",
+          "QWORD PTR [rdi]"
+        ]
+      }
+    ]
+  },
+  {
+    "start": "0x4190",
+    "end": "0x41e0",
+    "instructions": [
+      {
+        "P": "0x4192",
+        "op": "mov",
+        "args": [
+          "QWORD PTR [rdi+rax*1]",
+          "rcx"
+        ]
+      },
+      {
+        "P": "0x4196",
+        "op": "add",
+        "args": [
+          "rax",
+          "0x8"
+        ]
+      },
+      {
+        "P": "0x419a",
+        "op": "lea",
+        "args": [
+          "ecx",
+          "[rax+0x8]"
+        ]
+      },
+      {
+        "P": "0x419d",
+        "op": "cmp",
+        "args": [
+          "ecx",
+          "esi"
+        ]
+      },
+      {
+        "P": "0x419f",
+        "op": "jbe",
+        "args": [
+          "418e <trace_security_task_prctl+0x418e>"
+        ]
+      },
+      {
+        "P": "0x41a1",
+        "op": "test",
+        "args": [
+          "sil",
+          "0x4"
+        ]
+      },
+      {
+        "P": "0x41a5",
+        "op": "jne",
+        "args": [
+          "4bd0 <trace_security_task_prctl+0x4bd0>"
+        ]
+      },
+      {
+        "P": "0x41ab",
+        "op": "test",
+        "args": [
+          "sil",
+          "0x2"
+        ]
+      },
+      {
+        "P": "0x41af",
+        "op": "jne",
+        "args": [
+          "4be5 <trace_security_task_prctl+0x4be5>"
+        ]
+      },
+      {
+        "P": "0x41b5",
+        "op": "test",
+        "args": [
+          "sil",
+          "0x1"
+        ]
+      },
+      {
+        "P": "0x41b9",
+        "op": "je",
+        "args": [
+          "41c4 <trace_security_task_prctl+0x41c4>"
+        ]
+      },
+      {
+        "P": "0x41bb",
+        "op": "mov",
+        "args": [
+          "eax",
+          "eax"
+        ]
+      },
+      {
+        "P": "0x41bd",
+        "op": "movzx",
+        "args": [
+          "ecx",
+          "BYTE PTR [rbx+rax*1]"
+        ]
+      },
+      {
+        "P": "0x41c1",
+        "op": "mov",
+        "args": [
+          "BYTE PTR [rdi+rax*1]",
+          "cl"
+        ]
+      },
+      {
+        "P": "0x41c4",
+        "op": "add",
+        "args": [
+          "r13",
+          "0x5"
+        ]
+      },
+      {
+        "P": "0x41c8",
+        "op": "add",
+        "args": [
+          "r13d",
+          "DWORD PTR [rsp+0x60]"
+        ]
+      },
+      {
+        "P": "0x41cd",
+        "op": "mov",
+        "args": [
+          "WORD PTR [r15]",
+          "r13w"
+        ]
+      },
+      {
+        "P": "0x41d1",
+        "op": "mov",
+        "args": [
+          "rax",
+          "QWORD PTR [rsp+0x8]"
+        ]
+      },
+      {
+        "P": "0x41d6",
+        "op": "inc",
+        "args": [
+          "BYTE PTR [rax]"
+        ]
+      },
+      {
+        "P": "0x41d8",
+        "op": "mov",
+        "args": [
+          "r13",
+          "QWORD PTR [rsp+0x8]"
+        ]
+      },
+      {
+        "P": "0x41dd",
+        "op": "jmp",
+        "args": [
+          "7d61 <trace_security_task_prctl+0x7d61>"
+        ]
+      }
+    ]
+  },
+  {
+    "start": "0x4bb0",
+    "end": "0x4c20",
+    "instructions": [
+      {
+        "P": "0x4bb1",
+        "op": "jmp",
+        "args": [
+          "4bb5 <trace_security_task_prctl+0x4bb5>"
+        ]
+      },
+      {
+        "P": "0x4bb3",
+        "op": "xor",
+        "args": [
+          "ecx",
+          "ecx"
+        ]
+      },
+      {
+        "P": "0x4bb5",
+        "op": "lea",
+        "args": [
+          "rdx",
+          "[rcx+0x10]"
+        ]
+      },
+      {
+        "P": "0x4bb9",
+        "op": "mov",
+        "args": [
+          "rsi",
+          "rdx"
+        ]
+      },
+      {
+        "P": "0x4bbc",
+        "op": "test",
+        "args": [
+          "rsi",
+          "rsi"
+        ]
+      },
+      {
+        "P": "0x4bbf",
+        "op": "jns",
+        "args": [
+          "4bc9 <trace_security_task_prctl+0x4bc9>"
+        ]
+      },
+      {
+        "P": "0x4bc1",
+        "op": "mov",
+        "args": [
+          "rsi",
+          "QWORD PTR [rsi]"
+        ]
+      },
+      {
+        "P": "0x4bc4",
+        "op": "jmp",
+        "args": [
+          "4dd3 <trace_security_task_prctl+0x4dd3>"
+        ]
+      },
+      {
+        "P": "0x4bc9",
+        "op": "xor",
+        "args": [
+          "esi",
+          "esi"
+        ]
+      },
+      {
+        "P": "0x4bcb",
+        "op": "jmp",
+        "args": [
+          "4dd3 <trace_security_task_prctl+0x4dd3>"
+        ]
+      },
+      {
+        "P": "0x4bd0",
+        "op": "mov",
+        "args": [
+          "ecx",
+          "eax"
+        ]
+      },
+      {
+        "P": "0x4bd2",
+        "op": "mov",
+        "args": [
+          "edx",
+          "DWORD PTR [rbx+rcx*1]"
+        ]
+      },
+      {
+        "P": "0x4bd5",
+        "op": "mov",
+        "args": [
+          "DWORD PTR [rdi+rcx*1]",
+          "edx"
+        ]
+      },
+      {
+        "P": "0x4bd8",
+        "op": "or",
+        "args": [
+          "eax",
+          "0x4"
+        ]
+      },
+      {
+        "P": "0x4bdb",
+        "op": "test",
+        "args": [
+          "sil",
+          "0x2"
+        ]
+      },
+      {
+        "P": "0x4bdf",
+        "op": "je",
+        "args": [
+          "41b5 <trace_security_task_prctl+0x41b5>"
+        ]
+      },
+      {
+        "P": "0x4be5",
+        "op": "mov",
+        "args": [
+          "ecx",
+          "eax"
+        ]
+      },
+      {
+        "P": "0x4be7",
+        "op": "movzx",
+        "args": [
+          "edx",
+          "WORD PTR [rbx+rcx*1]"
+        ]
+      },
+      {
+        "P": "0x4beb",
+        "op": "mov",
+        "args": [
+          "WORD PTR [rdi+rcx*1]",
+          "dx"
+        ]
+      },
+      {
+        "P": "0x4bef",
+        "op": "add",
+        "args": [
+          "eax",
+          "0x2"
+        ]
+      },
+      {
+        "P": "0x4bf2",
+        "op": "test",
+        "args": [
+          "sil",
+          "0x1"
+        ]
+      },
+      {
+        "P": "0x4bf6",
+        "op": "jne",
+        "args": [
+          "41bb <trace_security_task_prctl+0x41bb>"
+        ]
+      },
+      {
+        "P": "0x4bfc",
+        "op": "jmp",
+        "args": [
+          "41c4 <trace_security_task_prctl+0x41c4>"
+        ]
+      },
+      {
+        "P": "0x4c01",
+        "op": "mov",
+        "args": [
+          "QWORD PTR [rsp]",
+          "rax"
+        ]
+      },
+      {
+        "P": "0x4c05",
+        "op": "mov",
+        "args": [
+          "rbp",
+          "r8"
+        ]
+      },
+      {
+        "P": "0x4c08",
+        "op": "jmp",
+        "args": [
+          "4cf3 <trace_security_task_prctl+0x4cf3>"
+        ]
+      },
+      {
+        "P": "0x4c0d",
+        "op": "mov",
+        "args": [
+          "QWORD PTR [rsp]",
+          "rax"
+        ]
+      },
+      {
+        "P": "0x4c11",
+        "op": "mov",
+        "args": [
+          "rbp",
+          "r8"
+        ]
+      },
+      {
+        "P": "0x4c14",
+        "op": "jmp",
+        "args": [
+          "4e83 <trace_security_task_prctl+0x4e83>"
+        ]
+      },
+      {
+        "P": "0x4c19",
+        "op": "mov",
+        "args": [
+          "BYTE PTR [rdi+r11*1]",
+          "0x0"
+        ]
+      },
+      {
+        "P": "0x4c1e",
+        "op": "cmp",
+        "args": [
+          "r9d",
+          "0x2"
+        ]
+      }
+    ]
+  }
+]
