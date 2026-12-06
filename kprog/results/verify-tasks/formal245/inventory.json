@@ -1,0 +1,502 @@
+{
+  "baseline": "e8a1ec9cda18d55abe270976bdf8290725be8c7d",
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4798
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4798
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpFault.lean": {
+      "before": [
+        "temp_value",
+        "pointer_value",
+        "tag_value",
+        "xdp_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "tagExpr",
+        "const_int",
+        "neq4",
+        "neq7",
+        "eq1",
+        "not_one",
+        "bools",
+        "run",
+        "fault_value"
+      ],
+      "after": [
+        "temp_value",
+        "pointer_value",
+        "tag_value",
+        "xdp_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "tagExpr",
+        "const_int",
+        "neq4",
+        "neq7",
+        "eq1",
+        "not_one",
+        "bools",
+        "run",
+        "fault_value"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtHead.lean": {
+      "before": [
+        "source",
+        "enter",
+        "addr_run",
+        "off_run",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "tag_run",
+        "src_run",
+        "tagEnv_mrt_tag",
+        "enterSeq",
+        "skipSeq",
+        "head"
+      ],
+      "after": [
+        "source",
+        "enter",
+        "addr_run",
+        "off_run",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "tag_run",
+        "src_run",
+        "tagEnv_mrt_tag",
+        "enterSeq",
+        "skipSeq",
+        "head"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtSecond.lean": {
+      "before": [
+        "source",
+        "enter",
+        "addr_run",
+        "off_run",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "tag_run",
+        "src_run",
+        "cell_lookup",
+        "pointer_layout",
+        "local_byte",
+        "cell_value",
+        "ptr_value",
+        "helper_value",
+        "cast_pointer",
+        "difference_same",
+        "sw_source",
+        "sw_enter",
+        "context_run",
+        "abi_run"
+      ],
+      "after": [
+        "source",
+        "enter",
+        "addr_run",
+        "off_run",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "tag_run",
+        "src_run",
+        "cell_lookup",
+        "pointer_layout",
+        "local_byte",
+        "cell_value",
+        "ptr_value",
+        "helper_value",
+        "cast_pointer",
+        "difference_same",
+        "sw_source",
+        "sw_enter",
+        "context_run",
+        "abi_run"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtSecondDone.lean": {
+      "before": [
+        "skipSeq",
+        "enterSeq",
+        "breakSeq",
+        "breakSwitch",
+        "set_run",
+        "loopExit",
+        "second_tag"
+      ],
+      "after": [
+        "skipSeq",
+        "enterSeq",
+        "breakSeq",
+        "breakSwitch",
+        "set_run",
+        "loopExit",
+        "second_tag"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtSwitch.lean": {
+      "before": [
+        "cell_lookup",
+        "pointer_layout",
+        "local_byte",
+        "reg_value",
+        "cell_value",
+        "ptr_value",
+        "helper_value",
+        "cast_pointer",
+        "difference_same",
+        "source",
+        "enter",
+        "context_run",
+        "abi_run"
+      ],
+      "after": [
+        "cell_lookup",
+        "pointer_layout",
+        "local_byte",
+        "reg_value",
+        "cell_value",
+        "ptr_value",
+        "helper_value",
+        "cast_pointer",
+        "difference_same",
+        "source",
+        "enter",
+        "context_run",
+        "abi_run"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtTag.lean": {
+      "before": [
+        "set_run",
+        "skipSeq",
+        "breakSeq",
+        "breakSwitch",
+        "loopExit",
+        "first_tag"
+      ],
+      "after": [
+        "set_run",
+        "skipSeq",
+        "breakSeq",
+        "breakSwitch",
+        "loopExit",
+        "first_tag"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpReadHead.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "enter",
+        "mbo_run",
+        "setOff_run",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "tag_run",
+        "tagEnv_memory_tag",
+        "tagEnv_frame",
+        "src_run",
+        "xdp_value",
+        "route_run",
+        "enterSeq",
+        "skipSeq",
+        "head"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "enter",
+        "mbo_run",
+        "setOff_run",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "tag_run",
+        "tagEnv_memory_tag",
+        "tagEnv_frame",
+        "src_run",
+        "xdp_value",
+        "route_run",
+        "enterSeq",
+        "skipSeq",
+        "head"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSecondHead.lean": {
+      "before": [
+        "source",
+        "body_source",
+        "enter",
+        "mbo_run",
+        "setOff_run",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "tag_run",
+        "tagEnv_memory_tag",
+        "tagEnv_frame",
+        "src_run",
+        "xdp_value",
+        "route_run",
+        "enterSeq",
+        "skipSeq",
+        "head"
+      ],
+      "after": [
+        "source",
+        "body_source",
+        "enter",
+        "mbo_run",
+        "setOff_run",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "tag_run",
+        "tagEnv_memory_tag",
+        "tagEnv_frame",
+        "src_run",
+        "xdp_value",
+        "route_run",
+        "enterSeq",
+        "skipSeq",
+        "head"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSecondXdpCall.lean": {
+      "before": [
+        "source",
+        "helper_value",
+        "offset_value",
+        "pointerEnv_ptr",
+        "pointerEnv_off",
+        "pointerEnv_width",
+        "offset_value",
+        "reach",
+        "callEnv_ctx",
+        "call_ready",
+        "callEnv_width",
+        "finish",
+        "enterSeq",
+        "skipSeq",
+        "execute"
+      ],
+      "after": [
+        "source",
+        "helper_value",
+        "offset_value",
+        "pointerEnv_ptr",
+        "pointerEnv_off",
+        "pointerEnv_width",
+        "offset_value",
+        "reach",
+        "callEnv_ctx",
+        "call_ready",
+        "callEnv_width",
+        "finish",
+        "enterSeq",
+        "skipSeq",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSecondXdpPointer.lean": {
+      "before": [
+        "source",
+        "reg_value",
+        "eq32",
+        "lt31",
+        "cell_value",
+        "cell_lookup",
+        "pointer_layout",
+        "ptr_value",
+        "cast_pointer",
+        "pointer_run"
+      ],
+      "after": [
+        "source",
+        "reg_value",
+        "eq32",
+        "lt31",
+        "cell_value",
+        "cell_lookup",
+        "pointer_layout",
+        "ptr_value",
+        "cast_pointer",
+        "pointer_run"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpXdpCall.lean": {
+      "before": [
+        "source",
+        "helper_value",
+        "offset_value",
+        "pointerEnv_ptr",
+        "pointerEnv_off",
+        "pointerEnv_width",
+        "offset_value",
+        "ge0",
+        "lt24",
+        "lt8",
+        "fits",
+        "reach",
+        "callEnv_ctx",
+        "call_ready",
+        "callEnv_width",
+        "finish",
+        "enterSeq",
+        "skipSeq",
+        "execute"
+      ],
+      "after": [
+        "source",
+        "helper_value",
+        "offset_value",
+        "pointerEnv_ptr",
+        "pointerEnv_off",
+        "pointerEnv_width",
+        "offset_value",
+        "ge0",
+        "lt24",
+        "lt8",
+        "fits",
+        "reach",
+        "callEnv_ctx",
+        "call_ready",
+        "callEnv_width",
+        "finish",
+        "enterSeq",
+        "skipSeq",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpXdpPointer.lean": {
+      "before": [
+        "source",
+        "reg_value",
+        "eq32",
+        "lt31",
+        "cell_value",
+        "cell_lookup",
+        "pointer_layout",
+        "ptr_value",
+        "cast_pointer",
+        "pointer_run"
+      ],
+      "after": [
+        "source",
+        "reg_value",
+        "eq32",
+        "lt31",
+        "cell_value",
+        "cell_lookup",
+        "pointer_layout",
+        "ptr_value",
+        "cast_pointer",
+        "pointer_run"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 167,
+  "added_theorems": 0,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 76,
+  "proof_lines_removed": 76,
+  "scoped_O1_O2_O4_before": {
+    "O1": 4,
+    "O2": 1,
+    "O4": 1
+  },
+  "scoped_O1_O2_O4_after": {
+    "O1": 4,
+    "O2": 1,
+    "O4": 1
+  },
+  "method": "Application refinement modules and anchored theorem declarations; changed modules compared with baseline. Scoped witness sources unchanged.",
+  "proof_commits": [
+    "6449f64b5e708ad2fe6f6cb58d761076b9ec6371",
+    "8145b38db66f0058cbdb62a56c29ccbd67f0cadd",
+    "854fac41d03a1291a61c763fe54ad7585e1e727e",
+    "15198c6130a5fb4bca5e1052ae72039cd41d37f7",
+    "c6760ad3f900cf11de8e5989f814467fc9bd6306",
+    "5db763d25baa58ef5c6bbc7d9fafb87b1ca81af9",
+    "2cbcfef1ecf1792fe07b51482061232d065793f3"
+  ]
+}
