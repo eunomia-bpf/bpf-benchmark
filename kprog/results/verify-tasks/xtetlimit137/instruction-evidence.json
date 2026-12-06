@@ -1,0 +1,30 @@
+{
+  "B": 22589,
+  "source_record": {
+    "B": 22589,
+    "section": "kprobe/trusted",
+    "file": "/var/tmp/kprog-tmp/xtetlimit137/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-c37dbbef3e115400fe72e9da538fe8500e5f0145ddc18f0329919db5ade076bf-094vkl7o/generated/trusted_x86.bpf.c",
+    "text": "\t    X86_SIM_L_WRITE_REG_PTR_TAG(X86_R8, X86_SIM_L_SV_GET(7, __tag), __tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __tag);",
+    "line": 17229
+  },
+  "preceding_native_record": {
+    "B": 22419,
+    "section": "kprobe/trusted",
+    "file": "/var/tmp/kprog-tmp/xtetlimit137/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-c37dbbef3e115400fe72e9da538fe8500e5f0145ddc18f0329919db5ade076bf-094vkl7o/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_X86_JCC(X86_CC_E, 0x1f0d, 0x1cf5, x86_l_1cf5);",
+    "line": 16234
+  },
+  "exact_source_match": true,
+  "native_P": "0x20c6",
+  "source_line": 17229,
+  "native_instruction": {
+    "P": "0x20c6",
+    "mnemonic": "mov",
+    "operands": [
+      "r8",
+      "QWORD PTR [rsp+0x38]"
+    ],
+    "raw": "mov    r8,QWORD PTR [rsp+0x38]"
+  },
+  "source_commit": "48fdbf2649e7e67f755ddf03864e3e1e66a3bd3f"
+}
