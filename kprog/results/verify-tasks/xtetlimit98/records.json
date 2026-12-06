@@ -25,7 +25,20 @@
       ]
     }
   },
-  "new_verdicts": "pending",
+  "new_verdicts": [
+    {
+      "request": "post-13aOPX",
+      "status": "refused",
+      "action": "first-load",
+      "guest_exit": 0,
+      "log": "/workspaces/kprog-raw/xtetlimit98/load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz"
+    },
+    {
+      "request": "post-1O5BCt",
+      "status": "refused",
+      "action": "retained"
+    }
+  ],
   "generation": [
     {
       "request": "x86_kvm_corpus_20261201_164031_677736-post-13aOPX",
@@ -41,5 +54,38 @@
       "source_commit": "17634e2119ae527c53e44b416729f89b50c9ba8c",
       "sha256": "342e5fd062c6750719bc35f68b1b970b5102eb591533de563bfa152d7ae2de14"
     }
-  ]
+  ],
+  "completed_utc": "2026-12-06T11:59:11.840130+00:00",
+  "first_load": {
+    "verdict": "refused",
+    "processed": 16777217,
+    "first_stop_B": 30414,
+    "frame": 504,
+    "nearest_native_P": "0x16c0",
+    "instruction": {
+      "opcode": 22,
+      "dst": 4,
+      "src": 0,
+      "offset": 2,
+      "immediate": 0
+    }
+  },
+  "finalization": {
+    "action": "drop",
+    "exit": 0,
+    "results": [
+      {
+        "request": "post-13aOPX",
+        "status": "refused",
+        "action": "first-load",
+        "guest_exit": 0,
+        "log": "/workspaces/kprog-raw/xtetlimit98/load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz"
+      },
+      {
+        "request": "post-1O5BCt",
+        "status": "refused",
+        "action": "retained"
+      }
+    ]
+  }
 }
