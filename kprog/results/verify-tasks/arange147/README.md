@@ -1,0 +1,11 @@
+# Residual-transfer selector sharing
+
+The diagnostic at source commit 8f244f9015 captured all 16,777,217 processing visits, sequence 0 through 16,777,216, with zero gaps, overruns, or dropped events. Coverage includes all 48,996 bytecode instruction slots: 6,411 visited and 42,585 with zero visits. Native attribution leaves 141,764 visits without a matched generated source line. Full-run counters cover post-fSeJSO; post-3JT6pR and post-7d0EC6 retain refusal-site evidence at B17531/P0x944, without a full-run histogram.
+
+Dominant native groups: P0x1680 byte read 2,780,824 visits; P0x16d4 halfword read 1,472,722; P0x1684 byte write 1,226,943; P0x1688 register addition 1,146,579; P0x16c4 word read 717,855; P0x16d8 halfword write 654,267. Together these groups hold 7,999,190 visits. The complete predecessor diagnostic remains under /workspaces/kprog-raw/arange146/.
+
+Candidate 53597ad5d6 shares pure read-tag selectors across the two matched residual-transfer forms by removing their empty value barrier. Every native access handler, width, ordering, register write and fault path stays in its existing body. This follows kprog/docs/design.md, 按程序特化 step 2 (constant propagation over the constant instruction data). The existing ordered native-transfer checks cover all four requests; their results are retained in all-tail-checks.json. The five prior candidate commits were restored in the task worktree before this change.
+
+Generation and the subsequent first-load pipeline run asynchronously under /workspaces/kprog-raw/arange147/. Generation alone has a 6 GiB virtual-memory limit. The pipeline compares each new B with the retained arange145 B using bsame.py, checks its frame, queries/claims the shared verdict index, and schedules only reserved first-load keys. Spark guests have 16 GiB and run outside that generation limit. Each result upload validates artifact identities and adds the verdict to the shared index. No ordinary load or acceptance gain is claimed in this receipt.
+
+Counts before -> retained after: Tetragon cohort 0/17 -> 0/17; Tracee cohort 1/6 -> 1/6; arm64 census reference 263/349 -> 263/349. result.md identifies the exact continuation and background processes. The candidate remains unlanded until the named requests gain.
