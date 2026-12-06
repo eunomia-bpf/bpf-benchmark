@@ -1,0 +1,15 @@
+# Tracee copy-loop diagnostic launch
+
+Retained source and verification commit: f90d6ed7965889ef8e78a9b07d759e0ef4dd72e6. Request: arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz. The indexed B remains refused at 16,777,217 processed instructions, 288-byte frame, first refusal B23102. Earlier instruction evidence maps that instruction to the iterator setup for P+0x4290..0x42ac.
+
+Tracee named cohort: 2/3 before and 2/3 after. Requested program: 0/1 before and 0/1 after. This session generated zero programs, made zero claims and performed zero ordinary loads. No production change landed.
+
+One permitted rotating state-log diagnostic is running on spark1 in /home/yunwei37/kprog-verify/agenerr84. Driver PID 1810345; guest PID 1810352. The first status reported a 926-byte guest log and an empty driver log. Status request agenerr84-3 checks the current sizes and tails. The fresh transfer server is PID 271485, port 38675. Expected finish estimate: 2026-12-06T02:11:18.684019+00:00; completion evidence is the uploaded archive and Spark done file. The archive destination is /workspaces/kprog-raw/agenerr84/agenerr84-diagnostic-result.tar.gz. The diagnostic records its own identity and leaves the indexed refusal unchanged.
+
+The diagnostic preserves executable archive member modes, verifies the original input manifest, records kernel and verification executable digests, and keeps the state log compressed. analyze.py is prepared to count instruction visits, summarize the twenty hottest instructions and sixteen hottest 64-instruction ranges, sample varying register states, and map the B23096-B23119 window with agenerr83/source-mapping.json. It has passed a Python syntax check and has not yet processed a capture.
+
+The saved candidate was restored in the task worktree for inspection. No measured state evidence has returned yet. The worktree was saved and removed: /workspaces/kprog-raw/worktrees-saved/kprog-agenerr84-20261206T020059Z. The retained candidate commit and its original B stay available. No source changes were committed or landed.
+
+Next step: Read spark-relay/res/agenerr84-3.out and the fresh Spark driver status first. When /workspaces/kprog-raw/agenerr84/agenerr84-diagnostic-result.tar.gz exists, run python3 /workspaces/kprog-raw/agenerr84/analyze.py once, summarize its histogram.json and analysis-summary.json, and map the hottest ranges plus B23096-B23119 to P. Keep the retained refusal indexed; no ordinary load or new claim for this retained B. Restore f90d6ed796 in a fresh wt.sh task worktree and implement only the lowering change justified by those states; add freeze-open.tsv evidence, check semantics, commit, generate post-xKDiTz only, compare with bsame.py, claim/load only a different B once, and land on a named-request gain. If the diagnostic failed before loading, correct the setup before its first capture; inspect its logs before scheduling anything.
+
+Blocker: diagnostic output is still running; state-based lowering selection depends on its capture. The session ends with the job recorded, following the no-wait rule.

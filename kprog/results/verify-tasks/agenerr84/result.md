@@ -1,0 +1,8 @@
+Production commits: none; retained candidate f90d6ed7965889ef8e78a9b07d759e0ef4dd72e6 stays saved and unlanded.
+Tracee named cohort 2/3 -> 2/3; requested post-xKDiTz 0/1 -> 0/1.
+One permitted diagnostic running on spark1: driver PID 1810345, guest PID 1810352; server PID 271485, port 38675.
+Expected finish estimate 2026-12-06T02:11:18.684019+00:00; archive /workspaces/kprog-raw/agenerr84/agenerr84-diagnostic-result.tar.gz; Spark logs /home/yunwei37/kprog-verify/agenerr84/driver.log and guest.log.
+Zero generation, zero ordinary loads, zero claims; indexed refusal unchanged (16,777,217 processed, 288-byte frame, first refusal B23102).
+Analyzer prepared and syntax-checked; worktree saved and removed at /workspaces/kprog-raw/worktrees-saved/kprog-agenerr84-20261206T020059Z.
+Exact next step: Read spark-relay/res/agenerr84-3.out and the fresh Spark driver status first. When /workspaces/kprog-raw/agenerr84/agenerr84-diagnostic-result.tar.gz exists, run python3 /workspaces/kprog-raw/agenerr84/analyze.py once, summarize its histogram.json and analysis-summary.json, and map the hottest ranges plus B23096-B23119 to P. Keep the retained refusal indexed; no ordinary load or new claim for this retained B. Restore f90d6ed796 in a fresh wt.sh task worktree and implement only the lowering change justified by those states; add freeze-open.tsv evidence, check semantics, commit, generate post-xKDiTz only, compare with bsame.py, claim/load only a different B once, and land on a named-request gain. If the diagnostic failed before loading, correct the setup before its first capture; inspect its logs before scheduling anything.
+Blocker: diagnostic capture pending; session ended with job recorded, without waiting.
