@@ -1,0 +1,1016 @@
+{
+  "source_commit": "9fc9765c33ca89d2139013baddb64037c1319e9e",
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+  "captured_instruction_visits": 853322,
+  "records": [
+    {
+      "B": 165640,
+      "visits": 4728,
+      "instruction": "165640: (57) r2 &= 65535",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R2": {
+          "distinct": 2,
+          "examples": [
+            "0",
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165561,
+      "visits": 2103,
+      "instruction": "165561: (56) if w1 != 0x0 goto pc+7",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165562,
+      "visits": 2103,
+      "instruction": "165562: (b4) w2 = 1",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165563,
+      "visits": 1914,
+      "instruction": "165563: (56) if w2 != 0x0 goto pc+62",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165626,
+      "visits": 1914,
+      "instruction": "165626: (b7) r2 = 0",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165627,
+      "visits": 1914,
+      "instruction": "165627: (bf) r1 = r0",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R0": {
+          "distinct": 80,
+          "examples": [
+            "0",
+            "4",
+            "scalar(id=766173,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))"
+          ]
+        },
+        "R1": {
+          "distinct": 80,
+          "examples": [
+            "0",
+            "4",
+            "scalar(id=766173,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165628,
+      "visits": 1914,
+      "instruction": "165628: (67) r1 <<= 32",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R1": {
+          "distinct": 4,
+          "examples": [
+            "0",
+            "0x400000000",
+            "scalar(smin=smin32=0,smax=umax=0xf800000000,smax32=umax32=0,var_off=(0x0; 0xf800000000))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165629,
+      "visits": 1914,
+      "instruction": "165629: (77) r1 >>= 32",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R1": {
+          "distinct": 4,
+          "examples": [
+            "0",
+            "4",
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165630,
+      "visits": 1914,
+      "instruction": "165630: (bf) r4 = r1",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R1": {
+          "distinct": 80,
+          "examples": [
+            "0",
+            "4",
+            "scalar(id=773392,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=252,var_off=(0x4; 0xf8))"
+          ]
+        },
+        "R4": {
+          "distinct": 80,
+          "examples": [
+            "0",
+            "4",
+            "scalar(id=773392,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=252,var_off=(0x4; 0xf8))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165631,
+      "visits": 1914,
+      "instruction": "165631: (bc) w9 = w3",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165632,
+      "visits": 1914,
+      "instruction": "165632: (79) r3 = *(u64 *)(r10 -264)",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R3": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773126,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773129,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773159,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        },
+        "fp-264": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773126,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773129,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773159,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165633,
+      "visits": 1914,
+      "instruction": "165633: (0f) r4 += r3",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R3": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773126,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773129,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773159,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        },
+        "R4": {
+          "distinct": 4,
+          "examples": [
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(smax=247)",
+            "scalar(smin=0x8000000000000004,smax=251)"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165578,
+      "visits": 1819,
+      "instruction": "165578: (b4) w4 = 0",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165579,
+      "visits": 1805,
+      "instruction": "165579: (56) if w4 != 0x0 goto pc+26",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165580,
+      "visits": 1805,
+      "instruction": "165580: (56) if w4 != 0x0 goto pc+4",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165581,
+      "visits": 1805,
+      "instruction": "165581: (b4) w2 = 1",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165582,
+      "visits": 1805,
+      "instruction": "165582: (6c) w2 <<= w4",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165583,
+      "visits": 1805,
+      "instruction": "165583: (54) w2 &= 108",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165584,
+      "visits": 1805,
+      "instruction": "165584: (56) if w2 != 0x0 goto pc+21",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165585,
+      "visits": 1805,
+      "instruction": "165585: (bc) w9 = w3",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165586,
+      "visits": 1805,
+      "instruction": "165586: (79) r3 = *(u64 *)(r10 -264)",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R3": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773139,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773168,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773174,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        },
+        "fp-264": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773139,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773168,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773174,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165587,
+      "visits": 1805,
+      "instruction": "165587: (bf) r4 = r3",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R3": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773139,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773168,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773174,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        },
+        "R4": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773139,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773168,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773174,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165588,
+      "visits": 1805,
+      "instruction": "165588: (0f) r4 += r1",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R1": {
+          "distinct": 4,
+          "examples": [
+            "0",
+            "4",
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))"
+          ]
+        },
+        "R4": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773139+4,smin=0x8000000000000004,smax=3)",
+            "scalar(id=773168+4,smin=0x8000000000000004,smax=3)",
+            "scalar(id=773174+0,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165589,
+      "visits": 1805,
+      "instruction": "165589: (bf) r1 = r10",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165590,
+      "visits": 1805,
+      "instruction": "165590: (07) r1 += -232",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165591,
+      "visits": 1805,
+      "instruction": "165591: (b7) r2 = 2",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165592,
+      "visits": 1805,
+      "instruction": "165592: (7b) *(u64 *)(r10 -264) = r3",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R3": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773139,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773168,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773174,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        },
+        "fp-264": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773139,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773168,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773174,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165593,
+      "visits": 1805,
+      "instruction": "165593: (63) *(u32 *)(r10 -328) = r9",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165594,
+      "visits": 1805,
+      "instruction": "165594: (bf) r3 = r4",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R3": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773140,smin=0x8000000000000004,smax=3)",
+            "scalar(id=773169,smin=0x8000000000000004,smax=3)",
+            "scalar(id=773175,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        },
+        "R4": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773140,smin=0x8000000000000004,smax=3)",
+            "scalar(id=773169,smin=0x8000000000000004,smax=3)",
+            "scalar(id=773175,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165595,
+      "visits": 1805,
+      "instruction": "165595: (7b) *(u64 *)(r10 -320) = r7",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R7": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773141,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1))",
+            "scalar(id=773170,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1))",
+            "scalar(id=773176,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1))"
+          ]
+        },
+        "fp-320": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773141,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1))",
+            "scalar(id=773170,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1))",
+            "scalar(id=773176,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165596,
+      "visits": 1805,
+      "instruction": "165596: (7b) *(u64 *)(r10 -344) = r5",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165597,
+      "visits": 1805,
+      "instruction": "165597: (bf) r7 = r0",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R0": {
+          "distinct": 80,
+          "examples": [
+            "0",
+            "4",
+            "scalar(id=766173,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))"
+          ]
+        },
+        "R7": {
+          "distinct": 80,
+          "examples": [
+            "0",
+            "4",
+            "scalar(id=766173,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165598,
+      "visits": 1805,
+      "instruction": "165598: (85) call bpf_probe_read_kernel#113",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165599,
+      "visits": 1616,
+      "instruction": "165599: (bf) r0 = r7",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R0": {
+          "distinct": 80,
+          "examples": [
+            "0",
+            "4",
+            "scalar(id=766173,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))"
+          ]
+        },
+        "R7": {
+          "distinct": 80,
+          "examples": [
+            "0",
+            "4",
+            "scalar(id=766173,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165600,
+      "visits": 1616,
+      "instruction": "165600: (61) r3 = *(u32 *)(r10 -328)",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165601,
+      "visits": 1616,
+      "instruction": "165601: (79) r5 = *(u64 *)(r10 -344)",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165602,
+      "visits": 1616,
+      "instruction": "165602: (79) r7 = *(u64 *)(r10 -320)",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R7": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773142,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1))",
+            "scalar(id=773177,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1))",
+            "scalar(id=773209,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1))"
+          ]
+        },
+        "fp-320": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773142,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1))",
+            "scalar(id=773177,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1))",
+            "scalar(id=773209,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165603,
+      "visits": 1616,
+      "instruction": "165603: (79) r1 = *(u64 *)(r10 -264)",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "R1": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773143,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773178,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773210,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        },
+        "fp-264": {
+          "distinct": 80,
+          "examples": [
+            "scalar(id=773143,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773178,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "scalar(id=773210,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165604,
+      "visits": 1616,
+      "instruction": "165604: (69) r2 = *(u16 *)(r10 -232)",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {
+        "fp-232": {
+          "distinct": 3,
+          "examples": [
+            "??????mm",
+            "????mmmm",
+            "mmmmmmmm"
+          ]
+        }
+      }
+    },
+    {
+      "B": 165605,
+      "visits": 1616,
+      "instruction": "165605: (05) goto pc+34",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165634,
+      "visits": 1914,
+      "instruction": "165634: (bc) w3 = w9",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165635,
+      "visits": 1914,
+      "instruction": "165635: (25) if r4 > 0xfff goto pc+1",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165636,
+      "visits": 1715,
+      "instruction": "165636: (05) goto pc+3",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165637,
+      "visits": 1913,
+      "instruction": "165637: (79) r4 = *(u64 *)(r8 +0)",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165638,
+      "visits": 1913,
+      "instruction": "165638: (55) if r4 != 0x0 goto pc+1",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    },
+    {
+      "B": 165639,
+      "visits": 1913,
+      "instruction": "165639: (05) goto pc-62",
+      "native": [
+        {
+          "P": "0xbf8",
+          "mnemonic": "ldrh",
+          "operands": [
+            "w8",
+            "[x2, w10, uxtw]"
+          ]
+        }
+      ],
+      "differing": {}
+    }
+  ]
+}
