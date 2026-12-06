@@ -1,0 +1,14 @@
+{
+  "statuses": {
+    "closure161c": 1,
+    "full161c": null,
+    "check161c": null
+  },
+  "first_failing_obligation": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFault.lean:15:2: actual byte-load kind6 fault call changed",
+  "driver_pid": 210027,
+  "running": false,
+  "expected_finish": null,
+  "next_step": "Migrate ByteFault at lines 15, 147 and 169 to the current tag6 register-pointer branch. Its checks now selects Ssequence (Sloop _626 _627) (Sset fault_result__1 (pointer == null)); the existing execute conclusion targets inputFunction [6]. Prove the actual pointer-resolution and fault-flag steps on the same memory, propagate that source boundary through its dependent proofs, and update stale resultEnv/initial_fault temporaries. Then run closure, full lake build and make check in order.",
+  "logs": "/workspaces/kprog-raw/formal161",
+  "source_shape_diagnostic": "InspectFault.lean, kernel-checked; inspect.rc=0"
+}
