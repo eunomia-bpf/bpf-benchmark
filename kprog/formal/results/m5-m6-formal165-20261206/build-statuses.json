@@ -1,0 +1,117 @@
+{
+  "proof_commits": [
+    {
+      "step": "select",
+      "commit": "02cb2e91e6cf3db5187b2a8a2a910a4a4a75e249",
+      "title": "Migrate the byte data reader dispatch to the current loop",
+      "Cilium_modules": 569,
+      "Cilium_theorems": 4750,
+      "O1_O2_O4": [
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "step": "pointer",
+      "commit": "6d8a8b65d45e76eb908faf7c2609c1622537b11b",
+      "title": "Migrate the byte source pointer proof to the current reader loops",
+      "Cilium_modules": 569,
+      "Cilium_theorems": 4750,
+      "O1_O2_O4": [
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "step": "read",
+      "commit": "a3ab6b1a544e555619c9f69cdc1e05f53beeaaa7",
+      "title": "Carry the byte data continuation through the current reader loops",
+      "Cilium_modules": 569,
+      "Cilium_theorems": 4750,
+      "O1_O2_O4": [
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "step": "tagprefix",
+      "commit": "51b2db7eceb53ef7ed60d8b565a102791238a52d",
+      "title": "Extract the current byte metadata tag loop in the prefix proof",
+      "Cilium_modules": 569,
+      "Cilium_theorems": 4750,
+      "O1_O2_O4": [
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "step": "resulttag",
+      "commit": "56d1be7e5eabb62a012a8cc7d98d68b13a180ad1",
+      "title": "Migrate the byte metadata result-tag execution proof",
+      "Cilium_modules": 569,
+      "Cilium_theorems": 4750,
+      "O1_O2_O4": [
+        4,
+        1,
+        1
+      ]
+    }
+  ],
+  "focused_final_stages": {
+    "DataSelect": "focused4",
+    "DataPointer": "pointer",
+    "DataRead": "read",
+    "TagPrefix": "tagprefix",
+    "ResultTag": "resulttag"
+  },
+  "statuses": {
+    "focused": 1,
+    "confirm165d": 1,
+    "confirm165e": 1,
+    "pointer": 0,
+    "focused2": 1,
+    "writer-inspect": 0,
+    "tagprefix": 0,
+    "confirm165": 1,
+    "resulttag": 0,
+    "confirm165c": 1,
+    "closure165b": 1,
+    "closure165d": 1,
+    "focused4": 0,
+    "closure165e": 1,
+    "writer-tree": 0,
+    "confirm165b": 1,
+    "closure165c": 1,
+    "closure165": 1,
+    "read": 0,
+    "inspect": 0,
+    "focused3": 0
+  },
+  "closure_first_errors": {
+    "closure165d": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteResultTag.lean:26:96: Application type mismatch: The argument",
+    "closure165b": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRead.lean:18:2: original copied byte continuation changed",
+    "closure165e": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteWriterReady.lean:45:58: Application type mismatch: The argument",
+    "closure165c": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteTagPrefix.lean:54:101: Application type mismatch: The argument",
+    "closure165": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataPointer.lean:15:2: actual default byte source pointer changed"
+  },
+  "ordered_driver_pid": 282618,
+  "running_at_snapshot": false,
+  "ordered_driver": "/workspaces/kprog-raw/formal165/confirm165e.sh",
+  "latest_source_commit": "56d1be7e5eabb62a012a8cc7d98d68b13a180ad1",
+  "production_changes": 0,
+  "generated_B": 0,
+  "B_comparisons": 0,
+  "checker_loads": 0,
+  "timing_runs": 0,
+  "new_admissions": 0,
+  "new_complete_obligations": 0,
+  "first_failing_obligation": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteWriterReady.lean:45:58: Application type mismatch: The argument",
+  "background_jobs_remaining": [],
+  "full165e": "not started: closure165e exited 1",
+  "check165e": "not started: closure165e exited 1",
+  "current_boundary_observation": "WriterReady.parts currently extracts the preliminary load-preserve condition as choice and its width-comparison assignment as call. The subsequent conditional enters preservation handling or Sskip. Width1/tag0 reaches Sskip, so the old call theorem needs migration to the actual following scalar-write boundary."
+}

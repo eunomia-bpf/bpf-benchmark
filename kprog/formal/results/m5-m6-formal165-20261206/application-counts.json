@@ -1,0 +1,127 @@
+{
+  "before": {
+    "Cilium": {
+      "modules": 569,
+      "declarations": 4750
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 569,
+      "declarations": 4750
+    },
+    "BCC": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "declarations": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "declarations": 0
+    }
+  },
+  "after_each_proof_commit": [
+    {
+      "step": "select",
+      "commit": "02cb2e91e6cf3db5187b2a8a2a910a4a4a75e249",
+      "title": "Migrate the byte data reader dispatch to the current loop",
+      "Cilium_modules": 569,
+      "Cilium_theorems": 4750,
+      "O1_O2_O4": [
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "step": "pointer",
+      "commit": "6d8a8b65d45e76eb908faf7c2609c1622537b11b",
+      "title": "Migrate the byte source pointer proof to the current reader loops",
+      "Cilium_modules": 569,
+      "Cilium_theorems": 4750,
+      "O1_O2_O4": [
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "step": "read",
+      "commit": "a3ab6b1a544e555619c9f69cdc1e05f53beeaaa7",
+      "title": "Carry the byte data continuation through the current reader loops",
+      "Cilium_modules": 569,
+      "Cilium_theorems": 4750,
+      "O1_O2_O4": [
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "step": "tagprefix",
+      "commit": "51b2db7eceb53ef7ed60d8b565a102791238a52d",
+      "title": "Extract the current byte metadata tag loop in the prefix proof",
+      "Cilium_modules": 569,
+      "Cilium_theorems": 4750,
+      "O1_O2_O4": [
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "step": "resulttag",
+      "commit": "56d1be7e5eabb62a012a8cc7d98d68b13a180ad1",
+      "title": "Migrate the byte metadata result-tag execution proof",
+      "Cilium_modules": 569,
+      "Cilium_theorems": 4750,
+      "O1_O2_O4": [
+        4,
+        1,
+        1
+      ]
+    }
+  ],
+  "O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "basis": "Application-named ClightRefinement modules and theorem declarations; build statuses are recorded separately."
+}
