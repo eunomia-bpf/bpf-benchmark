@@ -6,7 +6,7 @@ namespace KProgFormal.ClightRefinement.Arm64CiliumCallerWriterGuard
 open Arm64CiliumCallerUnit
 open Arm64CiliumCallerLink (procedure ge allocation token)
 
-noncomputable def tableWrites : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_1709
+noncomputable def tableWrites : CC.Stmt := s_trusted_arm64_arm64_sim_xdp_1710
 noncomputable def afterStores : CC.Stmt := by
   run_tac do
     let value ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerWriterPrefix.guard)) none
@@ -73,12 +73,12 @@ theorem execute_in (world : CC.CGenv) (m : CC.Mem) (e : CC.Env) (le : CC.TempEnv
       (.State procedure Arm64CiliumCallerWriterPrefix.guard k e base m) =
       some (CC.E0,.State procedure tableWrites (.Kseq afterStores k) e c m) := by
     simp [steps,CC.doStep,CC.typeof,Arm64CiliumCallerWriterPrefix.guard,
-      s_trusted_arm64_arm64_sim_xdp_1708,CC.Eapp,CC.E0,tableWrites,afterStores,eq32,lt31,ne31,ne255,getA,one,getB,getC,no,yes]
+      s_trusted_arm64_arm64_sim_xdp_1709,CC.Eapp,CC.E0,tableWrites,afterStores,eq32,lt31,ne31,ne255,getA,one,getB,getC,no,yes]
     all_goals rfl
   have path : InternalPath world 15
       (.State procedure Arm64CiliumCallerWriterPrefix.guard k e base m) := by
     simp [InternalPath,InternalState,CC.doStep,CC.typeof,Arm64CiliumCallerWriterPrefix.guard,
-      s_trusted_arm64_arm64_sim_xdp_1708,CC.Eapp,CC.E0,tableWrites,afterStores,eq32,lt31,ne31,ne255,getA,one,getB,getC,no,yes] <;> trivial
+      s_trusted_arm64_arm64_sim_xdp_1709,CC.Eapp,CC.E0,tableWrites,afterStores,eq32,lt31,ne31,ne255,getA,one,getB,getC,no,yes] <;> trivial
   exact internalRun_of_steps path run
 
 /-- Preserve the caller-only API through the environment-parametric proof. -/
