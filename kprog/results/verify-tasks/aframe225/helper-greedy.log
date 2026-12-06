@@ -1,0 +1,57 @@
+LLVM ERROR: out of memory
+Allocation failed
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace, preprocessed source, and associated run script.
+Stack dump:
+0.	Program arguments: /usr/lib/llvm-18/bin/clang -include /workspaces/repository/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O2 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_arm64 -I /var/tmp/kprog-worktrees/kprog-aframe224/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-aframe224/vendor/libbpf/src --sysroot=/workspaces/repository/.cache/qemu-arm64-root -I /workspaces/repository/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu -c /var/tmp/kprog-tmp/aframe224/helper.bc -mllvm -stop-before=prologepilog -o /var/tmp/kprog-tmp/aframe224/helper-greedy.mir -mllvm -regalloc=greedy
+1.	Code generation
+ #0 0x00007480b05ec3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007480b05ea4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007480b0536227 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcf0227)
+ #3 0x00007480af3f5330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007480af44ebec pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9ebec)
+ #5 0x00007480af3f527e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007480af3d88ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007480b054422d llvm::report_bad_alloc_error(char const*, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe22d)
+ #8 0x00007480b0544289 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe289)
+ #9 0x00007480af67e91f operator new(unsigned long) (/lib/x86_64-linux-gnu/libstdc++.so.6+0xbb91f)
+#10 0x00007480af72b70f std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) (/lib/x86_64-linux-gnu/libstdc++.so.6+0x16870f)
+#11 0x00007480af72d050 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_append(char const*, unsigned long) (/lib/x86_64-linux-gnu/libstdc++.so.6+0x16a050)
+#12 0x00007480b05ce5c5 llvm::raw_ostream::write(char const*, unsigned long) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xd885c5)
+#13 0x00007480b054a6df llvm::formatted_raw_ostream::write_impl(char const*, unsigned long) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xd046df)
+#14 0x00007480b05ce5c5 llvm::raw_ostream::write(char const*, unsigned long) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xd885c5)
+#15 0x00007480b05f6149 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xdb0149)
+#16 0x00007480b05f6c59 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xdb0c59)
+#17 0x00007480b05fa713 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xdb4713)
+#18 0x00007480b05f34a8 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xdad4a8)
+#19 0x00007480b05f2ba4 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xdacba4)
+#20 0x00007480b05f4f96 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xdaef96)
+#21 0x00007480b05f3930 llvm::Module::print(llvm::raw_ostream&, llvm::AssemblyAnnotationWriter*, bool, bool) const (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xdad930)
+#22 0x00007480b0ad1a60 std::enable_if<has_BlockScalarTraits<llvm::Module>::value, void>::type llvm::yaml::yamlize<llvm::Module>(llvm::yaml::IO&, llvm::Module&, bool, llvm::yaml::EmptyContext&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x128ba60)
+#23 0x00007480b0abfd6f llvm::printMIR(llvm::raw_ostream&, llvm::Module const&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x1279d6f)
+#24 0x00007480b0ad1f69 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x128bf69)
+#25 0x00007480b07433d1 llvm::FPPassManager::doFinalization(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xefd3d1)
+#26 0x00007480b073df92 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7f92)
+#27 0x00007480b8a68310 clang::EmitBackendOutput(clang::DiagnosticsEngine&, clang::HeaderSearchOptions const&, clang::CodeGenOptions const&, clang::TargetOptions const&, clang::LangOptions const&, llvm::StringRef, llvm::Module*, clang::BackendAction, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>, std::unique_ptr<llvm::raw_pwrite_stream, std::default_delete<llvm::raw_pwrite_stream>>, clang::BackendConsumer*) (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x1c17310)
+#28 0x00007480b8df5c31 clang::CodeGenAction::ExecuteAction() (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x1fa4c31)
+#29 0x00007480b985762c clang::FrontendAction::Execute() (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x2a0662c)
+#30 0x00007480b97d40b4 clang::CompilerInstance::ExecuteAction(clang::FrontendAction&) (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x29830b4)
+#31 0x00007480b98d363d clang::ExecuteCompilerInvocation(clang::CompilerInstance*) (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x2a8263d)
+#32 0x0000589deda7042e cc1_main(llvm::ArrayRef<char const*>, char const*, void*) (/usr/lib/llvm-18/bin/clang+0x1442e)
+#33 0x0000589deda6d894 (/usr/lib/llvm-18/bin/clang+0x11894)
+#34 0x00007480b9484972 (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x2633972)
+#35 0x00007480b0535f77 llvm::CrashRecoveryContext::RunSafely(llvm::function_ref<void ()>) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xceff77)
+#36 0x00007480b9484237 clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x2633237)
+#37 0x00007480b944c518 clang::driver::Compilation::ExecuteCommand(clang::driver::Command const&, clang::driver::Command const*&, bool) const (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x25fb518)
+#38 0x00007480b944c77f clang::driver::Compilation::ExecuteJobs(clang::driver::JobList const&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&, bool) const (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x25fb77f)
+#39 0x00007480b9468c20 clang::driver::Driver::ExecuteCompilation(clang::driver::Compilation&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&) (/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x2617c20)
+#40 0x0000589deda6d1ec clang_main(int, char**, llvm::ToolContext const&) (/usr/lib/llvm-18/bin/clang+0x111ec)
+#41 0x0000589deda7a383 main (/usr/lib/llvm-18/bin/clang+0x1e383)
+#42 0x00007480af3da1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#43 0x00007480af3da28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#44 0x0000589deda6a255 _start (/usr/lib/llvm-18/bin/clang+0xe255)
+clang: error: clang frontend command failed with exit code 134 (use -v to see invocation)
+Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: bpf
+Thread model: posix
+InstalledDir: /usr/lib/llvm-18/bin
+clang: note: diagnostic msg: Error generating preprocessed source(s) - no preprocessable inputs.
