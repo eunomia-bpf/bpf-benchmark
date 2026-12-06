@@ -28,11 +28,14 @@ private noncomputable def parts : Parts := by
     let loop ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerConfigLdpLabel2c.landed)) none) ``CC.Stmt.Sloop 2
     let seq ← peel loop[0]! ``CC.Stmt.Ssequence 2
     let choice ← peel seq[1]! ``CC.Stmt.Sifthenelse 3
-    let elseSeq ← peel choice[2]! ``CC.Stmt.Ssequence 2
+    let forward ← peel choice[2]! ``CC.Stmt.Sloop 2
+    let forwardSeq ← peel forward[0]! ``CC.Stmt.Ssequence 2
+    let suffix ← peel forwardSeq[1]! ``CC.Stmt.Ssequence 2
+    let elseSeq ← peel forwardSeq[0]! ``CC.Stmt.Ssequence 2
     let call ← peel elseSeq[0]! ``CC.Stmt.Scall 3
     let decision ← peel elseSeq[1]! ``CC.Stmt.Sifthenelse 3
     Lean.Elab.Tactic.closeMainGoal `actual_jcc_parts
-      (← Lean.Meta.mkAppM ``Parts.mk #[loop[0]!,seq[0]!,seq[1]!,elseSeq[0]!,elseSeq[1]!,decision[1]!,call[2]!,choice[0]!,choice[1]!])
+      (← Lean.Meta.mkAppM ``Parts.mk #[loop[0]!,seq[0]!,seq[1]!,elseSeq[0]!,elseSeq[1]!,suffix[0]!,call[2]!,choice[0]!,choice[1]!])
 private def cache (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
   Lean.Elab.Tactic.closeMainGoal `actual_jcc_part (← Lean.Meta.withTransparency .all (Lean.Meta.whnf term))
@@ -52,10 +55,12 @@ theorem source : Arm64CiliumCallerConfigLdpLabel2c.landed = .Sloop body .Sbreak 
 noncomputable def conditionType : CC.Ty :=
   .Tfunction [CC.tulong,CC.tptr CC.tuchar,CC.tptr CC.tuchar,CC.tptr CC.tuchar,CC.tptr CC.tuchar] CC.tint CC.cc_default
 
-theorem choice_source : choice = .Sifthenelse cond thenB (.Ssequence call decision) := rfl
-theorem cond_source : cond = .Ecast (.Etempvar _t'1307 CC.tint) CC.tuchar := rfl
-theorem call_source : call = .Scall (some _t'1306) (.Evar _kprog_arm64_program_condition conditionType) args := rfl
-theorem decision_source : decision = .Sifthenelse (.Etempvar _t'1306 CC.tint) taken .Sskip := rfl
-theorem taken_source : taken = .Sloop (.Sgoto _arm64_l_44) .Sbreak := rfl
+theorem choice_source : choice = .Sifthenelse cond thenB (.Sloop (.Ssequence (.Ssequence call decision)
+    (.Ssequence taken (.Slabel ___a64_sim_jcc_fallthrough_70_forward .Sskip))) .Sbreak) := rfl
+theorem cond_source : cond = .Ecast (.Etempvar _t'1378 CC.tint) CC.tuchar := rfl
+theorem call_source : call = .Scall (some _t'1377) (.Evar _kprog_arm64_program_condition conditionType) args := rfl
+theorem decision_source : decision = .Sifthenelse (.Eunop .Onotbool (.Etempvar _t'1377 CC.tint) CC.tint)
+    (.Sgoto ___a64_sim_jcc_fallthrough_70_forward) .Sskip := rfl
+theorem taken_source : taken = .Sgoto _arm64_l_44 := rfl
 
 end KProgFormal.ClightRefinement.Arm64CiliumCallerConfigLdpJccParts
