@@ -1,0 +1,83 @@
+{
+  "time": "2026-12-06T17:43:27.022073+00:00",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk",
+  "candidate_commit": "82eb8edd11f28227a650f9c2b9b7a4664282dde9",
+  "master_snapshot": "894c62b0b7eb729e04de3c06158ef6606e17eb16",
+  "stage": "pre-frame machine-IR generation",
+  "pass": "Greedy Register Allocator",
+  "function": "trusted_arm64_arm64_sim_xdp",
+  "driver_returncode": 1,
+  "frontend_exit": 134,
+  "address_space_limit_kib": 6291456,
+  "peak_rss_kib": 5893548,
+  "seconds": 3663.865899007,
+  "failure": "out of memory while growing SmallVector live-range bookkeeping containing VNInfo and MachineInstr sets",
+  "exact_instruction": null,
+  "checker_verdict": null,
+  "checker_processed": null,
+  "first_refusal_instruction": null,
+  "completed_B": false,
+  "frame_bytes": null,
+  "canonical_BTF": null,
+  "background_pids": [],
+  "inventory": [
+    {
+      "allocas": 68413,
+      "blocks": 199119,
+      "function": "trusted_arm64_arm64_sim_xdp",
+      "instructions": 1899622,
+      "ir_alloca_bytes": 2161666,
+      "largest_blocks": [
+        {
+          "block": "if.end31820",
+          "instructions": 268583
+        },
+        {
+          "block": "if.end317862.i",
+          "instructions": 154563
+        },
+        {
+          "block": "if.end1378807.i",
+          "instructions": 81839
+        },
+        {
+          "block": "entry",
+          "instructions": 68953
+        },
+        {
+          "block": "codeRepl6.i.i",
+          "instructions": 61834
+        }
+      ]
+    },
+    {
+      "allocas": 364,
+      "blocks": 120077,
+      "function": "trusted_arm64_arm64_sim_xdp.native_region",
+      "instructions": 788018,
+      "ir_alloca_bytes": 177047,
+      "largest_blocks": [
+        {
+          "block": "newFuncRoot",
+          "instructions": 47413
+        },
+        {
+          "block": "codeRepl2",
+          "instructions": 41372
+        },
+        {
+          "block": "if.end1621197",
+          "instructions": 20555
+        },
+        {
+          "block": "codeRepl.i",
+          "instructions": 20145
+        },
+        {
+          "block": "if.end1338146",
+          "instructions": 360
+        }
+      ]
+    }
+  ]
+}
