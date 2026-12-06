@@ -1,0 +1,62 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "source_commit": "033edd3f0a3fd321bf578cf2fd320fc0c6587b53",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "verdict": "refused",
+  "B_sha256": "497955a10b47c25498ea434f031e42d34ea46ea597a6af00a439afb00344edc3",
+  "log": "/workspaces/kprog-raw/atetframe188/results/atetframe188-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+  "vlog": "/workspaces/kprog-raw/atetframe188/results/atetframe188-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz\trefused\tB55613\tmath between fp pointer and register with unbounded min value is not allowed\tprocessed=20204\tstack=408",
+  "frame": {
+    "frame_bytes": 416,
+    "method": "maximum direct r10 offset in emitted B"
+  },
+  "additional_loads": 1,
+  "instruction": 55613,
+  "BTF_source_at_or_before": {
+    "section": "kprobe/trusted",
+    "instruction": 55497,
+    "file": "/var/tmp/kprog-tmp/atetframe188/candidate-gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-5b41dc7ed1c47b40c357e31736b3ecd1de0f4a987983948445334ab2d36cf311-rx8fk2ij/generated/trusted_arm64.bpf.c",
+    "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X24, ARM64_X23, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 32ULL);",
+    "line": 15528,
+    "column": 2
+  },
+  "native_pc_at_source_line": "0x1544",
+  "B_instructions": [
+    "55605:\ta7 09 00 00 ff ff ff ff\tr9 ^= -0x1",
+    "55606:\t5f 92 00 00 00 00 00 00\tr2 &= r9",
+    "55607:\t57 04 00 00 07 00 00 00\tr4 &= 0x7",
+    "55608:\t67 04 00 00 02 00 00 00\tr4 <<= 0x2",
+    "55609:\t7f 45 00 00 00 00 00 00\tr5 >>= r4",
+    "55610:\t4f 28 00 00 00 00 00 00\tr8 |= r2",
+    "55611:\t67 08 00 00 03 00 00 00\tr8 <<= 0x3",
+    "55612:\t79 a1 18 ff 00 00 00 00\tr1 = *(u64 *)(r10 - 0xe8)",
+    "55613:\t0f 81 00 00 00 00 00 00\tr1 += r8",
+    "55614:\t54 06 00 00 04 00 00 00\tw6 &= 0x4",
+    "55615:\t4c 76 00 00 00 00 00 00\tw6 |= w7",
+    "55616:\ta4 06 00 00 ff ff ff ff\tw6 ^= -0x1",
+    "55617:\t5c 60 00 00 00 00 00 00\tw0 &= w6",
+    "55618:\t79 16 00 00 00 00 00 00\tr6 = *(u64 *)(r1 + 0x0)",
+    "55619:\t57 00 00 00 07 00 00 00\tr0 &= 0x7",
+    "55620:\t67 00 00 00 02 00 00 00\tr0 <<= 0x2",
+    "55621:\t7f 06 00 00 00 00 00 00\tr6 >>= r0"
+  ],
+  "P_instructions": [
+    "1524:\ta90357f6 \tstp\tx22, x21, [sp, #48]",
+    "1528:\ta9044ff4 \tstp\tx20, x19, [sp, #64]",
+    "152c:\t7140045f \tcmp\tw2, #0x1, lsl #12",
+    "1530:\tb9000bff \tstr\twzr, [sp, #8]",
+    "1534:\t54000109 \tb.ls\t1554 <filter_char_buf_equal+0x3c>  // b.plast",
+    "1538:\taa1f03e0 \tmov\tx0, xzr",
+    "153c:\ta9444ff4 \tldp\tx20, x19, [sp, #64]",
+    "1540:\ta94357f6 \tldp\tx22, x21, [sp, #48]",
+    "1544:\ta9425ff8 \tldp\tx24, x23, [sp, #32]",
+    "1548:\ta94167fe \tldp\tx30, x25, [sp, #16]",
+    "154c:\t910143ff \tadd\tsp, sp, #0x50",
+    "1550:\td65f03c0 \tret",
+    "1554:\t12003c49 \tand\tw9, w2, #0xffff",
+    "1558:\t91004008 \tadd\tx8, x0, #0x10",
+    "155c:\t7102413f \tcmp\tw9, #0x90",
+    "1560:\t54000388 \tb.hi\t15d0 <filter_char_buf_equal+0xb8>  // b.pmore",
+    "1564:\t12001c49 \tand\tw9, w2, #0xff"
+  ]
+}
