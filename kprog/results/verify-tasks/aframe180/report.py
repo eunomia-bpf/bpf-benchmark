@@ -19,9 +19,10 @@ for job in jobs:
  out=R/'results'/job['phase'];dest=D/'loads'/job['phase'];dest.mkdir(parents=True,exist_ok=True)
  for p in out.iterdir():
   if p.is_file() and (p.name.endswith(('.json','.log.gz','.vlog.txt'))):(dest/p.name).write_bytes(p.read_bytes())
-now=datetime.datetime.now(datetime.timezone.utc).isoformat();deadline=(datetime.datetime.fromisoformat(b['time'])+datetime.timedelta(minutes=110)).isoformat()
+now=datetime.datetime.now(datetime.timezone.utc).isoformat();deadline=(datetime.datetime.fromtimestamp((R/'generate.pid').stat().st_mtime,datetime.timezone.utc)+datetime.timedelta(minutes=110)).isoformat()
 nextstep=('Read programs.tsv and each returned vlog summary; assign remaining refusals by their first instruction evidence. Do not reload equivalent B. Resolve post-xKDiTz with the reservation owner agenerr12 before scheduling it.' if complete else 'Collect the already launched sweep from /workspaces/kprog-raw/aframe180: inspect generate.rc, driver.log, records.json, jobs.json and results/. The driver compares each B, packages only reserved first loads, validates returned identities, adds verdicts, drops the task worktree and commits the completed receipt. If interrupted, resume existing jobs and claims; never regenerate completed requests or reload retained B.')
 error=(R/'pipeline-error.txt').read_text() if (R/'pipeline-error.txt').exists() else 'No pipeline error recorded. post-xKDiTz is excluded under the existing agenerr12 reservation.'
+summaries=[Path(x['log']).with_name(x['request']+'.vlog.txt').read_text().strip() for x in actual]
 text=f'''Arm64 refused-request refresh aframe180
 
 Snapshot {now}. Generation source and verification-tool source are pinned to landed master {source} (verification source {verify}). Production changes: none. The cohort contains {len(b['selected'])} Tracee requests whose latest indexed verdict is refused and which have no retained acceptance. Tetragon is excluded. post-xKDiTz is excluded under reservation owner agenerr12. The retained census combines aframe161's accepted set and indexed/task acceptances, carrying aframe177's 261/349 baseline. Accepted requests have zero generation or load in this task.
@@ -32,6 +33,8 @@ Two generation workers use CPUs 8-19. The 6 GiB address-space bound applies only
 
 Worktree: {'removed after generation and packaging' if (R/'worktree-removed.txt').exists() else '/var/tmp/kprog-worktrees/kprog-aframe180; automatically removed after generation and packaging or by the 130-minute guard'}. Background PIDs: {pids}. Spark launch and PID output: coordinator/spark-relay/res/aframe180-001.out and aframe180-002.out. Expected output: {R}/gen/*/gen.json, generate.rc, jobs.json, aframe180-*-result.tar.gz, records.json and driver.done. Check the job's phase on Spark under /home/yunwei37/kprog-verify/aframe180. This receipt is a {'completed' if complete else 'pending'} verification snapshot.
 
+Returned checker summaries: {summaries}
+
 Exact next step: {nextstep}
 
 Blockers: {error}
@@ -39,6 +42,6 @@ Blockers: {error}
 (D/'README.md').write_text(text);(D/'result.md').write_text(text);(R/'result.md').write_text(text);C=Path('/workspaces/.agent-state/kprog-lanes/coordinator/cx/aframe180');C.mkdir(parents=True,exist_ok=True);(C/'result.md').write_text(text)
 print('snapshot',len(before),len(after),len(rows),'states',dict(counts),'returned loads',len(actual),flush=True)
 if '--commit' in sys.argv:
- msg=R/'receipt-message.txt';msg.write_text('Record arm64 refused-request refresh verdicts\n' if complete else 'Record arm64 refresh dispatch and transfer checks\n');paths=[str(p.relative_to('/workspaces/repository')) for p in sorted(D.rglob('*')) if p.is_file()]
+ msg=R/'receipt-message.txt';msg.write_text('Record arm64 refused-request refresh verdicts\n' if complete else 'Record arm64 first refusal and lifecycle handoff\n');paths=[str(p.relative_to('/workspaces/repository')) for p in sorted(D.rglob('*')) if p.is_file()]
  with (R/('final-commit.log' if complete else 'launch-commit.log')).open('w') as f:p=subprocess.run(['bash','/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh','aframe180',str(msg),*paths],stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT)
  p.check_returncode();print('receipt committed; see commit log',flush=True)
