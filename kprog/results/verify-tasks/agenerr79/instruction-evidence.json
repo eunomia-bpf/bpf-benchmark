@@ -1,0 +1,346 @@
+{
+  "source_commit": "c7baba6639432c74eb789ecbb550ecc8ee6651bc",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "diagnostic": "/workspaces/kprog-raw/agenerr78/diagnostic/full-state.log.gz",
+  "captured_instruction_visits": 641777,
+  "distinct_instructions": 10133,
+  "hotspots": [
+    {
+      "B": 21486,
+      "visits": 579,
+      "differing": []
+    },
+    {
+      "B": 21487,
+      "visits": 579,
+      "differing": []
+    },
+    {
+      "B": 21488,
+      "visits": 579,
+      "differing": []
+    },
+    {
+      "B": 21489,
+      "visits": 579,
+      "differing": [
+        "R1",
+        "fp-168"
+      ]
+    },
+    {
+      "B": 21490,
+      "visits": 579,
+      "differing": []
+    },
+    {
+      "B": 21491,
+      "visits": 579,
+      "differing": []
+    },
+    {
+      "B": 20636,
+      "visits": 559,
+      "differing": []
+    },
+    {
+      "B": 20637,
+      "visits": 559,
+      "differing": [
+        "R2"
+      ]
+    },
+    {
+      "B": 20638,
+      "visits": 559,
+      "differing": [
+        "R6",
+        "fp-232"
+      ]
+    },
+    {
+      "B": 20634,
+      "visits": 558,
+      "differing": [
+        "R2",
+        "fp-280"
+      ]
+    },
+    {
+      "B": 20635,
+      "visits": 558,
+      "differing": []
+    },
+    {
+      "B": 20770,
+      "visits": 551,
+      "differing": []
+    }
+  ],
+  "regions_128": [
+    {
+      "first_B": 21248,
+      "last_B": 21375,
+      "visits": 32086
+    },
+    {
+      "first_B": 20992,
+      "last_B": 21119,
+      "visits": 27565
+    },
+    {
+      "first_B": 20608,
+      "last_B": 20735,
+      "visits": 26695
+    },
+    {
+      "first_B": 21120,
+      "last_B": 21247,
+      "visits": 24865
+    },
+    {
+      "first_B": 20480,
+      "last_B": 20607,
+      "visits": 20212
+    },
+    {
+      "first_B": 21632,
+      "last_B": 21759,
+      "visits": 19360
+    },
+    {
+      "first_B": 21504,
+      "last_B": 21631,
+      "visits": 19197
+    },
+    {
+      "first_B": 20736,
+      "last_B": 20863,
+      "visits": 17674
+    },
+    {
+      "first_B": 21376,
+      "last_B": 21503,
+      "visits": 16506
+    },
+    {
+      "first_B": 20096,
+      "last_B": 20223,
+      "visits": 15569
+    },
+    {
+      "first_B": 20864,
+      "last_B": 20991,
+      "visits": 11736
+    },
+    {
+      "first_B": 20224,
+      "last_B": 20351,
+      "visits": 10130
+    }
+  ],
+  "target_window": [
+    {
+      "B": 20535,
+      "visits": 214,
+      "instruction": "20535: (56) if w1 != 0x0 goto pc+3",
+      "differing_counts": {}
+    },
+    {
+      "B": 20536,
+      "visits": 214,
+      "instruction": "20536: (79) r1 = *(u64 *)(r10 -224)",
+      "differing_counts": {
+        "R1": 80,
+        "fp-224": 80
+      }
+    },
+    {
+      "B": 20537,
+      "visits": 214,
+      "instruction": "20537: (07) r1 += -4056",
+      "differing_counts": {
+        "R1": 80
+      }
+    },
+    {
+      "B": 20538,
+      "visits": 181,
+      "instruction": "20538: (25) if r1 > 0xffffefff goto pc+20",
+      "differing_counts": {
+        "R1": 80,
+        "R6": 33,
+        "fp-224": 80
+      }
+    },
+    {
+      "B": 20539,
+      "visits": 107,
+      "instruction": "20539: (18) r1 = 0xffff0000c2927930",
+      "differing_counts": {}
+    },
+    {
+      "B": 20540,
+      "visits": 0,
+      "instruction": "not present in captured buffer",
+      "differing_counts": {}
+    },
+    {
+      "B": 20541,
+      "visits": 107,
+      "instruction": "20541: (79) r1 = *(u64 *)(r1 +0)",
+      "differing_counts": {}
+    },
+    {
+      "B": 20542,
+      "visits": 107,
+      "instruction": "20542: (55) if r1 != 0x0 goto pc+16",
+      "differing_counts": {}
+    },
+    {
+      "B": 20543,
+      "visits": 107,
+      "instruction": "20543: (61) r7 = *(u32 *)(r10 -72)",
+      "differing_counts": {}
+    },
+    {
+      "B": 20544,
+      "visits": 107,
+      "instruction": "20544: (54) w7 &= 255",
+      "differing_counts": {}
+    },
+    {
+      "B": 20545,
+      "visits": 107,
+      "instruction": "20545: (16) if w7 == 0x1 goto pc+0",
+      "differing_counts": {}
+    },
+    {
+      "B": 20546,
+      "visits": 107,
+      "instruction": "20546: (07) r6 += 8",
+      "differing_counts": {}
+    },
+    {
+      "B": 20547,
+      "visits": 107,
+      "instruction": "20547: (bf) r1 = r10",
+      "differing_counts": {}
+    },
+    {
+      "B": 20548,
+      "visits": 107,
+      "instruction": "20548: (07) r1 += -8",
+      "differing_counts": {}
+    },
+    {
+      "B": 20549,
+      "visits": 106,
+      "instruction": "20549: (b7) r2 = 8",
+      "differing_counts": {}
+    },
+    {
+      "B": 20550,
+      "visits": 106,
+      "instruction": "20550: (bf) r3 = r6",
+      "differing_counts": {
+        "R3": 80,
+        "R6": 80
+      }
+    },
+    {
+      "B": 20551,
+      "visits": 106,
+      "instruction": "20551: (85) call bpf_probe_read_kernel#113",
+      "differing_counts": {}
+    },
+    {
+      "B": 20552,
+      "visits": 106,
+      "instruction": "20552: (b4) w1 = 1",
+      "differing_counts": {}
+    },
+    {
+      "B": 20553,
+      "visits": 106,
+      "instruction": "20553: (63) *(u32 *)(r10 -288) = r1",
+      "differing_counts": {
+        "fp-288": 2
+      }
+    },
+    {
+      "B": 20554,
+      "visits": 106,
+      "instruction": "20554: (16) if w7 == 0x1 goto pc+2",
+      "differing_counts": {}
+    },
+    {
+      "B": 20555,
+      "visits": 106,
+      "instruction": "20555: (b4) w1 = 0",
+      "differing_counts": {}
+    },
+    {
+      "B": 20556,
+      "visits": 106,
+      "instruction": "20556: (63) *(u32 *)(r10 -288) = r1",
+      "differing_counts": {
+        "fp-288": 2
+      }
+    },
+    {
+      "B": 20557,
+      "visits": 106,
+      "instruction": "20557: (79) r1 = *(u64 *)(r10 -8)",
+      "differing_counts": {}
+    },
+    {
+      "B": 20558,
+      "visits": 106,
+      "instruction": "20558: (7b) *(u64 *)(r10 -272) = r1",
+      "differing_counts": {
+        "R1": 80,
+        "fp-272": 80
+      }
+    }
+  ],
+  "comparison_mapping": [
+    {
+      "B": 20635,
+      "file": "/var/tmp/kprog-tmp/agenerr76/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-109a2174fd4ffbd3b116be208837d0f1fc3b8c0a27a156a9aa917d3ff24a9f23-mfbzvocx/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "line": 47151,
+      "col": 2,
+      "source_line_matches": true,
+      "P": "/* 0x3ab0: strb wzr, [x8, x15] */"
+    },
+    {
+      "B": 20639,
+      "file": "/var/tmp/kprog-tmp/agenerr76/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-109a2174fd4ffbd3b116be208837d0f1fc3b8c0a27a156a9aa917d3ff24a9f23-mfbzvocx/generated/trusted_arm64.bpf.c",
+      "text": "\t\tasm volatile(\"%0 ^= 0\" : \"+r\"(__a64_join_lhs));",
+      "line": 47170,
+      "col": 3,
+      "source_line_matches": true,
+      "P": "/* 0x3ab4: cmp w13, #0x2 */"
+    },
+    {
+      "B": 20642,
+      "file": "/var/tmp/kprog-tmp/agenerr76/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-109a2174fd4ffbd3b116be208837d0f1fc3b8c0a27a156a9aa917d3ff24a9f23-mfbzvocx/generated/trusted_arm64.bpf.c",
+      "text": "\t\tKPROG_ARM64_EXEC_ARITH_COMPARE(KPROG_ARM64_ARITH_FAMILY_SUB,",
+      "line": 47172,
+      "col": 3,
+      "source_line_matches": true,
+      "P": "/* 0x3ab4: cmp w13, #0x2 */"
+    },
+    {
+      "B": 20645,
+      "file": "/var/tmp/kprog-tmp/agenerr76/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-109a2174fd4ffbd3b116be208837d0f1fc3b8c0a27a156a9aa917d3ff24a9f23-mfbzvocx/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_A64_JCC(ARM64_COND_LT, 0x3ab8, 0x4c78, arm64_l_4c78);",
+      "line": 47187,
+      "col": 2,
+      "source_line_matches": true,
+      "P": "/* 0x3ab8: b.lt 4c78 <trace_ret_vfs_writev_tail+0x4c78> */"
+    }
+  ],
+  "server_pid_214211": "absent after completed postprocessing"
+}
