@@ -11,7 +11,7 @@ open Arm64ClobberVectorsComplete (Invariant stage updated)
 open Arm64MemsetClobberVectors (declaration)
 
 /-- The actual source declaration chooses its real native vector and half. -/
-def target (returned : Reference.AArch64.State) (i : Fin 64) : BitVec 64 :=
+noncomputable def target (returned : Reference.AArch64.State) (i : Fin 64) : BitVec 64 :=
   (Reference.AArch64.readVector returned (declaration i).index).extractLsb' (if (declaration i).high then 64 else 0) 64
 
 theorem halves (returned : Reference.AArch64.State) (j : Fin 32) :

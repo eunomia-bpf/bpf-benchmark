@@ -11,9 +11,9 @@ not the earlier memcpy R1/width1 arguments. Each half has offset0 or8. -/
 def arguments (entry : CC.Block) (extra : BitVec 64) : List CC.Val :=
   [.Vptr entry 0,.Vlong 19,.Vlong 255,.Vint 255,.Vlong 0,.Vlong extra,.Vint 8]
 
-private def undefTemps : CC.TempEnv := CC.createUndefTemps reader.fn_temps
+private noncomputable def undefTemps : CC.TempEnv := CC.createUndefTemps reader.fn_temps
 
-def initialTemps (entry : CC.Block) (extra : BitVec 64) : CC.TempEnv :=
+noncomputable def initialTemps (entry : CC.Block) (extra : BitVec 64) : CC.TempEnv :=
   (((((((undefTemps.set Arm64Program._entry (.Vptr entry 0)).set Arm64Program._base (.Vlong 19)).set
     Arm64Program._index (.Vlong 255)).set Arm64Program._aux (.Vint 255)).set
     Arm64Program._imm (.Vlong 0)).set Arm64Program._extra (.Vlong extra)).set
