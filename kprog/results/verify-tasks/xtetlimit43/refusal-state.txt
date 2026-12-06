@@ -1,0 +1,13 @@
+39253: (0f) r1 += r2                  ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=56) R2=-224
+39254: (b7) r2 = 0                    ; R2=0
+39255: (7b) *(u64 *)(r10 -344) = r2   ; R2=0 R10=fp0 fp-344=0
+39256: (b4) w2 = 0                    ; R2=0
+39257: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()
+39258: (79) r3 = *(u64 *)(r10 -16)    ; R3=0x690069996969660 R10=fp0 fp-16=0x690069996969660
+39259: (74) w3 >>= 28                 ; R3=9
+39260: (bc) w4 = w3                   ; R3=9 R4=9
+39261: (04) w4 += -1                  ; R4=8
+39262: (26) if w4 > 0x8 goto pc+3     ; R4=8
+BPF program is too large. Processed 16777217 insn
+verification time 32055023 usec
+stack depth 504
