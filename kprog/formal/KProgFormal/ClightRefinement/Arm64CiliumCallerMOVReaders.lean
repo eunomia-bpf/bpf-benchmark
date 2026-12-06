@@ -121,18 +121,18 @@ private noncomputable def outer (k : CC.Cont) : CC.Cont :=
   | .Sloop body increment => .Kloop1 body increment k
   | _ => k
 private noncomputable def pointerTemps (le : CC.TempEnv) (ctx : CC.Block) (ofs : CC.Integers.Ptrofs) : CC.TempEnv :=
-  (Arm64CiliumCallerMOVPrefix.temps le).set _t'625 (.Vptr ctx ofs)
+  (Arm64CiliumCallerMOVPrefix.temps le).set _t'621 (.Vptr ctx ofs)
 noncomputable def temps (le : CC.TempEnv) (ctx : CC.Block) (ofs : CC.Integers.Ptrofs) : CC.TempEnv :=
-  (pointerTemps le ctx ofs).set _t'626 (.Vint 1)
+  (pointerTemps le ctx ofs).set _t'622 (.Vint 1)
 private noncomputable def tagCont (e : CC.Env) (le : CC.TempEnv) (ctx : CC.Block)
     (ofs : CC.Integers.Ptrofs) (k : CC.Cont) : CC.Cont :=
-  .Kcall (some _t'626) procedure e (pointerTemps le ctx ofs) (.Kseq writerCall (outer k))
+  .Kcall (some _t'622) procedure e (pointerTemps le ctx ofs) (.Kseq writerCall (outer k))
 noncomputable def continuation (e : CC.Env) (le : CC.TempEnv) (ctx : CC.Block)
     (ofs : CC.Integers.Ptrofs) (k : CC.Cont) : CC.Cont :=
   .Kcall none procedure e (temps le ctx ofs) (outer k)
 private theorem pointer_cont (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) :
     Arm64CiliumCallerMOVPrefix.continuation e le k =
-      .Kcall (some _t'625) procedure e (Arm64CiliumCallerMOVPrefix.temps le)
+      .Kcall (some _t'621) procedure e (Arm64CiliumCallerMOVPrefix.temps le)
         (.Kseq tagCall (.Kseq writerCall (outer k))) := rfl
 
 private theorem pointer_return (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
@@ -194,10 +194,10 @@ private theorem writer_ready (world : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (
   · apply CC.doEvalExpr_sound
     simp only [CC.doEvalExpr,CC.lvalOfVar,hidden,symbol]
     rfl
-  · have pointerSaved : (temps le ctx ofs).get _t'625 = some (.Vptr ctx ofs) := by
+  · have pointerSaved : (temps le ctx ofs).get _t'621 = some (.Vptr ctx ofs) := by
       unfold temps pointerTemps
       rw [CC.PTree.gso _ _ _ _ (by decide),CC.PTree.gss]
-    have tagSaved : (temps le ctx ofs).get _t'626 = some (.Vint 1) := by
+    have tagSaved : (temps le ctx ofs).get _t'622 = some (.Vint 1) := by
       unfold temps
       exact CC.PTree.gss _ _ _
     apply CC.doEvalExprlist_sound
