@@ -1,9 +1,7 @@
-Tracee post-LSEu4v: before 0/1 accepted; after on landed source 0/1 accepted. Candidate verdict pending. Recorded x86 baseline 299/385; whole-application totals remain with the census.
-
-Commits: 5131cb7012 reconstructs saved 73e8f7449c and f47f805798; ed14c6af61 proves the native clamp along predecessor paths; cb8811f95a checks cross-function direct entries. All are unlanded while generation runs. Four focused tests pass. Rendered numeric word-copy loops increase from two to three; P0x419f's ordinary backedge is replaced by the existing counted lowering. Ordered native memory accesses, recovered faults, arithmetic, flags, and residual tails are preserved.
-
-Retained B at f47f805798 remains refused at B202006, processed 16777217, caller 504 B, rounded chain 512 B. Its indexed verdict remains unchanged; it has no new load. The current candidate has not reached frame analysis, bsame comparison, claim, or load.
-
+Tracee post-LSEu4v: before 0/1 accepted; after on landed source 0/1 accepted. Recorded x86 baseline 299/385; whole-application totals belong to the census.
+Candidate cb8811f95a proves an existing native length clamp along predecessor paths, following source reconstruction 5131cb7012 of saved 73e8f7449c and f47f805798. Source memory order, recovered faults, scalar operations, and residual tails are preserved. Four focused tests pass. Rendering changes word-copy numeric iterators from two to three and removes native P0x419f's ordinary backedge.
+Outcome: changed B refused; one load; indexed. Candidate verdict: refused. Error: none. Frames: {'object': '/workspaces/kprog-raw/xlsframe100/gen2/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o', 'frames': {'.text': {'bytes': 0, 'rounded': 0}, 'kprobe/trusted': {'bytes': 504, 'rounded': 512}}, 'rounded_chain': 512}. Production landing: False.
+Retained B at f47f805798 remains refused at B202006, processed 16777217, caller 504 B, rounded chain 512 B. Its indexed verdict is unchanged. Counters and state text are distinct retained diagnostic runs of that B. No old B is reloaded.
 Grouped diagnostics retain B at f47f805798 and its indexed refusal. The full aggregate counters are from xlsframe99; the rotating state suffix is from xlsframe98, a separate diagnostic of the same B. Their visits are not aligned chronologically. The aggregate has four unassigned visits beyond the request's reported processing count.
 
 Native CFG grouping resolves 14,619,314 of 16,777,221 aggregate visits; 2,157,907 visits retain unresolved BTF attribution. There are 3,191 native basic blocks, 73 native natural loops, and 126 native calls. Call regions form a disjoint partition by nearest dominating native call block. Three regions use the bufs map:
@@ -39,11 +37,6 @@ Four focused checks pass, including rendered copy differential execution, a harm
 
 validate_evidence.py checks counter conservation, the disjoint native call-region partition, all recorded lowered CFG backedges including fallthrough edges, and exact processed-call/safe accounting for all 44 sampled numeric loops. Its checks pass.
 
-
-Background: pipeline PID 362544, generation PID 362550; generation started 2026-12-06T20:59:52Z. Expected generation finish about 21:15Z, then frame analysis, comparison and one indexed changed-B load if permitted. The limit of 6 GB applies only to generation. The pipeline owns /var/tmp/kprog-worktrees/kprog-xlsframe100 and will land and remove it on an acceptance gain, or save/drop it on refusal or failure. No session waits for it. The earlier incomplete generation was stopped before any B verdict to add the cross-function entry check; its logs and stop receipt remain under attempt1-* and generation-attempt1-stop.json, and its compiler scratch was replaced.
-
-Expected output: /workspaces/kprog-raw/xlsframe100/pipeline-status.json, generate.exit, frames.log, bsame.log, claim.log, summary.log, land.log or drop.log, receipt-final.log, and result.md. gen2 is a symlink to the sole generation directory gen. Verification logs stay under verdicts/.
-
-Exact next step: let the active pipeline complete its already-dispatched generation, frame check, bsame comparison, indexed claim, first permitted changed-B load, and conditional landing/save-drop. Read its final pipeline-status.json and result.md when output exists; do not start a competing generation or load. If the pipeline ends with a new refusal, inspect that B's first instruction against P using saved candidate cb8811f95a; keep the f47f805798 refusal and every retained acceptance. If it stops before a verdict, continue from the first missing stage using the retained artifacts and existing claim. If the host restarts, restore cb8811f95a from the object store in a fresh wt.sh task worktree and resume the missing stage.
-
-Blockers: candidate generation is in progress; no landed acceptance gain yet. Generation is the only outstanding job stage at this receipt. Raw evidence: /workspaces/kprog-raw/xlsframe100.
+Exact next step: Read pipeline-status.json, frames.log, bsame.log, claim.log and summary.log. If there is a new refusal, inspect its first instruction against native P using candidate cb8811f95a. Keep all earlier indexed verdicts. Continue only this still-refused request; compare the next B before a claim and load only a newly reserved B once.
+Blockers: no landed acceptance gain.
+Background: this pipeline has finished; no task job remains. Raw evidence: /workspaces/kprog-raw/xlsframe100.
