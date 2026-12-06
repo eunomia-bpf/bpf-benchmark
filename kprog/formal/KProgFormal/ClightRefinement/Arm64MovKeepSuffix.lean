@@ -127,10 +127,10 @@ theorem read_call (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (entry : CC.Block)
 
 /-- The real zero-register read returns zero without touching any memory. -/
 theorem read_zr (world : CC.CGenv) (entry : CC.Val) (m : CC.Mem) (k : CC.Cont) :
-    InternalRun world 56 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
+    InternalRun world 58 (.Callstate (.Internal Arm64Program.f_kprog_arm64_program_read)
       [entry, .Vlong 31] k m) (.Returnstate (.Vlong 0) (CC.callCont k) m) := by
   run_tac do
-    for _ in [:56] do
+    for _ in [:58] do
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply InternalRun.step))
       Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
@@ -449,7 +449,7 @@ theorem zr_writer_call (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
     (himm : le.get Arm64Program._imm = some (.Vlong (imm.setWidth 64)))
     (haux : le.get Arm64Program._aux = some (.Vint (aux column)))
     (hwidth : le.get Arm64Program.___a64_l_width = some (Arm64RegisterWrite.width narrow)) :
-    InternalRun ge 88
+    InternalRun ge 90
       (.State Arm64Nop.handler Dispatch.Keep.branch Dispatch.continuation e le m)
       (.Callstate (.Internal Arm64RegisterWrite.procedure)
         [.Vptr entry 0, .Vlong 31, .Vlong (merge 0 imm column), Arm64RegisterWrite.width narrow]
