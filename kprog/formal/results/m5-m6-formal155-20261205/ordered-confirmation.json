@@ -1,0 +1,81 @@
+{
+  "recorded_at": "2026-12-06T00:02:22.868106+00:00",
+  "driver_pid": 142129,
+  "command": "bash /workspaces/kprog-raw/formal155/confirm155c.sh",
+  "order": [
+    "closure155c",
+    "full155",
+    "check155"
+  ],
+  "checks": {
+    "closure155": {
+      "exit_status": 1,
+      "first_error": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffsetNumeric.lean:68:103: Type mismatch",
+      "log": "/workspaces/kprog-raw/formal155/closure155.log"
+    },
+    "closure155b": {
+      "exit_status": 1,
+      "first_error": "error: KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord19.lean:68:69: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached",
+      "log": "/workspaces/kprog-raw/formal155/closure155b.log"
+    },
+    "confirm155": {
+      "exit_status": 1,
+      "first_error": null,
+      "log": null
+    },
+    "confirm155b": {
+      "exit_status": 1,
+      "first_error": null,
+      "log": null
+    },
+    "focus": {
+      "exit_status": 0,
+      "first_error": null,
+      "log": "/workspaces/kprog-raw/formal155/focus.log"
+    },
+    "inspect-numeric": {
+      "exit_status": 0,
+      "first_error": null,
+      "log": "/workspaces/kprog-raw/formal155/inspect-numeric.log"
+    },
+    "inspect-word": {
+      "exit_status": 0,
+      "first_error": null,
+      "log": "/workspaces/kprog-raw/formal155/inspect-word.log"
+    },
+    "inspect": {
+      "exit_status": 0,
+      "first_error": null,
+      "log": "/workspaces/kprog-raw/formal155/inspect.log"
+    },
+    "inspect2": {
+      "exit_status": 0,
+      "first_error": null,
+      "log": "/workspaces/kprog-raw/formal155/inspect2.log"
+    },
+    "numeric": {
+      "exit_status": 0,
+      "first_error": null,
+      "log": "/workspaces/kprog-raw/formal155/numeric.log"
+    },
+    "word": {
+      "exit_status": 0,
+      "first_error": null,
+      "log": "/workspaces/kprog-raw/formal155/word.log"
+    },
+    "closure155c": {
+      "exit_status": null,
+      "first_error": null
+    },
+    "full155": {
+      "exit_status": null,
+      "first_error": null
+    },
+    "check155": {
+      "exit_status": null,
+      "first_error": null
+    }
+  },
+  "expected_finish": "Closure usually finishes within several minutes; full build and make check follow only on success.",
+  "raw": "/workspaces/kprog-raw/formal155"
+}
