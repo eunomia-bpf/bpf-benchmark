@@ -1,0 +1,25 @@
+{
+  "source_commit": "48977f26ce88d645d6e813a182d791ab2573e326",
+  "verify_commit": "48977f26ce88d645d6e813a182d791ab2573e326",
+  "request": "post-fg2gAp",
+  "verdict": "refused",
+  "B": 273879,
+  "P": "0x43c1",
+  "native_instruction": "test BYTE PTR [rsp+0x20],0x4",
+  "processed": 16777217,
+  "limit": 16777216,
+  "frame_bytes": 504,
+  "max_states_per_instruction": 23,
+  "total_states": 1263116,
+  "peak_states": 2841,
+  "BTF_line": 13421,
+  "operation": "X86_OP_TEST_MEM_IMM",
+  "private_word_offset": -264,
+  "other_request": {
+    "request": "post-vGBOlO",
+    "status": "retained-index-after-load",
+    "verdict": "refused"
+  },
+  "log": "/workspaces/kprog-raw/copyhelper144/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "note": "The last processed instruction belongs to the private-byte TEST tag dispatch. This location alone does not identify the greatest contributor to total checker states."
+}
