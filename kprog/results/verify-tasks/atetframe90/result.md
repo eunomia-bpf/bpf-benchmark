@@ -1,0 +1,9 @@
+Receipt records the candidate load's guest OOM; no production changes landed.
+Unlanded candidates: 7cf357def8 Carry configured arm64 source map intervals through calls and spills; 368bac493d Preserve masked arm64 word-copy induction with a bounded iterator; 5bf92eb910 Compose word-copy regions with existing arm64 induction lowering.
+Tetragon post-JJoagQ: 0/1 accepted -> 0/1. Other fourteen requests untouched; other applications unchanged; no census refresh.
+Generation at 5bf92eb910 completed; bsame reports different. Existing claim belongs to atetframe88, key f66e2f0da60a19b67ef46904f08548bb8129c6d1d6201c3bc0b081b2ea155992.
+One prior load ended load-error / exit -9. Guest log identifies OOM killing verify-b at 6.715422 s in a 4G guest. No new semantic refusal, processed count or instruction mapping exists. Existing refusal at 21c6bd440b remains B262946 / P0x1a04, processed 16,777,217.
+Verify source: c65d03ba6587a59916d4e33853e8757c12664b10. This session ran zero generations, claims or loads; lookup reports match=false. No index add was made for load-error.
+Saved and removed atetframe86: /workspaces/kprog-raw/worktrees-saved/kprog-atetframe86-20261206T033742Z. All generated B and original run data remain under /workspaces/kprog-raw/atetframe86/recovery88/.
+Exact next step: reconcile the unresolved atetframe88 claim with the retained OOM evidence before assigning further loading; use the retained object for its first semantic verdict in an adequately sized guest, outside generation limits. Restore candidate commits in a fresh wt.sh worktree when needed. On gain land with freeze evidence, then process the other fourteen; on refusal record its P mapping and save/drop.
+Blocker: missing semantic verdict after guest memory failure. Generation 414075 and pipeline 414502 exited. Predecessor HTTP server 423934 remains active; this session did not start or stop it. No pending generation/load job or expected finish.

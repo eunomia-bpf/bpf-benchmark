@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/atetframe86/recovery88/pipeline.py", line 59, in <module>
+    collected=run(['python3',R/'collect.py']);R.joinpath('collect.log').write_text(collected.stdout+collected.stderr);assert collected.returncode==0,collected.stderr[-1200:]
+                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Traceback (most recent call last):
+  File "/workspaces/kprog-raw/atetframe86/recovery88/collect.py", line 14, in <module>
+    p=out/(key+'.json');v=json.loads(p.read_text());assert v['status'] in ('accepted','refused'),v
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'key': 'arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ', 'app': 'tetragon', 'entry': 'generic_retkprobe_filter_arg', 'rc': -9, 'status': 'load-error'}
+
