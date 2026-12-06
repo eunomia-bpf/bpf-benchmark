@@ -6,9 +6,10 @@ Restored the e15887d196 ordered byte-release route. Each tag update uses one pac
 Read predecessor complete.json once: 47d5384cb9 measured 600 B, 258058 instructions, 3664 accesses below fp-512; no claim or load. Its captured ordered MIR contains 72 objects totaling 600 B; e15887d196 contains 60 totaling 504 B. The increase consists of 12 unnamed 8 B objects. predecessor-frame-objects.json names every MIR object by id, size, reference count and first reference. The candidate removes the separate endpoint temporaries in the tag update.
 
 Named counts: Tetragon 0/1 -> 0/1; BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tracee 0/0 -> 0/0. Application totals belong to the coordinator census.
-Pipeline state: complete.
+Pipeline state: needs-continuation.
 Generated frame 600 B; instructions 234657; accesses below fp-512 1805.
 Worktree outcome: drop; landing hash: none.
+Pipeline error: /workspaces/kprog-raw/atetframe220/pipeline.error.
 
 Raw outputs: /workspaces/kprog-raw/atetframe220.
 Active processes: driver PID 397399.
