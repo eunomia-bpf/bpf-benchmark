@@ -41,6 +41,21 @@ theorem leave (e : CC.Env) (le : CC.TempEnv) (cell word target : CC.Block) (k : 
   rfl
 
 /-- Compose the actual tag6 pointer resolution and fault-flag assignment. -/
+private theorem double_not (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (answer : BitVec 64)
+    (read : le.get _t'625 = some (CC.Val.Vlong answer)) :
+    CC.doEvalExpr ge e le m
+      (.Eunop .Onotbool (.Eunop .Onotbool (.Etempvar _t'625 CC.tulong) CC.tint) CC.tint) =
+      some (CC.Val.Vint (if answer = (0#64) then 0 else 1)) := by
+  by_cases zero : answer = (0#64)
+  all_goals simp [CC.doEvalExpr,read,CC.typeof,CC.typeconv,CC.removeAttributes,CC.tattr,CC.tulong,CC.tint,
+    CC.Cop.semUnaryOperation,CC.Cop.semNotbool,CC.Cop.boolVal,CC.Cop.classifyBool,
+    CC.Val.ofBool,CC.Val.Vtrue,CC.Val.Vfalse,CC.Integers.Int64.eq,CC.Integers.Int64.zero,
+    CC.Integers.Int.eq,CC.Integers.Int.zero,CC.Integers.Int.one,CC.Integers.MI.one,CC.Integers.MI.eq,CC.Integers.MI.zero,zero]
+
+/-- Interpret both zero and nonzero actual scalar outcomes of the kind6 call.
+The returned heap is arbitrary and remains the reached heap; the original
+callee trace is retained by execute below. -/
+
 theorem execute (e : CC.Env) (memory : CC.Mem) (table cell word target : CC.Block)
     (binding : e.get ___a64_cells = some (table,CC.tarray (CC.tptr (CC.Ty.Tunion _arm64_sim_gpr CC.noattr)) 31))
     (slot : CC.Mem.load .Mint64 memory table 64 = some (CC.Val.Vptr word 0))

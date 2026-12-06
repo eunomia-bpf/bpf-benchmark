@@ -112,6 +112,97 @@ private theorem initial_tag (le : CC.TempEnv) (cell : CC.Block) :
   CC.PTree.gss _ _ _
 
 /-- The actual tag6 branch resolves X8's pointer on the reached memory. -/
+private noncomputable abbrev tagExpr : CC.Expr := .Etempvar ___a64_fault_tag__1 CC.tuchar
+
+private theorem bool_byte (m : CC.Mem) :
+    CC.Cop.boolVal (CC.Val.Vint 0) CC.tuchar m = some false ∧
+    CC.Cop.boolVal (CC.Val.Vint 1) CC.tuchar m = some true := ⟨rfl,rfl⟩
+
+private theorem bool_int (m : CC.Mem) :
+    CC.Cop.boolVal (CC.Val.Vint 0) CC.tint m = some false ∧
+    CC.Cop.boolVal (CC.Val.Vint 1) CC.tint m = some true := ⟨rfl,rfl⟩
+
+private theorem bool_int_literal (m : CC.Mem) :
+    CC.Cop.boolVal (CC.Val.Vint (CC.Integers.Int.repr 0)) CC.tint m = some false ∧
+    CC.Cop.boolVal (CC.Val.Vint (CC.Integers.Int.repr 1)) CC.tint m = some true := ⟨rfl,rfl⟩
+
+private theorem eq0 (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
+    (tag : le.get ___a64_fault_tag__1 = some (CC.Val.Vint 6)) :
+    CC.doEvalExpr ge e le m (.Ebinop .Oeq tagExpr (.Econst_int (CC.Integers.Int.repr 0) CC.tuint) CC.tint) = some (CC.Val.Vint 0) := by
+  simp only [tagExpr,CC.doEvalExpr,tag]; rfl
+
+private theorem eq1 (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
+    (tag : le.get ___a64_fault_tag__1 = some (CC.Val.Vint 6)) :
+    CC.doEvalExpr ge e le m (.Ecast (.Ebinop .Oeq tagExpr (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint) CC.tbool) = some (CC.Val.Vint 0) := by
+  simp only [tagExpr,CC.doEvalExpr,tag]; rfl
+
+private theorem frame13607 (le : CC.TempEnv) (value : CC.Val) :
+    (le.set _t'13607 value).get ___a64_fault_tag__1 = le.get ___a64_fault_tag__1 ∧
+    (le.set _t'13607 value).get ___a64_fault_result__1 = le.get ___a64_fault_result__1 := by
+  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13607 ≠ ___a64_fault_tag__1),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'13607 ≠ ___a64_fault_result__1)⟩
+
+private theorem frame626 (le : CC.TempEnv) (value : CC.Val) :
+    (le.set _t'626 value).get ___a64_fault_tag__1 = le.get ___a64_fault_tag__1 ∧
+    (le.set _t'626 value).get ___a64_fault_result__1 = le.get ___a64_fault_result__1 := by
+  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'626 ≠ ___a64_fault_tag__1),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'626 ≠ ___a64_fault_result__1)⟩
+
+private theorem frame627 (le : CC.TempEnv) (value : CC.Val) :
+    (le.set _t'627 value).get ___a64_fault_tag__1 = le.get ___a64_fault_tag__1 ∧
+    (le.set _t'627 value).get ___a64_fault_result__1 = le.get ___a64_fault_result__1 := by
+  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'627 ≠ ___a64_fault_tag__1),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'627 ≠ ___a64_fault_result__1)⟩
+
+private theorem frame628 (le : CC.TempEnv) (value : CC.Val) :
+    (le.set _t'628 value).get ___a64_fault_tag__1 = le.get ___a64_fault_tag__1 ∧
+    (le.set _t'628 value).get ___a64_fault_result__1 = le.get ___a64_fault_result__1 := by
+  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'628 ≠ ___a64_fault_tag__1),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'628 ≠ ___a64_fault_result__1)⟩
+
+private theorem frame629 (le : CC.TempEnv) (value : CC.Val) :
+    (le.set _t'629 value).get ___a64_fault_tag__1 = le.get ___a64_fault_tag__1 ∧
+    (le.set _t'629 value).get ___a64_fault_result__1 = le.get ___a64_fault_result__1 := by
+  exact ⟨CC.PTree.gso _ _ _ _ (by decide +kernel : _t'629 ≠ ___a64_fault_tag__1),
+    CC.PTree.gso _ _ _ _ (by decide +kernel : _t'629 ≠ ___a64_fault_result__1)⟩
+
+private theorem initial_fault (le : CC.TempEnv) (cell : CC.Block) :
+    (Arm64CiliumCallerConfigBytePrefix.resultEnv le cell).get ___a64_fault_result__1 = some (CC.Val.Vint 0) := by
+  simp (disch := decide +kernel) only [Arm64CiliumCallerConfigBytePrefix.resultEnv, CC.PTree.gss, CC.PTree.gso]
+
+private theorem neq4 (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
+    (tag : le.get ___a64_fault_tag__1 = some (CC.Val.Vint 6)) :
+    CC.doEvalExpr ge e le m (.Ebinop .One tagExpr (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint) = some (CC.Val.Vint 1) := by
+  simp only [tagExpr,CC.doEvalExpr,tag]; rfl
+
+private theorem neq7 (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)
+    (tag : le.get ___a64_fault_tag__1 = some (CC.Val.Vint 6)) :
+    CC.doEvalExpr ge e le m (.Ecast (.Ebinop .One tagExpr (.Econst_int (CC.Integers.Int.repr 7) CC.tuint) CC.tint) CC.tbool) = some (CC.Val.Vint 1) := by
+  simp only [tagExpr,CC.doEvalExpr,tag]; rfl
+
+private theorem not_cast_zero (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (id : CC.Ident)
+    (read : le.get id = some (CC.Val.Vint 0)) :
+    CC.doEvalExpr ge e le m (.Ecast (.Eunop .Onotbool (.Etempvar id CC.tint) CC.tint) CC.tbool) = some (CC.Val.Vint 1) := by
+  simp only [CC.doEvalExpr,read]; rfl
+
+private theorem not_zero (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (id : CC.Ident)
+    (read : le.get id = some (CC.Val.Vint 0)) :
+    CC.doEvalExpr ge e le m (.Eunop .Onotbool (.Etempvar id CC.tint) CC.tint) = some (CC.Val.Vint 1) := by
+  simp only [CC.doEvalExpr,read]; rfl
+
+private theorem unshadowed {args : List CC.Val} {initial heap : CC.Mem} {e : CC.Env} {temps : CC.TempEnv}
+    (entered : CC.FunctionEntry2 ge procedure args initial e temps heap) : e.get _native_lab_entry_input = none := by
+  cases entered with
+  | intro _ _ _ allocated _ =>
+    simpa only [CC.emptyEnv,CC.PTree.gempty] using CC.allocVariables_env_other allocated absent
+
+private theorem xdp_value (e : CC.Env) (memory : CC.Mem) (block : CC.Block)
+    (binding : e.get ___a64_sim_is_xdp = some (block,CC.tuchar))
+    (read : CC.Mem.load .Mint8unsigned memory block 0 = some (CC.Val.Vint 1)) (le : CC.TempEnv) :
+    CC.doEvalExpr ge e le memory (.Evar ___a64_sim_is_xdp CC.tuchar) = some (CC.Val.Vint 1) := by
+  simp only [CC.doEvalExpr,CC.lvalOfVar,binding,ite_true]
+  exact read
+
 theorem execute (e : CC.Env) (memory : CC.Mem) (table cell word target : CC.Block)
     (binding : e.get ___a64_cells = some (table,CC.tarray (CC.tptr (CC.Ty.Tunion _arm64_sim_gpr CC.noattr)) 31))
     (slot : CC.Mem.load .Mint64 memory table 64 = some (CC.Val.Vptr word 0))

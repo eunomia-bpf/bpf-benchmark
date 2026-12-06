@@ -75,6 +75,26 @@ private theorem guard_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
 
 /-- Copy the reached pointer-path fault flag, initialize the actual load temporaries,
 and enter the guarded byte-load body on the same memory. -/
+private theorem bool_int (memory : CC.Mem) :
+    CC.Cop.boolVal (CC.Val.Vint 0) CC.tint memory = some false ∧
+    CC.Cop.boolVal (CC.Val.Vint 1) CC.tint memory = some true := ⟨rfl,rfl⟩
+
+private theorem sequence_next (f : CC.Function) (a b : CC.Stmt) (k : CC.Cont)
+    (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
+    InternalRun ge 1 (.State f (.Ssequence a b) k e le memory)
+      (.State f a (.Kseq b k) e le memory) :=
+  .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
+
+/-- The actual post-provider loop exit copies the derived fault bit and reaches
+EITHER the unchanged byte-load body OR the original fault writer. The returned
+heap is arbitrary in both cases. -/
+
+private theorem skip_next (f : CC.Function) (statement : CC.Stmt) (k : CC.Cont)
+    (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
+    InternalRun ge 1 (.State f .Sskip (.Kseq statement k) e le memory)
+      (.State f statement k e le memory) :=
+  .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
+
 theorem execute (e : CC.Env) (le : CC.TempEnv) (cell word target : CC.Block) (k : CC.Cont)
     (memory : CC.Mem) :
     InternalRun ge 16
