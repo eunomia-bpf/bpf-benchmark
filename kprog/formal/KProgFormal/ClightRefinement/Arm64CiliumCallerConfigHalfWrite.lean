@@ -28,7 +28,7 @@ private noncomputable def parts : Parts := by
     let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerConfigHalfReadHead.rest)) none
     let r1 ← peel original ``CC.Stmt.Ssequence 2
     let r2 ← peel r1[1]! ``CC.Stmt.Ssequence 2
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1519)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1518)) none
     let mut outer := original
     for _ in [:3] do
       let row ← peel outer ``CC.Stmt.Ssequence 2
@@ -62,8 +62,8 @@ noncomputable def resultEnv (le : CC.TempEnv) (tag : CC.Integers.Int) : CC.TempE
   let a := (le.set ___kprog_a64_lt_op__2 (.Vlong 31)).set ___kprog_a64_lt_tag__2
     (.Vlong (CC.Cop.castIntLong .Unsigned tag))
   let b := (a.set ___kprog_a64_lt_width__2 (.Vlong 2)).set ___kprog_a64_lt_preserve__2 (.Vlong 0)
-  let c := (b.set _t'1504 (.Vint 0)).set ___kprog_a64_lt_preserve__2 (.Vlong 0)
-  (((c.set ___a64_load_preserve__2 (.Vlong 0)).set _t'1524 (.Vint 0)).set _t'1525 (.Vint 0))
+  let c := (b.set _t'1490 (.Vint 0)).set ___kprog_a64_lt_preserve__2 (.Vlong 0)
+  (((c.set ___a64_load_preserve__2 (.Vlong 0)).set _t'1510 (.Vint 0)).set _t'1511 (.Vint 0))
 
 /-- The actual width2 preservation test selects the scalar writer for every
 defined load tag, retaining the loaded value and the heap. -/
@@ -109,7 +109,7 @@ theorem call (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
   · rfl
 
 noncomputable def postEnv (le : CC.TempEnv) : CC.TempEnv :=
-  (le.set _t'1526 (.Vlong 0)).set ___a64_l_pp__11 (.Vlong 0)
+  (le.set _t'1512 (.Vlong 0)).set ___a64_l_pp__11 (.Vlong 0)
 
 /-- The original post-writeback test has offset zero for this instruction. -/
 theorem post_run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont)
