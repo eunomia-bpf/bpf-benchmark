@@ -85,10 +85,10 @@ noncomputable def immediate : CC.Stmt := by run_tac cache (← `(parts.immediate
 noncomputable def other : CC.Stmt := by run_tac cache (← `(parts.other))
 
 theorem source : rhsLoop = .Sloop rhsBody .Sbreak ∧ rhsBody = .Ssequence sourceCall choose ∧
-    sourceCall = .Scall (some _t'1349)
+    sourceCall = .Scall (some _t'1337)
       (.Evar _kprog_arm64_alu_source (.Tfunction [CC.tulong] CC.tuchar CC.cc_default))
       [.Econst_int (CC.Integers.Int.repr 6) CC.tuint] ∧
-    choose = .Sifthenelse (.Etempvar _t'1349 CC.tuchar) immediate other ∧
+    choose = .Sifthenelse (.Etempvar _t'1337 CC.tuchar) immediate other ∧
     immediate = .Sset ___a64_alu_rhs (.Ecast (.Econst_long (CC.Integers.Int64.repr 14) CC.tulong) CC.tulong) :=
   ⟨rfl,rfl,rfl,rfl,rfl⟩
 
@@ -103,39 +103,39 @@ immediate opcode and the immediate 14 becomes the right operand. -/
 theorem rhs_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (free : e.get _kprog_arm64_alu_source = none) :
     InternalRun ge (1 + (1 + (1 + 20 + 1) + 1 + 1 + 1 + 2)) (.State procedure rhsLoop k e le m)
-      (.State procedure .Sskip k e ((le.set _t'1349 (.Vint 1)).set ___a64_alu_rhs (.Vlong 14)) m) := by
+      (.State procedure .Sskip k e ((le.set _t'1337 (.Vint 1)).set ___a64_alu_rhs (.Vlong 14)) m) := by
   have call : InternalRun ge (1 + 20 + 1)
       (.State procedure sourceCall (.Kseq choose (.Kloop1 rhsBody .Sbreak k)) e le m)
-      (.State procedure .Sskip (.Kseq choose (.Kloop1 rhsBody .Sbreak k)) e (le.set _t'1349 (.Vint 1)) m) := by
+      (.State procedure .Sskip (.Kseq choose (.Kloop1 rhsBody .Sbreak k)) e (le.set _t'1337 (.Vint 1)) m) := by
     rw [source.2.2.1]
     exact call_into e le m _ _ _ 20 (.Vint 1) free source_lookup rfl rfl (selector6 ge m _)
   have first : InternalRun ge 1 (.State procedure rhsLoop k e le m)
       (.State procedure rhsBody (.Kloop1 rhsBody .Sbreak k) e le m) := by
     rw [source.1]
     exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
-  have select : InternalRun ge 1 (.State procedure choose (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1349 (.Vint 1)) m)
-      (.State procedure immediate (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1349 (.Vint 1)) m) := by
+  have select : InternalRun ge 1 (.State procedure choose (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1337 (.Vint 1)) m)
+      (.State procedure immediate (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1337 (.Vint 1)) m) := by
     rw [source.2.2.2.1]
     exact .step trivial (CC.doStep_sound _ _ _ _ (by simp only [CC.doStep,CC.doEvalExpr,CC.PTree.gss]; rfl)) (.refl _)
-  have assign : InternalRun ge 1 (.State procedure immediate (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1349 (.Vint 1)) m)
-      (.State procedure .Sskip (.Kloop1 rhsBody .Sbreak k) e ((le.set _t'1349 (.Vint 1)).set ___a64_alu_rhs (.Vlong 14)) m) := by
+  have assign : InternalRun ge 1 (.State procedure immediate (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1337 (.Vint 1)) m)
+      (.State procedure .Sskip (.Kloop1 rhsBody .Sbreak k) e ((le.set _t'1337 (.Vint 1)).set ___a64_alu_rhs (.Vlong 14)) m) := by
     rw [source.2.2.2.2]
     exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
   have body : InternalRun ge (1 + (1 + 20 + 1) + 1)
       (.State procedure rhsBody (.Kloop1 rhsBody .Sbreak k) e le m)
-      (.State procedure choose (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1349 (.Vint 1)) m) := by
+      (.State procedure choose (.Kloop1 rhsBody .Sbreak k) e (le.set _t'1337 (.Vint 1)) m) := by
     rw [source.2.1]
     exact seq_run call
   exact first.trans ((body.trans (select.trans assign)).trans (loopExit _ k e _ m))
 
 theorem setLhs_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (v : CC.Val)
-    (read : le.get _t'1343 = some v) :
+    (read : le.get _t'1331 = some v) :
     InternalRun ge 1 (.State procedure setLhs k e le m) (.State procedure .Sskip k e (le.set ___a64_alu_lhs v) m) := by
   rw [Arm64CiliumCallerConfigLdpAddCalls.setLhs_source]
   exact .step trivial (CC.doStep_sound _ _ _ _ (by simp only [CC.doStep,CC.doEvalExpr,read])) (.refl _)
 
 theorem setTag_run (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
-    (read : le.get _t'1350 = some (.Vint 2)) :
+    (read : le.get _t'1338 = some (.Vint 2)) :
     InternalRun ge 1 (.State procedure setTag k e le m) (.State procedure .Sskip k e (le.set ___a64_alu_src_tag (.Vint 2)) m) := by
   rw [Arm64CiliumCallerConfigLdpAddCalls.setTag_source]
   exact .step trivial (CC.doStep_sound _ _ _ _ (by simp only [CC.doStep,CC.doEvalExpr,read]; rfl)) (.refl _)
@@ -159,8 +159,8 @@ theorem operands_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (m : C
     (represented : Arm64Registers.ValueRep addresses value raw) :
     ∃ n, InternalRun ge n (.State procedure Arm64CiliumCallerConfigLdpWidth24.tail k e le m)
       (.State procedure (.Ssequence aluLoop tests) (.Kloop1 body .Sbreak k) e
-        ((((((((le.set ___a64_alu_width (.Vint 8)).set _t'1343 value).set ___a64_alu_lhs value).set _t'1349 (.Vint 1)).set
-          ___a64_alu_rhs (.Vlong 14)).set ___a64_alu_op (.Vint 0)).set _t'1350 (.Vint 2)).set ___a64_alu_src_tag (.Vint 2)) m) := by
+        ((((((((le.set ___a64_alu_width (.Vint 8)).set _t'1331 value).set ___a64_alu_lhs value).set _t'1337 (.Vint 1)).set
+          ___a64_alu_rhs (.Vlong 14)).set ___a64_alu_op (.Vint 0)).set _t'1338 (.Vint 2)).set ___a64_alu_src_tag (.Vint 2)) m) := by
   have bodyEq := (Arm64CiliumCallerConfigLdpAddCalls.source).2
   have enter : InternalRun ge 1 (.State procedure Arm64CiliumCallerConfigLdpWidth24.tail k e le m)
       (.State procedure body (.Kloop1 body .Sbreak k) e le m) := by
@@ -174,17 +174,17 @@ theorem operands_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (m : C
   let R2 : CC.Stmt := .Ssequence (.Ssequence Arm64CiliumCallerConfigLdpAddCalls.readCall setLhs) R3
   let K0 : CC.Cont := .Kloop1 body .Sbreak k
   let le1 := le.set ___a64_alu_width (.Vint 8)
-  let le2 := (le1.set _t'1343 value).set ___a64_alu_lhs value
-  let le3 := (le2.set _t'1349 (.Vint 1)).set ___a64_alu_rhs (.Vlong 14)
+  let le2 := (le1.set _t'1331 value).set ___a64_alu_lhs value
+  let le3 := (le2.set _t'1337 (.Vint 1)).set ___a64_alu_rhs (.Vlong 14)
   let le4 := le3.set ___a64_alu_op (.Vint 0)
-  let le5 := (le4.set _t'1350 (.Vint 2)).set ___a64_alu_src_tag (.Vint 2)
+  let le5 := (le4.set _t'1338 (.Vint 2)).set ___a64_alu_src_tag (.Vint 2)
   have a : ∃ n, InternalRun ge n (.State procedure body K0 e le m) (.State procedure R2 K0 e le1 m) := by
     rw [bodyEq]
     exact ⟨_,seq_run (Arm64CiliumCallerConfigLdpAddCalls.setWidth_run e le m (.Kseq R2 K0) width)⟩
   have b : ∃ n, InternalRun ge n (.State procedure R2 K0 e le1 m) (.State procedure R3 K0 e le2 m) :=
     ⟨_,seq_run ((seq_run (read_run (frontier := frontier) e le1 m (.Kseq setLhs (.Kseq R3 K0)) entry entryBinding freeRead
       addresses value raw 2 observed represented (by decide) (by decide))).trans
-      (setLhs_run e (le1.set _t'1343 value) m (.Kseq R3 K0) value (CC.PTree.gss _ _ _)))⟩
+      (setLhs_run e (le1.set _t'1331 value) m (.Kseq R3 K0) value (CC.PTree.gss _ _ _)))⟩
   have c : ∃ n, InternalRun ge n (.State procedure R3 K0 e le2 m) (.State procedure R4 K0 e le3 m) :=
     ⟨_,seq_run (rhs_run e le2 m (.Kseq R4 K0) freeSource)⟩
   have d : ∃ n, InternalRun ge n (.State procedure R4 K0 e le3 m) (.State procedure R5 K0 e le4 m) :=
@@ -192,7 +192,7 @@ theorem operands_run {frontier : CC.Block} (e : CC.Env) (le : CC.TempEnv) (m : C
   have f : ∃ n, InternalRun ge n (.State procedure R5 K0 e le4 m) (.State procedure R6 K0 e le5 m) :=
     ⟨_,seq_run ((seq_run (tag_run (frontier := frontier) e le4 m (.Kseq setTag (.Kseq R6 K0)) entry entryBinding freeTag
       addresses value raw observed represented)).trans
-      (setTag_run e (le4.set _t'1350 (.Vint 2)) m (.Kseq R6 K0) (CC.PTree.gss _ _ _)))⟩
+      (setTag_run e (le4.set _t'1338 (.Vint 2)) m (.Kseq R6 K0) (CC.PTree.gss _ _ _)))⟩
   obtain ⟨na,a⟩ := a
   obtain ⟨nb,b⟩ := b
   obtain ⟨nc,c⟩ := c
