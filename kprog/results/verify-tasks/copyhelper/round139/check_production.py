@@ -1,0 +1,50 @@
+import sys,importlib.util,pickle,json
+from pathlib import Path
+r=Path(sys.argv[1] if len(sys.argv)>1 else '/var/tmp/kprog-worktrees/kprog-copyhelper139');sys.path[:0]=[str(r/'kprog'),str(r/'kprog/x86/micro-prog')]
+s=importlib.util.spec_from_file_location('cursorcheck',r/'kprog/x86/micro-prog/generate_micro_sim_proofs.py');isa=importlib.util.module_from_spec(s);sys.modules[s.name]=isa;s.loader.exec_module(isa)
+insns,functions,end,_=isa.parse_native_linked_program('trusted_x86',Path('/workspaces/kprog-raw/copyhelper125/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp'))
+states={};edges=set();isa.check_definedness([*insns,*(i for b in functions.values() for i in b)],{},end,isa,packet_abi=False,incoming_states=states,cfg_edges=edges)
+from verifier_shaping import x86_stack_reload_bounds,x86_cursor_reconstruction,x86_scalar_progress_adds,append_x86_scalar_progress_add
+provenance=[]
+def capture(frame,event,result):
+ if event=='return' and frame.f_code.co_qualname.startswith('x86_stack_reload_bounds.') and frame.f_code.co_name in {'nonstack','helper_disjoint','callback_disjoint','location'}:
+  local=frame.f_locals
+  provenance.append(dict(proof=frame.f_code.co_name,pc=hex(local.get('pc',local.get('i').addr if local.get('i') else 0)),location=str(local.get('reg',local.get('slot',local.get('operand','')))),result=str(result),steps=[(hex(pc),str(reg)) for pc,reg in local.get('seen',[]) if isinstance(pc,int)],roots=str(local.get('roots',''))))
+sys.setprofile(capture)
+facts=set();mem={};x86_stack_reload_bounds(insns,states,isa=isa,subfunctions=functions.values(),count_disjoint=facts,scalar_memory=mem)
+c=x86_cursor_reconstruction(insns,states,edges,facts,isa=isa);e={}
+a=x86_scalar_progress_adds(insns,states,edges,facts,mem,{v['progress'] for v in c.values()},isa=isa,evidence=e)
+assert set(a)=={0x4284,0x446f,0x4644,0x47d5},list(map(hex,a))
+for pc,i in a.items():
+ lines=[];append_x86_scalar_progress_add(lines,i,isa=isa);print(hex(pc),'emitted',len(lines),'lines')
+sys.setprofile(None)
+Path('/workspaces/kprog-raw/copyhelper139/memory-provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
+Path('/workspaces/kprog-raw/copyhelper139/scalar-proof.json').write_text(json.dumps(e,indent=2)+'\n')
+print('proof nodes',len(e['graph']),'open',sum(bool(n.get('errors')) for n in e['graph'].values()),'pending',e['pending'])
+from dataclasses import replace
+old=next(i for i in insns if i.addr==0x18)
+changed=replace(old,operands=[old.operands[0],'rsp'],raw='mov QWORD PTR [rsp+0xc0],rsp')
+counter=[changed if i.addr==0x18 else i for i in insns]
+negative=x86_scalar_progress_adds(counter,states,edges,facts,mem,{v['progress'] for v in c.values()},isa=isa)
+assert not negative,negative
+print('tagged-spill counterexample retained all four decoded ADDs')
+
+following=next(i for i in insns if i.addr==0x4287)
+recovery=replace(following,operands=['QWORD PTR [rax+0x28]',following.operands[1]],raw='cmp QWORD PTR [rax+0x28],0')
+mutated=[recovery if i.addr==0x4287 else i for i in insns]
+negative=x86_scalar_progress_adds(mutated,states,edges,facts,mem,{v['progress'] for v in c.values()},isa=isa)
+assert 0x4284 not in negative
+print('CMP with scalar-read recovery retains preceding decoded ADD')
+from types import SimpleNamespace
+ri={r:n for n,r in enumerate(dict.fromkeys(x[0] for x in isa.REGS.values()))}
+entry=SimpleNamespace(addr=0,raw='nop',mnemonic='nop',operands=[],reloc_symbol=None,effects=SimpleNamespace(writes=[],flags_read=0,flags_written=0))
+addition=replace(a[0x4284],addr=4)
+comparison=replace(following,addr=8)
+tags=[1]*len(ri);tags[ri['X86_R14']]=2
+initial=SimpleNamespace(tags=tags,aliases=[False]*len(ri),constants=[None]*len(ri),cell_tags={})
+ss={((),pc):initial for pc in [0,4,8]};ee={(0,4),(4,8)}
+mm={'location':lambda i,op:None,'callback_disjoint':lambda pc,slot:False}
+assert not x86_scalar_progress_adds([entry,addition,comparison],ss,ee,set(),mm,{'X86_R13'},isa=isa)
+tags[ri['X86_R14']]=1
+assert 4 in x86_scalar_progress_adds([entry,addition,comparison],ss,ee,set(),mm,{'X86_R13'},isa=isa)
+print('entry ABI-tag input retained; scalar-tag input specialized')
