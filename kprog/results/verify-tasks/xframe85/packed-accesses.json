@@ -1,0 +1,5187 @@
+{
+  "request": "post-0s9h2j",
+  "input_candidate": "144f268281",
+  "cells": [
+    {
+      "slot": 291,
+      "operations": {
+        "STD": 25,
+        "LDD": 40
+      },
+      "loads": [
+        {
+          "block": 188217,
+          "index": 4,
+          "line": "$r8 = LDD %stack.291, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188218,
+          "index": 4,
+          "line": "$r8 = LDD %stack.291, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188219,
+          "index": 4,
+          "line": "$r8 = LDD %stack.291, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188220,
+          "index": 4,
+          "line": "$r8 = LDD %stack.291, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 125,
+          "line": "$r6 = LDD %stack.291, 0",
+          "following": [
+            "$r6 = SRL_ri killed $r6, 32",
+            "$w1 = LDW32 %stack.301, 0",
+            "$w6 = OR_rr_32 killed $w6, killed $w1"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 129,
+          "line": "$r2 = LDD %stack.291, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w1 = LDW32 %stack.300, 0",
+            "$w2 = OR_rr_32 killed $w2, killed $w1"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 143,
+          "line": "$r1 = LDD %stack.291, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$w8 = COPY $w2, implicit-def $r8",
+            "$r1 = OR_rr killed $r1, killed $r8"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 150,
+          "line": "$r1 = LDD %stack.291, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w2 = COPY $w6, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r1 = OR_rr killed $r1, killed $r2"
+          ]
+        },
+        {
+          "block": 188838,
+          "index": 4,
+          "line": "$r2 = LDD %stack.291, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.188840, debug-location !11500",
+            "JMP %bb.188839, debug-location !11500",
+            ""
+          ]
+        },
+        {
+          "block": 188840,
+          "index": 3,
+          "line": "$r2 = LDD %stack.291, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.188842, debug-location !11500",
+            "JMP %bb.188841, debug-location !11500",
+            ""
+          ]
+        },
+        {
+          "block": 190554,
+          "index": 4,
+          "line": "$r8 = LDD %stack.291, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$r8 = OR_rr killed $r8, killed $r9"
+          ]
+        },
+        {
+          "block": 190555,
+          "index": 4,
+          "line": "$r8 = LDD %stack.291, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$r8 = OR_rr killed $r8, killed $r9"
+          ]
+        },
+        {
+          "block": 190556,
+          "index": 4,
+          "line": "$r8 = LDD %stack.291, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r8 = OR_rr killed $r8, killed $r9"
+          ]
+        },
+        {
+          "block": 190557,
+          "index": 4,
+          "line": "$r8 = LDD %stack.291, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r8 = OR_rr killed $r8, killed $r9"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 125,
+          "line": "$r0 = LDD %stack.291, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r1 = LDD %stack.304, 0",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w0 = OR_rr_32 killed $w0, killed $w1"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 130,
+          "line": "$r4 = LDD %stack.291, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w1 = LDW32 %stack.257, 0",
+            "$w4 = OR_rr_32 killed $w4, killed $w1"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 157,
+          "line": "$r1 = LDD %stack.291, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$w2 = COPY $w4, implicit-def $r2",
+            "$r1 = OR_rr killed $r1, killed $r2"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 164,
+          "line": "$r1 = LDD %stack.291, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w2 = COPY $w0, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r1 = OR_rr killed $r1, killed $r2"
+          ]
+        },
+        {
+          "block": 191175,
+          "index": 3,
+          "line": "$r2 = LDD %stack.291, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.191177, debug-location !11651",
+            "JMP %bb.191176, debug-location !11651",
+            ""
+          ]
+        },
+        {
+          "block": 191177,
+          "index": 3,
+          "line": "$r2 = LDD %stack.291, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.191179, debug-location !11651",
+            "JMP %bb.191178, debug-location !11651",
+            ""
+          ]
+        },
+        {
+          "block": 192771,
+          "index": 4,
+          "line": "$r0 = LDD %stack.291, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w4 = COPY $w3, implicit-def $r4",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 192772,
+          "index": 4,
+          "line": "$r0 = LDD %stack.291, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w4 = COPY $w3, implicit-def $r4",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 192773,
+          "index": 4,
+          "line": "$r0 = LDD %stack.291, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w4 = COPY $w3, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 192774,
+          "index": 4,
+          "line": "$r0 = LDD %stack.291, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w4 = COPY $w3, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 3,
+          "line": "$r1 = LDD %stack.291, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = AND_rr_32 killed $w1, killed $w8"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 6,
+          "line": "$r8 = LDD %stack.291, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r8 = OR_rr killed $r8, killed $r1"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 47,
+          "line": "$r1 = LDD %stack.291, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = AND_rr_32 killed $w1, killed $w5"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 51,
+          "line": "$r5 = LDD %stack.291, 0",
+          "following": [
+            "$r5 = SRL_ri killed $r5, 32",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$w8 = COPY $w1, implicit-def $r8",
+            "$r5 = OR_rr killed $r5, killed $r8"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 253,
+          "line": "$r2 = LDD %stack.291, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w1 = OR_rr_32 killed $w1, killed $w2",
+            "STW32 killed $w1, %stack.250, 0",
+            "$w1 = LDW32 %stack.275, 0",
+            "$w1 = OR_rr_32 killed $w1, killed $w6",
+            "STW32 killed $w1, %stack.275, 0"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 331,
+          "line": "$r5 = LDD %stack.291, 0",
+          "following": [
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r5 = SRL_ri killed $r5, 32",
+            "$w2 = OR_rr_32 killed $w2, killed $w5",
+            "$w0 = LDW32 %stack.281, 0",
+            "$r5 = LDD %stack.295, 0"
+          ]
+        },
+        {
+          "block": 194963,
+          "index": 4,
+          "line": "$r0 = LDD %stack.291, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w4 = COPY $w3, implicit-def $r4",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 194964,
+          "index": 4,
+          "line": "$r0 = LDD %stack.291, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w4 = COPY $w3, implicit-def $r4",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 194965,
+          "index": 4,
+          "line": "$r0 = LDD %stack.291, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w4 = COPY $w3, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 194966,
+          "index": 4,
+          "line": "$r0 = LDD %stack.291, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w4 = COPY $w3, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 3,
+          "line": "$r1 = LDD %stack.291, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = AND_rr_32 killed $w1, killed $w8"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 6,
+          "line": "$r8 = LDD %stack.291, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r8 = OR_rr killed $r8, killed $r1"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 47,
+          "line": "$r1 = LDD %stack.291, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = AND_rr_32 killed $w1, killed $w5"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 51,
+          "line": "$r5 = LDD %stack.291, 0",
+          "following": [
+            "$r5 = SRL_ri killed $r5, 32",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$w8 = COPY $w1, implicit-def $r8",
+            "$r5 = OR_rr killed $r5, killed $r8"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 253,
+          "line": "$r2 = LDD %stack.291, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w1 = OR_rr_32 killed $w1, killed $w2",
+            "STW32 killed $w1, %stack.250, 0",
+            "$w1 = LDW32 %stack.275, 0",
+            "$w1 = OR_rr_32 killed $w1, killed $w6",
+            "STW32 killed $w1, %stack.275, 0"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 331,
+          "line": "$r5 = LDD %stack.291, 0",
+          "following": [
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r5 = SRL_ri killed $r5, 32",
+            "$w2 = OR_rr_32 killed $w2, killed $w5",
+            "$w0 = LDW32 %stack.281, 0",
+            "$r5 = LDD %stack.295, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 293,
+      "operations": {
+        "STD": 25,
+        "LDD": 40
+      },
+      "loads": [
+        {
+          "block": 188221,
+          "index": 4,
+          "line": "$r8 = LDD %stack.293, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188222,
+          "index": 4,
+          "line": "$r8 = LDD %stack.293, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188223,
+          "index": 4,
+          "line": "$r8 = LDD %stack.293, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188224,
+          "index": 4,
+          "line": "$r8 = LDD %stack.293, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 115,
+          "line": "$r4 = LDD %stack.293, 0",
+          "following": [
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w1 = LDW32 %stack.250, 0",
+            "$w4 = OR_rr_32 killed $w4, killed $w1"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 119,
+          "line": "$r3 = LDD %stack.293, 0",
+          "following": [
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = LDD %stack.302, 0",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = OR_rr_32 killed $w3, killed $w1"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 158,
+          "line": "$r1 = LDD %stack.293, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$w2 = COPY $w3, implicit-def $r2",
+            "$r1 = OR_rr killed $r1, killed $r2"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 165,
+          "line": "$r1 = LDD %stack.293, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w2 = COPY $w4, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r1 = OR_rr killed $r1, killed $r2"
+          ]
+        },
+        {
+          "block": 188842,
+          "index": 3,
+          "line": "$r2 = LDD %stack.293, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.188844, debug-location !11500",
+            "JMP %bb.188843, debug-location !11500",
+            ""
+          ]
+        },
+        {
+          "block": 188844,
+          "index": 3,
+          "line": "$r2 = LDD %stack.293, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.188846, debug-location !11500",
+            "JMP %bb.188845, debug-location !11500",
+            ""
+          ]
+        },
+        {
+          "block": 190558,
+          "index": 4,
+          "line": "$r8 = LDD %stack.293, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$r8 = OR_rr killed $r8, killed $r9"
+          ]
+        },
+        {
+          "block": 190559,
+          "index": 4,
+          "line": "$r8 = LDD %stack.293, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$r8 = OR_rr killed $r8, killed $r9"
+          ]
+        },
+        {
+          "block": 190560,
+          "index": 4,
+          "line": "$r8 = LDD %stack.293, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r8 = OR_rr killed $r8, killed $r9"
+          ]
+        },
+        {
+          "block": 190561,
+          "index": 4,
+          "line": "$r8 = LDD %stack.293, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r8 = OR_rr killed $r8, killed $r9"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 114,
+          "line": "$r7 = LDD %stack.293, 0",
+          "following": [
+            "$r7 = SRL_ri killed $r7, 32",
+            "$w1 = LDW32 %stack.260, 0",
+            "$w7 = OR_rr_32 killed $w7, killed $w1"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 118,
+          "line": "$r6 = LDD %stack.293, 0",
+          "following": [
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$r1 = LDD %stack.306, 0",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w6 = OR_rr_32 killed $w6, killed $w1"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 172,
+          "line": "$r0 = LDD %stack.293, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w1 = COPY $w6, implicit-def $r1",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 179,
+          "line": "$r0 = LDD %stack.293, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w1 = COPY $w7, implicit-def $r1",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 191179,
+          "index": 3,
+          "line": "$r2 = LDD %stack.293, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.191181, debug-location !11651",
+            "JMP %bb.191180, debug-location !11651",
+            ""
+          ]
+        },
+        {
+          "block": 191181,
+          "index": 3,
+          "line": "$r2 = LDD %stack.293, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.191183, debug-location !11651",
+            "JMP %bb.191182, debug-location !11651",
+            ""
+          ]
+        },
+        {
+          "block": 192793,
+          "index": 4,
+          "line": "$r5 = LDD %stack.293, 0",
+          "following": [
+            "$r5 = SRL_ri killed $r5, 32",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$w6 = COPY $w4, implicit-def $r6",
+            "$r5 = OR_rr killed $r5, killed $r6"
+          ]
+        },
+        {
+          "block": 192794,
+          "index": 4,
+          "line": "$r5 = LDD %stack.293, 0",
+          "following": [
+            "$r5 = SRL_ri killed $r5, 32",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$w6 = COPY $w4, implicit-def $r6",
+            "$r5 = OR_rr killed $r5, killed $r6"
+          ]
+        },
+        {
+          "block": 192809,
+          "index": 6,
+          "line": "$r4 = LDD %stack.293, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w6 = COPY $w3, implicit-def $r6",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r4 = OR_rr killed $r4, killed $r6"
+          ]
+        },
+        {
+          "block": 192810,
+          "index": 4,
+          "line": "$r4 = LDD %stack.293, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w6 = COPY $w3, implicit-def $r6",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r4 = OR_rr killed $r4, killed $r6"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 64,
+          "line": "$r2 = LDD %stack.293, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r1 = LDD %stack.243, 0",
+            "$r1 = ADD_ri killed $r1, 172",
+            "$r1 = SRA_ri killed $r1, 3",
+            "$r1 = ADD_ri killed $r1, -8",
+            "$r1 = SRA_ri killed $r1, 63"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 73,
+          "line": "$r1 = LDD %stack.293, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w5 = COPY $w2, implicit-def $r5",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r1 = OR_rr killed $r1, killed $r5"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 145,
+          "line": "$r2 = LDD %stack.293, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r1 = MOV_rr $r9",
+            "$r1 = ADD_ri killed $r1, -17",
+            "$r1 = SRA_ri killed $r1, 63",
+            "$w1 = AND_ri_32 killed $w1, 1"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 153,
+          "line": "$r1 = LDD %stack.293, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$w4 = COPY $w2, implicit-def $r4",
+            "$r1 = OR_rr killed $r1, killed $r4"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 283,
+          "line": "$r2 = LDD %stack.293, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w1 = OR_rr_32 killed $w1, killed $w2",
+            "STW32 killed $w1, %stack.269, 0",
+            "$w1 = LDW32 %stack.267, 0",
+            "$w2 = LDW32 %stack.263, 0"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 321,
+          "line": "$r2 = LDD %stack.293, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w6 = OR_rr_32 killed $w6, killed $w2",
+            "$w4 = LDW32 %stack.284, 0",
+            "$w2 = LDW32 %stack.298, 0"
+          ]
+        },
+        {
+          "block": 194985,
+          "index": 4,
+          "line": "$r5 = LDD %stack.293, 0",
+          "following": [
+            "$r5 = SRL_ri killed $r5, 32",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$w6 = COPY $w4, implicit-def $r6",
+            "$r5 = OR_rr killed $r5, killed $r6"
+          ]
+        },
+        {
+          "block": 194986,
+          "index": 4,
+          "line": "$r5 = LDD %stack.293, 0",
+          "following": [
+            "$r5 = SRL_ri killed $r5, 32",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$w6 = COPY $w4, implicit-def $r6",
+            "$r5 = OR_rr killed $r5, killed $r6"
+          ]
+        },
+        {
+          "block": 195001,
+          "index": 6,
+          "line": "$r4 = LDD %stack.293, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w6 = COPY $w3, implicit-def $r6",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r4 = OR_rr killed $r4, killed $r6"
+          ]
+        },
+        {
+          "block": 195002,
+          "index": 4,
+          "line": "$r4 = LDD %stack.293, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w6 = COPY $w3, implicit-def $r6",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r4 = OR_rr killed $r4, killed $r6"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 64,
+          "line": "$r2 = LDD %stack.293, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r1 = LDD %stack.243, 0",
+            "$r1 = ADD_ri killed $r1, 172",
+            "$r1 = SRA_ri killed $r1, 3",
+            "$r1 = ADD_ri killed $r1, -8",
+            "$r1 = SRA_ri killed $r1, 63"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 73,
+          "line": "$r1 = LDD %stack.293, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w5 = COPY $w2, implicit-def $r5",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r1 = OR_rr killed $r1, killed $r5"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 145,
+          "line": "$r2 = LDD %stack.293, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r1 = MOV_rr $r9",
+            "$r1 = ADD_ri killed $r1, -17",
+            "$r1 = SRA_ri killed $r1, 63",
+            "$w1 = AND_ri_32 killed $w1, 1"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 153,
+          "line": "$r1 = LDD %stack.293, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$w4 = COPY $w2, implicit-def $r4",
+            "$r1 = OR_rr killed $r1, killed $r4"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 283,
+          "line": "$r2 = LDD %stack.293, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w1 = OR_rr_32 killed $w1, killed $w2",
+            "STW32 killed $w1, %stack.269, 0",
+            "$w1 = LDW32 %stack.267, 0",
+            "$w2 = LDW32 %stack.263, 0"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 321,
+          "line": "$r2 = LDD %stack.293, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w6 = OR_rr_32 killed $w6, killed $w2",
+            "$w4 = LDW32 %stack.284, 0",
+            "$w2 = LDW32 %stack.298, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 295,
+      "operations": {
+        "STD": 26,
+        "LDD": 43
+      },
+      "loads": [
+        {
+          "block": 188225,
+          "index": 4,
+          "line": "$r8 = LDD %stack.295, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188226,
+          "index": 4,
+          "line": "$r8 = LDD %stack.295, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188227,
+          "index": 4,
+          "line": "$r8 = LDD %stack.295, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188228,
+          "index": 4,
+          "line": "$r8 = LDD %stack.295, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 107,
+          "line": "$r7 = LDD %stack.295, 0",
+          "following": [
+            "$r7 = SRL_ri killed $r7, 32",
+            "$w7 = OR_rr_32 killed $w7, killed $w0"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 110,
+          "line": "$r0 = LDD %stack.295, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = LDW32 %stack.247, 0",
+            "$w0 = OR_rr_32 killed $w0, killed $w2"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 173,
+          "line": "$r1 = LDD %stack.295, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$w2 = COPY $w0, implicit-def $r2",
+            "$r1 = OR_rr killed $r1, killed $r2"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 180,
+          "line": "$r0 = LDD %stack.295, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w1 = COPY $w7, implicit-def $r1",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 188846,
+          "index": 3,
+          "line": "$r2 = LDD %stack.295, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.188848, debug-location !11500",
+            "JMP %bb.188847, debug-location !11500",
+            ""
+          ]
+        },
+        {
+          "block": 188848,
+          "index": 3,
+          "line": "$r2 = LDD %stack.295, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.188850, debug-location !11500",
+            "JMP %bb.188849, debug-location !11500",
+            ""
+          ]
+        },
+        {
+          "block": 190460,
+          "index": 3,
+          "line": "$r4 = LDD %stack.295, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w7 = COPY $w0, implicit-def $r7",
+            "$r7 = SLL_ri killed $r7, 32",
+            "$r4 = OR_rr killed $r4, killed $r7"
+          ]
+        },
+        {
+          "block": 190562,
+          "index": 4,
+          "line": "$r8 = LDD %stack.295, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$r8 = OR_rr killed $r8, killed $r9"
+          ]
+        },
+        {
+          "block": 190563,
+          "index": 4,
+          "line": "$r8 = LDD %stack.295, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$r8 = OR_rr killed $r8, killed $r9"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 24,
+          "line": "$r3 = LDD %stack.295, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = LDD %stack.243, 0",
+            "$r1 = ADD_ri killed $r1, 172",
+            "$r1 = SRA_ri killed $r1, 3",
+            "$r1 = ADD_ri killed $r1, -29",
+            "$r1 = SRA_ri killed $r1, 63"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 33,
+          "line": "$r1 = LDD %stack.295, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r1 = OR_rr killed $r1, killed $r3"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 9,
+          "line": "$r3 = LDD %stack.295, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$w4 = OR_rr_32 killed $w4, killed $w3",
+            "$r1 = LDD %stack.295, 0",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = COPY $w4, implicit-def $r3"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 12,
+          "line": "$r1 = LDD %stack.295, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = COPY $w4, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r1 = OR_rr killed $r1, killed $r3"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 109,
+          "line": "$r5 = LDD %stack.295, 0",
+          "following": [
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r5 = SRL_ri killed $r5, 32",
+            "$w1 = LDW32 %stack.252, 0",
+            "$w5 = OR_rr_32 killed $w5, killed $w1"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 187,
+          "line": "$r0 = LDD %stack.295, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w1 = COPY $w5, implicit-def $r1",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 258,
+          "line": "$r1 = LDD %stack.295, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = AND_ri_32 killed $w1, 1",
+            "$r0 = LDD %stack.295, 0",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 261,
+          "line": "$r0 = LDD %stack.295, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 191183,
+          "index": 3,
+          "line": "$r2 = LDD %stack.295, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.191185, debug-location !11651",
+            "JMP %bb.191184, debug-location !11651",
+            ""
+          ]
+        },
+        {
+          "block": 191219,
+          "index": 3,
+          "line": "$r2 = LDD %stack.295, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.191221, debug-location !11651",
+            "JMP %bb.191220, debug-location !11651",
+            ""
+          ]
+        },
+        {
+          "block": 192813,
+          "index": 4,
+          "line": "$r4 = LDD %stack.295, 0",
+          "following": [
+            "$r4 = SRL_ri killed $r4, 32",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$w6 = COPY $w0, implicit-def $r6",
+            "$r4 = OR_rr killed $r4, killed $r6"
+          ]
+        },
+        {
+          "block": 192814,
+          "index": 4,
+          "line": "$r4 = LDD %stack.295, 0",
+          "following": [
+            "$r4 = SRL_ri killed $r4, 32",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$w6 = COPY $w0, implicit-def $r6",
+            "$r4 = OR_rr killed $r4, killed $r6"
+          ]
+        },
+        {
+          "block": 192927,
+          "index": 5,
+          "line": "$r0 = LDD %stack.295, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 192928,
+          "index": 5,
+          "line": "$r0 = LDD %stack.295, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 33,
+          "line": "$r8 = LDD %stack.295, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r1 = LDD %stack.311, 0",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w8 = AND_rr_32 killed $w8, killed $w1"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 40,
+          "line": "$r1 = LDD %stack.295, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r1 = OR_rr killed $r1, killed $r8"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 217,
+          "line": "$r9 = LDD %stack.295, 0",
+          "following": [
+            "$r9 = SRL_ri killed $r9, 32",
+            "$w9 = OR_rr_32 $w9, killed $w1"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 220,
+          "line": "$r1 = LDD %stack.295, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r1 = OR_rr killed $r1, killed $r9"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 336,
+          "line": "$r5 = LDD %stack.295, 0",
+          "following": [
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r5 = SRL_ri killed $r5, 32",
+            "$w0 = OR_rr_32 killed $w0, killed $w5",
+            "$w8 = LDW32 %stack.280, 0",
+            "$w5 = LDW32 %stack.253, 0"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 431,
+          "line": "$r7 = LDD %stack.295, 0",
+          "following": [
+            "$r7 = SRL_ri killed $r7, 32",
+            "$w7 = AND_ri_32 killed $w7, 1",
+            "$r9 = LDD %stack.243, 0",
+            "$r9 = ADD_ri killed $r9, -80",
+            ""
+          ]
+        },
+        {
+          "block": 195005,
+          "index": 4,
+          "line": "$r4 = LDD %stack.295, 0",
+          "following": [
+            "$r4 = SRL_ri killed $r4, 32",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$w6 = COPY $w0, implicit-def $r6",
+            "$r4 = OR_rr killed $r4, killed $r6"
+          ]
+        },
+        {
+          "block": 195006,
+          "index": 4,
+          "line": "$r4 = LDD %stack.295, 0",
+          "following": [
+            "$r4 = SRL_ri killed $r4, 32",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$w6 = COPY $w0, implicit-def $r6",
+            "$r4 = OR_rr killed $r4, killed $r6"
+          ]
+        },
+        {
+          "block": 195119,
+          "index": 5,
+          "line": "$r0 = LDD %stack.295, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 195120,
+          "index": 5,
+          "line": "$r0 = LDD %stack.295, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 33,
+          "line": "$r8 = LDD %stack.295, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r1 = LDD %stack.311, 0",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w8 = AND_rr_32 killed $w8, killed $w1"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 40,
+          "line": "$r1 = LDD %stack.295, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r1 = OR_rr killed $r1, killed $r8"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 217,
+          "line": "$r9 = LDD %stack.295, 0",
+          "following": [
+            "$r9 = SRL_ri killed $r9, 32",
+            "$w9 = OR_rr_32 $w9, killed $w1"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 220,
+          "line": "$r1 = LDD %stack.295, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r1 = OR_rr killed $r1, killed $r9"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 336,
+          "line": "$r5 = LDD %stack.295, 0",
+          "following": [
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r5 = SRL_ri killed $r5, 32",
+            "$w0 = OR_rr_32 killed $w0, killed $w5",
+            "$w8 = LDW32 %stack.280, 0",
+            "$w5 = LDW32 %stack.253, 0"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 431,
+          "line": "$r7 = LDD %stack.295, 0",
+          "following": [
+            "$r7 = SRL_ri killed $r7, 32",
+            "$w7 = AND_ri_32 killed $w7, 1",
+            "$r9 = LDD %stack.243, 0",
+            "$r9 = ADD_ri killed $r9, -80",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 302,
+      "operations": {
+        "STD": 19,
+        "LDD": 34
+      },
+      "loads": [
+        {
+          "block": 188129,
+          "index": 3,
+          "line": "$r7 = LDD %stack.302, 0",
+          "following": [
+            "$r7 = SRL_ri killed $r7, 32",
+            "$r7 = SLL_ri killed $r7, 32",
+            "$w8 = COPY $w0, implicit-def $r8",
+            "$r7 = OR_rr killed $r7, killed $r8"
+          ]
+        },
+        {
+          "block": 188213,
+          "index": 3,
+          "line": "$r0 = LDD %stack.302, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w8 = COPY $w6, implicit-def $r8",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r0 = OR_rr killed $r0, killed $r8"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 30,
+          "line": "$r0 = LDD %stack.302, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r7 = LDD %stack.243, 0",
+            "$r7 = ADD_ri killed $r7, 172",
+            "$r7 = SRA_ri killed $r7, 3",
+            "$r7 = ADD_ri killed $r7, -29"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 40,
+          "line": "$r2 = LDD %stack.302, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$w4 = COPY $w0, implicit-def $r4",
+            "$r2 = OR_rr killed $r2, killed $r4"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 74,
+          "line": "$r0 = LDD %stack.302, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r6 = MOV_rr $r5",
+            "$r6 = ADD_ri killed $r6, -4",
+            "$r6 = SRA_ri killed $r6, 63",
+            "$w6 = AND_ri_32 killed $w6, 1",
+            "$w0 = AND_rr_32 killed $w0, killed $w6"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 81,
+          "line": "$r2 = LDD %stack.302, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w4 = COPY $w0, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r2 = OR_rr killed $r2, killed $r4"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 10,
+          "line": "$r4 = LDD %stack.302, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w5 = OR_rr_32 killed $w5, killed $w4",
+            "STW32 killed $w5, %stack.290, 0",
+            "$w5 = LDW32 %stack.289, 0",
+            "$w4 = LDW32 %stack.299, 0"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 122,
+          "line": "$r1 = LDD %stack.302, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = OR_rr_32 killed $w3, killed $w1",
+            "$r6 = LDD %stack.291, 0",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$w1 = LDW32 %stack.301, 0"
+          ]
+        },
+        {
+          "block": 190526,
+          "index": 5,
+          "line": "$r3 = LDD %stack.302, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r3 = OR_rr killed $r3, killed $r2"
+          ]
+        },
+        {
+          "block": 190527,
+          "index": 4,
+          "line": "$r3 = LDD %stack.302, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r3 = OR_rr killed $r3, killed $r2"
+          ]
+        },
+        {
+          "block": 190534,
+          "index": 6,
+          "line": "$r0 = LDD %stack.302, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 190535,
+          "index": 4,
+          "line": "$r3 = LDD %stack.302, 0",
+          "following": [
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r3 = OR_rr killed $r3, killed $r1"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 187,
+          "line": "$r1 = LDD %stack.302, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r3 = MOV_rr $r5",
+            "$r3 = ADD_ri killed $r3, -21",
+            "$r3 = SRA_ri killed $r3, 63",
+            "$w3 = AND_ri_32 killed $w3, 1"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 195,
+          "line": "$r3 = LDD %stack.302, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r3 = OR_rr killed $r3, killed $r1"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 215,
+          "line": "$r1 = LDD %stack.302, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r3 = MOV_rr $r5",
+            "$r3 = ADD_ri killed $r3, -23",
+            "$r3 = SRA_ri killed $r3, 63",
+            "$w3 = AND_ri_32 killed $w3, 1",
+            "$w1 = AND_rr_32 killed $w1, killed $w3"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 222,
+          "line": "$r3 = LDD %stack.302, 0",
+          "following": [
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r3 = OR_rr killed $r3, killed $r1"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 48,
+          "line": "$r1 = LDD %stack.302, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = OR_rr_32 killed $w3, killed $w1",
+            "STW32 killed $w3, %stack.283, 0",
+            "$w3 = LDW32 %stack.282, 0",
+            "$r1 = LDD %stack.306, 0"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 58,
+          "line": "$r1 = LDD %stack.302, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = OR_rr_32 killed $w3, killed $w1",
+            "STW32 killed $w3, %stack.281, 0",
+            "$w1 = LDW32 %stack.280, 0"
+          ]
+        },
+        {
+          "block": 192841,
+          "index": 4,
+          "line": "$r0 = LDD %stack.302, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w5, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 192887,
+          "index": 4,
+          "line": "$r0 = LDD %stack.302, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 192889,
+          "index": 4,
+          "line": "$r7 = LDD %stack.302, 0",
+          "following": [
+            "$r7 = SRL_ri killed $r7, 32",
+            "$w3 = MOV_ri_32 1",
+            "STW32 killed $w3, %stack.286, 0",
+            "$r1 = LDD %stack.306, 0",
+            "$r1 = SRL_ri killed $r1, 32",
+            "JEQ_ri $r9, 9, %bb.192891"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 87,
+          "line": "$r2 = LDD %stack.302, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r1 = MOV_rr $r9",
+            "$r1 = ADD_ri killed $r1, -10",
+            "$r1 = SRA_ri killed $r1, 63",
+            "$w1 = AND_ri_32 killed $w1, 1"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 95,
+          "line": "$r1 = LDD %stack.302, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$w5 = COPY $w2, implicit-def $r5",
+            "$r1 = OR_rr killed $r1, killed $r5"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 105,
+          "line": "$r1 = LDD %stack.302, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w2 = COPY $w7, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r1 = OR_rr killed $r1, killed $r2"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 309,
+          "line": "$r2 = LDD %stack.302, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w1 = OR_rr_32 killed $w1, killed $w2",
+            "$w7 = LDW32 %stack.287, 0",
+            "$r2 = LDD %stack.302, 0"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 313,
+          "line": "$r2 = LDD %stack.302, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w7 = OR_rr_32 killed $w7, killed $w2",
+            "$w9 = LDW32 %stack.286, 0",
+            "$w2 = LDW32 %stack.247, 0"
+          ]
+        },
+        {
+          "block": 195033,
+          "index": 4,
+          "line": "$r0 = LDD %stack.302, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w5, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 195079,
+          "index": 4,
+          "line": "$r0 = LDD %stack.302, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 195081,
+          "index": 4,
+          "line": "$r7 = LDD %stack.302, 0",
+          "following": [
+            "$r7 = SRL_ri killed $r7, 32",
+            "$w3 = MOV_ri_32 1",
+            "STW32 killed $w3, %stack.286, 0",
+            "$r1 = LDD %stack.306, 0",
+            "$r1 = SRL_ri killed $r1, 32",
+            "JEQ_ri $r9, 9, %bb.195083"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 87,
+          "line": "$r2 = LDD %stack.302, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r1 = MOV_rr $r9",
+            "$r1 = ADD_ri killed $r1, -10",
+            "$r1 = SRA_ri killed $r1, 63",
+            "$w1 = AND_ri_32 killed $w1, 1"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 95,
+          "line": "$r1 = LDD %stack.302, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$w5 = COPY $w2, implicit-def $r5",
+            "$r1 = OR_rr killed $r1, killed $r5"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 105,
+          "line": "$r1 = LDD %stack.302, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w2 = COPY $w7, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r1 = OR_rr killed $r1, killed $r2"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 309,
+          "line": "$r2 = LDD %stack.302, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w1 = OR_rr_32 killed $w1, killed $w2",
+            "$w7 = LDW32 %stack.287, 0",
+            "$r2 = LDD %stack.302, 0"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 313,
+          "line": "$r2 = LDD %stack.302, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w7 = OR_rr_32 killed $w7, killed $w2",
+            "$w9 = LDW32 %stack.286, 0",
+            "$w2 = LDW32 %stack.247, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 304,
+      "operations": {
+        "STD": 13,
+        "LDD": 28
+      },
+      "loads": [
+        {
+          "block": 188133,
+          "index": 3,
+          "line": "$r7 = LDD %stack.304, 0",
+          "following": [
+            "$r7 = SRL_ri killed $r7, 32",
+            "$r7 = SLL_ri killed $r7, 32",
+            "$w8 = COPY $w6, implicit-def $r8",
+            "$r7 = OR_rr killed $r7, killed $r8"
+          ]
+        },
+        {
+          "block": 188261,
+          "index": 3,
+          "line": "$r1 = LDD %stack.304, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w2 = COPY $w9, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r1 = OR_rr killed $r1, killed $r2"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 46,
+          "line": "$r0 = LDD %stack.304, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r7 = LDD %stack.243, 0",
+            "$r7 = ADD_ri killed $r7, 172",
+            "$r7 = SRA_ri killed $r7, 3",
+            "$r7 = ADD_ri killed $r7, -30"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 56,
+          "line": "$r2 = LDD %stack.304, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$w4 = COPY $w0, implicit-def $r4",
+            "$r2 = OR_rr killed $r2, killed $r4"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 120,
+          "line": "$r6 = LDD %stack.304, 0",
+          "following": [
+            "$r6 = SRL_ri killed $r6, 32",
+            "$w6 = AND_rr_32 killed $w6, killed $w2"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 123,
+          "line": "$r2 = LDD %stack.304, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w4 = COPY $w6, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r2 = OR_rr killed $r2, killed $r4"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 4,
+          "line": "$r5 = LDD %stack.304, 0",
+          "following": [
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r5 = SRL_ri killed $r5, 32",
+            "$w4 = OR_rr_32 killed $w4, killed $w5",
+            "STW32 killed $w4, %stack.269, 0",
+            "$w5 = LDW32 %stack.290, 0"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 102,
+          "line": "$r1 = LDD %stack.304, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w5 = OR_rr_32 killed $w5, killed $w1",
+            "$w9 = LDW32 %stack.297, 0",
+            "$w9 = OR_rr_32 killed $w9, killed $w7",
+            "$r7 = LDD %stack.295, 0",
+            "$r7 = SRL_ri killed $r7, 32"
+          ]
+        },
+        {
+          "block": 190464,
+          "index": 4,
+          "line": "$r0 = LDD %stack.304, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w4 = COPY $w6, implicit-def $r4",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 190540,
+          "index": 3,
+          "line": "$r1 = LDD %stack.304, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r1 = OR_rr killed $r1, killed $r8"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 39,
+          "line": "$r3 = LDD %stack.304, 0",
+          "following": [
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = LDD %stack.243, 0",
+            "$r1 = ADD_ri killed $r1, 172",
+            "$r1 = SRA_ri killed $r1, 3",
+            "$r1 = ADD_ri killed $r1, -30"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 49,
+          "line": "$r1 = LDD %stack.304, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = OR_rr killed $r1, killed $r3"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 88,
+          "line": "$r3 = LDD %stack.304, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = LDD %stack.243, 0",
+            "$r1 = ADD_ri killed $r1, 172",
+            "$r1 = SRA_ri killed $r1, 3",
+            "$r1 = ADD_ri killed $r1, -6",
+            "$r1 = SRA_ri killed $r1, 63"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 97,
+          "line": "$r1 = LDD %stack.304, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r1 = OR_rr killed $r1, killed $r3"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 4,
+          "line": "$r3 = LDD %stack.304, 0",
+          "following": [
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$w1 = OR_rr_32 killed $w1, killed $w3",
+            "STW32 killed $w1, %stack.266, 0",
+            "$r3 = LDD %stack.295, 0"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 127,
+          "line": "$r1 = LDD %stack.304, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w0 = OR_rr_32 killed $w0, killed $w1",
+            "$r4 = LDD %stack.291, 0",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w1 = LDW32 %stack.257, 0"
+          ]
+        },
+        {
+          "block": 192781,
+          "index": 3,
+          "line": "$r0 = LDD %stack.304, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w5 = COPY $w4, implicit-def $r5",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r0 = OR_rr killed $r0, killed $r5"
+          ]
+        },
+        {
+          "block": 192807,
+          "index": 4,
+          "line": "$r4 = LDD %stack.304, 0",
+          "following": [
+            "$r4 = SRL_ri killed $r4, 32",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$w8 = COPY $w3, implicit-def $r8",
+            "$r4 = OR_rr killed $r4, killed $r8"
+          ]
+        },
+        {
+          "block": 192875,
+          "index": 5,
+          "line": "$r3 = LDD %stack.304, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$w3 = MOV_ri_32 1"
+          ]
+        },
+        {
+          "block": 192915,
+          "index": 5,
+          "line": "$r1 = LDD %stack.304, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = MOV_ri_32 1"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 198,
+          "line": "$r4 = LDD %stack.304, 0",
+          "following": [
+            "$r4 = SRL_ri killed $r4, 32",
+            "$r1 = LDD %stack.316, 0",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w4 = AND_rr_32 killed $w4, killed $w1"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 203,
+          "line": "$r2 = LDD %stack.304, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r1 = MOV_rr $r9",
+            "$r1 = ADD_ri killed $r1, -27",
+            "$r1 = SRA_ri killed $r1, 63",
+            "$w1 = AND_ri_32 killed $w1, 1"
+          ]
+        },
+        {
+          "block": 194973,
+          "index": 3,
+          "line": "$r0 = LDD %stack.304, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w5 = COPY $w4, implicit-def $r5",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r0 = OR_rr killed $r0, killed $r5"
+          ]
+        },
+        {
+          "block": 194999,
+          "index": 4,
+          "line": "$r4 = LDD %stack.304, 0",
+          "following": [
+            "$r4 = SRL_ri killed $r4, 32",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$w8 = COPY $w3, implicit-def $r8",
+            "$r4 = OR_rr killed $r4, killed $r8"
+          ]
+        },
+        {
+          "block": 195067,
+          "index": 5,
+          "line": "$r3 = LDD %stack.304, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$w3 = MOV_ri_32 1"
+          ]
+        },
+        {
+          "block": 195107,
+          "index": 5,
+          "line": "$r1 = LDD %stack.304, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = MOV_ri_32 1"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 198,
+          "line": "$r4 = LDD %stack.304, 0",
+          "following": [
+            "$r4 = SRL_ri killed $r4, 32",
+            "$r1 = LDD %stack.316, 0",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w4 = AND_rr_32 killed $w4, killed $w1"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 203,
+          "line": "$r2 = LDD %stack.304, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r1 = MOV_rr $r9",
+            "$r1 = ADD_ri killed $r1, -27",
+            "$r1 = SRA_ri killed $r1, 63",
+            "$w1 = AND_ri_32 killed $w1, 1"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 273,
+      "operations": {
+        "STD": 98,
+        "LDD": 142
+      },
+      "loads": [
+        {
+          "block": 5,
+          "index": 51,
+          "line": "$r7 = LDD %stack.273, 0",
+          "following": [
+            "$r7 = SRL_ri killed $r7, 32",
+            "$r7 = SLL_ri killed $r7, 32",
+            "$w8 = COPY $w6, implicit-def $r8",
+            "$r7 = OR_rr killed $r7, killed $r8"
+          ]
+        },
+        {
+          "block": 6,
+          "index": 3,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w2 = AND_ri_32 killed $w2, 255, debug-location !6777",
+            "$r1 = LDD %stack.267, 0",
+            "JNE_ri_32 killed $w2, 4, %bb.8, debug-location !6777",
+            "JMP %bb.7, debug-location !6777"
+          ]
+        },
+        {
+          "block": 9,
+          "index": 2,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w2 = AND_ri_32 killed $w2, 255, debug-location !6777",
+            "DBG_LABEL !584, debug-location !6781",
+            "$r1 = LDD %stack.267, 0",
+            "JNE_ri_32 killed $w2, 4, %bb.11, debug-location !6782"
+          ]
+        },
+        {
+          "block": 41,
+          "index": 23,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w5 = COPY $w4, implicit-def $r5",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r0 = OR_rr killed $r0, killed $r5"
+          ]
+        },
+        {
+          "block": 41,
+          "index": 40,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w4 = COPY $w2, implicit-def $r4",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 18796,
+          "index": 2,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = AND_ri_32 killed $w1, 255, debug-location !6777",
+            "DBG_LABEL !978, debug-location !7304",
+            "JNE_ri_32 killed $w1, 4, %bb.18798, debug-location !6776",
+            "JMP %bb.18797, debug-location !6776"
+          ]
+        },
+        {
+          "block": 65924,
+          "index": 11,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w4 = COPY $w1, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 65925,
+          "index": 6,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 73041,
+          "index": 9,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 99494,
+          "index": 4,
+          "line": "$r3 = LDD %stack.273, 0",
+          "following": [
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$w3 = AND_ri_32 killed $w3, 255, debug-location !8851",
+            "$r1 = LDD %stack.267, 0",
+            "JNE_ri_32 killed $w3, 4, %bb.99496, debug-location !8851",
+            "JMP %bb.99495, debug-location !8851"
+          ]
+        },
+        {
+          "block": 99607,
+          "index": 3,
+          "line": "$r4 = LDD %stack.273, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w3 = COPY $w4, debug-location !8851",
+            "$w3 = AND_ri_32 killed $w3, 255, debug-location !8851",
+            "$w1 = MOV_ri_32 9, implicit-def $r1",
+            "JEQ_ri_32 killed $w3, 0, %bb.99609, debug-location !8851"
+          ]
+        },
+        {
+          "block": 126351,
+          "index": 3,
+          "line": "$r3 = LDD %stack.273, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$w3 = AND_ri_32 killed $w3, 255, debug-location !9836",
+            "$w7 = COPY $w3",
+            "JNE_ri_32 killed $w3, 4, %bb.126353, debug-location !9836",
+            "JMP %bb.126352, debug-location !9836",
+            ""
+          ]
+        },
+        {
+          "block": 126356,
+          "index": 10,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w8 = COPY $w4, implicit-def $r8",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r0 = OR_rr killed $r0, killed $r8"
+          ]
+        },
+        {
+          "block": 126621,
+          "index": 6,
+          "line": "$r5 = LDD %stack.273, 0",
+          "following": [
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r5 = SRL_ri killed $r5, 32",
+            "$w7 = COPY $w4, implicit-def $r7",
+            "$r7 = SLL_ri killed $r7, 32",
+            "$r5 = OR_rr killed $r5, killed $r7"
+          ]
+        },
+        {
+          "block": 129376,
+          "index": 4,
+          "line": "$r3 = LDD %stack.273, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$w3 = AND_ri_32 killed $w3, 255, debug-location !9988",
+            "$w7 = COPY $w3",
+            "JNE_ri_32 killed $w3, 4, %bb.129378, debug-location !9988",
+            "JMP %bb.129377, debug-location !9988",
+            ""
+          ]
+        },
+        {
+          "block": 129381,
+          "index": 10,
+          "line": "$r6 = LDD %stack.273, 0",
+          "following": [
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$w7 = COPY $w5, implicit-def $r7",
+            "$r7 = SLL_ri killed $r7, 32",
+            "$r6 = OR_rr killed $r6, killed $r7"
+          ]
+        },
+        {
+          "block": 129644,
+          "index": 12,
+          "line": "$r6 = LDD %stack.273, 0",
+          "following": [
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r6 = OR_rr killed $r6, killed $r0"
+          ]
+        },
+        {
+          "block": 129911,
+          "index": 10,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w3 = COPY $w2, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 139178,
+          "index": 6,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w3 = COPY $w2, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 142971,
+          "index": 4,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 154327,
+          "index": 4,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w3 = COPY $w2, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 168480,
+          "index": 4,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 170084,
+          "index": 4,
+          "line": "$r3 = LDD %stack.273, 0",
+          "following": [
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$w3 = AND_ri_32 killed $w3, 255, debug-location !10693",
+            "$r2 = LDD %stack.267, 0",
+            "JNE_ri_32 killed $w3, 4, %bb.170086, debug-location !10693",
+            "JMP %bb.170085, debug-location !10693"
+          ]
+        },
+        {
+          "block": 170197,
+          "index": 3,
+          "line": "$r4 = LDD %stack.273, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w3 = COPY $w4, debug-location !10693",
+            "$w3 = AND_ri_32 killed $w3, 255, debug-location !10693",
+            "$w2 = MOV_ri_32 9, implicit-def $r2",
+            "JEQ_ri_32 killed $w3, 0, %bb.170199, debug-location !10693"
+          ]
+        },
+        {
+          "block": 174997,
+          "index": 20,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w6 = COPY $w1, implicit-def $r6",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r2 = OR_rr killed $r2, killed $r6"
+          ]
+        },
+        {
+          "block": 174998,
+          "index": 4,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w6 = COPY $w1, implicit-def $r6",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r2 = OR_rr killed $r2, killed $r6"
+          ]
+        },
+        {
+          "block": 175006,
+          "index": 7,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 175007,
+          "index": 4,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 175009,
+          "index": 15,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 175135,
+          "index": 4,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w4 = COPY $w1, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 175136,
+          "index": 4,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 175138,
+          "index": 4,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w4 = COPY $w2, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 175139,
+          "index": 4,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w2 = AND_ri_32 killed $w2, 255, debug-location !10938",
+            "$r1 = LDD %stack.263, 0",
+            "JNE_ri_32 killed $w2, 4, %bb.175141, debug-location !10938",
+            "JMP %bb.175140, debug-location !10938",
+            ""
+          ]
+        },
+        {
+          "block": 175152,
+          "index": 7,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 175153,
+          "index": 4,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 175155,
+          "index": 15,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 175281,
+          "index": 4,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w4 = COPY $w1, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 175282,
+          "index": 4,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 175284,
+          "index": 4,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w4 = COPY $w2, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        },
+        {
+          "block": 175285,
+          "index": 4,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w2 = AND_ri_32 killed $w2, 255, debug-location !11003",
+            "$r1 = LDD %stack.263, 0",
+            "JNE_ri_32 killed $w2, 4, %bb.175287, debug-location !11003",
+            "JMP %bb.175286, debug-location !11003",
+            ""
+          ]
+        },
+        {
+          "block": 176941,
+          "index": 15,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w4 = COPY $w1, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r2 = OR_rr killed $r2, killed $r4"
+          ]
+        },
+        {
+          "block": 177918,
+          "index": 15,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r2 = OR_rr killed $r2, killed $r3"
+          ]
+        },
+        {
+          "block": 178741,
+          "index": 4,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r2 = OR_rr killed $r2, killed $r3"
+          ]
+        },
+        {
+          "block": 182533,
+          "index": 4,
+          "line": "$r3 = LDD %stack.273, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$w4 = COPY $w2, implicit-def $r4",
+            "$r3 = OR_rr killed $r3, killed $r4"
+          ]
+        },
+        {
+          "block": 186435,
+          "index": 22,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w4 = COPY $w1, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r2 = OR_rr killed $r2, killed $r4"
+          ]
+        },
+        {
+          "block": 187001,
+          "index": 7,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r2 = OR_rr killed $r2, killed $r3"
+          ]
+        },
+        {
+          "block": 187002,
+          "index": 4,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w2 = AND_ri_32 killed $w2, 255, debug-location !11265",
+            "$r1 = LDD %stack.263, 0",
+            "JNE_ri_32 killed $w2, 4, %bb.187004, debug-location !11265",
+            "JMP %bb.187003, debug-location !11265",
+            ""
+          ]
+        },
+        {
+          "block": 187006,
+          "index": 20,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w4 = COPY $w1, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r2 = OR_rr killed $r2, killed $r4"
+          ]
+        },
+        {
+          "block": 187125,
+          "index": 7,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r2 = OR_rr killed $r2, killed $r3"
+          ]
+        },
+        {
+          "block": 187126,
+          "index": 4,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w2 = AND_ri_32 killed $w2, 255, debug-location !11286",
+            "$r1 = LDD %stack.263, 0",
+            "JNE_ri_32 killed $w2, 4, %bb.187128, debug-location !11286",
+            "JMP %bb.187127, debug-location !11286",
+            ""
+          ]
+        },
+        {
+          "block": 187261,
+          "index": 22,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w4 = COPY $w1, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r2 = OR_rr killed $r2, killed $r4"
+          ]
+        },
+        {
+          "block": 187827,
+          "index": 7,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r2 = OR_rr killed $r2, killed $r3"
+          ]
+        },
+        {
+          "block": 187828,
+          "index": 4,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w2 = AND_ri_32 killed $w2, 255, debug-location !11325",
+            "$r1 = LDD %stack.263, 0",
+            "JNE_ri_32 killed $w2, 4, %bb.187830, debug-location !11325",
+            "JMP %bb.187829, debug-location !11325",
+            ""
+          ]
+        },
+        {
+          "block": 187832,
+          "index": 20,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w4 = COPY $w1, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r2 = OR_rr killed $r2, killed $r4"
+          ]
+        },
+        {
+          "block": 187951,
+          "index": 7,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r2 = OR_rr killed $r2, killed $r3"
+          ]
+        },
+        {
+          "block": 187952,
+          "index": 4,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w2 = AND_ri_32 killed $w2, 255, debug-location !11346",
+            "$r1 = LDD %stack.263, 0",
+            "JNE_ri_32 killed $w2, 4, %bb.187954, debug-location !11346",
+            "JMP %bb.187953, debug-location !11346",
+            ""
+          ]
+        },
+        {
+          "block": 188233,
+          "index": 4,
+          "line": "$r8 = LDD %stack.273, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188234,
+          "index": 4,
+          "line": "$r8 = LDD %stack.273, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188241,
+          "index": 4,
+          "line": "$r8 = LDD %stack.273, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188242,
+          "index": 4,
+          "line": "$r8 = LDD %stack.273, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r8 = OR_rr killed $r8, killed $r6"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 70,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = OR_rr_32 killed $w1, killed $w3"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 73,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r2 = OR_rr killed $r2, killed $r3"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 90,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w2 = LDW32 %stack.252, 0",
+            "$w1 = OR_rr_32 killed $w1, killed $w2"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 95,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r2 = OR_rr killed $r2, killed $r3"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 191,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = AND_ri_32 killed $w1, 1",
+            "$r0 = LDD %stack.273, 0",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 195,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 210,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = AND_ri_32 killed $w1, 1",
+            "$r0 = LDD %stack.273, 0",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 213,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 188854,
+          "index": 3,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.188856, debug-location !11500",
+            "JMP %bb.188855, debug-location !11500",
+            ""
+          ]
+        },
+        {
+          "block": 188862,
+          "index": 3,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.188864, debug-location !11500",
+            "JMP %bb.188863, debug-location !11500",
+            ""
+          ]
+        },
+        {
+          "block": 190568,
+          "index": 4,
+          "line": "$r4 = LDD %stack.273, 0",
+          "following": [
+            "$r4 = SRL_ri killed $r4, 32",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$w9 = COPY $w8, implicit-def $r9",
+            "$r4 = OR_rr killed $r4, killed $r9"
+          ]
+        },
+        {
+          "block": 190569,
+          "index": 4,
+          "line": "$r4 = LDD %stack.273, 0",
+          "following": [
+            "$r4 = SRL_ri killed $r4, 32",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$w9 = COPY $w8, implicit-def $r9",
+            "$r4 = OR_rr killed $r4, killed $r9"
+          ]
+        },
+        {
+          "block": 190576,
+          "index": 4,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = COPY $w2, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r1 = OR_rr killed $r1, killed $r3"
+          ]
+        },
+        {
+          "block": 190577,
+          "index": 4,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = COPY $w2, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r1 = OR_rr killed $r1, killed $r3"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 70,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = OR_rr_32 killed $w1, killed $w6"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 73,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 91,
+          "line": "$r3 = LDD %stack.273, 0",
+          "following": [
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$w1 = LDW32 %stack.298, 0",
+            "$w3 = OR_rr_32 killed $w3, killed $w1"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 96,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w1 = COPY $w3, implicit-def $r1",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 199,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = AND_ri_32 killed $w1, 1",
+            "$r0 = LDD %stack.273, 0",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 203,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 218,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = AND_ri_32 killed $w1, 1",
+            "$r0 = LDD %stack.273, 0",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 221,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 191189,
+          "index": 3,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.191191, debug-location !11651",
+            "JMP %bb.191190, debug-location !11651",
+            ""
+          ]
+        },
+        {
+          "block": 191197,
+          "index": 3,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "JEQ_ri_32 killed $w2, 0, %bb.191199, debug-location !11651",
+            "JMP %bb.191198, debug-location !11651",
+            ""
+          ]
+        },
+        {
+          "block": 192913,
+          "index": 4,
+          "line": "$r3 = LDD %stack.273, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r3 = OR_rr killed $r3, killed $r1"
+          ]
+        },
+        {
+          "block": 192914,
+          "index": 4,
+          "line": "$r3 = LDD %stack.273, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r3 = OR_rr killed $r3, killed $r1"
+          ]
+        },
+        {
+          "block": 192921,
+          "index": 5,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 192922,
+          "index": 5,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 234,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = OR_rr_32 killed $w1, killed $w2"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 237,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w9 = COPY $w1, implicit-def $r9",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r2 = OR_rr killed $r2, killed $r9"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 263,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = OR_rr_32 killed $w1, killed $w7"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 267,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 394,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = AND_ri_32 killed $w1, 1",
+            "$r2 = LDD %stack.273, 0",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r2 = SLL_ri killed $r2, 32"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 398,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r2 = OR_rr killed $r2, killed $r3"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 416,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = AND_ri_32 killed $w1, 1",
+            "$r2 = LDD %stack.273, 0",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w3 = COPY $w1, implicit-def $r3"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 419,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r2 = OR_rr killed $r2, killed $r3"
+          ]
+        },
+        {
+          "block": 193536,
+          "index": 3,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "JEQ_ri_32 killed $w1, 0, %bb.193538, debug-location !11757",
+            "JMP %bb.193537, debug-location !11757",
+            ""
+          ]
+        },
+        {
+          "block": 193546,
+          "index": 3,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "JEQ_ri_32 killed $w1, 0, %bb.193548, debug-location !11757",
+            "JMP %bb.193547, debug-location !11757",
+            ""
+          ]
+        },
+        {
+          "block": 195105,
+          "index": 4,
+          "line": "$r3 = LDD %stack.273, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r3 = OR_rr killed $r3, killed $r1"
+          ]
+        },
+        {
+          "block": 195106,
+          "index": 4,
+          "line": "$r3 = LDD %stack.273, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r3 = OR_rr killed $r3, killed $r1"
+          ]
+        },
+        {
+          "block": 195113,
+          "index": 5,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 195114,
+          "index": 5,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 234,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = OR_rr_32 killed $w1, killed $w2"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 237,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w9 = COPY $w1, implicit-def $r9",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r2 = OR_rr killed $r2, killed $r9"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 263,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = OR_rr_32 killed $w1, killed $w7"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 267,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 394,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = AND_ri_32 killed $w1, 1",
+            "$r2 = LDD %stack.273, 0",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r2 = SLL_ri killed $r2, 32"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 398,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r2 = OR_rr killed $r2, killed $r3"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 416,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = AND_ri_32 killed $w1, 1",
+            "$r2 = LDD %stack.273, 0",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w3 = COPY $w1, implicit-def $r3"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 419,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w3 = COPY $w1, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r2 = OR_rr killed $r2, killed $r3"
+          ]
+        },
+        {
+          "block": 195728,
+          "index": 3,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "JEQ_ri_32 killed $w1, 0, %bb.195730, debug-location !11803",
+            "JMP %bb.195729, debug-location !11803",
+            ""
+          ]
+        },
+        {
+          "block": 195738,
+          "index": 3,
+          "line": "$r1 = LDD %stack.273, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "JEQ_ri_32 killed $w1, 0, %bb.195740, debug-location !11803",
+            "JMP %bb.195739, debug-location !11803",
+            ""
+          ]
+        },
+        {
+          "block": 200951,
+          "index": 4,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w3 = COPY $w2, implicit-def $r3",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 204854,
+          "index": 4,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 236896,
+          "index": 3,
+          "line": "$r6 = LDD %stack.273, 0",
+          "following": [
+            "$r6 = SRL_ri killed $r6, 32",
+            "$w6 = AND_ri_32 killed $w6, 255, debug-location !12865",
+            "$w9 = COPY $w6",
+            "JNE_ri_32 killed $w6, 4, %bb.236898, debug-location !12865",
+            "JMP %bb.236897, debug-location !12865",
+            ""
+          ]
+        },
+        {
+          "block": 236905,
+          "index": 9,
+          "line": "$r5 = LDD %stack.273, 0",
+          "following": [
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r5 = SRL_ri killed $r5, 32",
+            "$w8 = COPY $w1, implicit-def $r8",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r5 = OR_rr killed $r5, killed $r8"
+          ]
+        },
+        {
+          "block": 238064,
+          "index": 6,
+          "line": "$r8 = LDD %stack.273, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$w9 = COPY $w3, implicit-def $r9",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r8 = OR_rr killed $r8, killed $r9"
+          ]
+        },
+        {
+          "block": 244374,
+          "index": 4,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w2 = AND_ri_32 killed $w2, 255, debug-location !13055",
+            "$w6 = COPY $w2",
+            "JNE_ri_32 killed $w2, 4, %bb.244376, debug-location !13055",
+            "JMP %bb.244375, debug-location !13055",
+            ""
+          ]
+        },
+        {
+          "block": 244379,
+          "index": 9,
+          "line": "$r6 = LDD %stack.273, 0",
+          "following": [
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$w8 = COPY $w5, implicit-def $r8",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r6 = OR_rr killed $r6, killed $r8"
+          ]
+        },
+        {
+          "block": 245534,
+          "index": 8,
+          "line": "$r4 = LDD %stack.273, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w6 = COPY $w3, implicit-def $r6",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r4 = OR_rr killed $r4, killed $r6"
+          ]
+        },
+        {
+          "block": 246693,
+          "index": 10,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w3 = COPY $w2, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 258620,
+          "index": 6,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w3 = COPY $w2, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 262414,
+          "index": 6,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 297583,
+          "index": 3,
+          "line": "$r3 = LDD %stack.273, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$w3 = AND_ri_32 killed $w3, 255, debug-location !14288",
+            "$w6 = COPY $w3",
+            "JNE_ri_32 killed $w3, 4, %bb.297585, debug-location !14288",
+            "JMP %bb.297584, debug-location !14288",
+            ""
+          ]
+        },
+        {
+          "block": 297588,
+          "index": 10,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w8 = COPY $w4, implicit-def $r8",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r0 = OR_rr killed $r0, killed $r8"
+          ]
+        },
+        {
+          "block": 298747,
+          "index": 6,
+          "line": "$r5 = LDD %stack.273, 0",
+          "following": [
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r5 = SRL_ri killed $r5, 32",
+            "$w7 = COPY $w4, implicit-def $r7",
+            "$r7 = SLL_ri killed $r7, 32",
+            "$r5 = OR_rr killed $r5, killed $r7"
+          ]
+        },
+        {
+          "block": 305516,
+          "index": 4,
+          "line": "$r3 = LDD %stack.273, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$w3 = AND_ri_32 killed $w3, 255, debug-location !14470",
+            "$w7 = COPY $w3",
+            "$r8 = LDD %stack.257, 0",
+            "JNE_ri_32 killed $w3, 4, %bb.305518, debug-location !14470",
+            "JMP %bb.305517, debug-location !14470"
+          ]
+        },
+        {
+          "block": 305521,
+          "index": 9,
+          "line": "$r6 = LDD %stack.273, 0",
+          "following": [
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$w7 = COPY $w5, implicit-def $r7",
+            "$r7 = SLL_ri killed $r7, 32",
+            "$r6 = OR_rr killed $r6, killed $r7"
+          ]
+        },
+        {
+          "block": 306678,
+          "index": 12,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w7 = COPY $w4, implicit-def $r7",
+            "$r7 = SLL_ri killed $r7, 32",
+            "$r0 = OR_rr killed $r0, killed $r7"
+          ]
+        },
+        {
+          "block": 307839,
+          "index": 10,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w3 = COPY $w2, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 322148,
+          "index": 6,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w3 = COPY $w2, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 325938,
+          "index": 7,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w4 = COPY $w1, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r2 = OR_rr killed $r2, killed $r4"
+          ]
+        },
+        {
+          "block": 358022,
+          "index": 3,
+          "line": "$r6 = LDD %stack.273, 0",
+          "following": [
+            "$r6 = SRL_ri killed $r6, 32",
+            "$w6 = AND_ri_32 killed $w6, 255, debug-location !15796",
+            "$w9 = COPY $w6",
+            "JNE_ri_32 killed $w6, 4, %bb.358024, debug-location !15796",
+            "JMP %bb.358023, debug-location !15796",
+            ""
+          ]
+        },
+        {
+          "block": 358031,
+          "index": 9,
+          "line": "$r5 = LDD %stack.273, 0",
+          "following": [
+            "$r5 = SLL_ri killed $r5, 32",
+            "$r5 = SRL_ri killed $r5, 32",
+            "$w8 = COPY $w1, implicit-def $r8",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r5 = OR_rr killed $r5, killed $r8"
+          ]
+        },
+        {
+          "block": 359190,
+          "index": 6,
+          "line": "$r8 = LDD %stack.273, 0",
+          "following": [
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r8 = SRL_ri killed $r8, 32",
+            "$w9 = COPY $w3, implicit-def $r9",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r8 = OR_rr killed $r8, killed $r9"
+          ]
+        },
+        {
+          "block": 365388,
+          "index": 4,
+          "line": "$r2 = LDD %stack.273, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w2 = AND_ri_32 killed $w2, 255, debug-location !15987",
+            "$w6 = COPY $w2",
+            "JNE_ri_32 killed $w2, 4, %bb.365390, debug-location !15987",
+            "JMP %bb.365389, debug-location !15987",
+            ""
+          ]
+        },
+        {
+          "block": 365393,
+          "index": 9,
+          "line": "$r6 = LDD %stack.273, 0",
+          "following": [
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$w8 = COPY $w5, implicit-def $r8",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r6 = OR_rr killed $r6, killed $r8"
+          ]
+        },
+        {
+          "block": 366548,
+          "index": 8,
+          "line": "$r4 = LDD %stack.273, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w6 = COPY $w3, implicit-def $r6",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r4 = OR_rr killed $r4, killed $r6"
+          ]
+        },
+        {
+          "block": 367707,
+          "index": 10,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w3 = COPY $w2, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 379644,
+          "index": 6,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w3 = COPY $w2, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 383438,
+          "index": 5,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 386340,
+          "index": 10,
+          "line": "$r0 = LDD %stack.273, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w4 = COPY $w2, implicit-def $r4",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r0 = OR_rr killed $r0, killed $r4"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 306,
+      "operations": {
+        "STD": 13,
+        "LDD": 28
+      },
+      "loads": [
+        {
+          "block": 188207,
+          "index": 3,
+          "line": "$r0 = LDD %stack.306, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w8 = COPY $w2, implicit-def $r8",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r0 = OR_rr killed $r0, killed $r8"
+          ]
+        },
+        {
+          "block": 188243,
+          "index": 3,
+          "line": "$r6 = LDD %stack.306, 0",
+          "following": [
+            "$r6 = SRL_ri killed $r6, 32",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$w8 = COPY $w1, implicit-def $r8",
+            "$r6 = OR_rr killed $r6, killed $r8"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 191,
+          "line": "$r2 = LDD %stack.306, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r4 = MOV_rr $r5",
+            "$r4 = ADD_ri killed $r4, -21",
+            "$r4 = SRA_ri killed $r4, 63",
+            "$w4 = AND_ri_32 killed $w4, 1"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 199,
+          "line": "$r4 = LDD %stack.306, 0",
+          "following": [
+            "$r4 = SRL_ri killed $r4, 32",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r4 = OR_rr killed $r4, killed $r2"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 213,
+          "line": "$r2 = LDD %stack.306, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r4 = MOV_rr $r5",
+            "$r4 = ADD_ri killed $r4, -23",
+            "$r4 = SRA_ri killed $r4, 63",
+            "$w4 = AND_ri_32 killed $w4, 1",
+            "$w2 = AND_rr_32 killed $w2, killed $w4"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 220,
+          "line": "$r4 = LDD %stack.306, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r4 = OR_rr killed $r4, killed $r2"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 41,
+          "line": "$r2 = LDD %stack.306, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w4 = OR_rr_32 killed $w4, killed $w2",
+            "STW32 killed $w4, %stack.285, 0",
+            "$w4 = LDW32 %stack.284, 0",
+            "$w2 = LDW32 %stack.265, 0"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 50,
+          "line": "$r2 = LDD %stack.306, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w4 = OR_rr_32 killed $w4, killed $w2",
+            "STW32 killed $w4, %stack.283, 0",
+            "$w4 = LDW32 %stack.282, 0",
+            "$w2 = LDW32 %stack.263, 0"
+          ]
+        },
+        {
+          "block": 190546,
+          "index": 4,
+          "line": "$r8 = LDD %stack.306, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$r8 = OR_rr killed $r8, killed $r9"
+          ]
+        },
+        {
+          "block": 190574,
+          "index": 3,
+          "line": "$r1 = LDD %stack.306, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = COPY $w2, implicit-def $r3",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r1 = OR_rr killed $r1, killed $r3"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 103,
+          "line": "$r3 = LDD %stack.306, 0",
+          "following": [
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = MOV_rr $r5",
+            "$r1 = ADD_ri killed $r1, -8",
+            "$r1 = SRA_ri killed $r1, 63",
+            "$w1 = AND_ri_32 killed $w1, 1"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 111,
+          "line": "$r1 = LDD %stack.306, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = OR_rr killed $r1, killed $r3"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 202,
+          "line": "$r1 = LDD %stack.306, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r3 = MOV_rr $r5",
+            "$r3 = ADD_ri killed $r3, -22",
+            "$r3 = SRA_ri killed $r3, 63",
+            "$w3 = AND_ri_32 killed $w3, 1",
+            "$w1 = AND_rr_32 killed $w1, killed $w3"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 209,
+          "line": "$r3 = LDD %stack.306, 0",
+          "following": [
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r3 = OR_rr killed $r3, killed $r1"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 53,
+          "line": "$r1 = LDD %stack.306, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = OR_rr_32 killed $w3, killed $w1",
+            "STW32 killed $w3, %stack.282, 0",
+            "$w3 = LDW32 %stack.281, 0",
+            "$r1 = LDD %stack.302, 0"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 121,
+          "line": "$r1 = LDD %stack.306, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w6 = OR_rr_32 killed $w6, killed $w1",
+            "$r0 = LDD %stack.291, 0",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r1 = LDD %stack.304, 0"
+          ]
+        },
+        {
+          "block": 192785,
+          "index": 3,
+          "line": "$r5 = LDD %stack.306, 0",
+          "following": [
+            "$r5 = SRL_ri killed $r5, 32",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$w6 = COPY $w4, implicit-def $r6",
+            "$r5 = OR_rr killed $r5, killed $r6"
+          ]
+        },
+        {
+          "block": 192823,
+          "index": 4,
+          "line": "$r0 = LDD %stack.306, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 192889,
+          "index": 8,
+          "line": "$r1 = LDD %stack.306, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "JEQ_ri $r9, 9, %bb.192891",
+            ""
+          ]
+        },
+        {
+          "block": 192917,
+          "index": 3,
+          "line": "$r1 = LDD %stack.306, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = MOV_ri_32 1"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 190,
+          "line": "$r6 = LDD %stack.306, 0",
+          "following": [
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$r1 = MOV_rr $r9",
+            "$r1 = ADD_ri killed $r1, -24",
+            "$r1 = SRA_ri killed $r1, 63",
+            "$w1 = AND_ri_32 killed $w1, 1"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 211,
+          "line": "$r1 = LDD %stack.306, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r9 = LDD %stack.316, 0",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$w1 = AND_rr_32 killed $w1, $w9"
+          ]
+        },
+        {
+          "block": 194977,
+          "index": 3,
+          "line": "$r5 = LDD %stack.306, 0",
+          "following": [
+            "$r5 = SRL_ri killed $r5, 32",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$w6 = COPY $w4, implicit-def $r6",
+            "$r5 = OR_rr killed $r5, killed $r6"
+          ]
+        },
+        {
+          "block": 195015,
+          "index": 4,
+          "line": "$r0 = LDD %stack.306, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w1, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 195081,
+          "index": 8,
+          "line": "$r1 = LDD %stack.306, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "JEQ_ri $r9, 9, %bb.195083",
+            ""
+          ]
+        },
+        {
+          "block": 195109,
+          "index": 3,
+          "line": "$r1 = LDD %stack.306, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = MOV_ri_32 1"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 190,
+          "line": "$r6 = LDD %stack.306, 0",
+          "following": [
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r6 = SRL_ri killed $r6, 32",
+            "$r1 = MOV_rr $r9",
+            "$r1 = ADD_ri killed $r1, -24",
+            "$r1 = SRA_ri killed $r1, 63",
+            "$w1 = AND_ri_32 killed $w1, 1"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 211,
+          "line": "$r1 = LDD %stack.306, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r9 = LDD %stack.316, 0",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$w1 = AND_rr_32 killed $w1, $w9"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 308,
+      "operations": {
+        "STD": 16,
+        "LDD": 27
+      },
+      "loads": [
+        {
+          "block": 188137,
+          "index": 3,
+          "line": "$r7 = LDD %stack.308, 0",
+          "following": [
+            "$r7 = SLL_ri killed $r7, 32",
+            "$r7 = SRL_ri killed $r7, 32",
+            "$w8 = COPY $w3, implicit-def $r8",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r7 = OR_rr killed $r7, killed $r8"
+          ]
+        },
+        {
+          "block": 188209,
+          "index": 3,
+          "line": "$r0 = LDD %stack.308, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w8 = COPY $w2, implicit-def $r8",
+            "$r0 = OR_rr killed $r0, killed $r8"
+          ]
+        },
+        {
+          "block": 188209,
+          "index": 9,
+          "line": "$r2 = LDD %stack.308, 0",
+          "following": [
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w2 = MOV_ri_32 1"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 12,
+          "line": "$r8 = LDD %stack.308, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r0 = LDD %stack.243, 0",
+            "$r0 = ADD_ri killed $r0, 172",
+            "$r0 = SRA_ri killed $r0, 3",
+            "$r0 = ADD_ri killed $r0, -27",
+            "$r0 = SRA_ri killed $r0, 63"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 226,
+          "line": "$r2 = LDD %stack.308, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r4 = MOV_rr $r5",
+            "$r4 = ADD_ri killed $r4, -24",
+            "$r4 = SRA_ri killed $r4, 63",
+            "$w4 = AND_ri_32 killed $w4, 1"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 234,
+          "line": "$r4 = LDD %stack.308, 0",
+          "following": [
+            "$r4 = SRL_ri killed $r4, 32",
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r4 = OR_rr killed $r4, killed $r2"
+          ]
+        },
+        {
+          "block": 188269,
+          "index": 35,
+          "line": "$r2 = LDD %stack.308, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$w4 = OR_rr_32 killed $w4, killed $w2",
+            "STW32 killed $w4, %stack.286, 0",
+            "$w4 = LDW32 %stack.285, 0",
+            "$r2 = LDD %stack.306, 0"
+          ]
+        },
+        {
+          "block": 190570,
+          "index": 3,
+          "line": "$r4 = LDD %stack.308, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w8 = COPY $w1, implicit-def $r8",
+            "$r8 = SLL_ri killed $r8, 32",
+            "$r4 = OR_rr killed $r4, killed $r8"
+          ]
+        },
+        {
+          "block": 190570,
+          "index": 10,
+          "line": "$r1 = LDD %stack.308, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$w4 = COPY $w3, implicit-def $r4",
+            "$r1 = OR_rr killed $r1, killed $r4"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 228,
+          "line": "$r1 = LDD %stack.308, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r3 = LDD %stack.243, 0",
+            "$r3 = ADD_ri killed $r3, 172",
+            "$r3 = SRA_ri killed $r3, 3",
+            "$r3 = ADD_ri killed $r3, -24"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 238,
+          "line": "$r3 = LDD %stack.308, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r3 = OR_rr killed $r3, killed $r1"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 245,
+          "line": "$r1 = LDD %stack.308, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$r3 = MOV_rr $r5",
+            "$r3 = ADD_ri killed $r3, -26",
+            "$r3 = SRA_ri killed $r3, 63",
+            "$w3 = AND_ri_32 killed $w3, 1",
+            "$w1 = AND_rr_32 killed $w1, killed $w3"
+          ]
+        },
+        {
+          "block": 190598,
+          "index": 252,
+          "line": "$r3 = LDD %stack.308, 0",
+          "following": [
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r3 = OR_rr killed $r3, killed $r1"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 28,
+          "line": "$r1 = LDD %stack.308, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = OR_rr_32 killed $w3, killed $w1",
+            "STW32 killed $w3, %stack.285, 0",
+            "$r1 = LD_imm64 @__x86_sim_stack_arena"
+          ]
+        },
+        {
+          "block": 190600,
+          "index": 42,
+          "line": "$r1 = LDD %stack.308, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = OR_rr_32 killed $w3, killed $w1",
+            "STW32 killed $w3, %stack.284, 0",
+            "$w3 = LDW32 %stack.283, 0",
+            "$r1 = LDD %stack.302, 0"
+          ]
+        },
+        {
+          "block": 192787,
+          "index": 4,
+          "line": "$r5 = LDD %stack.308, 0",
+          "following": [
+            "$r5 = SRL_ri killed $r5, 32",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$w6 = COPY $w4, implicit-def $r6",
+            "$r5 = OR_rr killed $r5, killed $r6"
+          ]
+        },
+        {
+          "block": 192788,
+          "index": 4,
+          "line": "$r5 = LDD %stack.308, 0",
+          "following": [
+            "$r5 = SRL_ri killed $r5, 32",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$w6 = COPY $w4, implicit-def $r6",
+            "$r5 = OR_rr killed $r5, killed $r6"
+          ]
+        },
+        {
+          "block": 192791,
+          "index": 11,
+          "line": "$r4 = LDD %stack.308, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w6 = COPY $w5, implicit-def $r6",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r4 = OR_rr killed $r4, killed $r6"
+          ]
+        },
+        {
+          "block": 192792,
+          "index": 4,
+          "line": "$r4 = LDD %stack.308, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w6 = COPY $w5, implicit-def $r6",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r4 = OR_rr killed $r4, killed $r6"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 159,
+          "line": "$r8 = LDD %stack.308, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r1 = LDD %stack.313, 0",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w8 = AND_rr_32 killed $w8, killed $w1"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 170,
+          "line": "$r3 = LDD %stack.308, 0",
+          "following": [
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = LDD %stack.314, 0",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = AND_rr_32 killed $w3, killed $w1"
+          ]
+        },
+        {
+          "block": 194979,
+          "index": 4,
+          "line": "$r5 = LDD %stack.308, 0",
+          "following": [
+            "$r5 = SRL_ri killed $r5, 32",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$w6 = COPY $w4, implicit-def $r6",
+            "$r5 = OR_rr killed $r5, killed $r6"
+          ]
+        },
+        {
+          "block": 194980,
+          "index": 4,
+          "line": "$r5 = LDD %stack.308, 0",
+          "following": [
+            "$r5 = SRL_ri killed $r5, 32",
+            "$r5 = SLL_ri killed $r5, 32",
+            "$w6 = COPY $w4, implicit-def $r6",
+            "$r5 = OR_rr killed $r5, killed $r6"
+          ]
+        },
+        {
+          "block": 194983,
+          "index": 11,
+          "line": "$r4 = LDD %stack.308, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w6 = COPY $w5, implicit-def $r6",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r4 = OR_rr killed $r4, killed $r6"
+          ]
+        },
+        {
+          "block": 194984,
+          "index": 4,
+          "line": "$r4 = LDD %stack.308, 0",
+          "following": [
+            "$r4 = SLL_ri killed $r4, 32",
+            "$r4 = SRL_ri killed $r4, 32",
+            "$w6 = COPY $w5, implicit-def $r6",
+            "$r6 = SLL_ri killed $r6, 32",
+            "$r4 = OR_rr killed $r4, killed $r6"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 159,
+          "line": "$r8 = LDD %stack.308, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "$r1 = LDD %stack.313, 0",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w8 = AND_rr_32 killed $w8, killed $w1"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 170,
+          "line": "$r3 = LDD %stack.308, 0",
+          "following": [
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = LDD %stack.314, 0",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = AND_rr_32 killed $w3, killed $w1"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 311,
+      "operations": {
+        "STD": 13,
+        "LDD": 18
+      },
+      "loads": [
+        {
+          "block": 188151,
+          "index": 5,
+          "line": "$r0 = LDD %stack.311, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$r0 = OR_rr killed $r0, killed $r9"
+          ]
+        },
+        {
+          "block": 188152,
+          "index": 5,
+          "line": "$r0 = LDD %stack.311, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$r0 = OR_rr killed $r0, killed $r9"
+          ]
+        },
+        {
+          "block": 188163,
+          "index": 6,
+          "line": "$r2 = LDD %stack.311, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r7 = SLL_ri killed $r7, 32",
+            "$r2 = OR_rr killed $r2, killed $r7"
+          ]
+        },
+        {
+          "block": 188164,
+          "index": 4,
+          "line": "$r2 = LDD %stack.311, 0",
+          "following": [
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r7 = SLL_ri killed $r7, 32",
+            "$r2 = OR_rr killed $r2, killed $r7"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 108,
+          "line": "$r7 = LDD %stack.311, 0",
+          "following": [
+            "$r7 = SLL_ri killed $r7, 32",
+            "$r7 = SRL_ri killed $r7, 32",
+            "$r2 = MOV_rr $r5",
+            "$r2 = ADD_ri killed $r2, -9",
+            "$r2 = SRA_ri killed $r2, 63",
+            "$w2 = AND_ri_32 killed $w2, 1"
+          ]
+        },
+        {
+          "block": 188267,
+          "index": 137,
+          "line": "$r6 = LDD %stack.311, 0",
+          "following": [
+            "$r6 = SRL_ri killed $r6, 32",
+            "$r2 = MOV_rr $r5",
+            "$r2 = ADD_ri killed $r2, -12",
+            "$r2 = SRA_ri killed $r2, 63",
+            "$w2 = AND_ri_32 killed $w2, 1",
+            "$w6 = AND_rr_32 killed $w6, killed $w2"
+          ]
+        },
+        {
+          "block": 192829,
+          "index": 4,
+          "line": "$r0 = LDD %stack.311, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w2 = COPY $w6, implicit-def $r2",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 192830,
+          "index": 4,
+          "line": "$r0 = LDD %stack.311, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w2 = COPY $w6, implicit-def $r2",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 192839,
+          "index": 5,
+          "line": "$r0 = LDD %stack.311, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w1 = COPY $w8, implicit-def $r1",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 192840,
+          "index": 4,
+          "line": "$r0 = LDD %stack.311, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w1 = COPY $w8, implicit-def $r1",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 36,
+          "line": "$r1 = LDD %stack.311, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w8 = AND_rr_32 killed $w8, killed $w1",
+            "$r1 = LDD %stack.295, 0"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 119,
+          "line": "$r1 = LDD %stack.311, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w4 = AND_rr_32 killed $w4, killed $w1",
+            "STW32 killed $w4, %stack.300, 0",
+            "$w2 = LDW32 %stack.290, 0",
+            "$r1 = MOV_rr $r9"
+          ]
+        },
+        {
+          "block": 195021,
+          "index": 4,
+          "line": "$r0 = LDD %stack.311, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w2 = COPY $w6, implicit-def $r2",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 195022,
+          "index": 4,
+          "line": "$r0 = LDD %stack.311, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w2 = COPY $w6, implicit-def $r2",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 195031,
+          "index": 5,
+          "line": "$r0 = LDD %stack.311, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w1 = COPY $w8, implicit-def $r1",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 195032,
+          "index": 4,
+          "line": "$r0 = LDD %stack.311, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w1 = COPY $w8, implicit-def $r1",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 36,
+          "line": "$r1 = LDD %stack.311, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w8 = AND_rr_32 killed $w8, killed $w1",
+            "$r1 = LDD %stack.295, 0"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 119,
+          "line": "$r1 = LDD %stack.311, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w4 = AND_rr_32 killed $w4, killed $w1",
+            "STW32 killed $w4, %stack.300, 0",
+            "$w2 = LDW32 %stack.290, 0",
+            "$r1 = MOV_rr $r9"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 313,
+      "operations": {
+        "STD": 11,
+        "LDD": 15
+      },
+      "loads": [
+        {
+          "block": 188167,
+          "index": 5,
+          "line": "$r0 = LDD %stack.313, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$r0 = OR_rr killed $r0, killed $r9"
+          ]
+        },
+        {
+          "block": 188168,
+          "index": 5,
+          "line": "$r0 = LDD %stack.313, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$r0 = OR_rr killed $r0, killed $r9"
+          ]
+        },
+        {
+          "block": 188265,
+          "index": 6,
+          "line": "$r9 = LDD %stack.313, 0",
+          "following": [
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$w2 = MOV_ri_32 1",
+            "STW32 killed $w2, %stack.290, 0",
+            "JEQ_ri $r5, 29, %bb.188267",
+            ""
+          ]
+        },
+        {
+          "block": 192843,
+          "index": 4,
+          "line": "$r0 = LDD %stack.313, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w2 = COPY $w7, implicit-def $r2",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 192844,
+          "index": 4,
+          "line": "$r0 = LDD %stack.313, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w2 = COPY $w7, implicit-def $r2",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 192857,
+          "index": 4,
+          "line": "$r0 = LDD %stack.313, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w4, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 192858,
+          "index": 4,
+          "line": "$r0 = LDD %stack.313, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w4, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 101,
+          "line": "$r1 = LDD %stack.313, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w7 = AND_rr_32 killed $w7, killed $w1",
+            "$r1 = LDD %stack.302, 0"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 161,
+          "line": "$r1 = LDD %stack.313, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w8 = AND_rr_32 killed $w8, killed $w1",
+            "$w5 = COPY killed $w3",
+            "$r1 = MOV_rr $r9"
+          ]
+        },
+        {
+          "block": 195035,
+          "index": 4,
+          "line": "$r0 = LDD %stack.313, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w2 = COPY $w7, implicit-def $r2",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 195036,
+          "index": 4,
+          "line": "$r0 = LDD %stack.313, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w2 = COPY $w7, implicit-def $r2",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 195049,
+          "index": 4,
+          "line": "$r0 = LDD %stack.313, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w4, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 195050,
+          "index": 4,
+          "line": "$r0 = LDD %stack.313, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$w2 = COPY $w4, implicit-def $r2",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r0 = OR_rr killed $r0, killed $r2"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 101,
+          "line": "$r1 = LDD %stack.313, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w7 = AND_rr_32 killed $w7, killed $w1",
+            "$r1 = LDD %stack.302, 0"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 161,
+          "line": "$r1 = LDD %stack.313, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w8 = AND_rr_32 killed $w8, killed $w1",
+            "$w5 = COPY killed $w3",
+            "$r1 = MOV_rr $r9"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 314,
+      "operations": {
+        "STD": 5,
+        "LDD": 3
+      },
+      "loads": [
+        {
+          "block": 190574,
+          "index": 14,
+          "line": "$r8 = LDD %stack.314, 0",
+          "following": [
+            "$r8 = SRL_ri killed $r8, 32",
+            "JEQ_ri $r5, 16, %bb.190576",
+            ""
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 173,
+          "line": "$r1 = LDD %stack.314, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = AND_rr_32 killed $w3, killed $w1",
+            "$r7 = LDD %stack.318, 0",
+            "$r7 = SLL_ri killed $r7, 32",
+            "$r7 = SRL_ri killed $r7, 32"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 173,
+          "line": "$r1 = LDD %stack.314, 0",
+          "following": [
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w3 = AND_rr_32 killed $w3, killed $w1",
+            "$r7 = LDD %stack.318, 0",
+            "$r7 = SLL_ri killed $r7, 32",
+            "$r7 = SRL_ri killed $r7, 32"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 316,
+      "operations": {
+        "STD": 8,
+        "LDD": 8
+      },
+      "loads": [
+        {
+          "block": 192869,
+          "index": 5,
+          "line": "$r0 = LDD %stack.316, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 192870,
+          "index": 5,
+          "line": "$r0 = LDD %stack.316, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 200,
+          "line": "$r1 = LDD %stack.316, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w4 = AND_rr_32 killed $w4, killed $w1",
+            "$r2 = LDD %stack.304, 0",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r1 = MOV_rr $r9"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 213,
+          "line": "$r9 = LDD %stack.316, 0",
+          "following": [
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$w1 = AND_rr_32 killed $w1, $w9",
+            "$r9 = LDD %stack.295, 0"
+          ]
+        },
+        {
+          "block": 195061,
+          "index": 5,
+          "line": "$r0 = LDD %stack.316, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 195062,
+          "index": 5,
+          "line": "$r0 = LDD %stack.316, 0",
+          "following": [
+            "$r0 = SLL_ri killed $r0, 32",
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r3 = SLL_ri killed $r3, 32",
+            "$r0 = OR_rr killed $r0, killed $r3"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 200,
+          "line": "$r1 = LDD %stack.316, 0",
+          "following": [
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w4 = AND_rr_32 killed $w4, killed $w1",
+            "$r2 = LDD %stack.304, 0",
+            "$r2 = SLL_ri killed $r2, 32",
+            "$r2 = SRL_ri killed $r2, 32",
+            "$r1 = MOV_rr $r9"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 213,
+          "line": "$r9 = LDD %stack.316, 0",
+          "following": [
+            "$r9 = SLL_ri killed $r9, 32",
+            "$r9 = SRL_ri killed $r9, 32",
+            "$w1 = AND_rr_32 killed $w1, $w9",
+            "$r9 = LDD %stack.295, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 318,
+      "operations": {
+        "STD": 4,
+        "LDD": 6
+      },
+      "loads": [
+        {
+          "block": 192821,
+          "index": 4,
+          "line": "$r0 = LDD %stack.318, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w1 = COPY $w9, implicit-def $r1",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 192915,
+          "index": 3,
+          "line": "$r3 = LDD %stack.318, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = LDD %stack.304, 0",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = MOV_ri_32 1",
+            "STW32 killed $w1, %stack.274, 0"
+          ]
+        },
+        {
+          "block": 192931,
+          "index": 177,
+          "line": "$r7 = LDD %stack.318, 0",
+          "following": [
+            "$r7 = SLL_ri killed $r7, 32",
+            "$r7 = SRL_ri killed $r7, 32",
+            "$r1 = MOV_rr $r9",
+            "$r1 = ADD_ri killed $r1, -22",
+            "$r1 = SRA_ri killed $r1, 63",
+            "$w1 = AND_ri_32 killed $w1, 1"
+          ]
+        },
+        {
+          "block": 195013,
+          "index": 4,
+          "line": "$r0 = LDD %stack.318, 0",
+          "following": [
+            "$r0 = SRL_ri killed $r0, 32",
+            "$r0 = SLL_ri killed $r0, 32",
+            "$w1 = COPY $w9, implicit-def $r1",
+            "$r0 = OR_rr killed $r0, killed $r1"
+          ]
+        },
+        {
+          "block": 195107,
+          "index": 3,
+          "line": "$r3 = LDD %stack.318, 0",
+          "following": [
+            "$r3 = SRL_ri killed $r3, 32",
+            "$r1 = LDD %stack.304, 0",
+            "$r1 = SLL_ri killed $r1, 32",
+            "$r1 = SRL_ri killed $r1, 32",
+            "$w1 = MOV_ri_32 1",
+            "STW32 killed $w1, %stack.274, 0"
+          ]
+        },
+        {
+          "block": 195123,
+          "index": 177,
+          "line": "$r7 = LDD %stack.318, 0",
+          "following": [
+            "$r7 = SLL_ri killed $r7, 32",
+            "$r7 = SRL_ri killed $r7, 32",
+            "$r1 = MOV_rr $r9",
+            "$r1 = ADD_ri killed $r1, -22",
+            "$r1 = SRA_ri killed $r1, 63",
+            "$w1 = AND_ri_32 killed $w1, 1"
+          ]
+        }
+      ]
+    }
+  ],
+  "seconds": 4.121116399765015
+}

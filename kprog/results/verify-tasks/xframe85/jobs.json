@@ -1,0 +1,31 @@
+{
+  "recorded": "2026-12-06T03:21:55.627139+00:00",
+  "candidate": "680ab8e3e405bfdf86a2b157a34c647b985f2e17",
+  "worktree_task": "xframe81",
+  "worktree": "/var/tmp/kprog-worktrees/kprog-xframe81",
+  "worktree_deadline": "2026-12-06T05:14:00Z",
+  "generation_pid": 404605,
+  "generation_expected_finish": "2026-12-06T04:17:00Z approximately; timeout 3600 seconds",
+  "measurement_pid": 401481,
+  "measurement_status": "completed with exit0; frame704 B and rounded chain704 B",
+  "generation_outputs": [
+    "/workspaces/kprog-raw/xframe85/generation.exit",
+    "/workspaces/kprog-raw/xframe85/bsame.log",
+    "/workspaces/kprog-raw/xframe85/generated-measurement.json",
+    "/workspaces/kprog-raw/xframe85/generate.log"
+  ],
+  "predecessor_generation_pids": [
+    387389,
+    373483,
+    299682,
+    266637
+  ],
+  "processes": [
+    "    PID STAT     ELAPSED COMMAND",
+    " 266637 Sl      01:27:47 python3 /workspaces/kprog-raw/xframe79/generate.py",
+    " 299682 Ss         59:56 timeout 7200 bash /workspaces/kprog-raw/xframe81/generate.sh",
+    " 373483 Ss         31:01 timeout 6000s bash /workspaces/kprog-raw/xframe83/generate.sh",
+    " 387389 Ss         18:25 bash /workspaces/kprog-raw/xframe84/generate.sh",
+    " 404605 Ss         04:21 bash /workspaces/kprog-raw/xframe85/generate.sh"
+  ]
+}

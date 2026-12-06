@@ -1,0 +1,65 @@
+{
+  "request": "post-0s9h2j",
+  "before": "144f268281",
+  "candidate": "680ab8e3e4",
+  "masked_store": {
+    "slot": 251,
+    "store": [
+      42,
+      10
+    ],
+    "expression": [
+      243,
+      0,
+      64,
+      7
+    ],
+    "read": [
+      110856,
+      7,
+      "$r1 = LDD %stack.251, 0, debug-location !9017"
+    ],
+    "reaching": [
+      [
+        42,
+        10
+      ]
+    ],
+    "reload": true,
+    "root_unchanged": false
+  },
+  "root_update": {
+    "root": 243,
+    "definition": [
+      42,
+      10
+    ],
+    "query": [
+      110856,
+      7
+    ],
+    "block": 105293,
+    "stop": 10,
+    "boundary": -1,
+    "writes": [
+      {
+        "index": 5,
+        "line": "STD killed $r1, %stack.243, 0, debug-location !8940"
+      }
+    ]
+  },
+  "rule": "A full-width private self-update by delta preserves mask when delta modulo 2**mask.bit_length() is zero.",
+  "reconstruction": {
+    "slot": 251,
+    "root": 243,
+    "offset": 0,
+    "bits": 64,
+    "store": {
+      "block": 42,
+      "index": 10
+    },
+    "reloads": 126,
+    "mask": 7
+  },
+  "predicate_origins": "predicate-origins.json"
+}

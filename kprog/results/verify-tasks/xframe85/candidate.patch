@@ -1,0 +1,114 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index a39667cadf..78cfe42e47 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -339,3 +339,5 @@ kprog/verifier_shaping.py	2026-12-06T05:00:00Z	/workspaces/kprog-raw/xframe83/di
+ kprog/verify/test_frame_lifetimes.py	2026-12-06T05:00:00Z	/workspaces/kprog-raw/xframe83/diagnose.log: repeated predecessor traversal after indexed measurement exit124; shared byte-lane boundary definitions	xframe83
+ kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/xframe84/byte-classification.json.gz: post-0s9h2j cells251/268 store root243 masked by7/3; reconstruct only with unchanged root.	xframe84
+ kprog/verify/test_frame_lifetimes.py	2026-12-06	/workspaces/kprog-raw/xframe84/byte-classification.json.gz: post-0s9h2j cells251/268 store root243 masked by7/3; reconstruct only with unchanged root.	xframe84
++kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/xframe85/cell251-root-diagnostic.json: bb105293 self-update -24 preserves root243 low three bits used by cell251.	xframe85
++kprog/verify/test_frame_lifetimes.py	2026-12-06	/workspaces/kprog-raw/xframe85/cell251-root-diagnostic.json: bb105293 self-update -24 preserves root243 low three bits used by cell251.	xframe85
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 1142393c8d..1636154bce 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1638,7 +1638,18 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+                     result |= outgoing(parent)
+         return frozenset(sites[i] for i in range(result.bit_length()) if result & (1 << i))
+ 
+-    def unchanged(n, end, root, definition):
++    def unchanged(n, end, root, definition, mask=None):
++        def preserves(block, index):
++            # Adding a multiple of 2**k preserves every selected bit below k,
++            # including across unsigned wraparound and repeated loop updates.
++            if mask is None or mask < 0:
++                return False
++            match = store.fullmatch(blocks[block]['lines'][index])
++            value = trace(block, index, int(match[1]), set()) if match else None
++            return (value is not None and len(value) == 3 and
++                    value[0] == root and value[2] == 64 and
++                    value[1] & ((1 << mask.bit_length()) - 1) == 0)
++
+         queue, seen = [(n, end)], set()
+         while queue:
+             block, stop = queue.pop()
+@@ -1646,7 +1657,8 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+                 continue
+             seen.add((block, stop))
+             boundary = definition[1] if block == definition[0] and definition[1] < stop else -1
+-            if any(boundary < j < stop for j, _ in writes[root].get(block, ())):
++            if any(boundary < j < stop and not preserves(block, j)
++                   for j, _ in writes[root].get(block, ())):
+                 return False
+             if boundary < 0:
+                 if not parents[block]:
+@@ -1691,7 +1703,8 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+                 if (n, i) not in reaching:
+                     continue
+                 reload = load.fullmatch(text)
+-                if reaching != frozenset({(n, i)}) or not reload or not unchanged(a, b, root, (n, i)):
++                if (reaching != frozenset({(n, i)}) or not reload or
++                        not unchanged(a, b, root, (n, i), expression_mask)):
+                     break
+                 reg = reload[1]
+                 debug = re.search(r', debug-location !\d+', text)
+diff --git a/kprog/verify/test_frame_lifetimes.py b/kprog/verify/test_frame_lifetimes.py
+index 6eae5b83f4..237a7eb868 100644
+--- a/kprog/verify/test_frame_lifetimes.py
++++ b/kprog/verify/test_frame_lifetimes.py
+@@ -35,6 +35,55 @@ def transform(text):
+ 
+ 
+ class FrameLifetimes(unittest.TestCase):
++    def masked_update(self, update, mask=7):
++        return example().replace('$r5 = ADD_ri killed $r5, 172',
++                                 f'$r5 = AND_ri killed $r5, {mask}').replace(
++            '    $r2 = LDD', update + '\n    $r2 = LDD')
++
++    def test_masked_root_aligned_self_updates(self):
++        for delta in (-24, 0, 8, 24):
++            with self.subTest(delta=delta):
++                update = ('    $r6 = LDD %stack.0, 0\n'
++                          f'    $r6 = ADD_ri killed $r6, {delta}\n'
++                          '    STD $r6, %stack.0, 0')
++                text, changes = transform(self.masked_update(update))
++                self.assertEqual(len(changes), 1)
++                self.assertIn('$r2 = AND_ri killed $r2, 7', text)
++                self.assertNotIn('STD $r5, %stack.1', text)
++
++    def test_masked_root_nonpreserving_updates_keep_store(self):
++        for update in (
++            '    $r6 = LDD %stack.0, 0\n    $r6 = ADD_ri killed $r6, 4\n    STD $r6, %stack.0, 0',
++            '    STD $r1, %stack.0, 0',
++            '    STW32 $w1, %stack.0, 0',
++            '    $w6 = LDW32 %stack.0, 0\n    STD $r6, %stack.0, 0',
++        ):
++            with self.subTest(update=update):
++                self.assertEqual(transform(self.masked_update(update))[1], [])
++
++    def test_sparse_mask_uses_highest_selected_bit(self):
++        for delta, count in ((2, 0), (4, 0), (8, 1)):
++            update = ('    $r6 = LDD %stack.0, 0\n'
++                      f'    $r6 = ADD_ri killed $r6, {delta}\n'
++                      '    STD $r6, %stack.0, 0')
++            self.assertEqual(len(transform(self.masked_update(update, 5))[1]), count)
++
++    def test_masked_root_loop_updates_preserve_selected_bits(self):
++        update = ('    $r6 = LDD %stack.0, 0\n'
++                  '    $r6 = ADD_ri killed $r6, -24\n'
++                  '    STD $r6, %stack.0, 0')
++        source = self.masked_update(update).replace('  bb.1:\n',
++                                                  '  bb.1:\n    successors: %bb.1\n')
++        source = source.replace('    STW32 killed $w5, %stack.1, 0\n'
++                                '    $w3 = LDW32 %stack.1, 0\n', '')
++        self.assertEqual(len(transform(source)[1]), 1)
++
++    def test_unmasked_root_aligned_update_keeps_store(self):
++        source = example().replace('    $r2 = LDD',
++            '    $r6 = LDD %stack.0, 0\n    $r6 = ADD_ri killed $r6, -24\n'
++            '    STD $r6, %stack.0, 0\n    $r2 = LDD')
++        self.assertEqual(transform(source)[1], [])
++
+     def test_mixed_lifetimes_keep_narrow_value(self):
+         text, changes = transform(example())
+         self.assertEqual(len(changes), 1)
