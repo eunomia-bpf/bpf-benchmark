@@ -1,0 +1,7 @@
+Preserve proven arm64 lookup tags at native arithmetic operands
+
+Restore the saved frame representation and retain source must facts at register operands as well as memory bases. The tag assignment is an identity on proved nonnull lookup values and leaves payloads and native operations intact; unknown, nullable and conflicting origins receive no assignment.
+
+Design: 针对某个具体目标程序特化,把解释器坍缩成 straight-line eBPF,交给 stock eBPF verifier 做它平常那套安全分析 (kprog/docs/design.md).
+
+Focused provenance, tag, frame-lifetime, spill-storage and induction tests pass.
