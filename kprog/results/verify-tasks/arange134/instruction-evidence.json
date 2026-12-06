@@ -1,0 +1,62 @@
+{
+  "candidate_commit": "21f5b3be1e",
+  "retained_commit": "06607457e6",
+  "representatives": [
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+      "vlog": "/workspaces/kprog-raw/arange132/results/arange132-001/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz\trefused\tB19857\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=480",
+      "mapping": {
+        "P": "0xba0",
+        "section": "kprobe/trusted",
+        "section_instruction": 19857,
+        "BTF": {
+          "offset": 158856,
+          "file": "/var/tmp/kprog-tmp/arange132/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-16763119ae78f7472f1e4b07e2d09af14839b01712ccbd6b3e360cc7b523ad49-c6_ts6e6/generated/trusted_arm64.bpf.c",
+          "code": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_64, __a64_store_value);",
+          "line": 8696
+        },
+        "native_BTF": {
+          "offset": 158856,
+          "file": "/var/tmp/kprog-tmp/arange132/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-16763119ae78f7472f1e4b07e2d09af14839b01712ccbd6b3e360cc7b523ad49-c6_ts6e6/generated/trusted_arm64.bpf.c",
+          "code": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_64, __a64_store_value);",
+          "line": 8696
+        },
+        "label_line": 8678,
+        "line_distance": 18,
+        "method": "BTF instruction source line followed by preceding DWARF native label"
+      }
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+      "vlog": "/workspaces/kprog-raw/arange132/results/arange132-002/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz\trefused\tB19857\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=480",
+      "mapping": {
+        "P": "0xba0",
+        "section": "kprobe/trusted",
+        "section_instruction": 19857,
+        "BTF": {
+          "offset": 158856,
+          "file": "/var/tmp/kprog-tmp/arange132/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-ef5971e340b35253b225722b415c85363708e5b3b0911a723b5a55d1974380a9-7zekwhpv/generated/trusted_arm64.bpf.c",
+          "code": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_64, __a64_store_value);",
+          "line": 8696
+        },
+        "native_BTF": {
+          "offset": 158856,
+          "file": "/var/tmp/kprog-tmp/arange132/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-ef5971e340b35253b225722b415c85363708e5b3b0911a723b5a55d1974380a9-7zekwhpv/generated/trusted_arm64.bpf.c",
+          "code": "    ARM64_SIM_L_STORE_ADDR(__a64_store_base + __a64_store_offset, ARM64_WIDTH_64, __a64_store_value);",
+          "line": 8696
+        },
+        "label_line": 8678,
+        "line_distance": 18,
+        "method": "BTF instruction source line followed by preceding DWARF native label"
+      }
+    }
+  ],
+  "actual_native_store": "P0xba0",
+  "source_evidence": "arm64_copy_region_plan maps P0xba0 to the width-64 emitted store; preceding native label/comment is P0xb98",
+  "measured_state": {
+    "B19806": "origin scalar unsigned 0..0xffffffff at fp-456",
+    "B19805": "native X11 index 208 in R8",
+    "B19857": "saved destination reload at fp-440 before width-64 store"
+  },
+  "change": "retain invariant origin identity at P0xb94; keep original store addition and clamp"
+}
