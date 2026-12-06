@@ -3,6 +3,8 @@ import KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderEntry
 set_option Elab.async false
 set_option linter.unusedSimpArgs false
 
+noncomputable section
+
 namespace KProgFormal.ClightRefinement.Arm64CiliumCallerXDPReaderTag
 
 open Arm64CiliumCallerLinkedProgram (ge)
@@ -93,7 +95,7 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (read : CC.Mem.load CC.Mptr m entry 8 = some (.Vptr table 0)) :
     CC.doStep ge (.State reader root k e le m) =
-      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'133 (.Vptr table 0)) m) := by
+      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'138 (.Vptr table 0)) m) := by
   simp only [root,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hentry,CC.lvalOfField,layout.1,layout.2,
     CC.typeof,CC.tptr,CC.tuchar,CC.typeconv,CC.removeAttributes,CC.tattr,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Archi.ptr64,CC.Integers.Ptrofs.add,CC.Integers.MI.add,
@@ -102,11 +104,11 @@ private theorem root_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
   rw [offset,show CC.Mem.load .Mint64 m entry 8 = some (.Vptr table 0) from read]
 
 private theorem slot_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (table cell : CC.Block)
-    (hroot : le.get Arm64Program._t'133 = some (.Vptr table 0))
+    (hroot : le.get Arm64Program._t'138 = some (.Vptr table 0))
     (hreg : le.get Arm64Program.___a64_l_reg__2 = some (.Vlong 19))
     (read : CC.Mem.load CC.Mptr m table 152 = some (.Vptr cell 0)) :
     CC.doStep ge (.State reader slot k e le m) =
-      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'134 (.Vptr cell 0)) m) := by
+      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'139 (.Vptr cell 0)) m) := by
   simp only [slot,CC.doStep,CC.doEvalExpr,hroot,hreg,CC.doEvalLvalue,
     CC.Cop.semBinaryOperation,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semAddPtrInt,CC.Cop.ptrofsOfInt,
     CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,CC.typeof,CC.typeconv,CC.removeAttributes,CC.tattr,
@@ -116,25 +118,25 @@ private theorem slot_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Co
     CC.Integers.Ptrofs.add,CC.Integers.Ptrofs.mul,CC.Integers.Ptrofs.repr,CC.Integers.MI.add,CC.Integers.MI.mul,
     CC.doDerefLoc,CC.accessMode,CC.Mptr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,ite_true,ite_false]
   change (match CC.Mem.load .Mint64 m table 152 with
-    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'134 value) m)
+    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'139 value) m)
     | none => none) = _
   rw [show CC.Mem.load .Mint64 m table 152 = some (.Vptr cell 0) from read]
 
 private theorem byte_step (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (cell : CC.Block) (tag : BitVec 8)
-    (hptr : le.get Arm64Program._t'134 = some (.Vptr cell 0))
+    (hptr : le.get Arm64Program._t'139 = some (.Vptr cell 0))
     (read : CC.Mem.load .Mint8unsigned m cell 0 = some (.Vint (tag.setWidth 32))) :
     CC.doStep ge (.State reader byte k e le m) =
-      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'135 (.Vint (tag.setWidth 32))) m) := by
+      some (CC.E0,.State reader .Sskip k e (le.set Arm64Program._t'140 (.Vint (tag.setWidth 32))) m) := by
   simp only [byte,CC.doStep,CC.doEvalExpr,CC.doEvalLvalue,hptr,CC.doDerefLoc,CC.accessMode,
     CC.typeof,CC.tuchar,CC.tattr,CC.Mem.loadv,CC.Integers.Ptrofs.unsigned,CC.Integers.MI.unsigned]
   change (match CC.Mem.load .Mint8unsigned m cell 0 with
-    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'135 value) m)
+    | some value => some (CC.E0,CC.State.State reader .Sskip k e (le.set Arm64Program._t'140 value) m)
     | none => none) = _
   rw [read]
 
 def temps (le : CC.TempEnv) (table cell : CC.Block) (tag : BitVec 8) : CC.TempEnv :=
-  (((((le.set Arm64Program._t'133 (.Vptr table 0)).set Arm64Program._t'134 (.Vptr cell 0)).set
-    Arm64Program._t'135 (.Vint (tag.setWidth 32))).set Arm64Program._t'15 (.Vint (tag.setWidth 32))).set
+  (((((le.set Arm64Program._t'138 (.Vptr table 0)).set Arm64Program._t'139 (.Vptr cell 0)).set
+    Arm64Program._t'140 (.Vint (tag.setWidth 32))).set Arm64Program._t'15 (.Vint (tag.setWidth 32))).set
     Arm64Program._t'15 (.Vint (tag.setWidth 32)))
 
 /-- Execute both original R19 guards, the actual table/slot/byte loads and
@@ -147,12 +149,12 @@ theorem read (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont) (entry ta
     (value : CC.Mem.load .Mint8unsigned m cell 0 = some (.Vint (tag.setWidth 32))) :
     InternalRun ge 15 (.State reader readStmt k e le m)
       (.State reader .Sskip k e (temps le table cell tag) m) := by
-  let l1 := le.set Arm64Program._t'133 (.Vptr table 0)
-  let l2 := l1.set Arm64Program._t'134 (.Vptr cell 0)
-  let l3 := l2.set Arm64Program._t'135 (.Vint (tag.setWidth 32))
+  let l1 := le.set Arm64Program._t'138 (.Vptr table 0)
+  let l2 := l1.set Arm64Program._t'139 (.Vptr cell 0)
+  let l3 := l2.set Arm64Program._t'140 (.Vint (tag.setWidth 32))
   let l4 := l3.set Arm64Program._t'15 (.Vint (tag.setWidth 32))
   have rootReg : l1.get Arm64Program.___a64_l_reg__2 = some (.Vlong 19) := by
-    have other : Arm64Program._t'133 ≠ Arm64Program.___a64_l_reg__2 := by decide +kernel
+    have other : Arm64Program._t'138 ≠ Arm64Program.___a64_l_reg__2 := by decide +kernel
     simpa only [l1,CC.PTree.gso _ _ _ _ other] using hreg
   refine .step (mid := .State reader rest k e le m) trivial (CC.doStep_sound _ _ _ _ ?_) ?_
   · simp only [readStmt,CC.doStep,CC.doEvalExpr,hreg]
@@ -248,8 +250,8 @@ theorem complete (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
 
 theorem kept (le : CC.TempEnv) (table cell : CC.Block) (tag : BitVec 8) (key : CC.Ident)
     (src : Arm64Program.___a64_memory_tag ≠ key)
-    (t2 : Arm64Program._t'15 ≠ key) (t204 : Arm64Program._t'135 ≠ key)
-    (t203 : Arm64Program._t'134 ≠ key) (t202 : Arm64Program._t'133 ≠ key)
+    (t2 : Arm64Program._t'15 ≠ key) (t204 : Arm64Program._t'140 ≠ key)
+    (t203 : Arm64Program._t'139 ≠ key) (t202 : Arm64Program._t'138 ≠ key)
     (reg : Arm64Program.___a64_l_reg__2 ≠ key) :
     (finalTemps le table cell tag).get key = le.get key := by
   simp only [finalTemps,temps,selectedTemps,
@@ -279,7 +281,7 @@ private def choiceParts : ChoiceParts := by
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ctor 2 do throwError "actual source choice changed"
       pure node.getAppArgs
-    let outer ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64MemcpyReadTag.afterTag)) none) ``CC.Stmt.Ssequence
+    let outer ← peel (← Lean.Elab.Term.elabTerm (← `(Arm64MemcpyReadSelect.beforeSelect)) none) ``CC.Stmt.Ssequence
     let loop ← peel outer[0]! ``CC.Stmt.Sloop
     let body ← peel loop[0]! ``CC.Stmt.Ssequence
     let choose ← peel body[0]! ``CC.Stmt.Ssequence
@@ -292,14 +294,14 @@ private def choose : CC.Stmt := by run_tac cachePart (← `(choiceParts.choose))
 private def first : CC.Stmt := by run_tac cachePart (← `(choiceParts.first))
 private def second : CC.Stmt := by run_tac cachePart (← `(choiceParts.second))
 private def choiceCopy : CC.Stmt := by run_tac cachePart (← `(choiceParts.copy))
-private theorem choice_source : Arm64MemcpyReadTag.afterTag =
+private theorem choice_source : Arm64MemcpyReadSelect.beforeSelect =
     .Ssequence choiceLoop Arm64MemcpyReadSelect.afterSelect := rfl
 private theorem choice_loop : choiceLoop = .Sloop choiceBody .Sbreak := rfl
 private theorem choice_body : choiceBody = .Ssequence choose choiceCopy := rfl
 private theorem choice_choose : choose = .Ssequence first second := rfl
 
 def choiceTemps (le : CC.TempEnv) : CC.TempEnv :=
-  (((le.set Arm64Program._t'18 (.Vint 0)).set Arm64Program._t'17 (.Vint 1)).set
+  (((le.set Arm64Program._t'43 (.Vint 0)).set Arm64Program._t'42 (.Vint 1)).set
     Arm64Program.___kprog_a64_md_src (.Vint 1)).set Arm64Program.___a64_memory_source (.Vint 1)
 
 /-- The actual non-stack arm additionally tests tag1 AND width8. These real
@@ -309,11 +311,11 @@ theorem source_choice (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (hbase : le.get Arm64Program._base = some (.Vlong 19))
     (htag : le.get Arm64Program.___a64_memory_tag = some (.Vint 1))
     (hwidth : le.get Arm64Program._width = some (.Vint 8)) :
-    InternalRun ge 19 (.State reader Arm64MemcpyReadTag.afterTag k e le m)
+    InternalRun ge 19 (.State reader Arm64MemcpyReadSelect.beforeSelect k e le m)
       (.State reader Arm64MemcpyReadSelect.afterSelect k e (choiceTemps le) m) := by
   apply internalRun_of_steps
   all_goals simp +decide [InternalPath,InternalState,steps,choice_source,choice_loop,choice_body,choice_choose,
-    first,second,choiceCopy,choiceTemps,CC.doStep,CC.doEvalExpr,hbase,htag,hwidth,CC.PTree.gss,CC.PTree.gso,
+    first,second,choiceCopy,choiceTemps,Arm64Program.s_kprog_arm64_program_memory_read_31,Arm64Program.s_kprog_arm64_program_memory_read_32,Arm64Program.s_kprog_arm64_program_memory_read_33,CC.doStep,CC.doEvalExpr,hbase,htag,hwidth,CC.PTree.gss,CC.PTree.gso,
     CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.classifyCmp,CC.Cop.semBinarith,CC.Cop.classifyBinarith,
     CC.Cop.binarithType,CC.Cop.semCast,CC.Cop.classifyCast,CC.Cop.castIntInt,
     CC.Cop.boolVal,CC.Cop.classifyBool,CC.Val.ofBool,CC.Val.Vtrue,CC.Val.Vfalse,
@@ -325,9 +327,9 @@ theorem source_choice (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
   all_goals first | rfl | trivial
 
 def resultTemps (le : CC.TempEnv) (table cell flag : CC.Block) (kind : BitVec 8) : CC.TempEnv :=
-  Arm64CiliumCallerXDPReadRoute.temps (choiceTemps (finalTemps le table cell 1)) flag kind
+  Arm64CiliumCallerXDPReadRoute.temps (finalTemps le table cell 1) flag kind
 
-/-- Actual tag26 + original width8 choice19 + current-XDP-flag route12.
+/-- Actual tag26 followed by the current-XDP-flag route12.
 Every load is from the SAME current heap, and the selected body retains its
 original reader result/outer-loop continuation. -/
 theorem to_selected (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
@@ -340,28 +342,18 @@ theorem to_selected (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (value : CC.Mem.load .Mint8unsigned m cell 0 = some (.Vint 1))
     (flagHeader : CC.Mem.load .Mint64 m entry 696 = some (.Vptr flag 0))
     (flagValue : CC.Mem.load .Mint8unsigned m flag 0 = some (.Vint (kind.setWidth 32))) :
-    InternalRun ge 57 (.State reader Arm64MemcpyReadOffset.tagRest k e le m)
+    InternalRun ge 38 (.State reader Arm64MemcpyReadOffset.tagRest k e le m)
       (.State reader Arm64CiliumCallerXDPReadRoute.selected (.Kseq Arm64CiliumCallerXDPReadRoute.result k)
         e (resultTemps le table cell flag kind) m) := by
-  have baseKept := (kept le table cell 1 Arm64Program._base (by decide) (by decide) (by decide)
-    (by decide) (by decide) (by decide)).trans hbase
-  have widthKept := (kept le table cell 1 Arm64Program._width (by decide) (by decide) (by decide)
-    (by decide) (by decide) (by decide)).trans hwidth
   have entryKept := (kept le table cell 1 Arm64Program._entry (by decide) (by decide) (by decide)
     (by decide) (by decide) (by decide)).trans hentry
-  have selectedEntry : (choiceTemps (finalTemps le table cell 1)).get Arm64Program._entry = some (.Vptr entry 0) := by
-    simpa +decide only [choiceTemps,CC.PTree.gso] using entryKept
   have currentTag : (finalTemps le table cell 1).get Arm64Program.___a64_memory_tag = some (.Vint 1) := by
     simp only [finalTemps,CC.PTree.gss]
     rfl
-  have selectedTag : (choiceTemps (finalTemps le table cell 1)).get Arm64Program.___a64_memory_tag = some (.Vint 1) := by
-    simpa +decide only [choiceTemps,CC.PTree.gso] using currentTag
   have tagRun := complete e le m k entry table cell 1 hentry hbase header pointer value
-  have choiceRun := source_choice e (finalTemps le table cell 1) m k baseKept
-    (by simp only [finalTemps,CC.PTree.gss];rfl) widthKept
-  have routeRun := Arm64CiliumCallerXDPReadRoute.execute e (choiceTemps (finalTemps le table cell 1)) m k
-    entry flag kind nonzero selectedEntry selectedTag flagHeader flagValue
-  exact (tagRun.trans choiceRun).trans routeRun
+  have routeRun := Arm64CiliumCallerXDPReadRoute.execute e (finalTemps le table cell 1) m k
+    entry flag kind nonzero entryKept currentTag flagHeader flagValue
+  exact tagRun.trans routeRun
 
 /-- Every original live input survives the SAME tag, choice and flag setters. -/
 theorem input_kept (le : CC.TempEnv) (table cell flag : CC.Block) (kind : BitVec 8)
