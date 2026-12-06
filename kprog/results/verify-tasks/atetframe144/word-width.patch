@@ -1,0 +1,72 @@
+diff --git a/kprog/arm64/test_ascii_case_select.py b/kprog/arm64/test_ascii_case_select.py
+index 1ca80cfeb8..88b807c4ee 100644
+--- a/kprog/arm64/test_ascii_case_select.py
++++ b/kprog/arm64/test_ascii_case_select.py
+@@ -1,7 +1,7 @@
+ """Exact unsigned ASCII select lowering and control-flow exclusions."""
+ import unittest
+ from test_map_value_provenance import isa
+-from verifier_shaping import arm64_ascii_case_select
++from verifier_shaping import arm64_ascii_case_select, Arm64RangeProvenance
+ 
+ class AsciiCaseSelect(unittest.TestCase):
+     def code(self):
+@@ -34,12 +34,25 @@ class AsciiCaseSelect(unittest.TestCase):
+         code[0] = isa.NativeInsn(0, 'sub', ('w14', 'w13', '#0x40'), '', None)
+         self.assertIsNone(arm64_ascii_case_select(code, 4, set(), isa=isa))
+ 
+-    def test_all_bytes_and_uint32_boundaries(self):
+-        mask = (1 << 64) - 1
+-        for c in [*range(65536), 0x7fffffff, 0x80000000, 0xffffffbf, 0xfffffffe, 0xffffffff]:
+-            outside = (((c - 65) & mask) | ((90 - c) & mask)) >> 63
++    def test_emitted_word_arithmetic_and_uint32_boundaries(self):
++        code = self.code()
++        ranges = Arm64RangeProvenance(isa, code, set(), set(), {},
++                    {i.addr for i in code}, {}, {}, {}, packet=False, bindings=[])
++        lines = []
++        self.assertTrue(ranges.append_access_range(lines, 4, set()))
++        emitted = '\n'.join(lines)
++        self.assertIn('__u32 __a64_case', emitted)
++        self.assertIn('>> 31;', emitted)
++        self.assertNotIn('ARM64_SIM_L_EVAL_COND', emitted)
++        # Test every low value and both sides of every wrapped sign boundary.
++        mask = (1 << 32) - 1
++        boundaries = [0, 65, 91, 0x80000041, 0x8000005b, 1 << 32]
++        cases = list(range(65536))
++        cases.extend((b + delta) & mask for b in boundaries for delta in range(-3, 4))
++        for c in cases:
++            outside = (((c - 65) & mask) | ((90 - c) & mask)) >> 31
+             value = c | ((outside ^ 1) << 5)
+-            expected = c | 32 if ((c - 65) & 0xffffffff) < 26 else c
+-            self.assertEqual(value, expected)
++            expected = c | 32 if ((c - 65) & mask) < 26 else c
++            self.assertEqual(value, expected, hex(c))
+ 
+ if __name__ == '__main__': unittest.main()
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index b074ebbdfd..6cde85eb1a 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -3040,15 +3040,16 @@ class Arm64RangeProvenance:
+                     return True
+         case_register = arm64_ascii_case_select(self.insns, index, self.incoming, isa=self.isa)
+         if case_register is not None:
+-            # For a zero-extended W value c, the high bit of either difference
+-            # is set exactly outside [65,90]. This is the original CSEL value
+-            # for every uint32, with the original NZCV left untouched.
++            # In uint32 arithmetic both differences have clear bit 31 exactly
++            # on [65,90]. Their clear-bit intervals intersect only there:
++            # [65,0x80000040] and [0,90] U [0x8000005b,0xffffffff].
++            # Keep this W operation at its native width and leave NZCV intact.
+             lines.extend([
+                 f'\t/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */',
+                 '\t{',
+-                f'\t\t__u64 __a64_case = (__u32)ARM64_SIM_L_READ_REG({case_register});',
+-                '\t\t__u64 __a64_outside = ((__a64_case - 65ULL) | (90ULL - __a64_case)) >> 63;',
+-                f'\t\tARM64_SIM_L_WRITE_REG_WIDTH({case_register}, __a64_case | ((__a64_outside ^ 1ULL) << 5), ARM64_WIDTH_32);',
++                f'\t\t__u32 __a64_case = (__u32)ARM64_SIM_L_READ_REG({case_register});',
++                '\t\t__u32 __a64_outside = ((__a64_case - 65U) | (90U - __a64_case)) >> 31;',
++                f'\t\tARM64_SIM_L_WRITE_REG_WIDTH({case_register}, __a64_case | ((__a64_outside ^ 1U) << 5), ARM64_WIDTH_32);',
+                 '\t}'])
+             return True
+         # MOV and fixed SP stores leave NZCV and the compared register
