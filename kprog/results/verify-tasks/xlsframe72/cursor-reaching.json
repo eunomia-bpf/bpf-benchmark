@@ -1,0 +1,37 @@
+{
+  "r7_before_tail_low32": {
+    "visited": 4,
+    "definitions": [
+      {
+        "block": 48304,
+        "index": 10,
+        "register": 7,
+        "instruction": "$r7 = ADD_ri killed $r7, 8, debug-location !56763",
+        "nearby": [
+          "    $w0 = ADD_ri_32 $w0, 16, implicit killed $r0, implicit-def $r0, debug-location !56766",
+          "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w0, 2147483657 /* reguse tiedto:$0 */, $w0(tied-def 3), !56767, implicit killed $r0, implicit-def $r0, debug-location !56766",
+          "    $w9 = MOV_ri_32 0",
+          "    $r7 = ADD_ri killed $r7, 8, debug-location !56763",
+          "    DBG_LABEL !3641, debug-location !56769",
+          "    DBG_LABEL !3640, debug-location !56768",
+          "    $r1 = LDD %stack.1295, 0, debug-location !56772"
+        ]
+      },
+      {
+        "block": 47714,
+        "index": 8,
+        "register": 7,
+        "instruction": "$r7 = MOV_ri 0",
+        "nearby": [
+          "    DBG_LABEL !3629, debug-location !56747",
+          "    STD killed $r7, %stack.1261, 0",
+          "    STD killed $r3, %stack.1272, 0",
+          "    $r7 = MOV_ri 0",
+          "    $r1 = LDD %stack.1295, 0, debug-location !56748",
+          "    JULT_ri killed $r1, 8, %bb.48305, debug-location !56748",
+          "    JMP %bb.47715, debug-location !56748"
+        ]
+      }
+    ]
+  }
+}

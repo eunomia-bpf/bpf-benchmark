@@ -1,0 +1,77 @@
+
+/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-LSEu4v/generated/request.native.o:     file format elf64-x86-64
+
+
+Disassembly of section kprobe/security_task_prctl:
+
+0000000000001520 <trace_security_task_prctl+0x1520>:
+    1520:	00 48 8d             	add    %cl,-0x73(%rax)
+    1523:	44 24 60             	rex.R and $0x60,%al
+    1526:	48 85 c0             	test   %rax,%rax
+    1529:	79 0f                	jns    153a <trace_security_task_prctl+0x153a>
+    152b:	48 85 c0             	test   %rax,%rax
+    152e:	0f 89 94 00 00 00    	jns    15c8 <trace_security_task_prctl+0x15c8>
+    1534:	8b 00                	mov    (%rax),%eax
+    1536:	89 07                	mov    %eax,(%rdi)
+    1538:	eb 18                	jmp    1552 <trace_security_task_prctl+0x1552>
+    153a:	48 8d 54 24 60       	lea    0x60(%rsp),%rdx
+    153f:	be 04 00 00 00       	mov    $0x4,%esi
+    1544:	e8 00 00 00 00       	call   1549 <trace_security_task_prctl+0x1549>
+    1549:	48 85 c0             	test   %rax,%rax
+    154c:	0f 85 d7 00 00 00    	jne    1629 <trace_security_task_prctl+0x1629>
+    1552:	48 8d 93 d8 02 00 00 	lea    0x2d8(%rbx),%rdx
+    1559:	8b 74 24 60          	mov    0x60(%rsp),%esi
+    155d:	81 fe 00 10 00 00    	cmp    $0x1000,%esi
+    1563:	72 0d                	jb     1572 <trace_security_task_prctl+0x1572>
+    1565:	c7 44 24 60 ff 0f 00 	movl   $0xfff,0x60(%rsp)
+    156c:	00 
+    156d:	be ff 0f 00 00       	mov    $0xfff,%esi
+    1572:	48 8b 44 24 18       	mov    0x18(%rsp),%rax
+    1577:	4a 8d 3c 20          	lea    (%rax,%r12,1),%rdi
+    157b:	48 81 c7 8e 00 00 00 	add    $0x8e,%rdi
+    1582:	48 85 d2             	test   %rdx,%rdx
+    1585:	79 49                	jns    15d0 <trace_security_task_prctl+0x15d0>
+    1587:	48 85 d2             	test   %rdx,%rdx
+    158a:	79 50                	jns    15dc <trace_security_task_prctl+0x15dc>
+    158c:	31 c0                	xor    %eax,%eax
+    158e:	83 fe 08             	cmp    $0x8,%esi
+    1591:	72 15                	jb     15a8 <trace_security_task_prctl+0x15a8>
+    1593:	31 c0                	xor    %eax,%eax
+    1595:	48 8b 0c 02          	mov    (%rdx,%rax,1),%rcx
+    1599:	48 89 0c 07          	mov    %rcx,(%rdi,%rax,1)
+    159d:	48 83 c0 08          	add    $0x8,%rax
+    15a1:	8d 48 08             	lea    0x8(%rax),%ecx
+    15a4:	39 f1                	cmp    %esi,%ecx
+    15a6:	76 ed                	jbe    1595 <trace_security_task_prctl+0x1595>
+    15a8:	40 f6 c6 04          	test   $0x4,%sil
+    15ac:	75 39                	jne    15e7 <trace_security_task_prctl+0x15e7>
+    15ae:	40 f6 c6 02          	test   $0x2,%sil
+    15b2:	75 46                	jne    15fa <trace_security_task_prctl+0x15fa>
+    15b4:	40 f6 c6 01          	test   $0x1,%sil
+    15b8:	75 55                	jne    160f <trace_security_task_prctl+0x160f>
+    15ba:	eb 5c                	jmp    1618 <trace_security_task_prctl+0x1618>
+    15bc:	48 c7 07 00 00 00 00 	movq   $0x0,(%rdi)
+    15c3:	e9 c9 fe ff ff       	jmp    1491 <trace_security_task_prctl+0x1491>
+    15c8:	c7 07 00 00 00 00    	movl   $0x0,(%rdi)
+    15ce:	eb 59                	jmp    1629 <trace_security_task_prctl+0x1629>
+    15d0:	e8 00 00 00 00       	call   15d5 <trace_security_task_prctl+0x15d5>
+    15d5:	48 85 c0             	test   %rax,%rax
+    15d8:	75 4f                	jne    1629 <trace_security_task_prctl+0x1629>
+    15da:	eb 3c                	jmp    1618 <trace_security_task_prctl+0x1618>
+    15dc:	89 f2                	mov    %esi,%edx
+    15de:	31 f6                	xor    %esi,%esi
+    15e0:	e8 00 00 00 00       	call   15e5 <trace_security_task_prctl+0x15e5>
+    15e5:	eb 42                	jmp    1629 <trace_security_task_prctl+0x1629>
+    15e7:	89 c1                	mov    %eax,%ecx
+    15e9:	44 8b 04 0a          	mov    (%rdx,%rcx,1),%r8d
+    15ed:	44 89 04 0f          	mov    %r8d,(%rdi,%rcx,1)
+    15f1:	83 c8 04             	or     $0x4,%eax
+    15f4:	40 f6 c6 02          	test   $0x2,%sil
+    15f8:	74 ba                	je     15b4 <trace_security_task_prctl+0x15b4>
+    15fa:	89 c1                	mov    %eax,%ecx
+    15fc:	44 0f b7 04 0a       	movzwl (%rdx,%rcx,1),%r8d
+    1601:	66 44 89 04 0f       	mov    %r8w,(%rdi,%rcx,1)
+    1606:	83 c0 02             	add    $0x2,%eax
+    1609:	40 f6 c6 01          	test   $0x1,%sil
+    160d:	74 09                	je     1618 <trace_security_task_prctl+0x1618>
+    160f:	89                   	.byte 0x89

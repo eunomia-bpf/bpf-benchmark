@@ -1,0 +1,92 @@
+{
+  "request": "post-LSEu4v",
+  "input_mir": "/workspaces/kprog-raw/xlsframe70/paired.mir.gz",
+  "length_spill": 1295,
+  "length": {
+    "visited": 23,
+    "definitions": [
+      {
+        "block": 47693,
+        "index": 18,
+        "instruction": "STD killed $r1, %stack.1295, 0",
+        "nearby": [
+          "    STD_imm 4095, %stack.1005, 0, debug-location !56721 :: (volatile store (s64) into %ir.1007, !tbaa !51860)",
+          "    $r2 = LDD %stack.993, 0, debug-location !56721 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+          "    $r2 = AND_rr killed $r2, killed $r1, debug-location !56721",
+          "    $r1 = LD_imm64 1125899906842624",
+          "    $r2 = OR_rr killed $r2, killed $r1, debug-location !56721",
+          "    STD killed $r2, %stack.993, 0, debug-location !56721 :: (volatile store (s64) into %ir.995, !tbaa !51910)",
+          "    $r1 = MOV_ri 4095",
+          "    STD killed $r1, %stack.1295, 0",
+          "  "
+        ]
+      },
+      {
+        "block": 47692,
+        "index": 6,
+        "instruction": "STD $r3, %stack.1295, 0",
+        "nearby": [
+          "    successors: %bb.47694(0x40000000), %bb.47693(0x40000000)",
+          "    liveins: $r3, $w9",
+          "  ",
+          "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w3, 2147483657 /* reguse tiedto:$0 */, $w3(tied-def 3), !52194, implicit killed $r3, implicit-def $r3, debug-location !56713",
+          "    DBG_LABEL !3602, debug-location !56718",
+          "    DBG_LABEL !3601, debug-location !56716",
+          "    STD $r3, %stack.1295, 0",
+          "    JULT_ri_32 $w3, 4096, %bb.47694, implicit killed $r3, debug-location !56719",
+          "    JMP %bb.47693, debug-location !56719"
+        ]
+      }
+    ]
+  },
+  "roots": [
+    {
+      "spill_block": 47693,
+      "register": 1,
+      "frontier": {
+        "visited": 1,
+        "definitions": [
+          {
+            "block": 47693,
+            "index": 17,
+            "instruction": "$r1 = MOV_ri 4095",
+            "nearby": [
+              "    STD_imm 0, %stack.1005, 0, debug-location !56721 :: (volatile store (s64) into %ir.1007, !tbaa !51860)",
+              "    STD_imm 4095, %stack.1005, 0, debug-location !56721 :: (volatile store (s64) into %ir.1007, !tbaa !51860)",
+              "    $r2 = LDD %stack.993, 0, debug-location !56721 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+              "    $r2 = AND_rr killed $r2, killed $r1, debug-location !56721",
+              "    $r1 = LD_imm64 1125899906842624",
+              "    $r2 = OR_rr killed $r2, killed $r1, debug-location !56721",
+              "    STD killed $r2, %stack.993, 0, debug-location !56721 :: (volatile store (s64) into %ir.995, !tbaa !51910)",
+              "    $r1 = MOV_ri 4095",
+              "    STD killed $r1, %stack.1295, 0",
+              "  "
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "spill_block": 47692,
+      "register": 3,
+      "frontier": {
+        "visited": 1,
+        "definitions": [
+          {
+            "block": 47692,
+            "index": 3,
+            "instruction": "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w3, 2147483657 /* reguse tiedto:$0 */, $w3(tied-def 3), !52194, implicit killed $r3, implicit-def $r3, debug-location !56713",
+            "nearby": [
+              "    successors: %bb.47694(0x40000000), %bb.47693(0x40000000)",
+              "    liveins: $r3, $w9",
+              "  ",
+              "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w3, 2147483657 /* reguse tiedto:$0 */, $w3(tied-def 3), !52194, implicit killed $r3, implicit-def $r3, debug-location !56713",
+              "    DBG_LABEL !3602, debug-location !56718",
+              "    DBG_LABEL !3601, debug-location !56716"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

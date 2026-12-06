@@ -1,0 +1,129 @@
+{
+  "47690": {
+    "label": "  bb.47690 (%ir-block.100399):",
+    "lines": [
+      "    successors: %bb.47692(0x30000000), %bb.47691(0x50000000)",
+      "    liveins: $w9",
+      "  ",
+      "    DBG_LABEL !3599, debug-location !56711",
+      "    DBG_LABEL !3600, debug-location !56712",
+      "    $r1 = LD_imm64 @__x86_sim_stack_arena, debug-location !56713",
+      "    $r1 = ADD_ri killed $r1, 264, debug-location !56713",
+      "    $r2 = MOV_ri -168",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !52191, debug-location !56713",
+      "    $w3 = LDW32 killed $r1, 0, implicit-def $r3, debug-location !56713 :: (load (s32) from %ir.100405)",
+      "    $r1 = LD_imm64 4222124650659840",
+      "    $r2 = LDD %stack.993, 0, debug-location !56713 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "    $r2 = AND_rr killed $r2, killed $r1, debug-location !56713",
+      "    JEQ_ri killed $r2, 0, %bb.47692, debug-location !56713",
+      "    JMP %bb.47691, debug-location !56713",
+      "  "
+    ],
+    "successors": [
+      47692,
+      47691
+    ],
+    "liveins": [
+      9
+    ]
+  },
+  "47691": {
+    "label": "  bb.47691 (%ir-block.100409):",
+    "lines": [
+      "    successors: %bb.47692(0x80000000)",
+      "    liveins: $r3, $w9",
+      "  ",
+      "    dead $r1 = LDD %stack.993, 0, debug-location !56713 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "  "
+    ],
+    "successors": [
+      47692
+    ],
+    "liveins": [
+      3,
+      9
+    ]
+  },
+  "47692": {
+    "label": "  bb.47692 (%ir-block.100410):",
+    "lines": [
+      "    successors: %bb.47694(0x40000000), %bb.47693(0x40000000)",
+      "    liveins: $r3, $w9",
+      "  ",
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w3, 2147483657 /* reguse tiedto:$0 */, $w3(tied-def 3), !52194, implicit killed $r3, implicit-def $r3, debug-location !56713",
+      "    DBG_LABEL !3602, debug-location !56718",
+      "    DBG_LABEL !3601, debug-location !56716",
+      "    STD $r3, %stack.1295, 0",
+      "    JULT_ri_32 $w3, 4096, %bb.47694, implicit killed $r3, debug-location !56719",
+      "    JMP %bb.47693, debug-location !56719",
+      "  "
+    ],
+    "successors": [
+      47694,
+      47693
+    ],
+    "liveins": [
+      3,
+      9
+    ]
+  },
+  "47693": {
+    "label": "  bb.47693 (%ir-block.100414):",
+    "lines": [
+      "    successors: %bb.47694(0x80000000)",
+      "    liveins: $w9",
+      "  ",
+      "    DBG_LABEL !3608, debug-location !56720",
+      "    $r1 = LD_imm64 -4222124650659841",
+      "    $r2 = LDD %stack.993, 0, debug-location !56721 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "    $r2 = AND_rr killed $r2, $r1, debug-location !56721",
+      "    STD killed $r2, %stack.993, 0, debug-location !56721 :: (volatile store (s64) into %ir.995, !tbaa !51910)",
+      "    $r2 = LD_imm64 @__x86_sim_stack_arena, debug-location !56721",
+      "    STW_imm 4095, killed $r2, 96, debug-location !56721 :: (store (s32) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 12)`, align 8, !tbaa !51932)",
+      "    STD_imm 0, %stack.1005, 0, debug-location !56721 :: (volatile store (s64) into %ir.1007, !tbaa !51860)",
+      "    STD_imm 4095, %stack.1005, 0, debug-location !56721 :: (volatile store (s64) into %ir.1007, !tbaa !51860)",
+      "    $r2 = LDD %stack.993, 0, debug-location !56721 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "    $r2 = AND_rr killed $r2, killed $r1, debug-location !56721",
+      "    $r1 = LD_imm64 1125899906842624",
+      "    $r2 = OR_rr killed $r2, killed $r1, debug-location !56721",
+      "    STD killed $r2, %stack.993, 0, debug-location !56721 :: (volatile store (s64) into %ir.995, !tbaa !51910)",
+      "    $r1 = MOV_ri 4095",
+      "    STD killed $r1, %stack.1295, 0",
+      "  "
+    ],
+    "successors": [
+      47694
+    ],
+    "liveins": [
+      9
+    ]
+  },
+  "47694": {
+    "label": "  bb.47694 (%ir-block.100418):",
+    "lines": [
+      "    successors: %bb.47697(0x30000000), %bb.47695(0x50000000)",
+      "    liveins: $w9",
+      "  ",
+      "    DBG_LABEL !3610, debug-location !56724",
+      "    $r2 = LD_imm64 @__x86_sim_stack_arena, debug-location !56725",
+      "    $r2 = ADD_ri killed $r2, 264, debug-location !56725",
+      "    $r1 = MOV_ri -240",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, killed $r1, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !52191, debug-location !56725",
+      "    $r7 = MOV_ri 0",
+      "    $w1 = MOV_ri_32 0, implicit-def $r1",
+      "    $r2 = LDD killed $r2, 0, debug-location !56725 :: (load (s64) from %ir.100420)",
+      "    $r3 = LDD %stack.993, 0, debug-location !56725 :: (volatile dereferenceable load (s64) from %ir.995, !tbaa !51910)",
+      "    $r3 = AND_ri killed $r3, 61440, debug-location !56725",
+      "    JEQ_ri killed $r3, 0, %bb.47697, debug-location !56725",
+      "    JMP %bb.47695, debug-location !56725",
+      "  "
+    ],
+    "successors": [
+      47697,
+      47695
+    ],
+    "liveins": [
+      9
+    ]
+  }
+}
