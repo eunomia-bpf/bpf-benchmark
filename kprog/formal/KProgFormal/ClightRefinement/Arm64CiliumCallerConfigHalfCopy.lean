@@ -23,7 +23,7 @@ private noncomputable def parts : Parts := by
       let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
       unless node.isAppOfArity ctor arity do throwError "actual label30 halfword copy changed"
       pure node.getAppArgs
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1465)) none
+    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_1467)) none
     let eight ← peel original ``CC.Stmt.Sifthenelse 3
     let four ← peel eight[2]! ``CC.Stmt.Sifthenelse 3
     let choice ← peel four[2]! ``CC.Stmt.Sifthenelse 3
