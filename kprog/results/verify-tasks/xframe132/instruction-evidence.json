@@ -1,0 +1,30 @@
+{
+  "request": "post-0s9h2j",
+  "source_commit": "59c0f1c9bbef9c7073f9dfaab015f32fb3a8aa34",
+  "B_sha256": "74160a541c69ac4876a0cc35075fd17dfe9bbe30fc0cccd716a782f36b796e79",
+  "verdict": "refused",
+  "first_refusal_B": 434968,
+  "processed": 16777217,
+  "frames": [
+    488,
+    0
+  ],
+  "rounded_combined_frame": 512,
+  "BTF": {
+    "B": 434958,
+    "section": "kprobe/trusted",
+    "file": "/var/tmp/kprog-tmp/xframe131/next/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-2d72b40c64e49cc04ac045ecdaa4223cf4b79c4c0d01c857c0e1070bc1ec210c-54qzfonb/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_map_lookup_elem);",
+    "line": 5370,
+    "exact_line_text_match": true,
+    "P": "0x1553"
+  },
+  "native": {
+    "P": "0x1553",
+    "mnemonic": "call",
+    "operands": [
+      "3147 <filter_file_type+0xbc9>"
+    ],
+    "raw": "call   3147 <filter_file_type+0xbc9>"
+  }
+}
