@@ -1,0 +1,9 @@
+Candidate source: 9ceb56e0cee87fbb4ac83af1d9166c1354b10ae4; restored eight earlier commits plus de15370a8b and 9ceb56e0ce, unlanded.
+Tetragon representatives: 0/2 -> 0/2, 2 pending; frame group: 0/16 -> 0/16. Other applications: zero generation and zero loads.
+JJoagQ: 560 B -> pending B; pending.
+BZEDvA: 568 B -> pending B; pending.
+The retained first refusal maps to original slot 485/component 3021817/storage 1306 in post-JJoagQ and original slot 488/component 3016355/storage 1236 in post-BZEDvA. Both are widened 4-byte tag predicates, with 232 definitions and two reads. The exact stored constants are 0/1: 72/160 and 56/176 respectively.
+The post-JJoagQ allocation graph has 65 simultaneously live colored cells and uses 65 colors. Whole-cell constant reconstruction after widening removes one initialized zero cell (storage 1112); the mixed predicates remain physical.
+Three focused CFG checks pass: equal constants at a join are reconstructed; differing constants and an uninitialized predecessor retain storage. The earlier component-storage checks pass.
+Next: finish generation, comparison, claim/load and collection with /workspaces/kprog-raw/atetframe60/finish.sh; inspect finish.rc and load-results.json. Land only a named acceptance gain. Otherwise save/drop the task worktree and commit this measured cause; the following implementation step is a dependency-preserving compact representation for the measured binary tag components, requiring at least 48/56 B frame reduction from the retained source.
+Background: generation parent PID 148207, finish driver PID 152256, HTTP server PID 149347. Expected generation finish about 00:17Z; driver then dispatches Spark phase atetframe60-001 and writes load-results.json and finish.rc. Active generation retains /var/tmp/kprog-worktrees/kprog-atetframe60. It was created about 23:55Z; land or save/drop it by 02:55Z, before its 3-hour TTL.

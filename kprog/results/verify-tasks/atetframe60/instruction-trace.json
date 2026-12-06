@@ -1,0 +1,130 @@
+[
+  {
+    "request": "post-JJoagQ",
+    "source_line": 14398,
+    "instruction_index": 224287,
+    "instruction": [
+      123,
+      42,
+      -520,
+      0
+    ],
+    "physical_slot": 62,
+    "input_storage": 1095,
+    "declaration": "  - { id: 1095, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8, \n      stack-id: default, callee-saved-register: '', callee-saved-restored: true, \n      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }\n",
+    "component_matches": [
+      {
+        "slot": 475,
+        "component": 1045129,
+        "scalar": true,
+        "context_tag": true,
+        "sp_alignment": false,
+        "width": 4,
+        "storage": 1095,
+        "stores": 232,
+        "reads": 2,
+        "first": 235069,
+        "last": 250462,
+        "evidence": [
+          {
+            "block": 14856,
+            "line": 235069,
+            "slot": 475,
+            "instruction": "STW32 killed $w1, %stack.475, 0"
+          },
+          {
+            "block": 14857,
+            "line": 235133,
+            "slot": 475,
+            "instruction": "STW32 killed $w1, %stack.475, 0"
+          }
+        ]
+      }
+    ],
+    "site_count": 1,
+    "sites": [
+      {
+        "block": 41330,
+        "line": 659365,
+        "instruction": "STD $r2, %stack.1095, 0",
+        "window": [
+          "$r2 = LD_imm64 @__a64_stack, debug-location !400428",
+          "STB32 $w1, killed $r2, 176, implicit killed $r1, debug-location !400428 :: (volatile store (s8) into `ptr getelementptr inbounds (%union.anon, ptr @__a64_stack, i64 0, i32 0, i64 22)`, align 8, !tbaa !381937)",
+          "$w1 = MOV_ri_32 1",
+          "$w2 = MOV_rr_32 $w1, implicit-def $r2",
+          "STD $r2, %stack.1095, 0",
+          "$w3 = MOV_ri_32 1",
+          "$w1 = MOV_ri_32 1",
+          "$w2 = MOV_rr_32 $w1, implicit-def $r2",
+          "STD $r2, %stack.460, 0"
+        ]
+      }
+    ],
+    "max_frame_bytes": 560,
+    "comparison": "same 314978bd54cce9d90517c0db2c604774c9f666ea7414e5b8eb952e09032dfc68"
+  },
+  {
+    "request": "post-BZEDvA",
+    "source_line": 14663,
+    "instruction_index": 228314,
+    "instruction": [
+      123,
+      42,
+      -536,
+      0
+    ],
+    "physical_slot": 64,
+    "input_storage": 1098,
+    "declaration": "  - { id: 1098, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8, \n      stack-id: default, callee-saved-register: '', callee-saved-restored: true, \n      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }\n",
+    "component_matches": [
+      {
+        "slot": 481,
+        "component": 1049743,
+        "scalar": true,
+        "context_tag": true,
+        "sp_alignment": false,
+        "width": 4,
+        "storage": 1098,
+        "stores": 232,
+        "reads": 2,
+        "first": 236281,
+        "last": 251917,
+        "evidence": [
+          {
+            "block": 14871,
+            "line": 236281,
+            "slot": 481,
+            "instruction": "STW32 killed $w1, %stack.481, 0"
+          },
+          {
+            "block": 14872,
+            "line": 236346,
+            "slot": 481,
+            "instruction": "STW32 killed $w1, %stack.481, 0"
+          }
+        ]
+      }
+    ],
+    "site_count": 1,
+    "sites": [
+      {
+        "block": 41329,
+        "line": 658755,
+        "instruction": "STD $r2, %stack.1098, 0",
+        "window": [
+          "$r2 = LD_imm64 @__a64_stack, debug-location !404056",
+          "STB32 $w1, killed $r2, 160, implicit killed $r1, debug-location !404056 :: (volatile store (s8) into `ptr getelementptr inbounds (%union.anon, ptr @__a64_stack, i64 0, i32 0, i64 20)`, align 8, !tbaa !385430)",
+          "$w1 = MOV_ri_32 1",
+          "$w2 = MOV_rr_32 $w1, implicit-def $r2",
+          "STD $r2, %stack.1098, 0",
+          "$w3 = MOV_ri_32 1",
+          "$w1 = MOV_ri_32 1",
+          "$w2 = MOV_rr_32 $w1, implicit-def $r2",
+          "STD $r2, %stack.686, 0"
+        ]
+      }
+    ],
+    "max_frame_bytes": 568,
+    "comparison": "same 2b8637b78dc21872e1f841859beaf967249950e3ad65223b5e064e11cffb3534"
+  }
+]
