@@ -59,6 +59,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     (entry tags stack : CC.Block) (i : Fin 160) (word : BitVec 64) (value : BitVec 8)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong (BitVec.ofNat 64 i.val)))
+    (htagIndex : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong (BitVec.ofNat 64 i.val)))
     (hwidth : le.get Arm64Program.___a64_stw_width = some (.Vint 1))
     (hvalue : le.get Arm64Program.___a64_stw_value = some (.Vlong (value.setWidth 64)))
     (tagPointer : CC.Mem.load CC.Mptr m entry 648 = some (.Vptr tags 0))
@@ -85,7 +86,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     rw [Arm64MemsetByteGates.source]
     exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
   obtain ⟨tagged,tagRun,tagStored,tagRead,tagAccess,tagNext⟩ := Arm64MemsetTagSource.execute e le m
-    (.Kseq Arm64MemsetByteGates.afterTag k) entry tags i word hentry hindex tagPointer observed tagRange
+    (.Kseq Arm64MemsetByteGates.afterTag k) entry tags i word hentry htagIndex tagPointer observed tagRange
   rw [tagTemps_source] at tagRun
   let lt := tagTemps le i tags word
   have nextTag : InternalRun world 1
@@ -94,14 +95,14 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem) (k : CC.Cont)
     .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
   have widthTag : lt.get Arm64Program.___a64_stw_width = some (.Vint 1) := by
     simpa +decide only [lt,tagTemps,CC.PTree.gso] using hwidth
-  have indexTag : lt.get Arm64Program.___a64_stw_index = some (.Vlong (BitVec.ofNat 64 i.val)) := by
-    simpa +decide only [lt,tagTemps,CC.PTree.gso] using hindex
+  have indexTag : lt.get Arm64Program.___a64_stw_tag_index = some (.Vlong (BitVec.ofNat 64 i.val)) := by
+    simpa +decide only [lt,tagTemps,CC.PTree.gso] using htagIndex
   have gateRun := Arm64MemsetByteGates.to_byte e lt tagged k (BitVec.ofNat 64 i.val) widthTag indexTag
   let lg := Arm64MemsetByteGates.temps lt (BitVec.ofNat 64 i.val)
   have entryGate : lg.get Arm64Program._entry = some (.Vptr entry 0) := by
     simpa +decide only [lg,Arm64MemsetByteGates.temps,lt,tagTemps,CC.PTree.gso] using hentry
   have indexGate : lg.get Arm64Program.___a64_stw_index = some (.Vlong (BitVec.ofNat 64 i.val)) := by
-    simpa +decide only [lg,Arm64MemsetByteGates.temps,CC.PTree.gso] using indexTag
+    simpa +decide only [lg,Arm64MemsetByteGates.temps,lt,tagTemps,CC.PTree.gso] using hindex
   have valueGate : lg.get Arm64Program.___a64_stw_value = some (.Vlong (value.setWidth 64)) := by
     simpa +decide only [lg,Arm64MemsetByteGates.temps,lt,tagTemps,CC.PTree.gso] using hvalue
   have pointerTag : CC.Mem.load CC.Mptr tagged entry 608 = some (.Vptr stack 0) :=
@@ -141,6 +142,7 @@ theorem execute_local {initial : CC.Mem} (entry : Arm64Producer.HeaderLocal init
     (stackAccess : CC.PMap.get stack.block m.access = CC.PMap.get stack.block (Arm64Producer.allocation initial).2.access)
     (hentry : le.get Arm64Program._entry = some (.Vptr entry.block 0))
     (hindex : le.get Arm64Program.___a64_stw_index = some (.Vlong (BitVec.ofNat 64 i.val)))
+    (htagIndex : le.get Arm64Program.___a64_stw_tag_index = some (.Vlong (BitVec.ofNat 64 i.val)))
     (hwidth : le.get Arm64Program.___a64_stw_width = some (.Vint 1))
     (hvalue : le.get Arm64Program.___a64_stw_value = some (.Vlong (value.setWidth 64)))
     (tagPointer : CC.Mem.load CC.Mptr m entry.block 648 = some (.Vptr tags.block 0))
@@ -177,7 +179,7 @@ theorem execute_local {initial : CC.Mem} (entry : Arm64Producer.HeaderLocal init
   have stackSeparate : tags.block ≠ stack.block :=
     storage.2 _ _ _ _ tags.binding stack.binding (by decide +kernel)
   obtain ⟨tagged,after,run,tagStored,byteStored,byteRead,tagRead,access,next,outside⟩ :=
-    execute e le m k entry.block tags.block stack.block i word value hentry hindex hwidth hvalue
+    execute e le m k entry.block tags.block stack.block i word value hentry hindex htagIndex hwidth hvalue
       tagPointer stackPointer observed tagRange stackRange entrySeparate stackSeparate
   exact ⟨tagged,after,run,tagStored,byteStored,byteRead,tagRead,
     (FrameBelow.store tags.fresh tagStored).trans (FrameBelow.store stackLive.1 byteStored),access,next,outside⟩
