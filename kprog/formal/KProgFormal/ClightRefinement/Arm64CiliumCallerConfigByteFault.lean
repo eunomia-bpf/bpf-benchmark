@@ -30,10 +30,10 @@ noncomputable def resolve : CC.Stmt := by run_tac cache (← `(parts.resolve))
 noncomputable def setFault : CC.Stmt := by run_tac cache (← `(parts.setFault))
 noncomputable def resultEnv (le : CC.TempEnv) (cell word target : CC.Block) : CC.TempEnv :=
   let a := (Arm64CiliumCallerConfigBytePrefix.resultEnv le cell).set ___a64_l_reg__80 (CC.Val.Vlong 8)
-  let b := a.set _t'14238 (CC.Val.Vptr word 0)
-  let c := b.set _t'14239 (CC.Val.Vptr target 0)
-  let d := c.set _t'632 (CC.Val.Vptr target 0)
-  (d.set _t'632 (CC.Val.Vptr target 0)).set ___a64_fault_pointer__1 (CC.Val.Vptr target 0)
+  let b := a.set _t'14162 (CC.Val.Vptr word 0)
+  let c := b.set _t'14163 (CC.Val.Vptr target 0)
+  let d := c.set _t'628 (CC.Val.Vptr target 0)
+  (d.set _t'628 (CC.Val.Vptr target 0)).set ___a64_fault_pointer__1 (CC.Val.Vptr target 0)
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
   Arm64CiliumCallerConfigBytePrefix.checkContinuation k
 
@@ -84,11 +84,11 @@ private theorem lt_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
   simp only [CC.doEvalExpr,read]
   rfl
 private noncomputable abbrev fieldExpr : CC.Expr := .Efield
-  (.Ederef (.Etempvar _t'14238 (CC.tptr (CC.Ty.Tunion _arm64_sim_gpr CC.noattr)))
+  (.Ederef (.Etempvar _t'14162 (CC.tptr (CC.Ty.Tunion _arm64_sim_gpr CC.noattr)))
     (CC.Ty.Tunion _arm64_sim_gpr CC.noattr)) _ptr (CC.tptr CC.tvoid)
 private theorem field_value (e : CC.Env) (memory : CC.Mem) (word target : CC.Block)
     (stored : CC.Mem.load .Mint64 memory word 0 = some (CC.Val.Vptr target 0))
-    (le : CC.TempEnv) (read : le.get _t'14238 = some (CC.Val.Vptr word 0)) :
+    (le : CC.TempEnv) (read : le.get _t'14162 = some (CC.Val.Vptr word 0)) :
     CC.doEvalExpr ge e le memory fieldExpr = some (CC.Val.Vptr target 0) := by
   simp only [fieldExpr,CC.doEvalExpr,CC.doEvalLvalue,read,CC.lvalOfField,CC.typeof,
     Arm64CiliumCallerMOVContextGPR.pointer_layout.1,Arm64CiliumCallerMOVContextGPR.pointer_layout.2]
@@ -219,7 +219,7 @@ theorem execute (e : CC.Env) (memory : CC.Mem) (table cell word target : CC.Bloc
       Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
       Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
       Lean.Elab.Tactic.evalTactic (← `(tactic|
-        simp only [Arm64CiliumCallerConfigBytePrefix.checks,s_trusted_arm64_arm64_sim_xdp_626,s_trusted_arm64_arm64_sim_xdp_627,
+        simp only [Arm64CiliumCallerConfigBytePrefix.checks,s_trusted_arm64_arm64_sim_xdp_631,s_trusted_arm64_arm64_sim_xdp_632,
           CC.doStep,reg_value,eq_value,lt_value,eq6,initial_tag,temp_value,CC.typeof,
           cast_pointer $(Lean.mkIdent `e) _ $(Lean.mkIdent `memory) _ $(Lean.mkIdent `target),
           (bools $(Lean.mkIdent `memory)).1,(bools $(Lean.mkIdent `memory)).2,
