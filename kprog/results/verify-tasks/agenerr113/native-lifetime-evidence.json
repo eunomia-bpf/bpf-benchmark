@@ -1,0 +1,926 @@
+{
+  "B": 20015,
+  "P": "0x2f5c",
+  "retained_source_commit": "e423aa906b3ce2c2d47af569f6e58f40fd72100b",
+  "before_observed_classes": 2475,
+  "after_observed_classes": null,
+  "fields": {
+    "fp-120": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "fp-136": [
+      25,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "fp-152": [
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "slots": [
+    {
+      "slot": 3,
+      "native_word": -264,
+      "fields": [],
+      "dead_before_next_definition": false,
+      "reaching_full_definitions": [
+        {
+          "P": "0x32c",
+          "instruction": "stp x23, x29, [sp, #24]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [
+        {
+          "P": "0x34a8",
+          "instruction": "ldr x9, [sp, #24]"
+        },
+        {
+          "P": "0x34c4",
+          "instruction": "ldr x10, [sp, #24]"
+        },
+        {
+          "P": "0x3520",
+          "instruction": "ldr x9, [sp, #24]"
+        },
+        {
+          "P": "0x3704",
+          "instruction": "ldr x9, [sp, #24]"
+        },
+        {
+          "P": "0x381c",
+          "instruction": "ldr x9, [sp, #24]"
+        }
+      ],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -264,
+        "first_reads": [
+          "0x4f58"
+        ],
+        "first_definitions": [],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 4,
+      "native_word": -256,
+      "fields": [],
+      "dead_before_next_definition": false,
+      "reaching_full_definitions": [
+        {
+          "P": "0x32c",
+          "instruction": "stp x23, x29, [sp, #24]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [
+        {
+          "P": "0xa7c",
+          "instruction": "ldr x8, [sp, #32]"
+        }
+      ],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -256,
+        "first_reads": [
+          "0x4df8"
+        ],
+        "first_definitions": [],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 5,
+      "native_word": -248,
+      "fields": [],
+      "dead_before_next_definition": false,
+      "reaching_full_definitions": [
+        {
+          "P": "0x2c4",
+          "instruction": "str x20, [sp, #40]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [
+        {
+          "P": "0xa64",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x1a64",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x29fc",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x2b24",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x2b90",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x2c10",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x2dd8",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x2e48",
+          "instruction": "ldr x20, [sp, #40]"
+        },
+        {
+          "P": "0x50cc",
+          "instruction": "ldr x20, [sp, #40]"
+        }
+      ],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -248,
+        "first_reads": [
+          "0x3724",
+          "0x4a7c",
+          "0x4ba4",
+          "0x4c7c",
+          "0x4cfc",
+          "0x50d8"
+        ],
+        "first_definitions": [],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 8,
+      "native_word": -224,
+      "fields": [
+        "fp-152"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0xa8",
+          "instruction": "str x0, [sp, #64]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [
+        {
+          "P": "0x1a0",
+          "instruction": "ldr x24, [sp, #64]"
+        },
+        {
+          "P": "0x464",
+          "instruction": "ldr x24, [sp, #64]"
+        },
+        {
+          "P": "0x4f8",
+          "instruction": "ldr x24, [sp, #64]"
+        },
+        {
+          "P": "0x534",
+          "instruction": "ldr x24, [sp, #64]"
+        },
+        {
+          "P": "0xa30",
+          "instruction": "ldr x24, [sp, #64]"
+        },
+        {
+          "P": "0x1104",
+          "instruction": "ldr x24, [sp, #64]"
+        },
+        {
+          "P": "0x1844",
+          "instruction": "ldr x24, [sp, #64]"
+        }
+      ],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -224,
+        "first_reads": [],
+        "first_definitions": [],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 10,
+      "native_word": -208,
+      "fields": [
+        "fp-152"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0xaa4",
+          "instruction": "str xzr, [sp, #80]"
+        },
+        {
+          "P": "0xb6c",
+          "instruction": "str wzr, [sp, #80]"
+        },
+        {
+          "P": "0xbb4",
+          "instruction": "str w9, [sp, #80]"
+        },
+        {
+          "P": "0x19ec",
+          "instruction": "str w8, [sp, #80]"
+        },
+        {
+          "P": "0x2d30",
+          "instruction": "stp xzr, xzr, [sp, #80]"
+        },
+        {
+          "P": "0x2d88",
+          "instruction": "stp xzr, xzr, [sp, #80]"
+        },
+        {
+          "P": "0x2eb4",
+          "instruction": "str x9, [sp, #80]"
+        },
+        {
+          "P": "0x3324",
+          "instruction": "stp xzr, xzr, [sp, #80]"
+        },
+        {
+          "P": "0x35c0",
+          "instruction": "str x9, [sp, #80]"
+        },
+        {
+          "P": "0x38dc",
+          "instruction": "str w8, [sp, #80]"
+        }
+      ],
+      "reaching_partial_writes": [
+        {
+          "P": "0x1a60",
+          "instruction": "str wzr, [x24]"
+        },
+        {
+          "P": "0x3950",
+          "instruction": "str wzr, [x24]"
+        }
+      ],
+      "last_reads": [
+        {
+          "P": "0x1a3c",
+          "instruction": "ldr w8, [x24]"
+        },
+        {
+          "P": "0x2ee0",
+          "instruction": "ldr x8, [x8]"
+        },
+        {
+          "P": "0x392c",
+          "instruction": "ldr w8, [x24]"
+        }
+      ],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -208,
+        "first_reads": [],
+        "first_definitions": [
+          "0x2f70"
+        ],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 11,
+      "native_word": -200,
+      "fields": [
+        "fp-152"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0xaa0",
+          "instruction": "stp xzr, xzr, [sp, #88]"
+        },
+        {
+          "P": "0xbcc",
+          "instruction": "str x8, [sp, #88]"
+        },
+        {
+          "P": "0x19f4",
+          "instruction": "str x0, [sp, #88]"
+        },
+        {
+          "P": "0x2d30",
+          "instruction": "stp xzr, xzr, [sp, #80]"
+        },
+        {
+          "P": "0x2d88",
+          "instruction": "stp xzr, xzr, [sp, #80]"
+        },
+        {
+          "P": "0x2ed4",
+          "instruction": "str x8, [sp, #88]"
+        },
+        {
+          "P": "0x3324",
+          "instruction": "stp xzr, xzr, [sp, #80]"
+        },
+        {
+          "P": "0x3700",
+          "instruction": "str x9, [sp, #88]"
+        },
+        {
+          "P": "0x38e4",
+          "instruction": "str x0, [sp, #88]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [
+        {
+          "P": "0x1a20",
+          "instruction": "ldr x9, [sp, #88]"
+        },
+        {
+          "P": "0x2130",
+          "instruction": "ldr x9, [sp, #88]"
+        },
+        {
+          "P": "0x2efc",
+          "instruction": "ldr x9, [x9]"
+        },
+        {
+          "P": "0x3910",
+          "instruction": "ldr x9, [sp, #88]"
+        },
+        {
+          "P": "0x4174",
+          "instruction": "ldr x9, [sp, #88]"
+        }
+      ],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -200,
+        "first_reads": [],
+        "first_definitions": [
+          "0x2f6c"
+        ],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 12,
+      "native_word": -192,
+      "fields": [
+        "fp-152"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0xaa0",
+          "instruction": "stp xzr, xzr, [sp, #88]"
+        },
+        {
+          "P": "0xb44",
+          "instruction": "str x9, [sp, #96]"
+        },
+        {
+          "P": "0xb8c",
+          "instruction": "str xzr, [sp, #96]"
+        },
+        {
+          "P": "0x2d2c",
+          "instruction": "stp xzr, xzr, [sp, #96]"
+        },
+        {
+          "P": "0x2d84",
+          "instruction": "stp xzr, xzr, [sp, #96]"
+        },
+        {
+          "P": "0x3320",
+          "instruction": "stp xzr, xzr, [sp, #96]"
+        },
+        {
+          "P": "0x3818",
+          "instruction": "str x9, [sp, #96]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -192,
+        "first_reads": [],
+        "first_definitions": [
+          "0x2f6c"
+        ],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 13,
+      "native_word": -184,
+      "fields": [
+        "fp-152"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0x724",
+          "instruction": "str x9, [sp, #104]"
+        },
+        {
+          "P": "0x171c",
+          "instruction": "str x9, [sp, #104]"
+        },
+        {
+          "P": "0x2d2c",
+          "instruction": "stp xzr, xzr, [sp, #96]"
+        },
+        {
+          "P": "0x2d84",
+          "instruction": "stp xzr, xzr, [sp, #96]"
+        },
+        {
+          "P": "0x3320",
+          "instruction": "stp xzr, xzr, [sp, #96]"
+        },
+        {
+          "P": "0x3a60",
+          "instruction": "str x9, [sp, #104]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [],
+      "entry_without_definition": [
+        "0x0"
+      ],
+      "future": {
+        "native_word": -184,
+        "first_reads": [],
+        "first_definitions": [
+          "0x4e00"
+        ],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 14,
+      "native_word": -176,
+      "fields": [
+        "fp-152"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0x72c",
+          "instruction": "str x9, [sp, #112]"
+        },
+        {
+          "P": "0x1724",
+          "instruction": "str x9, [sp, #112]"
+        },
+        {
+          "P": "0x2d28",
+          "instruction": "stp xzr, xzr, [sp, #112]"
+        },
+        {
+          "P": "0x2d80",
+          "instruction": "stp xzr, xzr, [sp, #112]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [],
+      "entry_without_definition": [
+        "0x0"
+      ],
+      "future": {
+        "native_word": -176,
+        "first_reads": [],
+        "first_definitions": [
+          "0x4dfc"
+        ],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 15,
+      "native_word": -168,
+      "fields": [
+        "fp-152"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0x734",
+          "instruction": "str x9, [sp, #120]"
+        },
+        {
+          "P": "0x172c",
+          "instruction": "str x9, [sp, #120]"
+        },
+        {
+          "P": "0x2d28",
+          "instruction": "stp xzr, xzr, [sp, #112]"
+        },
+        {
+          "P": "0x2d80",
+          "instruction": "stp xzr, xzr, [sp, #112]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [],
+      "entry_without_definition": [
+        "0x0"
+      ],
+      "future": {
+        "native_word": -168,
+        "first_reads": [],
+        "first_definitions": [
+          "0x4dfc"
+        ],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 20,
+      "native_word": -128,
+      "fields": [
+        "fp-120"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0xaf0",
+          "instruction": "str x9, [sp, #160]"
+        },
+        {
+          "P": "0xb10",
+          "instruction": "str x9, [sp, #160]"
+        },
+        {
+          "P": "0x2e58",
+          "instruction": "stp xzr, xzr, [sp, #152]"
+        },
+        {
+          "P": "0x32ec",
+          "instruction": "str x8, [sp, #160]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [
+        {
+          "P": "0xb2c",
+          "instruction": "ldr x10, [x10]"
+        }
+      ],
+      "entry_without_definition": [
+        "0x0"
+      ],
+      "future": {
+        "native_word": -128,
+        "first_reads": [],
+        "first_definitions": [
+          "0x2f94",
+          "0x4f80"
+        ],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 21,
+      "native_word": -120,
+      "fields": [
+        "fp-120"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0x32f0",
+          "instruction": "str xzr, [sp, #168]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [],
+      "entry_without_definition": [
+        "0x0"
+      ],
+      "future": {
+        "native_word": -120,
+        "first_reads": [],
+        "first_definitions": [],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 22,
+      "native_word": -112,
+      "fields": [
+        "fp-120"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0xbe8",
+          "instruction": "str wzr, [sp, #176]"
+        },
+        {
+          "P": "0xcc8",
+          "instruction": "str w8, [sp, #176]"
+        },
+        {
+          "P": "0xe4c",
+          "instruction": "str w8, [sp, #176]"
+        },
+        {
+          "P": "0x10a8",
+          "instruction": "str wzr, [sp, #176]"
+        },
+        {
+          "P": "0x1118",
+          "instruction": "str wzr, [sp, #176]"
+        },
+        {
+          "P": "0x333c",
+          "instruction": "bl 0 <bpf_probe_read_user>"
+        },
+        {
+          "P": "0x34a4",
+          "instruction": "stp x9, x8, [sp, #176]"
+        },
+        {
+          "P": "0x352c",
+          "instruction": "stp xzr, xzr, [sp, #176]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [
+        {
+          "P": "0x34ac",
+          "instruction": "ldr x2, [sp, #176]"
+        }
+      ],
+      "entry_without_definition": [
+        "0x0"
+      ],
+      "future": {
+        "native_word": -112,
+        "first_reads": [],
+        "first_definitions": [
+          "0x4e24"
+        ],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 23,
+      "native_word": -104,
+      "fields": [
+        "fp-120"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0x333c",
+          "instruction": "bl 0 <bpf_probe_read_user>"
+        },
+        {
+          "P": "0x34a4",
+          "instruction": "stp x9, x8, [sp, #176]"
+        },
+        {
+          "P": "0x352c",
+          "instruction": "stp xzr, xzr, [sp, #176]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [],
+      "entry_without_definition": [
+        "0x0"
+      ],
+      "future": {
+        "native_word": -104,
+        "first_reads": [],
+        "first_definitions": [],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 25,
+      "native_word": -88,
+      "fields": [
+        "fp-136"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0x2c68",
+          "instruction": "str x8, [sp, #200]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -88,
+        "first_reads": [],
+        "first_definitions": [
+          "0x4e54",
+          "0x4ee4"
+        ],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 26,
+      "native_word": -80,
+      "fields": [],
+      "dead_before_next_definition": false,
+      "reaching_full_definitions": [
+        {
+          "P": "0x8",
+          "instruction": "stp x30, x28, [sp, #208]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -80,
+        "first_reads": [
+          "0x5040"
+        ],
+        "first_definitions": [],
+        "exits_without_read": []
+      }
+    },
+    {
+      "slot": 27,
+      "native_word": -72,
+      "fields": [
+        "fp-136"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0x8",
+          "instruction": "stp x30, x28, [sp, #208]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -72,
+        "first_reads": [],
+        "first_definitions": [],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 28,
+      "native_word": -64,
+      "fields": [
+        "fp-136"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0xc",
+          "instruction": "stp x27, x25, [sp, #224]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -64,
+        "first_reads": [],
+        "first_definitions": [],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 29,
+      "native_word": -56,
+      "fields": [
+        "fp-136"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0xc",
+          "instruction": "stp x27, x25, [sp, #224]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -56,
+        "first_reads": [],
+        "first_definitions": [],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 30,
+      "native_word": -48,
+      "fields": [
+        "fp-136"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0x10",
+          "instruction": "stp x24, x23, [sp, #240]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -48,
+        "first_reads": [],
+        "first_definitions": [],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    },
+    {
+      "slot": 31,
+      "native_word": -40,
+      "fields": [
+        "fp-136"
+      ],
+      "dead_before_next_definition": true,
+      "reaching_full_definitions": [
+        {
+          "P": "0x10",
+          "instruction": "stp x24, x23, [sp, #240]"
+        }
+      ],
+      "reaching_partial_writes": [],
+      "last_reads": [],
+      "entry_without_definition": [],
+      "future": {
+        "native_word": -40,
+        "first_reads": [],
+        "first_definitions": [],
+        "exits_without_read": [
+          "0x5048"
+        ]
+      }
+    }
+  ],
+  "all_measured_field_slots_dead": true
+}
