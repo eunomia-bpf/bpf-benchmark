@@ -1,0 +1,135 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+  "source_commit": "fdadfcf6a6172cb7112eca57a3037a17e9853381",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "object": "/workspaces/kprog-raw/atetframe96/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+  "object_sha256": "0ddb0e65a745d58d58c97ddfdf8acaaef81ec83ee40d01348aca35b9bec44f65",
+  "proof": "/workspaces/kprog-raw/atetframe96/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.proof.o",
+  "proof_sha256": "2e2568322fe9e2455ac90d90893e9dccf3e7fb420350fce62d3c11567244b20a",
+  "log": "/workspaces/kprog-raw/atetframe96/results/atetframe96-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz",
+  "log_sha256": "c117961a1958ba7c978024f7a32bfa94a7173e8a5e7030eebbb864a781b37c22",
+  "verdict": "refused",
+  "processed": 589,
+  "B": 350,
+  "instruction": "*(u64 *)(r10 -536) = r0",
+  "source_location": {
+    "B": 348,
+    "file": "/var/tmp/kprog-tmp/atetframe96/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-8349b9ff95099bcb3a57dbef0897900accf549d78dbe6d10c3f2809146f0656f-qrayvnke/generated/trusted_arm64.bpf.c",
+    "line": 507,
+    "column": 2,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X23, ARM64_X22, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 63ULL);"
+  },
+  "next_source_location": {
+    "B": 351,
+    "file": "/var/tmp/kprog-tmp/atetframe96/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-8349b9ff95099bcb3a57dbef0897900accf549d78dbe6d10c3f2809146f0656f-qrayvnke/generated/trusted_arm64.bpf.c",
+    "line": 540,
+    "column": 3,
+    "text": "\t\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X1, ARM64_X20, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);"
+  },
+  "source_location_range_B": [
+    348,
+    350
+  ],
+  "P": "0x4c",
+  "native_function": "generic_kprobe_filter_arg",
+  "native_instruction": "ldur w23, [x22, #0x3f]",
+  "mapping_scope": "BTF location associates B350 with the lowering of P0x4c; B350 is a compiler spill.",
+  "native_instruction_matches": 1,
+  "native_disassembly": [
+    "      3c:      \tmov\tx20, x0",
+    "      40:      \tadd\tx22, x0, x8",
+    "      44:      \tadrp\tx0, 0x0 <generic_kprobe_filter_arg>",
+    "      48:      \tmov\tw8, #0x5ef8             // =24312",
+    "      4c:      \tldur\tw23, [x22, #0x3f]",
+    "      50:      \tldr\tx0, [x0]",
+    "      54:      \tadd\tx1, x20, x8",
+    "      58:      \tbl\t0x58 <generic_kprobe_filter_arg+0x58>",
+    "      5c:      \tcbz\tx0, 0x39c <generic_kprobe_filter_arg+0x39c>"
+  ],
+  "B_decoded": [
+    {
+      "B": 345,
+      "opcode": "0xbf",
+      "dst": 8,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 346,
+      "opcode": "0x7",
+      "dst": 8,
+      "src": 0,
+      "offset": 0,
+      "immediate": 24257
+    },
+    {
+      "B": 347,
+      "opcode": "0xb7",
+      "dst": 6,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 348,
+      "opcode": "0x15",
+      "dst": 8,
+      "src": 0,
+      "offset": 1,
+      "immediate": 0
+    },
+    {
+      "B": 349,
+      "opcode": "0x61",
+      "dst": 6,
+      "src": 8,
+      "offset": 63,
+      "immediate": 0
+    },
+    {
+      "B": 350,
+      "opcode": "0x7b",
+      "dst": 10,
+      "src": 0,
+      "offset": -536,
+      "immediate": 0
+    },
+    {
+      "B": 351,
+      "opcode": "0xbf",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 352,
+      "opcode": "0x7",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "immediate": 24312
+    },
+    {
+      "B": 353,
+      "opcode": "0x18",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    }
+  ],
+  "checker_excerpt": [
+    "347: (b7) r6 = 0                      ; R6=0",
+    "348: (15) if r8 == 0x0 goto pc+1      ; R8=map_value(map=process_call_he,ks=4,vs=25632,off=24257)",
+    "349: (61) r6 = *(u32 *)(r8 +63)       ; R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=map_value(map=process_call_he,ks=4,vs=25632,off=24257)",
+    "350: (7b) *(u64 *)(r10 -536) = r0",
+    "invalid write to stack R10 off=-536 size=8",
+    "verification time 12465 usec",
+    "stack depth 192",
+    "processed 589 insns (limit 16777216) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0",
+    ""
+  ],
+  "next_step": "Measure entry-function stack-slot ownership and live ranges around the P0x4c lowering, then reduce the spill frame while preserving typed provenance and grouped release semantics. Compare a changed B against this retained candidate before an eligible first load."
+}
