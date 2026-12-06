@@ -1,0 +1,47 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "246ccd400a0e9db06854b6b0d51f2303d4e0e3ce",
+  "B_sha256": "e48b9eef307cf20bd422d6bbca839c5b54080d22541d247529518ce5b602d58e",
+  "verdict": "refused",
+  "processed": 16777217,
+  "first_refusal_B": 431616,
+  "source_record": {
+    "B": 431615,
+    "section": "kprobe/trusted",
+    "file": "/var/tmp/kprog-tmp/xframe140/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-94f1454c690f24dee1e6db69f7b467a99f04ab06f786babf14ebaa19c4214ec7-ekm6p7qs/generated/trusted_x86.bpf.c",
+    "text": "\t\tX86_SIM_L_STACK_VALUES_ERASE(68ULL, X86_WIDTH_32);",
+    "line": 5551,
+    "exact_line_text_match": true,
+    "P": "0x1490"
+  },
+  "frame_bytes": [
+    456,
+    0
+  ],
+  "rounded_chain": 480,
+  "native_instruction": {
+    "P": "0x1490",
+    "mnemonic": "mov",
+    "operands": [
+      "DWORD PTR [rsp+0x4]",
+      "r12d"
+    ],
+    "raw": "mov    DWORD PTR [rsp+0x4],r12d"
+  },
+  "B_instruction": {
+    "opcode": "0x18",
+    "dst": 1,
+    "src": 0,
+    "offset": 0,
+    "immediate": 0
+  },
+  "mapping": "Preceding executable BTF record at B431615 exactly matches reconstructed line/text; P0x1490 stores r12d to [rsp+4].",
+  "indexed_verdict_lookup": "match",
+  "diagnostic": {
+    "pid": 327383,
+    "path": "/workspaces/kprog-raw/xframe141/diagnostic",
+    "indexed_verdict_unchanged": true,
+    "expected_finish": "2026-12-06T20:32Z",
+    "scope": "Full-run counters and state log; one diagnostic of this B"
+  }
+}
