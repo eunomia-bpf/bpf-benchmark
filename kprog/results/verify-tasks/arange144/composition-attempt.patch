@@ -1,0 +1,114 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index e398c76ee6..b94e8c1c37 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -4713,7 +4713,7 @@ class Arm64CallReturnShaping:
+             lines.append(f"\tgoto {self.isa.label(insn.addr + 4)};")
+ 
+ 
+-def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reverse=False, _skip_byte=False):
++def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reverse=False, _skip_byte=False, _skip_exact=False):
+     """Structure a single-entry native counting loop with its exact induction values."""
+     successors = {i.addr: set() for i in insns}
+     by_addr = {i.addr: n for n, i in enumerate(insns)}
+@@ -4752,8 +4752,8 @@ def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reve
+     # For a native do-while copy, floor(length/8), with a minimum of one,
+     # is its exact trip count. Keep length invariant instead of branching on
+     # it on every backedge. The final native CMP still produces NZCV.
+-    exact_order, exact_cursor = [], 0
+-    for n, init in enumerate(insns):
++    exact_order, exact_cursor, exact_rewrites = [], 0, []
++    for n, init in (() if _skip_exact else enumerate(insns)):
+         if n < exact_cursor:
+             continue
+         if (init.mnemonic != 'mov' or len(init.operands) != 2 or
+@@ -4847,6 +4847,7 @@ def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reve
+             if not bounded:
+                 continue
+             order = list(range(exact_cursor, start))
++            replacement_start = len(order)
+             order.extend(['#if defined(__bpf__) || defined(__BPF__)', '{',
+                 f'__u32 __a64_copy_trips = {"(__u32)" if size == 7 else ""}ARM64_SIM_L_READ_REG({bound_reg}) >> 3;',
+                 'if (!__a64_copy_trips) __a64_copy_trips = 1;',
+@@ -4884,12 +4885,27 @@ def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reve
+             order.extend(['}', '#else'])
+             order.extend(range(start, start + size))
+             order.append('#endif')
++            exact_rewrites.append((start, start + size, order[replacement_start:]))
+             exact_order.extend(order)
+             exact_cursor = start + size
+             break
+     if exact_order:
+         exact_order.extend(range(exact_cursor, len(insns)))
+-        return exact_order
++        # Plan the remaining native loops before inserting each copy loop.
++        # A replacement is composed only at its sole untouched instruction
++        # sequence, so existing loop headers and early exits keep their order.
++        prior = _arm64_counted_region_plan(
++            insns, isa=isa, incoming=incoming, predecessors=predecessors,
++            _skip_reverse=_skip_reverse, _skip_byte=_skip_byte, _skip_exact=True)
++        for begin, end, replacement in exact_rewrites:
++            original = list(range(begin, end))
++            matches = [k for k in range(len(prior) - len(original) + 1)
++                       if prior[k:k + len(original)] == original]
++            if len(matches) != 1:
++                return exact_order
++            k = matches[0]
++            prior[k:k + len(original)] = replacement
++        return prior
+ 
+     # Keep a zero-based two-byte comparison induction in a numeric iterator.
+     # The original loads, comparisons, flags and early exits execute in order.
+@@ -5080,7 +5096,7 @@ def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reve
+         order.extend(range(cursor, len(insns)))
+         prior = arm64_counted_region_plan(
+             insns, isa=isa, incoming=incoming, predecessors=predecessors,
+-            _skip_reverse=_skip_reverse, _skip_byte=True)
++            _skip_reverse=_skip_reverse, _skip_byte=True, _skip_exact=_skip_exact)
+         for begin, end, replacement in byte_rewrites:
+             original = list(range(begin, end))
+             matches = [k for k in range(len(prior) - len(original) + 1)
+@@ -5162,7 +5178,7 @@ def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reve
+         order.append('#endif')
+         prior = arm64_counted_region_plan(insns, isa=isa, incoming=incoming,
+                                           predecessors=predecessors, _skip_reverse=True,
+-                                           _skip_byte=_skip_byte)
++                                           _skip_byte=_skip_byte, _skip_exact=_skip_exact)
+         original = list(range(n + 6, n + 15))
+         for k in range(len(prior) - len(original) + 1):
+             if prior[k:k + len(original)] == original:
+@@ -5418,11 +5434,19 @@ def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reve
+                 break
+         if not initialized:
+             continue
++        # Direct external helper calls follow AAPCS64 and preserve X19-X28.
++        # Keep unknown calls and caller-saved induction registers excluded.
++        def preserves_counter_call(i):
++            return (i.mnemonic == 'bl' and i.reloc_symbol is not None
++                    and i.reloc_symbol.startswith('bpf_')
++                    and reg in {isa.reg_const('x' + str(k)) for k in range(19, 29)})
+         writes = [insns[by_addr[pc]] for pc in nodes
+-                  if writes_reg(insns[by_addr[pc]], reg)]
++                  if writes_reg(insns[by_addr[pc]], reg)
++                  and not preserves_counter_call(insns[by_addr[pc]])]
+         if (len(writes) != 1 or writes[0].mnemonic != 'add' or
+                 (writes[0].operands[:2] != (counter, counter) or len(writes[0].operands) != 3 or isa.parse_imm(writes[0].operands[2]) != 1) or
+-                any(insns[by_addr[pc]].mnemonic in {'bl', 'blr', 'ret'} for pc in nodes)):
++                any(insns[by_addr[pc]].mnemonic in {'bl', 'blr', 'ret'}
++                    and not preserves_counter_call(insns[by_addr[pc]]) for pc in nodes)):
+             continue
+         step = writes[0]
+         # Every route to the equality test passes through its one increment.
+@@ -5575,10 +5599,10 @@ def arm64_copy_tail_entries(insns, *, isa, incoming, predecessors):
+ 
+ 
+ def arm64_counted_region_plan(insns, *, isa, incoming, predecessors,
+-                              _skip_reverse=False, _skip_byte=False):
++                              _skip_reverse=False, _skip_byte=False, _skip_exact=False):
+     plan = _arm64_counted_region_plan(
+         insns, isa=isa, incoming=incoming, predecessors=predecessors,
+-        _skip_reverse=_skip_reverse, _skip_byte=_skip_byte)
++        _skip_reverse=_skip_reverse, _skip_byte=_skip_byte, _skip_exact=_skip_exact)
+     entries = arm64_copy_tail_entries(insns, isa=isa, incoming=incoming,
+                                      predecessors=predecessors)
+     return [entries.get(item, item) if isinstance(item, int) else item for item in plan]
