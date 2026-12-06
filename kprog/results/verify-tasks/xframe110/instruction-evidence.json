@@ -1,0 +1,218 @@
+{
+  "request": "post-0s9h2j",
+  "diagnostic_source_commit": "c8eca5a797eddfeb11cc3882697602001761c3f4",
+  "candidate_source_commit": "1fedff088d37f96383e694c7ae533b759b6979f4",
+  "diagnostic_log": "/workspaces/kprog-raw/xframe109/diagnostic/full-state.log.gz",
+  "diagnostic_log_sha256": "e8d9fd7e7eba512f87cf91ae06804355a429a79e0f9d151c290934e1f11323b1",
+  "captured_instruction_visits": 352054,
+  "distinct_instructions": 2612,
+  "source_regions": [
+    {
+      "index": 153030,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R12, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+      "line": 4716,
+      "B": 153319,
+      "section": "kprobe/trusted",
+      "start_B": 153030,
+      "stop_B": 153320,
+      "visits": 158269
+    },
+    {
+      "index": 153703,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RCX, 0, X86_WIDTH_8), 0ULL);",
+      "line": 5103,
+      "B": 153705,
+      "section": "kprobe/trusted",
+      "start_B": 153703,
+      "stop_B": 153706,
+      "visits": 14796
+    },
+    {
+      "index": 153707,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RCX, 0, X86_WIDTH_8), 0ULL);",
+      "line": 5103,
+      "B": 153708,
+      "section": "kprobe/trusted",
+      "start_B": 153707,
+      "stop_B": 153709,
+      "visits": 9864
+    },
+    {
+      "index": 153843,
+      "text": "",
+      "line": 0,
+      "B": 153844,
+      "section": "kprobe/trusted",
+      "start_B": 153843,
+      "stop_B": 153845,
+      "visits": 9864
+    },
+    {
+      "index": 153845,
+      "text": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "line": 93,
+      "B": 153846,
+      "section": "kprobe/trusted",
+      "start_B": 153845,
+      "stop_B": 153847,
+      "visits": 9864
+    },
+    {
+      "index": 153546,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RAX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RDX, 0, X86_WIDTH_16), 0ULL);",
+      "line": 5083,
+      "B": 153548,
+      "section": "kprobe/trusted",
+      "start_B": 153546,
+      "stop_B": 153549,
+      "visits": 7398
+    },
+    {
+      "index": 153693,
+      "text": "",
+      "line": 0,
+      "B": 153695,
+      "section": "kprobe/trusted",
+      "start_B": 153693,
+      "stop_B": 153696,
+      "visits": 7398
+    },
+    {
+      "index": 153697,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_ADD, 2ULL);",
+      "line": 5090,
+      "B": 153699,
+      "section": "kprobe/trusted",
+      "start_B": 153697,
+      "stop_B": 153700,
+      "visits": 7398
+    },
+    {
+      "index": 152702,
+      "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_BE, 0x140c, 0x13f6, x86_l_13f6);",
+      "line": 4600,
+      "B": 152706,
+      "section": "kprobe/trusted",
+      "start_B": 152702,
+      "stop_B": 152707,
+      "visits": 6160
+    },
+    {
+      "index": 153029,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R12, X86_REG_NONE, X86_WIDTH_32, 0, 4294967295ULL);",
+      "line": 4275,
+      "B": 153029,
+      "section": "kprobe/trusted",
+      "start_B": 153029,
+      "stop_B": 153030,
+      "visits": 4937
+    },
+    {
+      "index": 153017,
+      "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_E, 0x1426, 0x1490, x86_l_1490);",
+      "line": 4618,
+      "B": 153018,
+      "section": "kprobe/trusted",
+      "start_B": 153017,
+      "stop_B": 153019,
+      "visits": 4932
+    },
+    {
+      "index": 153702,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RCX, X86_WIDTH_32, 0, 0);",
+      "line": 5099,
+      "B": 153702,
+      "section": "kprobe/trusted",
+      "start_B": 153702,
+      "stop_B": 153703,
+      "visits": 4932
+    }
+  ],
+  "selected_states": {
+    "153011:R3": {
+      "scalar(id=677808,smin=0,smax=umax=0xffffffff,smin32=-78,smax32=0xffb1,var_off=(0x0; 0xffffffff))": 512,
+      "scalar(id=683979,smin=0,smax=umax=0xffffffff,smin32=-79,smax32=0xffb0,var_off=(0x0; 0xffffffff))": 512,
+      "scalar(id=690150,smin=0,smax=umax=0xffffffff,smin32=-80,smax32=0xffaf,var_off=(0x0; 0xffffffff))": 209
+    },
+    "153011:R10": {
+      "fp0": 1233
+    },
+    "153011:fp-288": {
+      "mmmmscalar(id=677808,smin=0,smax=umax=0xffffffff,smin32=-78,smax32=0xffb1,var_off=(0x0; 0xffffffff))": 512,
+      "mmmmscalar(id=683979,smin=0,smax=umax=0xffffffff,smin32=-79,smax32=0xffb0,var_off=(0x0; 0xffffffff))": 512,
+      "mmmmscalar(id=690150,smin=0,smax=umax=0xffffffff,smin32=-80,smax32=0xffaf,var_off=(0x0; 0xffffffff))": 209
+    },
+    "153029:R8": {
+      "0": 4937
+    },
+    "153033:R4": {
+      "-128": 4937
+    },
+    "153033:R10": {
+      "fp0": 4937
+    },
+    "153033:fp-256": {
+      "-128": 4937
+    },
+    "153034:R4": {
+      "68": 4937
+    },
+    "153066:R2": {
+      "-128": 4937
+    },
+    "153066:R10": {
+      "fp0": 4937
+    },
+    "153066:fp-256": {
+      "-128": 4937
+    }
+  },
+  "partial_store_parent_records": 193008,
+  "parent_values": {
+    "R6": {
+      "6": 133485,
+      "P6": 59292,
+      "0": 72,
+      "78": 52,
+      "79": 52,
+      "80": 52,
+      "Pscalar(smin=umin=smin32=umin32=65,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))": 3
+    },
+    "R7": {
+      "scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))": 113614,
+      "scalar(smin=0,smax=umax=0xffffffff,smin32=-1,smax32=5,var_off=(0x0; 0xffffffff))": 69353,
+      "Pscalar(smin=0,smax=umax=0xffffffff,smin32=-1,smax32=5,var_off=(0x0; 0xffffffff))": 9868,
+      "Pscalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))": 173
+    },
+    "R8": {
+      "0": 118717,
+      "P0": 74291
+    },
+    "R9": {
+      "scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))": 193008
+    },
+    "fp-256": {
+      "P-128": 143556,
+      "-128": 49452
+    }
+  },
+  "old_first_refusal": {
+    "index": 153010,
+    "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_NE, 0x1412, 0x1606, x86_l_1606);",
+    "line": 4606,
+    "B": 153011,
+    "section": "kprobe/trusted",
+    "start_B": 153010,
+    "stop_B": 153012
+  },
+  "candidate_first_refusal": {
+    "index": 154329,
+    "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_map_lookup_elem);",
+    "line": 4920,
+    "B": 154350,
+    "section": "kprobe/trusted",
+    "start_B": 154329,
+    "stop_B": 154351
+  },
+  "sampling_scope": "Trailing 1 GiB diagnostic capture of earlier bytecode; instruction visits, not complete checker execution counts."
+}

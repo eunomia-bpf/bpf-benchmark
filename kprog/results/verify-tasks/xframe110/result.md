@@ -1,0 +1,7 @@
+Production candidate: 1fedff088d Specialize partial stack stores across proved call contexts (unlanded, preserved 27-commit chain).
+Completed predecessor generation/comparison/load: post-0s9h2j refused, 16,777,217 processed, B154350; 664,499 slots, 480-byte rounded chain. Verify source 42fcceacadeccb063f960d8a1beeaca6b036c403. Zero loads or generations this session.
+Completed c8eca5a797 diagnostic: 352,054 captured instruction visits; generic RSP+4 partial-store region B153030–B153319 has 158,269 visits. That generic source region is absent in 1fedff088d; its refusal maps to map-lookup lowering B154329–B154350. Instruction/state evidence is in kprog/results/verify-tasks/xframe110/instruction-evidence.json.
+Counts before -> after: Tetragon named 0/33 -> 0/33, application 68/116 -> 68/116; Tracee named 0/19 -> 0/19, application 132/165 -> 132/165.
+Saved/dropped xframe108 via wt.sh: /workspaces/kprog-raw/worktrees-saved/kprog-xframe108-20261206T115232Z. Original B, logs, and compressed diagnostic remain on persistent storage.
+Exact next step: restore candidate chain ending 1fedff088d in a fresh task worktree; retain its indexed refusal without an ordinary reload; collect its first diagnostic at B154329–B154350, map varying states and highest-visit source region, then choose a measured semantics-preserving lowering change. Compare and claim any changed B before its first load.
+No background jobs; no external blockers. Receipt commit follows.
