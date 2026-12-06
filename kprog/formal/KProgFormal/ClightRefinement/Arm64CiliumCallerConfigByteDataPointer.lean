@@ -1,4 +1,5 @@
 import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteDataSelect
+import KProgFormal.ClightRefinement.Arm64CiliumCallerConfigByteCopyPath
 
 set_option Elab.async false
 
@@ -19,8 +20,7 @@ private noncomputable def parts : Parts := by
       pure node.getAppArgs
     let original ← Lean.Elab.Term.elabTerm (← `(Arm64CiliumCallerConfigByteDataSelect.fallback)) none
     let source ← peel original ``CC.Stmt.Ssequence 2
-    let rest ← peel source[1]! ``CC.Stmt.Ssequence 2
-    let loop ← peel rest[0]! ``CC.Stmt.Sloop 2
+    let loop ← peel source[1]! ``CC.Stmt.Sloop 2
     let body ← peel loop[0]! ``CC.Stmt.Ssequence 2
     let width ← peel body[1]! ``CC.Stmt.Ssequence 2
     let tail ← peel width[1]! ``CC.Stmt.Ssequence 2
@@ -34,15 +34,15 @@ private noncomputable def body : CC.Stmt := by run_tac cache (← `(parts.body))
 private noncomputable def setResult : CC.Stmt := by run_tac cache (← `(parts.setResult))
 
 theorem source : Arm64CiliumCallerConfigByteDataSelect.fallback =
-    .Ssequence pointer (.Ssequence (.Sloop body .Sbreak) .Sbreak) := rfl
+    .Ssequence pointer (.Sloop body .Sbreak) := rfl
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
-  .Kseq setResult (.Kloop1 body .Sbreak (.Kseq .Sbreak k))
+  .Kseq setResult (.Kloop1 body .Sbreak k)
 private noncomputable def pointerEnv (le : CC.TempEnv) (cell src : CC.Block) : CC.TempEnv :=
-  let a := le.set ___a64_l_reg__93 (.Vlong (8#64))
-  let b := a.set _t'13541 (.Vptr cell 0)
-  let c := b.set _t'13542 (.Vptr src 0)
-  let d := c.set _t'688 (.Vptr src 0)
-  (d.set _t'688 (.Vptr src 0)).set ___a64_mrd_pointer__11 (.Vptr src 0)
+  let a := le.set ___a64_l_reg__95 (.Vlong (8#64))
+  let b := a.set _t'14169 (.Vptr cell 0)
+  let c := b.set _t'14170 (.Vptr src 0)
+  let d := c.set _t'712 (.Vptr src 0)
+  (d.set _t'712 (.Vptr src 0)).set ___a64_mrd_pointer__11 (.Vptr src 0)
 noncomputable def resultEnv (le : CC.TempEnv) (cell src : CC.Block) : CC.TempEnv :=
   ((pointerEnv le cell src).set ___kprog_a64_lb_addr__8 (.Vptr src 0)).set ___kprog_a64_lb_width__8 (.Vint (1#32))
 
@@ -58,22 +58,22 @@ private theorem cell_lookup : ge.genv_cenv.get _arm64_sim_gpr = some cellComposi
 private theorem pointer_layout : CC.unionFieldOffset ge.genv_cenv _ptr cellComposite.co_members = .OK (0,.Full) := by decide +kernel
 private noncomputable abbrev tableExpr : CC.Expr := .Ederef
   (.Ebinop .Oadd (.Evar ___a64_cells (CC.tarray (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)) 31))
-    (.Ecast (.Etempvar ___a64_l_reg__93 CC.tulong) CC.tuchar)
+    (.Ecast (.Etempvar ___a64_l_reg__95 CC.tulong) CC.tuchar)
     (CC.tptr (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))) (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr))
 private noncomputable abbrev valueExpr : CC.Expr := .Efield
-  (.Ederef (.Etempvar _t'13541 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
+  (.Ederef (.Etempvar _t'14169 (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)))
     (.Tunion _arm64_sim_gpr CC.noattr)) _ptr (CC.tptr CC.tvoid)
 private theorem table_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Block)
     (binding : e.get ___a64_cells = some (table,CC.tarray (CC.tptr (.Tunion _arm64_sim_gpr CC.noattr)) 31))
     (slot : CC.Mem.load .Mint64 memory table 64 = some (.Vptr cell 0))
-    (le : CC.TempEnv) (reg : le.get ___a64_l_reg__93 = some (.Vlong (8#64))) :
+    (le : CC.TempEnv) (reg : le.get ___a64_l_reg__95 = some (.Vlong (8#64))) :
     CC.doEvalExpr ge e le memory tableExpr = some (.Vptr cell 0) := by
   simp only [tableExpr,CC.doEvalExpr,CC.lvalOfVar,binding,ite_true,reg]
   change CC.Mem.load .Mint64 memory table 64 = _
   exact slot
 private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (cell src : CC.Block)
     (stored : CC.Mem.load .Mint64 memory cell 0 = some (.Vptr src 0))
-    (le : CC.TempEnv) (read : le.get _t'13541 = some (.Vptr cell 0)) :
+    (le : CC.TempEnv) (read : le.get _t'14169 = some (.Vptr cell 0)) :
     CC.doEvalExpr ge e le memory valueExpr = some (.Vptr src 0) := by
   simp only [valueExpr,CC.doEvalExpr,read,CC.doDerefLoc,CC.accessMode,CC.typeof,CC.lvalOfField,cell_lookup,pointer_layout]
   change CC.Mem.load .Mint64 memory cell 0 = _
@@ -82,13 +82,13 @@ private theorem reg_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) :
     CC.doEvalExpr ge e le memory (.Ecast (.Econst_int (CC.Integers.Int.repr 8) CC.tuint) CC.tulong) =
       some (.Vlong (8#64)) := rfl
 private theorem eq_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get ___a64_l_reg__93 = some (.Vlong (8#64))) :
-    CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Etempvar ___a64_l_reg__93 CC.tulong)
+    (read : le.get ___a64_l_reg__95 = some (.Vlong (8#64))) :
+    CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Etempvar ___a64_l_reg__95 CC.tulong)
       (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint) = some (.Vint (0#32)) := by
   simp only [CC.doEvalExpr,read]; rfl
 private theorem lt_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get ___a64_l_reg__93 = some (.Vlong (8#64))) :
-    CC.doEvalExpr ge e le memory (.Ebinop .Olt (.Etempvar ___a64_l_reg__93 CC.tulong)
+    (read : le.get ___a64_l_reg__95 = some (.Vlong (8#64))) :
+    CC.doEvalExpr ge e le memory (.Ebinop .Olt (.Etempvar ___a64_l_reg__95 CC.tulong)
       (.Econst_int (CC.Integers.Int.repr 31) CC.tuint) CC.tint) = some (.Vint (1#32)) := by
   simp only [CC.doEvalExpr,read]; rfl
 private theorem cast_pointer (src : CC.Block) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (id : CC.Ident)
@@ -123,8 +123,8 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (
     (slot : CC.Mem.load .Mint64 memory table 64 = some (.Vptr cell 0))
     (stored : CC.Mem.load .Mint64 memory cell 0 = some (.Vptr src 0))
     (width : le.get ___a64_l_width__4 = some (.Vint (1#32))) :
-    InternalRun ge 34 (.State procedure Arm64CiliumCallerConfigByteDataSelect.fallback k e le memory)
-      (.State procedure s_trusted_arm64_arm64_sim_xdp_671 (continuation k) e (resultEnv le cell src) memory) := by
+    InternalRun ge 33 (.State procedure Arm64CiliumCallerConfigByteDataSelect.fallback k e le memory)
+      (.State procedure Arm64CiliumCallerConfigByteCopy.selection (continuation k) e (resultEnv le cell src) memory) := by
   have actualWidth : ((pointerEnv le cell src).set ___kprog_a64_lb_addr__8 (.Vptr src 0)).get ___a64_l_width__4 =
       some (.Vint (1#32)) := by
     simp (disch := decide +kernel) only [pointerEnv,CC.PTree.gso]
@@ -133,7 +133,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (k : CC.Cont) (
   simp only [pointerEnv] at widthEvaluation
   rw [source]
   run_tac do
-    for _ in [:34] do
+    for _ in [:33] do
       let goal ← Lean.Elab.Tactic.getMainGoal
       let target ← Lean.Meta.whnf (← goal.getType)
       let state ← Lean.Meta.withTransparency .all (Lean.Meta.whnf target.getAppArgs[2]!)
