@@ -1,0 +1,139 @@
+{
+  "arm64_qemu_corpus_19700101_000002_713901-post-3mXO9a": {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-3mXO9a",
+    "post": "post-3mXO9a",
+    "app": "tracee",
+    "source_commit": "929a867d6f7577779add6392b1a16ae7a392621c",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "generation": "/workspaces/kprog-raw/aframe163/gen/arm64_qemu_corpus_19700101_000002_713901-post-3mXO9a/gen.json",
+    "retained_stack": "440+40",
+    "retained_frame": 480,
+    "master_frame": {
+      "max_frame": 384,
+      "sections": [
+        {
+          "section": ".text",
+          "frame_bytes": 0,
+          "instructions": []
+        },
+        {
+          "section": "kprobe/trusted",
+          "frame_bytes": 384,
+          "instructions": [
+            9845,
+            9886,
+            10077,
+            10511,
+            10552,
+            10743,
+            11212,
+            11253
+          ]
+        }
+      ],
+      "measurement": "maximum emitted direct r10 access or r10-derived constant address per executable section; checker depth recorded separately"
+    },
+    "retained_object_frame": {
+      "max_frame": 440,
+      "sections": [
+        {
+          "section": ".text",
+          "frame_bytes": 40,
+          "instructions": [
+            4,
+            52
+          ]
+        },
+        {
+          "section": "kprobe/trusted",
+          "frame_bytes": 440,
+          "instructions": [
+            2281,
+            2336,
+            2351,
+            2380,
+            2392,
+            2400,
+            2609
+          ]
+        }
+      ],
+      "measurement": "maximum emitted direct r10 access or r10-derived constant address per executable section; checker depth recorded separately"
+    },
+    "B": "/workspaces/kprog-raw/aframe163/gen/arm64_qemu_corpus_19700101_000002_713901-post-3mXO9a/trusted_arm64.bpf.o",
+    "context": "/workspaces/kprog-raw/aframe163/contexts/arm64_qemu_corpus_19700101_000002_713901-post-3mXO9a.json",
+    "previous_B": "/workspaces/kprog-raw/copyhelper44/gen-arm64/arm64_qemu_corpus_19700101_000002_713901-post-3mXO9a/trusted_arm64.bpf.o",
+    "comparison": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+    "previous_log": "/workspaces/kprog-raw/copyhelper44/verdicts-arm64b/arm64_qemu_corpus_19700101_000002_713901-post-3mXO9a.log.gz",
+    "B_sha256": "1e3d2c3cbfaee51d6f88dceaf9691aec5fc7e8b67eaa7c187e962f73d12ac853",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "claim_rc": 1,
+    "claim": "{\"claimed\":true,\"key\":\"e336d489948529f93dba99def59822b0aa2020b99fd43de7bb98c2995c2efe00\",\"match\":false,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-3mXO9a\",\"task\":\"aframe163\",\"time\":\"2026-12-06T09:07:08.490343+00:00\"}",
+    "status": "claimed-for-first-load",
+    "batch": "aframe163-000"
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-7iw23e": {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-7iw23e",
+    "post": "post-7iw23e",
+    "app": "tracee",
+    "source_commit": "929a867d6f7577779add6392b1a16ae7a392621c",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "generation": "/workspaces/kprog-raw/aframe163/gen/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/gen.json",
+    "retained_stack": "504",
+    "retained_frame": 504,
+    "master_frame": {
+      "max_frame": 336,
+      "sections": [
+        {
+          "section": ".text",
+          "frame_bytes": 0,
+          "instructions": []
+        },
+        {
+          "section": "kprobe/trusted",
+          "frame_bytes": 336,
+          "instructions": [
+            8239,
+            8944,
+            9634
+          ]
+        }
+      ],
+      "measurement": "maximum emitted direct r10 access or r10-derived constant address per executable section; checker depth recorded separately"
+    },
+    "retained_object_frame": {
+      "max_frame": 504,
+      "sections": [
+        {
+          "section": ".text",
+          "frame_bytes": 0,
+          "instructions": []
+        },
+        {
+          "section": "kprobe/trusted",
+          "frame_bytes": 504,
+          "instructions": [
+            6265,
+            7041,
+            7143,
+            13779,
+            13875,
+            14492
+          ]
+        }
+      ],
+      "measurement": "maximum emitted direct r10 access or r10-derived constant address per executable section; checker depth recorded separately"
+    },
+    "B": "/workspaces/kprog-raw/aframe163/gen/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/trusted_arm64.bpf.o",
+    "context": "/workspaces/kprog-raw/aframe163/contexts/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e.json",
+    "previous_B": "/workspaces/kprog-raw/copyhelper54/gen-return/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e/trusted_arm64.bpf.o",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "previous_log": "/workspaces/kprog-raw/copyhelper54/load-result/verdicts/arm64_qemu_corpus_19700101_000002_713901-post-7iw23e.log.gz",
+    "B_sha256": "b5e95fb3e6af0e1e0e4fd6b490274c979dd6555e3ae44d71f7ba8794de8291e7",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "claim_rc": 1,
+    "claim": "{\"claimed\":true,\"key\":\"08ed9086ad386b658999fe374a317e1d0962d6540d91a08282623036cc75dd90\",\"match\":false,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-7iw23e\",\"task\":\"aframe163\",\"time\":\"2026-12-06T09:07:08.725915+00:00\"}",
+    "status": "claimed-for-first-load",
+    "batch": "aframe163-000"
+  }
+}
