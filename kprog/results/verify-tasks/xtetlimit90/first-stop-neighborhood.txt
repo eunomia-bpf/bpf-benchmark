@@ -1,0 +1,17 @@
+28269: (b7) r2 = -144                 ; R2=-144
+28270: (0f) r1 += r2                  ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=136) R2=-144
+28271: (b7) r8 = 0                    ; R8=0
+28272: (b4) w2 = 0                    ; R2=0
+28273: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()
+28274: (79) r3 = *(u64 *)(r10 -24)    ; R3=0x9999600099100c60 R10=fp0 fp-24=0x9999600099100c60
+28275: (bc) w4 = w3                   ; R3=0x9999600099100c60 R4=0x99100c60
+28276: (04) w4 += -16                 ; R4=0x99100c50
+28277: (54) w4 &= 255                 ; R4=80
+28278: (26) if w4 > 0x8f goto pc+4    ; R4=80
+28279: (79) r8 = *(u64 *)(r10 -160)   ; R8=map_value(map=process_call_he,ks=4,vs=25632,off=24372) R10=fp0 fp-160=map_value(map=process_call_he,ks=4,vs=25632,off=24372)
+28280: (54) w3 &= 240
+BPF program is too large. Processed 16777217 insn
+verification time 32273930 usec
+stack depth 496
+processed 16777217 insns (limit 16777216) max_states_per_insn 36 total_states 983263 peak_states 3989 mark_read 0
+
