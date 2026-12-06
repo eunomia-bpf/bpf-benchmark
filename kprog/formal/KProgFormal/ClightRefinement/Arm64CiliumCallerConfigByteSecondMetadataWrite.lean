@@ -45,17 +45,17 @@ theorem execute {m memory : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
     (loaded : le.get ___a64_load_value__1 = some (.Vlong (byte.setWidth 64))) :
     ∃ count reached, ∃ effect : Arm64CiliumCallerConfigByteSecondWrite.Stores memory wordCells tagCells byte,
       InternalRun ge count
-        (.State procedure .Sskip (Arm64CiliumCallerConfigByteSecondTagPrefix.afterRead k) (allocation m).1 le memory)
-        (.State procedure Arm64CiliumCallerConfigByteSecondWriterReady.post k (allocation m).1
-          (Arm64CiliumCallerConfigByteSecondWriterReady.resultEnv
+        (.State procedure .Sskip (Arm64CiliumCallerConfigByteSecondTagPrefix.afterRead (Arm64CiliumCallerConfigByteSecondWriterCall.startContinuation k)) (allocation m).1 le memory)
+        (.State procedure Arm64CiliumCallerConfigByteSecondWriterCall.post (Arm64CiliumCallerConfigByteSecondWriterCall.tail k) (allocation m).1
+          (Arm64CiliumCallerConfigByteSecondWriterCall.resultEnv
             (Arm64CiliumCallerConfigByteSecondResultTag.resultEnv reached (tagCells.block 8))) effect.after) := by
-  obtain ⟨count,reached,metadata,observed⟩ := Arm64CiliumCallerConfigByteSecondTagPrefix.execute (allocation m).1 le memory k
+  obtain ⟨count,reached,metadata,observed⟩ := Arm64CiliumCallerConfigByteSecondTagPrefix.execute (allocation m).1 le memory (Arm64CiliumCallerConfigByteSecondWriterCall.startContinuation k)
   have currentWidth : reached.get ___a64_l_width__5 = some (.Vint (1#32)) :=
     (congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val => p.2.2) observed).trans width
   have currentValue : reached.get ___a64_load_value__1 = some (.Vlong (byte.setWidth 64)) :=
     (congrArg (fun p : Option CC.Val × Option CC.Val × Option CC.Val => p.2.1) observed).trans loaded
   have tagged := Arm64CiliumCallerConfigByteSecondResultTag.execute (allocation m).1 memory tags.block (tagCells.block 8)
-    tags.binding (tagSlots 8) tag8 reached k
+    tags.binding (tagSlots 8) tag8 reached (Arm64CiliumCallerConfigByteSecondWriterCall.startContinuation k)
   let ready := Arm64CiliumCallerConfigByteSecondResultTag.resultEnv reached (tagCells.block 8)
   have liveWidth : ready.get ___a64_l_width__5 = some (.Vint (1#32)) :=
     (Arm64CiliumCallerConfigByteSecondResultTag.frame reached (tagCells.block 8)).2.trans currentWidth
