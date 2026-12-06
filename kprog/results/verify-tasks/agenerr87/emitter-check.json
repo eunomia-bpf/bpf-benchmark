@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "P": "post-xKDiTz",
+  "native_instructions": 5201,
+  "comparison": "P+0x322c CMP W22,#16384",
+  "move": "P+0x3230 MOV X24,X12",
+  "branch": "P+0x3234 B.NE P+0x4d04",
+  "fused": [
+    "0x3230",
+    "0x3234"
+  ],
+  "code": "\t/* 0x322c: CMP across a flag-preserving MOV. */\n\tARM64_SIM_A64_CMP_BRANCH_AFTER(ARM64_OP_CMP_IMM, ARM64_X22, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 16384ULL, ARM64_COND_NE, arm64_l_4d04,\n\t/* 0x3230: mov x24, x12 */\n\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X24, ARM64_X12, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);\n\t);",
+  "incoming_edge_checks": 2,
+  "word_recurrence": "unchanged; W22 remains live; no register write added"
+}
