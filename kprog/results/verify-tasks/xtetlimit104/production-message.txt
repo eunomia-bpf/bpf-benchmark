@@ -1,0 +1,7 @@
+Specialize scalar LEA with unchanged native address arithmetic
+
+Follow design step 2: 受保护的 service 把忠实解释器 `I` 特化到 P,得到一份 C 源码,编成直线 eBPF,交 stock verifier 检查.
+
+Restore candidate 1921bfca6b. Its first refusal at B30338 maps to P0x1d41 LEA RAX,[RSI+RBX] inside the Boolean publication loop. Select 64-bit LEA only when every source context proves both operands scalar. Emit unsigned arithmetic directly with modulo-2^64 wraparound and retain the existing scalar writeback. Pointer operands, RSP, partial-width addresses and relocations use the ordinary lowering. Native comparisons, stack stores, final TEST and all flags stay intact.
+
+Validation: 2028 native LEA arithmetic/flags comparisons; eight negative selection cases; 186 Boolean cases, four zero-fill cases and four recognizer cases. Five scalar LEAs selected in the representative native program, including P0x1d41.
