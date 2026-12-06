@@ -1,0 +1,25 @@
+{
+  "frame_limit_bytes": 512,
+  "emission_limit_bytes": 4096,
+  "diagnostic_only_limit_bytes": 65536,
+  "first_out_of_emission_limit_accesses": [
+    {
+      "machine_instruction_index": 3,
+      "block": "bb.0..thread:",
+      "instruction": "STD killed $r0, $r10, -5688",
+      "source_line": null
+    },
+    {
+      "machine_instruction_index": 4,
+      "block": "bb.0..thread:",
+      "instruction": "STD $r1, $r10, -5472",
+      "source_line": null
+    },
+    {
+      "machine_instruction_index": 16,
+      "block": "bb.0..thread:",
+      "instruction": "STD killed $r1, $r10, -5448, debug-location !315",
+      "source_line": 165
+    }
+  ]
+}

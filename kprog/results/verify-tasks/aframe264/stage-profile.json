@@ -1,0 +1,30 @@
+{
+  "sample_interval_seconds": 0.5,
+  "peak_rss_kib": {
+    "clang:-emit-llvm": 5276788,
+    "opt-18:-passes=function(simplifycfg),default<O2>": 4688408,
+    "packet-bounds:": 121616,
+    "clang:": 157048,
+    "llc-18:": 136540
+  },
+  "instruction_counts": [
+    {
+      "stage": "opt-18:-passes=function(simplifycfg),default<O2>",
+      "file": "trusted_arm64.bpf.unoptimized.bc",
+      "instructions": 6210289,
+      "bytes": 97585348
+    },
+    {
+      "stage": "packet-bounds:",
+      "file": "trusted_arm64.bpf.frontend.bc",
+      "instructions": 203087,
+      "bytes": 7469116
+    },
+    {
+      "stage": "packet-bounds:",
+      "file": "trusted_arm64.bpf.bounds.bc",
+      "instructions": 67389,
+      "bytes": 1997196
+    }
+  ]
+}

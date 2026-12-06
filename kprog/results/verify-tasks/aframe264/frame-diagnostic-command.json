@@ -1,0 +1,15 @@
+{
+  "command": [
+    "llc-18",
+    "-O2",
+    "-march=bpf",
+    "-mcpu=v4",
+    "-bpf-stack-size=65536",
+    "-start-before=prologepilog",
+    "-stop-after=prologepilog",
+    "/var/tmp/kprog-tmp/aframe261/final-ordered.mir",
+    "-o",
+    "/var/tmp/kprog-tmp/aframe264/frames.mir"
+  ],
+  "returncode": 0
+}
