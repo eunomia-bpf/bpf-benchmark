@@ -1,0 +1,9 @@
+Read proved scalar residual counts directly from their private word
+
+Restore the unlanded copy/fill specialization chain through 78d6eabeeb on current master. Prove the private count word scalar at each residual reconstruction before selecting its identical low dword without pointer recovery metadata. Unknown definitions and external entries retain the decoded read. The masks, flags, register width and ordered memory accesses stay the same.
+
+Measured B at 78d6eabeeb reached the processing limit at B106447, the residual count read for P0x4466. Prior verdicts remain with their generated objects.
+
+Validation: nine residual sites have closed reaching-definition proofs; tagged initial stores and external entries retain decoded reads. The inherited scalar and alias counterexamples pass.
+
+Design: "a once-verified, faithful ISA interpreter — specialized to the target program" (kprog/docs/design.md). Specialization precedes the ordinary static checker.
