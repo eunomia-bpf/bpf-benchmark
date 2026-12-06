@@ -1,0 +1,666 @@
+{
+  "task": "xpair8",
+  "continued_task": "xpair7",
+  "candidate_commit": "17e1c774b0a9056140aba12873d716bb2e6ed715",
+  "verification_identity": {
+    "candidate_commit": "17e1c774b0a9056140aba12873d716bb2e6ed715",
+    "load_commit": "b401ebd5a59d1277a74ceaf2e175d9912cc43df7",
+    "files": {
+      "gen.py": "278706d8c042ab456b2ecf29f18b219445ca98f879cb246adee20ab659d9b2f2",
+      "run_guest.sh": "cbfa2aced099592d55f1f33ec2a2e4e641a7449e3924655ea2b7d6efff9e9aef",
+      "verify_guest.py": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+      "inner_shapes.py": "0547bd04cd35cf4493e6f7e6754d2be17abd25e090d7b29ba0a6c54ca7b4e508"
+    },
+    "verify_b_sha256": "8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96",
+    "source_hashes": {
+      "kprog/verifier_shaping.py": "a185c43417d80473909f62de959056cd501a49821d1668d634f05ce040b870c0",
+      "kprog/verifier_range_shaping.h": "17f6a34b4004135be81464293620cf886c4771f870e86924855caaa64ddc2831",
+      "kprog/x86/x86_sim_inline.h": "ff5a700252a73a443826eb9c9e75c9bfa4a9deb4677d0184495009ca19195c4d",
+      "kprog/x86/micro-prog/generate_micro_sim_proofs.py": "02d9b72c7a440fed34fe0e90a8705fec7081bf83285d306abc43e841547b32e0"
+    }
+  },
+  "source_hashes_match": true,
+  "request": "post-8wjan3",
+  "comparison": "different: rel .relraw_tracepoint/trusted sec raw_tracepoint/trusted",
+  "verdict": "refused",
+  "mode": "changed-first-load",
+  "b_index": 51326,
+  "processed": 28096,
+  "frame_bytes": 400,
+  "native_pc": "0x2194",
+  "first_refusal_is_native_record_P0x2190": false,
+  "destination_cursor_cap_retained": true,
+  "count_definitions": {
+    "native_object": "/workspaces/kprog-raw/xpair3/candidate-gen/x86_kvm_corpus_20261201_143829_608812-post-8wjan3/trusted_x86.proof.o",
+    "regions": [
+      {
+        "sum_pc": "0x166f",
+        "visited": 70,
+        "definitions": [
+          {
+            "pc": "0x14fd",
+            "op": "mov",
+            "operands": [
+              "ebp",
+              "DWORD PTR [rdx+rcx*4]"
+            ]
+          },
+          {
+            "pc": "0x1643",
+            "op": "mov",
+            "operands": [
+              "r15d",
+              "0x6e"
+            ]
+          },
+          {
+            "pc": "0x151e",
+            "op": "mov",
+            "operands": [
+              "r15d",
+              "0x10"
+            ]
+          },
+          {
+            "pc": "0x1612",
+            "op": "mov",
+            "operands": [
+              "r15d",
+              "0x1c"
+            ]
+          }
+        ],
+        "transfers": [
+          {
+            "pc": "0x1649",
+            "op": "mov",
+            "operands": [
+              "ebp",
+              "r15d"
+            ]
+          }
+        ],
+        "call_boundaries": []
+      },
+      {
+        "sum_pc": "0x215f",
+        "visited": 70,
+        "definitions": [
+          {
+            "pc": "0x1fed",
+            "op": "mov",
+            "operands": [
+              "ebp",
+              "DWORD PTR [rdx+rcx*4]"
+            ]
+          },
+          {
+            "pc": "0x2133",
+            "op": "mov",
+            "operands": [
+              "r15d",
+              "0x6e"
+            ]
+          },
+          {
+            "pc": "0x200e",
+            "op": "mov",
+            "operands": [
+              "r15d",
+              "0x10"
+            ]
+          },
+          {
+            "pc": "0x2102",
+            "op": "mov",
+            "operands": [
+              "r15d",
+              "0x1c"
+            ]
+          }
+        ],
+        "transfers": [
+          {
+            "pc": "0x2139",
+            "op": "mov",
+            "operands": [
+              "ebp",
+              "r15d"
+            ]
+          }
+        ],
+        "call_boundaries": []
+      }
+    ]
+  },
+  "native_intervals": {
+    "native_object": "/workspaces/kprog-raw/xpair3/candidate-gen/x86_kvm_corpus_20261201_143829_608812-post-8wjan3/trusted_x86.proof.o",
+    "regions": [
+      {
+        "sum_pc": "0x166f",
+        "guard_pc": "0x167a",
+        "destination_pc": "0x16a4",
+        "cursor_interval": [
+          1,
+          32000
+        ],
+        "count_interval": [
+          1,
+          110
+        ],
+        "instructions": [
+          {
+            "pc": "0x1649",
+            "op": "mov",
+            "operands": [
+              "ebp",
+              "r15d"
+            ]
+          },
+          {
+            "pc": "0x164c",
+            "op": "movzx",
+            "operands": [
+              "ecx",
+              "WORD PTR [r14+0x7d8a]"
+            ]
+          },
+          {
+            "pc": "0x1654",
+            "op": "cmp",
+            "operands": [
+              "ecx",
+              "0x7cff"
+            ]
+          },
+          {
+            "pc": "0x165a",
+            "op": "ja",
+            "operands": [
+              "176a <sys_exit_submit+0x176a>"
+            ]
+          },
+          {
+            "pc": "0x1660",
+            "op": "lea",
+            "operands": [
+              "rax",
+              "[rcx+0x1]"
+            ]
+          },
+          {
+            "pc": "0x1664",
+            "op": "mov",
+            "operands": [
+              "ecx",
+              "ecx"
+            ]
+          },
+          {
+            "pc": "0x1666",
+            "op": "mov",
+            "operands": [
+              "BYTE PTR [r14+rcx*1+0x89]",
+              "0x1"
+            ]
+          },
+          {
+            "pc": "0x166f",
+            "op": "lea",
+            "operands": [
+              "r15d",
+              "[rax+rbp*1]"
+            ]
+          },
+          {
+            "pc": "0x1673",
+            "op": "cmp",
+            "operands": [
+              "r15d",
+              "0x7d00"
+            ]
+          },
+          {
+            "pc": "0x167a",
+            "op": "ja",
+            "operands": [
+              "176a <sys_exit_submit+0x176a>"
+            ]
+          },
+          {
+            "pc": "0x1680",
+            "op": "lea",
+            "operands": [
+              "rdi",
+              "[r12+rax*1]"
+            ]
+          },
+          {
+            "pc": "0x1684",
+            "op": "add",
+            "operands": [
+              "rdi",
+              "0x89"
+            ]
+          },
+          {
+            "pc": "0x168b",
+            "op": "test",
+            "operands": [
+              "rbx",
+              "rbx"
+            ]
+          },
+          {
+            "pc": "0x168e",
+            "op": "jns",
+            "operands": [
+              "16cb <sys_exit_submit+0x16cb>"
+            ]
+          },
+          {
+            "pc": "0x1690",
+            "op": "test",
+            "operands": [
+              "rbx",
+              "rbx"
+            ]
+          },
+          {
+            "pc": "0x1693",
+            "op": "jns",
+            "operands": [
+              "16e3 <sys_exit_submit+0x16e3>"
+            ]
+          },
+          {
+            "pc": "0x1695",
+            "op": "xor",
+            "operands": [
+              "eax",
+              "eax"
+            ]
+          },
+          {
+            "pc": "0x1697",
+            "op": "cmp",
+            "operands": [
+              "ebp",
+              "0x8"
+            ]
+          },
+          {
+            "pc": "0x169a",
+            "op": "jb",
+            "operands": [
+              "16b4 <sys_exit_submit+0x16b4>"
+            ]
+          },
+          {
+            "pc": "0x169c",
+            "op": "xor",
+            "operands": [
+              "ecx",
+              "ecx"
+            ]
+          },
+          {
+            "pc": "0x169e",
+            "op": "mov",
+            "operands": [
+              "eax",
+              "ecx"
+            ]
+          },
+          {
+            "pc": "0x16a0",
+            "op": "mov",
+            "operands": [
+              "rdx",
+              "QWORD PTR [rbx+rax*1]"
+            ]
+          },
+          {
+            "pc": "0x16a4",
+            "op": "mov",
+            "operands": [
+              "QWORD PTR [rdi+rax*1]",
+              "rdx"
+            ]
+          }
+        ],
+        "native_cursor_cap": 32000,
+        "native_unsigned_sum_cap": 32000
+      },
+      {
+        "sum_pc": "0x215f",
+        "guard_pc": "0x216a",
+        "destination_pc": "0x2194",
+        "cursor_interval": [
+          1,
+          32000
+        ],
+        "count_interval": [
+          1,
+          110
+        ],
+        "instructions": [
+          {
+            "pc": "0x2139",
+            "op": "mov",
+            "operands": [
+              "ebp",
+              "r15d"
+            ]
+          },
+          {
+            "pc": "0x213c",
+            "op": "movzx",
+            "operands": [
+              "ecx",
+              "WORD PTR [r14+0x7d8a]"
+            ]
+          },
+          {
+            "pc": "0x2144",
+            "op": "cmp",
+            "operands": [
+              "ecx",
+              "0x7cff"
+            ]
+          },
+          {
+            "pc": "0x214a",
+            "op": "ja",
+            "operands": [
+              "225a <sys_exit_submit+0x225a>"
+            ]
+          },
+          {
+            "pc": "0x2150",
+            "op": "lea",
+            "operands": [
+              "rax",
+              "[rcx+0x1]"
+            ]
+          },
+          {
+            "pc": "0x2154",
+            "op": "mov",
+            "operands": [
+              "ecx",
+              "ecx"
+            ]
+          },
+          {
+            "pc": "0x2156",
+            "op": "mov",
+            "operands": [
+              "BYTE PTR [r14+rcx*1+0x89]",
+              "0x5"
+            ]
+          },
+          {
+            "pc": "0x215f",
+            "op": "lea",
+            "operands": [
+              "r15d",
+              "[rax+rbp*1]"
+            ]
+          },
+          {
+            "pc": "0x2163",
+            "op": "cmp",
+            "operands": [
+              "r15d",
+              "0x7d00"
+            ]
+          },
+          {
+            "pc": "0x216a",
+            "op": "ja",
+            "operands": [
+              "225a <sys_exit_submit+0x225a>"
+            ]
+          },
+          {
+            "pc": "0x2170",
+            "op": "lea",
+            "operands": [
+              "rdi",
+              "[r12+rax*1]"
+            ]
+          },
+          {
+            "pc": "0x2174",
+            "op": "add",
+            "operands": [
+              "rdi",
+              "0x89"
+            ]
+          },
+          {
+            "pc": "0x217b",
+            "op": "test",
+            "operands": [
+              "rbx",
+              "rbx"
+            ]
+          },
+          {
+            "pc": "0x217e",
+            "op": "jns",
+            "operands": [
+              "21bb <sys_exit_submit+0x21bb>"
+            ]
+          },
+          {
+            "pc": "0x2180",
+            "op": "test",
+            "operands": [
+              "rbx",
+              "rbx"
+            ]
+          },
+          {
+            "pc": "0x2183",
+            "op": "jns",
+            "operands": [
+              "21d3 <sys_exit_submit+0x21d3>"
+            ]
+          },
+          {
+            "pc": "0x2185",
+            "op": "xor",
+            "operands": [
+              "eax",
+              "eax"
+            ]
+          },
+          {
+            "pc": "0x2187",
+            "op": "cmp",
+            "operands": [
+              "ebp",
+              "0x8"
+            ]
+          },
+          {
+            "pc": "0x218a",
+            "op": "jb",
+            "operands": [
+              "21a4 <sys_exit_submit+0x21a4>"
+            ]
+          },
+          {
+            "pc": "0x218c",
+            "op": "xor",
+            "operands": [
+              "ecx",
+              "ecx"
+            ]
+          },
+          {
+            "pc": "0x218e",
+            "op": "mov",
+            "operands": [
+              "eax",
+              "ecx"
+            ]
+          },
+          {
+            "pc": "0x2190",
+            "op": "mov",
+            "operands": [
+              "rdx",
+              "QWORD PTR [rbx+rax*1]"
+            ]
+          },
+          {
+            "pc": "0x2194",
+            "op": "mov",
+            "operands": [
+              "QWORD PTR [rdi+rax*1]",
+              "rdx"
+            ]
+          }
+        ],
+        "native_cursor_cap": 32000,
+        "native_unsigned_sum_cap": 32000
+      }
+    ],
+    "conclusion": "Existing reaching-definition analysis returns no count interval. It does not establish non-wrapping addition; modular reconstruction remains required without a stronger proof."
+  },
+  "subset_checks": {
+    "facts": {
+      "0x167a": {
+        "cursor": "X86_RAX",
+        "count": "X86_RBP",
+        "total": "X86_R15",
+        "add": 5743,
+        "branch": 5754,
+        "limit": 32000,
+        "exit": 5994,
+        "no_wrap": true,
+        "cursor_range": [
+          1,
+          32000
+        ],
+        "count_range": [
+          1,
+          110
+        ]
+      },
+      "0x1936": {
+        "cursor": "X86_RAX",
+        "count": "X86_RBP",
+        "total": "X86_R15",
+        "add": 6443,
+        "branch": 6454,
+        "limit": 32000,
+        "exit": 6694,
+        "no_wrap": true,
+        "cursor_range": [
+          1,
+          32000
+        ],
+        "count_range": [
+          1,
+          110
+        ]
+      },
+      "0x1bf2": {
+        "cursor": "X86_RAX",
+        "count": "X86_RBP",
+        "total": "X86_R15",
+        "add": 7143,
+        "branch": 7154,
+        "limit": 32000,
+        "exit": 7394,
+        "no_wrap": true,
+        "cursor_range": [
+          1,
+          32000
+        ],
+        "count_range": [
+          1,
+          110
+        ]
+      },
+      "0x1eae": {
+        "cursor": "X86_RAX",
+        "count": "X86_RBP",
+        "total": "X86_R15",
+        "add": 7843,
+        "branch": 7854,
+        "limit": 32000,
+        "exit": 8094,
+        "no_wrap": true,
+        "cursor_range": [
+          1,
+          32000
+        ],
+        "count_range": [
+          1,
+          110
+        ]
+      },
+      "0x216a": {
+        "cursor": "X86_RAX",
+        "count": "X86_RBP",
+        "total": "X86_R15",
+        "add": 8543,
+        "branch": 8554,
+        "limit": 32000,
+        "exit": 8794,
+        "no_wrap": true,
+        "cursor_range": [
+          1,
+          32000
+        ],
+        "count_range": [
+          1,
+          110
+        ]
+      }
+    },
+    "guard_identity_cases": 192000,
+    "affine_boundary_cases": 11,
+    "negative_cases": 6
+  },
+  "bound_evidence": {
+    "reason": "R2 max value is outside of the allowed memory range",
+    "at": "B51326",
+    "context": [
+      "51313: (54) w4 &= 255                 ; R4=6",
+      "51314: (56) if w4 != 0x0 goto pc+10   ; R4=6",
+      "51325: (0f) r2 += r7                  ; R2=map_value(map=event_data_map,ks=4,vs=32536,off=529,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=32000,var_off=(0x0; 0x7fff)) R7=392",
+      "51326: (7b) *(u64 *)(r2 +0) = r3",
+      "invalid access to map value, value_size=32536 off=32529 size=8",
+      "R2 max value is outside of the allowed memory range"
+    ]
+  },
+  "index_record": {
+    "key": "63a4f2dc5c7d08077ca279ad27625a3059cc6f4da3e1f76251a683de275fd113",
+    "B_digest": "35c4a67a7dd589c42a0aa94f913a2c45952110a6e9b42aa7cf231413f46cf1f6",
+    "verdict": "refused",
+    "time": "2026-12-06T23:28:15.720677+00:00",
+    "log": "/workspaces/kprog-raw/xpair7/verdicts/x86_kvm_corpus_20261201_143829_608812-post-8wjan3.log.gz",
+    "object": "/workspaces/kprog-raw/xpair7/candidate-gen/x86_kvm_corpus_20261201_143829_608812-post-8wjan3/trusted_x86.bpf.o"
+  },
+  "continuation_generations": 0,
+  "continuation_loads": 0,
+  "named_tracee_before": {
+    "accepted": 0,
+    "total": 2
+  },
+  "named_tracee_after": {
+    "accepted": 0,
+    "total": 2
+  },
+  "recorded_x86_census": {
+    "accepted": 299,
+    "total": 385
+  },
+  "next": "Preserve the derived native count interval [1,110] across the affine guard and copy-loop SSA merge at P0x2194; preserve modular semantics outside proved ranges. Generate only post-8wjan3 and compare with the indexed xpair7 B before any changed first load."
+}
