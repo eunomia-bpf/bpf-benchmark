@@ -5,3 +5,5 @@ Candidate dbf40d1be9 generated successfully and bsame reported the same B as ced
 Named request counts before -> after: Tetragon 0/1 -> 0/1. BCC, Cilium, Katran, OTel and Tracee each 0/0 -> 0/0. Application totals belong to the coordinator census.
 
 Next step: trace why the empty tied-register dependency correction produced unchanged B, continuing the saved dbf40d1be9 chain on current master.
+
+Continuation: saved candidate 92268f8d6e restores the chain; 38 focused tests pass. Diagnostic compile PID 742559 and finalizer PID 745245 retain MIR and extract the map-offset-160 spill component before saving and dropping the worktree. Expected finish about 08:30 UTC. No new generation verdict or load is recorded. See result.md for the exact next step.
