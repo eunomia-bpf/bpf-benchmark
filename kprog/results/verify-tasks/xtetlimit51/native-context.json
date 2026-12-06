@@ -1,0 +1,332 @@
+[
+  {
+    "P": "0x1690",
+    "op": "test",
+    "args": [
+      "r8b",
+      "0x1"
+    ]
+  },
+  {
+    "P": "0x1694",
+    "op": "je",
+    "args": [
+      "169e <generic_kprobe_process_filter+0x169e>"
+    ]
+  },
+  {
+    "P": "0x1696",
+    "op": "mov",
+    "args": [
+      "rdx",
+      "QWORD PTR [rsp+0x88]"
+    ]
+  },
+  {
+    "P": "0x169e",
+    "op": "lea",
+    "args": [
+      "esi",
+      "[rax+rbx*4]"
+    ]
+  },
+  {
+    "P": "0x16a1",
+    "op": "add",
+    "args": [
+      "esi",
+      "0x4"
+    ]
+  },
+  {
+    "P": "0x16a4",
+    "op": "and",
+    "args": [
+      "esi",
+      "0x3ff"
+    ]
+  },
+  {
+    "P": "0x16aa",
+    "op": "add",
+    "args": [
+      "rsi",
+      "0x14"
+    ]
+  },
+  {
+    "P": "0x16ae",
+    "op": "dec",
+    "args": [
+      "rcx"
+    ]
+  },
+  {
+    "P": "0x16b1",
+    "op": "cmp",
+    "args": [
+      "rcx",
+      "0x3"
+    ]
+  },
+  {
+    "P": "0x16b5",
+    "op": "jb",
+    "args": [
+      "16bc <generic_kprobe_process_filter+0x16bc>"
+    ]
+  },
+  {
+    "P": "0x16b7",
+    "op": "mov",
+    "args": [
+      "ecx",
+      "0x3"
+    ]
+  },
+  {
+    "P": "0x16bc",
+    "op": "lea",
+    "args": [
+      "rax",
+      "[r15+0x10]"
+    ]
+  },
+  {
+    "P": "0x16c0",
+    "op": "mov",
+    "args": [
+      "QWORD PTR [rsp+0xd8]",
+      "rax"
+    ]
+  },
+  {
+    "P": "0x16c8",
+    "op": "mov",
+    "args": [
+      "eax",
+      "esi"
+    ]
+  },
+  {
+    "P": "0x16ca",
+    "op": "and",
+    "args": [
+      "eax",
+      "0xfffffffc"
+    ]
+  },
+  {
+    "P": "0x16cd",
+    "op": "mov",
+    "args": [
+      "r11",
+      "r9"
+    ]
+  },
+  {
+    "P": "0x16d0",
+    "op": "add",
+    "args": [
+      "r11",
+      "rax"
+    ]
+  },
+  {
+    "P": "0x16d3",
+    "op": "mov",
+    "args": [
+      "eax",
+      "ecx"
+    ]
+  },
+  {
+    "P": "0x16d5",
+    "op": "lea",
+    "args": [
+      "rcx",
+      "[rax*4+0x4]"
+    ]
+  },
+  {
+    "P": "0x16dd",
+    "op": "xor",
+    "args": [
+      "ebx",
+      "ebx"
+    ]
+  },
+  {
+    "P": "0x16df",
+    "op": "mov",
+    "args": [
+      "QWORD PTR [rsp+0x18]",
+      "r10"
+    ]
+  },
+  {
+    "P": "0x16e4",
+    "op": "mov",
+    "args": [
+      "DWORD PTR [rsp+0x4]",
+      "edi"
+    ]
+  },
+  {
+    "P": "0x16e8",
+    "op": "mov",
+    "args": [
+      "QWORD PTR [rsp+0x38]",
+      "r8"
+    ]
+  },
+  {
+    "P": "0x16ed",
+    "op": "mov",
+    "args": [
+      "QWORD PTR [rsp+0x30]",
+      "rdx"
+    ]
+  },
+  {
+    "P": "0x1d04",
+    "op": "mov",
+    "args": [
+      "edi",
+      "DWORD PTR [rsp+0x4]"
+    ]
+  },
+  {
+    "P": "0x1d08",
+    "op": "mov",
+    "args": [
+      "r8",
+      "QWORD PTR [rsp+0x38]"
+    ]
+  },
+  {
+    "P": "0x1d0d",
+    "op": "mov",
+    "args": [
+      "rdx",
+      "QWORD PTR [rsp+0x30]"
+    ]
+  },
+  {
+    "P": "0x1d12",
+    "op": "mov",
+    "args": [
+      "rsi",
+      "QWORD PTR [rsp+0x28]"
+    ]
+  },
+  {
+    "P": "0x1d17",
+    "op": "mov",
+    "args": [
+      "r11",
+      "QWORD PTR [rsp+0x20]"
+    ]
+  },
+  {
+    "P": "0x1d1c",
+    "op": "mov",
+    "args": [
+      "rcx",
+      "r13"
+    ]
+  },
+  {
+    "P": "0x1d1f",
+    "op": "cmp",
+    "args": [
+      "edi",
+      "0x6"
+    ]
+  },
+  {
+    "P": "0x1d22",
+    "op": "setne",
+    "args": [
+      "al"
+    ]
+  },
+  {
+    "P": "0x1d25",
+    "op": "xor",
+    "args": [
+      "bpl",
+      "0x1"
+    ]
+  },
+  {
+    "P": "0x1d29",
+    "op": "or",
+    "args": [
+      "bpl",
+      "al"
+    ]
+  },
+  {
+    "P": "0x1d2c",
+    "op": "movzx",
+    "args": [
+      "eax",
+      "bpl"
+    ]
+  },
+  {
+    "P": "0x1d30",
+    "op": "mov",
+    "args": [
+      "DWORD PTR [rsp+rbx*1+0x40]",
+      "eax"
+    ]
+  },
+  {
+    "P": "0x1d34",
+    "op": "add",
+    "args": [
+      "rbx",
+      "0x4"
+    ]
+  },
+  {
+    "P": "0x1d38",
+    "op": "cmp",
+    "args": [
+      "rcx",
+      "rbx"
+    ]
+  },
+  {
+    "P": "0x1d3b",
+    "op": "je",
+    "args": [
+      "2137 <generic_kprobe_process_filter+0x2137>"
+    ]
+  },
+  {
+    "P": "0x1d41",
+    "op": "lea",
+    "args": [
+      "rax",
+      "[rsi+rbx*1]"
+    ]
+  },
+  {
+    "P": "0x1d45",
+    "op": "cmp",
+    "args": [
+      "rax",
+      "0x3e8"
+    ]
+  },
+  {
+    "P": "0x1d4b",
+    "op": "jbe",
+    "args": [
+      "1f23 <generic_kprobe_process_filter+0x1f23>"
+    ]
+  }
+]
