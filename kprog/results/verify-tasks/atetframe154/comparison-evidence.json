@@ -1,0 +1,139 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "candidates": [
+    {
+      "task": "atetframe141",
+      "source_commit": "396d8160ad8d59a639675c00595aef43bdb64c3b",
+      "log": "/workspaces/kprog-raw/atetframe141/results/atetframe141-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+      "vlog": "/workspaces/kprog-raw/atetframe141/results/atetframe141-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz\trefused\tB10162\tThe sequence of 65537 jumps is too complex.\tprocessed=6288668\tstack=400",
+      "refusal_tail": [
+        "10194: (05) goto pc-34",
+        "10161: (25) if r4 > 0x62 goto pc-9    ; R4=27",
+        "10162: (5e) if w9 != w8 goto pc-10",
+        "The sequence of 65537 jumps is too complex.",
+        "verification time 8191534 usec",
+        "stack depth 400",
+        "processed 6288668 insns (limit 16777216) max_states_per_insn 43 total_states 307139 peak_states 462381 mark_read 0",
+        ""
+      ],
+      "outer_state_examples": [
+        "10183: (a6) if w1 < 0x1a goto pc+1    ; R1=scalar(id=319171,smin=umin=umin32=26,smax=umax=0xffffffff,smin32=-65,smax32=190,var_off=(0x0; 0xffffffff))",
+        "10183: (a6) if w1 < 0x1a goto pc+1    ; R1=scalar(id=319176,smin=umin=umin32=26,smax=umax=0xffffffff,smin32=-65,smax32=190,var_off=(0x0; 0xffffffff))",
+        "10183: (a6) if w1 < 0x1a goto pc+1    ; R1=scalar(id=319181,smin=umin=umin32=26,smax=umax=0xffffffff,smin32=-65,smax32=190,var_off=(0x0; 0xffffffff))",
+        "10183: (a6) if w1 < 0x1a goto pc+1    ; R1=scalar(id=319186,smin=umin=umin32=26,smax=umax=0xffffffff,smin32=-65,smax32=190,var_off=(0x0; 0xffffffff))"
+      ]
+    },
+    {
+      "task": "atetframe143",
+      "source_commit": "54f125c151405d66193f50250572586450fe6f21",
+      "log": "/workspaces/kprog-raw/atetframe143/results/atetframe143-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+      "vlog": "/workspaces/kprog-raw/atetframe143/results/atetframe143-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz\trefused\tB10181\tThe sequence of 65537 jumps is too complex.\tprocessed=6852354\tstack=400",
+      "refusal_tail": [
+        "10179: (57) r5 &= 32                  ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=32,var_off=(0x0; 0x20))",
+        "10180: (4f) r5 |= r7                  ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=scalar(id=302207,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+        "10181: (5d) if r5 != r8 goto pc-29",
+        "The sequence of 65537 jumps is too complex.",
+        "verification time 8462976 usec",
+        "stack depth 400",
+        "processed 6852354 insns (limit 16777216) max_states_per_insn 43 total_states 311465 peak_states 466707 mark_read 0",
+        ""
+      ],
+      "outer_state_examples": []
+    },
+    {
+      "task": "atetframe144",
+      "source_commit": "a17243ff55e1c4d9338888ddf547d0742a0f7453",
+      "log": "/workspaces/kprog-raw/atetframe144/results/atetframe144-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+      "vlog": "/workspaces/kprog-raw/atetframe144/results/atetframe144-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz\trefused\tB10181\tThe sequence of 65537 jumps is too complex.\tprocessed=6852354\tstack=400",
+      "refusal_tail": [
+        "10179: (57) r8 &= 32                  ; R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=32,var_off=(0x0; 0x20))",
+        "10180: (4f) r8 |= r9                  ; R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R9=scalar(id=302206,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+        "10181: (5d) if r8 != r5 goto pc-29",
+        "The sequence of 65537 jumps is too complex.",
+        "verification time 8477378 usec",
+        "stack depth 400",
+        "processed 6852354 insns (limit 16777216) max_states_per_insn 43 total_states 311465 peak_states 466707 mark_read 0",
+        ""
+      ],
+      "outer_state_examples": []
+    },
+    {
+      "task": "atetframe146",
+      "source_commit": "28e3028c61fbb97a17d61fb56b2c6f1111f105bb",
+      "log": "/workspaces/kprog-raw/atetframe146/results/atetframe146-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+      "vlog": "/workspaces/kprog-raw/atetframe146/results/atetframe146-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz\trefused\tB10168\tThe sequence of 65537 jumps is too complex.\tprocessed=6436493\tstack=400",
+      "refusal_tail": [
+        "10166: (85) call bpf_iter_num_new#69614       ; R0=scalar() fp-184=iter_num(ref_id=335591,state=active,depth=0) refs=335591",
+        "10167: (bf) r1 = r8                   ; R1=fp-184 R8=fp-184 refs=335591",
+        "10168: (85) call bpf_iter_num_next#69615",
+        "The sequence of 65537 jumps is too complex.",
+        "verification time 8160813 usec",
+        "stack depth 400",
+        "processed 6436493 insns (limit 16777216) max_states_per_insn 65 total_states 333339 peak_states 488581 mark_read 0",
+        ""
+      ],
+      "outer_state_examples": [
+        "10158: (79) r1 = *(u64 *)(r10 -192)   ; R1=scalar(id=335587,smin=umin=umin32=32735,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-192=scalar(id=335587,smin=umin=umin32=32735,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "10160: (1d) if r2 == r1 goto pc+61    ; R1=scalar(id=335587,smin=umin=umin32=32736,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=32735 fp-192=scalar(id=335587,smin=umin=umin32=32736,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "10158: (79) r1 = *(u64 *)(r10 -192)   ; R1=scalar(id=335590,smin=umin=umin32=32736,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-192=scalar(id=335590,smin=umin=umin32=32736,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+        "10160: (1d) if r2 == r1 goto pc+61    ; R1=scalar(id=335590,smin=umin=umin32=32737,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=32736 fp-192=scalar(id=335590,smin=umin=umin32=32737,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+      ]
+    },
+    {
+      "task": "atetframe149",
+      "source_commit": "d72b9011a2974fd2ec09ab4411e9f0a5d76abb53",
+      "log": "/workspaces/kprog-raw/atetframe149/results/atetframe149-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+      "vlog": "/workspaces/kprog-raw/atetframe149/results/atetframe149-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz\trefused\tB10195\tThe sequence of 65537 jumps is too complex.\tprocessed=6918129\tstack=400",
+      "refusal_tail": [
+        "10193: (71) r1 = *(u8 *)(r1 +0)       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+        "10194: (57) r1 &= 255                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+        "10195: (15) if r1 == 0x0 goto pc+6",
+        "The sequence of 65537 jumps is too complex.",
+        "verification time 8752600 usec",
+        "stack depth 400",
+        "processed 6918129 insns (limit 16777216) max_states_per_insn 43 total_states 311464 peak_states 466706 mark_read 0",
+        ""
+      ],
+      "outer_state_examples": [
+        "10189: (1d) if r4 == r5 goto pc-36    ; R4=scalar(id=302383-1,smin=umin=umin32=98,smax=umax=umax32=0xfffffeb9,var_off=(0x0; 0xffffffff)) R5=70",
+        "10189: (1d) if r4 == r5 goto pc-36    ; R4=scalar(id=302383-1,smin=umin=umin32=98,smax=umax=umax32=0xfffffeb9,var_off=(0x0; 0xffffffff)) R5=71",
+        "10189: (1d) if r4 == r5 goto pc-36    ; R4=scalar(id=302383-1,smin=umin=umin32=98,smax=umax=umax32=0xfffffeb9,var_off=(0x0; 0xffffffff)) R5=72",
+        "10189: (1d) if r4 == r5 goto pc-36    ; R4=scalar(id=302383-1,smin=umin=umin32=98,smax=umax=umax32=0xfffffeb9,var_off=(0x0; 0xffffffff)) R5=73"
+      ]
+    },
+    {
+      "task": "atetframe150",
+      "source_commit": "c6d73952c0e09c3f463cb267a4ab8b94b9f0fd13",
+      "log": "/workspaces/kprog-raw/atetframe150/results/atetframe150-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+      "vlog": "/workspaces/kprog-raw/atetframe150/results/atetframe150-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz\trefused\tB10310\tThe sequence of 65537 jumps is too complex.\tprocessed=6596427\tstack=400",
+      "refusal_tail": [
+        "10308: (57) r5 &= 32                  ; R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=32,var_off=(0x0; 0x20))",
+        "10309: (4f) r5 |= r4                  ; R4=scalar(id=359199,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+        "10310: (1d) if r5 == r9 goto pc-138",
+        "The sequence of 65537 jumps is too complex.",
+        "verification time 8459973 usec",
+        "stack depth 400",
+        "processed 6596427 insns (limit 16777216) max_states_per_insn 43 total_states 307091 peak_states 462315 mark_read 0",
+        ""
+      ],
+      "outer_state_examples": [
+        "10160: (bf) r1 = r3                   ; R1=scalar(id=359193,smin=umin=umin32=1,smax=umax=umax32=0xffffc00f,var_off=(0x0; 0xffffffff)) R3=scalar(id=359193,smin=umin=umin32=1,smax=umax=umax32=0xffffc00f,var_off=(0x0; 0xffffffff))",
+        "10163: (bf) r1 = r3                   ; R1=scalar(id=359193,smin=umin=umin32=1,smax=umax=umax32=0xffffc00f,var_off=(0x0; 0xffffffff)) R3=scalar(id=359193,smin=umin=umin32=1,smax=umax=umax32=0xffffc00f,var_off=(0x0; 0xffffffff))",
+        "10166: (bf) r1 = r3                   ; R1=scalar(id=359193,smin=umin=umin32=1,smax=umax=umax32=0xffffc00f,var_off=(0x0; 0xffffffff)) R3=scalar(id=359193,smin=umin=umin32=1,smax=umax=umax32=0xffffc00f,var_off=(0x0; 0xffffffff))",
+        "10169: (bf) r1 = r3                   ; R1=scalar(id=359193,smin=umin=umin32=1,smax=umax=umax32=0xffffc00f,var_off=(0x0; 0xffffffff)) R3=scalar(id=359193,smin=umin=umin32=1,smax=umax=umax32=0xffffc00f,var_off=(0x0; 0xffffffff))"
+      ]
+    },
+    {
+      "task": "atetframe152",
+      "source_commit": "9f773316caa27a90768c5f1dbdd4fb30051857f1",
+      "retained_from": "atetframe146",
+      "B_digest": "a46ef9fd5e50a7cc46468af4c9443c2d3ff288c71650879b101f57ef4f4d151f",
+      "verdict": "refused",
+      "log": "/workspaces/kprog-raw/atetframe146/results/atetframe146-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+      "same_as_source": "28e3028c61fbb97a17d61fb56b2c6f1111f105bb",
+      "additional_loads": 0
+    }
+  ],
+  "measured_cause": "The comparison repeats inside the enclosing substring search. The inner byte index advances through the source bound 0..99 while the enclosing offset increases and the remaining-length scalar decreases. At d72b9011a2, retained log B10155 carries R3 scalar upper bounds 0xfffffebb then 0xfffffeba, B10158 carries length-state lower bounds 324 then 325, and B10190 carries inner indices 73 then 74. The stopped branch changes between byte equality, iterator next and zero-byte exit; the jump-sequence limit remains 65537.",
+  "next_change": "Starting from d72b9011a2, fully unroll the recovered finite byte comparison for small source bounds to expose constant inner offsets; keep the original operations, exits and final flags in order. Larger bounds retain compact ordinary induction."
+}
