@@ -1,0 +1,369 @@
+{
+  "baseline": "993c43e4b334d782d8cd660ef0e956564b47659f",
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4798
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4798
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataTagLoop.lean": {
+      "before": [
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "temp_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "binop_type",
+        "temp_type",
+        "bools",
+        "tag_run"
+      ],
+      "after": [
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "temp_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "binop_type",
+        "temp_type",
+        "bools",
+        "tag_run"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultRun.lean": {
+      "before": [
+        "temp_value",
+        "const_int",
+        "tag_cell",
+        "tag_read",
+        "xdp_value",
+        "absent",
+        "unshadowed",
+        "run"
+      ],
+      "after": [
+        "temp_value",
+        "const_int",
+        "tag_cell",
+        "tag_read",
+        "xdp_value",
+        "absent",
+        "unshadowed",
+        "run"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataTag.lean": {
+      "before": [
+        "source",
+        "frame653",
+        "frame652",
+        "frame651",
+        "eq_literal",
+        "tag_eq4",
+        "tag_eq1",
+        "tag_eq7",
+        "three",
+        "cast_three",
+        "bool_literal",
+        "selector_run",
+        "byte_read",
+        "byte_bool",
+        "abi_values",
+        "abi_compare",
+        "tag_cast_eq1",
+        "literal_zero",
+        "source_run",
+        "execute",
+        "value"
+      ],
+      "after": [
+        "source",
+        "frame653",
+        "frame652",
+        "frame651",
+        "eq_literal",
+        "tag_eq4",
+        "tag_eq1",
+        "tag_eq7",
+        "three",
+        "cast_three",
+        "bool_literal",
+        "selector_run",
+        "byte_read",
+        "byte_bool",
+        "abi_values",
+        "abi_compare",
+        "tag_cast_eq1",
+        "literal_zero",
+        "source_run",
+        "execute",
+        "value"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultInput.lean": {
+      "before": [
+        "double_not",
+        "leave",
+        "execute"
+      ],
+      "after": [
+        "double_not",
+        "leave",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataSelect.lean": {
+      "before": [
+        "source",
+        "byte_read",
+        "byte_bool",
+        "abi_values",
+        "abi_compare",
+        "tag_eq1",
+        "literal_zero",
+        "temp_value",
+        "bool_int",
+        "bool_literal",
+        "execute"
+      ],
+      "after": [
+        "source",
+        "byte_read",
+        "byte_bool",
+        "abi_values",
+        "abi_compare",
+        "tag_eq1",
+        "literal_zero",
+        "temp_value",
+        "bool_int",
+        "bool_literal",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataPointer.lean": {
+      "before": [
+        "source",
+        "cell_lookup",
+        "pointer_layout",
+        "table_value",
+        "pointer_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_pointer",
+        "width_value",
+        "width_eq8",
+        "width_ge4",
+        "temp_value",
+        "bool_int",
+        "execute",
+        "address",
+        "width"
+      ],
+      "after": [
+        "source",
+        "cell_lookup",
+        "pointer_layout",
+        "table_value",
+        "pointer_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "cast_pointer",
+        "width_value",
+        "width_eq8",
+        "width_ge4",
+        "temp_value",
+        "bool_int",
+        "execute",
+        "address",
+        "width"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRead.lean": {
+      "before": [
+        "continuation_source",
+        "source",
+        "select_env",
+        "pointer_env",
+        "finish",
+        "execute",
+        "value"
+      ],
+      "after": [
+        "continuation_source",
+        "source",
+        "select_env",
+        "pointer_env",
+        "finish",
+        "execute",
+        "value"
+      ],
+      "existing_names_preserved": true
+    },
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteResultTag.lean": {
+      "before": [
+        "source",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "temp_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "binop_type",
+        "temp_type",
+        "bools",
+        "tag_run",
+        "frame651",
+        "frame650",
+        "frame649",
+        "eq_literal",
+        "tag_eq4",
+        "tag_eq1",
+        "tag_eq7",
+        "three",
+        "cast_three",
+        "bool_literal",
+        "source_run",
+        "select_run",
+        "source_value",
+        "continuation_source",
+        "zero_value",
+        "zero_cast",
+        "finish",
+        "execute",
+        "value",
+        "frame"
+      ],
+      "after": [
+        "source",
+        "pointer_value",
+        "tag_value",
+        "reg_value",
+        "eq_value",
+        "lt_value",
+        "temp_value",
+        "cast_byte",
+        "cast_uint",
+        "cast_tag",
+        "binop_type",
+        "temp_type",
+        "bools",
+        "tag_run",
+        "frame651",
+        "frame650",
+        "frame649",
+        "eq_literal",
+        "tag_eq4",
+        "tag_eq1",
+        "tag_eq7",
+        "three",
+        "cast_three",
+        "bool_literal",
+        "source_run",
+        "select_run",
+        "source_value",
+        "continuation_source",
+        "zero_value",
+        "zero_cast",
+        "finish",
+        "execute",
+        "value",
+        "frame"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 114,
+  "added_theorems": 0,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 65,
+  "proof_lines_removed": 65,
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Application refinement modules and anchored theorem declarations; changed module compared with baseline. Scoped witness sources unchanged.",
+  "proof_commits": [
+    "de42dcae8ddda30443e3f3f2f706e4872c4d9926",
+    "4bf98a236c6f3d2b44cf7b05578e5ce2b8b4d97b",
+    "6844649b2c0827ad160bd7f264e2680fd6ff64c8",
+    "489d2c29a4d16c1d6a6b0fa7ecbfbd9382cd8176",
+    "05b693e3a449e7278d128ed2aa221dd8b5707349",
+    "7c9815f457101ba3a6b5d4701250f5cd289050b3",
+    "b07eaab198344738bf1e90db1d4ae249f8a61382",
+    "f499c04e14d679de07594a2c5ea373acd8e2695b"
+  ]
+}
