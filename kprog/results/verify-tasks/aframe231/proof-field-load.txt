@@ -1,0 +1,38 @@
+
+/workspaces/kprog-raw/aframe223/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_security_mmap_file>:
+    39d0:      	sub	w25, w25, w13
+    39d4:      	and	x12, x8, #0x7fff
+    39d8:      	ldr	x8, [sp, #0x20]
+    39dc:      	strb	w14, [x8, x12]
+    39e0:      	mov	x8, x10
+    39e4:      	tbz	x8, #0x3f, 0x39f0 <trace_security_mmap_file+0x39f0>
+    39e8:      	ldr	x8, [x8]
+    39ec:      	b	0x39f4 <trace_security_mmap_file+0x39f4>
+    39f0:      	mov	x8, xzr
+    39f4:      	add	x12, x27, #0x18
+    39f8:      	tbz	x12, #0x3f, 0x3a04 <trace_security_mmap_file+0x3a04>
+    39fc:      	ldr	x12, [x12]
+    3a00:      	b	0x3a08 <trace_security_mmap_file+0x3a08>
+    3a04:      	mov	x12, xzr
+    3a08:      	cmp	x27, x8
+    3a0c:      	b.eq	0x3a2c <trace_security_mmap_file+0x3a2c>
+    3a10:      	cmp	x27, x12
+    3a14:      	b.eq	0x3a2c <trace_security_mmap_file+0x3a2c>
+    3a18:      	add	x13, x27, #0x20
+    3a1c:      	tbz	x13, #0x3f, 0x3a4c <trace_security_mmap_file+0x3a4c>
+    3a20:      	ldr	x8, [x13]
+    3a24:      	ldr	x14, [x13, #0x8]
+    3a28:      	b	0x3a54 <trace_security_mmap_file+0x3a54>
+    3a2c:      	cmp	x27, x8
+    3a30:      	b.ne	0x49d4 <trace_security_mmap_file+0x49d4>
+    3a34:      	cmp	x9, x11
+    3a38:      	b.eq	0x49d4 <trace_security_mmap_file+0x49d4>
+    3a3c:      	add	x8, x9, #0x18
+    3a40:      	tbz	x8, #0x3f, 0x3aac <trace_security_mmap_file+0x3aac>
+    3a44:      	ldr	x12, [x8]
+    3a48:      	b	0x3ab0 <trace_security_mmap_file+0x3ab0>
+    3a4c:      	mov	x8, xzr
