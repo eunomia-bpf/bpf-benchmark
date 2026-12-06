@@ -1,0 +1,219 @@
+{
+  "baseline": "56b2c51a30226d3cdea5d36107f4ccada4b37661",
+  "source_commit": "018d158645d6871131c67ae9b231e80ba3e3afa2",
+  "proof_commits": [
+    "02f5ed8debcf8b90ff7f0b1a681a67975de60393",
+    "80bc8e8d05b774e2b3b03b113aa9c0287b0684f6",
+    "018d158645d6871131c67ae9b231e80ba3e3afa2"
+  ],
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4793
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "changed_module_theorems": {
+    "Arm64MemcpyByteGates.lean": {
+      "before": [
+        "source",
+        "width_eval",
+        "last_eval",
+        "math_setup",
+        "crossing_eval",
+        "to_byte",
+        "kept"
+      ],
+      "after": [
+        "source",
+        "width_eval",
+        "last_eval",
+        "math_setup",
+        "crossing_eval",
+        "to_byte",
+        "kept"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64MemcpyFlagMemory.lean": {
+      "before": [
+        "write_loop",
+        "transfer",
+        "entry"
+      ],
+      "after": [
+        "write_loop",
+        "transfer",
+        "entry"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64MemcpyIteration.lean": {
+      "before": [
+        "body_framed",
+        "body",
+        "execute_framed",
+        "execute"
+      ],
+      "after": [
+        "body_framed",
+        "body",
+        "execute_framed",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64MemcpyStorePhysical.lean": {
+      "before": [
+        "index_offset",
+        "physical_address",
+        "execute"
+      ],
+      "after": [
+        "index_offset",
+        "physical_address",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64MemcpyStorePrefix.lean": {
+      "before": [
+        "mask_kept",
+        "outputs",
+        "execute",
+        "kept"
+      ],
+      "after": [
+        "mask_kept",
+        "outputs",
+        "tag_index",
+        "execute",
+        "kept"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64MemcpyStoreSuffix.lean": {
+      "before": [
+        "tag_same",
+        "gates_same",
+        "byte_same",
+        "lanes_same",
+        "post_same",
+        "compose",
+        "writable",
+        "execute_framed",
+        "execute"
+      ],
+      "after": [
+        "tag_same",
+        "gates_same",
+        "byte_same",
+        "lanes_same",
+        "post_same",
+        "compose",
+        "writable",
+        "execute_framed",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64MemcpyTagLoop.lean": {
+      "before": [
+        "execute",
+        "kept",
+        "current"
+      ],
+      "after": [
+        "execute",
+        "kept",
+        "current"
+      ],
+      "existing_names_preserved": true
+    },
+    "Arm64MemcpyTagSetup.lean": {
+      "before": [
+        "source",
+        "packing",
+        "prepared",
+        "math_setup",
+        "layout",
+        "header_step",
+        "address_setup",
+        "execute"
+      ],
+      "after": [
+        "source",
+        "packing",
+        "prepared",
+        "math_setup",
+        "layout",
+        "header_step",
+        "address_setup",
+        "execute"
+      ],
+      "existing_names_preserved": true
+    }
+  },
+  "existing_theorem_names_preserved": true,
+  "existing_theorem_count_in_changed_modules": 41,
+  "added_proof_placeholders": 0,
+  "production_lines_changed": 0,
+  "proof_lines_added": 41,
+  "proof_lines_removed": 15,
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "method": "Count tracked refinement modules and anchored theorem declarations at the check source commit; compare every existing theorem name per changed module with baseline. Scoped witness sources unchanged."
+}
