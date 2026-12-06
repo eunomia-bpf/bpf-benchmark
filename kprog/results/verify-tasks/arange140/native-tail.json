@@ -1,0 +1,218 @@
+[
+  {
+    "P": "0x37fc",
+    "instruction": "ldr\tx8, [x2]"
+  },
+  {
+    "P": "0x3800",
+    "instruction": "str\tx8, [sp, #0x78]"
+  },
+  {
+    "P": "0x3804",
+    "instruction": "ldr\tx8, [x2, #0x8]"
+  },
+  {
+    "P": "0x3808",
+    "instruction": "str\tx8, [sp, #0x80]"
+  },
+  {
+    "P": "0x380c",
+    "instruction": "cmp\tx8, x25"
+  },
+  {
+    "P": "0x3810",
+    "instruction": "csel\tx9, x8, x25, lo"
+  },
+  {
+    "P": "0x3814",
+    "instruction": "cmp\tx25, #0x0"
+  },
+  {
+    "P": "0x3818",
+    "instruction": "csel\tx25, x8, x9, eq"
+  },
+  {
+    "P": "0x381c",
+    "instruction": "cmp\tx25, #0xffe"
+  },
+  {
+    "P": "0x3820",
+    "instruction": "b.hi\t0xefc <generic_retkprobe_event+0xefc>"
+  },
+  {
+    "P": "0x3824",
+    "instruction": "ldr\tx9, [sp, #0x30]"
+  },
+  {
+    "P": "0x3828",
+    "instruction": "ldr\tx2, [sp, #0x78]"
+  },
+  {
+    "P": "0x382c",
+    "instruction": "add\tx8, x24, x23"
+  },
+  {
+    "P": "0x3830",
+    "instruction": "and\tx8, x8, #0x3fff"
+  },
+  {
+    "P": "0x3834",
+    "instruction": "add\tx0, x9, x8"
+  },
+  {
+    "P": "0x3838",
+    "instruction": "tbz\tx2, #0x3f, 0x385c <generic_retkprobe_event+0x385c>"
+  },
+  {
+    "P": "0x383c",
+    "instruction": "tbz\tx2, #0x3f, 0x3850 <generic_retkprobe_event+0x3850>"
+  },
+  {
+    "P": "0x3840",
+    "instruction": "cmp\tw25, #0x8"
+  },
+  {
+    "P": "0x3844",
+    "instruction": "b.hs\t0x386c <generic_retkprobe_event+0x386c>"
+  },
+  {
+    "P": "0x3848",
+    "instruction": "mov\tw8, wzr"
+  },
+  {
+    "P": "0x384c",
+    "instruction": "b\t0x388c <generic_retkprobe_event+0x388c>"
+  },
+  {
+    "P": "0x3850",
+    "instruction": "mov\tw1, wzr"
+  },
+  {
+    "P": "0x3854",
+    "instruction": "mov\tx2, x25"
+  },
+  {
+    "P": "0x3858",
+    "instruction": "b\t0x3734 <generic_retkprobe_event+0x3734>"
+  },
+  {
+    "P": "0x385c",
+    "instruction": "mov\tw1, w25"
+  },
+  {
+    "P": "0x3860",
+    "instruction": "bl\t0x3860 <generic_retkprobe_event+0x3860>"
+  },
+  {
+    "P": "0x3864",
+    "instruction": "tbnz\tw0, #0x1f, 0x3738 <generic_retkprobe_event+0x3738>"
+  },
+  {
+    "P": "0x3868",
+    "instruction": "b\t0x38a0 <generic_retkprobe_event+0x38a0>"
+  },
+  {
+    "P": "0x386c",
+    "instruction": "mov\tw9, wzr"
+  },
+  {
+    "P": "0x3870",
+    "instruction": "ldr\tx8, [x2, w9, uxtw]"
+  },
+  {
+    "P": "0x3874",
+    "instruction": "str\tx8, [x0, w9, uxtw]"
+  },
+  {
+    "P": "0x3878",
+    "instruction": "add\tw8, w9, #0x8"
+  },
+  {
+    "P": "0x387c",
+    "instruction": "add\tw9, w9, #0x10"
+  },
+  {
+    "P": "0x3880",
+    "instruction": "cmp\tw9, w25"
+  },
+  {
+    "P": "0x3884",
+    "instruction": "mov\tw9, w8"
+  },
+  {
+    "P": "0x3888",
+    "instruction": "b.ls\t0x3870 <generic_retkprobe_event+0x3870>"
+  },
+  {
+    "P": "0x388c",
+    "instruction": "tbnz\tw25, #0x2, 0x38a8 <generic_retkprobe_event+0x38a8>"
+  },
+  {
+    "P": "0x3890",
+    "instruction": "tbnz\tw25, #0x1, 0x38b8 <generic_retkprobe_event+0x38b8>"
+  },
+  {
+    "P": "0x3894",
+    "instruction": "tbz\tw25, #0x0, 0x38a0 <generic_retkprobe_event+0x38a0>"
+  },
+  {
+    "P": "0x3898",
+    "instruction": "ldrb\tw9, [x2, w8, uxtw]"
+  },
+  {
+    "P": "0x389c",
+    "instruction": "strb\tw9, [x0, w8, uxtw]"
+  },
+  {
+    "P": "0x38a0",
+    "instruction": "add\tx29, x25, x29"
+  },
+  {
+    "P": "0x38a4",
+    "instruction": "b\t0x29c <generic_retkprobe_event+0x29c>"
+  },
+  {
+    "P": "0x38a8",
+    "instruction": "ldr\tw9, [x2, w8, uxtw]"
+  },
+  {
+    "P": "0x38ac",
+    "instruction": "str\tw9, [x0, w8, uxtw]"
+  },
+  {
+    "P": "0x38b0",
+    "instruction": "orr\tw8, w8, #0x4"
+  },
+  {
+    "P": "0x38b4",
+    "instruction": "tbz\tw25, #0x1, 0x3894 <generic_retkprobe_event+0x3894>"
+  },
+  {
+    "P": "0x38b8",
+    "instruction": "ldrh\tw9, [x2, w8, uxtw]"
+  },
+  {
+    "P": "0x38bc",
+    "instruction": "strh\tw9, [x0, w8, uxtw]"
+  },
+  {
+    "P": "0x38c0",
+    "instruction": "add\tw8, w8, #0x2"
+  },
+  {
+    "P": "0x38c4",
+    "instruction": "tbnz\tw25, #0x0, 0x3898 <generic_retkprobe_event+0x3898>"
+  },
+  {
+    "P": "0x38c8",
+    "instruction": "b\t0x38a0 <generic_retkprobe_event+0x38a0>"
+  },
+  {
+    "P": "0x38cc",
+    "instruction": "nop"
+  },
+  {
+    "P": "0x38d0",
+    "instruction": "mov\tx7, x0"
+  }
+]
