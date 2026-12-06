@@ -36,7 +36,39 @@ theorem body_source : body = .Ssequence
       (.Ebinop .Omul (.Ebinop .Oand (.Etempvar ___ti__16 CC.tulong)
         (.Econst_int (CC.Integers.Int.repr 7) CC.tuint) CC.tulong)
         (.Econst_int (CC.Integers.Int.repr 8) CC.tuint) CC.tulong) CC.tuint)) after) := rfl
-theorem after_source : after = s_trusted_arm64_arm64_sim_xdp_504 := rfl
+theorem after_source : after =
+    (CC.Stmt.Sset Arm64CiliumCallerUnit.___tp__12
+      (((CC.Expr.Ebinop CC.Binop.Oadd (CC.Expr.Evar Arm64CiliumCallerUnit.___a64_stack_tag (CC.tarray CC.tuchar 8))
+                (CC.Expr.Ebinop CC.Binop.Oand
+                  ((CC.Expr.Etempvar Arm64CiliumCallerUnit.___ti__16 CC.tulong).Ecast CC.tulong)
+                  (CC.Expr.Eunop CC.Unop.Onotint (CC.Expr.Econst_long (CC.Integers.Int64.repr 7) CC.tulong) CC.tulong)
+                  CC.tulong)
+                (CC.tptr CC.tuchar)).Ecast
+            (CC.tptr CC.tvoid)).Ecast
+        (CC.tptr CC.tulong))).Ssequence
+  (((CC.Stmt.Sbuiltin (some Arm64CiliumCallerUnit._t'584) (CC.ExtFun.EF_vload CC.Chunk.Mint64)
+            [CC.tptr (CC.tvolatile CC.tulong)]
+            [((CC.Expr.Etempvar Arm64CiliumCallerUnit.___tp__12 (CC.tptr (CC.tvolatile CC.tulong))).Ederef
+                    (CC.tvolatile CC.tulong)).Eaddrof
+                (CC.tptr (CC.tvolatile CC.tulong))]).Ssequence
+        (CC.Stmt.Sset Arm64CiliumCallerUnit.___tv__12
+          (CC.Expr.Etempvar Arm64CiliumCallerUnit._t'584 (CC.tvolatile CC.tulong)))).Ssequence
+    (CC.Stmt.Sbuiltin none (CC.ExtFun.EF_vstore CC.Chunk.Mint64)
+      [CC.tptr (CC.tvolatile CC.tulong), CC.tvolatile CC.tulong]
+      [((CC.Expr.Etempvar Arm64CiliumCallerUnit.___tp__12 (CC.tptr (CC.tvolatile CC.tulong))).Ederef
+              (CC.tvolatile CC.tulong)).Eaddrof
+          (CC.tptr (CC.tvolatile CC.tulong)),
+        CC.Expr.Ebinop CC.Binop.Oor
+          (CC.Expr.Ebinop CC.Binop.Oand (CC.Expr.Etempvar Arm64CiliumCallerUnit.___tv__12 CC.tulong)
+            (CC.Expr.Eunop CC.Unop.Onotint
+              (CC.Expr.Ebinop CC.Binop.Oshl (CC.Expr.Econst_long (CC.Integers.Int64.repr 255) CC.tulong)
+                (CC.Expr.Etempvar Arm64CiliumCallerUnit.___ts__12 CC.tuint) CC.tulong)
+              CC.tulong)
+            CC.tulong)
+          (CC.Expr.Ebinop CC.Binop.Oshl
+            (((CC.Expr.Etempvar Arm64CiliumCallerUnit.___a64_stw_tag__4 CC.tuchar).Ecast CC.tuchar).Ecast CC.tulong)
+            (CC.Expr.Etempvar Arm64CiliumCallerUnit.___ts__12 CC.tuint) CC.tulong)
+          CC.tulong])) := rfl
 
 private theorem index_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (index : le.get ___a64_stw_index__4 = some (.Vlong (24#64))) :
@@ -86,12 +118,12 @@ heap, retaining the complete tagged branch and all real tag-store source. -/
 theorem from_scalar (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
     (tag : le.get ___a64_mwg_tag__1 = some (.Vint (0#32)))
     (index : le.get ___a64_stw_index__4 = some (.Vlong (24#64))) (k : CC.Cont) :
-    InternalRun ge 17
+    InternalRun ge 24
       (.State procedure Arm64CiliumCallerMOVSTPWriterScalar19.stage k e le memory)
       (.State procedure after (continuation k) e
         (resultEnv (Arm64CiliumCallerMOVSTPWriterScalar19.resultEnv le)) memory) := by
   have reached := (Arm64CiliumCallerMOVSTPWriterScalar19.temp_frame le ___a64_stw_index__4
-    (by decide +kernel)).trans index
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)).trans index
   exact (Arm64CiliumCallerMOVSTPWriterScalar19.execute e le memory tag k).trans
     (execute e _ memory reached k)
 
