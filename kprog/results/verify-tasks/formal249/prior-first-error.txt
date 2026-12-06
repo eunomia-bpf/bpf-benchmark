@@ -1,0 +1,17 @@
+python3 tools/check_x86_memory_widths.py
+x86 BPF memory access mutations: {"load-displacement": [["read", 89, 1]], "load-width": [["read", 88, 2]], "removed-load": []}
+x86 BPF memory widths: ten generic + twenty fixed loads keep exact kind/address/width/count; direct fixed bases/displacements, dynamic and out-of-signed16 computed offsets and twelve actual MOVX handler access widths OK
+python3 tools/check_arm64_pointer_access.py
+ARM pointer access: 512 native reads including all unaligned offsets PASS
+ARM pointer access: six actual BPF single 8-byte reads, literal context/signed-limit offsets PASS
+python3 tools/check_reference_arm64.py
+AArch64 MRS thread-pointer reference: 1280 complete-state/profile/fault cases, 64 LLVM native encodings and7 wire/decode refusals PASS
+AArch64 logical-immediate reference: 45312 LLVM-decoded raw encodings, 48384 complete states, 1580 reserved-field rejects PASS
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/formal/tools/check_reference_arm64.py", line 1139, in <module>
+    main()
+  File "/workspaces/repository/kprog/formal/tools/check_reference_arm64.py", line 1116, in main
+    encoder.indirect_targets(clobber)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'arm_reference_encoder' has no attribute 'indirect_targets'
+make: *** [Makefile:33: check] Error 1
