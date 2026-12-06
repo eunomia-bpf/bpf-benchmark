@@ -1,0 +1,6 @@
+{
+  "worker.pid": "1807452\n",
+  "guest.pid": "1807459",
+  "worker.log": "Traceback (most recent call last):\n  File \"/home/yunwei37/kprog-verify/arange100-diagnostic/start.py\", line 23, in <module>\n    with (R/'full-state.log').open('rb') as f,gzip.open(R/'full-state.log.gz','wb',compresslevel=3) as g:shutil.copyfileobj(f,g)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/yunwei37/kprog-verify/arange100-diagnostic/full-state.log'\n",
+  "capture_started": false
+}
