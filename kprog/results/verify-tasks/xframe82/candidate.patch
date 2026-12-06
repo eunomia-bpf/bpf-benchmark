@@ -1,0 +1,124 @@
+From 12eece131778b048925fe701ef4d512bba99264e Mon Sep 17 00:00:00 2001
+From: Yunwei 123 <yunwei356@gmail.com>
+Date: Sun, 6 Dec 2026 02:38:51 +0000
+Subject: [PATCH] Index direct frame stores during lifetime reconstruction
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Reuse the frame reference index for reaching definitions and root-write checks. Preserve instruction-order boundaries, partial-store masks and unclassified root writes. The previous measurement ended at 780 seconds; the bounded diagnostic stopped in repeated instruction matching in definitions. Fifty-six focused cases pass, and 1,000 generated CFG cases match bb86134342 exactly.
+
+Design conformance: kprog/docs/design.md requires "用 eBPF C 写一个目标 ISA 的忠实解释器". This changes the implementation of the pre-checker lifetime analysis while keeping the same reconstruction conditions and values.
+---
+ kprog/docs/freeze-open.tsv           |  2 ++
+ kprog/verifier_shaping.py            | 30 +++++++++++++++++-----------
+ kprog/verify/test_frame_lifetimes.py | 28 ++++++++++++++++++++++++++
+ 3 files changed, 48 insertions(+), 12 deletions(-)
+
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 67a36462f5..4dc0f24de8 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -333,3 +333,5 @@ kprog/verifier_shaping.py	2026-12-07	/workspaces/kprog-raw/xframe80/lifetime-evi
+ kprog/verify/test_frame_storage_reuse.py	2026-12-07	/workspaces/kprog-raw/xframe80/focused-tests.log: 49 cases including dead whole/partial stores, successor reads and scalar values	xframe80
+ kprog/verifier_shaping.py	2026-12-06T05:00:00Z	xframe81: post-0s9h2j cell277 reaches peak from frame243+224; reconstruct ordinary independent full-width lifetimes with unchanged-root proof	coordinator
+ kprog/verify/test_frame_lifetimes.py	2026-12-06T05:00:00Z	xframe81: independent full-width lifetime and observable-access cases	coordinator
++kprog/verifier_shaping.py	2026-12-06T05:00:00Z	/workspaces/kprog-raw/xframe82/diagnose.log: repeated instruction scans in definitions at line1552 after45s; xframe81 measurement exit124 after780s	xframe82
++kprog/verify/test_frame_lifetimes.py	2026-12-06T05:00:00Z	/workspaces/kprog-raw/xframe82/lifetime-tests.log: direct-store index boundaries preserve root and reaching lifetimes	xframe82
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 111a4f6a5c..4a9445c43b 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1539,6 +1539,18 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+         for target in block['successors']:
+             parents[target].add(n)
+ 
++    # Frame references already identify each cell's direct accesses. Reuse
++    # that index when walking predecessors instead of rescanning instructions.
++    writes = {}
++    for slot, uses in refs.items():
++        indexed = {}
++        for n, i, line in uses:
++            match = re.match(r'\s*ST([DWHB])', line)
++            if line.lstrip().startswith('ST'):
++                mask = (1 << {'D': 8, 'W': 4, 'H': 2, 'B': 1}[match[1]]) - 1 if match else 0
++                indexed.setdefault(n, []).append((i, mask))
++        writes[slot] = indexed
++
+     @cache
+     def definitions(n, end, slot, mask):
+         queue, seen, result = [(n, end, mask)], set(), set()
+@@ -1547,12 +1559,9 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+             if (block, stop, remaining) in seen:
+                 continue
+             seen.add((block, stop, remaining))
+-            for j in range(stop - 1, -1, -1):
+-                line = blocks[block]['lines'][j]
+-                write = re.match(r'\s*ST([DWHB])', line)
+-                if not write or not re.search(r'%stack\.' + str(slot) + r'(?!\d)', line):
++            for j, written in reversed(writes[slot].get(block, ())):
++                if j >= stop:
+                     continue
+-                written = (1 << {'D': 8, 'W': 4, 'H': 2, 'B': 1}[write[1]]) - 1
+                 if written & remaining:
+                     result.add((block, j))
+                     remaining &= ~written
+@@ -1571,13 +1580,10 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+             if (block, stop) in seen:
+                 continue
+             seen.add((block, stop))
+-            for j in range(stop - 1, -1, -1):
+-                if (block, j) == definition:
+-                    break
+-                line = blocks[block]['lines'][j]
+-                if line.lstrip().startswith('ST') and re.search(r'%stack\.' + str(root) + r'(?!\d)', line):
+-                    return False
+-            else:
++            boundary = definition[1] if block == definition[0] and definition[1] < stop else -1
++            if any(boundary < j < stop for j, _ in writes[root].get(block, ())):
++                return False
++            if boundary < 0:
+                 if not parents[block]:
+                     return False
+                 queue.extend((p, len(blocks[p]['lines'])) for p in parents[block])
+diff --git a/kprog/verify/test_frame_lifetimes.py b/kprog/verify/test_frame_lifetimes.py
+index 44fd6b421b..419a4978b7 100644
+--- a/kprog/verify/test_frame_lifetimes.py
++++ b/kprog/verify/test_frame_lifetimes.py
+@@ -109,5 +109,33 @@ class FrameLifetimes(unittest.TestCase):
+         self.assertEqual(transform(source)[1], [])
+ 
+ 
++    def test_root_writes_before_and_after_lifetime_are_excluded(self):
++        source = example().replace('    $w5 = MOV_ri_32 1',
++                                   '    STD $r1, %stack.0, 0\n    $w5 = MOV_ri_32 1')
++        text, changes = transform(source)
++        self.assertEqual(len(changes), 1)
++        self.assertEqual(text.count('STD $r1, %stack.0, 0'), 2)
++
++    def test_future_definition_is_excluded_from_reaching_query(self):
++        source = example().replace('    $w5 = MOV_ri_32 1',
++                                   '    STD $r1, %stack.1, 0\n    $w5 = MOV_ri_32 1')
++        text, changes = transform(source)
++        self.assertEqual(len(changes), 1)
++        self.assertIn('STD $r1, %stack.1, 0', text)
++
++    def test_unrelated_cell_with_same_decimal_prefix_is_excluded(self):
++        source = example().replace('    $r2 = LDD',
++                                   '    STD $r1, %stack.10, 0\n    $r2 = LDD')
++        text, changes = transform(source)
++        self.assertEqual(len(changes), 1)
++        self.assertIn('STD $r1, %stack.10, 0', text)
++
++
++    def test_unclassified_root_store_keeps_lifetime(self):
++        source = example().replace('    $r2 = LDD',
++                                   '    STX $r1, %stack.0, 0\n    $r2 = LDD')
++        self.assertEqual(transform(source)[1], [])
++
++
+ if __name__ == '__main__':
+     unittest.main()
+-- 
+2.51.1
+

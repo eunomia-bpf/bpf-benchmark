@@ -1,0 +1,5 @@
+Index direct frame stores during lifetime reconstruction
+
+Reuse the frame reference index for reaching definitions and root-write checks. Preserve instruction-order boundaries, partial-store masks and unclassified root writes. The previous measurement ended at 780 seconds; the bounded diagnostic stopped in repeated instruction matching in definitions. Fifty-six focused cases pass, and 1,000 generated CFG cases match bb86134342 exactly.
+
+Design conformance: kprog/docs/design.md requires "用 eBPF C 写一个目标 ISA 的忠实解释器". This changes the implementation of the pre-checker lifetime analysis while keeping the same reconstruction conditions and values.

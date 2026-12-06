@@ -1,0 +1,32 @@
+{
+  "recorded": "2026-12-06T02:40:44.396210+00:00",
+  "worktree": "/var/tmp/kprog-worktrees/kprog-xframe81",
+  "worktree_task": "xframe81",
+  "worktree_deadline": "2026-12-06T05:14:00Z",
+  "measurement_pid": 359011,
+  "measurement_timeout": "360 seconds; near 2026-12-06T02:43:12Z",
+  "measurement_outputs": [
+    "/workspaces/kprog-raw/xframe82/measure.exit",
+    "/workspaces/kprog-raw/xframe82/rematerialization.json",
+    "/workspaces/kprog-raw/xframe82/peak.json",
+    "/workspaces/kprog-raw/xframe82/measurement.json"
+  ],
+  "generation_pid": 299682,
+  "generation_source": "bb86134342 already loaded by process349875 before the indexed-store edit",
+  "generation_timeout": "2026-12-06T04:22:00Z",
+  "generation_outputs": [
+    "/workspaces/kprog-raw/xframe81/generation.exit",
+    "/workspaces/kprog-raw/xframe81/bsame.log",
+    "/workspaces/kprog-raw/xframe81/generated-measurement.json"
+  ],
+  "predecessor_pid": 266637,
+  "predecessor_timeout": "2026-12-06T03:54:08Z",
+  "processes": [
+    "    PID    PPID STAT     ELAPSED COMMAND",
+    " 266637  266634 Sl         46:36 python3 /workspaces/kprog-raw/xframe79/generate.py",
+    " 299682       1 Ss         18:45 timeout 7200 bash /workspaces/kprog-raw/xframe81/generate.sh",
+    " 299685  299683 Sl         18:45 python3 /workspaces/kprog-raw/xframe81/generate.py",
+    " 349875  299718 R          12:26 /usr/bin/python3 /var/tmp/kprog-worktrees/kprog-xframe81/kprog/verifier_shaping.py /var/tmp/kprog-tmp/xframe81/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-5992567f60784be87c4bc064824504d0404ddc04f762f365683460f2b11b1035-wmt86428/generated/trusted_x86.bpf.before.mir /var/tmp/kprog-tmp/xframe81/generate/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-5992567f60784be87c4bc064824504d0404ddc04f762f365683460f2b11b1035-wmt86428/generated/trusted_x86.bpf.packed.mir",
+    " 359011       1 Ss         03:33 bash /workspaces/kprog-raw/xframe82/measure.sh"
+  ]
+}
