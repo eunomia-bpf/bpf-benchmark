@@ -7,7 +7,7 @@ Collected the aframe201 diagnostic archive already on the Workspace once. Its re
 
 The lowering restores 866b1c92ca on current master and delegates scalar byte copies to the existing typed probe/copy helper, emitted as one static body. It follows design.md's faithful ISA interpreter sentence. Copied bytes, recovered reads, both native exits, flags and the complete address-live x25 are preserved. Focused checks passed 57330 native byte/exit/flag/register cases and 81920 differential helper cases over scalar/full-count modes and bounds 0..4095. The earlier unfinished generation was stopped before B existed to finish the helper layout; interrupted-generation.json retains its process record.
 
-Current named status: generation-running. Comparison: pending. Index mode: pending. New verdict log: pending.
+Current named status: claimed-for-first-load. Comparison: different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted. Index mode: 1. New verdict log: pending.
 Tracee named acceptance 0/1 -> 0/1. Supplied application Tracee 139/169 -> 139/169; supplied arm64 263/349 -> 263/349. No application-wide generation or measurement was performed.
 
 Exact next step: Read generate.rc and records.json; the detached finish driver compares B, reserves only a first load, dispatches one 16 GiB Spark guest and collects its archive. If it finishes refused, use the new first refusal instruction for the next faithful lowering; retain all prior verdicts. If it records an operational error, resume only its interrupted step under the existing claim.
