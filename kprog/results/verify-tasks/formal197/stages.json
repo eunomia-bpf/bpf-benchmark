@@ -1,0 +1,44 @@
+{
+  "source_commit": "49c49c5540eb8135f503c6d4235c8c4990702914",
+  "initial_diagnostics": 21,
+  "initial_modules": 5,
+  "focused": {
+    "mov-count": 0,
+    "uaddlv-path": 0,
+    "half-read": 0,
+    "table-writes": 0
+  },
+  "full_check": {
+    "state": "completed",
+    "pid": 793045,
+    "exit": 2,
+    "diagnostics": [
+      "error: KProgFormal/ClightRefinement/Arm64MovKeepZr.lean:80:16: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateWide.lean:158:16: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64MovKeepRead.lean:146:2: Type mismatch: After simplification, term",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfWrite.lean:23:2: actual label30 write tail changed",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfWrite.lean:56:87: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfWrite.lean:56:8: Not a definitional equality: the left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfWrite.lean:59:42: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfWrite.lean:75:2: Tactic `assumption` failed",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfWrite.lean:98:2: Tactic `apply` failed: could not unify the conclusion of `fun f optid a al k e le m =>",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfWrite.lean:119:2: Tactic `assumption` failed",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerExit.lean:128:4: Type mismatch"
+    ],
+    "first_failure": "error: KProgFormal/ClightRefinement/Arm64MovKeepZr.lean:80:16: Application type mismatch: The argument",
+    "modules": {
+      "KProgFormal/ClightRefinement/Arm64MovKeepZr.lean": 1,
+      "KProgFormal/ClightRefinement/Arm64MovImmediateWide.lean": 1,
+      "KProgFormal/ClightRefinement/Arm64MovKeepRead.lean": 1,
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfWrite.lean": 7,
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerExit.lean": 1
+    }
+  },
+  "theorem_names_preserved": true,
+  "theorem_count": 33,
+  "production_lines_changed": 0,
+  "generated_B": 0,
+  "comparisons": 0,
+  "loads": 0,
+  "timing_runs": 0
+}

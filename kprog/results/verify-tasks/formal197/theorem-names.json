@@ -1,0 +1,93 @@
+{
+  "before": {
+    "Arm64MovImmediateNative": [
+      "ordinary",
+      "install_zero",
+      "execute_x",
+      "execute_w",
+      "execute",
+      "native_step",
+      "reference_step",
+      "call_corresponds"
+    ],
+    "Arm64MovKeepCall": [
+      "temp_data",
+      "call_zr_returns",
+      "call_zr_represents",
+      "return_stuck",
+      "call_zr_all_behaviors"
+    ],
+    "Arm64UaddlvPath": [
+      "read_outside",
+      "read_kept",
+      "high_outside",
+      "high_kept",
+      "saved_high",
+      "execute"
+    ],
+    "Arm64CiliumCallerConfigHalfDataRead": [
+      "continuation_source",
+      "source",
+      "select_env",
+      "pointer_env",
+      "finish",
+      "execute"
+    ],
+    "Arm64CiliumCallerTableWrites": [
+      "pair_source",
+      "tableWrites_source",
+      "initialize_entry",
+      "cell_writable",
+      "execute_pair",
+      "cells_separate",
+      "guard_values",
+      "execute"
+    ]
+  },
+  "after": {
+    "Arm64MovImmediateNative": [
+      "ordinary",
+      "install_zero",
+      "execute_x",
+      "execute_w",
+      "execute",
+      "native_step",
+      "reference_step",
+      "call_corresponds"
+    ],
+    "Arm64MovKeepCall": [
+      "temp_data",
+      "call_zr_returns",
+      "call_zr_represents",
+      "return_stuck",
+      "call_zr_all_behaviors"
+    ],
+    "Arm64UaddlvPath": [
+      "read_outside",
+      "read_kept",
+      "high_outside",
+      "high_kept",
+      "saved_high",
+      "execute"
+    ],
+    "Arm64CiliumCallerConfigHalfDataRead": [
+      "continuation_source",
+      "source",
+      "select_env",
+      "pointer_env",
+      "finish",
+      "execute"
+    ],
+    "Arm64CiliumCallerTableWrites": [
+      "pair_source",
+      "tableWrites_source",
+      "initialize_entry",
+      "cell_writable",
+      "execute_pair",
+      "cells_separate",
+      "guard_values",
+      "execute"
+    ]
+  },
+  "preserved": true
+}
