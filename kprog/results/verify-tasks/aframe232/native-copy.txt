@@ -1,0 +1,24 @@
+
+/workspaces/kprog-raw/aframe231/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_security_mmap_file>:
+    33bc:      	mov	x16, xzr
+    33c0:      	sub	w15, w13, #0x1
+    33c4:      	cmp	x15, x16
+    33c8:      	b.eq	0x353c <trace_security_mmap_file+0x353c>
+    33cc:      	add	x17, x16, #0x1
+    33d0:      	ldrb	w18, [x14, x16]
+    33d4:      	tst	w18, #0xff
+    33d8:      	strb	w18, [x8, x16]
+    33dc:      	mov	x16, x17
+    33e0:      	b.ne	0x33c4 <trace_security_mmap_file+0x33c4>
+    33e4:      	mov	w13, w17
+    33e8:      	b	0x3540 <trace_security_mmap_file+0x3540>
+    33ec:      	mov	x27, xzr
+    33f0:      	add	x8, x9, #0x10
+    33f4:      	tbz	x8, #0x3f, 0x3400 <trace_security_mmap_file+0x3400>
+    33f8:      	ldr	x9, [x8]
+    33fc:      	b	0x3404 <trace_security_mmap_file+0x3404>
+    3400:      	mov	x9, xzr
