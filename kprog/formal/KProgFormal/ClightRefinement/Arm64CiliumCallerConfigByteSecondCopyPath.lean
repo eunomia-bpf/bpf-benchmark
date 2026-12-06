@@ -7,17 +7,8 @@ open Arm64CiliumCallerUnit
 open Arm64CiliumCallerLink (procedure)
 open Arm64CiliumCallerLinkedMOVProgram (ge)
 
-/-- Exact original final width>=2 conditional, inside the exported s812
-width8/4/2 dispatch. The actual pointer-prefix endpoint must reach this node. -/
-noncomputable def choice : CC.Stmt := by
-  run_tac do
-    let original ← Lean.Elab.Term.elabTerm (← `(s_trusted_arm64_arm64_sim_xdp_812)) none
-    let mut current := original
-    for _ in [:2] do
-      let node ← Lean.Meta.withTransparency .all (Lean.Meta.whnf current)
-      unless node.isAppOfArity ``CC.Stmt.Sifthenelse 3 do throwError "original second byte width dispatch changed"
-      current := node.getAppArgs[2]!
-    Lean.Elab.Tactic.closeMainGoal `actual_second_copy_choice current
+/-- The final width>=2 conditional reached by the actual pointer prefix. -/
+noncomputable def choice : CC.Stmt := Arm64CiliumCallerConfigByteSecondDataPointer.choice
 
 private structure Parts where
   condition : CC.Expr
