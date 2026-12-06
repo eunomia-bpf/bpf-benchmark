@@ -93,12 +93,12 @@ theorem tables_source : writer.fn_body =
     Lean.Elab.Tactic.replaceMainGoal []
 
 private def stackComposite : CC.Composite :=
-  (ge.genv_cenv.get Arm64Address.__2882).get (by decide +kernel)
+  (ge.genv_cenv.get Arm64Address.__2884).get (by decide +kernel)
 
 theorem stack_layout :
-    ge.genv_cenv.get Arm64Address.__2882 = some stackComposite ∧
+    ge.genv_cenv.get Arm64Address.__2884 = some stackComposite ∧
     CC.fieldOffset ge.genv_cenv Arm64Address._b stackComposite.co_members = .OK (0,.Full) ∧
-    CC.sizeof ge.genv_cenv (.Tstruct Arm64Address.__2882 CC.noattr) = 8 := by
+    CC.sizeof ge.genv_cenv (.Tstruct Arm64Address.__2884 CC.noattr) = 8 := by
   decide +kernel
 
 structure Table (tags : Bool) (m : CC.Mem) where
@@ -297,7 +297,7 @@ private theorem table_list (tags : Bool) :
   simp only [List.finRange,List.map_ofFn,Function.comp_def]
 
 theorem stack_source : stackStatement = .Sassign
-    (.Efield (.Evar Arm64Address.___a64_stack (.Tstruct Arm64Address.__2882 CC.noattr))
+    (.Efield (.Evar Arm64Address.___a64_stack (.Tstruct Arm64Address.__2884 CC.noattr))
       Arm64Address._b (CC.tptr (CC.tvolatile CC.tuchar)))
     (.Etempvar Arm64Address._stack_bytes (CC.tptr (CC.tvolatile CC.tuchar))) := by
   run_tac do
@@ -309,7 +309,7 @@ theorem stack_source : stackStatement = .Sassign
 set_option hygiene false in
 theorem stack_write (m before : CC.Mem) (stack : CC.Block)
     (binding : (allocation m).1.get Arm64Address.___a64_stack =
-      some (stack,.Tstruct Arm64Address.__2882 CC.noattr))
+      some (stack,.Tstruct Arm64Address.__2884 CC.noattr))
     (fresh : m.nextblock.toNat ≤ stack.toNat)
     (owned : CC.Mem.rangePerm (allocation m).2 stack 0 8 .Cur .Freeable = true)
     (access : before.access = (allocation m).2.access)
@@ -372,14 +372,14 @@ theorem initialize_writer {original header offset} (h : Header original header o
       (∀ i, CC.Mem.load CC.Mptr after tags.block (8 * (i.val : Int)) =
         some (.Vptr h.tags (CC.Integers.Ptrofs.add h.tagOffset (cellOffset true i)))) ∧
       (allocation m).1.get Arm64Address.___a64_stack =
-        some (stack,.Tstruct Arm64Address.__2882 CC.noattr) ∧
+        some (stack,.Tstruct Arm64Address.__2884 CC.noattr) ∧
       CC.Mem.load CC.Mptr after stack 0 = some (.Vptr h.bytes h.byteOffset) ∧
       FrameBelow m.nextblock m after ∧
       after.access = (allocation m).2.access ∧ after.nextblock = (allocation m).2.nextblock := by
   obtain ⟨words⟩ := table_storage false m
   obtain ⟨tags⟩ := table_storage true m
   obtain ⟨stack,stackBinding,stackFresh,stackUpper,stackOwned⟩ :=
-    local_storage m Arm64Address.___a64_stack (.Tstruct Arm64Address.__2882 CC.noattr) (by decide +kernel)
+    local_storage m Arm64Address.___a64_stack (.Tstruct Arm64Address.__2884 CC.noattr) (by decide +kernel)
   rw [stack_layout.2.2] at stackOwned
   have parameters := parameter_reads h address
   obtain ⟨middle,wordRun,wordSlots,_,wordBlocks,wordFrame,wordAccess,wordNext⟩ :=
@@ -439,7 +439,7 @@ theorem execute {m : CC.Mem} {header : CC.Block} {offset : CC.Integers.Ptrofs}
       (∀ i, CC.Mem.load CC.Mptr after tags.block (8 * (i.val : Int)) =
         some (.Vptr h.tags (CC.Integers.Ptrofs.add h.tagOffset (cellOffset true i)))) ∧
       (allocation before).1.get Arm64Address.___a64_stack =
-        some (stack,.Tstruct Arm64Address.__2882 CC.noattr) ∧
+        some (stack,.Tstruct Arm64Address.__2884 CC.noattr) ∧
       CC.Mem.load CC.Mptr after stack 0 = some (.Vptr h.bytes h.byteOffset) ∧
       FrameBelow m.nextblock m after ∧ FrameBelow before.nextblock before after ∧
       before.access = (Arm64MemcpyLinkSource.allocation m).2.access ∧
