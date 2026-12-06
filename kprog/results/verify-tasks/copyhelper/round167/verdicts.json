@@ -1,0 +1,29 @@
+{
+  "source_commit": "96fd2cd83d60486ddfb3422b9625ece231351250",
+  "verification_source_commit": "96fd2cd83d60486ddfb3422b9625ece231351250",
+  "pipeline_exit": 0,
+  "requests": [
+    {
+      "request": "post-fg2gAp",
+      "decision": "reserved",
+      "verdict": "refused",
+      "frame": {
+        ".text": 0,
+        "kprobe/trusted": 480
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+    },
+    {
+      "request": "post-vGBOlO",
+      "decision": "retained-index",
+      "verdict": "refused",
+      "frame": {
+        ".text": 0,
+        "kprobe/trusted": 480
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+    }
+  ],
+  "new_loads_this_session": 0,
+  "new_generations_this_session": 0
+}

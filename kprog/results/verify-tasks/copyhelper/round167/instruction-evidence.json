@@ -1,0 +1,687 @@
+{
+  "candidate": "96fd2cd83d60486ddfb3422b9625ece231351250",
+  "request": "post-fg2gAp",
+  "verdict": "refused",
+  "B": 17342,
+  "P": "0x1252",
+  "native": "movzx ecx, BYTE PTR [r15+rax*1]",
+  "processed": 10185624,
+  "frame": 480,
+  "object_sha256": "9c3c0c624b077208b456719cf63dbd3d05db8ec1d727a029c7f3f7de476efbb5",
+  "log_sha256": "7a8f20d754e12615c930c1278792db09e0ee6ef021a4df7b598e6b36d043ee92",
+  "log": "/workspaces/kprog-raw/copyhelper166/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "instructions": [
+    "17336: (77) r1 >>= 32                 ; R1=6",
+    "17337: (54) w1 &= 255                 ; R1=6",
+    "17338: (56) if w1 != 0x6 goto pc+18   ; R1=6",
+    "17339: (bf) r1 = r0                   ; R0=256 R1=256",
+    "17340: (79) r2 = *(u64 *)(r10 -8)     ; R2=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) R10=fp0 fp-8=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))",
+    "17341: (0f) r1 += r2                  ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=256,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) R2=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))",
+    "17342: (71) r9 = *(u8 *)(r1 +0)",
+    "invalid access to map value, value_size=4352 off=4352 size=1",
+    "R1 max value is outside of the allowed memory range"
+  ],
+  "btf": [
+    {
+      "B": 17323,
+      "file": "/var/tmp/kprog-tmp/copyhelper166/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-03eae9fab4b68d54461a07448542a87e0554f1a71dfe913b47e5cb4bf710909d-pzlpwzx6/generated/trusted_x86.bpf.c",
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x124a, 0x1169, x86_l_1169);",
+      "line": 3906
+    },
+    {
+      "B": 17325,
+      "file": "/var/tmp/kprog-tmp/copyhelper166/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-03eae9fab4b68d54461a07448542a87e0554f1a71dfe913b47e5cb4bf710909d-pzlpwzx6/generated/trusted_x86.bpf.c",
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x124a, 0x1169, x86_l_1169);",
+      "line": 3906
+    },
+    {
+      "B": 17333,
+      "file": "/var/tmp/kprog-tmp/copyhelper166/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-03eae9fab4b68d54461a07448542a87e0554f1a71dfe913b47e5cb4bf710909d-pzlpwzx6/generated/trusted_x86.bpf.c",
+      "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_RCX, X86_WIDTH_32, 0, 0);",
+      "line": 3909
+    },
+    {
+      "B": 17337,
+      "file": "/var/tmp/kprog-tmp/copyhelper166/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-03eae9fab4b68d54461a07448542a87e0554f1a71dfe913b47e5cb4bf710909d-pzlpwzx6/generated/trusted_x86.bpf.c",
+      "source": "\t\tif (X86_SIM_L_REG_TAG(X86_R15) == X86_SIM_TAG_MAP_VALUE) {",
+      "line": 3913
+    },
+    {
+      "B": 17338,
+      "file": "/var/tmp/kprog-tmp/copyhelper166/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-03eae9fab4b68d54461a07448542a87e0554f1a71dfe913b47e5cb4bf710909d-pzlpwzx6/generated/trusted_x86.bpf.c",
+      "source": "\t\tif (X86_SIM_L_REG_TAG(X86_R15) == X86_SIM_TAG_MAP_VALUE) {",
+      "line": 3913
+    },
+    {
+      "B": 17339,
+      "file": "/var/tmp/kprog-tmp/copyhelper166/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-03eae9fab4b68d54461a07448542a87e0554f1a71dfe913b47e5cb4bf710909d-pzlpwzx6/generated/trusted_x86.bpf.c",
+      "source": "\t\t\t__u64 __x86_byte_value = KPROG_X86_MEM_LOAD(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR(X86_R15), __x86_byte_offset), X86_WIDTH_8);",
+      "line": 3915
+    },
+    {
+      "B": 17342,
+      "file": "/var/tmp/kprog-worktrees/kprog-copyhelper166/kprog/x86/../formal/generated/x86_mem_access.h",
+      "source": "        asm volatile(\"%0 = *(u8 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+      "line": 32
+    },
+    {
+      "B": 17343,
+      "file": "/var/tmp/kprog-tmp/copyhelper166/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-03eae9fab4b68d54461a07448542a87e0554f1a71dfe913b47e5cb4bf710909d-pzlpwzx6/generated/trusted_x86.bpf.c",
+      "source": "\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RCX, __x86_byte_value, X86_WIDTH_32);",
+      "line": 3919
+    }
+  ],
+  "decisions": [
+    {
+      "request": "post-fg2gAp",
+      "decision": "reserved",
+      "verdict": "refused",
+      "frame": {
+        ".text": 0,
+        "kprobe/trusted": 480
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+    },
+    {
+      "request": "post-vGBOlO",
+      "decision": "retained-index",
+      "verdict": "refused",
+      "frame": {
+        ".text": 0,
+        "kprobe/trusted": 480
+      },
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+    }
+  ],
+  "cause": "Separate cursor interval 0..4096 and index 256 admit total offset 4352 for a one-byte read from a 4352-byte map value.",
+  "native_relation": {
+    "remaining_bound": 4096,
+    "remaining_reload": "0x10c4",
+    "residual_fact": null,
+    "detected_copy_roots": [
+      "0x1340",
+      "0x22f2",
+      "0x43a9",
+      "0x458b",
+      "0x4752",
+      "0x48d8"
+    ],
+    "detected_residual_sites": [
+      "0x1dca",
+      "0x1d9e",
+      "0x1db3",
+      "0x4466",
+      "0x4440",
+      "0x4452",
+      "0x463b",
+      "0x4617",
+      "0x4628",
+      "0x47cc",
+      "0x47a6",
+      "0x47b8",
+      "0x4946",
+      "0x4922",
+      "0x4933"
+    ],
+    "conditional_tail_cases": 2048,
+    "conditional_source_endpoints": [
+      4095
+    ],
+    "limitation": "Endpoint calculation assumes cursor/count transport from the reload and count construction to the tail. A new emitter needs an all-path proof of that transport."
+  },
+  "loop_shape": {
+    "root": "0x1135",
+    "recognized": false,
+    "native_mnemonics": [
+      "mov",
+      "mov",
+      "mov",
+      "lea",
+      "add",
+      "cmp",
+      "jbe"
+    ],
+    "existing_matcher_mnemonics": [
+      "mov",
+      "mov",
+      "mov",
+      "lea",
+      "add",
+      "cmp",
+      "mov",
+      "jbe"
+    ],
+    "difference": "Native seven-instruction loop reuses the loaded-value register as the counter and uses 64-bit counter moves/comparison. The existing eight-instruction motif requires a distinct 32-bit counter and an explicit restore move."
+  },
+  "native_instructions": [
+    {
+      "P": "0x10b0",
+      "op": "mov",
+      "operands": [
+        "rcx",
+        "QWORD PTR [rsp+0x60]"
+      ]
+    },
+    {
+      "P": "0x10b5",
+      "op": "xor",
+      "operands": [
+        "ebp",
+        "ebp"
+      ]
+    },
+    {
+      "P": "0x10b7",
+      "op": "cmp",
+      "operands": [
+        "rcx",
+        "r15"
+      ]
+    },
+    {
+      "P": "0x10ba",
+      "op": "je",
+      "operands": [
+        "10f9 <generic_retkprobe_event+0x10f9>"
+      ]
+    },
+    {
+      "P": "0x10bc",
+      "op": "cmp",
+      "operands": [
+        "BYTE PTR [rsp+0x6c]",
+        "0x0"
+      ]
+    },
+    {
+      "P": "0x10c1",
+      "op": "sete",
+      "operands": [
+        "dl"
+      ]
+    },
+    {
+      "P": "0x10c4",
+      "op": "mov",
+      "operands": [
+        "eax",
+        "DWORD PTR [rsp+0x68]"
+      ]
+    },
+    {
+      "P": "0x10c8",
+      "op": "test",
+      "operands": [
+        "eax",
+        "eax"
+      ]
+    },
+    {
+      "P": "0x10ca",
+      "op": "mov",
+      "operands": [
+        "r14",
+        "QWORD PTR [rsp+0x10]"
+      ]
+    },
+    {
+      "P": "0x10cf",
+      "op": "jle",
+      "operands": [
+        "10da <generic_retkprobe_event+0x10da>"
+      ]
+    },
+    {
+      "P": "0x10d1",
+      "op": "mov",
+      "operands": [
+        "esi",
+        "0x1000"
+      ]
+    },
+    {
+      "P": "0x10d6",
+      "op": "sub",
+      "operands": [
+        "esi",
+        "eax"
+      ]
+    },
+    {
+      "P": "0x10d8",
+      "op": "mov",
+      "operands": [
+        "eax",
+        "esi"
+      ]
+    },
+    {
+      "P": "0x10da",
+      "op": "test",
+      "operands": [
+        "rcx",
+        "rcx"
+      ]
+    },
+    {
+      "P": "0x10dd",
+      "op": "je",
+      "operands": [
+        "10e9 <generic_retkprobe_event+0x10e9>"
+      ]
+    },
+    {
+      "P": "0x10df",
+      "op": "mov",
+      "operands": [
+        "bpl",
+        "dl"
+      ]
+    },
+    {
+      "P": "0x10e2",
+      "op": "add",
+      "operands": [
+        "ebp",
+        "ebp"
+      ]
+    },
+    {
+      "P": "0x10e4",
+      "op": "mov",
+      "operands": [
+        "r15",
+        "rcx"
+      ]
+    },
+    {
+      "P": "0x10e7",
+      "op": "jmp",
+      "operands": [
+        "1100 <generic_retkprobe_event+0x1100>"
+      ]
+    },
+    {
+      "P": "0x10e9",
+      "op": "xor",
+      "operands": [
+        "r12d",
+        "r12d"
+      ]
+    },
+    {
+      "P": "0x10ec",
+      "op": "mov",
+      "operands": [
+        "rbp",
+        "QWORD PTR [rsp+0x80]"
+      ]
+    },
+    {
+      "P": "0x10f4",
+      "op": "jmp",
+      "operands": [
+        "11db <generic_retkprobe_event+0x11db>"
+      ]
+    },
+    {
+      "P": "0x10f9",
+      "op": "xor",
+      "operands": [
+        "eax",
+        "eax"
+      ]
+    },
+    {
+      "P": "0x10fb",
+      "op": "mov",
+      "operands": [
+        "r14",
+        "QWORD PTR [rsp+0x10]"
+      ]
+    },
+    {
+      "P": "0x1100",
+      "op": "mov",
+      "operands": [
+        "rdi",
+        "QWORD PTR [rsp+0x8]"
+      ]
+    },
+    {
+      "P": "0x1105",
+      "op": "add",
+      "operands": [
+        "rdi",
+        "0xa0"
+      ]
+    },
+    {
+      "P": "0x110c",
+      "op": "mov",
+      "operands": [
+        "r12d",
+        "eax"
+      ]
+    },
+    {
+      "P": "0x110f",
+      "op": "and",
+      "operands": [
+        "r12d",
+        "0xfff"
+      ]
+    },
+    {
+      "P": "0x1116",
+      "op": "test",
+      "operands": [
+        "r15",
+        "r15"
+      ]
+    },
+    {
+      "P": "0x1119",
+      "op": "jns",
+      "operands": [
+        "1176 <generic_retkprobe_event+0x1176>"
+      ]
+    },
+    {
+      "P": "0x111b",
+      "op": "test",
+      "operands": [
+        "r15",
+        "r15"
+      ]
+    },
+    {
+      "P": "0x111e",
+      "op": "jns",
+      "operands": [
+        "1183 <generic_retkprobe_event+0x1183>"
+      ]
+    },
+    {
+      "P": "0x1120",
+      "op": "xor",
+      "operands": [
+        "ecx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x1122",
+      "op": "cmp",
+      "operands": [
+        "r12d",
+        "0x8"
+      ]
+    },
+    {
+      "P": "0x1126",
+      "op": "mov",
+      "operands": [
+        "r8",
+        "QWORD PTR [rsp+0x90]"
+      ]
+    },
+    {
+      "P": "0x112e",
+      "op": "jb",
+      "operands": [
+        "114d <generic_retkprobe_event+0x114d>"
+      ]
+    },
+    {
+      "P": "0x1130",
+      "op": "mov",
+      "operands": [
+        "edx",
+        "r12d"
+      ]
+    },
+    {
+      "P": "0x1133",
+      "op": "xor",
+      "operands": [
+        "ecx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x1135",
+      "op": "mov",
+      "operands": [
+        "rsi",
+        "rcx"
+      ]
+    },
+    {
+      "P": "0x1138",
+      "op": "mov",
+      "operands": [
+        "rcx",
+        "QWORD PTR [r15+rcx*1]"
+      ]
+    },
+    {
+      "P": "0x113c",
+      "op": "mov",
+      "operands": [
+        "QWORD PTR [rdi+rsi*1]",
+        "rcx"
+      ]
+    },
+    {
+      "P": "0x1140",
+      "op": "lea",
+      "operands": [
+        "rcx",
+        "[rsi+0x8]"
+      ]
+    },
+    {
+      "P": "0x1144",
+      "op": "add",
+      "operands": [
+        "rsi",
+        "0x10"
+      ]
+    },
+    {
+      "P": "0x1148",
+      "op": "cmp",
+      "operands": [
+        "rsi",
+        "rdx"
+      ]
+    },
+    {
+      "P": "0x114b",
+      "op": "jbe",
+      "operands": [
+        "1135 <generic_retkprobe_event+0x1135>"
+      ]
+    },
+    {
+      "P": "0x114d",
+      "op": "test",
+      "operands": [
+        "al",
+        "0x4"
+      ]
+    },
+    {
+      "P": "0x114f",
+      "op": "jne",
+      "operands": [
+        "1222 <generic_retkprobe_event+0x1222>"
+      ]
+    },
+    {
+      "P": "0x1155",
+      "op": "test",
+      "operands": [
+        "al",
+        "0x2"
+      ]
+    },
+    {
+      "P": "0x1157",
+      "op": "jne",
+      "operands": [
+        "1236 <generic_retkprobe_event+0x1236>"
+      ]
+    },
+    {
+      "P": "0x115d",
+      "op": "mov",
+      "operands": [
+        "rdx",
+        "QWORD PTR [rsp]"
+      ]
+    },
+    {
+      "P": "0x1161",
+      "op": "test",
+      "operands": [
+        "al",
+        "0x1"
+      ]
+    },
+    {
+      "P": "0x1163",
+      "op": "jne",
+      "operands": [
+        "1250 <generic_retkprobe_event+0x1250>"
+      ]
+    },
+    {
+      "P": "0x1222",
+      "op": "mov",
+      "operands": [
+        "edx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x1224",
+      "op": "mov",
+      "operands": [
+        "esi",
+        "DWORD PTR [r15+rdx*1]"
+      ]
+    },
+    {
+      "P": "0x1228",
+      "op": "mov",
+      "operands": [
+        "DWORD PTR [rdi+rdx*1]",
+        "esi"
+      ]
+    },
+    {
+      "P": "0x122b",
+      "op": "or",
+      "operands": [
+        "ecx",
+        "0x4"
+      ]
+    },
+    {
+      "P": "0x122e",
+      "op": "test",
+      "operands": [
+        "al",
+        "0x2"
+      ]
+    },
+    {
+      "P": "0x1230",
+      "op": "je",
+      "operands": [
+        "115d <generic_retkprobe_event+0x115d>"
+      ]
+    },
+    {
+      "P": "0x1236",
+      "op": "mov",
+      "operands": [
+        "edx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x1238",
+      "op": "movzx",
+      "operands": [
+        "esi",
+        "WORD PTR [r15+rdx*1]"
+      ]
+    },
+    {
+      "P": "0x123d",
+      "op": "mov",
+      "operands": [
+        "WORD PTR [rdi+rdx*1]",
+        "si"
+      ]
+    },
+    {
+      "P": "0x1241",
+      "op": "add",
+      "operands": [
+        "ecx",
+        "0x2"
+      ]
+    },
+    {
+      "P": "0x1244",
+      "op": "mov",
+      "operands": [
+        "rdx",
+        "QWORD PTR [rsp]"
+      ]
+    },
+    {
+      "P": "0x1248",
+      "op": "test",
+      "operands": [
+        "al",
+        "0x1"
+      ]
+    },
+    {
+      "P": "0x124a",
+      "op": "je",
+      "operands": [
+        "1169 <generic_retkprobe_event+0x1169>"
+      ]
+    },
+    {
+      "P": "0x1250",
+      "op": "mov",
+      "operands": [
+        "eax",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x1252",
+      "op": "movzx",
+      "operands": [
+        "ecx",
+        "BYTE PTR [r15+rax*1]"
+      ]
+    },
+    {
+      "P": "0x1257",
+      "op": "mov",
+      "operands": [
+        "BYTE PTR [rdi+rax*1]",
+        "cl"
+      ]
+    }
+  ]
+}
