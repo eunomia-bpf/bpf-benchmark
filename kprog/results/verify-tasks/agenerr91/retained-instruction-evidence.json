@@ -1,0 +1,34 @@
+{
+  "request": "post-xKDiTz",
+  "source_commit": "2d172060eccb4af374319e9dd3e4f1ee3e17cb76",
+  "capture": "/workspaces/kprog-raw/agenerr89/diagnostic/full-state.log.gz",
+  "captured_instruction_visits": 610873,
+  "distinct_instructions": 9668,
+  "sites": [
+    {
+      "B": "18914-18917",
+      "visits": 795,
+      "P": "0x3220: bl memset",
+      "lowering": "fixed 4095-byte iterator and live prefix exit"
+    },
+    {
+      "B": "18983-18985",
+      "visits": 795,
+      "P": "0x3158: ldr x8, [x13]",
+      "lowering": "probe-read result rejoins P+0x322c comparison"
+    },
+    {
+      "B": "26547-26550",
+      "visits": 690,
+      "P": "0x4ba4: ldr x20, [sp, #40]",
+      "lowering": "stack slot tag dispatch"
+    },
+    {
+      "B": 26031,
+      "visits": 636,
+      "P": "0x4a7c: ldr x20, [sp, #40]",
+      "lowering": "stack slot tag dispatch"
+    }
+  ],
+  "change": "Preserve exact byte fill using full eight-byte groups and at most seven tail bytes; no change to destination extent or source length."
+}

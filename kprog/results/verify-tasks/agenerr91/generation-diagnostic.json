@@ -1,0 +1,16 @@
+{
+  "source_commit": "28409f085e355598bc7c6acd89a6fb8deebc4713",
+  "request": "post-xKDiTz",
+  "generation_seconds": 242.2,
+  "stage": "BPF instruction selection before prologepilog",
+  "returncode": 1,
+  "stderr": "error: kprog/arm64/arm64_sim_local_bpf.h:1436:41: in function trusted_arm64_arm64_sim_xdp i32 (ptr): A call to built-in function 'memset' is not supported.\n\nerror: kprog/arm64/arm64_sim_local_bpf.h:1436:41: in function trusted_arm64_arm64_sim_xdp i32 (ptr): A call to built-in function 'memset' is not supported.\n\n2 errors generated.\n",
+  "source_line": "kprog/arm64/arm64_sim_local_bpf.h:1436:41",
+  "source_expression": "dest->byte[bulk + tail] = (__u8)base;",
+  "P_mapping": "P+0x3220: bl memset (agenerr90 retained instruction evidence)",
+  "B_generated": false,
+  "comparison_performed": false,
+  "index_claim_performed": false,
+  "guest_load_performed": false,
+  "bounds_bc_present": false
+}
