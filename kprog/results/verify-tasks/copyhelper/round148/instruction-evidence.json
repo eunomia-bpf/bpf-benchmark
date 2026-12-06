@@ -1,0 +1,20 @@
+{
+  "source_commit": "78d6eabeeb6f8e25f728a488d1c4f028db937f97",
+  "verify_commit": "78d6eabeeb6f8e25f728a488d1c4f028db937f97",
+  "request": "post-fg2gAp",
+  "other_request": "post-vGBOlO reused indexed refusal",
+  "verdict": "refused",
+  "B": 106447,
+  "P": "0x4466",
+  "native_instruction": "mov    eax,eax",
+  "BTF_line": 13554,
+  "BTF_text": "X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, (X86_SIM_L_READ_MEM_VALUE(X86_RSP, X86_MEM_AUX(X86_REG_NONE, 0), 32ULL, X86_WIDTH_32, 0) & 4095U) & ~1U, X86_WIDTH_32);",
+  "processed": 16777217,
+  "limit": 16777216,
+  "frame_bytes": 512,
+  "total_states": 1156728,
+  "peak_states": 2721,
+  "log": "/workspaces/kprog-raw/copyhelper146/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "note": "Last processed location; this location alone does not identify the greatest contributor to total checker states.",
+  "predecessor_comparison": "Both B at e337a62b8c match retained B at 78d6eabeeb; no new loads."
+}

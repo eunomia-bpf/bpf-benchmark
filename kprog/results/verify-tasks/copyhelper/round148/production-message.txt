@@ -1,0 +1,7 @@
+Reuse proved scalar counts across byte-preserving copy loops
+
+Restore the saved specialization chain through e337a62b8c on current master. Prove that every predecessor path to each residual count read crosses a defining scalar CMP and that all intervening loop backedges preserve the private word. Reuse that captured value with the existing low-dword conversion and residual masks. Calls, unknown aliases, overlapping stores, missing definitions and external entries retain the original reload.
+
+Measured evidence: B106447 at P0x4466 reached the processing limit; B from e337a62b8c matches the retained object at 78d6eabeeb. Nine residual sites close. Tests cover byte-preserving cycles and counterexamples for bypass entries, aliases, partial stores, calls and initialization.
+
+Design: "a once-verified, faithful ISA interpreter — specialized to the target program" (kprog/docs/design.md). This specialization precedes the ordinary static checker.

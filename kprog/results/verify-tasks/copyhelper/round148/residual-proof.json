@@ -1,0 +1,2642 @@
+{
+  "graph": {
+    "0x4284:X86_R13": {
+      "pc": "0x4284",
+      "location": "X86_R13",
+      "instruction": "add    r13,r14",
+      "deps": [
+        "0x1375:X86_R10",
+        "0x1375:X86_R13",
+        "0x15dd:X86_R10",
+        "0x15dd:X86_R13",
+        "0x1dd3:X86_R10",
+        "0x1dd3:X86_R13"
+      ],
+      "definitions": [
+        {
+          "pc": "0x15dd",
+          "instruction": "add    r13,r10"
+        },
+        {
+          "pc": "0x1375",
+          "instruction": "add    r13,r10"
+        },
+        {
+          "pc": "0x1dd3",
+          "instruction": "add    r13,r10"
+        }
+      ],
+      "errors": []
+    },
+    "0x4284:X86_R14": {
+      "pc": "0x4284",
+      "location": "X86_R14",
+      "instruction": "add    r13,r14",
+      "deps": [
+        "0x1631:m-240",
+        "0x2269:X86_RAX",
+        "0x22a4:m-296"
+      ],
+      "definitions": [
+        {
+          "pc": "0x1631",
+          "instruction": "mov    r14,QWORD PTR [rsp+0x38]"
+        },
+        {
+          "pc": "0x2269",
+          "instruction": "mov    r14,rax"
+        },
+        {
+          "pc": "0x22a4",
+          "instruction": "mov    r14,QWORD PTR [rsp]"
+        }
+      ],
+      "errors": []
+    },
+    "0x446f:X86_R13": {
+      "pc": "0x446f",
+      "location": "X86_R13",
+      "instruction": "add    r13,QWORD PTR [rsp+0x20]",
+      "deps": [
+        "0x4284:X86_R13",
+        "0x4284:X86_R14"
+      ],
+      "definitions": [
+        {
+          "pc": "0x4284",
+          "instruction": "add    r13,r14"
+        }
+      ],
+      "errors": []
+    },
+    "0x446f:m-264": {
+      "pc": "0x446f",
+      "location": "m-264",
+      "instruction": "add    r13,QWORD PTR [rsp+0x20]",
+      "deps": [
+        "0x42e4:X86_RAX",
+        "0x4313:X86_RCX",
+        "0x4360:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x4360",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x42e4",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x4313",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rcx",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x440b",
+          "instruction": "call   4410 <generic_retkprobe_event+0x4410>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        }
+      ],
+      "errors": []
+    },
+    "0x4644:X86_R13": {
+      "pc": "0x4644",
+      "location": "X86_R13",
+      "instruction": "add    r13,QWORD PTR [rsp]",
+      "deps": [
+        "0x446f:X86_R13",
+        "0x446f:m-264"
+      ],
+      "definitions": [
+        {
+          "pc": "0x446f",
+          "instruction": "add    r13,QWORD PTR [rsp+0x20]"
+        }
+      ],
+      "errors": []
+    },
+    "0x4644:m-296": {
+      "pc": "0x4644",
+      "location": "m-296",
+      "instruction": "add    r13,QWORD PTR [rsp]",
+      "deps": [
+        "0x44d1:X86_RAX",
+        "0x44ff:X86_RCX",
+        "0x4543:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x44d1",
+          "instruction": "mov    QWORD PTR [rsp],rax",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x44ff",
+          "instruction": "mov    QWORD PTR [rsp],rcx",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x4543",
+          "instruction": "mov    QWORD PTR [rsp],rbp",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x45e2",
+          "instruction": "call   45e7 <generic_retkprobe_event+0x45e7>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        }
+      ],
+      "errors": []
+    },
+    "0x47d5:X86_R13": {
+      "pc": "0x47d5",
+      "location": "X86_R13",
+      "instruction": "add    r13,QWORD PTR [rsp+0x20]",
+      "deps": [
+        "0x4644:X86_R13",
+        "0x4644:m-296"
+      ],
+      "definitions": [
+        {
+          "pc": "0x4644",
+          "instruction": "add    r13,QWORD PTR [rsp]"
+        }
+      ],
+      "errors": []
+    },
+    "0x47d5:m-264": {
+      "pc": "0x47d5",
+      "location": "m-264",
+      "instruction": "add    r13,QWORD PTR [rsp+0x20]",
+      "deps": [
+        "0x46a1:X86_RAX",
+        "0x46c5:X86_RCX",
+        "0x470c:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x46a1",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x46c5",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rcx",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x470c",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rbp",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x4792",
+          "instruction": "call   4797 <generic_retkprobe_event+0x4797>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        }
+      ],
+      "errors": []
+    },
+    "0x4466:m-264": {
+      "pc": "0x4466",
+      "location": "m-264",
+      "instruction": "mov    eax,eax",
+      "deps": [
+        "0x42e4:X86_RAX",
+        "0x4313:X86_RCX",
+        "0x4360:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x4360",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x42e4",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x4313",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rcx",
+          "offset": -264,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x4440:m-264": {
+      "pc": "0x4440",
+      "location": "m-264",
+      "instruction": "mov    ecx,eax",
+      "deps": [
+        "0x42e4:X86_RAX",
+        "0x4313:X86_RCX",
+        "0x4360:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x4360",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x42e4",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x4313",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rcx",
+          "offset": -264,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x4452:m-264": {
+      "pc": "0x4452",
+      "location": "m-264",
+      "instruction": "mov    ecx,eax",
+      "deps": [
+        "0x42e4:X86_RAX",
+        "0x4313:X86_RCX",
+        "0x4360:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x4360",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x42e4",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x4313",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rcx",
+          "offset": -264,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x463b:m-296": {
+      "pc": "0x463b",
+      "location": "m-296",
+      "instruction": "mov    eax,eax",
+      "deps": [
+        "0x44d1:X86_RAX",
+        "0x44ff:X86_RCX",
+        "0x4543:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x44d1",
+          "instruction": "mov    QWORD PTR [rsp],rax",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x44ff",
+          "instruction": "mov    QWORD PTR [rsp],rcx",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x4543",
+          "instruction": "mov    QWORD PTR [rsp],rbp",
+          "offset": -296,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x4617:m-296": {
+      "pc": "0x4617",
+      "location": "m-296",
+      "instruction": "mov    ecx,eax",
+      "deps": [
+        "0x44d1:X86_RAX",
+        "0x44ff:X86_RCX",
+        "0x4543:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x44d1",
+          "instruction": "mov    QWORD PTR [rsp],rax",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x44ff",
+          "instruction": "mov    QWORD PTR [rsp],rcx",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x4543",
+          "instruction": "mov    QWORD PTR [rsp],rbp",
+          "offset": -296,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x4628:m-296": {
+      "pc": "0x4628",
+      "location": "m-296",
+      "instruction": "mov    ecx,eax",
+      "deps": [
+        "0x44d1:X86_RAX",
+        "0x44ff:X86_RCX",
+        "0x4543:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x44d1",
+          "instruction": "mov    QWORD PTR [rsp],rax",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x44ff",
+          "instruction": "mov    QWORD PTR [rsp],rcx",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x4543",
+          "instruction": "mov    QWORD PTR [rsp],rbp",
+          "offset": -296,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x47cc:m-264": {
+      "pc": "0x47cc",
+      "location": "m-264",
+      "instruction": "mov    eax,eax",
+      "deps": [
+        "0x46a1:X86_RAX",
+        "0x46c5:X86_RCX",
+        "0x470c:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x46a1",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x46c5",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rcx",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x470c",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rbp",
+          "offset": -264,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x47a6:m-264": {
+      "pc": "0x47a6",
+      "location": "m-264",
+      "instruction": "mov    ecx,eax",
+      "deps": [
+        "0x46a1:X86_RAX",
+        "0x46c5:X86_RCX",
+        "0x470c:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x46a1",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x46c5",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rcx",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x470c",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rbp",
+          "offset": -264,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x47b8:m-264": {
+      "pc": "0x47b8",
+      "location": "m-264",
+      "instruction": "mov    ecx,eax",
+      "deps": [
+        "0x46a1:X86_RAX",
+        "0x46c5:X86_RCX",
+        "0x470c:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x46a1",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x46c5",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rcx",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x470c",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rbp",
+          "offset": -264,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x15dd:X86_R13": {
+      "pc": "0x15dd",
+      "location": "X86_R13",
+      "instruction": "add    r13,r10",
+      "deps": [
+        "0x250:m-240",
+        "0x445:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x445",
+          "instruction": "mov    r13,rbp"
+        },
+        {
+          "pc": "0x250",
+          "instruction": "mov    r13,QWORD PTR [rsp+0x38]"
+        },
+        {
+          "pc": "0x414",
+          "instruction": "mov    r13,QWORD PTR [rbp+0x8]"
+        }
+      ],
+      "errors": []
+    },
+    "0x15dd:X86_R10": {
+      "pc": "0x15dd",
+      "location": "X86_R10",
+      "instruction": "add    r13,r10",
+      "deps": [
+        "0x15c8:m-256"
+      ],
+      "definitions": [
+        {
+          "pc": "0x15c8",
+          "instruction": "mov    r10,QWORD PTR [rsp+0x28]"
+        }
+      ],
+      "errors": []
+    },
+    "0x1375:X86_R13": {
+      "pc": "0x1375",
+      "location": "X86_R13",
+      "instruction": "add    r13,r10",
+      "deps": [
+        "0x250:m-240",
+        "0x445:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x445",
+          "instruction": "mov    r13,rbp"
+        },
+        {
+          "pc": "0x250",
+          "instruction": "mov    r13,QWORD PTR [rsp+0x38]"
+        },
+        {
+          "pc": "0x414",
+          "instruction": "mov    r13,QWORD PTR [rbp+0x8]"
+        }
+      ],
+      "errors": []
+    },
+    "0x1375:X86_R10": {
+      "pc": "0x1375",
+      "location": "X86_R10",
+      "instruction": "add    r13,r10",
+      "deps": [
+        "0x970:m-240",
+        "0x12f4:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x12c2",
+          "instruction": "mov    r10,QWORD PTR [rdx+0x8]"
+        },
+        {
+          "pc": "0x970",
+          "instruction": "mov    r10,QWORD PTR [rsp+0x38]"
+        },
+        {
+          "pc": "0x12f4",
+          "instruction": "mov    r10,rbp"
+        }
+      ],
+      "errors": []
+    },
+    "0x1dd3:X86_R13": {
+      "pc": "0x1dd3",
+      "location": "X86_R13",
+      "instruction": "add    r13,r10",
+      "deps": [
+        "0x250:m-240",
+        "0x445:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x445",
+          "instruction": "mov    r13,rbp"
+        },
+        {
+          "pc": "0x250",
+          "instruction": "mov    r13,QWORD PTR [rsp+0x38]"
+        },
+        {
+          "pc": "0x414",
+          "instruction": "mov    r13,QWORD PTR [rbp+0x8]"
+        }
+      ],
+      "errors": []
+    },
+    "0x1dd3:X86_R10": {
+      "pc": "0x1dd3",
+      "location": "X86_R10",
+      "instruction": "add    r13,r10",
+      "deps": [
+        "0x970:m-240",
+        "0x12f4:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x12c2",
+          "instruction": "mov    r10,QWORD PTR [rdx+0x8]"
+        },
+        {
+          "pc": "0x970",
+          "instruction": "mov    r10,QWORD PTR [rsp+0x38]"
+        },
+        {
+          "pc": "0x12f4",
+          "instruction": "mov    r10,rbp"
+        }
+      ],
+      "errors": []
+    },
+    "0x1631:m-240": {
+      "pc": "0x1631",
+      "location": "m-240",
+      "instruction": "mov    r14,QWORD PTR [rsp+0x38]",
+      "deps": [],
+      "definitions": [
+        {
+          "pc": "0x161f",
+          "instruction": "call   1624 <generic_retkprobe_event+0x1624>",
+          "helper": "bpf_probe_read_user",
+          "erases": true
+        }
+      ],
+      "errors": []
+    },
+    "0x2269:X86_RAX": {
+      "pc": "0x2269",
+      "location": "X86_RAX",
+      "instruction": "mov    r14,rax",
+      "deps": [],
+      "definitions": [
+        {
+          "pc": "0x2265",
+          "instruction": "mov    rax,QWORD PTR [rdx+0x8]"
+        }
+      ],
+      "errors": []
+    },
+    "0x22a4:m-296": {
+      "pc": "0x22a4",
+      "location": "m-296",
+      "instruction": "mov    r14,QWORD PTR [rsp]",
+      "deps": [
+        "0x2274:X86_R14",
+        "0x2282:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x2274",
+          "instruction": "mov    QWORD PTR [rsp],r14",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x2282",
+          "instruction": "mov    QWORD PTR [rsp],rax",
+          "offset": -296,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x4360:X86_RAX": {
+      "pc": "0x4360",
+      "location": "X86_RAX",
+      "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+      "deps": [
+        "0x435c:m-296"
+      ],
+      "definitions": [
+        {
+          "pc": "0x435c",
+          "instruction": "mov    rax,QWORD PTR [rsp]"
+        }
+      ],
+      "errors": []
+    },
+    "0x42e4:X86_RAX": {
+      "pc": "0x42e4",
+      "location": "X86_RAX",
+      "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+      "deps": [
+        "0x42df:m-240"
+      ],
+      "definitions": [
+        {
+          "pc": "0x42df",
+          "instruction": "mov    rax,QWORD PTR [rsp+0x38]"
+        }
+      ],
+      "errors": []
+    },
+    "0x4313:X86_RCX": {
+      "pc": "0x4313",
+      "location": "X86_RCX",
+      "instruction": "mov    QWORD PTR [rsp+0x20],rcx",
+      "deps": [],
+      "definitions": [
+        {
+          "pc": "0x430c",
+          "instruction": "mov    rcx,QWORD PTR [rdx+0x8]"
+        }
+      ],
+      "errors": []
+    },
+    "0x44d1:X86_RAX": {
+      "pc": "0x44d1",
+      "location": "X86_RAX",
+      "instruction": "mov    QWORD PTR [rsp],rax",
+      "deps": [
+        "0x44cc:m-240"
+      ],
+      "definitions": [
+        {
+          "pc": "0x44cc",
+          "instruction": "mov    rax,QWORD PTR [rsp+0x38]"
+        }
+      ],
+      "errors": []
+    },
+    "0x44ff:X86_RCX": {
+      "pc": "0x44ff",
+      "location": "X86_RCX",
+      "instruction": "mov    QWORD PTR [rsp],rcx",
+      "deps": [],
+      "definitions": [
+        {
+          "pc": "0x44f8",
+          "instruction": "mov    rcx,QWORD PTR [rdx+0x8]"
+        }
+      ],
+      "errors": []
+    },
+    "0x4543:X86_RBP": {
+      "pc": "0x4543",
+      "location": "X86_RBP",
+      "instruction": "mov    QWORD PTR [rsp],rbp",
+      "deps": [
+        "0x450c:X86_RAX",
+        "0x4516:m-256"
+      ],
+      "definitions": [
+        {
+          "pc": "0x450c",
+          "instruction": "mov    rbp,rax"
+        },
+        {
+          "pc": "0x4516",
+          "instruction": "mov    rbp,QWORD PTR [rsp+0x28]"
+        }
+      ],
+      "errors": []
+    },
+    "0x46a1:X86_RAX": {
+      "pc": "0x46a1",
+      "location": "X86_RAX",
+      "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+      "deps": [
+        "0x469c:m-240"
+      ],
+      "definitions": [
+        {
+          "pc": "0x469c",
+          "instruction": "mov    rax,QWORD PTR [rsp+0x38]"
+        }
+      ],
+      "errors": []
+    },
+    "0x46c5:X86_RCX": {
+      "pc": "0x46c5",
+      "location": "X86_RCX",
+      "instruction": "mov    QWORD PTR [rsp+0x20],rcx",
+      "deps": [],
+      "definitions": [
+        {
+          "pc": "0x46be",
+          "instruction": "mov    rcx,QWORD PTR [rdx+0x8]"
+        }
+      ],
+      "errors": []
+    },
+    "0x470c:X86_RBP": {
+      "pc": "0x470c",
+      "location": "X86_RBP",
+      "instruction": "mov    QWORD PTR [rsp+0x20],rbp",
+      "deps": [
+        "0x46d4:X86_RAX",
+        "0x46de:m-256"
+      ],
+      "definitions": [
+        {
+          "pc": "0x46d4",
+          "instruction": "mov    rbp,rax"
+        },
+        {
+          "pc": "0x46de",
+          "instruction": "mov    rbp,QWORD PTR [rsp+0x28]"
+        }
+      ],
+      "errors": []
+    },
+    "0x445:X86_RBP": {
+      "pc": "0x445",
+      "location": "X86_RBP",
+      "instruction": "mov    r13,rbp",
+      "deps": [
+        "0x41d:X86_R13",
+        "0x425:X86_R8"
+      ],
+      "definitions": [
+        {
+          "pc": "0x425",
+          "instruction": "mov    rbp,r8"
+        },
+        {
+          "pc": "0x41d",
+          "instruction": "mov    rbp,r13"
+        }
+      ],
+      "errors": []
+    },
+    "0x250:m-240": {
+      "pc": "0x250",
+      "location": "m-240",
+      "instruction": "mov    r13,QWORD PTR [rsp+0x38]",
+      "deps": [],
+      "definitions": [
+        {
+          "pc": "0x23b",
+          "instruction": "call   240 <generic_retkprobe_event+0x240>",
+          "helper": "bpf_probe_read_user",
+          "erases": true
+        }
+      ],
+      "errors": []
+    },
+    "0x15c8:m-256": {
+      "pc": "0x15c8",
+      "location": "m-256",
+      "instruction": "mov    r10,QWORD PTR [rsp+0x28]",
+      "deps": [
+        "0x15be:X86_R10"
+      ],
+      "definitions": [
+        {
+          "pc": "0x15c3",
+          "instruction": "call   15c8 <generic_retkprobe_event+0x15c8>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x15be",
+          "instruction": "mov    QWORD PTR [rsp+0x28],r10",
+          "offset": -256,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x970:m-240": {
+      "pc": "0x970",
+      "location": "m-240",
+      "instruction": "mov    r10,QWORD PTR [rsp+0x38]",
+      "deps": [],
+      "definitions": [
+        {
+          "pc": "0x95b",
+          "instruction": "call   960 <generic_retkprobe_event+0x960>",
+          "helper": "bpf_probe_read_user",
+          "erases": true
+        }
+      ],
+      "errors": []
+    },
+    "0x12f4:X86_RBP": {
+      "pc": "0x12f4",
+      "location": "X86_RBP",
+      "instruction": "mov    r10,rbp",
+      "deps": [
+        "0x12cb:X86_R10",
+        "0x12d3:X86_R8"
+      ],
+      "definitions": [
+        {
+          "pc": "0x12cb",
+          "instruction": "mov    rbp,r10"
+        },
+        {
+          "pc": "0x12d3",
+          "instruction": "mov    rbp,r8"
+        }
+      ],
+      "errors": []
+    },
+    "0x2274:X86_R14": {
+      "pc": "0x2274",
+      "location": "X86_R14",
+      "instruction": "mov    QWORD PTR [rsp],r14",
+      "deps": [
+        "0x1631:m-240",
+        "0x2269:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x1631",
+          "instruction": "mov    r14,QWORD PTR [rsp+0x38]"
+        },
+        {
+          "pc": "0x2269",
+          "instruction": "mov    r14,rax"
+        }
+      ],
+      "errors": []
+    },
+    "0x2282:X86_RAX": {
+      "pc": "0x2282",
+      "location": "X86_RAX",
+      "instruction": "mov    QWORD PTR [rsp],rax",
+      "deps": [
+        "0x2278:m-256"
+      ],
+      "definitions": [
+        {
+          "pc": "0x2278",
+          "instruction": "mov    rax,QWORD PTR [rsp+0x28]"
+        }
+      ],
+      "errors": []
+    },
+    "0x435c:m-296": {
+      "pc": "0x435c",
+      "location": "m-296",
+      "instruction": "mov    rax,QWORD PTR [rsp]",
+      "deps": [
+        "0x4322:X86_RAX",
+        "0x4332:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x4332",
+          "instruction": "mov    QWORD PTR [rsp],rax",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x4322",
+          "instruction": "mov    QWORD PTR [rsp],rax",
+          "offset": -296,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x42df:m-240": {
+      "pc": "0x42df",
+      "location": "m-240",
+      "instruction": "mov    rax,QWORD PTR [rsp+0x38]",
+      "deps": [],
+      "definitions": [
+        {
+          "pc": "0x42cd",
+          "instruction": "call   42d2 <generic_retkprobe_event+0x42d2>",
+          "helper": "bpf_probe_read_user",
+          "erases": true
+        }
+      ],
+      "errors": []
+    },
+    "0x44cc:m-240": {
+      "pc": "0x44cc",
+      "location": "m-240",
+      "instruction": "mov    rax,QWORD PTR [rsp+0x38]",
+      "deps": [],
+      "definitions": [
+        {
+          "pc": "0x44ba",
+          "instruction": "call   44bf <generic_retkprobe_event+0x44bf>",
+          "helper": "bpf_probe_read_user",
+          "erases": true
+        }
+      ],
+      "errors": []
+    },
+    "0x450c:X86_RAX": {
+      "pc": "0x450c",
+      "location": "X86_RAX",
+      "instruction": "mov    rbp,rax",
+      "deps": [
+        "0x4508:m-296"
+      ],
+      "definitions": [
+        {
+          "pc": "0x4508",
+          "instruction": "mov    rax,QWORD PTR [rsp]"
+        }
+      ],
+      "errors": []
+    },
+    "0x4516:m-256": {
+      "pc": "0x4516",
+      "location": "m-256",
+      "instruction": "mov    rbp,QWORD PTR [rsp+0x28]",
+      "deps": [
+        "0x4480:X86_RAX",
+        "0x4480:m-256",
+        "0x448e:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x44ba",
+          "instruction": "call   44bf <generic_retkprobe_event+0x44bf>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x448e",
+          "instruction": "mov    QWORD PTR [rsp+0x28],rax",
+          "offset": -256,
+          "width": 8
+        },
+        {
+          "pc": "0x4480",
+          "instruction": "sub    QWORD PTR [rsp+0x28],rax",
+          "offset": -256,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x469c:m-240": {
+      "pc": "0x469c",
+      "location": "m-240",
+      "instruction": "mov    rax,QWORD PTR [rsp+0x38]",
+      "deps": [],
+      "definitions": [
+        {
+          "pc": "0x468a",
+          "instruction": "call   468f <generic_retkprobe_event+0x468f>",
+          "helper": "bpf_probe_read_user",
+          "erases": true
+        }
+      ],
+      "errors": []
+    },
+    "0x46d4:X86_RAX": {
+      "pc": "0x46d4",
+      "location": "X86_RAX",
+      "instruction": "mov    rbp,rax",
+      "deps": [
+        "0x46cf:m-264"
+      ],
+      "definitions": [
+        {
+          "pc": "0x46cf",
+          "instruction": "mov    rax,QWORD PTR [rsp+0x20]"
+        }
+      ],
+      "errors": []
+    },
+    "0x46de:m-256": {
+      "pc": "0x46de",
+      "location": "m-256",
+      "instruction": "mov    rbp,QWORD PTR [rsp+0x28]",
+      "deps": [
+        "0x4650:X86_RBP",
+        "0x4650:m-256",
+        "0x465e:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x468a",
+          "instruction": "call   468f <generic_retkprobe_event+0x468f>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x465e",
+          "instruction": "mov    QWORD PTR [rsp+0x28],rax",
+          "offset": -256,
+          "width": 8
+        },
+        {
+          "pc": "0x4650",
+          "instruction": "sub    QWORD PTR [rsp+0x28],rbp",
+          "offset": -256,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x425:X86_R8": {
+      "pc": "0x425",
+      "location": "X86_R8",
+      "instruction": "mov    rbp,r8",
+      "deps": [
+        "0x212:m-104",
+        "0x24d:X86_R13"
+      ],
+      "definitions": [
+        {
+          "pc": "0x24d",
+          "instruction": "mov    r8,r13"
+        },
+        {
+          "pc": "0x212",
+          "instruction": "mov    r8,QWORD PTR [rsp+0xc0]"
+        }
+      ],
+      "errors": []
+    },
+    "0x41d:X86_R13": {
+      "pc": "0x41d",
+      "location": "X86_R13",
+      "instruction": "mov    rbp,r13",
+      "deps": [
+        "0x250:m-240"
+      ],
+      "definitions": [
+        {
+          "pc": "0x250",
+          "instruction": "mov    r13,QWORD PTR [rsp+0x38]"
+        },
+        {
+          "pc": "0x414",
+          "instruction": "mov    r13,QWORD PTR [rbp+0x8]"
+        }
+      ],
+      "errors": []
+    },
+    "0x15be:X86_R10": {
+      "pc": "0x15be",
+      "location": "X86_R10",
+      "instruction": "mov    QWORD PTR [rsp+0x28],r10",
+      "deps": [
+        "0x970:m-240",
+        "0x12f4:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x12c2",
+          "instruction": "mov    r10,QWORD PTR [rdx+0x8]"
+        },
+        {
+          "pc": "0x970",
+          "instruction": "mov    r10,QWORD PTR [rsp+0x38]"
+        },
+        {
+          "pc": "0x12f4",
+          "instruction": "mov    r10,rbp"
+        }
+      ],
+      "errors": []
+    },
+    "0x12cb:X86_R10": {
+      "pc": "0x12cb",
+      "location": "X86_R10",
+      "instruction": "mov    rbp,r10",
+      "deps": [
+        "0x970:m-240"
+      ],
+      "definitions": [
+        {
+          "pc": "0x12c2",
+          "instruction": "mov    r10,QWORD PTR [rdx+0x8]"
+        },
+        {
+          "pc": "0x970",
+          "instruction": "mov    r10,QWORD PTR [rsp+0x38]"
+        }
+      ],
+      "errors": []
+    },
+    "0x12d3:X86_R8": {
+      "pc": "0x12d3",
+      "location": "X86_R8",
+      "instruction": "mov    rbp,r8",
+      "deps": [
+        "0x4c9:X86_R8",
+        "0x4c9:X86_RBP",
+        "0x96d:X86_R14"
+      ],
+      "definitions": [
+        {
+          "pc": "0x4c9",
+          "instruction": "sub    r8,rbp"
+        },
+        {
+          "pc": "0x61a",
+          "instruction": "xor    r8d,r8d"
+        },
+        {
+          "pc": "0x96d",
+          "instruction": "mov    r8,r14"
+        }
+      ],
+      "errors": []
+    },
+    "0x2278:m-256": {
+      "pc": "0x2278",
+      "location": "m-256",
+      "instruction": "mov    rax,QWORD PTR [rsp+0x28]",
+      "deps": [
+        "0x15fe:X86_R8"
+      ],
+      "definitions": [
+        {
+          "pc": "0x161f",
+          "instruction": "call   1624 <generic_retkprobe_event+0x1624>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x15fe",
+          "instruction": "mov    QWORD PTR [rsp+0x28],r8",
+          "offset": -256,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x4332:X86_RAX": {
+      "pc": "0x4332",
+      "location": "X86_RAX",
+      "instruction": "mov    QWORD PTR [rsp],rax",
+      "deps": [
+        "0x432d:m-256"
+      ],
+      "definitions": [
+        {
+          "pc": "0x432d",
+          "instruction": "mov    rax,QWORD PTR [rsp+0x28]"
+        }
+      ],
+      "errors": []
+    },
+    "0x4322:X86_RAX": {
+      "pc": "0x4322",
+      "location": "X86_RAX",
+      "instruction": "mov    QWORD PTR [rsp],rax",
+      "deps": [
+        "0x431d:m-264"
+      ],
+      "definitions": [
+        {
+          "pc": "0x431d",
+          "instruction": "mov    rax,QWORD PTR [rsp+0x20]"
+        }
+      ],
+      "errors": []
+    },
+    "0x4508:m-296": {
+      "pc": "0x4508",
+      "location": "m-296",
+      "instruction": "mov    rax,QWORD PTR [rsp]",
+      "deps": [
+        "0x44d1:X86_RAX",
+        "0x44ff:X86_RCX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x44d1",
+          "instruction": "mov    QWORD PTR [rsp],rax",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x44ff",
+          "instruction": "mov    QWORD PTR [rsp],rcx",
+          "offset": -296,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x448e:X86_RAX": {
+      "pc": "0x448e",
+      "location": "X86_RAX",
+      "instruction": "mov    QWORD PTR [rsp+0x28],rax",
+      "deps": [],
+      "scalar": "incoming all-path tags"
+    },
+    "0x4480:m-256": {
+      "pc": "0x4480",
+      "location": "m-256",
+      "instruction": "sub    QWORD PTR [rsp+0x28],rax",
+      "deps": [
+        "0x4293:X86_RAX",
+        "0x4293:m-256",
+        "0x42a1:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x42cd",
+          "instruction": "call   42d2 <generic_retkprobe_event+0x42d2>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x42a1",
+          "instruction": "mov    QWORD PTR [rsp+0x28],rax",
+          "offset": -256,
+          "width": 8
+        },
+        {
+          "pc": "0x4293",
+          "instruction": "sub    QWORD PTR [rsp+0x28],rax",
+          "offset": -256,
+          "width": 8
+        },
+        {
+          "pc": "0x440b",
+          "instruction": "call   4410 <generic_retkprobe_event+0x4410>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        }
+      ],
+      "errors": []
+    },
+    "0x4480:X86_RAX": {
+      "pc": "0x4480",
+      "location": "X86_RAX",
+      "instruction": "sub    QWORD PTR [rsp+0x28],rax",
+      "deps": [
+        "0x447c:m-296"
+      ],
+      "definitions": [
+        {
+          "pc": "0x447c",
+          "instruction": "mov    rax,QWORD PTR [rsp]"
+        }
+      ],
+      "errors": []
+    },
+    "0x46cf:m-264": {
+      "pc": "0x46cf",
+      "location": "m-264",
+      "instruction": "mov    rax,QWORD PTR [rsp+0x20]",
+      "deps": [
+        "0x46a1:X86_RAX",
+        "0x46c5:X86_RCX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x46a1",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x46c5",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rcx",
+          "offset": -264,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x465e:X86_RAX": {
+      "pc": "0x465e",
+      "location": "X86_RAX",
+      "instruction": "mov    QWORD PTR [rsp+0x28],rax",
+      "deps": [],
+      "scalar": "incoming all-path tags"
+    },
+    "0x4650:m-256": {
+      "pc": "0x4650",
+      "location": "m-256",
+      "instruction": "sub    QWORD PTR [rsp+0x28],rbp",
+      "deps": [
+        "0x4480:X86_RAX",
+        "0x4480:m-256",
+        "0x448e:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x44ba",
+          "instruction": "call   44bf <generic_retkprobe_event+0x44bf>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x448e",
+          "instruction": "mov    QWORD PTR [rsp+0x28],rax",
+          "offset": -256,
+          "width": 8
+        },
+        {
+          "pc": "0x4480",
+          "instruction": "sub    QWORD PTR [rsp+0x28],rax",
+          "offset": -256,
+          "width": 8
+        },
+        {
+          "pc": "0x45e2",
+          "instruction": "call   45e7 <generic_retkprobe_event+0x45e7>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        }
+      ],
+      "errors": []
+    },
+    "0x4650:X86_RBP": {
+      "pc": "0x4650",
+      "location": "X86_RBP",
+      "instruction": "sub    QWORD PTR [rsp+0x28],rbp",
+      "deps": [
+        "0x450c:X86_RAX",
+        "0x4516:m-256"
+      ],
+      "definitions": [
+        {
+          "pc": "0x450c",
+          "instruction": "mov    rbp,rax"
+        },
+        {
+          "pc": "0x4516",
+          "instruction": "mov    rbp,QWORD PTR [rsp+0x28]"
+        }
+      ],
+      "errors": []
+    },
+    "0x24d:X86_R13": {
+      "pc": "0x24d",
+      "location": "X86_R13",
+      "instruction": "mov    r8,r13",
+      "deps": [
+        "0x238:X86_R8"
+      ],
+      "definitions": [
+        {
+          "pc": "0x238",
+          "instruction": "mov    r13,r8"
+        }
+      ],
+      "errors": []
+    },
+    "0x212:m-104": {
+      "pc": "0x212",
+      "location": "m-104",
+      "instruction": "mov    r8,QWORD PTR [rsp+0xc0]",
+      "deps": [
+        "0x18:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x2e31",
+          "instruction": "call   2e36 <generic_retkprobe_event+0x2e36>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x18",
+          "instruction": "mov    QWORD PTR [rsp+0xc0],rax",
+          "offset": -104,
+          "width": 8
+        },
+        {
+          "pc": "0x8a0",
+          "instruction": "call   8a5 <generic_retkprobe_event+0x8a5>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x1f53",
+          "instruction": "call   1f58 <generic_retkprobe_event+0x1f58>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2dcd",
+          "instruction": "call   2dd2 <generic_retkprobe_event+0x2dd2>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2dff",
+          "instruction": "call   2e04 <generic_retkprobe_event+0x2e04>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x27b3",
+          "instruction": "call   27b8 <generic_retkprobe_event+0x27b8>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x1d75",
+          "instruction": "call   1d7a <generic_retkprobe_event+0x1d7a>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x129e",
+          "instruction": "call   12a3 <generic_retkprobe_event+0x12a3>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x311a",
+          "instruction": "call   311f <generic_retkprobe_event+0x311f>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x1bef",
+          "instruction": "call   1bf4 <generic_retkprobe_event+0x1bf4>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x1755",
+          "instruction": "call   175a <generic_retkprobe_event+0x175a>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x1ae3",
+          "instruction": "call   1ae8 <generic_retkprobe_event+0x1ae8>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x34fb",
+          "instruction": "call   3500 <generic_retkprobe_event+0x3500>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x34e8",
+          "instruction": "call   34ed <generic_retkprobe_event+0x34ed>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3d23",
+          "instruction": "call   3d28 <generic_retkprobe_event+0x3d28>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x117c",
+          "instruction": "call   1181 <generic_retkprobe_event+0x1181>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xdc9",
+          "instruction": "call   dce <generic_retkprobe_event+0xdce>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xd04",
+          "instruction": "call   d09 <generic_retkprobe_event+0xd09>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xcd2",
+          "instruction": "call   cd7 <generic_retkprobe_event+0xcd7>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xc61",
+          "instruction": "call   c66 <generic_retkprobe_event+0xc66>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xb85",
+          "instruction": "call   b8a <generic_retkprobe_event+0xb8a>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x373",
+          "instruction": "call   378 <generic_retkprobe_event+0x378>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xa86",
+          "instruction": "call   a8b <generic_retkprobe_event+0xa8b>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x882",
+          "instruction": "call   887 <generic_retkprobe_event+0x887>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xaf3",
+          "instruction": "call   af8 <generic_retkprobe_event+0xaf8>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xb43",
+          "instruction": "call   b48 <generic_retkprobe_event+0xb48>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xbb6",
+          "instruction": "call   bbb <generic_retkprobe_event+0xbbb>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xc93",
+          "instruction": "call   c98 <generic_retkprobe_event+0xc98>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xf05",
+          "instruction": "call   f0a <generic_retkprobe_event+0xf0a>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xe37",
+          "instruction": "call   e3c <generic_retkprobe_event+0xe3c>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xe1b",
+          "instruction": "call   e20 <generic_retkprobe_event+0xe20>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xfdd",
+          "instruction": "call   fe2 <generic_retkprobe_event+0xfe2>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xe7f",
+          "instruction": "call   e84 <generic_retkprobe_event+0xe84>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0xd4e",
+          "instruction": "call   d53 <generic_retkprobe_event+0xd53>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x1d14",
+          "instruction": "call   1d19 <generic_retkprobe_event+0x1d19>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x18be",
+          "instruction": "call   18c3 <generic_retkprobe_event+0x18c3>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x282e",
+          "instruction": "call   2833 <generic_retkprobe_event+0x2833>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3377",
+          "instruction": "call   337c <generic_retkprobe_event+0x337c>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3221",
+          "instruction": "call   3226 <generic_retkprobe_event+0x3226>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x39c4",
+          "instruction": "call   39c9 <generic_retkprobe_event+0x39c9>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3bee",
+          "instruction": "call   3bf3 <generic_retkprobe_event+0x3bf3>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3c82",
+          "instruction": "call   3c87 <generic_retkprobe_event+0x3c87>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x30ad",
+          "instruction": "call   30b2 <generic_retkprobe_event+0x30b2>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2392",
+          "instruction": "call   2397 <generic_retkprobe_event+0x2397>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x304d",
+          "instruction": "call   3052 <generic_retkprobe_event+0x3052>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x14e5",
+          "instruction": "call   14ea <generic_retkprobe_event+0x14ea>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x21d0",
+          "instruction": "call   21d5 <generic_retkprobe_event+0x21d5>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3171",
+          "instruction": "call   3176 <generic_retkprobe_event+0x3176>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2f6b",
+          "instruction": "call   2f70 <generic_retkprobe_event+0x2f70>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2f29",
+          "instruction": "call   2f2e <generic_retkprobe_event+0x2f2e>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2ef2",
+          "instruction": "call   2ef7 <generic_retkprobe_event+0x2ef7>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x1f67",
+          "instruction": "call   1f6c <generic_retkprobe_event+0x1f6c>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x1f3f",
+          "instruction": "call   1f44 <generic_retkprobe_event+0x1f44>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2d08",
+          "instruction": "call   2d0d <generic_retkprobe_event+0x2d0d>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2d3d",
+          "instruction": "call   2d42 <generic_retkprobe_event+0x2d42>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x1f12",
+          "instruction": "call   1f17 <generic_retkprobe_event+0x1f17>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x293b",
+          "instruction": "call   2940 <generic_retkprobe_event+0x2940>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2c0a",
+          "instruction": "call   2c0f <generic_retkprobe_event+0x2c0f>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2a79",
+          "instruction": "call   2a7e <generic_retkprobe_event+0x2a7e>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x1f2b",
+          "instruction": "call   1f30 <generic_retkprobe_event+0x1f30>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x29e3",
+          "instruction": "call   29e8 <generic_retkprobe_event+0x29e8>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2a15",
+          "instruction": "call   2a1a <generic_retkprobe_event+0x2a1a>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2a47",
+          "instruction": "call   2a4c <generic_retkprobe_event+0x2a4c>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2aab",
+          "instruction": "call   2ab0 <generic_retkprobe_event+0x2ab0>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2add",
+          "instruction": "call   2ae2 <generic_retkprobe_event+0x2ae2>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2b0f",
+          "instruction": "call   2b14 <generic_retkprobe_event+0x2b14>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2b4f",
+          "instruction": "call   2b54 <generic_retkprobe_event+0x2b54>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2bca",
+          "instruction": "call   2bcf <generic_retkprobe_event+0x2bcf>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2c3f",
+          "instruction": "call   2c44 <generic_retkprobe_event+0x2c44>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2c74",
+          "instruction": "call   2c79 <generic_retkprobe_event+0x2c79>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x214e",
+          "instruction": "call   2153 <generic_retkprobe_event+0x2153>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3efe",
+          "instruction": "call   3f03 <generic_retkprobe_event+0x3f03>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3b52",
+          "instruction": "call   3b57 <generic_retkprobe_event+0x3b57>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x35d1",
+          "instruction": "call   35d6 <generic_retkprobe_event+0x35d6>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2f92",
+          "instruction": "call   2f97 <generic_retkprobe_event+0x2f97>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x359d",
+          "instruction": "call   35a2 <generic_retkprobe_event+0x35a2>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3607",
+          "instruction": "call   360c <generic_retkprobe_event+0x360c>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x363b",
+          "instruction": "call   3640 <generic_retkprobe_event+0x3640>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3670",
+          "instruction": "call   3675 <generic_retkprobe_event+0x3675>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3b66",
+          "instruction": "call   3b6b <generic_retkprobe_event+0x3b6b>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3f31",
+          "instruction": "call   3f36 <generic_retkprobe_event+0x3f36>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3f67",
+          "instruction": "call   3f6c <generic_retkprobe_event+0x3f6c>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2cb4",
+          "instruction": "call   2cb9 <generic_retkprobe_event+0x2cb9>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2e88",
+          "instruction": "call   2e8d <generic_retkprobe_event+0x2e8d>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2d7c",
+          "instruction": "call   2d81 <generic_retkprobe_event+0x2d81>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x15a4",
+          "instruction": "call   15a9 <generic_retkprobe_event+0x15a9>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x190d",
+          "instruction": "call   1912 <generic_retkprobe_event+0x1912>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3802",
+          "instruction": "call   3807 <generic_retkprobe_event+0x3807>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3798",
+          "instruction": "call   379d <generic_retkprobe_event+0x379d>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2fba",
+          "instruction": "call   2fbf <generic_retkprobe_event+0x2fbf>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2611",
+          "instruction": "call   2616 <generic_retkprobe_event+0x2616>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x1d52",
+          "instruction": "call   1d57 <generic_retkprobe_event+0x1d57>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2645",
+          "instruction": "call   264a <generic_retkprobe_event+0x264a>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x267b",
+          "instruction": "call   2680 <generic_retkprobe_event+0x2680>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x26af",
+          "instruction": "call   26b4 <generic_retkprobe_event+0x26b4>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x26e4",
+          "instruction": "call   26e9 <generic_retkprobe_event+0x26e9>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2fa6",
+          "instruction": "call   2fab <generic_retkprobe_event+0x2fab>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x37cb",
+          "instruction": "call   37d0 <generic_retkprobe_event+0x37d0>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x40b2",
+          "instruction": "call   40b7 <generic_retkprobe_event+0x40b7>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3265",
+          "instruction": "call   326a <generic_retkprobe_event+0x326a>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2431",
+          "instruction": "call   2436 <generic_retkprobe_event+0x2436>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x1d27",
+          "instruction": "call   1d2c <generic_retkprobe_event+0x1d2c>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x23c7",
+          "instruction": "call   23cc <generic_retkprobe_event+0x23cc>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x23fc",
+          "instruction": "call   2401 <generic_retkprobe_event+0x2401>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x246c",
+          "instruction": "call   2471 <generic_retkprobe_event+0x2471>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x24af",
+          "instruction": "call   24b4 <generic_retkprobe_event+0x24b4>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x2503",
+          "instruction": "call   2508 <generic_retkprobe_event+0x2508>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3a33",
+          "instruction": "call   3a38 <generic_retkprobe_event+0x3a38>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3a6c",
+          "instruction": "call   3a71 <generic_retkprobe_event+0x3a71>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3876",
+          "instruction": "call   387b <generic_retkprobe_event+0x387b>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3956",
+          "instruction": "call   395b <generic_retkprobe_event+0x395b>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x4034",
+          "instruction": "call   4039 <generic_retkprobe_event+0x4039>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x410e",
+          "instruction": "call   4113 <generic_retkprobe_event+0x4113>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x3b0f",
+          "instruction": "call   3b14 <generic_retkprobe_event+0x3b14>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x4168",
+          "instruction": "call   416d <generic_retkprobe_event+0x416d>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        }
+      ],
+      "errors": []
+    },
+    "0x4c9:X86_R8": {
+      "pc": "0x4c9",
+      "location": "X86_R8",
+      "instruction": "sub    r8,rbp",
+      "deps": [
+        "0x212:m-104",
+        "0x24d:X86_R13",
+        "0x60e:X86_R14"
+      ],
+      "definitions": [
+        {
+          "pc": "0x24d",
+          "instruction": "mov    r8,r13"
+        },
+        {
+          "pc": "0x212",
+          "instruction": "mov    r8,QWORD PTR [rsp+0xc0]"
+        },
+        {
+          "pc": "0x60e",
+          "instruction": "mov    r8,r14"
+        }
+      ],
+      "errors": []
+    },
+    "0x4c9:X86_RBP": {
+      "pc": "0x4c9",
+      "location": "X86_RBP",
+      "instruction": "sub    r8,rbp",
+      "deps": [
+        "0x41d:X86_R13",
+        "0x425:X86_R8"
+      ],
+      "definitions": [
+        {
+          "pc": "0x425",
+          "instruction": "mov    rbp,r8"
+        },
+        {
+          "pc": "0x41d",
+          "instruction": "mov    rbp,r13"
+        }
+      ],
+      "errors": []
+    },
+    "0x96d:X86_R14": {
+      "pc": "0x96d",
+      "location": "X86_R14",
+      "instruction": "mov    r8,r14",
+      "deps": [
+        "0x958:X86_R8"
+      ],
+      "definitions": [
+        {
+          "pc": "0x958",
+          "instruction": "mov    r14,r8"
+        }
+      ],
+      "errors": []
+    },
+    "0x15fe:X86_R8": {
+      "pc": "0x15fe",
+      "location": "X86_R8",
+      "instruction": "mov    QWORD PTR [rsp+0x28],r8",
+      "deps": [
+        "0x1381:X86_R8",
+        "0x1381:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x1381",
+          "instruction": "sub    r8,rbp"
+        },
+        {
+          "pc": "0x15e9",
+          "instruction": "xor    r8d,r8d"
+        }
+      ],
+      "errors": []
+    },
+    "0x432d:m-256": {
+      "pc": "0x432d",
+      "location": "m-256",
+      "instruction": "mov    rax,QWORD PTR [rsp+0x28]",
+      "deps": [
+        "0x4293:X86_RAX",
+        "0x4293:m-256",
+        "0x42a1:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x42cd",
+          "instruction": "call   42d2 <generic_retkprobe_event+0x42d2>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x42a1",
+          "instruction": "mov    QWORD PTR [rsp+0x28],rax",
+          "offset": -256,
+          "width": 8
+        },
+        {
+          "pc": "0x4293",
+          "instruction": "sub    QWORD PTR [rsp+0x28],rax",
+          "offset": -256,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x431d:m-264": {
+      "pc": "0x431d",
+      "location": "m-264",
+      "instruction": "mov    rax,QWORD PTR [rsp+0x20]",
+      "deps": [
+        "0x42e4:X86_RAX",
+        "0x4313:X86_RCX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x42e4",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rax",
+          "offset": -264,
+          "width": 8
+        },
+        {
+          "pc": "0x4313",
+          "instruction": "mov    QWORD PTR [rsp+0x20],rcx",
+          "offset": -264,
+          "width": 8
+        }
+      ],
+      "errors": []
+    },
+    "0x42a1:X86_RAX": {
+      "pc": "0x42a1",
+      "location": "X86_RAX",
+      "instruction": "mov    QWORD PTR [rsp+0x28],rax",
+      "deps": [],
+      "scalar": "incoming all-path tags"
+    },
+    "0x4293:m-256": {
+      "pc": "0x4293",
+      "location": "m-256",
+      "instruction": "sub    QWORD PTR [rsp+0x28],rax",
+      "deps": [
+        "0x15fe:X86_R8"
+      ],
+      "definitions": [
+        {
+          "pc": "0x161f",
+          "instruction": "call   1624 <generic_retkprobe_event+0x1624>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        },
+        {
+          "pc": "0x15fe",
+          "instruction": "mov    QWORD PTR [rsp+0x28],r8",
+          "offset": -256,
+          "width": 8
+        },
+        {
+          "pc": "0x355b",
+          "instruction": "call   3560 <generic_retkprobe_event+0x3560>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        }
+      ],
+      "errors": []
+    },
+    "0x4293:X86_RAX": {
+      "pc": "0x4293",
+      "location": "X86_RAX",
+      "instruction": "sub    QWORD PTR [rsp+0x28],rax",
+      "deps": [
+        "0x428f:m-296"
+      ],
+      "definitions": [
+        {
+          "pc": "0x428f",
+          "instruction": "mov    rax,QWORD PTR [rsp]"
+        }
+      ],
+      "errors": []
+    },
+    "0x447c:m-296": {
+      "pc": "0x447c",
+      "location": "m-296",
+      "instruction": "mov    rax,QWORD PTR [rsp]",
+      "deps": [
+        "0x4322:X86_RAX",
+        "0x4332:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x4332",
+          "instruction": "mov    QWORD PTR [rsp],rax",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x4322",
+          "instruction": "mov    QWORD PTR [rsp],rax",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x440b",
+          "instruction": "call   4410 <generic_retkprobe_event+0x4410>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        }
+      ],
+      "errors": []
+    },
+    "0x238:X86_R8": {
+      "pc": "0x238",
+      "location": "X86_R8",
+      "instruction": "mov    r13,r8",
+      "deps": [
+        "0x212:m-104"
+      ],
+      "definitions": [
+        {
+          "pc": "0x212",
+          "instruction": "mov    r8,QWORD PTR [rsp+0xc0]"
+        }
+      ],
+      "errors": []
+    },
+    "0x18:X86_RAX": {
+      "pc": "0x18",
+      "location": "X86_RAX",
+      "instruction": "mov    QWORD PTR [rsp+0xc0],rax",
+      "deps": [],
+      "scalar": "incoming all-path tags"
+    },
+    "0x60e:X86_R14": {
+      "pc": "0x60e",
+      "location": "X86_R14",
+      "instruction": "mov    r8,r14",
+      "deps": [
+        "0x5f9:X86_R8"
+      ],
+      "definitions": [
+        {
+          "pc": "0x5f9",
+          "instruction": "mov    r14,r8"
+        }
+      ],
+      "errors": []
+    },
+    "0x958:X86_R8": {
+      "pc": "0x958",
+      "location": "X86_R8",
+      "instruction": "mov    r14,r8",
+      "deps": [
+        "0x4c9:X86_R8",
+        "0x4c9:X86_RBP"
+      ],
+      "definitions": [
+        {
+          "pc": "0x4c9",
+          "instruction": "sub    r8,rbp"
+        },
+        {
+          "pc": "0x61a",
+          "instruction": "xor    r8d,r8d"
+        }
+      ],
+      "errors": []
+    },
+    "0x1381:X86_R8": {
+      "pc": "0x1381",
+      "location": "X86_R8",
+      "instruction": "sub    r8,rbp",
+      "deps": [
+        "0x4c9:X86_R8",
+        "0x4c9:X86_RBP",
+        "0x96d:X86_R14",
+        "0x15da:X86_R14"
+      ],
+      "definitions": [
+        {
+          "pc": "0x15da",
+          "instruction": "mov    r8,r14"
+        },
+        {
+          "pc": "0x4c9",
+          "instruction": "sub    r8,rbp"
+        },
+        {
+          "pc": "0x61a",
+          "instruction": "xor    r8d,r8d"
+        },
+        {
+          "pc": "0x96d",
+          "instruction": "mov    r8,r14"
+        }
+      ],
+      "errors": []
+    },
+    "0x1381:X86_RBP": {
+      "pc": "0x1381",
+      "location": "X86_RBP",
+      "instruction": "sub    r8,rbp",
+      "deps": [
+        "0x12cb:X86_R10",
+        "0x12d3:X86_R8"
+      ],
+      "definitions": [
+        {
+          "pc": "0x12cb",
+          "instruction": "mov    rbp,r10"
+        },
+        {
+          "pc": "0x12d3",
+          "instruction": "mov    rbp,r8"
+        }
+      ],
+      "errors": []
+    },
+    "0x428f:m-296": {
+      "pc": "0x428f",
+      "location": "m-296",
+      "instruction": "mov    rax,QWORD PTR [rsp]",
+      "deps": [
+        "0x2274:X86_R14",
+        "0x2282:X86_RAX"
+      ],
+      "definitions": [
+        {
+          "pc": "0x2274",
+          "instruction": "mov    QWORD PTR [rsp],r14",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x2282",
+          "instruction": "mov    QWORD PTR [rsp],rax",
+          "offset": -296,
+          "width": 8
+        },
+        {
+          "pc": "0x355b",
+          "instruction": "call   3560 <generic_retkprobe_event+0x3560>",
+          "helper": "bpf_probe_read_user",
+          "erases": false
+        }
+      ],
+      "errors": []
+    },
+    "0x5f9:X86_R8": {
+      "pc": "0x5f9",
+      "location": "X86_R8",
+      "instruction": "mov    r14,r8",
+      "deps": [
+        "0x212:m-104",
+        "0x24d:X86_R13"
+      ],
+      "definitions": [
+        {
+          "pc": "0x24d",
+          "instruction": "mov    r8,r13"
+        },
+        {
+          "pc": "0x212",
+          "instruction": "mov    r8,QWORD PTR [rsp+0xc0]"
+        }
+      ],
+      "errors": []
+    },
+    "0x15da:X86_R14": {
+      "pc": "0x15da",
+      "location": "X86_R14",
+      "instruction": "mov    r8,r14",
+      "deps": [
+        "0x15bb:X86_R8"
+      ],
+      "definitions": [
+        {
+          "pc": "0x15bb",
+          "instruction": "mov    r14,r8"
+        }
+      ],
+      "errors": []
+    },
+    "0x15bb:X86_R8": {
+      "pc": "0x15bb",
+      "location": "X86_R8",
+      "instruction": "mov    r14,r8",
+      "deps": [
+        "0x4c9:X86_R8",
+        "0x4c9:X86_RBP",
+        "0x96d:X86_R14"
+      ],
+      "definitions": [
+        {
+          "pc": "0x4c9",
+          "instruction": "sub    r8,rbp"
+        },
+        {
+          "pc": "0x61a",
+          "instruction": "xor    r8d,r8d"
+        },
+        {
+          "pc": "0x96d",
+          "instruction": "mov    r8,r14"
+        }
+      ],
+      "errors": []
+    }
+  },
+  "candidates": {
+    "0x4284": [
+      "0x4284:X86_R13",
+      "0x4284:X86_R14"
+    ],
+    "0x446f": [
+      "0x446f:X86_R13",
+      "0x446f:m-264"
+    ],
+    "0x4644": [
+      "0x4644:X86_R13",
+      "0x4644:m-296"
+    ],
+    "0x47d5": [
+      "0x47d5:X86_R13",
+      "0x47d5:m-264"
+    ],
+    "0x4466": [
+      "0x4466:m-264"
+    ],
+    "0x4440": [
+      "0x4440:m-264"
+    ],
+    "0x4452": [
+      "0x4452:m-264"
+    ],
+    "0x463b": [
+      "0x463b:m-296"
+    ],
+    "0x4617": [
+      "0x4617:m-296"
+    ],
+    "0x4628": [
+      "0x4628:m-296"
+    ],
+    "0x47cc": [
+      "0x47cc:m-264"
+    ],
+    "0x47a6": [
+      "0x47a6:m-264"
+    ],
+    "0x47b8": [
+      "0x47b8:m-264"
+    ]
+  },
+  "proved": [
+    "0x4284",
+    "0x446f",
+    "0x4644",
+    "0x47d5"
+  ],
+  "proved_comparisons": [],
+  "proved_loads": [],
+  "proved_tests": [],
+  "proved_residual_loads": [
+    "0x4466",
+    "0x4440",
+    "0x4452",
+    "0x463b",
+    "0x4617",
+    "0x4628",
+    "0x47cc",
+    "0x47a6",
+    "0x47b8"
+  ],
+  "pending": 0
+}
