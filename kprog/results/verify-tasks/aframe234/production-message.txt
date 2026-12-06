@@ -1,0 +1,7 @@
+Co-locate aggregate register storage across native-region boundaries
+
+Restore scalar boundary compaction candidates a25239a035, dbc2b2d1cd and b2396b6cd9. Embed layout-compatible eight-byte aggregate slots, following zero-offset projections and address-only PHI/select cycles whose complete use graphs retain ordinary bounded accesses. Preserve escaping, atomic, volatile and over-aligned storage.
+
+Design: kprog/docs/design.md says "用 eBPF C 写一个目标 ISA 的忠实解释器" and "交给 stock eBPF verifier 做它平常那套安全分析". These changes preserve native program byte representation and caller-visible writes during IR lowering. Existing subprogram metadata transfer remains in place.
+
+Validation: 23 fixtures, 65536 inputs each, agree before/after at O0 and O2, with LLVM verification. Changed retained-input frame measurement is recorded in the aframe234 receipt; no target bytecode load occurs before rounded chains fit 512 B.

@@ -1,0 +1,8 @@
+{
+  "stage": "initial semantic fixtures",
+  "returncode": 1,
+  "assertion": "aggregate embedding expected, observed 0 objects",
+  "cause": "new aggregate fixture lacked an explicit data layout; default i64 ABI alignment did not match its explicit align 8",
+  "correction": "fixture target data layout declares i64:64",
+  "subsequent_result": "23 fixtures pass with 65536 inputs at O0 and O2"
+}
