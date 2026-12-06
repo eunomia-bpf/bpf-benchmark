@@ -1,0 +1,5 @@
+Reassociate arm64 one-hot mask tests with exact native flags
+
+Design: kprog/docs/design.md states "native code: a once-verified, faithful ISA interpreter" and "rejects via its ordinary abstract-interpretation analysis." Restore candidate be19082bf0 on current master. Reassociate one-hot variable-shift TST to a constant-mask right shift, retaining every register operation and exact NZCV bits. Exclude extra control-flow entries into the straight-line sequence.
+
+Measured input: atetframe158 histogram B169711 has 335 visits near P0x57c-0x598. Generated-C tests cover every shift residue, high sign bits, zero masks and extra entries. Preserve the stock checker and native P.
