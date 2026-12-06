@@ -51,25 +51,7 @@ theorem numeric_width (le : CC.TempEnv) :
       le.get ___a64_l_width__1 := by
   unfold Arm64CiliumCallerMOVSTPSecondOffsetNumeric.finalEnv Arm64CiliumCallerMOVSTPSecondOffsetNumeric.resultEnv
     Arm64CiliumCallerMOVSTPSecondOffset.resultEnv
-  rw [CC.PTree.gso ___a64_mwg_off__1 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso ___a64_mwg_off__1 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso ___a64_mbo_result__9 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso ___kprog_a64_mbo_result__9 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso ___kprog_a64_mbo_base__9 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso _t'540 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso ___kprog_a64_mbo_has_index__9 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso _t'539 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso ___kprog_a64_mbo_prepost__9 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso _t'538 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso _t'537 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso ___kprog_a64_mbo_index__9 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso ___kprog_a64_mbo_imm__9 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso ___a64_mbo_index__9 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso ___a64_mbo_imm__9 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso ___a64_mbo_isrc__9 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso _t'528 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso ___a64_mbo_has_index__9 ___a64_l_width__1 _ _ (by decide +kernel),
-    CC.PTree.gso _t'527 ___a64_l_width__1 _ _ (by decide +kernel)]
+  repeat rw [CC.PTree.gso _ ___a64_l_width__1 _ _ (by decide +kernel)]
 
 theorem reader_width {m : CC.Mem} (wordCells : Cells false m) (tagCells : Cells true m)
     (le : CC.TempEnv) (value : BitVec 64) :
