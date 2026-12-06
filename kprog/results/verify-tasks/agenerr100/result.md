@@ -1,9 +1,7 @@
-Production candidates (not landed):
-82587624d4821281bc03867e37bb46f57917ef4a — Normalize arm64 saved scalar tags with unsigned arithmetic (restored saved candidate).
-084ceb697689f87d41c30c74a6cc2134ac76c09e — Compose arm64 byte-copy iterators with existing regions.
-Tracee named cohort 2/3 -> 2/3 retained; post-xKDiTz 0/1 -> 0/1 retained. New B has no verdict yet.
-Collected and analyzed the existing diagnostic; no second capture or ordinary load of retained B. Static checks: 38 bounded byte-copy regions including P0x4b7c; native fallback equals prior full plan; entering zero edge is not structured.
-Running: generation driver PID 639508; pipeline PID 644086; HTTP transfer server PID 643025 on port 34545. Estimated pipeline completion 07:05Z on 2026-12-06, subject to generation and guest completion. Worktree /var/tmp/kprog-worktrees/kprog-agenerr100 created about 06:43Z, expires by 09:43Z.
-Expected outputs: /workspaces/kprog-raw/agenerr100/generate.done, candidate/*/gen.json, records.json, jobs.json, agenerr100-000-result.tar.gz, pipeline.done or pipeline.error, finalize.done or finalize.error. Logs: generate.log, pipeline.log; Spark /home/yunwei37/kprog-verify/agenerr100/run.log once relay agenerr100-1.sh starts it.
-Next: Read pipeline.done/error and finalize.done/error first. The pipeline compares only post-xKDiTz with bsame.py, honors vindex claim 0/1/3, and performs one changed-B load in a 16 GiB Spark guest outside the generation memory limit. It records verdicts, lands on a named gain, otherwise saves and drops the worktree, then commits the final receipt. If it stops, continue only the failed step from records.json; never repeat a retained load. Check land.log or drop.log and receipt-commit.log before further actions. Stop the task's HTTP server after collection if the pipeline did not do so. No other request is in scope.
-Blocker: generation output pending; the session ends with the detached pipeline carrying the remaining steps.
+Candidate 084ceb697689f87d41c30c74a6cc2134ac76c09e — Compose arm64 byte-copy iterators with existing regions.
+saved/dropped candidate; saved /workspaces/kprog-raw/worktrees-saved/kprog-agenerr100-20261206T065422Z
+Tracee named cohort 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
+Plan checks: 38 bounded byte-copy regions, native fallback matches the prior complete plan, and an entering zero edge is not structured.
+B refused; processed=16777217; first refusal=B26398.
+Next: Restore saved production 084ceb697689f87d41c30c74a6cc2134ac76c09e; inspect B26398 and its DWARF/native location for post-xKDiTz at processed=16777217. Preserve this indexed verdict; generate and first-load only a changed B.
+Blockers: none.
