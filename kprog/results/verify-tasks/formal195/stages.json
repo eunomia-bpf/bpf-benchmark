@@ -1,0 +1,93 @@
+{
+  "source_commit": "8f263e42aa6b45f8e3db6477c8538923b3a260bc",
+  "initial": {
+    "diagnostics": [
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateCall.lean:114:33: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateCall.lean:150:16: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64UaddlvHigh.lean:20:116: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64UaddlvHigh.lean:18:8: Not a definitional equality: the left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64UaddlvHigh.lean:96:34: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64MovKeepSuffix.lean:132:2: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64CntHigh.lean:20:116: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64CntHigh.lean:18:8: Not a definitional equality: the left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CntHigh.lean:96:34: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataSelect.lean:68:100: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataSelect.lean:144:4: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataSelect.lean:144:4: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataSelect.lean:144:4: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataSelect.lean:144:4: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CntVectorWrite.lean:67:8: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextTag.lean:33:99: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextRead.lean:33:77: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextRead.lean:86:2: Type mismatch: After simplification, term",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean:36:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean:77:14: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean:81:131: Tactic `assumption` failed",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextImmediate.lean:36:48: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextImmediate.lean:117:66: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextImmediate.lean:117:66: Tactic `rfl` failed: The left-hand side"
+    ],
+    "modules": {
+      "KProgFormal/ClightRefinement/Arm64MovImmediateCall": 2,
+      "KProgFormal/ClightRefinement/Arm64UaddlvHigh": 3,
+      "KProgFormal/ClightRefinement/Arm64MovKeepSuffix": 1,
+      "KProgFormal/ClightRefinement/Arm64CntHigh": 3,
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataSelect": 5,
+      "KProgFormal/ClightRefinement/Arm64CntVectorWrite": 1,
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextTag": 1,
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextRead": 2,
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard": 3,
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextImmediate": 3
+    }
+  },
+  "focused": {
+    "mov-call": 0,
+    "mov-keep": 0,
+    "reduction-high": 0,
+    "caller-next": 0,
+    "writer-guard": 0,
+    "vector-dispatch": 0
+  },
+  "full_check": {
+    "exit": 2,
+    "diagnostics": [
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateView.lean:53:16: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateView.lean:73:16: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CntPath.lean:27:4: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CntPath.lean:37:4: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "error: KProgFormal/ClightRefinement/Arm64CntPath.lean:126:44: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataPointer.lean:141:2: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextSequence.lean:98:18: Type mismatch: After simplification, term",
+      "error: KProgFormal/ClightRefinement/Arm64UaddlvVectorWrite.lean:47:8: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerTables.lean:41:26: Unknown constant `Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_9494`",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerTables.lean:40:4: cannot evaluate code because 'sorryAx' uses 'sorry' and/or contains errors",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerTables.lean:45:26: Unknown constant `Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_9492`",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerTables.lean:44:4: cannot evaluate code because 'sorryAx' uses 'sorry' and/or contains errors",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerTables.lean:56:17: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerTables.lean:56:17: Tactic `rfl` failed: The left-hand side"
+    ],
+    "modules": {
+      "KProgFormal/ClightRefinement/Arm64MovImmediateView": 2,
+      "KProgFormal/ClightRefinement/Arm64CntPath": 3,
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataPointer": 1,
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextSequence": 1,
+      "KProgFormal/ClightRefinement/Arm64UaddlvVectorWrite": 1,
+      "KProgFormal/ClightRefinement/Arm64CiliumCallerTables": 6
+    },
+    "first_failure": "error: KProgFormal/ClightRefinement/Arm64MovImmediateView.lean:53:16: Application type mismatch: The argument",
+    "pid": 774821,
+    "state": "completed"
+  },
+  "resources": {
+    "cpus": "16-19",
+    "LEAN_NUM_THREADS": 2,
+    "RUSTUP_HOME": "/usr/local/rustup",
+    "CARGO_HOME": "/usr/local/cargo",
+    "PATH_prefix": "/usr/local/cargo/bin"
+  },
+  "production_lines_changed": 0,
+  "generated_B": 0,
+  "comparisons": 0,
+  "loads": 0,
+  "timing_runs": 0
+}
