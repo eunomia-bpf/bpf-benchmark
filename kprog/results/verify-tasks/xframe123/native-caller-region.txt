@@ -1,0 +1,21 @@
+    1553:	e8 ef 1b 00 00       	call   3147 <filter_file_type+0xbc9>
+    1558:	48 85 c0             	test   %rax,%rax
+    155b:	74 15                	je     1572 <filter_char_buf_equal+0x3e1>
+    155d:	48 89 c7             	mov    %rax,%rdi
+    1560:	4c 89 f6             	mov    %r14,%rsi
+    1563:	e8 ef 1b 00 00       	call   3157 <filter_file_type+0xbd9>
+    1568:	31 c9                	xor    %ecx,%ecx
+    156a:	48 85 c0             	test   %rax,%rax
+    156d:	0f 95 c1             	setne  %cl
+    1570:	eb 02                	jmp    1574 <filter_char_buf_equal+0x3e3>
+    1572:	31 c9                	xor    %ecx,%ecx
+    1574:	48 89 c8             	mov    %rcx,%rax
+    1577:	48 83 c4 08          	add    $0x8,%rsp
+    157b:	5b                   	pop    %rbx
+    157c:	41 5c                	pop    %r12
+    157e:	41 5d                	pop    %r13
+    1580:	41 5e                	pop    %r14
+    1582:	41 5f                	pop    %r15
+    1584:	5d                   	pop    %rbp
+    1585:	c3                   	ret
+    1586:	41 89 c8             	mov    %ecx,%r8d
