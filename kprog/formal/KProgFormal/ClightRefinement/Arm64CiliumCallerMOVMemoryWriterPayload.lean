@@ -15,7 +15,7 @@ private noncomputable def pointerTy : CC.Ty := CC.tptr (CC.tvolatile CC.tulong)
 noncomputable def address : CC.Expr := .Eaddrof
   (.Ederef (.Ebinop .Oadd (.Evar ___a64_stack_payload payloadTy)
     (.Ebinop .Ogt
-      (.Ecast (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_index CC.tulong) CC.tulong)
+      (.Ecast (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_tag_index CC.tulong) CC.tulong)
         (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong) CC.tulong)
       (.Econst_long (CC.Integers.Int64.repr 0) CC.tulong) CC.tint) pointerTy) (CC.tvolatile CC.tulong))
   pointerTy
@@ -111,7 +111,7 @@ theorem nonvolatile (b : CC.Block) : ge.genv_genv.toSenv.block_is_volatile b = f
 
 private theorem arguments_value_at (e : CC.Env) (block : CC.Block)
     (binding : e.get ___a64_stack_payload = some (block,payloadTy)) (le : CC.TempEnv) (before : CC.Mem)
-    (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
+    (index : le.get ___a64_stw_tag_index = some (.Vlong (0#64)))
     (payload : le.get ___a64_stw_payload = some (.Vlong (0#64))) :
     CC.doEvalExprlist ge e le before arguments types =
       some [.Vptr (block) 0,.Vlong (0#64)] := by
@@ -120,7 +120,7 @@ private theorem arguments_value_at (e : CC.Env) (block : CC.Block)
   rfl
 
 theorem arguments_value {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (before : CC.Mem)
-    (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
+    (index : le.get ___a64_stw_tag_index = some (.Vlong (0#64)))
     (payload : le.get ___a64_stw_payload = some (.Vlong (0#64))) :
     CC.doEvalExprlist ge (allocation m).1 le before arguments types =
       some [.Vptr (header.block 1) 0,.Vlong (0#64)] := by
@@ -153,7 +153,7 @@ theorem word_value {m before : CC.Mem} {header : Storage m} {base : BitVec 64}
 /-- This is the imported builtin transition and its actual externalCall
 relation, rather than an InternalRun step or assumed provider outcome. -/
 theorem builtin {m before : CC.Mem} (header : Storage m) (result : Store (before := before) header)
-    (le : CC.TempEnv) (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
+    (le : CC.TempEnv) (index : le.get ___a64_stw_tag_index = some (.Vlong (0#64)))
     (payload : le.get ___a64_stw_payload = some (.Vlong (0#64))) (k : CC.Cont) :
     CC.Step2 ge (.State procedure statement k (allocation m).1 le before) CC.E0
       (.State procedure .Sskip k (allocation m).1 le result.after) := by
@@ -168,7 +168,7 @@ theorem builtin {m before : CC.Mem} (header : Storage m) (result : Store (before
 continuation. All trace composition is E0 and the TempEnv is unchanged. -/
 theorem advance {m before : CC.Mem} (header : Storage m)
     (writable : CC.Mem.validAccess before .Mint64 (header.block 1) 0 .Writable = true) (le : CC.TempEnv)
-    (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
+    (index : le.get ___a64_stw_tag_index = some (.Vlong (0#64)))
     (payload : le.get ___a64_stw_payload = some (.Vlong (0#64))) (k : CC.Cont) :
     ∃ result : Store (before := before) header,
       CC.Star (CC.Step2 ge)
@@ -197,7 +197,7 @@ theorem from_unmaterialize {m supplied : CC.Mem}
     (header : Storage m)
     (word : Arm64CiliumCallerMemoryWriterWord.Store (before := cache.after) header base)
     (writable : CC.Mem.validAccess word.after .Mint64 (header.block 1) 0 .Writable = true)
-    (le : CC.TempEnv) (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
+    (le : CC.TempEnv) (index : le.get ___a64_stw_tag_index = some (.Vlong (0#64)))
     (tag : le.get ___a64_store_tag = some (.Vint (10#32)))
     (stored : le.get ___a64_stw_value = some (.Vlong base)) (k : CC.Cont) :
     ∃ payload : Store (before := word.after) header,
@@ -209,8 +209,8 @@ theorem from_unmaterialize {m supplied : CC.Mem}
           payload.after) := by
   have unmat := Arm64CiliumCallerMOVMemoryWriterUnmaterialize.execute cache header word le tag stored k
   have carried : (Arm64CiliumCallerMOVMemoryWriterUnmaterialize.resultEnv le base).get
-      ___a64_stw_index = some (.Vlong (0#64)) :=
-    (Arm64CiliumCallerMOVMemoryWriterUnmaterialize.temp_frame le base ___a64_stw_index
+      ___a64_stw_tag_index = some (.Vlong (0#64)) :=
+    (Arm64CiliumCallerMOVMemoryWriterUnmaterialize.temp_frame le base ___a64_stw_tag_index
       (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide +kernel)).trans index

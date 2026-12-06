@@ -14,7 +14,7 @@ private noncomputable def pointerTy : CC.Ty := CC.tptr (CC.tvolatile CC.tulong)
 noncomputable def address : CC.Expr := .Eaddrof
   (.Ederef (.Ebinop .Oadd (.Evar ___a64_stack_payload payloadTy)
     (.Ebinop .Ogt
-      (.Ecast (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_index CC.tulong) CC.tulong)
+      (.Ecast (.Ebinop .Oshr (.Ecast (.Etempvar ___a64_stw_tag_index CC.tulong) CC.tulong)
         (.Econst_int (CC.Integers.Int.repr 3) CC.tint) CC.tulong) CC.tulong)
       (.Econst_long (CC.Integers.Int64.repr 0) CC.tulong) CC.tint) pointerTy) (CC.tvolatile CC.tulong))
   pointerTy
@@ -110,7 +110,7 @@ theorem nonvolatile (b : CC.Block) : ge.genv_genv.toSenv.block_is_volatile b = f
 
 private theorem arguments_value_at (e : CC.Env) (block : CC.Block)
     (binding : e.get ___a64_stack_payload = some (block,payloadTy)) (le : CC.TempEnv) (before : CC.Mem)
-    (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
+    (index : le.get ___a64_stw_tag_index = some (.Vlong (0#64)))
     (payload : le.get ___a64_stw_payload = some (.Vlong (0#64))) :
     CC.doEvalExprlist ge e le before arguments types =
       some [.Vptr (block) 0,.Vlong (0#64)] := by
@@ -119,7 +119,7 @@ private theorem arguments_value_at (e : CC.Env) (block : CC.Block)
   rfl
 
 theorem arguments_value {m : CC.Mem} (header : Storage m) (le : CC.TempEnv) (before : CC.Mem)
-    (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
+    (index : le.get ___a64_stw_tag_index = some (.Vlong (0#64)))
     (payload : le.get ___a64_stw_payload = some (.Vlong (0#64))) :
     CC.doEvalExprlist ge (allocation m).1 le before arguments types =
       some [.Vptr (header.block 1) 0,.Vlong (0#64)] := by
@@ -176,7 +176,7 @@ theorem word_value {m before : CC.Mem} {header : Storage m} {base : BitVec 64}
 /-- This is the imported builtin transition and its actual externalCall
 relation, rather than an InternalRun step or assumed provider outcome. -/
 theorem builtin {m before : CC.Mem} (header : Storage m) (result : Store (before := before) header)
-    (le : CC.TempEnv) (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
+    (le : CC.TempEnv) (index : le.get ___a64_stw_tag_index = some (.Vlong (0#64)))
     (payload : le.get ___a64_stw_payload = some (.Vlong (0#64))) (k : CC.Cont) :
     CC.Step2 ge (.State procedure statement k (allocation m).1 le before) CC.E0
       (.State procedure .Sskip k (allocation m).1 le result.after) := by
@@ -191,7 +191,7 @@ theorem builtin {m before : CC.Mem} (header : Storage m) (result : Store (before
 continuation. All trace composition is E0 and the TempEnv is unchanged. -/
 theorem advance {m before : CC.Mem} (header : Storage m)
     (access : before.access = (allocation m).2.access) (le : CC.TempEnv)
-    (index : le.get ___a64_stw_index = some (.Vlong (0#64)))
+    (index : le.get ___a64_stw_tag_index = some (.Vlong (0#64)))
     (payload : le.get ___a64_stw_payload = some (.Vlong (0#64))) (k : CC.Cont) :
     ∃ result : Store (before := before) header,
       CC.Star (CC.Step2 ge)
@@ -215,15 +215,18 @@ theorem incoming_index {m : CC.Mem} (wordCells : Arm64CiliumCallerInitializers.C
     (tagCells : Arm64CiliumCallerInitializers.Cells true m) (le : CC.TempEnv) (base : BitVec 64) :
     (Arm64CiliumCallerMemoryWriterUnmaterialize.resultEnv
       (Arm64CiliumCallerMemoryWriterUnmaterialize.incomingEnv wordCells tagCells le base) base).get
-      ___a64_stw_index = some (.Vlong (0#64)) := by
-  rw [Arm64CiliumCallerMemoryWriterUnmaterialize.temp_frame _ base ___a64_stw_index
+      ___a64_stw_tag_index = some (.Vlong (0#64)) := by
+  rw [Arm64CiliumCallerMemoryWriterUnmaterialize.temp_frame _ base ___a64_stw_tag_index
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel)]
   unfold Arm64CiliumCallerMemoryWriterUnmaterialize.incomingEnv
-  rw [Arm64CiliumCallerMemoryWriterMask.temp_frame _ base ___a64_stw_index
+  rw [Arm64CiliumCallerMemoryWriterMask.temp_frame _ base ___a64_stw_tag_index
     (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)]
-  exact Arm64CiliumCallerMemoryWriterAddress.index_zero _ base
+  unfold Arm64CiliumCallerMemoryWriterAddress.resultEnv
+  rw [CC.PTree.gso ___a64_stw_width ___a64_stw_tag_index _ _ (by decide +kernel),
+    CC.PTree.gss]
+  rfl
 
 /-- Compose the actual174 internal steps with the real payload builtin and
 its loop continuation using Star/E0, preserving both concrete store witnesses. -/
