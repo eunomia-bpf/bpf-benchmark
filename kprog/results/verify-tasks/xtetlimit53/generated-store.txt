@@ -1,0 +1,8 @@
+x86_l_1d30:
+	__x86_inline_bindings.scalar_first=8U;
+	__x86_inline_bindings.scalar_last=9U;
+	__x86_inline_bindings.fixed_stack_sp_known=1U;
+	__x86_inline_bindings.fixed_stack_sp=-280LL;
+	__x86_inline_bindings.scalar_word_known=1U;
+	/* 0x1d30: mov    DWORD PTR [rsp+rbx*1+0x40],eax */
+	X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_RBX, 0), 64ULL);

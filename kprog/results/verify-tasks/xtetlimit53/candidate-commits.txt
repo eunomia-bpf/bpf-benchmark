@@ -1,0 +1,12 @@
+92dcc3c834 Preserve scalar frame words through indexed partial stores
+63dafd64ad Canonicalize source-proven scalar frame words before partial stores
+b8118a179c Exclude non-stack address operands from numeric frame-cell dispatch
+13321c84b6 Select x86 numeric stack cells from finite native loop indices
+42a76a46f1 Propagate exact incoming x86 frame offsets through memory moves
+9367d6e7d4 Preserve full-width x86 tag payloads across frame stores
+4872e5fab3 Store x86 tag metadata in its exact 32-bit payload
+e76885a0e5 Reconstruct x86 derived frame addresses at their reloads
+de785a717b Select scalar word representatives from incoming native addresses
+948d66ed77 Preserve scalar word representatives across partial stack stores
+feed22b137 Specialize saved-cell matching to the requested load width
+d83fa53f59 Preserve the counted-loop candidate for x86 state analysis

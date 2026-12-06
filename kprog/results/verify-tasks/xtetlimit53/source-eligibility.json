@@ -1,0 +1,38 @@
+{
+  "native_instruction": "0x1d30",
+  "initializing_stores": {
+    "-208": "0x163e",
+    "-216": "0x1647"
+  },
+  "full_width_scalar_replacements": [
+    "0x166f",
+    "0x1674"
+  ],
+  "index_values": [
+    0,
+    4,
+    8,
+    12
+  ],
+  "incoming_contexts": 1,
+  "incoming_scalar_words": [
+    -216,
+    -208
+  ],
+  "transfer_rule": "An already scalar complete word stays scalar under a scalar MOV into any subset of its bytes, including an unresolved destination. Tagged or unproven overlapping writes discard the fact. Joins retain only facts present on every incoming path.",
+  "canonicalization_rule": "Every finite indexed destination must fit within a saved complete word with an incoming scalar fact. Missing indices, words, scalar facts or crossing writes exclude canonicalization.",
+  "checks": {
+    "all incoming paths scalar": true,
+    "all four indices eligible": true,
+    "unproven index excluded": true,
+    "missing word excluded": true,
+    "tagged word excluded": true,
+    "missing path fact excluded": true,
+    "out of bounds index excluded": true,
+    "cross word excluded": true
+  },
+  "transfer_checks": {
+    "scalar": true,
+    "tagged": true
+  }
+}
