@@ -1,0 +1,26 @@
+{
+  "37742": {
+    "P": "/* 0x2327: mov    eax,DWORD PTR [r9+r10*1] */",
+    "text": "X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+    "BTF_line": 17769,
+    "rendered_line": 17765
+  },
+  "37761": {
+    "P": "/* 0x21ac: mov    ecx,DWORD PTR [rax+r9*1] */",
+    "text": "if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R9, 0), x86_simm(0ULL))) {",
+    "BTF_line": 16937,
+    "rendered_line": 16933
+  },
+  "37763": {
+    "P": "/* 0x2327: mov    eax,DWORD PTR [r9+r10*1] */",
+    "text": "X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+    "BTF_line": 17769,
+    "rendered_line": 17765
+  },
+  "38039": {
+    "P": "/* 0x232b: cmp    r13d,0x5 */",
+    "text": "__x86_zf = x86_sim_bpf_zero_flag((X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_R13, X86_WIDTH_32, 0) ^ 5ULL));",
+    "BTF_line": 17779,
+    "rendered_line": 17775
+  }
+}

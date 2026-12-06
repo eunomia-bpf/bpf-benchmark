@@ -1,0 +1,156 @@
+{
+  "B": 38040,
+  "source_commit": "ccc2dd349e95626642b35380d7b1d10890d58e71",
+  "B_sha256": "5455b579c2b7df24ce73e4c173a534914cab65df932f262f78778d7bebbd368b",
+  "verdict": "refused",
+  "processed": 16777217,
+  "reason": "processing limit",
+  "frame_bytes": 504,
+  "rounded_frame_bytes": 512,
+  "instruction_bytes": "",
+  "checker_instruction": "38040: (bc) w3 = w3                   ; R3=6",
+  "preceding_checker_instructions": [
+    "38038: (79) r6 = *(u64 *)(r10 -336)   ; R6=6 R10=fp0 fp-336=6",
+    "38039: (bc) w3 = w6                   ; R3=6 R6=6"
+  ],
+  "source_records": [
+    {
+      "B": 37742,
+      "file": "/var/tmp/kprog-tmp/xtetlimit69/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-7a54ddacd3aaa28edf45a31a717101eb3086df9862fe610b61d1c36dcfdda2e6-dhtws78j/generated/trusted_x86.bpf.c",
+      "line": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+      "source_line": 17769,
+      "column": 3
+    },
+    {
+      "B": 37761,
+      "file": "/var/tmp/kprog-tmp/xtetlimit69/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-7a54ddacd3aaa28edf45a31a717101eb3086df9862fe610b61d1c36dcfdda2e6-dhtws78j/generated/trusted_x86.bpf.c",
+      "line": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R9, 0), x86_simm(0ULL))) {",
+      "source_line": 16937,
+      "column": 7
+    },
+    {
+      "B": 37763,
+      "file": "/var/tmp/kprog-tmp/xtetlimit69/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-7a54ddacd3aaa28edf45a31a717101eb3086df9862fe610b61d1c36dcfdda2e6-dhtws78j/generated/trusted_x86.bpf.c",
+      "line": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R9, X86_WIDTH_32, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+      "source_line": 17769,
+      "column": 3
+    },
+    {
+      "B": 38039,
+      "file": "/var/tmp/kprog-tmp/xtetlimit69/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-7a54ddacd3aaa28edf45a31a717101eb3086df9862fe610b61d1c36dcfdda2e6-dhtws78j/generated/trusted_x86.bpf.c",
+      "line": "\t__x86_zf = x86_sim_bpf_zero_flag((X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_R13, X86_WIDTH_32, 0) ^ 5ULL));",
+      "source_line": 17779,
+      "column": 983
+    }
+  ],
+  "instructions": [
+    {
+      "B": 38035,
+      "opcode": "0x26",
+      "dst": 3,
+      "src": 0,
+      "offset": 1,
+      "immediate": 9
+    },
+    {
+      "B": 38036,
+      "opcode": "0xbc",
+      "dst": 2,
+      "src": 1,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 38037,
+      "opcode": "0xbc",
+      "dst": 2,
+      "src": 2,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 38038,
+      "opcode": "0x79",
+      "dst": 6,
+      "src": 10,
+      "offset": -336,
+      "immediate": 0
+    },
+    {
+      "B": 38039,
+      "opcode": "0xbc",
+      "dst": 3,
+      "src": 6,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 38040,
+      "opcode": "0xbc",
+      "dst": 3,
+      "src": 3,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 38041,
+      "opcode": "0xa4",
+      "dst": 3,
+      "src": 0,
+      "offset": 0,
+      "immediate": 5
+    },
+    {
+      "B": 38042,
+      "opcode": "0xbf",
+      "dst": 1,
+      "src": 3,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 38043,
+      "opcode": "0x87",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 38044,
+      "opcode": "0x4f",
+      "dst": 1,
+      "src": 3,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 38045,
+      "opcode": "0x77",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 63
+    },
+    {
+      "B": 38046,
+      "opcode": "0xa7",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 1
+    },
+    {
+      "B": 38047,
+      "opcode": "0x57",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 255
+    }
+  ],
+  "native_P": "0x232b",
+  "native_instruction": "cmp r13d,0x5",
+  "claim": "reserved",
+  "diagnostic_captures_of_this_B": 0
+}

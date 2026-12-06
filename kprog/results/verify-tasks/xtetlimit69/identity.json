@@ -16,24 +16,11 @@
       "refused": 14
     }
   },
-  "new_verdict": "pending",
-  "background_jobs": [
-    {
-      "pid": 543695,
-      "kind": "retained-B diagnostic",
-      "expected_output": "/workspaces/kprog-raw/xtetlimit69/diagnostic/exit",
-      "expected_finish": "2026-12-06T05:45:00Z (estimate)"
-    },
-    {
-      "pid": 546678,
-      "kind": "generation, comparison, claim and first permitted load",
-      "expected_output": "/workspaces/kprog-raw/xtetlimit69/pipeline-end.utc",
-      "expected_finish": "2026-12-06T05:45:00Z (estimate)"
-    }
-  ],
+  "new_verdict": "refused",
+  "background_jobs": [],
   "worktree_created": "2026-12-06T05:29Z",
   "worktree_ttl_deadline": "2026-12-06T08:29Z",
-  "next_step": "Read diagnostic/exit and generation.exit/load-driver.exit. Once diagnostic completes, run python3 /workspaces/kprog-raw/xtetlimit69/diagnostic/analyze.py once (retains histogram.json and gzips full-state.log). Read histogram target states at B36665..36690. The running pipeline already performs bsame, frame check, vindex lookup/claim, one changed-B load only on reserved, and add; do not start another generation or ordinary load. Summarize checker logs with vlog.py. If the named group gains, commit the final evidence in this worktree and wt.sh land xtetlimit69; otherwise commit the evidence, wt.sh drop xtetlimit69, and copy the final receipt to the shared tree with csub/commit.sh.",
+  "next_step": "Restore ccc2dd349e in the next task worktree. Inspect new B38040 / P0x232b (cmp r13d,0x5), a 32-bit register move in zero-flag operand preparation. The current B has its indexed refusal and no diagnostic capture: use retained source and state evidence, then its one diagnostic capture if the differing states are still open. Select a source-equivalent lowering with the 512-byte rounded frame retained; do not ordinarily reload this B or repeat generation to confirm it.",
   "zero_flag_value_cases": 75728,
   "equality_cases": 10004,
   "verification_source": "recorded by load.py in verify-identity.json immediately before a permitted load",
@@ -46,5 +33,35 @@
     "shift": 36692,
     "xor": 36693
   },
-  "worktree_record_commit": "a72b21a28b"
+  "worktree_record_commit": "a72b21a28b",
+  "status": "refused; candidate saved without landing",
+  "after": {
+    "tetragon": {
+      "accepted": 0,
+      "refused": 14
+    }
+  },
+  "diagnostic_captures": 1,
+  "generations": 1,
+  "changed_B_loads": 1,
+  "unchanged_B_loads": 0,
+  "first_refusal_B": 38040,
+  "processed": 16777217,
+  "diagnostic": {
+    "source_commit": "299a72e667",
+    "captured_visits": 884928,
+    "distinct_instructions": 1245,
+    "branch_visits": 1966,
+    "join_visits": 3932,
+    "full_state_gzip_sha256": "969b447895ad8baacaff2d5edc678c2a971ab803ad3c14db98d473d416a8859d"
+  },
+  "candidate_state": "saved and dropped",
+  "worktree_removed": true,
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit69-20261206T053917Z",
+  "record_commits": [
+    "a72b21a28b",
+    "b9ddb196db",
+    "a9db1af5e4",
+    "bc01fb683c"
+  ]
 }
