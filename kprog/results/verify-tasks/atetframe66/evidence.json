@@ -1,0 +1,39 @@
+{
+  "request": "post-BZEDvA",
+  "application": "Tetragon",
+  "predecessor_source": "be073653d8df42ac1fb7c8886fd2bb14694878b0",
+  "predecessor_generation": "error",
+  "predecessor_seconds": 327.9,
+  "predecessor_generate_exit": 1,
+  "predecessor_finish": "exited before comparison or claim",
+  "failure": {
+    "path": "kprog/verifier_shaping.py",
+    "function": "physical_spill_provenance",
+    "line": 5710,
+    "expression": "re.search(r'\\$[rw](\\d+)',line)[1]",
+    "cause": "An immediate spill store has no source register; the accepted event grammar includes STD_imm and STW_imm."
+  },
+  "candidate_source": "06450c92b6992504dd61b8c4acf7409813094fcb",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "checks": 8,
+  "retained_source": "8630d602241f5616ae8f996d7c17a8b1ffee0b62",
+  "retained_verdict": "refused",
+  "new_verdicts": 0,
+  "counts": {
+    "Tetragon_named_before": "0/1",
+    "Tetragon_named_after": "0/1",
+    "Tetragon_frame_group_before": "0/16",
+    "Tetragon_frame_group_after": "0/16"
+  },
+  "pids": {
+    "generate": 215784,
+    "finish": 215785,
+    "server": 215783
+  },
+  "expected_generation_finish": "2026-12-06T01:20:00Z",
+  "worktree": "/var/tmp/kprog-worktrees/kprog-atetframe64",
+  "worktree_created": "2026-12-06T00:48:00Z",
+  "worktree_ttl_deadline": "2026-12-06T03:48:00Z",
+  "raw": "/workspaces/kprog-raw/atetframe66",
+  "recorded": "2026-12-06T01:15:11.405468+00:00"
+}
