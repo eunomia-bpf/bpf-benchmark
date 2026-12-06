@@ -6,11 +6,13 @@ Changed clipped release interval tag resets to a nibble mask over existing relea
 62 focused tests pass, including exhaustive clipped intervals and packed sibling equivalence. The backend fixture emits 2 conditional branches for 2 selected words, versus 4 for their prior predicates.
 
 Named-cohort counts: Tetragon 0/1 -> 0/1; BCC, Cilium, Katran, OTel, Tracee each 0/0 -> 0/0. Full application totals remain with the coordinator census.
-Pipeline state: generation.
+Pipeline state: complete.
+Frame: 600 B; instructions: 221360; direct accesses below fp-512: 133.
+Worktree outcome: drop; landing hash: none.
 
 Raw output: /workspaces/kprog-raw/atetframe217.
-Active processes: generate PID 338706, driver PID 341541.
+Active processes: driver PID 341541.
 Expected completion: within 30 minutes after driver launch. Expected outputs: generate.rc, frame-evidence.json, complete.json; eligible changed B additionally gets candidate-comparisons.json, atetframe217-001-result.tar.gz, load-results.json and diagnostic-summary.json.
 
-Exact next step: Read complete.json (or pipeline.error). The detached driver measures the frame, compares with the retained B, claims only a different B, and captures the full state log during its first load. Read frame-evidence.json, candidate-comparisons.json and diagnostic-summary.json; do not repeat a claim or load.
+Exact next step: Use this measured frame and frame-evidence.json to reduce spills in the P0x598 interval-tag change from baseline e15887d196. Preserve ordered byte reads and packed siblings; this candidate has not been claimed or loaded.
 Blocker: post-BZEDvA has no accepted landed B.
