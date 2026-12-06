@@ -10,7 +10,7 @@ The externalized component is original slot 481 / component 3218910 / storage 11
 
 Acceptance counts for the named Tetragon request: 0/1 before, 0/1 recorded after, one new B pending. The named frame group remains 0/16 recorded acceptances. Other applications have zero generation and zero loads in this task. These are task-cohort counts, not application census totals.
 
-Generation runs from the committed candidate worktree with the 6 GiB limit on generation only. The detached driver compares against the retained atetframe61 B with bsame.py, then claims with vindex. Same or retained B keeps its verdict, busy B is deferred, and reserved changed B receives one Spark1 guest load. The package records source and verifier identities; collection checks member hashes and records the indexed verdict. No timings run.
+Generation runs from the committed candidate worktree with the 6 GiB limit on generation only. The detached driver compares against the retained atetframe61 B with bsame.py, then claims with vindex. Same or retained B keeps its verdict, busy B waits for its owner, and reserved changed B receives one Spark1 guest load. The package records source and verifier identities; collection checks member hashes and records the indexed verdict. No timings run.
 
 Pending jobs: generation PID 208973, finish driver PID 209293, HTTP server PID 209292 (port 19565). Raw outputs are `/workspaces/kprog-raw/atetframe63/`; expected completion about 2026-12-06T01:18Z. Read generate.rc, finish.log, finish.rc and load-results.json. Spark phase is atetframe65-001; detached Spark PIDs appear in the relay response. Worktree `/var/tmp/kprog-worktrees/kprog-atetframe63` was created at 00:50Z and expires by 03:50Z.
 

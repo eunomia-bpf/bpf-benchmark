@@ -1,5 +1,5 @@
 Production changes: none in xframe76; existing xframe75 candidates remain unlanded: 113ab68ea9, 747e8c478e, dc888c90a0, b1980958e8.
-Measured cause: original cells334/321/318/316 have 4/6/8/12 full-width reads; zero-only reads 0/0/0/0; entry-zero joins 2/3/2/2. Removing their entry stores is unsupported by the current single-definition proof.
+Measured cause: original cells334/321/318/316 have 4/6/8/12 full-width reads; zero-only reads 0/0/0/0; entry-zero joins 2/3/2/2. Removing their entry stores needs a proof over several definitions; the current proof covers single definitions.
 Focused predecessor frame 808 -> 800 B; rounded chain 832 -> 800 B. Full b1980958e8 frame pending.
 Tetragon named 0/33 -> 0/33; retained application 68/116 -> 68/116.
 Tracee named 0/19 -> 0/19; retained application 132/165 -> 132/165.
