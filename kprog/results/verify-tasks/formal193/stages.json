@@ -1,0 +1,105 @@
+{
+  "recorded_utc": "2026-12-06T07:56:47.973088+00:00",
+  "proof_commits": [
+    "897e4f5021f3aa3f20dcf134ee7dcebe6d632848",
+    "1fbd76abc86851c83be367720f4456dfe1e2f43d",
+    "39a1218022188dfeb90a861c18573e42dfe999b2",
+    "2d98c08063b2ff45c6aba0a83354e5831b6eb1a4"
+  ],
+  "checks": {
+    "register": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal193/register.log",
+      "errors": [
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:863:82: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:909:2: Unknown identifier `read_warm_tail_stack_bound`",
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:929:82: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:980:10: Unknown identifier `read_warm_tail_return`",
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:1041:15: Unknown identifier `read_warm_tail_stack_bound`",
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:1016:66: unsolved goals",
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:1234:17: Unknown identifier `read_warm_tail_stack_bound`",
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:1217:67: unsolved goals",
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:1402:46: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:1547:94: Tactic `rfl` failed: The left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:1792:99: unsolved goals",
+        "error: build failed"
+      ]
+    },
+    "register-2": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal193/register-2.log",
+      "errors": [
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:870:2: Tactic `simp` failed with a nested error:",
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:939:2: Tactic `simp` failed with a nested error:",
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:1382:64: unexpected token 'set_option'; expected '#guard_msgs', 'abbrev', 'add_decl_doc', 'axiom', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_cbv_simproc_decl', 'builtin_dsimproc', 'builtin_dsimproc_decl', 'builtin_grind_propagator', 'builtin_initialize', 'builtin_simproc', 'builtin_simproc_decl', 'cbv_simproc', 'cbv_simproc_decl', 'class', 'coinductive', 'declare_command_config_elab', 'declare_command_config_elab_legacy', 'declare_config_elab', 'declare_config_elab_legacy', 'declare_core_config_elab', 'declare_simp_like_tactic', 'declare_syntax_cat', 'declare_term_config_elab', 'def', 'def_eval_config_item', 'dsimproc', 'dsimproc_decl', 'elab', 'elab_rules', 'example', 'grind_propagator', 'inductive', 'infix', 'infixl', 'infixr', 'initialize', 'instance', 'macro', 'macro_rules', 'notation', 'opaque', 'postfix', 'prefix', 'recall', 'recommended_spelling', 'register_builtin_option', 'register_error_explanation', 'register_grind_attr', 'register_label_attr', 'register_linter_set', 'register_option', 'register_simp_attr', 'register_sym_simp_attr', 'register_tactic_tag', 'register_try?_tactic', 'simproc', 'simproc_decl', 'structure', 'syntax', 'tactic_extension', 'theorem' or 'unif_hint'",
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:1399:2: Tactic `simp` failed with a nested error:",
+        "error: build failed"
+      ]
+    },
+    "register-3": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal193/register-3.log",
+      "errors": [
+        "error: KProgFormal/ClightRefinement/Arm64RegisterReads.lean:1400:102: unsolved goals",
+        "error: build failed"
+      ]
+    },
+    "register-4": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal193/register-4.log",
+      "errors": []
+    },
+    "caller": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal193/caller.log",
+      "errors": [
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean:50:2: actual label30 load prefix changed",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean:84:16: Type mismatch",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean:81:8: Not a definitional equality: the left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean:97:2: Tactic `assumption` failed",
+        "error: build failed"
+      ]
+    },
+    "caller-pre-2": {
+      "exit": 1,
+      "log": "/workspaces/kprog-raw/formal193/caller-pre-2.log",
+      "errors": [
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean:97:2: Tactic `rfl` failed: The left-hand side",
+        "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean:92:8: (kernel) declaration has metavariables 'KProgFormal.ClightRefinement.Arm64CiliumCallerConfigHalfPre.execute'",
+        "error: build failed"
+      ]
+    },
+    "caller-pre-3": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal193/caller-pre-3.log",
+      "errors": []
+    },
+    "link": {
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal193/link.log",
+      "errors": []
+    },
+    "dependents": {
+      "exit": null,
+      "log": "/workspaces/kprog-raw/formal193/dependents.log",
+      "errors": []
+    },
+    "make-check": {
+      "exit": null,
+      "log": "/workspaces/kprog-raw/formal193/make-check.log",
+      "errors": []
+    }
+  },
+  "pids": {
+    "dependents": 712758,
+    "make-check-driver": 715089
+  },
+  "full_check_source": "recorded by make-check.sh at start",
+  "environment": {
+    "cpus": "16-19",
+    "LEAN_NUM_THREADS": "2",
+    "RUSTUP_HOME": "/usr/local/rustup",
+    "CARGO_HOME": "/usr/local/cargo",
+    "PATH_prefix": "/usr/local/cargo/bin"
+  }
+}
