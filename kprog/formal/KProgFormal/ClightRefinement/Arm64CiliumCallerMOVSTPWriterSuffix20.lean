@@ -62,14 +62,16 @@ theorem word_values (le : CC.TempEnv) (value : BitVec 64)
     (width : le.get ___a64_l_width__1 = some (.Vint (8#32)))
     (stored : le.get ___a64_mwg_value = some (.Vlong value))
     (tag : le.get ___a64_mwg_tag = some (.Vint (0#32))) :
-    (wordEnv le value).get ___a64_stw_index__2 = some (.Vlong (16#64)) ∧
+    (wordEnv le value).get ___a64_stw_tag_index__2 = some (.Vlong (16#64)) ∧
     (wordEnv le value).get ___a64_loss_off__1 = some (.Vlong (delta + (16#64))) ∧
     (wordEnv le value).get ___a64_mwg_tag = some (.Vint (0#32)) := by
   refine ⟨?_,?_,?_⟩
   · unfold wordEnv
-    rw [Arm64CiliumCallerMOVSTPWriterMask20.temp_frame _ value ___a64_stw_index__2 (by decide +kernel) (by decide +kernel)
+    rw [Arm64CiliumCallerMOVSTPWriterMask20.temp_frame _ value ___a64_stw_tag_index__2 (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide +kernel) (by decide +kernel)]
-    exact Arm64CiliumCallerMOVSTPWriterAddress20.index16 (sourceEnv le) value
+    unfold addressEnv Arm64CiliumCallerMOVSTPWriterAddress20.resultEnv
+    rw [CC.PTree.gso ___a64_stw_width__2 ___a64_stw_tag_index__2 _ _ (by decide +kernel),CC.PTree.gss]
+    rfl
   · unfold wordEnv
     rw [Arm64CiliumCallerMOVSTPWriterMask20.temp_frame _ value ___a64_loss_off__1 (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide +kernel) (by decide +kernel)]
@@ -78,25 +80,25 @@ theorem word_values (le : CC.TempEnv) (value : BitVec 64)
     rw [Arm64CiliumCallerMOVSTPWriterMask20.temp_frame _ value ___a64_mwg_tag (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide +kernel) (by decide +kernel),
       Arm64CiliumCallerMOVSTPWriterAddress20.temp_frame _ (delta + (16#64)) value ___a64_mwg_tag (by decide +kernel)
-        (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+        (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)]
     exact (source_values le value width stored tag).2.2.2.2
 
 theorem scalar_values (le : CC.TempEnv) (value : BitVec 64)
     (width : le.get ___a64_l_width__1 = some (.Vint (8#32)))
     (stored : le.get ___a64_mwg_value = some (.Vlong value))
     (tag : le.get ___a64_mwg_tag = some (.Vint (0#32))) :
-    (scalarEnv le value).get ___a64_stw_index__2 = some (.Vlong (16#64)) ∧
+    (scalarEnv le value).get ___a64_stw_tag_index__2 = some (.Vlong (16#64)) ∧
     (scalarEnv le value).get ___a64_loss_off__1 = some (.Vlong (delta + (16#64))) ∧
     (scalarEnv le value).get ___a64_stw_tag__2 = some (.Vint (0#32)) := by
   have inputs := word_values le value width stored tag
   refine ⟨?_,?_,?_⟩
-  · exact (Arm64CiliumCallerMOVSTPWriterScalar20.temp_frame _ ___a64_stw_index__2 (by decide +kernel) (by decide +kernel) (by decide +kernel)).trans inputs.1
+  · exact (Arm64CiliumCallerMOVSTPWriterScalar20.temp_frame _ ___a64_stw_tag_index__2 (by decide +kernel) (by decide +kernel) (by decide +kernel)).trans inputs.1
   · exact (Arm64CiliumCallerMOVSTPWriterScalar20.temp_frame _ ___a64_loss_off__1 (by decide +kernel) (by decide +kernel) (by decide +kernel)).trans inputs.2.1
   · unfold scalarEnv Arm64CiliumCallerMOVSTPWriterScalar20.resultEnv
-    rw [CC.PTree.gso _t'512 ___a64_stw_tag__2 _ _ (by decide +kernel)]
+    rw [CC.PTree.gso _t'508 ___a64_stw_tag__2 _ _ (by decide +kernel)]
     exact CC.PTree.gss _ _ _
 
-/-- Prefix/ABI/SP44, address/mask/store52 and actual scalar setup17 compose on
+/-- Prefix/ABI/SP44, address/mask/store55 and actual scalar setup17 compose on
 one exact wordStore. Reached ABI/SP/scalar inputs remain explicit. -/
 theorem prefix_run {m before : CC.Mem} (header : Storage m)
     (scalars : Arm64CiliumCallerEntryScalars.Locals m) (le : CC.TempEnv) (value : BitVec 64)
@@ -108,7 +110,7 @@ theorem prefix_run {m before : CC.Mem} (header : Storage m)
     (stored : le.get ___a64_mwg_value = some (.Vlong value))
     (tag : le.get ___a64_mwg_tag = some (.Vint (0#32))) (k : CC.Cont) :
     ∃ word : Arm64CiliumCallerMOVSTPWriterWord20.Store (before := before) header value,
-      InternalRun ge 113 (.State procedure Arm64CiliumCallerMOVSTPWriterPrefix20.stage k (allocation m).1 le before)
+      InternalRun ge 116 (.State procedure Arm64CiliumCallerMOVSTPWriterPrefix20.stage k (allocation m).1 le before)
         (.State procedure Arm64CiliumCallerMOVSTPWriterTagIndex20.stage (Arm64CiliumCallerMOVSTPWriterAddress20.continuation (Arm64CiliumCallerMOVSTPWriterPrefix20.continuation k))
           (allocation m).1 (scalarEnv le value) word.after) := by
   have sourceRun := Arm64CiliumCallerMOVSTPWriterSP20.from_prefix (allocation m).1 le before (header.block 6) (scalars.block 0) delta
