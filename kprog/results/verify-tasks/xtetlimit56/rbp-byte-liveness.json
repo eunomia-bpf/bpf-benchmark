@@ -1,0 +1,387 @@
+{
+  "instructions": 2746,
+  "states": 2518,
+  "edges": 2975,
+  "traces": [
+    {
+      "start": "0x1d25",
+      "initial_mask": "0xffffffffffffff00",
+      "visited": 293,
+      "first_reads": [],
+      "kills": [
+        {
+          "P": "0x2130",
+          "op": "xor",
+          "args": [
+            "ebp",
+            "ebp"
+          ],
+          "mask": "0xffffffffffffff00",
+          "path": [
+            "0x1d25",
+            "0x1d29",
+            "0x1d2c",
+            "0x1d30",
+            "0x1d34",
+            "0x1d38",
+            "0x1d3b",
+            "0x1d41",
+            "0x1d45",
+            "0x1d4b",
+            "0x1d51",
+            "0x1d54",
+            "0x1d58",
+            "0x1f31",
+            "0x1f33",
+            "0x1f36",
+            "0x1f38",
+            "0x1f3b",
+            "0x2130"
+          ]
+        },
+        {
+          "P": "0x2182",
+          "op": "mov",
+          "args": [
+            "ebp",
+            "DWORD PTR [rcx+r9*1]"
+          ],
+          "mask": "0xffffffffffffff00",
+          "path": [
+            "0x1d25",
+            "0x1d29",
+            "0x1d2c",
+            "0x1d30",
+            "0x1d34",
+            "0x1d38",
+            "0x1d3b",
+            "0x2137",
+            "0x213b",
+            "0x213f",
+            "0x2143",
+            "0x2147",
+            "0x214a",
+            "0x2154",
+            "0x2156",
+            "0x2158",
+            "0x215a",
+            "0x215c",
+            "0x2164",
+            "0x216a",
+            "0x216d",
+            "0x2172",
+            "0x2175",
+            "0x2179",
+            "0x217c",
+            "0x2182"
+          ]
+        },
+        {
+          "P": "0x20fb",
+          "op": "xor",
+          "args": [
+            "ebp",
+            "ebp"
+          ],
+          "mask": "0xffffffffffffff00",
+          "path": [
+            "0x1d25",
+            "0x1d29",
+            "0x1d2c",
+            "0x1d30",
+            "0x1d34",
+            "0x1d38",
+            "0x1d3b",
+            "0x1d41",
+            "0x1d45",
+            "0x1d4b",
+            "0x1d51",
+            "0x1d54",
+            "0x1d58",
+            "0x1d5e",
+            "0x1d62",
+            "0x1d68",
+            "0x1d6b",
+            "0x1d6e",
+            "0x1d71",
+            "0x1d73",
+            "0x1d77",
+            "0x1d7a",
+            "0x1d7c",
+            "0x1d83",
+            "0x1d8b",
+            "0x1d90",
+            "0x1d93",
+            "0x20fb"
+          ]
+        },
+        {
+          "P": "0x28fe",
+          "op": "pop",
+          "args": [
+            "rbp"
+          ],
+          "mask": "0xffffffffffffff00",
+          "path": [
+            "0x1d25",
+            "0x1d29",
+            "0x1d2c",
+            "0x1d30",
+            "0x1d34",
+            "0x1d38",
+            "0x1d3b",
+            "0x2137",
+            "0x213b",
+            "0x213f",
+            "0x2143",
+            "0x2147",
+            "0x214a",
+            "0x2154",
+            "0x2156",
+            "0x2158",
+            "0x215a",
+            "0x215c",
+            "0x2164",
+            "0x289b",
+            "0x28a2",
+            "0x28a5",
+            "0x28ac",
+            "0x28b4",
+            "0x2904",
+            "0x290b",
+            "0x2913",
+            "0x2918",
+            "0x28e7",
+            "0x28ec",
+            "0x28ee",
+            "0x28f5",
+            "0x28f6",
+            "0x28f8",
+            "0x28fa",
+            "0x28fc",
+            "0x28fe"
+          ]
+        }
+      ],
+      "exits": []
+    },
+    {
+      "start": "0x1d29",
+      "initial_mask": "0xffffffffffffff00",
+      "visited": 293,
+      "first_reads": [],
+      "kills": [
+        {
+          "P": "0x2130",
+          "op": "xor",
+          "args": [
+            "ebp",
+            "ebp"
+          ],
+          "mask": "0xffffffffffffff00",
+          "path": [
+            "0x1d29",
+            "0x1d2c",
+            "0x1d30",
+            "0x1d34",
+            "0x1d38",
+            "0x1d3b",
+            "0x1d41",
+            "0x1d45",
+            "0x1d4b",
+            "0x1d51",
+            "0x1d54",
+            "0x1d58",
+            "0x1f31",
+            "0x1f33",
+            "0x1f36",
+            "0x1f38",
+            "0x1f3b",
+            "0x2130"
+          ]
+        },
+        {
+          "P": "0x2182",
+          "op": "mov",
+          "args": [
+            "ebp",
+            "DWORD PTR [rcx+r9*1]"
+          ],
+          "mask": "0xffffffffffffff00",
+          "path": [
+            "0x1d29",
+            "0x1d2c",
+            "0x1d30",
+            "0x1d34",
+            "0x1d38",
+            "0x1d3b",
+            "0x2137",
+            "0x213b",
+            "0x213f",
+            "0x2143",
+            "0x2147",
+            "0x214a",
+            "0x2154",
+            "0x2156",
+            "0x2158",
+            "0x215a",
+            "0x215c",
+            "0x2164",
+            "0x216a",
+            "0x216d",
+            "0x2172",
+            "0x2175",
+            "0x2179",
+            "0x217c",
+            "0x2182"
+          ]
+        },
+        {
+          "P": "0x20fb",
+          "op": "xor",
+          "args": [
+            "ebp",
+            "ebp"
+          ],
+          "mask": "0xffffffffffffff00",
+          "path": [
+            "0x1d29",
+            "0x1d2c",
+            "0x1d30",
+            "0x1d34",
+            "0x1d38",
+            "0x1d3b",
+            "0x1d41",
+            "0x1d45",
+            "0x1d4b",
+            "0x1d51",
+            "0x1d54",
+            "0x1d58",
+            "0x1d5e",
+            "0x1d62",
+            "0x1d68",
+            "0x1d6b",
+            "0x1d6e",
+            "0x1d71",
+            "0x1d73",
+            "0x1d77",
+            "0x1d7a",
+            "0x1d7c",
+            "0x1d83",
+            "0x1d8b",
+            "0x1d90",
+            "0x1d93",
+            "0x20fb"
+          ]
+        },
+        {
+          "P": "0x28fe",
+          "op": "pop",
+          "args": [
+            "rbp"
+          ],
+          "mask": "0xffffffffffffff00",
+          "path": [
+            "0x1d29",
+            "0x1d2c",
+            "0x1d30",
+            "0x1d34",
+            "0x1d38",
+            "0x1d3b",
+            "0x2137",
+            "0x213b",
+            "0x213f",
+            "0x2143",
+            "0x2147",
+            "0x214a",
+            "0x2154",
+            "0x2156",
+            "0x2158",
+            "0x215a",
+            "0x215c",
+            "0x2164",
+            "0x289b",
+            "0x28a2",
+            "0x28a5",
+            "0x28ac",
+            "0x28b4",
+            "0x2904",
+            "0x290b",
+            "0x2913",
+            "0x2918",
+            "0x28e7",
+            "0x28ec",
+            "0x28ee",
+            "0x28f5",
+            "0x28f6",
+            "0x28f8",
+            "0x28fa",
+            "0x28fc",
+            "0x28fe"
+          ]
+        }
+      ],
+      "exits": []
+    }
+  ],
+  "low_byte_traces": [
+    {
+      "start": "0x1d25",
+      "initial_mask": "0xff",
+      "visited": 1,
+      "first_reads": [
+        {
+          "P": "0x1d29",
+          "op": "or",
+          "args": [
+            "bpl",
+            "al"
+          ],
+          "mask": "0xff",
+          "path": [
+            "0x1d25",
+            "0x1d29"
+          ]
+        }
+      ],
+      "kills": [
+        {
+          "P": "0x1d29",
+          "op": "or",
+          "args": [
+            "bpl",
+            "al"
+          ],
+          "mask": "0xff",
+          "path": [
+            "0x1d25",
+            "0x1d29"
+          ]
+        }
+      ],
+      "exits": []
+    },
+    {
+      "start": "0x1d29",
+      "initial_mask": "0xff",
+      "visited": 1,
+      "first_reads": [
+        {
+          "P": "0x1d2c",
+          "op": "movzx",
+          "args": [
+            "eax",
+            "bpl"
+          ],
+          "mask": "0xff",
+          "path": [
+            "0x1d29",
+            "0x1d2c"
+          ]
+        }
+      ],
+      "kills": [],
+      "exits": []
+    }
+  ]
+}
