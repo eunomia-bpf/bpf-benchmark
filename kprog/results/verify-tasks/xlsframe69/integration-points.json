@@ -1,0 +1,54 @@
+{
+  "source": "/workspaces/kprog-raw/xlsframe59/byte-tags.py",
+  "application_specific_choices": [
+    {
+      "line": 65,
+      "text": "target_slot=next(row['storage'] for report in reports for row in report['rows'] if row['storage']==1382)"
+    },
+    {
+      "line": 87,
+      "text": "if n==30097 and line.strip().startswith('successors:'):line=line.replace('%bb.30098','%bb.'+str(split_block))"
+    },
+    {
+      "line": 88,
+      "text": "if n==30109 and re.match(r'\\s*\\$w4 = AND_ri_32 (?:killed )?\\$w4, 255',line):"
+    },
+    {
+      "line": 89,
+      "text": "newlines.append('    $w4 = LDB32 %stack.'+str(tags[1776])+', 0');register4_uses+=1"
+    },
+    {
+      "line": 90,
+      "text": "if n==30107 and re.match(r'\\s*\\$w1 = COPY \\$w6,',line):"
+    },
+    {
+      "line": 93,
+      "text": "if n in [30094,30096,30103] and re.match(r'\\s*\\$w6 = (?:COPY|MOV_ri_32)',line):"
+    },
+    {
+      "line": 96,
+      "text": "if n==30097 and re.match(r'\\s*\\$w6 = LDW32 %stack\\.1382, 0',line):"
+    },
+    {
+      "line": 98,
+      "text": "if n==30097 and re.match(r'\\s*\\$w6 = LDW32 %stack\\.1382, 0',line):newlines.append('    JMP %bb.'+str(split_block))"
+    },
+    {
+      "line": 105,
+      "text": "(r/'register4-shadow.json').write_text(json.dumps(dict(full_storage=1776,byte_storage=tags[1776],use_block=30109,uses=register4_uses,preserved_register=4),indent=2)+'\\n')"
+    },
+    {
+      "line": 107,
+      "text": "assert sorted(shadow_defs)==[30094,30096,30097,30103] and shadow_uses==1"
+    },
+    {
+      "line": 108,
+      "text": "(r/'merged-shadow.json').write_text(json.dumps(dict(shadow_slot=shadow,definitions=shadow_defs,use_block=30107,uses=shadow_uses,temporary=1,temporary_overwritten_in_successor=split_block,component_byte=tags[target_slot]),indent=2)+'\\n')"
+    },
+    {
+      "line": 111,
+      "text": "(r/'split-use.json').write_text(json.dumps(dict(component=1382,storage=target_slot,byte_storage=tags[target_slot],block=split_block,original_block=30098,split_predecessor=30097,split_uses=split_uses,stores=24,preserved_register=6),indent=2)+'\\n')"
+    }
+  ],
+  "required": "Replace numeric blocks and cells with reaching-definition, low-byte-use and paired-store analysis before invoking this layout in frame_allocation; generate the complete B through gen.py."
+}

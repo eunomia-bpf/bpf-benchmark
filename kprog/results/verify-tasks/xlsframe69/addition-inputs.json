@@ -1,0 +1,168 @@
+{
+  "32208": {
+    "parents": [
+      32206,
+      32207
+    ],
+    "lines": [
+      "    successors: %bb.32210(0x55555554), %bb.32209(0x2aaaaaac)",
+      "    liveins: $r1, $r5, $w2",
+      "  ",
+      "    $r1 = ADD_ri killed $r1, 640, debug-location !55634",
+      "    $w3 = COPY $w2, debug-location !55633",
+      "    $w3 = ADD_ri_32 killed $w3, -1, debug-location !55633",
+      "    $r7 = LDD %stack.1280, 0",
+      "    JULT_ri_32 killed $w3, 4, %bb.32210, debug-location !55633",
+      "    JMP %bb.32209, debug-location !55633",
+      "  "
+    ]
+  },
+  "32209": {
+    "parents": [
+      32208
+    ],
+    "lines": [
+      "    successors: %bb.32210(0x40000000), %bb.32211(0x40000000)",
+      "    liveins: $r1, $r5, $r7, $w2",
+      "  ",
+      "    $w9 = MOV_ri_32 0",
+      "    $r6 = COPY $r1",
+      "    JNE_ri_32 killed $w2, 6, %bb.32211, debug-location !55633",
+      "    JMP %bb.32210, debug-location !55633",
+      "  "
+    ]
+  },
+  "32210": {
+    "parents": [
+      32208,
+      32209
+    ],
+    "lines": [
+      "    successors: %bb.32211(0x80000000)",
+      "    liveins: $r1, $r5, $r7",
+      "  ",
+      "    $r6 = LDD %stack.1258, 0, debug-location !55633",
+      "    $r6 = ADD_ri killed $r6, 640, debug-location !55633",
+      "    $r9 = LDD %stack.2312, 0",
+      "    $w9 = AND_ri_32 $w9, 255",
+      "  "
+    ]
+  },
+  "32211": {
+    "parents": [
+      32209,
+      32210
+    ],
+    "lines": [
+      "    successors: %bb.32212(0x40000000), %bb.32213(0x40000000)",
+      "    liveins: $r1, $r5, $r6, $r7, $w9",
+      "  ",
+      "    DBG_LABEL !2988, debug-location !55637",
+      "    $r3 = LDD %stack.2311, 0",
+      "    $w3 = AND_ri_32 $w3, 255",
+      "    $w3 = AND_ri_32 killed $w3, 255, debug-location !55638",
+      "    $r2 = COPY $r5",
+      "    JNE_ri_32 killed $w3, 4, %bb.32213, debug-location !55638",
+      "    JMP %bb.32212, debug-location !55638",
+      "  "
+    ]
+  },
+  "32212": {
+    "parents": [
+      32211
+    ],
+    "lines": [
+      "    successors: %bb.32213(0x80000000)",
+      "    liveins: $r1, $r5, $r6, $r7, $w9",
+      "  ",
+      "    $r2 = COPY $r5, debug-location !55638",
+      "    $r3 = LD_imm64 @__kprog_scalar_spills",
+      "    $r3 = LDD killed $r3, 192",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, killed $r3, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !54757, debug-location !55638",
+      "  "
+    ]
+  },
+  "32213": {
+    "parents": [
+      32211,
+      32212
+    ],
+    "lines": [
+      "    successors: %bb.32214(0x30000000), %bb.32217(0x50000000)",
+      "    liveins: $r1, $r2, $r5, $r6, $r7, $w9",
+      "  ",
+      "    $w4 = LDW32 %stack.1267, 0",
+      "    $w3 = COPY $w4, debug-location !55638",
+      "    $w3 = AND_ri_32 killed $w3, 255, debug-location !55638",
+      "    $w8 = COPY killed $w4",
+      "    JNE_ri_32 killed $w3, 0, %bb.32217, debug-location !55638",
+      "    JMP %bb.32214, debug-location !55638",
+      "  "
+    ]
+  },
+  "32214": {
+    "parents": [
+      32213
+    ],
+    "lines": [
+      "    successors: %bb.32216(0x55555554), %bb.32215(0x2aaaaaac)",
+      "    liveins: $r1, $r2, $r5, $r6, $r7, $w9",
+      "  ",
+      "    $r3 = LDD %stack.2311, 0",
+      "    $w3 = AND_ri_32 $w3, 255",
+      "    $w3 = AND_ri_32 killed $w3, 255, debug-location !55638",
+      "    $w4 = COPY $w3, debug-location !55638",
+      "    $w4 = ADD_ri_32 killed $w4, -1, debug-location !55638",
+      "    JULT_ri_32 killed $w4, 4, %bb.32216, debug-location !55638",
+      "    JMP %bb.32215, debug-location !55638",
+      "  "
+    ]
+  },
+  "32215": {
+    "parents": [
+      32214
+    ],
+    "lines": [
+      "    successors: %bb.32216(0x40000000), %bb.32217(0x40000000)",
+      "    liveins: $r1, $r2, $r5, $r6, $r7, $w3, $w9",
+      "  ",
+      "    $w8 = MOV_ri_32 0",
+      "    JNE_ri_32 killed $w3, 6, %bb.32217, debug-location !55638",
+      "    JMP %bb.32216, debug-location !55638",
+      "  "
+    ]
+  },
+  "32216": {
+    "parents": [
+      32214,
+      32215
+    ],
+    "lines": [
+      "    successors: %bb.32217(0x80000000)",
+      "    liveins: $r1, $r5, $r6, $r7, $w9",
+      "  ",
+      "    $r8 = LD_imm64 @__kprog_scalar_spills",
+      "    $w8 = LDW32 killed $r8, 200",
+      "    $r2 = COPY killed $r5",
+      "  "
+    ]
+  },
+  "32217": {
+    "parents": [
+      32213,
+      32215,
+      32216
+    ],
+    "lines": [
+      "    successors: %bb.32218(0x30000000), %bb.32810(0x50000000)",
+      "    liveins: $r1, $r2, $r6, $r7, $w8, $w9",
+      "  ",
+      "    $r7 = ADD_rr killed $r7, killed $r2, debug-location !55638",
+      "    $r7 = ADD_ri killed $r7, 138, debug-location !55638",
+      "    DBG_LABEL !2989, debug-location !55639",
+      "    JSGT_ri killed $r1, -1, %bb.32810, debug-location !55640",
+      "    JMP %bb.32218, debug-location !55640",
+      "  "
+    ]
+  }
+}

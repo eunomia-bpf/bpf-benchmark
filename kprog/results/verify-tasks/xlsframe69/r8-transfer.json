@@ -1,0 +1,47 @@
+{
+  "32221": {
+    "parents": [
+      32220
+    ],
+    "lines": [
+      "    successors: %bb.32222(0x30000000), %bb.32223(0x50000000)",
+      "    liveins: $r6, $r7, $w8, $w9",
+      "  ",
+      "    DBG_LABEL !3002, debug-location !55649",
+      "    $r0 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w8, killed $r0, 728",
+      "    STD $r8, %stack.2313, 0",
+      "    STB32 $w8, %stack.2309, 4",
+      "    $w8 = COPY $w9, debug-location !55650",
+      "    $w8 = AND_ri_32 killed $w8, 255, debug-location !55650",
+      "    $r1 = LDD %stack.1272, 0",
+      "    $w1 = KILL $w1, implicit killed $r1",
+      "    $r0 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w1, killed $r0, 232",
+      "    STD $r1, %stack.2314, 0",
+      "    STB32 $w1, %stack.2309, 6",
+      "    JNE_ri_32 $w8, 0, %bb.32223, debug-location !55650",
+      "    JMP %bb.32222, debug-location !55650",
+      "  "
+    ]
+  },
+  "32338": {
+    "parents": [
+      32336,
+      32337
+    ],
+    "lines": [
+      "    successors: %bb.32339(0x40000000), %bb.32340(0x40000000)",
+      "    liveins: $r3, $r7",
+      "  ",
+      "    $r8 = LDD %stack.2313, 0",
+      "    $w8 = AND_ri_32 $w8, 255",
+      "    $w4 = COPY $w8, debug-location !55660",
+      "    $w4 = AND_ri_32 killed $w4, 255, debug-location !55660",
+      "    $r2 = COPY $r7",
+      "    JNE_ri_32 $w4, 4, %bb.32340, debug-location !55660",
+      "    JMP %bb.32339, debug-location !55660",
+      "  "
+    ]
+  }
+}
