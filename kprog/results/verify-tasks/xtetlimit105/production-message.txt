@@ -1,0 +1,3 @@
+Restore scalar LEA specialization after interrupted generation
+
+Follow design validation step 2: specialize the faithful interpreter to P and compile it for the unmodified stock checker. Restore 8fc0022a28 without changing its lowering semantics. The measured instruction is B30338 / P0x1d41. Its scalar address addition retains modulo-2^64 arithmetic and flags. The predecessor records 2028 native comparisons and eight selection cases; complete the interrupted per-request generation and indexed first loads.
