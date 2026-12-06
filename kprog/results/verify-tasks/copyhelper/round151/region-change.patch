@@ -1,0 +1,152 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 3c5edf38e5..833b1a51de 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -5067,8 +5067,8 @@ def append_x86_qword_copy_pair(lines, load, store, index, *, isa, offset=None):
+ 
+ 
+ def x86_byte_copy_pairs(insns, *, isa, incoming=(), width=8):
+-    """Share map-value dispatch for an ordered byte or halfword copy."""
+-    assert width in (8, 16)
++    """Share map-value dispatch for an ordered byte, halfword or dword copy."""
++    assert width in (8, 16, 32)
+     targets = set(incoming)
+     for i in insns:
+         if (i.operands and (i.mnemonic.startswith('j') or i.mnemonic == 'call')
+@@ -5077,15 +5077,15 @@ def x86_byte_copy_pairs(insns, *, isa, incoming=(), width=8):
+                         else isa.branch_target(i.operands[0]))
+     pairs = {}
+     for normalize, load, store in zip(insns, insns[1:], insns[2:]):
+-        if (normalize.mnemonic != 'mov' or load.mnemonic != 'movzx'
++        if (normalize.mnemonic != 'mov' or load.mnemonic != ('mov' if width == 32 else 'movzx')
+                 or store.mnemonic != 'mov' or any(len(i.operands) != 2
+                     for i in (normalize, load, store))
+                 or normalize.end_addr != load.addr or load.end_addr != store.addr
+                 or store.addr in targets or store.end_addr is None
+-                or (width == 16 and load.addr in targets)
++                or (width != 8 and load.addr in targets)
+                 or load.locked or store.locked
+                 or (width == 8 and normalize.operands[0] != normalize.operands[1])
+-                or (width == 16 and (isa.reg_info(normalize.operands[1]) is None
++                or (width != 8 and (isa.reg_info(normalize.operands[1]) is None
+                     or isa.reg_info(normalize.operands[1])[1:] != (32, 0)))
+                 or not isa.is_mem(load.operands[1])
+                 or not isa.is_mem(store.operands[0])):
+@@ -5094,7 +5094,7 @@ def x86_byte_copy_pairs(insns, *, isa, incoming=(), width=8):
+         value = isa.reg_info(load.operands[0])
+         lane = isa.reg_info(store.operands[1])
+         if (index is None or index[1:] != (32, 0)
+-                or (width == 16 and index[0] == 'X86_RSP')
++                or (width != 8 and index[0] == 'X86_RSP')
+                 or value is None or value[1:] != (32, 0) or value[0] == 'X86_RSP'
+                 or lane != (value[0], width, 0) or value[0] == index[0]
+                 or isa.operand_width(load.operands[1]) != width
+@@ -7384,9 +7384,9 @@ def x86_scalar_progress_adds(insns, states, edges, disjoint, memory, progress, *
+     This is used only for the raw ABI. It preserves native reads and their
+     recovery observation; the immediate CMP replaces every ADD flag. Private
+     cells are followed through full stores and the interpreter's metadata
+-    erasure at helpers. Optional private-word CMP facts use the same proof
++    erasure at helpers. Private-word CMP facts use the same proof
+     to select raw scalar reads while preserving all comparison flags.
+-    Full-width helper-size reloads of those cells share the same scalar proof.
++    Full-width private reloads and low-lane TESTs share the same scalar proof.
+     Unknown definitions retain the decoded operation.
+     """
+     from collections import defaultdict, deque
+@@ -7464,7 +7464,7 @@ def x86_scalar_progress_adds(insns, states, edges, disjoint, memory, progress, *
+         except ValueError:
+             continue
+         candidates[i.addr] = roots
+-    # Comparisons of the same progress words use the raw scalar bits when
++    # Private-word comparisons use the raw scalar bits when
+     # every reaching definition proves the saved cell tag is scalar. The
+     # native stack read and all six subtraction flags remain observable.
+     comparison_offsets = {}
+@@ -7472,8 +7472,6 @@ def x86_scalar_progress_adds(insns, states, edges, disjoint, memory, progress, *
+     load_offsets = {}
+     residual_offsets = {}
+     if comparisons is not None or loads is not None or tests is not None:
+-        progress_cells = {loc(pc, a) for pc in candidates for a in by[pc].operands
+-                          if isa.is_mem(a)} - {None}
+         for i in insns:
+             if (i.mnemonic != 'cmp' or i.reloc_symbol or len(i.operands) != 2
+                     or not isa.is_mem(i.operands[0]) or not isa.is_int(i.operands[1])
+@@ -7482,7 +7480,7 @@ def x86_scalar_progress_adds(insns, states, edges, disjoint, memory, progress, *
+             base, index, _, _ = isa.parse_mem_terms(i.operands[0])
+             offset = loc(i.addr, i.operands[0])
+             if (base != 'X86_RSP' or index != 'X86_REG_NONE'
+-                    or offset not in progress_cells or not contexts[i.addr]
++                    or offset is None or offset % 8 or not contexts[i.addr]
+                     or any(st.tags[ri[base]] & ~(1 | 16) for st in contexts[i.addr])):
+                 continue
+             candidates[i.addr] = [(i.addr, 'm' + str(offset))]
+@@ -7498,16 +7496,13 @@ def x86_scalar_progress_adds(insns, states, edges, disjoint, memory, progress, *
+             base, index, _, _ = isa.parse_mem_terms(i.operands[0])
+             offset = loc(i.addr, i.operands[0])
+             if (base != 'X86_RSP' or index != 'X86_REG_NONE'
+-                    or offset not in progress_cells or not contexts[i.addr]
++                    or offset is None or offset % 8 or not contexts[i.addr]
+                     or any(st.tags[ri[base]] & ~(1 | 16) for st in contexts[i.addr])):
+                 continue
+             candidates[i.addr] = [(i.addr, 'm' + str(offset))]
+             test_offsets[i.addr] = offset
+     if loads is not None:
+-        for i, following in zip(insns, insns[1:]):
+-            if (following.mnemonic != 'call' or following.reloc_symbol not in {
+-                    'bpf_probe_read', 'bpf_probe_read_user', 'bpf_probe_read_kernel'}):
+-                continue
++        for i in insns:
+             if (i.mnemonic != 'mov' or i.reloc_symbol or len(i.operands) != 2
+                     or not isa.is_mem(i.operands[1])
+                     or isa.operand_width(i.operands[1]) != 64):
+@@ -7515,9 +7510,9 @@ def x86_scalar_progress_adds(insns, states, edges, disjoint, memory, progress, *
+             dst = isa.reg_info(i.operands[0])
+             base, index, _, _ = isa.parse_mem_terms(i.operands[1])
+             offset = loc(i.addr, i.operands[1])
+-            if (not dst or dst != ('X86_RSI', 64, 0)
++            if (not dst or dst[1:] != (64, 0) or dst[0] == 'X86_RSP'
+                     or base != 'X86_RSP' or index != 'X86_REG_NONE'
+-                    or offset not in progress_cells or not contexts[i.addr]
++                    or offset is None or offset % 8 or not contexts[i.addr]
+                     or any(st.tags[ri[base]] & ~(1 | 16) for st in contexts[i.addr])):
+                 continue
+             candidates[i.addr] = [(i.addr, 'm' + str(offset))]
+diff --git a/kprog/x86/micro-prog/generate_micro_sim_proofs.py b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+index 96987a2c32..e287abde90 100644
+--- a/kprog/x86/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+@@ -1579,8 +1579,16 @@ def render_program(name: str, insns: list[NativeInsn],
+         count_disjoint, scalar_memory, {f['progress'] for f in cursor_origins.values()},
+         isa=sys.modules[__name__], incoming=loop_incoming, comparisons=scalar_progress_cmps, loads=scalar_progress_loads, tests=scalar_progress_tests,
+         residual_indices=residual_indices, residual_loads=scalar_residual_loads) if kind == 'raw' else {}
++    # Keep promotion at helper-size consumers and residual indices. Other
++    # proved scalar reloads read their original private bytes at their PC.
++    helper_size_loads = {i.addr: scalar_progress_loads[i.addr]
++        for i, following in zip(insns, insns[1:])
++        if i.addr in scalar_progress_loads
++        and reg_info(i.operands[0]) == ('X86_RSI', 64, 0)
++        and following.mnemonic == 'call' and following.reloc_symbol in {
++            'bpf_probe_read', 'bpf_probe_read_user', 'bpf_probe_read_kernel'}}
+     private_captures, private_loads = x86_private_word_promotions(
+-        insns, source_states, source_edges, scalar_progress_cmps, {**scalar_progress_loads, **scalar_residual_loads},
++        insns, source_states, source_edges, scalar_progress_cmps, {**helper_size_loads, **scalar_residual_loads},
+         count_disjoint, scalar_memory, isa=sys.modules[__name__], incoming=loop_incoming)
+     for name in sorted(set(private_loads.values())):
+         lines.append(f'\t__u64 {name};')
+@@ -1589,6 +1597,7 @@ def render_program(name: str, insns: list[NativeInsn],
+                       f'\t__u64 __x86_cursor_origin_{root:x} = 0;', '#endif'])
+     byte_copy_pairs = x86_byte_copy_pairs(insns, isa=sys.modules[__name__], incoming=loop_incoming)
+     halfword_copy_pairs = x86_byte_copy_pairs(insns, isa=sys.modules[__name__], incoming=loop_incoming, width=16)
++    dword_copy_pairs = x86_byte_copy_pairs(insns, isa=sys.modules[__name__], incoming=loop_incoming, width=32)
+     cap_skips = {addr for cap in caps.values() for addr in cap[:2]}
+     cap_skips.update(i.addr for cap in caps.values() if len(cap) > 4 for i in cap[4:6])
+     for fact in captures.values():
+@@ -1658,6 +1667,8 @@ def render_program(name: str, insns: list[NativeInsn],
+             append_x86_byte_copy_pair(lines, byte_copy_pairs[insn.addr])
+         if insn.addr in halfword_copy_pairs:
+             append_x86_byte_copy_pair(lines, halfword_copy_pairs[insn.addr], width=16)
++        if insn.addr in dword_copy_pairs:
++            append_x86_byte_copy_pair(lines, dword_copy_pairs[insn.addr], width=32)
+         if insn.addr in strided_copies:
+             append_x86_strided_copy(lines, strided_copies[insn.addr],
+                                     isa=sys.modules[__name__])

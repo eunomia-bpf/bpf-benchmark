@@ -1,0 +1,43 @@
+import sys,importlib.util,json
+from pathlib import Path
+from dataclasses import replace
+r=Path('/var/tmp/kprog-worktrees/kprog-copyhelper151');sys.path[:0]=[str(r/'kprog'),str(r/'kprog/x86/micro-prog')]
+s=importlib.util.spec_from_file_location('regionisa',r/'kprog/x86/micro-prog/generate_micro_sim_proofs.py');m=importlib.util.module_from_spec(s);sys.modules[s.name]=m;s.loader.exec_module(m)
+a,functions,end,_=m.parse_native_linked_program('trusted_x86',Path('/workspaces/kprog-raw/copyhelper125/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp'))
+from verifier_shaping import x86_byte_copy_pairs,append_x86_byte_copy_pair,x86_stack_reload_bounds,x86_cursor_reconstruction,x86_scalar_progress_adds,append_x86_scalar_progress_load
+states={};edges=set();m.check_definedness([*a,*(i for b in functions.values() for i in b)],{},end,m,packet_abi=False,incoming_states=states,cfg_edges=edges)
+facts=set();memory={};x86_stack_reload_bounds(a,states,isa=m,subfunctions=functions.values(),count_disjoint=facts,scalar_memory=memory)
+c=x86_cursor_reconstruction(a,states,edges,facts,isa=m)
+cmps={};loads={};tests={};e={}
+x86_scalar_progress_adds(a,states,edges,facts,memory,{v['progress'] for v in c.values()},isa=m,comparisons=cmps,loads=loads,tests=tests,evidence=e)
+assert 0x4287 in cmps and 0x4406 in loads and 0x43c1 in tests,(cmps,loads,tests)
+pairs=x86_byte_copy_pairs(a,isa=m,width=32);assert 0x4442 in pairs,pairs
+n=next(n for n,i in enumerate(a) if i.addr==0x4442);triple=a[n-1:n+2]
+negative=0
+for pc in [triple[1].addr,triple[2].addr]:
+ assert not x86_byte_copy_pairs(triple,isa=m,width=32,incoming={pc});negative+=1
+for at in [1,2]:
+ bad=triple.copy();bad[at]=replace(bad[at],locked=True);assert not x86_byte_copy_pairs(bad,isa=m,width=32);negative+=1
+for at,op in [(0,['rcx','rax']),(1,['esi','DWORD PTR [rdx+rcx*2]']),(2,['DWORD PTR [rdi+rcx*1]','ecx'])]:
+ bad=triple.copy();bad[at]=replace(bad[at],operands=op);assert not x86_byte_copy_pairs(bad,isa=m,width=32);negative+=1
+# The scalar graph rejects every candidate reached from an unresolved entry.
+neg={};x86_scalar_progress_adds(a,states,edges,facts,memory,{v['progress'] for v in c.values()},isa=m,loads=neg,incoming=set(loads));assert not neg;negative+=len(loads)
+# Source pointer tags cannot be erased by a scalar-word specialization.
+initial=next(i for i in a if i.addr==0x18)
+tagged=[replace(i,operands=[i.operands[0],'rsp']) if i.addr==0x18 else i for i in a]
+neg={};x86_scalar_progress_adds(tagged,states,edges,facts,memory,{v['progress'] for v in c.values()},isa=m,comparisons=neg);assert 0x4287 not in neg;negative+=1
+body=[];append_x86_byte_copy_pair(body,pairs[0x4442],width=32);body='\n'.join(body)
+assert body.count('KPROG_X86_MEM_LOAD(')==1 and body.count('KPROG_X86_MEM_STORE(')==1
+assert body.index('MEM_LOAD')<body.index('WRITE_REG_WIDTH')<body.index('MEM_STORE')
+transitions=0
+for width in [8,16,32]:
+ for src in range(8):
+  for dst in range(8):
+   for value in [0,1,(1<<width)-1,1<<(width-1)]:
+    size=width//8;old=bytearray(range(16));old[src:src+size]=value.to_bytes(size,'little');new=old[:]
+    decoded=int.from_bytes(old[src:src+size],'little');old[dst:dst+size]=decoded.to_bytes(size,'little')
+    folded=int.from_bytes(new[src:src+size],'little');new[dst:dst+size]=folded.to_bytes(size,'little')
+    assert new==old and folded==decoded and folded>>width==0;transitions+=1
+out=dict(comparisons={hex(k):v for k,v in cmps.items()},loads={hex(k):v for k,v in loads.items()},tests={hex(k):v for k,v in tests.items()},dword_pairs={hex(k):v for k,v in pairs.items()},negative_cases=negative,ordered_transitions=transitions,proof=e)
+Path('/workspaces/kprog-raw/copyhelper151/proof.json').write_text(json.dumps(out,indent=2)+'\n')
+print('proved',len(cmps),'comparisons',len(loads),'reloads',len(tests),'tests;',len(pairs),'dword pairs;',negative,'negative cases;',transitions,'transitions')
