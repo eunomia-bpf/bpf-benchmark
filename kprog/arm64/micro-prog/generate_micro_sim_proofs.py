@@ -848,6 +848,8 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
             if uses_stack:
                 # Keep auxiliary stores only for values used by this operation or its successors.
                 covered = {insn.addr} | (fused - already_fused)
+                if isinstance(item, tuple) and len(item) > 3:
+                    covered |= item[3]
                 reads = set().union(*(stack_accesses.get(pc, dict(reads={None}))['reads']
                                       for pc in covered))
                 live_reads = read_offsets if None in reads else reads

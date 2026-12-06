@@ -399,6 +399,10 @@ do { \
 do { \
     __u64 __a64_mat_value = (VALUE); \
     __u8 __a64_mat_tag = (TAG); \
+    /* Group coordinate tags before selecting the numeric base. */ \
+    __u32 __a64_mat_pair = ((__u32)__a64_mat_tag - ARM64_SIM_TAG_STACK) * \
+        ((__u32)__a64_mat_tag - ARM64_SIM_TAG_RETURN); \
+    if (__a64_mat_pair == 0) { \
     if (__a64_mat_tag == ARM64_SIM_TAG_STACK) { \
         __u64 __a64_mat_base; \
         ARM64_SIM_L_STACK_BASE_INTO(__a64_mat_base); \
@@ -407,6 +411,7 @@ do { \
         __u64 __a64_mat_base; \
         ARM64_SIM_L_RETURN_BASE_INTO(__a64_mat_base); \
         __a64_mat_value += __a64_mat_base; \
+    } \
     } \
     (OUTPUT) = __a64_mat_value; \
 } while (0)
@@ -891,7 +896,10 @@ do { \
 			ARM64_SIM_L_TAG_GET_INTO(__a64_srt_tag,                    \
 				KPROG_ARM64_STACK_WORD_INDEX(__a64_srt_index));\
 		}                                                          \
-		(OUTPUT) = (__a64_srt_tag == ARM64_SIM_STACK_SAVED_SCALAR || __a64_srt_tag == ARM64_SIM_STACK_SAVED_SCALAR32) ? ARM64_SIM_TAG_SCALAR : __a64_srt_tag;                                             \
+		/* Both saved scalar tags normalize to zero; keep other byte tags verbatim. */ \
+        __u32 __a64_srt_outside = ((__u32)__a64_srt_tag - ARM64_SIM_STACK_SAVED_SCALAR) | \
+            (ARM64_SIM_STACK_SAVED_SCALAR32 - (__u32)__a64_srt_tag); \
+        (OUTPUT) = __a64_srt_tag * (__a64_srt_outside >> 31);                                             \
 	} while (0)
 
 #define ARM64_SIM_L_STACK_READ_TAG(OFF, WIDTH) \
@@ -912,6 +920,7 @@ do { \
 #define ARM64_SIM_L_STACK_WRITE_OWNED(OFF, WIDTH, VALUE, TAG)                  \
 	do {                                                               \
 		__u64 __a64_stw_index = ARM64_SIM_L_STACK_INDEX(OFF);     \
+		const __u64 __a64_stw_tag_index = __a64_stw_index;         \
 		ARM64_SIM_L_STACK_INDEX_OPACITY(__a64_stw_index, (WIDTH));     \
 		const __u8 __a64_stw_width = (WIDTH);                           \
 		__u64 __a64_stw_value = KPROG_ARM64_APPLY_WIDTH((VALUE), __a64_stw_width);\
@@ -923,17 +932,17 @@ do { \
 			__a64_stack.q[KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index)] = __a64_stw_value;\
 			const __u8 __a64_stw_tag = (TAG) == ARM64_SIM_TAG_SCALAR ? ARM64_SIM_STACK_SAVED_SCALAR : (TAG); \
 			if (ARM64_SIM_L_STACK_POINTER_TAG(__a64_stw_tag)) \
-				ARM64_SIM_L_STACK_POINTER_SAVE(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index), __a64_stw_value); \
+				ARM64_SIM_L_STACK_POINTER_SAVE(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index), __a64_stw_value); \
 			if ((TAG) == ARM64_SIM_TAG_STACK || (TAG) == ARM64_SIM_TAG_RETURN) { \
 				__u64 __a64_stw_payload; \
 				ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
-				ARM64_SIM_L_STACK_PAYLOAD_STORE(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index), __a64_stw_payload); \
+				ARM64_SIM_L_STACK_PAYLOAD_STORE(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index), __a64_stw_payload); \
 			}\
-			ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index), __a64_stw_tag);\
+			ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index), __a64_stw_tag);\
 		} else {                                                   \
-			ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index), (ARM64_SIM_TAG_SCALAR));\
-			__u64 __a64_stw_last = __a64_stw_index + KPROG_ARM64_STACK_WRITE_LANE_COUNT(__a64_stw_width) - 1U; \
-			if (KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_last) != KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index)) \
+			ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index), (ARM64_SIM_TAG_SCALAR));\
+			__u64 __a64_stw_last = __a64_stw_tag_index + KPROG_ARM64_STACK_WRITE_LANE_COUNT(__a64_stw_width) - 1U; \
+			if (KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_last) != KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index)) \
 				ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_last), (ARM64_SIM_TAG_SCALAR)); \
 			KPROG_ARM64_BYTE_AT_INTO(__a64_stack.b[__a64_stw_index], \
 				0, __a64_stw_value, ARM64_SIM_L_UNSUPPORTED_OPCODE()); \
