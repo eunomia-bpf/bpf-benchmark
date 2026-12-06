@@ -1,0 +1,10 @@
+worker.pid '2055386\n'
+guest.pid '2055393'
+worker.error 'Traceback (most recent call last):\n  File "/home/yunwei37/kprog-verify/atetframe222/load-recovery-atetframe223.py", line 51, in <module>\n    try:run()\n        ^^^^^\n  File "/home/yunwei37/kprog-verify/atetframe222/load-recovery-atetframe223.py", line 37, in run\n    with f.open(\'rb\') as src,gzip.open(str(f)+\'.gz\',\'wb\',compresslevel=3) as z:shutil.copyfileobj(src,z)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/lib/python3.12/gzip.py", line 61, in open\n    binary_file = GzipFile(filename, gz_mode, compresslevel)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/lib/python3.12/gzip.py", line 192, in __init__\n    fileobj = self.myfileobj = builtins.open(filename, mode or \'rb\')\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: \'/home/yunwei37/kprog-verify/atetframe222/ws/kprog-raw/atetframe222/diagnostic/kallsyms.txt.gz\'\n'
+worker.log 959
+diagnostic-guest.log 795
+ws/kprog-raw/atetframe222/diagnostic/counter.ready 6
+ws/kprog-raw/atetframe222/diagnostic/counter.done 9
+ws/kprog-raw/atetframe222/diagnostic/trace-counts.json 297395
+ws/kprog-raw/atetframe222/diagnostic/instruction-trace.txt.gz 105421748
+ws/kprog-raw/atetframe222/diagnostic/verify_guest.rc 2

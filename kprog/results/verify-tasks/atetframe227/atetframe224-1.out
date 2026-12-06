@@ -1,0 +1,30 @@
+    PID STAT     ELAPSED COMMAND
+worker.log bytes 959
+Traceback (most recent call last):
+  File "/home/yunwei37/kprog-verify/atetframe222/load-recovery-atetframe223.py", line 51, in <module>
+    try:run()
+        ^^^^^
+  File "/home/yunwei37/kprog-verify/atetframe222/load-recovery-atetframe223.py", line 37, in run
+    with f.open('rb') as src,gzip.open(str(f)+'.gz','wb',compresslevel=3) as z:shutil.copyfileobj(src,z)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/gzip.py", line 61, in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/gzip.py", line 192, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/yunwei37/kprog-verify/atetframe222/ws/kprog-raw/atetframe222/diagnostic/kallsyms.txt.gz'
+
+diagnostic-guest.log bytes 795
+/bin/sh: 0: can't access tty; job control turned off
+# mount -t proc proc /proc; mount -t sysfs sysfs /sys; mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /tmp; mount -t tmpfs tmpfs /var/tmp; mount -t 9p -o trans=virtio,version=9p2000.L,access=any ws /workspaces; ulimit -l unlimited; insmod /artifacts/kinsn/bpf_arm64_native_lab.ko; bash /workspaces/kprog-raw/atetframe222/guest-capture.sh; echo ATETFRAME222_SCRIPT_STATUS:$?; echo 1 > /proc/sys/kernel/sysrq; echo o > /proc/sysrq-trigger
+[  376.794630] Out of memory: Killed process 521 (verify-b) total-vm:1603272kB, anon-rss:1595636kB, file-rss:4kB, shmem-rss:0kB, UID:0 pgtables:3172kB oom_score_adj:0
+1 1
+ATETFRAME222_CAPTURE_STATUS:0
+ATETFRAME222_SCRIPT_STATUS:0
+[  378.790104] sysrq: Power Off
+[  378.791510] reboot: Power down
+
+baseline-input.tar.gz 3452169
+guest.pid 7
+worker.pid 8
