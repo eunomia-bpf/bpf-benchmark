@@ -1,0 +1,1 @@
+ADRP Source uses the exported width-call return temporary in its continuation and result environment. Its focused build passes with all existing theorem names retained. See result.md for dependent and full-check status, proof inventory, and the exact next step.
