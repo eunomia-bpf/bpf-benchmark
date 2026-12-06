@@ -1,0 +1,134 @@
+{
+  "source_commit": "e227d59501e10b424b7c4fc289dce65631b156d9",
+  "requests": [
+    "post-fg2gAp",
+    "post-vGBOlO"
+  ],
+  "generation": {
+    "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp": {
+      "run": "x86_kvm_corpus_20261201_164031_677736",
+      "app": "tetragon",
+      "post": "post-fg2gAp",
+      "entry": "generic_retkprobe_event",
+      "status": "generated",
+      "seconds": 147.6,
+      "source_commit": "e227d59501e10b424b7c4fc289dce65631b156d9",
+      "source_diff": "",
+      "source_content": "a8cc8c47e349460597610536d9766cd02f4fd33b4d497c9cca8548a09fe7a227",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_identity_history": [
+        {
+          "source_commit": "e227d59501e10b424b7c4fc289dce65631b156d9",
+          "source_diff": "",
+          "source_content": "a8cc8c47e349460597610536d9766cd02f4fd33b4d497c9cca8548a09fe7a227",
+          "source_commit_end": "e227d59501e10b424b7c4fc289dce65631b156d9",
+          "source_diff_end": "",
+          "source_content_end": "a8cc8c47e349460597610536d9766cd02f4fd33b4d497c9cca8548a09fe7a227",
+          "reused": false
+        }
+      ],
+      "source_commit_end": "e227d59501e10b424b7c4fc289dce65631b156d9",
+      "source_diff_end": "",
+      "source_content_end": "a8cc8c47e349460597610536d9766cd02f4fd33b4d497c9cca8548a09fe7a227",
+      "attempt": 1
+    },
+    "x86_kvm_corpus_20261201_164031_677736-post-vGBOlO": {
+      "run": "x86_kvm_corpus_20261201_164031_677736",
+      "app": "tetragon",
+      "post": "post-vGBOlO",
+      "entry": "generic_retkprobe_event",
+      "status": "generated",
+      "seconds": 193.8,
+      "source_commit": "e227d59501e10b424b7c4fc289dce65631b156d9",
+      "source_diff": "",
+      "source_content": "a8cc8c47e349460597610536d9766cd02f4fd33b4d497c9cca8548a09fe7a227",
+      "tool_sha256": {
+        "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_identity_history": [
+        {
+          "source_commit": "e227d59501e10b424b7c4fc289dce65631b156d9",
+          "source_diff": "",
+          "source_content": "a8cc8c47e349460597610536d9766cd02f4fd33b4d497c9cca8548a09fe7a227",
+          "source_commit_end": "e227d59501e10b424b7c4fc289dce65631b156d9",
+          "source_diff_end": "",
+          "source_content_end": "a8cc8c47e349460597610536d9766cd02f4fd33b4d497c9cca8548a09fe7a227",
+          "reused": false
+        }
+      ],
+      "source_commit_end": "e227d59501e10b424b7c4fc289dce65631b156d9",
+      "source_diff_end": "",
+      "source_content_end": "a8cc8c47e349460597610536d9766cd02f4fd33b4d497c9cca8548a09fe7a227",
+      "attempt": 1
+    }
+  },
+  "comparison": {
+    "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.bsame.txt": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "x86_kvm_corpus_20261201_164031_677736-post-vGBOlO.bsame.txt": "different: rel .relkprobe/trusted sec kprobe/trusted"
+  },
+  "load_decisions": [
+    {
+      "request": "post-fg2gAp",
+      "status": "reserved"
+    },
+    {
+      "request": "post-vGBOlO",
+      "status": "busy",
+      "record": "{\"claimed\":false,\"key\":\"48f7038e9acd9771db00c6c46563eb5cb74ce8650651bc92d4dd20247a6c4091\",\"match\":false,\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-fg2gAp\",\"task\":\"copyhelper135\",\"time\":\"2026-12-06T10:29:38.949753+00:00\"}"
+    }
+  ],
+  "shared_verdict": {
+    "key": "48f7038e9acd9771db00c6c46563eb5cb74ce8650651bc92d4dd20247a6c4091",
+    "verdict": "refused",
+    "request": "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp",
+    "task": "copyhelper135",
+    "log": "/workspaces/kprog-raw/copyhelper135/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+    "matching_loads": 1
+  },
+  "refusal": {
+    "B": 112994,
+    "P": "0x4648",
+    "native": "cmp QWORD PTR [rsp+0x28],0x0",
+    "processed": 16777217,
+    "combined_frame_bytes": 512,
+    "instruction": "w4 >>= 20",
+    "source_line": 13999,
+    "source": "X86_SIM_RUN_OP(X86_OP_CMP_MEM_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 171798691840ULL);",
+    "classification": "instruction-processing limit; no semantic refusal reported",
+    "native_context": [
+      {
+        "P": "0x4644",
+        "instruction": "add r13,QWORD PTR [rsp]"
+      },
+      {
+        "P": "0x4648",
+        "instruction": "cmp QWORD PTR [rsp+0x28],0x0"
+      },
+      {
+        "P": "0x464e",
+        "instruction": "je 0x465c"
+      },
+      {
+        "P": "0x4650",
+        "instruction": "sub QWORD PTR [rsp+0x28],rbp"
+      },
+      {
+        "P": "0x4655",
+        "instruction": "jne 0x4663"
+      },
+      {
+        "P": "0x4657",
+        "instruction": "jmp 0x62c"
+      }
+    ]
+  },
+  "scope": "The ordinary tail log identifies the stopping instruction, without establishing the dominant cause of accumulated state growth."
+}
