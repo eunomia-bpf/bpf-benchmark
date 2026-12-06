@@ -775,3 +775,5 @@ Removed /var/tmp/kprog-tmp/xframe69/reused.mir (199127732 bytes) and layout.mir 
 2026-12-06 xlsframe68: saved and removed task worktree xlsframe67 with wt.sh drop; removed correlated.mir and fixedframe.mir compiler scratch (289,768,630 bytes) after retaining gzip products under /workspaces/kprog-raw/xlsframe67/. Raw logs, objects, and verdict evidence stay.
 
 2026-12-06T06:48:58Z — copyhelper119: removed completed compiler intermediates /var/tmp/kprog-tmp/copyhelper118, /var/tmp/kprog-tmp/copyhelper119. Retained B, proof objects, logs and receipts remain under /workspaces/kprog-raw/copyhelper118 and copyhelper119.
+
+2026-12-06T07:18Z — xlsframe71: saved and removed xlsframe70 task worktree with wt.sh drop; removed /var/tmp/kprog-tmp/xlsframe70 compiler intermediates (144,878,731 bytes). Compressed MIR, objects, indexed verdicts, logs and evidence remain in /workspaces/kprog-raw/xlsframe70/.

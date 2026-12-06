@@ -1,0 +1,32 @@
+{
+  "request": "post-LSEu4v",
+  "object": "/workspaces/kprog-raw/xlsframe59/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.proof.o",
+  "sha256": "0a8225bf6661b6e1f878d33dd79c30ba20fa35da83b0b160c8192163d67ef95c",
+  "native_entry": "trace_security_task_prctl",
+  "length_bound": {
+    "compare_pc": "0x1561",
+    "conditional_pc": "0x1567",
+    "maximum": 4095,
+    "clamp_pc": "0x1569"
+  },
+  "copy_cursor": {
+    "initialization_pc": "0x1590",
+    "qword_step_pc": "0x15a1",
+    "qword_guard_pcs": [
+      "0x15a5",
+      "0x15a8",
+      "0x15aa"
+    ],
+    "tail_low32_copy_pc": "0x15eb",
+    "tail_load_pc": "0x15ed",
+    "tail_store_pc": "0x15f1"
+  },
+  "translation": {
+    "low32_copy_block": 48731,
+    "addition_block": 49157,
+    "refused_store_block": 49252,
+    "refused_store_instruction": 691102,
+    "observed_cursor_maximum": 4294967295
+  },
+  "next_step": "Trace the length and cursor reaching stores through loop exit and scalar-array reloads; preserve a bound only when it is established on every native incoming path. Complete dataflow lifetime splitting and byte/discriminator selection without diagnostic numeric choices before the next production generation."
+}

@@ -1,0 +1,20 @@
+{
+  "visited": 96,
+  "definitions": [
+    {
+      "block": 49157,
+      "line_index": 4,
+      "instruction": "    $r1 = ADD_rr killed $r1, $r3, debug-location !56820",
+      "nearby": [
+        "    successors: %bb.49158(0x40000000), %bb.49250(0x40000000)",
+        "    liveins: $r1, $r8, $r9, $w2",
+        "  ",
+        "    $r3 = COPY $r9",
+        "    $r1 = ADD_rr killed $r1, $r3, debug-location !56820",
+        "    JNE_ri_32 killed $w2, 4, %bb.49250, debug-location !56820",
+        "    JMP %bb.49158, debug-location !56820",
+        "  "
+      ]
+    }
+  ]
+}

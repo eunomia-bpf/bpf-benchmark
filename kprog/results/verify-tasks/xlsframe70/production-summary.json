@@ -1,0 +1,31 @@
+{
+  "request": "post-LSEu4v",
+  "source_commit": "1487915718d123c2b930c4b335cd303b71e0c198",
+  "source_commit_end": "7791d281932ebbd5d44e383829b047d1e815442d",
+  "source_content": "9feb28a791d5964fec39fda4634f6b7dc66470bc74694bfca7b85fbb706f2031",
+  "source_content_end": "e94e5daf5bfc200c74eb31affeec06a86e2a00bff0bfafb8f58fa1a9940170c6",
+  "verdict": "refused",
+  "first_refusal_instruction": 561274,
+  "processed": 16777217,
+  "reason": "BPF program is too large. Processed 16777217 insn",
+  "frames": {
+    "frames": {
+      ".text": {
+        "bytes": 16,
+        "rounded": 32
+      },
+      "kprobe/trusted": {
+        "bytes": 512,
+        "rounded": 512
+      }
+    },
+    "rounded_chain": 544
+  },
+  "comparisons": {
+    "production-bsame.log": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "production-bsame-xlsframe43.log": "different: btf rel .relkprobe/trusted sec kprobe/trusted"
+  },
+  "claim_exit": 1,
+  "index_add_exit": 0,
+  "verify_commit": "7791d281932ebbd5d44e383829b047d1e815442d"
+}

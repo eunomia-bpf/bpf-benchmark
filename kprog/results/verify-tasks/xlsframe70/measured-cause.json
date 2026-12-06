@@ -1,0 +1,32 @@
+{
+  "request": "post-LSEu4v",
+  "previous": {
+    "task": "xlsframe69",
+    "instruction": 186227,
+    "native_pc": "0x10cf",
+    "processed": 9139
+  },
+  "current": {
+    "instruction": 691102,
+    "mir_block": 49252,
+    "native_pc": "0x15f1",
+    "processed": 11309,
+    "entry_frame": 480,
+    "helper_frame": 16,
+    "rounded_chain": 512,
+    "verdict": "refused"
+  },
+  "cause": {
+    "register": "R1",
+    "operation": "u32 store through R1",
+    "nearest_definition": {
+      "block": 49157,
+      "operation": "R1 + R3; R3 copies R9"
+    },
+    "offset_definition": {
+      "block": 48731,
+      "operation": "R9 copies low32 R1 after opaque identity of low32 R7"
+    }
+  },
+  "production_layout": "lifetime splitting, scalar array payload layout, byte shadow and discriminator selections remain to be generalized from xlsframe59/byte-tags.py and xlsframe67/diagnostic.py"
+}
