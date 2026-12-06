@@ -1,0 +1,224 @@
+[
+  {
+    "files": [
+      {
+        "file": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWrite.lean",
+        "before_names": [
+          "stores",
+          "access",
+          "frontier",
+          "bound_frame",
+          "helper",
+          "leave",
+          "readback",
+          "execute"
+        ],
+        "after_names": [
+          "stores",
+          "access",
+          "frontier",
+          "bound_frame",
+          "helper",
+          "leave",
+          "readback",
+          "execute"
+        ],
+        "removed": []
+      },
+      {
+        "file": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWriterCall.lean",
+        "before_names": [],
+        "after_names": [
+          "source",
+          "temp_value",
+          "bools",
+          "frame",
+          "gate_run",
+          "unshadowed",
+          "execute"
+        ],
+        "removed": []
+      }
+    ],
+    "application_counts": {
+      "Cilium": {
+        "modules": 571,
+        "theorems": 4787
+      },
+      "BCC": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Katran": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "OTel": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tetragon": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tracee": {
+        "modules": 0,
+        "theorems": 0
+      }
+    },
+    "scoped_O1_O2_O4": [
+      4,
+      1,
+      1
+    ],
+    "commit": "1ca77a3ceadff01c8dd120e52cc20ef3d402268f",
+    "subject": "Migrate the second-byte scalar writer call and return composition"
+  },
+  {
+    "commit": "6618ccbb62439a8eaf900fc716df8c31c2c945c2",
+    "subject": "Compose second-byte metadata with the current scalar call boundary",
+    "files": [
+      {
+        "file": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondMetadataWrite.lean",
+        "before_names": [
+          "read_result",
+          "execute"
+        ],
+        "after_names": [
+          "read_result",
+          "execute"
+        ],
+        "removed": []
+      }
+    ],
+    "application_counts": {
+      "Cilium": {
+        "modules": 571,
+        "theorems": 4787
+      },
+      "BCC": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Katran": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "OTel": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tetragon": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tracee": {
+        "modules": 0,
+        "theorems": 0
+      }
+    },
+    "scoped_O1_O2_O4": [
+      4,
+      1,
+      1
+    ]
+  },
+  {
+    "commit": "66993968e8ab01a2c85d89f1e8c341ba63e69c1e",
+    "subject": "Migrate the second-byte read and scalar write composition",
+    "files": [
+      {
+        "file": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondReadWrite.lean",
+        "before_names": [
+          "select_width",
+          "pointer_width",
+          "execute"
+        ],
+        "after_names": [
+          "select_width",
+          "pointer_width",
+          "execute"
+        ],
+        "removed": []
+      }
+    ],
+    "application_counts": {
+      "Cilium": {
+        "modules": 571,
+        "theorems": 4787
+      },
+      "BCC": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Katran": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "OTel": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tetragon": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tracee": {
+        "modules": 0,
+        "theorems": 0
+      }
+    },
+    "scoped_O1_O2_O4": [
+      4,
+      1,
+      1
+    ]
+  },
+  {
+    "commit": "9bc3964f0ce39f8504d1a327a5492ccc7c17e0f0",
+    "subject": "Carry the current second-byte scalar boundary through the paired refinement",
+    "files": [
+      {
+        "file": "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondPair.lean",
+        "before_names": [
+          "execute"
+        ],
+        "after_names": [
+          "execute"
+        ],
+        "removed": []
+      }
+    ],
+    "application_counts": {
+      "Cilium": {
+        "modules": 571,
+        "theorems": 4787
+      },
+      "BCC": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Katran": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "OTel": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tetragon": {
+        "modules": 0,
+        "theorems": 0
+      },
+      "Tracee": {
+        "modules": 0,
+        "theorems": 0
+      }
+    },
+    "scoped_O1_O2_O4": [
+      4,
+      1,
+      1
+    ]
+  }
+]
