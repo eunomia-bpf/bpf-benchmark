@@ -1,4 +1,4 @@
-Production commits landed: none. Evidence/receipt commit: pending.
+Production commits landed: none. Evidence/receipt commit: 8f234c384081803e54720c9846924f663a8d9eef Record measured x86 frame reload and partial-byte state distinctions.
 Tetragon accepted 0/14 -> 0/14; refused 14/14 -> 14/14. Retained B at 92dcc3c834: refused at B32524/P0x20cb, 16,777,217 processed, frame 504 B rounded 512 B.
 Completed the existing diagnostic analysis without a second capture or load: 474,714 instruction visits. B32524 has 180 visits and one annotated scalar shape; B32531/B32532 have map-value offsets 24372 (88 visits) and 24336 (81), matching the R15/R15+36 selection stored at P0x16ed. B33219/P0x1d29 has nine normalized scalar shapes over 1,616 visits; B33221/P0x1d2c reduces these to three after masking to a byte.
 Restored the twelve-commit candidate stack, inspected, then saved/dropped it at /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit55-20261206T023757Z. No new production edit, generation, comparison, load or index claim. Worktree removed; background jobs: none.
