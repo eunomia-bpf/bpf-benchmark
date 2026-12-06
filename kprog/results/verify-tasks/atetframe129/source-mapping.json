@@ -1,0 +1,11 @@
+{
+  "generated_line": 15052,
+  "lines": [
+    "arm64_l_14b4:",
+    "\t__a64_sp = (__s64)((__u64)(-192LL) + (((__u64)__a64_sp - (__u64)(-192LL)) & 31ULL));",
+    "\t/* 0x14b4: ldp x22, x21, [sp, #16] */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+    "\tgoto arm64_l_14b8;",
+    "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+  ]
+}

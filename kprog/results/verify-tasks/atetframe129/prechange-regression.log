@@ -1,0 +1,21 @@
+FF..
+======================================================================
+FAIL: test_local_address_copy_through_join_retains_index (test_frame_index_spills.FrameIndexSpills.test_local_address_copy_through_join_retains_index)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/kprog-worktrees/kprog-atetframe126/kprog/arm64/test_frame_index_spills.py", line 40, in test_local_address_copy_through_join_retains_index
+    self.assertTrue(self.row('    $r5 = MOV_rr %stack.1\n', """
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_local_array_index_retains_interval_storage (test_frame_index_spills.FrameIndexSpills.test_local_array_index_retains_interval_storage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/kprog-worktrees/kprog-atetframe126/kprog/arm64/test_frame_index_spills.py", line 33, in test_local_array_index_retains_interval_storage
+    self.assertTrue(self.row('    $r5 = MOV_rr %stack.1\n', """
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=2)
