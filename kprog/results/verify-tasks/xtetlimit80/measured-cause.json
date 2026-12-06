@@ -1,0 +1,145 @@
+{
+  "request": "post-13aOPX",
+  "source_commit": "fe349d6a9c07625c03eeddb7ad779a82826c5494",
+  "capture": "/workspaces/kprog-raw/xtetlimit79/diagnostic/full-state.log.gz",
+  "capture_bytes": 1073741823,
+  "scope": "Instruction annotations in retained bounded capture; absent fields are not whole-state evidence.",
+  "instructions": [
+    {
+      "B": 36726,
+      "visits": 3545,
+      "instruction": "36726: (07) r8 += 1",
+      "P": "0x21a0",
+      "source_line": 16897,
+      "source": "\tif ((__u64)X86_SIM_L_READ_REG(X86_R12) == 0) goto x86_l_2393;",
+      "annotation_class_counts": {
+        "R8": 7
+      }
+    },
+    {
+      "B": 36782,
+      "visits": 1245,
+      "instruction": "36782: (79) r4 = *(u64 *)(r10 -8)",
+      "P": "0x21ba",
+      "source_line": 16957,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RBX, X86_RAX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R9, 0), x86_simm(8ULL))) {",
+      "annotations": {
+        "R4": {
+          "scalar()": 1244
+        },
+        "R10": {
+          "fp0": 1244
+        },
+        "fp-8": {
+          "mmmmmmmm": 1244
+        }
+      }
+    },
+    {
+      "B": 36826,
+      "visits": 427,
+      "instruction": "36826: (79) r0 = *(u64 *)(r10 -376)",
+      "P": "0x21db",
+      "source_line": 17006,
+      "source": "\t__x86_boolean_fold = (__u32)x86_sim_bpf_zero_flag32(X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_R13, X86_WIDTH_32, 0) ^ 6U) << 1;",
+      "annotation_class_counts": {
+        "R0": 89,
+        "R10": 1,
+        "fp-376": 89
+      }
+    },
+    {
+      "B": 36862,
+      "visits": 611,
+      "instruction": "36862: (a4) w9 ^= 6",
+      "P": null,
+      "source_line": 0,
+      "source": "",
+      "annotations": {
+        "R9": {
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 321,
+          "0": 290
+        }
+      }
+    },
+    {
+      "B": 36863,
+      "visits": 611,
+      "instruction": "36863: (17) r9 -= 1",
+      "P": null,
+      "source_line": 0,
+      "source": "",
+      "annotations": {
+        "R9": {
+          "scalar(smin=-1,smax=0xfffffffe)": 321,
+          "-1": 290
+        }
+      }
+    },
+    {
+      "B": 36864,
+      "visits": 611,
+      "instruction": "36864: (77) r9 >>= 63",
+      "P": null,
+      "source_line": 0,
+      "source": "",
+      "annotations": {
+        "R9": {
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))": 321,
+          "1": 290
+        }
+      }
+    },
+    {
+      "B": 36867,
+      "visits": 611,
+      "instruction": "36867: (64) w2 <<= 1",
+      "P": null,
+      "source_line": 0,
+      "source": "",
+      "annotations": {
+        "R2": {
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x2))": 321,
+          "2": 290
+        }
+      }
+    },
+    {
+      "B": 36868,
+      "visits": 611,
+      "instruction": "36868: (bc) w1 = w0",
+      "P": "0x21f5",
+      "source_line": 17048,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_R15, X86_R10, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 12ULL);",
+      "annotation_class_counts": {
+        "R0": 88,
+        "R1": 88
+      }
+    },
+    {
+      "B": 39039,
+      "visits": 3120,
+      "instruction": "39039: (bf) r3 = r4",
+      "P": "0x2379",
+      "source_line": 17986,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x2373, 0x289b, x86_l_289b);",
+      "annotation_class_counts": {
+        "R3": 3,
+        "R4": 3
+      }
+    },
+    {
+      "B": 46840,
+      "visits": 6171,
+      "instruction": "46840: (79) r0 = *(u64 *)(r10 -328)",
+      "P": "0x26ca",
+      "source_line": 19932,
+      "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x26c4, 0x289b, x86_l_289b);",
+      "annotation_class_counts": {
+        "R0": 151,
+        "R10": 1,
+        "fp-328": 151
+      }
+    }
+  ]
+}
