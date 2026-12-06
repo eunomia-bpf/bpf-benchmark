@@ -1,0 +1,9 @@
+site	file	lines	function	pathname_effect	evidence
+zero_insert	vendor/bpf/tracee/pkg/ebpf/c/common/context.h	72-86	init_proc_info_scratch	establishes	Zeroes the entire proc_info_t before BPF_NOEXIST insertion; an existing entry is kept.
+parent_copy	vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c	662-683	sched_process_fork	preserves_if_present	Copies the entire parent value with BPF_NOEXIST; it inherits the parent pathname invariant and does not establish one independently.
+fork_fields	vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c	682-683	sched_process_fork	preserves_if_present	Writes follow_in_scopes and new_proc only.
+exec_fields	vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c	1435-1442	sched_process_exec	preserves_if_present	Writes follow_in_scopes, new_proc, binary.path and binary.mnt_id; these fields precede interpreter.
+pathname_string	vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c	4585-4605	trace_load_elf_phdrs	establishes_on_completion	The string helper has size 64, terminates a successful copy, and clears the destination on helper error. The native helper also terminates or clears its destination.
+interpreter_id	vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c	4603-4605	trace_load_elf_phdrs	preserves_if_present	Writes device, inode and ctime after the 64-byte pathname.
+userspace_update	vendor/repos/tracee/pkg/policy/ebpf.go	643-684	populateProcInfoMap	not_established	procInfo declares newProc, followPolicies, mntNS, binaryBytes[256], binNoMnt only. Update receives its unsafe.Pointer. There is no interpreter field or pathname initialization, so this source supplies no NUL premise for map-value bytes 280..343.
+delete	vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c	1602-1614	sched_process_free	removes_entry	Deletes the entry and writes no surviving value.

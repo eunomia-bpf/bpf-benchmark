@@ -1,0 +1,87 @@
+vendor/bpf/tracee/pkg/ebpf/c/maps.h:51:struct proc_info_map {
+vendor/bpf/tracee/pkg/ebpf/c/maps.h:55:    __type(value, proc_info_t);
+vendor/bpf/tracee/pkg/ebpf/c/maps.h:56:} proc_info_map SEC(".maps");
+vendor/bpf/tracee/pkg/ebpf/c/maps.h:58:typedef struct proc_info_map proc_info_map_t;
+vendor/bpf/tracee/pkg/ebpf/c/types.h:330:typedef struct proc_info {
+vendor/bpf/tracee/pkg/ebpf/c/types.h:335:    file_info_t interpreter;
+vendor/bpf/tracee/pkg/ebpf/c/types.h:336:} proc_info_t;
+vendor/bpf/tracee/pkg/ebpf/c/types.h:555:    proc_info_t proc_info;
+vendor/bpf/tracee/pkg/ebpf/c/types.h:562:    proc_info_t *proc_info;
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:14:statfunc void init_proc_info_scratch(u32, scratch_t *);
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:15:statfunc proc_info_t *init_proc_info(u32, u32);
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:72:statfunc void init_proc_info_scratch(u32 pid, scratch_t *scratch)
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:74:    __builtin_memset(&scratch->proc_info, 0, sizeof(proc_info_t));
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:75:    bpf_map_update_elem(&proc_info_map, &pid, &scratch->proc_info, BPF_NOEXIST);
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:78:statfunc proc_info_t *init_proc_info(u32 pid, u32 scratch_idx)
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:84:    init_proc_info_scratch(pid, scratch);
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:86:    return bpf_map_lookup_elem(&proc_info_map, &pid);
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:151:    p->proc_info = bpf_map_lookup_elem(&proc_info_map, &host_pid);
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:152:    if (unlikely(p->proc_info == NULL)) {
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:153:        p->proc_info = init_proc_info(host_pid, p->scratch_idx);
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:154:        if (unlikely(p->proc_info == NULL))
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:234:    p->proc_info = bpf_map_lookup_elem(&proc_info_map, &p->event->context.task.host_pid);
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:235:    if (unlikely(p->proc_info == NULL)) {
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:627:    // NOTE: update proc_info_map before evaluate_scope_filters() as the entries are needed in other
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:662:    // Update the proc_info_map with the new process's info (from parent)
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:664:    proc_info_t *c_proc_info = bpf_map_lookup_elem(&proc_info_map, &child_pid);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:665:    if (c_proc_info == NULL) {
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:666:        // It is a new process (not another thread): add it to proc_info_map.
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:667:        proc_info_t *p_proc_info = bpf_map_lookup_elem(&proc_info_map, &parent_pid);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:668:        if (unlikely(p_proc_info == NULL)) {
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:669:            // parent should exist in proc_info_map (init_program_data sets it)
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:674:        // Copy the parent's proc_info to the child's entry.
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:675:        bpf_map_update_elem(&proc_info_map, &child_pid, p_proc_info, BPF_NOEXIST);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:676:        c_proc_info = bpf_map_lookup_elem(&proc_info_map, &child_pid);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:677:        if (unlikely(c_proc_info == NULL)) {
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:682:        c_proc_info->follow_in_scopes = get_scopes_to_follow(&p); // follow task for matched scopes
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:683:        c_proc_info->new_proc = true; // started after tracee (new_pid filter)
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1435:    proc_info_t *proc_info = p.proc_info;
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1436:    proc_info->follow_in_scopes = get_scopes_to_follow(&p); // follow task for matched scopes
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1437:    proc_info->new_proc = true; // task has started after tracee started running
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1440:    __builtin_memset(proc_info->binary.path, 0, MAX_BIN_PATH_SIZE);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1441:    bpf_probe_read_kernel_str(proc_info->binary.path, MAX_BIN_PATH_SIZE, file_path);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1442:    proc_info->binary.mnt_id = p.event->context.task.mnt_id;
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1448:    // 1. struct file *executable: the executable name passed to an interpreter
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1465:    // - interp is the real interpreter (sh, bash, python, perl, ...)
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1466:    // - interpreter is the binary interpreter (ld.so), also known as the loader
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1467:    // - interpreter might be the same as executable (so there is no interpreter)
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1469:    // Check if there is an interpreter and if it is different from the executable:
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1471:    bool itp_inode_exists = proc_info->interpreter.id.inode != 0;
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1472:    bool itp_dev_diff = proc_info->interpreter.id.device != s_dev;
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1473:    bool itp_inode_diff = proc_info->interpreter.id.inode != inode_nr;
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1476:        save_str_to_buf(&p.event->args_buf, &proc_info->interpreter.pathname, 6);                    // interpreter path
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1477:        save_to_submit_buf(&p.event->args_buf, &proc_info->interpreter.id.device, sizeof(dev_t), 7); // interpreter device number
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1478:        save_to_submit_buf(&p.event->args_buf, &proc_info->interpreter.id.inode, sizeof(u64), 8);    // interpreter inode number
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1479:        save_to_submit_buf(&p.event->args_buf, &proc_info->interpreter.id.ctime, sizeof(u64), 9);    // interpreter changed time
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1614:        bpf_map_delete_elem(&proc_info_map, &tgid);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4592:    proc_info_t *proc_info = p.proc_info;
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4597:    // The interpreter field will be updated for any loading of an elf, both for the binary and for
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4598:    // the interpreter. Because the interpreter is loaded only after the executed elf is loaded, the
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4599:    // value of the executed binary should be overridden by the interpreter.
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4601:    size_t sz = sizeof(proc_info->interpreter.pathname);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4602:    bpf_probe_read_kernel_str(proc_info->interpreter.pathname, sz, elf_pathname);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4603:    proc_info->interpreter.id.device = get_dev_from_file(loaded_elf);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4604:    proc_info->interpreter.id.inode = get_inode_nr_from_file(loaded_elf);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4605:    proc_info->interpreter.id.ctime = get_ctime_nanosec_from_file(loaded_elf);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4615:    save_to_submit_buf(&p.event->args_buf, &proc_info->interpreter.id.device, sizeof(dev_t), 1);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4616:    save_to_submit_buf(&p.event->args_buf, &proc_info->interpreter.id.inode, sizeof(unsigned long), 2);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:5127:    const char *interpreter_path = get_binprm_interp(bprm);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:5128:    save_str_to_buf(&p->event->args_buf, (void *) interpreter_path, 8);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7401:    // Pick the interpreter path from the proc_info map, which is set by the "load_elf_phdrs".
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7403:    proc_info_t *proc_info = bpf_map_lookup_elem(&proc_info_map, &host_pid);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7404:    if (proc_info == NULL) {
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7405:        proc_info = init_proc_info(host_pid, 0);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7406:        if (unlikely(proc_info == NULL)) {
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7427:    // The proc_info interpreter field is set by "load_elf_phdrs" kprobe program
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7428:    save_str_to_buf(&signal->args_buf, &proc_info->interpreter.pathname, 13);                    // interpreter path
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7429:    save_to_submit_buf(&signal->args_buf, &proc_info->interpreter.id.device, sizeof(dev_t), 14); // interpreter device number
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7430:    save_to_submit_buf(&signal->args_buf, &proc_info->interpreter.id.inode, sizeof(u64), 15);    // interpreter inode number
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7431:    save_to_submit_buf(&signal->args_buf, &proc_info->interpreter.id.ctime, sizeof(u64), 16);    // interpreter creation time
+vendor/bpf/tracee/pkg/ebpf/c/common/filtering.h:16:statfunc u64 binary_filter_matches(u64, void *, proc_info_t *);
+vendor/bpf/tracee/pkg/ebpf/c/common/filtering.h:77:                                   proc_info_t *proc_info)
+vendor/bpf/tracee/pkg/ebpf/c/common/filtering.h:85:        eq_t *equality = bpf_map_lookup_elem(filter_map, proc_info->binary.path);
+vendor/bpf/tracee/pkg/ebpf/c/common/filtering.h:88:            equality = bpf_map_lookup_elem(filter_map, &proc_info->binary);
+vendor/bpf/tracee/pkg/ebpf/c/common/filtering.h:193:    proc_info_t *proc_info = p->proc_info;
+vendor/bpf/tracee/pkg/ebpf/c/common/filtering.h:237:        res &= bool_filter_matches(match_bitmap, proc_info->new_proc) | mask;
+vendor/bpf/tracee/pkg/ebpf/c/common/filtering.h:334:        res &= binary_filter_matches(match_if_key_missing, filter_map, proc_info) | mask;
+vendor/bpf/tracee/pkg/ebpf/c/common/filtering.h:343:        res |= proc_info->follow_in_scopes & policies_cfg->follow_filter_enabled;

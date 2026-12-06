@@ -1,0 +1,357 @@
+
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:72-86
+72: statfunc void init_proc_info_scratch(u32 pid, scratch_t *scratch)
+73: {
+74:     __builtin_memset(&scratch->proc_info, 0, sizeof(proc_info_t));
+75:     bpf_map_update_elem(&proc_info_map, &pid, &scratch->proc_info, BPF_NOEXIST);
+76: }
+77: 
+78: statfunc proc_info_t *init_proc_info(u32 pid, u32 scratch_idx)
+79: {
+80:     scratch_t *scratch = bpf_map_lookup_elem(&scratch_map, &scratch_idx);
+81:     if (unlikely(scratch == NULL))
+82:         return NULL;
+83: 
+84:     init_proc_info_scratch(pid, scratch);
+85: 
+86:     return bpf_map_lookup_elem(&proc_info_map, &pid);
+
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:147-156
+147:     p->event->context.processor_id = (u16) bpf_get_smp_processor_id();
+148:     p->event->context.syscall = get_current_task_syscall_id();
+149: 
+150:     u32 host_pid = p->event->context.task.host_pid;
+151:     p->proc_info = bpf_map_lookup_elem(&proc_info_map, &host_pid);
+152:     if (unlikely(p->proc_info == NULL)) {
+153:         p->proc_info = init_proc_info(host_pid, p->scratch_idx);
+154:         if (unlikely(p->proc_info == NULL))
+155:             return 0;
+156:     }
+
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:230-240
+230:     if (unlikely(p->task_info == NULL)) {
+231:         return 0;
+232:     }
+233: 
+234:     p->proc_info = bpf_map_lookup_elem(&proc_info_map, &p->event->context.task.host_pid);
+235:     if (unlikely(p->proc_info == NULL)) {
+236:         return 0;
+237:     }
+238: 
+239:     return 1;
+240: }
+
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:619-624
+619: SEC("raw_tracepoint/sched_process_fork")
+620: int tracepoint__sched__sched_process_fork(struct bpf_raw_tracepoint_args *ctx)
+621: {
+622:     long ret = 0;
+623:     program_data_t p = {};
+624:     if (!init_program_data(&p, ctx, SCHED_PROCESS_FORK))
+
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:662-683
+662:     // Update the proc_info_map with the new process's info (from parent)
+663: 
+664:     proc_info_t *c_proc_info = bpf_map_lookup_elem(&proc_info_map, &child_pid);
+665:     if (c_proc_info == NULL) {
+666:         // It is a new process (not another thread): add it to proc_info_map.
+667:         proc_info_t *p_proc_info = bpf_map_lookup_elem(&proc_info_map, &parent_pid);
+668:         if (unlikely(p_proc_info == NULL)) {
+669:             // parent should exist in proc_info_map (init_program_data sets it)
+670:             tracee_log(ctx, BPF_LOG_LVL_WARN, BPF_LOG_ID_MAP_LOOKUP_ELEM, 0);
+671:             return 0;
+672:         }
+673: 
+674:         // Copy the parent's proc_info to the child's entry.
+675:         bpf_map_update_elem(&proc_info_map, &child_pid, p_proc_info, BPF_NOEXIST);
+676:         c_proc_info = bpf_map_lookup_elem(&proc_info_map, &child_pid);
+677:         if (unlikely(c_proc_info == NULL)) {
+678:             tracee_log(ctx, BPF_LOG_LVL_WARN, BPF_LOG_ID_MAP_LOOKUP_ELEM, 0);
+679:             return 0;
+680:         }
+681: 
+682:         c_proc_info->follow_in_scopes = get_scopes_to_follow(&p); // follow task for matched scopes
+683:         c_proc_info->new_proc = true; // started after tracee (new_pid filter)
+
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1400-1404
+1400: SEC("raw_tracepoint/sched_process_exec")
+1401: int tracepoint__sched__sched_process_exec(struct bpf_raw_tracepoint_args *ctx)
+1402: {
+1403:     program_data_t p = {};
+1404:     if (!init_program_data(&p, ctx, SCHED_PROCESS_EXEC))
+
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1435-1442
+1435:     proc_info_t *proc_info = p.proc_info;
+1436:     proc_info->follow_in_scopes = get_scopes_to_follow(&p); // follow task for matched scopes
+1437:     proc_info->new_proc = true; // task has started after tracee started running
+1438: 
+1439:     // Extract the binary name to be used in evaluate_scope_filters
+1440:     __builtin_memset(proc_info->binary.path, 0, MAX_BIN_PATH_SIZE);
+1441:     bpf_probe_read_kernel_str(proc_info->binary.path, MAX_BIN_PATH_SIZE, file_path);
+1442:     proc_info->binary.mnt_id = p.event->context.task.mnt_id;
+
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1602-1615
+1602: SEC("raw_tracepoint/sched_process_free")
+1603: int tracepoint__sched__sched_process_free(struct bpf_raw_tracepoint_args *ctx)
+1604: {
+1605:     struct task_struct *task = (struct task_struct *) ctx->args[0];
+1606: 
+1607:     int pid = get_task_host_pid(task);
+1608:     int tgid = get_task_host_tgid(task);
+1609: 
+1610:     if (pid == tgid) {
+1611:         // we only care about process (and not thread) exit
+1612:         // if tgid task is freed, we know for sure that the process exited
+1613:         // so we can safely remove it from the process map
+1614:         bpf_map_delete_elem(&proc_info_map, &tgid);
+1615: 
+
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4585-4605
+4585: SEC("kprobe/load_elf_phdrs")
+4586: int BPF_KPROBE(trace_load_elf_phdrs)
+4587: {
+4588:     program_data_t p = {};
+4589:     if (!init_program_data(&p, ctx, LOAD_ELF_PHDRS))
+4590:         return 0;
+4591: 
+4592:     proc_info_t *proc_info = p.proc_info;
+4593: 
+4594:     struct file *loaded_elf = (struct file *) PT_REGS_PARM2(ctx);
+4595:     const char *elf_pathname = (char *) get_path_str(__builtin_preserve_access_index(&loaded_elf->f_path));
+4596: 
+4597:     // The interpreter field will be updated for any loading of an elf, both for the binary and for
+4598:     // the interpreter. Because the interpreter is loaded only after the executed elf is loaded, the
+4599:     // value of the executed binary should be overridden by the interpreter.
+4600: 
+4601:     size_t sz = sizeof(proc_info->interpreter.pathname);
+4602:     bpf_probe_read_kernel_str(proc_info->interpreter.pathname, sz, elf_pathname);
+4603:     proc_info->interpreter.id.device = get_dev_from_file(loaded_elf);
+4604:     proc_info->interpreter.id.inode = get_inode_nr_from_file(loaded_elf);
+4605:     proc_info->interpreter.id.ctime = get_ctime_nanosec_from_file(loaded_elf);
+
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7401-7410
+7401:     // Pick the interpreter path from the proc_info map, which is set by the "load_elf_phdrs".
+7402:     u32 host_pid = get_task_host_tgid(task);
+7403:     proc_info_t *proc_info = bpf_map_lookup_elem(&proc_info_map, &host_pid);
+7404:     if (proc_info == NULL) {
+7405:         proc_info = init_proc_info(host_pid, 0);
+7406:         if (unlikely(proc_info == NULL)) {
+7407:             tracee_log(ctx, BPF_LOG_LVL_WARN, BPF_LOG_ID_MAP_LOOKUP_ELEM, 0);
+7408:             return 0;
+7409:         }
+7410:     }
+
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7427-7431
+7427:     // The proc_info interpreter field is set by "load_elf_phdrs" kprobe program
+7428:     save_str_to_buf(&signal->args_buf, &proc_info->interpreter.pathname, 13);                    // interpreter path
+7429:     save_to_submit_buf(&signal->args_buf, &proc_info->interpreter.id.device, sizeof(dev_t), 14); // interpreter device number
+7430:     save_to_submit_buf(&signal->args_buf, &proc_info->interpreter.id.inode, sizeof(u64), 15);    // interpreter inode number
+7431:     save_to_submit_buf(&signal->args_buf, &proc_info->interpreter.id.ctime, sizeof(u64), 16);    // interpreter creation time
+
+vendor/bpf/tracee/pkg/ebpf/c/types.h:272-272
+272: #define MAX_CACHED_PATH_SIZE 64
+
+vendor/bpf/tracee/pkg/ebpf/c/types.h:311-336
+311: typedef struct file_info {
+312:     union {
+313:         char pathname[MAX_CACHED_PATH_SIZE];
+314:         char *pathname_p;
+315:     };
+316:     file_id_t id;
+317: } file_info_t;
+318: 
+319: typedef struct binary {
+320:     u32 mnt_id;
+321:     char path[MAX_BIN_PATH_SIZE];
+322: } binary_t;
+323: 
+324: typedef struct io_data {
+325:     void *ptr;
+326:     unsigned long len;
+327:     bool is_buf;
+328: } io_data_t;
+329: 
+330: typedef struct proc_info {
+331:     bool new_proc;        // set if this process was started after tracee. Used with new_pid filter
+332:     u64 follow_in_scopes; // set if this process was traced before. Used with the follow filter
+333:     struct binary binary;
+334:     u32 binary_no_mnt; // used in binary lookup when we don't care about mount ns. always 0.
+335:     file_info_t interpreter;
+336: } proc_info_t;
+
+vendor/bpf/tracee/pkg/ebpf/c/maps.h:50-56
+50: // holds data for every process
+51: struct proc_info_map {
+52:     __uint(type, BPF_MAP_TYPE_LRU_HASH);
+53:     __uint(max_entries, 30720);
+54:     __type(key, u32);
+55:     __type(value, proc_info_t);
+56: } proc_info_map SEC(".maps");
+
+vendor/bpf/tracee/pkg/ebpf/c/common/filesystem.h:397-405
+397: statfunc file_info_t get_file_info(struct file *file)
+398: {
+399:     file_info_t file_info = {};
+400:     if (file != NULL) {
+401:         file_info.pathname_p = get_path_str(__builtin_preserve_access_index(&file->f_path));
+402:         file_info.id = get_file_id(file);
+403:     }
+404:     return file_info;
+405: }
+
+vendor/repos/tracee/pkg/policy/ebpf.go:517-517
+517: 	maxBpfBinPathSize = 256 // maximum binary path size supported by BPF (MAX_BIN_PATH_SIZE)
+
+vendor/repos/tracee/pkg/policy/ebpf.go:643-684
+643: type procInfo struct {
+644: 	newProc        bool
+645: 	followPolicies uint64
+646: 	mntNS          uint32
+647: 	binaryBytes    [maxBpfBinPathSize]byte
+648: 	binNoMnt       uint32
+649: }
+650: 
+651: // populateProcInfoMap populates the ProcInfoMap with the binaries to track.
+652: // TODO: Should ProcInfoMap be cleared when a Policies new version is created?
+653: // Or should it be versioned too?
+654: func populateProcInfoMap(bpfModule *bpf.Module, binEqualities map[filters.NSBinary]equality) error {
+655: 	procInfoMap, err := bpfModule.GetMap(ProcInfoMap)
+656: 	if err != nil {
+657: 		return errfmt.WrapError(err)
+658: 	}
+659: 
+660: 	binsProcs, err := proc.GetAllBinaryProcs()
+661: 	if err != nil {
+662: 		return errfmt.WrapError(err)
+663: 	}
+664: 
+665: 	for bin := range binEqualities {
+666: 		procs := binsProcs[bin.Path]
+667: 		for _, p := range procs {
+668: 			binBytes := make([]byte, maxBpfBinPathSize)
+669: 			copy(binBytes, bin.Path)
+670: 			binBytesCopy := (*[maxBpfBinPathSize]byte)(binBytes)
+671: 			// TODO: Default values for newProc and followPolicies are 0 are safe only in
+672: 			// init phase. As Policies are updated at runtime, this is not true anymore.
+673: 			procInfo := procInfo{
+674: 				newProc:        false,
+675: 				followPolicies: 0,
+676: 				mntNS:          bin.MntNS,
+677: 				binaryBytes:    *binBytesCopy,
+678: 				binNoMnt:       0, // always 0, see bin_no_mnt in tracee.bpf.c
+679: 			}
+680: 			if err := procInfoMap.Update(unsafe.Pointer(&p), unsafe.Pointer(&procInfo)); err != nil {
+681: 				return errfmt.WrapError(err)
+682: 			}
+683: 		}
+684: 	}
+
+vendor/repos/tracee/pkg/policy/ebpf.go:791-800
+791: 	}
+792: 
+793: 	// Update Binary equalities filter map
+794: 	if err := ps.updateBinaryFilterBPF(fEqs.binaryEqualities, BinaryFilterMap); err != nil {
+795: 		return nil, errfmt.WrapError(err)
+796: 	}
+797: 	// Update ProcInfo map (required for binary filters)
+798: 	if err := populateProcInfoMap(bpfModule, fEqs.binaryEqualities); err != nil {
+799: 		return nil, errfmt.WrapError(err)
+800: 	}
+
+kprog/trusted_service.py:117-117
+117: SHAPE = {'map_type','key_size','value_size','max_entries','map_flags'}
+
+kprog/trusted_service.py:128-150
+128: def normalize(envelope, actual=None):
+129:     # Registered requests query pinned maps; ordinary post already carries the
+130:     # live fd's shape. Both use the same symbolic generation view below.
+131:     context = envelope if actual is None else actual
+132:     used = {} if actual is None else {m['id']:m for m in actual['maps']}
+133:     maps = []; names = set()
+134:     for item in envelope['maps']:
+135:         name = item['name']
+136:         if elf_symbol(name) in names:
+137:             raise ValueError('invalid or duplicate map symbol')
+138:         names.add(name)
+139:         source = item if actual is None else used[u32(item['map_id'],'map_id')]
+140:         offset = item.get('value_offset')
+141:         typed = dict(name=name,value_offset=offset,**{f:source[f] for f in SHAPE})
+142:         if source['map_type'] in {12,13} and 'inner_map' in source:
+143:             typed['inner_map'] = source['inner_map']
+144:         maps.append(typed)
+145:     section = SECTIONS[context['prog_type']]
+146:     metadata = dict(version=1,prog_type=context['prog_type'],section=section,maps=maps)
+147:     metadata['kernel_kfunc_context'] = envelope.get('kernel_kfunc_context', False)
+148:     metadata['globals'] = envelope.get('globals', {})
+149:     declarations(metadata)
+150:     return metadata
+
+kprog/trusted_generation.py:64-88
+64: def declarations(metadata):
+65:     prog_type = metadata["prog_type"]
+66:     section = metadata["section"]
+67:     lines = ["#include <linux/bpf.h>", "#include <bpf_helpers.h>"]
+68:     names = set()
+69:     c_names = c_symbol_aliases([item.get("name") if type(item) is dict else None for item in metadata["maps"]], "__trusted_map_decl_")
+70:     fields = {"map_type", "key_size", "value_size", "max_entries", "map_flags"}
+71:     inner_count = 0
+72: 
+73:     def emit(item, label, name=None, tag=None):
+74:         nonlocal inner_count
+75:         # Ordinary post reuses the live outer-map fd; its kernel-owned inner
+76:         # template is authoritative. Only capsule metadata exports a template.
+77:         is_outer = item["map_type"] in {12, 13} and "inner_map" in item
+78:         inner_type = None
+79:         if is_outer:
+80:             inner_type = f"__trusted_inner_{inner_count}"
+81:             inner_count += 1
+82:             emit(item["inner_map"], label + ".inner_map", tag=inner_type)
+83:         lines.extend(["struct " + tag + " {" if tag else "struct {", f'    __uint(type, {item["map_type"]});',
+84:             f'    __uint(key_size, {item["key_size"]});',
+85:             f'    __uint(value_size, {item["value_size"]});',
+86:             f'    __uint(max_entries, {item["max_entries"]});',
+87:             f'    __uint(map_flags, {item["map_flags"]});'])
+88:         if inner_type is not None:
+
+vendor/bpf/native-helpers.h:237-257
+237: static __always_inline long __native_read_kernel_str(void *dst, unsigned int size, const void *src)
+238: {
+239:     char *d = dst;
+240:     const char *s = src;
+241:     unsigned int i = 0;
+242: 
+243:     asm volatile("" : "+r"(s));
+244:     if (!size)
+245:         return 0;
+246:     if (!__NATIVE_KERNEL_ADDRESS(s)) {
+247:         __builtin_memset(d, 0, size);
+248:         return -34; /* -ERANGE */
+249:     }
+250:     for (; i + 1 < size; i++) {
+251:         char c = __NATIVE_LOAD(char, s + i);
+252:         d[i] = c;
+253:         if (!c)
+254:             return i + 1;
+255:     }
+256:     d[i] = 0;
+257:     return size;
+
+vendor/linux-framework/kernel/trace/bpf_trace.c:251-268
+251: bpf_probe_read_kernel_str_common(void *dst, u32 size, const void *unsafe_ptr)
+252: {
+253: 	int ret;
+254: 
+255: 	/*
+256: 	 * The strncpy_from_kernel_nofault() call will likely not fill the
+257: 	 * entire buffer, but that's okay in this circumstance as we're probing
+258: 	 * arbitrary memory anyway similar to bpf_probe_read_*() and might
+259: 	 * as well probe the stack. Thus, memory is explicitly cleared
+260: 	 * only in error case, so that improper users ignoring return
+261: 	 * code altogether don't copy garbage; otherwise length of string
+262: 	 * is returned that can be used for bpf_perf_event_output() et al.
+263: 	 */
+264: 	ret = strncpy_from_kernel_nofault(dst, unsafe_ptr, size);
+265: 	if (unlikely(ret < 0))
+266: 		memset(dst, 0, size);
+267: 	return ret;
+268: }

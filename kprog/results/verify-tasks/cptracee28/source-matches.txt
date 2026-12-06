@@ -1,0 +1,21 @@
+vendor/bpf/tracee/pkg/ebpf/c/maps.h:51:struct proc_info_map {
+vendor/bpf/tracee/pkg/ebpf/c/maps.h:56:} proc_info_map SEC(".maps");
+vendor/bpf/tracee/pkg/ebpf/c/maps.h:58:typedef struct proc_info_map proc_info_map_t;
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:627:    // NOTE: update proc_info_map before evaluate_scope_filters() as the entries are needed in other
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:662:    // Update the proc_info_map with the new process's info (from parent)
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:664:    proc_info_t *c_proc_info = bpf_map_lookup_elem(&proc_info_map, &child_pid);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:666:        // It is a new process (not another thread): add it to proc_info_map.
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:667:        proc_info_t *p_proc_info = bpf_map_lookup_elem(&proc_info_map, &parent_pid);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:669:            // parent should exist in proc_info_map (init_program_data sets it)
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:675:        bpf_map_update_elem(&proc_info_map, &child_pid, p_proc_info, BPF_NOEXIST);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:676:        c_proc_info = bpf_map_lookup_elem(&proc_info_map, &child_pid);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1476:        save_str_to_buf(&p.event->args_buf, &proc_info->interpreter.pathname, 6);                    // interpreter path
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:1614:        bpf_map_delete_elem(&proc_info_map, &tgid);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4601:    size_t sz = sizeof(proc_info->interpreter.pathname);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:4602:    bpf_probe_read_kernel_str(proc_info->interpreter.pathname, sz, elf_pathname);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7403:    proc_info_t *proc_info = bpf_map_lookup_elem(&proc_info_map, &host_pid);
+vendor/bpf/tracee/pkg/ebpf/c/tracee.bpf.c:7428:    save_str_to_buf(&signal->args_buf, &proc_info->interpreter.pathname, 13);                    // interpreter path
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:75:    bpf_map_update_elem(&proc_info_map, &pid, &scratch->proc_info, BPF_NOEXIST);
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:86:    return bpf_map_lookup_elem(&proc_info_map, &pid);
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:151:    p->proc_info = bpf_map_lookup_elem(&proc_info_map, &host_pid);
+vendor/bpf/tracee/pkg/ebpf/c/common/context.h:234:    p->proc_info = bpf_map_lookup_elem(&proc_info_map, &p->event->context.task.host_pid);
