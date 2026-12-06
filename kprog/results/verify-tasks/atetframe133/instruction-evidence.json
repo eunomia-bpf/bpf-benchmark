@@ -1,0 +1,48 @@
+{
+  "request": "post-BZEDvA",
+  "retained_source": "3278997d3fe24ee0fbf8bf0428b85ee9c7dd3ce7",
+  "verdict": "refused",
+  "first_instruction": 316,
+  "processed": 575,
+  "frame_bytes": 672,
+  "objects": 77,
+  "object_kinds": {
+    "default": 19,
+    "spill-slot": 58
+  },
+  "objects_below_limit": 20,
+  "first_refusal_frame_offset": -632,
+  "first_refusal_MIR_slot": 112,
+  "component": [
+    {
+      "slot": 32,
+      "component": 1737314,
+      "scalar": false,
+      "context_tag": true,
+      "sp_alignment": true,
+      "width": 8,
+      "storage": 112,
+      "stores": 94,
+      "reads": 38,
+      "first": 354,
+      "last": 229329,
+      "evidence": [
+        {
+          "block": 5,
+          "line": 354,
+          "slot": 32,
+          "instruction": "STD $r0, %stack.32, 0"
+        },
+        {
+          "block": 53,
+          "line": 1070,
+          "slot": 32,
+          "instruction": "STD killed $r2, %stack.32, 0"
+        }
+      ]
+    }
+  ],
+  "existing_single_store_pass_new_ordered_opportunities": 0,
+  "generalized_pass_ordered_opportunities": 0,
+  "next": "Measure the generalized pass during generation before slot reuse; if frame remains 672 B, split the 94-store pointer component using proved address origins and root stability."
+}
