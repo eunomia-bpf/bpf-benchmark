@@ -1,0 +1,202 @@
+{
+  "baseline": "8d801c298e7042ef7b0cf1951c72261812a1beef",
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4787
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4787
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "scoped_O1_O2_O4_before": [
+    4,
+    1,
+    1
+  ],
+  "scoped_O1_O2_O4_after": [
+    4,
+    1,
+    1
+  ],
+  "changed_modules": 8,
+  "changed_module_theorem_names": 114,
+  "theorem_names_preserved": true,
+  "changed_module_theorems": {
+    "Arm64CiliumCallerSPAlignment.lean": [
+      "source",
+      "alignment_source",
+      "sp_value_at",
+      "sp_value_in",
+      "compare_value",
+      "compare_type",
+      "temp_type",
+      "temp_eval",
+      "bool_one",
+      "bool_zero",
+      "mask_value",
+      "alignment_execute_at",
+      "alignment_execute_in",
+      "execute_in",
+      "sp_value",
+      "alignment_execute",
+      "execute"
+    ],
+    "Arm64MemsetByteGates.lean": [
+      "width_source",
+      "last_source",
+      "crossing_source",
+      "source",
+      "gates_source",
+      "width_eval",
+      "last_eval",
+      "math_setup",
+      "crossing_eval",
+      "to_byte"
+    ],
+    "Arm64MemsetStackSetup.lean": [
+      "add_source",
+      "write_source",
+      "body_source",
+      "offset_source",
+      "offsetBody_source",
+      "mathBody_source",
+      "mathRest_source",
+      "mathHas_source",
+      "firstChoice_source",
+      "afterChoice_source",
+      "indexPair_source",
+      "afterIndex_source",
+      "afterImm_source",
+      "afterIndexZero_source",
+      "afterGuard_source",
+      "mathTail_source",
+      "basePart_source",
+      "resultPart_source",
+      "resultEnd_source",
+      "address_source",
+      "writeLoop_source",
+      "writeBody_source",
+      "writeRest_source",
+      "tagLoop_source",
+      "tagBody_source",
+      "tagEnd_source",
+      "metadata_first",
+      "metadata_last",
+      "math_copy",
+      "math_prepost",
+      "math_has",
+      "math_result",
+      "to_address",
+      "offset_index",
+      "offset_entry",
+      "offset_byte",
+      "byte_preserved",
+      "selection",
+      "address_setup",
+      "temps_loop",
+      "to_tag",
+      "original"
+    ],
+    "Arm64MemsetStackPhysical.lean": [
+      "private_store",
+      "cursor",
+      "pair_stores_register",
+      "pair_stores",
+      "execute"
+    ],
+    "Arm64MemsetTagRead.lean": [
+      "cont_source",
+      "normal_source",
+      "inner_source",
+      "rootRest_source",
+      "slotRest_source",
+      "layout",
+      "root_step",
+      "slot_step",
+      "byte_step",
+      "read",
+      "of_storage",
+      "tag_mask",
+      "leave",
+      "complete",
+      "original"
+    ],
+    "Arm64CiliumCallerSPAlignmentEntry.lean": [
+      "temp_frame",
+      "entry"
+    ],
+    "Arm64CiliumCallerMOVPrefix.lean": [
+      "loop_source",
+      "source",
+      "body_source",
+      "pair_source",
+      "rest_source",
+      "yes_source",
+      "readers_source",
+      "unshadowed",
+      "width_ready",
+      "width_leave",
+      "path_ready",
+      "path_leave",
+      "pointer_ready",
+      "width_absent",
+      "path_absent",
+      "pointer_absent",
+      "execute"
+    ],
+    "Arm64MemsetStackWrite.lean": [
+      "tagTemps_source",
+      "laneTemps_source",
+      "temps_inputs",
+      "temps_loop",
+      "execute",
+      "execute_local"
+    ]
+  },
+  "added_proof_placeholders": 0,
+  "method": "Recount Arm64Cilium modules and theorem declarations; retain other application and scoped inventories from formal210, with their source unchanged. Check each changed module theorem name list against its baseline."
+}
