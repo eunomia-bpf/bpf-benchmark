@@ -1,0 +1,35 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "retained_source": "9da16c8dff2b5093a02a4799f3809790f437ac93",
+  "retained_verdict": "refused",
+  "retained_processed": 4929,
+  "retained_refusal_B": 44819,
+  "prologue": {
+    "P": "0x13fc",
+    "instruction": "str x30, [sp, #-48]!",
+    "B_store": 31330,
+    "stored_continuation": 1288,
+    "B_tag": 31342,
+    "stored_tag": 9,
+    "B_shift_store": 31347,
+    "shift": 56
+  },
+  "restore": {
+    "P": "0x14b8",
+    "instruction": "ldr x30, [sp], #48",
+    "B_shift_load": 33847,
+    "shift_interval": "scalar()",
+    "B_extract": 33848
+  },
+  "dispatch": {
+    "P": "0x14bc",
+    "B": 44819,
+    "observed_tag": 4
+  },
+  "focused_test": {
+    "before_context_tag": false,
+    "after_context_tag": true
+  },
+  "candidate": "0641e38aac",
+  "tests": 41
+}
