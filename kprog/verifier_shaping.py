@@ -2268,6 +2268,71 @@ class Arm64RangeProvenance:
                 ])
                 fused.update((move.addr, branch.addr))
                 return True
+        # A halfword's upper-byte comparison is exactly a comparison of the
+        # complete halfword. Keep that same operand for the following address.
+        if (insn.mnemonic == 'cmp' and len(insn.operands) == 2
+                and insn.operands[0].startswith('w') and insn.operands[1].startswith('#')
+                and index + 1 < len(self.insns)):
+            branch = self.insns[index + 1]
+            if (branch.mnemonic == 'b.hi' and branch.addr == insn.addr + 4
+                    and insn.addr not in self.incoming and branch.addr not in self.incoming):
+                lhs = self.isa.reg_const(insn.operands[0])
+                bound = self.isa.parse_imm(insn.operands[1])
+                for ex_index in range(index - 1, max(-1, index - 4), -1):
+                    extract = self.insns[ex_index]
+                    if (extract.mnemonic not in {'lsr', 'ubfx'}
+                            or len(extract.operands) != (3 if extract.mnemonic == 'lsr' else 4)
+                            or self.isa.reg_const(extract.operands[0]) != lhs):
+                        continue
+                    source = self.isa.reg_const(extract.operands[1])
+                    amount = self.isa.parse_imm(extract.operands[2])
+                    bits = (32 - amount if extract.mnemonic == 'lsr' else
+                            self.isa.parse_imm(extract.operands[3]))
+                    if (source == lhs or not 0 < amount < 16 or amount + bits != 32
+                            or extract.mnemonic == 'lsr' and not extract.operands[1].startswith('w')
+                            or not 0 <= bound < (1 << (16 - amount)) - 1):
+                        continue
+                    # Recognize the defining unsigned halfword load. Every
+                    # intervening instruction preserves both compared values;
+                    # single-entry instruction order establishes this identity.
+                    load_index = ex_index - 1
+                    if load_index >= 0 and self.insns[load_index].mnemonic == 'ldr':
+                        load_index -= 1
+                    if load_index < 0:
+                        continue
+                    load = self.insns[load_index]
+                    if (load.mnemonic != 'ldrh' or self.isa.reg_const(load.operands[0]) != source):
+                        continue
+                    middle = [i for i in self.insns[load_index + 1:index] if i.addr != extract.addr]
+                    if (any(i.mnemonic not in {'ldr', 'add', 'csel', 'mov'}
+                            or self.isa.reg_const(i.operands[0]) in {source, lhs}
+                            or any('!' in op or op.startswith('[') and not op.endswith(']')
+                                   for op in i.operands) for i in middle)
+                            or any(i.addr in self.incoming for i in self.insns[load_index + 1:index + 1])
+                            or any(i.addr != load.addr + 4 * n
+                                   for n, i in enumerate(self.insns[load_index:index + 1]))):
+                        continue
+                    limit = ((bound + 1) << amount) - 1
+                    failure = self.isa.label(self.isa.branch_target(branch.operands[0]))
+                    lines.extend([
+                        '\t/* Native shifted-halfword guard, expressed on its full operand. */',
+                        '\t{',
+                        f'\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG({lhs}), {bound}U, ARM64_WIDTH_32);',
+                        f'\t\t__u64 __a64_header_offset = ARM64_SIM_L_READ_REG({source});',
+                        '\t\tasm volatile("" : "+r"(__a64_header_offset));',
+                        f'{self.isa.label(branch.addr)}:',
+                        f'\t\tif (__a64_header_offset > {limit}U) {{',
+                        '#if defined(__bpf__) || defined(__BPF__)',
+                        f'\t\t\tasm goto("gotol %l0" : : : : {failure});',
+                        '#else',
+                        f'\t\t\tgoto {failure};',
+                        '#endif',
+                        '\t\t}',
+                        f'\t\tARM64_SIM_L_WRITE_REG_WIDTH({source}, __a64_header_offset, ARM64_WIDTH_64);',
+                        '\t}',
+                    ])
+                    fused.add(branch.addr)
+                    return True
         # Keep a native W mask as the scalar operand of its next ADD.
         # This retains the mask's nonnegative range at memory-call sites.
         if (insn.mnemonic == 'and' and len(insn.operands) == 3
