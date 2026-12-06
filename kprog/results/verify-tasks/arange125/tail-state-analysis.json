@@ -1,0 +1,121 @@
+{
+  "source_commit": "2520eee892725bb80c75c709bfe618c9c6fe4648",
+  "request": "post-3JT6pR",
+  "diagnostic_only": true,
+  "analysis_finished_utc": "2026-12-06T08:00:53.974886+00:00",
+  "capture_sha256": "28ce0efc4b82b82e02c1a6ba2f204e8179a42c1b9a90b78843801d43b9e9ba77",
+  "identity_normalization": "Remove scalar id numeric fields only; retain interval, tnum, pointer type, map, fixed offset and all other fields.",
+  "instructions": [
+    {
+      "B": 179224,
+      "visits": 2411,
+      "operands": {
+        "R3": {
+          "distinct_raw": 2411,
+          "distinct_without_scalar_ids": 8,
+          "normalized_states": {
+            "scalar(smin=0x8000000000000006,smax=5)": 711,
+            "scalar(smin=0x8000000000000004,smax=3)": 485,
+            "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=4101,var_off=(0x0; 0x1fff))": 299,
+            "scalar(smin=0x8000000000000002,smax=249)": 281,
+            "scalar(smin=0x8000000000000002,smax=1)": 240,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=4099,var_off=(0x0; 0x1fff))": 151,
+            "scalar(smax=247)": 149,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 95
+          },
+          "annotated_visits": 2411
+        },
+        "fp-320": {
+          "distinct_raw": 2411,
+          "distinct_without_scalar_ids": 8,
+          "normalized_states": {
+            "scalar(smin=0x8000000000000006,smax=5)": 711,
+            "scalar(smin=0x8000000000000004,smax=3)": 485,
+            "scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=4101,var_off=(0x0; 0x1fff))": 299,
+            "scalar(smin=0x8000000000000002,smax=249)": 281,
+            "scalar(smin=0x8000000000000002,smax=1)": 240,
+            "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=4099,var_off=(0x0; 0x1fff))": 151,
+            "scalar(smax=247)": 149,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 95
+          },
+          "annotated_visits": 2411
+        }
+      }
+    },
+    {
+      "B": 179226,
+      "visits": 2411,
+      "operands": {
+        "R4": {
+          "distinct_raw": 1668,
+          "distinct_without_scalar_ids": 3,
+          "normalized_states": {
+            "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 1209,
+            "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 1112,
+            "scalar()": 90
+          },
+          "annotated_visits": 2411
+        },
+        "fp-296": {
+          "distinct_raw": 1668,
+          "distinct_without_scalar_ids": 3,
+          "normalized_states": {
+            "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 1209,
+            "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 1112,
+            "scalar()": 90
+          },
+          "annotated_visits": 2411
+        }
+      }
+    },
+    {
+      "B": 179254,
+      "visits": 6268,
+      "operands": {
+        "R1": {
+          "distinct_raw": 2,
+          "distinct_without_scalar_ids": 2,
+          "normalized_states": {
+            "0": 3857,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))": 2411
+          },
+          "annotated_visits": 6268
+        }
+      }
+    },
+    {
+      "B": 179255,
+      "visits": 6268,
+      "operands": {
+        "R1": {
+          "distinct_raw": 2,
+          "distinct_without_scalar_ids": 2,
+          "normalized_states": {
+            "0": 2361,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))": 997
+          },
+          "annotated_visits": 3358
+        },
+        "R6": {
+          "distinct_raw": 12,
+          "distinct_without_scalar_ids": 12,
+          "normalized_states": {
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=6,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 742,
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=6,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))": 538,
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 467,
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=2,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 359,
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))": 297,
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=2,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))": 239,
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 162,
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=6)": 138,
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=2)": 131,
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=248,var_off=(0x0; 0xf8))": 125,
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4)": 97,
+            "map_value(map=buffer_heap_map,ks=4,vs=4352)": 63
+          },
+          "annotated_visits": 3358
+        }
+      }
+    }
+  ]
+}
