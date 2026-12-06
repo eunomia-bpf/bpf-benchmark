@@ -28,7 +28,7 @@ theorem reader_offset {m : CC.Mem} (wordCells : Cells false m) (tagCells : Cells
   rw [Arm64CiliumCallerMOVSTPWriteTag19.temp_frame tagCells (0#8) _ ___a64_mwg_off__1
       (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMOVSTPScalar19.temp_frame _ value ___a64_mwg_off__1
-      (by decide +kernel) (by decide +kernel) (by decide +kernel),
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMOVSTPTag19.temp_frame tagCells (0#8) _ ___a64_mwg_off__1
       (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMOVSTPWord19.temp_frame wordCells value _ ___a64_mwg_off__1
@@ -58,7 +58,7 @@ theorem reader_width {m : CC.Mem} (wordCells : Cells false m) (tagCells : Cells 
     (readerEnv wordCells tagCells le value).get ___a64_l_width__1 = le.get ___a64_l_width__1 := by
   unfold readerEnv
   rw [Arm64CiliumCallerMOVSTPWriteTag19.temp_frame tagCells (0#8) _ ___a64_l_width__1 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
-    Arm64CiliumCallerMOVSTPScalar19.temp_frame _ value ___a64_l_width__1 (by decide +kernel) (by decide +kernel) (by decide +kernel),
+    Arm64CiliumCallerMOVSTPScalar19.temp_frame _ value ___a64_l_width__1 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMOVSTPTag19.temp_frame tagCells (0#8) _ ___a64_l_width__1 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel),
     Arm64CiliumCallerMOVSTPWord19.temp_frame wordCells value _ ___a64_l_width__1 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)]
 
