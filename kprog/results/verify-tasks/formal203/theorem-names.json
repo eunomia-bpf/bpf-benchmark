@@ -1,0 +1,330 @@
+{
+  "baseline": "335e3bf6f0",
+  "before": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddImmediateBody.lean": [
+      "operand_temps_source",
+      "candidate_temps_source",
+      "leave_loops",
+      "execute"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddImmediateCall.lean": [
+      "entry_valid",
+      "unshadowed",
+      "width_not_local",
+      "read_not_local",
+      "selector_not_local",
+      "tag_not_local",
+      "pointer_not_local",
+      "writer_not_local",
+      "frame_sp",
+      "result_frontier",
+      "result_bound",
+      "execute"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddImmediateCallRights.lean": [
+      "entry_valid",
+      "unshadowed",
+      "width_not_local",
+      "read_not_local",
+      "selector_not_local",
+      "tag_not_local",
+      "pointer_not_local",
+      "writer_not_local",
+      "frame_sp",
+      "result_frontier",
+      "result_bound",
+      "execute"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddImmediateNativeCall.lean": [
+      "corresponds",
+      "all_behaviors"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddImmediateNativeCallRights.lean": [
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddRegisterBody.lean": [
+      "scalar_call",
+      "scalar_write",
+      "leave_loops",
+      "scalar_candidate_source",
+      "operand_entry",
+      "operand_source",
+      "operand_aux",
+      "operand_destination",
+      "operand_left",
+      "operand_right",
+      "operand_width",
+      "candidate_ready",
+      "execute"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddRegisterCall.lean": [
+      "unshadowed",
+      "width_not_local",
+      "read_not_local",
+      "selector_not_local",
+      "tag_not_local",
+      "writer_not_local",
+      "execute_rights",
+      "execute",
+      "all_behaviors"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddRegisterNativeCall.lean": [
+      "corresponds",
+      "all_behaviors"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddRegisterNativeCallRights.lean": [
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperSetup.lean": [
+      "temporary_separation",
+      "gpr_next",
+      "gpr_temps",
+      "flag_next",
+      "flag_temps",
+      "vector_next",
+      "vector_temps",
+      "reached_context",
+      "storage",
+      "execute"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CompareDispatch.lean": [
+      "body_source",
+      "enter_width_bound",
+      "width_ready",
+      "pass_nopGate",
+      "pass_adrpGate",
+      "pass_movGate",
+      "pass_movkGate",
+      "pass_aluGate",
+      "pass_shiftGate",
+      "pass_mulGate",
+      "pass_unaryGate",
+      "pass_cnegGate",
+      "pass_extrevGate",
+      "pass_bitfieldGate",
+      "pass_subsGate",
+      "pass_addsGate",
+      "pass_cmnImmGate",
+      "pass_cmnRegGate",
+      "pass_cmpGate",
+      "after_width",
+      "body_dispatch_bound",
+      "body_dispatch"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64MulBody.lean": [
+      "scalar_call",
+      "scalar_write",
+      "leave_loop",
+      "operands_ready",
+      "product_ready",
+      "execute"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64MulCall.lean": [
+      "unshadowed",
+      "width_not_local",
+      "read_not_local",
+      "writer_not_local",
+      "execute_rights",
+      "execute",
+      "all_behaviors"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64MulNativeCall.lean": [
+      "corresponds",
+      "all_behaviors"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64MulNativeCallRights.lean": [
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryAddCall.lean": [
+      "source",
+      "call_source",
+      "target_type",
+      "execute_not_local",
+      "target_eval",
+      "args_eval",
+      "enter",
+      "leave",
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryAddCallRights.lean": [
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryAddRegisterCallRights.lean": [
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryAddRegisterNative.lean": [
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryMulCallRights.lean": [
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryMulNative.lean": [
+      "corresponds"
+    ]
+  },
+  "after": {
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddImmediateBody.lean": [
+      "operand_temps_source",
+      "candidate_temps_source",
+      "leave_loops",
+      "execute"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddImmediateCall.lean": [
+      "entry_valid",
+      "unshadowed",
+      "width_not_local",
+      "read_not_local",
+      "selector_not_local",
+      "tag_not_local",
+      "pointer_not_local",
+      "writer_not_local",
+      "frame_sp",
+      "result_frontier",
+      "result_bound",
+      "execute"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddImmediateCallRights.lean": [
+      "entry_valid",
+      "unshadowed",
+      "width_not_local",
+      "read_not_local",
+      "selector_not_local",
+      "tag_not_local",
+      "pointer_not_local",
+      "writer_not_local",
+      "frame_sp",
+      "result_frontier",
+      "result_bound",
+      "execute"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddImmediateNativeCall.lean": [
+      "corresponds",
+      "all_behaviors"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddImmediateNativeCallRights.lean": [
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddRegisterBody.lean": [
+      "scalar_call",
+      "scalar_write",
+      "leave_loops",
+      "scalar_candidate_source",
+      "operand_entry",
+      "operand_source",
+      "operand_aux",
+      "operand_destination",
+      "operand_left",
+      "operand_right",
+      "operand_width",
+      "candidate_ready",
+      "execute"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddRegisterCall.lean": [
+      "unshadowed",
+      "width_not_local",
+      "read_not_local",
+      "selector_not_local",
+      "tag_not_local",
+      "writer_not_local",
+      "execute_rights",
+      "execute",
+      "all_behaviors"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddRegisterNativeCall.lean": [
+      "corresponds",
+      "all_behaviors"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64AddRegisterNativeCallRights.lean": [
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CiliumCallerHelperSetup.lean": [
+      "temporary_separation",
+      "gpr_next",
+      "gpr_temps",
+      "flag_next",
+      "flag_temps",
+      "vector_next",
+      "vector_temps",
+      "reached_context",
+      "storage",
+      "execute"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64CompareDispatch.lean": [
+      "body_source",
+      "enter_width_bound",
+      "width_ready",
+      "pass_nopGate",
+      "pass_adrpGate",
+      "pass_movGate",
+      "pass_movkGate",
+      "pass_aluGate",
+      "pass_shiftGate",
+      "pass_mulGate",
+      "pass_unaryGate",
+      "pass_cnegGate",
+      "pass_extrevGate",
+      "pass_bitfieldGate",
+      "pass_subsGate",
+      "pass_addsGate",
+      "pass_cmnImmGate",
+      "pass_cmnRegGate",
+      "pass_cmpGate",
+      "after_width",
+      "body_dispatch_bound",
+      "body_dispatch"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64MulBody.lean": [
+      "scalar_call",
+      "scalar_write",
+      "leave_loop",
+      "operands_ready",
+      "product_ready",
+      "execute"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64MulCall.lean": [
+      "unshadowed",
+      "width_not_local",
+      "read_not_local",
+      "writer_not_local",
+      "execute_rights",
+      "execute",
+      "all_behaviors"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64MulNativeCall.lean": [
+      "corresponds",
+      "all_behaviors"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64MulNativeCallRights.lean": [
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryAddCall.lean": [
+      "source",
+      "call_source",
+      "target_type",
+      "execute_not_local",
+      "target_eval",
+      "args_eval",
+      "enter",
+      "leave",
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryAddCallRights.lean": [
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryAddRegisterCallRights.lean": [
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryAddRegisterNative.lean": [
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryMulCallRights.lean": [
+      "corresponds"
+    ],
+    "kprog/formal/KProgFormal/ClightRefinement/Arm64ProgramEntryMulNative.lean": [
+      "corresponds"
+    ]
+  },
+  "all_names_preserved": true,
+  "module_count": 21,
+  "theorem_count": 118
+}

@@ -1,0 +1,53 @@
+{
+  "recorded_at": "2026-12-06T10:28:20.070425+00:00",
+  "completed_predecessor_groups": [
+    {
+      "commit": "d0bef924ce",
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal202/focused-compare.log"
+    },
+    {
+      "commit": "e073c4fcd1",
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal202/focused-bodies.log"
+    },
+    {
+      "commit": "3338ed6c18",
+      "exit": 0,
+      "log": "/workspaces/kprog-raw/formal202/focused-caller.log"
+    }
+  ],
+  "resumed_callers": {
+    "pid": 52033,
+    "script": "/workspaces/kprog-raw/formal203/focused-callers4.sh",
+    "log": "/workspaces/kprog-raw/formal203/focused-callers4.log",
+    "exit_file": "/workspaces/kprog-raw/formal203/focused-callers4.exit",
+    "completed_pairs": 8,
+    "status": "passed",
+    "exit": 0,
+    "commit": "e0a8bd7c1315d6c42aa06ef7260a8104a82edf74"
+  },
+  "full_check": {
+    "status": "running",
+    "script": "/workspaces/kprog-raw/formal203/make-check.sh",
+    "pid": 58452,
+    "log": "/workspaces/kprog-raw/formal203/make-check.log",
+    "exit_file": "/workspaces/kprog-raw/formal203/make-check.exit",
+    "source_commit": "e0a8bd7c1315d6c42aa06ef7260a8104a82edf74",
+    "expected_finish": "estimated within 5\u201320 minutes of 2026-12-06T10:27:07Z",
+    "observed_errors": [
+      "error: KProgFormal/ClightRefinement/Arm64CompareOperands.lean:139:2: Type mismatch: After simplification, term",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHelperSetup.lean:57:19: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHelperSetup.lean:57:31: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHelperSetup.lean:57:64: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerHelperEntry.lean:151:2: Type mismatch: After simplification, term",
+      "error: KProgFormal/ClightRefinement/Arm64CnegReadEntry.lean:200:4: Type mismatch: After simplification, term",
+      "error: KProgFormal/ClightRefinement/Arm64CnegReadEntry.lean:206:4: Type mismatch: After simplification, term",
+      "error: KProgFormal/ClightRefinement/Arm64SelectCondition.lean:84:78: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64SelectCondition.lean:80:16: Not a definitional equality: the left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64OrnReadEntry.lean:198:4: Type mismatch: After simplification, term",
+      "error: KProgFormal/ClightRefinement/Arm64OrnReadEntry.lean:204:4: Type mismatch: After simplification, term"
+    ],
+    "first_failing_obligation": "Arm64CompareOperands.lean:139:2"
+  }
+}
