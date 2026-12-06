@@ -12,16 +12,14 @@ open Arm64CiliumCallerInitializers (Cells)
 
 private theorem select_width (le : CC.TempEnv) (xdp abi : BitVec 8) :
     (Arm64CiliumCallerConfigByteSecondDataSelect.resultEnv le xdp abi).get ___a64_l_width__5 = le.get ___a64_l_width__5 := by
-  change CC.PTree.get ___a64_l_width__5 ((((le.set _t'13467 (.Vint (xdp.setWidth 32))).set _t'830 (.Vint (0#32))).set
-    _t'13459 (.Vint (abi.setWidth 32))).set _t'829 (.Vint (0#32))) = _
-  simp (disch := decide +kernel) only [CC.PTree.gso]
+  simp (disch := decide +kernel) only [Arm64CiliumCallerConfigByteSecondDataSelect.resultEnv,CC.PTree.gso]
 private theorem pointer_width (le : CC.TempEnv) (cell src : CC.Block) :
     (Arm64CiliumCallerConfigByteSecondDataPointer.resultEnv le cell src).get ___a64_l_width__5 = le.get ___a64_l_width__5 := by
-  let a := le.set ___a64_l_reg__119 (.Vlong (8#64))
-  let b := a.set _t'13428 (.Vptr cell 0)
-  let c := b.set _t'13429 (.Vptr src 0)
-  let d := c.set _t'828 (.Vptr src 0)
-  let f := (d.set _t'828 (.Vptr src 0)).set ___a64_mrd_pointer__15 (.Vptr src 0)
+  let a := le.set ___a64_l_reg__122 (.Vlong (8#64))
+  let b := a.set _t'14051 (.Vptr cell 0)
+  let c := b.set _t'14052 (.Vptr src 0)
+  let d := c.set _t'865 (.Vptr src 0)
+  let f := (d.set _t'865 (.Vptr src 0)).set ___a64_mrd_pointer__15 (.Vptr src 0)
   change ((f.set ___kprog_a64_lb_addr__11 (.Vptr src 0)).set
     ___kprog_a64_lb_width__11 (.Vint (1#32))).get ___a64_l_width__5 = _
   simp (disch := decide +kernel) only [a,b,c,d,f,CC.PTree.gso]
@@ -62,12 +60,13 @@ theorem execute {m before : CC.Mem} {args : List CC.Val} {initial heap : CC.Mem}
       copied.value = .Byte byte ∧
       CC.Star (CC.Step2 ge)
         (.State procedure Arm64CiliumCallerConfigByteSecondDataTag.rest
-          (Arm64CiliumCallerConfigByteSecondTagPrefix.afterRead k) (allocation m).1 le before) CC.E0
-        (.State procedure Arm64CiliumCallerConfigByteSecondWriterReady.post k (allocation m).1
-          (Arm64CiliumCallerConfigByteSecondWriterReady.resultEnv
+          (Arm64CiliumCallerConfigByteSecondDataTag.continuation
+            (Arm64CiliumCallerConfigByteSecondTagPrefix.afterRead (Arm64CiliumCallerConfigByteSecondWriterCall.startContinuation k))) (allocation m).1 le before) CC.E0
+        (.State procedure Arm64CiliumCallerConfigByteSecondWriterCall.post (Arm64CiliumCallerConfigByteSecondWriterCall.tail k) (allocation m).1
+          (Arm64CiliumCallerConfigByteSecondWriterCall.resultEnv
             (Arm64CiliumCallerConfigByteSecondResultTag.resultEnv reached (tagCells.block 8))) written.after) := by
   obtain ⟨copied,actualByte,readRun⟩ := Arm64CiliumCallerConfigByteSecondDataRead.execute (allocation m).1 le before
-    (Arm64CiliumCallerConfigByteSecondTagPrefix.afterRead k) xdpBlock abiBlock words.block (wordCells.block 8) src dst
+    (Arm64CiliumCallerConfigByteSecondTagPrefix.afterRead (Arm64CiliumCallerConfigByteSecondWriterCall.startContinuation k)) xdpBlock abiBlock words.block (wordCells.block 8) src dst
     xdp abi byte xdpBinding xdpRead abiBinding abiRead tag selected words.binding (wordSlots 8) stored
     width offset read right localBinding
   let current := Arm64CiliumCallerConfigByteSecondDataSelect.resultEnv le xdp abi
