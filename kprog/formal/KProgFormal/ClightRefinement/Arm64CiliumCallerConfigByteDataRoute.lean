@@ -43,6 +43,12 @@ private noncomputable def addOff : CC.Stmt := by run_tac cache (← `(parts.addO
 private noncomputable def rest : CC.Stmt := by run_tac cache (← `(parts.rest))
 private noncomputable def offset : CC.Stmt := by run_tac cache (← `(parts.offset))
 noncomputable def tag : CC.Stmt := by run_tac cache (← `(parts.tag))
+noncomputable def tagBody : CC.Stmt := by
+  run_tac do
+    let term ← Lean.Elab.Term.elabTerm (← `(tag)) none
+    let loop ← Lean.Meta.withTransparency .all (Lean.Meta.whnf term)
+    unless loop.isAppOfArity ``CC.Stmt.Sloop 2 do throwError "actual data tag loop changed"
+    Lean.Elab.Tactic.closeMainGoal `actual_data_tag_body loop.getAppArgs[0]!
 noncomputable def tail : CC.Stmt := by run_tac cache (← `(parts.tail))
 
 noncomputable def continuation (k : CC.Cont) : CC.Cont :=
@@ -51,7 +57,7 @@ noncomputable def continuation (k : CC.Cont) : CC.Cont :=
 theorem source : Arm64CiliumCallerConfigByteFaultExit.data =
     .Ssequence guards (.Ssequence preupdate (.Ssequence (.Sloop readBody .Sbreak) rest)) ∧
     readBody = .Ssequence offset (.Ssequence addOff (.Ssequence tag tail)) ∧
-    tag = .Sloop (.Ssequence s_trusted_arm64_arm64_sim_xdp_635 s_trusted_arm64_arm64_sim_xdp_636) .Sbreak := ⟨rfl,rfl,rfl⟩
+    tag = .Sloop tagBody .Sbreak := ⟨rfl,rfl,rfl⟩
 
 private def proveComponent : Lean.Elab.Tactic.TacticM Unit := do
   let originalGoal ← Lean.Elab.Tactic.getMainGoal
