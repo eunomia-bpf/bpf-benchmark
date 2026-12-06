@@ -1,0 +1,5 @@
+Share block-boundary frame reaching definitions
+
+Compute byte-lane predecessor summaries by strongly connected components instead of walking the whole predecessor graph for each reload. Keep prefix-store masks, undefined entries, rootless cycles and instruction boundaries unchanged, and release each cell's summaries after its queries. Two join cases supplement the focused lifetime checks. All 50 focused tests pass; 288,000 reaching-definition queries and 1,000 reconstruction outputs match 12eece1317.
+
+Design conformance: kprog/docs/design.md requires "用 eBPF C 写一个目标 ISA 的忠实解释器". This changes the implementation of the pre-checker lifetime analysis while preserving the existing reconstruction conditions and values.

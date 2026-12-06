@@ -1,0 +1,160 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 4dc0f24de8..c8013ea422 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -335,3 +335,5 @@ kprog/verifier_shaping.py	2026-12-06T05:00:00Z	xframe81: post-0s9h2j cell277 rea
+ kprog/verify/test_frame_lifetimes.py	2026-12-06T05:00:00Z	xframe81: independent full-width lifetime and observable-access cases	coordinator
+ kprog/verifier_shaping.py	2026-12-06T05:00:00Z	/workspaces/kprog-raw/xframe82/diagnose.log: repeated instruction scans in definitions at line1552 after45s; xframe81 measurement exit124 after780s	xframe82
+ kprog/verify/test_frame_lifetimes.py	2026-12-06T05:00:00Z	/workspaces/kprog-raw/xframe82/lifetime-tests.log: direct-store index boundaries preserve root and reaching lifetimes	xframe82
++kprog/verifier_shaping.py	2026-12-06T05:00:00Z	/workspaces/kprog-raw/xframe83/diagnose.log: repeated predecessor traversal after indexed measurement exit124; shared byte-lane boundary definitions	xframe83
++kprog/verify/test_frame_lifetimes.py	2026-12-06T05:00:00Z	/workspaces/kprog-raw/xframe83/diagnose.log: repeated predecessor traversal after indexed measurement exit124; shared byte-lane boundary definitions	xframe83
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 4a9445c43b..04b2512bf6 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1551,27 +1551,92 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+                 indexed.setdefault(n, []).append((i, mask))
+         writes[slot] = indexed
+ 
++    @cache
++    def definition_index(slot):
++        sites = sorted({(n, i) for n, seq in writes[slot].items() for i, _ in seq} |
++                       {(n, -1) for n in blocks if not parents[n]})
++        return sites, {site: 1 << i for i, site in enumerate(sites)}
++
++    @cache
++    def boundary_definitions(slot, lane):
++        # All queries for a byte lane share the same block-end fixed point.
++        # A direct write kills incoming definitions only for the lanes it sets.
++        _, bits = definition_index(slot)
++        fixed = {}
++        for n, seq in writes[slot].items():
++            for i, mask in reversed(seq):
++                if mask & lane:
++                    fixed[n] = bits[n, i]
++                    break
++        for n in blocks:
++            if not parents[n] and n not in fixed:
++                fixed[n] = bits[n, -1]
++        outgoing = dict(fixed)
++
++        def boundary(n):
++            # Resolve predecessor components once. A cycle has the union of
++            # its external definitions, including the empty rootless case.
++            if n in outgoing:
++                return outgoing[n]
++            indices, low, values = {n: 0}, {n: 0}, {n: 0}
++            active, members = [n], {n}
++            stack = [(n, iter(parents[n]))]
++            while stack:
++                block, predecessors = stack[-1]
++                parent = next(predecessors, None)
++                if parent is not None:
++                    if parent in outgoing:
++                        values[block] |= outgoing[parent]
++                    elif parent not in indices:
++                        indices[parent] = low[parent] = len(indices)
++                        values[parent] = 0
++                        active.append(parent)
++                        members.add(parent)
++                        stack.append((parent, iter(parents[parent])))
++                    elif parent in members:
++                        low[block] = min(low[block], indices[parent])
++                    continue
++                stack.pop()
++                if low[block] == indices[block]:
++                    component, value = [], 0
++                    while True:
++                        member = active.pop()
++                        members.remove(member)
++                        component.append(member)
++                        value |= values[member]
++                        if member == block:
++                            break
++                    outgoing.update((member, value) for member in component)
++                if stack:
++                    caller = stack[-1][0]
++                    if block in outgoing:
++                        values[caller] |= outgoing[block]
++                    else:
++                        low[caller] = min(low[caller], low[block])
++            return outgoing[n]
++
++        return boundary
++
+     @cache
+     def definitions(n, end, slot, mask):
+-        queue, seen, result = [(n, end, mask)], set(), set()
+-        while queue:
+-            block, stop, remaining = queue.pop()
+-            if (block, stop, remaining) in seen:
++        sites, bits = definition_index(slot)
++        result = 0
++        # Direct stores cover prefixes of 1, 2, 4 or 8 bytes, so lanes
++        # 2..3 and 4..7 respectively have identical reaching definitions.
++        for lane in (1, 2, 4, 16):
++            if not mask & lane:
+                 continue
+-            seen.add((block, stop, remaining))
+-            for j, written in reversed(writes[slot].get(block, ())):
+-                if j >= stop:
+-                    continue
+-                if written & remaining:
+-                    result.add((block, j))
+-                    remaining &= ~written
+-                if not remaining:
++            for j, written in reversed(writes[slot].get(n, ())):
++                if j < end and written & lane:
++                    result |= bits[n, j]
+                     break
+             else:
+-                if not parents[block]:
+-                    result.add((block, -1))
+-                queue.extend((p, len(blocks[p]['lines']), remaining) for p in parents[block])
+-        return frozenset(result)
++                outgoing = boundary_definitions(slot, lane)
++                if not parents[n]:
++                    result |= bits[n, -1]
++                for parent in parents[n]:
++                    result |= outgoing(parent)
++        return frozenset(sites[i] for i in range(result.bit_length()) if result & (1 << i))
+ 
+     def unchanged(n, end, root, definition):
+         queue, seen = [(n, end)], set()
+@@ -1591,6 +1656,11 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+ 
+     changes, replacements, removed = [], {}, set()
+     for slot in sorted(private):
++        # Every cell is handled once; boundary summaries are shared within
++        # that cell and released before analyzing the next one.
++        definitions.cache_clear()
++        boundary_definitions.cache_clear()
++        definition_index.cache_clear()
+         uses = refs[slot]
+         if any(l.lstrip().startswith('ST') and not re.match(r'\s*ST[DWHB]', l)
+                for _, _, l in uses):
+diff --git a/kprog/verify/test_frame_lifetimes.py b/kprog/verify/test_frame_lifetimes.py
+index 419a4978b7..2824b84179 100644
+--- a/kprog/verify/test_frame_lifetimes.py
++++ b/kprog/verify/test_frame_lifetimes.py
+@@ -136,6 +136,20 @@ class FrameLifetimes(unittest.TestCase):
+                                    '    STX $r1, %stack.0, 0\n    $r2 = LDD')
+         self.assertEqual(transform(source)[1], [])
+ 
++    def test_partial_writes_on_join_keep_full_lifetime(self):
++        for opcode, reg in [('STB', '$w1'), ('STH', '$w1'), ('STW32', '$w1')]:
++            with self.subTest(opcode=opcode):
++                source = example().replace('successors: %bb.1', 'successors: %bb.1, %bb.2')
++                source = source.replace('  bb.1:',
++                    '  bb.2:\n    successors: %bb.1\n    ' + opcode + ' ' + reg +
++                    ', %stack.1, 0\n    JMP %bb.1\n  bb.1:')
++                self.assertEqual(transform(source)[1], [])
++
++    def test_join_with_undefined_entry_keeps_full_lifetime(self):
++        source = example().replace('  bb.1:',
++            '  bb.2:\n    successors: %bb.1\n    JMP %bb.1\n  bb.1:')
++        self.assertEqual(transform(source)[1], [])
++
+ 
+ if __name__ == '__main__':
+     unittest.main()
