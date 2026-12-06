@@ -25,7 +25,7 @@ for n,c in top:
   matches=list(tokens.finditer(state))
   for i,m in enumerate(matches):values[m[1]].add(state[m.end():matches[i+1].start() if i+1<len(matches) else len(state)].strip())
  differing={k:sorted(v) for k,v in values.items() if len(v)>1}
- report['top'].append({'B':n,'visits':c,'instruction':inst[n],'sample_states':samples[n],'differing':differing})
+ report['top'].append({'B':n,'visits':c,'instruction':inst.get(n,'not present in captured buffer'),'sample_states':samples[n],'differing':differing})
 report['instruction_visits']={str(n):c for n,c in sorted(counts.items())}
 regions=collections.Counter()
 for n,c in counts.items():regions[n//128*128]+=c
