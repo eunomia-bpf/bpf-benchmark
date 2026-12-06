@@ -36,17 +36,17 @@ theorem source : Arm64CiliumCallerConfigLdpSetup.last =
     .Ssequence overlapLow (.Ssequence overlapHigh (.Ssequence fault rest)) := rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  ((((le.set _t'935 (.Vint (0#32))).set _t'936 (.Vint (0#32))).set _t'937 (.Vint (0#32))).set _t'939
-    (.Vint (0#32))).set _t'940 (.Vint (0#32))
+  ((((le.set _t'927 (.Vint (0#32))).set _t'928 (.Vint (0#32))).set _t'929 (.Vint (0#32))).set _t'931
+    (.Vint (0#32))).set _t'932 (.Vint (0#32))
 
 private theorem distinct :
-    (___a64_pm_load__1 = _t'935) = False ∧ (_t'935 = ___a64_pm_load__1) = False ∧
-    (___a64_pm_load__1 = _t'936) = False ∧ (_t'936 = ___a64_pm_load__1) = False ∧
-    (___a64_pm_load__1 = _t'938) = False ∧ (_t'938 = ___a64_pm_load__1) = False ∧
-    (___a64_pm_load__1 = _t'937) = False ∧ (_t'937 = ___a64_pm_load__1) = False ∧
-    (___a64_pm_load__1 = _t'939) = False ∧ (_t'939 = ___a64_pm_load__1) = False ∧
-    (___a64_pm_load__1 = _t'941) = False ∧ (_t'941 = ___a64_pm_load__1) = False ∧
-    (___a64_pm_load__1 = _t'940) = False ∧ (_t'940 = ___a64_pm_load__1) = False := by
+    (___a64_pm_load__1 = _t'927) = False ∧ (_t'927 = ___a64_pm_load__1) = False ∧
+    (___a64_pm_load__1 = _t'928) = False ∧ (_t'928 = ___a64_pm_load__1) = False ∧
+    (___a64_pm_load__1 = _t'930) = False ∧ (_t'930 = ___a64_pm_load__1) = False ∧
+    (___a64_pm_load__1 = _t'929) = False ∧ (_t'929 = ___a64_pm_load__1) = False ∧
+    (___a64_pm_load__1 = _t'931) = False ∧ (_t'931 = ___a64_pm_load__1) = False ∧
+    (___a64_pm_load__1 = _t'933) = False ∧ (_t'933 = ___a64_pm_load__1) = False ∧
+    (___a64_pm_load__1 = _t'932) = False ∧ (_t'932 = ___a64_pm_load__1) = False := by
   refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩ <;> exact eq_false (by decide +kernel)
 
 /-- From the original DST == SRC check, both writeback-overlap checks (their
