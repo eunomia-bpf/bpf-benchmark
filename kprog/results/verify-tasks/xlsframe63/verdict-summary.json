@@ -1,0 +1,64 @@
+[
+  {
+    "variant": "xlsframe63",
+    "candidate_commit": "66ea17e4a5bd6818213f8b0f5e73875d543d18ad",
+    "verify_commit": "66ea17e4a5bd6818213f8b0f5e73875d543d18ad",
+    "verdict": "refused",
+    "index_key": "d87f1ca1eb90572f140b4ce7d7a5216f40c1277b96461c5623602878c7533ff3",
+    "B_digest": "6032585d0baf15db56ddfa8db280b15ced17cbed119a2a9cf31fd61c20353fd7",
+    "first_load_time": "2026-12-06T05:52:01.924409+00:00",
+    "first_refusal": 135351,
+    "processed": 8375,
+    "native_pc": "0xf1e",
+    "frames": {
+      "frames": [
+        {
+          "function": "x86_sim_bpf_copy_scalar8_iter",
+          "frame_bytes": 16,
+          "rounded": 32,
+          "instructions": 44
+        },
+        {
+          "function": "trusted_x86_x86_sim_xdp",
+          "frame_bytes": 472,
+          "rounded": 480,
+          "instructions": 702288
+        }
+      ],
+      "rounded_chain": 512
+    },
+    "object": "/workspaces/kprog-raw/xlsframe63/word-tag.bpf.o",
+    "log": "/workspaces/kprog-raw/xlsframe63/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz"
+  },
+  {
+    "variant": "tag1234",
+    "candidate_commit": "66ea17e4a5bd6818213f8b0f5e73875d543d18ad",
+    "verify_commit": "66ea17e4a5bd6818213f8b0f5e73875d543d18ad",
+    "verdict": "refused",
+    "index_key": "df062d797b58eacc614582665766110cc7d700234b3ed04c4aaf641d4f9c3abc",
+    "B_digest": "688a931caeeb32252f2ef1ac23bb643d413c37df8884088fae72651c20fc2766",
+    "first_load_time": "2026-12-06T05:54:16.741324+00:00",
+    "first_refusal": 136755,
+    "processed": 8494,
+    "native_pc": "0xf55",
+    "frames": {
+      "frames": [
+        {
+          "function": "x86_sim_bpf_copy_scalar8_iter",
+          "frame_bytes": 16,
+          "rounded": 32,
+          "instructions": 44
+        },
+        {
+          "function": "trusted_x86_x86_sim_xdp",
+          "frame_bytes": 480,
+          "rounded": 480,
+          "instructions": 702336
+        }
+      ],
+      "rounded_chain": 512
+    },
+    "object": "/workspaces/kprog-raw/xlsframe63/tag1234/word-tag.bpf.o",
+    "log": "/workspaces/kprog-raw/xlsframe63/tag1234/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz"
+  }
+]

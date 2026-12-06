@@ -1,0 +1,40 @@
+{
+  "request": "post-LSEu4v",
+  "source_object": "/workspaces/kprog-raw/xlsframe59/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.proof.o",
+  "native_instructions": [
+    "cb0: 41 0f b7 1f                  \tmovzwl\t(%r15), %ebx",
+    "cb4: 48 81 fb ff 7c 00 00         \tcmpq\t$0x7cff, %rbx           # imm = 0x7CFF",
+    "cbb: 77 53                        \tja\t0xd10 <trace_security_task_prctl+0xd10>",
+    "cbd: c6 84 1d 89 00 00 00 00      \tmovb\t$0x0, 0x89(%rbp,%rbx)",
+    "cc5: 81 fb fb 7c 00 00            \tcmpl\t$0x7cfb, %ebx           # imm = 0x7CFB"
+  ],
+  "source_invariant": {
+    "load": "zero-extension from 16 bits",
+    "guard": "unsigned rbx <= 31999 on fallthrough at P0xcbb",
+    "store": "one byte at rbp + rbx + 137",
+    "offset_interval": [
+      137,
+      32136
+    ]
+  },
+  "prior_B": {
+    "commit": "c0bf3d6cf48310ae5c52857a12de4bba769439fc",
+    "refusal": 121022,
+    "processed": 7323
+  },
+  "lowered_cause": {
+    "zero_tag_write": 120966,
+    "masked_whole_word_read": [
+      120967,
+      120968,
+      120969
+    ],
+    "false_tag4_branch": 120972,
+    "scalar_extension": 120977,
+    "guard": 120983,
+    "second_false_tag4_branch": 120989,
+    "second_extension": 120994,
+    "unbounded_pointer_add": 121022
+  },
+  "source_semantic_rejection_established": false
+}

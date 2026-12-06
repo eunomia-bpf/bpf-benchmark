@@ -1,0 +1,16 @@
+{
+  "production_frame_allocation": "kprog/verifier_shaping.py:1264",
+  "x86_path": "frame_allocation -> verifier_shaping.py CLI -> automatic -> lower_text",
+  "packed_tag_module_referenced": false,
+  "retained_layout_stages": [
+    "scalar lifetime separation and provenance",
+    "private byte-cell replication",
+    "register 4 and register 6 use scheduling",
+    "byte-cell lifetime coloring",
+    "map scalar lowering",
+    "packed byte stores",
+    "full-width discriminator mirrors"
+  ],
+  "integration_dependency": "Replace fixed MIR block and spill identifiers in xlsframe59/byte-tags.py with reaching-definition and masked-use selection before calling these stages from frame_allocation.",
+  "candidate_provenance": "Experimental retained-MIR compositions; no production gen.py output is represented by these candidates."
+}

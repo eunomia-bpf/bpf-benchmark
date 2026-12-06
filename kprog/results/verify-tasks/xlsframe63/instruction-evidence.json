@@ -1,0 +1,171 @@
+{
+  "request": "post-LSEu4v",
+  "instruction": 135351,
+  "mapping": [
+    {
+      "block": 29780,
+      "start_instruction": 135350,
+      "size_instructions": 5
+    }
+  ],
+  "instruction_fields": {
+    "135343": [
+      166,
+      5,
+      6,
+      4
+    ],
+    "135344": [
+      121,
+      163,
+      -448,
+      0
+    ],
+    "135345": [
+      119,
+      3,
+      0,
+      32
+    ],
+    "135346": [
+      84,
+      3,
+      0,
+      255
+    ],
+    "135347": [
+      22,
+      2,
+      2,
+      6
+    ],
+    "135348": [
+      121,
+      163,
+      -456,
+      0
+    ],
+    "135349": [
+      84,
+      3,
+      0,
+      255
+    ],
+    "135350": [
+      191,
+      18,
+      0,
+      0
+    ],
+    "135351": [
+      15,
+      66,
+      0,
+      0
+    ]
+  },
+  "mir_blocks": {
+    "29777": [
+      "  bb.29777 (%ir-block.59894):",
+      "    successors: %bb.29780(0x55555554), %bb.29778(0x2aaaaaac)",
+      "    liveins: $r1, $r4, $r7, $w9",
+      "",
+      "    $r3 = LDD %stack.2309, 0",
+      "    $r3 = SRL_ri $r3, 32",
+      "    $w3 = AND_ri_32 $w3, 255",
+      "    $w2 = COPY $w3, debug-location !55225",
+      "    $w2 = AND_ri_32 killed $w2, 255, debug-location !55225",
+      "    $w5 = COPY $w2, debug-location !55225",
+      "    $w5 = ADD_ri_32 killed $w5, -1, debug-location !55225",
+      "    JULT_ri_32 killed $w5, 4, %bb.29780, debug-location !55225",
+      "    JMP %bb.29778, debug-location !55225",
+      ""
+    ],
+    "29778": [
+      "  bb.29778 (%ir-block.59894):",
+      "    successors: %bb.29780(0x40000000), %bb.29779(0x40000000)",
+      "    liveins: $r1, $r4, $r7, $w2, $w9",
+      "",
+      "    $r3 = LDD %stack.2309, 0",
+      "    $r3 = SRL_ri $r3, 32",
+      "    $w3 = AND_ri_32 $w3, 255",
+      "    JEQ_ri_32 killed $w2, 6, %bb.29780, debug-location !55225",
+      "    JMP %bb.29779, debug-location !55225",
+      ""
+    ],
+    "29779": [
+      "  bb.29779 (%ir-block.59896):",
+      "    successors: %bb.29780(0x80000000)",
+      "    liveins: $r1, $r4, $r7, $w9",
+      "",
+      "    $r3 = LDD %stack.2310, 0",
+      "    $w3 = AND_ri_32 $w3, 255",
+      ""
+    ],
+    "29780": [
+      "  bb.29780 (%ir-block.59897):",
+      "    successors: %bb.29781(0x40000000), %bb.29873(0x40000000)",
+      "    liveins: $r1, $r4, $r7, $w3, $w9",
+      "",
+      "    $r2 = COPY $r1, debug-location !55225",
+      "    $r2 = ADD_rr killed $r2, killed $r4, debug-location !55225",
+      "    $w4 = COPY $w3, debug-location !55225",
+      "    $w4 = AND_ri_32 killed $w4, 255, debug-location !55225",
+      "    JNE_ri_32 $w4, 4, %bb.29873, debug-location !55225",
+      "    JMP %bb.29781, debug-location !55225",
+      ""
+    ],
+    "29781": [
+      "  bb.29781 (%ir-block.59900):",
+      "    successors: %bb.29784(0x40000000), %bb.29782(0x40000000)",
+      "    liveins: $r1, $r2, $r7, $w3, $w9",
+      "",
+      "    $r0 = COPY $r1, debug-location !55225",
+      "    $r4 = LDD %stack.1256, 0, debug-location !55225",
+      "    $r0 = nsw ADD_rr killed $r0, killed $r4, debug-location !55225",
+      "    $r4 = COPY $r0, debug-location !55225",
+      "    $r4 = ADD_ri killed $r4, 265, debug-location !55225",
+      "    $r0 = ADD_ri killed $r0, 264, debug-location !55225",
+      "    $r5 = COPY $r0, debug-location !55225",
+      "    $r5 = SRA_ri killed $r5, 3, debug-location !55225",
+      "    JULT_ri killed $r0, 8, %bb.29784, debug-location !55225",
+      "    JMP %bb.29782, debug-location !55225",
+      ""
+    ],
+    "29782": [
+      "  bb.29782 (%ir-block.59907):",
+      "    successors: %bb.29783(0x60000000), %bb.29785(0x20000000)",
+      "    liveins: $r1, $r2, $r4, $r5, $r7, $w3, $w9",
+      "",
+      "    JSLT_ri $r4, 1, %bb.29785, debug-location !55225",
+      "    JMP %bb.29783, debug-location !55225",
+      ""
+    ]
+  },
+  "source_locations": {
+    "55225": "!DILocation(line: 3564, column: 2, scope: !364)"
+  },
+  "nearby_native_labels": [],
+  "dwarf_lines": [
+    {
+      "address": 1082800,
+      "line": 3564,
+      "column": 2,
+      "file": 2
+    }
+  ],
+  "source_label_mapping": [
+    {
+      "source_line": 3564,
+      "native_pc": "0xf1e",
+      "label_source_line": 3562,
+      "metadata": 2316
+    }
+  ],
+  "log_excerpts": [
+    "135348: (79) r3 = *(u64 *)(r10 -456)          ; R3=6 R10=fp0 fp-456=6",
+    "135349: (54) w3 &= 255                ; R3=6",
+    "135350: (bf) r2 = r1                  ; R1=scalar(id=471) R2=scalar(id=471)",
+    "135351: (0f) r2 += r4"
+  ]
+}

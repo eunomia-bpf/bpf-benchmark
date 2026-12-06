@@ -1,0 +1,6 @@
+Saved, not landed: 46550d0eb4 Lower private packed-tag writes directly to byte stores; fbe5099f4f Recognize private local byte cells after lifetime coloring; 66ea17e4a5 Retain a full-width spill for a packed scalar discriminator.
+Tracee post-LSEu4v: 0 accepted / 1 refused before and after. Two predecessor B have indexed refusals; this continuation made zero guest loads.
+P0xcbd source offset is bounded [137,32136]. The three-cell B retains that interval and permits B121051; later refusal B135351 / P0xf1e, processed 8375. The four-cell B is refused at B136755 / P0xf55, processed 8494. Both rounded frame chains are 512 B.
+Next: restore saved candidates, trace word 2309 byte 6 / slot 1295 at bb.30109-30110, preserve the discriminator within the frame limit, and integrate the layout into production frame_allocation using dataflow selection instead of fixed MIR identifiers. Generate post-LSEu4v, bsame against retained tag1234 B, claim/load a different unindexed B once, then land on gain.
+Blockers: remaining scalar/tag relation at P0xf55; experimental layout not connected to production generation. Source semantic rejection is not established. No background jobs or pending claims.
+Saved archive: /workspaces/kprog-raw/worktrees-saved/kprog-xlsframe63-20261206T061125Z.

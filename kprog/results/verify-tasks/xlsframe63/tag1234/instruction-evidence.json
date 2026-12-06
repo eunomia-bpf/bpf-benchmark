@@ -1,0 +1,189 @@
+{
+  "request": "post-LSEu4v",
+  "instruction": 136755,
+  "mapping": [
+    {
+      "block": 30110,
+      "start_instruction": 136751,
+      "size_instructions": 6
+    }
+  ],
+  "instruction_fields": {
+    "136747": [
+      119,
+      4,
+      0,
+      48
+    ],
+    "136748": [
+      84,
+      4,
+      0,
+      255
+    ],
+    "136749": [
+      84,
+      4,
+      0,
+      255
+    ],
+    "136750": [
+      86,
+      4,
+      6,
+      4
+    ],
+    "136751": [
+      24,
+      1,
+      0,
+      2848
+    ],
+    "136752": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "136753": [
+      7,
+      1,
+      0,
+      264
+    ],
+    "136754": [
+      121,
+      162,
+      -384,
+      0
+    ],
+    "136755": [
+      15,
+      33,
+      0,
+      0
+    ]
+  },
+  "mir_blocks": {
+    "30107": [
+      "  bb.30107 (%ir-block.60796):",
+      "    successors: %bb.30108(0x40000000), %bb.30109(0x40000000)",
+      "    liveins: $r8, $w4, $w6",
+      "",
+      "    DBG_LABEL !2335, debug-location !55262",
+      "    DBG_LABEL !2336, debug-location !55263",
+      "    $r1 = LDD %stack.2313, 0",
+      "    $w1 = AND_ri_32 $w1, 255",
+      "    $w1 = AND_ri_32 killed $w1, 255, debug-location !55264",
+      "    JNE_ri_32 killed $w1, 4, %bb.30109, debug-location !55264",
+      "    JMP %bb.30108, debug-location !55264",
+      ""
+    ],
+    "30108": [
+      "  bb.30108 (%ir-block.60799):",
+      "    successors: %bb.30109(0x80000000)",
+      "    liveins: $r8, $w4, $w6",
+      "",
+      "    $r1 = LD_imm64 @__x86_sim_stack_arena, debug-location !55264",
+      "    $r1 = ADD_ri killed $r1, 264, debug-location !55264",
+      "    $r2 = LDD %stack.1273, 0, debug-location !55264",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !55265, debug-location !55264",
+      "    STD killed $r1, %stack.1273, 0",
+      ""
+    ],
+    "30109": [
+      "  bb.30109 (%ir-block.60801):",
+      "    successors: %bb.30110(0x40000000), %bb.30111(0x40000000)",
+      "    liveins: $r8, $w4, $w6",
+      "",
+      "    $r4 = LDD %stack.2309, 0",
+      "    $r4 = SRL_ri $r4, 48",
+      "    $w4 = AND_ri_32 $w4, 255",
+      "    $w4 = AND_ri_32 killed $w4, 255, debug-location !55203",
+      "    JNE_ri_32 killed $w4, 4, %bb.30111, debug-location !55264",
+      "    JMP %bb.30110, debug-location !55264",
+      ""
+    ],
+    "30110": [
+      "  bb.30110 (%ir-block.60804):",
+      "    successors: %bb.30111(0x80000000)",
+      "    liveins: $r8, $w6",
+      "",
+      "    $r1 = LD_imm64 @__x86_sim_stack_arena, debug-location !55264",
+      "    $r1 = ADD_ri killed $r1, 264, debug-location !55264",
+      "    $r2 = LDD %stack.1295, 0, debug-location !55264",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !55266, debug-location !55264",
+      "    STD killed $r1, %stack.1295, 0",
+      ""
+    ],
+    "30111": [
+      "  bb.30111 (%ir-block.60807):",
+      "    successors: %bb.30112(0x40000000), %bb.30204(0x40000000)",
+      "    liveins: $r8, $w6",
+      "",
+      "    ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !55264",
+      "    $r1 = LDD %stack.1273, 0, debug-location !55264",
+      "    $r2 = MOV_ri 4096, debug-location !55264",
+      "    $r3 = LDD %stack.1295, 0, debug-location !55264",
+      "    JAL 114, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !55264",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !55264",
+      "    STD $r0, %stack.1261, 0, debug-location !55264",
+      "    $w6 = AND_ri_32 killed $w6, 255, debug-location !55264",
+      "    JNE_ri_32 $w6, 4, %bb.30204, debug-location !55264",
+      "    JMP %bb.30112, debug-location !55264",
+      ""
+    ],
+    "30112": [
+      "  bb.30112 (%ir-block.60811):",
+      "    successors: %bb.30115(0x40000000), %bb.30113(0x40000000)",
+      "    liveins: $r8",
+      "",
+      "    $r1 = COPY $r8, debug-location !55264",
+      "    $r1 = ADD_ri killed $r1, 4502, debug-location !55264",
+      "    $r8 = ADD_ri killed $r8, 406, debug-location !55264",
+      "    $r2 = COPY $r8, debug-location !55264",
+      "    $r2 = SRA_ri killed $r2, 3, debug-location !55264",
+      "    JULT_ri killed $r8, 8, %bb.30115, debug-location !55264",
+      "    JMP %bb.30113, debug-location !55264",
+      ""
+    ]
+  },
+  "source_locations": {
+    "2335": "!DILabel(scope: !364, name: \"x86_l_f50\", file: !276, line: 3591)",
+    "2336": "!DILabel(scope: !364, name: \"x86_l_f55\", file: !276, line: 3594)",
+    "55203": "!DILocation(line: 3547, column: 2, scope: !364)",
+    "55262": "!DILocation(line: 3591, column: 1, scope: !364)",
+    "55263": "!DILocation(line: 3594, column: 1, scope: !364)",
+    "55264": "!DILocation(line: 3596, column: 2, scope: !364)"
+  },
+  "nearby_native_labels": [
+    "0xf50",
+    "0xf55"
+  ],
+  "dwarf_lines": [
+    {
+      "address": 1094000,
+      "line": 3596,
+      "column": 2,
+      "file": 2
+    }
+  ],
+  "source_label_mapping": [
+    {
+      "source_line": 3596,
+      "native_pc": "0xf55",
+      "label_source_line": 3594,
+      "metadata": 2336
+    }
+  ],
+  "log_excerpts": [
+    "136747: (77) r4 >>= 48                ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+    "136748: (54) w4 &= 255                ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "136749: (54) w4 &= 255                ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "136750: (56) if w4 != 0x4 goto pc+6   ; R4=4",
+    "136751: (18) r1 = 0xffff889d0453bc50          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=3112,off=2848)",
+    "136753: (07) r1 += 264                ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=3112,off=3112)",
+    "136754: (79) r2 = *(u64 *)(r10 -384)          ; R2=scalar(id=460,umin=1) R10=fp0 fp-384=scalar(id=460,umin=1)",
+    "136755: (0f) r1 += r2"
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "visited": 5,
+  "definitions": [
+    {
+      "block": 23846,
+      "register": 1,
+      "instruction": "$r1 = ADD_ri killed $r1, 137, debug-location !54745",
+      "context": [
+        "  bb.23846 (%ir-block.46928):",
+        "    successors: %bb.23847(0x30000000), %bb.23849(0x50000000)",
+        "    liveins: $r1, $r4, $r9, $w2, $w8",
+        "  ",
+        "    $r1 = ADD_ri killed $r1, 137, debug-location !54745",
+        "    JNE_ri_32 killed $w2, 0, %bb.23849, debug-location !54745",
+        "    JMP %bb.23847, debug-location !54745",
+        "  "
+      ]
+    }
+  ],
+  "blocks": {
+    "23830": [
+      "  bb.23830 (%ir-block.46874):",
+      "    successors: %bb.23831(0x40000000), %bb.23832(0x40000000)",
+      "    liveins: $r0, $r1, $r2, $r3, $r9, $w8",
+      "  ",
+      "    $r4 = LD_imm64 -1152921504606846976",
+      "    $r5 = LDD %stack.994, 0, debug-location !54730 :: (volatile dereferenceable load (s64) from %ir.996, !tbaa !51910)",
+      "    $r5 = AND_rr killed $r5, killed $r4, debug-location !54730",
+      "    $r4 = LD_imm64 -5764607523034234880",
+      "    JNE_rr killed $r5, killed $r4, %bb.23832, debug-location !54730",
+      "    JMP %bb.23831, debug-location !54730",
+      "  "
+    ],
+    "23831": [
+      "  bb.23831 (%ir-block.46877):",
+      "    successors: %bb.23832(0x80000000)",
+      "    liveins: $r1, $r3, $r9, $w8",
+      "  ",
+      "    $r2 = LDD %stack.994, 0, debug-location !54730 :: (volatile dereferenceable load (s64) from %ir.996, !tbaa !51910)",
+      "    $r4 = LDD %stack.1017, 0, debug-location !54730 :: (volatile dereferenceable load (s64) from %ir.1019, !tbaa !51860)",
+      "    $r2 = SRL_ri killed $r2, 60, debug-location !54730",
+      "    $r0 = COPY killed $r4",
+      "  "
+    ],
+    "23832": [
+      "  bb.23832 (%ir-block.46880):",
+      "    successors: %bb.23833(0x40000000), %bb.23836(0x40000000)",
+      "    liveins: $r0, $r1, $r2, $r3, $r9, $w8",
+      "  ",
+      "    JNE_ri killed $r3, 256, %bb.23836, debug-location !54730",
+      "    JMP %bb.23833, debug-location !54730",
+      "  "
+    ],
+    "23833": [
+      "  bb.23833 (%ir-block.46884):",
+      "    successors: %bb.23836(0x30000000), %bb.23834(0x50000000)",
+      "    liveins: $r0, $r1, $r2, $r9, $w8",
+      "  ",
+      "    $r3 = LDD %stack.995, 0, debug-location !54730 :: (volatile dereferenceable load (s64) from %ir.997, !tbaa !51910)",
+      "    $r3 = AND_ri killed $r3, 15, debug-location !54730",
+      "    JEQ_ri killed $r3, 0, %bb.23836, debug-location !54730",
+      "    JMP %bb.23834, debug-location !54730",
+      "  "
+    ],
+    "23834": [
+      "  bb.23834 (%ir-block.46887):",
+      "    successors: %bb.23835(0x40000000), %bb.23836(0x40000000)",
+      "    liveins: $r0, $r1, $r2, $r9, $w8",
+      "  ",
+      "    $r3 = LDD %stack.995, 0, debug-location !54730 :: (volatile dereferenceable load (s64) from %ir.997, !tbaa !51910)",
+      "    $r3 = AND_ri killed $r3, 15, debug-location !54730",
+      "    JNE_ri killed $r3, 11, %bb.23836, debug-location !54730",
+      "    JMP %bb.23835, debug-location !54730",
+      "  "
+    ],
+    "23835": [
+      "  bb.23835 (%ir-block.46890):",
+      "    successors: %bb.23836(0x80000000)",
+      "    liveins: $r1, $r9, $w8",
+      "  ",
+      "    $r2 = LDD %stack.995, 0, debug-location !54730 :: (volatile dereferenceable load (s64) from %ir.997, !tbaa !51910)",
+      "    $r3 = LDD %stack.1018, 0, debug-location !54730 :: (volatile dereferenceable load (s64) from %ir.1020, !tbaa !51860)",
+      "    $w2 = AND_ri_32 $w2, 15, implicit killed $r2, implicit-def $r2, debug-location !54730",
+      "    $r0 = COPY killed $r3",
+      "  "
+    ],
+    "23836": [
+      "  bb.23836 (%ir-block.46893):",
+      "    successors: %bb.23837(0x40000000), %bb.23838(0x40000000)",
+      "    liveins: $r0, $r1, $r2, $r9, $w8",
+      "  ",
+      "    JUGT_ri_32 $w2, 9, %bb.23838, implicit killed $r2, debug-location !54730",
+      "  "
+    ],
+    "23837": [
+      "  bb.23837 (%ir-block.46893):",
+      "    successors: %bb.23838(0x80000000)",
+      "    liveins: $r1, $r9, $w8",
+      "  ",
+      "    $w0 = COPY $w1, implicit killed $r1, implicit-def $r0",
+      "  "
+    ],
+    "23838": [
+      "  bb.23838 (%ir-block.46893):",
+      "    successors: %bb.23839(0x80000000)",
+      "    liveins: $r0, $r9, $w8",
+      "  ",
+      "    $r1 = COPY killed $r0",
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !52194, implicit killed $r1, implicit-def $r1, debug-location !54730",
+      "    $w2 = MOV_ri_32 0",
+      "    $r0 = LD_imm64 @__kprog_scalar_spills",
+      "    STW32 $w2, killed $r0, 1064",
+      "    STB32 $w2, %stack.2309, 2",
+      "  "
+    ],
+    "23839": [
+      "  bb.23839 (%ir-block.46903):",
+      "    successors: %bb.23840(0x40000000), %bb.23841(0x40000000)",
+      "    liveins: $r1, $r9, $w8",
+      "  ",
+      "    DBG_LABEL !2016, debug-location !54738",
+      "    $r2 = LDD %stack.2309, 0",
+      "    $r2 = SRL_ri $r2, 16",
+      "    $w2 = AND_ri_32 $w2, 255",
+      "    $w2 = AND_ri_32 killed $w2, 255, debug-location !54739",
+      "    STD $r1, %stack.1258, 0",
+      "    JNE_ri_32 killed $w2, 4, %bb.23841, debug-location !54739",
+      "    JMP %bb.23840, debug-location !54739",
+      "  "
+    ],
+    "23840": [
+      "  bb.23840 (%ir-block.46908):",
+      "    successors: %bb.23841(0x80000000)",
+      "    liveins: $r9, $w8",
+      "  ",
+      "    $r1 = LDD %stack.1258, 0, debug-location !54739",
+      "    $r2 = LD_imm64 @__kprog_scalar_spills",
+      "    $r2 = LDD killed $r2, 192",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !53008, debug-location !54739",
+      "  "
+    ],
+    "23841": [
+      "  bb.23841 (%ir-block.46911):",
+      "    successors: %bb.23842(0x40000000), %bb.24479(0x40000000)",
+      "    liveins: $r1, $r9, $w8",
+      "  ",
+      "    $r2 = LDD %stack.1262, 0",
+      "    STD $r2, %stack.1269, 0",
+      "    $r2 = ADD_ri killed $r2, 136, debug-location !52168",
+      "    DBG_LABEL !2017, debug-location !54740",
+      "    STD killed $r2, %stack.1260, 0",
+      "    $w6 = COPY $w8",
+      "    JUGT_ri killed $r1, 31999, %bb.24479, debug-location !54741",
+      "    JMP %bb.23842, debug-location !54741",
+      "  "
+    ],
+    "23842": [
+      "  bb.23842 (%ir-block.46915):",
+      "    successors: %bb.23843(0x40000000), %bb.23844(0x40000000)",
+      "    liveins: $r9, $w8",
+      "  ",
+      "    $r2 = LDD %stack.2309, 0",
+      "    $r2 = SRL_ri $r2, 16",
+      "    $w2 = AND_ri_32 $w2, 255",
+      "    $w2 = AND_ri_32 killed $w2, 255, debug-location !54739",
+      "    DBG_LABEL !2023, debug-location !54744",
+      "    $r1 = LDD %stack.1258, 0",
+      "    JNE_ri_32 killed $w2, 4, %bb.23844, debug-location !54745",
+      "    JMP %bb.23843, debug-location !54745",
+      "  "
+    ],
+    "23843": [
+      "  bb.23843 (%ir-block.46918):",
+      "    successors: %bb.23844(0x80000000)",
+      "    liveins: $r9, $w8",
+      "  ",
+      "    $r1 = LDD %stack.1258, 0, debug-location !54745",
+      "    $r2 = LD_imm64 @__kprog_scalar_spills",
+      "    $r2 = LDD killed $r2, 192",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 131081 /* reguse:GPR */, killed $r2, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !54746, debug-location !54745",
+      "  "
+    ],
+    "23844": [
+      "  bb.23844 (%ir-block.46921):",
+      "    successors: %bb.23845(0x40000000), %bb.23846(0x40000000)",
+      "    liveins: $r1, $r9, $w8",
+      "  ",
+      "    $r2 = LDD %stack.2309, 0",
+      "    $r2 = SRL_ri $r2, 8",
+      "    $w2 = AND_ri_32 $w2, 255",
+      "    $w2 = AND_ri_32 killed $w2, 255, debug-location !54665",
+      "    $r4 = LDD %stack.1256, 0",
+      "    JNE_ri_32 $w2, 4, %bb.23846, debug-location !54745",
+      "    JMP %bb.23845, debug-location !54745",
+      "  "
+    ],
+    "23845": [
+      "  bb.23845 (%ir-block.46925):",
+      "    successors: %bb.23846(0x80000000)",
+      "    liveins: $r1, $r9, $w2, $w8",
+      "  ",
+      "    $r4 = LD_imm64 @__x86_sim_stack_arena, debug-location !54745",
+      "    $r4 = ADD_ri killed $r4, 264, debug-location !54745",
+      "    $r3 = LDD %stack.1256, 0, debug-location !54745",
+      "    INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r4, 131081 /* reguse:GPR */, killed $r3, 2147483657 /* reguse tiedto:$0 */, killed $r4(tied-def 3), !52387, debug-location !54745",
+      "  "
+    ],
+    "23846": [
+      "  bb.23846 (%ir-block.46928):",
+      "    successors: %bb.23847(0x30000000), %bb.23849(0x50000000)",
+      "    liveins: $r1, $r4, $r9, $w2, $w8",
+      "  ",
+      "    $r1 = ADD_ri killed $r1, 137, debug-location !54745",
+      "    JNE_ri_32 killed $w2, 0, %bb.23849, debug-location !54745",
+      "    JMP %bb.23847, debug-location !54745",
+      "  "
+    ],
+    "23847": [
+      "  bb.23847 (%ir-block.46933):",
+      "    successors: %bb.23850(0x55555554), %bb.23848(0x2aaaaaac)",
+      "    liveins: $r1, $r4, $r9, $w8",
+      "  ",
+      "    $r3 = LDD %stack.2309, 0",
+      "    $r3 = SRL_ri $r3, 16",
+      "    $w3 = AND_ri_32 $w3, 255",
+      "    $w2 = COPY $w3, debug-location !54745",
+      "    $w2 = AND_ri_32 killed $w2, 255, debug-location !54745",
+      "    $w5 = COPY $w2, debug-location !54745",
+      "    $w5 = ADD_ri_32 killed $w5, -1, debug-location !54745",
+      "    JULT_ri_32 killed $w5, 4, %bb.23850, debug-location !54745",
+      "    JMP %bb.23848, debug-location !54745",
+      "  "
+    ],
+    "23848": [
+      "  bb.23848 (%ir-block.46933):",
+      "    successors: %bb.23850(0x40000000), %bb.23849(0x40000000)",
+      "    liveins: $r1, $r4, $r9, $w2, $w8",
+      "  ",
+      "    $r3 = LDD %stack.2309, 0",
+      "    $r3 = SRL_ri $r3, 16",
+      "    $w3 = AND_ri_32 $w3, 255",
+      "    JEQ_ri_32 killed $w2, 6, %bb.23850, debug-location !54745",
+      "    JMP %bb.23849, debug-location !54745",
+      "  "
+    ],
+    "23849": [
+      "  bb.23849 (%ir-block.46935):",
+      "    successors: %bb.23850(0x80000000)",
+      "    liveins: $r1, $r4, $r9, $w8",
+      "  ",
+      "    $r3 = LDD %stack.2309, 0",
+      "    $r3 = SRL_ri $r3, 8",
+      "    $w3 = AND_ri_32 $w3, 255",
+      "  "
+    ],
+    "23850": [
+      "  bb.23850 (%ir-block.46936):",
+      "    successors: %bb.23851(0x40000000), %bb.23943(0x40000000)",
+      "    liveins: $r1, $r4, $r9, $w3, $w8",
+      "  ",
+      "    $r2 = COPY $r1, debug-location !54745",
+      "    $r2 = ADD_rr killed $r2, killed $r4, debug-location !54745",
+      "    $w4 = COPY $w3, debug-location !54745",
+      "    $w4 = AND_ri_32 killed $w4, 255, debug-location !54745",
+      "    JNE_ri_32 $w4, 4, %bb.23943, debug-location !54745",
+      "    JMP %bb.23851, debug-location !54745",
+      "  "
+    ]
+  }
+}
