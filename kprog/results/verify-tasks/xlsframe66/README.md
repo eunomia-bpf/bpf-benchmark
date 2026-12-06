@@ -1,0 +1,19 @@
+xlsframe66: packed-discriminator reaching definitions and frame cost
+
+Tracee post-LSEu4v: before 0 accepted / 1 refused; after 0 accepted / 1 refused. These counts cover the named request only; application-wide totals remain with the coordinator census. No production change landed.
+
+Restored candidates: 3e27a45bb0 (46550d0eb4), 7a26747542 (fbe5099f4f), and 65c0d9a9b2 (66ea17e4a5). The original candidate commits and their earlier verdicts remain retained. The restored worktree was saved and removed through wt.sh at /workspaces/kprog-raw/worktrees-saved/kprog-xlsframe66-20261206T061958Z.
+
+The reverse CFG traversal from bb.30109 visits 452 blocks before reaching one write each for packed word 2309 byte 6 and payload slot 1295, both in bb.29658. The tag write is STB32 $w3 and the payload write is STD $r1. The incoming tag definitions select zero or the low four bits extracted from slot 994; the payload selects a loaded scalar or slot 1008. reaching-evidence.json retains the blocks and register-definition observations. It records structural reaching definitions, without a path-feasibility proof.
+
+The diagnostic applies the restored mirror transformation to bytes 1,3,2,4,6 of retained xlsframe59/direct-byte.mir.gz. Byte 6 uses full-width slot 2314, with 559 stores, 211 masked reads and one initializer. This is a composition of retained MIR, not a complete gen.py result or production integration. source-provenance.json identifies that input and its hash. The design sentence guiding the candidate remains “用一个目标 ISA 的忠实解释器 I(不插任何检查的纯翻译器)”.
+
+bsame reports different against both xlsframe63/tag1234 and xlsframe43/packed-tags/LSEu4v.map-ext.bpf.o. The shared index claim returned reserved (exit 1), permitting one first load; the resulting refusal was added to the index with exit 0. There were no additional guest loads. The verification source commit is 65c0d9a9b2008ccce36119f91b1ce1384eeaa81d. artifact-identity.json records the object, context and evidence hashes.
+
+The first refusal is B136784, MIR bb.30112, source P0xf55, after 8,513 processed instructions. At B136780 R8 is an event_data_map pointer with offset interval [0,27899]. B136782 adds 406, B136783 copies it to R2, and B136784 applies arithmetic right shift by 3 to that pointer. The prior bb.30111 checks the low byte of W6 against 4. W6 reaches that check through map-backed scalar reads at offsets 200 or 1768, or zero definitions; the earlier bb.30107 uses the separate packed byte replica. instruction-evidence.json retains the exact refusal mapping and recorded states. This evidence does not establish a genuine source semantic rejection.
+
+The diagnostic entry frame is 488 bytes and its helper frame is 16 bytes; the rounded chain is 512 + 32 = 544 bytes. The retained four-cell candidate has entry 480 bytes and a 512-byte rounded chain. The fifth mirror advances the observed refusal beyond the prior bb.30110 arithmetic, but also crosses the chain limit. The stock checker stopped at the recorded pointer shift; a frame-chain refusal was not measured.
+
+Exact next step: preserve the W6 tag/value relation across bb.30107 through the helper call and bb.30111 using the existing byte replica and reaching definitions. Recover at least eight entry-frame bytes for the five-cell layout, or reduce overlapping full-width discriminator lifetimes, keeping the rounded chain at most 512 bytes. Replace fixed spill/block selections in the retained layout with dataflow selection and integrate into frame_allocation. Generate post-LSEu4v through the task worktree gen.py, compare with this retained diagnostic and xlsframe43, claim a changed object, and load only an unindexed B once. Land on a named-request acceptance gain.
+
+Raw evidence and objects remain at /workspaces/kprog-raw/xlsframe66/. No background jobs or pending claims remain. Compiler intermediates were removed after evidence extraction.
