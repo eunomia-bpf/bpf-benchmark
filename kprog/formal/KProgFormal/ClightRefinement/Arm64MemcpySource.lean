@@ -121,7 +121,7 @@ this memcpy caller's actual temp map on the same reached heap. -/
 theorem length_read (before memory : CC.Mem) (entry frontier : CC.Block) (le : CC.TempEnv) (k : CC.Cont)
     (length : BitVec 64) (hentry : le.get Arm64Program._entry = some (.Vptr entry 0))
     (observed : Arm64EntryMemory.gpr frontier memory (.Vptr entry 0) 2 = some (.Vlong length,.Vint 0)) :
-    InternalRun world 76 (.State handler lengthRead k (allocation before).1 le memory)
+    InternalRun world 78 (.State handler lengthRead k (allocation before).1 le memory)
       (.State handler .Sskip k (allocation before).1 (le.set Arm64Program._t'1 (.Vlong length)) memory) := by
   let cont := CC.Cont.Kcall (some Arm64Program._t'1) handler (allocation before).1 le k
   have enter : InternalRun world 1 (.State handler lengthRead k (allocation before).1 le memory)
@@ -139,7 +139,7 @@ theorem length_read (before memory : CC.Mem) (entry frontier : CC.Block) (le : C
 lib_len, reaching the source-tag loop with the original eight locals live. -/
 theorem enter_length (before : CC.Mem) (entry : CC.Block) (length : BitVec 64) (k : CC.Cont)
     (observed : Arm64EntryMemory.gpr before.nextblock before (.Vptr entry 0) 2 = some (.Vlong length,.Vint 0)) :
-    InternalRun world 83 (.Callstate (.Internal handler) [.Vptr entry 0] k before)
+    InternalRun world 85 (.Callstate (.Internal handler) [.Vptr entry 0] k before)
       (.State handler afterLength (continuation k) (allocation before).1 (lengthTemps entry length) (allocation before).2) := by
   let e := (allocation before).1
   let m := (allocation before).2
@@ -166,7 +166,7 @@ theorem current_length {initial seed before : CC.Mem} {entry : HeaderLocal initi
     {gprs : Fin 18 → BitVec 64} {flags : Fin 4 → BitVec 64} {values : Fin 64 → BitVec 64}
     (prior : Arm64MemsetPointerState.Packet base abi byte (Arm64MemcpyLengthState.words gprs) flags values before)
     (k : CC.Cont) :
-    InternalRun world 83 (.Callstate (.Internal handler) [.Vptr entry.block 0] k before)
+    InternalRun world 85 (.Callstate (.Internal handler) [.Vptr entry.block 0] k before)
       (.State handler afterLength (continuation k) (allocation before).1 (lengthTemps entry.block (16#64)) (allocation before).2) := by
   apply enter_length
   have position : (Arm64MemsetClobberRegisters.declaration 1).reg.val = 2 := rfl
