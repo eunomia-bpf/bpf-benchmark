@@ -1,0 +1,98 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY",
+  "source_commit": "eb40d686b97e3f6f4ee9e70d91d1d23be0d351fa",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "captured_instruction_visits": 659542,
+  "distinct_instructions": 12622,
+  "buffer_bytes": 1073741823,
+  "coverage": "rotating allocated buffer, not a complete chronological checker trace",
+  "measured_site": {
+    "B_first": 17957,
+    "B_last": 17965,
+    "visits_per_listed_instruction": 1930,
+    "P_load": "0x2f34",
+    "P_store": "0x2f38",
+    "native_load": "ldrb w8, [x8, w9, uxtw]",
+    "native_store": "strb w8, [x0, w9, uxtw]",
+    "B17958_R9_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ]
+  },
+  "stop_neighborhood": {
+    "B_first": 23901,
+    "B_last": 23949,
+    "visits": 1752,
+    "B23925_visits": 66,
+    "P": "0x2ef8"
+  },
+  "hot_ranges": [
+    {
+      "B_first": 10240,
+      "B_last": 10303,
+      "visits": 41135,
+      "P_first": "0x2e04",
+      "P_last": "0x2e04"
+    },
+    {
+      "B_first": 17920,
+      "B_last": 17983,
+      "visits": 36422,
+      "P_first": "0x2e6c",
+      "P_last": null
+    },
+    {
+      "B_first": 17984,
+      "B_last": 18047,
+      "visits": 26478,
+      "P_first": null,
+      "P_last": "0x32b0"
+    },
+    {
+      "B_first": 18048,
+      "B_last": 18111,
+      "visits": 26244,
+      "P_first": "0x32b0",
+      "P_last": "0x2f48"
+    },
+    {
+      "B_first": 10304,
+      "B_last": 10367,
+      "visits": 26078,
+      "P_first": "0x2e04",
+      "P_last": "0x2e14"
+    },
+    {
+      "B_first": 10112,
+      "B_last": 10175,
+      "visits": 21019,
+      "P_first": "0x2df8",
+      "P_last": "0x2e14"
+    }
+  ],
+  "statistics_lines": [
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 114 total_states 1275780 peak_states 14687 mark_read 0"
+  ],
+  "processing_stops": [
+    {
+      "instruction": 23925,
+      "text": "processed 16777217 insns (limit 16777216) max_states_per_insn 114 total_states 1275780 peak_states 14687 mark_read 0"
+    }
+  ],
+  "conclusion": "Repeated concrete tail-offset states at P0x2f34/P0x2f38 are a measured state-growth site. The capture does not establish this site as the sole contributor to the processing limit."
+}
