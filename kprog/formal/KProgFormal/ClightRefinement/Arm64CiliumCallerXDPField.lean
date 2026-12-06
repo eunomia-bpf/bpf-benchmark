@@ -100,8 +100,8 @@ private theorem guards (which : Bool) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem
   cases which <;> apply internalRun_of_steps
   all_goals simp +decide [InternalPath,InternalState,steps,source,guarded_source,start_source,
     guarded,guardStart,first,firstBranch,finalGuard,fieldBody,widthGuard,copyMemory,firstLoop,secondLoop,
-    Arm64Program.s_kprog_arm64_program_memory_read_20,Arm64Program.s_kprog_arm64_program_memory_read_21,
-    Arm64Program.s_kprog_arm64_program_memory_read_22,call,copy,fieldCont,guardedTemps,offset,
+    Arm64Program.s_kprog_arm64_program_memory_read_19,Arm64Program.s_kprog_arm64_program_memory_read_20,
+    Arm64Program.s_kprog_arm64_program_memory_read_21,call,copy,fieldCont,guardedTemps,offset,
     CC.doStep,CC.doEvalExpr,hoff,hwidth,CC.PTree.gss,CC.PTree.gso,
     CC.Cop.semBinaryOperation,CC.Cop.semCmp,CC.Cop.semAdd,CC.Cop.classifyAdd,CC.Cop.semAnd,
     CC.Cop.semBinarith,CC.Cop.classifyCmp,CC.Cop.classifyBinarith,CC.Cop.binarithType,
