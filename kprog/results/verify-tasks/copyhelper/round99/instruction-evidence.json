@@ -1,0 +1,176 @@
+{
+  "recorded_utc": "2026-12-06T01:42:51.128449+00:00",
+  "source_commit": "6708f936d1c0d36799a319982476182b193d862e",
+  "verify_source_commit": "6708f936d1c0d36799a319982476182b193d862e",
+  "requests": [
+    {
+      "request": "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp",
+      "object": "/workspaces/kprog-raw/copyhelper98/u32/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+      "object_sha256": "6cd0c475809718bfd7a17bba561e4fcacc30709f8d43d2584a7a266d391db0ae",
+      "generation": {
+        "run": "x86_kvm_corpus_20261201_164031_677736",
+        "app": "tetragon",
+        "post": "post-fg2gAp",
+        "entry": "generic_retkprobe_event",
+        "status": "generated",
+        "seconds": 478.4,
+        "source_commit": "6708f936d1c0d36799a319982476182b193d862e",
+        "source_diff": "",
+        "source_content": "4fecbd9373590d1bc3cbd98fb8c3330b9f5ec4806cd9d1d8ac743273b41b4309",
+        "tool_sha256": {
+          "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+          "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+        },
+        "error": "",
+        "error_head": "",
+        "source_identity_history": [
+          {
+            "source_commit": "6708f936d1c0d36799a319982476182b193d862e",
+            "source_diff": "",
+            "source_content": "4fecbd9373590d1bc3cbd98fb8c3330b9f5ec4806cd9d1d8ac743273b41b4309",
+            "source_commit_end": "6708f936d1c0d36799a319982476182b193d862e",
+            "source_diff_end": "",
+            "source_content_end": "4fecbd9373590d1bc3cbd98fb8c3330b9f5ec4806cd9d1d8ac743273b41b4309",
+            "reused": false
+          }
+        ],
+        "source_commit_end": "6708f936d1c0d36799a319982476182b193d862e",
+        "source_diff_end": "",
+        "source_content_end": "4fecbd9373590d1bc3cbd98fb8c3330b9f5ec4806cd9d1d8ac743273b41b4309",
+        "attempt": 1
+      },
+      "frames": {
+        ".text": 0,
+        "kprobe/trusted": 512
+      },
+      "comparison_with_round98_prior_B": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "index_lookup": {
+        "B_digest": "140d207673227f5d4ad1e136d3fafaa0d1fc198700cb4a18f09ef05ec7df5430",
+        "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{},\"maps\":[{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"CONFIG_ITER_NUM\",\"value_offset\":0,\"value_size\":2},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"buffer_heap_map\",\"value_offset\":null,\"value_size\":4352},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":736},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":32768,\"name\":\"execve_map\",\"value_offset\":null,\"value_size\":896},{\"key_size\":16,\"map_flags\":0,\"map_type\":9,\"max_entries\":1,\"name\":\"fdinstall_map\",\"value_offset\":null,\"value_size\":4104},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"process_call_heap\",\"value_offset\":null,\"value_size\":25632},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":13,\"name\":\"retkprobe_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"retprobe_map\",\"value_offset\":null,\"value_size\":24},{\"key_size\":8,\"map_flags\":0,\"map_type\":9,\"max_entries\":32000,\"name\":\"socktrack_map\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"tg_ipv6_ext_heap\",\"value_offset\":null,\"value_size\":8}],\"prog_type\":2,\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-fg2gAp\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}",
+        "context_digest": "251e3fa6321e7bce8daa4f4a0ed3c82e7c32fade3d50b5a05515aa027a5441ce",
+        "key": "c4cdafab239809bbb3952694661e9a513f1de9593c692d14e02a0b4e96bffed5",
+        "log": "/workspaces/kprog-raw/copyhelper98/u32/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+        "match": true,
+        "matching_loads": 1,
+        "object": "/workspaces/kprog-raw/copyhelper98/u32/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+        "request": "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp",
+        "task": "copyhelper98",
+        "time": "2026-12-06T01:39:00.882218+00:00",
+        "verdict": "refused"
+      }
+    },
+    {
+      "request": "x86_kvm_corpus_20261201_164031_677736-post-vGBOlO",
+      "object": "/workspaces/kprog-raw/copyhelper98/u32/gen/x86_kvm_corpus_20261201_164031_677736-post-vGBOlO/trusted_x86.bpf.o",
+      "object_sha256": "6cd0c475809718bfd7a17bba561e4fcacc30709f8d43d2584a7a266d391db0ae",
+      "generation": {
+        "run": "x86_kvm_corpus_20261201_164031_677736",
+        "app": "tetragon",
+        "post": "post-vGBOlO",
+        "entry": "generic_retkprobe_event",
+        "status": "generated",
+        "seconds": 0.2,
+        "source_commit": "6708f936d1c0d36799a319982476182b193d862e",
+        "source_diff": "",
+        "source_content": "4fecbd9373590d1bc3cbd98fb8c3330b9f5ec4806cd9d1d8ac743273b41b4309",
+        "tool_sha256": {
+          "native-link": "a3b5abbfa5a7d7b47b6dabf21b5c2efaa27fe7677e681ab696f384ff1e672ef0",
+          "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+        },
+        "error": "",
+        "error_head": "",
+        "source_identity_history": [
+          {
+            "source_commit": "6708f936d1c0d36799a319982476182b193d862e",
+            "source_diff": "",
+            "source_content": "4fecbd9373590d1bc3cbd98fb8c3330b9f5ec4806cd9d1d8ac743273b41b4309",
+            "source_commit_end": "6708f936d1c0d36799a319982476182b193d862e",
+            "source_diff_end": "",
+            "source_content_end": "4fecbd9373590d1bc3cbd98fb8c3330b9f5ec4806cd9d1d8ac743273b41b4309",
+            "reused": false
+          }
+        ],
+        "source_commit_end": "6708f936d1c0d36799a319982476182b193d862e",
+        "source_diff_end": "",
+        "source_content_end": "4fecbd9373590d1bc3cbd98fb8c3330b9f5ec4806cd9d1d8ac743273b41b4309",
+        "attempt": 1
+      },
+      "frames": {
+        ".text": 0,
+        "kprobe/trusted": 512
+      },
+      "comparison_with_round98_prior_B": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "index_lookup": {
+        "B_digest": "140d207673227f5d4ad1e136d3fafaa0d1fc198700cb4a18f09ef05ec7df5430",
+        "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{},\"maps\":[{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"CONFIG_ITER_NUM\",\"value_offset\":0,\"value_size\":2},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"buffer_heap_map\",\"value_offset\":null,\"value_size\":4352},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":736},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":32768,\"name\":\"execve_map\",\"value_offset\":null,\"value_size\":896},{\"key_size\":16,\"map_flags\":0,\"map_type\":9,\"max_entries\":1,\"name\":\"fdinstall_map\",\"value_offset\":null,\"value_size\":4104},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"process_call_heap\",\"value_offset\":null,\"value_size\":25632},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":13,\"name\":\"retkprobe_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"retprobe_map\",\"value_offset\":null,\"value_size\":24},{\"key_size\":8,\"map_flags\":0,\"map_type\":9,\"max_entries\":32000,\"name\":\"socktrack_map\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"tg_ipv6_ext_heap\",\"value_offset\":null,\"value_size\":8}],\"prog_type\":2,\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-fg2gAp\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}",
+        "context_digest": "251e3fa6321e7bce8daa4f4a0ed3c82e7c32fade3d50b5a05515aa027a5441ce",
+        "key": "c4cdafab239809bbb3952694661e9a513f1de9593c692d14e02a0b4e96bffed5",
+        "log": "/workspaces/kprog-raw/copyhelper98/u32/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+        "match": true,
+        "matching_loads": 1,
+        "object": "/workspaces/kprog-raw/copyhelper98/u32/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+        "request": "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp",
+        "task": "copyhelper98",
+        "time": "2026-12-06T01:39:00.882218+00:00",
+        "verdict": "refused"
+      }
+    }
+  ],
+  "loads_this_session": 0,
+  "cross_request_comparison": "same 140d207673227f5d4ad1e136d3fafaa0d1fc198700cb4a18f09ef05ec7df5430",
+  "first_refusal": {
+    "kind": "processing-limit",
+    "B": 576105,
+    "section": "kprobe/trusted",
+    "byte_offset": 4608840,
+    "processed": 16777217,
+    "frame_bytes": 512,
+    "instruction": {
+      "opcode": 87,
+      "dst": 4,
+      "src": 0,
+      "offset": 0,
+      "immediate": 15728640
+    },
+    "debug_mapping": {
+      "row_byte_offset": 4608768,
+      "row_B": 576096,
+      "line": 14192,
+      "column": 2,
+      "file": "/var/tmp/kprog-tmp/copyhelper98/u32-generation/shared-cache/.build-b605737be5786acac02ca186abf919104916d7babcbc7b68cbf0e56962a22f63-5xve6pvz/generated/trusted_x86.bpf.piece0.c"
+    },
+    "source_mapping": {
+      "P": "0x47f5",
+      "operation": "cmp QWORD PTR [rsp+0xa8],0x7",
+      "source_file": "/var/tmp/kprog-tmp/copyhelper98/u32-generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/generated/trusted_x86.bpf.c",
+      "source_sha256": "cd7f0f25961453d53b7584113abb47ad6eb1ca525ce09c8cb9bb9579df695d1f",
+      "excerpt": [
+        "x86_l_47f5:",
+        "\t/* 0x47f5: cmp    QWORD PTR [rsp+0xa8],0x7 */",
+        "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 721554505735ULL);"
+      ]
+    },
+    "log": "/workspaces/kprog-raw/copyhelper98/u32/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+    "checker_excerpt": [
+      "576096: (18) r2 = 0xffff8a70c4067d30          ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=296)",
+      "576098: (07) r2 += 296                ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296)",
+      "576099: (b7) r1 = -128                ; R1=-128",
+      "576100: (0f) r2 += r1                 ; R1=-128 R2=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=168)",
+      "576101: (b7) r1 = 0                   ; R1=0",
+      "576102: (b4) w3 = 0                   ; R3=0",
+      "576103: (79) r2 = *(u64 *)(r2 +0)     ; R2=scalar()",
+      "576104: (79) r4 = *(u64 *)(r10 -32)   ; R4=0x9140060900900009 R10=fp0 fp-32=0x9140060900900009",
+      "576105: (57) r4 &= 15728640",
+      "BPF program is too large. Processed 16777217 insn"
+    ]
+  },
+  "candidate_commits": [
+    "0e42917607",
+    "5c1a90a9f3",
+    "d68a27eee5",
+    "4f5908c5fb",
+    "8eadc982e6",
+    "28f90dc46c",
+    "6708f936d1"
+  ]
+}
