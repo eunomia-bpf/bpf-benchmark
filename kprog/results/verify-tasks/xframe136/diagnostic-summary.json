@@ -1,0 +1,1844 @@
+{
+  "request": "post-0s9h2j",
+  "source_commit": "a307b24f61a3d2fed5e40dadb9c45142e1f4a04c",
+  "B_sha256": "f1de7296d0ddb7a4ce48d2fe145fb1a3df930e989df7ec568b54ea00a973048b",
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "terminal": {
+    "processed": 16777217,
+    "limit": 16777216,
+    "max_states_per_insn": 81,
+    "total_states": 859729,
+    "peak_states": 917581,
+    "mark_read": 0,
+    "frame_bytes": "464+0",
+    "last_logged_B": 69701
+  },
+  "probe": "do_check+0xaf, r13=env, *(u32 *)env=insn_idx, edx=insn_processed",
+  "kernel_read_failures": 0,
+  "out_of_range_indices": 0,
+  "raw_process_counter_visits": 16777221,
+  "auxiliary_entry_visits": {
+    "0": 2,
+    "1": 2
+  },
+  "total_counter_visits": 16777217,
+  "distinct_B": 20029,
+  "scope": "All processed visits, including state-cache pruning and final limit increment",
+  "mapping_method": "preceding executable BTF record, native attribution only for an exact reconstructed source line/text match; unmatched records remain unmapped",
+  "generated_categories": {
+    "arithmetic_or_move": 6361050,
+    "frame_store": 4283557,
+    "immediate_load": 750063,
+    "other_load": 799426,
+    "frame_load": 899026,
+    "other_store": 400505,
+    "control": 3283590
+  },
+  "counter_slots": 524288,
+  "B_instruction_slots": 444719,
+  "shared_bucket_visits": 0,
+  "shared_bucket_fraction": 0,
+  "sites": [
+    {
+      "P": "unmapped",
+      "visits": 2557105,
+      "direct_btf_visits": 0,
+      "cumulative_fraction": 0.1524153260937139,
+      "native": null,
+      "top_B": [
+        {
+          "B": 443162,
+          "P": "unmapped",
+          "visits": 262260,
+          "direct_native_mapping": false,
+          "opcode": "0x79",
+          "dst": 5,
+          "src": 4,
+          "offset": 0,
+          "immediate": 0,
+          "category": "other_load"
+        },
+        {
+          "B": 443163,
+          "P": "unmapped",
+          "visits": 262260,
+          "direct_native_mapping": false,
+          "opcode": "0x7b",
+          "dst": 1,
+          "src": 5,
+          "offset": 0,
+          "immediate": 0,
+          "category": "other_store"
+        },
+        {
+          "B": 443164,
+          "P": "unmapped",
+          "visits": 262260,
+          "direct_native_mapping": false,
+          "opcode": "0x7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 8,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 443165,
+          "P": "unmapped",
+          "visits": 262260,
+          "direct_native_mapping": false,
+          "opcode": "0x7",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 1,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 443166,
+          "P": "unmapped",
+          "visits": 262260,
+          "direct_native_mapping": false,
+          "opcode": "0xad",
+          "dst": 3,
+          "src": 2,
+          "offset": -5,
+          "immediate": 0,
+          "category": "control"
+        },
+        {
+          "B": 443136,
+          "P": "unmapped",
+          "visits": 32844,
+          "direct_native_mapping": false,
+          "opcode": "0xc5",
+          "dst": 1,
+          "src": 0,
+          "offset": 1,
+          "immediate": 0,
+          "category": "control"
+        },
+        {
+          "B": 443138,
+          "P": "unmapped",
+          "visits": 32803,
+          "direct_native_mapping": false,
+          "opcode": "0xc5",
+          "dst": 2,
+          "src": 0,
+          "offset": 1,
+          "immediate": 0,
+          "category": "control"
+        },
+        {
+          "B": 443140,
+          "P": "unmapped",
+          "visits": 32800,
+          "direct_native_mapping": false,
+          "opcode": "0x65",
+          "dst": 2,
+          "src": 0,
+          "offset": 1,
+          "immediate": -248,
+          "category": "control"
+        }
+      ],
+      "generated_categories": {
+        "arithmetic_or_move": 1108190,
+        "frame_store": 48655,
+        "other_load": 367370,
+        "immediate_load": 70920,
+        "frame_load": 60338,
+        "control": 538671,
+        "other_store": 362961
+      }
+    },
+    {
+      "P": "0x1563",
+      "visits": 2100574,
+      "direct_btf_visits": 2100574,
+      "cumulative_fraction": 0.27761928572539774,
+      "native": {
+        "P": "0x1563",
+        "mnemonic": "call",
+        "operands": [
+          "3157 <filter_file_type+0xbd9>"
+        ],
+        "raw": "call   3157 <filter_file_type+0xbd9>"
+      },
+      "top_B": [
+        {
+          "B": 69862,
+          "P": "0x1563",
+          "visits": 51494,
+          "direct_native_mapping": true,
+          "opcode": "0xbc",
+          "dst": 9,
+          "src": 3,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69849,
+          "P": "0x1563",
+          "visits": 32526,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0,
+          "category": "other_load"
+        },
+        {
+          "B": 69850,
+          "P": "0x1563",
+          "visits": 32521,
+          "direct_native_mapping": true,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 2,
+          "offset": -368,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 69851,
+          "P": "0x1563",
+          "visits": 32521,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0,
+          "category": "other_load"
+        },
+        {
+          "B": 69852,
+          "P": "0x1563",
+          "visits": 32521,
+          "direct_native_mapping": true,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 2,
+          "offset": -248,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 69853,
+          "P": "0x1563",
+          "visits": 32521,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0,
+          "category": "other_load"
+        },
+        {
+          "B": 69854,
+          "P": "0x1563",
+          "visits": 32521,
+          "direct_native_mapping": true,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 2,
+          "offset": -392,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 69855,
+          "P": "0x1563",
+          "visits": 32521,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0,
+          "category": "other_load"
+        }
+      ],
+      "generated_categories": {
+        "arithmetic_or_move": 490581,
+        "frame_load": 81316,
+        "control": 926991,
+        "immediate_load": 65052,
+        "frame_store": 406545,
+        "other_load": 130089
+      },
+      "native_category": "other"
+    },
+    {
+      "P": "0x1553",
+      "visits": 1772776,
+      "direct_btf_visits": 1772776,
+      "cumulative_fraction": 0.38328496317357047,
+      "native": {
+        "P": "0x1553",
+        "mnemonic": "call",
+        "operands": [
+          "3147 <filter_file_type+0xbc9>"
+        ],
+        "raw": "call   3147 <filter_file_type+0xbc9>"
+      },
+      "top_B": [
+        {
+          "B": 69543,
+          "P": "0x1553",
+          "visits": 16264,
+          "direct_native_mapping": true,
+          "opcode": "0x18",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "immediate_load"
+        },
+        {
+          "B": 69545,
+          "P": "0x1553",
+          "visits": 16264,
+          "direct_native_mapping": true,
+          "opcode": "0x7",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 248,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69546,
+          "P": "0x1553",
+          "visits": 16264,
+          "direct_native_mapping": true,
+          "opcode": "0xf",
+          "dst": 2,
+          "src": 5,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69547,
+          "P": "0x1553",
+          "visits": 16264,
+          "direct_native_mapping": true,
+          "opcode": "0x85",
+          "dst": 0,
+          "src": 0,
+          "offset": 0,
+          "immediate": 1,
+          "category": "control"
+        },
+        {
+          "B": 69548,
+          "P": "0x1553",
+          "visits": 16264,
+          "direct_native_mapping": true,
+          "opcode": "0xbf",
+          "dst": 9,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69549,
+          "P": "0x1553",
+          "visits": 16264,
+          "direct_native_mapping": true,
+          "opcode": "0xa5",
+          "dst": 6,
+          "src": 0,
+          "offset": 10,
+          "immediate": -247,
+          "category": "control"
+        },
+        {
+          "B": 69550,
+          "P": "0x1553",
+          "visits": 16264,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -288,
+          "immediate": 0,
+          "category": "frame_load"
+        },
+        {
+          "B": 69551,
+          "P": "0x1553",
+          "visits": 16264,
+          "direct_native_mapping": true,
+          "opcode": "0x77",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 1,
+          "category": "arithmetic_or_move"
+        }
+      ],
+      "generated_categories": {
+        "immediate_load": 81320,
+        "arithmetic_or_move": 357808,
+        "control": 927048,
+        "frame_load": 65056,
+        "frame_store": 276488,
+        "other_load": 65056
+      },
+      "native_category": "other"
+    },
+    {
+      "P": "0x1584",
+      "visits": 1359405,
+      "direct_btf_visits": 1359405,
+      "cumulative_fraction": 0.4643118104748839,
+      "native": {
+        "P": "0x1584",
+        "mnemonic": "pop",
+        "operands": [
+          "rbp"
+        ],
+        "raw": "pop    rbp"
+      },
+      "top_B": [
+        {
+          "B": 70103,
+          "P": "0x1584",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0x18",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "immediate_load"
+        },
+        {
+          "B": 70105,
+          "P": "0x1584",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0x7",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 248,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70106,
+          "P": "0x1584",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": -136,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70107,
+          "P": "0x1584",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0xf",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70108,
+          "P": "0x1584",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70109,
+          "P": "0x1584",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0xb4",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70110,
+          "P": "0x1584",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 4,
+          "src": 10,
+          "offset": -384,
+          "immediate": 0,
+          "category": "frame_load"
+        },
+        {
+          "B": 70111,
+          "P": "0x1584",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0x77",
+          "dst": 4,
+          "src": 0,
+          "offset": 0,
+          "immediate": 32,
+          "category": "arithmetic_or_move"
+        }
+      ],
+      "generated_categories": {
+        "immediate_load": 53310,
+        "arithmetic_or_move": 639720,
+        "frame_load": 106620,
+        "frame_store": 453135,
+        "other_load": 26655,
+        "control": 79965
+      },
+      "native_category": "other"
+    },
+    {
+      "P": "0x157c",
+      "visits": 1282560,
+      "direct_btf_visits": 1282560,
+      "cumulative_fraction": 0.5407583391214407,
+      "native": {
+        "P": "0x157c",
+        "mnemonic": "pop",
+        "operands": [
+          "r12"
+        ],
+        "raw": "pop    r12"
+      },
+      "top_B": [
+        {
+          "B": 69912,
+          "P": "0x157c",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0x18",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "immediate_load"
+        },
+        {
+          "B": 69914,
+          "P": "0x157c",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0x7",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 248,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69915,
+          "P": "0x157c",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": -168,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69916,
+          "P": "0x157c",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xf",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69917,
+          "P": "0x157c",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69918,
+          "P": "0x157c",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xb4",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69919,
+          "P": "0x157c",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 4,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69920,
+          "P": "0x157c",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0x67",
+          "dst": 4,
+          "src": 0,
+          "offset": 0,
+          "immediate": 32,
+          "category": "arithmetic_or_move"
+        }
+      ],
+      "generated_categories": {
+        "immediate_load": 53440,
+        "arithmetic_or_move": 748160,
+        "frame_store": 320640,
+        "other_load": 26720,
+        "frame_load": 53440,
+        "control": 80160
+      },
+      "native_category": "other"
+    },
+    {
+      "P": "0x157b",
+      "visits": 1277967,
+      "direct_btf_visits": 1277967,
+      "cumulative_fraction": 0.6169311036508618,
+      "native": {
+        "P": "0x157b",
+        "mnemonic": "pop",
+        "operands": [
+          "rbx"
+        ],
+        "raw": "pop    rbx"
+      },
+      "top_B": [
+        {
+          "B": 69875,
+          "P": "0x157b",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0x18",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "immediate_load"
+        },
+        {
+          "B": 69877,
+          "P": "0x157b",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0x7",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 248,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69878,
+          "P": "0x157b",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": -176,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69879,
+          "P": "0x157b",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0xf",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69880,
+          "P": "0x157b",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69881,
+          "P": "0x157b",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0xb4",
+          "dst": 6,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69882,
+          "P": "0x157b",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 2,
+          "src": 2,
+          "offset": 0,
+          "immediate": 0,
+          "category": "other_load"
+        },
+        {
+          "B": 69883,
+          "P": "0x157b",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 2,
+          "offset": -400,
+          "immediate": 0,
+          "category": "frame_store"
+        }
+      ],
+      "generated_categories": {
+        "immediate_load": 78203,
+        "arithmetic_or_move": 673185,
+        "other_load": 51482,
+        "frame_store": 291970,
+        "frame_load": 78203,
+        "control": 104924
+      },
+      "native_category": "other"
+    },
+    {
+      "P": "0x157e",
+      "visits": 1229120,
+      "direct_btf_visits": 1229120,
+      "cumulative_fraction": 0.6901923602704787,
+      "native": {
+        "P": "0x157e",
+        "mnemonic": "pop",
+        "operands": [
+          "r13"
+        ],
+        "raw": "pop    r13"
+      },
+      "top_B": [
+        {
+          "B": 69969,
+          "P": "0x157e",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0x18",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "immediate_load"
+        },
+        {
+          "B": 69971,
+          "P": "0x157e",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0x7",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 248,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69972,
+          "P": "0x157e",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": -160,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69973,
+          "P": "0x157e",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xf",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69974,
+          "P": "0x157e",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69975,
+          "P": "0x157e",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xb4",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69976,
+          "P": "0x157e",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 4,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69977,
+          "P": "0x157e",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0x77",
+          "dst": 4,
+          "src": 0,
+          "offset": 0,
+          "immediate": 32,
+          "category": "arithmetic_or_move"
+        }
+      ],
+      "generated_categories": {
+        "immediate_load": 53440,
+        "arithmetic_or_move": 694720,
+        "frame_store": 320640,
+        "other_load": 26720,
+        "frame_load": 53440,
+        "control": 80160
+      },
+      "native_category": "other"
+    },
+    {
+      "P": "0x1582",
+      "visits": 1120977,
+      "direct_btf_visits": 1120977,
+      "cumulative_fraction": 0.7570077921743517,
+      "native": {
+        "P": "0x1582",
+        "mnemonic": "pop",
+        "operands": [
+          "r15"
+        ],
+        "raw": "pop    r15"
+      },
+      "top_B": [
+        {
+          "B": 70059,
+          "P": "0x1582",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0x18",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "immediate_load"
+        },
+        {
+          "B": 70061,
+          "P": "0x1582",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0x7",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 248,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70062,
+          "P": "0x1582",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": -144,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70063,
+          "P": "0x1582",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xf",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70064,
+          "P": "0x1582",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70065,
+          "P": "0x1582",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xb4",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70066,
+          "P": "0x1582",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0x63",
+          "dst": 10,
+          "src": 3,
+          "offset": -360,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 70067,
+          "P": "0x1582",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 2,
+          "src": 2,
+          "offset": 0,
+          "immediate": 0,
+          "category": "other_load"
+        }
+      ],
+      "generated_categories": {
+        "immediate_load": 53440,
+        "arithmetic_or_move": 427337,
+        "frame_store": 479998,
+        "other_load": 26720,
+        "frame_load": 53440,
+        "control": 80042
+      },
+      "native_category": "other"
+    },
+    {
+      "P": "0x1580",
+      "visits": 1042080,
+      "direct_btf_visits": 1042080,
+      "cumulative_fraction": 0.8191205966996791,
+      "native": {
+        "P": "0x1580",
+        "mnemonic": "pop",
+        "operands": [
+          "r14"
+        ],
+        "raw": "pop    r14"
+      },
+      "top_B": [
+        {
+          "B": 70018,
+          "P": "0x1580",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0x18",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "immediate_load"
+        },
+        {
+          "B": 70020,
+          "P": "0x1580",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0x7",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 248,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70021,
+          "P": "0x1580",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": -152,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70022,
+          "P": "0x1580",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xf",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70023,
+          "P": "0x1580",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70024,
+          "P": "0x1580",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0xb4",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70025,
+          "P": "0x1580",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0x63",
+          "dst": 10,
+          "src": 3,
+          "offset": -280,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 70026,
+          "P": "0x1580",
+          "visits": 26720,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 2,
+          "src": 2,
+          "offset": 0,
+          "immediate": 0,
+          "category": "other_load"
+        }
+      ],
+      "generated_categories": {
+        "immediate_load": 53440,
+        "arithmetic_or_move": 400800,
+        "frame_store": 427520,
+        "other_load": 26720,
+        "frame_load": 53440,
+        "control": 80160
+      },
+      "native_category": "other"
+    },
+    {
+      "P": "0x8d5",
+      "visits": 524177,
+      "direct_btf_visits": 524177,
+      "cumulative_fraction": 0.8503639787218583,
+      "native": {
+        "P": "0x8d5",
+        "mnemonic": "pop",
+        "operands": [
+          "rbx"
+        ],
+        "raw": "pop    rbx"
+      },
+      "top_B": [
+        {
+          "B": 99930,
+          "P": "0x8d5",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0x18",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "immediate_load"
+        },
+        {
+          "B": 99932,
+          "P": "0x8d5",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0x7",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 248,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 99940,
+          "P": "0x8d5",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": -104,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 99941,
+          "P": "0x8d5",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0xf",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 99942,
+          "P": "0x8d5",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 99943,
+          "P": "0x8d5",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0xb4",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 99944,
+          "P": "0x8d5",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0x63",
+          "dst": 10,
+          "src": 3,
+          "offset": -296,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 99945,
+          "P": "0x8d5",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 2,
+          "src": 2,
+          "offset": 0,
+          "immediate": 0,
+          "category": "other_load"
+        }
+      ],
+      "generated_categories": {
+        "immediate_load": 12872,
+        "arithmetic_or_move": 189270,
+        "frame_store": 249670,
+        "other_load": 12872,
+        "frame_load": 25381,
+        "control": 34112
+      },
+      "native_category": "other"
+    },
+    {
+      "P": "0x1577",
+      "visits": 514820,
+      "direct_btf_visits": 514820,
+      "cumulative_fraction": 0.881049640116117,
+      "native": {
+        "P": "0x1577",
+        "mnemonic": "add",
+        "operands": [
+          "rsp",
+          "0x8"
+        ],
+        "raw": "add    rsp,0x8"
+      },
+      "top_B": [
+        {
+          "B": 69864,
+          "P": "0x1577",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -16,
+          "immediate": 0,
+          "category": "frame_load"
+        },
+        {
+          "B": 69865,
+          "P": "0x1577",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0x18",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "immediate_load"
+        },
+        {
+          "B": 69867,
+          "P": "0x1577",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0x5f",
+          "dst": 1,
+          "src": 2,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 69868,
+          "P": "0x1577",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 1,
+          "offset": -16,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 69869,
+          "P": "0x1577",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -32,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 69870,
+          "P": "0x1577",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -40,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 69871,
+          "P": "0x1577",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -48,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 69872,
+          "P": "0x1577",
+          "visits": 51482,
+          "direct_native_mapping": true,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -56,
+          "immediate": 0,
+          "category": "frame_store"
+        }
+      ],
+      "generated_categories": {
+        "frame_load": 51482,
+        "immediate_load": 51482,
+        "arithmetic_or_move": 51482,
+        "frame_store": 360374
+      },
+      "native_category": "other"
+    },
+    {
+      "P": "0x1585",
+      "visits": 425128,
+      "direct_btf_visits": 425128,
+      "cumulative_fraction": 0.9063892420298313,
+      "native": {
+        "P": "0x1585",
+        "mnemonic": "ret",
+        "operands": [],
+        "raw": "ret"
+      },
+      "top_B": [
+        {
+          "B": 70162,
+          "P": "0x1585",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0x18",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "immediate_load"
+        },
+        {
+          "B": 70164,
+          "P": "0x1585",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0x7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 248,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70165,
+          "P": "0x1585",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": -128,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70166,
+          "P": "0x1585",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0xf",
+          "dst": 1,
+          "src": 2,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70167,
+          "P": "0x1585",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -16,
+          "immediate": 0,
+          "category": "frame_load"
+        },
+        {
+          "B": 70168,
+          "P": "0x1585",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0x77",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 60,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70169,
+          "P": "0x1585",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0x4",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": -1,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70170,
+          "P": "0x1585",
+          "visits": 26655,
+          "direct_native_mapping": true,
+          "opcode": "0x26",
+          "dst": 1,
+          "src": 0,
+          "offset": 1,
+          "immediate": 8,
+          "category": "control"
+        }
+      ],
+      "generated_categories": {
+        "immediate_load": 37982,
+        "arithmetic_or_move": 133275,
+        "frame_load": 53310,
+        "control": 26655,
+        "frame_store": 173906
+      },
+      "native_category": "other"
+    },
+    {
+      "P": "0x8d6",
+      "visits": 418554,
+      "direct_btf_visits": 418554,
+      "cumulative_fraction": 0.9313370030321477,
+      "native": {
+        "P": "0x8d6",
+        "mnemonic": "ret",
+        "operands": [],
+        "raw": "ret"
+      },
+      "top_B": [
+        {
+          "B": 99983,
+          "P": "0x8d6",
+          "visits": 9099,
+          "direct_native_mapping": true,
+          "opcode": "0x18",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "category": "immediate_load"
+        },
+        {
+          "B": 99985,
+          "P": "0x8d6",
+          "visits": 9099,
+          "direct_native_mapping": true,
+          "opcode": "0x7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 248,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 99986,
+          "P": "0x8d6",
+          "visits": 9099,
+          "direct_native_mapping": true,
+          "opcode": "0xb7",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": -96,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 99987,
+          "P": "0x8d6",
+          "visits": 9099,
+          "direct_native_mapping": true,
+          "opcode": "0xf",
+          "dst": 1,
+          "src": 2,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 99988,
+          "P": "0x8d6",
+          "visits": 9099,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -24,
+          "immediate": 0,
+          "category": "frame_load"
+        },
+        {
+          "B": 99989,
+          "P": "0x8d6",
+          "visits": 9099,
+          "direct_native_mapping": true,
+          "opcode": "0xbc",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 99990,
+          "P": "0x8d6",
+          "visits": 9099,
+          "direct_native_mapping": true,
+          "opcode": "0x74",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 12,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 99991,
+          "P": "0x8d6",
+          "visits": 9099,
+          "direct_native_mapping": true,
+          "opcode": "0x54",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 15,
+          "category": "arithmetic_or_move"
+        }
+      ],
+      "generated_categories": {
+        "immediate_load": 18198,
+        "arithmetic_or_move": 90990,
+        "frame_load": 36396,
+        "control": 9099,
+        "frame_store": 191079,
+        "other_load": 36396,
+        "other_store": 36396
+      },
+      "native_category": "other"
+    },
+    {
+      "P": "0x8d1",
+      "visits": 231700,
+      "direct_btf_visits": 231700,
+      "cumulative_fraction": 0.945147398403442,
+      "native": {
+        "P": "0x8d1",
+        "mnemonic": "add",
+        "operands": [
+          "rsp",
+          "0x10"
+        ],
+        "raw": "add    rsp,0x10"
+      },
+      "top_B": [
+        {
+          "B": 99919,
+          "P": "0x8d1",
+          "visits": 12876,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -24,
+          "immediate": 0,
+          "category": "frame_load"
+        },
+        {
+          "B": 99920,
+          "P": "0x8d1",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0x57",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": -256,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 99921,
+          "P": "0x8d1",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 1,
+          "offset": -24,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 99922,
+          "P": "0x8d1",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -32,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 99923,
+          "P": "0x8d1",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -40,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 99924,
+          "P": "0x8d1",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -48,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 99925,
+          "P": "0x8d1",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -56,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 99926,
+          "P": "0x8d1",
+          "visits": 12872,
+          "direct_native_mapping": true,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -64,
+          "immediate": 0,
+          "category": "frame_store"
+        }
+      ],
+      "generated_categories": {
+        "frame_load": 12876,
+        "arithmetic_or_move": 12872,
+        "frame_store": 205952
+      },
+      "native_category": "other"
+    },
+    {
+      "P": "0x8b4",
+      "visits": 98780,
+      "direct_btf_visits": 98780,
+      "cumulative_fraction": 0.951035144863418,
+      "native": {
+        "P": "0x8b4",
+        "mnemonic": "mov",
+        "operands": [
+          "ecx",
+          "DWORD PTR [rbx+0x4]"
+        ],
+        "raw": "mov    ecx,DWORD PTR [rbx+0x4]"
+      },
+      "top_B": [
+        {
+          "B": 70628,
+          "P": "0x8b4",
+          "visits": 4300,
+          "direct_native_mapping": true,
+          "opcode": "0x61",
+          "dst": 6,
+          "src": 10,
+          "offset": -296,
+          "immediate": 0,
+          "category": "frame_load"
+        },
+        {
+          "B": 70629,
+          "P": "0x8b4",
+          "visits": 4300,
+          "direct_native_mapping": true,
+          "opcode": "0x54",
+          "dst": 6,
+          "src": 0,
+          "offset": 0,
+          "immediate": 255,
+          "category": "arithmetic_or_move"
+        },
+        {
+          "B": 70630,
+          "P": "0x8b4",
+          "visits": 4300,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 7,
+          "src": 10,
+          "offset": -416,
+          "immediate": 0,
+          "category": "frame_load"
+        },
+        {
+          "B": 70631,
+          "P": "0x8b4",
+          "visits": 4300,
+          "direct_native_mapping": true,
+          "opcode": "0x79",
+          "dst": 8,
+          "src": 10,
+          "offset": -264,
+          "immediate": 0,
+          "category": "frame_load"
+        },
+        {
+          "B": 70632,
+          "P": "0x8b4",
+          "visits": 4300,
+          "direct_native_mapping": true,
+          "opcode": "0x56",
+          "dst": 6,
+          "src": 0,
+          "offset": 15,
+          "immediate": 0,
+          "category": "control"
+        },
+        {
+          "B": 70648,
+          "P": "0x8b4",
+          "visits": 4300,
+          "direct_native_mapping": true,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 4,
+          "offset": -328,
+          "immediate": 0,
+          "category": "frame_store"
+        },
+        {
+          "B": 70649,
+          "P": "0x8b4",
+          "visits": 4300,
+          "direct_native_mapping": true,
+          "opcode": "0x61",
+          "dst": 2,
+          "src": 10,
+          "offset": -312,
+          "immediate": 0,
+          "category": "frame_load"
+        },
+        {
+          "B": 70650,
+          "P": "0x8b4",
+          "visits": 4300,
+          "direct_native_mapping": true,
+          "opcode": "0x16",
+          "dst": 6,
+          "src": 0,
+          "offset": 1,
+          "immediate": 0,
+          "category": "control"
+        }
+      ],
+      "generated_categories": {
+        "frame_load": 30076,
+        "arithmetic_or_move": 25760,
+        "control": 34352,
+        "frame_store": 8592
+      },
+      "native_category": "other"
+    }
+  ]
+}
