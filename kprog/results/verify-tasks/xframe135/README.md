@@ -46,6 +46,4 @@ Land only a named gain. If the diagnostic remains active, end the session and
 start the continuation after the outputs exist. Its run.sh compresses the full
 state log after the guest finishes.
 
-Publishing blocker: existing master history contains the 175.86 MB
-kprog/results/verify-tasks/atetframe206/instruction-evidence.json; the remote
-rejects that history at its 100 MB file limit. Local receipt commits remain.
+Publishing: receipt b886a443e4 pushed successfully. No publishing blocker remains.
