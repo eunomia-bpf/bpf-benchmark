@@ -1,0 +1,119 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "27104928de72eec4adaebb17d733fc4ee6f52306",
+  "generate_exit": 0,
+  "complete_exit": 0,
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "frame_bytes": 688,
+  "remaining_cells": 79,
+  "cells_beyond_512": 22,
+  "cells_with_ir_values": 10,
+  "deepest_cells": [
+    {
+      "slot": 523,
+      "offset": -688,
+      "stores": 2,
+      "loads": 3,
+      "values": [
+        {
+          "block": 10823,
+          "store": "STD $r2, %stack.523, 0",
+          "definition": "$r2 = ADD_rr killed $r2, killed $r1, debug-location !510176",
+          "ir_values": []
+        },
+        {
+          "block": 59832,
+          "store": "STD killed $r2, %stack.523, 0",
+          "definition": "$r2 = ADD_ri killed $r2, -4088",
+          "ir_values": []
+        }
+      ]
+    },
+    {
+      "slot": 522,
+      "offset": -680,
+      "stores": 5,
+      "loads": 11,
+      "values": [
+        {
+          "block": 10874,
+          "store": "STD killed $r9, %stack.522, 0",
+          "definition": "$r9 = ADD_ri killed $r9, 249",
+          "ir_values": []
+        },
+        {
+          "block": 42395,
+          "store": "STD $r0, %stack.522, 0, debug-location !525038",
+          "definition": "live-in",
+          "ir_values": [
+            "108452",
+            "108454",
+            "108456",
+            "108457"
+          ]
+        },
+        {
+          "block": 59832,
+          "store": "STD killed $r1, %stack.522, 0",
+          "definition": "$r1 = ADD_ri killed $r1, 297",
+          "ir_values": []
+        },
+        {
+          "block": 65397,
+          "store": "STD $r0, %stack.522, 0, debug-location !537195",
+          "definition": "live-in",
+          "ir_values": [
+            "186988",
+            "186990",
+            "186992",
+            "186993"
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 521,
+      "offset": -672,
+      "stores": 11,
+      "loads": 12,
+      "values": [
+        {
+          "block": 10823,
+          "store": "STD $r3, %stack.521, 0",
+          "definition": "$r3 = ADD_rr killed $r3, killed $r7, debug-location !510176",
+          "ir_values": [
+            "35604",
+            "35606",
+            "35608"
+          ]
+        },
+        {
+          "block": 42692,
+          "store": "STW32 killed $w4, %stack.521, 0",
+          "definition": "$w4 = LDW32 %stack.500, 0",
+          "ir_values": [
+            "sunkaddr214239",
+            "sunkaddr214239"
+          ]
+        },
+        {
+          "block": 42693,
+          "store": "STW32 killed $w4, %stack.521, 0",
+          "definition": "$w4 = LDW32 %stack.500, 0",
+          "ir_values": []
+        },
+        {
+          "block": 53245,
+          "store": "STW32 killed $w6, %stack.521, 0",
+          "definition": "$w6 = LDW32 %stack.509, 0",
+          "ir_values": [
+            "sunkaddr215269",
+            "sunkaddr215269"
+          ]
+        }
+      ]
+    }
+  ],
+  "route": "8d967d155b",
+  "route_frame_bytes": 512
+}
