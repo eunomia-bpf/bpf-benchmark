@@ -1,0 +1,3 @@
+For atetframe100 / post-BZEDvA continuation
+
+Saved commit 5602d7b30f shortens signed endpoints and tail cursor lifetimes in grouped arm64 stack release; prerequisites are 3906a86f03 and 8f64d05625. atetframe101 measured 19 focused tests, 255,025 release intervals and 81 signed endpoint cases. No commit has landed. post-JJoagQ B at 5602d7b30f has a 544-byte physical frame (previously 552); its indexed refusal is B71295, fp-528 return spill of bpf_map_lookup_elem at native P0x16e4. Its current measured next step shortens that return lifetime across grouped release. See atetframe102/instruction-evidence.json and README.md. The frame benefit on post-BZEDvA has not been measured here.

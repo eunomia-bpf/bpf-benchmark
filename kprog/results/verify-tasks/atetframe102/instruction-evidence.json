@@ -1,0 +1,101 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "source_commit": "5602d7b30fbfdc0cd92f0c3830802208a64b2a9a",
+  "B_digest": "ba5567cb22ebbee75b789543f14bbd66f67e56c1135c28d1e3cc00016d39368a",
+  "section": "kprobe/trusted",
+  "first_refusal_B": 71295,
+  "processed": 25407,
+  "instruction": {
+    "opcode": 123,
+    "dst": 10,
+    "src": 0,
+    "offset": -528,
+    "immediate": 0,
+    "bytes": "7b0af0fd00000000"
+  },
+  "line_record": {
+    "B": 71289,
+    "file": "/var/tmp/kprog-tmp/atetframe101/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-e97da2a9efe07a5b50c1a9935aa88ec57607fd74c6595f4610cafc7693f68c3e-16x61pbl/generated/trusted_arm64.bpf.c",
+    "line": 16499,
+    "column": 2,
+    "statement": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+  },
+  "nearby_line_records": [
+    {
+      "B": 71289,
+      "file": "/var/tmp/kprog-tmp/atetframe101/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-e97da2a9efe07a5b50c1a9935aa88ec57607fd74c6595f4610cafc7693f68c3e-16x61pbl/generated/trusted_arm64.bpf.c",
+      "line": 16499,
+      "column": 2,
+      "statement": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+    }
+  ],
+  "mapping_method": "BTF.ext line_info in kprobe/trusted, offset in eight-byte instructions",
+  "native_mapping": {
+    "symbol": "filter_char_buf_equal",
+    "P": "0x16e4",
+    "operation": "bl bpf_map_lookup_elem",
+    "following_instruction": "0x16e8: mov x20, x0",
+    "generated_label": "arm64_l_16e4",
+    "generated_label_line": 16496,
+    "generated_call_line": 16499
+  },
+  "packed_mapping": {
+    "packed_slot": 663,
+    "debug_location": 402588,
+    "store": "STD $r0, %stack.663, 0",
+    "continuation": "Read native stack position from packed slot 466, subtract 80, then enter stack release",
+    "instruction_context": [
+      "ADJCALLSTACKDOWN 0, 0, implicit-def dead $r11, implicit $r11, debug-location !402588",
+      "$r1 = LD_imm64 @heap_ro_zero, debug-location !402588",
+      "JAL 1, implicit-def $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, debug-location !402588",
+      "ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !402588",
+      "STD $r0, %stack.663, 0, debug-location !402588",
+      "$r1 = LDD %stack.466, 0, debug-location !402588",
+      "$r1 = ADD_ri killed $r1, -80, debug-location !402588",
+      "JSLT_ri killed $r1, -287, %bb.15278, debug-location !402588",
+      "JMP %bb.15203, debug-location !402588"
+    ]
+  },
+  "physical_cells": [
+    {
+      "physical_slot": 62,
+      "offset": -520,
+      "size": 8,
+      "machine_accesses": 140
+    },
+    {
+      "physical_slot": 63,
+      "offset": -528,
+      "size": 8,
+      "machine_accesses": 144
+    },
+    {
+      "physical_slot": 64,
+      "offset": -536,
+      "size": 8,
+      "machine_accesses": 122
+    },
+    {
+      "physical_slot": 65,
+      "offset": -544,
+      "size": 4,
+      "machine_accesses": 80
+    }
+  ],
+  "final_return_stores": [
+    {
+      "line": 573629,
+      "instruction": "STD $r0, $r10, -528, debug-location !4233"
+    }
+  ],
+  "measured_next_step": "Shorten the helper-return lifetime across grouped native stack release at P0x16e4, preserving the returned value, ordered environment reads, and native register and stack effects. The physical frame needs at least 32 bytes removed to reach 512 bytes; the return spill is one measured live value.",
+  "final_location_ids": [
+    "4233"
+  ],
+  "physical_to_packed_mapping": {
+    "physical_slot": 63,
+    "offset": -528,
+    "packed_slot": 663,
+    "proof": "The packed helper-return store and final fp-528 store share generated source line 16499 and the helper-call continuation."
+  }
+}
