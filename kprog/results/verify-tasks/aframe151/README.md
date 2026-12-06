@@ -3,7 +3,7 @@ aframe151: independent arm64 word-9 stack tag
 Request: arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY (Tracee).
 Candidate production commit: b87596916c7ca29a0f4a55df44a4125b9e694a9b — Keep the arm64 word-9 stack tag independent.
 Verification source commit: 7557b629fb.
-Disposition: generation finished; comparison next; landed=False, saved-and-dropped=False.
+Disposition: first load dispatched; landed=False, saved-and-dropped=False.
 Tracee named cohort before: 0 accepted / 1 refused; after: 0 accepted / 1 refused on landed source.
 The candidate has no new indexed verdict yet.
 Other applications: zero generations and zero loads; application totals remain with the coordinator census.
@@ -16,8 +16,12 @@ The candidate gives stack word 9 its own complete tag word beside the already in
 
 Validation: actual tag-set/get macros passed 51,200 updates and 2,560,000 sibling checks across all 50 slots and all 16 tag values. All 50 restored bit-test selection cases passed. Generation runs with its own 6 GiB limit; the guest load driver is outside that limit.
 Executable instruction slots: {"old_instruction_slots": 26177, "new_instruction_slots": 26703}.
+bsame.py: different: rel .relkprobe/trusted sec kprobe/trusted
+Index claim exit: 1 (0 retained, 1 reserved, 3 busy).
 
-Exact next step: after generation.rc appears, inspect it. On zero, run python3 /workspaces/kprog-raw/aframe151/load-next.py once; it compares against aframe150 using bsame.py, performs vindex lookup/claim, stops on same/retained/busy, and dispatches a single changed-B load only for exit 1 reserved. If retained-action.txt appears, apply its land/drop action with wt.sh. Otherwise the fresh upload server automatically runs postprocess.py after the first load uploads. Then run finalize.py to record the current phase if needed.
-Generation driver PID 552450; expected output /workspaces/kprog-raw/aframe151/generation.rc and gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o; expected generation finish by 05:55Z.
+Exact next step: after aframe151-batch-151-result.tar.gz arrives, the upload server invokes postprocess.py once to index the result, land on acceptance or save-and-drop on refusal, and refresh this receipt. Inspect postprocess.done and its log. Do not repeat claim or load. Expected load completion is within 15 minutes after relay aframe151-4 dispatch.
+Generation exit 0; driver PID 552450; expected output /workspaces/kprog-raw/aframe151/generation.rc and gen/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/trusted_arm64.bpf.o; expected generation finish by 05:55Z.
+Upload-server PID 557574; result archive /workspaces/kprog-raw/aframe151/aframe151-batch-151-result.tar.gz.
+Spark relay aframe151-4 is queued; its driver PID will appear in spark-relay/res/aframe151-4.out.
 Worktree /var/tmp/kprog-worktrees/kprog-aframe151 was created near 05:28Z; land or save-and-drop by 08:28Z.
 Raw evidence and scripts: /workspaces/kprog-raw/aframe151/. Diagnostic archive: aframe151-diagnostic-result.tar.gz (full-state.log.gz retained there and in diagnostic/). No timing or paper work.
