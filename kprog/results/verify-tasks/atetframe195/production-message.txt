@@ -1,0 +1,5 @@
+Expand bounded arm64 release groups without iterator storage
+
+Follow design.md step 2: specialize faithful interpreter I to P, compile B, and submit B to the stock checker. Carry the 7c15a53f59 source chain onto current master. Expand the statically bounded 32-byte release groups while retaining the clipped interval, ascending independent environment reads and byte writes, and intersecting-word tag clearing. The lowering introduces scalar expressions only, with no iterator object.
+
+Evidence: atetframe193 diagnostic-mapping.json records B125892-B125900 at P0x1900; numeric-iterator candidates ended at frames of 584 and 592 bytes before claims or loads. Fifteen focused suites pass, 73 tests, including exhaustive release intervals and signed endpoint cases. Emitted frame measurement precedes a claim for the new candidate.
