@@ -1,0 +1,40 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "346e03caa9320993b4d29ecdbb2cff0780bc786f",
+  "B_sha256": "1e6de0a30698c4705ade7769fddb4dd6fa9e9d1bf7f3b4dcdbe3926f7ef75b87",
+  "verify_commit": "346e03caa9320993b4d29ecdbb2cff0780bc786f",
+  "log": "/workspaces/kprog-raw/agenerr106/results/agenerr106-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "verdict": "refused",
+  "processed": 16777217,
+  "processing_limit": 16777216,
+  "stack_depth": 320,
+  "max_states_per_insn": 139,
+  "total_states": 1327259,
+  "peak_states": 14296,
+  "first_refusal_B": 20283,
+  "first_refusal_instruction": "r7 = *(u32 *)(r0 + 0)",
+  "mapping": {
+    "line": 46374,
+    "P": "arm64_l_3468",
+    "generated": "bpf_for(__a64_path_iter, 0, 4095) {"
+  },
+  "native_region": [
+    "0x346c",
+    "0x3488"
+  ],
+  "counter": "x16",
+  "copy_source": "x14",
+  "copy_destination": "x8",
+  "bound": 4095,
+  "termination": [
+    "counter equals x13 - 1",
+    "copied byte equals zero"
+  ],
+  "mapping_crosscheck": {
+    "line": 68331,
+    "P": "0x4e10"
+  },
+  "diagnostic_state": "requested",
+  "new_generation_count": 0,
+  "new_indexed_load_count": 0
+}

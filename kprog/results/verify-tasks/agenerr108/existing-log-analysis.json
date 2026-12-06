@@ -1,0 +1,71 @@
+{
+  "log": "/workspaces/kprog-raw/agenerr106/results/agenerr106-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "captured_records": 4073,
+  "distinct_instructions": 3951,
+  "top": [
+    {
+      "B": 9164,
+      "visits": 3,
+      "instruction": "r1 = r10",
+      "line": 40284,
+      "P": "arm64_l_2d48",
+      "generated": "            if (ARM64_SIM_L_EVAL_COND(ARM64_COND_EQ)) goto arm64_l_2d64;"
+    },
+    {
+      "B": 9165,
+      "visits": 3,
+      "instruction": "r1 += -8",
+      "line": 40274,
+      "P": "arm64_l_2d48",
+      "generated": "        bpf_for(__a64_copy_iter, 0, 63) {"
+    },
+    {
+      "B": 9166,
+      "visits": 3,
+      "instruction": "call bpf_iter_num_next#69615",
+      "line": 40274,
+      "P": "arm64_l_2d48",
+      "generated": "        bpf_for(__a64_copy_iter, 0, 63) {"
+    },
+    {
+      "B": 9167,
+      "visits": 3,
+      "instruction": "if r0 != 0x0 goto pc+1",
+      "line": 40274,
+      "P": "arm64_l_2d48",
+      "generated": "        bpf_for(__a64_copy_iter, 0, 63) {"
+    },
+    {
+      "B": 9169,
+      "visits": 2,
+      "instruction": "r1 = *(u32 *)(r0 +0)",
+      "line": 40274,
+      "P": "arm64_l_2d48",
+      "generated": "        bpf_for(__a64_copy_iter, 0, 63) {"
+    },
+    {
+      "B": 9170,
+      "visits": 2,
+      "instruction": "if w1 > 0x3e goto pc+156",
+      "line": 40274,
+      "P": "arm64_l_2d48",
+      "generated": "        bpf_for(__a64_copy_iter, 0, 63) {"
+    },
+    {
+      "B": 9171,
+      "visits": 2,
+      "instruction": "r6 = r1",
+      "line": 40281,
+      "P": "arm64_l_2d48",
+      "generated": "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X10, ARM64_X11, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_NONE, 0, 0), 0ULL);"
+    },
+    {
+      "B": 9172,
+      "visits": 2,
+      "instruction": "r6 += 80",
+      "line": 40281,
+      "P": "arm64_l_2d48",
+      "generated": "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X10, ARM64_X11, ARM64_X9, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X9, ARM64_MOD_NONE, 0, 0), 0ULL);"
+    }
+  ]
+}
