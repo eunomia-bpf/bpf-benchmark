@@ -1,0 +1,13 @@
+Arm64 restored-frame-base interval transport
+
+Named request post-JJoagQ (Tetragon). Candidate 7c15a53f590105b485a3e2f150c1a2ad2446458b restores b7f1c22611 and its dependencies, then preserves frame-address dependency transport through physical LDD spill reloads. Scalar indices used with restored local-array bases retain physical interval storage. This follows design.md step 2: specialize faithful interpreter I to P, compile B, and submit B to the stock checker. Values and control flow are preserved. Fifteen focused suites pass, 73 tests; the new restored-base regression fails on the prior implementation.
+
+B at b7f1c22611 is refused at B116774 / P0x14b0 after 4,678 processed instructions and a 408-byte stack depth. The bounded tag-word component 2 is stored to scalar map offset 64 at B116715, reloaded without an interval at B116762, and added to a restored fp-176 base at B116774. The prior verdict was read with vlog.py with zero repeated loads. prior-instruction-evidence.json preserves the instruction evidence.
+
+Scoped counts: Tetragon 0/1 before and 0/1 recorded after; BCC, Cilium, Katran, OTel and Tracee each 0/0 before and after. Candidate verdict pending. Application totals belong to the coordinator census.
+
+Generation PID 78777; line-map PID 78778; comparison/load pipeline PID 78779. Outputs: candidate-gen/, final-generate.rc, comparison.txt, layout.json, load-results.json and pipeline-state.json under /workspaces/kprog-raw/atetframe192. The finalizer writes candidate-instruction-evidence.json, worktree-finish.json, final-receipt-commit.log and finalizer.done. Expected pipeline finish by 2026-12-06T16:59:42Z. runtime.json names the transfer endpoint; server.pid and the relay response name load processes when started. Generation alone has the 6 GiB limit; the Spark guest uses 16 GiB.
+
+The pipeline compares against the retained atetframe191 B with bsame.py, stops at same B, retained claim exit 0 and busy claim exit 3, and loads only a changed B with newly reserved claim exit 1. Each actual load is indexed once. The finalizer lands on named-request acceptance, or saves and drops on refusal, and commits completion evidence. No timing or paper work ran.
+
+Exact next step: read finalizer.done, pipeline-state.json, worktree-finish.json and candidate-instruction-evidence.json; recover only an unfinished step. On accepted, landed source, generate only the other fourteen named Tetragon requests lacking retained acceptance, compare each retained B and load each changed, newly reserved B once. On refusal, continue from the new first measured instruction while preserving restored-base interval transport. Every earlier verdict remains recorded. The pending generation and first new-B verdict are the current blockers.
