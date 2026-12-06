@@ -6,7 +6,7 @@ The indexed xframe82 measurement ended at its 780-second limit with exit124. Thr
 
 All 50 focused tests pass (18 lifetime,18 storage,14 comparison). The direct definition comparison covers 288,000 queries over 1,000 generated CFGs with zero differences against 12eece1317. A separate 1,000-CFG comparison of complete reconstruction outputs also has zero differences. Two new lifetime tests cover partial stores on a join and a join with an undefined entry.
 
-The retained instruction evidence is request post-0s9h2j, bb195123 index170, cell308 reload:95 live cells, 59 full cells and 36 low halves, 616 live byte lanes. `instruction-evidence.json` names every peak cell. The prior frame is792 B, rounded chain 800 B. The final candidate has no completed frame measurement yet.
+The retained instruction evidence is request post-0s9h2j, bb195123 index170, cell308 reload:95 live cells, 59 full cells and 36 low halves, 616 live byte lanes. `instruction-evidence.json` names every peak cell. The prior frame is792 B, rounded chain 800 B. The candidate completed33 lifetime reconstructions across25 cells, rooted in cells243,244 and245. Cell277 reconstructs root243+224 at28 reloads. The measurement has reached reuse_frame_storage; the new peak and layout remain pending.
 
 Tetragon named 0/33 ->0/33; retained application 68/116 ->68/116. Tracee named 0/19 ->0/19; retained application 132/165 ->132/165. New comparisons, claims, loads, checker verdicts and landings are 0. No application census was run in this task.
 
