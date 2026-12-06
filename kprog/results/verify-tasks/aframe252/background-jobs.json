@@ -1,0 +1,44 @@
+[
+  {
+    "driver_pid": 537496,
+    "pid": 539499,
+    "stage": "reshape",
+    "started": 1796597275.5865142,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe252/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe252/scalar.bc",
+      "/var/tmp/kprog-tmp/aframe252/wide.bc",
+      "--reshape-at",
+      "do.body885908.i.i.i",
+      "256"
+    ],
+    "prefix": "wide",
+    "expected_finish_utc": "2026-12-06T22:53:55.586514+00:00",
+    "outputs": [
+      "/workspaces/kprog-raw/aframe252/wide-stages.json",
+      "/workspaces/kprog-raw/aframe252/wide-frames.log",
+      "/workspaces/kprog-raw/aframe252/wide-live.log"
+    ]
+  },
+  {
+    "driver_pid": 543273,
+    "pid": 543274,
+    "stage": "reshape",
+    "started": 1796597404.4394794,
+    "command": [
+      "/var/tmp/kprog-tmp/aframe252/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe252/scalar.bc",
+      "/var/tmp/kprog-tmp/aframe252/narrow.bc",
+      "--reshape-at",
+      "do.body885908.i.i.i",
+      "128"
+    ],
+    "prefix": "narrow",
+    "expected_finish_utc": "2026-12-06T22:56:04.439479+00:00",
+    "outputs": [
+      "/workspaces/kprog-raw/aframe252/narrow-stages.json",
+      "/workspaces/kprog-raw/aframe252/narrow-frames.log",
+      "/workspaces/kprog-raw/aframe252/narrow-live.log"
+    ]
+  }
+]

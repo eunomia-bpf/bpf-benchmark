@@ -1,0 +1,189 @@
+[
+  {
+    "candidate": "retained field scheduling",
+    "frames": [
+      {
+        "function": "trusted_arm64_arm64_sim_xdp",
+        "bytes": 728
+      },
+      {
+        "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+        "bytes": 192
+      }
+    ],
+    "rounded_chain_bytes": 928,
+    "frames_log": "/workspaces/kprog-raw/aframe250/repacked-frames.log",
+    "live_log": "/workspaces/kprog-raw/aframe250/repacked-live.log",
+    "live_evidence": "function=trusted_arm64_arm64_sim_xdp max_live_vreg_bytes=392 live_vregs=52 slot_index=1551072r max_nonremat_live_bytes=384 nonremat_spill_lower_bound=304 generous_register_capacity_bytes=80 spill_lower_bound_bytes=312\nwitness_block=13170 ir_block=do.body885908.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=379 largest_object=200\nfunction=trusted_arm64_arm64_sim_xdp.native_region.capture.capture max_live_vreg_bytes=260 live_vregs=33 slot_index=14352r max_nonremat_live_bytes=252 nonremat_spill_lower_bound=172 generous_register_capacity_bytes=80 spill_lower_bound_bytes=180\nwitness_block=101 ir_block=do.body784364.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=16 largest_object=8\n"
+  },
+  {
+    "candidate": "prior recut3",
+    "frames": [
+      {
+        "function": "trusted_arm64_arm64_sim_xdp",
+        "bytes": 760
+      },
+      {
+        "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+        "bytes": 192
+      }
+    ],
+    "rounded_chain_bytes": 960,
+    "frames_log": "/workspaces/kprog-raw/aframe250/recut3-frames.log",
+    "live_log": "/workspaces/kprog-raw/aframe250/recut3-live.log",
+    "live_evidence": "function=trusted_arm64_arm64_sim_xdp max_live_vreg_bytes=388 live_vregs=52 slot_index=1424640r max_nonremat_live_bytes=376 nonremat_spill_lower_bound=296 generous_register_capacity_bytes=80 spill_lower_bound_bytes=308\nwitness_block=12005 ir_block=do.body784364.i.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=397 largest_object=200\nfunction=trusted_arm64_arm64_sim_xdp.native_region.capture.capture max_live_vreg_bytes=260 live_vregs=33 slot_index=14448r max_nonremat_live_bytes=252 nonremat_spill_lower_bound=172 generous_register_capacity_bytes=80 spill_lower_bound_bytes=180\nwitness_block=101 ir_block=do.body885908.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=16 largest_object=8\n"
+  },
+  {
+    "candidate": "prior capture rematerialization",
+    "frames": [
+      {
+        "function": "trusted_arm64_arm64_sim_xdp",
+        "bytes": 712
+      },
+      {
+        "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+        "bytes": 200
+      }
+    ],
+    "rounded_chain_bytes": 960,
+    "frames_log": "/workspaces/kprog-raw/aframe250/remat2-frames.log",
+    "live_log": "/workspaces/kprog-raw/aframe250/remat2-live.log",
+    "live_evidence": "function=trusted_arm64_arm64_sim_xdp max_live_vreg_bytes=392 live_vregs=52 slot_index=1551040r max_nonremat_live_bytes=384 nonremat_spill_lower_bound=304 generous_register_capacity_bytes=80 spill_lower_bound_bytes=312\nwitness_block=13170 ir_block=do.body885908.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=363 largest_object=184\nfunction=trusted_arm64_arm64_sim_xdp.native_region.capture.capture max_live_vreg_bytes=268 live_vregs=34 slot_index=14400r max_nonremat_live_bytes=260 nonremat_spill_lower_bound=180 generous_register_capacity_bytes=80 spill_lower_bound_bytes=188\nwitness_block=101 ir_block=do.body784364.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=16 largest_object=8\n"
+  },
+  {
+    "candidate": "ordinary sinking",
+    "frames": [
+      {
+        "function": "trusted_arm64_arm64_sim_xdp",
+        "bytes": 720
+      },
+      {
+        "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+        "bytes": 176
+      }
+    ],
+    "rounded_chain_bytes": 928,
+    "frames_log": "/workspaces/kprog-raw/aframe252/sink-frames.log",
+    "live_log": "/workspaces/kprog-raw/aframe252/sink-live.log",
+    "live_evidence": "function=trusted_arm64_arm64_sim_xdp max_live_vreg_bytes=380 live_vregs=50 slot_index=1550016r max_nonremat_live_bytes=372 nonremat_spill_lower_bound=292 generous_register_capacity_bytes=80 spill_lower_bound_bytes=300\nwitness_block=13154 ir_block=do.body885908.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=379 largest_object=200\nfunction=trusted_arm64_arm64_sim_xdp.native_region.capture.capture max_live_vreg_bytes=240 live_vregs=30 slot_index=13696r max_nonremat_live_bytes=232 nonremat_spill_lower_bound=152 generous_register_capacity_bytes=80 spill_lower_bound_bytes=160\nwitness_block=95 ir_block=do.body784364.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=16 largest_object=8\n"
+  },
+  {
+    "candidate": "late projections",
+    "frames": [
+      {
+        "function": "trusted_arm64_arm64_sim_xdp",
+        "bytes": 640
+      },
+      {
+        "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+        "bytes": 128
+      }
+    ],
+    "rounded_chain_bytes": 768,
+    "frames_log": "/workspaces/kprog-raw/aframe252/project-frames.log",
+    "live_log": "/workspaces/kprog-raw/aframe252/project-live.log",
+    "live_evidence": "function=trusted_arm64_arm64_sim_xdp max_live_vreg_bytes=300 live_vregs=40 slot_index=1583632r max_nonremat_live_bytes=292 nonremat_spill_lower_bound=212 generous_register_capacity_bytes=80 spill_lower_bound_bytes=220\nwitness_block=13154 ir_block=do.body885908.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=379 largest_object=200\nfunction=trusted_arm64_arm64_sim_xdp.native_region.capture.capture max_live_vreg_bytes=192 live_vregs=24 slot_index=13712r max_nonremat_live_bytes=184 nonremat_spill_lower_bound=104 generous_register_capacity_bytes=80 spill_lower_bound_bytes=112\nwitness_block=95 ir_block=do.body784364.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=16 largest_object=8\n"
+  },
+  {
+    "candidate": "late projections plus capture rematerialization",
+    "frames": [
+      {
+        "function": "trusted_arm64_arm64_sim_xdp",
+        "bytes": 624
+      },
+      {
+        "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+        "bytes": 136
+      }
+    ],
+    "rounded_chain_bytes": 800,
+    "frames_log": "/workspaces/kprog-raw/aframe252/remat-project-frames.log",
+    "live_log": "/workspaces/kprog-raw/aframe252/remat-project-live.log",
+    "live_evidence": "function=trusted_arm64_arm64_sim_xdp max_live_vreg_bytes=300 live_vregs=40 slot_index=1583600r max_nonremat_live_bytes=292 nonremat_spill_lower_bound=212 generous_register_capacity_bytes=80 spill_lower_bound_bytes=220\nwitness_block=13154 ir_block=do.body885908.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=363 largest_object=184\nfunction=trusted_arm64_arm64_sim_xdp.native_region.capture.capture max_live_vreg_bytes=200 live_vregs=25 slot_index=13728r max_nonremat_live_bytes=192 nonremat_spill_lower_bound=112 generous_register_capacity_bytes=80 spill_lower_bound_bytes=120\nwitness_block=95 ir_block=do.body784364.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=16 largest_object=8\n"
+  },
+  {
+    "candidate": "recut after projections",
+    "frames": [
+      {
+        "function": "trusted_arm64_arm64_sim_xdp",
+        "bytes": 680
+      },
+      {
+        "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+        "bytes": 120
+      }
+    ],
+    "rounded_chain_bytes": 832,
+    "frames_log": "/workspaces/kprog-raw/aframe252/recut-frames.log",
+    "live_log": "/workspaces/kprog-raw/aframe252/recut-live.log",
+    "live_evidence": "function=trusted_arm64_arm64_sim_xdp max_live_vreg_bytes=304 live_vregs=41 slot_index=1453488r max_nonremat_live_bytes=292 nonremat_spill_lower_bound=212 generous_register_capacity_bytes=80 spill_lower_bound_bytes=224\nwitness_block=11989 ir_block=do.body784364.i.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=397 largest_object=200\nfunction=trusted_arm64_arm64_sim_xdp.native_region.capture.capture max_live_vreg_bytes=184 live_vregs=23 slot_index=13776r max_nonremat_live_bytes=176 nonremat_spill_lower_bound=96 generous_register_capacity_bytes=80 spill_lower_bound_bytes=104\nwitness_block=95 ir_block=do.body885908.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=16 largest_object=8\n"
+  },
+  {
+    "candidate": "late constant scalars",
+    "frames": [
+      {
+        "function": "trusted_arm64_arm64_sim_xdp",
+        "bytes": 608
+      },
+      {
+        "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+        "bytes": 96
+      }
+    ],
+    "rounded_chain_bytes": 704,
+    "frames_log": "/workspaces/kprog-raw/aframe252/scalar-frames.log",
+    "live_log": "/workspaces/kprog-raw/aframe252/scalar-live.log",
+    "live_evidence": "function=trusted_arm64_arm64_sim_xdp max_live_vreg_bytes=276 live_vregs=37 slot_index=1608880r max_nonremat_live_bytes=260 nonremat_spill_lower_bound=180 generous_register_capacity_bytes=80 spill_lower_bound_bytes=196\nwitness_block=13154 ir_block=do.body885908.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=379 largest_object=200\nfunction=trusted_arm64_arm64_sim_xdp.native_region.capture.capture max_live_vreg_bytes=168 live_vregs=21 slot_index=13952r max_nonremat_live_bytes=152 nonremat_spill_lower_bound=72 generous_register_capacity_bytes=80 spill_lower_bound_bytes=88\nwitness_block=95 ir_block=do.body784364.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=16 largest_object=8\n"
+  },
+  {
+    "candidate": "greedy allocator diagnostic",
+    "frames": [
+      {
+        "function": "trusted_arm64_arm64_sim_xdp",
+        "bytes": 600
+      },
+      {
+        "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+        "bytes": 96
+      }
+    ],
+    "rounded_chain_bytes": 704,
+    "frames_log": "/workspaces/kprog-raw/aframe252/greedy-frames.log",
+    "live_log": null,
+    "live_evidence": null
+  },
+  {
+    "candidate": "aligned capture plus late scalars",
+    "frames": [
+      {
+        "function": "trusted_arm64_arm64_sim_xdp",
+        "bytes": 576
+      },
+      {
+        "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+        "bytes": 96
+      }
+    ],
+    "rounded_chain_bytes": 672,
+    "frames_log": "/workspaces/kprog-raw/aframe252/layout-frames.log",
+    "live_log": "/workspaces/kprog-raw/aframe252/layout-live.log",
+    "live_evidence": "function=trusted_arm64_arm64_sim_xdp max_live_vreg_bytes=276 live_vregs=37 slot_index=1608752r max_nonremat_live_bytes=260 nonremat_spill_lower_bound=180 generous_register_capacity_bytes=80 spill_lower_bound_bytes=196\nwitness_block=13154 ir_block=do.body885908.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=347 largest_object=168\nfunction=trusted_arm64_arm64_sim_xdp.native_region.capture.capture max_live_vreg_bytes=168 live_vregs=21 slot_index=13952r max_nonremat_live_bytes=152 nonremat_spill_lower_bound=72 generous_register_capacity_bytes=80 spill_lower_bound_bytes=88\nwitness_block=95 ir_block=do.body784364.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=16 largest_object=8\n"
+  },
+  {
+    "candidate": "aligned rematerialized capture plus late scalars",
+    "frames": [
+      {
+        "function": "trusted_arm64_arm64_sim_xdp",
+        "bytes": 560
+      },
+      {
+        "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+        "bytes": 104
+      }
+    ],
+    "rounded_chain_bytes": 704,
+    "frames_log": "/workspaces/kprog-raw/aframe252/layout-remat-frames.log",
+    "live_log": "/workspaces/kprog-raw/aframe252/layout-remat-live.log",
+    "live_evidence": "function=trusted_arm64_arm64_sim_xdp max_live_vreg_bytes=276 live_vregs=37 slot_index=1608720r max_nonremat_live_bytes=260 nonremat_spill_lower_bound=180 generous_register_capacity_bytes=80 spill_lower_bound_bytes=196\nwitness_block=13154 ir_block=do.body885908.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=331 largest_object=152\nfunction=trusted_arm64_arm64_sim_xdp.native_region.capture.capture max_live_vreg_bytes=176 live_vregs=22 slot_index=13968r max_nonremat_live_bytes=160 nonremat_spill_lower_bound=80 generous_register_capacity_bytes=80 spill_lower_bound_bytes=96\nwitness_block=95 ir_block=do.body784364.i.i.i machine_opcode=19 opcode_name=COPY\nresident_object_bytes=16 largest_object=8\n"
+  }
+]
