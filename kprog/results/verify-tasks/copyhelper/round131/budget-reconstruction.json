@@ -1,0 +1,69 @@
+{
+  "cases": {
+    "continuation": 105592,
+    "exhausted": 38524,
+    "sentinel": 38416
+  },
+  "regions": [
+    [
+      "0x4287",
+      "0x428d",
+      "0x4293",
+      "0x4298",
+      "0x429a",
+      "0x429f",
+      "0x42a1",
+      "0x42a6"
+    ],
+    [
+      "0x4474",
+      "0x447a",
+      "0x4480",
+      "0x4485",
+      "0x4487",
+      "0x448c",
+      "0x448e",
+      "0x4493"
+    ],
+    [
+      "0x4648",
+      "0x464e",
+      "0x4650",
+      "0x4655",
+      "0x4657",
+      "0x465c",
+      "0x465e",
+      "0x4663"
+    ],
+    [
+      "0x47da",
+      "0x47e0",
+      "0x47e2",
+      "0x47e7",
+      "0x47e9",
+      "0x47ee",
+      "0x47f0",
+      "0x47f5"
+    ]
+  ],
+  "reconstruction": {
+    "nonzero_origin": "T0 + B0 - current_budget modulo 2^64",
+    "zero_sentinel_origin": "T0 + accumulated_selected_lengths modulo 2^64"
+  },
+  "zero_budget_histories": [
+    {
+      "origin_budget": 0,
+      "current_budget": 0,
+      "progress": 7,
+      "exit": "continuation"
+    },
+    {
+      "origin_budget": 7,
+      "current_budget": 0,
+      "progress": 7,
+      "exit": "exhausted"
+    }
+  ],
+  "scope": "Scalar representation lemma; native origin capture and preserved storage are not established.",
+  "production_transformation": false
+}
