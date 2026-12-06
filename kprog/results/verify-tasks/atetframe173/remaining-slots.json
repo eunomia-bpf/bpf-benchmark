@@ -1,0 +1,315 @@
+{
+  "candidate": "e8d4f60e337b5ec1899c418e91c70392d3e84160",
+  "request": "post-BZEDvA",
+  "frame_bytes": 800,
+  "object": "/workspaces/kprog-raw/atetframe172/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+  "object_sha256": "2e2c0c26165d6385317e43f482bb4af69b14f1e712f5699add935dad52214415",
+  "records": [
+    {
+      "offset": -520,
+      "slot": 495,
+      "reference_count": 5477,
+      "store_count": 3,
+      "references": [
+        {
+          "block": 4594,
+          "line": "STD $r8, %stack.495, 0"
+        },
+        {
+          "block": 4789,
+          "line": "$r2 = LDD %stack.495, 0, debug-location !508490"
+        }
+      ]
+    },
+    {
+      "offset": -776,
+      "slot": 527,
+      "reference_count": 3,
+      "store_count": 1,
+      "references": [
+        {
+          "block": 10780,
+          "line": "STD $r4, %stack.527, 0"
+        },
+        {
+          "block": 18329,
+          "line": "$r0 = LDD %stack.527, 0"
+        },
+        {
+          "block": 20735,
+          "line": "$r2 = LDD %stack.527, 0"
+        }
+      ],
+      "before_store": "STD $r4, %stack.527, 0",
+      "greedy_store": "STD %396232, %stack.928, 0",
+      "greedy_slot": 928,
+      "virtual_definitions": {
+        "396232": [
+          {
+            "block": 10780,
+            "line": "%396232:gpr = COPY %388489, debug-location !510183"
+          },
+          {
+            "block": 10780,
+            "line": "%396232:gpr = XOR_ri %396232, 24, debug-location !510183"
+          },
+          {
+            "block": 10780,
+            "line": "%396232:gpr = OR_rr %396232, %51871, debug-location !510186"
+          }
+        ],
+        "51871": [
+          {
+            "block": 10780,
+            "line": "%51871:gpr = COPY %396232, debug-location !510186"
+          },
+          {
+            "block": 10780,
+            "line": "%51871:gpr = nsw NEG_64 %51871, debug-location !510186"
+          }
+        ],
+        "388489": [
+          {
+            "block": 10780,
+            "line": "%388489:gpr = COPY %7654, debug-location !510183"
+          },
+          {
+            "block": 10780,
+            "line": "%388489:gpr = SRL_ri %388489, 3, debug-location !510183"
+          }
+        ],
+        "7654": [
+          {
+            "block": 10780,
+            "line": "%7654:gpr = LDD %stack.470, 0, debug-location !510182"
+          },
+          {
+            "block": 10780,
+            "line": "%7654:gpr = ADD_ri %7654, 248, debug-location !510182"
+          }
+        ]
+      },
+      "debug_metadata": {
+        "510183": "!510183 = !DILocation(line: 4826, column: 2, scope: !65858)",
+        "510186": "!510186 = !DILocation(line: 4826, column: 2, scope: !65866)",
+        "510182": "!510182 = !DILocation(line: 4826, column: 2, scope: !65791)"
+      }
+    },
+    {
+      "offset": -784,
+      "slot": 528,
+      "reference_count": 3,
+      "store_count": 1,
+      "references": [
+        {
+          "block": 10780,
+          "line": "STD $r5, %stack.528, 0"
+        },
+        {
+          "block": 18329,
+          "line": "$r1 = LDD %stack.528, 0"
+        },
+        {
+          "block": 20735,
+          "line": "$r3 = LDD %stack.528, 0"
+        }
+      ],
+      "before_store": "STD $r5, %stack.528, 0",
+      "greedy_store": "STD %396244, %stack.930, 0",
+      "greedy_slot": 930,
+      "virtual_definitions": {
+        "396244": [
+          {
+            "block": 10780,
+            "line": "%396244:gpr = COPY %396209, debug-location !510183"
+          },
+          {
+            "block": 10780,
+            "line": "%396244:gpr = XOR_ri %396244, 2, debug-location !510183"
+          },
+          {
+            "block": 10780,
+            "line": "%396244:gpr = OR_rr %396244, %51869, debug-location !510188"
+          }
+        ],
+        "396209": [
+          {
+            "block": 10780,
+            "line": "%396209:gpr = COPY %7654, debug-location !510183"
+          },
+          {
+            "block": 10780,
+            "line": "%396209:gpr = SRL_ri %396209, 6, debug-location !510183"
+          },
+          {
+            "block": 10782,
+            "line": "%396209:gpr = nuw nsw ADD_ri %396209, 2, debug-location !510183"
+          }
+        ],
+        "51869": [
+          {
+            "block": 10780,
+            "line": "%51869:gpr = COPY %396244, debug-location !510188"
+          },
+          {
+            "block": 10780,
+            "line": "%51869:gpr = nsw NEG_64 %51869, debug-location !510188"
+          }
+        ],
+        "7654": [
+          {
+            "block": 10780,
+            "line": "%7654:gpr = LDD %stack.470, 0, debug-location !510182"
+          },
+          {
+            "block": 10780,
+            "line": "%7654:gpr = ADD_ri %7654, 248, debug-location !510182"
+          }
+        ]
+      },
+      "debug_metadata": {
+        "510182": "!510182 = !DILocation(line: 4826, column: 2, scope: !65791)",
+        "510183": "!510183 = !DILocation(line: 4826, column: 2, scope: !65858)",
+        "510188": "!510188 = !DILocation(line: 4826, column: 2, scope: !65870)"
+      }
+    },
+    {
+      "offset": -792,
+      "slot": 529,
+      "reference_count": 3,
+      "store_count": 1,
+      "references": [
+        {
+          "block": 10782,
+          "line": "STD $r6, %stack.529, 0"
+        },
+        {
+          "block": 18331,
+          "line": "$r7 = LDD %stack.529, 0"
+        },
+        {
+          "block": 20737,
+          "line": "$r8 = LDD %stack.529, 0"
+        }
+      ],
+      "before_store": "STD $r6, %stack.529, 0",
+      "greedy_store": "STD %396248, %stack.931, 0",
+      "greedy_slot": 931,
+      "virtual_definitions": {
+        "396248": [
+          {
+            "block": 10782,
+            "line": "%396248:gpr = COPY %7654, debug-location !510183"
+          },
+          {
+            "block": 10782,
+            "line": "%396248:gpr = SRL_ri %396248, 5, debug-location !510183"
+          },
+          {
+            "block": 10782,
+            "line": "%396248:gpr = XOR_ri %396248, 5, debug-location !510183"
+          },
+          {
+            "block": 10782,
+            "line": "%396248:gpr = OR_rr %396248, %51886, debug-location !510191"
+          }
+        ],
+        "7654": [
+          {
+            "block": 10780,
+            "line": "%7654:gpr = LDD %stack.470, 0, debug-location !510182"
+          },
+          {
+            "block": 10780,
+            "line": "%7654:gpr = ADD_ri %7654, 248, debug-location !510182"
+          }
+        ],
+        "51886": [
+          {
+            "block": 10782,
+            "line": "%51886:gpr = COPY %396248, debug-location !510191"
+          },
+          {
+            "block": 10782,
+            "line": "%51886:gpr = nsw NEG_64 %51886, debug-location !510191"
+          }
+        ]
+      },
+      "debug_metadata": {
+        "510183": "!510183 = !DILocation(line: 4826, column: 2, scope: !65858)",
+        "510191": "!510191 = !DILocation(line: 4826, column: 2, scope: !65876)",
+        "510182": "!510182 = !DILocation(line: 4826, column: 2, scope: !65791)"
+      }
+    },
+    {
+      "offset": -800,
+      "slot": 530,
+      "reference_count": 3,
+      "store_count": 1,
+      "references": [
+        {
+          "block": 10874,
+          "line": "STD killed $r6, %stack.530, 0"
+        },
+        {
+          "block": 18372,
+          "line": "$r1 = LDD %stack.530, 0, debug-location !513369"
+        },
+        {
+          "block": 20778,
+          "line": "$r1 = LDD %stack.530, 0, debug-location !513936"
+        }
+      ],
+      "before_store": "STD killed $r6, %stack.530, 0",
+      "greedy_store": "STD %396259, %stack.933, 0",
+      "greedy_slot": 933,
+      "virtual_definitions": {
+        "396259": [
+          {
+            "block": 10874,
+            "line": "%396259:gpr = COPY %388480"
+          },
+          {
+            "block": 10874,
+            "line": "%396259:gpr = ADD_ri %396259, 250"
+          }
+        ],
+        "388480": [
+          {
+            "block": 10874,
+            "line": "%388480:gpr = COPY %388478"
+          },
+          {
+            "block": 10874,
+            "line": "%388480:gpr = ADD_ri %388480, 249"
+          }
+        ],
+        "388478": [
+          {
+            "block": 10823,
+            "line": "%388478:gpr = COPY %388479"
+          }
+        ],
+        "388479": [
+          {
+            "block": 10823,
+            "line": "%388479:gpr = LDD %stack.470, 0, debug-location !510212"
+          },
+          {
+            "block": 10823,
+            "line": "%388479:gpr = ADD_rr %388479, %306892, debug-location !510212"
+          }
+        ],
+        "306892": [
+          {
+            "block": 10823,
+            "line": "%306892:gpr = LD_imm64 @__a64_stack, debug-location !510212"
+          }
+        ]
+      },
+      "debug_metadata": {
+        "510212": "!510212 = !DILocation(line: 4826, column: 2, scope: !65949)"
+      }
+    }
+  ]
+}
