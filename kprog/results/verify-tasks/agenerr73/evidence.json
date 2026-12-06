@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-12-06T00:23:10.599998+00:00",
+  "recorded_utc": "2026-12-06T00:28:03.880519+00:00",
   "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
   "source_commit": "c5da14efe2ca3668ab47e3e2fc43f499d67458ce",
   "verify_commit": "c5da14efe2ca3668ab47e3e2fc43f499d67458ce",
@@ -14,7 +14,7 @@
     "verdict": "refused",
     "task": "agenerr71"
   },
-  "capture": "running; no new ordinary load",
+  "capture": "completed; one diagnostic; no new ordinary load at receipt time",
   "diagnostic_identity": {
     "host": "spark1",
     "directory": "/home/yunwei37/kprog-verify/agenerr73",
@@ -24,7 +24,8 @@
     "port": 19473,
     "input_archive_sha256": "3a06815eaa15289e5e168f0f24210328edbb45ace775dd9b2c2fee8c81211d3b",
     "input_files_verified": 10,
-    "verify_b_executable": true
+    "verify_b_executable": true,
+    "status": "completed; original transfer server stopped"
   },
   "mapping": [
     {
@@ -49,5 +50,31 @@
   "ordinary_loads": 0,
   "production_landed": false,
   "expected_finish": "roughly 5\u201310 minutes after guest boot; analysis.done marks upload and histogram completion",
-  "pending_status_request": "agenerr73-003"
+  "pending_status_request": "agenerr73-003",
+  "diagnostic_summary": "analysis-summary.json",
+  "instruction_evidence": "instruction-evidence.json",
+  "candidate_commit": "20573b5c321077f627b83b5e95b09da357fa9184",
+  "candidate_change": "constant 4095 byte-read iterator endpoint; retain live-bound exit before body",
+  "differential_check": {
+    "status": "passed",
+    "cases": 69632,
+    "checks": [
+      "returned count and byte",
+      "all destination bytes",
+      "read-call count",
+      "zero exit",
+      "masked bound",
+      "scalar low-address path"
+    ]
+  },
+  "pipeline": {
+    "generation_pid": 167881,
+    "pipeline_pid": 167884,
+    "expected_finish": "generation around 00:30Z; first-load result and conditional landing around 00:35Z, relay dependent",
+    "worktree": "/var/tmp/kprog-worktrees/kprog-agenerr73",
+    "generation_done": "/workspaces/kprog-raw/agenerr73/generate-candidate.done",
+    "records": "/workspaces/kprog-raw/agenerr73/records.json",
+    "pipeline_done": "/workspaces/kprog-raw/agenerr73/pipeline.done",
+    "pipeline_exit": "/workspaces/kprog-raw/agenerr73/pipeline.exit"
+  }
 }

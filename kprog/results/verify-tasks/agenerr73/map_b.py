@@ -14,9 +14,13 @@ with open(rec['B'],'rb') as f:
   sections[st(name)]=records
  main=next(s for s in sections if s!='.text');base=e.get_section_by_name(main).data_size//8
  source=Path('/var/tmp/kprog-tmp/agenerr73/post-xKDiTz.c').read_text().splitlines();out=[]
- for n in list(dict.fromkeys([19124]+([x['B'] for x in json.loads((R/'histogram.json').read_text())['top'][:12]] if (R/'histogram.json').exists() else []))):
+ for n in list(dict.fromkeys([int(a) for a in sys.argv[1:]]+[19124]+([x['B'] for x in json.loads((R/'histogram.json').read_text())['top'][:12]] if (R/'histogram.json').exists() else []))):
   sec='.text' if n>=base else main;idx=n-base if n>=base else n;rows=sections[sec];q=bisect.bisect_right([v['B'] for v in rows],idx)-1;r=dict(rows[q]);r.update(B=n,section=sec)
   if r['file'].endswith('.c'):
    at=min(r['line'],len(source));r['P']=next((v.strip() for v in reversed(source[max(0,at-200):at]) if re.search(r'/\* 0x[0-9a-f]+:',v)),None)
+  if not r.get('P'):
+   caller=next((v for v in reversed(rows[:q+1]) if v['file'].endswith('trusted_arm64.bpf.c')),None)
+   if caller:
+    at=min(caller['line'],len(source));r['expansion_source']=caller;r['P_expansion']=next((v.strip() for v in reversed(source[max(0,at-200):at]) if re.search(r'/\* 0x[0-9a-f]+:',v)),None)
   out.append(r)
  (R/'source-map.json').write_text(json.dumps(out,indent=2)+'\n');print('mapped instructions',len(out))
