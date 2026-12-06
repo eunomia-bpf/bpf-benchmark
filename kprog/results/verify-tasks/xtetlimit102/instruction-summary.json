@@ -1,0 +1,43 @@
+{
+  "source_commit": "45616ebb3319ee16cbbd24d09e0322ac8f811715",
+  "B_sha256": "fca7f81fb58dd85b415d08cdbf699d2d89cd1e4f02384db6e488f06750da74f8",
+  "log": "/workspaces/kprog-raw/xtetlimit101/load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "verdict": "refused",
+  "processed": 16777217,
+  "first_stop_B": 31146,
+  "frame": 504,
+  "source_instruction": {
+    "P": "0x1f47",
+    "mnemonic": "cmp",
+    "operands": [
+      "edi",
+      "0x6"
+    ],
+    "reloc_symbol": null
+  },
+  "source_states": [
+    {
+      "P": "0x1f47",
+      "context": "()",
+      "RDI": {
+        "tag": 1,
+        "alias": "False",
+        "constant": null
+      }
+    }
+  ],
+  "BTF_stop_records": [
+    {
+      "B": 31146,
+      "file": "/var/tmp/kprog-tmp/xtetlimit101/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-6bf3b1850e98b418fb3e0a44baa9ba9559a47c00012187c6c8968d1f2402ff01-1ymxfglh/generated/trusted_x86.bpf.c",
+      "line": 15817,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_32, 0, 6ULL);",
+      "rendered_line": 15817,
+      "candidate_lines": [
+        15817
+      ],
+      "P": "0x1f47"
+    }
+  ],
+  "BTF_lines_verified": 2572
+}

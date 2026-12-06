@@ -1,0 +1,7 @@
+Specialize scalar immediate and 32-bit comparisons during x86 lowering
+
+Follow design step 2: 受保护的 service 把忠实解释器 `I` 特化到 P,得到一份 C 源码,编成直线 eBPF,交 stock verifier 检查.
+
+Continue saved candidate 45616ebb33. B31146 maps to P0x1f47 cmp edi,6, whose register has scalar source type in every native context. Read scalar numeric cells directly for 32/64-bit register and immediate comparisons; preserve width masking, subtraction flags, native branches and stack lifetimes. Other operand types retain ordinary lowering.
+
+Checks: selection and rejected source types; 400288 comparisons of all six subtraction flags against hardware with zero differences.
