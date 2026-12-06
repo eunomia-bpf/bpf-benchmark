@@ -1,9 +1,11 @@
-Candidate afb2a64743: Preserve arm64 tag intervals and shorten tag-update temporaries.
-The saved atetframe139 chain is restored on current master in the task worktree. Membership and saved-scalar normalization now retain scalar comparison edges. Compact tag updates select their word directly and form bounded nibble masks instead of keeping four arithmetic selector masks live. Native payloads and tag values retain their original meaning.
-Nine targeted tests pass: all 256 byte tags, 15 capacities, sibling preservation, saved-scalar invalidation, context tags, release lifetimes and bytecode comparison lowering. Test output is subset-tests.log. The retained prior Tetragon frame is 648 B; the new frame is pending measurement.
-Named counts before -> after: Tetragon post-BZEDvA 0/1 -> 0/1 pending; Tracee post-TNNfTY 1/1 -> 1/1 retained on master. BCC, Cilium, Katran and OTel each 0/0 -> 0/0. No new verdict or production landing is claimed here.
-Detached generation/pipeline PID 804327 (generation child 804329); completion process PID 808174. Generation started about 09:16Z, expected completion 09:23-09:27Z; Spark collection about 09:25-09:30Z. Raw output: /workspaces/kprog-raw/atetframe148/. Worktree: /var/tmp/kprog-worktrees/kprog-atetframe148; TTL at most 3 h. Generation alone uses the 6 GiB limit and CPUs 8-19. Loads use one fresh 16 GiB Spark1 guest outside that limit.
-The pipeline writes generate.rc, prepare.rc, frame.rc, candidate-comparisons.json and candidate-frame-evidence.json. It compares with retained atetframe145 objects through bsame.py, skips same objects, stops before loads on retained or busy claims, and dispatches only changed reserved objects once. The completion script collects and indexes each actual verdict, records instruction mappings, lands only when both named candidate objects are accepted, otherwise saves/drops the worktree, and commits the completion receipt. The original Tracee acceptance stays recorded.
-Exact next: read worktree-finish.json and the completion receipt after outputs arrive. For an unfinished step inspect finish-error.txt and finish.log, then recover that step only. For a refused candidate use instruction-evidence.json and candidate-frame-evidence.json to change the measured instruction from the saved afb2a64743 chain. Keep existing indexed verdicts and claims; never repeat a completed load. No external blocker established; generation and first verdicts are pending.
-
-Initial handoff receipt: 94da7d1eca8d24419b6edca5da90b3906f6d7ec8.
+Candidate afb2a64743: preserve arm64 tag intervals and shorten tag-update temporaries.
+Tetragon 0/1 -> 0/1; Tracee 1/1 -> 1/1. BCC, Cilium, Katran and OTel each 0/0 -> 0/0.
+Nine targeted tests pass, covering all byte tags, 15 capacities, sibling preservation and bytecode comparison edges.
+arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA: refused; frame 504 B; different: btf rel .relkprobe/trusted sec kprobe/trusted.
+Instruction 37522; processed 4500.
+arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY: refused; frame 424 B; different: btf rel .relkprobe/trusted sec kprobe/trusted.
+Instruction 2530; processed 1808.
+Production not landed; worktree drop exit 0.
+Raw evidence: /workspaces/kprog-raw/atetframe148. Verify source c65d03ba6587a59916d4e33853e8757c12664b10.
+Exact next: read instruction-evidence.json and candidate-frame-evidence.json; restore saved afb2a64743 chain in a fresh task worktree and address the measured refusal or busy claim. Compare newly generated objects and first-load only changed reserved objects. Do not repeat these indexed loads.
+No running generation or load job remains. No external blocker established.

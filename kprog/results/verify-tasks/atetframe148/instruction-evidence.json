@@ -1,0 +1,24 @@
+{
+  "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA": {
+    "verdict": "refused",
+    "summary": "/workspaces/kprog-raw/atetframe148/results/atetframe148-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz\trefused\tB37522\tinvalid func unknown#-1\tprocessed=4500\tstack=496",
+    "B": 37522,
+    "source": {
+      "B": 37519,
+      "file": "/var/tmp/kprog-tmp/atetframe148/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-669bdfadda74821de7059a9eb43b149ce311abb845808ce4c6c91ad76edfce7c-yl5t4k61/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X29, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+      "line": 3315
+    }
+  },
+  "arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY": {
+    "verdict": "refused",
+    "summary": "/workspaces/kprog-raw/atetframe148/results/atetframe148-001/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY.log.gz\trefused\tB2530\tmath between map_value pointer and register with unbounded min value is not allowed\tprocessed=1808\tstack=368",
+    "B": 2530,
+    "source": {
+      "B": 2520,
+      "file": "/var/tmp/kprog-tmp/atetframe148/diagnostic/arm64_qemu_corpus_19700101_000002_713901-post-TNNfTY/cache/.build-b8c9a6f1ec690310fde5fe051833f6696bfa7eeedee6020b57f0c8800ef690f9-5ww93fi1/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X21, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 88ULL);",
+      "line": 3053
+    }
+  }
+}
