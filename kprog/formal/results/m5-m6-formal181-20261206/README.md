@@ -7,12 +7,12 @@ All 39 theorem names preserved (Second 21, SecondDone 7, Body 4, Width24 7); pro
 Application module/theorem counts before -> after and after each proof commit: Cilium 571/4787 -> 571/4787; BCC, Katran, OTel, Tetragon, Tracee each 0/0 -> 0/0.
 Scoped O1/O2/O4 4/1/1 -> 4/1/1 (retained formal175 accounting).
 Focused Second attempt2, SecondDone, Body, and Width24 builds passed (exit 0).
-Ordered driver PID 527712: closure running.
-closure: running.
+Ordered driver PID 527712: closure completed; no active background jobs remain.
+Receipt snapshots: 80dee9131cf4dbe67a904039de3bc8716c112741; 25ec525de1f3d0babc3214efaf3cdc108b602add.
+closure: 1.
 full: not started.
 check: not started.
-Background PID 527712; current output /workspaces/kprog-raw/formal181/attempt3-closure.log.
-Expected finish: closure within minutes; full build and make check duration not measured.
-Exact next step: Read the current ordered-stage .rc and log; the driver starts full lake build only after closure passes, then make check only after full build passes. Migrate the next first failing obligation if a stage stops, or record all three passes.
+First failing obligation: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddCalls.lean:148:64: Type mismatch
+Exact next step: Migrate KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddCalls.lean:148:64 and its dependent source-equality temporaries (readCall, setLhs, tagCall, setTag), preserving theorem names; focused-build and commit, then resume closure, full lake build and make check in order.
 Generated B 0; B comparisons 0; checker loads 0; timing runs 0.
 Raw logs and ordered stage script: /workspaces/kprog-raw/formal181.
