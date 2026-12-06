@@ -1,0 +1,86 @@
+
+/workspaces/kprog-raw/aframe204/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_security_mmap_file>:
+    3c40:      	b	0x3c48 <trace_security_mmap_file+0x3c48>
+    3c44:      	mov	x27, xzr
+    3c48:      	cmp	x12, x8
+    3c4c:      	b.eq	0x3c6c <trace_security_mmap_file+0x3c6c>
+    3c50:      	cmp	x12, x27
+    3c54:      	b.eq	0x3c6c <trace_security_mmap_file+0x3c6c>
+    3c58:      	add	x13, x12, #0x20
+    3c5c:      	tbz	x13, #0x3f, 0x3c8c <trace_security_mmap_file+0x3c8c>
+    3c60:      	ldr	x8, [x13]
+    3c64:      	ldr	x14, [x13, #0x8]
+    3c68:      	b	0x3c94 <trace_security_mmap_file+0x3c94>
+    3c6c:      	cmp	x12, x8
+    3c70:      	b.ne	0x49d8 <trace_security_mmap_file+0x49d8>
+    3c74:      	cmp	x9, x11
+    3c78:      	b.eq	0x49d8 <trace_security_mmap_file+0x49d8>
+    3c7c:      	add	x8, x9, #0x18
+    3c80:      	tbz	x8, #0x3f, 0x3cec <trace_security_mmap_file+0x3cec>
+    3c84:      	ldr	x27, [x8]
+    3c88:      	b	0x3cf0 <trace_security_mmap_file+0x3cf0>
+    3c8c:      	mov	x8, xzr
+    3c90:      	mov	x14, xzr
+    3c94:      	lsr	x8, x8, #32
+    3c98:      	add	w8, w8, #0x1
+    3c9c:      	and	w13, w8, #0xfff
+    3ca0:      	subs	w8, w25, w13
+    3ca4:      	b.lo	0x4a64 <trace_security_mmap_file+0x4a64>
+    3ca8:      	cbz	w13, 0x49d8 <trace_security_mmap_file+0x49d8>
+    3cac:      	and	w15, w8, #0x3fff
+    3cb0:      	ldr	x8, [sp, #0x20]
+    3cb4:      	add	x8, x8, x15
+    3cb8:      	tbz	x14, #0x3f, 0x45ec <trace_security_mmap_file+0x45ec>
+    3cbc:      	mov	x16, xzr
+    3cc0:      	sub	w15, w13, #0x1
+    3cc4:      	cmp	x15, x16
+    3cc8:      	b.eq	0x3e3c <trace_security_mmap_file+0x3e3c>
+    3ccc:      	add	x17, x16, #0x1
+    3cd0:      	ldrb	w18, [x14, x16]
+    3cd4:      	tst	w18, #0xff
+    3cd8:      	strb	w18, [x8, x16]
+    3cdc:      	mov	x16, x17
+    3ce0:      	b.ne	0x3cc4 <trace_security_mmap_file+0x3cc4>
+    3ce4:      	mov	w13, w17
+    3ce8:      	b	0x3e40 <trace_security_mmap_file+0x3e40>
+    3cec:      	mov	x27, xzr
+    3cf0:      	add	x8, x9, #0x10
+    3cf4:      	tbz	x8, #0x3f, 0x3d00 <trace_security_mmap_file+0x3d00>
+    3cf8:      	ldr	x9, [x8]
+    3cfc:      	b	0x3d04 <trace_security_mmap_file+0x3d04>
+    3d00:      	mov	x9, xzr
+    3d04:      	add	x10, x9, #0x10
+    3d08:      	mov	x8, x10
+    3d0c:      	tbz	x8, #0x3f, 0x3d18 <trace_security_mmap_file+0x3d18>
+    3d10:      	ldr	x11, [x8]
+    3d14:      	b	0x3e60 <trace_security_mmap_file+0x3e60>
+    3d18:      	mov	x11, xzr
+    3d1c:      	b	0x3e60 <trace_security_mmap_file+0x3e60>
+    3d20:      	strb	wzr, [x8, x15]
+    3d24:      	cmp	w13, #0x2
+    3d28:      	b.lt	0x53e0 <trace_security_mmap_file+0x53e0>
+    3d2c:      	sub	w8, w23, #0x1
+    3d30:      	mov	w14, #0x2f              // =47
+    3d34:      	sub	w23, w23, w13
+    3d38:      	and	x8, x8, #0x7fff
+    3d3c:      	strb	w14, [x24, x8]
+    3d40:      	mov	x8, x10
+    3d44:      	tbz	x8, #0x3f, 0x3d50 <trace_security_mmap_file+0x3d50>
+    3d48:      	ldr	x8, [x8]
+    3d4c:      	b	0x3d54 <trace_security_mmap_file+0x3d54>
+    3d50:      	mov	x8, xzr
+    3d54:      	add	x13, x12, #0x18
+    3d58:      	tbz	x13, #0x3f, 0x3d64 <trace_security_mmap_file+0x3d64>
+    3d5c:      	ldr	x25, [x13]
+    3d60:      	b	0x3d68 <trace_security_mmap_file+0x3d68>
+    3d64:      	mov	x25, xzr
+    3d68:      	cmp	x12, x8
+    3d6c:      	b.eq	0x3d8c <trace_security_mmap_file+0x3d8c>
+    3d70:      	cmp	x12, x25
+    3d74:      	b.eq	0x3d8c <trace_security_mmap_file+0x3d8c>
+    3d78:      	add	x13, x12, #0x20
+    3d7c:      	tbz	x13, #0x3f, 0x3dac <trace_security_mmap_file+0x3dac>

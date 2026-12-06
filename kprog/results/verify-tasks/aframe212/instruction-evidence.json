@@ -1,0 +1,40 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+  "source_commit": "b6ed7bcda42aed3f0a809179c6ca0752e1bd0717",
+  "verify_commit": "b6ed7bcda42aed3f0a809179c6ca0752e1bd0717",
+  "verdict": "refused",
+  "instruction": 41961,
+  "processed": 16777217,
+  "processing_limit": 16777216,
+  "stack_frames": [
+    464,
+    48
+  ],
+  "max_states_per_instruction": 110,
+  "total_states": 1503813,
+  "peak_states": 36664,
+  "helper": "arm64_sim_bpf_probe_load_into",
+  "helper_start_B": 41816,
+  "helper_instructions": 150,
+  "source_file": "kprog/arm64/arm64_sim_local_bpf.h",
+  "source_line": 1441,
+  "last_caller_B": 20459,
+  "native_interval": [
+    "0x3cc4",
+    "0x3ce0"
+  ],
+  "native_count_exit": "0x3e3c",
+  "native_zero_exit": [
+    "0x3ce4",
+    "0x3e40"
+  ],
+  "copy_contract": {
+    "bound": "X15",
+    "source": "X14",
+    "destination": "X8"
+  },
+  "index_key": "1adf7c55d240a19827f96755670f410236fece817ac3e2c24c1dc33221b6da9c",
+  "B_digest": "03e093ac1c0ae07e6a375997d7c7e3deea6c94f779860933dea94b1029344fc5",
+  "B_sha256": "c3dfa7d4247ed4f6032e71b40599a8c57fcbc9060d15f9b11b94a5536032dfaa",
+  "diagnostic_verdict_unchanged": true
+}
