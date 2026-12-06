@@ -1,0 +1,34 @@
+width call: CC.Stmt.Scall (some Arm64CiliumCallerUnit._t'630)
+  (CC.Expr.Evar Arm64CiliumCallerUnit._arm64_width_effective (CC.Ty.Tfunction [CC.tuchar] CC.tuchar CC.cc_default))
+  [CC.Expr.Econst_int (CC.Integers.Int.repr 1) CC.tuint]
+width set: CC.Stmt.Sset Arm64CiliumCallerUnit.___a64_l_width__4
+  ((CC.Expr.Etempvar Arm64CiliumCallerUnit._t'630 CC.tuchar).Ecast CC.tuchar)
+fault init: CC.Stmt.Sset Arm64CiliumCallerUnit.___a64_fault_result__1
+  (CC.Expr.Econst_int (CC.Integers.Int.repr 0) CC.tint)
+choice: CC.Expr.Ebinop CC.Binop.One (CC.Expr.Econst_int (CC.Integers.Int.repr 8) CC.tuint)
+  (CC.Expr.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint
+lower: CC.Expr.Ebinop CC.Binop.Olt (CC.Expr.Etempvar Arm64CiliumCallerUnit.___a64_l_reg__79 CC.tulong)
+  (CC.Expr.Econst_int (CC.Integers.Int.repr 31) CC.tuint) CC.tint
+lower yes: ((CC.Stmt.Sset Arm64CiliumCallerUnit._t'14241
+          ((CC.Expr.Ebinop CC.Binop.Oadd
+                (CC.Expr.Evar Arm64CiliumCallerUnit.___a64_tag_cells (CC.tarray (CC.tptr CC.tuchar) 31))
+                ((CC.Expr.Etempvar Arm64CiliumCallerUnit.___a64_l_reg__79 CC.tulong).Ecast CC.tuchar)
+                (CC.tptr (CC.tptr CC.tuchar))).Ederef
+            (CC.tptr CC.tuchar))).Ssequence
+      ((CC.Stmt.Sset Arm64CiliumCallerUnit._t'14242
+            ((CC.Expr.Etempvar Arm64CiliumCallerUnit._t'14241 (CC.tptr CC.tuchar)).Ederef CC.tuchar)).Ssequence
+        (CC.Stmt.Sset Arm64CiliumCallerUnit._t'631
+          ((CC.Expr.Etempvar Arm64CiliumCallerUnit._t'14242 CC.tuchar).Ecast CC.tuint)))).Ssequence
+  (CC.Stmt.Sset Arm64CiliumCallerUnit._t'631 ((CC.Expr.Etempvar Arm64CiliumCallerUnit._t'631 CC.tuint).Ecast CC.tuint))
+yes first: (CC.Stmt.Sset Arm64CiliumCallerUnit._t'14241
+      ((CC.Expr.Ebinop CC.Binop.Oadd
+            (CC.Expr.Evar Arm64CiliumCallerUnit.___a64_tag_cells (CC.tarray (CC.tptr CC.tuchar) 31))
+            ((CC.Expr.Etempvar Arm64CiliumCallerUnit.___a64_l_reg__79 CC.tulong).Ecast CC.tuchar)
+            (CC.tptr (CC.tptr CC.tuchar))).Ederef
+        (CC.tptr CC.tuchar))).Ssequence
+  ((CC.Stmt.Sset Arm64CiliumCallerUnit._t'14242
+        ((CC.Expr.Etempvar Arm64CiliumCallerUnit._t'14241 (CC.tptr CC.tuchar)).Ederef CC.tuchar)).Ssequence
+    (CC.Stmt.Sset Arm64CiliumCallerUnit._t'631
+      ((CC.Expr.Etempvar Arm64CiliumCallerUnit._t'14242 CC.tuchar).Ecast CC.tuint)))
+yes tail: CC.Stmt.Sset Arm64CiliumCallerUnit._t'631
+  ((CC.Expr.Etempvar Arm64CiliumCallerUnit._t'631 CC.tuint).Ecast CC.tuint)
