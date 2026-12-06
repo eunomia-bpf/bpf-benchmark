@@ -1,0 +1,56 @@
+{
+  "source_commit": "2e189cfea556a1a7f772f0df834cf3c41ed50c4f",
+  "initial_diagnostics": 11,
+  "initial_modules": 5,
+  "proof_commits": [
+    "82f3135a025a37549511fd85dfe41966036943b6",
+    "d2ae86408e0a9338580bad9234a0996fffa9395a",
+    "0396573e245b3d57f5c57f1db8f8b6100e93e274",
+    "2e189cfea556a1a7f772f0df834cf3c41ed50c4f"
+  ],
+  "focused": {
+    "mov-direct": 0,
+    "mov-callers3": 0,
+    "half-write2": 0,
+    "caller-exit": 0
+  },
+  "full_check": {
+    "state": "completed",
+    "pid": 803830,
+    "exit": 2,
+    "diagnostics": [
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateZr.lean:81:16: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64MovImmediateOrdinaryCall.lean:56:2: Type mismatch: After simplification, term",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfResultTag.lean:61:4: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfResultTag.lean:62:14: `simp` made no progress",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfResultTag.lean:63:16: `simp` made no progress",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfResultTag.lean:64:16: `simp` made no progress",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfResultTag.lean:65:16: `simp` made no progress",
+      "error: KProgFormal/ClightRefinement/Arm64AddOperandReads.lean:95:4: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64AddOperandReads.lean:95:4: Type mismatch",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean:28:37: Unknown constant `Arm64CiliumCallerUnit.s_trusted_arm64_arm64_sim_xdp_9496`",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean:27:2: cannot evaluate code because 'sorryAx' uses 'sorry' and/or contains errors",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean:71:6: 'change' tactic failed, pattern",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean:72:6: 'change' tactic failed, pattern",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean:80:76: Tactic `decide` failed to reduce",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean:90:13: Application type mismatch: The argument",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean:92:88: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean:92:88: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean:95:2: Tactic `decide` failed to reduce",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean:114:70: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean:114:70: Tactic `rfl` failed: The left-hand side",
+      "error: KProgFormal/ClightRefinement/Arm64ProgramEntryMovCall.lean:435:2: Type mismatch"
+    ],
+    "first_failure": "error: KProgFormal/ClightRefinement/Arm64MovImmediateZr.lean:81:16: Application type mismatch: The argument",
+    "log": "/workspaces/kprog-raw/formal198/make-check.log",
+    "completion": "/workspaces/kprog-raw/formal198/make-check.exit"
+  },
+  "theorem_names_preserved": true,
+  "theorem_count": 80,
+  "proof_modules": 12,
+  "production_lines_changed": 0,
+  "generated_B": 0,
+  "comparisons": 0,
+  "loads": 0,
+  "timing_runs": 0
+}

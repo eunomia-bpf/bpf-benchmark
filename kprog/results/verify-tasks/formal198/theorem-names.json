@@ -1,0 +1,234 @@
+{
+  "Arm64CiliumCallerConfigHalfWrite": {
+    "before": [
+      "start_source",
+      "source",
+      "prepare",
+      "value_frame",
+      "width_frame",
+      "call",
+      "post_run"
+    ],
+    "after": [
+      "start_source",
+      "source",
+      "prepare",
+      "value_frame",
+      "width_frame",
+      "call",
+      "post_run"
+    ]
+  },
+  "Arm64CiliumCallerExit": {
+    "before": [
+      "finish",
+      "execute"
+    ],
+    "after": [
+      "finish",
+      "execute"
+    ]
+  },
+  "Arm64MovImmediateWide": {
+    "before": [
+      "literal_toNat",
+      "ordinary",
+      "column_offset",
+      "column_legal",
+      "install_zero",
+      "written_literal",
+      "execute_x",
+      "execute_w",
+      "execute",
+      "native_step",
+      "reference_step",
+      "call_corresponds"
+    ],
+    "after": [
+      "literal_toNat",
+      "ordinary",
+      "column_offset",
+      "column_legal",
+      "install_zero",
+      "written_literal",
+      "execute_x",
+      "execute_w",
+      "execute",
+      "native_step",
+      "reference_step",
+      "call_corresponds"
+    ]
+  },
+  "Arm64MovKeepContext": {
+    "before": [
+      "call_scalar_in_context_bound",
+      "call_scalar_in_context",
+      "producer_ownership_of_permissions",
+      "call_scalar_owns_locals",
+      "call_corresponds_in_context_bound",
+      "call_corresponds_in_context"
+    ],
+    "after": [
+      "call_scalar_in_context_bound",
+      "call_scalar_in_context",
+      "producer_ownership_of_permissions",
+      "call_scalar_owns_locals",
+      "call_corresponds_in_context_bound",
+      "call_corresponds_in_context"
+    ]
+  },
+  "Arm64MovKeepLinked": {
+    "before": [
+      "reader_layout",
+      "writer_layout",
+      "reader_binding",
+      "writer_binding",
+      "read_scalar",
+      "write_scalar",
+      "branch_returns",
+      "branch_corresponds"
+    ],
+    "after": [
+      "reader_layout",
+      "writer_layout",
+      "reader_binding",
+      "writer_binding",
+      "read_scalar",
+      "write_scalar",
+      "branch_returns",
+      "branch_corresponds"
+    ]
+  },
+  "Arm64MovKeepLinkedCall": {
+    "before": [
+      "width_binding",
+      "call_scalar_returns",
+      "call_scalar_represents",
+      "call_scalar_all_behaviors",
+      "call_corresponds",
+      "call_scalar_in_context",
+      "call_corresponds_in_context",
+      "call_corresponds_all_behaviors"
+    ],
+    "after": [
+      "width_binding",
+      "call_scalar_returns",
+      "call_scalar_represents",
+      "call_scalar_all_behaviors",
+      "call_corresponds",
+      "call_scalar_in_context",
+      "call_corresponds_in_context",
+      "call_corresponds_all_behaviors"
+    ]
+  },
+  "Arm64MovKeepNative": {
+    "before": [
+      "merge_low_word",
+      "ordinary",
+      "column_offset",
+      "column_legal",
+      "execute_x",
+      "execute_w",
+      "execute",
+      "native_step",
+      "reference_step",
+      "call_corresponds_bound",
+      "call_corresponds"
+    ],
+    "after": [
+      "merge_low_word",
+      "ordinary",
+      "column_offset",
+      "column_legal",
+      "execute_x",
+      "execute_w",
+      "execute",
+      "native_step",
+      "reference_step",
+      "call_corresponds_bound",
+      "call_corresponds"
+    ]
+  },
+  "Arm64MovKeepOrdinary": {
+    "before": [
+      "scalar_word_temp_data",
+      "scalar_temp_data",
+      "call_scalar_word_returns_bound",
+      "call_scalar_returns_bound",
+      "call_scalar_returns",
+      "call_scalar_represents_bound",
+      "call_scalar_represents",
+      "call_scalar_all_behaviors_bound",
+      "call_scalar_all_behaviors"
+    ],
+    "after": [
+      "scalar_word_temp_data",
+      "scalar_temp_data",
+      "call_scalar_word_returns_bound",
+      "call_scalar_returns_bound",
+      "call_scalar_returns",
+      "call_scalar_represents_bound",
+      "call_scalar_represents",
+      "call_scalar_all_behaviors_bound",
+      "call_scalar_all_behaviors"
+    ]
+  },
+  "Arm64MovKeepRead": {
+    "before": [
+      "reader_layout",
+      "read_nonrelative",
+      "read_scalar_bound",
+      "read_scalar",
+      "read_after_write",
+      "scalar_native_bits",
+      "read_scalar_corresponds",
+      "scalar_writer_call_word_bound",
+      "scalar_writer_call_bound",
+      "scalar_writer_call"
+    ],
+    "after": [
+      "reader_layout",
+      "read_nonrelative",
+      "read_scalar_bound",
+      "read_scalar",
+      "read_after_write",
+      "scalar_native_bits",
+      "read_scalar_corresponds",
+      "scalar_writer_call_word_bound",
+      "scalar_writer_call_bound",
+      "scalar_writer_call"
+    ]
+  },
+  "Arm64MovKeepWordCall": {
+    "before": [
+      "call"
+    ],
+    "after": [
+      "call"
+    ]
+  },
+  "Arm64MovKeepWordRights": {
+    "before": [
+      "call"
+    ],
+    "after": [
+      "call"
+    ]
+  },
+  "Arm64MovKeepZr": {
+    "before": [
+      "column_legal",
+      "execute",
+      "native_step",
+      "reference_step",
+      "call_corresponds"
+    ],
+    "after": [
+      "column_legal",
+      "execute",
+      "native_step",
+      "reference_step",
+      "call_corresponds"
+    ]
+  }
+}
