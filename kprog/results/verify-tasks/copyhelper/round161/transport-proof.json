@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "main",
+    "single_entry": true,
+    "interior_incoming_edges": [],
+    "surviving_register_nodes": 56,
+    "calls_preserving_callee_saved_registers": [
+      "0xfdd",
+      "0xff8"
+    ],
+    "reads": {
+      "0xf25": [
+        "r12",
+        "QWORD PTR [rsp+0x40]"
+      ],
+      "0xf2a": [
+        "r15",
+        "QWORD PTR [rsp+0x60]"
+      ],
+      "0xf33": [
+        "r13d",
+        "DWORD PTR [rsp+0x68]"
+      ]
+    }
+  },
+  {
+    "kind": "callback",
+    "single_entry": true,
+    "interior_incoming_edges": [],
+    "surviving_register_nodes": 46,
+    "calls_preserving_callee_saved_registers": [
+      "0x4c1c",
+      "0x4c27"
+    ],
+    "reads": {
+      "0x4b3e": [
+        "rdi",
+        "QWORD PTR [rbx+0x10]"
+      ],
+      "0x4b42": [
+        "r8",
+        "QWORD PTR [rbx+0x30]"
+      ],
+      "0x4b49": [
+        "ebp",
+        "DWORD PTR [rbx+0x38]"
+      ]
+    }
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "task": "copyhelper161",
+  "input_sha256": {
+    "native-instructions.json": "a4dde7a49635509de378fea65d97274d7097dc02343c44be4705d4fafbae2a3d",
+    "native-functions.json": "0a5dee5c99912110e2630e03668a30f7c104d3820877d1de99a429d7b9af30fb"
+  },
+  "checks": {
+    "main": {
+      "affine_regions": 12290,
+      "u32_name_remaining_pairs": 17596481011712,
+      "native_instructions": 16
+    },
+    "callback": {
+      "affine_regions": 12290,
+      "u32_name_remaining_pairs": 17596481011712,
+      "native_instructions": 21
+    }
+  },
+  "pointer_cancellation": "((base+remaining) mod 2^64 - base) mod 2^64 == remaining for 0<=remaining<=4096",
+  "scope": "Update arithmetic with bounded input relation. Memory identity, initialization and CFG entry/exit are separate obligations."
+}

@@ -1,0 +1,66 @@
+{
+  "task": "copyhelper161",
+  "native_input_sha256": "0a5dee5c99912110e2630e03668a30f7c104d3820877d1de99a429d7b9af30fb",
+  "length_store": "0x4b6e",
+  "cursor_stores": [
+    "0x4be8",
+    "0x4c31",
+    "0x4c7c"
+  ],
+  "cursor_definition": "0x4b99",
+  "hypotheses": [
+    "cursor-base == zext_u32(remaining)",
+    "0 <= remaining <= 4096",
+    "non-pair writes preserve cursor, remaining and base",
+    "consumed == min(name,remaining)+(name<remaining)"
+  ],
+  "removed_edges": [
+    [
+      "0x4b79",
+      "0x4c0d"
+    ],
+    [
+      "0x4b86",
+      "0x4c0d"
+    ]
+  ],
+  "proof": {
+    "uncommitted_returns_without_hypotheses": [
+      "0x4c1b"
+    ],
+    "uncommitted_terminals_with_hypotheses": [],
+    "reachable_after_length_store": 56,
+    "cursor_definition_dominates_commits": true
+  },
+  "scope": "Conditional callback control-flow obligation only; no whole-program invariant or rematerialization selected.",
+  "main_proof": {
+    "initialization_length_store_dominates_reload": true,
+    "length_store": "0xf5f",
+    "cursor_stores": [
+      "0x1000",
+      "0x103f",
+      "0xfce",
+      "0xfe5"
+    ],
+    "removed_edges": [
+      [
+        "0xf66",
+        "0x1095"
+      ],
+      [
+        "0xf73",
+        "0x1095"
+      ]
+    ],
+    "uncommitted_reload_without_hypotheses": true,
+    "uncommitted_reload_with_hypotheses": false,
+    "reachable_phase_states": 289,
+    "phase_failures": [],
+    "hypotheses": [
+      "native inline update implements bounded recurrence",
+      "non-pair writes preserve cursor, remaining and base",
+      "callback summary preserves the bounded relation",
+      "both initializer arms establish the bounded relation"
+    ]
+  }
+}
