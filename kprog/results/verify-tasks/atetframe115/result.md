@@ -10,3 +10,9 @@ New candidate verdict and production landing are pending. Named application acce
 Background generation PID 588153; pipeline PID 589786. Expected output by about 2026-12-06T06:15Z: /workspaces/kprog-raw/atetframe115/pipeline-state.json and pipeline.done, then load-results.json and vlog.txt for an actual load. Generation uses the 6 GB limit; the Spark guest uses 16 GiB outside it. The pipeline compares the retained atetframe111 B, stops on same, stops on claims 0 retained or 3 busy, and loads claim 1 reserved once. Verification source commit c65d03ba6587a59916d4e33853e8757c12664b10.
 
 Exact next step: collect the pipeline result. Land atetframe115 only on a named gain; otherwise retain its verdict and save/drop the task worktree. After a landed gain, continue the remaining fourteen frame-group requests. A detached finalizer records the result and lands or saves/drops the worktree. No external blocker.
+
+Final pipeline state: {"detail": "one indexed stock-checker load", "state": "complete", "verdict": "refused"}.
+Worktree drop exit 0: saved /workspaces/kprog-raw/worktrees-saved/kprog-atetframe115-20261206T061128Z
+removed /var/tmp/kprog-worktrees/kprog-atetframe115
+New B verdict: /workspaces/kprog-raw/atetframe115/results/atetframe115-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz	refused	B1247	R2 invalid mem access 'scalar'	processed=6134	stack=440
+Named landed-source count: Tetragon 0/1 -> 0/1; other five applications 0/0 -> 0/0. Next: inspect the new verdict instruction and preserve the saved candidate chain.
