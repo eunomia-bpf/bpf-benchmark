@@ -1,0 +1,39 @@
+FF
+======================================================================
+FAIL: test_binding_stride_matches_dense_saved_tags (test_saved_tag_word_binding.SavedTagWordBinding.test_binding_stride_matches_dense_saved_tags) (volatile=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/kprog-worktrees/kprog-xframe149/kprog/verify/test_saved_tag_word_binding.py", line 52, in test_binding_stride_matches_dense_saved_tags
+    self.assertEqual(compiled.returncode, 0, compiled.stderr)
+AssertionError: 1 != 0 : /var/tmp/saved-tag-binding-97huxl9f/binding.c: In function ‘main’:
+/var/tmp/saved-tag-binding-97huxl9f/binding.c:43:56: error: initialization of ‘__u64 *’ {aka ‘long unsigned int *’} from incompatible pointer type ‘x86_sim_saved_tag_word *’ {aka ‘unsigned int *’} [-Werror=incompatible-pointer-types]
+   43 |     struct x86_sim_inline_bindings bindings = {.tagw = __x86_stack_value_tagw};
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/saved-tag-binding-97huxl9f/binding.c:43:56: note: (near initialization for ‘bindings.tagw’)
+/var/tmp/saved-tag-binding-97huxl9f/binding.c:44:5: error: static assertion failed: "tag word stride"
+   44 |     _Static_assert(sizeof(*bindings.tagw)==sizeof(__x86_stack_value_tagw[0]), "tag word stride");
+      |     ^~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+
+
+======================================================================
+FAIL: test_binding_stride_matches_dense_saved_tags (test_saved_tag_word_binding.SavedTagWordBinding.test_binding_stride_matches_dense_saved_tags) (volatile=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/kprog-worktrees/kprog-xframe149/kprog/verify/test_saved_tag_word_binding.py", line 52, in test_binding_stride_matches_dense_saved_tags
+    self.assertEqual(compiled.returncode, 0, compiled.stderr)
+AssertionError: 1 != 0 : /var/tmp/saved-tag-binding-x9j5cccp/binding.c: In function ‘main’:
+/var/tmp/saved-tag-binding-x9j5cccp/binding.c:44:56: error: initialization of ‘volatile __u64 *’ {aka ‘volatile long unsigned int *’} from incompatible pointer type ‘x86_sim_saved_tag_word *’ {aka ‘unsigned int *’} [-Werror=incompatible-pointer-types]
+   44 |     struct x86_sim_inline_bindings bindings = {.tagw = __x86_stack_value_tagw};
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~
+/var/tmp/saved-tag-binding-x9j5cccp/binding.c:44:56: note: (near initialization for ‘bindings.tagw’)
+/var/tmp/saved-tag-binding-x9j5cccp/binding.c:45:5: error: static assertion failed: "tag word stride"
+   45 |     _Static_assert(sizeof(*bindings.tagw)==sizeof(__x86_stack_value_tagw[0]), "tag word stride");
+      |     ^~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (failures=2)
