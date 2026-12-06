@@ -1,5 +1,5 @@
 {
-  "snapshot_utc": "2026-12-06T11:21:03.953699+00:00",
+  "snapshot_utc": "2026-12-06T11:22:23.067122+00:00",
   "source_commit": "726f8c89f6456d8e8d5432684ae8e5ece7943d2d",
   "request": "post-5VMIVk",
   "address_space_limit_kib": 6291456,
@@ -20,11 +20,137 @@
       "maximum_resident_kib": 5028372
     },
     "state-simplify": {
-      "returncode": null,
-      "last_pass": "Running pass: SimplifyCFGPass on trusted_arm64_arm64_sim_xdp (4654335 instructions)"
+      "returncode": 0,
+      "elapsed": "0:48.35",
+      "maximum_resident_kib": 2825064,
+      "last_pass": "Running pass: BitcodeWriterPass on [module]"
     },
     "promotion": {
-      "returncode": null
+      "returncode": null,
+      "last_pass": "Running pass: PromotePass on trusted_arm64_arm64_sim_xdp (4652813 instructions)"
+    }
+  },
+  "candidate_instructions": {
+    "request": "post-5VMIVk",
+    "source_commit": "726f8c89f6",
+    "debug_mode": "g0 diagnostic, not B",
+    "instructions": {
+      "alloca": 657805,
+      "store": 1037981,
+      "call": 197511,
+      "load": 847400,
+      "and": 93726,
+      "trunc": 45087,
+      "zext": 188068,
+      "sub": 75080,
+      "mul": 54084,
+      "icmp": 299290,
+      "br": 579965,
+      "switch": 45653,
+      "add": 92803,
+      "select": 126123,
+      "inttoptr": 4757,
+      "ptrtoint": 17637,
+      "getelementptr": 62105,
+      "xor": 50847,
+      "or": 52737,
+      "phi": 39738,
+      "lshr": 58701,
+      "shl": 13086,
+      "extractvalue": 10096,
+      "sext": 2473,
+      "callbr": 391,
+      "ret": 5
+    },
+    "allocations": 657805,
+    "allocation_names": [
+      [
+        "%tmp",
+        104780
+      ],
+      [
+        "%__a64_l_reg",
+        62250
+      ],
+      [
+        "%__tz",
+        18156
+      ],
+      [
+        "%__to",
+        18156
+      ],
+      [
+        "%__a64_write_old_sp",
+        14236
+      ],
+      [
+        "%__lf",
+        13617
+      ],
+      [
+        "%__a64_l_next",
+        10391
+      ],
+      [
+        "%__tp",
+        9078
+      ],
+      [
+        "%__tv",
+        9078
+      ],
+      [
+        "%__a64_read_value",
+        8968
+      ],
+      [
+        "%__a64_read_tag",
+        8968
+      ],
+      [
+        "%__a64_mat_value",
+        8171
+      ],
+      [
+        "%__a64_mat_tag",
+        8171
+      ],
+      [
+        "%__a64_mat_base",
+        8171
+      ],
+      [
+        "%__a64_read_result",
+        6636
+      ],
+      [
+        "%__a64_mbo_has_index",
+        6000
+      ],
+      [
+        "%__a64_mbo_isrc",
+        6000
+      ],
+      [
+        "%__a64_mbo_imm",
+        6000
+      ],
+      [
+        "%__a64_mbo_index",
+        6000
+      ],
+      [
+        "%__a64_mbo_result",
+        6000
+      ]
+    ],
+    "functions": {
+      "trusted_arm64_arm64_sim_xdp": 4652812,
+      "arm64_width_effective": 7,
+      "arm64_sim_bpf_probe_read_into": 51,
+      "arm64_sim_bpf_probe_load_into": 170,
+      "arm64_sim_bpf_copy_scalar8": 109
     }
   }
 }
