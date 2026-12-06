@@ -1,0 +1,100 @@
+{
+  "time": "2026-12-06T14:44:44.087069+00:00",
+  "candidate_commit": "28dd46957ace44631d070c3739abecccc08d9f62",
+  "generation_exit": 0,
+  "comparison_exit": 0,
+  "submission_exit": 0,
+  "worktree_drop_exit": 0,
+  "relay": {
+    "req": [
+      {
+        "name": "arange138-11.sh",
+        "bytes": 551
+      },
+      {
+        "name": "arange138-12.sh",
+        "bytes": 551
+      },
+      {
+        "name": "arange139-1.sh",
+        "bytes": 537
+      }
+    ],
+    "done": [],
+    "res": []
+  },
+  "requests": [
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+      "source_commit": "28dd46957ace44631d070c3739abecccc08d9f62",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "rounded_chain": 512,
+      "context": "/workspaces/kprog-raw/arange138/contexts/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.json",
+      "claim_rc": 1,
+      "claim": "{\"claimed\":true,\"key\":\"527f643cc0bdafcd113fae534788d450b8fd874ce9b0ff210643e18b7b90efe7\",\"match\":false,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR\",\"task\":\"arange138\",\"time\":\"2026-12-06T14:41:16.353243+00:00\"}",
+      "verdict": null,
+      "log": null
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+      "source_commit": "28dd46957ace44631d070c3739abecccc08d9f62",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "rounded_chain": 512,
+      "context": "/workspaces/kprog-raw/arange138/contexts/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.json",
+      "claim_rc": 1,
+      "claim": "{\"claimed\":true,\"key\":\"96bc8e2517e77175a908993bc1379ec81755b234ffbbada9504845846c5c88d6\",\"match\":false,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6\",\"task\":\"arange138\",\"time\":\"2026-12-06T14:41:19.711390+00:00\"}",
+      "verdict": null,
+      "log": null
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+      "source_commit": "28dd46957ace44631d070c3739abecccc08d9f62",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "rounded_chain": 448,
+      "context": "/workspaces/kprog-raw/arange138/contexts/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO.json",
+      "claim_rc": 1,
+      "claim": "{\"claimed\":true,\"key\":\"20f27fb9d8e71be4582fdb33545275c6f39defef9e6a52a486c8ef243be48082\",\"match\":false,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO\",\"task\":\"arange138\",\"time\":\"2026-12-06T14:41:22.986585+00:00\"}",
+      "verdict": null,
+      "log": null
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM",
+      "source_commit": "28dd46957ace44631d070c3739abecccc08d9f62",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "rounded_chain": 448,
+      "context": "/workspaces/kprog-raw/arange138/contexts/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM.json",
+      "claim_rc": 3,
+      "claim": "{\"claimed\":false,\"key\":\"20f27fb9d8e71be4582fdb33545275c6f39defef9e6a52a486c8ef243be48082\",\"match\":false,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO\",\"task\":\"arange138\",\"time\":\"2026-12-06T14:41:22.986585+00:00\"}",
+      "verdict": null,
+      "log": null
+    }
+  ],
+  "upload_service": {
+    "pid": 97122,
+    "ps": "97122 Ss         03:20 python3 /workspaces/kprog-raw/arange138/load-server.py"
+  },
+  "jobs": [
+    {
+      "phase": "arange138-001",
+      "keys": [
+        "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR"
+      ],
+      "host": 1
+    },
+    {
+      "phase": "arange138-002",
+      "keys": [
+        "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6"
+      ],
+      "host": 2
+    },
+    {
+      "phase": "arange138-003",
+      "keys": [
+        "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO"
+      ],
+      "host": 1
+    }
+  ],
+  "new_result_archives": []
+}
