@@ -35,39 +35,39 @@ noncomputable def after : CC.Stmt := parts.sp
 
 theorem source : stage = .Ssequence guard branch := rfl
 theorem guard_source : guard = .Ssequence
-    (.Sset _t'14269 (.Evar ___a64_sim_abi_kind CC.tuchar))
-    (.Sifthenelse (.Ebinop .Oeq (.Etempvar _t'14269 CC.tuchar)
+    (.Sset _t'14193 (.Evar ___a64_sim_abi_kind CC.tuchar))
+    (.Sifthenelse (.Ebinop .Oeq (.Etempvar _t'14193 CC.tuchar)
         (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint)
-      (.Sset _t'619 (.Ecast (.Ebinop .Oeq (.Etempvar ___a64_mwr_tag__2 CC.tuchar)
+      (.Sset _t'615 (.Ecast (.Ebinop .Oeq (.Etempvar ___a64_mwr_tag__2 CC.tuchar)
         (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint) CC.tbool))
-      (.Sset _t'619 (.Econst_int (CC.Integers.Int.repr 0) CC.tint))) := rfl
-theorem branch_source : branch = .Sifthenelse (.Etempvar _t'619 CC.tint) parts.xdp
+      (.Sset _t'615 (.Econst_int (CC.Integers.Int.repr 0) CC.tint))) := rfl
+theorem branch_source : branch = .Sifthenelse (.Etempvar _t'615 CC.tint) parts.xdp
     (.Ssequence
       (.Sifthenelse (.Ebinop .One (.Econst_int (CC.Integers.Int.repr 32) CC.tuint)
           (.Eunop .Oneg (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tint) CC.tint)
         (.Sifthenelse (.Ebinop .Oeq (.Econst_int (CC.Integers.Int.repr 32) CC.tuint)
             (.Econst_int (CC.Integers.Int.repr 32) CC.tuint) CC.tint)
-          (.Sset _t'618 (.Ecast (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tbool))
-          (.Ssequence (.Sset _t'618 (.Ecast (.Ebinop .Oeq (.Etempvar ___a64_mwr_tag__2 CC.tuchar)
+          (.Sset _t'614 (.Ecast (.Econst_int (CC.Integers.Int.repr 1) CC.tint) CC.tbool))
+          (.Ssequence (.Sset _t'614 (.Ecast (.Ebinop .Oeq (.Etempvar ___a64_mwr_tag__2 CC.tuchar)
               (.Econst_int (CC.Integers.Int.repr 4) CC.tuint) CC.tint) CC.tbool))
-            (.Sset _t'618 (.Ecast (.Etempvar _t'618 CC.tint) CC.tbool))))
-        (.Sset _t'618 (.Econst_int (CC.Integers.Int.repr 0) CC.tint)))
-      (.Sifthenelse (.Etempvar _t'618 CC.tint) after parts.pointer)) := rfl
+            (.Sset _t'614 (.Ecast (.Etempvar _t'614 CC.tint) CC.tbool))))
+        (.Sset _t'614 (.Econst_int (CC.Integers.Int.repr 0) CC.tint)))
+      (.Sifthenelse (.Etempvar _t'614 CC.tint) after parts.pointer)) := rfl
 
 theorem sp_source : after = .Ssequence
     (.Ssequence
       (.Sifthenelse (.Ebinop .Oeq (.Econst_int (32#32) CC.tuint) (.Econst_int (32#32) CC.tuint) CC.tint)
-        (.Sset _t'574 (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint))
-        (.Sset _t'574 (.Ecast (.Econst_int (1#32) CC.tuint) CC.tuint)))
-      (.Sset ___a64_mwr_bsrc__2 (.Ecast (.Ecast (.Etempvar _t'574 CC.tuint) CC.tuchar) CC.tuchar)))
+        (.Sset _t'570 (.Ecast (.Econst_int (0#32) CC.tuint) CC.tuint))
+        (.Sset _t'570 (.Ecast (.Econst_int (1#32) CC.tuint) CC.tuint)))
+      (.Sset ___a64_mwr_bsrc__2 (.Ecast (.Ecast (.Etempvar _t'570 CC.tuint) CC.tuchar) CC.tuchar)))
     (.Ssequence (.Sset ___a64_mwr_base__2 (.Evar ___a64_sp CC.tlong))
       (.Ssequence (.Sifthenelse (.Ebinop .One (.Etempvar ___a64_mwr_bsrc__2 CC.tuchar)
-        (.Econst_int (0#32) CC.tuint) CC.tint) (.Ssequence (.Sloop s_trusted_arm64_arm64_sim_xdp_529 s_trusted_arm64_arm64_sim_xdp_530)
-          s_trusted_arm64_arm64_sim_xdp_531) .Sskip)
+        (.Econst_int (0#32) CC.tuint) CC.tint) (.Ssequence (.Sloop s_trusted_arm64_arm64_sim_xdp_540 s_trusted_arm64_arm64_sim_xdp_541)
+          s_trusted_arm64_arm64_sim_xdp_542) .Sskip)
         (.Sloop (.Ssequence
           (.Sset ___a64_loss_off__2 (.Ebinop .Oadd (.Etempvar ___a64_mwr_base__2 CC.tlong)
             (.Etempvar ___a64_mwr_off__2 CC.tlong) CC.tlong))
-          (.Ssequence s_trusted_arm64_arm64_sim_xdp_532 s_trusted_arm64_arm64_sim_xdp_608)) .Sbreak))) := rfl
+          (.Ssequence s_trusted_arm64_arm64_sim_xdp_543 s_trusted_arm64_arm64_sim_xdp_613)) .Sbreak))) := rfl
 
 theorem abi_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC.Block)
     (binding : e.get ___a64_sim_abi_kind = some (block,CC.tuchar))
@@ -78,8 +78,8 @@ theorem abi_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC.B
   exact read
 
 private theorem abi_eq (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)
-    (read : le.get _t'14269 = some (.Vint (1#32))) :
-    CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Etempvar _t'14269 CC.tuchar)
+    (read : le.get _t'14193 = some (.Vint (1#32))) :
+    CC.doEvalExpr ge e le memory (.Ebinop .Oeq (.Etempvar _t'14193 CC.tuchar)
       (.Econst_int (CC.Integers.Int.repr 1) CC.tuint) CC.tint) = some (.Vint (1#32)) := by
   simp only [CC.doEvalExpr,read]
   rfl
@@ -111,8 +111,8 @@ private theorem bool_false (memory : CC.Mem) :
     CC.Cop.boolVal (.Vint (0#32)) CC.tint memory = some false := rfl
 
 noncomputable def resultEnv (le : CC.TempEnv) : CC.TempEnv :=
-  CC.PTree.set _t'618 (CC.Val.Vint (1#32))
-    (CC.PTree.set _t'619 (CC.Val.Vint (0#32)) (CC.PTree.set _t'14269 (CC.Val.Vint (1#32)) le))
+  CC.PTree.set _t'614 (CC.Val.Vint (1#32))
+    (CC.PTree.set _t'615 (CC.Val.Vint (0#32)) (CC.PTree.set _t'14193 (CC.Val.Vint (1#32)) le))
 
 /-- Fourteen original steps read ABI1, distinguish tag4 from XDP tag1, and select the
 original SP-based branch. The complete heap and both unselected branches remain. -/
@@ -126,7 +126,7 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC.Blo
   have evalABI (temps : CC.TempEnv) :
       CC.doEvalExpr ge e temps memory (.Evar ___a64_sim_abi_kind CC.tuchar) = some (.Vint (1#32)) :=
     abi_value e temps memory block binding read
-  have tagFrame : ∀ v, (CC.PTree.set _t'14269 v le).get ___a64_mwr_tag__2 = le.get ___a64_mwr_tag__2 :=
+  have tagFrame : ∀ v, (CC.PTree.set _t'14193 v le).get ___a64_mwr_tag__2 = le.get ___a64_mwr_tag__2 :=
     fun v => CC.PTree.gso _ _ _ _ (by decide +kernel)
   apply internalRun_of_steps
   all_goals
@@ -135,20 +135,20 @@ theorem execute (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (block : CC.Blo
       tagFrame,tag,CC.PTree.gss,binop_type,temp_type,bool_true,bool_false,
       resultEnv,ite_true,ite_false,Bool.false_eq_true,eq_self,true_and,and_true,CC.E0,CC.Eapp,List.nil_append] <;> trivial
 
-theorem temp_frame (le : CC.TempEnv) (id : CC.Ident) (h0 : id ≠ _t'14269) (h1 : id ≠ _t'619) (h2 : id ≠ _t'618) :
+theorem temp_frame (le : CC.TempEnv) (id : CC.Ident) (h0 : id ≠ _t'14193) (h1 : id ≠ _t'615) (h2 : id ≠ _t'614) :
     (resultEnv le).get id = le.get id := by
   unfold resultEnv
-  rw [CC.PTree.gso _t'618 id _ _ (Ne.symm h2),CC.PTree.gso _t'619 id _ _ (Ne.symm h1),CC.PTree.gso _t'14269 id _ _ (Ne.symm h0)]
+  rw [CC.PTree.gso _t'614 id _ _ (Ne.symm h2),CC.PTree.gso _t'615 id _ _ (Ne.symm h1),CC.PTree.gso _t'14193 id _ _ (Ne.symm h0)]
 
 theorem values (le : CC.TempEnv) :
-    (resultEnv le).get _t'14269 = some (.Vint (1#32)) ∧
-    (resultEnv le).get _t'619 = some (.Vint (0#32)) := by
+    (resultEnv le).get _t'14193 = some (.Vint (1#32)) ∧
+    (resultEnv le).get _t'615 = some (.Vint (0#32)) := by
   constructor
   · unfold resultEnv
-    rw [CC.PTree.gso _t'618 _t'14269 _ _ (by decide +kernel),CC.PTree.gso _t'619 _t'14269 _ _ (by decide +kernel)]
+    rw [CC.PTree.gso _t'614 _t'14193 _ _ (by decide +kernel),CC.PTree.gso _t'615 _t'14193 _ _ (by decide +kernel)]
     exact CC.PTree.gss _ _ _
   · unfold resultEnv
-    rw [CC.PTree.gso _t'618 _t'619 _ _ (by decide +kernel)]
+    rw [CC.PTree.gso _t'614 _t'615 _ _ (by decide +kernel)]
     exact CC.PTree.gss _ _ _
 
 
