@@ -1,0 +1,17 @@
+Select native regions by their live SSA interface
+
+Restore the aggregate boundary co-location candidate and add optimized-body
+repartitioning. Inline the previous partition, then extract one smaller region
+using its live SSA input and output sizes. Keep ordinary extractor memory
+effects and SSA outputs, debug subprogram attachments and the one-helper layout.
+Programs without native regions retain their current representation.
+
+Design sentence (kprog/docs/design.md):
+更强的缓解办法:把目标程序切成更小的、对 verifier 可处理的 region,并在它们之间 emit
+边界 materialization。
+
+The retained typed-input diagnostic has 764 simultaneously live virtual-register
+bytes in the helper, leaving a 684-byte spill lower bound even with 80 bytes of
+physical register capacity. Semantic fixtures compare 65536 inputs at O0/O2.
+This candidate remains unlanded pending the changed-input frame measurement and
+named-request acceptance gains.
