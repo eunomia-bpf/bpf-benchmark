@@ -1,0 +1,41 @@
+{
+  "request": "post-LSEu4v",
+  "instruction": 6416,
+  "source_commit": "cdbe6c87b9c251e3b8a1bb28c0dbd1f9ce5e9617",
+  "source_line": 6798,
+  "native_label": "x86_l_1d1d:",
+  "source_excerpt": [
+    {
+      "line": 6793,
+      "text": "\t/* 0x1d17: jns    1eba <trace_security_task_prctl+0x1eba> */"
+    },
+    {
+      "line": 6794,
+      "text": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x1d17, 0x1eba, x86_l_1eba);"
+    },
+    {
+      "line": 6795,
+      "text": "x86_l_1d1d:"
+    },
+    {
+      "line": 6796,
+      "text": "\t/* 0x1d1d: mov    rcx,QWORD PTR [rax] */"
+    },
+    {
+      "line": 6797,
+      "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {"
+    },
+    {
+      "line": 6798,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);"
+    },
+    {
+      "line": 6799,
+      "text": "\t}"
+    },
+    {
+      "line": 6800,
+      "text": "x86_l_1d20:"
+    }
+  ]
+}

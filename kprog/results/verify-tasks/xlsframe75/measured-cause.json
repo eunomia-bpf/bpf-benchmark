@@ -1,0 +1,50 @@
+{
+  "request": "post-LSEu4v",
+  "app": "tracee",
+  "source_commit": "cdbe6c87b9c251e3b8a1bb28c0dbd1f9ce5e9617",
+  "verdict": "refused",
+  "processed": 719,
+  "first_refusal_instruction": 6416,
+  "reason": "R3 pointer += pointer prohibited",
+  "frame": {
+    "object": "/workspaces/kprog-raw/xlsframe74/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o",
+    "frames": {
+      ".text": {
+        "bytes": 9,
+        "rounded": 32
+      },
+      "kprobe/trusted": {
+        "bytes": 464,
+        "rounded": 480
+      }
+    },
+    "rounded_chain": 512
+  },
+  "native_pc": "0x1d1d",
+  "native_instruction": "mov rcx,QWORD PTR [rax]",
+  "source_line": 6798,
+  "blocks": [
+    {
+      "compiler_label": "LBB0_1783",
+      "start_instruction": 6403
+    }
+  ],
+  "artifact_sha256": "46f3813a4be751b42070cb561b3783c2330ca6dc4cf5a8098a374b1ccc54e364",
+  "claim": "reserved",
+  "claim_exit": 1,
+  "index_add_exit": 0,
+  "loads": 1,
+  "observed": {
+    "tag_load_instruction": 6408,
+    "tag_load_interval": "0..4294967295",
+    "tag_mask_instruction": 6410,
+    "tag_mask_interval": "0..255",
+    "tag_branch_instruction": 6412,
+    "tag_branch_value": 4,
+    "payload_register": "R9",
+    "payload_type": "map_value(config_map, off=16)",
+    "addition_base": "private stack arena + 1856",
+    "addition_instruction": 6416
+  },
+  "next_step": "Preserve the type-discriminator/payload relation at the 0x1d1d load when lowering initialized private spill lifetimes. Keep discriminator components in checker-tracked frame storage or reconstruct their proven definitions; retain frame total <=512 bytes and P semantics. Generate only post-LSEu4v, compare against this retained B and claim before one load of a different B."
+}
