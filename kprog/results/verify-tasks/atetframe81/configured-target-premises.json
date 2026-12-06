@@ -1,0 +1,95 @@
+{
+  "request": "post-JJoagQ",
+  "application": "tetragon",
+  "retained_source": "5d8324c98e049a00ae456673f9b3b2c090f46cec",
+  "verification_source": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "P_sha256": "e32c7e96a80c4e19eaa0d91d4e869a70cfec2d629060b6e36ca767c2ec274734",
+  "B_sha256": "ae2a8e0346e3add0e60210a6f2b8a7f0eb1848b21d0f9eb5d5e600efc886e22d",
+  "retained_verdict": {
+    "verdict": "refused",
+    "processed": 702715,
+    "frame_bytes": 504,
+    "first_refusal_instruction": 33804,
+    "typed_pointer_state": "33802: (07) r6 += 8                   ; R6=map_value(map=process_call_he,ks=4,vs=25632,off=152,smin=smin32=0,smax=umax=smax32=umax32=6143,var_off=(0x0; 0x1fff))",
+    "index_key": "02db8711568bb7a94774033cd11a1af869a5a3b38ea9f938c8434aaed0ee89f0",
+    "matching_loads": 1,
+    "log": "/workspaces/kprog-raw/atetframe63/results/atetframe65-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz"
+  },
+  "map": {
+    "name": "process_call_heap",
+    "map_type": 6,
+    "key_size": 4,
+    "value_size": 25632,
+    "max_entries": 1,
+    "map_flags": 0,
+    "value_offset": null
+  },
+  "relative_interval": [
+    152,
+    6299
+  ],
+  "target": {
+    "architecture": "arm64",
+    "image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "config_sha256": "29ec41dbd9a2c91e46dfd8b2fd5ad649fa0710fcafa80c67593ed406ba64e680",
+    "selected_config": [
+      "# CONFIG_IKCONFIG is not set",
+      "CONFIG_SLAB_OBJ_EXT=y",
+      "CONFIG_SMP=y",
+      "# CONFIG_ARM64_VA_BITS_39 is not set",
+      "CONFIG_ARM64_VA_BITS_48=y",
+      "# CONFIG_ARM64_VA_BITS_52 is not set",
+      "CONFIG_ARM64_VA_BITS=48",
+      "CONFIG_SLUB=y",
+      "# CONFIG_SLUB_TINY is not set",
+      "CONFIG_SLAB_MERGE_DEFAULT=y",
+      "CONFIG_SLAB_FREELIST_RANDOM=y",
+      "CONFIG_SLAB_FREELIST_HARDENED=y",
+      "CONFIG_SLAB_BUCKETS=y",
+      "# CONFIG_SLUB_STATS is not set",
+      "CONFIG_SLUB_DEBUG=y",
+      "# CONFIG_SLUB_DEBUG_ON is not set",
+      "# CONFIG_KASAN is not set"
+    ],
+    "current_spark_image_matches_retained_load": true,
+    "embedded_config": false,
+    "allocator_function_byte_matches": 12,
+    "vmlinux_equals_image": false,
+    "proof_scope": "The relevant allocation functions match exactly. Other recorded ELF sections differ; no whole-image/config equality is asserted."
+  },
+  "configured_allocator_range": {
+    "lower": "0xffff000000000000",
+    "upper": "0xffffffffc0000000",
+    "top_byte": 255,
+    "bit63": 1,
+    "premise": "Untagged 48-bit kernel allocator storage in the linear map or bounded vmalloc space, with the CPU unit and object offsets contained in the allocation."
+  },
+  "configured_predicates": {
+    "P0x2fdc_N": 1,
+    "P0x2fdc_Z": 0,
+    "P0x2fdc_C": 0,
+    "P0x2fdc_V": 0,
+    "P0x2fe0_PL": false,
+    "P0x2fe4_TBZ63_taken": false,
+    "scope": "Under the configured allocator and full-word source-origin premises only."
+  },
+  "generator_binding": {
+    "present": false,
+    "existing_map_fields": [
+      "native_symbol",
+      "value_offset",
+      "map_type",
+      "value_size"
+    ],
+    "existing_request_context_target_fields": [],
+    "required_fact": "Bind this target identity/configuration and the nonnull process_call_heap result to its full address range; retain source-relative extent across calls and unchanged spill cells."
+  },
+  "operations": {
+    "generation": 0,
+    "bsame": 0,
+    "claims": 0,
+    "loads": 0,
+    "lookup": 1
+  },
+  "retained_identity_path": "/workspaces/kprog-raw/atetframe63/results/atetframe65-001/atetframe65-001-spark-identity.json"
+}
