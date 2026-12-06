@@ -1,0 +1,7 @@
+Fuse the closed Boolean reduction into its final EAX value
+
+Follow design step 2: 受保护的 service 把忠实解释器 `I` 特化到 P,得到一份 C 源码,编成直线 eBPF,交 stock verifier 检查.
+
+Continue saved candidate 4ab8446bf6. Its B39112 maps to P0x2351 inside the four-lane reduction. The existing closed-lifetime recognizer proves Boolean publications, matched AND/OR control flow, no internal external entry, and dead RSI/RCX/RDX after TEST. Emit the folded EAX once and retain the original final TEST and native stores. Idempotence preserves the reduction result and final flags.
+
+Checks: exhaustive Boolean prefixes and mode classes; altered reduction and external-entry rejection; generated instruction selection.

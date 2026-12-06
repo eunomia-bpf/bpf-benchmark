@@ -1,0 +1,30 @@
+{
+  "source_commit": "4ab8446bf68286a1a5950e43a9122ed93528f1b6",
+  "B_sha256": "0c83f33a98132c57a3b894387157602e7584fcdf2c7001dbe24b341b54adf1de",
+  "log": "/workspaces/kprog-raw/xtetlimit102/load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "verdict": "refused",
+  "processed": 16777217,
+  "first_stop_B": 39112,
+  "frame": 504,
+  "source_instruction": {
+    "P": "0x2351",
+    "mnemonic": "mov",
+    "operands": [
+      "ecx",
+      "DWORD PTR [rsp+0x44]"
+    ],
+    "reloc_symbol": null
+  },
+  "nearest_BTF_record": {
+    "B": 39111,
+    "file": "/var/tmp/kprog-tmp/xtetlimit102/generate/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-0165763e3157f013263e5de1fa00447b5c52a141eb3aeb089c54b92d06fd01c0-n929hh2v/generated/trusted_x86.bpf.c",
+    "line": 18231,
+    "source": "\tX86_SIM_L_WRITE_REG_WIDTH(X86_RCX, (__x86_boolean_fold ^ (__x86_boolean_fold >> 1)) & 1U, X86_WIDTH_32);",
+    "rendered_line": 18230,
+    "candidate_lines": [
+      18230
+    ],
+    "P": "0x2351"
+  },
+  "BTF_lines_verified": 2552
+}
