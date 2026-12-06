@@ -9,4 +9,4 @@ Source and checker evidence: instruction-evidence.json; new verification-source-
 Raw output: /workspaces/kprog-raw/xlsframe87.
 Exact next step: Read pipeline-status.json, generate.exit, gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/gen.json, frames.log, bsame.log and summary.log. Complete only a missing step; reuse indexed verdicts. If refused, map its first B instruction to P and check the new frame and discriminator counts before the next lowering change. Restore candidate fe79f859db from the saved worktree chain when needed.
 Blockers: no landed acceptance gain.
-Background pipeline PID 233266. Expected completion around 2026-12-06T13:18Z; generation PID is in generate.pid.
+Background pipeline PID 233266. Generation PID 233268. Expected completion around 2026-12-06T13:18Z.

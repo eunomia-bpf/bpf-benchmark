@@ -27,7 +27,7 @@ Exact next step: {nextstep}
 Blockers: {'none' if state['landed'] else state['error'] or 'no landed acceptance gain'}.
 '''
  if not final:
-  text+='Background pipeline PID '+(R/'pipeline.pid').read_text().strip()+'. Expected completion around 2026-12-06T13:18Z; generation PID is in generate.pid.\n'
+  text+='Background pipeline PID '+(R/'pipeline.pid').read_text().strip()+'. Generation PID '+(R/'generate.pid').read_text().strip()+'. Expected completion around 2026-12-06T13:18Z.\n'
  (R/'result.md').write_text(text);(C/'cx'/TASK/'result.md').write_text(text)
  dest=M/'kprog/results/verify-tasks'/TASK;dest.mkdir(parents=True,exist_ok=True)
  (dest/'README.md').write_text('# Frame discriminator propagation\n\n'+text)
