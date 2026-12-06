@@ -1,0 +1,223 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+  "app": "tracee",
+  "candidate_commit": "fb54968fbceddd6d3dfb47aefdb4d3ec8d9e0237",
+  "generation_status": "error",
+  "generation_seconds": 213.6,
+  "generation_limit_KiB": 6291456,
+  "failed_command": [
+    "opt-18",
+    "-passes=function(simplifycfg),default<O2>",
+    "/var/tmp/kprog-tmp/aframe190/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4908014423e0703141aab01903b5b94a6b45e8a32dc2a810c789bc1759542df6-sq_j0ik3/generated/trusted_arm64.bpf.unoptimized.bc",
+    "-o",
+    "/var/tmp/kprog-tmp/aframe190/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4908014423e0703141aab01903b5b94a6b45e8a32dc2a810c789bc1759542df6-sq_j0ik3/generated/trusted_arm64.bpf.frontend.bc"
+  ],
+  "exit_signal": 6,
+  "diagnostic": "LLVM ERROR: out of memory; Allocation failed",
+  "optimizer_stack_functions": [
+    "llvm::PromoteMemToReg",
+    "llvm::SROAPass::run"
+  ],
+  "original_log": "/workspaces/kprog-raw/aframe190/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/generation.log",
+  "original_log_sha256": "c63526b99272463351e9bbcebf3956732fc5eb500db00adbfba5e8cef9bdd33a",
+  "candidate_B_exists": false,
+  "pipeline_done": "complete",
+  "pipeline_records": {
+    "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r": {
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+      "post": "post-HZ4h1r",
+      "app": "tracee",
+      "source_commit": "fb54968fbceddd6d3dfb47aefdb4d3ec8d9e0237",
+      "verify_commit": "fb54968fbceddd6d3dfb47aefdb4d3ec8d9e0237",
+      "generation": "/workspaces/kprog-raw/aframe190/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/gen.json",
+      "status": "generation-error",
+      "error": "Traceback (most recent call last):\n  File \"/var/tmp/kprog-worktrees/kprog-aframe190/kprog/trusted_service.py\", line 425, in cached_post\n    adapter(arch).specialize(native, entry, context, generated, linker)\n  File \"/var/tmp/kprog-worktrees/kprog-aframe190/kprog/arm64/trusted_specializer.py\", line 95, in specialize\n    run(frontend_command)\n  File \"/var/tmp/kprog-worktrees/kprog-aframe190/kprog/arm64/trusted_specializer.py\", line 67, in run\n    result.check_returncode()\n  File \"/usr/lib/python3.12/subprocess.py\", line 502, in check_returncode\n    raise CalledProcessError(self.returncode, self.args, self.stdout,\nsubprocess.CalledProcessError: Command '['opt-18', '-passes=function(simplifycfg),default<O2>', '/var/tmp/kprog-tmp/aframe190/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4908014423e0703141aab01903b5b94a6b45e8a32dc2a810c789bc1759542df6-sq_j0ik3/generated/trusted_arm64.bpf.unoptimized.bc', '-o', '/var/tmp/kprog-tmp/aframe190/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4908014423e0703141aab01903b5b94a6b45e8a32dc2a810c789bc1759542df6-sq_j0ik3/generated/trusted_arm64.bpf.frontend.bc']' died with <Signals.SIGABRT: 6>.\n\ncommands.jsonl:\n{\"command\": [\"/var/tmp/kprog-worktrees/kprog-aframe190/.cache/qemu-arm64-root/usr/local/bin/native-link\", \"--input\", \"/var/tmp/kprog-tmp/aframe190/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4908014423e0703141aab01903b5b94a6b45e8a32dc2a810c789bc1759542df6-sq_j0ik3/generated/request.native.o\", \"--symbol\", \"trace_security_mmap_file\", \"--mode\", \"proof\", \"--preserve-entry-abi\", \"--output\", \"/var/tmp/kprog-tmp/aframe190/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4908014423e0703141aab01903b5b94a6b45e8a32dc2a810c789bc1759542df6-sq_j0ik3/generated/trusted_arm64.proof.o\"], \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"native-link: arm64 entry=trace_security_mmap_file (25516 bytes), 1 reachable symbol(s) total\\n  - trace_security_mmap_fi"
+    }
+  },
+  "pipeline_jobs": [],
+  "prior_process_snapshot": {
+    "generate": {
+      "pid": 171778,
+      "present": false
+    },
+    "pipeline": {
+      "pid": 175883,
+      "present": false
+    },
+    "server": {
+      "pid": 172708,
+      "present": true,
+      "cmdline": "python3 /workspaces/kprog-raw/aframe190/server.py "
+    }
+  },
+  "snapshot_UTC": "2026-12-06T12:18:24.700832+00:00",
+  "retained_B": {
+    "source_commit": "aa16b20cc85dd01d59865685080d5d5ba25441ab",
+    "B": "/workspaces/kprog-raw/aframe180/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.bpf.o",
+    "B_sha256": "4001f1400273f075ba621fb5b25e38e673c7cecfbfaf6b707d026f76e78f24f9",
+    "native_sha256": "d38c25de9007bae473811108e4ee6426164fa4bf251d34d1b01827925850ff0f",
+    "retained_verdict": "refused",
+    "processed": 16777217,
+    "stop_B": 22095
+  },
+  "native_region": [
+    {
+      "P": "0x381c",
+      "mnemonic": "and",
+      "operands": [
+        "w13",
+        "w8",
+        "#0xfff"
+      ]
+    },
+    {
+      "P": "0x3820",
+      "mnemonic": "subs",
+      "operands": [
+        "w8",
+        "w25",
+        "w13"
+      ]
+    },
+    {
+      "P": "0x3824",
+      "mnemonic": "b.cc",
+      "operands": [
+        "4a64 <trace_security_mmap_file+0x4a64>"
+      ]
+    },
+    {
+      "P": "0x3828",
+      "mnemonic": "cbz",
+      "operands": [
+        "w13",
+        "49d8 <trace_security_mmap_file+0x49d8>"
+      ]
+    },
+    {
+      "P": "0x382c",
+      "mnemonic": "and",
+      "operands": [
+        "w15",
+        "w8",
+        "#0x3fff"
+      ]
+    },
+    {
+      "P": "0x3830",
+      "mnemonic": "ldr",
+      "operands": [
+        "x8",
+        "[sp, #32]"
+      ]
+    },
+    {
+      "P": "0x3834",
+      "mnemonic": "add",
+      "operands": [
+        "x8",
+        "x8",
+        "x15"
+      ]
+    },
+    {
+      "P": "0x3838",
+      "mnemonic": "tbz",
+      "operands": [
+        "x14",
+        "#63",
+        "45ec <trace_security_mmap_file+0x45ec>"
+      ]
+    },
+    {
+      "P": "0x383c",
+      "mnemonic": "mov",
+      "operands": [
+        "x16",
+        "xzr"
+      ]
+    },
+    {
+      "P": "0x3840",
+      "mnemonic": "sub",
+      "operands": [
+        "w15",
+        "w13",
+        "#0x1"
+      ]
+    },
+    {
+      "P": "0x3844",
+      "mnemonic": "cmp",
+      "operands": [
+        "x15",
+        "x16"
+      ]
+    },
+    {
+      "P": "0x3848",
+      "mnemonic": "b.eq",
+      "operands": [
+        "39bc <trace_security_mmap_file+0x39bc>"
+      ]
+    },
+    {
+      "P": "0x384c",
+      "mnemonic": "add",
+      "operands": [
+        "x17",
+        "x16",
+        "#0x1"
+      ]
+    },
+    {
+      "P": "0x3850",
+      "mnemonic": "ldrb",
+      "operands": [
+        "w18",
+        "[x14, x16]"
+      ]
+    },
+    {
+      "P": "0x3854",
+      "mnemonic": "tst",
+      "operands": [
+        "w18",
+        "#0xff"
+      ]
+    },
+    {
+      "P": "0x3858",
+      "mnemonic": "strb",
+      "operands": [
+        "w18",
+        "[x8, x16]"
+      ]
+    },
+    {
+      "P": "0x385c",
+      "mnemonic": "mov",
+      "operands": [
+        "x16",
+        "x17"
+      ]
+    },
+    {
+      "P": "0x3860",
+      "mnemonic": "b.ne",
+      "operands": [
+        "3844 <trace_security_mmap_file+0x3844>"
+      ]
+    },
+    {
+      "P": "0x3864",
+      "mnemonic": "mov",
+      "operands": [
+        "w13",
+        "w17"
+      ]
+    }
+  ],
+  "measured_boundary": "No optimized frontend bitcode or candidate bytecode was retained; no bytecode comparison, claim or stock-checker load was reached.",
+  "next_step": "Restore fb54968fbceddd6d3dfb47aefdb4d3ec8d9e0237 onto current master in a new task worktree. Reduce simulator-state PHI construction at SROA for the P0x3844-P0x3860 copy lowering while preserving its native interval and both exits, then generate once under the existing 6 GiB limit. If generation succeeds, compare executable B with bsame.py and use vindex claim before the first load."
+}
