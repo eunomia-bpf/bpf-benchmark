@@ -1,0 +1,8 @@
+In file included from /workspaces/kprog-raw/xtetlimit127/word_cases.c:61:
+/workspaces/kprog-raw/xtetlimit127/word_cases.c: In function ‘main’:
+/workspaces/kprog-raw/xtetlimit127/word_handler.h:9:44: warning: variable ‘__x86_mv_write’ set but not used [-Wunused-but-set-variable]
+    9 |                 struct x86_sim_stack_value __x86_mv_write = {0};         \
+      |                                            ^~~~~~~~~~~~~~
+/workspaces/kprog-raw/xtetlimit127/word_cases.c:69:4: note: in expansion of macro ‘X86_SIM_L_EXEC_MOV_LOAD’
+   69 |    X86_SIM_L_EXEC_MOV_LOAD(X86_OP_MOV_LOAD,destination,0,X86_WIDTH_32,0,8);
+      |    ^~~~~~~~~~~~~~~~~~~~~~~
