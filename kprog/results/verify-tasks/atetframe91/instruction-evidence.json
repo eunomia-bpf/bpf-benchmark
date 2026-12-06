@@ -1,0 +1,91 @@
+{
+  "B": 245470,
+  "source": {
+    "B": 245365,
+    "file": "/var/tmp/kprog-tmp/atetframe88/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-d28036a352017202456a7635af9b5c6083aaf5d43398e2c66d347d3c1bbd7025-kox5dwbq/generated/trusted_arm64.bpf.c",
+    "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+    "line": 17984,
+    "column": 2
+  },
+  "near": [],
+  "instructions": [
+    {
+      "B": 245467,
+      "opcode": 6,
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "immediate": 20812
+    },
+    {
+      "B": 245468,
+      "opcode": 24,
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 245469,
+      "opcode": 0,
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 245470,
+      "opcode": 121,
+      "dst": 1,
+      "src": 1,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 245471,
+      "opcode": 115,
+      "dst": 2,
+      "src": 1,
+      "offset": 16,
+      "immediate": 0
+    },
+    {
+      "B": 245472,
+      "opcode": 180,
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 245473,
+      "opcode": 188,
+      "dst": 2,
+      "src": 1,
+      "offset": 0,
+      "immediate": 0
+    }
+  ],
+  "P": "0x1900",
+  "P_operation": "bl 0 <bpf_map_lookup_elem>",
+  "mapping_basis": "Same native proof bytes and identical BTF source-line/column window 17800..18100 as retained baseline; atetframe85 reconstructed line 17984 matches its BTF text and maps to P0x1900.",
+  "baseline_mapping_path": "/workspaces/kprog-raw/atetframe85/generated-line-map.json",
+  "btf_matching_window_rows": 9,
+  "native_proof_sha256": "e32c7e96a80c4e19eaa0d91d4e869a70cfec2d629060b6e36ca767c2ec274734",
+  "verdict": "refused",
+  "processed": 16777217,
+  "limit": 16777216,
+  "reported_stack_bytes": 504,
+  "max_states_per_insn": 23,
+  "total_states": 840753,
+  "peak_states": 873565,
+  "P_function": "0000000000001518 <filter_char_buf_equal>:",
+  "native_window": [
+    "    18f4:      \tadrp\tx0, 0x1000 <filter_64ty_selector_val+0x2ec>",
+    "    18f8:      \tldr\tx0, [x0]",
+    "    18fc:      \tadd\tx1, sp, #0xc",
+    "    1900:      \tbl\t0x1900 <filter_char_buf_equal+0x3e8>",
+    "    1904:      \tcbz\tx0, 0x153c <filter_char_buf_equal+0x24>",
+    "    1908:      \tmov\tx1, x19"
+  ]
+}
