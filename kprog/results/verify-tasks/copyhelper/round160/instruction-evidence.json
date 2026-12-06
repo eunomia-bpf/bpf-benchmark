@@ -1,0 +1,416 @@
+{
+  "task": "copyhelper160",
+  "retained_B_source_commit": "18be9cc8cabc75d331c0df8ed4b38f0cde0ede8b",
+  "retained_B_sha256": "0eb2322d4a4926e7d12e3b13275ad512558ea6f072058f6070f84e7168fc8d4d",
+  "native_sha256": "d90409d5dcaff6d620735f731aa678997d57880dd5c5e332424c0c1f30e8a97b",
+  "retained_verdict": "refused",
+  "retained_processed": 9963730,
+  "retained_first_refusal_B": 17255,
+  "retained_first_refusal_P": "0x1252",
+  "retained_frame_bytes": 496,
+  "candidate_base_commit": "38db0a88f501c1987adb7669f0ba774a2683d770",
+  "candidate_content": {
+    "kprog/verifier_shaping.py": "270f4c2e4299b1c5a7b7a672ce1b07815fff6445850762c966e956cfe9e37ef8",
+    "kprog/x86/micro-prog/generate_micro_sim_proofs.py": "5d9c051b1ccd7af6120688a02dd0d543dc9afc04443a52e9502daa7202d0052c"
+  },
+  "checks": {
+    "native_fragment_cases": 8427529,
+    "fragments_per_case": 2,
+    "range_counterexamples": 1
+  },
+  "fragments": [
+    {
+      "source": "/workspaces/kprog-raw/copyhelper159/native-instructions.json",
+      "source_sha256": "a4dde7a49635509de378fea65d97274d7097dc02343c44be4705d4fafbae2a3d",
+      "instructions": [
+        {
+          "pc": "0xf38",
+          "op": "xor",
+          "args": [
+            "esi",
+            "esi"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf3a",
+          "op": "mov",
+          "args": [
+            "ecx",
+            "ebp"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf3c",
+          "op": "mov",
+          "args": [
+            "eax",
+            "r13d"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf3f",
+          "op": "sub",
+          "args": [
+            "ecx",
+            "r13d"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf42",
+          "op": "mov",
+          "args": [
+            "edi",
+            "0x0"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf47",
+          "op": "cmovb",
+          "args": [
+            "ecx",
+            "edi"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf4a",
+          "op": "setb",
+          "args": [
+            "dil"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf4e",
+          "op": "ja",
+          "args": [
+            "f52 <generic_retkprobe_event+0xf52>"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf50",
+          "op": "mov",
+          "args": [
+            "eax",
+            "ebp"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf52",
+          "op": "sub",
+          "args": [
+            "r15",
+            "r12"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf55",
+          "op": "mov",
+          "args": [
+            "sil",
+            "dil"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf58",
+          "op": "add",
+          "args": [
+            "esi",
+            "eax"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf5a",
+          "op": "mov",
+          "args": [
+            "edi",
+            "r13d"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf5d",
+          "op": "sub",
+          "args": [
+            "edi",
+            "esi"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf5f",
+          "op": "mov",
+          "args": [
+            "DWORD PTR [rsp+0x68]",
+            "edi"
+          ],
+          "symbol": null
+        },
+        {
+          "pc": "0xf63",
+          "op": "sub",
+          "args": [
+            "r15",
+            "rsi"
+          ],
+          "symbol": null
+        }
+      ]
+    },
+    {
+      "source": "/workspaces/kprog-raw/copyhelper159/native-functions.json",
+      "source_sha256": "0a5dee5c99912110e2630e03668a30f7c104d3820877d1de99a429d7b9af30fb",
+      "instructions": [
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b46",
+          "op": "sub",
+          "args": [
+            "r8",
+            "rdi"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b49",
+          "op": "mov",
+          "args": [
+            "ebp",
+            "DWORD PTR [rbx+0x38]"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b4c",
+          "op": "xor",
+          "args": [
+            "eax",
+            "eax"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b4e",
+          "op": "xor",
+          "args": [
+            "r9d",
+            "r9d"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b51",
+          "op": "mov",
+          "args": [
+            "esi",
+            "r15d"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b54",
+          "op": "mov",
+          "args": [
+            "ecx",
+            "ebp"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b56",
+          "op": "sub",
+          "args": [
+            "esi",
+            "ebp"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b58",
+          "op": "cmovb",
+          "args": [
+            "esi",
+            "eax"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b5b",
+          "op": "setb",
+          "args": [
+            "al"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b5e",
+          "op": "ja",
+          "args": [
+            "4b63 <cwd_read_v61+0x20c>"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b60",
+          "op": "mov",
+          "args": [
+            "ecx",
+            "r15d"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b63",
+          "op": "mov",
+          "args": [
+            "r9b",
+            "al"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b66",
+          "op": "add",
+          "args": [
+            "r9d",
+            "ecx"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b69",
+          "op": "mov",
+          "args": [
+            "eax",
+            "ebp"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b6b",
+          "op": "sub",
+          "args": [
+            "eax",
+            "r9d"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b6e",
+          "op": "mov",
+          "args": [
+            "DWORD PTR [rbx+0x38]",
+            "eax"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b71",
+          "op": "mov",
+          "args": [
+            "eax",
+            "0x1"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b76",
+          "op": "sub",
+          "args": [
+            "r8",
+            "r9"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b79",
+          "op": "jb",
+          "args": [
+            "4c0d <cwd_read_v61+0x2b6>"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b7f",
+          "op": "cmp",
+          "args": [
+            "r8",
+            "0xfff"
+          ],
+          "symbol": null
+        },
+        {
+          "function": "native_link_sub_4957",
+          "pc": "0x4b86",
+          "op": "ja",
+          "args": [
+            "4c0d <cwd_read_v61+0x2b6>"
+          ],
+          "symbol": null
+        }
+      ]
+    }
+  ],
+  "test_source_sha256": "e4cee48fc89bc32acc27f41692d890a5f0887e51b3487a809018a1c88df0ccf9",
+  "proof_boundary": {
+    "cursor_reload": {
+      "P": "0x10b0",
+      "private_slot": -200,
+      "BTF_record_B": 9683,
+      "raw_scalar_selected": false
+    },
+    "length_reload": {
+      "P": "0x10c4",
+      "private_slot": -192,
+      "BTF_record_B": 9753,
+      "raw_scalar_selected": false
+    },
+    "callback_call": "0x1089",
+    "callback_preserves_eight_bytes": {
+      "0x10b0": false,
+      "0x10c4": false
+    },
+    "current_affine_origin_P": [
+      "0x22c2"
+    ],
+    "required_relation": "cursor - buffer_base == zext_u32(remaining), 0 <= remaining <= 4096",
+    "insufficient_relation_counterexample": {
+      "cursor_displacement": 4294971382,
+      "remaining": 4086,
+      "name": 0,
+      "reason": "Equal low 32 bits do not imply equal 64-bit displacement; native range branch is reached."
+    }
+  },
+  "scope": "Exact arithmetic-fragment cases cover both native update computations; initialization, aliasing, helper effects, and all-path callback preservation still need a static proof before rematerialization. This is no new whole-program verdict.",
+  "generation_count": 0,
+  "load_count": 0
+}
