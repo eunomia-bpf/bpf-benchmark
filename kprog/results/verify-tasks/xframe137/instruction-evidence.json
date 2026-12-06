@@ -1,0 +1,28 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "8664eae1958bc504b72c4ed2f90e4a60e13d82d4",
+  "verdict": "refused",
+  "processed": 16777217,
+  "first_refusal_B": 66042,
+  "preceding_exact_BTF_record": 65898,
+  "P": "0x1563",
+  "native_operation": "bpf_map_lookup_elem",
+  "frame_bytes": [
+    456,
+    0
+  ],
+  "rounded_chain": 480,
+  "retained_log": "/workspaces/kprog-raw/xframe136/verdicts/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz",
+  "visits_source": "/workspaces/kprog-raw/xframe136/diagnostic-summary.json",
+  "measured_sites": [
+    {
+      "P": "0x1553",
+      "visits": 1772776
+    },
+    {
+      "P": "0x1563",
+      "visits": 2100574
+    }
+  ],
+  "transformation": "For statically proved aligned native SP origins, write exactly the below-SP arena word prefix directly at map-lookup calls; preserve the original helper call, register clobbers and metadata retirement."
+}
