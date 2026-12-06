@@ -110,7 +110,7 @@ theorem read_scalar_corresponds {m memory : CC.Mem} {entry : Arm64Producer.Heade
     i bits observed represented]
   exact read_scalar storage addresses i bits k word tag
 
-/-- Ordinary MOVK reaches the actual writer in 106 transitions from its
+/-- Ordinary MOVK reaches the actual writer in 108 transitions from its
 branch, including the genuine scalar DST read and unchanged read memory. -/
 theorem scalar_writer_call_word_bound (world : CC.CGenv) (readerBlock writerBlock : CC.Block)
     (readerBinding : CC.Genv.findSymbol world.genv_genv Arm64Program._kprog_arm64_program_read = some readerBlock ∧
@@ -131,7 +131,7 @@ theorem scalar_writer_call_word_bound (world : CC.CGenv) (readerBlock writerBloc
     (hwidth : le.get Arm64Program.___a64_l_width = some (Arm64RegisterWrite.width narrow))
     (word : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock i) 0 = some (.Vlong bits))
     (tag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint 0)) :
-    InternalRun world 106
+    InternalRun world 108
       (.State Arm64Nop.handler Arm64MovImmediate.Dispatch.Keep.branch
         Arm64MovImmediate.Dispatch.continuation e le memory)
       (.Callstate (.Internal Arm64RegisterWrite.procedure)
@@ -164,7 +164,7 @@ theorem scalar_writer_call_bound (world : CC.CGenv) (readerBlock writerBlock : C
     (hwidth : le.get Arm64Program.___a64_l_width = some (Arm64RegisterWrite.width narrow))
     (word : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock i) 0 = some (.Vlong bits))
     (tag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint 0)) :
-    InternalRun world 106
+    InternalRun world 108
       (.State Arm64Nop.handler Arm64MovImmediate.Dispatch.Keep.branch
         Arm64MovImmediate.Dispatch.continuation e le memory)
       (.Callstate (.Internal Arm64RegisterWrite.procedure)
@@ -187,7 +187,7 @@ theorem scalar_writer_call {m memory : CC.Mem} {entry : Arm64Producer.HeaderLoca
     (hwidth : le.get Arm64Program.___a64_l_width = some (Arm64RegisterWrite.width narrow))
     (word : CC.Mem.load .Mint64 memory ((storage.tables false).cellBlock i) 0 = some (.Vlong bits))
     (tag : CC.Mem.load .Mint8unsigned memory ((storage.tables true).cellBlock i) 0 = some (.Vint 0)) :
-    InternalRun Arm64NumericProgram.ge 106
+    InternalRun Arm64NumericProgram.ge 108
       (.State Arm64Nop.handler Arm64MovImmediate.Dispatch.Keep.branch
         Arm64MovImmediate.Dispatch.continuation e le memory)
       (.Callstate (.Internal Arm64RegisterWrite.procedure)
