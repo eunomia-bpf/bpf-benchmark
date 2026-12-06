@@ -22,8 +22,8 @@ private theorem pointer_value (e : CC.Env) (memory : CC.Mem) (table cell : CC.Bl
   exact slot
 private theorem tag_value (e : CC.Env) (memory : CC.Mem) (cell : CC.Block)
     (stored : CC.Mem.load .Mint8unsigned memory cell 0 = some (CC.Val.Vint 1))
-    (le : CC.TempEnv) (read : le.get _t'14005 = some (CC.Val.Vptr cell 0)) :
-    CC.doEvalExpr ge e le memory (.Ederef (.Etempvar _t'14005 (CC.tptr CC.tuchar)) CC.tuchar) = some (CC.Val.Vint 1) := by
+    (le : CC.TempEnv) (read : le.get _t'13929 = some (CC.Val.Vptr cell 0)) :
+    CC.doEvalExpr ge e le memory (.Ederef (.Etempvar _t'13929 (CC.tptr CC.tuchar)) CC.tuchar) = some (CC.Val.Vint 1) := by
   simp only [CC.doEvalExpr,read]
   exact stored
 private theorem xdp_value (e : CC.Env) (memory : CC.Mem) (block : CC.Block)
@@ -88,10 +88,10 @@ private theorem bools (memory : CC.Mem) :
 table and sets the read-fault result to 0. -/
 noncomputable def resultEnv (cell : CC.Block) (le : CC.TempEnv) : CC.TempEnv :=
   let a := le.set ___a64_fault_result__3 (.Vint (CC.Integers.Int.repr 0))
-  let b := (a.set ___a64_l_reg__133 (.Vlong 19)).set _t'14005 (.Vptr cell 0)
-  let c := ((b.set _t'14006 (.Vint 1)).set _t'942 (.Vint 1)).set _t'942 (.Vint 1)
-  let d := (((c.set ___a64_fault_tag__3 (.Vint 1)).set _t'961 (.Vint 1)).set _t'962 (.Vint 1)).set _t'14000 (.Vint 1)
-  let f := ((d.set _t'964 (.Vint (CC.Integers.Int.repr 1))).set _t'965 (.Vint 1)).set _t'963 (.Vint 0)
+  let b := (a.set ___a64_l_reg__133 (.Vlong 19)).set _t'13929 (.Vptr cell 0)
+  let c := ((b.set _t'13930 (.Vint 1)).set _t'934 (.Vint 1)).set _t'934 (.Vint 1)
+  let d := (((c.set ___a64_fault_tag__3 (.Vint 1)).set _t'953 (.Vint 1)).set _t'954 (.Vint 1)).set _t'13924 (.Vint 1)
+  let f := ((d.set _t'956 (.Vint (CC.Integers.Int.repr 1))).set _t'957 (.Vint 1)).set _t'955 (.Vint 0)
   f.set ___a64_pm_fault__1 (.Vint (CC.Integers.Int.repr 0))
 
 theorem run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (table cell xdp : CC.Block) (k : CC.Cont)
@@ -124,8 +124,8 @@ theorem run (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem) (table cell xdp : C
           Lean.Elab.Tactic.evalTactic (← `(tactic| trivial))
           Lean.Elab.Tactic.evalTactic (← `(tactic| apply CC.doStep_sound))
           Lean.Elab.Tactic.evalTactic (← `(tactic|
-            simp (config := {decide := true}) only [Arm64CiliumCallerConfigLdpOverlap.fault,s_trusted_arm64_arm64_sim_xdp_862,s_trusted_arm64_arm64_sim_xdp_865,
-              s_trusted_arm64_arm64_sim_xdp_866,s_trusted_arm64_arm64_sim_xdp_867,
+            simp (config := {decide := true}) only [Arm64CiliumCallerConfigLdpOverlap.fault,s_trusted_arm64_arm64_sim_xdp_874,s_trusted_arm64_arm64_sim_xdp_877,
+              s_trusted_arm64_arm64_sim_xdp_878,s_trusted_arm64_arm64_sim_xdp_879,
               CC.doStep,CC.typeof,$(Lean.mkIdent `eq6):term,const_int,neq4,neq7,eq1,not_one,reg_value,eq_value,lt_value,temp_value,cast_byte,cast_uint,cast_tag,tagExpr,
               $(Lean.mkIdent `load):term,
               (bools $(Lean.mkIdent `memory)).1,(bools $(Lean.mkIdent `memory)).2.1,(bools $(Lean.mkIdent `memory)).2.2.1,(bools $(Lean.mkIdent `memory)).2.2.2,
