@@ -1,0 +1,9 @@
+/workspaces/kprog-raw/copyhelper221/semantic-check.c:13:13: warning: ‘bpf_iter_num_destroy’ defined but not used [-Wunused-function]
+   13 | static void bpf_iter_num_destroy(struct bpf_iter_num*i){(void)i;}
+      |             ^~~~~~~~~~~~~~~~~~~~
+/workspaces/kprog-raw/copyhelper221/semantic-check.c:12:13: warning: ‘bpf_iter_num_next’ defined but not used [-Wunused-function]
+   12 | static int *bpf_iter_num_next(struct bpf_iter_num *i){return ++i->at<i->end?&i->at:0;}
+      |             ^~~~~~~~~~~~~~~~~
+/workspaces/kprog-raw/copyhelper221/semantic-check.c:11:12: warning: ‘bpf_iter_num_new’ defined but not used [-Wunused-function]
+   11 | static int bpf_iter_num_new(struct bpf_iter_num *i,int a,int b){i->at=a-1;i->end=b;return 0;}
+      |            ^~~~~~~~~~~~~~~~

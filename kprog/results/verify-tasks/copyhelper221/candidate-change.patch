@@ -1,0 +1,17 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 59a07f10cd..174e527a9a 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -7266,8 +7266,11 @@ def append_x86_native_counter_copy(lines, copy, *, isa, source_interval=None):
+     bound = isa.reg_info(w[5].operands[1])[0]
+     source = isa.parse_mem_terms(w[1].operands[1])[0]
+     name = f'__x86_native_copy_{w[0].addr:x}'
++    # The cursor/count proof bounds this scalar induction below 2**23.
++    # Its u32 representation retains every native value, including the exit.
++    counter_type = '__u32' if source_interval is not None else '__u64'
+     lines.extend(['#if defined(__bpf__) || defined(__BPF__)', '\t{',
+-        f'\t\t__u64 {name} = X86_SIM_L_READ_REG({counter});'])
++        f'\t\t{counter_type} {name} = X86_SIM_L_READ_REG({counter});'])
+     if source_interval is None:
+         # The entry guard proves a zero counter and an invariant count in
+         # [8, mask]. One scalar position describes each of the original

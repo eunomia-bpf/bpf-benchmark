@@ -1,0 +1,116 @@
+{
+  "commit": "e49923a5e0",
+  "request": "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp",
+  "verdict": "refused",
+  "B": 109421,
+  "processed": 16777217,
+  "stack": "496+0",
+  "rounded_chain": 512,
+  "most_visited": [
+    [
+      12552,
+      216
+    ],
+    [
+      12553,
+      216
+    ],
+    [
+      12554,
+      216
+    ],
+    [
+      12555,
+      216
+    ],
+    [
+      12556,
+      216
+    ],
+    [
+      12557,
+      216
+    ],
+    [
+      12558,
+      216
+    ],
+    [
+      12559,
+      216
+    ],
+    [
+      12560,
+      216
+    ],
+    [
+      12561,
+      216
+    ],
+    [
+      12975,
+      216
+    ],
+    [
+      12976,
+      216
+    ],
+    [
+      12977,
+      216
+    ],
+    [
+      12978,
+      216
+    ],
+    [
+      12981,
+      216
+    ],
+    [
+      12982,
+      216
+    ]
+  ],
+  "mapping": [
+    {
+      "B": 12547,
+      "file": "/var/tmp/kprog-tmp/copyhelper220/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-425d50480af0ef66aa91dc5ff1536267988cc01a556846a4b970a8cb34a2bd53-vogl8tec/generated/trusted_x86.bpf.c",
+      "source_line": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RSI, __x86_native_copy_1135 + 8ULL, X86_WIDTH_64);",
+      "C_line": 11947,
+      "query_B": 12552,
+      "P": "0x1135",
+      "native_context": "native qword-copy loop, final RSI = scalar byte counter + 8"
+    },
+    {
+      "B": 12559,
+      "file": "/var/tmp/kprog-worktrees/kprog-copyhelper220/kprog/x86/../formal/generated/x86_mem_access.h",
+      "source_line": "        asm volatile(\"%0 = *(u64 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+      "C_line": 59,
+      "query_B": 12560,
+      "P": "0x1135",
+      "native_context": "native qword-copy loop, final RSI = scalar byte counter + 8"
+    },
+    {
+      "B": 109405,
+      "file": "/var/tmp/kprog-tmp/copyhelper220/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-425d50480af0ef66aa91dc5ff1536267988cc01a556846a4b970a8cb34a2bd53-vogl8tec/generated/trusted_x86.bpf.c",
+      "source_line": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+      "C_line": 56612,
+      "query_B": 109411,
+      "P": "0x42cd",
+      "native_context": "0x42cd: call; bpf_probe_read_user; matching emitted statement at C56612 and unchanged adjacent native instruction label in candidate source"
+    },
+    {
+      "B": 109405,
+      "file": "/var/tmp/kprog-tmp/copyhelper220/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-425d50480af0ef66aa91dc5ff1536267988cc01a556846a4b970a8cb34a2bd53-vogl8tec/generated/trusted_x86.bpf.c",
+      "source_line": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+      "C_line": 56612,
+      "query_B": 109421,
+      "P": "0x42cd",
+      "native_context": "0x42cd: call; bpf_probe_read_user; matching emitted statement at C56612 and unchanged adjacent native instruction label in candidate source"
+    }
+  ],
+  "P": "0x42cd",
+  "most_visited_loop": "0x1135",
+  "most_visited_retained_instruction_count": 216
+}

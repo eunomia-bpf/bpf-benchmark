@@ -1,0 +1,117 @@
+{
+  "loop": "0x1135",
+  "mask": 4095,
+  "native_context": [
+    {
+      "P": "0x1120",
+      "mnemonic": "xor",
+      "operands": [
+        "ecx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x1122",
+      "mnemonic": "cmp",
+      "operands": [
+        "r12d",
+        "0x8"
+      ]
+    },
+    {
+      "P": "0x1126",
+      "mnemonic": "mov",
+      "operands": [
+        "r8",
+        "QWORD PTR [rsp+0x90]"
+      ]
+    },
+    {
+      "P": "0x112e",
+      "mnemonic": "jb",
+      "operands": [
+        "114d <generic_retkprobe_event+0x114d>"
+      ]
+    },
+    {
+      "P": "0x1130",
+      "mnemonic": "mov",
+      "operands": [
+        "edx",
+        "r12d"
+      ]
+    },
+    {
+      "P": "0x1133",
+      "mnemonic": "xor",
+      "operands": [
+        "ecx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x1135",
+      "mnemonic": "mov",
+      "operands": [
+        "rsi",
+        "rcx"
+      ]
+    },
+    {
+      "P": "0x1138",
+      "mnemonic": "mov",
+      "operands": [
+        "rcx",
+        "QWORD PTR [r15+rcx*1]"
+      ]
+    },
+    {
+      "P": "0x113c",
+      "mnemonic": "mov",
+      "operands": [
+        "QWORD PTR [rdi+rsi*1]",
+        "rcx"
+      ]
+    },
+    {
+      "P": "0x1140",
+      "mnemonic": "lea",
+      "operands": [
+        "rcx",
+        "[rsi+0x8]"
+      ]
+    },
+    {
+      "P": "0x1144",
+      "mnemonic": "add",
+      "operands": [
+        "rsi",
+        "0x10"
+      ]
+    },
+    {
+      "P": "0x1148",
+      "mnemonic": "cmp",
+      "operands": [
+        "rsi",
+        "rdx"
+      ]
+    },
+    {
+      "P": "0x114b",
+      "mnemonic": "jbe",
+      "operands": [
+        "1135 <generic_retkprobe_event+0x1135>"
+      ]
+    },
+    {
+      "P": "0x114d",
+      "mnemonic": "test",
+      "operands": [
+        "al",
+        "0x4"
+      ]
+    }
+  ],
+  "identity": "The existing cursor/count entry proof sets counter=0 and 8<=count<2**23. Every induction value and final value is below 2**23, so u32 equals u64; defined native arithmetic flags are still produced by the decoded final comparison."
+}
