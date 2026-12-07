@@ -1,0 +1,22 @@
+{
+  "errors": [
+    {
+      "line": 7340783,
+      "text": "LLVM ERROR: out of memory"
+    },
+    {
+      "line": 7340785,
+      "text": "PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace."
+    }
+  ],
+  "tail": [
+    "27 libLLVM.so.18.1 0x000070dd0c1646b9 llvm::MachineFunctionPass::runOnFunction(llvm::Function&) + 809",
+    "28 libLLVM.so.18.1 0x000070dd0bed9772 llvm::FPPassManager::runOnFunction(llvm::Function&) + 738",
+    "29 libLLVM.so.18.1 0x000070dd0bedf2f4 llvm::FPPassManager::runOnModule(llvm::Module&) + 68",
+    "30 libLLVM.so.18.1 0x000070dd0bed9e9f llvm::legacy::PassManagerImpl::run(llvm::Module&) + 1071",
+    "31 llc-18          0x00005ee9524fb27f main + 8543",
+    "32 libc.so.6       0x000070dd0ab761ca",
+    "33 libc.so.6       0x000070dd0ab7628b __libc_start_main + 139",
+    "34 llc-18          0x00005ee9524f5d95 _start + 37"
+  ]
+}

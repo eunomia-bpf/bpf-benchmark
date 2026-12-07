@@ -1,0 +1,301 @@
+{
+  "request": "post-5VMIVk",
+  "source_commit": "c96183ea7abe6b8e50d0ff35a8541e09b33c5839",
+  "input_allocas": 1369,
+  "classification": "frame indices >=1369 added after the retained LLVM allocations; inferred backend spill objects",
+  "spill_count": 100,
+  "spill_bytes": 708,
+  "largest_objects": [
+    {
+      "id": 1349,
+      "bytes": 248,
+      "alignment": 8,
+      "range": {
+        "id": 1349,
+        "first_instruction": 272,
+        "last_instruction": 3218892,
+        "first_log_line": 10862,
+        "last_log_line": 7343131,
+        "first_block": "bb.0 (%ir-block.1)",
+        "last_block": "bb.405458 (%ir-block.1402846)",
+        "references": 26234,
+        "first_operation": "STD killed $r1, %stack.1349, 240",
+        "last_operation": "$r1 = LDD %stack.1349, 0"
+      }
+    },
+    {
+      "id": 1350,
+      "bytes": 248,
+      "alignment": 8,
+      "range": {
+        "id": 1350,
+        "first_instruction": 334,
+        "last_instruction": 3218891,
+        "first_log_line": 10924,
+        "last_log_line": 7343124,
+        "first_block": "bb.0 (%ir-block.1)",
+        "last_block": "bb.405458 (%ir-block.1402846)",
+        "references": 20772,
+        "first_operation": "STD killed $r1, %stack.1350, 240",
+        "last_operation": "$r1 = LDD %stack.1350, 0"
+      }
+    },
+    {
+      "id": 1278,
+      "bytes": 216,
+      "alignment": 8,
+      "range": {
+        "id": 1278,
+        "first_instruction": 143,
+        "last_instruction": 169,
+        "first_log_line": 10733,
+        "last_log_line": 10759,
+        "first_block": "bb.0 (%ir-block.1)",
+        "last_block": "bb.0 (%ir-block.1)",
+        "references": 27,
+        "first_operation": "STD_imm 0, %stack.1278, 208",
+        "last_operation": "STD_imm 0, %stack.1278, 0"
+      }
+    },
+    {
+      "id": 0,
+      "bytes": 128,
+      "alignment": 8,
+      "range": {
+        "id": 0,
+        "first_instruction": 142,
+        "last_instruction": 587724,
+        "first_log_line": 10732,
+        "last_log_line": 1414410,
+        "first_block": "bb.0 (%ir-block.1)",
+        "last_block": "bb.88819.codeRepl14",
+        "references": 17,
+        "first_operation": "STD killed $r1, %stack.0, 112",
+        "last_operation": "$r1 = MOV_rr %stack.0"
+      }
+    },
+    {
+      "id": 1365,
+      "bytes": 80,
+      "alignment": 8,
+      "range": {
+        "id": 1365,
+        "first_instruction": 412,
+        "last_instruction": 3218439,
+        "first_log_line": 11070,
+        "last_log_line": 7342026,
+        "first_block": "bb.0 (%ir-block.1)",
+        "last_block": "bb.405343 (%ir-block.1402455)",
+        "references": 75147,
+        "first_operation": "STD_imm 0, %stack.1365, 72",
+        "last_operation": "$r2 = nuw FI_ri %stack.1365, 48"
+      }
+    }
+  ],
+  "longest_spill_ranges": [
+    {
+      "id": 1370,
+      "bytes": 8,
+      "alignment": 8,
+      "range": {
+        "id": 1370,
+        "first_instruction": 433,
+        "last_instruction": 3218928,
+        "first_log_line": 11092,
+        "last_log_line": 7343230,
+        "first_block": "bb.0 (%ir-block.1)",
+        "last_block": "bb.405470..critedge4243.i",
+        "references": 26319,
+        "first_operation": "STW32 killed $w1, %stack.1370, 0",
+        "last_operation": "STW32 killed $w1, %stack.1370, 0"
+      }
+    },
+    {
+      "id": 1369,
+      "bytes": 8,
+      "alignment": 8,
+      "range": {
+        "id": 1369,
+        "first_instruction": 435,
+        "last_instruction": 3218887,
+        "first_log_line": 11094,
+        "last_log_line": 7343110,
+        "first_block": "bb.0 (%ir-block.1)",
+        "last_block": "bb.405456 (%ir-block.1402842)",
+        "references": 94788,
+        "first_operation": "STD killed $r1, %stack.1369, 0",
+        "last_operation": "$r1 = LDD %stack.1369, 0"
+      }
+    },
+    {
+      "id": 1371,
+      "bytes": 8,
+      "alignment": 8,
+      "range": {
+        "id": 1371,
+        "first_instruction": 20954,
+        "last_instruction": 3217979,
+        "first_log_line": 53957,
+        "last_log_line": 7341071,
+        "first_block": "bb.4293..preheader100026.i.i",
+        "last_block": "bb.405247..loopexit4329.1.i.i",
+        "references": 17057,
+        "first_operation": "STW32 killed $w1, %stack.1371, 0",
+        "last_operation": "$r2 = LDD %stack.1371, 0"
+      }
+    },
+    {
+      "id": 1388,
+      "bytes": 4,
+      "alignment": 8,
+      "range": {
+        "id": 1388,
+        "first_instruction": 20939,
+        "last_instruction": 3217553,
+        "first_log_line": 53927,
+        "last_log_line": 7340204,
+        "first_block": "bb.4293..preheader100026.i.i",
+        "last_block": "bb.405164 (%ir-block.1401756)",
+        "references": 65596,
+        "first_operation": "STW32 killed $w1, %stack.1388, 0",
+        "last_operation": "STW32 killed $w1, %stack.1388, 0"
+      }
+    },
+    {
+      "id": 1376,
+      "bytes": 8,
+      "alignment": 8,
+      "range": {
+        "id": 1376,
+        "first_instruction": 20943,
+        "last_instruction": 3217555,
+        "first_log_line": 53935,
+        "last_log_line": 7340215,
+        "first_block": "bb.4293..preheader100026.i.i",
+        "last_block": "bb.405164 (%ir-block.1401756)",
+        "references": 51548,
+        "first_operation": "STW32 killed $w1, %stack.1376, 0",
+        "last_operation": "STW32 killed $w1, %stack.1376, 0"
+      }
+    },
+    {
+      "id": 1377,
+      "bytes": 8,
+      "alignment": 8,
+      "range": {
+        "id": 1377,
+        "first_instruction": 20940,
+        "last_instruction": 3217549,
+        "first_log_line": 53929,
+        "last_log_line": 7340196,
+        "first_block": "bb.4293..preheader100026.i.i",
+        "last_block": "bb.405164 (%ir-block.1401756)",
+        "references": 64268,
+        "first_operation": "STW32 killed $w1, %stack.1377, 0",
+        "last_operation": "STW32 killed $w1, %stack.1377, 0"
+      }
+    },
+    {
+      "id": 1387,
+      "bytes": 4,
+      "alignment": 8,
+      "range": {
+        "id": 1387,
+        "first_instruction": 20941,
+        "last_instruction": 3217550,
+        "first_log_line": 53931,
+        "last_log_line": 7340198,
+        "first_block": "bb.4293..preheader100026.i.i",
+        "last_block": "bb.405164 (%ir-block.1401756)",
+        "references": 64496,
+        "first_operation": "STW32 killed $w1, %stack.1387, 0",
+        "last_operation": "STW32 killed $w1, %stack.1387, 0"
+      }
+    },
+    {
+      "id": 1386,
+      "bytes": 4,
+      "alignment": 8,
+      "range": {
+        "id": 1386,
+        "first_instruction": 20942,
+        "last_instruction": 3217551,
+        "first_log_line": 53933,
+        "last_log_line": 7340200,
+        "first_block": "bb.4293..preheader100026.i.i",
+        "last_block": "bb.405164 (%ir-block.1401756)",
+        "references": 68097,
+        "first_operation": "STW32 killed $w1, %stack.1386, 0",
+        "last_operation": "STW32 killed $w1, %stack.1386, 0"
+      }
+    },
+    {
+      "id": 1384,
+      "bytes": 4,
+      "alignment": 8,
+      "range": {
+        "id": 1384,
+        "first_instruction": 20945,
+        "last_instruction": 3217554,
+        "first_log_line": 53939,
+        "last_log_line": 7340206,
+        "first_block": "bb.4293..preheader100026.i.i",
+        "last_block": "bb.405164 (%ir-block.1401756)",
+        "references": 65476,
+        "first_operation": "STW32 killed $w1, %stack.1384, 0",
+        "last_operation": "STW32 killed $w1, %stack.1384, 0"
+      }
+    },
+    {
+      "id": 1390,
+      "bytes": 4,
+      "alignment": 8,
+      "range": {
+        "id": 1390,
+        "first_instruction": 20937,
+        "last_instruction": 3217545,
+        "first_log_line": 53923,
+        "last_log_line": 7340188,
+        "first_block": "bb.4293..preheader100026.i.i",
+        "last_block": "bb.405164 (%ir-block.1401756)",
+        "references": 64002,
+        "first_operation": "STW32 killed $w1, %stack.1390, 0",
+        "last_operation": "STW32 killed $w1, %stack.1390, 0"
+      }
+    },
+    {
+      "id": 1389,
+      "bytes": 4,
+      "alignment": 8,
+      "range": {
+        "id": 1389,
+        "first_instruction": 20938,
+        "last_instruction": 3217546,
+        "first_log_line": 53925,
+        "last_log_line": 7340190,
+        "first_block": "bb.4293..preheader100026.i.i",
+        "last_block": "bb.405164 (%ir-block.1401756)",
+        "references": 66406,
+        "first_operation": "STW32 killed $w1, %stack.1389, 0",
+        "last_operation": "STW32 killed $w1, %stack.1389, 0"
+      }
+    },
+    {
+      "id": 1391,
+      "bytes": 4,
+      "alignment": 8,
+      "range": {
+        "id": 1391,
+        "first_instruction": 20936,
+        "last_instruction": 3217541,
+        "first_log_line": 53921,
+        "last_log_line": 7340180,
+        "first_block": "bb.4293..preheader100026.i.i",
+        "last_block": "bb.405164 (%ir-block.1401756)",
+        "references": 65801,
+        "first_operation": "STW32 killed $w1, %stack.1391, 0",
+        "last_operation": "STW32 killed $w1, %stack.1391, 0"
+      }
+    }
+  ]
+}
