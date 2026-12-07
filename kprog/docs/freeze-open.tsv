@@ -386,3 +386,4 @@ kprog/verifier_shaping.py	2026-12-08	/workspaces/kprog-raw/amapidx1g/verdicts-20
 kprog/verifier_shaping.py	2026-12-08	acilfix1: support non-preloaded b.hi and flipped cmp wThreshold,wHeadlen in Arm64RangeProvenance.entry_skb_headlen_branch (+2 arm64 Cilium, 100% arm64 Cilium)	acilfix1
 kprog/verifier_shaping.py	2026-12-08	ankfix1: route ARM64_SIM_TAG_STACK bounded scalar copy (limit<=4095) through ARM64_SIM_L_STACK_PTR_INTO + arm64_sim_bpf_copy_scalar8 (+1 arm64 Tracee post-HV0meE)	ankfix1
 kprog/verifier_shaping.py	2026-12-08	agotolfix1: add __builtin_unreachable() after arm64 BPF asm goto("gotol") to prevent dead fallthrough blocks (+2 arm64 Tracee post-LZV15h, post-r9Lp3W)	agotolfix1
+kprog/verifier_shaping.py	2026-12-08	xmovcmp1: branch on dst32 for x86 movl src32,dst32 + cmpl imm,src32 + j{b,be,a,ae} to preserve SSA id (+2 x86 Tracee post-0Zd0KG, post-AkiUJ2)	xmovcmp1

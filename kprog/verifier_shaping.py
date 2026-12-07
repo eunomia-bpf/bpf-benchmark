@@ -4113,6 +4113,34 @@ def x86_affine_ranges(text, bodies, *, isa):
             if stop < 0: stop = len(text)
             section = text[begin:stop]
             text = text[:begin] + section.replace(operation, replacement, 1) + text[stop:]
+    # When movl %src32, %dst32 is followed by cmpl $imm, %src32 and an unsigned
+    # branch, both 32-bit lanes hold the same value. Branch on dst32 so the
+    # verifier narrows dst32's SSA id directly (flags from cmpl remain intact).
+    cc_ops = {'jb': ('X86_CC_B', '<'), 'jbe': ('X86_CC_BE', '<='),
+              'ja': ('X86_CC_A', '>'), 'jae': ('X86_CC_AE', '>=')}
+    for body in bodies:
+        for move, cmp, branch in zip(body, body[1:], body[2:]):
+            if (move.mnemonic != 'mov' or len(move.operands) != 2 or
+                    cmp.mnemonic != 'cmp' or len(cmp.operands) != 2 or
+                    branch.mnemonic not in cc_ops or
+                    cmp.addr in incoming or branch.addr in incoming or
+                    not isa.is_int(cmp.operands[1])):
+                continue
+            src = isa.reg_info(move.operands[1])
+            dst = isa.reg_info(move.operands[0])
+            if (src is None or dst is None or
+                    src[1:] != (32, 0) or dst[1:] != (32, 0) or
+                    src[0] == dst[0] or isa.reg_info(cmp.operands[0]) != src):
+                continue
+            imm = isa.parse_int(cmp.operands[1]) & 0xffffffff
+            cc, op = cc_ops[branch.mnemonic]
+            target = (branch.reloc_target if branch.reloc_target is not None
+                      else isa.branch_target(branch.operands[0]))
+            pattern = (rf'\tX86_SIM_X86_(?:SUB_)?JCC\({cc}, '
+                       rf'0x{branch.addr:x}, 0x{target:x}, x86_l_{target:x}\);')
+            replacement = (f'\tif ((__u32)X86_SIM_L_READ_REG({dst[0]}) {op} {imm}U) '
+                           f'goto x86_l_{target:x};')
+            text = re.sub(pattern, lambda match: replacement, text, count=1)
     # (a | b) >> 32 == 0 is exactly a <= UINT32_MAX && b <= UINT32_MAX.
     # Keep the two facts on their original registers across a low-word read.
     for body in bodies:
