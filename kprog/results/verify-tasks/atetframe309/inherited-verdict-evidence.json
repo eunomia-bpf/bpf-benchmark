@@ -1,0 +1,239 @@
+{
+  "source_commit": "51466d1844db96c051996795173f861e30bac81d",
+  "verify_commit": "f55068655d978551b0ed876817f976d2fa2e3992",
+  "verdict": "refused",
+  "loads": 1,
+  "B": 54705,
+  "processed": 3400277,
+  "jumps": 65537,
+  "frame": 416,
+  "location": {
+    "B": 54701,
+    "line": 20593,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X0, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "P": "0x1b3c",
+    "source_line_matches": true
+  },
+  "source_line_records": 5107,
+  "matching_lines": 4940,
+  "native_facts": {
+    "5984": {
+      "instruction": "subs w8, w23, w1",
+      "register_facts": {
+        "ARM64_X27": [
+          "value",
+          88,
+          4096,
+          0,
+          1023,
+          true
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X22": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X19": [
+          "value",
+          5840,
+          16384,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X20": [
+          "value",
+          5860,
+          16384,
+          0,
+          0,
+          true
+        ]
+      }
+    },
+    "5992": {
+      "instruction": "add x9, x19, w1, uxtw",
+      "register_facts": {
+        "ARM64_X27": [
+          "value",
+          88,
+          4096,
+          0,
+          1023,
+          true
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X22": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X19": [
+          "value",
+          5840,
+          16384,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X20": [
+          "value",
+          5860,
+          16384,
+          0,
+          0,
+          true
+        ]
+      }
+    },
+    "6740": {
+      "instruction": "tbz w8, #0, 17f0 <filter_char_buf_equal+0x2d8>",
+      "register_facts": {
+        "ARM64_X27": [
+          "value",
+          88,
+          4096,
+          0,
+          1023,
+          true
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X22": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X19": [
+          "value",
+          5840,
+          16384,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X20": [
+          "value",
+          5860,
+          16384,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4095
+        ]
+      }
+    },
+    "6820": {
+      "instruction": "tbz w8, #0, 17f0 <filter_char_buf_equal+0x2d8>",
+      "register_facts": {
+        "ARM64_X27": [
+          "value",
+          88,
+          4096,
+          0,
+          1023,
+          true
+        ],
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_X22": [
+          "scalar",
+          0,
+          4294967295
+        ],
+        "ARM64_X19": [
+          "value",
+          5840,
+          16384,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X20": [
+          "value",
+          5860,
+          16384,
+          0,
+          0,
+          true
+        ],
+        "ARM64_X2": [
+          "scalar",
+          0,
+          4095
+        ],
+        "ARM64_X10": [
+          "scalar",
+          0,
+          65535
+        ]
+      }
+    },
+    "6972": {
+      "instruction": "ldrb w12, [x0, x11]",
+      "register_facts": {
+        "ARM64_X29": [
+          "scalar",
+          24224,
+          24224
+        ],
+        "ARM64_SP": [
+          "stack",
+          -208
+        ],
+        "ARM64_X19": [
+          "value",
+          88,
+          4096,
+          0,
+          1023,
+          true
+        ],
+        "ARM64_X23": [
+          "value",
+          88,
+          4096,
+          16,
+          1039,
+          true
+        ],
+        "ARM64_X22": [
+          "map",
+          "substring_map"
+        ],
+        "ARM64_X21": [
+          "scalar",
+          1,
+          1
+        ],
+        "ARM64_X0": [
+          "value",
+          6916,
+          100,
+          0,
+          0,
+          true
+        ]
+      }
+    }
+  }
+}
