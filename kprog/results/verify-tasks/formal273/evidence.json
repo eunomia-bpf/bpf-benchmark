@@ -1,0 +1,227 @@
+{
+  "task": "formal273",
+  "recorded_at": "2026-12-07T15:51:10.812518+00:00",
+  "change_commits": [
+    "c80734598cc848e041c7640bccd9ab1c6e7164c9",
+    "efe34e0cefa6a38add0f1ad9ea5282c2bee6bfbc",
+    "869114fef5c50230b24e430b94035cf542364bf3"
+  ],
+  "production_lines_changed": 0,
+  "formal_lines_added": 13,
+  "formal_lines_removed": 13,
+  "new_bytecode_generations": 0,
+  "new_stock_checker_loads": 0,
+  "checks": {
+    "classify": {
+      "stage": "classify",
+      "pid": 1731472,
+      "command": [
+        "lake",
+        "build",
+        "KProgFormal.ClightRefinement.X86ShiftLeftClassify"
+      ],
+      "source_commit": "61745d5bacf9336ae298b0a3527048b88282325b",
+      "started": "2026-12-07T15:46:57.959073+00:00",
+      "exit_code": 0,
+      "finished": "2026-12-07T15:47:00.697260+00:00"
+    },
+    "check1": {
+      "stage": "check1",
+      "pid": 1731977,
+      "command": [
+        "make",
+        "check"
+      ],
+      "source_commit": "c80734598cc848e041c7640bccd9ab1c6e7164c9",
+      "started": "2026-12-07T15:47:20.713112+00:00",
+      "exit_code": 2,
+      "finished": "2026-12-07T15:47:20.796225+00:00"
+    },
+    "check2": {
+      "stage": "check2",
+      "pid": 1732300,
+      "command": [
+        "make",
+        "check"
+      ],
+      "source_commit": "c80734598cc848e041c7640bccd9ab1c6e7164c9",
+      "started": "2026-12-07T15:47:39.267338+00:00",
+      "exit_code": 2,
+      "finished": "2026-12-07T15:48:03.699544+00:00"
+    },
+    "inputs": {
+      "stage": "inputs",
+      "pid": 1732838,
+      "command": [
+        "lake",
+        "build",
+        "KProgFormal.ClightRefinement.X86ShiftFlagInputs"
+      ],
+      "source_commit": "bce2a4b56fb36fa90a3edef87ffd26a3f56507b7",
+      "started": "2026-12-07T15:48:30.599811+00:00",
+      "exit_code": 0,
+      "finished": "2026-12-07T15:48:36.196523+00:00"
+    },
+    "check3": {
+      "stage": "check3",
+      "pid": 1733138,
+      "command": [
+        "make",
+        "check"
+      ],
+      "source_commit": "efe34e0cefa6a38add0f1ad9ea5282c2bee6bfbc",
+      "started": "2026-12-07T15:48:50.879804+00:00",
+      "exit_code": 2,
+      "finished": "2026-12-07T15:49:12.167241+00:00"
+    },
+    "zf": {
+      "stage": "zf",
+      "pid": 1733607,
+      "command": [
+        "lake",
+        "build",
+        "KProgFormal.ClightRefinement.X86ShiftFlagZF"
+      ],
+      "source_commit": "dc994756c99fe6dd35464d3371c0587f007ae50b",
+      "started": "2026-12-07T15:49:17.362002+00:00",
+      "exit_code": 1,
+      "finished": "2026-12-07T15:49:20.337880+00:00"
+    },
+    "zf2": {
+      "stage": "zf2",
+      "pid": 1734024,
+      "command": [
+        "lake",
+        "build",
+        "KProgFormal.ClightRefinement.X86ShiftFlagZF"
+      ],
+      "source_commit": "dc994756c99fe6dd35464d3371c0587f007ae50b",
+      "started": "2026-12-07T15:49:43.792213+00:00",
+      "exit_code": 0,
+      "finished": "2026-12-07T15:49:46.809222+00:00"
+    },
+    "check4": {
+      "stage": "check4",
+      "pid": 1734513,
+      "command": [
+        "make",
+        "check"
+      ],
+      "source_commit": "869114fef5c50230b24e430b94035cf542364bf3",
+      "started": "2026-12-07T15:50:08.238046+00:00",
+      "exit_code": 2,
+      "finished": "2026-12-07T15:50:29.929805+00:00"
+    }
+  },
+  "failures": {
+    "check1": {
+      "log": "/workspaces/kprog-raw/formal273/check1-build.log",
+      "log_line": 3,
+      "message": "error: rustup could not choose a version of cargo to run, because one wasn't specified explicitly, and no default is configured."
+    },
+    "check2": {
+      "log": "/workspaces/kprog-raw/formal273/check2-build.log",
+      "log_line": 6039,
+      "message": "error: KProgFormal/ClightRefinement/X86ShiftFlagInputs.lean:394:0: Not a definitional equality: the left-hand side",
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ShiftFlagInputs.lean",
+      "line": 394,
+      "column": 0,
+      "obligation": "Not a definitional equality: the left-hand side"
+    },
+    "check3": {
+      "log": "/workspaces/kprog-raw/formal273/check3-build.log",
+      "log_line": 6047,
+      "message": "error: KProgFormal/ClightRefinement/X86ShiftFlagZF.lean:32:0: Not a definitional equality: the left-hand side",
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ShiftFlagZF.lean",
+      "line": 32,
+      "column": 0,
+      "obligation": "Not a definitional equality: the left-hand side"
+    },
+    "zf": {
+      "log": "/workspaces/kprog-raw/formal273/zf-build.log",
+      "log_line": 365,
+      "message": "error: KProgFormal/ClightRefinement/X86ShiftFlagZF.lean:70:0: Not a definitional equality: the left-hand side",
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ShiftFlagZF.lean",
+      "line": 70,
+      "column": 0,
+      "obligation": "Not a definitional equality: the left-hand side"
+    },
+    "check4": {
+      "log": "/workspaces/kprog-raw/formal273/check4-build.log",
+      "log_line": 7543,
+      "message": "error: KProgFormal/ClightRefinement/X86ShiftFlagSF.lean:106:0: Not a definitional equality: the left-hand side",
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ShiftFlagSF.lean",
+      "line": 106,
+      "column": 0,
+      "obligation": "Not a definitional equality: the left-hand side"
+    }
+  },
+  "theorem_signatures": {
+    "X86ShiftLeftClassify": {
+      "theorem_names_unchanged": true,
+      "incoming_hypotheses_unchanged": true,
+      "names": [
+        "source",
+        "test_value",
+        "route_steps",
+        "write_steps",
+        "classify_steps",
+        "internal",
+        "returns",
+        "temps",
+        "switch_source",
+        "branch_source",
+        "to_shift",
+        "route_to_shift"
+      ]
+    },
+    "X86ShiftFlagInputs": {
+      "theorem_names_unchanged": true,
+      "incoming_hypotheses_unchanged": true,
+      "names": [
+        "source",
+        "operands",
+        "byteCast",
+        "count_plumbing",
+        "count_internal",
+        "tail",
+        "native_count",
+        "sequence",
+        "internal",
+        "returns",
+        "temps",
+        "frame",
+        "route_to_flags",
+        "flags_source",
+        "zero_count_internal",
+        "zero_count_returns",
+        "zero_count_temps",
+        "zero_count_readback",
+        "route_zero_flags"
+      ]
+    },
+    "X86ShiftFlagZF": {
+      "theorem_names_unchanged": true,
+      "incoming_hypotheses_unchanged": true,
+      "names": [
+        "source",
+        "zf_offset",
+        "zf_source",
+        "internal",
+        "native_value",
+        "flags_source",
+        "select",
+        "temps",
+        "to_remaining_flags",
+        "returns",
+        "count_nonzero",
+        "route_to_remaining_flags"
+      ]
+    }
+  },
+  "application_sources_compared": 571,
+  "application_source_hash_differences": [],
+  "scoped_witnesses_compared": 6,
+  "scoped_witness_hash_differences": [],
+  "running_jobs": []
+}

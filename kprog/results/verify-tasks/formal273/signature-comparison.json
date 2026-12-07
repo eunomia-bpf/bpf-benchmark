@@ -1,0 +1,63 @@
+{
+  "X86ShiftLeftClassify": {
+    "theorem_names_unchanged": true,
+    "incoming_hypotheses_unchanged": true,
+    "names": [
+      "source",
+      "test_value",
+      "route_steps",
+      "write_steps",
+      "classify_steps",
+      "internal",
+      "returns",
+      "temps",
+      "switch_source",
+      "branch_source",
+      "to_shift",
+      "route_to_shift"
+    ]
+  },
+  "X86ShiftFlagInputs": {
+    "theorem_names_unchanged": true,
+    "incoming_hypotheses_unchanged": true,
+    "names": [
+      "source",
+      "operands",
+      "byteCast",
+      "count_plumbing",
+      "count_internal",
+      "tail",
+      "native_count",
+      "sequence",
+      "internal",
+      "returns",
+      "temps",
+      "frame",
+      "route_to_flags",
+      "flags_source",
+      "zero_count_internal",
+      "zero_count_returns",
+      "zero_count_temps",
+      "zero_count_readback",
+      "route_zero_flags"
+    ]
+  },
+  "X86ShiftFlagZF": {
+    "theorem_names_unchanged": true,
+    "incoming_hypotheses_unchanged": true,
+    "names": [
+      "source",
+      "zf_offset",
+      "zf_source",
+      "internal",
+      "native_value",
+      "flags_source",
+      "select",
+      "temps",
+      "to_remaining_flags",
+      "returns",
+      "count_nonzero",
+      "route_to_remaining_flags"
+    ]
+  }
+}
