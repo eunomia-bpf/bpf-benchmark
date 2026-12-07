@@ -1,0 +1,219 @@
+{
+  "request": "post-0s9h2j",
+  "source_commit": "632b88c3a40e67d674f7fcab76a45f8941c0ca4c",
+  "object": "/workspaces/kprog-raw/xframe168/gen2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.bpf.o",
+  "sha256": "5c07b8ccacba3fe0b045a7b64ab75ce5acf6952275c33b2b455c9dcd6f523fbf",
+  "indexed_verdict": "refused",
+  "processed": 16777217,
+  "distinct_B": 24176,
+  "leading_loop_head": 49057,
+  "explicit_head_records": 24952,
+  "capture_scope": "whole-run counters; value forms from retained rotating log suffix",
+  "task": "xframe172",
+  "candidate_commit": "13fdc93443f275b7c95b89b97cef972dd14ac9ee",
+  "three_largest_regions": [
+    {
+      "first_B": 349,
+      "last_B": 334116,
+      "visits": 16276780,
+      "fraction": 0.9701716321604471
+    },
+    {
+      "first_B": 336956,
+      "last_B": 336970,
+      "visits": 195252,
+      "fraction": 0.01163792540801016
+    },
+    {
+      "first_B": 336982,
+      "last_B": 336986,
+      "visits": 59595,
+      "fraction": 0.003552138593665445
+    }
+  ],
+  "value_with_most_forms": {
+    "value": "fp-328",
+    "forms": 2774,
+    "examples": [
+      "scalar()",
+      "scalar(id=1005725)",
+      "scalar(id=1005759,smin=smin32=0,smax=umax=smax32=umax32=4092,var_off=(0x0; 0xffc))",
+      "scalar(id=1005782,smin=smin32=0,smax=umax=smax32=umax32=4092,var_off=(0x0; 0xffc))",
+      "scalar(id=1005809,smin=smin32=0,smax=umax=smax32=umax32=4092,var_off=(0x0; 0xffc))",
+      "scalar(id=1005845)",
+      "scalar(id=1005879,smin=smin32=0,smax=umax=smax32=umax32=4092,var_off=(0x0; 0xffc))",
+      "scalar(id=1005902,smin=smin32=0,smax=umax=smax32=umax32=4092,var_off=(0x0; 0xffc))"
+    ]
+  },
+  "head_visits": 209244,
+  "top_1024_bins": [
+    {
+      "first_B": 49152,
+      "last_B": 50175,
+      "visits": 6211236
+    },
+    {
+      "first_B": 48128,
+      "last_B": 49151,
+      "visits": 6193766
+    },
+    {
+      "first_B": 50176,
+      "last_B": 51199,
+      "visits": 3287782
+    }
+  ],
+  "fp328_first_read_paths": {
+    "first_reads": [
+      [
+        50075,
+        [
+          49923,
+          49929,
+          49954,
+          49961,
+          49986,
+          50008,
+          50029,
+          50034
+        ]
+      ]
+    ],
+    "overwrites_or_ends": 1,
+    "visited": 734
+  },
+  "fp328_nearby_uses": [
+    {
+      "B": 48597,
+      "op": "0x7b",
+      "d": 10,
+      "s": 2,
+      "offset": -328,
+      "source": [
+        48592,
+        "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        0,
+        ""
+      ]
+    },
+    {
+      "B": 48666,
+      "op": "0x7b",
+      "d": 10,
+      "s": 1,
+      "offset": -328,
+      "source": [
+        48664,
+        "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        5508,
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDX, X86_RSI, X86_WIDTH_32, 0, 0);"
+      ]
+    },
+    {
+      "B": 48806,
+      "op": "0x79",
+      "d": 2,
+      "s": 10,
+      "offset": -328,
+      "source": [
+        48806,
+        "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        5543,
+        "\tX86_SIM_X86_SUB_JCC(X86_CC_BE, 0x140c, 0x13f6, __x86_copy_next_13eb);"
+      ]
+    },
+    {
+      "B": 48852,
+      "op": "0x7b",
+      "d": 10,
+      "s": 1,
+      "offset": -328,
+      "source": [
+        48850,
+        "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        5605,
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDX, X86_RSI, X86_WIDTH_32, 0, 0);"
+      ]
+    },
+    {
+      "B": 48990,
+      "op": "0x79",
+      "d": 2,
+      "s": 10,
+      "offset": -328,
+      "source": [
+        48990,
+        "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        5640,
+        "\tX86_SIM_X86_SUB_JCC(X86_CC_BE, 0x145c, 0x1446, __x86_copy_next_143b);"
+      ]
+    },
+    {
+      "B": 49186,
+      "op": "0x7a",
+      "d": 10,
+      "s": 0,
+      "offset": -328,
+      "source": [
+        49174,
+        "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        0,
+        ""
+      ]
+    },
+    {
+      "B": 49290,
+      "op": "0x7b",
+      "d": 10,
+      "s": 1,
+      "offset": -328,
+      "source": [
+        49273,
+        "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        0,
+        ""
+      ]
+    },
+    {
+      "B": 49319,
+      "op": "0x7a",
+      "d": 10,
+      "s": 0,
+      "offset": -328,
+      "source": [
+        49311,
+        "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        5908,
+        "\tif (X86_SIM_L_STACK_SP() == -184LL) {"
+      ]
+    },
+    {
+      "B": 49436,
+      "op": "0x7b",
+      "d": 10,
+      "s": 2,
+      "offset": -328,
+      "source": [
+        49435,
+        "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        0,
+        ""
+      ]
+    },
+    {
+      "B": 50075,
+      "op": "0x79",
+      "d": 1,
+      "s": 10,
+      "offset": -328,
+      "source": [
+        50057,
+        "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        0,
+        ""
+      ]
+    }
+  ],
+  "conclusion": "The most frequent slot remains live on one SP-dispatch continuation. Its former value is unread on the alternative continuation. Byte-liveness retirement at successor entry preserves live native values and canonicalizes only private dead storage.",
+  "diagnostic_reloads": 0
+}
