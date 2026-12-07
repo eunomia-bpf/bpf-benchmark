@@ -1,0 +1,17 @@
+Copyhelper198: canonical scalar sign-word stores; generation running
+
+Production commits (unlanded):
+fe8d1a2e9c — Separate copy iterator position storage from native cursors (restores 77036b6204 on current master; 4,067 insertions, 69 deletions).
+0e3eb3b6f1 — Canonicalize proved scalar stores before native sign tests (76 insertions).
+
+The new specialization selects full-width register stores into allocated aligned private words consumed by a native register TEST/sign branch. Its source-state proof requires an exact private-stack address and scalar source in every recorded call context. It writes the unchanged 64-bit native value and clears the optional spill cache, giving these stores the same scalar representation as immediate stores. Stores with unresolved source tags retain the existing lowering. Native values, flags, sign tests, runtime checks and checker settings are unchanged.
+
+Selection evidence: 13 stores across two sign-tested private words, including 10 stores to the saved RDX word at native offset -248 ([rsp+0x30] with RSP=-296). Eleven other register stores to that saved-word address retain their original lowering because their source tags are unresolved. This is a local source-store representation proof, not a proof that every incoming saved value has one common type or interval. Python syntax checks passed. Native-context mutation checks reject a partial-width store and a source with unresolved tag 83.
+
+Counts before: named x86 Tetragon 0/2; copy/fill cohort 33/43; x86 Tracee 7/8. Counts after: pending candidate verdicts. No new acceptance or refusal is claimed in this receipt. Earlier verdicts remain attached to their original B and source commits.
+
+Background pipeline PID 1164771; generation process PID 1164772. Started 2026-12-07T05:09:11Z. Prior generation durations total 917 seconds, giving an estimated generation finish near 2026-12-07T05:24:29Z, followed by changed-object loads. This estimate is not a timeout. The generation process alone has a 6 GiB virtual-memory limit; guest loads run outside it. Both requests are generated serially on CPUs 8-19. The driver compares each B with its copyhelper196 retained B using bsame.py, checks the static frame against 512 B, and uses lookup/claim/add before any first load. Retained and busy keys stop the load path.
+
+Outputs: /workspaces/kprog-raw/copyhelper198/pipeline.log, generation.exit, pipeline.exit, gen/*/gen.json, loads/*bsame.txt, loads/*frames.json, loads/load-decisions-*.json, loads/loads-post-*/. Verification source is 0e3eb3b6f1. Scratch: /var/tmp/kprog-tmp/copyhelper198/generation. Worktree: /var/tmp/kprog-worktrees/kprog-copyhelper198, created near 05:01Z; keep within its three-hour TTL.
+
+Exact next step: once pipeline.exit exists, read the generated identities, both comparisons, load decisions and indexed verdicts. Summarize actual checker logs with coordinator/tools/vlog.py, retaining only the verdict, processed count and first refusal instruction in stdout. Record frame depths and map the first refusal through BTF if refused. If either named request gains, land with wt.sh land copyhelper198 and commit the final receipt. Otherwise save/drop with wt.sh drop copyhelper198 and record the measured cause and exact next lowering step. Remove compiler intermediates after their consuming step. Preserve raw logs and measurements. If generation is still running, continue from its current PID rather than starting it again. No infrastructure blocker is currently recorded.
