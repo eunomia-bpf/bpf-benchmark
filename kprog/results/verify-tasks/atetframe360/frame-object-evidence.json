@@ -1,0 +1,548 @@
+{
+  "request": "post-JJoagQ",
+  "target_fp_offset": -264,
+  "mir": "/var/tmp/kprog-tmp/atetframe358/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/generated/trusted_arm64.bpf.ordered.mir",
+  "mir_sha256": "2f5d877dae76fe2ef92345353c4e0d311b3de099152d84e0237f55b7f838ae3b",
+  "frame_layout": "/var/tmp/kprog-tmp/atetframe358/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/generated/frame-layout.mir",
+  "objects": [
+    {
+      "document": 1,
+      "slot": 25,
+      "offset": -264,
+      "size": 8,
+      "declaration": "  - { id: 25, name: '', type: spill-slot, offset: -264, size: 8, alignment: 8, \n      stack-id: default, callee-saved-register: '', callee-saved-restored: true, \n      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }\n",
+      "original_declaration": "  - { id: 104, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8, \n      stack-id: default, callee-saved-register: '', callee-saved-restored: true, \n      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }\n",
+      "original_slot": 104,
+      "mapping_basis": "LLVM serializes existing frame objects densely in declaration order; assigned slot indexes that order",
+      "address_taken_references": [],
+      "references": [
+        {
+          "block": 11,
+          "line": 1165,
+          "instruction": "STD $r8, %stack.104, 0"
+        },
+        {
+          "block": 14,
+          "line": 1222,
+          "instruction": "$r4 = LDD %stack.104, 0"
+        },
+        {
+          "block": 5701,
+          "line": 1240,
+          "instruction": "$r4 = LDD %stack.104, 0"
+        },
+        {
+          "block": 28,
+          "line": 1469,
+          "instruction": "STD $r4, %stack.104, 0"
+        },
+        {
+          "block": 5715,
+          "line": 1479,
+          "instruction": "STD $r4, %stack.104, 0"
+        },
+        {
+          "block": 176,
+          "line": 4516,
+          "instruction": "$r2 = LDD %stack.104, 0, debug-location !658992"
+        },
+        {
+          "block": 176,
+          "line": 4518,
+          "instruction": "STD killed $r2, %stack.104, 0, debug-location !658992"
+        },
+        {
+          "block": 177,
+          "line": 4526,
+          "instruction": "$r2 = LDD %stack.104, 0, debug-location !658992"
+        },
+        {
+          "block": 177,
+          "line": 4528,
+          "instruction": "STD killed $r1, %stack.104, 0"
+        },
+        {
+          "block": 178,
+          "line": 4545,
+          "instruction": "$r1 = LDD %stack.104, 0"
+        },
+        {
+          "block": 2240,
+          "line": 56284,
+          "instruction": "$r7 = LDD %stack.104, 0"
+        },
+        {
+          "block": 7352,
+          "line": 56300,
+          "instruction": "$r7 = LDD %stack.104, 0"
+        },
+        {
+          "block": 2247,
+          "line": 56429,
+          "instruction": "$r4 = LDD %stack.104, 0, debug-location !666844"
+        },
+        {
+          "block": 2247,
+          "line": 56431,
+          "instruction": "STD killed $r4, %stack.104, 0, debug-location !666844"
+        },
+        {
+          "block": 7359,
+          "line": 56439,
+          "instruction": "$r4 = LDD %stack.104, 0, debug-location !666844"
+        },
+        {
+          "block": 7359,
+          "line": 56441,
+          "instruction": "STD killed $r4, %stack.104, 0, debug-location !666844"
+        },
+        {
+          "block": 2248,
+          "line": 56449,
+          "instruction": "$r4 = LDD %stack.104, 0, debug-location !666844"
+        },
+        {
+          "block": 2248,
+          "line": 56451,
+          "instruction": "STD killed $r3, %stack.104, 0"
+        },
+        {
+          "block": 7360,
+          "line": 56459,
+          "instruction": "$r4 = LDD %stack.104, 0, debug-location !666844"
+        },
+        {
+          "block": 7360,
+          "line": 56461,
+          "instruction": "STD killed $r3, %stack.104, 0"
+        },
+        {
+          "block": 2249,
+          "line": 56468,
+          "instruction": "$r3 = LDD %stack.104, 0, debug-location !666844"
+        },
+        {
+          "block": 7361,
+          "line": 56478,
+          "instruction": "$r3 = LDD %stack.104, 0, debug-location !666844"
+        },
+        {
+          "block": 2254,
+          "line": 56560,
+          "instruction": "$r2 = LDD %stack.104, 0, debug-location !666844"
+        },
+        {
+          "block": 7366,
+          "line": 56568,
+          "instruction": "$r2 = LDD %stack.104, 0, debug-location !666844"
+        },
+        {
+          "block": 2432,
+          "line": 59398,
+          "instruction": "STD killed $r0, %stack.104, 0, debug-location !667092"
+        },
+        {
+          "block": 7481,
+          "line": 59413,
+          "instruction": "STD killed $r0, %stack.104, 0, debug-location !667092"
+        },
+        {
+          "block": 2463,
+          "line": 59966,
+          "instruction": "STD killed $r0, %stack.104, 0, debug-location !667115"
+        },
+        {
+          "block": 7512,
+          "line": 59981,
+          "instruction": "STD killed $r0, %stack.104, 0, debug-location !667115"
+        },
+        {
+          "block": 2588,
+          "line": 62664,
+          "instruction": "STD killed $r1, %stack.104, 0, debug-location !667596"
+        },
+        {
+          "block": 2594,
+          "line": 62722,
+          "instruction": "STD killed $r1, %stack.104, 0, debug-location !667613"
+        },
+        {
+          "block": 2760,
+          "line": 65123,
+          "instruction": "STD killed $r2, %stack.104, 0, debug-location !667841"
+        },
+        {
+          "block": 7633,
+          "line": 65135,
+          "instruction": "STD killed $r2, %stack.104, 0, debug-location !667841"
+        },
+        {
+          "block": 2770,
+          "line": 65316,
+          "instruction": "STD killed $r1, %stack.104, 0"
+        },
+        {
+          "block": 7643,
+          "line": 65325,
+          "instruction": "STD killed $r1, %stack.104, 0"
+        },
+        {
+          "block": 2791,
+          "line": 65703,
+          "instruction": "STD killed $r4, %stack.104, 0, debug-location !667857"
+        },
+        {
+          "block": 7664,
+          "line": 65715,
+          "instruction": "STD killed $r4, %stack.104, 0, debug-location !667857"
+        },
+        {
+          "block": 2801,
+          "line": 65896,
+          "instruction": "STD killed $r1, %stack.104, 0"
+        },
+        {
+          "block": 7674,
+          "line": 65905,
+          "instruction": "STD killed $r1, %stack.104, 0"
+        },
+        {
+          "block": 2984,
+          "line": 69627,
+          "instruction": "STD killed $r1, %stack.104, 0, debug-location !668091"
+        },
+        {
+          "block": 7800,
+          "line": 69639,
+          "instruction": "STD killed $r1, %stack.104, 0, debug-location !668091"
+        },
+        {
+          "block": 5604,
+          "line": 69651,
+          "instruction": "STD killed $r1, %stack.104, 0, debug-location !668091"
+        },
+        {
+          "block": 7801,
+          "line": 69663,
+          "instruction": "STD killed $r1, %stack.104, 0, debug-location !668091"
+        },
+        {
+          "block": 2994,
+          "line": 69974,
+          "instruction": "STD killed $r6, %stack.104, 0"
+        },
+        {
+          "block": 7818,
+          "line": 69981,
+          "instruction": "STD killed $r6, %stack.104, 0"
+        },
+        {
+          "block": 3015,
+          "line": 70395,
+          "instruction": "STD killed $r1, %stack.104, 0, debug-location !668107"
+        },
+        {
+          "block": 7841,
+          "line": 70407,
+          "instruction": "STD killed $r1, %stack.104, 0, debug-location !668107"
+        },
+        {
+          "block": 5614,
+          "line": 70419,
+          "instruction": "STD killed $r1, %stack.104, 0, debug-location !668107"
+        },
+        {
+          "block": 7842,
+          "line": 70431,
+          "instruction": "STD killed $r1, %stack.104, 0, debug-location !668107"
+        },
+        {
+          "block": 3025,
+          "line": 70742,
+          "instruction": "STD killed $r6, %stack.104, 0"
+        },
+        {
+          "block": 7859,
+          "line": 70749,
+          "instruction": "STD killed $r6, %stack.104, 0"
+        },
+        {
+          "block": 3089,
+          "line": 72321,
+          "instruction": "STD $r2, %stack.104, 0"
+        },
+        {
+          "block": 3095,
+          "line": 72369,
+          "instruction": "$r7 = LDD %stack.104, 0, debug-location !DILocation(line: 0, scope: !387110)"
+        },
+        {
+          "block": 3101,
+          "line": 72412,
+          "instruction": "$r8 = LDD %stack.104, 0"
+        },
+        {
+          "block": 3104,
+          "line": 72459,
+          "instruction": "$r8 = LDD %stack.104, 0"
+        },
+        {
+          "block": 3107,
+          "line": 72508,
+          "instruction": "$r8 = LDD %stack.104, 0"
+        },
+        {
+          "block": 3108,
+          "line": 72520,
+          "instruction": "STD $r1, %stack.104, 0, debug-location !668332"
+        },
+        {
+          "block": 3108,
+          "line": 72530,
+          "instruction": "$r2 = LDD %stack.104, 0, debug-location !668332"
+        },
+        {
+          "block": 3112,
+          "line": 72593,
+          "instruction": "$r8 = LDD %stack.104, 0"
+        },
+        {
+          "block": 3115,
+          "line": 72639,
+          "instruction": "$r8 = LDD %stack.104, 0, debug-location !658101"
+        },
+        {
+          "block": 3117,
+          "line": 72673,
+          "instruction": "$r8 = LDD %stack.104, 0"
+        },
+        {
+          "block": 3118,
+          "line": 72686,
+          "instruction": "STD $r1, %stack.104, 0, debug-location !668456"
+        },
+        {
+          "block": 3118,
+          "line": 72697,
+          "instruction": "$r1 = LDD %stack.104, 0, debug-location !668456"
+        },
+        {
+          "block": 3120,
+          "line": 72722,
+          "instruction": "$r8 = LDD %stack.104, 0, debug-location !658101"
+        },
+        {
+          "block": 3122,
+          "line": 72756,
+          "instruction": "$r8 = LDD %stack.104, 0"
+        },
+        {
+          "block": 3123,
+          "line": 72769,
+          "instruction": "STD $r1, %stack.104, 0, debug-location !668516"
+        },
+        {
+          "block": 3123,
+          "line": 72780,
+          "instruction": "$r1 = LDD %stack.104, 0, debug-location !668516"
+        },
+        {
+          "block": 3125,
+          "line": 72807,
+          "instruction": "$r7 = LDD %stack.104, 0, debug-location !658101"
+        },
+        {
+          "block": 3127,
+          "line": 72842,
+          "instruction": "$r7 = LDD %stack.104, 0"
+        },
+        {
+          "block": 3134,
+          "line": 72968,
+          "instruction": "STD $r2, %stack.104, 0"
+        },
+        {
+          "block": 3140,
+          "line": 73016,
+          "instruction": "$r7 = LDD %stack.104, 0, debug-location !DILocation(line: 0, scope: !401448)"
+        },
+        {
+          "block": 3146,
+          "line": 73059,
+          "instruction": "$r8 = LDD %stack.104, 0"
+        },
+        {
+          "block": 3149,
+          "line": 73106,
+          "instruction": "$r8 = LDD %stack.104, 0"
+        },
+        {
+          "block": 3152,
+          "line": 73155,
+          "instruction": "$r8 = LDD %stack.104, 0"
+        },
+        {
+          "block": 3153,
+          "line": 73167,
+          "instruction": "STD $r1, %stack.104, 0, debug-location !668741"
+        },
+        {
+          "block": 3153,
+          "line": 73177,
+          "instruction": "$r2 = LDD %stack.104, 0, debug-location !668741"
+        },
+        {
+          "block": 3157,
+          "line": 73240,
+          "instruction": "$r8 = LDD %stack.104, 0"
+        },
+        {
+          "block": 3160,
+          "line": 73286,
+          "instruction": "$r8 = LDD %stack.104, 0, debug-location !658101"
+        },
+        {
+          "block": 3162,
+          "line": 73320,
+          "instruction": "$r8 = LDD %stack.104, 0"
+        },
+        {
+          "block": 3163,
+          "line": 73333,
+          "instruction": "STD $r1, %stack.104, 0, debug-location !668865"
+        },
+        {
+          "block": 3163,
+          "line": 73344,
+          "instruction": "$r1 = LDD %stack.104, 0, debug-location !668865"
+        },
+        {
+          "block": 3165,
+          "line": 73369,
+          "instruction": "$r8 = LDD %stack.104, 0, debug-location !658101"
+        },
+        {
+          "block": 3167,
+          "line": 73403,
+          "instruction": "$r8 = LDD %stack.104, 0"
+        },
+        {
+          "block": 3168,
+          "line": 73416,
+          "instruction": "STD $r1, %stack.104, 0, debug-location !668925"
+        },
+        {
+          "block": 3168,
+          "line": 73427,
+          "instruction": "$r1 = LDD %stack.104, 0, debug-location !668925"
+        },
+        {
+          "block": 3170,
+          "line": 73454,
+          "instruction": "$r7 = LDD %stack.104, 0, debug-location !658101"
+        },
+        {
+          "block": 3172,
+          "line": 73489,
+          "instruction": "$r7 = LDD %stack.104, 0"
+        },
+        {
+          "block": 3235,
+          "line": 74490,
+          "instruction": "$r4 = LDD %stack.104, 0, debug-location !669414"
+        },
+        {
+          "block": 3235,
+          "line": 74492,
+          "instruction": "STD killed $r4, %stack.104, 0, debug-location !669414"
+        },
+        {
+          "block": 7930,
+          "line": 74500,
+          "instruction": "$r4 = LDD %stack.104, 0, debug-location !669414"
+        },
+        {
+          "block": 7930,
+          "line": 74502,
+          "instruction": "STD killed $r4, %stack.104, 0, debug-location !669414"
+        },
+        {
+          "block": 3236,
+          "line": 74510,
+          "instruction": "$r4 = LDD %stack.104, 0, debug-location !669414"
+        },
+        {
+          "block": 3236,
+          "line": 74512,
+          "instruction": "STD killed $r3, %stack.104, 0"
+        },
+        {
+          "block": 7931,
+          "line": 74520,
+          "instruction": "$r4 = LDD %stack.104, 0, debug-location !669414"
+        },
+        {
+          "block": 7931,
+          "line": 74522,
+          "instruction": "STD killed $r3, %stack.104, 0"
+        },
+        {
+          "block": 3237,
+          "line": 74529,
+          "instruction": "$r3 = LDD %stack.104, 0, debug-location !669414"
+        },
+        {
+          "block": 7932,
+          "line": 74539,
+          "instruction": "$r3 = LDD %stack.104, 0, debug-location !669414"
+        },
+        {
+          "block": 3242,
+          "line": 74621,
+          "instruction": "$r2 = LDD %stack.104, 0, debug-location !669414"
+        },
+        {
+          "block": 7937,
+          "line": 74629,
+          "instruction": "$r2 = LDD %stack.104, 0, debug-location !669414"
+        },
+        {
+          "block": 3399,
+          "line": 77844,
+          "instruction": "STD killed $r1, %stack.104, 0"
+        },
+        {
+          "block": 8001,
+          "line": 77857,
+          "instruction": "STD killed $r1, %stack.104, 0"
+        },
+        {
+          "block": 3402,
+          "line": 77915,
+          "instruction": "STD killed $r6, %stack.104, 0"
+        },
+        {
+          "block": 8004,
+          "line": 77922,
+          "instruction": "STD killed $r6, %stack.104, 0"
+        }
+      ],
+      "reference_count": 102,
+      "existing_lifetime_exclusions": [],
+      "existing_size_eligible": true,
+      "predecessor_metadata_exclusions": [
+        {
+          "block": 3095,
+          "line": 72369,
+          "instruction": "$r7 = LDD %stack.104, 0, debug-location !DILocation(line: 0, scope: !387110)"
+        },
+        {
+          "block": 3140,
+          "line": 73016,
+          "instruction": "$r7 = LDD %stack.104, 0, debug-location !DILocation(line: 0, scope: !401448)"
+        }
+      ],
+      "metadata_syntax_excluded_by_retained_pass": true
+    }
+  ]
+}

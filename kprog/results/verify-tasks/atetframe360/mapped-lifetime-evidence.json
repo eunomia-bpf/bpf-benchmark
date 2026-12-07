@@ -1,0 +1,103 @@
+{
+  "request": "post-JJoagQ",
+  "measured_source_commit": "8a2ee35673a7b56c1337fbb1bb629add66feea7c",
+  "comparison": "same bfaab27e7d001b4d5ff46c94d990ee2bb1f83cbadae84de15c4a808f8ce4e6ea",
+  "retained_head": [
+    {
+      "block": 4901,
+      "start": 17142,
+      "end": 17286,
+      "flags": 8
+    }
+  ],
+  "objects": [
+    {
+      "slot": 25,
+      "original_slot": 104,
+      "offset": -264,
+      "size": 8,
+      "original_declaration": "  - { id: 104, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8, \n      stack-id: default, callee-saved-register: '', callee-saved-restored: true, \n      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }\n",
+      "existing_size_eligible": true,
+      "reference_count": 102,
+      "existing_lifetime_exclusions": [],
+      "address_taken_references": [],
+      "mapping_basis": "LLVM serializes existing frame objects densely in declaration order; assigned slot indexes that order",
+      "opcode_counts": {
+        "STD": 51,
+        "LDD": 51
+      },
+      "address_escapes": false,
+      "existing_pass_supports_object": true,
+      "head_original_block": 2867,
+      "head_analysis": {
+        "visited_states": 491,
+        "full_overwrite_boundaries": [
+          {
+            "block": 7841,
+            "index": 4,
+            "instruction": "    STD killed $r1, %stack.104, 0, debug-location !668107"
+          },
+          {
+            "block": 7842,
+            "index": 4,
+            "instruction": "    STD killed $r1, %stack.104, 0, debug-location !668107"
+          },
+          {
+            "block": 3015,
+            "index": 4,
+            "instruction": "    STD killed $r1, %stack.104, 0, debug-location !668107"
+          },
+          {
+            "block": 5614,
+            "index": 4,
+            "instruction": "    STD killed $r1, %stack.104, 0, debug-location !668107"
+          },
+          {
+            "block": 7800,
+            "index": 4,
+            "instruction": "    STD killed $r1, %stack.104, 0, debug-location !668091"
+          },
+          {
+            "block": 7801,
+            "index": 4,
+            "instruction": "    STD killed $r1, %stack.104, 0, debug-location !668091"
+          },
+          {
+            "block": 2984,
+            "index": 4,
+            "instruction": "    STD killed $r1, %stack.104, 0, debug-location !668091"
+          },
+          {
+            "block": 5604,
+            "index": 4,
+            "instruction": "    STD killed $r1, %stack.104, 0, debug-location !668091"
+          },
+          {
+            "block": 7512,
+            "index": 10,
+            "instruction": "    STD killed $r0, %stack.104, 0, debug-location !667115"
+          },
+          {
+            "block": 2463,
+            "index": 10,
+            "instruction": "    STD killed $r0, %stack.104, 0, debug-location !667115"
+          },
+          {
+            "block": 7481,
+            "index": 10,
+            "instruction": "    STD killed $r0, %stack.104, 0, debug-location !667092"
+          },
+          {
+            "block": 2432,
+            "index": 10,
+            "instruction": "    STD killed $r0, %stack.104, 0, debug-location !667092"
+          }
+        ],
+        "read_before_write": [],
+        "exit_without_complete_write": [],
+        "all_paths_write_before_read": true,
+        "call_effect_basis": "No address-forming MIR references means helper arguments cannot address this private cell"
+      }
+    }
+  ]
+}
