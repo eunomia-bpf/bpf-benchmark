@@ -1,4 +1,4 @@
-Receipt pending commit: post-JJoagQ retained MIR generation and frame-object mapping.
+Receipt commit: 57345f628a9f52fb49f6a1a2a53e7ed1cc7b10de — Record post-JJoagQ retained MIR generation and pending frame mapping (pushed; 0 production lines, 126 receipt/script/test lines).
 Production commits: none; no lowering change or landing.
 Named arm64 Tetragon acceptance: 0/1 before, 0/1 after; no new checker verdict.
 Restored atetframe354 prerequisites on 2866362089cae10ae65da3dde8a3a0b48b82aa48 in /var/tmp/kprog-worktrees/kprog-atetframe356; freeze-open.tsv conflict hunk excluded.
