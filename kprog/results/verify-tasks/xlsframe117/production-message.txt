@@ -1,0 +1,10 @@
+Normalize bounded x86 copy counts before native alias writes
+
+Continue the saved 57d02b036a fixed-cell and low-word lowering candidate.
+Serialize the proven at-most-16-bit copied count through two byte cells
+before restoring its native aliases; retain zero-count next-register values,
+byte accesses, native flags, tag alternatives and every exit.
+
+Design: kprog/docs/design.md: "is LTO, which preserves its semantics."
+This representation change is in generation before static checking.
+Validation: 14 fixed-stack and byte/word-copy tests passed.

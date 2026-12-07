@@ -1,0 +1,23 @@
+{
+  "request": "post-LSEu4v",
+  "candidate": "8804541b478af26490c7869176f2e69ffc2d9f33",
+  "native_copy_start": "0x25f7",
+  "counter": "R11",
+  "next_register": "R14",
+  "bound_register": "R10",
+  "byte_register": "R13",
+  "destination": "RDI",
+  "source": "R9",
+  "zero_bound_exit": "0x2674",
+  "first_zero_exit": "0x2614",
+  "nonzero_guard": "0x25db",
+  "native_request_mask": "0xfff",
+  "proof": [
+    "P0x25c3 masks R8D to 12 bits; P0x25db skips zero requests; P0x25f3 writes R10D = R8D - 1, hence 0..4094.",
+    "Native loop initializes R11=0; each copy writes R14=R11+1 and R11=R14 before testing byte R13B.",
+    "Equality exit at P0x25fd reaches P0x2674 with R10=R11; zero-count exit preserves old R14 and R13.",
+    "First-zero exit P0x2614 sets R8D=R14D and bypasses terminator at P0x2674.",
+    "Count is serialized before native alias writes, with identical two-byte integer reconstruction and existing 12-bit mask."
+  ],
+  "emitted_fragment": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R11, X86_R11, X86_WIDTH_32, X86_ALU_XOR, 0);\n#if defined(__bpf__) || defined(__BPF__)\n\t{\n\t\t\t__u64 __x86_copy_bound = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R10));\n\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, __x86_copy_bound, X86_WIDTH_32);\n\t\tint __x86_copy_typed = X86_SIM_L_REG_TAG(X86_R9) == X86_SIM_TAG_SCALAR && X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE;\n\t\tif (__x86_copy_typed) {\n\t\t\t__u64 __x86_copy_result = x86_sim_bpf_copy_scalar8_iter(X86_SIM_L_READ_REG_PTR(X86_RDI), X86_SIM_L_READ_REG(X86_R9), (__u32)X86_SIM_L_READ_REG(X86_R10));\n\t\t\t__u64 __x86_copy_count = (__u32)(__x86_copy_result >> 8) & 4095ULL;\n\t\t\tvolatile __u8 __x86_count_bytes[2];\n\t\t\t__x86_count_bytes[0] = (__u8)__x86_copy_count;\n\t\t\t__x86_count_bytes[1] = (__u8)(__x86_copy_count >> 8);\n\t\t\t__x86_copy_count = ((__u32)__x86_count_bytes[0] | ((__u32)__x86_count_bytes[1] << 8)) & 4095U;\n\t\t\t__u64 __x86_copy_byte = __x86_copy_result & 255U;\n\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R11, __x86_copy_count, X86_WIDTH_64);\n\t\t\tif (__x86_copy_count) {\n\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R14, __x86_copy_count, X86_WIDTH_64);\n\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R13, __x86_copy_byte, X86_WIDTH_32);\n\t\t\t\tif (!__x86_copy_byte) {\n\t\t\t\t\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_8, 0, 0);\n\t\t\t\t\tgoto x86_l_2614;\n\t\t\t\t}\n\t\t\t}\n\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, __x86_copy_count, X86_WIDTH_32);\n\t\t\tX86_SIM_RUN_OP(X86_OP_CMP_REG, X86_R10, X86_R11, X86_WIDTH_64, 0, 0);\n\t\t\tgoto x86_l_2674;\n\t\t}\n\t}\n#endif"
+}
