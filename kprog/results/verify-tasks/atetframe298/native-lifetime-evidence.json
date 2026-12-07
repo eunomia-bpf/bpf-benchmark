@@ -1,0 +1,65 @@
+{
+  "native": [
+    {
+      "P": "0x175c",
+      "instruction": "mov w1, w24"
+    },
+    {
+      "P": "0x1760",
+      "instruction": "subs w8, w23, w1"
+    },
+    {
+      "P": "0x1764",
+      "instruction": "b.le 17f0 <filter_char_buf_equal+0x2d8>"
+    },
+    {
+      "P": "0x1768",
+      "instruction": "add x9, x19, w1, uxtw"
+    },
+    {
+      "P": "0x176c",
+      "instruction": "and w2, w8, #0xfff"
+    },
+    {
+      "P": "0x1900",
+      "instruction": "bl 0 <bpf_map_lookup_elem>"
+    },
+    {
+      "P": "0x1904",
+      "instruction": "cbz x0, 153c <filter_char_buf_equal+0x24>"
+    },
+    {
+      "P": "0x1908",
+      "instruction": "mov x1, x19"
+    },
+    {
+      "P": "0x190c",
+      "instruction": "bl 0 <bpf_map_lookup_elem>"
+    },
+    {
+      "P": "0x1910",
+      "instruction": "cmp x0, #0x0"
+    },
+    {
+      "P": "0x1914",
+      "instruction": "cset w0, ne"
+    }
+  ],
+  "at_B8204": {
+    "fp-264": {
+      "forms": 3,
+      "min_bounds": 0,
+      "max_bounds": 4095
+    },
+    "fp-280": {
+      "forms": 52,
+      "min_bounds": 688,
+      "max_bounds": 1095
+    },
+    "fp-344": {
+      "forms": 52,
+      "min_bounds": 688,
+      "max_bounds": 1095
+    }
+  }
+}
