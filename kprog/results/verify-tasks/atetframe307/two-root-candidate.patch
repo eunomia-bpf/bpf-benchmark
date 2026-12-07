@@ -1,0 +1,209 @@
+diff --git a/kprog/arm64/test_pair_root_rematerialization.py b/kprog/arm64/test_pair_root_rematerialization.py
+new file mode 100644
+index 0000000000..570e186e99
+--- /dev/null
++++ b/kprog/arm64/test_pair_root_rematerialization.py
+@@ -0,0 +1,75 @@
++"""Two-root spill reconstruction must retain both reaching snapshots."""
++import sys
++from pathlib import Path
++import unittest
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from verifier_shaping import rematerialize_frame_values
++
++
++def document(extra='', read='$r3 = LDD %stack.2, 0'):
++    return """name: f
++stack:
++  - { id: 0, type: spill-slot, size: 8, alignment: 8 }
++  - { id: 1, type: spill-slot, size: 8, alignment: 8 }
++  - { id: 2, type: spill-slot, size: 8, alignment: 8 }
++body:             |
++  bb.0:
++    STD $r6, %stack.0, 0
++    STD $r7, %stack.1, 0
++    $r1 = LDD %stack.0, 0
++    $r2 = LDD %stack.1, 0
++    $r1 = ADD_rr $r1, $r2
++    STD $r1, %stack.2, 0
++""" + extra + '    ' + read + '\n    RET implicit $r3\n...\n'
++
++
++class PairRoots(unittest.TestCase):
++    def test_rebuilds_sum_and_removes_only_derived_spill(self):
++        changed, rows = rematerialize_frame_values(document(), lifetimes=True)
++        self.assertEqual([(r['slot'], r['root'], r['pair_root']) for r in rows], [(2, 0, 1)])
++        self.assertNotIn('STD $r1, %stack.2', changed)
++        self.assertIn('$r0 = LDD %stack.1, 0', changed)
++        self.assertIn('$r3 = ADD_rr killed $r3, killed $r0', changed)
++        self.assertIn('STD $r6, %stack.0', changed)
++        self.assertIn('STD $r7, %stack.1', changed)
++
++    def test_either_root_changed_after_snapshot_keeps_original(self):
++        for root in (0, 1):
++            source = document(f'    STD $r8, %stack.{root}, 0\n')
++            changed, rows = rematerialize_frame_values(source, lifetimes=True)
++            self.assertEqual(rows, [])
++            self.assertIn('STD $r1, %stack.2', changed)
++
++    def test_narrow_read_keeps_original(self):
++        changed, rows = rematerialize_frame_values(document(read='$w3 = LDW32 %stack.2, 0'), lifetimes=True)
++        self.assertEqual(rows, [])
++        self.assertIn('STD $r1, %stack.2', changed)
++
++    def test_source_root_write_between_load_and_sum_keeps_original(self):
++        source = document().replace('    $r1 = ADD_rr', '    STD $r8, %stack.1, 0\n    $r1 = ADD_rr')
++        changed, rows = rematerialize_frame_values(source, lifetimes=True)
++        self.assertEqual(rows, [])
++        self.assertIn('STD $r1, %stack.2', changed)
++
++
++    def test_mask_after_sum_retains_the_complete_expression(self):
++        source = document().replace('    STD $r1, %stack.2', '    $r1 = AND_ri $r1, 4095\n    STD $r1, %stack.2')
++        changed, rows = rematerialize_frame_values(source, lifetimes=True)
++        self.assertEqual(rows, [])
++        self.assertIn('STD $r1, %stack.2', changed)
++
++    def test_offsets_preserve_modulo_word_addition(self):
++        source = document().replace('    $r1 = ADD_rr', '    $r1 = ADD_ri $r1, -7\n    $r2 = ADD_ri $r2, 12\n    $r1 = ADD_rr')
++        changed, rows = rematerialize_frame_values(source, lifetimes=True)
++        self.assertEqual((rows[0]['offset'], rows[0]['pair_offset']), (-7, 12))
++        self.assertIn('$r3 = ADD_ri killed $r3, 5', changed)
++
++    def test_narrow_copy_of_sum_keeps_original(self):
++        source = document().replace('    STD $r1, %stack.2', '    $w1 = MOV_rr $w1\n    STD $r1, %stack.2')
++        changed, rows = rematerialize_frame_values(source, lifetimes=True)
++        self.assertEqual(rows, [])
++        self.assertIn('STD $r1, %stack.2', changed)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 2686c334b5..ad3bdd1336 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -2738,7 +2738,11 @@ def rematerialize_comparison_spills(document):
+ 
+ 
+ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, store, *, symbols_only=False):
+-    """Reconstruct full-width lifetimes without changing other cell contents."""
++    """Reconstruct full-width lifetimes from unchanged frame snapshots.
++
++    A two-root sum retains its base and cursor cells independently and rebuilds
++    their ordered modulo-word addition at each use, without a pointer spill.
++    """
+     parents = {n: set() for n in blocks}
+     for n, block in blocks.items():
+         for target in block['successors']:
+@@ -2899,6 +2903,9 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+             root, offset, bits = expression[:3]
+             expression_mask = expression[3] if len(expression) == 4 else None
+             symbol = expression[4] if len(expression) == 5 else None
++            pair = expression[5] if len(expression) == 6 else None
++            if pair and (pair[0] == slot or not -(1 << 31) <= offset + pair[1] < (1 << 31)):
++                continue
+             if root == slot or not -(1 << 31) <= offset < (1 << 31):
+                 continue
+             pending = []
+@@ -2912,14 +2919,15 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+                     continue
+                 reload = load.fullmatch(text)
+                 if (reaching != frozenset({(n, i)}) or not reload or
+-                        not unchanged(a, b, root, (n, i), expression_mask)):
++                        not unchanged(a, b, root, (n, i), expression_mask) or
++                        pair and not unchanged(a, b, pair[0], (n, i))):
+                     break
+                 reg = reload[1]
+                 debug = re.search(r', debug-location !\d+', text)
+                 suffix = debug[0] if debug else ''
+                 lane, opcode = ('w', 'LDW32') if bits == 32 else ('r', 'LDD')
+                 operand = reg
+-                if symbol:
++                if symbol or pair:
+                     live = set().union(*(blocks[t]['liveins'] for t in blocks[a]['successors']))
+                     for following in reversed(blocks[a]['lines'][b + 1:]):
+                         if following.lstrip().startswith(('liveins:', 'successors:', 'DBG_')):
+@@ -2930,10 +2938,15 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+                     if not free:
+                         break
+                     operand = str(free[0])
+-                lines = [f'    ${lane}{operand} = {opcode} %stack.{root}, 0{suffix}']
+-                if offset:
++                lines = [f'    ${lane}{reg if pair else operand} = {opcode} %stack.{root}, 0{suffix}']
++                if pair:
++                    lines.extend([f'    $r{operand} = LDD %stack.{pair[0]}, 0{suffix}',
++                                  f'    $r{reg} = ADD_rr killed $r{reg}, killed $r{operand}{suffix}'])
++                    operand = reg
++                total_offset = offset + pair[1] if pair else offset
++                if total_offset:
+                     opcode = 'ADD_ri_32' if bits == 32 else 'ADD_ri'
+-                    lines.append(f'    ${lane}{operand} = {opcode} killed ${lane}{operand}, {offset}{suffix}')
++                    lines.append(f'    ${lane}{operand} = {opcode} killed ${lane}{operand}, {total_offset}{suffix}')
+                 if symbol:
+                     lines.extend([f'    $r{reg} = LD_imm64 {symbol}{suffix}',
+                                   f'    $r{reg} = ADD_rr killed $r{reg}, killed $r{operand}{suffix}'])
+@@ -2947,11 +2960,13 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+                     change = dict(slot=slot, root=root, offset=offset, bits=bits,
+                                         store=dict(block=n, index=i), reloads=len(pending),
+                                         **({'symbol': symbol} if symbol else {}),
++                                        **({'pair_root': pair[0], 'pair_offset': pair[1]} if pair else {}),
+                                         **({"mask": expression_mask} if expression_mask is not None else {}))
+                     plans.append((change, pending))
+     # Retain the original contents of every reconstruction root. A dependent
+     # candidate keeps its store without discarding independent lifetimes.
+     roots = {change['root'] for change, _ in plans}
++    roots.update(change['pair_root'] for change, _ in plans if 'pair_root' in change)
+     changes, replacements, removed = [], {}, set()
+     for change, pending in plans:
+         if change['slot'] in roots:
+@@ -3022,7 +3037,7 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
+             elif copy:
+                 result = yield n, i, int(copy[4])
+                 if result and (copy[1] == 'w' or copy[3] == 'w'):
+-                    result = (*result[:2], 32, *result[3:]) if len(result) != 5 else None
++                    result = (*result[:2], 32, *result[3:]) if len(result) < 5 else None
+             elif add:
+                 result = yield n, i, int(add[4])
+                 if result and len(result) == 3 and (add[3] or result[2] == 64):
+@@ -3032,9 +3047,9 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
+                     result = result[0], result[1] + int(add[5]), *result[2:]
+                 else:
+                     result = None
+-            elif lifetimes and global_addresses and joined:
++            elif lifetimes and joined:
+                 for address, scalar in (joined.groups(), joined.groups()[::-1]):
+-                    symbol = global_operand(n, i, int(address))
++                    symbol = global_operand(n, i, int(address)) if global_addresses else None
+                     if not symbol:
+                         continue
+                     value = yield n, i, int(scalar)
+@@ -3043,9 +3058,17 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
+                                     for _, _, text in refs[value[0]])):
+                         result = *value, None, symbol
+                         break
++                if result is None and not global_addresses:
++                    left = yield n, i, int(joined[1])
++                    right = yield n, i, int(joined[2])
++                    if (left and right and len(left) == len(right) == 3 and
++                            left[2] == right[2] == 64 and
++                            not any(re.search(r'\b(?:volatile|atomic)\b', text)
++                                    for root in (left[0], right[0]) for _, _, text in refs[root])):
++                        result = *left, None, None, right
+             elif lifetimes and masked:
+                 result = yield n, i, int(masked[4])
+-                if result and len(result) != 5:
++                if result and len(result) < 5:
+                     root, offset, bits = result[:3]
+                     bits = 32 if masked[3] else bits
+                     mask = int(masked[5])
+@@ -3071,7 +3094,8 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
+                         result = None
+                         break
+                     result = incoming
+-        result = result if result and result[0] not in writes else None
++        result = result if result and result[0] not in writes and (
++            len(result) != 6 or result[5][0] not in writes) else None
+         return result
+ 
+     def trace(n, end, reg, seen):
