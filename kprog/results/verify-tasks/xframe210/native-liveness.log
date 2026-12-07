@@ -1,0 +1,28 @@
+X86_RAX join1490 True join13b7 False total 65
+X86_RBX join1490 True join13b7 False total 52
+X86_RCX join1490 True join13b7 True total 84
+X86_RDX join1490 True join13b7 True total 164
+X86_RSI join1490 True join13b7 False total 120
+X86_RDI join1490 True join13b7 True total 118
+X86_R8 join1490 False join13b7 False total 30
+X86_R9 join1490 False join13b7 False total 30
+X86_R10 join1490 False join13b7 False total 27
+X86_R11 join1490 False join13b7 False total 27
+X86_R12 join1490 False join13b7 False total 21
+X86_R13 join1490 True join13b7 False total 25
+X86_R14 join1490 False join13b7 False total 29
+X86_R15 join1490 True join13b7 False total 24
+5009 je ('13b7 <filter_char_buf_equal+0x226>',) None None NativeEffects(reads=(), writes=(), flags_read=4, flags_written=0)
+5011 jmp ('15f8 <filter_char_buf_equal+0x467>',) None None NativeEffects(reads=(), writes=(), flags_read=0, flags_written=0)
+5016 mov ('rdx', 'rbx') None None NativeEffects(reads=(('X86_RBX', 18446744073709551615),), writes=(('X86_RDX', 18446744073709551615),), flags_read=0, flags_written=0)
+5019 mov ('rbx', 'rax') None None NativeEffects(reads=(('X86_RAX', 18446744073709551615),), writes=(('X86_RBX', 18446744073709551615),), flags_read=0, flags_written=0)
+5022 call ('2f96 <filter_file_type+0xa18>',) bpf_probe_read_user None NativeEffects(reads=(('X86_RSP', 18446744073709551615),), writes=(('X86_RSP', 18446744073709551615),), flags_read=0, flags_written=0)
+5027 jmp ('13b1 <filter_char_buf_equal+0x220>',) None None NativeEffects(reads=(), writes=(), flags_read=0, flags_written=0)
+5029 mov ('edx', 'esi') None None NativeEffects(reads=(('X86_RSI', 4294967295),), writes=(('X86_RDX', 18446744073709551615),), flags_read=0, flags_written=0)
+5031 xor ('esi', 'esi') None None NativeEffects(reads=(), writes=(('X86_RSI', 18446744073709551615),), flags_read=0, flags_written=63)
+5033 mov ('rbx', 'rax') None None NativeEffects(reads=(('X86_RAX', 18446744073709551615),), writes=(('X86_RBX', 18446744073709551615),), flags_read=0, flags_written=0)
+5036 call ('2fa4 <filter_file_type+0xa26>',) memset None NativeEffects(reads=(('X86_RSP', 18446744073709551615),), writes=(('X86_RSP', 18446744073709551615),), flags_read=0, flags_written=0)
+5041 mov ('esi', 'r13d') None None NativeEffects(reads=(('X86_R13', 4294967295),), writes=(('X86_RSI', 18446744073709551615),), flags_read=0, flags_written=0)
+5044 mov ('rax', 'rbx') None None NativeEffects(reads=(('X86_RBX', 18446744073709551615),), writes=(('X86_RAX', 18446744073709551615),), flags_read=0, flags_written=0)
+5047 sub ('r15d', 'esi') None None NativeEffects(reads=(('X86_R15', 4294967295), ('X86_RSI', 4294967295)), writes=(('X86_R15', 18446744073709551615),), flags_read=0, flags_written=63)
+5050 jle ('1490 <filter_char_buf_equal+0x2ff>',) None None NativeEffects(reads=(), writes=(), flags_read=7, flags_written=0)
