@@ -1,0 +1,14 @@
+import KProgFormal.ClightRefinement.X86CallFrameStages
+#print axioms KProgFormal.ClightRefinement.X86CallFramePrefixes.source
+#print axioms KProgFormal.ClightRefinement.X86CallFramePrefixes.cells_run
+#print axioms KProgFormal.ClightRefinement.X86CallFramePrefixes.stable_temps
+#print axioms KProgFormal.ClightRefinement.X86CallFramePrefixes.word_run_zero
+#print axioms KProgFormal.ClightRefinement.X86CallFramePrefixes.word_run_positive
+#print axioms KProgFormal.ClightRefinement.X86CallFrameStages.source
+#print axioms KProgFormal.ClightRefinement.X86CallFrameStages.slots_source
+#print axioms KProgFormal.ClightRefinement.X86CallFrameStages.choose
+#print axioms KProgFormal.ClightRefinement.X86CallFrameStages.finish
+#print axioms KProgFormal.ClightRefinement.X86CallFrameStages.skipped
+#print axioms KProgFormal.ClightRefinement.X86CallFramePrefixes.cells_bounded
+#print axioms KProgFormal.ClightRefinement.X86CallFramePrefixes.stable_word_temps
+#print axioms KProgFormal.ClightRefinement.X86CallFramePrefixes.word_run
