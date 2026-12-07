@@ -1,0 +1,50 @@
+[
+  {
+    "stage": "late",
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe272/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/partition6.bc",
+      "/var/tmp/kprog-tmp/aframe272/partition-late.bc",
+      "--snapshot-late",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.5829638809955213
+  },
+  {
+    "stage": "project",
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe272/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/partition-late.bc",
+      "/var/tmp/kprog-tmp/aframe272/partition-late-final.bc",
+      "--scalar-late",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.7184017870022217
+  },
+  {
+    "stage": "frames",
+    "command": [
+      "/var/tmp/kprog-tmp/aframe230/measure-final-frames",
+      "/var/tmp/kprog-tmp/aframe272/partition-late-final.bc",
+      "-stop-after=prologepilog",
+      "-regalloc=basic",
+      "-bpf-stack-size=65536"
+    ],
+    "rc": 0,
+    "seconds": 5.9455102940046345
+  },
+  {
+    "stage": "live",
+    "command": [
+      "/var/tmp/kprog-tmp/aframe238/segment-bound",
+      "/var/tmp/kprog-tmp/aframe272/partition-late-final.bc",
+      "-stop-before=regallocbasic",
+      "-regalloc=basic",
+      "-bpf-stack-size=65536"
+    ],
+    "rc": 0,
+    "seconds": 5.699124055005086
+  }
+]

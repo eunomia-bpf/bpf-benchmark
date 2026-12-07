@@ -1,0 +1,46 @@
+[
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe270/generated-final.bc",
+      "/var/tmp/kprog-tmp/aframe272/snapshots0.bc",
+      "--snapshots",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 2.185983080002188
+  },
+  {
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg,dce,sink),globaldce",
+      "/var/tmp/kprog-tmp/aframe272/snapshots0.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe272/snapshots1.bc"
+    ],
+    "rc": 0,
+    "seconds": 2.2507277780023287
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/snapshots1.bc",
+      "/var/tmp/kprog-tmp/aframe272/snapshots2.bc",
+      "--scalar-late",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.8482518039963907
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/snapshots2.bc",
+      "/var/tmp/kprog-tmp/aframe272/snapshots3.bc",
+      "--compact-align",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.649747096002102
+  }
+]

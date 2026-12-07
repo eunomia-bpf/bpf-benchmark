@@ -1,0 +1,387 @@
+[
+  {
+    "reg": 347,
+    "bytes": 4,
+    "block": "if.end50823",
+    "opcode": "LDB32",
+    "definition": "%347:gpr32 = LDB32 %stack.0, 123"
+  },
+  {
+    "reg": 558,
+    "bytes": 4,
+    "block": "if.end50823",
+    "opcode": "nsw",
+    "definition": "%558:gpr32 = nsw MUL_rr_32 %558:gpr32(tied-def 0), %41926:gpr32"
+  },
+  {
+    "reg": 9935,
+    "bytes": 8,
+    "block": null,
+    "opcode": "phi",
+    "definition": "phi"
+  },
+  {
+    "reg": 9936,
+    "bytes": 8,
+    "block": null,
+    "opcode": "phi",
+    "definition": "phi"
+  },
+  {
+    "reg": 23471,
+    "bytes": 8,
+    "block": null,
+    "opcode": "phi",
+    "definition": "phi"
+  },
+  {
+    "reg": 24297,
+    "bytes": 4,
+    "block": null,
+    "opcode": "phi",
+    "definition": "phi"
+  },
+  {
+    "reg": 24298,
+    "bytes": 8,
+    "block": null,
+    "opcode": "phi",
+    "definition": "phi"
+  },
+  {
+    "reg": 29426,
+    "bytes": 8,
+    "block": null,
+    "opcode": "phi",
+    "definition": "phi"
+  },
+  {
+    "reg": 29427,
+    "bytes": 4,
+    "block": null,
+    "opcode": "phi",
+    "definition": "phi"
+  },
+  {
+    "reg": 29931,
+    "bytes": 8,
+    "block": null,
+    "opcode": "phi",
+    "definition": "phi"
+  },
+  {
+    "reg": 29932,
+    "bytes": 4,
+    "block": null,
+    "opcode": "phi",
+    "definition": "phi"
+  },
+  {
+    "reg": 29986,
+    "bytes": 8,
+    "block": "if.end2579684.i.i",
+    "opcode": "ADD_ri_32",
+    "definition": "%29986.sub_32:gpr = ADD_ri_32 %29986.sub_32:gpr(tied-def 0), 1"
+  },
+  {
+    "reg": 30194,
+    "bytes": 4,
+    "block": "cond.end2916161.i.i",
+    "opcode": "LDB32",
+    "definition": "%30194:gpr32 = LDB32 %stack.0, 124"
+  },
+  {
+    "reg": 30260,
+    "bytes": 8,
+    "block": "for.cond2920460.preheader.i.i",
+    "opcode": "LDD",
+    "definition": "%30260:gpr = LDD %84012:gpr, 0"
+  },
+  {
+    "reg": 30265,
+    "bytes": 8,
+    "block": "cond.false2920780.i.i",
+    "opcode": "MOV_ri",
+    "definition": "%30265:gpr = MOV_ri 1"
+  },
+  {
+    "reg": 40778,
+    "bytes": 8,
+    "block": "entry",
+    "opcode": "COPY",
+    "definition": "%40778:gpr = COPY $r1"
+  },
+  {
+    "reg": 83988,
+    "bytes": 4,
+    "block": "if.end2915374.i.i",
+    "opcode": "MOV_ri_32",
+    "definition": "%83988:gpr32 = MOV_ri_32 0"
+  },
+  {
+    "reg": 84006,
+    "bytes": 4,
+    "block": "if.end2915374.i.i",
+    "opcode": "MOV_ri_32",
+    "definition": "%84006:gpr32 = MOV_ri_32 40"
+  },
+  {
+    "reg": 84008,
+    "bytes": 4,
+    "block": "if.end2915374.i.i",
+    "opcode": "MOV_ri_32",
+    "definition": "%84008:gpr32 = MOV_ri_32 1"
+  },
+  {
+    "reg": 84012,
+    "bytes": 8,
+    "block": "if.end2915374.i.i",
+    "opcode": "LD_imm64",
+    "definition": "%84012:gpr = LD_imm64 @kprog_unspecified_input"
+  },
+  {
+    "reg": 84072,
+    "bytes": 8,
+    "block": "if.end2918338.i.i",
+    "opcode": "INLINEASM",
+    "definition": "INLINEASM &\"$0 &= $2\" [sideeffect] [mayload] [attdialect], $0:[regdef:GPR], def %84072:gpr, $1:[reguse tiedto:$0], %84072:gpr(tied-def 3), $2:[imm], 255"
+  },
+  {
+    "reg": 84168,
+    "bytes": 8,
+    "block": "if.end2915374.i.i",
+    "opcode": "LD_imm64",
+    "definition": "%84168:gpr = LD_imm64 @__a64_stack"
+  },
+  {
+    "reg": 84169,
+    "bytes": 8,
+    "block": "cond.end2920128.thread.i.i",
+    "opcode": "ADD_rr",
+    "definition": "%84169:gpr = ADD_rr %84169:gpr(tied-def 0), %84168:gpr"
+  },
+  {
+    "reg": 84180,
+    "bytes": 8,
+    "block": "cond.false2920780.i.i",
+    "opcode": "OR_rr",
+    "definition": "%84180:gpr = OR_rr %84180:gpr(tied-def 0), %84229:gpr"
+  },
+  {
+    "reg": 84214,
+    "bytes": 8,
+    "block": "cond.false2920780.i.i",
+    "opcode": "AND_ri",
+    "definition": "%84214:gpr = AND_ri %84214:gpr(tied-def 0), 1"
+  },
+  {
+    "reg": 84222,
+    "bytes": 8,
+    "block": "cond.false2920780.i.i",
+    "opcode": "SRL_ri",
+    "definition": "%84222:gpr = SRL_ri %84222:gpr(tied-def 0), 6"
+  },
+  {
+    "reg": 84229,
+    "bytes": 8,
+    "block": "cond.false2920780.i.i",
+    "opcode": "INLINEASM",
+    "definition": "INLINEASM &\"$0 >>= 63\\0A\\09$0 += -1\" [sideeffect] [attdialect], $0:[regdef:GPR], def %84229:gpr, $1:[reguse tiedto:$0], %84229:gpr(tied-def 3), !860926"
+  },
+  {
+    "reg": 84236,
+    "bytes": 8,
+    "block": "cond.false2920780.i.i",
+    "opcode": "INLINEASM",
+    "definition": "INLINEASM &\"$0 >>= 63\\0A\\09$0 += -1\" [sideeffect] [attdialect], $0:[regdef:GPR], def %84236:gpr, $1:[reguse tiedto:$0], %84236:gpr(tied-def 3), !860936"
+  },
+  {
+    "reg": 84238,
+    "bytes": 8,
+    "block": "cond.false2920780.i.i",
+    "opcode": "AND_rr_32",
+    "definition": "%84238.sub_32:gpr = AND_rr_32 %84238.sub_32:gpr(tied-def 0), %84182.sub_32:gpr"
+  },
+  {
+    "reg": 84247,
+    "bytes": 8,
+    "block": "cond.end2916161.i.i",
+    "opcode": "LDD",
+    "definition": "%84247:gpr = LDD %stack.0, 80"
+  },
+  {
+    "reg": 167575,
+    "bytes": 8,
+    "block": "cond.false2920780.i.i",
+    "opcode": "ADD_ri",
+    "definition": "%167575:gpr = ADD_ri %167575:gpr(tied-def 0), 288"
+  },
+  {
+    "reg": 167582,
+    "bytes": 8,
+    "block": "cond.false2920780.i.i",
+    "opcode": "MOV_ri",
+    "definition": "%167582:gpr = MOV_ri 1"
+  },
+  {
+    "reg": 167656,
+    "bytes": 8,
+    "block": null,
+    "opcode": "phi",
+    "definition": "phi"
+  },
+  {
+    "reg": 167709,
+    "bytes": 4,
+    "block": "if.end712960",
+    "opcode": "MOV_ri_32",
+    "definition": "%167709:gpr32 = MOV_ri_32 0"
+  },
+  {
+    "reg": 171270,
+    "bytes": 8,
+    "block": "if.end50823",
+    "opcode": "LDD",
+    "definition": "%171270:gpr = LDD %stack.0, 64"
+  },
+  {
+    "reg": 0,
+    "bytes": 4,
+    "block": "newFuncRoot",
+    "opcode": "LDB32",
+    "definition": "%0:gpr32 = LDB32 %476:gpr, 126 :: (load (s8) from %ir.1)"
+  },
+  {
+    "reg": 96,
+    "bytes": 8,
+    "block": "if.end2668651.i",
+    "opcode": "LDD",
+    "definition": "%96:gpr = LDD %476:gpr, 64"
+  },
+  {
+    "reg": 162,
+    "bytes": 8,
+    "block": "if.then2669532.i",
+    "opcode": "LDD",
+    "definition": "%162:gpr = LDD %476:gpr, 72 :: (load (s64) from %ir.684)"
+  },
+  {
+    "reg": 199,
+    "bytes": 8,
+    "block": "for.cond2669538.i",
+    "opcode": "COPY",
+    "definition": "%199:gpr = COPY %3008:gpr"
+  },
+  {
+    "reg": 222,
+    "bytes": 8,
+    "block": "for.body2669542.i",
+    "opcode": "ADD_ri",
+    "definition": "%222:gpr = ADD_ri %222:gpr(tied-def 0), 288"
+  },
+  {
+    "reg": 314,
+    "bytes": 8,
+    "block": "cond.false2669845.i",
+    "opcode": "INLINEASM",
+    "definition": "INLINEASM &\"$0 >>= 63\\0A\\09$0 += -1\" [sideeffect] [attdialect], $0:[regdef:GPR], def %314:gpr, $1:[reguse tiedto:$0], %314:gpr(tied-def 3), !936622"
+  },
+  {
+    "reg": 476,
+    "bytes": 8,
+    "block": "newFuncRoot",
+    "opcode": "COPY",
+    "definition": "%476:gpr = COPY $r1"
+  },
+  {
+    "reg": 587,
+    "bytes": 8,
+    "block": "if.end2668963.i",
+    "opcode": "LD_imm64",
+    "definition": "%587:gpr = LD_imm64 @__a64_stack"
+  },
+  {
+    "reg": 590,
+    "bytes": 8,
+    "block": "if.end2668963.i",
+    "opcode": "LD_imm64",
+    "definition": "%590:gpr = LD_imm64 @kprog_unspecified_input"
+  },
+  {
+    "reg": 613,
+    "bytes": 4,
+    "block": "if.then2669532.i",
+    "opcode": "$0\"",
+    "definition": "INLINEASM &\"$0 = $0\" [sideeffect] [attdialect], $0:[regdef:GPR32], def %613:gpr32, $1:[reguse tiedto:$0], %613:gpr32(tied-def 3)"
+  },
+  {
+    "reg": 616,
+    "bytes": 8,
+    "block": "for.cond2669538.i",
+    "opcode": "SUBREG_TO_REG",
+    "definition": "%616:gpr = SUBREG_TO_REG 0, %613:gpr32, %subreg.sub_32"
+  },
+  {
+    "reg": 667,
+    "bytes": 8,
+    "block": "if.then2669532.i",
+    "opcode": "LD_imm64",
+    "definition": "%667:gpr = LD_imm64 1099511628033"
+  },
+  {
+    "reg": 674,
+    "bytes": 8,
+    "block": "if.then2669532.i",
+    "opcode": "LD_imm64",
+    "definition": "%674:gpr = LD_imm64 4294967292"
+  },
+  {
+    "reg": 703,
+    "bytes": 8,
+    "block": null,
+    "opcode": "phi",
+    "definition": "phi"
+  },
+  {
+    "reg": 716,
+    "bytes": 8,
+    "block": "cond.false2669845.i",
+    "opcode": "INLINEASM",
+    "definition": "INLINEASM &\"$0 >>= 63\\0A\\09$0 += -1\" [sideeffect] [attdialect], $0:[regdef:GPR], def %716:gpr, $1:[reguse tiedto:$0], %716:gpr(tied-def 3), !936616"
+  },
+  {
+    "reg": 719,
+    "bytes": 8,
+    "block": "cond.false2669845.i",
+    "opcode": "INLINEASM",
+    "definition": "INLINEASM &\"$0 >>= 63\\0A\\09$0 += -1\" [sideeffect] [attdialect], $0:[regdef:GPR], def %719:gpr, $1:[reguse tiedto:$0], %719:gpr(tied-def 3), !936630"
+  },
+  {
+    "reg": 721,
+    "bytes": 8,
+    "block": "cond.false2669845.i",
+    "opcode": "INLINEASM",
+    "definition": "INLINEASM &\"$0 >>= 63\\0A\\09$0 += -1\" [sideeffect] [attdialect], $0:[regdef:GPR], def %721:gpr, $1:[reguse tiedto:$0], %721:gpr(tied-def 3), !936636"
+  },
+  {
+    "reg": 737,
+    "bytes": 8,
+    "block": "cond.false2669845.i",
+    "opcode": "XOR_ri",
+    "definition": "%737:gpr = XOR_ri %737:gpr(tied-def 0), 5"
+  },
+  {
+    "reg": 738,
+    "bytes": 8,
+    "block": "cond.false2669845.i",
+    "opcode": "COPY",
+    "definition": "%738:gpr = COPY %737:gpr"
+  },
+  {
+    "reg": 739,
+    "bytes": 8,
+    "block": "cond.false2669845.i",
+    "opcode": "SRL_ri",
+    "definition": "%739:gpr = SRL_ri %739:gpr(tied-def 0), 6"
+  }
+]

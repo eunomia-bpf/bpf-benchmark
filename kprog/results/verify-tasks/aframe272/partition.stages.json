@@ -1,0 +1,80 @@
+[
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe270/generated-final.bc",
+      "/var/tmp/kprog-tmp/aframe272/partition0.bc",
+      "--reshape-at-optional",
+      "cond.false2920780.i.i",
+      "64"
+    ],
+    "rc": 0,
+    "seconds": 177.33113160899666
+  },
+  {
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg),globaldce",
+      "/var/tmp/kprog-tmp/aframe272/partition0.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe272/partition1.bc"
+    ],
+    "rc": 0,
+    "seconds": 2.421113021002384
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/partition1.bc",
+      "/var/tmp/kprog-tmp/aframe272/partition2.bc",
+      "--repack-remat",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.9269280610023998
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/partition2.bc",
+      "/var/tmp/kprog-tmp/aframe272/partition3.bc",
+      "--schedule",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.7665555769999628
+  },
+  {
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg,dce,sink),globaldce",
+      "/var/tmp/kprog-tmp/aframe272/partition3.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe272/partition4.bc"
+    ],
+    "rc": 0,
+    "seconds": 2.1706455329986056
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/partition4.bc",
+      "/var/tmp/kprog-tmp/aframe272/partition5.bc",
+      "--scalar-late",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 2.014115177997155
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/partition5.bc",
+      "/var/tmp/kprog-tmp/aframe272/partition6.bc",
+      "--compact-align",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.737832360995526
+  }
+]

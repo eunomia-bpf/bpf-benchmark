@@ -1,0 +1,263 @@
+diff --git a/kprog/arm64/optimizer_region_impl.h b/kprog/arm64/optimizer_region_impl.h
+index 48dbac1eeb..7a3fb97feb 100644
+--- a/kprog/arm64/optimizer_region_impl.h
++++ b/kprog/arm64/optimizer_region_impl.h
+@@ -3,6 +3,7 @@
+ #include "llvm/Analysis/AssumptionCache.h"
+ #include "llvm/Analysis/BasicAliasAnalysis.h"
+ #include "llvm/Analysis/MemorySSA.h"
++#include "llvm/Analysis/MemorySSAUpdater.h"
+ #include "llvm/Analysis/TargetLibraryInfo.h"
+ #include "llvm/Analysis/ValueTracking.h"
+ #include <map>
+@@ -49,6 +50,59 @@ static void coalesceSnapshots(Module &M) {
+   errs() << "memory-version loads before=" << Before << " after=" << After << "\n";
+ }
+ 
++// Re-read private ordinary storage near its scalar uses only when MemorySSA
++// proves the original memory version still reaches that point. Keep reads
++// across clobbers, volatile/atomic operations and external objects unchanged.
++static void readSnapshotsLate(Module &M) {
++  unsigned Changed = 0;
++  for (auto &F : M) {
++    if (F.isDeclaration()) continue;
++    DominatorTree DT(F);
++    AssumptionCache AC(F);
++    TargetLibraryInfoImpl TLII(Triple(M.getTargetTriple()));
++    TargetLibraryInfo TLI(TLII);
++    BasicAAResult BAA(M.getDataLayout(), F, TLI, AC, &DT);
++    AAResults AA(TLI); AA.addAAResult(BAA);
++    MemorySSA MSSA(F, &AA, &DT);
++    MemorySSAUpdater Update(&MSSA);
++    SmallVector<LoadInst *, 32> Reads;
++    for (auto &B : F) for (auto &I : B) {
++      auto *L = dyn_cast<LoadInst>(&I);
++      if (!L || L->isVolatile() || L->isAtomic() || !L->getType()->isIntegerTy()) continue;
++      auto *A = dyn_cast<AllocaInst>(getUnderlyingObject(L->getPointerOperand()));
++      if (A && A->isStaticAlloca()) Reads.push_back(L);
++    }
++    for (auto *L : Reads) {
++      auto *Version = MSSA.getWalker()->getClobberingMemoryAccess(L);
++      SmallVector<Use *, 8> Uses;
++      for (auto &U : L->uses()) Uses.push_back(&U);
++      for (auto *U : Uses) {
++        auto *At = dyn_cast<Instruction>(U->getUser());
++        if (!At) continue;
++        if (auto *Phi = dyn_cast<PHINode>(At))
++          At = Phi->getIncomingBlock(*U)->getTerminator();
++        if (!DT.dominates(L, At) || L->getNextNonDebugInstruction() == At) continue;
++        auto *Clone = cast<LoadInst>(L->clone());
++        Clone->insertBefore(At);
++        MemoryUseOrDef *Next = nullptr;
++        for (auto I = At->getIterator(); I != At->getParent()->end(); ++I)
++          if ((Next = MSSA.getMemoryAccess(&*I))) break;
++        auto *Access = Next ? Update.createMemoryAccessBefore(Clone, nullptr, Next) :
++            cast<MemoryUseOrDef>(Update.createMemoryAccessInBB(
++                Clone, nullptr, At->getParent(), MemorySSA::End));
++        Update.insertUse(cast<MemoryUse>(Access), true);
++        if (MSSA.getWalker()->getClobberingMemoryAccess(Access) == Version) {
++          U->set(Clone); ++Changed;
++        } else {
++          Update.removeMemoryAccess(Access); Clone->eraseFromParent();
++        }
++      }
++      if (L->use_empty()) { Update.removeMemoryAccess(L); L->eraseFromParent(); }
++    }
++  }
++  errs() << "late memory-version reads=" << Changed << "\n";
++}
++
+ // Pack the ordinary extractor ABI explicitly. LLVM 18's aggregate output path
+ // crashes on live SSA outputs; pointer fields preserve its scalar output ABI.
+ static Function *packArguments(Function *Old, bool Embed = false) {
+@@ -997,6 +1051,29 @@ static void compactScalarAlignment(Module &M) {
+   errs() << "compacted scalar alignment objects=" << Changed << "\n";
+ }
+ 
++// Static entry allocations have independent storage identities. Group their
++// existing alignments so byte-sized objects do not pad each later wide slot.
++// This changes placement only; allocation sizes, accesses and lifetimes stay.
++static void orderFrameStorage(Module &M) {
++  unsigned Moved = 0;
++  for (auto &F : M) {
++    if (F.isDeclaration()) continue;
++    SmallVector<AllocaInst *, 32> Objects;
++    for (auto &I : F.getEntryBlock()) if (auto *A = dyn_cast<AllocaInst>(&I))
++      if (A->isStaticAlloca() && !A->isUsedWithInAlloca() && !A->isSwiftError())
++        Objects.push_back(A);
++    llvm::stable_sort(Objects, [](auto *A, auto *B) {
++      return A->getAlign() > B->getAlign();
++    });
++    auto *At = &*F.getEntryBlock().getFirstInsertionPt();
++    for (auto *A : Objects) {
++      if (A == At) At = At->getNextNode();
++      else { A->moveBefore(At); ++Moved; }
++    }
++  }
++  errs() << "ordered frame objects=" << Moved << "\n";
++}
++
+ static bool selectRegion(Function &F, uint64_t Limit,
+                          BasicBlock *&Entry, BasicBlock *&Exit, bool Narrow = false,
+                          BasicBlock *Focus = nullptr, uint64_t BoundaryLimit = 192) {
+@@ -1122,6 +1199,20 @@ int main(int argc, char **argv) {
+   SMDiagnostic Err;
+   auto M = parseIRFile(argv[1], Err, C);
+   if (!M) { Err.print(argv[0], errs()); return 2; }
++  if (argc == 5 && StringRef(argv[3]) == "--order-frame") {
++    orderFrameStorage(*M);
++    if (verifyModule(*M, &errs())) return 5;
++    std::error_code EC; raw_fd_ostream OS(argv[2], EC);
++    if (EC) return 2;
++    WriteBitcodeToFile(*M, OS); return 0;
++  }
++  if (argc == 5 && StringRef(argv[3]) == "--snapshot-late") {
++    readSnapshotsLate(*M);
++    if (verifyModule(*M, &errs())) return 5;
++    std::error_code EC; raw_fd_ostream OS(argv[2], EC);
++    if (EC) return 2;
++    WriteBitcodeToFile(*M, OS); return 0;
++  }
+   if (argc == 5 && StringRef(argv[3]) == "--fold-pointer-tables") {
+     foldPointerTables(*M);
+     if (verifyModule(*M, &errs())) return 5;
+diff --git a/kprog/arm64/test_optimizer_region.py b/kprog/arm64/test_optimizer_region.py
+index 756712c43d..dcb0813516 100644
+--- a/kprog/arm64/test_optimizer_region.py
++++ b/kprog/arm64/test_optimizer_region.py
+@@ -6,6 +6,113 @@ import subprocess
+ import sys
+ 
+ 
++def check_frame_order(compiler, scratch):
++    """Catch frame placement dropping volatile storage or changing its values."""
++    scratch.mkdir(parents=True, exist_ok=True)
++    def run(args):
++        return subprocess.run([str(x) for x in args], stdin=subprocess.DEVNULL,
++                              capture_output=True, text=True, check=True)
++    fixture = scratch / "order.ll"
++    fixture.write_text("""define i32 @f(i32 %x) {
++ entry:
++ %tag = alloca i8, align 1
++ %wide = alloca i64, align 8
++ %half = alloca i16, align 2
++ %small = trunc i32 %x to i8
++ %full = zext i32 %x to i64
++ %mid = trunc i32 %x to i16
++ store volatile i8 %small, ptr %tag
++ store volatile i64 %full, ptr %wide
++ store volatile i16 %mid, ptr %half
++ %a = load volatile i8, ptr %tag
++ %b = load volatile i64, ptr %wide
++ %c = load volatile i16, ptr %half
++ %aa = zext i8 %a to i32
++ %bb = trunc i64 %b to i32
++ %cc = zext i16 %c to i32
++ %r = add i32 %aa, %bb
++ %rr = xor i32 %r, %cc
++ ret i32 %rr
++}
++""")
++    changed = fixture.with_suffix(".bc")
++    run([compiler, fixture, changed, "--order-frame", "0"])
++    output = run(["llvm-dis-18", changed, "-o", "-"]).stdout
++    assert re.findall(r"alloca i(\d+), align", output) == ["64", "16", "8"]
++    assert output.count("load volatile") == output.count("store volatile") == 3
++    run(["opt-18", "-passes=verify", changed, "-disable-output"])
++    main = scratch / "main.c"
++    main.write_text('#include <stdio.h>\nextern unsigned f(unsigned);'
++                    'int main(void){unsigned long long h=0;'
++                    'for(unsigned x=0;x<65536;x++)h=h*31+f(x);'
++                    'printf("%llu\\n",h);}\n')
++    checksums = []
++    for optimization in ("-O0", "-O2"):
++        for label, variant in (("before", fixture), ("after", changed)):
++            exe = scratch / (label + optimization)
++            run(["clang-18", optimization, variant, main, "-o", exe])
++            checksums.append(run([exe]).stdout.strip())
++    assert len(set(checksums)) == 1, checksums
++    return {"order": dict(cases=65536, checksums=checksums)}
++
++
++def check_late_snapshots(compiler, scratch):
++    """Catch rematerialized reads crossing stores, calls or volatile accesses."""
++    scratch.mkdir(parents=True, exist_ok=True)
++    def run(args):
++        return subprocess.run([str(x) for x in args], stdin=subprocess.DEVNULL,
++                              capture_output=True, text=True, check=True)
++    main = scratch / "main.c"
++    main.write_text('#include <stdio.h>\nextern unsigned f(unsigned);'
++                    'int main(void){unsigned long long h=0;'
++                    'for(unsigned x=0;x<65536;x++)h=h*31+f(x);'
++                    'printf("%llu\\n",h);}\n')
++    cases = {
++        "same-version": ("", "", "", True),
++        "clobber": ("", "", "store i32 19, ptr %a", False),
++        "volatile": ("volatile ", "", "", False),
++        "atomic": ("atomic ", " monotonic", "", False),
++        "call-clobber": ("", "", "call void @touch(ptr %a)", False),
++        "other-field": ("", "", "store i32 19, ptr %other", True),
++        "call-other": ("", "", "call void @touch(ptr %other)", True),
++        "phi": ("", "", "", True),
++        "loop": ("", "", "", False),
++    }
++    results = {}
++    for name, (qualifier, ordering, middle, moves) in cases.items():
++        fixture = scratch / (name + ".ll")
++        tail = ("br label %use\nuse:\n %result = xor i32 %v, %x\n ret i32 %result")
++        if name == "phi":
++            tail = ("%cond = icmp eq i32 %x, 0\n br i1 %cond, label %left, label %right\n"
++                    "left:\n br label %merge\nright:\n br label %merge\nmerge:\n"
++                    " %result = phi i32 [ %v, %left ], [ %x, %right ]\n ret i32 %result")
++        if name == "loop":
++            tail = ("br label %loop\nloop:\n %n = phi i32 [ 0, %entry ], [ %next, %loop ]\n"
++                    " store i32 %n, ptr %a\n %r = xor i32 %v, %n\n %next = add i32 %n, 1\n"
++                    " %more = icmp ult i32 %next, 3\n br i1 %more, label %loop, label %exit\n"
++                    "exit:\n ret i32 %r")
++        fixture.write_text('define internal void @touch(ptr %p) noinline {\n'
++            ' store i32 37, ptr %p\n ret void\n}\n'
++            'define i32 @f(i32 %x) {\nentry:\n %a = alloca i32, align 4\n'
++            ' %other = alloca i32, align 4\n store i32 %x, ptr %a\n'
++            f' %v = load {qualifier}i32, ptr %a{ordering}, align 4\n'
++            f' {middle}\n {tail}\n}}\n')
++        changed = fixture.with_suffix(".bc")
++        diagnostic = run([compiler, fixture, changed, "--snapshot-late", "0"]).stderr
++        count = int(re.search(r"late memory-version reads=(\d+)", diagnostic)[1])
++        assert bool(count) == moves, (name, diagnostic)
++        run(["opt-18", "-passes=verify", changed, "-disable-output"])
++        checksums = []
++        for optimization in ("-O0", "-O2"):
++            for label, variant in (("before", fixture), ("after", changed)):
++                exe = scratch / (name + label + optimization)
++                run(["clang-18", optimization, variant, main, "-o", exe])
++                checksums.append(run([exe]).stdout.strip())
++        assert len(set(checksums)) == 1, (name, checksums)
++        results[name] = dict(cases=65536, moved=count, checksums=checksums)
++    return results
++
++
+ def check_pointer_tables(compiler, scratch):
+     """Compare closed-table SSA projection and retained memory contracts."""
+     scratch.mkdir(parents=True, exist_ok=True)
+@@ -1127,6 +1234,10 @@ define i32 @f(i32 %x) {
+     results["local-projection"] = dict(cases=65536, checksums=checksums,
+                                         diagnostic=diagnostic.strip())
+ 
++    results.update({"frame-order-" + name: value for name, value in
++                    check_frame_order(compiler, scratch / "frame-order").items()})
++    results.update({"snapshot-late-" + name: value for name, value in
++                    check_late_snapshots(compiler, scratch / "snapshot-late").items()})
+     results.update({"compact-align-" + name: value for name, value in
+                     check_compact_alignment(compiler, scratch / "compact-align").items()})
+     results.update({"pointer-table-" + name: value for name, value in
+@@ -1136,7 +1247,9 @@ define i32 @f(i32 %x) {
+ 
+ 
+ if __name__ == "__main__":
+-    result = (check_pointer_tables if "--pointer-tables-only" in sys.argv else
++    result = (check_frame_order if "--frame-order-only" in sys.argv else
++              check_late_snapshots if "--snapshot-late-only" in sys.argv else
++              check_pointer_tables if "--pointer-tables-only" in sys.argv else
+               check_compact_alignment if "--compact-align-only" in sys.argv else check)(
+         Path(sys.argv[1]), Path(sys.argv[2]))
+     Path(sys.argv[3]).write_text(json.dumps(result, indent=2) + "\n")

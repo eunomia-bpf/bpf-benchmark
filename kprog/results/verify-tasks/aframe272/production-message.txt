@@ -1,0 +1,5 @@
+Group arm64 frame storage after the measured handler partition
+
+Design conformance: kprog/docs/design.md pipeline step 2 specializes the faithful interpreter to P before ordinary static checking. The optional measured partition preserves SSA outputs and memory effects in the existing single-helper layout; alignment ordering retains every allocation, access and lifetime.
+
+Retained final IR: entry/helper 576/64 bytes before, 520/24 after. Both rounded chains remain above 512 bytes; no checker load was attempted. The frame-placement fixture compares 65536 native results at O0 and O2 and retains all volatile accesses.

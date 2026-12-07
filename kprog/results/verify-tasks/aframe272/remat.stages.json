@@ -1,0 +1,57 @@
+[
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe270/generated-final.bc",
+      "/var/tmp/kprog-tmp/aframe272/remat0.bc",
+      "--repack-remat",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.967624410004646
+  },
+  {
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg,dce,sink),globaldce",
+      "/var/tmp/kprog-tmp/aframe272/remat0.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe272/remat1.bc"
+    ],
+    "rc": 0,
+    "seconds": 2.430592892000277
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/remat1.bc",
+      "/var/tmp/kprog-tmp/aframe272/remat2.bc",
+      "--schedule",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.9940689310024027
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/remat2.bc",
+      "/var/tmp/kprog-tmp/aframe272/remat3.bc",
+      "--scalar-late",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 2.102250369003741
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/remat3.bc",
+      "/var/tmp/kprog-tmp/aframe272/remat4.bc",
+      "--compact-align",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.958809164003469
+  }
+]

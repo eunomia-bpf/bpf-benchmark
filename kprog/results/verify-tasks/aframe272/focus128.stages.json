@@ -1,0 +1,80 @@
+[
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe270/generated-final.bc",
+      "/var/tmp/kprog-tmp/aframe272/focus1280.bc",
+      "--reshape-at-optional",
+      "cond.false2920780.i.i",
+      "128"
+    ],
+    "rc": 0,
+    "seconds": 162.96898096299992
+  },
+  {
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg),globaldce",
+      "/var/tmp/kprog-tmp/aframe272/focus1280.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe272/focus1281.bc"
+    ],
+    "rc": 0,
+    "seconds": 2.039010218002659
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/focus1281.bc",
+      "/var/tmp/kprog-tmp/aframe272/focus1282.bc",
+      "--repack-remat",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.6512253260007128
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/focus1282.bc",
+      "/var/tmp/kprog-tmp/aframe272/focus1283.bc",
+      "--schedule",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.5661519689965644
+  },
+  {
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg,dce,sink),globaldce",
+      "/var/tmp/kprog-tmp/aframe272/focus1283.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe272/focus1284.bc"
+    ],
+    "rc": 0,
+    "seconds": 1.9531838900002185
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/focus1284.bc",
+      "/var/tmp/kprog-tmp/aframe272/focus1285.bc",
+      "--scalar-late",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.7961857429982047
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/focus1285.bc",
+      "/var/tmp/kprog-tmp/aframe272/focus1286.bc",
+      "--compact-align",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.5392981420009164
+  }
+]

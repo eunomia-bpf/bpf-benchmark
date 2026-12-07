@@ -1,0 +1,260 @@
+[
+  {
+    "register": 124,
+    "bytes": 8,
+    "defining_block": "do.body52667",
+    "definition": "%124:gpr = COPY %33521:gpr"
+  },
+  {
+    "register": 7455,
+    "bytes": 8,
+    "defining_block": null,
+    "definition": "phi"
+  },
+  {
+    "register": 7456,
+    "bytes": 8,
+    "defining_block": null,
+    "definition": "phi"
+  },
+  {
+    "register": 18525,
+    "bytes": 8,
+    "defining_block": null,
+    "definition": "phi"
+  },
+  {
+    "register": 18526,
+    "bytes": 4,
+    "defining_block": null,
+    "definition": "phi"
+  },
+  {
+    "register": 18527,
+    "bytes": 8,
+    "defining_block": null,
+    "definition": "phi"
+  },
+  {
+    "register": 18528,
+    "bytes": 4,
+    "defining_block": null,
+    "definition": "phi"
+  },
+  {
+    "register": 18531,
+    "bytes": 8,
+    "defining_block": "if.end2270193.i.i",
+    "definition": "%18531.sub_32:gpr = ADD_ri_32 %18531.sub_32:gpr(tied-def 0), 1"
+  },
+  {
+    "register": 18532,
+    "bytes": 8,
+    "defining_block": "do.body2274048.i.i",
+    "definition": "%18532:gpr = SRL_ri %18532:gpr(tied-def 0), 32"
+  },
+  {
+    "register": 19224,
+    "bytes": 4,
+    "defining_block": null,
+    "definition": "phi"
+  },
+  {
+    "register": 19225,
+    "bytes": 8,
+    "defining_block": null,
+    "definition": "phi"
+  },
+  {
+    "register": 19540,
+    "bytes": 8,
+    "defining_block": "if.end2271046.i.i",
+    "definition": "%19540:gpr = AND_ri %19540:gpr(tied-def 0), 4095"
+  },
+  {
+    "register": 22086,
+    "bytes": 8,
+    "defining_block": null,
+    "definition": "phi"
+  },
+  {
+    "register": 22087,
+    "bytes": 4,
+    "defining_block": null,
+    "definition": "phi"
+  },
+  {
+    "register": 22505,
+    "bytes": 8,
+    "defining_block": "for.cond2278711.preheader.i.i",
+    "definition": "%22505:gpr = LDD %68405:gpr, 0"
+  },
+  {
+    "register": 22510,
+    "bytes": 8,
+    "defining_block": "cond.false2279031.i.i",
+    "definition": "%22510:gpr = MOV_ri 1"
+  },
+  {
+    "register": 33521,
+    "bytes": 8,
+    "defining_block": "if.end50823",
+    "definition": "%33521:gpr = COPY killed $r0"
+  },
+  {
+    "register": 68405,
+    "bytes": 8,
+    "defining_block": "if.end2273922.i.i",
+    "definition": "%68405:gpr = LD_imm64 @kprog_unspecified_input"
+  },
+  {
+    "register": 68420,
+    "bytes": 8,
+    "defining_block": "if.end2276589.i.i",
+    "definition": "INLINEASM &\"$0 &= $2\" [sideeffect] [mayload] [attdialect], $0:[regdef:GPR], def %68420:gpr, $1:[reguse tiedto:$0], %68420:gpr(tied-def 3), $2:[imm], 255"
+  },
+  {
+    "register": 68507,
+    "bytes": 8,
+    "defining_block": "if.end2273922.i.i",
+    "definition": "%68507:gpr = LD_imm64 @__a64_stack"
+  },
+  {
+    "register": 68508,
+    "bytes": 8,
+    "defining_block": "cond.end2278379.thread.i.i",
+    "definition": "%68508:gpr = ADD_rr %68508:gpr(tied-def 0), %68507:gpr"
+  },
+  {
+    "register": 68519,
+    "bytes": 8,
+    "defining_block": "cond.false2279031.i.i",
+    "definition": "%68519:gpr = OR_rr %68519:gpr(tied-def 0), %68568:gpr"
+  },
+  {
+    "register": 68553,
+    "bytes": 8,
+    "defining_block": "cond.false2279031.i.i",
+    "definition": "%68553:gpr = AND_ri %68553:gpr(tied-def 0), 1"
+  },
+  {
+    "register": 68558,
+    "bytes": 8,
+    "defining_block": "cond.false2279031.i.i",
+    "definition": "%68558:gpr = ADD_ri %68558:gpr(tied-def 0), 288"
+  },
+  {
+    "register": 68561,
+    "bytes": 8,
+    "defining_block": "cond.false2279031.i.i",
+    "definition": "%68561:gpr = SRL_ri %68561:gpr(tied-def 0), 6"
+  },
+  {
+    "register": 68568,
+    "bytes": 8,
+    "defining_block": "cond.false2279031.i.i",
+    "definition": "INLINEASM &\"$0 >>= 63\\0A\\09$0 += -1\" [sideeffect] [attdialect], $0:[regdef:GPR], def %68568:gpr, $1:[reguse tiedto:$0], %68568:gpr(tied-def 3), !831611"
+  },
+  {
+    "register": 68575,
+    "bytes": 8,
+    "defining_block": "cond.false2279031.i.i",
+    "definition": "INLINEASM &\"$0 >>= 63\\0A\\09$0 += -1\" [sideeffect] [attdialect], $0:[regdef:GPR], def %68575:gpr, $1:[reguse tiedto:$0], %68575:gpr(tied-def 3), !831621"
+  },
+  {
+    "register": 68577,
+    "bytes": 8,
+    "defining_block": "cond.false2279031.i.i",
+    "definition": "%68577.sub_32:gpr = AND_rr_32 %68577.sub_32:gpr(tied-def 0), %68521.sub_32:gpr"
+  },
+  {
+    "register": 148424,
+    "bytes": 8,
+    "defining_block": "cond.false2279031.i.i",
+    "definition": "%148424:gpr = MOV_ri 1"
+  },
+  {
+    "register": 149207,
+    "bytes": 8,
+    "defining_block": null,
+    "definition": "phi"
+  },
+  {
+    "register": 149260,
+    "bytes": 4,
+    "defining_block": "if.end712960",
+    "definition": "%149260:gpr32 = MOV_ri_32 0"
+  },
+  {
+    "register": 6,
+    "bytes": 8,
+    "defining_block": "for.cond2920460.preheader.i.i",
+    "definition": "%6:gpr = ADD_ri %6:gpr(tied-def 0), 288"
+  },
+  {
+    "register": 15,
+    "bytes": 8,
+    "defining_block": "for.cond2920460.preheader.i.i",
+    "definition": "%15:gpr = LDD %134:gpr, 0"
+  },
+  {
+    "register": 19,
+    "bytes": 8,
+    "defining_block": "cond.false2920780.i.i",
+    "definition": "%19:gpr = MOV_ri 1"
+  },
+  {
+    "register": 38,
+    "bytes": 8,
+    "defining_block": "newFuncRoot",
+    "definition": "%38:gpr = COPY $r1"
+  },
+  {
+    "register": 142,
+    "bytes": 8,
+    "defining_block": "cond.false2920780.i.i",
+    "definition": "%142:gpr = OR_rr %142:gpr(tied-def 0), %190:gpr"
+  },
+  {
+    "register": 175,
+    "bytes": 8,
+    "defining_block": "cond.false2920780.i.i",
+    "definition": "%175:gpr = AND_ri %175:gpr(tied-def 0), 1"
+  },
+  {
+    "register": 180,
+    "bytes": 8,
+    "defining_block": "cond.false2920780.i.i",
+    "definition": "%180:gpr = ADD_ri %180:gpr(tied-def 0), 288"
+  },
+  {
+    "register": 183,
+    "bytes": 8,
+    "defining_block": "cond.false2920780.i.i",
+    "definition": "%183:gpr = SRL_ri %183:gpr(tied-def 0), 6"
+  },
+  {
+    "register": 190,
+    "bytes": 8,
+    "defining_block": "cond.false2920780.i.i",
+    "definition": "INLINEASM &\"$0 >>= 63\\0A\\09$0 += -1\" [sideeffect] [attdialect], $0:[regdef:GPR], def %190:gpr, $1:[reguse tiedto:$0], %190:gpr(tied-def 3), !912039"
+  },
+  {
+    "register": 194,
+    "bytes": 8,
+    "defining_block": "cond.false2920780.i.i",
+    "definition": "INLINEASM &\"$0 >>= 63\\0A\\09$0 += -1\" [sideeffect] [attdialect], $0:[regdef:GPR], def %194:gpr, $1:[reguse tiedto:$0], %194:gpr(tied-def 3), !912049"
+  },
+  {
+    "register": 199,
+    "bytes": 8,
+    "defining_block": "cond.false2920780.i.i",
+    "definition": "%199.sub_32:gpr = AND_rr_32 %199.sub_32:gpr(tied-def 0), %144.sub_32:gpr"
+  },
+  {
+    "register": 218,
+    "bytes": 8,
+    "defining_block": "cond.false2920780.i.i",
+    "definition": "%218:gpr = MOV_ri 1"
+  }
+]

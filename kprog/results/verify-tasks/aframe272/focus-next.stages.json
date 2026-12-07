@@ -1,0 +1,80 @@
+[
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/partition6.bc",
+      "/var/tmp/kprog-tmp/aframe272/focus-next0.bc",
+      "--reshape-at-optional",
+      "cond.false2279031.i.i",
+      "64"
+    ],
+    "rc": 0,
+    "seconds": 78.75665623199893
+  },
+  {
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg),globaldce",
+      "/var/tmp/kprog-tmp/aframe272/focus-next0.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe272/focus-next1.bc"
+    ],
+    "rc": 0,
+    "seconds": 1.9169278879999183
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/focus-next1.bc",
+      "/var/tmp/kprog-tmp/aframe272/focus-next2.bc",
+      "--repack-remat",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.590136438004265
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/focus-next2.bc",
+      "/var/tmp/kprog-tmp/aframe272/focus-next3.bc",
+      "--schedule",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.5674607219989412
+  },
+  {
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg,dce,sink),globaldce",
+      "/var/tmp/kprog-tmp/aframe272/focus-next3.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe272/focus-next4.bc"
+    ],
+    "rc": 0,
+    "seconds": 2.003252408001572
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/focus-next4.bc",
+      "/var/tmp/kprog-tmp/aframe272/focus-next5.bc",
+      "--scalar-late",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.7777814239962026
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe270/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe272/focus-next5.bc",
+      "/var/tmp/kprog-tmp/aframe272/focus-next6.bc",
+      "--compact-align",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.5523470020052628
+  }
+]
