@@ -1,0 +1,10 @@
+{
+  "time": "2026-12-07T15:05:29.055852+00:00",
+  "pipeline_pid": 1683647,
+  "processes": [
+    "1683647       1 Ss         00:21 bash /workspaces/kprog-raw/copyhelper224/run.sh",
+    "1683649 1683647 Sl         00:21 python3 kprog/verify/gen.py /workspaces/kprog-raw/copyhelper224/requests.tsv /workspaces/kprog-raw/copyhelper224/gen-v2 /var/tmp/kprog-tmp/copyhelper224/generation-v2 1",
+    "1683734 1683649 S          00:21 python3 /var/tmp/kprog-worktrees/kprog-copyhelper224/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-fg2gAp/generated/request.native.o generic_retkprobe_event /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-fg2gAp/metadata.json /var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/generated /var/tmp/kprog-worktrees/kprog-copyhelper224/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache",
+    "1683833 1683734 R          00:07 /usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-copyhelper224/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O1 -mcpu=v4 -target bpf -mllvm -bpf-stack-size=4096 -D__TARGET_ARCH_x86 -I /var/tmp/kprog-worktrees/kprog-copyhelper224/vendor/libbpf/include/uapi -I /var/tmp/kprog-worktrees/kprog-copyhelper224/vendor/libbpf/src -I /usr/include/x86_64-linux-gnu -emit-llvm -c /var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.i -o /var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.bounds-input.bc"
+  ]
+}

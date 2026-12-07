@@ -1,0 +1,106 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 90d659fca7..d202cae4c1 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -434,7 +434,7 @@ def x86_dead_reload_upper_bits(insns, *, isa):
+ 
+ 
+ def append_x86_fixed_stack_load(lines, insn, states, *, isa, stack_bytes,
+-                                scalar_low_word=False):
++                                scalar_low_word=False, stack_value_words=None):
+     """Use an agreed native RSP coordinate; retain the cell value and tag."""
+     if (insn.mnemonic != 'mov' or len(insn.operands) != 2 or
+             insn.reloc_symbol or not states or not isa.is_mem(insn.operands[1])):
+@@ -462,22 +462,29 @@ def append_x86_fixed_stack_load(lines, insn, states, *, isa, stack_bytes,
+     allocated = disp >= 0 and offset % 8 == 0 and stack_bytes % 8 == 0
+     saved_read = [
+         f'\t\tstruct x86_sim_stack_value __x86_fixed_saved = X86_SIM_L_STACK_VALUES_READ(X86_SIM_L_STACK_INDEX({offset}), X86_WIDTH_64);']
++    sv_declared = False
+     if allocated:
+         cell = (offset + stack_bytes) // 8
+-        # Tag bits are simulator bookkeeping. No store separates these reads;
+-        # sample the one cell once and retain the original full-width filter.
+-        saved_read = [
+-            '\t\tstruct x86_sim_stack_value __x86_fixed_saved = {0};',
+-            f'\t\t__u8 __x86_fixed_tag = X86_SIM_L_SV_TAG_GET({cell});',
+-            '\t\tif ((__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) || __x86_fixed_tag == X86_SIM_TAG_RODATA) {',
+-            '\t\t\t__x86_fixed_saved.tag = __x86_fixed_tag;',
+-            f'\t\t\t__x86_fixed_saved.pointer = X86_SIM_L_SV_PTR({cell});',
+-            '\t\t}']
++        sv_declared = stack_value_words is None or cell in stack_value_words
++        if sv_declared:
++            # Tag bits are simulator bookkeeping. No store separates these reads;
++            # sample the one cell once and retain the original full-width filter.
++            saved_read = [
++                '\t\tstruct x86_sim_stack_value __x86_fixed_saved = {0};',
++                f'\t\t__u8 __x86_fixed_tag = X86_SIM_L_SV_TAG_GET({cell});',
++                '\t\tif ((__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) || __x86_fixed_tag == X86_SIM_TAG_RODATA) {',
++                '\t\t\t__x86_fixed_saved.tag = __x86_fixed_tag;',
++                f'\t\t\t__x86_fixed_saved.pointer = X86_SIM_L_SV_PTR({cell});',
++                '\t\t}']
++        else:
++            # Cell is omitted from X86_SIM_STACK_VALUE_WORDS (no saved pointer/narrow
++            # tag can inhabit it), so X86_SIM_L_STACK_VALUES_READ yields {0}.
++            saved_read = ['\t\tstruct x86_sim_stack_value __x86_fixed_saved = {0};']
+     # Exact reaching full-width native stores can prove a pointer cell.
+     # Select its existing saved-pointer arm without introducing a scalar join.
+     cell_tags = [dict(getattr(state, 'cell_tags', ())).get(offset) for state in states]
+     pointer_tags = {2: 1, 4: 2, 8: 3, 16: 4, 32: 5, 64: 6}
+-    if allocated and cell_tags[0] in pointer_tags and all(tag == cell_tags[0] for tag in cell_tags):
++    if sv_declared and cell_tags[0] in pointer_tags and all(tag == cell_tags[0] for tag in cell_tags):
+         tag = pointer_tags[cell_tags[0]]
+         lines.extend([f'x86_l_{insn.addr:x}:',
+             f'\t/* 0x{insn.addr:x}: {isa.c_comment(insn.raw)} */',
+@@ -7336,7 +7343,7 @@ def append_x86_strided_copy(lines, copy, *, isa):
+         lines.extend([
+             f'\t\tif (X86_SIM_L_REG_TAG({source}) == X86_SIM_TAG_MAP_VALUE && X86_SIM_L_REG_TAG({dest}) == X86_SIM_TAG_MAP_VALUE) {{',
+             '\t\t\t' + x86_masked_copy_iterator('__x86_copy_position', f'{name}_length >> 3'),
+-            f'\t\t\t\t__u64 __x86_qword_offset = ((__u32)__x86_copy_position & {mask >> 3}U) << 3;',
++            f'\t\t\t\t__u64 __x86_qword_offset = ((__u64)__x86_copy_position & {mask >> 3}ULL) << 3;',
+             f'\t\t\t\t__u64 __x86_qword_value = KPROG_X86_MEM_LOAD(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR({source}), __x86_qword_offset), X86_WIDTH_64);',
+             f'\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH({value}, __x86_qword_value, X86_WIDTH_64);',
+             f'\t\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR({dest}), __x86_qword_offset), X86_WIDTH_64, __x86_qword_value);',
+@@ -7346,9 +7353,9 @@ def append_x86_strided_copy(lines, copy, *, isa):
+     if 'X86_RSP' not in {counter, index}:
+         # The masked index is below 2**23. Its scalar full-width write
+         # equals the native zero-extension without a second truncation.
+-        lines.append(f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({index}, ((__u32)__x86_copy_position & {mask >> 3}U) << 3, X86_WIDTH_64);')
++        lines.append(f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({index}, ((__u64)__x86_copy_position & {mask >> 3}ULL) << 3, X86_WIDTH_64);')
+     else:
+-        lines.append(f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({counter}, ((__u32)__x86_copy_position & {mask >> 3}U) << 3, X86_WIDTH_32);')
++        lines.append(f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({counter}, ((__u64)__x86_copy_position & {mask >> 3}ULL) << 3, X86_WIDTH_32);')
+         isa.append_step(lines, w[0], indent='\t\t\t')
+     # The direct path above keeps the identical ordered operations; the
+     # other domains retain the decoded recovery and stack metadata.
+@@ -7356,7 +7363,7 @@ def append_x86_strided_copy(lines, copy, *, isa):
+         # Source and destination have independent memory domains. Factor
+         # each original map-value arm so a general source does not make a
+         # typed destination flow through private-stack metadata arithmetic.
+-        offset = f'(((__u32)__x86_copy_position & {mask >> 3}U) << 3)'
++        offset = f'(((__u64)__x86_copy_position & {mask >> 3}ULL) << 3)'
+         address = f'KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR({source}), {offset})'
+         append_x86_qword_copy_pair(lines, w[1], w[2], index, isa=isa,
+                                   offset=offset, source_address=address)
+diff --git a/kprog/x86/micro-prog/generate_micro_sim_proofs.py b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+index 33b6c3b537..518b25be83 100644
+--- a/kprog/x86/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+@@ -1914,7 +1914,7 @@ def render_program(name: str, insns: list[NativeInsn],
+     if strided_copies:
+         # Iterator position is a private scalar whose address never escapes.
+         # Preserve its lifetime without forcing a spill and reload at each use.
+-        lines.append('\tint __x86_copy_position;')
++        lines.append('\t__u64 __x86_copy_position;')
+     # In the native-counter form, the counter register holds the completed
+     # qword prefix. Prove each residual move from that same scalar count.
+     residual_copies = {**strided_copies, **{
+@@ -2158,7 +2158,8 @@ def render_program(name: str, insns: list[NativeInsn],
+             lines.extend([f'\t/* 0x{insn.addr:x}: {c_comment(insn.raw)} */', scalar_load])
+         elif append_x86_fixed_stack_load(fixed_stack, insn, context_states.get(insn.addr, []),
+                 isa=sys.modules[__name__], stack_bytes=stack_bytes,
+-                scalar_low_word=insn.addr in scalar_low_word):
++                scalar_low_word=insn.addr in scalar_low_word,
++                stack_value_words=stack_value_words):
+             # The native label and any existing capture precede this operation.
+             lines.extend(fixed_stack[1:])
+         elif insn.addr in masked_address_adds:

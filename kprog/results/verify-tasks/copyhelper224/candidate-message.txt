@@ -1,0 +1,11 @@
+Keep private numeric copy offsets in full-width scalar form
+
+At B103415/P0x1340, address formation uses a zero-extended iterator
+position reloaded from a 32-bit private cell. Represent that same
+nonnegative position and its masked byte offset as u64 through address
+formation. Retains the preceding bounded-copy lowering, ordered memory
+operations, native register values and defined flags.
+
+Follows design.md: “交给 stock eBPF verifier 做它平常那套安全分析”.
+Validation: 130,816 differential cases across four memory-domain
+branches, counts 8..4095 and eight overlapping/disjoint layouts.
