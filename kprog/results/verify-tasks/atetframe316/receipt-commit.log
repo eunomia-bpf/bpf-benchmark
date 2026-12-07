@@ -1,0 +1,39 @@
+diff --git a/kprog/results/verify-tasks/atetframe316/README.md b/kprog/results/verify-tasks/atetframe316/README.md
+new file mode 100644
+index 0000000000..1f0a05b2fa
+ kprog/results/verify-tasks/atetframe316/README.md  | 22 ++++++
+ .../atetframe316/byte-compare-tests.log            |  5 ++
+ .../verify-tasks/atetframe316/candidate-commit.log |  2 +
+ .../verify-tasks/atetframe316/check-frame-chain.py | 26 +++++++
+ kprog/results/verify-tasks/atetframe316/collect.py | 27 +++++++
+ .../verify-tasks/atetframe316/completion.pid       |  1 +
+ .../verify-tasks/atetframe316/completion.py        | 44 +++++++++++
+ .../verify-tasks/atetframe316/focused-tests.log    |  5 ++
+ kprog/results/verify-tasks/atetframe316/frame.py   | 31 ++++++++
+ .../results/verify-tasks/atetframe316/generate.pid |  1 +
+ .../results/verify-tasks/atetframe316/generate.sh  |  4 +
+ .../verify-tasks/atetframe316/load-server.py       | 23 ++++++
+ kprog/results/verify-tasks/atetframe316/load.py    | 47 ++++++++++++
+ .../verify-tasks/atetframe316/loop-evidence.py     | 55 ++++++++++++++
+ .../verify-tasks/atetframe316/map-verdict.py       | 17 +++++
+ .../verify-tasks/atetframe316/packed-tag-tests.log |  5 ++
+ .../atetframe316/prepare-after-generation.py       | 12 +++
+ .../verify-tasks/atetframe316/prepare-candidate.py | 85 ++++++++++++++++++++++
+ .../results/verify-tasks/atetframe316/prepare.pid  |  1 +
+ .../previous-instruction-evidence.json             | 20 +++++
+ .../verify-tasks/atetframe316/receipt-message.txt  |  1 +
+ .../results/verify-tasks/atetframe316/requests.tsv |  1 +
+ .../verify-tasks/atetframe316/restore-commit.log   | 14 ++++
+ kprog/results/verify-tasks/atetframe316/result.md  | 22 ++++++
+ .../verify-tasks/atetframe316/source-commit.txt    |  1 +
+ .../verify-tasks/atetframe316/source-map.py        | 12 +++
+ .../verify-tasks/atetframe316/write-receipt.py     | 33 +++++++++
+ 27 files changed, 517 insertions(+)
+fatal: Unable to create '/workspaces/repository/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+commit.sh: pushed 60980a77c04ed487d0f7d22ec21d02fdb505d08e
