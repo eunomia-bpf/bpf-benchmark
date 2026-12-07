@@ -1,0 +1,120 @@
+{
+  "request": "post-JJoagQ",
+  "retained_source_commit": "51466d1844db96c051996795173f861e30bac81d",
+  "restored_candidate": "72d95f1365f2df9825bf261cfecb79f6f35dae75",
+  "retained_B": "/workspaces/kprog-raw/atetframe304/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+  "retained_B_sha256": "2866b74b5dfbd0c12b4ad23a558959933e9fe30afd7aa7d6a370e929b0173359",
+  "native_proof_sha256": "e32c7e96a80c4e19eaa0d91d4e869a70cfec2d629060b6e36ca767c2ec274734",
+  "native_proof_matches_restored_candidate": true,
+  "native_instructions": {
+    "0xbbc": "add\tx9, x1, w2, sxtw",
+    "0xbc0": "ldur\tw2, [x9, #-0x4]",
+    "0xc24": "cmp\tw8, #0x22",
+    "0xc2c": "mov\tx0, x19",
+    "0xc30": "mov\tw3, #0x1                // =1",
+    "0xc34": "b\t0xc58 <filter_char_buf+0xa8>",
+    "0xc50": "mov\tx0, x19",
+    "0xc54": "mov\tw3, wzr",
+    "0xc58": "bl\t0x1ab4 <filter_char_substring>",
+    "0x152c": "cmp\tw2, #0x1, lsl #12       // =0x1000",
+    "0x1534": "b.ls\t0x1554 <filter_char_buf_equal+0x3c>",
+    "0x175c": "mov\tw1, w24",
+    "0x1760": "subs\tw8, w23, w1",
+    "0x1764": "b.le\t0x17f0 <filter_char_buf_equal+0x2d8>",
+    "0x176c": "and\tw2, w8, #0xfff",
+    "0x1ad4": "mov\tw24, w2",
+    "0x1ad8": "tbz\tw3, #0x0, 0x1ba8 <filter_char_substring+0xf4>",
+    "0x1adc": "cbz\tw2, 0x1c68 <filter_char_substring+0x1b4>",
+    "0x1b0c": "mov\tx8, xzr",
+    "0x1b10": "mov\tx9, x20",
+    "0x1b14": "mov\tx10, x24",
+    "0x1b18": "b\t0x1b30 <filter_char_substring+0x7c>",
+    "0x1b1c": "add\tx8, x8, #0x1",
+    "0x1b20": "sub\tx10, x10, #0x1",
+    "0x1b24": "add\tx9, x9, #0x1",
+    "0x1b28": "cmp\tx8, x24",
+    "0x1b2c": "b.eq\t0x1b84 <filter_char_substring+0xd0>",
+    "0x1b30": "mov\tx11, xzr",
+    "0x1b34": "cmp\tx10, x11",
+    "0x1b38": "b.eq\t0x1b1c <filter_char_substring+0x68>",
+    "0x1b3c": "ldrb\tw12, [x0, x11]"
+  },
+  "B_instructions": {
+    "31844": "r2 = r9",
+    "31845": "r4 = 0x0",
+    "31846": "if r2 == 0x0 goto +0x1 <LBB_END0_5763>",
+    "31847": "r4 = *(u32 *)(r9 - 0x4)",
+    "31848": "*(u64 *)(r10 - 0x140) = r9",
+    "31849": "w4 = w4",
+    "31850": "*(u64 *)(r10 - 0x158) = r4",
+    "60921": "r2 = r9",
+    "60922": "r4 = 0x0",
+    "60923": "if r2 == 0x0 goto +0x1 <LBB_END0_9613>",
+    "60924": "r4 = *(u32 *)(r9 - 0x4)",
+    "60925": "*(u64 *)(r10 - 0x140) = r9",
+    "60926": "w4 = w4",
+    "60927": "*(u64 *)(r10 - 0x158) = r4",
+    "53850": "r1 = *(u64 *)(r10 - 0x158)",
+    "53851": "if w1 == 0x0 goto +0xcc0 <LBB_END0_9051>",
+    "54087": "r2 = *(u64 *)(r10 - 0x140)",
+    "54088": "r3 = *(u64 *)(r10 - 0x158)",
+    "54089": "goto +0x5 <LBB_END0_8439>",
+    "54090": "r2 += 0x1",
+    "54091": "r3 += -0x1",
+    "54092": "r1 += 0x1",
+    "54093": "r4 = *(u64 *)(r10 - 0x158)",
+    "54094": "if r4 == r1 goto +0xbb0 <LBB_END0_9044>",
+    "54095": "w4 = w3",
+    "54096": "if r3 < 0x64 goto +0x1 <LBB_END0_8441>",
+    "54097": "w4 = 0x64",
+    "54098": "w5 = 0x0",
+    "54099": "if w5 != 0x0 goto -0xa <LBB_END0_8438>",
+    "54100": "if w4 == 0x0 goto -0xb <LBB_END0_8438>"
+  },
+  "reaching_direct_stack_writes": [
+    31850,
+    60927
+  ],
+  "reaching_stack_reads": [
+    53850,
+    54088,
+    54093
+  ],
+  "backward_CFG_instructions": 3716,
+  "entry_length_interval": [
+    0,
+    4294967295
+  ],
+  "nonzero_substring_length_interval": [
+    1,
+    4294967295
+  ],
+  "interval_loss_instruction": null,
+  "interval_conclusion": "The native word load has no narrower bound on the substring path. The complete scalar is stored and reloaded in one 64-bit frame cell. The [0,4095] copy-length mask is in a different callee.",
+  "P1760": {
+    "callee": "filter_char_buf_equal",
+    "word_result": "(W23-W1) modulo 2^32, zero extended into X8",
+    "fallthrough_guard": "P0x1764 excludes signed results <= 0 using SUBS NZCV",
+    "sound_positive_word_interval": [
+      1,
+      2147483647
+    ],
+    "P176c_W2_interval": [
+      0,
+      4095
+    ],
+    "substring_relation": "P0xc48 calls this callee; P0xc58 calls filter_char_substring. The copy mask does not define the latter call argument."
+  },
+  "loop_relation": "N=X24; X8=k; X10=N-k; 0<=k<N on the native loop body",
+  "retained_verdict": {
+    "verdict": "refused",
+    "B": 54705,
+    "P": "0x1b3c",
+    "processed": 3400277,
+    "jumps": 65537,
+    "frame_bytes": 416
+  },
+  "new_generations": 0,
+  "new_claims": 0,
+  "new_loads": 0
+}
