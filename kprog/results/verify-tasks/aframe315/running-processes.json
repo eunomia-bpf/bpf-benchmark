@@ -1,0 +1,34 @@
+{
+  "driver_pid": 1686699,
+  "children": [
+    {
+      "pid": 1686701,
+      "ppid": 1686699,
+      "elapsed": 54,
+      "rss_kib": 3820,
+      "command": "bash /workspaces/kprog-raw/aframe315/generate.sh"
+    },
+    {
+      "pid": 1686702,
+      "ppid": 1686701,
+      "elapsed": 54,
+      "rss_kib": 21332,
+      "command": "python3 kprog/verify/gen.py /workspaces/kprog-raw/aframe315/requests.tsv /workspaces/kprog-raw/aframe315/generated /var/tmp/kprog-tmp/aframe315/build 1"
+    },
+    {
+      "pid": 1686734,
+      "ppid": 1686702,
+      "elapsed": 54,
+      "rss_kib": 119040,
+      "command": "python3 /var/tmp/kprog-worktrees/kprog-aframe315/kprog/trusted_service.py generate-post 2 /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000002_713901/details/shi"
+    },
+    {
+      "pid": 1687376,
+      "ppid": 1686734,
+      "elapsed": 24,
+      "rss_kib": 2407020,
+      "command": "/usr/lib/llvm-18/bin/clang -include /var/tmp/kprog-worktrees/kprog-aframe315/kprog/stock-path/bin/../include/stock_native_input.h -w -g -O2 -mcpu=v4 -target bpf -mllvm -bpf-stack-s"
+    }
+  ],
+  "observed": 1796656077.64733
+}

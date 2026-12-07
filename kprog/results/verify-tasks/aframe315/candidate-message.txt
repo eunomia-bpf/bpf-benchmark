@@ -1,0 +1,5 @@
+Match surviving native source origins within region blocks
+
+Design basis: kprog/docs/design.md pipeline step 2 specializes the faithful interpreter while preserving native operations and standard static types. Select the existing source operation after scalar promotion removes preceding projections; retain SSA boundaries, memory effects and native flags.
+
+Evidence: aframe315/inlined-origins.txt records the sole remaining match behind the first instruction. The entry-only predicate skipped the requested reshape, retaining a 128-byte capture and a rounded 768-byte chain. The region-origin fixture now includes an unannotated prefix.

@@ -1,0 +1,300 @@
+[
+  {
+    "function_before": "trusted_arm64_arm64_sim_xdp",
+    "function_after": "trusted_arm64_arm64_sim_xdp",
+    "before": {
+      "bytes": 472,
+      "allocation": 326,
+      "spill": 144,
+      "padding": 2
+    },
+    "after": {
+      "bytes": 696,
+      "allocation": 423,
+      "spill": 268,
+      "padding": 5
+    },
+    "added_allocations": [
+      {
+        "id": 17,
+        "name": "capture.compact",
+        "bytes": 128,
+        "offset": -344,
+        "first_access": {
+          "instruction": 19601,
+          "offset": -344,
+          "opcode": "0x79",
+          "line_info": {
+            "byte_offset": 156808,
+            "file": "/var/tmp/kprog-tmp/aframe313/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-9864209f76d2bd063623ec7a661fc9a6be0fbf92d61936cdc8f01ed253d4631e-ti49bkfp/generated/trusted_arm64.bpf.c",
+            "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 8ULL);",
+            "line": 17663,
+            "column": 454
+          }
+        }
+      },
+      {
+        "id": 18,
+        "name": "__a64_memory_value2885566.i.i",
+        "bytes": 8,
+        "offset": -352,
+        "first_access": {
+          "instruction": 2149,
+          "offset": -352,
+          "opcode": "0x61",
+          "line_info": {
+            "byte_offset": 17160,
+            "file": "/var/tmp/kprog-tmp/aframe313/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-9864209f76d2bd063623ec7a661fc9a6be0fbf92d61936cdc8f01ed253d4631e-ti49bkfp/generated/trusted_arm64.bpf.c",
+            "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+            "line": 1523,
+            "column": 0
+          }
+        }
+      },
+      {
+        "id": 19,
+        "name": "___it2884774.i.i",
+        "bytes": 8,
+        "offset": -360,
+        "first_access": {
+          "instruction": 53121,
+          "offset": -360,
+          "opcode": "0x71",
+          "line_info": {
+            "byte_offset": 424968,
+            "file": "/var/tmp/kprog-worktrees/kprog-aframe313/kprog/arm64/../formal/c/VerifierLoopShaping.h",
+            "source": "        dest->byte[cursor] = value;",
+            "line": 62,
+            "column": 30
+          }
+        }
+      },
+      {
+        "id": 126,
+        "name": "__a64_memory_value2573972",
+        "bytes": 8,
+        "offset": -368,
+        "first_access": null
+      },
+      {
+        "id": 130,
+        "name": "__a64_memory_value2593903",
+        "bytes": 8,
+        "offset": -376,
+        "first_access": null
+      },
+      {
+        "id": 133,
+        "name": "__a64_memory_value2610364",
+        "bytes": 8,
+        "offset": -384,
+        "first_access": null
+      },
+      {
+        "id": 456,
+        "name": "__a64_memory_value289476",
+        "bytes": 8,
+        "offset": -392,
+        "first_access": null
+      },
+      {
+        "id": 457,
+        "name": "__a64_memory_value693051",
+        "bytes": 8,
+        "offset": -400,
+        "first_access": null
+      },
+      {
+        "id": 458,
+        "name": "__a64_memory_value718857",
+        "bytes": 8,
+        "offset": -408,
+        "first_access": null
+      },
+      {
+        "id": 891,
+        "name": "__a64_memory_value2976998",
+        "bytes": 8,
+        "offset": -416,
+        "first_access": null
+      },
+      {
+        "id": 999,
+        "name": ".sroa.30748",
+        "bytes": 1,
+        "offset": -418,
+        "first_access": {
+          "instruction": 45,
+          "offset": -418,
+          "opcode": "0x72",
+          "line_info": {
+            "byte_offset": 360,
+            "file": "/var/tmp/kprog-tmp/aframe313/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-9864209f76d2bd063623ec7a661fc9a6be0fbf92d61936cdc8f01ed253d4631e-ti49bkfp/generated/trusted_arm64.bpf.c",
+            "source": "\tARM64_SIM_ENTRY_RAW(ctx);",
+            "line": 165,
+            "column": 252
+          }
+        }
+      }
+    ],
+    "removed_allocations": [
+      {
+        "id": 0,
+        "name": ".sroa.4681",
+        "bytes": 8,
+        "offset": -8
+      },
+      {
+        "id": 1,
+        "name": ".sroa.8161",
+        "bytes": 8,
+        "offset": -16
+      },
+      {
+        "id": 6,
+        "name": "__a64_x24.sroa.0",
+        "bytes": 8,
+        "offset": -136
+      },
+      {
+        "id": 12,
+        "name": "__a64_x19.sroa.0",
+        "bytes": 8,
+        "offset": -184
+      },
+      {
+        "id": 17,
+        "name": ".sroa.13",
+        "bytes": 8,
+        "offset": -224
+      },
+      {
+        "id": 18,
+        "name": ".sroa.14534",
+        "bytes": 8,
+        "offset": -232
+      },
+      {
+        "id": 23,
+        "name": ".sroa.10904",
+        "bytes": 8,
+        "offset": -272
+      },
+      {
+        "id": 24,
+        "name": ".sroa.12809",
+        "bytes": 8,
+        "offset": -280
+      },
+      {
+        "id": 25,
+        "name": ".sroa.13577",
+        "bytes": 8,
+        "offset": -288
+      },
+      {
+        "id": 26,
+        "name": ".sroa.11319",
+        "bytes": 8,
+        "offset": -296
+      },
+      {
+        "id": 27,
+        "name": "__a64_memory_value2887040.i.i",
+        "bytes": 8,
+        "offset": -304
+      },
+      {
+        "id": 28,
+        "name": "___it2886248.i.i",
+        "bytes": 8,
+        "offset": -312
+      },
+      {
+        "id": 940,
+        "name": ".sroa.18407",
+        "bytes": 1,
+        "offset": -313
+      },
+      {
+        "id": 941,
+        "name": ".sroa.30745",
+        "bytes": 1,
+        "offset": -314
+      },
+      {
+        "id": 944,
+        "name": "__a64_x19_tag",
+        "bytes": 1,
+        "offset": -317
+      },
+      {
+        "id": 946,
+        "name": ".sroa.15119",
+        "bytes": 1,
+        "offset": -319
+      },
+      {
+        "id": 949,
+        "name": ".sroa.21191",
+        "bytes": 1,
+        "offset": -322
+      },
+      {
+        "id": 951,
+        "name": ".sroa.22607",
+        "bytes": 1,
+        "offset": -324
+      },
+      {
+        "id": 952,
+        "name": ".sroa.23344",
+        "bytes": 1,
+        "offset": -325
+      },
+      {
+        "id": 953,
+        "name": ".sroa.21590",
+        "bytes": 1,
+        "offset": -326
+      }
+    ]
+  },
+  {
+    "function_before": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture.scalar",
+    "function_after": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+    "before": {
+      "bytes": 16,
+      "allocation": 0,
+      "spill": 16,
+      "padding": 0
+    },
+    "after": {
+      "bytes": 48,
+      "allocation": 8,
+      "spill": 36,
+      "padding": 4
+    },
+    "added_allocations": [
+      {
+        "id": 0,
+        "name": "__a64_memory_value2635848.i",
+        "bytes": 8,
+        "offset": -8,
+        "first_access": {
+          "instruction": 103,
+          "offset": -8,
+          "opcode": "0x7b",
+          "line_info": {
+            "byte_offset": 824,
+            "file": "/var/tmp/kprog-tmp/aframe313/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-9864209f76d2bd063623ec7a661fc9a6be0fbf92d61936cdc8f01ed253d4631e-ti49bkfp/generated/trusted_arm64.bpf.c",
+            "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+            "line": 100031,
+            "column": 572
+          }
+        }
+      }
+    ],
+    "removed_allocations": []
+  }
+]
