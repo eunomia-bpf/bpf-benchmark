@@ -1,0 +1,82 @@
+{
+  "candidate_commit": "f22aad30ed1d1521ec6f3eb1e2bded5c6d8b60c3",
+  "prior_commit": "f6687ceabd0568705f4ccec49a22733044058215",
+  "request": "post-13aOPX",
+  "equivalent_request": "post-1O5BCt",
+  "verdict": "refused",
+  "first_refusal": {
+    "B": 12368,
+    "P": "0xce4",
+    "processed": 1129001,
+    "width": 8
+  },
+  "previous_refusal": {
+    "B": 17563,
+    "P": "0xce4",
+    "processed": 1805502
+  },
+  "observed_end_addition": {
+    "B": 10718,
+    "input_pointer_offset": [
+      0,
+      4095
+    ],
+    "used": [
+      8,
+      15
+    ],
+    "end_offset": [
+      8,
+      4110
+    ]
+  },
+  "observed_kept_subtraction": {
+    "B": 10723,
+    "kept": [
+      8,
+      15
+    ],
+    "pointer_offset": [
+      -7,
+      4102
+    ]
+  },
+  "observed_access": {
+    "B": 12368,
+    "P": "0xce4",
+    "pointer_register": "R3",
+    "pointer_offset": [
+      -7,
+      4102
+    ],
+    "map_value_size": 4352
+  },
+  "used_and_kept_scalar_id": 108577,
+  "frames": {
+    "main": 488,
+    "helper": 0,
+    "rounded_call_chain": 512
+  },
+  "task_generations": 0,
+  "task_claims": 0,
+  "task_loads": 0,
+  "predecessor_generations": 2,
+  "predecessor_first_loads": 1,
+  "predecessor_retained_matches": 1,
+  "publication_sites": {
+    "inline": [
+      "0xa40",
+      "0xa57",
+      "0xa72",
+      "0xab1"
+    ],
+    "callback": [
+      "0x2bb9",
+      "0x2c02",
+      "0x2c4d"
+    ]
+  },
+  "source_analysis_gap": "callback incoming states absent; affine relation across count/pointer publications not represented",
+  "production_landed": false,
+  "next_step": "Represent path-qualified affine count/cursor equality across initial and suffix construction, both count transactions and all seven pointer publications; propagate callback aliases through P0xaf0 to P0x2936 and return; preserve original no-progress endpoints and flags; then generate the two still-refused representatives once."
+}

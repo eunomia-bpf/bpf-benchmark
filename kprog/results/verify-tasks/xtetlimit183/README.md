@@ -1,0 +1,19 @@
+# xtetlimit183: end-position candidate verdict and instruction evidence
+
+B generated at f22aad30ed1d1521ec6f3eb1e2bded5c6d8b60c3 is refused for post-13aOPX. post-1O5BCt retains that indexed refusal through the equivalent B/context key. The predecessor generation, load and pipeline exit statuses are all 0. Both comparisons with the retained xtetlimit176 B print `different:`. The predecessor generated two representatives and performed one first load; the second claim returned its retained refusal. This task generates, claims and loads zero programs.
+
+The first refusal is B12368 / native P0xce4 after 1,129,001 processed instructions, an eight-byte load through R3. The checker reports a buffer_heap_map value size of 4352 and pointer offset interval [-7, 4102]. B at f6687ceabd0568705f4ccec49a22733044058215 remains recorded as refused at B17563 / P0xce4 after 1,805,502 processed instructions. Each verdict remains attached to its generating commit.
+
+The trace records input cursor [0, 4095] and used [8, 15]. B10718 forms the captured end-position value with interval [8, 4110]. B10723 subtracts kept [8, 15], producing [-7, 4102]. Used and kept have scalar identity 108577 on this path. At the P0xce4 access the checker retains the resulting negative lower bound. The end-position factoring is present; its pointer arithmetic does not retain the cancellation or the global cursor/count equality. instruction-evidence.json records the executable instructions, retained source mapping and trace excerpts. Its source mapping locates native P0xce4 from retained BTF source lines and a regenerated rendering of the saved source.
+
+The executable-section stack scan records main 488 bytes, helper 0 bytes and rounded call-chain sum 512 bytes. The verifier log records stack depth 488+0. The load used verification source identity and verifier binary hash in verify-identity.json.
+
+Named Tetragon acceptance counts are 0/14 before and 0/14 after; representatives are 0/2 before and 0/2 after. Other applications have zero generation and zero loads in this task. Application-wide counts remain the coordinator census result. The other twelve requests are outside this step because neither representative gained.
+
+The source-state snapshot has no incoming callback states for P0x2928/P0x2936, the callback count store P0x2b3f or pointer stores P0x2bb9/P0x2c02/P0x2c4d. native-publications.json records the initializer, count stores and all seven pointer publications. Their full path-qualified affine invariant remains unimplemented. There is no production landing in this task.
+
+Exact next step: represent position = base + remaining across the initial/suffix construction and inline count/pointer transactions, compose callback aliases from P0xaf0 (RDX=RSP+0x40) to P0x2936 (RBX=RSI), and carry the relation through all seven publications and guard exits. On the positive-count path represent the endpoint as base+4096; on no-progress paths retain the native published endpoint. Keep native bytes, flags and rounded call-chain frame at most 512 bytes. Generate only the two still-refused representatives, compare with the retained B and follow the first-load index protocol for each changed eligible B. No existing B needs another load.
+
+Persistent raw output is /workspaces/kprog-raw/xtetlimit183; the original generated B and single checker log remain under /workspaces/kprog-raw/xtetlimit182. All predecessor jobs are complete. No background jobs remain for this step. The task and predecessor worktrees are saved/dropped after recording this evidence.
+
+For source-mapping replay, restore the saved candidate in a task worktree, run render.py with that root as its argument, then run analyze.py. The rendering is a compiler intermediate under /var/tmp/kprog-tmp/xtetlimit183. cleanup.json records the intermediate directories removed after analysis.
