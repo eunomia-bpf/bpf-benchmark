@@ -1,0 +1,78 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 84169fa843..b5bb7fc82c 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -4191,9 +4191,73 @@ def append_x86_unsigned_cap(lines, insn, cap, *, isa, rodata_idents):
+     ])
+ 
+ 
++def append_word_copy(lines, index, fused, *, isa, insns, incoming, headlen_incoming, all_addrs, source_states=None):
++    """Carry a proven finite native word-copy induction through an iterator."""
++    block = insns[index:index + 8]
++    if len(block) != 8 or [i.mnemonic for i in block] != [
++            'mov', 'ldr', 'str', 'add', 'add', 'cmp', 'mov', 'b.ls']:
++        return False
++    init, load, store, step, ahead, compare, move, back = block
++    counter, zero = init.operands
++    if (not counter.startswith('w') or zero != 'wzr'
++            or not step.operands[0].startswith('w')
++            or step.operands[1:] != (counter, '#0x8')
++            or ahead.operands != (counter, counter, '#0x10')
++            or compare.operands[0] != counter
++            or not compare.operands[1].startswith('w')
++            or move.operands != (counter, step.operands[0])
++            or isa.reg_const(load.operands[0]) != isa.reg_const(step.operands[0])
++            or not load.operands[0].startswith('x')
++            or store.operands[0] != load.operands[0]
++            or isa.branch_target(back.operands[0]) != load.addr
++            or back.addr + 4 not in all_addrs
++            or any(b.addr != a.addr + 4 for a, b in zip(block, block[1:]))
++            or any(i.addr in incoming for i in block[2:])):
++        return False
++    memories = [isa.split_operands(i.operands[1][1:-1]) for i in (load, store)]
++    if any(len(m) != 3 or m[1:] != (counter, 'uxtw') for m in memories):
++        return False
++    written = {isa.reg_const(counter), isa.reg_const(load.operands[0])}
++    if (len(written) != 2 or isa.reg_const(compare.operands[1]) in written
++            or any(isa.reg_const(m[0]) in written for m in memories)
++            or headlen_incoming.get(load.addr) != {back.addr}):
++        return False
++    bound = isa.reg_const(compare.operands[1])
++    states = [st for (_, pc), st in (source_states or {}).items() if pc == init.addr]
++    maxima = [st.maxima[int(bound.removeprefix('ARM64_X'))] for st in states]
++    # The source proof establishes that neither W addition wraps. The
++    # iterator covers every original iteration, including the first one
++    # for a bound below one word. Each original read still precedes its store.
++    if not maxima or any(v is None or not 0 <= v <= 4095 for v in maxima):
++        return False
++    limit = max(1, max(maxima) // 8)
++    lines.extend(['    {', '        int __a64_word_iter;',
++                  f'        /* native word-copy maximum {max(maxima)} */',
++                  '#if defined(__bpf__) || defined(__BPF__)',
++                  f'        bpf_for(__a64_word_iter, 0, {limit}) {{',
++                  '#else',
++                  f'        for (__a64_word_iter = 0; __a64_word_iter < {limit}; ++__a64_word_iter) {{',
++                  '#endif',
++                  f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, (__u32)__a64_word_iter * 8U, ARM64_WIDTH_32);'])
++    for item in block[1:6]:
++        enc = isa.encode(item, {}, {})
++        lines.append(f'            ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});')
++    lines.extend([f'            __u32 __a64_word_ahead = (__u32)ARM64_SIM_L_READ_REG({isa.reg_const(counter)});',
++                  f'            ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, ARM64_SIM_L_READ_REG({isa.reg_const(step.operands[0])}), ARM64_WIDTH_32);',
++                  f'            if (__a64_word_ahead > (__u32)ARM64_SIM_L_READ_REG({bound})) break;',
++                  '        }', f'        goto {isa.label(back.addr + 4)};', '    }'])
++    fused.update(i.addr for i in block[1:])
++    return True
++
++
+ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_incoming, all_addrs, source_states=None):
+     """Pass 4: preserve the native byte-copy bound, exits and flags."""
+     original = insns
++    if append_word_copy(lines, index, fused, isa=isa, insns=insns,
++                        incoming=incoming, all_addrs=all_addrs,
++                        headlen_incoming=headlen_incoming,
++                        source_states=source_states):
++        return True
+     if insns[index].mnemonic != 'cmp':
+         return False
+     # Alignment NOPs between native definitions and the loop have no effect.
