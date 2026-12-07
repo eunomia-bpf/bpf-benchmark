@@ -1,0 +1,4 @@
+44205744ae4b2f32fb3daba64fb50ca3e4283ab2
+Select measured residual region after native source-fact lowering
+Design basis: kprog/docs/design.md pipeline step 2 specializes the faithful interpreter, and its lowering requirement maps native pointer operations one-to-one to the standard static types. Preserve the source facts and lowering in 047d21e4fb; include the measured residual store block cond.false2891254.i.i after source-fact changes renumbered the former cond.false2900659.i.i. Region extraction preserves SSA and memory effects. Evidence: /workspaces/kprog-raw/aframe311/region-evidence.json.
+

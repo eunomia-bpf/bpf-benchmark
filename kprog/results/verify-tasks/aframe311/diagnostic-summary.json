@@ -1,0 +1,88 @@
+{
+  "candidate": "047d21e4fb",
+  "frame_comparison": [
+    {
+      "function": "trusted_arm64_arm64_sim_xdp",
+      "before": {
+        "bytes": 480,
+        "allocation": 326,
+        "spill": 152,
+        "padding": 2
+      },
+      "after": {
+        "bytes": 656,
+        "allocation": 367,
+        "spill": 284,
+        "padding": 5
+      },
+      "spill_sizes_before": {
+        "8": 19
+      },
+      "spill_sizes_after": {
+        "8": 35,
+        "4": 1
+      }
+    },
+    {
+      "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture.scalar",
+      "before": {
+        "bytes": 16,
+        "allocation": 0,
+        "spill": 16,
+        "padding": 0
+      },
+      "after": {
+        "bytes": 56,
+        "allocation": 8,
+        "spill": 44,
+        "padding": 4
+      },
+      "spill_sizes_before": {
+        "8": 2
+      },
+      "spill_sizes_after": {
+        "8": 5,
+        "4": 1
+      }
+    }
+  ],
+  "instructions": {
+    "object": "/workspaces/kprog-raw/aframe309/generated/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.bpf.o",
+    "sha256": "cede8c6584be4cd39b93ae2189057f2fca099b9258e651577722c3ba7c9805e5",
+    "sections": [
+      {
+        "section": ".text",
+        "instructions": 4521,
+        "minimum_stack_offset": -56,
+        "frame_accesses_beyond_512": 0,
+        "first_frame_access_beyond_512": null
+      },
+      {
+        "section": "kprobe/trusted",
+        "instructions": 218878,
+        "minimum_stack_offset": -656,
+        "frame_accesses_beyond_512": 9191,
+        "first_frame_access_beyond_512": {
+          "instruction": 26795,
+          "offset": -520,
+          "opcode": "0x7b",
+          "line_info": {
+            "byte_offset": 214352,
+            "file": "/var/tmp/kprog-tmp/aframe309/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-1a4db0708b86be40cd2c5fb8c6d75294e37c64fecd6e58281337b2ed2ed34228-vyp8tj8w/generated/trusted_arm64.bpf.c",
+            "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X23, ARM64_X8, ARM64_X0, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+            "line": 7203,
+            "column": 0
+          },
+          "native_offset": "0x518"
+        }
+      }
+    ]
+  },
+  "capture_fields": 22,
+  "capture_bytes": 128,
+  "rounded_chain_before": 512,
+  "rounded_chain_after": 736,
+  "load": "unloaded; chain above 512 B",
+  "change_candidate": "44205744ae",
+  "selected_region_evidence": "region-evidence.json"
+}

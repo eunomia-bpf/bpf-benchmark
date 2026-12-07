@@ -1,0 +1,94 @@
+from pathlib import Path
+import json, subprocess, time, traceback
+R = Path('/workspaces/kprog-raw/aframe311')
+M = Path('/workspaces/repository')
+C = Path('/workspaces/.agent-state/kprog-lanes/coordinator')
+W = Path('/var/tmp/kprog-worktrees/kprog-aframe311')
+started = time.time(); server = None; status = 'generation pending'
+cleanup = None; error = None; verdict = None
+candidate = subprocess.check_output(['git', '-C', str(W), 'rev-parse', 'HEAD'],
+                                    stdin=subprocess.DEVNULL, text=True).strip()
+def run(args):
+    p = subprocess.run(list(map(str, args)), stdin=subprocess.DEVNULL,
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    with (R / 'followthrough.log').open('a') as f: f.write(p.stdout)
+    if p.returncode: raise RuntimeError(str(args[0]) + ' exit ' + str(p.returncode))
+    return p
+def wait_for(path, seconds):
+    deadline = time.time() + seconds
+    while not path.exists():
+        if time.time() > deadline: raise TimeoutError(str(path))
+        time.sleep(5)
+try:
+    wait_for(R / 'pipeline.done', 1800)
+    if (R / 'generation.rc').read_text().strip() != '0':
+        raise RuntimeError('generation failed; see generation.log')
+    if (R / 'new-frames.rc').read_text().strip() != '0':
+        raise RuntimeError('frame measurement failed; see new-frames.log')
+    run(['python3', R / 'check_generated.py'])
+    run(['python3', R / 'package.py'])
+    if (R / 'frame-precheck.json').exists(): status = 'above frame limit; unloaded'
+    elif (R / 'reuse.json').exists(): status = 'same B; no load'
+    elif (R / 'jobs.json').exists():
+        server = subprocess.Popen(['python3', str(R / 'server.py')],
+                    stdin=subprocess.DEVNULL, stdout=(R / 'server.log').open('ab'),
+                    stderr=subprocess.STDOUT, start_new_session=True)
+        (R / 'server.pid').write_text(str(server.pid) + '\n')
+        request = C / 'spark-relay/req/aframe311-001.sh'
+        temporary = request.with_suffix('.tmp')
+        temporary.write_bytes((R / 'relay-load.sh').read_bytes()); temporary.rename(request)
+        (R / 'dispatch.json').write_text(json.dumps(dict(server_pid=server.pid,
+                    request=str(request), time=time.time()), indent=2) + '\n')
+        wait_for(R / 'aframe311-000-result.tar.gz', 1200)
+        run(['python3', R / 'collect.py'])
+        verdict = json.loads((R / 'indexed-verdict.json').read_text()).get('verdict')
+        status = 'one stock-checker verdict recorded: ' + str(verdict)
+        if verdict == 'refused': run(['python3', R / 'map_refusal.py'])
+    else:
+        claim = json.loads((R / 'claim.json').read_text())
+        status = {0: 'retained indexed verdict; unloaded', 3: 'busy claim; unloaded'}.get(claim['rc'], 'claim error')
+        if claim['rc'] == 0: verdict = json.loads(claim['stdout']).get('verdict')
+    if verdict == 'accepted':
+        run(['bash', C / 'wt.sh', 'land', 'aframe311']); cleanup = 'landed'
+    else:
+        run(['bash', C / 'wt.sh', 'drop', 'aframe311']); cleanup = 'saved and dropped'
+except BaseException:
+    error = traceback.format_exc(); (R / 'followthrough-error.txt').write_text(error)
+    status = 'follow-through error'
+finally:
+    if server and server.poll() is None:
+        server.terminate(); server.wait(timeout=10)
+    completion = dict(status=status, cleanup=cleanup, candidate=candidate,
+                      started=started, finished=time.time(), error=error)
+    (R / 'completion.json').write_text(json.dumps(completion, indent=2) + '\n')
+    dest = M / 'kprog/results/verify-tasks/aframe311'
+    dest.mkdir(parents=True, exist_ok=True)
+    checks = json.loads((R/'generated-checks.json').read_text()) if (R/'generated-checks.json').exists() else None
+    gain = cleanup == 'landed'
+    next_step = 'Read completion.json and followthrough-error.txt; complete only the missing step, keeping indexed verdicts.'
+    if gain:
+        next_step = 'Add the landed post-HZ4h1r acceptance to the census; retain B without regeneration or reload.'
+    elif checks and checks['rounded_chain'] > 512:
+        next_step = 'Measure remaining allocation and spill slots of this candidate, then reduce the measured frame cost before any load.'
+    elif verdict == 'refused':
+        next_step = 'Use refusal-mapping.json and the indexed log to change the next value at the first refusing instruction; preserve native semantics, flags and frame limits.'
+    elif (R/'reuse.json').exists():
+        next_step = 'The generated B is unchanged; retain its verdict and inspect the proven source selector at P0x90 before a further change.'
+    text = f'aframe311: {status}. Candidate {candidate}; cleanup {cleanup}.\n\n'
+    text += 'The measured residual native store moved from cond.false2900659.i.i to cond.false2891254.i.i after the native source-fact change. Include that block in the existing optional region selector. Source-fact unit checks and Python syntax checks passed. Prior frame diagnosis: main allocation/spill 326/152 B became 367/284 B; helper allocation/spill 0/16 B became 8/44 B. The larger helper retains a 128-byte capture.\n\n'
+    text += 'Retained verdicts: B at 7049ffee62 refused at B144708 / P+0x5d40 after 5120 processed; B at 65d9090bd8 refused at B1993 / P+0x90 after 1031 processed, frames 480/16 B, rounded chain 512 B.\n\n'
+    if checks:
+        text += f"New frames {[x['bytes'] for x in checks['frames']]} B; rounded chain {checks['rounded_chain']} B; metadata agreement {checks['metadata_matches']}.\n\n"
+    for n in ['comparison.txt','vlog.txt','refusal-mapping.json']:
+        if (R/n).exists(): text += n+': '+(R/n).read_text().strip()+'\n\n'
+    text += 'Counts before -> after: BCC 23/23 -> 23/23; Cilium 28/28 -> 28/28; Katran 1/1 -> 1/1; OTel 6/13 -> 6/13; Tetragon 66/115 -> 66/115; Tracee 140/169 -> '+('141/169' if gain else '140/169')+'; arm64 264/349 -> '+('265/349' if gain else '264/349')+'; post-HZ4h1r 0/1 -> '+('1/1' if gain else '0/1')+'.\n\n'
+    text += 'Exact next step: '+next_step+'\n'
+    for p in [R/'result.md',C/'cx/aframe311/result.md',dest/'README.md',dest/'result.md']: p.write_text(text)
+    names=['completion.json','generated-checks.json','frame-precheck.json','comparison.txt','claim.json','context.json','indexed-verdict.json','vlog.txt','refusal-mapping.json','transport.json','instruction-evidence.json','source-fact-checks.json','check_source_facts.py','region-evidence.json','diagnostic-summary.json','candidate-message.txt','handoff.json']
+    for n in names:
+        if (R/n).exists(): (dest/n).write_bytes((R/n).read_bytes())
+    (R/'final-receipt-message.txt').write_text('Record arm64 stack-source frames and first verdict\n')
+    paths=[str(p.relative_to(M)) for p in dest.iterdir() if p.is_file()]
+    result=run([C/'csub/commit.sh','aframe311',R/'final-receipt-message.txt',*paths])
+    (R/'final-receipt-commit.log').write_text(result.stdout)
+    (R/'followthrough.done').write_text('complete\n')
