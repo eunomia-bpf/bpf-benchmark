@@ -1,0 +1,2753 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "source_commit": "1c62a4d15be89f6698fd9c7eccfff4d1d74d10ca",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "B_sha256": "894c43c49c3e6f56bdebca929693363658ae3f40ebb0f5cb6ab859019f651be1",
+  "ordinary_verdict": "refused",
+  "identity": {
+    "diagnostic": true,
+    "indexed_verdict_unchanged": true,
+    "source_commit": "1c62a4d15be89f6698fd9c7eccfff4d1d74d10ca",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "probe": "do_check+0xa4",
+    "total_instruction_visits": 16777217,
+    "event": "atetframe253_insn",
+    "status_ok": false,
+    "coverage_ok": false,
+    "failure": null,
+    "verify_guest_sha256": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "B_sha256": "894c43c49c3e6f56bdebca929693363658ae3f40ebb0f5cb6ab859019f651be1"
+  },
+  "full_run_coverage_validated": false,
+  "total_visits": 16777217,
+  "distinct_instructions": 13946,
+  "instruction_slots": 62618,
+  "state_scope": "Incoming states cover the retained rotating diagnostic log only. An absent state record is not evidence of zero visits.",
+  "tail_incoming_state_records": 74747,
+  "top_regions": [
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1900",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 3575883,
+      "sites": [
+        {
+          "B": 7519,
+          "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "line": 18429,
+          "P": "0x1900",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "section": "kprobe/trusted",
+          "visits": 19047,
+          "instruction": "7519: (07) r8 += 288                  ",
+          "tail_state_records": 0,
+          "tail_unique_states": 0,
+          "tail_state_differences": {},
+          "tail_state_samples": []
+        },
+        {
+          "B": 7520,
+          "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "line": 18429,
+          "P": "0x1900",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "section": "kprobe/trusted",
+          "visits": 19047,
+          "instruction": "7520: (18) r2 = 0xffff0000c2c285b0    ",
+          "tail_state_records": 0,
+          "tail_unique_states": 0,
+          "tail_state_differences": {},
+          "tail_state_samples": []
+        },
+        {
+          "B": 7522,
+          "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "line": 18429,
+          "P": "0x1900",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "section": "kprobe/trusted",
+          "visits": 19047,
+          "instruction": "7522: (0f) r2 += r8",
+          "tail_state_records": 0,
+          "tail_unique_states": 0,
+          "tail_state_differences": {},
+          "tail_state_samples": []
+        }
+      ]
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "visits": 3563308,
+      "sites": [
+        {
+          "B": 8016,
+          "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+          "line": 18503,
+          "P": "0x1918",
+          "native": "ldp x20, x19, [sp, #64]",
+          "section": "kprobe/trusted",
+          "visits": 34121,
+          "instruction": "8016: (bf) r2 = r7                    ",
+          "tail_state_records": 0,
+          "tail_unique_states": 0,
+          "tail_state_differences": {},
+          "tail_state_samples": []
+        },
+        {
+          "B": 8017,
+          "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+          "line": 18503,
+          "P": "0x1918",
+          "native": "ldp x20, x19, [sp, #64]",
+          "section": "kprobe/trusted",
+          "visits": 34121,
+          "instruction": "8017: (47) r2 |= 24                   ",
+          "tail_state_records": 0,
+          "tail_unique_states": 0,
+          "tail_state_differences": {},
+          "tail_state_samples": []
+        },
+        {
+          "B": 8018,
+          "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+          "line": 18503,
+          "P": "0x1918",
+          "native": "ldp x20, x19, [sp, #64]",
+          "section": "kprobe/trusted",
+          "visits": 34121,
+          "instruction": "8018: (bf) r3 = r2                    ",
+          "tail_state_records": 0,
+          "tail_unique_states": 0,
+          "tail_state_differences": {},
+          "tail_state_samples": []
+        }
+      ]
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x190c",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 3548804,
+      "sites": [
+        {
+          "B": 7762,
+          "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "line": 18464,
+          "P": "0x190c",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "section": "kprobe/trusted",
+          "visits": 17062,
+          "instruction": "7762: (bf) r1 = r0                    ",
+          "tail_state_records": 0,
+          "tail_unique_states": 0,
+          "tail_state_differences": {},
+          "tail_state_samples": []
+        },
+        {
+          "B": 7763,
+          "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "line": 18464,
+          "P": "0x190c",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "section": "kprobe/trusted",
+          "visits": 17062,
+          "instruction": "7763: (79) r2 = *(u64 *)(r10 -248)    ",
+          "tail_state_records": 0,
+          "tail_unique_states": 0,
+          "tail_state_differences": {},
+          "tail_state_samples": []
+        },
+        {
+          "B": 7764,
+          "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+          "text": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+          "line": 18464,
+          "P": "0x190c",
+          "native": "bl 0 <bpf_map_lookup_elem>",
+          "section": "kprobe/trusted",
+          "visits": 17062,
+          "instruction": "7764: (85) call bpf_map_lookup_elem#1         ",
+          "tail_state_records": 0,
+          "tail_unique_states": 0,
+          "tail_state_differences": {},
+          "tail_state_samples": []
+        }
+      ]
+    }
+  ],
+  "restore_checkpoints": [
+    {
+      "B": 8016,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "line": 18503,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 34121,
+      "instruction": "8016: (bf) r2 = r7                    ",
+      "tail_state_records": 0,
+      "tail_unique_states": 0,
+      "tail_state_differences": {},
+      "tail_state_samples": []
+    },
+    {
+      "B": 8017,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "line": 18503,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 34121,
+      "instruction": "8017: (47) r2 |= 24                   ",
+      "tail_state_records": 0,
+      "tail_unique_states": 0,
+      "tail_state_differences": {},
+      "tail_state_samples": []
+    },
+    {
+      "B": 8018,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "line": 18503,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 34121,
+      "instruction": "8018: (bf) r3 = r2                    ",
+      "tail_state_records": 0,
+      "tail_unique_states": 0,
+      "tail_state_differences": {},
+      "tail_state_samples": []
+    },
+    {
+      "B": 8144,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "line": 18503,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 34121,
+      "instruction": "8144: (79) r3 = *(u64 *)(r10 -88)     ",
+      "tail_state_records": 0,
+      "tail_unique_states": 0,
+      "tail_state_differences": {},
+      "tail_state_samples": []
+    },
+    {
+      "B": 8167,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "line": 18503,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 34121,
+      "instruction": "8167: (54) w1 &= 15                   ",
+      "tail_state_records": 0,
+      "tail_unique_states": 0,
+      "tail_state_differences": {},
+      "tail_state_samples": []
+    },
+    {
+      "B": 8168,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "line": 18503,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 34121,
+      "instruction": "8168: (16) if w1 == 0xb goto pc+6",
+      "tail_state_records": 1885,
+      "tail_unique_states": 1,
+      "tail_state_differences": {},
+      "tail_state_samples": [
+        [
+          "R1=6",
+          1885
+        ]
+      ]
+    },
+    {
+      "B": 8180,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "line": 18503,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 34121,
+      "instruction": "8180: (4c) w4 |= w5                   ",
+      "tail_state_records": 0,
+      "tail_unique_states": 0,
+      "tail_state_differences": {},
+      "tail_state_samples": []
+    },
+    {
+      "B": 8181,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "line": 18503,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 34121,
+      "instruction": "8181: (54) w4 &= 1                    ",
+      "tail_state_records": 0,
+      "tail_unique_states": 0,
+      "tail_state_differences": {},
+      "tail_state_samples": []
+    },
+    {
+      "B": 8186,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "line": 18503,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 19047,
+      "instruction": "8186: (b4) w4 = 12                    ",
+      "tail_state_records": 0,
+      "tail_unique_states": 0,
+      "tail_state_differences": {},
+      "tail_state_samples": []
+    },
+    {
+      "B": 8194,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "line": 18503,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 19047,
+      "instruction": "8194: (16) if w3 == 0xa goto pc+1",
+      "tail_state_records": 1099,
+      "tail_unique_states": 1,
+      "tail_state_differences": {},
+      "tail_state_samples": [
+        [
+          "R3=6",
+          1099
+        ]
+      ]
+    },
+    {
+      "B": 8286,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "arm64_l_191c:",
+      "line": 18513,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 3973,
+      "instruction": "8286: (07) r2 += -168                 ",
+      "tail_state_records": 0,
+      "tail_unique_states": 0,
+      "tail_state_differences": {},
+      "tail_state_samples": []
+    },
+    {
+      "B": 9220,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "line": 18503,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 0,
+      "instruction": null,
+      "tail_state_records": 0,
+      "tail_unique_states": 0,
+      "tail_state_differences": {},
+      "tail_state_samples": []
+    },
+    {
+      "B": 9228,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "line": 18503,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 0,
+      "instruction": null,
+      "tail_state_records": 0,
+      "tail_unique_states": 0,
+      "tail_state_differences": {},
+      "tail_state_samples": []
+    },
+    {
+      "B": 9320,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "arm64_l_191c:",
+      "line": 18513,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 0,
+      "instruction": null,
+      "tail_state_records": 0,
+      "tail_unique_states": 0,
+      "tail_state_differences": {},
+      "tail_state_samples": []
+    },
+    {
+      "B": 12345,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "line": 18503,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 0,
+      "instruction": null,
+      "tail_state_records": 0,
+      "tail_unique_states": 0,
+      "tail_state_differences": {},
+      "tail_state_samples": []
+    },
+    {
+      "B": 12347,
+      "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "line": 18503,
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "section": "kprobe/trusted",
+      "visits": 0,
+      "instruction": null,
+      "tail_state_records": 0,
+      "tail_unique_states": 0,
+      "tail_state_differences": {},
+      "tail_state_samples": []
+    }
+  ],
+  "prior_B_comparison": [
+    {
+      "P": "0x1900",
+      "fc544ce3c9_visits": 2114819,
+      "1c62a4d15b_visits": 3575883
+    },
+    {
+      "P": "0x1918",
+      "fc544ce3c9_visits": 1918653,
+      "1c62a4d15b_visits": 3563308
+    },
+    {
+      "P": "0x1928",
+      "fc544ce3c9_visits": 2421720,
+      "1c62a4d15b_visits": 560
+    }
+  ],
+  "source_groups": [
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1900",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 3575883
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1918",
+      "native": "ldp x20, x19, [sp, #64]",
+      "visits": 3563308
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x190c",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 3548804
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x153c",
+      "native": "ldp x20, x19, [sp, #64]",
+      "visits": 1881244
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1894",
+      "native": "ldp x20, x19, [sp, #64]",
+      "visits": 788311
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x191c",
+      "native": "ldp x22, x21, [sp, #48]",
+      "visits": 502758
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1898",
+      "native": "ldp x22, x21, [sp, #48]",
+      "visits": 260870
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1540",
+      "native": "ldp x22, x21, [sp, #48]",
+      "visits": 259200
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x17f4",
+      "native": "str w22, [sp, #12]",
+      "visits": 256148
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1914",
+      "native": "cset w0, ne",
+      "visits": 187671
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1548",
+      "native": "ldp x30, x25, [sp, #16]",
+      "visits": 140880
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x154c",
+      "native": "add sp, sp, #0x50",
+      "visits": 139867
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1544",
+      "native": "ldp x24, x23, [sp, #32]",
+      "visits": 123994
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "unmapped",
+      "native": "",
+      "visits": 113680
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1910",
+      "native": "cmp x0, #0x0",
+      "visits": 102366
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x189c",
+      "native": "ldp x24, x23, [sp, #32]",
+      "visits": 85980
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1760",
+      "native": "subs w8, w23, w1",
+      "visits": 80932
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x17f0",
+      "native": "cmp w21, #0x4",
+      "visits": 77554
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x17f8",
+      "native": "b.le 1828 <filter_char_buf_equal+0x310>",
+      "visits": 72380
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x182c",
+      "native": "b.le 1878 <filter_char_buf_equal+0x360>",
+      "visits": 68320
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a7c",
+      "native": "ldrb w8, [x20, w9, uxtw]",
+      "visits": 55503
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1828",
+      "native": "cmp w21, #0x1",
+      "visits": 45233
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x994",
+      "native": "ldrb w8, [x11, #58]",
+      "visits": 42222
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a00",
+      "native": "and w9, w8, #0xff8",
+      "visits": 39238
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x13e0",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 35328
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1aa8",
+      "native": "ldrb w8, [x20, w9, uxtw]",
+      "visits": 28784
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x18fc",
+      "native": "add x1, sp, #0xc",
+      "visits": 28092
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a6c",
+      "native": "ldrh w10, [x20, w9, uxtw]",
+      "visits": 27748
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19c4",
+      "native": "ldrb w9, [x2, w8, uxtw]",
+      "visits": 27699
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a80",
+      "native": "strb w8, [x0, w9, uxtw]",
+      "visits": 23787
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a78",
+      "native": "tbz w8, #0, 17f0 <filter_char_buf_equal+0x2d8>",
+      "visits": 23786
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1764",
+      "native": "b.le 17f0 <filter_char_buf_equal+0x2d8>",
+      "visits": 22573
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a30",
+      "native": "and w9, w8, #0xff8",
+      "visits": 21517
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1768",
+      "native": "add x9, x19, w1, uxtw",
+      "visits": 20056
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14a4",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 17774
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1538",
+      "native": "mov x0, xzr",
+      "visits": 17066
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a5c",
+      "native": "ldr w10, [x20, w9, uxtw]",
+      "visits": 15856
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a70",
+      "native": "strh w10, [x0, w9, uxtw]",
+      "visits": 15856
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a1c",
+      "native": "tbnz w8, #2, 1a5c <filter_char_buf_equal+0x544>",
+      "visits": 14877
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a98",
+      "native": "ldrh w10, [x20, w9, uxtw]",
+      "visits": 14392
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19f0",
+      "native": "ldrb w9, [x2, w8, uxtw]",
+      "visits": 14336
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19b4",
+      "native": "ldrh w9, [x2, w8, uxtw]",
+      "visits": 13846
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a24",
+      "native": "tbz w8, #0, 17f0 <filter_char_buf_equal+0x2d8>",
+      "visits": 12925
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1aa4",
+      "native": "tbz w8, #0, 17f0 <filter_char_buf_equal+0x2d8>",
+      "visits": 12336
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a04",
+      "native": "ldr x11, [x20, x10]",
+      "visits": 11904
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a10",
+      "native": "add x10, x10, #0x8",
+      "visits": 11904
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19c8",
+      "native": "strb w9, [x0, w8, uxtw]",
+      "visits": 11871
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1858",
+      "native": "b.eq 18f4 <filter_char_buf_equal+0x3dc>",
+      "visits": 10300
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x188c",
+      "native": "b 18fc <filter_char_buf_equal+0x3e4>",
+      "visits": 9054
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1854",
+      "native": "cmp w21, #0x8",
+      "visits": 8240
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a88",
+      "native": "ldr w10, [x20, w9, uxtw]",
+      "visits": 8224
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a9c",
+      "native": "strh w10, [x0, w9, uxtw]",
+      "visits": 8224
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1aac",
+      "native": "strb w8, [x0, w9, uxtw]",
+      "visits": 8224
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x9bc",
+      "native": "ldp x22, x21, [sp, #96]",
+      "visits": 7940
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a08",
+      "native": "str x11, [x0, x10]",
+      "visits": 7936
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a60",
+      "native": "str w10, [x0, w9, uxtw]",
+      "visits": 7928
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x195c",
+      "native": "tbz w1, #0, 1760 <filter_char_buf_equal+0x248>",
+      "visits": 7926
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19a4",
+      "native": "ldr w9, [x2, w8, uxtw]",
+      "visits": 7912
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14b0",
+      "native": "ldp x20, x19, [sp, #32]",
+      "visits": 7716
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a4c",
+      "native": "tbnz w8, #2, 1a88 <filter_char_buf_equal+0x570>",
+      "visits": 7710
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19e0",
+      "native": "ldrh w9, [x2, w8, uxtw]",
+      "visits": 7168
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a54",
+      "native": "tbz w8, #0, 17f0 <filter_char_buf_equal+0x2d8>",
+      "visits": 6168
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a34",
+      "native": "ldr x11, [x20, x10]",
+      "visits": 6168
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a40",
+      "native": "add x10, x10, #0x8",
+      "visits": 6168
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x176c",
+      "native": "and w2, w8, #0xfff",
+      "visits": 6028
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a20",
+      "native": "tbnz w8, #1, 1a6c <filter_char_buf_equal+0x554>",
+      "visits": 5952
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a64",
+      "native": "orr w9, w9, #0x4",
+      "visits": 5946
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a68",
+      "native": "tbz w8, #1, 1a24 <filter_char_buf_equal+0x50c>",
+      "visits": 5946
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1938",
+      "native": "ldr x8, [x2, w9, uxtw]",
+      "visits": 5934
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19b8",
+      "native": "strh w9, [x0, w8, uxtw]",
+      "visits": 5934
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19c0",
+      "native": "tbz w1, #0, 1760 <filter_char_buf_equal+0x248>",
+      "visits": 5934
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1948",
+      "native": "CMP across a flag-preserving MOV.",
+      "visits": 4945
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14b4",
+      "native": "ldp x22, x21, [sp, #16]",
+      "visits": 4610
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a8c",
+      "native": "str w10, [x0, w9, uxtw]",
+      "visits": 4112
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a38",
+      "native": "str x11, [x0, x10]",
+      "visits": 4112
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x199c",
+      "native": "tbz w1, #0, 1760 <filter_char_buf_equal+0x248>",
+      "visits": 4099
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19d0",
+      "native": "ldr w9, [x2, w8, uxtw]",
+      "visits": 4096
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19f4",
+      "native": "strb w9, [x0, w8, uxtw]",
+      "visits": 4096
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1778",
+      "native": "add x0, x9, #0x1",
+      "visits": 3968
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a74",
+      "native": "add w9, w9, #0x2",
+      "visits": 3964
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x548",
+      "native": "ldp x30, x19, [sp], #16",
+      "visits": 3449
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a50",
+      "native": "tbnz w8, #1, 1a98 <filter_char_buf_equal+0x580>",
+      "visits": 3084
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a90",
+      "native": "orr w9, w9, #0x4",
+      "visits": 3084
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a94",
+      "native": "tbz w8, #1, 1a54 <filter_char_buf_equal+0x53c>",
+      "visits": 3084
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1978",
+      "native": "ldr x8, [x2, w9, uxtw]",
+      "visits": 3072
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19e4",
+      "native": "strh w9, [x0, w8, uxtw]",
+      "visits": 3072
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19ec",
+      "native": "tbz w1, #0, 1760 <filter_char_buf_equal+0x248>",
+      "visits": 3072
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1954",
+      "native": "tbnz w1, #2, 19a4 <filter_char_buf_equal+0x48c>",
+      "visits": 2976
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1958",
+      "native": "tbnz w1, #1, 19b4 <filter_char_buf_equal+0x49c>",
+      "visits": 2976
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1788",
+      "native": "b.cs 19fc <filter_char_buf_equal+0x4e4>",
+      "visits": 2976
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x193c",
+      "native": "str x8, [x0, w9, uxtw]",
+      "visits": 2967
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19a8",
+      "native": "str w9, [x0, w8, uxtw]",
+      "visits": 2967
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19ac",
+      "native": "orr w8, w8, #0x4",
+      "visits": 2967
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19b0",
+      "native": "tbz w1, #1, 195c <filter_char_buf_equal+0x444>",
+      "visits": 2967
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1988",
+      "native": "CMP across a flag-preserving MOV.",
+      "visits": 2560
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1794",
+      "native": "add x0, x9, #0x2",
+      "visits": 2056
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1aa0",
+      "native": "add w9, w9, #0x2",
+      "visits": 2056
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1688",
+      "native": "b.ne 16bc <filter_char_buf_equal+0x1a4>",
+      "visits": 1990
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a0c",
+      "native": "add x11, x10, #0x10",
+      "visits": 1984
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1940",
+      "native": "add w8, w9, #0x8",
+      "visits": 1978
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19bc",
+      "native": "add w8, w8, #0x2",
+      "visits": 1978
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x13ec",
+      "native": "ldp x20, x19, [sp, #32]",
+      "visits": 1918
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x13c8",
+      "native": "ldrb w11, [x19, x11]",
+      "visits": 1771
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1420",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 1738
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14b8",
+      "native": "ldr x30, [sp], #48",
+      "visits": 1644
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x17a4",
+      "native": "b.cs 1a2c <filter_char_buf_equal+0x514>",
+      "visits": 1542
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1994",
+      "native": "tbnz w1, #2, 19d0 <filter_char_buf_equal+0x4b8>",
+      "visits": 1539
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1998",
+      "native": "tbnz w1, #1, 19e0 <filter_char_buf_equal+0x4c8>",
+      "visits": 1539
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x197c",
+      "native": "str x8, [x0, w9, uxtw]",
+      "visits": 1536
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19d4",
+      "native": "str w9, [x0, w8, uxtw]",
+      "visits": 1536
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19d8",
+      "native": "orr w8, w8, #0x4",
+      "visits": 1536
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19dc",
+      "native": "tbz w1, #1, 199c <filter_char_buf_equal+0x484>",
+      "visits": 1536
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x13e8",
+      "native": "cset w0, ne",
+      "visits": 1158
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x18a4",
+      "native": "add sp, sp, #0x50",
+      "visits": 1112
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a3c",
+      "native": "add x11, x10, #0x10",
+      "visits": 1028
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1980",
+      "native": "add w8, w9, #0x8",
+      "visits": 1024
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19e8",
+      "native": "add w8, w8, #0x2",
+      "visits": 1024
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1670",
+      "native": "b.ne 16bc <filter_char_buf_equal+0x1a4>",
+      "visits": 998
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x19f8",
+      "native": "b 1760 <filter_char_buf_equal+0x248>",
+      "visits": 992
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1400",
+      "native": "stp x22, x21, [sp, #16]",
+      "visits": 924
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x150c",
+      "native": "ldrb w10, [x19, w9, uxtw]",
+      "visits": 780
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x13d4",
+      "native": "strb w11, [x12, #4]",
+      "visits": 759
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x16d0",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 675
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x16e4",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 655
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14ac",
+      "native": "cset w0, ne",
+      "visits": 640
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x13d0",
+      "native": "cmp x9, x8",
+      "visits": 633
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x13d8",
+      "native": "b.ne 13b4 <filter_char_buf_postfix+0x80>",
+      "visits": 631
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1748",
+      "native": "bl 0 <bpf_probe_read_user>",
+      "visits": 621
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14d0",
+      "native": "add x9, x9, #0x8",
+      "visits": 560
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1928",
+      "native": "add sp, sp, #0x50",
+      "visits": 560
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1488",
+      "native": "bl 0 <bpf_probe_read_user>",
+      "visits": 560
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1358",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 557
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x18a0",
+      "native": "ldp x30, x25, [sp, #16]",
+      "visits": 552
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a28",
+      "native": "b 1a7c <filter_char_buf_equal+0x564>",
+      "visits": 514
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x13e4",
+      "native": "cmp x0, #0x0",
+      "visits": 512
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x13bc",
+      "native": "and x11, x10, #0xfff",
+      "visits": 506
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14fc",
+      "native": "ldrh w10, [x19, w9, uxtw]",
+      "visits": 462
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1920",
+      "native": "ldp x24, x23, [sp, #32]",
+      "visits": 452
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14c4",
+      "native": "ldr x10, [x19, x9]",
+      "visits": 434
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x348",
+      "native": "bl 0 <bpf_tail_call>",
+      "visits": 430
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3f4",
+      "native": "bl 0 <bpf_tail_call>",
+      "visits": 430
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x30",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 425
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x58",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 425
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x410",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 423
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3fc",
+      "native": "bl 0 <bpf_get_current_pid_tgid>",
+      "visits": 422
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1508",
+      "native": "tbz w2, #0, 149c <filter_char_buf_prefix+0xa0>",
+      "visits": 394
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1510",
+      "native": "strb w10, [x0, w9, uxtw]",
+      "visits": 390
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x13cc",
+      "native": "sub w10, w10, #0x1",
+      "visits": 379
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14e4",
+      "native": "tbz w2, #0, 149c <filter_char_buf_prefix+0xa0>",
+      "visits": 322
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1404",
+      "native": "stp x20, x19, [sp, #32]",
+      "visits": 312
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1408",
+      "native": "stp wzr, w0, [sp, #8]",
+      "visits": 306
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1524",
+      "native": "stp x22, x21, [sp, #48]",
+      "visits": 294
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1444",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 285
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1378",
+      "native": "bl 0 <bpf_map_lookup_elem>",
+      "visits": 281
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1924",
+      "native": "ldp x30, x25, [sp, #16]",
+      "visits": 272
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14ec",
+      "native": "ldr w10, [x19, w9, uxtw]",
+      "visits": 272
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14a8",
+      "native": "cmp x0, #0x0",
+      "visits": 272
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x37c",
+      "native": "add sp, sp, #0x70",
+      "visits": 270
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1390",
+      "native": "sub w10, w21, #0x1",
+      "visits": 262
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x13f4",
+      "native": "add sp, sp, #0x30",
+      "visits": 232
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x544",
+      "native": "eor x0, x0, #0x1",
+      "visits": 200
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1500",
+      "native": "strh w10, [x0, w9, uxtw]",
+      "visits": 198
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x151c",
+      "native": "stp x30, x25, [sp, #16]",
+      "visits": 188
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14c8",
+      "native": "str x10, [x0, x9]",
+      "visits": 186
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x42c",
+      "native": "stp x30, x19, [sp, #-16]!",
+      "visits": 185
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x13fc",
+      "native": "str x30, [sp, #-48]!",
+      "visits": 168
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1520",
+      "native": "stp x24, x23, [sp, #32]",
+      "visits": 164
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x30b4",
+      "native": "add sp, sp, #0x20",
+      "visits": 154
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x30c4",
+      "native": "add sp, sp, #0x20",
+      "visits": 154
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x320",
+      "native": "cbz x0, b4 <generic_retkprobe_filter_arg+0xb4>",
+      "visits": 133
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x54c",
+      "native": "ret",
+      "visits": 130
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x450",
+      "native": "ldp x30, x19, [sp], #16",
+      "visits": 122
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x30c0",
+      "native": "ldp x30, x19, [sp, #16]",
+      "visits": 114
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x324",
+      "native": "add x28, x28, #0x4",
+      "visits": 110
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x30b0",
+      "native": "ldp x30, x19, [sp, #16]",
+      "visits": 107
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x13f0",
+      "native": "ldp x30, x21, [sp, #16]",
+      "visits": 102
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14dc",
+      "native": "tbnz w2, #2, 14ec <filter_char_buf_prefix+0xf0>",
+      "visits": 102
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14f0",
+      "native": "str w10, [x0, w9, uxtw]",
+      "visits": 102
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14f4",
+      "native": "orr w9, w9, #0x4",
+      "visits": 102
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14f8",
+      "native": "tbz w2, #1, 14e4 <filter_char_buf_prefix+0xe8>",
+      "visits": 102
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14e0",
+      "native": "tbnz w2, #1, 14fc <filter_char_buf_prefix+0x100>",
+      "visits": 96
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1528",
+      "native": "stp x20, x19, [sp, #64]",
+      "visits": 92
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1530",
+      "native": "str wzr, [sp, #8]",
+      "visits": 92
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x4d0",
+      "native": "ldr w8, [x19, #4]",
+      "visits": 90
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x110",
+      "native": "add w8, w25, w8",
+      "visits": 81
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x52c",
+      "native": "lsl x8, x9, x8",
+      "visits": 80
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x303c",
+      "native": "add sp, sp, #0x20",
+      "visits": 77
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3068",
+      "native": "add sp, sp, #0x20",
+      "visits": 77
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3090",
+      "native": "add sp, sp, #0x20",
+      "visits": 77
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1504",
+      "native": "add w9, w9, #0x2",
+      "visits": 66
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x508",
+      "native": "ldr w8, [x19, #4]",
+      "visits": 62
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x434",
+      "native": "ldr w8, [x0, #4]",
+      "visits": 61
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x540",
+      "native": "b.eq 548 <filter_file_buf+0x11c>",
+      "visits": 60
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x18a8",
+      "native": "ret",
+      "visits": 56
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x4fc",
+      "native": "ldr w0, [x19, #16]",
+      "visits": 54
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xb4",
+      "native": "cmp w23, #0x1",
+      "visits": 54
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3038",
+      "native": "ldp x30, x19, [sp, #16]",
+      "visits": 52
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3064",
+      "native": "ldp x30, x19, [sp, #16]",
+      "visits": 52
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x308c",
+      "native": "ldp x30, x19, [sp, #16]",
+      "visits": 52
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1340",
+      "native": "stp wzr, w0, [sp, #8]",
+      "visits": 52
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x4a8",
+      "native": "ldr w8, [x19, #4]",
+      "visits": 48
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x15c0",
+      "native": "ldr w22, [x8, w9, uxtw #2]",
+      "visits": 44
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1550",
+      "native": "ret",
+      "visits": 42
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14bc",
+      "native": "ret",
+      "visits": 42
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x45c",
+      "native": "b.hi 4b8 <filter_file_buf+0x8c>",
+      "visits": 39
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "unmapped",
+      "native": "\tARM64_SIM_ENTRY_RAW(ctx);",
+      "visits": 38
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x11c",
+      "native": "ldr w9, [x0, #4]",
+      "visits": 35
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x154",
+      "native": "ldr w8, [x0, #12]",
+      "visits": 35
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xa34",
+      "native": "ret",
+      "visits": 33
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x9c",
+      "native": "ldr w8, [x27]",
+      "visits": 32
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x468",
+      "native": "lsl x9, x9, x8",
+      "visits": 30
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x104",
+      "native": "ldr w8, [x27, x28]",
+      "visits": 30
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x128",
+      "native": "ldr w8, [x0]",
+      "visits": 30
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x430",
+      "native": "ldr w2, [x1]",
+      "visits": 30
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1708",
+      "native": "strb w24, [x0], #1",
+      "visits": 27
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xec",
+      "native": "cmp w23, #0x4",
+      "visits": 27
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x378",
+      "native": "ldp x30, x28, [sp, #32]",
+      "visits": 27
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xc94",
+      "native": "ret",
+      "visits": 26
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1338",
+      "native": "stp x30, x21, [sp, #16]",
+      "visits": 26
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x454",
+      "native": "ret",
+      "visits": 25
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x108",
+      "native": "tst w8, #0x3ff",
+      "visits": 25
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x138",
+      "native": "ldr w10, [x10, x29]",
+      "visits": 25
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x150",
+      "native": "add x1, x8, #0x90",
+      "visits": 25
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xb0",
+      "native": "cbnz w24, 334 <generic_retkprobe_filter_arg+0x334>",
+      "visits": 25
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x133c",
+      "native": "stp x20, x19, [sp, #32]",
+      "visits": 24
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x4c4",
+      "native": "add x1, x1, #0x4",
+      "visits": 22
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x500",
+      "native": "add x1, x1, #0x4",
+      "visits": 22
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x15c4",
+      "native": "cmn w22, #0x1",
+      "visits": 22
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x192c",
+      "native": "ret",
+      "visits": 22
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x4ec",
+      "native": "ldr w8, [x19, #4]",
+      "visits": 22
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1534",
+      "native": "b.ls 1554 <filter_char_buf_equal+0x3c>",
+      "visits": 21
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x134",
+      "native": "add x10, x20, x8, lsl #2",
+      "visits": 20
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x140",
+      "native": "add x8, x20, x8, lsl #3",
+      "visits": 20
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x144",
+      "native": "ldr x8, [x8, #24184]",
+      "visits": 20
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x16c",
+      "native": "cmp w10, #0x9; 0x170: b.cc 1f8 <generic_retkprobe_filter_arg+0x1f8>",
+      "visits": 20
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x360",
+      "native": "ldp x20, x19, [sp, #96]",
+      "visits": 20
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x474",
+      "native": "b.ne 4fc <filter_file_buf+0xd0>",
+      "visits": 18
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x13f8",
+      "native": "ret",
+      "visits": 18
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x374",
+      "native": "ldp x27, x25, [sp, #48]",
+      "visits": 18
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xa8",
+      "native": "cmp w24, #0x1",
+      "visits": 17
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xb8",
+      "native": "b.gt d4 <generic_retkprobe_filter_arg+0xd4>",
+      "visits": 17
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x36c",
+      "native": "ldp x22, x21, [sp, #80]",
+      "visits": 17
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x370",
+      "native": "ldp x24, x23, [sp, #64]",
+      "visits": 17
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x16c4",
+      "native": "add x1, sp, #0x8",
+      "visits": 16
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x30b8",
+      "native": "ret",
+      "visits": 15
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x4b8",
+      "native": "sub w9, w8, #0x3",
+      "visits": 15
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x118",
+      "native": "add x0, x21, x8",
+      "visits": 15
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14c",
+      "native": "add x8, x20, x8",
+      "visits": 15
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xf0",
+      "native": "b.gt 3f8 <generic_retkprobe_filter_arg+0x3f8>",
+      "visits": 15
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x60",
+      "native": "ldrb w8, [x22, #31]",
+      "visits": 14
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x88",
+      "native": "ldr w9, [x8, x0]",
+      "visits": 14
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x4e0",
+      "native": "ldr w0, [x19, #16]",
+      "visits": 14
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1718",
+      "native": "cmp w1, #0x8",
+      "visits": 14
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x18",
+      "native": "stp x20, x19, [sp, #96]",
+      "visits": 13
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x2fc4",
+      "native": "stp x30, x19, [sp, #16]",
+      "visits": 13
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x8",
+      "native": "stp x30, x28, [sp, #32]",
+      "visits": 12
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x10",
+      "native": "stp x24, x23, [sp, #64]",
+      "visits": 12
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x458",
+      "native": "cmp w8, #0x25",
+      "visits": 12
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1558",
+      "native": "add x8, x0, #0x10",
+      "visits": 12
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x15c8",
+      "native": "b.ne 16bc <filter_char_buf_equal+0x1a4>",
+      "visits": 12
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x171c",
+      "native": "b.cs 1930 <filter_char_buf_equal+0x418>",
+      "visits": 12
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1460",
+      "native": "str w8, [x0], #4",
+      "visits": 12
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x394",
+      "native": "ldrb w8, [x22, #1]",
+      "visits": 12
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3a4",
+      "native": "ldrb w8, [x22, #2]",
+      "visits": 12
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3b4",
+      "native": "ldrb w8, [x22, #3]",
+      "visits": 12
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3d4",
+      "native": "ldrb w8, [x22, #5]",
+      "visits": 12
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3e0",
+      "native": "stur w8, [x22, #63]",
+      "visits": 12
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x14",
+      "native": "stp x22, x21, [sp, #80]",
+      "visits": 11
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xbc",
+      "native": "cmn w23, #0x1",
+      "visits": 11
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x400",
+      "native": "stp x19, x0, [sp]",
+      "visits": 11
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xc",
+      "native": "stp x27, x25, [sp, #48]",
+      "visits": 10
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x48c",
+      "native": "b.ne 4e0 <filter_file_buf+0xb4>",
+      "visits": 10
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x4c0",
+      "native": "b.cs 518 <filter_file_buf+0xec>",
+      "visits": 10
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x30c8",
+      "native": "ret",
+      "visits": 10
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1590",
+      "native": "sub w9, w2, w9, uxtb",
+      "visits": 10
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x10c",
+      "native": "b.eq a8 <generic_retkprobe_filter_arg+0xa8>",
+      "visits": 10
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1a8",
+      "native": "add x1, x1, #0x4",
+      "visits": 10
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xd4",
+      "native": "cmp w23, #0x2",
+      "visits": 10
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3c4",
+      "native": "ldrb w8, [x22, #4]",
+      "visits": 10
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3078",
+      "native": "ldr w10, [x0, #24]",
+      "visits": 9
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3098",
+      "native": "cmp w9, #0x15",
+      "visits": 9
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x157c",
+      "native": "msub w9, w9, w10, w2",
+      "visits": 9
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x16b4",
+      "native": "cmn w22, #0x1",
+      "visits": 9
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1648",
+      "native": "ror w9, w9, #8",
+      "visits": 9
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x166c",
+      "native": "cmn w22, #0x1",
+      "visits": 9
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1608",
+      "native": "cmn w22, #0x1",
+      "visits": 9
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1684",
+      "native": "cmn w22, #0x1",
+      "visits": 9
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x169c",
+      "native": "cmn w22, #0x1",
+      "visits": 9
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xf4",
+      "native": "add w8, w23, #0x1",
+      "visits": 9
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x20",
+      "native": "str wzr, [sp, #28]",
+      "visits": 8
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x74",
+      "native": "ldrb w9, [x9, x10]",
+      "visits": 8
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x4e4",
+      "native": "add x1, x1, #0x4",
+      "visits": 8
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x156c",
+      "native": "tst w2, #0xffff",
+      "visits": 8
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x15a8",
+      "native": "and w9, w23, #0xff",
+      "visits": 8
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x15b8",
+      "native": "sub w21, w9, #0x1",
+      "visits": 8
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1680",
+      "native": "ldr w22, [x8, w9, uxtw #2]",
+      "visits": 8
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x146c",
+      "native": "cmp w21, #0x8",
+      "visits": 8
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x368",
+      "native": "ldr x29, [sp, #16]",
+      "visits": 8
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x4",
+      "native": "str x29, [sp, #16]",
+      "visits": 7
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x8c",
+      "native": "add x8, x8, x9",
+      "visits": 7
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3050",
+      "native": "ldr w10, [x0, #20]",
+      "visits": 7
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3094",
+      "native": "ret",
+      "visits": 7
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x30a0",
+      "native": "ldr w9, [x0, #28]",
+      "visits": 7
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x16b0",
+      "native": "ldr w22, [x8, w9, uxtw #2]",
+      "visits": 7
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1668",
+      "native": "ldr w22, [x8, w9, uxtw #2]",
+      "visits": 7
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1604",
+      "native": "ldr w22, [x8, w9, uxtw #2]",
+      "visits": 7
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1698",
+      "native": "ldr w22, [x8, w9, uxtw #2]",
+      "visits": 7
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x334",
+      "native": "stur w24, [x22, #67]",
+      "visits": 7
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xd8",
+      "native": "b.eq 3b4 <generic_retkprobe_filter_arg+0x3b4>",
+      "visits": 7
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x2fcc",
+      "native": "strh wzr, [sp, #12]",
+      "visits": 6
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3070",
+      "native": "cmp w9, #0x11",
+      "visits": 6
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1564",
+      "native": "and w9, w2, #0xff",
+      "visits": 6
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1584",
+      "native": "tst w9, #0xff",
+      "visits": 6
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1598",
+      "native": "add w9, w9, #0x18",
+      "visits": 6
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x159c",
+      "native": "and w23, w9, #0xffff",
+      "visits": 6
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x15a0",
+      "native": "cmp w10, #0x78; 0x15a4: b.hi 1644 <filter_char_buf_equal+0x12c>",
+      "visits": 6
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1728",
+      "native": "strh w24, [x0], #2",
+      "visits": 6
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x15ec",
+      "native": "cmp w9, #0x3",
+      "visits": 6
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x160c",
+      "native": "b.ne 16bc <filter_char_buf_equal+0x1a4>",
+      "visits": 6
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x16a0",
+      "native": "b.ne 16bc <filter_char_buf_equal+0x1a4>",
+      "visits": 6
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1518",
+      "native": "sub sp, sp, #0x50",
+      "visits": 6
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x35c",
+      "native": "bl 0 <bpf_tail_call>",
+      "visits": 6
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x384",
+      "native": "ldrb w8, [x22]",
+      "visits": 6
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x2fc8",
+      "native": "ldr w8, [x1]",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x2fec",
+      "native": "ldr w9, [x0, #16]",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3040",
+      "native": "ret",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x306c",
+      "native": "ret",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x4bc",
+      "native": "cmp w9, #0x2",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1580",
+      "native": "b.eq 1590 <filter_char_buf_equal+0x78>",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x158c",
+      "native": "b.eq 15a8 <filter_char_buf_equal+0x90>",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x16b8",
+      "native": "b.eq 1890 <filter_char_buf_equal+0x378>",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1738",
+      "native": "cmp w1, #0x8",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x173c",
+      "native": "b.cs 1964 <filter_char_buf_equal+0x44c>",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xe70",
+      "native": "b.eq 1064 <filter_64ty_selector_val+0x350>",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x114",
+      "native": "and x8, x8, #0x3ff",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x148",
+      "native": "and x8, x8, #0x7ff",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1474",
+      "native": "b.cs 14c0 <filter_char_buf_prefix+0xc4>",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x9cc",
+      "native": "stp x30, x19, [sp, #16]",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xc8",
+      "native": "cmp w23, #0x1; 0xcc: b.eq 3a4 <generic_retkprobe_filter_arg+0x3a4>",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x424",
+      "native": "bl 0 <bpf_map_delete_elem>",
+      "visits": 5
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x4c",
+      "native": "ldur w23, [x22, #63]",
+      "visits": 4
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x49c",
+      "native": "b.eq 4b8 <filter_file_buf+0x8c>",
+      "visits": 4
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x2fe8",
+      "native": "ldrh w8, [x2]",
+      "visits": 4
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3044",
+      "native": "ldr w9, [x0, #8]",
+      "visits": 4
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x309c",
+      "native": "b.cc 30bc <filter_file_type+0xfc>",
+      "visits": 4
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1554",
+      "native": "and w9, w2, #0xffff",
+      "visits": 4
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x15b0",
+      "native": "mul w9, w9, w10",
+      "visits": 4
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x15b4",
+      "native": "lsr w9, w9, #12",
+      "visits": 4
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x15f0",
+      "native": "b.eq 1690 <filter_char_buf_equal+0x178>",
+      "visits": 4
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x145c",
+      "native": "lsl w8, w2, #3",
+      "visits": 4
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xc0",
+      "native": "b.eq 384 <generic_retkprobe_filter_arg+0x384>",
+      "visits": 4
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3f8",
+      "native": "ldr x19, [x20, #96]",
+      "visits": 4
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x70",
+      "native": "add x9, x20, x8",
+      "visits": 3
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x94",
+      "native": "and x24, x25, #0x3ff",
+      "visits": 3
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3074",
+      "native": "b.cc 30bc <filter_file_type+0xfc>",
+      "visits": 3
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x30a8",
+      "native": "cmp w9, w8",
+      "visits": 3
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1570",
+      "native": "mul w9, w9, w10",
+      "visits": 3
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1578",
+      "native": "lsr w9, w9, #12",
+      "visits": 3
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xac",
+      "native": "b.eq 34c <generic_retkprobe_filter_arg+0x34c>",
+      "visits": 3
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xc4",
+      "native": "cbz w23, 394 <generic_retkprobe_filter_arg+0x394>",
+      "visits": 3
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x40",
+      "native": "add x22, x0, x8",
+      "visits": 2
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x54",
+      "native": "add x1, x20, x8",
+      "visits": 2
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x68",
+      "native": "and x8, x23, #0x7",
+      "visits": 2
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x84",
+      "native": "add x8, x8, #0x4",
+      "visits": 2
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x2fe0",
+      "native": "b.pl 2ff8 <filter_file_type+0x38>",
+      "visits": 2
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x3028",
+      "native": "and w8, w8, #0xf000",
+      "visits": 2
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xbdc",
+      "native": "cmp w9, #0x2; 0xbe0: b.cc c44 <filter_char_buf+0x94>",
+      "visits": 2
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0xc10",
+      "native": "ldr w0, [x19, #16]",
+      "visits": 2
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1394",
+      "native": "csel w9, w21, w9, cc",
+      "visits": 2
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1398",
+      "native": "lsl w9, w9, #3",
+      "visits": 2
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x139c",
+      "native": "str w9, [x0]",
+      "visits": 2
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1458",
+      "native": "csel w2, w21, w8, cc",
+      "visits": 2
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x380",
+      "native": "ret",
+      "visits": 2
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x30d0",
+      "native": "mov x7, x0",
+      "visits": 2
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "unmapped",
+      "native": "int trusted_arm64_arm64_sim_xdp(void *ctx)",
+      "visits": 1
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x0",
+      "native": "sub sp, sp, #0x70",
+      "visits": 1
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x7c",
+      "native": "lsl w8, w8, #2",
+      "visits": 1
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x90",
+      "native": "add x25, x8, #0x4",
+      "visits": 1
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x98",
+      "native": "add x27, x0, x24",
+      "visits": 1
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x2fd8",
+      "native": "add x8, x1, x8",
+      "visits": 1
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x2fdc",
+      "native": "adds x2, x8, #0x8",
+      "visits": 1
+    },
+    {
+      "section": "kprobe/trusted",
+      "P": "0x1d04",
+      "native": "ldr x30, [sp], #80",
+      "visits": 1
+    }
+  ]
+}
