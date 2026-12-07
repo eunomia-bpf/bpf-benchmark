@@ -1,0 +1,312 @@
+{
+  "source_commit": "6915659a00de6dbffbd73e89e3d8a9bb50690e02",
+  "capture_instruction_records": 582325,
+  "distinct_instructions": 15853,
+  "capture_scope": "Retained rotating state prefix; visit counts describe that prefix.",
+  "top": [
+    {
+      "B": 54359,
+      "visits": 270,
+      "instruction": "54359: (bf) r1 = r10",
+      "section": "kprobe/trusted",
+      "line": 60935,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4934: sub w15, w13, #0x1 */",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    },
+    {
+      "B": 54360,
+      "visits": 270,
+      "instruction": "54360: (07) r1 += -8",
+      "section": "kprobe/trusted",
+      "line": 0,
+      "text": "",
+      "P": null,
+      "context": [
+        "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1",
+        "#define ARM64_SIM_RET_CASES_5048 "
+      ]
+    },
+    {
+      "B": 54361,
+      "visits": 270,
+      "instruction": "54361: (85) call bpf_iter_num_destroy#69612",
+      "section": "kprobe/trusted",
+      "line": 0,
+      "text": "",
+      "P": null,
+      "context": [
+        "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1",
+        "#define ARM64_SIM_RET_CASES_5048 "
+      ]
+    },
+    {
+      "B": 54362,
+      "visits": 262,
+      "instruction": "54362: (b7) r1 = 0",
+      "section": "kprobe/trusted",
+      "line": 0,
+      "text": "",
+      "P": null,
+      "context": [
+        "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1",
+        "#define ARM64_SIM_RET_CASES_5048 "
+      ]
+    },
+    {
+      "B": 54363,
+      "visits": 262,
+      "instruction": "54363: (b7) r2 = 6",
+      "section": "kprobe/trusted",
+      "line": 0,
+      "text": "",
+      "P": null,
+      "context": [
+        "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1",
+        "#define ARM64_SIM_RET_CASES_5048 "
+      ]
+    },
+    {
+      "B": 54364,
+      "visits": 262,
+      "instruction": "54364: (79) r2 = *(u64 *)(r10 -344)",
+      "section": "kprobe/trusted",
+      "line": 0,
+      "text": "",
+      "P": null,
+      "context": [
+        "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1",
+        "#define ARM64_SIM_RET_CASES_5048 "
+      ]
+    },
+    {
+      "B": 54365,
+      "visits": 262,
+      "instruction": "54365: (79) r3 = *(u64 *)(r10 -368)",
+      "section": "kprobe/trusted",
+      "line": 61201,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "/* 0x4994: strb wzr, [x8, x15] */",
+      "context": [
+        "arm64_l_4994:",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X8",
+        "\t/* 0x4994: strb wzr, [x8, x15] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)"
+      ]
+    },
+    {
+      "B": 54366,
+      "visits": 262,
+      "instruction": "54366: (0f) r2 += r3",
+      "section": "kprobe/trusted",
+      "line": 61201,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "/* 0x4994: strb wzr, [x8, x15] */",
+      "context": [
+        "arm64_l_4994:",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X8",
+        "\t/* 0x4994: strb wzr, [x8, x15] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)"
+      ]
+    },
+    {
+      "B": 54367,
+      "visits": 262,
+      "instruction": "54367: (73) *(u8 *)(r2 +0) = r1",
+      "section": "kprobe/trusted",
+      "line": 61201,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "/* 0x4994: strb wzr, [x8, x15] */",
+      "context": [
+        "arm64_l_4994:",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X8",
+        "\t/* 0x4994: strb wzr, [x8, x15] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)"
+      ]
+    },
+    {
+      "B": 54368,
+      "visits": 262,
+      "instruction": "54368: (05) goto pc+248",
+      "section": "kprobe/trusted",
+      "line": 61201,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "/* 0x4994: strb wzr, [x8, x15] */",
+      "context": [
+        "arm64_l_4994:",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X8",
+        "\t/* 0x4994: strb wzr, [x8, x15] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_XZR, ARM64_X15, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X15, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)"
+      ]
+    },
+    {
+      "B": 52408,
+      "visits": 260,
+      "instruction": "52408: (bf) r1 = r10",
+      "section": "kprobe/trusted",
+      "line": 59185,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x46fc: sub w15, w13, #0x1 */",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    },
+    {
+      "B": 52409,
+      "visits": 260,
+      "instruction": "52409: (07) r1 += -8",
+      "section": "kprobe/trusted",
+      "line": 0,
+      "text": "",
+      "P": null,
+      "context": [
+        "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1",
+        "#define ARM64_SIM_RET_CASES_5048 "
+      ]
+    }
+  ],
+  "first_refusal": {
+    "B": 53312,
+    "section": "kprobe/trusted",
+    "line": 60102,
+    "text": "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X18, ARM64_X14, ARM64_X16, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "P": "/* 0x4818: sub w15, w13, #0x1 */",
+    "context": [
+      "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {",
+      "#endif",
+      "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CMP_REG, ARM64_X15, ARM64_X16, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+      "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X17, ARM64_X16, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 1ULL);",
+      "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X18, ARM64_X14, ARM64_X16, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, ARM64_X18, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);",
+      "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X18, ARM64_X16, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);"
+    ],
+    "B_neighbors": [
+      {
+        "B": 53308,
+        "code": 22,
+        "dst": 1,
+        "src": 0,
+        "off": 15,
+        "imm": 4
+      },
+      {
+        "B": 53309,
+        "code": 121,
+        "dst": 1,
+        "src": 10,
+        "off": -232,
+        "imm": 0
+      },
+      {
+        "B": 53310,
+        "code": 38,
+        "dst": 1,
+        "src": 0,
+        "off": 5,
+        "imm": 6
+      },
+      {
+        "B": 53311,
+        "code": 180,
+        "dst": 1,
+        "src": 0,
+        "off": 0,
+        "imm": 1
+      },
+      {
+        "B": 53312,
+        "code": 121,
+        "dst": 2,
+        "src": 10,
+        "off": -232,
+        "imm": 0
+      },
+      {
+        "B": 53313,
+        "code": 108,
+        "dst": 1,
+        "src": 2,
+        "off": 0,
+        "imm": 0
+      },
+      {
+        "B": 53314,
+        "code": 84,
+        "dst": 1,
+        "src": 0,
+        "off": 0,
+        "imm": 108
+      },
+      {
+        "B": 53315,
+        "code": 86,
+        "dst": 1,
+        "src": 0,
+        "off": 23,
+        "imm": 0
+      }
+    ],
+    "native_fused_region": [
+      "/* 0x4804: cbz w13, 4c78 <trace_ret_vfs_writev_tail+0x4c78> */",
+      "/* 0x4808: and w8, w8, #0x3fff */",
+      "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_AND, ARM64_MOD_NONE, 0), 16383ULL);",
+      "/* 0x480c: add x8, x23, x8 */",
+      "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X8, ARM64_X8, ARM64_X23, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);",
+      "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, ARM64_X8, ARM64_X23, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);",
+      "/* 0x4810: tbz x14, #63, 4a7c <trace_ret_vfs_writev_tail+0x4a7c> */",
+      "/* 0x4814: mov x16, xzr */",
+      "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X16, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);",
+      "/* 0x4818: sub w15, w13, #0x1 */",
+      "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X15, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_SUB, ARM64_MOD_NONE, 0), 1ULL);",
+      "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, ARM64_X18, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);",
+      "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CMP_REG, ARM64_X15, ARM64_X16, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+      "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X17, ARM64_X16, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 1ULL);",
+      "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X18, ARM64_X14, ARM64_X16, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, ARM64_X18, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);",
+      "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X18, ARM64_X16, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X16, ARM64_X17, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);"
+    ],
+    "native_instruction_window": [],
+    "processing": {
+      "processed": 16777217,
+      "max_states_per_insn": 80,
+      "total_states": 1459220,
+      "peak_states": 33145
+    },
+    "previous_refusal": {
+      "commit": "b5b0e03984",
+      "B": 51793,
+      "P": "0x46d8",
+      "processed": 16777217,
+      "total_states": 1452003,
+      "peak_states": 33820
+    },
+    "mapping_note": "BTF line is the synthesized generic copy load in the fused region following the P0x4818 subtraction."
+  }
+}
