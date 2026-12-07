@@ -1,0 +1,54 @@
+{
+  "baseline_commit": "0aed283e63578d71ade26539352270c5449097ef",
+  "scope": "Align frame exclusions with the five temporaries written by current afterTemps; names, other hypotheses and conclusions retained.",
+  "changes": [
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86ShiftFlagOF.lean",
+      "declaration": "frame",
+      "old_exclusions": [
+        "_t'212",
+        "_t'213",
+        "_t'214",
+        "_t'215",
+        "_t'216"
+      ],
+      "new_exclusions": [
+        "_t'204",
+        "_t'205",
+        "_t'206",
+        "_t'207",
+        "_t'208"
+      ],
+      "old_statement": "theorem frame (le : CC.TempEnv) (ofPtr sfPtr cfPtr : CC.Val) (sf cf : Bool) (id : CC.Ident)\n    (ofNe : id \u2260 X86_program_profile_bpf._t'212) (sfPtrNe : id \u2260 X86_program_profile_bpf._t'213)\n    (sfNe : id \u2260 X86_program_profile_bpf._t'214) (cfPtrNe : id \u2260 X86_program_profile_bpf._t'215)\n    (cfNe : id \u2260 X86_program_profile_bpf._t'216) :\n    (afterTemps le ofPtr sfPtr cfPtr sf cf).get id = le.get id ",
+      "new_statement": "theorem frame (le : CC.TempEnv) (ofPtr sfPtr cfPtr : CC.Val) (sf cf : Bool) (id : CC.Ident)\n    (ofNe : id \u2260 X86_program_profile_bpf._t'204) (sfPtrNe : id \u2260 X86_program_profile_bpf._t'205)\n    (sfNe : id \u2260 X86_program_profile_bpf._t'206) (cfPtrNe : id \u2260 X86_program_profile_bpf._t'207)\n    (cfNe : id \u2260 X86_program_profile_bpf._t'208) :\n    (afterTemps le ofPtr sfPtr cfPtr sf cf).get id = le.get id ",
+      "source_sha256_before": "3b2f1ca68d5fb563b7f75b2ec4880dacac4930e8ae6e2031a9c07b754911e5f5",
+      "source_sha256_after": "74e929d2f3ee6b467c2b8ecccdfb50b8100d9acf703fe71c91537e4088d23bb3",
+      "all_other_source_unchanged": true
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86ShiftFlagPF.lean",
+      "declaration": "route_through_overflow.local.preserved",
+      "old_exclusions": [
+        "_t'212",
+        "_t'213",
+        "_t'214",
+        "_t'215",
+        "_t'216"
+      ],
+      "new_exclusions": [
+        "_t'204",
+        "_t'205",
+        "_t'206",
+        "_t'207",
+        "_t'208"
+      ],
+      "old_statement": "  have preserved (id : CC.Ident)\n      (ne214 : id \u2260 X86_program_profile_bpf._t'212)\n      (ne215 : id \u2260 X86_program_profile_bpf._t'213)\n      (ne216 : id \u2260 X86_program_profile_bpf._t'214)\n      (ne217 : id \u2260 X86_program_profile_bpf._t'215)\n      (ne218 : id \u2260 X86_program_profile_bpf._t'216) :\n      completedTemps.get id = finalTemps.get id ",
+      "new_statement": "  have preserved (id : CC.Ident)\n      (ne214 : id \u2260 X86_program_profile_bpf._t'204)\n      (ne215 : id \u2260 X86_program_profile_bpf._t'205)\n      (ne216 : id \u2260 X86_program_profile_bpf._t'206)\n      (ne217 : id \u2260 X86_program_profile_bpf._t'207)\n      (ne218 : id \u2260 X86_program_profile_bpf._t'208) :\n      completedTemps.get id = finalTemps.get id ",
+      "source_sha256_before": "5e245823656b0f2ca011aad6de0434f9457e97d486d846f55ecdb71e8fea5096",
+      "source_sha256_after": "4aca43a0b092430d7aa4520ce0df02bd200457dda7921f4b5c9aab0f049b3077",
+      "all_other_source_unchanged": true
+    }
+  ],
+  "new_axioms": 0,
+  "new_unfinished_proofs": 0
+}

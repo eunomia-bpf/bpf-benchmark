@@ -505,11 +505,11 @@ theorem route_through_parity (ge : CC.CGenv) (aluBlock shiftBlock : CC.Block)
       (.Vptr readSFBlock readSFOffset) (.Vptr readCFBlock readCFOffset) sf cf
     else finalTemps
   have preserved (id : CC.Ident)
-      (ne214 : id ≠ X86_program_profile_bpf._t'212)
-      (ne215 : id ≠ X86_program_profile_bpf._t'213)
-      (ne216 : id ≠ X86_program_profile_bpf._t'214)
-      (ne217 : id ≠ X86_program_profile_bpf._t'215)
-      (ne218 : id ≠ X86_program_profile_bpf._t'216) :
+      (ne214 : id ≠ X86_program_profile_bpf._t'204)
+      (ne215 : id ≠ X86_program_profile_bpf._t'205)
+      (ne216 : id ≠ X86_program_profile_bpf._t'206)
+      (ne217 : id ≠ X86_program_profile_bpf._t'207)
+      (ne218 : id ≠ X86_program_profile_bpf._t'208) :
       completedTemps.get id = finalTemps.get id := by
     dsimp only [completedTemps]
     split
