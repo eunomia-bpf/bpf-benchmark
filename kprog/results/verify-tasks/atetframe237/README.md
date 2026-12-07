@@ -6,14 +6,14 @@ The net increase is eleven 8-byte objects. Object numbers are local and are not 
 
 Candidate 51f78492199390b59b9fc653a182f0e392c428da restores the saved clipped-release interpreter route and places the identity index observation before the byte/tag coordinate alias. The byte and tag stores share one observed coordinate instead of retaining pre-observation and post-observation values. Numerical indexes, value bytes, tag semantics and the observation remain. Design basis: kprog/docs/design.md step 2 specializes the faithful ISA interpreter to P, compiles B and submits it to the stock checker. All 61 focused tests pass; the release test exhausts clipped interval pairs, immediate counts and signed endpoint wrap.
 
-State: generation. Frame: pending.
-Comparison against retained e15887d196 B: pending generation.
+State: complete. Frame: 592 B; 256779 instructions; {'count': 71, 'bytes': 592, 'kinds': {'default': 19, 'spill-slot': 52}}.
+Comparison against retained e15887d196 B: different: btf rel .relkprobe/trusted sec kprobe/trusted.
 Claim exits: [] (0 retained, 1 reserved, 3 busy).
-Completion: null.
+Completion: {"accepted": false, "worktree": "drop", "landed_commit": null, "source_commit": "51f78492199390b59b9fc653a182f0e392c428da", "state": "complete"}.
 
 Named application counts: Tetragon 0/1 -> 0/1; BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tracee 0/0 -> 0/0. Full application totals belong to the census. Each B retains its own verdict. Generation metadata records source and verification commits.
 
 Background PIDs: {"driver": "748405", "pipeline": "750197"}. Raw outputs: /workspaces/kprog-raw/atetframe237. Expected generation: 2-10 minutes after launch; an eligible Spark guest result: 5-15 minutes after transfer. Generation alone has a 6 GB address-space limit. The guest uses 16 GiB. Current pod address: 10.42.1.20. The pipeline stops its transfer server on completion.
 
-Exact next step: Read pipeline-state.json, frame-evidence.json, preload-bsame.txt, complete.json and pipeline.error. The detached finite pipeline owns frame measurement, comparison, eligible indexed first load, landing or saving, and completion receipt. Continue only a missing step; do not regenerate an existing B or repeat a claim or load. Captured MIR: /var/tmp/kprog-tmp/atetframe237/captured-paired. Spark first-load output, if started: /home/yunwei37/kprog-verify/atetframe237 on spark1.
-Blocker: generation or first guest result pending.
+Exact next step: Restore saved candidate 51f78492199390b59b9fc653a182f0e392c428da in a fresh task worktree. Compare its captured ordered MIR with bc1b0f5061 using measured-cause.json and frame-evidence.json; reduce the remaining stack-store coordinate and alignment-mask lifetimes. Generate only post-BZEDvA, measure the frame, compare with bsame.py, and reserve and load only an eligible changed B once.
+Blocker: generated frame exceeds 512 B.

@@ -1,0 +1,57 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "51f78492199390b59b9fc653a182f0e392c428da",
+  "object": "/workspaces/kprog-raw/atetframe237/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+  "sha256": "774bf2b34394b79525dfc8c4a5440b79ecf7339e0935bddd84dc3583b3be8743",
+  "instructions": 256779,
+  "deepest_direct_access": -592,
+  "first_beyond_512": {
+    "B": 361,
+    "opcode": 123,
+    "registers": 10,
+    "offset": -544,
+    "immediate": 0,
+    "source": {
+      "B": 359,
+      "file": "/var/tmp/kprog-tmp/atetframe237/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-cd169337a317f7b64d2eb0f4ce1b6a90d26c4c3a208a8b791fb9fead1ddfea5a-jgfh5h4d/generated/trusted_arm64.bpf.c",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X23, ARM64_X22, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 63ULL);",
+      "line": 512,
+      "column": 2
+    }
+  },
+  "deepest_first_access": {
+    "B": 1215,
+    "opcode": 115,
+    "registers": 26,
+    "offset": -592,
+    "immediate": 0,
+    "source": {
+      "B": 968,
+      "file": "/var/tmp/kprog-tmp/atetframe237/diagnostic/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-cd169337a317f7b64d2eb0f4ce1b6a90d26c4c3a208a8b791fb9fead1ddfea5a-jgfh5h4d/generated/trusted_arm64.bpf.c",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X30, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, ARM64_MEM_PRE), 18446744073709551600ULL);",
+      "line": 4855,
+      "column": 2
+    }
+  },
+  "out_of_frame_accesses": 2799,
+  "offset_histogram": {
+    "-592": 250,
+    "-584": 217,
+    "-576": 134,
+    "-568": 273,
+    "-560": 187,
+    "-552": 1361,
+    "-544": 349,
+    "-536": 12,
+    "-528": 8,
+    "-520": 8
+  },
+  "ordered_mir_stack_objects": {
+    "count": 71,
+    "bytes": 592,
+    "kinds": {
+      "default": 19,
+      "spill-slot": 52
+    }
+  }
+}
