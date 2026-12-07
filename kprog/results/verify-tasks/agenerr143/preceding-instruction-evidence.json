@@ -1,0 +1,14 @@
+{
+  "source_commit": "9066338d1e59fb869ff1a01cef22434fecd28142",
+  "B_sha256": "622d34923347d981427917fe8c7caeabd470fed4fd139859e49bfd962bf694bb",
+  "summary": "/workspaces/kprog-raw/agenerr142/results/agenerr142-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz\trefused\tB19702\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=424",
+  "first_refusal": {
+    "B": 19702,
+    "file": "/var/tmp/kprog-tmp/agenerr142/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-1427ed3c4b7e920701b3e363dc425ed65d02cdec2ec556518216db92693ae93b-yyj7id69/generated/trusted_arm64.bpf.c",
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X9, ARM64_X10, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+    "line": 49078,
+    "section": "kprobe/trusted",
+    "P": "0x39b0"
+  },
+  "P_mapping_method": "BTF source line 49078 identifies ldp x9,x10,[x8,#16]; following explicit source PC is CBNZ x20 at P0x3a54. The closest preceding matching native instruction is P0x39b0; earlier copies are P0x19cc and P0x38bc."
+}
