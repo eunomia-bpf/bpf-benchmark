@@ -1,0 +1,55 @@
+{
+  "state": "reserved",
+  "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_exit": 1,
+  "generation": {
+    "run": "arm64_qemu_corpus_19700101_000003_665543",
+    "app": "tetragon",
+    "post": "post-BZEDvA",
+    "entry": "generic_kprobe_filter_arg",
+    "status": "generated",
+    "seconds": 443.0,
+    "source_commit": "b5a19a86aa4c0214353fa3b27dd20168459f0fda",
+    "source_diff": "",
+    "source_content": "62fce2bd8dcccd2acca54be052b23caed7b7e8a9a910ccc0c4f890fe1f4b2547",
+    "tool_sha256": {
+      "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+      "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+    },
+    "error": "",
+    "error_head": "",
+    "source_identity_history": [
+      {
+        "source_commit": "b5a19a86aa4c0214353fa3b27dd20168459f0fda",
+        "source_diff": "",
+        "source_content": "62fce2bd8dcccd2acca54be052b23caed7b7e8a9a910ccc0c4f890fe1f4b2547",
+        "source_commit_end": "b5a19a86aa4c0214353fa3b27dd20168459f0fda",
+        "source_diff_end": "",
+        "source_content_end": "62fce2bd8dcccd2acca54be052b23caed7b7e8a9a910ccc0c4f890fe1f4b2547",
+        "reused": false
+      }
+    ],
+    "source_commit_end": "b5a19a86aa4c0214353fa3b27dd20168459f0fda",
+    "source_diff_end": "",
+    "source_content_end": "62fce2bd8dcccd2acca54be052b23caed7b7e8a9a910ccc0c4f890fe1f4b2547",
+    "attempt": 1
+  },
+  "frame": {
+    "functions": [
+      {
+        "name": "trusted_arm64_arm64_sim_xdp",
+        "frame": 424,
+        "rounded": 448
+      }
+    ],
+    "rounded_call_chain": 448
+  },
+  "index": {
+    "claimed": true,
+    "key": "c23db251780ed42653b75211fa2982ab06786d21ecc2cb819d75572854019661",
+    "match": false,
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "task": "atetframe363",
+    "time": "2026-12-07T21:17:25.148400+00:00"
+  }
+}

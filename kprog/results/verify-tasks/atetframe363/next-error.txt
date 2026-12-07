@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/atetframe363/finish-next.py", line 28, in <module>
+    await_file(R/'atetframe363-001-result.tar.gz');run(['python3',str(R/'collect-next.py')],'collect-next.log');e=json.loads((R/'next-instruction-evidence.json').read_text());accepted=e['status']=='accepted';state='new candidate '+e['status']+'; first verdict indexed'
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/kprog-raw/atetframe363/finish-next.py", line 10, in await_file
+    if time.time()>deadline:raise TimeoutError('Expected output absent: '+str(path))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: Expected output absent: /workspaces/kprog-raw/atetframe363/atetframe363-001-result.tar.gz
