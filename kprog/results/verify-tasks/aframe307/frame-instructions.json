@@ -1,0 +1,31 @@
+{
+  "object": "/workspaces/kprog-raw/aframe307/generated/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.bpf.o",
+  "sha256": "5b8536a1d15d6bc51e1aca0ef488e1428c55fd7948dd69a60d8a46678841bccc",
+  "sections": [
+    {
+      "section": ".text",
+      "instructions": 4521,
+      "minimum_stack_offset": -56,
+      "frame_accesses_beyond_512": 0,
+      "first_frame_access_beyond_512": null
+    },
+    {
+      "section": "kprobe/trusted",
+      "instructions": 222411,
+      "minimum_stack_offset": -664,
+      "frame_accesses_beyond_512": 8776,
+      "first_frame_access_beyond_512": {
+        "instruction": 2316,
+        "offset": -520,
+        "opcode": "0x7b",
+        "line_info": {
+          "byte_offset": 18512,
+          "file": "/var/tmp/kprog-tmp/aframe307/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-5248edea14b9223e4244a7bb07b031872530b16c71bf4a2b19857029f47ca27a-5m0qi237/generated/trusted_arm64.bpf.c",
+          "source": "\tARM64_SIM_BPF_CALL_bpf_get_current_pid_tgid();",
+          "line": 1071,
+          "column": 410
+        }
+      }
+    }
+  ]
+}
