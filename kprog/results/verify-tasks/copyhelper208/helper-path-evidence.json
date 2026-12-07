@@ -1,0 +1,132 @@
+{
+  "transports": {
+    "0x846": {
+      "initializer": "0xc8",
+      "slot": -56
+    },
+    "0x105c": {
+      "initializer": "0xd37",
+      "slot": -112
+    },
+    "0x109b": {
+      "initializer": "0xd37",
+      "slot": -112
+    },
+    "0x10ca": {
+      "initializer": "0x314",
+      "slot": -280
+    },
+    "0x10fb": {
+      "initializer": "0x314",
+      "slot": -280
+    },
+    "0x1100": {
+      "initializer": "0x32f",
+      "slot": -288
+    },
+    "0x1207": {
+      "initializer": "0x334",
+      "slot": -256
+    }
+  },
+  "helper_P": "0x40b2",
+  "slot": [
+    -56,
+    -48
+  ],
+  "context_count": 1,
+  "contexts": [
+    {
+      "context": "()",
+      "destination": "PointerAlternatives(offsets=frozenset({-160}), external=True)",
+      "destination_tags": 81,
+      "length": null,
+      "rsp": "-296"
+    }
+  ],
+  "RSI_definitions": [
+    {
+      "P": "0x3ab2",
+      "operation": "mov",
+      "operands": [
+        "esi",
+        "0x2"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0x40a5",
+      "operation": "mov",
+      "operands": [
+        "esi",
+        "0x10"
+      ],
+      "symbol": null
+    }
+  ],
+  "RDI_definitions": [
+    {
+      "P": "0x3aaa",
+      "operation": "lea",
+      "operands": [
+        "rdi",
+        "[rsp+0x88]"
+      ],
+      "symbol": null
+    },
+    {
+      "P": "0x4054",
+      "operation": "lea",
+      "operands": [
+        "rdi",
+        "[rax+0xac]"
+      ],
+      "symbol": null
+    }
+  ],
+  "helper_disjoint": true,
+  "destination_definitions": [
+    {
+      "P": "0x3aaa",
+      "address": "-160"
+    },
+    {
+      "P": "0x4054",
+      "address": "False"
+    }
+  ],
+  "joint_reaching_definitions": [
+    {
+      "destination_definition": "0x3aaa",
+      "length_definition": "0x3ab2"
+    },
+    {
+      "destination_definition": "0x4054",
+      "length_definition": "0x40a5"
+    }
+  ],
+  "ranges": [
+    {
+      "destination_definition": "0x3aaa",
+      "length_definition": "0x3ab2",
+      "destination": -160,
+      "length": 2,
+      "write_interval": [
+        -160,
+        -158
+      ]
+    },
+    {
+      "destination_definition": "0x4054",
+      "length_definition": "0x40a5",
+      "destination": "external",
+      "length": 16,
+      "private_stack_write": false
+    }
+  ],
+  "conservative_private_interval": [
+    -160,
+    -144
+  ],
+  "candidate_source": "b57d316b386a4eeb8d3fd2d599c2999f665383d4"
+}
