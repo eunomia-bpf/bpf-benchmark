@@ -1210,7 +1210,8 @@ static void run(unsigned stack_mode) {
         expected[0] = stack_mode ? (__u64)(unsigned long)&__a64_stack.b[ARM64_SIM_STACK_BIAS-8] : value_for(0););
     helper_id=174; CHECK_HELPER(bpf_get_attach_cookie, __u64, 1, ARM64_SIM_TAG_SCALAR, -1,
         expected[0] = stack_mode ? (__u64)(unsigned long)&__a64_stack.b[ARM64_SIM_STACK_BIAS-8] : value_for(0););
-    helper_id=175; CHECK_HELPER(bpf_task_pt_regs, long, 1, ARM64_SIM_TAG_SCALAR, -1,
+    /* The declared long carries a pt_regs pointer, with its pointer tag. */
+    helper_id=175; CHECK_HELPER(bpf_task_pt_regs, long, 1, ARM64_SIM_TAG_MAP_VALUE, -1,
         expected[0] = stack_mode ? (__u64)(unsigned long)&__a64_stack.b[ARM64_SIM_STACK_BIAS-8] : value_for(0););
     helper_id=181; CHECK_HELPER(bpf_loop, long, 6, ARM64_SIM_TAG_SCALAR, -1,
         expected[0] = (__u64)(unsigned long)(__u32)value_for(0);
