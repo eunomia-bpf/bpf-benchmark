@@ -10,7 +10,7 @@ Generate only post-BZEDvA under the per-process 6 GiB limit. prepare-next.py rec
 
 Named counts before -> after: Tetragon 0/1 -> 0/1; BCC, Cilium, Katran, OTel and Tracee each 0/0 -> 0/0. Application-wide counts belong to the coordinator census.
 
-Background PIDs: {"load-server": "1746379", "generate": "1750126"}. Generation output: /workspaces/kprog-raw/atetframe347/gen; expected generation duration about 9 minutes from 16:14Z. The detached pipeline reads generate.rc, next-decision.json, and any first-load archive; its state and exact next step are written here. No operation repeats a retained checker load.
+Background PIDs: {"generate": "1750126", "next-completion": "1753620"}. Generation output: /workspaces/kprog-raw/atetframe347/gen; expected generation duration about 9 minutes from 16:14Z. The detached pipeline reads generate.rc, next-decision.json, and any first-load archive; its state and exact next step are written here. No operation repeats a retained checker load.
 
 Next: Read next-completion.done and completion-state.json. The existing pipeline completes generation, frame recording, comparison and the reserved first load; it lands an accepted candidate or saves and drops a refused candidate. Do not issue another claim or load for either B.
 

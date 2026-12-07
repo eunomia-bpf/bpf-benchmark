@@ -20,6 +20,7 @@ try:
   (R/'next-server.pid').write_text(str(p.pid)+'\n');t=json.loads((R/'next-transfer.json').read_text());base=f"http://{t['ip']}:{t['port']}"
   (C/'spark-relay/req/atetframe347-2.sh').write_text('# host: spark1\nset -e\nr=/home/yunwei37/kprog-verify/atetframe347-next\nmkdir -p "$r"\ncurl -fsS '+base+'/load-next.py -o "$r/load.py" < /dev/null\nsetsid nohup python3 "$r/load.py" 1 > "$r/worker.log" 2>&1 < /dev/null &\necho $! > "$r/worker.pid"\ncat "$r/worker.pid" < /dev/null\n')
   await_file(R/'atetframe347-001-result.tar.gz');run(['python3',str(R/'collect-next.py')],'collect-next.log');e=json.loads((R/'next-instruction-evidence.json').read_text());accepted=e['status']=='accepted';state='new candidate '+e['status']+'; first verdict indexed'
+  os.kill(int((R/'next-server.pid').read_text()),15)
  elif d['state']=='retained':accepted=d.get('index',{}).get('verdict')=='accepted';state='retained candidate verdict; zero loads'
  else:state=d['state']+'; zero loads'
  if accepted:
