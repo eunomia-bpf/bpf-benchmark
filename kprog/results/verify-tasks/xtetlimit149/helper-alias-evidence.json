@@ -1,0 +1,92 @@
+{
+  "known_inline_helper_writes": [
+    {
+      "P": "0x65c",
+      "destination_rsp_offset": 64,
+      "bytes": 8,
+      "overlaps_pair": false
+    },
+    {
+      "P": "0x69e",
+      "destination_rsp_offset": 72,
+      "bytes": 8,
+      "overlaps_pair": false
+    },
+    {
+      "P": "0x6ea",
+      "destination_rsp_offset": 88,
+      "bytes": 8,
+      "overlaps_pair": false
+    },
+    {
+      "P": "0x728",
+      "destination_rsp_offset": 96,
+      "bytes": 8,
+      "overlaps_pair": false
+    },
+    {
+      "P": "0x769",
+      "destination_rsp_offset": 88,
+      "bytes": 8,
+      "overlaps_pair": false
+    },
+    {
+      "P": "0x7df",
+      "destination_rsp_offset": 200,
+      "bytes": 8,
+      "overlaps_pair": false
+    },
+    {
+      "P": "0x83b",
+      "destination_rsp_offset": 128,
+      "bytes": 8,
+      "overlaps_pair": false
+    },
+    {
+      "P": "0x85a",
+      "destination_rsp_offset": 144,
+      "bytes": 8,
+      "overlaps_pair": false
+    },
+    {
+      "P": "0x8e5",
+      "destination_rsp_offset": 128,
+      "bytes": 8,
+      "overlaps_pair": false
+    },
+    {
+      "P": "0x984",
+      "destination_rsp_offset": 152,
+      "bytes": 16,
+      "overlaps_pair": false
+    }
+  ],
+  "unresolved_inline_helpers": [
+    {
+      "P": "0xa4f",
+      "helper": "bpf_probe_read_user",
+      "destination_alias": "False"
+    },
+    {
+      "P": "0xa6a",
+      "helper": "memset",
+      "destination_alias": "False"
+    },
+    {
+      "P": "0xaf0",
+      "helper": "bpf_loop",
+      "destination_alias": "False"
+    }
+  ],
+  "callback_helpers_without_context": [
+    "0x297e",
+    "0x29d6",
+    "0x29ef",
+    "0x2a2d",
+    "0x2a69",
+    "0x2a9e",
+    "0x2bed",
+    "0x2bf8"
+  ],
+  "meaning": "Ten exact stack destination intervals are disjoint from the paired cells; buffer-copy helpers and callback contexts remain unresolved."
+}

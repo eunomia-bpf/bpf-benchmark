@@ -1,0 +1,45 @@
+{
+  "source_sha256": "1df6499de2aef4db5555729ec557d2434ad2086c97c08523c8f0a24c6062dfa2",
+  "scope": "P0x45b through P0x62b; existing helper ABI and disjoint stack/map regions",
+  "abstract_states": 473,
+  "terminal_states": 10,
+  "pairs": [
+    [
+      4086,
+      4086
+    ],
+    [
+      4096,
+      4096
+    ]
+  ],
+  "helper_writes": [
+    {
+      "P": "0x49e",
+      "stack_offset": 184,
+      "bytes": 8
+    },
+    {
+      "P": "0x4f1",
+      "stack_offset": 192,
+      "bytes": 8
+    },
+    {
+      "P": "0x541",
+      "stack_offset": 64,
+      "bytes": 8
+    },
+    {
+      "P": "0x576",
+      "stack_offset": 64,
+      "bytes": 8
+    }
+  ],
+  "external_interior_branch_entries": [],
+  "establishes": "At pair-ready, count is 4096 or 4086 and cursor=buffer+count.",
+  "remaining": [
+    "Helper destination nonaliasing and paired stores in inline and callback bodies",
+    "Callback summary at P0xaf0 and final-copy early exits"
+  ],
+  "production_assumption_added": false
+}
