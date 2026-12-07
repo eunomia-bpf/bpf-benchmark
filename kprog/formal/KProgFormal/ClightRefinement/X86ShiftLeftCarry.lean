@@ -113,8 +113,8 @@ theorem flags_source : X86ShiftLeftRoute.flags =
 
 def afterTemps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs)
     (old : BitVec 8) : CC.TempEnv :=
-  ((le.set X86_program_profile_bpf._t'262 (.Vptr block offset)).set
-    X86_program_profile_bpf._t'263 (.Vint (old.setWidth 32))).set
+  ((le.set X86_program_profile_bpf._t'254 (.Vptr block offset)).set
+    X86_program_profile_bpf._t'255 (.Vint (old.setWidth 32))).set
       X86_program_profile_bpf.___x86_l_old_cf (.Vint (old.setWidth 32))
 
 private theorem enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
@@ -195,16 +195,16 @@ theorem enter_classifier (ge : CC.CGenv)
 theorem temps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs) (old : BitVec 8) :
     (afterTemps le block offset old).get X86_program_profile_bpf.___x86_l_old_cf =
       some (.Vint (old.setWidth 32)) ∧
-    (afterTemps le block offset old).get X86_program_profile_bpf._t'263 =
+    (afterTemps le block offset old).get X86_program_profile_bpf._t'255 =
       some (.Vint (old.setWidth 32)) ∧
-    (afterTemps le block offset old).get X86_program_profile_bpf._t'262 =
+    (afterTemps le block offset old).get X86_program_profile_bpf._t'254 =
       some (.Vptr block offset) ∧
     ∀ id, id ≠ X86_program_profile_bpf.___x86_l_old_cf →
-      id ≠ X86_program_profile_bpf._t'263 → id ≠ X86_program_profile_bpf._t'262 →
+      id ≠ X86_program_profile_bpf._t'255 → id ≠ X86_program_profile_bpf._t'254 →
       (afterTemps le block offset old).get id = le.get id := by
-  have oldByte : X86_program_profile_bpf.___x86_l_old_cf ≠ X86_program_profile_bpf._t'263 := by decide +kernel
-  have oldPtr : X86_program_profile_bpf.___x86_l_old_cf ≠ X86_program_profile_bpf._t'262 := by decide +kernel
-  have bytePtr : X86_program_profile_bpf._t'263 ≠ X86_program_profile_bpf._t'262 := by decide +kernel
+  have oldByte : X86_program_profile_bpf.___x86_l_old_cf ≠ X86_program_profile_bpf._t'255 := by decide +kernel
+  have oldPtr : X86_program_profile_bpf.___x86_l_old_cf ≠ X86_program_profile_bpf._t'254 := by decide +kernel
+  have bytePtr : X86_program_profile_bpf._t'255 ≠ X86_program_profile_bpf._t'254 := by decide +kernel
   refine ⟨by simp [afterTemps], by simp [afterTemps, CC.PTree.gso, oldByte],
     by simp [afterTemps, CC.PTree.gso, oldPtr, bytePtr], ?_⟩
   intro id old_ne byte_ne ptr_ne
