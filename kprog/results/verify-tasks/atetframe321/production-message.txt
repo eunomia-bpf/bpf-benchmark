@@ -1,0 +1,5 @@
+Select native register-copy residual accesses in one dispatch
+
+Follow kprog/docs/design.md: 特化忠实解释器; lowering 忠实, 当且仅当目标程序在 packet、ctx、map_value 和 stack 指针上的语义, 一对一地映射到 verifier 已经在检查的 eBPF 指针类型操作上. This source lowering precedes stock checking; post-check transformation remains LTO.
+
+At post-JJoagQ B17039 / P0x19f0 the preceding candidate reached 16777217 processed instructions with a 424-byte frame. Express the matched native 4/2/1-byte residual decision once, preserving the original accesses, full modular index updates, payload register, flags and exit. Reject alternate block entries and base/register aliases. Check all 4096 selectors at seven index boundaries against native control flow.
