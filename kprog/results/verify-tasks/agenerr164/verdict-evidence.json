@@ -1,0 +1,56 @@
+{
+  "source_commit": "b5b0e0398469b1f2720885a27645f6d81eb1835e",
+  "log": "/workspaces/kprog-raw/agenerr163/results/agenerr163-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "status": "refused",
+  "first_refusal": {
+    "B": 51793,
+    "section": "kprobe/trusted",
+    "line": 58925,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 1ULL);",
+    "P": "/* 0x46d8: add w8, w8, #0x1 */",
+    "context": [
+      "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+      "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+      "arm64_l_46d8:",
+      "\t/* 0x46d8: add w8, w8, #0x1 */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 1ULL);",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+      "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+    ]
+  },
+  "summary": [
+    "BPF program is too large. Processed 16777217 insn",
+    "stack depth 392+0",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 80 total_states 1452003 peak_states 33820 mark_read 0"
+  ],
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "verify_commit": "b5b0e0398469b1f2720885a27645f6d81eb1835e",
+  "previous": {
+    "source_commit": "d4a1604848accaf778d5307508ec48ec766d2f48",
+    "processing": "processed 16777217 insns (limit 16777216) max_states_per_insn 84 total_states 1453014 peak_states 31606 mark_read 0",
+    "first_refusal": {
+      "B": 50144,
+      "section": "kprobe/trusted",
+      "line": 55886,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "/* 0x4314: ldr x8, [x8] */",
+      "context": [
+        "arm64_l_4314:",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+        "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X8",
+        "\t/* 0x4314: ldr x8, [x8] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "\tgoto arm64_l_4318;",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE"
+      ]
+    }
+  },
+  "counts_before": {
+    "Tracee named": "2/3",
+    "post-xKDiTz": "0/1"
+  },
+  "counts_after": {
+    "Tracee named": "2/3",
+    "post-xKDiTz": "0/1"
+  }
+}
