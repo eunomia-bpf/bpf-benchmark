@@ -1,0 +1,7 @@
+# Run from the task worktree for interval_host.c.
+cc -Wall -Wextra -Werror -O2 -fsanitize=undefined -fno-sanitize-recover=all kprog/results/verify-tasks/formal262/interval_host.c -o /var/tmp/kprog-tmp/formal262/interval_host < /dev/null
+taskset -c 16-19 /var/tmp/kprog-tmp/formal262/interval_host > /workspaces/kprog-raw/formal262/interval.json < /dev/null
+# Focused build and execution recipe retained at /workspaces/kprog-raw/formal262/focused.sh.
+# Canonical comparison retained at /workspaces/kprog-raw/formal262/bsame.txt.
+# Read-only indexed lookup retained at /workspaces/kprog-raw/formal262/lookup.json.
+# No new program generation, claim, or load was performed.

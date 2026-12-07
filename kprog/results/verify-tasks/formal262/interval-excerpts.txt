@@ -1,0 +1,202 @@
+FILE /var/tmp/kprog-tmp/formal260/gen/x86_kvm_corpus_20261201_143829_608812-post-l8qdMM/generated/trusted_x86.bpf.c
+1212: x86_l_6d0:
+1213: 	/* 0x6d0: movzx  ecx,BYTE PTR [rsp+0x38] */
+1214: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RSP, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(56ULL))) {
+1215: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RSP, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8), 56ULL);
+1216: 	}
+1217: x86_l_6d5:
+1218: 	/* 0x6d5: mov    edx,ecx */
+1219: 	X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDX, X86_RCX, X86_WIDTH_32, 0, 0);
+1220: x86_l_6d7:
+1221: 	/* 0x6d7: and    dl,0xf0 */
+1222: 	X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RDX, X86_REG_NONE, X86_WIDTH_8, X86_ALU_AND, 240ULL);
+1223: x86_l_6da:
+1224: 	/* 0x6da: cmp    dl,0x40 */
+1225: 	X86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RDX, X86_REG_NONE, X86_WIDTH_8, 0, 64ULL);
+1226: x86_l_6dd:
+1227: 	/* 0x6dd: jne    831 <cgroup_bpf_run_filter_skb+0x831> */
+1228: 	X86_SIM_X86_JCC(X86_CC_NE, 0x6dd, 0x831, x86_l_831);
+
+1230: 	/* 0x6e3: mov    edx,ecx */
+1231: 	X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDX, X86_RCX, X86_WIDTH_32, 0, 0);
+1232: x86_l_6e5:
+1233: 	/* 0x6e5: and    dl,0xe */
+1234: 	X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RDX, X86_REG_NONE, X86_WIDTH_8, X86_ALU_AND, 14ULL);
+1235: x86_l_6e8:
+1236: 	/* 0x6e8: cmp    dl,0x6 */
+1237: 	X86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RDX, X86_REG_NONE, X86_WIDTH_8, 0, 6ULL);
+1238: x86_l_6eb:
+1239: 	/* 0x6eb: jb     7cb <cgroup_bpf_run_filter_skb+0x7cb> */
+1240: 	{
+1241: 		__u32 __x86_masked_6eb = X86_SIM_L_READ_REG(X86_RCX);
+1242: 		asm volatile("%0 = %0" : "+r"(__x86_masked_6eb));
+1243: 		__x86_masked_6eb &= 15U;
+1244: 		if (__x86_masked_6eb < 6U) goto x86_l_7cb;
+1245: x86_l_6f1:
+1246: 	/* 0x6f1: shl    cl,0x2 */
+1247: 		X86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RCX, ((X86_SIM_L_READ_REG(X86_RCX) << 2) & 195U) | (__x86_masked_6eb << 2), X86_WIDTH_8, 0);
+1248: 	}
+1249: x86_l_6f4:
+1250: 	/* 0x6f4: movzx  ecx,cl */
+1251: 	X86_SIM_RUN_OP(X86_OP_MOVZX_REG, X86_RCX, X86_RCX, X86_WIDTH_32, X86_WIDTH_8, 0);
+1252: x86_l_6f7:
+1253: 	/* 0x6f7: add    ecx,r14d */
+1254: 	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_R14, X86_WIDTH_32, X86_ALU_ADD, 0);
+1255: x86_l_6fa:
+1256: 	/* 0x6fa: add    ecx,0xffffffec */
+1257: 	X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_ADD, 4294967276ULL);
+
+1370: 	/* 0x7a2: mov    esi,ecx */
+1371: 	X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RSI, X86_RCX, X86_WIDTH_32, 0, 0);
+1372: x86_l_7a4:
+1373: 	/* 0x7a4: xor    edi,edi */
+1374: 	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_RDI, X86_WIDTH_32, X86_ALU_XOR, 0);
+1375: x86_l_7a6:
+1376: 	/* 0x7a6: mov    rdx,QWORD PTR [rbx+rdi*1] */
+1377: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RDI, 0), x86_simm(0ULL))) {
+1378: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_RBX, X86_WIDTH_64, X86_MEM_AUX(X86_RDI, 0), 0ULL);
+1379: 	}
+1380: x86_l_7aa:
+1381: 	/* 0x7aa: mov    QWORD PTR [rsp+rdi*1+0x38],rdx */
+1382: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RDX, X86_WIDTH_64, X86_MEM_AUX(X86_RDI, 0), 56ULL);
+1383: x86_l_7af:
+1384: 	/* 0x7af: lea    rdx,[rdi+0x8] */
+1385: 	X86_SIM_RUN_OP(X86_OP_LEA, X86_RDX, X86_RDI, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);
+1386: x86_l_7b3:
+1387: 	/* 0x7b3: add    rdi,0x10 */
+1388: 	X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 16ULL);
+1389: x86_l_7b7:
+1390: 	/* 0x7b7: cmp    rdi,rsi */
+1391: 	X86_SIM_RUN_OP(X86_OP_CMP_REG, X86_RDI, X86_RSI, X86_WIDTH_64, 0, 0);
+1392: x86_l_7ba:
+1393: 	/* 0x7ba: mov    rdi,rdx */
+1394: 	X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDI, X86_RDX, X86_WIDTH_64, 0, 0);
+1395: x86_l_7bd:
+1396: 	/* 0x7bd: jbe    7a6 <cgroup_bpf_run_filter_skb+0x7a6> */
+1397: 	X86_SIM_X86_JCC(X86_CC_BE, 0x7bd, 0x7a6, x86_l_7a6);
+1398: x86_l_7bf:
+1399: 	/* 0x7bf: test   cl,0x4 */
+1400: 	X86_SIM_RUN_OP(X86_OP_TEST_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_8, 0, 4ULL);
+1401: x86_l_7c2:
+1402: 	/* 0x7c2: je     7cb <cgroup_bpf_run_filter_skb+0x7cb> */
+1403: 	X86_SIM_X86_JCC(X86_CC_E, 0x7c2, 0x7cb, x86_l_7cb);
+1404: x86_l_7c4:
+1405: 	/* 0x7c4: mov    ecx,DWORD PTR [rbx+rdx*1] */
+1406: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RDX, 0), x86_simm(0ULL))) {
+1407: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_RDX, 0), 0ULL);
+1408: 	}
+1409: x86_l_7c7:
+1410: 	/* 0x7c7: mov    DWORD PTR [rsp+rdx*1+0x38],ecx */
+1411: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RCX, X86_WIDTH_32, X86_MEM_AUX(X86_RDX, 0), 56ULL);
+
+FILE /var/tmp/kprog-tmp/formal260/final261.ll
+7324:   %3846 = trunc i64 %3845 to i32, !dbg !4314
+7325:   %3847 = call i32 asm sideeffect "$0 = $0", "=w,0"(i32 %3846) #5, !dbg !4314, !srcloc !3678
+7326:   call void @llvm.dbg.label(metadata !1434), !dbg !4319
+7327:   %3848 = call i32 asm sideeffect "$0 = $0", "=w,0"(i32 %3847) #5, !dbg !4320, !srcloc !3403
+7328:   call void @llvm.dbg.label(metadata !1435), !dbg !4321
+7329:   br i1 %173, label %3849, label %3851, !dbg !4322
+7330: 
+7331: 3849:                                             ; preds = %3840
+7332:   %3850 = call i1 @llvm.bpf.passthrough.i1.i1(i32 16, i1 false), !dbg !4322
+7333:   br label %3851, !dbg !4322
+7334: 
+7335: 3851:                                             ; preds = %3849, %3840
+7336:   call void @llvm.dbg.label(metadata !1436), !dbg !4323
+7337:   %3852 = and i32 %3848, 240, !dbg !4324
+7338:   %3853 = zext nneg i32 %3852 to i64, !dbg !4324
+7339:   %3854 = icmp eq i64 64, %3853, !dbg !4324
+7340:   call void @llvm.dbg.label(metadata !1437), !dbg !4325
+7341:   br i1 %3854, label %3855, label %5515, !dbg !4326
+7342: 
+7343: 3855:                                             ; preds = %3851
+7344:   call void @llvm.dbg.label(metadata !1443), !dbg !4327
+7345:   %3856 = call i32 asm sideeffect "$0 = $0", "=w,0"(i32 %3847) #5, !dbg !4328, !srcloc !3403
+
+7353: 3859:                                             ; preds = %3857, %3855
+7354:   call void @llvm.dbg.label(metadata !1445), !dbg !4331
+7355:   call void @llvm.dbg.label(metadata !1446), !dbg !4332
+7356:   %3860 = call i32 asm sideeffect "$0 = $0", "=r,0"(i32 %3847) #5, !dbg !4333, !srcloc !4334
+7357:   %3861 = and i32 %3860, 15, !dbg !4335
+7358:   %3862 = icmp ult i32 %3861, 6, !dbg !4336
+7359:   br i1 %3862, label %5214, label %3863
+7360: 
+7361: 3863:                                             ; preds = %3859
+7362:   %3864 = and i32 %3847, 48, !dbg !4338
+7363:   %3865 = or disjoint i32 %3861, %3864, !dbg !4338
+7364:   %3866 = shl nuw nsw i32 %3865, 2, !dbg !4338
+7365:   call void @llvm.dbg.label(metadata !1516), !dbg !4339
+7366:   %register_bits7 = freeze i32 %3866, !dbg !4340
+7367:   %3867 = call i32 asm sideeffect "$0 = $0", "=w,0"(i32 %register_bits7) #5, !dbg !4340, !srcloc !4154
+7368:   call void @llvm.dbg.label(metadata !1517), !dbg !4341
+7369:   %3868 = add i32 %3867, %2555, !dbg !4342
+7370:   %3869 = call i32 asm sideeffect "$0 = $0", "=w,0"(i32 %3868) #5, !dbg !4344, !srcloc !4345
+
+9351:   %5007 = add i64 %4984, 56, !dbg !4476
+9352:   %register_bits11 = freeze i64 %5007, !dbg !4476
+9353:   %5008 = ashr i64 %5007, 3, !dbg !4476
+9354:   %5009 = add i64 %4984, 60, !dbg !4476
+
+FILE /workspaces/kprog-raw/formal260/candidate.dis
+3498:     3053:	bc 11 00 00 00 00 00 00	w1 = w1
+3499:     3054:	bc 12 00 00 00 00 00 00	w2 = w1
+3500:     3055:	bc 22 00 00 00 00 00 00	w2 = w2
+3501:     3056:	54 02 00 00 f0 00 00 00	w2 &= 0xf0
+3502:     3057:	56 02 43 03 40 00 00 00	if w2 != 0x40 goto +0x343 <LBB0_538>
+3503:     3058:	bc 12 00 00 00 00 00 00	w2 = w1
+3504:     3059:	bc 22 00 00 00 00 00 00	w2 = w2
+3505:     3060:	bf 12 00 00 00 00 00 00	r2 = r1
+3506:     3061:	bf 22 00 00 00 00 00 00	r2 = r2
+3507:     3062:	54 02 00 00 0f 00 00 00	w2 &= 0xf
+3508:     3063:	79 a9 50 ff 00 00 00 00	r9 = *(u64 *)(r10 - 0xb0)
+3509:     3064:	bf 23 00 00 00 00 00 00	r3 = r2
+3510:     3065:	a6 02 ef 02 06 00 00 00	if w2 < 0x6 goto +0x2ef <LBB0_527>
+3511:     3066:	54 01 00 00 30 00 00 00	w1 &= 0x30
+3512:     3067:	4c 13 00 00 00 00 00 00	w3 |= w1
+3513:     3068:	64 03 00 00 02 00 00 00	w3 <<= 0x2
+3514:     3069:	bc 33 00 00 00 00 00 00	w3 = w3
+3515:     3070:	61 a1 18 ff 00 00 00 00	r1 = *(u32 *)(r10 - 0xe8)
+3516:     3071:	0c 13 00 00 00 00 00 00	w3 += w1
+3517:     3072:	bc 33 00 00 00 00 00 00	w3 = w3
+3518:     3073:	04 03 00 00 ec ff ff ff	w3 += -0x14
+
+FILE /workspaces/kprog-raw/formal260/native.dis
+754:  6de:	0f b6 4c 24 38       	movzbl 0x38(%rsp),%ecx
+755:  6e3:	89 ca                	mov    %ecx,%edx
+756:  6e5:	80 e2 f0             	and    $0xf0,%dl
+757:  6e8:	80 fa 40             	cmp    $0x40,%dl
+758:  6eb:	0f 85 4b 01 00 00    	jne    83c <cgroup_bpf_run_filter_skb+0x83c>
+759:  6f1:	89 ca                	mov    %ecx,%edx
+760:  6f3:	80 e2 0e             	and    $0xe,%dl
+761:  6f6:	80 fa 06             	cmp    $0x6,%dl
+762:  6f9:	0f 82 d7 00 00 00    	jb     7d6 <cgroup_bpf_run_filter_skb+0x7d6>
+763:  6ff:	c0 e1 02             	shl    $0x2,%cl
+764:  702:	0f b6 c9             	movzbl %cl,%ecx
+765:  705:	44 01 f1             	add    %r14d,%ecx
+766:  708:	83 c1 ec             	add    $0xffffffec,%ecx
+
+FILE /var/tmp/kprog-worktrees/kprog-formal262/kprog/verifier_shaping.py
+1457:             variable = f'__x86_masked_{branch.addr:x}'
+1458:             guard = (rf'\tX86_SIM_X86_(?:SUB_)?JCC\(X86_CC_B, '
+1459:                      rf'0x{branch.addr:x}, 0x{target:x}, x86_l_{target:x}\);')
+1460:             operation = (f'\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, {source[0]}, '
+1461:                          f'X86_REG_NONE, X86_WIDTH_8, X86_ALU_SHL, {count}ULL);')
+1462:             if not re.search(guard, text) or operation not in text:
+1463:                 continue
+1464:             replacement = '\n'.join([
+1465:                 '\t{',
+1466:                 f'\t\t__u32 {variable} = X86_SIM_L_READ_REG({source[0]});',
+1467:                 f'\t\tasm volatile("%0 = %0" : "+r"({variable}));',
+1468:                 f'\t\t{variable} &= {full}U;',
+1469:                 f'\t\tif ({variable} < {limit}U) goto x86_l_{target:x};',
+1470:             ])
+1471:             text = re.sub(guard, lambda match: replacement, text, count=1)
+1472:             # High byte bits and the guarded low bits occupy disjoint lanes.
+1473:             value = (f'((X86_SIM_L_READ_REG({source[0]}) << {count}) & '
+1474:                      f'{255 ^ (full << count)}U) | ({variable} << {count})')
+1475:             replacement = (f'\t\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({source[0]}, '
+1476:                            f'{value}, X86_WIDTH_8, 0);\n\t}}')
+1477:             # Select this native instruction, rather than another equal shift.
+1478:             begin = text.index(f'x86_l_{shift.addr:x}:')
+1479:             stop = text.find('\nx86_l_', begin + 1)
+
