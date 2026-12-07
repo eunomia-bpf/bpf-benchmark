@@ -1,0 +1,16 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "0a6b92a808781935cac4ca749f3f079494408a46",
+  "prior_guest_memory": "4G",
+  "prior_guest_writer_path": "/tmp/diag/full-state.log",
+  "prior_host_expected_path": "/home/yunwei37/kprog-verify/atetframe351-diagnostic/full-state.log",
+  "path_mapping": "9p diag share mounts host diagnostic directory at guest /tmp/diag",
+  "failure": "Guest OOM killed verify-b before the syscall returned and before state_log.c could open its output file. No alternate written path appears in the command.",
+  "guest_killed_process": 512,
+  "guest_process_anon_rss_kB": 1595464,
+  "prior_status": "load-error rc -9; compression FileNotFoundError",
+  "completion_guest_memory": "16G",
+  "completion_host_path": "/home/yunwei37/kprog-verify/atetframe357-diagnostic/full-state.log",
+  "completion_guest_path": "/tmp/diag/full-state.log",
+  "indexed_verdict_unchanged": true
+}

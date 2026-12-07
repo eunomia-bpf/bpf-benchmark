@@ -1,0 +1,10 @@
+files [('diagnose.py', 4186), ('guest.log', 1185), ('guest.pid', 7), ('one.tsv', 381), ('state_log.c', 1418), ('state_log.so', 70320), ('worker.log', 623), ('worker.pid', 8)]
+worker.log Traceback (most recent call last):
+  File "/home/yunwei37/kprog-verify/atetframe351-diagnostic/diagnose.py", line 22, in <module>
+    with (R/'full-state.log').open('rb') as f,gzip.open(R/'full-state.log.gz','wb',compresslevel=3) as g:shutil.copyfileobj(f,g)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/yunwei37/kprog-verify/atetframe351-diagnostic/full-state.log'
+
