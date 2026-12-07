@@ -1,0 +1,341 @@
+{
+  "retained": {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+    "source_commit": "50d248947fc8a9738370408cb9b022fee2fff61b",
+    "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+    "B": "/workspaces/kprog-raw/atetframe257/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "B_sha256": "cbb9d075fe4b3ed45c5bcd3f9755fb0eec3d71f1434fe53ed2001e28efdfb659",
+    "log": "/workspaces/kprog-raw/atetframe257/results/atetframe257-001/full-state.log.gz",
+    "retained_verdict": "refused",
+    "processed": 10010225,
+    "stack_bytes": 408,
+    "first_refusal_B": 47011,
+    "first_refusal_P": "0x2980",
+    "predecessor_candidate": "2363678f05a739a1aac41f40005264396dceec46",
+    "predecessor_comparison": "same 8a0f266f6392405147102f7e920c4ca55ed70976d7ae45a10434581b1bc5d82e",
+    "new_generations": 0,
+    "new_claims": 0,
+    "new_loads": 0,
+    "native_instructions": [
+      {
+        "function": "generic_retkprobe_filter_arg",
+        "P": "0x944",
+        "op": "bl",
+        "args": [
+          "28e4 <filter_32ty_map>"
+        ],
+        "reloc": null
+      },
+      {
+        "function": "generic_retkprobe_filter_arg",
+        "P": "0xaa8",
+        "op": "bl",
+        "args": [
+          "28e4 <filter_32ty_map>"
+        ],
+        "reloc": null
+      },
+      {
+        "function": "generic_retkprobe_filter_arg",
+        "P": "0xb28",
+        "op": "bl",
+        "args": [
+          "28e4 <filter_32ty_map>"
+        ],
+        "reloc": null
+      },
+      {
+        "function": "generic_retkprobe_filter_arg",
+        "P": "0x28e4",
+        "op": "sub",
+        "args": [
+          "sp",
+          "sp",
+          "#0x30"
+        ],
+        "reloc": null
+      },
+      {
+        "function": "generic_retkprobe_filter_arg",
+        "P": "0x28e8",
+        "op": "str",
+        "args": [
+          "x30",
+          "[sp, #16]"
+        ],
+        "reloc": null
+      },
+      {
+        "function": "generic_retkprobe_filter_arg",
+        "P": "0x2974",
+        "op": "ldp",
+        "args": [
+          "x20",
+          "x19",
+          "[sp, #32]"
+        ],
+        "reloc": null
+      },
+      {
+        "function": "generic_retkprobe_filter_arg",
+        "P": "0x2978",
+        "op": "ldr",
+        "args": [
+          "x30",
+          "[sp, #16]"
+        ],
+        "reloc": null
+      },
+      {
+        "function": "generic_retkprobe_filter_arg",
+        "P": "0x297c",
+        "op": "add",
+        "args": [
+          "sp",
+          "sp",
+          "#0x30"
+        ],
+        "reloc": null
+      },
+      {
+        "function": "generic_retkprobe_filter_arg",
+        "P": "0x2980",
+        "op": "ret",
+        "args": [],
+        "reloc": null
+      }
+    ],
+    "native_return_targets": [
+      "0x948",
+      "0xaac",
+      "0xb2c"
+    ],
+    "map_section": ".bss.kprog_stack",
+    "map_size": 416,
+    "map_symbols": [
+      {
+        "name": "__kprog_scalar_spills",
+        "offset": 0,
+        "size": 128
+      },
+      {
+        "name": "__a64_stack",
+        "offset": 128,
+        "size": 288
+      }
+    ],
+    "instruction_evidence": [
+      {
+        "B": 8650,
+        "opcode": "0x18",
+        "dst": 0,
+        "src": 0,
+        "offset": 0,
+        "immediate": 0,
+        "P": "0x28e8",
+        "source_line": 29926,
+        "log_observation": "8650: (18) r0 = 0xffff0000c33ae930    ; R0=map_value(map=.bss.kprog_stac,ks=4,vs=416)"
+      },
+      {
+        "B": 8652,
+        "opcode": "0x7b",
+        "dst": 0,
+        "src": 5,
+        "offset": 0,
+        "immediate": 0,
+        "P": "0x28e8",
+        "source_line": 29926,
+        "log_observation": "8652: (7b) *(u64 *)(r0 +0) = r5       ; R0=map_value(map=.bss.kprog_stac,ks=4,vs=416) R5=2376"
+      },
+      {
+        "B": 46598,
+        "opcode": "0x54",
+        "dst": 2,
+        "src": 0,
+        "offset": 0,
+        "immediate": 15,
+        "P": "0x2978",
+        "source_line": 30333,
+        "log_observation": "46598: (54) w2 &= 15                  ; R2=9"
+      },
+      {
+        "B": 46599,
+        "opcode": "0x16",
+        "dst": 2,
+        "src": 0,
+        "offset": 6,
+        "immediate": 11,
+        "P": "0x2978",
+        "source_line": 30333,
+        "log_observation": "46599: (16) if w2 == 0xb goto pc+6"
+      },
+      {
+        "B": 46600,
+        "opcode": "0x26",
+        "dst": 2,
+        "src": 0,
+        "offset": 1151,
+        "immediate": 9,
+        "P": "0x2978",
+        "source_line": 30333,
+        "log_observation": "46600: (26) if w2 > 0x9 goto pc+1151"
+      },
+      {
+        "B": 46604,
+        "opcode": "0x56",
+        "dst": 3,
+        "src": 0,
+        "offset": 1,
+        "immediate": 0,
+        "P": "0x2978",
+        "source_line": 30333,
+        "log_observation": "46604: (56) if w3 != 0x0 goto pc+1"
+      },
+      {
+        "B": 46606,
+        "opcode": "0x15",
+        "dst": 1,
+        "src": 0,
+        "offset": 312,
+        "immediate": 16,
+        "P": "0x2978",
+        "source_line": 30333,
+        "log_observation": "46606: (15) if r1 == 0x10 goto pc+312"
+      },
+      {
+        "B": 46611,
+        "opcode": "0x15",
+        "dst": 1,
+        "src": 0,
+        "offset": 305,
+        "immediate": 14,
+        "P": "0x2978",
+        "source_line": 30333,
+        "log_observation": "46611: (15) if r1 == 0xe goto pc+305"
+      },
+      {
+        "B": 46612,
+        "opcode": "0x55",
+        "dst": 1,
+        "src": 0,
+        "offset": 308,
+        "immediate": 2,
+        "P": "0x2978",
+        "source_line": 30333,
+        "log_observation": "46612: (55) if r1 != 0x2 goto pc+308"
+      },
+      {
+        "B": 46613,
+        "opcode": "0x18",
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 0,
+        "P": "0x2978",
+        "source_line": 30333,
+        "log_observation": "46613: (18) r1 = 0xffff0000c33ae930   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=416)"
+      },
+      {
+        "B": 46615,
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 1,
+        "offset": 0,
+        "immediate": 0,
+        "P": "0x2978",
+        "source_line": 30333,
+        "log_observation": "46615: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()"
+      },
+      {
+        "B": 46616,
+        "opcode": "0x5",
+        "dst": 0,
+        "src": 0,
+        "offset": -634,
+        "immediate": 0,
+        "P": "0x2978",
+        "source_line": 30333,
+        "log_observation": "46616: (05) goto pc-634"
+      },
+      {
+        "B": 46060,
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -192,
+        "immediate": 0,
+        "P": "0x2978",
+        "source_line": 30333,
+        "log_observation": "46060: (7b) *(u64 *)(r10 -192) = r1   ; R1=scalar(id=128211) R10=fp0 fp-192=scalar(id=128211)"
+      },
+      {
+        "B": 46626,
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -192,
+        "immediate": 0,
+        "P": "0x297c",
+        "source_line": 30345
+      },
+      {
+        "B": 46711,
+        "opcode": "0x15",
+        "dst": 1,
+        "src": 0,
+        "offset": 301,
+        "immediate": 2376,
+        "P": "0x2980",
+        "source_line": 30356
+      },
+      {
+        "B": 46712,
+        "opcode": "0x15",
+        "dst": 1,
+        "src": 0,
+        "offset": 9,
+        "immediate": 2732,
+        "P": "0x2980",
+        "source_line": 30356
+      },
+      {
+        "B": 46713,
+        "opcode": "0x15",
+        "dst": 1,
+        "src": 0,
+        "offset": 1,
+        "immediate": 2860,
+        "P": "0x2980",
+        "source_line": 30356
+      },
+      {
+        "B": 47011,
+        "opcode": "0x85",
+        "dst": 0,
+        "src": 0,
+        "offset": 0,
+        "immediate": -1,
+        "P": "0x2980",
+        "source_line": 30356
+      }
+    ],
+    "terminal_log_lines": [
+      "46711: (15) if r1 == 0x948 goto pc+301        ; R1=scalar(id=128212) fp-192=scalar(id=128212)",
+      "46712: (15) if r1 == 0xaac goto pc+9          ; R1=scalar(id=128212) fp-192=scalar(id=128212)",
+      "46713: (15) if r1 == 0xb2c goto pc+1          ; R1=scalar(id=128212) fp-192=scalar(id=128212)",
+      "46714: (05) goto pc+296",
+      "47011: (85) call unknown#-1",
+      "invalid func unknown#-1",
+      "verification time 56166107 usec",
+      "stack depth 408",
+      "processed 10010225 insns (limit 16777216) max_states_per_insn 21 total_states 353480 peak_states 447574 mark_read 0"
+    ],
+    "measured_cause": "A CODE-tagged saved X30 representative is stored in __kprog_scalar_spills at map offset 0. B8652 records value 2376 (0x948); B46615 reads that map cell as scalar(), and B46060/B46626 spill/reload it through fp-192. The finite return-address value set is absent before the dispatch comparisons, whose unsupported-return arm remains reachable to the checker.",
+    "next_step": "Preserve the return-selector dependency component in local machine-frame storage before externalize_scalar_spill_components. Derive the dependency from return dispatch dataflow, preserve every native target and the unsupported-return arm, keep the frame <=512 bytes, then generate this request, compare B, and claim/load a different B once."
+  },
+  "candidate": "03a45308ce9f638fd74abfca0499d30be3d45641",
+  "annotation": "/* kprog_return_dependency */",
+  "semantic_change": "storage placement only; return target bits and existing default arm preserved",
+  "tests": 10,
+  "stage": "generation"
+}
