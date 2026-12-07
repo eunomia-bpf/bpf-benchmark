@@ -1,24 +1,24 @@
 {
   "task": "formal272",
-  "recorded_at": "2026-12-07T15:36:07.264322+00:00",
+  "recorded_at": "2026-12-07T15:37:46.090270+00:00",
   "change_commit": "2bb49035d47bc61381e7c01f0cdbcaca2063723c",
   "production_lines_changed": 0,
-  "formal_lines_added": 8,
-  "formal_lines_removed": 6,
+  "formal_lines_added": 16,
+  "formal_lines_removed": 14,
   "new_bytecode_generations": 0,
   "new_stock_checker_loads": 0,
   "prior_failure": "prior-failure.json",
   "check_run": {
-    "stage": "check2",
-    "pid": 1713538,
+    "stage": "check3",
+    "pid": 1715021,
     "command": [
       "make",
       "check"
     ],
-    "source_commit": "9b10c56d2f14de2670871963a4ff5de217c70422",
-    "started": "2026-12-07T15:35:28.454322+00:00",
+    "source_commit": "33933d4563e5085e52555f72094994f34f9cf99f",
+    "started": "2026-12-07T15:36:58.115089+00:00",
     "exit_code": 2,
-    "finished": "2026-12-07T15:35:36.492527+00:00"
+    "finished": "2026-12-07T15:37:07.457827+00:00"
   },
   "application_sources_compared": 571,
   "application_source_hash_differences": [],
@@ -27,7 +27,8 @@
   "running_jobs": [],
   "change_commits": [
     "2bb49035d47bc61381e7c01f0cdbcaca2063723c",
-    "9b10c56d2f14de2670871963a4ff5de217c70422"
+    "9b10c56d2f14de2670871963a4ff5de217c70422",
+    "33933d4563e5085e52555f72094994f34f9cf99f"
   ],
   "first_check_run": {
     "stage": "check",
@@ -43,6 +44,47 @@
   },
   "first_failure": {
     "log_line": 16429,
-    "message": "error: KProgFormal/ClightRefinement/X86ShiftLeftCarry.lean:147:75: unsolved goals"
-  }
+    "message": "error: KProgFormal/ClightRefinement/X86ShiftLeftClassify.lean:68:2: unsolved goals",
+    "file": "kprog/formal/KProgFormal/ClightRefinement/X86ShiftLeftClassify.lean",
+    "line": 68,
+    "column": 2,
+    "obligation": "unsolved goals"
+  },
+  "theorem_names": {
+    "X86ShiftLeftSite": {
+      "names": [
+        "signature",
+        "call_and_resume",
+        "internal",
+        "returns",
+        "temps"
+      ],
+      "unchanged": true
+    },
+    "X86ShiftLeftRoute": {
+      "names": [
+        "body_source",
+        "select_arithmetic",
+        "select",
+        "to_flags",
+        "returns"
+      ],
+      "unchanged": true
+    },
+    "X86ShiftLeftCarry": {
+      "names": [
+        "definitions_source",
+        "records_source",
+        "value_size",
+        "cf_offset",
+        "flags_source",
+        "enter",
+        "read_carry",
+        "enter_classifier",
+        "temps"
+      ],
+      "unchanged": true
+    }
+  },
+  "carry_module_built": true
 }
