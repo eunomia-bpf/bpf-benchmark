@@ -107,22 +107,33 @@ struct x86_sim_bpf_byte_span { __u8 byte[4095]; };
 static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
     struct x86_sim_bpf_byte_span *dest, __u64 source, __u64 bound)
 {
-    __u32 limit = (__u32)bound & 4095U, completed = 0;
-    __u8 value = 0;
-    int position;
-    bpf_for(position, 0, 4095) {
-        __u32 cursor = (__u32)position;
-        asm volatile("" : "+r"(cursor));
-        /* Native positions are below a bound of at most 4095. */
-        cursor %= 4095U;
-        if (cursor >= limit) break;
+    __u32 limit = (__u32)bound & 4095U;
+    struct bpf_iter_num iterator __attribute__((aligned(8),
+        cleanup(bpf_iter_num_destroy)));
+    bpf_iter_num_new(&iterator, 0, limit);
+    (void)bpf_iter_num_destroy;
+    for (;;) {
+        int *next = bpf_iter_num_next(&iterator);
+        if (!next)
+            break;
+        /* limit <= 4095: one unsigned interval is exactly the macro's
+         * signed nonnegative test followed by its unsigned upper test.
+         * A negative position converts above limit. */
+        __u32 position = (__u32)*next;
+        if (position >= limit)
+            break;
+        /* Pass 2 proves limit <= 4095; the mask preserves every position.
+         * Count and byte are published only on an exit, so the iterator
+         * is the sole loop-carried position. */
+        __u32 cursor = (__u32)position & 4095U;
+        __u8 value = 0;
         (void)bpf_probe_read_kernel(&value, sizeof(value),
             (const void *)(long)(source + cursor));
         ((volatile __u8 *)dest->byte)[cursor] = value;
-        completed = cursor + 1U;
-        if (!value) break;
+        if (!value || cursor + 1U == limit)
+            return ((__u64)(cursor + 1U) << 8) | value;
     }
-    return ((__u64)completed << 8) | value;
+    return 0;
 }
 /* Materialize unresolved private metadata across fused copies without
  * changing the tag values available to specialization. */

@@ -18,13 +18,14 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_idents, is_helper_symbol
 
-from x86_abi import check_definedness, EntryPointer
+from x86_abi import check_definedness, EntryPointer, TAG_SCALAR as SOURCE_TAG_SCALAR
 import kfunc_codegen
 from verifier_shaping import X86CallReturnShaping
 from verifier_shaping import annotated_fixed_count_ops, x86_countdown_branches, x86_bounded_fill_calls, x86_scalar_copy_loops, x86_stack_string_zero_tails, append_x86_scalar_copy, x86_component_remainders, append_x86_component_sub, x86_unsigned_caps, append_x86_unsigned_cap, x86_dead_copy_flags
 from verifier_shaping import (memory_map_bindings, memory_map_declarations,
                               readonly_load_declarations, fault_recovered_load,
-                              x86_address_provenance_declarations)
+                              x86_address_provenance_declarations, append_x86_fixed_stack_load,
+                              x86_dead_reload_upper_bits, scalar_recovered_load)
 from x86_relative_tables import (NativeEffects, ReadonlyBytes, instruction_effects,
                                  readonly_relocations, lower_relative_tables)
 from x86_map_tables import lower_map_tables
@@ -1575,6 +1576,7 @@ def render_program(name: str, insns: list[NativeInsn],
     for (_, pc), state in source_states.items():
         context_states.setdefault(pc, []).append(state)
     regs = (*dict.fromkeys(r[0] for r in REGS.values()), 'X86_XMM0')
+    scalar_low_word = x86_dead_reload_upper_bits(insns, isa=sys.modules[__name__])
     for insn in insns:
         if kind == 'raw' and insn.mnemonic == 'mov' and len(insn.operands) == 2 and not insn.reloc_symbol:
             dst = reg_info(insn.operands[0])
@@ -1624,12 +1626,23 @@ def render_program(name: str, insns: list[NativeInsn],
         if insn.addr in countdown_branches:
             lines.append(countdown_branches[insn.addr])
             continue
-        calls.append_branch_or_ret(lines, insn, addrs,
-                             next_addr=next_addrs.get(insn.addr),
-                             call_functions=subroutine_label_by_addr,
-                             ret_statement=ret_statement,
-                             return_targets=return_targets,
-                             rodata_idents=rodata_idents, targets=targets)
+        scalar_load = scalar_recovered_load(insn, context_states.get(insn.addr, []),
+                isa=sys.modules[__name__], scalar_tag=SOURCE_TAG_SCALAR)
+        fixed_stack = []
+        if scalar_load is not None:
+            lines.extend([f'\t/* 0x{insn.addr:x}: {c_comment(insn.raw)} */', scalar_load])
+        elif append_x86_fixed_stack_load(fixed_stack, insn, context_states.get(insn.addr, []),
+                isa=sys.modules[__name__], stack_bytes=stack_bytes,
+                scalar_low_word=insn.addr in scalar_low_word):
+            # The native label and any existing capture precede this operation.
+            lines.extend(fixed_stack[1:])
+        else:
+            calls.append_branch_or_ret(lines, insn, addrs,
+                                 next_addr=next_addrs.get(insn.addr),
+                                 call_functions=subroutine_label_by_addr,
+                                 ret_statement=ret_statement,
+                                 return_targets=return_targets,
+                                 rodata_idents=rodata_idents, targets=targets)
         if insn.addr in zero_tails:
             counter, byte, last, *guard = zero_tails[insn.addr]
             condition = f"X86_SIM_L_READ_REG({counter}) == {last}ULL"

@@ -385,6 +385,124 @@ def arm64_masked_ranges(text, functions, *, isa):
     return text
 
 
+def x86_dead_reload_upper_bits(insns, *, isa):
+    """Prove a full reload's upper half unobserved before its next definition.
+
+    Instruction effects come from the linked native image. Calls, returns,
+    indirect control flow and missing effects are observation boundaries.
+    """
+    by = {i.addr: i for i in insns}
+    following = {a.addr: b.addr for a, b in zip(insns, insns[1:])}
+    result = set()
+    for reload in insns:
+        if reload.mnemonic != 'mov' or len(reload.operands) != 2:
+            continue
+        dst = isa.reg_info(reload.operands[0])
+        if (not dst or dst[1:] != (64, 0) or dst[0] == 'X86_RSP' or
+                not isa.is_mem(reload.operands[1])):
+            continue
+        pending = [(following.get(reload.addr), 0xffffffff00000000)]
+        seen = set()
+        valid = True
+        while pending and valid:
+            pc, bits = pending.pop()
+            if (pc, bits) in seen:
+                continue
+            seen.add((pc, bits))
+            i = by.get(pc)
+            if (i is None or i.effects is None or i.mnemonic in {'call', 'ret'} or
+                    isa.is_indirect_branch(i)):
+                valid = False
+                break
+            if dict(i.effects.reads).get(dst[0], 0) & bits:
+                valid = False
+                break
+            bits &= ~dict(i.effects.writes).get(dst[0], 0)
+            if not bits:
+                continue
+            children = [] if i.mnemonic == 'jmp' else [following.get(pc)]
+            if i.mnemonic.startswith('j'):
+                if not i.operands or not isa.has_direct_branch_target(i.operands[0]):
+                    valid = False
+                    break
+                children.append(i.reloc_target if i.reloc_target is not None
+                                else isa.branch_target(i.operands[0]))
+            pending.extend((child, bits) for child in children)
+        if valid:
+            result.add(reload.addr)
+    return result
+
+
+def append_x86_fixed_stack_load(lines, insn, states, *, isa, stack_bytes,
+                                scalar_low_word=False):
+    """Use an agreed native RSP coordinate; retain the cell value and tag."""
+    if (insn.mnemonic != 'mov' or len(insn.operands) != 2 or
+            insn.reloc_symbol or not states or not isa.is_mem(insn.operands[1])):
+        return False
+    dst = isa.reg_info(insn.operands[0])
+    if not dst or dst[1:] != (64, 0) or dst[0] == 'X86_RSP' or isa.operand_width(insn.operands[1]) != 64:
+        return False
+    base, index, _, disp = isa.parse_mem_terms(insn.operands[1])
+    if base != 'X86_RSP' or index != 'X86_REG_NONE':
+        return False
+    regs = tuple(dict.fromkeys(r[0] for r in isa.REGS.values()))
+    origins = [s.aliases[regs.index(base)] for s in states]
+    if not all(type(v) is int and v == origins[0] for v in origins):
+        return False
+    offset = origins[0] + disp
+    if offset < -stack_bytes or offset + 8 > 0:
+        return False
+    # This is precisely MOV_LOAD's STACK arm, with the proven coordinate
+    # substituted before LLVM. The RSP recovery arm is always disabled.
+    # Keep the raw read first, the saved-value read second and both tag arms.
+    # STACK_VALUES_READ checks that its cell is at or above the current RSP.
+    # At an aligned, allocated fixed coordinate that follows from the same
+    # incoming RSP fact used for the effective address. Select the one cell
+    # with the same saved-value tag filter.
+    allocated = disp >= 0 and offset % 8 == 0 and stack_bytes % 8 == 0
+    saved_read = [
+        f'\t\tstruct x86_sim_stack_value __x86_fixed_saved = X86_SIM_L_STACK_VALUES_READ(X86_SIM_L_STACK_INDEX({offset}), X86_WIDTH_64);']
+    if allocated:
+        cell = (offset + stack_bytes) // 8
+        # Tag bits are simulator bookkeeping. No store separates these reads;
+        # sample the one cell once and retain the original full-width filter.
+        saved_read = [
+            '\t\tstruct x86_sim_stack_value __x86_fixed_saved = {0};',
+            f'\t\t__u8 __x86_fixed_tag = X86_SIM_L_SV_TAG_GET({cell});',
+            '\t\tif (__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) {',
+            '\t\t\t__x86_fixed_saved.tag = __x86_fixed_tag;',
+            f'\t\t\t__x86_fixed_saved.pointer = X86_SIM_L_SV_PTR({cell});',
+            '\t\t}']
+    # Exact reaching full-width native stores can prove a pointer cell.
+    # Select its existing saved-pointer arm without introducing a scalar join.
+    cell_tags = [dict(getattr(state, 'cell_tags', ())).get(offset) for state in states]
+    pointer_tags = {64: 6}
+    if allocated and cell_tags[0] in pointer_tags and all(tag == cell_tags[0] for tag in cell_tags):
+        tag = pointer_tags[cell_tags[0]]
+        lines.extend([f'x86_l_{insn.addr:x}:',
+            f'\t/* 0x{insn.addr:x}: {isa.c_comment(insn.raw)} */',
+            '\t{',
+            f'\t\t__u64 __x86_fixed_value = X86_SIM_L_STACK_READ({offset}, X86_WIDTH_64);',
+            f'\t\tX86_SIM_L_WRITE_REG_PTR_TAG({dst[0]}, X86_SIM_L_SV_PTR({cell}), {tag}U);',
+            '\t}'])
+        return True
+    lines.extend([f'x86_l_{insn.addr:x}:',
+        f'\t/* 0x{insn.addr:x}: {isa.c_comment(insn.raw)} */',
+        '\t{',
+        f'\t\t__u64 __x86_fixed_value = X86_SIM_L_STACK_READ({offset}, X86_WIDTH_64);',
+        *saved_read,
+        '\t\tX86_SIM_L_SAVED_NARROW_INTO(__x86_fixed_value, __x86_fixed_saved, X86_OP_MOV_LOAD, X86_WIDTH_64);',
+        *([ '\t\tif (__x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR)',
+            f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({dst[0]}, (__u64)(long)__x86_fixed_saved.pointer, X86_WIDTH_32);',
+            '\t\telse'] if scalar_low_word else []),
+        '\t\tif (__x86_fixed_saved.tag != X86_SIM_TAG_SCALAR)',
+        f'\t\t\tX86_SIM_L_WRITE_REG_PTR_TAG({dst[0]}, __x86_fixed_saved.pointer, __x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_fixed_saved.tag);',
+        '\t\telse',
+        f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({dst[0]}, __x86_fixed_value, X86_WIDTH_{32 if scalar_low_word else 64});',
+        '\t}'])
+    return True
+
+
 def x86_address_provenance_declarations():
     """Pass 2: a scale-one index can supply the effective address's pointer."""
     return [
@@ -400,7 +518,7 @@ def x86_address_provenance_declarations():
     ]
 
 
-def fault_recovered_load(insn, indent, *, isa):
+def fault_recovered_load(insn, indent, *, isa, scalar_only=False):
     """Render the existing x86 native-link recovery entry from decoded P facts.
 
     The ISA adapter supplies register lanes and addressing expressions. The
@@ -415,11 +533,28 @@ def fault_recovered_load(insn, indent, *, isa):
         dst, width, shift = isa.reg_info(insn.operands[0])
         memory = insn.operands[1]
         signed = int(insn.mnemonic in {"movsx", "movsxd"})
-        return (f"{indent}if (!x86_sim_inline_fault_load(&__x86_inline_bindings, "
-                     f"{dst}, {isa.mem_base_reg(memory)}, {isa.WIDTH_CONST[isa.operand_width(memory)]}, "
-                     f"{isa.WIDTH_CONST[width]}, {shift}, {signed}, {isa.mem_aux(memory)}, "
-                     f"x86_simm({isa.c_u64(isa.mem_disp(memory))}))) {{")
+        name = 'x86_sim_inline_scalar_fault_load' if scalar_only else 'x86_sim_inline_fault_load'
+        expression = (f"{name}(&__x86_inline_bindings, "
+                      f"{dst}, {isa.mem_base_reg(memory)}, {isa.WIDTH_CONST[isa.operand_width(memory)]}, "
+                      f"{isa.WIDTH_CONST[width]}, {shift}, {signed}, {isa.mem_aux(memory)}, "
+                      f"x86_simm({isa.c_u64(isa.mem_disp(memory))}))")
+        return f"{indent}{expression};" if scalar_only else f"{indent}if (!{expression}) {{"
+
     return None
+
+
+def scalar_recovered_load(insn, states, *, isa, scalar_tag):
+    """Select the existing recovered scalar read on unanimous native tags."""
+    if not states or insn.reloc_symbol or len(insn.operands) != 2 or not isa.is_mem(insn.operands[1]):
+        return None
+    base = isa.mem_base_reg(insn.operands[1])
+    regs = tuple(dict.fromkeys(r[0] for r in isa.REGS.values()))
+    if base == 'X86_RSP' or base not in regs:
+        return None
+    n = regs.index(base)
+    if any(not s.tags or s.tags[n] != scalar_tag for s in states):
+        return None
+    return fault_recovered_load(insn, '\t', isa=isa, scalar_only=True)
 
 
 def memory_access_typing(frontend, lowered, run, *, arch, bounds_compiler=None):
@@ -813,10 +948,15 @@ def narrow_scalar_storage(document):
     """
     head, body = document.split('body:             |', 1)
     scalar_stores = local_u32_stores(body)
+    from scalar_payload_layout import low_byte_discriminator_loads
+    protected_loads = low_byte_discriminator_loads(body, machine_blocks, register_effects)
+    protected = {int(re.search(r'%stack\.(\d+)', line)[1])
+                 for position, line in enumerate(body.splitlines())
+                 if position in protected_loads}
     slots = {int(i) for i in re.findall(
         r'  - \{ id: (\d+),[^\n]*type: spill-slot,[^\n]*size: 8, alignment: 8,', head)}
     narrowed = []
-    for slot in sorted(slots):
+    for slot in sorted(slots - protected):
         declaration = r'^  - \{ id: '+str(slot)+r','
         if len(re.findall(declaration, head, re.M)) != 1:
             continue
@@ -1054,6 +1194,25 @@ def reuse_frame_storage(document):
         color=0
         while color in unavailable:color+=1
         colors[i]=color
+    # Saturation ordering can reuse more cells than the static degree order.
+    # Keep the same conflict graph and choose the smaller byte allocation.
+    candidate={}
+    pending=set(range(len(slots)))
+    saturation=[set() for _ in slots]
+    while pending:
+        i=max(pending,key=lambda j:(len(saturation[j]),neighbors[j].bit_count(),-j))
+        color=0
+        while color in saturation[i]:color+=1
+        candidate[i]=color
+        pending.remove(i)
+        for j in pending:
+            if neighbors[i] & (1<<j):saturation[j].add(color)
+    def storage_bytes(assignment):
+        widths={}
+        for i,color in assignment.items():
+            widths[color]=max(widths.get(color,0),sizes[slots[i]])
+        return sum(widths.values())
+    if storage_bytes(candidate)<storage_bytes(colors):colors=candidate
     representatives={};mapping={}
     for i in sorted(range(len(slots)), key=lambda i:-sizes[slots[i]]):
         slot=slots[i];mapping[slot]=representatives.setdefault(colors[i],slot)
@@ -1142,6 +1301,274 @@ def automatic(path, normalizations=None):
     return '\n---\n'.join(documents), records
 
 
+def rematerialize_frame_constants(document):
+    """Recompute immutable reaching values and remove unused private stores."""
+    head, body = document.split('body:             |', 1)
+    blocks = machine_blocks(body)
+    declared = set(map(int, re.findall(
+        r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: 8, alignment: 8,', head, re.M)))
+    load = re.compile(r'\s*(?:dead )?\$r(\d+) = LDD %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+    store = re.compile(r'\s*STD (?:killed )?\$r(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+    immediate = re.compile(r'\s*STD_imm (-?\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+    refs = {}
+    for n, block in blocks.items():
+        for i, line in enumerate(block['lines']):
+            for slot in map(int, re.findall(r'%stack\.(\d+)', line)):
+                refs.setdefault(slot, []).append((n, i, line))
+    eligible = {s for s in declared & refs.keys() if all(
+        not re.search(r'\b(?:volatile|atomic|undef)\b', text) and
+        (load.fullmatch(text) or store.fullmatch(text) or immediate.fullmatch(text))
+        for _, _, text in refs[s])}
+    if not eligible:
+        return document, []
+    parents = {n: set() for n in blocks}
+    events = {n: [] for n in blocks}
+    for n, block in blocks.items():
+        for target in block['successors']:
+            parents[target].add(n)
+    memo = {}
+
+    def definition(key):
+        n, end, reg = key
+        for i in range(end - 1, -1, -1):
+            text = blocks[n]['lines'][i]
+            if reg not in register_effects(text)[1]:
+                continue
+            constant = re.fullmatch(r'\s*\$r\d+ = (LD_imm64|MOV_ri) (@[A-Za-z_.$][A-Za-z_.$0-9]*|-?\d+)(?:, debug-location !\d+)?', text)
+            constant32 = re.fullmatch(r'\s*\$w(\d+) = MOV_ri_32 (-?\d+)(?:, implicit-def \$r\1)?(?:, debug-location !\d+)?', text)
+            copy = re.fullmatch(r'\s*\$r\d+ = (?:COPY|MOV_rr) (?:killed )?\$r(\d+)(?:, debug-location !\d+)?', text)
+            add = re.fullmatch(r'\s*\$r\d+ = ADD_ri (?:killed )?\$r(\d+), (-?\d+)(?:, debug-location !\d+)?', text)
+            if constant:
+                return (constant[1], constant[2], ()), (), None
+            if constant32:
+                value = int(constant32[2]) & 0xffffffff
+                return ('MOV_ri' if value < (1 << 31) else 'LD_imm64', str(value), ()), (), None
+            if copy or add:
+                match = copy or add
+                return None, ((n, i, int(match[1])),), int(add[2]) if add else None
+            return None, (), None
+        dependencies = tuple((parent, len(blocks[parent]['lines']), reg)
+                             for parent in parents[n]) if n != next(iter(blocks)) else ()
+        return None, dependencies, None
+
+    def trace(n, end, reg):
+        # Walk reaching definitions explicitly: large CFGs exceed Python's
+        # call-stack depth. A cyclic dependency remains unknown, as before.
+        root = n, end, reg
+        pending = [(root, None, None, None)]
+        active = set()
+        while pending:
+            key, dependencies, values, addition = pending[-1]
+            if dependencies is None:
+                if key in memo:
+                    pending.pop()
+                    continue
+                value, dependencies, addition = definition(key)
+                if not dependencies:
+                    memo[key] = value
+                    pending.pop()
+                    continue
+                active.add(key)
+                values = []
+                pending[-1] = key, dependencies, values, addition
+            if len(values) < len(dependencies):
+                child = dependencies[len(values)]
+                if child in active:
+                    values.append(None)
+                elif child in memo:
+                    values.append(memo[child])
+                else:
+                    pending.append((child, None, None, None))
+                continue
+            value = values[0] if values[0] is not None and all(v == values[0] for v in values) else None
+            if value is not None and addition is not None:
+                value = value[0], value[1], value[2] + (addition,)
+            memo[key] = value
+            active.remove(key)
+            pending.pop()
+        return memo[root]
+
+    for n, block in blocks.items():
+        for i, text in enumerate(block['lines']):
+            ld, st, imm = load.fullmatch(text), store.fullmatch(text), immediate.fullmatch(text)
+            if ld and int(ld[2]) in eligible:
+                events[n].append((i, int(ld[2]), False, None))
+            elif st and int(st[2]) in eligible:
+                events[n].append((i, int(st[2]), True, trace(n, i, int(st[1]))))
+            elif imm and int(imm[2]) in eligible:
+                value = int(imm[1])
+                expression = ('MOV_ri', str(value), ()) if -(1 << 31) <= value < (1 << 31) else None
+                events[n].append((i, int(imm[2]), True, expression))
+    entry = next(iter(blocks))
+    outgoing = {n: {} for n in blocks}
+    incoming = {n: {} for n in blocks}
+    queue, queued = deque(blocks), set(blocks)
+    while queue:
+        n = queue.popleft(); queued.remove(n)
+        predecessors = list(parents[n])
+        state = dict(outgoing[predecessors[0]]) if predecessors and n != entry else {}
+        for parent in predecessors[1:]:
+            state = {s: e for s, e in state.items() if outgoing[parent].get(s) == e}
+        incoming[n] = dict(state)
+        for _, slot, writing, expression in events[n]:
+            if writing:
+                state.pop(slot, None)
+                if expression is not None:
+                    state[slot] = expression
+        if state != outgoing[n]:
+            outgoing[n] = state
+            for target in blocks[n]['successors']:
+                if target not in queued:
+                    queue.append(target); queued.add(target)
+    replacements, changes = {}, []
+    remaining = {n: [] for n in blocks}
+    for n in blocks:
+        state = dict(incoming[n])
+        for i, slot, writing, expression in events[n]:
+            if writing:
+                state.pop(slot, None)
+                if expression is not None:
+                    state[slot] = expression
+            elif slot in state:
+                opcode, value, offsets = state[slot]
+                text = blocks[n]['lines'][i]
+                reg = load.fullmatch(text)[1]
+                debug = re.search(r', debug-location !\d+', text)
+                suffix = debug[0] if debug else ''
+                lines = [f'    $r{reg} = {opcode} {value}{suffix}']
+                lines.extend(f'    $r{reg} = ADD_ri $r{reg}, {offset}{suffix}' for offset in offsets)
+                replacements[n, i] = '\n'.join(lines)
+                changes.append(dict(slot=slot, block=n, instruction=i, opcode=opcode, value=value, offsets=offsets))
+                continue
+            remaining[n].append((i, slot, writing))
+    bits = {s: 1 << i for i, s in enumerate(sorted(eligible))}
+    uses, kills = {}, {}
+    for n in blocks:
+        read = written = 0
+        for _, slot, writing in remaining[n]:
+            if writing:
+                written |= bits[slot]
+            else:
+                read |= bits[slot] & ~written
+        uses[n], kills[n] = read, written
+    before, after = dict.fromkeys(blocks, 0), dict.fromkeys(blocks, 0)
+    queue, queued = deque(blocks), set(blocks)
+    while queue:
+        n = queue.popleft(); queued.remove(n)
+        after[n] = 0
+        for target in blocks[n]['successors']:
+            after[n] |= before[target]
+        value = uses[n] | (after[n] & ~kills[n])
+        if value != before[n]:
+            before[n] = value
+            for parent in parents[n] - queued:
+                queue.append(parent); queued.add(parent)
+    removed = 0
+    for n in blocks:
+        live = after[n]
+        for i, slot, writing in reversed(remaining[n]):
+            if writing:
+                if not live & bits[slot]:
+                    replacements[n, i] = ''; removed += 1
+                    changes.append(dict(kind='dead_store', slot=slot, block=n, instruction=i))
+                live &= ~bits[slot]
+            else:
+                live |= bits[slot]
+    if not changes:
+        return document, []
+    for (n, i), text in replacements.items():
+        blocks[n]['lines'][i] = text
+    body = '\n'.join(block['label'] + '\n' + '\n'.join(block['lines']) for block in blocks.values())
+    for slot in eligible:
+        if not re.search(r'%stack\.' + str(slot) + r'(?!\d)', body):
+            head = re.sub(r'^  - \{ id: ' + str(slot) + r',.*?\}\n', '', head, flags=re.M | re.S)
+    return head + 'body:             |\n' + body + '\n', changes
+
+
+def rematerialize_fixed_frame_values(document):
+    """Rebuild identical immutable definitions of a private spill at its uses."""
+    head, body = document.split('body:             |', 1)
+    blocks = machine_blocks(body)
+    eligible = set(map(int, re.findall(
+        r"^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: 8, alignment: 8,", head, re.M)))
+    refs = {}
+    for number, block in blocks.items():
+        for index, line in enumerate(block['lines']):
+            for slot in map(int, re.findall(r'%stack\.(\d+)', line)):
+                refs.setdefault(slot, []).append((number, index, line))
+    load = re.compile(r'\s*(?:dead )?\$r(\d+) = LDD %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+    store = re.compile(r'\s*STD (?:killed )?\$r(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+    replacements, removed, changes = {}, set(), []
+    for slot, accesses in refs.items():
+        if slot not in eligible or any("volatile" in l for _, _, l in accesses):
+            continue
+        stores = [(n, i, l) for n, i, l in accesses if store.fullmatch(l)]
+        loads = [(n, i, l) for n, i, l in accesses if load.fullmatch(l)]
+        if not stores or not loads or len(stores) + len(loads) != len(accesses):
+            continue
+        expressions = []
+        for number, index, text in stores:
+            reg = int(store.fullmatch(text)[1])
+            additions = []
+            expression = None
+            for line in reversed(blocks[number]['lines'][:index]):
+                if line.strip().startswith(('liveins:', 'successors:', 'DBG_')):
+                    continue
+                if reg not in register_effects(line)[1]:
+                    continue
+                add = re.fullmatch(r'\s*\$r(\d+) = ADD_ri (?:killed )?\$r(\d+), (-?\d+)(?:, debug-location !\d+)?', line)
+                copy = re.fullmatch(r'\s*\$r(\d+) = (?:COPY|MOV_rr) (?:killed )?\$r(\d+)(?:, debug-location !\d+)?', line)
+                constant = re.fullmatch(r'\s*\$r\d+ = (LD_imm64|MOV_ri) (@[A-Za-z_.$][A-Za-z_.$0-9]*|-?\d+)(?:, debug-location !\d+)?', line)
+                if add:
+                    additions.append(int(add[3])); reg = int(add[2])
+                elif copy:
+                    reg = int(copy[2])
+                else:
+                    if constant:
+                        expression = constant[1], constant[2], list(reversed(additions))
+                    break
+            expressions.append(expression)
+        expression = expressions[0]
+        if expression is None or any(other != expression for other in expressions):
+            continue
+        # A load is eligible only if every entry path has executed the store.
+        pending, seen, valid = [next(iter(blocks))], set(), True
+        reloads = {(n, i) for n, i, _ in loads}
+        definitions = {(n, i) for n, i, _ in stores}
+        while pending and valid:
+            n = pending.pop()
+            if n in seen:
+                continue
+            seen.add(n)
+            for i, line in enumerate(blocks[n]['lines']):
+                if (n, i) in reloads:
+                    valid = False; break
+                if (n, i) in definitions:
+                    break
+            else:
+                pending.extend(blocks[n]['successors'])
+        if not valid:
+            continue
+        opcode, value, offsets = expression
+        for n, i, line in loads:
+            reg = load.fullmatch(line)[1]
+            lines = [f'    $r{reg} = {opcode} {value}']
+            lines.extend(f'    $r{reg} = ADD_ri $r{reg}, {offset}' for offset in offsets)
+            replacements[n, i] = '\n'.join(lines)
+        removed.update(definitions)
+        changes.append(dict(slot=slot, opcode=opcode, value=value, offsets=offsets, loads=len(loads), stores=len(stores)))
+    for n, block in blocks.items():
+        for i, line in enumerate(block['lines']):
+            if (n, i) in removed:
+                block['lines'][i] = ''
+            elif (n, i) in replacements:
+                block['lines'][i] = replacements[n, i]
+    for change in changes:
+        head = re.sub(r'^  - \{ id: ' + str(change['slot']) + r',.*?\}\n', '', head, flags=re.M | re.S)
+    body = '\n'.join(block['label'] + '\n' + '\n'.join(block['lines']) for block in blocks.values())
+    return head + 'body:             |\n' + body + '\n', changes
+
+
 def rematerialize_frame_values(document):
     """Rebuild a private spill from an unchanged frame root and an immediate."""
     head, body = document.split('body:             |', 1)
@@ -1155,17 +1582,18 @@ def rematerialize_frame_values(document):
             for slot in map(int, re.findall(r'%stack\.(\d+)', line)):
                 refs.setdefault(slot, []).append((n, i, line))
     direct = re.compile(r'\s*(?:(?:dead )?\$[rw]\d+ = LD[DWHB]\w* |ST\w+ (?:killed )?(?:\$[rw]\d+|-?\d+), )%stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
-    private = {s for s, uses in refs.items() if all(direct.fullmatch(l) for _, _, l in uses)}
+    private = {s for s, uses in refs.items() if all(
+        direct.fullmatch(l) and not re.search(r'\b(?:volatile|atomic|undef)\b', l)
+        for _, _, l in uses)}
     load = re.compile(r'\s*(?:dead )?\$r(\d+) = LDD %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
     store = re.compile(r'\s*STD (?:killed )?\$r(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
 
-    def trace(n, end, reg, seen):
-        key = n, end, reg
-        if key in seen:
-            return None
-        seen = seen | {key}
+    memo = {}
+    entry = next(iter(blocks))
+
+    def definition(key):
+        n, end, reg = key
         writes = set()
-        result = None
         for i in range(end - 1, -1, -1):
             line = blocks[n]['lines'][i]
             if line.lstrip().startswith('ST'):
@@ -1176,29 +1604,63 @@ def rematerialize_frame_values(document):
             copy = re.match(r'\s*\$([rw])(\d+) = (?:COPY|MOV_rr) (?:killed )?\$([rw])(\d+)\b', line)
             add = re.fullmatch(r'\s*\$([rw])(\d+) = ADD_ri(_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:, debug-location !\d+)?', line)
             if match and int(match[2]) in private:
-                result = int(match[2]), 0, 64
-            elif copy:
-                result = trace(n, i, int(copy[4]), seen)
-                if result and (copy[1] == 'w' or copy[3] == 'w'):
-                    result = *result[:2], 32
-            elif add:
-                result = trace(n, i, int(add[4]), seen)
-                if result and (add[3] or result[2] == 64):
-                    root, offset, bits = result
-                    result = root, offset + int(add[5]), 32 if add[3] else bits
+                return (int(match[2]), 0, 64), (), None, writes
+            if copy:
+                operation = ('truncate',) if copy[1] == 'w' or copy[3] == 'w' else None
+                return None, ((n, i, int(copy[4])),), operation, writes
+            if add:
+                return None, ((n, i, int(add[4])),), ('add', int(add[5]), bool(add[3])), writes
+            if ('INLINEASM &"$0 = $0"' in line and
+                    register_effects(line)[1] == {reg}):
+                operation = ('word_identity',) if 'regdef:GPR32' in line else None
+                return None, ((n, i, reg),), operation, writes
+            return None, (), None, writes
+        dependencies = tuple((parent, len(blocks[parent]['lines']), reg)
+                             for parent in sorted(parents[n])) if n != entry else ()
+        return None, dependencies, None, writes
+
+    def trace(n, end, reg, _seen):
+        root = n, end, reg
+        pending = [(root, None, None, None, None)]
+        active = set()
+        while pending:
+            key, dependencies, values, operation, writes = pending[-1]
+            if dependencies is None:
+                if key in memo:
+                    pending.pop()
+                    continue
+                value, dependencies, operation, writes = definition(key)
+                if not dependencies:
+                    memo[key] = value if value and value[0] not in writes else None
+                    pending.pop()
+                    continue
+                active.add(key)
+                values = []
+                pending[-1] = key, dependencies, values, operation, writes
+            if len(values) < len(dependencies):
+                child = dependencies[len(values)]
+                if child in active:
+                    values.append(None)
+                elif child in memo:
+                    values.append(memo[child])
                 else:
-                    result = None
-            elif ('INLINEASM &"$0 = $0"' in line and
-                  register_effects(line)[1] == {reg}):
-                result = trace(n, i, reg, seen)
-                if result and 'regdef:GPR32' in line and result[2] != 32:
-                    result = None
-            break
-        else:
-            if len(parents[n]) == 1:
-                parent = next(iter(parents[n]))
-                result = trace(parent, len(blocks[parent]['lines']), reg, seen)
-        return result if result and result[0] not in writes else None
+                    pending.append((child, None, None, None, None))
+                continue
+            value = values[0] if values[0] is not None and all(v == values[0] for v in values) else None
+            if value and operation:
+                if operation[0] == 'truncate':
+                    value = *value[:2], 32
+                elif operation[0] == 'word_identity':
+                    if value[2] != 32:
+                        value = None
+                elif operation[0] == 'add':
+                    slot, offset, bits = value
+                    value = ((slot, offset + operation[1], 32 if operation[2] else bits)
+                             if operation[2] or bits == 64 else None)
+            memo[key] = value if value and value[0] not in writes else None
+            active.remove(key)
+            pending.pop()
+        return memo[root]
 
     changes, replacements, removed = [], {}, set()
     for slot in sorted(private):
@@ -1280,7 +1742,35 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
     changes = []
     if arch == 'x86':
         shaped = source.with_suffix('.packed.mir')
+        from scalar_payload_layout import layout_scalar_payloads
+        documents, payloads = layout_scalar_payloads(
+            before.read_text().split('\n---\n'), machine_blocks, register_effects)
+        if payloads:
+            before.write_text('\n---\n'.join(documents))
+            changes.append(dict(scalar_payload_layout=payloads))
         run([sys.executable, ROOT / 'kprog/verifier_shaping.py', before, shaped])
+        documents = shaped.read_text().split('\n---\n')
+        for index, document in enumerate(documents):
+            if 'body:             |' not in document:
+                continue
+            documents[index], fixed = rematerialize_fixed_frame_values(document)
+            if fixed:
+                changes.append(dict(document=index, fixed_frame_values=fixed))
+            from paired_scalar_reloads import recover_paired_scalar_reloads
+            documents[index], paired = recover_paired_scalar_reloads(
+                documents[index], machine_blocks, module_documents=documents)
+            if paired:
+                changes.append(dict(document=index, paired_scalar_reloads=paired))
+            documents[index], rematerialized = rematerialize_frame_values(documents[index])
+            if rematerialized:
+                changes.append(dict(document=index, rematerialized_frame_cells=rematerialized))
+            documents[index], constants = rematerialize_frame_constants(documents[index])
+            if constants:
+                changes.append(dict(document=index, rematerialized_frame_constants=constants))
+            documents[index], reused = reuse_frame_storage(documents[index])
+            if reused:
+                changes.append(dict(document=index, reused_frame_cells=reused))
+        shaped.write_text('\n---\n'.join(documents))
         backend = ['-O1']
     else:
         shaped = source.with_suffix('.ordered.mir')
@@ -1543,7 +2033,8 @@ def x86_affine_ranges(text, bodies, *, isa):
             ])
             text = re.sub(pattern, lambda match: replacement, text)
 
-    return text
+    from x86_word_copy import lower_word_copies
+    return lower_word_copies(text, bodies, isa=isa, incoming=incoming)
 
 
 def arm64_stack_aliases_excluded(all_insns, targets_by_addr, *, isa):
@@ -3482,8 +3973,10 @@ def append_x86_scalar_copy(lines, copy, *, isa, dead_flags=(False, False)):
     branch = window[1]
     limit = f'{bound}ULL' if isinstance(bound, int) else f'X86_SIM_L_READ_REG({bound})'
     left, right = ('__x86_count', limit) if isinstance(bound, int) else (limit, '__x86_count')
-    lines.extend(['	{', '		int __x86_copy_handled;', '		__u64 __x86_copy_result;',
+    lines.extend(['	{', '		int __x86_copy_handled;', '		__u64 __x86_copy_result = 0;',
         f'		X86_SIM_L_COPY_SCALAR8_INTO(__x86_copy_handled, __x86_copy_result, {limit}, {source}, {dest});',
+        # Keep the unhandled result live across a private handled-storage join.
+        '\t\tasm volatile("" : "+r"(__x86_copy_result));',
         '		if (__x86_copy_handled) {',
         '			__u64 __x86_count = (__x86_copy_result >> 8) & 4095ULL;',
         '			__u64 __x86_byte = __x86_copy_result & 255ULL;',
@@ -3751,6 +4244,22 @@ def x86_copy_iterator_bound(insns, index, back, *, isa, targets, bound_at, guard
     return None
 
 
+def x86_bounded_request_cells(word, request, maximum):
+    """Keep a proven nonzero native request in two byte cells."""
+    if maximum is None or maximum >= 65536:
+        return []
+    mask = (1 << maximum.bit_length()) - 1
+    return [
+        '\t\tvolatile __u8 __x86_request_bytes[2];',
+        f'\t\t__x86_request_bytes[0] = (__u8)({word} - 1U);',
+        f'\t\t__x86_request_bytes[1] = (__u8)(({word} - 1U) >> 8);',
+        # Bias the representation at the existing nonzero guard. Restoring
+        # the bias gives the reconstructed request a positive lower bound.
+        f'\t\t{word} = (((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & {mask}U) + 1U;',
+        f'\t\tX86_SIM_L_WRITE_REG_WIDTH({request}, {word}, X86_WIDTH_32);',
+    ]
+
+
 def x86_countdown_branches(insns, *, isa, incoming=()):
     """Pass 4: expose countdown values and zero-based byte-copy bounds."""
     targets = set(incoming)
@@ -3860,7 +4369,8 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
             branches[address] = '\n'.join([
                 '	{',
                 f'		__u32 {word} = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG({request}));',
-                f'		if ({word} == 0) goto x86_l_{zero_target:x};'])
+                f'		if ({word} == 0) goto x86_l_{zero_target:x};',
+                *x86_bounded_request_cells(word, request, iterator_bound + 1)])
             branches[limit.addr] = '\n'.join([
                 f'		X86_SIM_L_WRITE_REG_WIDTH({bound[0]}, (__u32)({word} - 1U), X86_WIDTH_32);',
                 '	}'])
@@ -3879,6 +4389,15 @@ def x86_countdown_branches(insns, *, isa, incoming=()):
             f'\t\t\t__u64 __x86_copy_result = {copy_function}(X86_SIM_L_READ_REG_PTR({destination[0]}), '
             f'X86_SIM_L_READ_REG({source[0]}), (__u32)X86_SIM_L_READ_REG({bound[0]}));',
             f'\t\t\t__u64 __x86_copy_count = (__u32)(__x86_copy_result >> 8)' + (f' & {(1 << iterator_bound.bit_length()) - 1}ULL;' if iterator_bound is not None else ';'),
+            # Serialize the proven bounded count once before publishing its
+            # native aliases. Byte cells keep equal count values in one scalar
+            # representation across the helper's exit paths. The original
+            # zero-count branch still preserves the native next register.
+            *([ '\t\t\tvolatile __u8 __x86_count_bytes[2];',
+                '\t\t\t__x86_count_bytes[0] = (__u8)__x86_copy_count;',
+                '\t\t\t__x86_count_bytes[1] = (__u8)(__x86_copy_count >> 8);',
+                f'\t\t\t__x86_copy_count = ((__u32)__x86_count_bytes[0] | ((__u32)__x86_count_bytes[1] << 8)) & {(1 << iterator_bound.bit_length()) - 1}U;',
+              ] if iterator_bound is not None and iterator_bound < 65536 else []),
             '\t\t\t__u64 __x86_copy_byte = __x86_copy_result & 255U;',
             f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({counter[0]}, __x86_copy_count, X86_WIDTH_64);',
             '\t\t\tif (__x86_copy_count) {',
