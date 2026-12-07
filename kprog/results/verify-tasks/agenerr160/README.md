@@ -12,6 +12,6 @@ Prior B at f32a8cd8d1 remains refused at B41179 / P0x3780 after 16,777,217 proce
 Counts before -> currently recorded after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. No other application was generated or loaded.
 
 Pipeline stage: generation. Source and verification-tool commit: b34d05a420b5233515d7fe0bbb2236f8a7f9e05c.
-Generation is detached. Generator PID 1434916; HTTP transfer server PID 1434915; collector/dispatch PID 1435389. Raw output: /workspaces/kprog-raw/agenerr160/. Generation began about 10:41Z; estimated generation/load completion about 10:56Z, based on the previous 697-second generation. The session ends under the no-wait rule.
+Generation is detached. Generator PID 1434916; HTTP transfer server PID 1434915; collector/dispatch PID 1436128. Raw output: /workspaces/kprog-raw/agenerr160/. Generation began about 10:41Z; estimated generation/load completion about 10:56Z, based on the previous 697-second generation. The session ends under the no-wait rule.
 
 NEXT: the detached resume.py finishes generation, dispatch.py compares using bsame.py and claims using vindex.py, and loads only a changed B with a newly reserved claim. It collects and indexes that single result, lands the worktree on named acceptance, otherwise saves and drops it, stops its server, and updates this receipt. Read pipeline-state.json, records.json and verdict-summary.txt after completion; if pipeline-error, resume only the missing step, preserving existing claims and verdicts. No external blocker is established.
