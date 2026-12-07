@@ -9,9 +9,14 @@ The previous rotating capture covers only 823,469 final visits (4.908%). This ta
 
 Local validation: both C inputs compile; synthetic instruction visits include B3 and B35737 with exact counts and sequence bounds. The three transfer inputs returned HTTP 200 at Workspace address 10.42.1.20:20330. Spark guest memory is 16 GiB, outside the generation-only 6 GiB limit. No timing run.
 
-Status at 2026-12-07T00:52:32.900710+00:00: Diagnostic running on Spark; collection pending.
+Status at 2026-12-07T00:52:43.104679+00:00: Complete whole-run counters collected.
 Relay: out=2080821, rc=0.
-Workspace PIDs: {"server": {"pid": "784918", "process_present": true}, "collector": {"pid": "790103", "process_present": true}}. Remote worker PID/log: /home/yunwei37/kprog-verify/agenerr130/worker.pid and worker.log. Expected remote completion: 5-15 minutes after relay pickup, with a 600-second guest bound. Archive: /workspaces/kprog-raw/agenerr130/agenerr130-diagnostic-result.tar.gz. The collector analyzes and commits the arriving result and stops only this task's transfer server after collection.
+Workspace PIDs: {"server": {"pid": "784918", "process_present": false}, "collector": {"pid": "790103", "process_present": true}}. Remote worker PID/log: /home/yunwei37/kprog-verify/agenerr130/worker.pid and worker.log. Expected remote completion: 5-15 minutes after relay pickup, with a 600-second guest bound. Archive: /workspaces/kprog-raw/agenerr130/agenerr130-diagnostic-result.tar.gz. The collector analyzes and commits the arriving result and stops only this task's transfer server after collection.
 
-Exact next step: Once the existing relay request is picked up, collect its single diagnostic archive; run analyze.py once and inspect full_run_coverage_validated plus the three largest top_regions. Do not submit another diagnostic or reload this retained B for a verdict. The background collector performs this analysis and updates this receipt when the archive arrives. If the deadline has expired, retrieve the already-started worker outputs from Spark and run the prepared analysis without repeating the diagnostic. Then use those measured contributors for a semantics-preserving lowering change in one fresh current-master task worktree restoring the 8223ea2e2d prerequisites, generate only post-xKDiTz, bsame/claim/load/add each different B once and land only a named gain.
-Blocker: awaiting relay pickup or the running diagnostic output; the whole-run ranking is not yet available.
+Three largest whole-run P regions:
+0x3a94: 981850 visits (5.852%); leading B sites [(34484, 5649), (34485, 5649), (34486, 5649)].
+0x2d44: 937999 visits (5.591%); leading B sites [(19686, 34544), (19687, 34544), (19688, 34544)].
+0x3a80: 830672 visits (4.951%); leading B sites [(33286, 5380), (33287, 5380), (33288, 5380)].
+
+Exact next step: In one current-master task worktree, restore the saved 8223ea2e2d prerequisites while retaining subsequent master changes, inspect the three measured regions in instruction-evidence.json and change their common largest lowering contributor together. Preserve source semantics and the <=512-byte frame. Generate only post-xKDiTz, compare against the retained B using bsame.py, then claim/load/add each different B once in a 16 GiB guest. Land only a named gain. No measured compiler candidate has yet been selected.
+Blocker: compiler follow-up remains.
