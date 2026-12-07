@@ -1,0 +1,15 @@
+atetframe256: whole-run capture of post-BZEDvA at 4778e5856e
+
+The predecessor complete.json was read once: saved-and-dropped, accepted false. Candidate source 4778e5856e60d204b7dc10378210895057f62e27 remains unlanded. Its B is different from the prior retained B, and its one indexed ordinary load refused at B88054 after 16,777,217 processed instructions, with a 472-byte frame. The previous frame was 584 bytes. The verification source is c65d03ba6587a59916d4e33853e8757c12664b10; B sha256 is 05b1fb017e521d607d8d101447f6eb1c7ffae01247a69c0a03c540ae7628558e. No ordinary load, claim, generation or production change was made by this continuation. Prior verdicts stay recorded with their B.
+
+The assigned processing-limit branch uses one diagnostic on the retained B, in a 16 GiB Spark KVM guest, with direct do_check+0xa4 instruction counters and a rotating 1 GiB state log. Instruction counts and incoming states have separate coverage descriptions. The kernel, checker and B identities are checked before capture. The transfer server first encountered an occupied port; the first relay request ended at HTTP 404 before any diagnostic. The corrected request uses a verified free port.
+
+Local checks: both observer C files compiled; diagnostic and analysis Python compiled; guest shell syntax and HTTP downloads passed. Source mapping renders candidate dependencies in the task worktree, then compares BTF row text: 8,400 nonzero rows match; two differing rows retain their BTF text and have no assigned native operation; 139 line-zero records have no native operation. The map covers 245,045 instruction slots. Terminal B88054 maps to P0x1844, str w22, [sp, #12]. The task worktree was saved and dropped after mapping; no production commit was selected.
+
+Named counts before -> after: Tetragon 0/1 -> 0/1. BCC, Cilium, Katran, OTel and Tracee each 0/0 -> 0/0. Full application totals remain with the coordinator census.
+
+Diagnostic capture requested; acknowledgment and output paths are recorded in handoff-state.json. Transfer server PID 1037340 on 10.42.1.20:38471; finite collector PID 1039700. Remote worker PID is written to spark-relay/res/atetframe256-2.out and /home/yunwei37/kprog-verify/atetframe256/worker.pid. Remote guest.pid and worker.log are in that directory. Expected archive /workspaces/kprog-raw/atetframe256/atetframe256-diagnostic-result.tar.gz, about 5-15 minutes after launch. The collector analyzes one completed archive, commits the terminal receipt and stops its own server.
+
+Exact next step: Read collector.done and instruction-evidence.json once the diagnostic archive exists. Recover that archive only if upload failed. Analyze top_regions and terminal_sites to select the next differing live value; preserve the indexed refusal and do not repeat either ordinary load or diagnostic. When outputs remain incomplete, continue only the missing collection/analysis step.
+
+Blocker: named request remains refused at the processing limit; no landed acceptance. No timing or paper work.
