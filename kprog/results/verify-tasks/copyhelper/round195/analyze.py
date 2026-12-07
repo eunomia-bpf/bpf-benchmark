@@ -1,9 +1,10 @@
+import gzip
 from pathlib import Path
 import collections,re,json
 r=Path('/workspaces/kprog-raw/copyhelper195');p=r/'diagnostic/full-state.log'
 definitions=collections.defaultdict(collections.Counter);last={};counts=collections.Counter();forms=collections.defaultdict(collections.Counter);rawforms=collections.defaultdict(collections.Counter); visits=[]
 pat=re.compile(r'^(\d+): \('); tok=re.compile(r'(R\d+(?:_w)?|fp-\d+(?:_w)?)='); ids=re.compile(r'id=\d+')
-with p.open(errors='replace') as f:
+with (p.open(errors='replace') if p.exists() else gzip.open(str(p)+'.gz','rt',errors='replace')) as f:
  for l in f:
   m=pat.match(l)
   if m:
