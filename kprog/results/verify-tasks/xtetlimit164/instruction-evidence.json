@@ -1,0 +1,28 @@
+{
+  "candidate": "ff392a419b",
+  "request": "post-13aOPX",
+  "pc": "0x2244",
+  "instruction": 22474,
+  "processed": 33297,
+  "stack": 440,
+  "object_frame": 448,
+  "checker_excerpt": [
+    "22395: (61) r2 = *(u32 *)(r2 +8)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "22396: (79) r0 = *(u64 *)(r10 -64)    ; R0=6 R10=fp0 fp-64=6",
+    "22397: (26) if w2 > 0x3e8 goto pc+80          ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1000,var_off=(0x0; 0x3ff))",
+    "22398: (18) r1 = 0xffff897846623530   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=440)",
+    "22400: (61) r1 = *(u32 *)(r1 +8)      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "22401: (bc) w3 = w1                   ; R1=scalar(id=3574,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar(id=3574,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "22402: (bc) w3 = w3                   ; R3=scalar(id=3574,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "22403: (77) r3 >>= 2                  ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x3fffffff,var_off=(0x0; 0x3fffffff))",
+    "22404: (67) r3 <<= 2                  ; R3=scalar(smin=0,smax=umax=umax32=0xfffffffc,smax32=0x7ffffffc,var_off=(0x0; 0xfffffffc))",
+    "22405: (bc) w3 = w3                   ; R3=scalar(id=3575,smin=0,smax=umax=umax32=0xfffffffc,smax32=0x7ffffffc,var_off=(0x0; 0xfffffffc))",
+    "22406: (61) r1 = *(u32 *)(r10 -40)    ; R1=6 R10=fp0 fp-40=mmmm6",
+    "22407: (54) w1 &= 255                 ; R1=6",
+    "22408: (56) if w1 != 0x0 goto pc+64   ; R1=6",
+    "22473: (0f) r3 += r4                  ; R3=map_value(map=filter_map,ks=4,vs=4096,smin=0,smax=umax=umax32=0xfffffffc,smax32=0x7ffffffc,var_off=(0x0; 0xfffffffc)) R4=map_value(map=filter_map,ks=4,vs=4096)",
+    "22474: (61) r1 = *(u32 *)(r3 +0)",
+    "R3 unbounded memory access, make sure to bounds check any such access"
+  ],
+  "cause": "The branch bounds a load from private register storage, then a compiler memory clobber causes a fresh load of the same unchanged source register before the aligned read."
+}
