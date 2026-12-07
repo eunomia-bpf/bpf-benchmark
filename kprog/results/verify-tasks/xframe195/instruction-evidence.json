@@ -1,0 +1,43 @@
+{
+  "request": "post-0s9h2j",
+  "source_commit": "dc078f6782258c4c1ea4873b90247e293190c37b",
+  "processed": 16777217,
+  "first_refusal_B": 38921,
+  "source": {
+    "B": 38920,
+    "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R15);",
+    "line": 7287
+  },
+  "previous": [
+    {
+      "commit": "f93ad58511",
+      "B": 30690,
+      "P": "0x13ac",
+      "processed": 1472673
+    },
+    {
+      "commit": "d3bceab95d",
+      "B": 39097,
+      "P": "0x8b4",
+      "processed": 16777217
+    }
+  ],
+  "native_comment": "/* 0x1582: pop    r15 */",
+  "P": "0x1582",
+  "mapping_evidence": {
+    "epilogue": "RBX,R12,R13,R14,R15,RBP",
+    "native_group_P": "0x1577",
+    "R15_source_line": 7270,
+    "BTF_R15_record_B": 38930,
+    "source_capture": "/workspaces/kprog-raw/xframe195/live/native-copy-source.json"
+  },
+  "observed_tag_decode": {
+    "B38912": "load packed saved tags",
+    "B38913": "shift 28",
+    "B38916": "admitted tag 1..9",
+    "B38918": "add 4087",
+    "B38919": "shift 8",
+    "B38920": "and saved tag",
+    "observed_tag": 6
+  }
+}

@@ -1,0 +1,11 @@
+Simplify saved POP tag conversion with scalar-tag remainder
+
+For admitted saved tags 1 through 9, remainder by 9 preserves pointer
+tags and maps the saved scalar tag to zero. Keep the raw, narrow and
+read-only-data arms and native register values unchanged. Exhaustively
+check all 256 saved byte tags, pointer selection and raw-read counts.
+Retain the preceding native-count fill and frame-lowering candidates.
+
+Design sentence: 逐指令 handler 内部的内存访问走普通 BPF 指针类型。verifier 用它现有的规则检查它们。
+Evidence: xframe194 B38921 saved POP decode, processed 16777217,
+frame 488+0. Fourteen focused tests pass.
