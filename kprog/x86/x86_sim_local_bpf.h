@@ -185,6 +185,7 @@ static union x86_sim_stack_mem __x86_sim_stack_arena SEC(".bss.kprog_stack");
 #define X86_SIM_TAG_MAP_VALUE 6U
 #define X86_SIM_TAG_HELPER_ID 7U
 #define X86_SIM_TAG_CODE 8U
+#define X86_SIM_TAG_RODATA 13U
 
 #include "../verifier_range_shaping.h"
 
@@ -1989,7 +1990,8 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 		const __u8 __x86_l_width = X86_SIM_L_EFFECTIVE_WIDTH(FLAGS);    \
 		if (__x86_l_width == X86_WIDTH_64 && KPROG_X86_REG_ABSENT(SRC) &&\
 		    (AUX) == X86_LEA_AUX_RODATA) {                        \
-			X86_SIM_L_WRITE_REG_WIDTH((DST), (IMM), __x86_l_width);\
+			X86_SIM_L_WRITE_REG_PTR_TAG((DST), (void *)(long)(IMM),\
+						    X86_SIM_TAG_RODATA);\
 		} else {                                                  \
 			__s64 __x86_l_off = X86_SIM_L_MEM_OFFSET((AUX), x86_simm(IMM));\
 			X86_SIM_L_BARRIER_VAR(__x86_l_off);               \

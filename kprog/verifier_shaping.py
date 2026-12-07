@@ -469,7 +469,7 @@ def append_x86_fixed_stack_load(lines, insn, states, *, isa, stack_bytes,
         saved_read = [
             '\t\tstruct x86_sim_stack_value __x86_fixed_saved = {0};',
             f'\t\t__u8 __x86_fixed_tag = X86_SIM_L_SV_TAG_GET({cell});',
-            '\t\tif (__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) {',
+            '\t\tif ((__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) || __x86_fixed_tag == X86_SIM_TAG_RODATA) {',
             '\t\t\t__x86_fixed_saved.tag = __x86_fixed_tag;',
             f'\t\t\t__x86_fixed_saved.pointer = X86_SIM_L_SV_PTR({cell});',
             '\t\t}']
@@ -3315,6 +3315,41 @@ def split_zero_extended_private_stores(document):
         for target in block['successors']:
             parents[target].add(n)
     protected_loads, protected_stores = set(), set()
+    add_rr_seeds = {}
+    for index, line in enumerate(lines):
+        add_rr = re.match(
+            r'\s*(?:dead )?\$r\d+ = (?:(?:nuw|nsw|exact|disjoint|nneg) )*ADD_rr '
+            r'(?:killed )?\$r(\d+), (?:killed )?\$r(\d+)(?:,| ::|$)', line)
+        if add_rr:
+            add_rr_seeds[index] = (1 << int(add_rr[1])) | (1 << int(add_rr[2]))
+            continue
+        inline_add = re.search(
+            r'INLINEASM &"\$0 \+= \$1",[^\n]*'
+            r'/\* regdef:GPR \*/, def (?:dead )?\$r(\d+),[^\n]*'
+            r'/\* reguse:GPR \*/, (?:killed )?\$r(\d+),', line)
+        if inline_add:
+            add_rr_seeds[index] = (1 << int(inline_add[1])) | (1 << int(inline_add[2]))
+            continue
+        cmp_rr = re.match(
+            r'\s*J(?:LT|LE|GT|GE|SLT|SLE|SGT|SGE|ULT|ULE|UGT|UGE)_rr(?:_32)? '
+            r'(?:killed )?\$[rw](\d+), (?:killed )?\$[rw](\d+),', line)
+        if cmp_rr:
+            add_rr_seeds[index] = (1 << int(cmp_rr[1])) | (1 << int(cmp_rr[2]))
+    from scalar_payload_layout import pointer_offset_loads
+    add_rr_load_positions = pointer_offset_loads(
+        body, machine_blocks, register_effects, add_rr_seeds)
+    block_cur = None
+    pos_in_blk = 0
+    for index, line in enumerate(lines):
+        label = re.match(r'  bb\.(\d+)', line)
+        if label:
+            block_cur, pos_in_blk = int(label[1]), 0
+        elif block_cur is not None:
+            if index in add_rr_load_positions:
+                access = accesses.get((block_cur, pos_in_blk))
+                if access and not access[1]:
+                    protected_loads.add((block_cur, pos_in_blk))
+            pos_in_blk += 1
     for n, block in blocks.items():
         previous_load = None
         for i, line in enumerate(block['lines']):
@@ -3326,20 +3361,6 @@ def split_zero_extended_private_stores(document):
             if addition and previous_load and int(addition[1]) == previous_load[0]:
                 _, slot, load_index = previous_load
                 protected_loads.add((n, load_index))
-                pending, visited = [(n, load_index)], set()
-                while pending:
-                    origin, end = pending.pop()
-                    if (origin, end) in visited:
-                        continue
-                    visited.add((origin, end))
-                    for j in range(end - 1, -1, -1):
-                        access = accesses.get((origin, j))
-                        if access and access[0] == slot and access[1]:
-                            protected_stores.add((origin, j))
-                            break
-                    else:
-                        pending.extend((parent, len(blocks[parent]['lines']))
-                                       for parent in parents[origin])
             load = re.fullmatch(
                 r'\s*(?:dead )?\$r(\d+) = LDD %stack\.(\d+), 0'
                 r'(?:, debug-location !\d+)?(?: ::.*)?', line)
@@ -3377,6 +3398,37 @@ def split_zero_extended_private_stores(document):
                     known = known | bit if zero_high else known & ~bit
                 elif known & bit and (n, i) not in protected_loads:
                     narrow_loads.add((n, i))
+    # Any store reaching a protected or non-narrowed 64-bit LDD must stay STD:
+    # splitting it into STW32 + STW_imm 0 (0000mmmm) erases verifier bounds on
+    # a 64-bit LDD reload. Propagate full-width demand backward in O(blocks).
+    block_accesses = {n: [] for n in blocks}
+    for (n, i), access in accesses.items():
+        block_accesses[n].append((i, access[0], access[1]))
+    for items in block_accesses.values():
+        items.sort()
+    need_in = dict.fromkeys(blocks, 0)
+    bqueue = deque(blocks)
+    bqueued = set(bqueue)
+    while bqueue:
+        n = bqueue.popleft()
+        bqueued.remove(n)
+        live = 0
+        for target in blocks[n]['successors']:
+            live |= need_in[target]
+        for i, slot, is_store in reversed(block_accesses[n]):
+            bit = masks[slot]
+            if is_store:
+                if live & bit:
+                    protected_stores.add((n, i))
+                    live &= ~bit
+            elif (n, i) in protected_loads or (n, i) not in narrow_loads:
+                live |= bit
+        if live != need_in[n]:
+            need_in[n] = live
+            for parent in parents[n]:
+                if parent not in bqueued:
+                    bqueue.append(parent)
+                    bqueued.add(parent)
     # Relate the block-local facts to the original line positions.
     block = None
     position = 0

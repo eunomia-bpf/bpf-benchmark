@@ -11,6 +11,9 @@
 #define X86_SIM_TAG_SPILLED_U8 10U
 #define X86_SIM_TAG_SPILLED_U16 11U
 #define X86_SIM_TAG_SPILLED_U32 12U
+#ifndef X86_SIM_TAG_RODATA
+#define X86_SIM_TAG_RODATA 13U
+#endif
 #define X86_SIM_L_SPILLED_NARROW_TAG(WIDTH) \
     ((WIDTH)==X86_WIDTH_8 ? X86_SIM_TAG_SPILLED_U8 : (WIDTH)==X86_WIDTH_16 ? X86_SIM_TAG_SPILLED_U16 : \
      (WIDTH)==X86_WIDTH_32 ? X86_SIM_TAG_SPILLED_U32 : X86_SIM_TAG_SCALAR)
@@ -104,7 +107,8 @@ typedef __u64 x86_sim_saved_tag_word;
     do { if (__x86_sv_at==(__u64)(I)*8U) { \
          __u8 __x86_sv_rd_tag=X86_SIM_L_SV_TAG_GET(I); \
          if (__x86_sv_narrow==X86_SIM_TAG_SCALAR ? \
-             (unsigned)__x86_sv_rd_tag-1U<X86_SIM_TAG_SPILLED_U8-1U : \
+             ((unsigned)__x86_sv_rd_tag-1U<X86_SIM_TAG_SPILLED_U8-1U || \
+              __x86_sv_rd_tag==X86_SIM_TAG_RODATA) : \
              __x86_sv_rd_tag==__x86_sv_narrow) { \
              __x86_sv_result.tag=__x86_sv_rd_tag; \
              __x86_sv_result.pointer=X86_SIM_L_SV_PTR(I); } } } while(0);
@@ -117,7 +121,7 @@ typedef __u64 x86_sim_saved_tag_word;
          (OUTPUT)=__x86_sv_result; } while (0)
 /* A narrow cell holds the constant the store wrote: the load returns it, extended as the load extends. */
 #define X86_SIM_L_SAVED_NARROW_INTO(VALUE, SAVED, OP, WIDTH) \
-    do { if ((SAVED).tag>=X86_SIM_TAG_SPILLED_U8) { \
+    do { if ((SAVED).tag>=X86_SIM_TAG_SPILLED_U8 && (SAVED).tag<=X86_SIM_TAG_SPILLED_U32) { \
              (VALUE)=(__u64)(long)(SAVED).pointer; \
              if ((OP)==X86_OP_MOVSX_LOAD) (VALUE)=x86_sign_extend((VALUE), (WIDTH)); } } while (0)
 /* Full-width value reads share MOV's saved representative, including its
@@ -172,6 +176,10 @@ typedef __u64 x86_sim_saved_tag_word;
              __x86_sv_result.pointer=X86_SIM_L_SV_PTR(I); \
              __x86_sv_result.tag=__x86_sv_pop_tag & \
                  (((__u32)__x86_sv_pop_tag-X86_SIM_TAG_SPILLED_SCALAR)>>8); \
+             goto __x86_sv_pop_done; } \
+         if (__x86_sv_pop_tag==X86_SIM_TAG_RODATA) { \
+             __x86_sv_result.pointer=X86_SIM_L_SV_PTR(I); \
+             __x86_sv_result.tag=X86_SIM_TAG_RODATA; \
              goto __x86_sv_pop_done; } \
          goto __x86_sv_pop_raw; } } while(0);
 #define X86_SIM_L_STACK_VALUES_POP_READ(INDEX, RAW) \

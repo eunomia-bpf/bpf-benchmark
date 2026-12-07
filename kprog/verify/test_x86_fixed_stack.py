@@ -65,6 +65,8 @@ typedef uint8_t __u8;
 #define X86_SIM_TAG_SCALAR 0
 #define X86_SIM_TAG_SPILLED_SCALAR 9
 #define X86_SIM_TAG_SPILLED_U8 10
+#define X86_SIM_TAG_SPILLED_U32 12
+#define X86_SIM_TAG_RODATA 13
 struct x86_sim_stack_value {void *pointer; unsigned char tag;};
 static __u64 raw, result, reads; static unsigned char out_tag;
 static struct x86_sim_stack_value saved;
@@ -123,6 +125,8 @@ typedef uint64_t __u64; typedef int64_t __s64; typedef uint8_t __u8;
 #define X86_SIM_STACK_BYTES 264
 #define X86_SIM_TAG_SCALAR 0
 #define X86_SIM_TAG_SPILLED_U8 10
+#define X86_SIM_TAG_SPILLED_U32 12
+#define X86_SIM_TAG_RODATA 13
 struct x86_sim_stack_value {void *pointer; unsigned char tag;};
 static unsigned char tag; static __u64 pointer,reads; static __s64 sp;
 static unsigned char get_tag(int i) {reads=reads*10+2;return tag;}

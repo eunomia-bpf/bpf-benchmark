@@ -20,6 +20,31 @@ def low_byte_discriminator_loads(body, machine_blocks, register_effects):
             parents[target].add(n)
     incoming = dict.fromkeys(blocks, (0, 0, 0))
     result = set()
+    plain_loads_by_slot = {}
+    masked_stores_by_slot = set()
+    # Forward block-local scan for values proven masked before spilling.
+    for n, items in positions.items():
+        masked_regs = 0
+        for position, line in items:
+            m_mask = re.match(
+                r'\s*\$[rw](\d+) = AND_ri(?:_32)? (?:killed )?\$[rw]\d+, (-?\d+)(?:,| ::|$)', line)
+            m_copy = re.match(
+                r'\s*\$[rw](\d+) = (?:COPY|MOV_rr(?:_32)?) (?:killed )?\$[rw](\d+)(?:,| ::|$)', line)
+            m_store = re.match(
+                r'\s*(?:STD|STW32) (?:killed )?\$[rw](\d+), %stack\.(\d+), 0(?:,| ::|$)', line)
+            if m_store and (masked_regs & (1 << int(m_store[1]))):
+                masked_stores_by_slot.add(int(m_store[2]))
+            _, defined = register_effects(line)
+            if re.search(r'\b(?:JALX?|CALL)\b', line):
+                defined = defined | set(range(6))
+            old_mr = masked_regs
+            for reg in defined:
+                masked_regs &= ~(1 << reg)
+            if m_mask and (int(m_mask[2]) & 0xffffffff) in (
+                    1, 15, 255, 0xf0, 0xf00, 0xf000, 0xf0000, 0xf00000, 0xf000000, 0xf0000000):
+                masked_regs |= 1 << int(m_mask[1])
+            elif m_copy and (old_mr & (1 << int(m_copy[2]))):
+                masked_regs |= 1 << int(m_copy[1])
     queue = deque(blocks)
     queued = set(queue)
     while queue:
@@ -43,24 +68,26 @@ def low_byte_discriminator_loads(body, machine_blocks, register_effects):
                 zero |= 1 << int(scalar_branch[1])
             copy = re.match(
                 r'\s*\$[rw](\d+) = (?:COPY|MOV_rr(?:_32)?) '
-                r'(?:killed )?\$[rw](\d+)(?:,|$)', line)
+                r'(?:killed )?\$[rw](\d+)(?:,| ::|$)', line)
             shift_or_bias = re.match(
                 r'\s*\$[rw](\d+) = (?:SRL_ri(?:_32)? (?:killed )?\$[rw](\d+), (?:4|8|12|16|20|24|28|32|36|40|44|48|52|56|60)|'
-                r'ADD_ri_32 (?:killed )?\$w(\d+), -1)(?:,|$)', line)
+                r'ADD_ri_32 (?:killed )?\$w(\d+), -1)(?:,| ::|$)', line)
             mask = re.match(
-                r'\s*\$[rw](\d+) = AND_ri(?:_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:,|$)', line)
+                r'\s*\$[rw](\d+) = AND_ri(?:_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:,| ::|$)', line)
             bit_update = re.match(
-                r'\s*\$[rw](\d+) = (?:AND|OR)_(?:ri|rr)(?:_32)? (?:killed )?\$[rw](\d+), (?:(?:killed )?\$[rw](\d+)|-?\d+)(?:,|$)', line)
+                r'\s*\$[rw](\d+) = (?:AND|OR)_(?:ri|rr)(?:_32)? (?:killed )?\$[rw](\d+), (?:(?:killed )?\$[rw](\d+)|-?\d+)(?:,| ::|$)', line)
             if mask and (int(mask[3]) & 0xffffffff) not in (
                     1, 15, 255, 0xf0, 0xf00, 0xf000, 0xf0000, 0xf00000, 0xf000000, 0xf0000000):
                 mask = None
             load = re.match(
-                r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32) %stack\.(\d+), 0(?:,|$)', line)
+                r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32) %stack\.(\d+), 0(?:,| ::|$)', line)
             store = re.match(
                 r'\s*(?:STD|STW32) (?:killed )?\$[rw](\d+), '
-                r'%stack\.(\d+), 0(?:,|$)', line)
+                r'%stack\.(\d+), 0(?:,| ::|$)', line)
             if load and (masked | zero) & (1 << int(load[1])):
                 result.add(position)
+            elif load and (plain & (1 << int(load[1]))):
+                plain_loads_by_slot.setdefault(int(load[2]), set()).add(position)
             old_plain, old_masked, old_zero = plain, masked, zero
             _, defined = register_effects(line)
             # Calls clobber caller-saved registers even if a MIR fixture omits
@@ -125,6 +152,86 @@ def low_byte_discriminator_loads(body, machine_blocks, register_effects):
         state = plain, masked, zero
         if state != incoming[n]:
             incoming[n] = state
+            for parent in parents[n]:
+                if parent not in queued:
+                    queue.append(parent)
+                    queued.add(parent)
+    for slot in masked_stores_by_slot:
+        result |= plain_loads_by_slot.get(slot, set())
+    return result
+
+
+def pointer_offset_loads(body, machine_blocks, register_effects, seeds):
+    """Find private spill reloads feeding seeded pointer-offset additions."""
+    if not seeds:
+        return set()
+    blocks = machine_blocks(body)
+    positions = {}
+    current = None
+    for index, line in enumerate(body.splitlines()):
+        label = re.match(r'  bb\.(\d+)[^:]*:', line)
+        if label:
+            current = int(label[1])
+        elif current is not None:
+            positions.setdefault(current, []).append((index, line))
+    parents = {n: set() for n in blocks}
+    for n, block in blocks.items():
+        for target in block['successors']:
+            parents[target].add(n)
+    incoming = dict.fromkeys(blocks, 0)
+    result = set()
+    queue = deque(blocks)
+    queued = set(queue)
+    while queue:
+        n = queue.popleft()
+        queued.remove(n)
+        live = 0
+        for target in blocks[n]['successors']:
+            live |= incoming[target]
+        for position, line in reversed(positions.get(n, [])):
+            seed_mask = seeds.get(position, 0)
+            copy = re.match(
+                r'\s*\$[rw](\d+) = (?:COPY|MOV_rr(?:_32)?) '
+                r'(?:killed )?\$[rw](\d+)(?:,| ::|$)', line)
+            unary = re.match(
+                r'\s*\$[rw](\d+) = (?:(?:nuw|nsw|exact|disjoint|nneg) )*'
+                r'(?:ADD|SUB|AND|OR|XOR|SLL|SRL|SRA|LSH|RSH|ARSH)_ri(?:_32)? '
+                r'(?:killed )?\$[rw](\d+), -?\d+(?:,| ::|$)', line)
+            load = re.match(
+                r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32) %stack\.(\d+), 0(?:,| ::|$)', line)
+            store = re.match(
+                r'\s*(?:STD|STW32) (?:killed )?\$[rw](\d+), '
+                r'%stack\.(\d+), 0(?:,| ::|$)', line)
+            if load and live & (1 << int(load[1])):
+                result.add(position)
+            old_live = live
+            _, defined = register_effects(line)
+            if re.search(r'\b(?:JALX?|CALL)\b', line):
+                defined = defined | set(range(6))
+            for reg in defined:
+                live &= ~(1 << reg)
+            if seed_mask:
+                live |= seed_mask
+            if load:
+                dst, slot = map(int, load.groups())
+                if old_live & (1 << dst):
+                    live |= 1 << (11 + slot)
+            if store:
+                src, slot = map(int, store.groups())
+                cell = 1 << (11 + slot)
+                live &= ~cell
+                if old_live & cell:
+                    live |= 1 << src
+            if copy:
+                dst, src = map(int, copy.groups())
+                if old_live & (1 << dst):
+                    live |= 1 << src
+            elif unary:
+                dst, src = map(int, unary.groups())
+                if old_live & (1 << dst):
+                    live |= 1 << src
+        if live != incoming[n]:
+            incoming[n] = live
             for parent in parents[n]:
                 if parent not in queued:
                     queue.append(parent)
@@ -300,6 +407,7 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
             documents[0], re.M))
         input_roots = set()
         summaries = {}
+        add_rr_sites = []
         current = None
         proofs = {}
         stores = {}
@@ -320,7 +428,21 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
             store = access.fullmatch(line)
             if store and store[1] == 'STD':
                 stores[position] = proofs.get(int(store[2]))
-            definition = re.match(r'\s*(?:dead )?\$([rw])(\d+) = (\w+) (.*)', line)
+            add_rr = re.match(
+                r'\s*(?:dead )?\$r\d+ = (?:(?:nuw|nsw|exact|disjoint|nneg) )*ADD_rr '
+                r'(?:killed )?\$r(\d+), (?:killed )?\$r(\d+)(?:,| ::|$)', line)
+            if add_rr:
+                a_reg, b_reg = int(add_rr[1]), int(add_rr[2])
+                add_rr_sites.append((current, position, a_reg, proofs.get(a_reg), b_reg, proofs.get(b_reg)))
+            else:
+                inline_add = re.search(
+                    r'INLINEASM &"\$0 \+= \$1",[^\n]*'
+                    r'/\* regdef:GPR \*/, def (?:dead )?\$r(\d+),[^\n]*'
+                    r'/\* reguse:GPR \*/, (?:killed )?\$r(\d+),', line)
+                if inline_add:
+                    a_reg, b_reg = int(inline_add[1]), int(inline_add[2])
+                    add_rr_sites.append((current, position, a_reg, proofs.get(a_reg), b_reg, proofs.get(b_reg)))
+            definition = re.match(r'\s*(?:dead )?\$([rw])(\d+) = (?:(?:nuw|nsw|exact|disjoint|nneg) )*(\w+) (.*)', line)
             requirement = None
             input_root = None
             if definition:
@@ -418,6 +540,24 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
         # protected store stays full-width; u32 loads still truncate.
         discriminator_loads = low_byte_discriminator_loads(
             body, machine_blocks, register_effects)
+        offset_seeds = {}
+        for position, line in enumerate(lines):
+            sp_branch = re.match(
+                r'\s*J(?:EQ|NE)_ri (?:killed )?\$r(\d+), (-\d+),', line)
+            if sp_branch:
+                imm = int(sp_branch[2])
+                if -2048 <= imm <= -8 and imm % 8 == 0:
+                    offset_seeds[position] = offset_seeds.get(position, 0) | (1 << int(sp_branch[1]))
+        for blk, pos, a_reg, req_a, b_reg, req_b in add_rr_sites:
+            known = numeric_in[blk] | numeric_components
+            a_num = req_a is not None and (req_a & ~known) == 0
+            b_num = req_b is not None and (req_b & ~known) == 0
+            if a_num and not b_num:
+                offset_seeds[pos] = offset_seeds.get(pos, 0) | (1 << a_reg)
+            elif b_num and not a_num:
+                offset_seeds[pos] = offset_seeds.get(pos, 0) | (1 << b_reg)
+        discriminator_loads |= pointer_offset_loads(
+            body, machine_blocks, register_effects, offset_seeds)
         discriminators = {(e['slot'], root(e['node']))
                           for es in events.values() for e in es
                           if not e['store'] and e['position'] in discriminator_loads}

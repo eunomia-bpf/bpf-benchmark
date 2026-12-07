@@ -765,7 +765,8 @@ def encode(insn: NativeInsn, rodata_idents: dict[str, str]) -> EncodedInsn:
             raise ValueError(f"cannot encode {insn.raw}")
         if "[rip" in ops[1].lower():
             return enc("X86_OP_LEA", dst=dst_reg[0], src="X86_REG_NONE",
-                       flags=WIDTH_CONST[dst_reg[1]], aux="X86_LEA_AUX_RODATA",
+                       flags=WIDTH_CONST[dst_reg[1]],
+                       aux="X86_LEA_AUX_RODATA" if insn.reloc_symbol else "0",
                        imm=relocated_data_address(insn,rodata_idents)
                            if insn.reloc_symbol else c_u64(mem_disp(ops[1])))
         # A 32-bit address is zero-extended even when LEA writes a 64-bit
