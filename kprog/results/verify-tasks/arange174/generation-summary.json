@@ -1,0 +1,160 @@
+{
+  "post-3JT6pR": {
+    "memory": {
+      "pid": 1913158,
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+      "peak_process_rss_kib": 6231508,
+      "peak_process_virtual_kib": 6291332,
+      "peak_tree_rss_kib": 6056700,
+      "generation_seconds": 4875.268,
+      "returncode": 1
+    },
+    "generation": {
+      "run": "arm64_qemu_corpus_19700101_000003_665543",
+      "app": "tetragon",
+      "post": "post-3JT6pR",
+      "entry": "generic_kprobe_process_event",
+      "status": "error",
+      "seconds": 4874.3,
+      "source_commit": "09fc03c898e694ec344329000fba94927275fbf5",
+      "source_diff": "",
+      "source_content": "31be2f5f6d8bcbbca51d148b9baadded07541fbcf3bc6a0b42cd591bdd579fca",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "{\"command\": [\"/workspaces/kprog-raw/arange173/bin/clang\", \"-w\", \"-g\", \"-O2\", \"-mcpu=v4\", \"-target\", \"bpf\", \"-mllvm\", \"-bpf-stack-size=4096\", \"-D__TARGET_ARCH_arm64\", \"-I\", \"/var/tmp/kprog-worktrees/kprog-arange173/vendor/libbpf/include/uapi\", \"-I\", \"/var/tmp/kprog-worktrees/kprog-arange173/vendor/libbpf/src\", \"--sysroot=/var/tmp/kprog-worktrees/kprog-arange173/.cache/qemu-arm64-root\", \"-I\", \"/var/",
+      "error_head": "Traceback (most recent call last):\n  File \"/var/tmp/kprog-worktrees/kprog-arange173/kprog/trusted_service.py\", line 425, in cached_post\n    adapter(arch).specialize(native, entry, context, generated, linker)\n  File \"/var/tmp/kprog-worktrees/kprog-arange173/kprog/arm64/trusted_specializer.py\", line 113, in specialize\n    layout = shape_program(clang, source, frontend, obj, run, arch='arm64',\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-arange173/kprog/verifier_shaping.py\", line 3178, in shape_program\n    return frame_allocation(clang, source, lowered, obj, run, arch=arch,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-arange173/kprog/verifier_shaping.py\", line 3146, in frame_allocation\n    packed, packing = automatic(shaped, changes)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-arange173/kprog/verifier_shaping.py\", line 1916, in automatic\n    document, web_layout = pack_frame_webs(document)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nMemoryError\n\ncommands.jsonl:\n{\"command\": [\"/var/tmp/kprog-worktrees/kprog-arange173/.cache/qemu-arm64-root/usr/local/bin/native-link\", \"--input\", \"/var/tmp/kprog-tmp/arange173/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR-fl8uieln/cache/.build-7f9795ae5fb369f3547a6051f3566a9412498fdf8971b56a11c8044462e5093d-uxqfe4z1/generated/request.native.o\", \"--symbol\", \"generic_kprobe_process_event\", \"--mode\", \"proof\", \"--preserve-entry-abi\", \"--output\", \"/var/tmp/kprog-tmp/arange173/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR-fl8uieln/cache/.build-7f9795ae5fb369f3547a6051f3566a9412498fdf8971b56a11c8044462e5093d-uxqfe4z1/generated/trusted_arm64.proof.o\"], \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"native-link: arm64 entry=generic_kprobe_process_event (16528 bytes), 5 reachable symbol(s) total\\n  - generic_kprob",
+      "source_identity_history": [
+        {
+          "source_commit": "09fc03c898e694ec344329000fba94927275fbf5",
+          "source_diff": "",
+          "source_content": "31be2f5f6d8bcbbca51d148b9baadded07541fbcf3bc6a0b42cd591bdd579fca",
+          "source_commit_end": "09fc03c898e694ec344329000fba94927275fbf5",
+          "source_diff_end": "",
+          "source_content_end": "31be2f5f6d8bcbbca51d148b9baadded07541fbcf3bc6a0b42cd591bdd579fca",
+          "reused": false
+        }
+      ],
+      "source_commit_end": "09fc03c898e694ec344329000fba94927275fbf5",
+      "source_diff_end": "",
+      "source_content_end": "31be2f5f6d8bcbbca51d148b9baadded07541fbcf3bc6a0b42cd591bdd579fca",
+      "attempt": 1
+    },
+    "load": "no final bytecode"
+  },
+  "post-7d0EC6": {
+    "memory": {
+      "pid": 1968221,
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+      "peak_process_rss_kib": 4778996,
+      "peak_process_virtual_kib": 5217640,
+      "peak_tree_rss_kib": 4699620,
+      "deadline_reached": true,
+      "generation_seconds": 2684.163,
+      "returncode": -15
+    },
+    "generation": null,
+    "load": "no final bytecode"
+  },
+  "post-fSeJSO": {
+    "memory": {
+      "pid": 1913156,
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+      "peak_process_rss_kib": 4237024,
+      "peak_process_virtual_kib": 4287684,
+      "peak_tree_rss_kib": 4258684,
+      "generation_seconds": 4026.411,
+      "returncode": 0
+    },
+    "generation": {
+      "run": "arm64_qemu_corpus_19700101_000003_665543",
+      "app": "tetragon",
+      "post": "post-fSeJSO",
+      "entry": "generic_retkprobe_event",
+      "status": "generated",
+      "seconds": 4025.3,
+      "source_commit": "09fc03c898e694ec344329000fba94927275fbf5",
+      "source_diff": "",
+      "source_content": "7fdc13629106e62e5eec1890b1b83c5c39de36f59f2f5a274dd7274faad78d2f",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_identity_history": [
+        {
+          "source_commit": "09fc03c898e694ec344329000fba94927275fbf5",
+          "source_diff": "",
+          "source_content": "7fdc13629106e62e5eec1890b1b83c5c39de36f59f2f5a274dd7274faad78d2f",
+          "source_commit_end": "09fc03c898e694ec344329000fba94927275fbf5",
+          "source_diff_end": "",
+          "source_content_end": "7fdc13629106e62e5eec1890b1b83c5c39de36f59f2f5a274dd7274faad78d2f",
+          "reused": false
+        }
+      ],
+      "source_commit_end": "09fc03c898e694ec344329000fba94927275fbf5",
+      "source_diff_end": "",
+      "source_content_end": "7fdc13629106e62e5eec1890b1b83c5c39de36f59f2f5a274dd7274faad78d2f",
+      "attempt": 1
+    },
+    "entry_frame_bytes": 1280,
+    "helper_frames_bytes": [],
+    "rounded_chain_bytes": 1280,
+    "bytecode_instructions": 1104897,
+    "frame_web_extent_bytes": 880,
+    "peak_live_private_bytes": 748,
+    "load": "unloaded: rounded chain above 512 bytes"
+  },
+  "post-pzCbRM": {
+    "memory": {
+      "pid": 1913157,
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM",
+      "peak_process_rss_kib": 4236824,
+      "peak_process_virtual_kib": 4273396,
+      "peak_tree_rss_kib": 4258492,
+      "generation_seconds": 3915.909,
+      "returncode": 0
+    },
+    "generation": {
+      "run": "arm64_qemu_corpus_19700101_000003_665543",
+      "app": "tetragon",
+      "post": "post-pzCbRM",
+      "entry": "generic_retkprobe_event",
+      "status": "generated",
+      "seconds": 3915.3,
+      "source_commit": "09fc03c898e694ec344329000fba94927275fbf5",
+      "source_diff": "",
+      "source_content": "7fdc13629106e62e5eec1890b1b83c5c39de36f59f2f5a274dd7274faad78d2f",
+      "tool_sha256": {
+        "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_identity_history": [
+        {
+          "source_commit": "09fc03c898e694ec344329000fba94927275fbf5",
+          "source_diff": "",
+          "source_content": "7fdc13629106e62e5eec1890b1b83c5c39de36f59f2f5a274dd7274faad78d2f",
+          "source_commit_end": "09fc03c898e694ec344329000fba94927275fbf5",
+          "source_diff_end": "",
+          "source_content_end": "7fdc13629106e62e5eec1890b1b83c5c39de36f59f2f5a274dd7274faad78d2f",
+          "reused": false
+        }
+      ],
+      "source_commit_end": "09fc03c898e694ec344329000fba94927275fbf5",
+      "source_diff_end": "",
+      "source_content_end": "7fdc13629106e62e5eec1890b1b83c5c39de36f59f2f5a274dd7274faad78d2f",
+      "attempt": 1
+    },
+    "entry_frame_bytes": 1280,
+    "helper_frames_bytes": [],
+    "rounded_chain_bytes": 1280,
+    "bytecode_instructions": 1104897,
+    "frame_web_extent_bytes": 880,
+    "peak_live_private_bytes": 748,
+    "load": "unloaded: rounded chain above 512 bytes"
+  }
+}
