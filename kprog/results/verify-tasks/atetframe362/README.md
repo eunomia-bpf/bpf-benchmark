@@ -1,0 +1,19 @@
+# post-JJoagQ private-spill candidate verdict and outer scan counter
+
+Named arm64 Tetragon requests: 0/1 accepted before, 0/1 after. Other applications have no named requests in this step. No production change landed.
+
+B generated at candidate 7c84d8522c6cd286f540be6eb05a2b8837f5877d was different from the retained B by bsame.py and received its first load under atetframe360. That indexed verdict is refused: B56803 / P0x1b30, 9,760,705 processed instructions, and the 65,537-jump sequence limit. The direct frame is 368 B and rounded chain is 384 B. The verification source commit is a8a175f07dfddceb184ddb70209e77c37ac75ac2. Its B digest is bf06c0e118ed207f6b4e36801df905c8af9149bf39a12189c88bece7be61d9c4. This step read that completed pipeline once and summarized the load with vlog.py; it performed no generation, claim, load or diagnostic capture.
+
+The earlier B at 8a2ee35673 keeps its refusal at B17576 / P0x1918 after 16,777,217 processed instructions, with the same 368 B frame and 384 B rounded chain. Its private-spill metadata diagnosis and candidate lifetime change remain recorded in atetframe360. Each verdict remains attached to its own B.
+
+The new endpoint B56803 is bpf_iter_num_next at generated source line 21171, the inner comparison iterator under native P0x1b30. Its BTF line matches the retained generated C exactly. The two most frequently printed backward branches are B56887 -> B56782 (5,878 visits) and B56885 -> B56782 (5,877 visits); all map to P0x1b1c. These counts describe the retained log, not peak pending depth.
+
+At B56782 the log prints 5,878 distinct fp-232 values, every integer from 26,855 through 32,732, each once. The instruction loads this live value into R3 before clearing the old private cell. At the final inner-iterator creation the updated value is 32,733 in fp-232. Unlike the earlier fp-264 lifetime issue, this value is read before its next overwrite. Clearing it at the loop head would change the native counter. The measured cause is repeated concrete outer scan-counter states while the inner numeric iterator is recreated.
+
+The linked native proof records P0x1ad4 mov w24,w2 and P0x1adc cbz w2,0x1c68; P0x1b0c initializes x8 to zero, and P0x1b1c/P0x1b20/P0x1b24 increment the counter, decrement the remaining count and advance the pointer. P0x1b28/P0x1b2c compare x8 with x24 and leave on equality. native-loop.txt uses trusted_arm64.proof.o addresses; request-object-offsets.txt in the raw directory records the separate unlinked object's offsets and is not used for the P mapping. The full-width counter, native accesses, exits and NZCV were preserved; no new runtime refusal was added.
+
+Candidate 7c84d8522c was saved and its atetframe360 worktree removed by wt.sh drop. The empty atetframe362 task worktree was also saved and removed. The drop logs name the saved directories. The candidate remains unlanded because this request has no acceptance.
+
+Exact next step: continue from the measured P0x1b1c outer scan induction. Establish the reaching native word-length range and nonzero entry paths, including all entries to the scan region, then represent that exact outer induction without one concrete scalar state per counter value. Preserve its native counter, remaining value, pointer, accesses, exits and flags. Generate only post-JJoagQ in a fresh task worktree; compare against atetframe360/gen with bsame.py, and claim/load a changed B once only when its rounded chain is at most 512 B. Land on a named-request gain; otherwise keep its own verdict. No task job remains running and no external blocker remains.
+
+Raw directory: /workspaces/kprog-raw/atetframe362/. Retained B, generated C/MIR and first-load log remain under /workspaces/kprog-raw/atetframe360/ and /var/tmp/kprog-tmp/atetframe360/. The latter contains compiler intermediates only. No timing or paper work ran.
