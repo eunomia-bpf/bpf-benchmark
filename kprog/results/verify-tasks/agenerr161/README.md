@@ -15,6 +15,6 @@ Scope: arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz only. Earlier accept
 
 Counts before -> currently recorded after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
 
-Stage: generation. Generator PID 1450219; transfer server PID 1450495; collector/dispatch PID 1451168. Generation began about 11:06Z; estimated generation/load completion about 11:20Z, based on the prior 697-second generation. The session ends under the no-wait rule.
+Stage: generation. Generator PID 1450219; transfer server PID 1450495; collector/dispatch PID 1451168. Generation began at 11:00:58Z; estimated generation/load completion about 11:15Z, based on the prior 697-second generation. The session ends under the no-wait rule.
 
 NEXT: read pipeline-state.json, records.json and verdict-summary.txt after collector completion. The collector performs generation, bsame comparison, claim, one first load, indexing, worktree disposition, transfer-server cleanup, and the completion receipt. If pipeline-error, resume only its missing step; preserve existing claims and indexed verdicts. On refusal, map the new first instruction using the retained BTF and /var/tmp/kprog-tmp/agenerr161/candidate.c, then capture that B once for its dominant state and change the next live value. No external blocker is established.
