@@ -1,0 +1,19 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "1f185643f83f5b74c5d4bff7347fc7ee49e8405e",
+  "summary": "/workspaces/kprog-raw/atetframe277/results/atetframe277-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz\trefused\tB56853\tR8 unbounded memory access, make sure to bounds check any such access\tprocessed=759302\tstack=472",
+  "first_refusal": {
+    "B": 56853,
+    "opcode": 113,
+    "registers": 129,
+    "offset": 0,
+    "immediate": 0,
+    "source": {
+      "B": 56851,
+      "file": "/var/tmp/kprog-tmp/atetframe277/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-5de1b5a5839f50548f03f4c82359a1a78159355a097ec90816adbddac4f6ae98-ie6k21kl/generated/trusted_arm64.bpf.c",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X2, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "line": 19542,
+      "column": 2
+    }
+  }
+}
