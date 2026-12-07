@@ -6,6 +6,7 @@ from verifier_shaping import machine_blocks
 
 
 def pack_frame_webs(document):
+    document, widened = widen_private_tag_spills(document)
     head, body = document.split('body:             |', 1)
     declarations = {int(m[1]): m[0] for m in re.finditer(
         r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: [1248], alignment: [1248],[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n', head, re.M)}
@@ -148,7 +149,7 @@ def pack_frame_webs(document):
         body = '\n'.join(b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values())
         document = head + 'body:             |\n' + body + '\n' 
     if not webs:
-        return document, dict(rematerialized=rematerialized)
+        return document, dict(rematerialized=rematerialized, widened=widened)
     byte_masks = []
     count = 0
     for w in webs:
@@ -272,7 +273,7 @@ def pack_frame_webs(document):
             f'%stack.{first}, {positions[w] + off}', blocks[n]['lines'][i])
     body = '\n'.join(b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values())
     return head + 'body:             |\n' + body + '\n', dict(
-        slots=reports, web_count=len(webs), extent=extent, live_bytes=peak, rematerialized=rematerialized, embedded=embedded,
+        slots=reports, widened=widened, web_count=len(webs), extent=extent, live_bytes=peak, rematerialized=rematerialized, embedded=embedded,
         placement=[dict(**w, offset=positions[i]) for i, w in enumerate(webs)])
 
 
@@ -432,3 +433,86 @@ def frame_address_recipes(blocks):
                 if recipe is not None:
                     stores[n, i] = recipe
     return stores
+
+
+def widen_private_tag_spills(document):
+    """Keep small, zero-extended path values in full-width private spills."""
+    head, body = document.split('body:             |', 1)
+    blocks = machine_blocks(body)
+    declarations = {int(m[1]): m[0] for m in re.finditer(
+        r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: 4, alignment: [48],[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n', head, re.M)}
+    parents = {n: [] for n in blocks}
+    accesses = {slot: [] for slot in declarations}
+    eligible = set(declarations)
+    for n, block in blocks.items():
+        for target in block['successors']:
+            parents[target].append(n)
+        for i, line in enumerate(block['lines']):
+            code = line.split(' :: ', 1)[0]
+            refs = set(map(int, re.findall(r'%stack\.(\d+)', code)))
+            if not refs:
+                continue
+            load = re.fullmatch(r'\s*(\$w\d+) = LDW32 %stack\.(\d+), 0(?:, debug-location !\d+)?', code)
+            store = re.fullmatch(r'\s*STW32 (?:killed )?(\$w\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?', code)
+            access = load or store
+            if access and refs == {int(access[2])} and int(access[2]) in eligible and 'volatile' not in line:
+                accesses[int(access[2])].append((n, i, bool(store), access[1]))
+            else:
+                eligible -= refs
+
+    def values_at(stores):
+        pending = [(n, i, reg) for n, i, st, reg in stores if st]
+        seen, constants = set(), set()
+        while pending:
+            n, end, reg = state = pending.pop()
+            if state in seen:
+                continue
+            seen.add(state)
+            for i in range(end - 1, -1, -1):
+                code = blocks[n]['lines'][i].split(' :: ', 1)[0]
+                lhs = re.search(r'(\$[rw]\d+) = (.*)', code)
+                defs = re.findall(r'(?:implicit-def (?:dead )?|def )(\$[rw]\d+)', code)
+                if lhs:
+                    defs.append(lhs[1])
+                if not any(d[2:] == reg[2:] for d in defs):
+                    continue
+                op = lhs[2].split(', debug-location', 1)[0] if lhs else ''
+                immediate = re.fullmatch(r'(?:MOV_ri_32|MOV_ri|LD_imm64) (\d+)', op)
+                move = re.fullmatch(r'(?:MOV_rr_32|MOV_rr|COPY) (?:killed )?(\$[rw]\d+)', op)
+                load = re.fullmatch(r'LDW32 %stack\.(\d+), 0', op)
+                if immediate and int(immediate[1]) <= 255:
+                    constants.add(int(immediate[1]))
+                elif move:
+                    pending.append((n, i, move[1]))
+                elif load and int(load[1]) in eligible:
+                    pending.extend((b, j, r) for b, j, st, r in accesses[int(load[1])] if st)
+                else:
+                    return None
+                break
+            else:
+                if not parents[n] or n == next(iter(blocks)):
+                    return None
+                pending.extend((p, len(blocks[p]['lines']), reg) for p in parents[n])
+        return constants
+
+    widened = []
+    for slot in sorted(eligible):
+        seq = accesses[slot]
+        values = values_at(seq)
+        if not values or len(values) < 2 or not any(not st for _, _, st, _ in seq):
+            continue
+        # Every reaching source is a nonnegative byte constant or a copy/load
+        # of one. Its physical 64-bit register therefore has a zero high word.
+        declaration = declarations[slot]
+        head = head.replace(declaration, declaration.replace('size: 4,', 'size: 8,').replace('alignment: 4,', 'alignment: 8,'), 1)
+        for n, i, st, reg in seq:
+            line = blocks[n]['lines'][i]
+            if st:
+                line = line.replace('STW32', 'STD').replace(reg, '$r' + reg[2:])
+            else:
+                line = line.replace('LDW32', 'LDD').replace(reg, '$r' + reg[2:])
+            line = line.replace('(s32)', '(s64)')
+            blocks[n]['lines'][i] = line
+        widened.append(dict(slot=slot, values=sorted(values)))
+    body = '\n'.join(b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values())
+    return head + 'body:             |\n' + body + '\n', widened
