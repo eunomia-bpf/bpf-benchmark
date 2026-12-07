@@ -18,7 +18,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from helper_abi import KERNEL_DATA_SYMBOLS, KERNEL_FUNCTION_HELPERS, helper_idents, is_helper_symbol
 
-from x86_abi import check_definedness, EntryPointer, TAG_SCALAR as SOURCE_TAG_SCALAR
+from x86_abi import check_definedness, EntryPointer, ReturnAddress, TAG_SCALAR as SOURCE_TAG_SCALAR
 import kfunc_codegen
 from verifier_shaping import X86CallReturnShaping
 from verifier_shaping import annotated_fixed_count_ops, x86_countdown_branches, x86_bounded_fill_calls, x86_scalar_copy_loops, x86_stack_string_zero_tails, append_x86_scalar_copy, x86_component_remainders, append_x86_component_sub, x86_unsigned_caps, append_x86_unsigned_cap, x86_dead_copy_flags
@@ -1288,21 +1288,234 @@ def proof_kind_for_source(bench: Bench, source: Path) -> str:
     return bench.kind
 
 
+def pop_release_groups(insns, incoming=()):
+    """Fuse byte retirement only across uninterrupted register POPs before RET.
+
+    Each POP reads the next allocated word, above every previously retired
+    byte. No memory destination, SP destination or interior entry is allowed.
+    """
+    incoming = set(incoming)
+    for insn in insns:
+        if (insn.mnemonic in CC_AUX or insn.mnemonic in {'jmp', 'call'}) and insn.operands:
+            if has_direct_branch_target(insn.operands[0]):
+                incoming.add(branch_target(insn.operands[0]))
+    groups = {}
+    run = []
+    for insn in insns:
+        reg = reg_info(insn.operands[0]) if len(insn.operands) == 1 else None
+        pop = (insn.mnemonic == 'pop' and reg is not None and
+               reg[1:] == (64, 0) and reg[0] != 'X86_RSP' and not insn.reloc_symbol)
+        if pop:
+            if insn.addr in incoming:
+                run = []
+            run.append(insn)
+        else:
+            if insn.mnemonic == 'ret' and len(run) >= 2:
+                groups[run[0].addr] = tuple(run)
+            run = []
+    return groups
+
+
+def append_pop_release_group(lines, group):
+    lines.extend(['\t{',
+        '\t/* Consecutive native POPs read disjoint allocated words. */',
+        '\t__s64 __x86_pop_release_from = X86_SIM_L_STACK_SP();'])
+    for insn in group:
+        lines.extend([f'\t/* 0x{insn.addr:x}: {c_comment(insn.raw)} */',
+            f'\tX86_SIM_L_EXEC_POP_DEFER_BYTES({reg_info(insn.operands[0])[0]});'])
+    lines.extend(['\tX86_SIM_L_RELEASE_STACK_BYTES_CALL(__x86_pop_release_from, X86_SIM_L_STACK_SP());',
+                  '\t}'])
+
+
+def frame_release_groups(insns, incoming, states, stack_storage, dispatches):
+    """Collect monotone, unentered native epilogues with proved arena origins."""
+    incoming = set(incoming)
+    for insn in insns:
+        if (insn.mnemonic in CC_AUX or insn.mnemonic in {'jmp', 'call'}) and insn.operands:
+            if has_direct_branch_target(insn.operands[0]):
+                incoming.add(branch_target(insn.operands[0]))
+    regs = (*dict.fromkeys(r[0] for r in REGS.values()), 'X86_XMM0')
+    rsp = regs.index('X86_RSP')
+    groups, run, total = {}, [], 0
+    for insn in insns:
+        if insn.addr in incoming:
+            run, total = [], 0
+        reg = reg_info(insn.operands[0]) if len(insn.operands) == 1 else None
+        pop = (insn.mnemonic == 'pop' and reg is not None and
+               reg[1:] == (64, 0) and reg[0] != 'X86_RSP' and not insn.reloc_symbol)
+        amount = None
+        if (insn.mnemonic == 'add' and len(insn.operands) == 2 and
+                insn.operands[0] == 'rsp' and not insn.reloc_symbol):
+            try:
+                value = parse_int(insn.operands[1])
+                if 0 < value < (1 << 31):
+                    amount = value
+            except ValueError:
+                pass
+        if pop or amount is not None:
+            run.append(insn)
+            total += 8 if pop else amount
+            continue
+        if insn.mnemonic == 'ret' and run and insn.addr in dispatches:
+            origins = [state.aliases[rsp] for state in states.get(run[0].addr, [])]
+            if origins and all(type(origin) is int and
+                               -stack_storage <= origin and origin + total + 8 <= 0
+                               for origin in origins):
+                groups[run[0].addr] = tuple([*run, insn])
+        run, total = [], 0
+    return groups
+
+
+def append_frame_release_group(lines, group, states, stack_storage, dispatch):
+    # Specialize the entire transfer/retirement region together. Each arm is
+    # one of the statically proved incoming native stack origins; its address
+    # assignment is an identity, not a new runtime condition or refusal.
+    regs = (*dict.fromkeys(r[0] for r in REGS.values()), 'X86_XMM0')
+    origins = sorted({state.aliases[regs.index('X86_RSP')]
+                      for state in states.get(group[0].addr, [])})
+    amount = sum(8 if insn.mnemonic in {'pop', 'ret'} else parse_int(insn.operands[1])
+                 for insn in group)
+    aligned = (origins and stack_storage % 8 == 0 and
+               all(type(origin) is int and origin % 8 == 0 for origin in origins) and
+               all(insn.mnemonic != 'add' or parse_int(insn.operands[1]) % 8 == 0
+                   for insn in group))
+    if not aligned:
+        append_frame_release_body(lines, group, states, stack_storage, dispatch)
+        return
+    for i, origin in enumerate(origins):
+        if len(origins) == 1:
+            lines.append('\t{')
+        elif i == len(origins) - 1:
+            lines.append('\telse {')
+        else:
+            prefix = 'if' if i == 0 else 'else if'
+            lines.append(f'\t{prefix} (X86_SIM_L_STACK_SP() == {origin}LL) {{')
+        lines.append(f'\t__x86_rsp.ptr = (void *)(long){origin}LL; /* proved native SP */')
+        flush = [f'\t__x86_stack_mem.q[{(off + stack_storage) // 8}U] = X86_SIM_L_UNSPECIFIED();'
+                 for off in range(origin, origin + amount, 8)]
+        append_frame_release_body(lines, group, states, stack_storage, dispatch, flush, defer_tags=True)
+        lines.append('\t}')
+
+
+def append_frame_release_body(lines, group, states, stack_storage, dispatch, fixed_flush=None, defer_tags=False):
+    release = 'X86_SIM_L_STACK_RELEASE_DEFERRED' if defer_tags else 'X86_SIM_L_STACK_RELEASE_VALUES'
+    pop = 'X86_SIM_L_EXEC_POP_DEFER_STACK' if defer_tags else 'X86_SIM_L_EXEC_POP_DEFER_BYTES'
+    lines.extend(['\t{', '\t/* Monotone native epilogue; retire storage after its last read. */',
+                  '\t__s64 __x86_frame_release_from = X86_SIM_L_STACK_SP();',
+                  '#undef X86_SIM_L_STACK_RELEASE',
+                  f'#define X86_SIM_L_STACK_RELEASE(OLD) {release}(OLD)'])
+    for insn in group[:-1]:
+        lines.append(f'\t/* 0x{insn.addr:x}: {c_comment(insn.raw)} */')
+        if insn.mnemonic == 'pop':
+            lines.append(f'\t{pop}({reg_info(insn.operands[0])[0]});')
+        else:
+            lines.append(f'\tX86_SIM_L_EXEC_ALU_IMM(X86_RSP, X86_WIDTH_64, X86_ALU_ADD, {c_u64(parse_int(insn.operands[1]))});')
+    flush = fixed_flush if fixed_flush is not None else ['\tX86_SIM_L_RELEASE_STACK_BYTES_CALL(__x86_frame_release_from, X86_SIM_L_STACK_SP());']
+    if defer_tags:
+        flush = ['\tX86_SIM_L_STACK_VALUES_CALL_FRAME();', *flush]
+    ret = fixed_stack_return(group[-1], states.get(group[-1].addr, []), stack_storage, dispatch)
+    if ret is None:
+        lines.extend(['\tX86_SIM_L_RET_POP();', *flush, f'\tgoto {dispatch};'])
+    else:
+        for line in ret:
+            if line.strip().startswith('goto '):
+                lines.extend(flush)
+            lines.append(line)
+    lines.extend(['#undef X86_SIM_L_STACK_RELEASE',
+                  '#define X86_SIM_L_STACK_RELEASE(OLD) X86_SIM_L_STACK_RELEASE_FULL(OLD)', '\t}'])
+
+
+def fixed_helper_stack_release(insn, states, stack_storage):
+    """Specialize the existing helper's below-SP byte retirement at proved origins."""
+    if (insn.mnemonic != 'call' or insn.reloc_symbol != 'bpf_map_lookup_elem' or
+            not states or
+            stack_storage <= 0 or stack_storage % 8):
+        return None
+    encoded = encode(insn, {})
+    call = direct_step_statement(encoded)
+    if encoded.op != 'X86_OP_CALL_HELPER' or call is None:
+        return None
+    regs = (*dict.fromkeys(r[0] for r in REGS.values()), 'X86_XMM0')
+    origins = [state.aliases[regs.index('X86_RSP')] for state in states]
+    if not all(type(origin) is int and -stack_storage <= origin <= 0 and
+               origin % 8 == 0 for origin in origins):
+        return None
+    lines = [f'\t/* 0x{insn.addr:x}: {c_comment(insn.raw)} */']
+    origins = sorted(set(origins))
+    for i, origin in enumerate(origins):
+        if len(origins) == 1:
+            lines.append('\t{')
+        elif i == len(origins) - 1:
+            lines.append('\telse {')
+        else:
+            prefix = 'if' if i == 0 else 'else if'
+            lines.append(f'\t{prefix} (X86_SIM_L_STACK_SP() == {origin}LL) {{')
+        lines.append(f'\t__x86_rsp.ptr = (void *)(long){origin}LL; /* proved native SP */')
+        stores = ' '.join(f'__x86_stack_mem.q[{word}U] = X86_SIM_L_UNSPECIFIED();'
+                          for word in range((stack_storage + origin) // 8))
+        # The selected readonly map helper already retires saved-cell facts
+        # before register clobbers invoke STACK_RELEASE. RSP is unchanged and
+        # these raw-byte writes cannot modify that separate saved-cell state.
+        # Keep the byte retirement here; a second tag-prefix clear is redundant.
+        lines.extend(['#undef X86_SIM_L_STACK_RELEASE',
+            '#define X86_SIM_L_STACK_RELEASE(OLD) do { ' + stores +
+            ' } while (0)',
+            '\t' + call + ';',
+            '#undef X86_SIM_L_STACK_RELEASE',
+            '#define X86_SIM_L_STACK_RELEASE(OLD) X86_SIM_L_STACK_RELEASE_FULL(OLD)',
+            '\t}'])
+    return lines
+
+
 def render_x86_subroutine(symbol: str, insns: list[NativeInsn],
                           call_functions: dict[int, str],
                           return_dispatches: dict[int, str],
                           rodata_idents: dict[str, str] | None = None,
                           targets: dict[int, frozenset[tuple[str, int]]] | None = None,
-                          all_addrs: set[int] | None = None) -> str:
+                          all_addrs: set[int] | None = None,
+                          source_states=None, stack_storage=0, release_incoming=()) -> str:
     insns = annotated_fixed_count_ops(insns, isa=sys.modules[__name__])
     addrs = all_addrs or {insn.addr for insn in insns}
     next_addrs = {
         insn.addr: insns[index + 1].addr
         for index, insn in enumerate(insns[:-1])
     }
+    incoming = set(call_functions) | set(release_incoming)
+    incoming.update(addr for values in (targets or {}).values()
+                    for kind, addr in values if kind == 'code')
+    frames = frame_release_groups(insns, incoming, source_states or {}, stack_storage,
+                                  return_dispatches)
+    covered = {item.addr for group in frames.values() for item in group}
+    groups = {addr: group for addr, group in pop_release_groups(insns, incoming).items()
+              if not any(item.addr in covered for item in group)}
+    groups.update(frames)
+    skipped = {item.addr for group in groups.values() for item in group[1:]}
     lines = [f"\t/* native subroutine {c_comment(symbol)} */"]
     for insn in insns:
+        if insn.addr in skipped:
+            continue
         lines.append(f"x86_l_{insn.addr:x}:")
+        if insn.addr in groups:
+            if insn.addr in frames:
+                group = frames[insn.addr]
+                append_frame_release_group(lines, group, source_states or {}, stack_storage,
+                                           return_dispatches[group[-1].addr])
+            else:
+                append_pop_release_group(lines, groups[insn.addr])
+            continue
+        fixed_helper = fixed_helper_stack_release(insn, (source_states or {}).get(insn.addr, []), stack_storage)
+        if fixed_helper is not None:
+            lines.extend(fixed_helper)
+            continue
+        fixed_store = fixed_partial_stack_store(insn, (source_states or {}).get(insn.addr, []), stack_storage)
+        if fixed_store is not None:
+            lines.extend(fixed_store)
+            continue
+        fixed_return = fixed_stack_return(insn, (source_states or {}).get(insn.addr, []),
+                                          stack_storage, return_dispatches.get(insn.addr))
+        if fixed_return is not None:
+            lines.extend(fixed_return)
+            continue
         calls.append_branch_or_ret(lines, insn, addrs, subroutine=True,
                              next_addr=next_addrs.get(insn.addr),
                              call_functions=call_functions,
@@ -1312,6 +1525,108 @@ def render_x86_subroutine(symbol: str, insns: list[NativeInsn],
                              rodata_idents=rodata_idents, targets=targets)
     lines.append("")
     return "\n".join(lines)
+
+
+def fixed_stack_return(insn, states, stack_storage, dispatch):
+    """Partially evaluate RET's existing reads at every proved SP origin."""
+    if insn.mnemonic != 'ret' or not states or not dispatch:
+        return None
+    regs = (*dict.fromkeys(r[0] for r in REGS.values()), 'X86_XMM0')
+    origins = [state.aliases[regs.index('X86_RSP')] for state in states]
+    if not all(type(origin) is int for origin in origins):
+        return None
+    # Reconstruct a saved native target only when every incoming context at
+    # this origin carries the same ReturnAddress fact. Different origins may
+    # have different targets; an ambiguous or absent fact keeps the reads.
+    targets = {}
+    for origin, state in zip(origins, states):
+        saved = getattr(state, 'pointers', {}).get(origin)
+        target = None
+        if (isinstance(saved, frozenset) and saved and
+                all(isinstance(item, ReturnAddress) and type(item.target) is int
+                    for item in saved)):
+            values = {item.target for item in saved}
+            if len(values) == 1:
+                target = next(iter(values))
+        targets.setdefault(origin, set()).add(target)
+    origins = sorted(set(origins))
+    if any(origin < -stack_storage or origin + 8 > 0 for origin in origins):
+        return None
+    lines = [f'\t/* 0x{insn.addr:x}: {c_comment(insn.raw)}; fixed native return slots */']
+    for i, origin in enumerate(origins):
+        if len(origins) == 1:
+            lines.append('\t{')
+        elif i == len(origins) - 1:
+            # Every source call context has a listed origin.
+            lines.append('\telse {')
+        else:
+            prefix = 'if' if i == 0 else 'else if'
+            lines.append(f'\t{prefix} (X86_SIM_L_STACK_SP() == {origin}LL) {{')
+        lines.extend([
+            f'\t\t__x86_sim_ret_addr = X86_SIM_L_STACK_READ({origin}LL, X86_WIDTH_64);',
+            f'\t\tstruct x86_sim_stack_value __x86_ret_value = X86_SIM_L_STACK_VALUES_READ({origin + stack_storage}ULL, X86_WIDTH_64);',
+            '\t\tif (__x86_ret_value.tag == X86_SIM_TAG_CODE)',
+            '\t\t\t__x86_sim_ret_addr = (__u64)(long)__x86_ret_value.pointer;',
+        ])
+        proved = targets[origin]
+        if len(proved) == 1 and None not in proved:
+            target = next(iter(proved))
+            lines.append(f'\t\t__x86_sim_ret_addr = 0x{target:x}ULL; /* native saved return */')
+        lines.extend([
+            f'\t\t__x86_rsp.ptr = KPROG_PTR_ADD64_BITS((void *)(long){origin}LL, +8);',
+            f'\t\tX86_SIM_L_STACK_RELEASE({origin}LL);',
+            f'\t\tgoto {dispatch};',
+            '\t}',
+        ])
+    return lines
+
+
+def fixed_partial_stack_store(insn, states, stack_storage):
+    """Use byte addresses proved in every native call context.
+
+    Partial stores invalidate overlapping pointer representatives and update
+    only their byte lanes. Allocated bytes need no below-SP observations.
+    """
+    if (insn.mnemonic != 'mov' or len(insn.operands) != 2 or
+            insn.reloc_symbol or not is_mem(insn.operands[0]) or not states):
+        return None
+    dst, src = insn.operands
+    source = reg_info(src)
+    width = operand_width(dst)
+    if source is None or width not in (8, 16, 32) or source[1] != width:
+        return None
+    base, index, _, displacement = parse_mem_terms(dst)
+    if base != 'X86_RSP' or index != 'X86_REG_NONE':
+        return None
+    regs = (*dict.fromkeys(r[0] for r in REGS.values()), 'X86_XMM0')
+    origins = [state.aliases[regs.index('X86_RSP')] for state in states]
+    if not all(type(origin) is int for origin in origins):
+        return None
+    origins = sorted(set(origins))
+    offsets = [origin + displacement for origin in origins]
+    if displacement < 0 or any(offset < -stack_storage or offset + width // 8 > 0
+                               for offset in offsets):
+        return None
+    value = f'X86_SIM_L_READ_REG({source[0]})'
+    if source[2]:
+        value = f'({value} >> {source[2]})'
+    lines = [f'\t/* 0x{insn.addr:x}: {c_comment(insn.raw)}; fixed allocated stack bytes */']
+    for i, (origin, offset) in enumerate(zip(origins, offsets)):
+        # The source analysis covers every call context. The last address is
+        # therefore the remaining case, with no additional runtime rejection.
+        if len(origins) > 1:
+            if i == len(origins) - 1:
+                lines.append('\telse {')
+            else:
+                prefix = 'if' if i == 0 else 'else if'
+                lines.append(f'\t{prefix} (X86_SIM_L_STACK_SP() == {origin}LL) {{')
+        indent = '\t\t' if len(origins) > 1 else '\t'
+        lines.extend([
+            f'{indent}X86_SIM_L_STACK_VALUES_ERASE({offset + stack_storage}ULL, {WIDTH_CONST[width]});',
+            f'{indent}X86_SIM_L_STACK_WRITE_OWNED({offset}LL, {WIDTH_CONST[width]}, {value});'])
+        if len(origins) > 1:
+            lines.append('\t}')
+    return lines
 
 
 def singleton_register_tags(states, regs):
@@ -1555,6 +1870,11 @@ def render_program(name: str, insns: list[NativeInsn],
     ])
     loop_incoming = function_starts | native_return_sites | {
         addr for values in targets.values() for kind, addr in values if kind == "code"}
+    pop_incoming = set(loop_incoming)
+    for item in all_insns:
+        if (item.mnemonic in CC_AUX or item.mnemonic in {'jmp', 'call'}) and item.operands:
+            if has_direct_branch_target(item.operands[0]):
+                pop_incoming.add(branch_target(item.operands[0]))
     countdown_branches = x86_countdown_branches(all_insns, isa=sys.modules[__name__],
         incoming=loop_incoming)
     countdown_branches.update(x86_bounded_fill_calls(all_insns,
@@ -1626,6 +1946,14 @@ def render_program(name: str, insns: list[NativeInsn],
         if insn.addr in countdown_branches:
             lines.append(countdown_branches[insn.addr])
             continue
+        fixed_helper = fixed_helper_stack_release(insn, context_states.get(insn.addr, []), stack_storage)
+        if fixed_helper is not None:
+            lines.extend(fixed_helper)
+            continue
+        fixed_store = fixed_partial_stack_store(insn, context_states.get(insn.addr, []), stack_storage)
+        if fixed_store is not None:
+            lines.extend(fixed_store)
+            continue
         scalar_load = scalar_recovered_load(insn, context_states.get(insn.addr, []),
                 isa=sys.modules[__name__], scalar_tag=SOURCE_TAG_SCALAR)
         fixed_stack = []
@@ -1662,7 +1990,7 @@ def render_program(name: str, insns: list[NativeInsn],
         for symbol, fn_insns in subfunctions.items():
             lines.append(render_x86_subroutine(
                 symbol, fn_insns, subroutine_label_by_addr, return_dispatches,
-                rodata_idents, targets, addrs))
+                rodata_idents, targets, addrs, context_states, stack_storage, pop_incoming))
         for cases, label in dispatch_cases.items():
             lines.extend([f"{label}:", "\tswitch (__x86_sim_ret_addr) {"])
             for addr in cases:

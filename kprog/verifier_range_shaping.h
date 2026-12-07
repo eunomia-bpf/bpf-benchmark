@@ -10,7 +10,7 @@
  * the constant outlives the store for the load of the same width at the same address. */
 #define X86_SIM_TAG_SPILLED_U8 10U
 #define X86_SIM_TAG_SPILLED_U16 11U
-#define X86_SIM_TAG_SPILLED_U32 20U
+#define X86_SIM_TAG_SPILLED_U32 12U
 #define X86_SIM_L_SPILLED_NARROW_TAG(WIDTH) \
     ((WIDTH)==X86_WIDTH_8 ? X86_SIM_TAG_SPILLED_U8 : (WIDTH)==X86_WIDTH_16 ? X86_SIM_TAG_SPILLED_U16 : \
      (WIDTH)==X86_WIDTH_32 ? X86_SIM_TAG_SPILLED_U32 : X86_SIM_TAG_SCALAR)
@@ -26,21 +26,23 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
  * volatile local is one spill/fill pair, which keeps the verifier type) and
  * its tag as one byte of a shared tag word, not two compiler-managed values
  * with copies at every join. Tag words are written whole. */
-/* Tags are below 16: a word holds sixteen of them. A tag word is updated
- * whole, so a tag known on a path stays a known verifier value. */
-#define X86_SIM_L_NIBBLE_GET(WORD, I) ((__u8)(((WORD) >> (((I) & 15U) * 4U)) & 15U))
+/* Eight four-bit saved tags occupy the low half of a 64-bit spill slot.
+ * Full-width spills retain scalar facts across reloads; sibling tags in the
+ * other eight-cell group remain independent. */
+#define X86_SIM_L_NIBBLE_GET(WORD, I) ((__u8)(((WORD) >> (((I) & 7U) * 4U)) & 15U))
 #define X86_SIM_L_NIBBLE_SET(WORD, I, T) \
     do { __u64 __x86_nb_w = (WORD); \
-         __x86_nb_w &= ~(15ULL << (((I) & 15U) * 4U)); \
-         __x86_nb_w |= (__u64)((T) & 15U) << (((I) & 15U) * 4U); \
+         __x86_nb_w &= ~(15ULL << (((I) & 7U) * 4U)); \
+         __x86_nb_w |= (__u64)((T) & 15U) << (((I) & 7U) * 4U); \
          (WORD) = __x86_nb_w; } while (0)
-#define X86_SIM_L_SV_TAGWORDS ((KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES) + 15U) / 16U)
+#define X86_SIM_L_SV_TAGWORDS ((KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES) + 7U) / 8U)
 #define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
-#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
-#define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
+#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 3), (I))
+#define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 3), (I), (T))
+typedef __u64 x86_sim_saved_tag_word;
 #define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
 #define X86_SIM_L_DECLARE_STACK_VALUES() \
-    __u64 __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
+    x86_sim_saved_tag_word __x86_stack_value_tagw[X86_SIM_L_SV_TAGWORDS]={0}; \
     X86_SIM_STACK_VALUE_WORDS(X86_SIM_L_SV_DECLARE)
 #define X86_SIM_L_SV_EACH(OP) X86_SIM_STACK_VALUE_WORDS(OP)
 #else
@@ -96,11 +98,16 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
          if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP() && __x86_sv_tag!=X86_SIM_TAG_SCALAR) { \
              void *__x86_sv_pointer=(void *)(long)((__u64)(VALUE) & (~0ULL >> (64U - 8U * (__u32)X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)))); X86_SIM_L_SV_EACH(X86_SIM_L_SV_SAVE_ONE) } } while(0)
 /* A cell answers a read of the width it was written with: a narrow cell its own width, any other cell a 64-bit read. */
+/* Full-width tags are the byte interval [1, SPILLED_U8). Unsigned
+ * subtraction includes its lower bound in the same interval comparison. */
 #define X86_SIM_L_SV_READ_ONE(I) \
-    do { if (__x86_sv_at==(__u64)(I)*8U && X86_SIM_L_SV_TAG_GET(I)!=X86_SIM_TAG_SCALAR && \
-             (__x86_sv_narrow==X86_SIM_TAG_SCALAR ? X86_SIM_L_SV_TAG_GET(I)<X86_SIM_TAG_SPILLED_U8 : X86_SIM_L_SV_TAG_GET(I)==__x86_sv_narrow)) { \
-         __x86_sv_result.tag=X86_SIM_L_SV_TAG_GET(I); \
-         __x86_sv_result.pointer=X86_SIM_L_SV_PTR(I); } } while(0);
+    do { if (__x86_sv_at==(__u64)(I)*8U) { \
+         __u8 __x86_sv_rd_tag=X86_SIM_L_SV_TAG_GET(I); \
+         if (__x86_sv_narrow==X86_SIM_TAG_SCALAR ? \
+             (unsigned)__x86_sv_rd_tag-1U<X86_SIM_TAG_SPILLED_U8-1U : \
+             __x86_sv_rd_tag==__x86_sv_narrow) { \
+             __x86_sv_result.tag=__x86_sv_rd_tag; \
+             __x86_sv_result.pointer=X86_SIM_L_SV_PTR(I); } } } while(0);
 #define X86_SIM_L_STACK_VALUES_READ_DECL(INDEX, WIDTH) \
     struct x86_sim_stack_value __x86_sv_result={0}; __u64 __x86_sv_at=(INDEX); \
        __u8 __x86_sv_narrow=X86_SIM_L_SPILLED_NARROW_TAG(X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)); \
@@ -128,9 +135,31 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
 #define X86_SIM_L_SV_BELOW_SP_ONE(I) \
     do { if ((__s64)((__u64)(I)*8U)-(__s64)X86_SIM_STACK_BYTES<__x86_sv_sp) \
              X86_SIM_L_SV_CLEAR_ONE(I) } while(0);
+#ifdef X86_SIM_STACK_VALUE_WORDS
+/* Retired cells form one prefix of the native frame. Clear each packed tag
+ * word once, while preserving the existing per-cell pointer invalidation. */
+#define X86_SIM_L_SV_BELOW_SP_POINTER_ONE(I) \
+    do { if ((__s64)((__u64)(I)*8U)-(__s64)X86_SIM_STACK_BYTES<__x86_sv_sp) \
+             X86_SIM_L_SV_PTR(I)=0; } while(0);
+#define X86_SIM_L_STACK_VALUES_CALL_FRAME() \
+    do { __s64 __x86_sv_sp=(__s64)(long)__x86_rsp.ptr; \
+         __u64 __x86_sv_cells=__x86_sv_sp<=-(__s64)X86_SIM_STACK_BYTES ? 0U : \
+             __x86_sv_sp>=0 ? KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES) : \
+             (__u64)(__x86_sv_sp+(__s64)X86_SIM_STACK_BYTES+7)/8U; \
+         _Pragma("unroll") \
+         for (__u32 __x86_sv_word=0; __x86_sv_word<X86_SIM_L_SV_TAGWORDS; ++__x86_sv_word) { \
+             if (__x86_sv_cells>=(__u64)(__x86_sv_word+1U)*8U) \
+                 X86_SIM_L_SV_TAGWORD(__x86_sv_word)=0; \
+             else if (__x86_sv_cells>(__u64)__x86_sv_word*8U) \
+                 X86_SIM_L_SV_TAGWORD(__x86_sv_word)&= \
+                     ~0ULL << ((__x86_sv_cells-(__u64)__x86_sv_word*8U)*4U); \
+         } \
+         X86_SIM_L_SV_EACH(X86_SIM_L_SV_BELOW_SP_POINTER_ONE) } while(0)
+#else
 #define X86_SIM_L_STACK_VALUES_CALL_FRAME() \
     do { __s64 __x86_sv_sp=(__s64)(long)__x86_rsp.ptr; \
          X86_SIM_L_SV_EACH(X86_SIM_L_SV_BELOW_SP_ONE) } while(0)
+#endif
 
 #endif
 
@@ -484,5 +513,29 @@ static volatile union {
 #else
 #define ARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(MAXIMUM) ARM64_SIM_L_NONSTACK_GROUPED_MEMSET()
 #endif
+
+
+/* POP selects the final destination cell while reading the saved cell.
+ * Read raw bytes only when no valid representative supplies the value. */
+#define X86_SIM_L_SV_POP_ONE(I) \
+    do { if (__x86_sv_at==(__u64)(I)*8U) { \
+         __u8 __x86_sv_pop_tag=X86_SIM_L_SV_TAG_GET(I); \
+         /* Valid saved tags occupy 1..9. Unsigned subtraction makes \
+          * an all-ones low byte for pointer tags 1..8 and zero for 9. */ \
+         if ((__u32)__x86_sv_pop_tag-1U<X86_SIM_TAG_SPILLED_SCALAR) { \
+             __x86_sv_result.pointer=X86_SIM_L_SV_PTR(I); \
+             __x86_sv_result.tag=__x86_sv_pop_tag & \
+                 (((__u32)__x86_sv_pop_tag-X86_SIM_TAG_SPILLED_SCALAR)>>8); \
+             goto __x86_sv_pop_done; } \
+         goto __x86_sv_pop_raw; } } while(0);
+#define X86_SIM_L_STACK_VALUES_POP_READ(INDEX, RAW) \
+    ({ __label__ __x86_sv_pop_raw, __x86_sv_pop_done; \
+       struct x86_sim_stack_value __x86_sv_result={.pointer=0,.tag=X86_SIM_TAG_SCALAR}; \
+       __u64 __x86_sv_at=(INDEX); \
+       if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP()) { \
+           X86_SIM_L_SV_EACH(X86_SIM_L_SV_POP_ONE) } \
+       __x86_sv_pop_raw: __x86_sv_result.pointer=(void *)(long)(RAW); \
+       __x86_sv_pop_done: \
+       __x86_sv_result; })
 
 #endif

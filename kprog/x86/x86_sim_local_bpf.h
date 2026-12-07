@@ -816,23 +816,112 @@ X86_SIM_L_READ_REG_WIDTH_SHIFT((REG), X86_WIDTH_64, 0U)
 #endif
 /* One arbitrary word spans all independent byte combinations. Only whole
  * released words are packed; boundary bytes retain independent choices. */
-#define X86_SIM_L_STACK_RELEASE(OLD) \
-    do { __s64 __x86_release_old=(OLD), __x86_release_new=X86_SIM_L_STACK_SP(); \
+#define X86_SIM_L_RELEASE_STACK_BYTES(MEMORY, OLD, NEW) \
+    do { union x86_sim_stack_mem *__x86_release_mem=(MEMORY); \
+      __s64 __x86_release_old=(OLD), __x86_release_new=(NEW); \
       if (__x86_release_new>__x86_release_old) { \
         _Pragma("unroll") \
         for (__u32 __x86_release_i=0; __x86_release_i<X86_SIM_STACK_BYTES; __x86_release_i+=8U) { \
           __s64 __x86_release_off=(__s64)__x86_release_i-(__s64)X86_SIM_STACK_BYTES; \
           if (__x86_release_i+8U<=X86_SIM_STACK_BYTES && __x86_release_off>=__x86_release_old && __x86_release_off+8<=__x86_release_new) \
-            __x86_stack_mem.q[__x86_release_i/8U]=X86_SIM_L_UNSPECIFIED(); \
+            __x86_release_mem->q[__x86_release_i/8U]=X86_SIM_L_UNSPECIFIED(); \
           else { _Pragma("unroll") \
             for (__u32 __x86_release_lane=0; __x86_release_lane<8U; ++__x86_release_lane) \
               if (__x86_release_i+__x86_release_lane<X86_SIM_STACK_BYTES && __x86_release_off+__x86_release_lane>=__x86_release_old && __x86_release_off+__x86_release_lane<__x86_release_new) \
-                __x86_stack_mem.b[__x86_release_i+__x86_release_lane]=(__u8)X86_SIM_L_UNSPECIFIED(); \
+                __x86_release_mem->b[__x86_release_i+__x86_release_lane]=(__u8)X86_SIM_L_UNSPECIFIED(); \
           } \
         } \
+      } \
+    } while(0)
+
+#if defined(__bpf__) && !defined(X86_SIM_USE_STATE_STRUCT)
+/* Share the byte observations and writes across native returns and SP
+ * updates. Pointer representatives remain in their caller's local cells. */
+static __attribute__((noinline)) void
+x86_sim_bpf_release_stack_bytes(__s64 old_sp, __s64 new_sp)
+{
+    /* Each word mask selects exactly the bytes in the retired interval,
+     * including partial boundary words and unaligned native SP values. */
+    if ((X86_SIM_STACK_BYTES & 7) == 0) {
+        /* Clamp before subtracting so even out-of-arena SP values keep
+         * the word masks defined. The two byte prefixes are saturated to
+         * [0, 8] before constructing their half-open interval mask. */
+        __s64 floor = -(__s64)X86_SIM_STACK_BYTES;
+        __s64 from = old_sp < floor ? floor : old_sp > 0 ? 0 : old_sp;
+        __s64 to = new_sp < floor ? floor : new_sp > 0 ? 0 : new_sp;
+        /* Aligned endpoints retire exactly the contiguous word interval.
+         * Visit those words directly instead of reading and rewriting the
+         * untouched arena. Clamping bounds both endpoints by the arena. */
+        if (((from | to) & 7LL) == 0) {
+            __u32 first = (__u64)(from - floor) >> 3;
+            __u32 end = (__u64)(to - floor) >> 3;
+            /* Retire consecutive words in batches while retaining one fresh
+             * observation per word. The remaining loop covers at most three
+             * words; reversed intervals still perform no observations. */
+            __u32 word = first;
+            for (; word + 4U <= end; word += 4U) {
+                __x86_sim_stack_arena.q[word] = X86_SIM_L_UNSPECIFIED();
+                __x86_sim_stack_arena.q[word + 1U] = X86_SIM_L_UNSPECIFIED();
+                __x86_sim_stack_arena.q[word + 2U] = X86_SIM_L_UNSPECIFIED();
+                __x86_sim_stack_arena.q[word + 3U] = X86_SIM_L_UNSPECIFIED();
+            }
+            for (; word < end; ++word)
+                __x86_sim_stack_arena.q[word] = X86_SIM_L_UNSPECIFIED();
+            return;
+        }
+        _Pragma("unroll")
+        for (__u32 i = 0; i + 8U <= X86_SIM_STACK_BYTES; i += 8U) {
+            __s64 off = (__s64)i - (__s64)X86_SIM_STACK_BYTES;
+            __u64 lower_delta = (__u64)(from - off);
+            __u64 upper_delta = (__u64)(to - off);
+            /* Materialize the arithmetic so the backend keeps masks rather
+             * than recovering a branch for each constant word position. */
+            asm volatile("" : "+r"(lower_delta), "+r"(upper_delta));
+            __u64 lower_sign = lower_delta >> 63;
+            __u64 upper_sign = upper_delta >> 63;
+            asm volatile("" : "+r"(lower_sign), "+r"(upper_sign));
+            lower_delta &= lower_sign - 1ULL;
+            upper_delta &= upper_sign - 1ULL;
+            lower_delta -= 8ULL;
+            upper_delta -= 8ULL;
+            lower_sign = lower_delta >> 63;
+            upper_sign = upper_delta >> 63;
+            asm volatile("" : "+r"(lower_sign), "+r"(upper_sign));
+            __u64 lower = 8ULL + (lower_delta & (0ULL - lower_sign));
+            __u64 upper = 8ULL + (upper_delta & (0ULL - upper_sign));
+            asm volatile("" : "+r"(lower), "+r"(upper));
+            /* Explicitly reduce the shift to 0..56; count 8 supplies a
+             * full prefix separately, so no C shift can reach 64. */
+            __u64 lower_mask = ((1ULL << ((lower & 7ULL) * 8ULL)) - 1ULL) |
+                               (0ULL - (lower >> 3));
+            __u64 upper_mask = ((1ULL << ((upper & 7ULL) * 8ULL)) - 1ULL) |
+                               (0ULL - (upper >> 3));
+            __u64 mask = upper_mask & ~lower_mask;
+            asm volatile("" : "+r"(mask));
+            __u64 observed = X86_SIM_L_UNSPECIFIED();
+            __x86_sim_stack_arena.q[i / 8U] =
+                (__x86_sim_stack_arena.q[i / 8U] & ~mask) | (observed & mask);
+        }
+        return;
+    }
+    X86_SIM_L_RELEASE_STACK_BYTES(&__x86_sim_stack_arena, old_sp, new_sp);
+}
+#define X86_SIM_L_RELEASE_STACK_BYTES_CALL(OLD, NEW) \
+    x86_sim_bpf_release_stack_bytes((OLD), (NEW))
+#else
+#define X86_SIM_L_RELEASE_STACK_BYTES_CALL(OLD, NEW) \
+    X86_SIM_L_RELEASE_STACK_BYTES(&__x86_stack_mem, (OLD), (NEW))
+#endif
+
+#define X86_SIM_L_STACK_RELEASE_FULL(OLD) \
+    do { __s64 __x86_release_from=(OLD), __x86_release_to=X86_SIM_L_STACK_SP(); \
+      if (__x86_release_to>__x86_release_from) { \
+        X86_SIM_L_RELEASE_STACK_BYTES_CALL(__x86_release_from, __x86_release_to); \
         X86_SIM_L_STACK_VALUES_CALL_FRAME(); \
       } \
     } while(0)
+
+#define X86_SIM_L_STACK_RELEASE(OLD) X86_SIM_L_STACK_RELEASE_FULL(OLD)
 
 /* Both forms perform the physical read before checking release or drawing.
  * Keep the original repeated OFF/WIDTH evaluations and native initializer. */
@@ -1737,7 +1826,10 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
         X86_SIM_L_STORE_SELECTORS(OP, SRC, FLAGS, AUX, IMM); \
 		__x86_l_disp = X86_SIM_L_MEM_OFFSET((AUX), __x86_l_disp); \
         __s64 __x86_l_meta_disp=__x86_l_disp; \
-		if (X86_SIM_L_REG_TAG(DST) != X86_SIM_TAG_ABI)       \
+        /* Direct partial SP stores keep their constant byte displacement. */ \
+		if (X86_SIM_L_REG_TAG(DST) != X86_SIM_TAG_ABI &&     \
+            !((DST)==X86_RSP && __x86_l_width<X86_WIDTH_64 && \
+              !KPROG_X86_MEM_INDEX_PRESENT(X86_MEM_AUX_INDEX(AUX)))) \
 			X86_SIM_L_BARRIER_VAR(__x86_l_disp);                    \
 		if (KPROG_X86_REG_PRESENT(DST))                          \
 			__x86_l_base_ptr = X86_SIM_L_READ_REG_PTR(DST);   \
@@ -2895,7 +2987,7 @@ do { \
 
 /* Operand-sized transfers. POP increments old RSP before destination write,
  * so POP RSP/SP does not add the step to the value just popped. */
-#define X86_SIM_L_EXEC_PUSH_POP_STEP(IS_POP, DST, SRC, FLAGS)               \
+#define X86_SIM_L_EXEC_PUSH_POP_STEP_WITH_RELEASE(IS_POP, DST, SRC, FLAGS, RELEASE)               \
 	do { \
         if ((IS_POP) && X86_SIM_L_READ_RECOVERY(X86_RSP, DST)) break; \
 		__u8 __x86_l_pp_dir = KPROG_X86_PUSH_STEP_DIRECTION(IS_POP); \
@@ -2921,21 +3013,41 @@ do { \
                 (SRC)==X86_RSP ? (void *)(long)(__x86_l_pp_value-__x86_native_stack_base) : X86_SIM_L_REG_VALUE(SRC), \
                 (SRC)==X86_RSP ? X86_SIM_TAG_STACK : X86_SIM_L_REG_TAG(SRC)); \
 		} else {                                                  \
-			__u64 __x86_l_pp_value = X86_SIM_L_STACK_READ(    \
-				(__s64)(long)__x86_rsp.ptr,               \
-				__x86_l_pp_width);                        \
-            struct x86_sim_stack_value __x86_pp_saved=X86_SIM_L_STACK_VALUES_READ( \
-                X86_SIM_L_STACK_INDEX((__s64)(long)__x86_rsp.ptr), __x86_l_pp_width); \
+            __u64 __x86_l_pp_value = 0; \
+            struct x86_sim_stack_value __x86_pp_saved={0}; \
+            if (__x86_l_pp_width==X86_WIDTH_64 && (DST)!=X86_RSP) { \
+                __x86_pp_saved=X86_SIM_L_STACK_VALUES_POP_READ( \
+                    X86_SIM_L_STACK_INDEX((__s64)(long)__x86_rsp.ptr), \
+                    X86_SIM_L_STACK_READ((__s64)(long)__x86_rsp.ptr, __x86_l_pp_width)); \
+            } else { \
+                __x86_l_pp_value=X86_SIM_L_STACK_READ( \
+                    (__s64)(long)__x86_rsp.ptr, __x86_l_pp_width); \
+            } \
 			__x86_rsp.ptr =                                   \
 				KPROG_PTR_ADD64_BITS(__x86_rsp.ptr, __x86_l_pp_step); \
-            X86_SIM_L_STACK_RELEASE((__s64)(long)__x86_rsp.ptr - __x86_l_pp_step);  \
-			X86_SIM_L_WRITE_REG_WIDTH((DST),                  \
-				__x86_l_pp_value, __x86_l_pp_width);      \
-            if (__x86_l_pp_width==X86_WIDTH_64 && (DST)!=X86_RSP && __x86_pp_saved.tag!=X86_SIM_TAG_SCALAR) \
-                X86_SIM_L_WRITE_REG_PTR_TAG((DST), __x86_pp_saved.pointer, \
-                    __x86_pp_saved.tag==X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_pp_saved.tag); \
+            RELEASE((__s64)(long)__x86_rsp.ptr - __x86_l_pp_step);  \
+            /* Select the final full-width cell before writing it. A saved \
+             * representative replaces the raw scalar value atomically. */ \
+            if (__x86_l_pp_width==X86_WIDTH_64 && (DST)!=X86_RSP) { \
+                X86_SIM_L_WRITE_REG_PTR_TAG((DST), __x86_pp_saved.pointer, __x86_pp_saved.tag); \
+            } else { \
+                X86_SIM_L_WRITE_REG_WIDTH((DST), __x86_l_pp_value, __x86_l_pp_width); \
+            } \
 		}                                                         \
 	} while (0)
+
+/* A proved consecutive POP epilogue may delay byte observations until its
+ * end. Retire pointer representatives at each original SP update. */
+#define X86_SIM_L_STACK_RELEASE_VALUES(OLD) \
+    do { (void)(OLD); X86_SIM_L_STACK_VALUES_CALL_FRAME(); } while (0)
+#define X86_SIM_L_EXEC_PUSH_POP_STEP(IS_POP, DST, SRC, FLAGS) \
+    X86_SIM_L_EXEC_PUSH_POP_STEP_WITH_RELEASE(IS_POP, DST, SRC, FLAGS, X86_SIM_L_STACK_RELEASE)
+#define X86_SIM_L_EXEC_POP_DEFER_BYTES(DST) \
+    X86_SIM_L_EXEC_PUSH_POP_STEP_WITH_RELEASE(1U, DST, X86_REG_NONE, X86_WIDTH_64, X86_SIM_L_STACK_RELEASE_VALUES)
+/* Aligned, monotone epilogues read disjoint words before one final retirement. */
+#define X86_SIM_L_STACK_RELEASE_DEFERRED(OLD) do { (void)(OLD); } while (0)
+#define X86_SIM_L_EXEC_POP_DEFER_STACK(DST) \
+    X86_SIM_L_EXEC_PUSH_POP_STEP_WITH_RELEASE(1U, DST, X86_REG_NONE, X86_WIDTH_64, X86_SIM_L_STACK_RELEASE_DEFERRED)
 
 #define X86_SIM_L_EXEC_PUSH(SRC, FLAGS)                                             \
 	X86_SIM_L_EXEC_PUSH_POP_STEP(0U, X86_REG_NONE, (SRC), (FLAGS))

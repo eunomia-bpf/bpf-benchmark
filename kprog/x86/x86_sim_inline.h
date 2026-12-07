@@ -23,9 +23,9 @@ struct x86_sim_inline_bindings {
 #ifdef X86_SIM_STACK_VALUE_WORDS
     /* Preserve storage when scalarizing private tags exceeds the BPF frame. */
 #ifdef KPROG_X86_TAG_WORD_STORAGE
-    volatile __u64 *tagw;
+    volatile x86_sim_saved_tag_word *tagw;
 #else
-    __u64 *tagw;
+    x86_sim_saved_tag_word *tagw;
 #endif
 #endif
     __u64 *native_stack_base;

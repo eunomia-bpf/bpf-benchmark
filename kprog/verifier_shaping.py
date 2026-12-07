@@ -772,6 +772,158 @@ def lower(path, low, high):
     return lower_text(path.read_text(), low, high)
 
 
+def packed_half_lifetimes(blocks, accesses, low, high):
+    """Prove live halves and whole-word initialization from scalar accesses.
+
+    An access is (is_store, original_slot). A store need not preserve a half
+    that no subsequent source load observes before its next definition.
+    """
+    parents = {n: set() for n in blocks}
+    effects, generated, killed, stores = {}, {}, {}, {}
+    for n, block in blocks.items():
+        for target in block['successors']:
+            parents[target].add(n)
+        generated[n] = killed[n] = 0
+        stores[n] = False
+        effects[n] = []
+        for i in range(len(block['lines'])):
+            if (n, i) not in accesses:
+                continue
+            write, slot = accesses[n, i]
+            bit = 1 if slot == low else 2
+            effects[n].append((i, write, bit))
+            if write:
+                killed[n] |= bit
+                stores[n] = True
+            else:
+                generated[n] |= bit & ~killed[n]
+    live = dict.fromkeys(blocks, 0)
+    queue, queued = deque(blocks), set(blocks)
+    while queue:
+        n = queue.popleft()
+        queued.remove(n)
+        outgoing = 0
+        for target in blocks[n]['successors']:
+            outgoing |= live[target]
+        incoming = generated[n] | (outgoing & ~killed[n])
+        if incoming != live[n]:
+            live[n] = incoming
+            for parent in parents[n] - queued:
+                queue.append(parent)
+                queued.add(parent)
+    preserve = {}
+    for n, block in blocks.items():
+        current = 0
+        for target in block['successors']:
+            current |= live[target]
+        for i, write, bit in reversed(effects[n]):
+            if write:
+                preserve[n, i] = bool(current & (3 ^ bit))
+                current &= ~bit
+            else:
+                current |= bit
+
+    # Each packed STD defines the complete physical word. Keep the entry
+    # initializer whenever a generated LDD could precede the first such STD.
+    entry = next(iter(blocks))
+    initialized = dict.fromkeys(blocks, True)
+    queue, queued = deque(blocks), set(blocks)
+    while queue:
+        n = queue.popleft()
+        queued.remove(n)
+        incoming = n != entry and bool(parents[n]) and all(initialized[p] for p in parents[n])
+        outgoing = incoming or stores[n]
+        if outgoing != initialized[n]:
+            initialized[n] = outgoing
+            for target in set(blocks[n]['successors']) - queued:
+                queue.append(target)
+                queued.add(target)
+    needs_entry = False
+    for n in blocks:
+        current = n != entry and bool(parents[n]) and all(initialized[p] for p in parents[n])
+        for i, write, _ in effects[n]:
+            if (not write or preserve[n, i]) and not current:
+                needs_entry = True
+            current |= write
+    return preserve, needs_entry
+
+
+
+def sink_compared_spills(blocks, slots):
+    """Refresh a private scalar spill on its compared taken edge.
+
+    The refreshed value is identical to the original store. A shared successor
+    gets a separate edge block so other incoming values remain unchanged.
+    """
+    parents = {n: set() for n in blocks}
+    for n, block in blocks.items():
+        for target in block['successors']:
+            parents[target].add(n)
+    changes = []
+    for n, block in list(blocks.items()):
+        if len(block['successors']) != 2:
+            continue
+        instructions = [(i, line) for i, line in enumerate(block['lines'])
+                        if line.strip() and not line.lstrip().startswith(
+                            ('successors:', 'liveins:', 'DBG_'))]
+        if len(instructions) < 2:
+            continue
+        (_, store), (branch_index, branch) = instructions[-2:]
+        match = re.fullmatch(r'\s*STW32 (?:killed )?\$w(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?', store)
+        if not match or int(match[2]) not in slots:
+            continue
+        source = int(match[1])
+        if not re.match(r'\s*J(?:EQ|NE|ULT|ULE|UGT|UGE|SLT|SLE|SGT|SGE)_(?:rr|ri)_32 ', branch):
+            continue
+        used, defined = register_effects(branch)
+        if source not in used or defined:
+            continue
+        target_match = re.search(r'%bb\.(\d+)', branch)
+        if target_match is None:
+            continue
+        target = int(target_match[1])
+        if target not in block['successors'] or target == n:
+            continue
+        edge = target
+        split = parents[target] != {n}
+        if split:
+            edge = max(blocks) + 1
+            liveins = blocks[target]['liveins'] | {source}
+            lanes = ', '.join(f'$r{r}' for r in sorted(liveins))
+            blocks[edge] = dict(label=f'  bb.{edge}:', successors=[target],
+                                liveins=liveins, lines=[f'    successors: %bb.{target}',
+                                f'    liveins: {lanes}', store, f'    JMP %bb.{target}'])
+            block['successors'] = [edge if t == target else t for t in block['successors']]
+            block['lines'] = [re.sub(r'%bb\.'+str(target)+r'(?!\d)', f'%bb.{edge}', line)
+                              if line.lstrip().startswith('successors:') else line
+                              for line in block['lines']]
+            branch = re.sub(r'%bb\.'+str(target)+r'(?!\d)', f'%bb.{edge}', branch)
+        else:
+            successor = blocks[target]
+            successor['liveins'].add(source)
+            lines = successor['lines']
+            livein = next((i for i, line in enumerate(lines) if line.lstrip().startswith('liveins:')), None)
+            if livein is None:
+                lines.insert(0, f'    liveins: $w{source}')
+            elif source not in registers(lines[livein]):
+                lines[livein] += f', $w{source}'
+            start = next((i for i, line in enumerate(lines) if line.strip() and
+                          not line.lstrip().startswith(('successors:', 'liveins:'))), len(lines))
+            lines.insert(start, store)
+        block['lines'][branch_index] = re.sub(r'killed (\$w' + str(source) + r')(?!\d)', r'\1', branch)
+        changes.append(dict(block=n, slot=int(match[2]), source=source,
+                            successor=target, edge=edge, split=split))
+    if any(change['split'] for change in changes):
+        # The YAML document end belongs after every machine block, including
+        # newly appended edges, rather than inside the old final block.
+        terminators = []
+        for block in blocks.values():
+            terminators += [line for line in block['lines'] if line.strip() == '...']
+            block['lines'] = [line for line in block['lines'] if line.strip() != '...']
+        blocks[next(reversed(blocks))]['lines'].extend(terminators)
+    return changes
+
+
 def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False, save_live_scratch=False):
     head, body = text.split('body:             |', 1)
     slots = {int(i): (int(n), int(a)) for i, n, a in re.findall(
@@ -794,11 +946,25 @@ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False, 
             scratch_slots[number] = slot
         return scratch_slots[number]
     blocks = machine_blocks(body)
-    changes = []
+    compared_spills = sink_compared_spills(blocks, {low, high})
+    access_pattern = r'\s*(?:STW32 (?:killed )?\$w\d+, |(?:dead )?\$w\d+ = LDW32 )%stack\.(\d+), 0(?:, debug-location !(?:\d+|DILocation\([^\n]*\)))?'
+    accesses = {}
+    for n, block in blocks.items():
+        for i, line in enumerate(block['lines']):
+            selected = set(map(int, re.findall(r'%stack\.(\d+)', line))) & {low, high}
+            if not selected:
+                continue
+            match = re.fullmatch(access_pattern, line)
+            if not match or len(selected) != 1:
+                raise ValueError(f'Unsupported selected spill access: {line}')
+            accesses[n, i] = line.lstrip().startswith('ST'), int(match[1])
+    preserve, needs_entry = packed_half_lifetimes(blocks, accesses, low, high)
+    changes = [dict(compared_spills=compared_spills)] if compared_spills else []
     for block, data in blocks.items():
         live = set().union(*(blocks[n]['liveins'] for n in data['successors']))
         rewritten = []
-        for line in reversed(data['lines']):
+        for index in range(len(data['lines']) - 1, -1, -1):
+            line = data['lines'][index]
             if line.lstrip().startswith(('DBG_', 'liveins:', 'successors:')):
                 if not re.search(r'%stack\.(' + str(low) + '|' + str(high) + r')(?!\d)', line):
                     rewritten.append(line)
@@ -832,7 +998,10 @@ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False, 
                     raise ValueError(f'No two dead scratch registers at bb.{block}: {line}')
                 first, second = (scratch[0], source) if reuse else scratch
                 replacement += [f'STD killed $r{reg}, %stack.{slot_id}, 0' for reg, slot_id in saved]
-                replacement.append(f'$r{first} = LDD %stack.{low}, 0')
+                if preserve[block, index]:
+                    replacement.append(f'$r{first} = LDD %stack.{low}, 0')
+                else:
+                    replacement.append(f'$r{first} = MOV_ri 0')
                 if slot == low:
                     replacement += [f'$r{first} = SRL_ri killed $r{first}, 32',
                                     f'$r{first} = SLL_ri killed $r{first}, 32']
@@ -851,7 +1020,9 @@ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False, 
                 replacement += [f'$r{first} = OR_rr killed $r{first}, killed $r{second}',
                                 f'STD killed $r{first}, %stack.{low}, 0']
                 replacement += [f'$r{reg} = LDD %stack.{slot_id}, 0' for reg, slot_id in reversed(saved)]
-                record = dict(block=block, original=line.strip(), scratch=[first, second])
+                record = dict(block=block, original=line.strip(), scratch=[first, second],
+                              preserves_other_half=preserve[block, index],
+                              entry_initializer=needs_entry)
                 if reuse:
                     record['reuses_dead_source'] = True
                 if saved:
@@ -868,16 +1039,15 @@ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False, 
                 changes.append(dict(block=block, original=line.strip()))
             rewritten.extend(reversed(['    ' + instruction for instruction in replacement]))
         data['lines'] = list(reversed(rewritten))
-    entry = blocks[next(iter(blocks))]
-    free = sorted(set(range(10)) - entry['liveins'])
-    if not free:
-        raise ValueError('No dead entry register for initializing private packed word')
-    # No selected address escapes, so initializing the other, unread half has
-    # no externally observable effect. Initialization makes whole-word reads valid.
-    index = next(i for i, line in enumerate(entry['lines']) if line.strip() and
-                 not line.strip().startswith(('liveins:', 'successors:')))
-    entry['lines'][index:index] = [f'    $r{free[0]} = MOV_ri 0',
-                                  f'    STD killed $r{free[0]}, %stack.{low}, 0']
+    if needs_entry:
+        entry = blocks[next(iter(blocks))]
+        free = sorted(set(range(10)) - entry['liveins'])
+        if not free:
+            raise ValueError('No dead entry register for initializing private packed word')
+        index = next(i for i, line in enumerate(entry['lines']) if line.strip() and
+                     not line.strip().startswith(('liveins:', 'successors:')))
+        entry['lines'][index:index] = [f'    $r{free[0]} = MOV_ri 0',
+                                      f'    STD killed $r{free[0]}, %stack.{low}, 0']
     pattern = r'(  - \{ id: ' + str(low) + r',[^\n]*type: spill-slot,[^\n]*size:) 4,'
     head, count = re.subn(pattern, r'\g<1> 8,', head)
     if count != 1:
@@ -891,11 +1061,12 @@ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False, 
     return output, changes
 
 
-def local_u32_stores(body):
+def local_u32_stores(body, *, individual=False):
     """Prove zero upper halves from local machine definitions, never live-ins."""
     known = set()
     stores = {}
-    for line in body.splitlines():
+    proved = set()
+    for index, line in enumerate(body.splitlines()):
         if re.match(r'  bb\.\d+', line):
             known.clear()
         if line.lstrip().startswith('DBG_'):
@@ -904,6 +1075,10 @@ def local_u32_stores(body):
         if store:
             register, slot = map(int, store.groups())
             stores[slot] = stores.get(slot, True) and register in known
+            if register in known:
+                proved.add(index)
+        if re.search(r"\b(?:CALL|JAL)\w*\b", line):
+            known.difference_update(range(6))
         before = set(known)
         for register in re.findall(r'(?:implicit-def|\bdef|early-clobber) (?:dead )?\$[rw](\d+)', line):
             known.discard(int(register))
@@ -911,6 +1086,15 @@ def local_u32_stores(body):
         known.difference_update(int(n) for n in re.findall(r'\$[rw](\d+)',lhs))
         defined = re.match(r'\s*(?:dead )?\$([rw])(\d+) = (?:(?:nuw|nsw) )*(\w+)(?: (.*))?', line)
         if not defined:
+            # The native scalar barrier emits exactly a 32-bit self move.
+            # Recognize its tied operand, rather than any general inline asm.
+            identity = re.fullmatch(r'\s*INLINEASM &"\$0 = \$0", 1 /\* sideeffect attdialect \*/, '
+                r'65546 /\* regdef:GPR32 \*/, def \$w(\d+), '
+                r'2147483657 /\* reguse tiedto:\$0 \*/, \$w\1\(tied-def 3\), '
+                r'!\d+, implicit killed \$r\1, implicit-def \$r\1'
+                r'(?:, debug-location !\d+)?', line)
+            if individual and identity:
+                known.add(int(identity[1]))
             continue
         lane, register, operation, operands = defined.groups()
         operands = operands or ''
@@ -919,7 +1103,7 @@ def local_u32_stores(body):
         sources = [int(n) for n in re.findall(r'\$[rw](\d+)', operands.split(', debug-location')[0])]
         scalar = lane == 'w' and (operation.endswith('_32') or operation in {'LDW32','LDH','LDB'})
         if operation in {'COPY', 'MOV_rr'} and sources:
-            scalar = sources[0] in before
+            scalar = sources[0] in before or (individual and lane == 'w' and operation == 'COPY')
         elif operation in {'MOV_ri', 'LD_imm64'}:
             immediate = re.match(r'(-?\d+)(?:,|\s*$)', operands)
             scalar = immediate is not None and 0 <= int(immediate[1]) <= 0x7fffffff
@@ -937,7 +1121,7 @@ def local_u32_stores(body):
             scalar |= operation == 'XOR_rr' and sources[0] == sources[1]
         if scalar and 'undef ' not in operands:
             known.add(register)
-    return {slot for slot, scalar in stores.items() if scalar}
+    return proved if individual else {slot for slot, scalar in stores.items() if scalar}
 
 
 def narrow_scalar_storage(document):
@@ -1112,12 +1296,216 @@ def fold_zero_frame_storage(document):
     return head+'body:             |'+'\n'.join(lines)+'\n', folded
 
 
-def reuse_frame_storage(document):
-    """Reuse direct private frame cells across disjoint machine lifetimes."""
+def split_local_word_lifetimes(document):
+    """Separate word lifetimes bounded by full stores in the same block.
+
+    The value never leaves its block: every relocated access follows the defining
+    store and precedes its next complete overwrite. Other lifetimes keep their
+    storage, including the last definition that may reach a successor.
+    """
     head, body = document.split('body:             |', 1)
     declarations = {int(m[1]): m[0] for m in re.finditer(
-        r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: [48], alignment: [48],[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n',head,re.M)}
-    access = re.compile(r'\s*(?:(?:(?:STD|STW32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm) -?\d+), %stack\.(\d+), 0|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32) %stack\.(\d+), 0)(?:, debug-location !\d+)?(?: :: .*)?')
+        r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: 8, alignment: 8,[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n', head, re.M)}
+    access = re.compile(r'\s*(?:((?:STD|STW32|STH32|STB32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm|STH_imm|STB_imm) -?\d+), %stack\.(\d+), ([0-7])|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32|LDH32|LDB32) %stack\.(\d+), ([0-7]))(?:, debug-location !\d+)?(?: :: .*)?')
+    blocks = machine_blocks(body)
+    eligible = set(declarations)
+    references = {}
+    for n, block in blocks.items():
+        for i, line in enumerate(block['lines']):
+            slots = set(map(int, re.findall(r'%stack\.(\d+)', line)))
+            if not slots:
+                continue
+            match = access.fullmatch(line)
+            if not match or re.search(r'\b(?:volatile|atomic)\b', line):
+                eligible -= slots
+                continue
+            opcode = re.search(r'\b(?:ST[DWHB](?:32|_imm)?|LD[DWHB](?:32)?)\b', line)[0]
+            width = {'D':8, 'W':4, 'H':2, 'B':1}[opcode[2]]
+            if int(match[3] or match[5]) + width > 8:
+                eligible -= slots
+                continue
+            slot = int(match[2] or match[4])
+            complete = bool(match[1] and match[1].startswith(('STD ', 'STD_imm ')) and match[3] == '0')
+            references.setdefault(slot, {}).setdefault(n, []).append((i, complete))
+    next_slot = max(map(int, re.findall(r'\bid: (\d+)', head)), default=-1) + 1
+    changes = []
+    for slot in sorted(eligible & references.keys()):
+        additions = []
+        for n, accesses in references[slot].items():
+            pending = []
+            for i, store in accesses:
+                if store:
+                    if len(pending) > 1:
+                        target = next_slot
+                        next_slot += 1
+                        additions.append(declarations[slot].replace(f'id: {slot},', f'id: {target},', 1))
+                        pattern = re.compile(r'%stack\.' + str(slot) + r'(?!\d)')
+                        for index in pending:
+                            blocks[n]['lines'][index] = pattern.sub(f'%stack.{target}', blocks[n]['lines'][index])
+                        changes.append(dict(slot=slot, storage=target, block=n,
+                                            store=pending[0], accesses=pending[1:], overwrite=i))
+                    pending = [i]
+                elif pending:
+                    pending.append(i)
+        if additions:
+            head = head.replace(declarations[slot], declarations[slot] + ''.join(additions), 1)
+    if not changes:
+        return document, []
+    body = '\n' + '\n'.join(b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values()) + '\n'
+    return head + 'body:             |' + body, changes
+
+
+def split_word_lifetime_webs(document):
+    """Separate complete definitions whose contents never meet at an access.
+
+    Each store defines only its written bytes. Reads at joins unite every
+    definition supplying the bytes they observe, including untouched bytes.
+    Incoming contents, address-taken objects and observable accesses stay put.
+    """
+    head, body = document.split('body:             |', 1)
+    declarations = {int(m[1]): m[0] for m in re.finditer(
+        r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: 8, alignment: 8,[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n', head, re.M)}
+    access = re.compile(r'\s*(?:((?:STD|STW32|STH32|STB32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm|STH_imm|STB_imm) -?\d+), %stack\.(\d+), ([0-7])|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32|LDH32|LDB32) %stack\.(\d+), ([0-7]))(?:, debug-location !\d+)?(?: :: .*)?')
+    blocks = machine_blocks(body)
+    parents = {n: set() for n in blocks}
+    for n, block in blocks.items():
+        for target in block['successors']:
+            parents[target].add(n)
+    eligible = set(declarations)
+    references = {}
+    for n, block in blocks.items():
+        for i, line in enumerate(block['lines']):
+            slots = set(map(int, re.findall(r'%stack\.(\d+)', line)))
+            if not slots:
+                continue
+            match = access.fullmatch(line)
+            if not match or re.search(r'\b(?:volatile|atomic)\b', line):
+                eligible -= slots
+                continue
+            opcode = re.search(r'\b(?:ST[DWHB](?:32|_imm)?|LD[DWHB](?:32)?)\b', line)[0]
+            width = {'D': 8, 'W': 4, 'H': 2, 'B': 1}[opcode[2]]
+            if int(match[3] or match[5]) + width > 8:
+                eligible -= slots
+                continue
+            slot = int(match[2] or match[4])
+            offset = int(match[3] or match[5])
+            references.setdefault(slot, {}).setdefault(n, []).append(
+                (i, match[1] is not None, offset, width))
+    next_slot = max(map(int, re.findall(r'\bid: (\d+)', head)), default=-1) + 1
+    changes = []
+    entry = next(iter(blocks))
+    roots = {entry} | {n for n in blocks if not parents[n]}
+    for slot in sorted(eligible & references.keys()):
+        sites = [(n, i) for n, seq in references[slot].items()
+                 for i, store, _, _ in seq if store]
+        if len(sites) < 2:
+            continue
+        definitions = {site: k + 1 for k, site in enumerate(sites)}
+        # Pack eight independent reaching-definition sets into one integer.
+        # Partial stores kill just their own lanes; untouched lanes keep their
+        # definitions until a read actually observes them together.
+        stride = len(sites) + 1
+        lane_mask = (1 << stride) - 1
+        incoming_bytes = sum(1 << (lane * stride) for lane in range(8))
+        last = {}
+        for n, seq in references[slot].items():
+            killed = generated = 0
+            for i, store, offset, width in seq:
+                if not store:
+                    continue
+                mask = sum(lane_mask << (lane * stride)
+                           for lane in range(offset, offset + width))
+                value = sum(1 << (definitions[n, i] + lane * stride)
+                            for lane in range(offset, offset + width))
+                killed |= mask
+                generated = (generated & ~mask) | value
+            if killed:
+                last[n] = killed, generated
+        outgoing = dict.fromkeys(blocks, 0)
+        queue = deque(roots | last.keys())
+        queued = set(queue)
+        while queue:
+            n = queue.popleft()
+            queued.remove(n)
+            incoming = incoming_bytes if n in roots else 0
+            for parent in parents[n]:
+                incoming |= outgoing[parent]
+            killed, generated = last.get(n, (0, 0))
+            value = (incoming & ~killed) | generated
+            if value != outgoing[n]:
+                outgoing[n] = value
+                for target in blocks[n]['successors']:
+                    if target not in queued:
+                        queue.append(target)
+                        queued.add(target)
+        representatives = list(range(len(sites) + 1))
+        def root(k):
+            while representatives[k] != k:
+                representatives[k] = representatives[representatives[k]]
+                k = representatives[k]
+            return k
+        accesses = []
+        for n, seq in references[slot].items():
+            current = incoming_bytes if n in roots else 0
+            for parent in parents[n]:
+                current |= outgoing[parent]
+            current = current or incoming_bytes
+            for i, store, offset, width in seq:
+                if store:
+                    definition = definitions[n, i]
+                    mask = sum(lane_mask << (lane * stride)
+                               for lane in range(offset, offset + width))
+                    value = sum(1 << (definition + lane * stride)
+                                for lane in range(offset, offset + width))
+                    current = (current & ~mask) | value
+                    accesses.append((n, i, definition))
+                    continue
+                observed = 0
+                for lane in range(offset, offset + width):
+                    observed |= ((current >> (lane * stride)) & lane_mask) or 1
+                first = (observed & -observed).bit_length() - 1
+                remaining = observed & (observed - 1)
+                while remaining:
+                    bit = remaining & -remaining
+                    remaining -= bit
+                    a, b = root(first), root(bit.bit_length() - 1)
+                    representatives[max(a, b)] = min(a, b)
+                accesses.append((n, i, first))
+        components = {root(definition) for _, _, definition in accesses}
+        if len(components) < 2:
+            continue
+        retained = root(0) if root(0) in components else min(components)
+        storage = {retained: slot}
+        pattern = re.compile(r'%stack\.' + str(slot) + r'(?!\d)')
+        additions = []
+        for n, i, definition in accesses:
+            component = root(definition)
+            if component not in storage:
+                storage[component] = next_slot
+                next_slot += 1
+                additions.append(declarations[slot].replace(f'id: {slot},', f'id: {storage[component]},', 1))
+            target = storage[component]
+            if target != slot:
+                blocks[n]['lines'][i] = pattern.sub(f'%stack.{target}', blocks[n]['lines'][i])
+        if additions:
+            head = head.replace(declarations[slot], declarations[slot] + ''.join(additions), 1)
+            changes.append(dict(slot=slot, storage=sorted(set(storage.values()) - {slot}), definitions=len(sites)))
+    if not changes:
+        return document, []
+    body = '\n' + '\n'.join(b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values()) + '\n'
+    return head + 'body:             |' + body, changes
+
+
+def reuse_frame_storage(document):
+    """Reuse private words and bytes while preserving each initialized lifetime."""
+    head, body = document.split('body:             |', 1)
+    declarations = {int(m[1]): m[0] for m in re.finditer(
+        r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: [148], alignment: [148],[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n',head,re.M)}
+    access = re.compile(r'\s*(?:(?:(?:STD|STW32|STB32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm|STB_imm) -?\d+), %stack\.(\d+), ([04])|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32|LDB32) %stack\.(\d+), ([04]))(?:, debug-location !\d+)?(?: :: .*)?')
+    def access_width(line):
+        if re.search(r'\b(?:STD|STD_imm|LDD)\b', line):return 8
+        if re.search(r'\b(?:STB32|STB_imm|LDB32)\b', line):return 1
+        return 4
     eligible = set(declarations)
     observed = set()
     sizes={slot:int(re.search(r'size: (\d+)',declaration)[1]) for slot,declaration in declarations.items()}
@@ -1125,25 +1513,34 @@ def reuse_frame_storage(document):
         refs = set(map(int,re.findall(r'%stack\.(\d+)',line)))
         if not refs:continue
         match = access.fullmatch(line)
-        if match and all(sizes.get(slot, 0) >= (8 if re.search(r'\b(?:STD|STD_imm|LDD)\b',line) else 4) for slot in refs):observed |= refs
+        width = access_width(line)
+        offset = int(match[2] or match[4]) if match else 0
+        if match and offset % width == 0 and all(sizes.get(slot, 0) >= offset + width and (width == 1) == (sizes.get(slot) == 1) for slot in refs):observed |= refs
         else:eligible -= refs
     slots = sorted(eligible & observed)
-    if len(slots)<2:return document,[]
+    if not slots:return document,[]
     bits={slot:1<<i for i,slot in enumerate(slots)}
+    half_count=len(slots)
+    cell_mask=(1<<half_count)-1
     blocks=machine_blocks(body)
-    effects={};uses={};kills={};parents={n:set() for n in blocks}
+    effects={};positions={};uses={};kills={};parents={n:set() for n in blocks}
     for number,b in blocks.items():
-        sequence=[];read=written=0
-        for line in b['lines']:
+        sequence=[];positions[number]=[];read=written=0
+        for index,line in enumerate(b['lines']):
             match=access.fullmatch(line)
             if not match:continue
-            slot=int(match[1] or match[2]);bit=bits.get(slot,0)
+            slot=int(match[1] or match[3]);bit=bits.get(slot,0)
             if not bit:continue
             store=match[1] is not None
-            full = store and (sizes[slot]==4 or line.lstrip().startswith(('STD ','STD_imm ')))
-            sequence.append((store,full,bit))
-            if full:written|=bit
-            elif not store:read|=bit & ~written
+            width = access_width(line)
+            offset = int(match[2] or match[4])
+            # A byte may share a word only when both word halves are dead:
+            # partial stores also affect the checker's complete spill metadata.
+            halves = (bit | (bit << half_count)) if width in (1, 8) else bit << (half_count if offset else 0)
+            sequence.append((store,halves,bit))
+            positions[number].append(index)
+            if store:written|=halves
+            else:read|=halves & ~written
         effects[number]=sequence;uses[number]=read;kills[number]=written
         for target in b['successors']:parents[target].add(number)
     before=dict.fromkeys(blocks,0);after=dict(before);queue=deque(blocks);queued=set(queue)
@@ -1161,13 +1558,27 @@ def reuse_frame_storage(document):
         while others:
             other=others & -others;others-=other
             neighbors[other.bit_length()-1]|=bit
+    dead_stores=[]
     for number,sequence in effects.items():
         live=after[number]
-        for store,full,bit in reversed(sequence):
-            connect(bit,live)
-            live=(live & ~bit) if full else live if store else (live|bit)
-    # A read without a full reaching definition keeps its original private slot.
-    full_mask=(1<<len(slots))-1
+        for operation,(store,halves,bit) in reversed(list(enumerate(sequence))):
+            # Only accesses to overlapping halves can clobber an observed value.
+            overlapping = 0
+            if halves & cell_mask:overlapping |= live & cell_mask
+            if halves >> half_count:overlapping |= live >> half_count
+            index=positions[number][operation]
+            observable=re.search(r'::.*\b(?:volatile|atomic)\b',blocks[number]['lines'][index])
+            if store and not halves & live and not observable:
+                # A private store with no observed written half contributes
+                # neither a value nor an interference edge.
+                dead_stores.append(dict(slot=slots[bit.bit_length()-1],
+                                        removed_store=dict(block=number,index=index)))
+                blocks[number]['lines'][index]=''
+            else:
+                connect(bit,overlapping)
+            live=(live & ~halves) if store else (live|halves)
+    # Each observed half needs its own reaching definition on every path.
+    full_mask=(1<<(2*half_count))-1
     initialized=dict.fromkeys(blocks,full_mask)
     queue=deque(blocks);queued=set(queue)
     entry=next(iter(blocks))
@@ -1183,43 +1594,73 @@ def reuse_frame_storage(document):
     for number,sequence in effects.items():
         current=full_mask if parents[number] and number!=entry else 0
         for parent in parents[number]:current &= initialized[parent]
-        for store,full,bit in sequence:
-            if full:current|=bit
-            elif not store and not current & bit:unknown|=bit
+        for store,halves,bit in sequence:
+            if store:current|=halves
+            elif halves & ~current:unknown|=bit
     while unknown:
-        bit=unknown & -unknown;unknown-=bit;connect(bit,full_mask)
+        bit=unknown & -unknown;unknown-=bit;connect(bit,cell_mask)
+    word_indices=[i for i,slot in enumerate(slots) if sizes[slot]!=1]
+    word_mask=sum(1<<i for i in word_indices)
     colors={}
-    for i in sorted(range(len(slots)),key=lambda i:(-neighbors[i].bit_count(),i)):
+    for i in sorted(word_indices,key=lambda i:(-(neighbors[i]&word_mask).bit_count(),i)):
         unavailable={colors[j] for j in colors if neighbors[i] & (1<<j)}
         color=0
         while color in unavailable:color+=1
         colors[i]=color
-    # Saturation ordering can reuse more cells than the static degree order.
-    # Keep the same conflict graph and choose the smaller byte allocation.
-    candidate={}
-    pending=set(range(len(slots)))
-    saturation=[set() for _ in slots]
-    while pending:
-        i=max(pending,key=lambda j:(len(saturation[j]),neighbors[j].bit_count(),-j))
+    # Saturation ordering can avoid extra words introduced by degree ordering.
+    # Keep the smaller coloring; neither order changes the interference graph.
+    saturated={}
+    remaining=set(word_indices)
+    while remaining:
+        def priority(i):
+            used={saturated[j] for j in saturated if neighbors[i] & (1<<j)}
+            return len(used),(neighbors[i]&word_mask).bit_count(),-i
+        i=max(remaining,key=priority);remaining.remove(i)
+        unavailable={saturated[j] for j in saturated if neighbors[i] & (1<<j)}
         color=0
-        while color in saturation[i]:color+=1
-        candidate[i]=color
-        pending.remove(i)
-        for j in pending:
-            if neighbors[i] & (1<<j):saturation[j].add(color)
-    def storage_bytes(assignment):
-        widths={}
-        for i,color in assignment.items():
-            widths[color]=max(widths.get(color,0),sizes[slots[i]])
-        return sum(widths.values())
-    if storage_bytes(candidate)<storage_bytes(colors):colors=candidate
-    representatives={};mapping={}
+        while color in unavailable:color+=1
+        saturated[i]=color
+    if len(set(saturated.values()))<len(set(colors.values())):colors=saturated
+    representatives={};mapping={};offsets={}
     for i in sorted(range(len(slots)), key=lambda i:-sizes[slots[i]]):
+        if sizes[slots[i]]==1:continue
         slot=slots[i];mapping[slot]=representatives.setdefault(colors[i],slot)
-    changed=[dict(slot=slot,storage=target) for slot,target in mapping.items() if slot!=target]
+    occupied={color:[(i,None) for i in word_indices if colors[i]==color] for color in representatives}
+    extents={color:sizes[target] for color,target in representatives.items()}
+    for i in sorted((i for i,slot in enumerate(slots) if sizes[slot]==1),key=lambda i:(-neighbors[i].bit_count(),i)):
+        choice=None
+        for color in sorted(occupied):
+            for offset in range(extents[color]):
+                if all(not neighbors[i] & (1<<j) or other is not None and other!=offset for j,other in occupied[color]):
+                    choice=color,offset;break
+            if choice is not None:break
+        if choice is None:
+            color=max(occupied,default=-1)+1;choice=color,0
+            occupied[color]=[];extents[color]=8;representatives[color]=slots[i]
+        color,offset=choice;occupied[color].append((i,offset))
+        mapping[slots[i]]=representatives[color];offsets[slots[i]]=offset
+    for color,target in representatives.items():
+        if sizes[target]!=1:continue
+        extent=max(offset for _,offset in occupied[color])+1
+        if extent>1:
+            head=head.replace(declarations[target],declarations[target].replace('size: 1,',f'size: {extent},'),1)
+    changed=[dict(slot=slot,storage=target,**({'offset':offsets[slot]} if offsets.get(slot) else {})) for slot,target in mapping.items() if slot!=target or offsets.get(slot)]
     for change in changed:head=head.replace(declarations[change['slot']],'',1)
+    if dead_stores:
+        body='\n'+'\n'.join(b['label']+'\n'+'\n'.join(b['lines']) for b in blocks.values())+'\n'
+    def relocate_access(match):
+        slot,offset,tail=int(match[1]),int(match[2]),match[3]
+        displacement=offsets.get(slot,0)
+        # Discard stale frame-relative memory annotations when the access moves
+        # within a cell. The instruction and its debug location remain intact.
+        if displacement:tail=tail.split(' :: ')[0]
+        return '%stack.'+str(slot)+', '+str(offset+displacement)+tail
+    body=re.sub(r'%stack\.(\d+), ([04])([^\n]*)',relocate_access,body)
     body=re.sub(r'%stack\.(\d+)',lambda m:'%stack.'+str(mapping.get(int(m[1]),int(m[1]))),body)
-    return head+'body:             |'+body,changed
+    referenced=set(map(int,re.findall(r'%stack\.(\d+)',body)))
+    for slot,declaration in declarations.items():
+        if slot not in referenced:head=head.replace(declaration,'',1)
+    return head+'body:             |'+body,changed+dead_stores
 
 
 def pack_byte_frame_storage(document):
@@ -1270,7 +1711,145 @@ def pack_byte_frame_storage(document):
     return document,[]
 
 
-def automatic(path, normalizations=None):
+def narrow_byte_frame_lifetimes(document):
+    """Give independently initialized byte-valued low-word lifetimes a byte cell.
+
+    Full-width stores and other lifetimes retain their original storage. Every
+    affected read must be a low-word read reached only by selected stores.
+    """
+    head, body = document.split('body:             |', 1)
+    declarations = {int(m[1]): m[0] for m in re.finditer(
+        r'^  - \{ id: (\d+),[^\n]*type: spill-slot, offset: 0, size: [48], alignment: [48],[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n', head, re.M)}
+    access = re.compile(r'\s*(?:(STD|STW32) (?:killed )?\$[rw](\d+), %stack\.(\d+), 0|(?:dead )?\$[rw]\d+ = (LDD|LDW32) %stack\.(\d+), 0)(?:, debug-location !\d+)?(?: :: .*)?')
+    blocks = machine_blocks(body)
+    parents = {n: set() for n in blocks}
+    refs, candidates = {}, {}
+    eligible = set(declarations)
+    for n, block in blocks.items():
+        for target in block['successors']:
+            parents[target].add(n)
+        known = set()
+        for i, line in enumerate(block['lines']):
+            slots = set(map(int, re.findall(r'%stack\.(\d+)', line)))
+            match = access.fullmatch(line)
+            if slots:
+                if not match or re.search(r'\b(?:volatile|atomic)\b', line):
+                    eligible -= slots
+                else:
+                    slot = int(match[3] or match[5])
+                    refs.setdefault(slot, []).append((n, i, match))
+                    if match[1] == 'STW32' and int(match[2]) in known:
+                        candidates.setdefault(slot, set()).add((n, i))
+            # Facts are local scalar bounds; incoming registers and unknown
+            # definitions never establish a byte value.
+            before = set(known)
+            known -= register_effects(line)[1]
+            if re.search(r'\b(?:CALL|JAL)\w*\b', line):
+                known -= set(range(6))
+            defined = re.fullmatch(r'\s*(?:dead )?\$([rw])(\d+) = (\w+) (.*)', line)
+            if not defined:
+                continue
+            lane, reg, op, args = defined.groups()
+            args = args.split(', debug-location')[0].split(' :: ')[0]
+            sources = list(map(int, re.findall(r'\$[rw](\d+)', args)))
+            immediate = re.fullmatch(r'(-?\d+)', args)
+            mask = re.fullmatch(r'(?:killed )?\$[rw]\d+, (-?\d+)', args)
+            byte = op in {'MOV_ri', 'MOV_ri_32', 'LD_imm64'} and immediate is not None and 0 <= int(immediate[1]) <= 255
+            if op in {'COPY', 'MOV_rr'} and sources:
+                byte = sources[0] in before
+            elif op in {'AND_ri', 'AND_ri_32'} and mask:
+                byte = 0 <= int(mask[1]) <= 255 or bool(sources) and sources[0] in before
+            elif op in {'AND_rr', 'AND_rr_32', 'OR_rr', 'OR_rr_32', 'XOR_rr', 'XOR_rr_32'} and len(sources) >= 2:
+                byte = (any(r in before for r in sources[:2]) if op.startswith('AND') else all(r in before for r in sources[:2]))
+                byte |= op.startswith('XOR') and sources[0] == sources[1]
+            if byte and 'undef ' not in args:
+                known.add(int(reg))
+    replacements, changes = {}, []
+    next_slot = max(map(int, re.findall(r'\bid: (\d+)', head)), default=-1) + 1
+    entry = next(iter(blocks))
+    for slot in sorted(eligible & candidates.keys()):
+        uses = refs[slot]
+        if not any(m[4] == 'LDW32' for _, _, m in uses):
+            continue
+        stores = {(n, i): 1 << (j + 1) for j, (n, i, m) in enumerate(uses) if m[1]}
+        selected = sum(stores[site] for site in candidates[slot])
+        last = {}
+        for n, i, m in uses:
+            if m[1]:
+                last[n] = stores[n, i]
+        outgoing = dict.fromkeys(blocks, 0)
+        outgoing.update(last)
+        queue, queued = deque(blocks), set(blocks)
+        while queue:
+            n = queue.popleft(); queued.remove(n)
+            value = last.get(n)
+            if value is None:
+                value = 1 if n == entry or not parents[n] else 0
+                for parent in parents[n]:
+                    value |= outgoing[parent]
+            if value != outgoing[n]:
+                outgoing[n] = value
+                for target in set(blocks[n]['successors']) - queued:
+                    queue.append(target); queued.add(target)
+        reads, current = [], {}
+        for n, i, m in uses:
+            if n not in current:
+                value = 1 if n == entry or not parents[n] else 0
+                for parent in parents[n]:
+                    value |= outgoing[parent]
+                current[n] = value
+            if m[1]:
+                current[n] = stores[n, i]
+            else:
+                reads.append((n, i, m[4], current[n]))
+        # Removing a store from a join can make its other incoming stores
+        # unsuitable too. Resolve the entire connected set before rewriting.
+        while True:
+            retained = selected
+            for _, _, opcode, reaching in reads:
+                if opcode != 'LDW32' or reaching & ~selected:
+                    retained &= ~reaching
+            if retained == selected:
+                break
+            selected = retained
+        observed = 0
+        for _, _, _, reaching in reads:
+            observed |= reaching
+        selected &= observed
+        if not selected:
+            continue
+        target = next_slot; next_slot += 1
+        declaration = declarations[slot]
+        declaration = re.sub(r'id: \d+', f'id: {target}', declaration, count=1)
+        declaration = re.sub(r'size: [48], alignment: [48]', 'size: 1, alignment: 1', declaration, count=1)
+        head = head.replace(declarations[slot], declarations[slot] + declaration, 1)
+        sites, reloads = [], []
+        selected_reads = {(n, i) for n, i, _, reaching in reads if reaching & selected}
+        for n, i, m in uses:
+            is_store = m[1] is not None
+            if is_store:
+                applies = bool(stores[n, i] & selected)
+            else:
+                applies = (n, i) in selected_reads
+            if not applies:
+                continue
+            line = blocks[n]['lines'][i].split(' :: ')[0]
+            line = re.sub(r'%stack\.' + str(slot) + r'(?!\d)', f'%stack.{target}', line)
+            if is_store:
+                line = re.sub(r'\b(?:STD|STW32) ((?:killed )?)\$[rw](\d+)', r'STB32 \g<1>$w\g<2>', line)
+                sites.append(dict(block=n, index=i))
+            else:
+                line = line.replace('LDW32', 'LDB32')
+                reloads.append(dict(block=n, index=i))
+            replacements[n, i] = line
+        changes.append(dict(slot=slot, byte_storage=target, stores=sites, reloads=reloads))
+    if not changes:
+        return document, []
+    body = '\n'.join(block['label'] + '\n' + '\n'.join(replacements.get((n, i), line) for i, line in enumerate(block['lines'])) for n, block in blocks.items())
+    return head + 'body:             |\n' + body + '\n', changes
+
+
+def automatic(path, normalizations=None, *, comparison_spills=False):
     documents = path.read_text().split('\n---\n')
     records = []
     for index, document in enumerate(documents):
@@ -1285,6 +1864,24 @@ def automatic(path, normalizations=None):
         document, narrowed = narrow_scalar_storage(document)
         if normalizations is not None and narrowed:
             normalizations.append(dict(document=index, slots=narrowed))
+        if comparison_spills:
+            document, comparisons = rematerialize_comparison_spills(document)
+            if normalizations is not None and comparisons:
+                normalizations.append(dict(document=index, comparison_spills=comparisons))
+            document, lifetimes = rematerialize_frame_values(document, lifetimes=True)
+            if normalizations is not None and lifetimes:
+                normalizations.append(dict(document=index, frame_lifetimes=lifetimes))
+            document, addresses = rematerialize_frame_values(document, lifetimes=True, global_addresses=True)
+            if normalizations is not None and addresses:
+                normalizations.append(dict(document=index, frame_addresses=addresses))
+            if lifetimes or addresses:
+                document, narrowed = narrow_scalar_storage(document)
+                if normalizations is not None and narrowed:
+                    normalizations.append(dict(document=index, reconstructed_scalar_slots=narrowed))
+        if comparison_spills:
+            document, byte_lifetimes = narrow_byte_frame_lifetimes(document)
+            if normalizations is not None and byte_lifetimes:
+                normalizations.append(dict(document=index, byte_frame_lifetimes=byte_lifetimes))
         head = document.split('body:             |', 1)[0]
         slots = {int(i): (int(n), int(a)) for i, n, a in re.findall(
             r'  - \{ id: (\d+),[^\n]*type: spill-slot,[^\n]*size: (\d+), alignment: (\d+),', head)}
@@ -1293,6 +1890,21 @@ def automatic(path, normalizations=None):
             document, changes = lower_text(document, low, high, require_final=False,
                                           reuse_dead_source=True, save_live_scratch=True)
             records.append(dict(document=index, low=low, high=high, changes=changes))
+        if comparison_spills:
+            # Packing has now exposed complete-word definitions for the proved
+            # half lifetimes. Allocate those words with the other private cells
+            # before PEI assigns concrete stack offsets.
+            document, local_lifetimes = split_local_word_lifetimes(document)
+            if normalizations is not None and local_lifetimes:
+                normalizations.append(dict(document=index, local_word_lifetimes=local_lifetimes))
+            document, webs = split_word_lifetime_webs(document)
+            if normalizations is not None and webs:
+                normalizations.append(dict(document=index, word_lifetime_webs=webs))
+            document, reused = reuse_frame_storage(document)
+            if normalizations is not None and reused:
+                normalizations.append(dict(document=index, reused_frame_cells=reused))
+
+
         from frame_webs import pack_frame_webs
         document, web_layout = pack_frame_webs(document)
         if normalizations is not None and web_layout:
@@ -1569,8 +2181,692 @@ def rematerialize_fixed_frame_values(document):
     return head + 'body:             |\n' + body + '\n', changes
 
 
-def rematerialize_frame_values(document):
-    """Rebuild a private spill from an unchanged frame root and an immediate."""
+def rematerialize_comparison_spills(document):
+    """Rebuild signed predicates from their unchanged scalar operand snapshots."""
+    head, body = document.split('body:             |', 1)
+    blocks = machine_blocks(body)
+    parents = {n: set() for n in blocks}
+    refs = {}
+    for n, block in blocks.items():
+        for target in block['successors']:
+            parents[target].add(n)
+        for i, line in enumerate(block['lines']):
+            for slot in map(int, re.findall(r'%stack\.(\d+)', line)):
+                refs.setdefault(slot, []).append((n, i, line))
+    load = re.compile(r'\s*\$w(\d+) = LDW32 %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+    store = re.compile(r'\s*STW32 (?:killed )?\$w(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+
+    slot_stores = {}
+    for slot, uses in refs.items():
+        for n, i, line in uses:
+            if line.lstrip().startswith('ST'):
+                slot_stores.setdefault(slot, {}).setdefault(n, []).append(i)
+
+    @cache
+    def reaching(n, end, kind, value):
+        queue, seen, definitions = [(n, end)], set(), set()
+        while queue:
+            block, stop = queue.pop()
+            if (block, stop) in seen:
+                continue
+            seen.add((block, stop))
+            if kind == 'slot':
+                writes = slot_stores.get(value, {}).get(block, ())
+                indices = (i for i in reversed(writes) if i < stop)
+            else:
+                indices = range(stop - 1, -1, -1)
+            for i in indices:
+                text = blocks[block]['lines'][i]
+                if kind == 'reg':
+                    writes = value in register_effects(text)[1]
+                    # Calls may carry a register mask instead of explicit defs.
+                    writes |= value <= 5 and bool(re.search(r'\b(?:CALL|JAL)\w*\b', text))
+                else:
+                    writes = True
+                if writes:
+                    definitions.add((block, i))
+                    break
+            else:
+                if not parents[block]:
+                    definitions.add((block, -1))
+                queue.extend((p, len(blocks[p]['lines'])) for p in parents[block])
+        # Only register reconstruction extends live-ins along visited paths.
+        # Slot callers need definitions alone; retain no per-query CFG copy.
+        return frozenset(definitions), frozenset(seen) if kind == 'reg' else frozenset()
+
+    def instructions(n):
+        return [(i, l.strip()) for i, l in enumerate(blocks[n]['lines'])
+                if l.strip() and not l.strip().startswith(('liveins:', 'successors:'))]
+
+    direct = re.compile(r'\s*(?:(?:dead )?\$[rw]\d+ = LD\w+ |ST\w+ (?:killed )?(?:\$[rw]\d+|-?\d+), )%stack\.\d+, 0(?:, debug-location !\d+)?(?: :: .*)?')
+    private = {s for s, uses in refs.items()
+               if all(direct.fullmatch(line) and not re.search(r'\b(?:volatile|atomic)\b', line)
+                      for _, _, line in uses)}
+
+    def memory_unchanged(n, end, slot, definition):
+        queue, seen = [(n, end)], set()
+        while queue:
+            block, stop = queue.pop()
+            if (block, stop) in seen:
+                continue
+            seen.add((block, stop))
+            for j in range(stop - 1, -1, -1):
+                if (block, j) == definition:
+                    break
+                text = blocks[block]['lines'][j]
+                # Every direct write, including partial-width stores, changes
+                # the saved eight-byte operand for this proof.
+                if text.lstrip().startswith('ST') and re.search(r'%stack\.' + str(slot) + r'(?!\d)', text):
+                    return False
+            else:
+                if not parents[block]:
+                    return False
+                queue.extend((p, len(blocks[p]['lines'])) for p in parents[block])
+        return True
+
+    def snapshot(root, index, reg):
+        for j in range(index - 1, -1, -1):
+            text = blocks[root]['lines'][j]
+            match = re.fullmatch(r'\s*STD (?:killed )?\$r' + str(reg) + r', %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?', text)
+            if (match and int(match[1]) in private and
+                    not any(re.search(r'\b(?:volatile|atomic)\b', line)
+                            for _, _, line in refs[int(match[1])])):
+                return int(match[1]), (root, j)
+            if (reg in register_effects(text)[1] or
+                re.search(r'\b(?:CALL|JAL)\w*\b', text)):
+                break
+        return None
+
+    def loaded_snapshot(n, end, reg, seen=frozenset()):
+        """Recover the exact scalar recipe rooted in a private word load."""
+        key = n, end, reg
+        if key in seen:
+            return None
+        origins, _ = reaching(n, end, 'reg', reg)
+        if len(origins) != 1:
+            return None
+        block, index = next(iter(origins))
+        if index < 0:
+            return None
+        text = blocks[block]['lines'][index]
+        match = re.fullmatch(r'\s*\$r' + str(reg) + r' = LDD %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?', text)
+        if (match and int(match[1]) in private and
+                not any(re.search(r'\b(?:volatile|atomic)\b', line)
+                        for _, _, line in refs[int(match[1])])):
+            result = int(match[1]), (block, index), ()
+        else:
+            add = re.fullmatch(r'\s*\$r' + str(reg) + r' = ADD_ri (?:killed )?\$r(\d+), (-?\d+)(?:, debug-location !\d+)?', text)
+            if not add:
+                return None
+            result = loaded_snapshot(block, index, int(add[1]), seen | {key})
+            if result:
+                result = result[0], result[1], (*result[2], ('ADD_ri', int(add[2])))
+        if result and memory_unchanged(n, end, result[0], result[1]):
+            return result
+        return None
+
+    def predicate(n, i, reg):
+        # The boolean can travel through several blocks before its spill.
+        # Find both defining constants rather than assuming an adjacent join.
+        values, _ = reaching(n, i, 'reg', reg)
+        if len(values) != 2 or any(index < 0 for _, index in values):
+            return None
+        for branch, one_index in values:
+            false, zero_index = next(iter(values - {(branch, one_index)}))
+            code, zero = instructions(branch), instructions(false)
+            if not code or len(zero) != 1 or parents[false] != {branch}:
+                continue
+            if zero[0][1] != f'$w{reg} = MOV_ri_32 0':
+                continue
+            test = re.fullmatch(r'(JSLT|JSGT)_ri (?:killed )?\$r(\d+), (-?\d+), %bb\.(\d+)', code[-1][1])
+            if not test:
+                continue
+            join = int(test[4])
+            if (set(blocks[branch]['successors']) != {join, false} or
+                blocks[false]['successors'] != [join] or parents[join] != {branch, false}):
+                continue
+            definitions = [(j, text) for j, text in code[:-1] if reg in register_effects(text)[1]]
+            if (not definitions or definitions[-1] != (one_index, f'$w{reg} = MOV_ri_32 1') or
+                zero[0][0] != zero_index):
+                continue
+            comparison, source, bound = test[1], int(test[2]), int(test[3])
+            if source == reg:
+                continue
+            origin, _ = reaching(branch, code[-1][0], 'reg', source)
+            if len(origin) != 1:
+                continue
+            root, index = next(iter(origin))
+            if index < 0:
+                continue
+            if comparison == 'JSGT':
+                saved = loaded_snapshot(branch, code[-1][0], source)
+                if (saved and -(1 << 31) <= bound < (1 << 31) and
+                        memory_unchanged(n, i, saved[0], (branch, code[-1][0]))):
+                    return source, bound, origin, saved, False, comparison
+                continue
+            shift = re.fullmatch(r'\s*\$r' + str(source) + r' = SRA_ri (?:killed )?\$r(\d+), (\d+)(?:, debug-location !\d+)?', blocks[root]['lines'][index])
+            if not shift or not 1 <= int(shift[2]) <= 63:
+                continue
+            # A signed right shift bounds x by [-2**(63-k),2**(63-k)-1].
+            # These limits prove x-bound cannot overflow signed subtraction.
+            limit = 1 << (63 - int(shift[2]))
+            if not -(1 << 31) <= -bound < (1 << 31):
+                continue
+            if not -(1 << 63) <= -limit - bound or limit - 1 - bound >= (1 << 63):
+                continue
+            saved = snapshot(root, index, int(shift[1]))
+            if saved:
+                saved = *saved, (('SRA_ri', int(shift[2])),)
+            else:
+                saved = loaded_snapshot(root, index, int(shift[1]))
+                if saved:
+                    saved = saved[0], saved[1], (*saved[2], ('SRA_ri', int(shift[2])))
+            if saved and (not memory_unchanged(branch, code[-1][0], saved[0], saved[1]) or
+                          not memory_unchanged(n, i, saved[0], (branch, code[-1][0]))):
+                saved = None
+            register_valid = unchanged(n, i, source, (branch, code[-1][0]))
+            if register_valid or saved:
+                return source, bound, origin, saved, register_valid, comparison
+        return None
+
+    def unchanged(n, end, source, definition):
+        # Check the interval from the selected store to this reload directly.
+        # Matching static reaching definitions alone does not distinguish
+        # executions of the same definition on different loop iterations.
+        queue, seen = [(n, end)], set()
+        while queue:
+            block, stop = queue.pop()
+            if (block, stop) in seen:
+                continue
+            seen.add((block, stop))
+            for i in range(stop - 1, -1, -1):
+                if (block, i) == definition:
+                    break
+                text = blocks[block]['lines'][i]
+                if (source in register_effects(text)[1] or
+                    (source <= 5 and re.search(r'\b(?:CALL|JAL)\w*\b', text))):
+                    return False
+            else:
+                if not parents[block]:
+                    return False
+                queue.extend((p, len(blocks[p]['lines'])) for p in parents[block])
+        return True
+
+    changes, replacements, removed, extended = [], {}, set(), {}
+
+    def snapshot_reload(n, i, destination, root, recipe, bound, comparison):
+        lines = [f'    $r{destination} = LDD %stack.{root}, 0']
+        lines.extend(f'    $r{destination} = {opcode} killed $r{destination}, {amount}'
+                     for opcode, amount in recipe)
+        if comparison in {'JSGT', 'JEQ'}:
+            # Successor live-ins and the local suffix conservatively
+            # bound every register whose value the new instructions use.
+            live = set().union(*(blocks[t]['liveins'] for t in blocks[n]['successors']))
+            for suffix in reversed(blocks[n]['lines'][i + 1:]):
+                if suffix.lstrip().startswith(('liveins:', 'successors:', 'DBG_')):
+                    continue
+                reads, writes = register_effects(suffix)
+                live = (live - writes) | reads
+            free = sorted(set(range(10)) - live - {destination} -
+                          set().union(*extended.values()))
+            if not free:
+                return None
+            scratch = free[0]
+            if comparison == 'JEQ':
+                # x-bound is zero exactly when the full-width values
+                # agree, including wraparound. x|-x has its sign bit
+                # set for every nonzero two's-complement word.
+                lines.extend([
+                    f'    $r{destination} = ADD_ri killed $r{destination}, {-bound}',
+                    f'    $r{scratch} = MOV_ri 0',
+                    f'    $r{scratch} = SUB_rr killed $r{scratch}, $r{destination}',
+                    f'    $r{destination} = OR_rr killed $r{destination}, killed $r{scratch}',
+                    f'    $r{destination} = SRA_ri killed $r{destination}, 63',
+                    f'    $w{destination} = AND_ri_32 killed $w{destination}, 1',
+                    f'    $w{destination} = XOR_ri_32 killed $w{destination}, 1'])
+            else:
+                combine = 'OR_rr' if bound >= 0 else 'AND_rr'
+                lines.extend([
+                    f'    $r{scratch} = MOV_rr $r{destination}',
+                    f'    $r{scratch} = SRA_ri killed $r{scratch}, 63',
+                    f'    $r{destination} = ADD_ri killed $r{destination}, {-bound - 1}',
+                    f'    $r{destination} = SRA_ri killed $r{destination}, 63',
+                    f'    $r{destination} = {combine} killed $r{destination}, killed $r{scratch}',
+                    f'    $w{destination} = AND_ri_32 killed $w{destination}, 1',
+                    f'    $w{destination} = XOR_ri_32 killed $w{destination}, 1'])
+        else:
+            lines.extend([f'    $r{destination} = ADD_ri killed $r{destination}, {-bound}',
+                          f'    $r{destination} = SRA_ri killed $r{destination}, 63',
+                          f'    $w{destination} = AND_ri_32 killed $w{destination}, 1'])
+        return '\n'.join(lines)
+
+    for slot, uses in sorted(refs.items()):
+        loads = [(n, i, l) for n, i, l in uses if load.fullmatch(l)]
+        stores = [(n, i, l) for n, i, l in uses if store.fullmatch(l)]
+        if not loads or not stores or len(loads) + len(stores) != len(uses):
+            continue
+        expressions = {(n, i): predicate(n, i, int(store.fullmatch(l)[1])) for n, i, l in stores}
+        if not all(expressions.values()):
+            continue
+        pending = []
+        for n, i, line in loads:
+            definitions, _ = reaching(n, i, 'slot', slot)
+            if len(definitions) != 1 or next(iter(definitions)) not in expressions:
+                break
+            source, bound, origin, saved, register_valid, comparison = expressions[next(iter(definitions))]
+            actual, paths = reaching(n, i, 'reg', source)
+            destination = int(load.fullmatch(line)[1])
+            if (not register_valid or actual != origin or destination == source or
+                not unchanged(n, i, source, next(iter(definitions)))):
+                break
+            pending.append((n, i, destination, source, bound, paths))
+        else:
+            for n, i, destination, source, bound, paths in pending:
+                replacements[n, i] = '\n'.join([
+                    f'    $r{destination} = MOV_rr $r{source}',
+                    f'    $r{destination} = ADD_ri killed $r{destination}, {-bound}',
+                    f'    $r{destination} = SRA_ri killed $r{destination}, 63',
+                    f'    $w{destination} = AND_ri_32 killed $w{destination}, 1'])
+                for block, stop in paths:
+                    if not any(source in register_effects(text)[1]
+                               for text in blocks[block]['lines'][:stop]):
+                        extended.setdefault(block, set()).add(source)
+            removed.update((n, i) for n, i, _ in stores)
+            changes.append(dict(slot=slot, reloads=[dict(block=n, index=i, source=source, bound=bound)
+                                                   for n, i, _, source, bound, _ in pending]))
+    # Mixed-width frame cells may hold a scalar comparison for one lifetime.
+    # Rewrite only that lifetime; other values and wider reads keep the cell.
+    for slot, uses in sorted(refs.items()):
+        if slot not in private:
+            continue
+        for n, i, text in uses:
+            match = store.fullmatch(text)
+            if not match or (n, i) in removed:
+                continue
+            expression = predicate(n, i, int(match[1]))
+            if not expression or not expression[3]:
+                continue
+            _, bound, origin, saved, _, comparison = expression
+            root, definition, recipe = saved
+            if root == slot:
+                continue
+            pending = []
+            for a, b, line in uses:
+                if line.lstrip().startswith('ST'):
+                    continue
+                definitions, _ = reaching(a, b, 'slot', slot)
+                if (n, i) not in definitions:
+                    continue
+                reload = load.fullmatch(line)
+                if (definitions != frozenset({(n, i)}) or not reload or
+                    not memory_unchanged(a, b, root, (n, i))):
+                    break
+                replacement = snapshot_reload(a, b, int(reload[1]), root, recipe, bound, comparison)
+                if replacement is None:
+                    break
+                pending.append((a, b, replacement))
+            else:
+                if not pending:
+                    continue
+                for a, b, replacement in pending:
+                    replacements[a, b] = replacement
+                removed.add((n, i))
+                changes.append(dict(slot=slot, snapshot_root=root, store=dict(block=n, index=i),
+                                    reloads=[dict(block=a, index=b, bound=bound) for a, b, _ in pending]))
+    # A branch may spill its provisional true value before testing, then
+    # overwrite it on the false edge. Rebuild only reads reached by both
+    # members of this complete diamond, after checking the operand snapshot.
+    for slot, uses in sorted(refs.items()):
+        if slot not in private or any(re.search(r'\b(?:volatile|atomic)\b', line)
+                                      for _, _, line in uses):
+            continue
+        stores = [(n, i, l) for n, i, l in uses if store.fullmatch(l)]
+        loads = [(n, i, l) for n, i, l in uses if load.fullmatch(l)]
+        if not loads or not stores:
+            continue
+        for branch, index, text in stores:
+            if (branch, index) in removed:
+                continue
+            code = instructions(branch)
+            test = re.fullmatch(r'(JSLT|JSGT|JEQ)_ri (?:killed )?\$r(\d+), (-?\d+), %bb\.(\d+)', code[-1][1])
+            if not test or len(code) < 3:
+                continue
+            position = next((j for j, (i, _) in enumerate(code) if i == index), -1)
+            reg = int(store.fullmatch(text)[1])
+            if position < 1 or code[position - 1][1] != f'$w{reg} = MOV_ri_32 1':
+                continue
+            alternatives = [x for x in stores if x[0] in blocks[branch]['successors']
+                            and x[0] != int(test[4]) and x[:2] not in removed]
+            if len(alternatives) != 1:
+                continue
+            false, false_index, false_text = alternatives[0]
+            zero = instructions(false)
+            join = int(test[4])
+            if (len(zero) != 2 or zero[0][1] != f'$w{reg} = MOV_ri_32 0' or
+                    zero[1][0] != false_index or int(store.fullmatch(false_text)[1]) != reg or
+                    parents[false] != {branch} or blocks[false]['successors'] != [join] or
+                    set(blocks[branch]['successors']) != {false, join} or
+                    parents[join] != {branch, false}):
+                continue
+            comparison, source, bound = test[1], int(test[2]), int(test[3])
+            origins, _ = reaching(branch, code[-1][0], 'reg', source)
+            if len(origins) != 1 or source == reg:
+                continue
+            block, shift_index = next(iter(origins))
+            if shift_index < 0:
+                continue
+            if comparison == 'JSGT':
+                # Replay the exact operand, including wrapping immediate adds.
+                # The sign of the original operand corrects subtraction overflow.
+                if not -(1 << 31) <= bound < (1 << 31):
+                    continue
+                saved = loaded_snapshot(branch, code[-1][0], source)
+                if not saved or saved[0] == slot:
+                    continue
+                root, definition, recipe = saved
+            else:
+                shift = re.fullmatch(r'\s*\$r' + str(source) + r' = SRA_ri (?:killed )?\$r(\d+), (\d+)(?:, debug-location !\d+)?', blocks[block]['lines'][shift_index])
+                if not shift or not 1 <= int(shift[2]) <= 63:
+                    continue
+                limit = 1 << (63 - int(shift[2]))
+                if (not -(1 << 31) <= -bound < (1 << 31) or
+                        not -(1 << 63) <= -limit - bound or limit - 1 - bound >= (1 << 63)):
+                    continue
+                saved = snapshot(block, shift_index, int(shift[1]))
+                if saved:
+                    saved = *saved, ()
+                else:
+                    saved = loaded_snapshot(block, shift_index, int(shift[1]))
+                if not saved or saved[0] == slot:
+                    continue
+                root, definition, recipe = saved
+                recipe = *recipe, ('SRA_ri', int(shift[2]))
+            barrier = branch, code[-1][0]
+            if not memory_unchanged(branch, barrier[1], root, definition):
+                continue
+            sites = frozenset({(branch, index), (false, false_index)})
+            pending = []
+            for n, i, line in uses:
+                if line.lstrip().startswith('ST'):
+                    continue
+                definitions, _ = reaching(n, i, 'slot', slot)
+                if not definitions & sites:
+                    continue
+                if (definitions != sites or not load.fullmatch(line) or
+                        not memory_unchanged(n, i, root, barrier)):
+                    break
+                destination = int(load.fullmatch(line)[1])
+                replacement = snapshot_reload(n, i, destination, root, recipe, bound, comparison)
+                if replacement is None:
+                    break
+                pending.append((n, i, replacement))
+            else:
+                if not pending:
+                    continue
+                replacements.update({(n, i): line for n, i, line in pending})
+                removed.update(sites)
+                changes.append(dict(slot=slot, snapshot_root=root, split_stores=True, comparison=comparison,
+                                    reloads=[dict(block=n, index=i, bound=bound)
+                                             for n, i, _ in pending]))
+    if not changes:
+        return document, []
+    for n, block in blocks.items():
+        for i, line in enumerate(block['lines']):
+            if (n, i) in removed:
+                line = ''
+            elif (n, i) in replacements:
+                line = replacements[n, i]
+            for source in extended.get(n, ()):
+                line = re.sub(r'killed (\$[rw]' + str(source) + r')(?!\d)', r'\1', line)
+            if line.strip().startswith('liveins:'):
+                missing = extended.get(n, set()) - registers(line)
+                line += ''.join(f', $r{reg}' for reg in sorted(missing))
+            block['lines'][i] = line
+    for change in changes:
+        if not all((n, i) in removed or (n, i) in replacements for n, i, _ in refs[change['slot']]):
+            continue
+        head = re.sub(r'^  - \{ id: ' + str(change['slot']) + r',.*?\}\n', '', head, flags=re.M | re.S)
+    body = '\n'.join(b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values())
+    return head + 'body:             |\n' + body + '\n', changes
+
+
+
+def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, store, *, symbols_only=False):
+    """Reconstruct full-width lifetimes without changing other cell contents."""
+    parents = {n: set() for n in blocks}
+    for n, block in blocks.items():
+        for target in block['successors']:
+            parents[target].add(n)
+
+    # Frame references already identify each cell's direct accesses. Reuse
+    # that index when walking predecessors instead of rescanning instructions.
+    writes = {}
+    for slot, uses in refs.items():
+        indexed = {}
+        for n, i, line in uses:
+            match = re.match(r'\s*ST([DWHB])', line)
+            if line.lstrip().startswith('ST'):
+                mask = (1 << {'D': 8, 'W': 4, 'H': 2, 'B': 1}[match[1]]) - 1 if match else 0
+                indexed.setdefault(n, []).append((i, mask))
+        writes[slot] = indexed
+
+    @cache
+    def definition_index(slot):
+        sites = sorted({(n, i) for n, seq in writes[slot].items() for i, _ in seq} |
+                       {(n, -1) for n in blocks if not parents[n]})
+        return sites, {site: 1 << i for i, site in enumerate(sites)}
+
+    @cache
+    def boundary_definitions(slot, lane):
+        # All queries for a byte lane share the same block-end fixed point.
+        # A direct write kills incoming definitions only for the lanes it sets.
+        _, bits = definition_index(slot)
+        fixed = {}
+        for n, seq in writes[slot].items():
+            for i, mask in reversed(seq):
+                if mask & lane:
+                    fixed[n] = bits[n, i]
+                    break
+        for n in blocks:
+            if not parents[n] and n not in fixed:
+                fixed[n] = bits[n, -1]
+        outgoing = dict(fixed)
+
+        def boundary(n):
+            # Resolve predecessor components once. A cycle has the union of
+            # its external definitions, including the empty rootless case.
+            if n in outgoing:
+                return outgoing[n]
+            indices, low, values = {n: 0}, {n: 0}, {n: 0}
+            active, members = [n], {n}
+            stack = [(n, iter(parents[n]))]
+            while stack:
+                block, predecessors = stack[-1]
+                parent = next(predecessors, None)
+                if parent is not None:
+                    if parent in outgoing:
+                        values[block] |= outgoing[parent]
+                    elif parent not in indices:
+                        indices[parent] = low[parent] = len(indices)
+                        values[parent] = 0
+                        active.append(parent)
+                        members.add(parent)
+                        stack.append((parent, iter(parents[parent])))
+                    elif parent in members:
+                        low[block] = min(low[block], indices[parent])
+                    continue
+                stack.pop()
+                if low[block] == indices[block]:
+                    component, value = [], 0
+                    while True:
+                        member = active.pop()
+                        members.remove(member)
+                        component.append(member)
+                        value |= values[member]
+                        if member == block:
+                            break
+                    outgoing.update((member, value) for member in component)
+                if stack:
+                    caller = stack[-1][0]
+                    if block in outgoing:
+                        values[caller] |= outgoing[block]
+                    else:
+                        low[caller] = min(low[caller], low[block])
+            return outgoing[n]
+
+        return boundary
+
+    @cache
+    def definitions(n, end, slot, mask):
+        sites, bits = definition_index(slot)
+        result = 0
+        # Direct stores cover prefixes of 1, 2, 4 or 8 bytes, so lanes
+        # 2..3 and 4..7 respectively have identical reaching definitions.
+        for lane in (1, 2, 4, 16):
+            if not mask & lane:
+                continue
+            for j, written in reversed(writes[slot].get(n, ())):
+                if j < end and written & lane:
+                    result |= bits[n, j]
+                    break
+            else:
+                outgoing = boundary_definitions(slot, lane)
+                if not parents[n]:
+                    result |= bits[n, -1]
+                for parent in parents[n]:
+                    result |= outgoing(parent)
+        return frozenset(sites[i] for i in range(result.bit_length()) if result & (1 << i))
+
+    def unchanged(n, end, root, definition, mask=None):
+        def preserves(block, index):
+            # Adding a multiple of 2**k preserves every selected bit below k,
+            # including across unsigned wraparound and repeated loop updates.
+            if mask is None or mask < 0:
+                return False
+            match = store.fullmatch(blocks[block]['lines'][index])
+            value = trace(block, index, int(match[1]), set()) if match else None
+            return (value is not None and len(value) == 3 and
+                    value[0] == root and value[2] == 64 and
+                    value[1] & ((1 << mask.bit_length()) - 1) == 0)
+
+        queue, seen = [(n, end)], set()
+        while queue:
+            block, stop = queue.pop()
+            if (block, stop) in seen:
+                continue
+            seen.add((block, stop))
+            boundary = definition[1] if block == definition[0] and definition[1] < stop else -1
+            if any(boundary < j < stop and not preserves(block, j)
+                   for j, _ in writes[root].get(block, ())):
+                return False
+            if boundary < 0:
+                if not parents[block]:
+                    return False
+                queue.extend((p, len(blocks[p]['lines'])) for p in parents[block])
+        return True
+
+    plans = []
+    for slot in sorted(private):
+        # Every cell is handled once; boundary summaries are shared within
+        # that cell and released before analyzing the next one.
+        definitions.cache_clear()
+        boundary_definitions.cache_clear()
+        definition_index.cache_clear()
+        uses = refs[slot]
+        if any(l.lstrip().startswith('ST') and not re.match(r'\s*ST[DWHB]', l)
+               for _, _, l in uses):
+            continue
+        # Ordinary full-width spills may have several independent lifetimes,
+        # just like mixed-width cells. Keep every observable access in place.
+        if any(re.search(r'\b(?:volatile|atomic)\b', l) for _, _, l in uses):
+            continue
+        reads = [(n, i, l) for n, i, l in uses if not l.lstrip().startswith('ST')]
+        for n, i, line in uses:
+            match = store.fullmatch(line)
+            if not match:
+                continue
+            expression = trace(n, i, int(match[1]), set())
+            if not expression:
+                continue
+            if symbols_only and len(expression) != 5:
+                continue
+            root, offset, bits = expression[:3]
+            expression_mask = expression[3] if len(expression) == 4 else None
+            symbol = expression[4] if len(expression) == 5 else None
+            if root == slot or not -(1 << 31) <= offset < (1 << 31):
+                continue
+            pending = []
+            for a, b, text in reads:
+                width = re.search(r'= LD([DWHB])', text)
+                if not width:
+                    break
+                mask = (1 << {'D': 8, 'W': 4, 'H': 2, 'B': 1}[width[1]]) - 1
+                reaching = definitions(a, b, slot, mask)
+                if (n, i) not in reaching:
+                    continue
+                reload = load.fullmatch(text)
+                if (reaching != frozenset({(n, i)}) or not reload or
+                        not unchanged(a, b, root, (n, i), expression_mask)):
+                    break
+                reg = reload[1]
+                debug = re.search(r', debug-location !\d+', text)
+                suffix = debug[0] if debug else ''
+                lane, opcode = ('w', 'LDW32') if bits == 32 else ('r', 'LDD')
+                operand = reg
+                if symbol:
+                    live = set().union(*(blocks[t]['liveins'] for t in blocks[a]['successors']))
+                    for following in reversed(blocks[a]['lines'][b + 1:]):
+                        if following.lstrip().startswith(('liveins:', 'successors:', 'DBG_')):
+                            continue
+                        read_regs, write_regs = register_effects(following)
+                        live = (live - write_regs) | read_regs
+                    free = sorted(set(range(10)) - live - {int(reg)})
+                    if not free:
+                        break
+                    operand = str(free[0])
+                lines = [f'    ${lane}{operand} = {opcode} %stack.{root}, 0{suffix}']
+                if offset:
+                    opcode = 'ADD_ri_32' if bits == 32 else 'ADD_ri'
+                    lines.append(f'    ${lane}{operand} = {opcode} killed ${lane}{operand}, {offset}{suffix}')
+                if symbol:
+                    lines.extend([f'    $r{reg} = LD_imm64 {symbol}{suffix}',
+                                  f'    $r{reg} = ADD_rr killed $r{reg}, killed $r{operand}{suffix}'])
+                if expression_mask is not None:
+                    opcode = 'AND_ri_32' if bits == 32 else 'AND_ri'
+                    immediate = (expression_mask + (1 << 31)) % (1 << 32) - (1 << 31) if bits == 32 else expression_mask
+                    lines.append(f'    ${lane}{reg} = {opcode} killed ${lane}{reg}, {immediate}{suffix}')
+                pending.append((a, b, '\n'.join(lines)))
+            else:
+                if pending:
+                    change = dict(slot=slot, root=root, offset=offset, bits=bits,
+                                        store=dict(block=n, index=i), reloads=len(pending),
+                                        **({'symbol': symbol} if symbol else {}),
+                                        **({"mask": expression_mask} if expression_mask is not None else {}))
+                    plans.append((change, pending))
+    # Retain the original contents of every reconstruction root. A dependent
+    # candidate keeps its store without discarding independent lifetimes.
+    roots = {change['root'] for change, _ in plans}
+    changes, replacements, removed = [], {}, set()
+    for change, pending in plans:
+        if change['slot'] in roots:
+            continue
+        changes.append(change)
+        removed.add((change['store']['block'], change['store']['index']))
+        replacements.update({(a, b): text for a, b, text in pending})
+    for n, block in blocks.items():
+        for i, line in enumerate(block['lines']):
+            block['lines'][i] = '' if (n, i) in removed else replacements.get((n, i), line)
+    # Mixed-width cells retain declarations and all unrelated lifetimes.
+    body = '\n'.join(b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values())
+    return head + 'body:             |\n' + body + '\n', changes
+
+
+def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=False):
+    """Rebuild a private spill from an unchanged root, offset and optional symbol.
+
+    Symbol recipes run after scalar lifetimes so their roots already use the
+    retained snapshots. They keep a full-width scalar and a constant address.
+    """
     head, body = document.split('body:             |', 1)
     blocks = machine_blocks(body)
     parents = {n: set() for n in blocks}
@@ -1588,79 +2884,126 @@ def rematerialize_frame_values(document):
     load = re.compile(r'\s*(?:dead )?\$r(\d+) = LDD %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
     store = re.compile(r'\s*STD (?:killed )?\$r(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
 
-    memo = {}
-    entry = next(iter(blocks))
+    def global_operand(n, end, reg):
+        # Restrict symbol recovery to a local, full-width definition. The
+        # address itself is constant; no memory contents are replayed.
+        for line in reversed(blocks[n]['lines'][:end]):
+            if reg <= 5 and re.search(r'\b(?:CALL|JAL)\w*\b', line):
+                return None
+            if reg in register_effects(line)[1]:
+                match = re.fullmatch(r'\s*\$r' + str(reg) + r' = LD_imm64 (@[A-Za-z_.$][\w.$]*)(?:, debug-location !\d+)?', line)
+                return match[1] if match else None
+        return None
 
-    def definition(key):
-        n, end, reg = key
+    trace_cache = {}
+
+    def trace_step(n, end, reg):
         writes = set()
         for i in range(end - 1, -1, -1):
             line = blocks[n]['lines'][i]
             if line.lstrip().startswith('ST'):
                 writes.update(map(int, re.findall(r'%stack\.(\d+)', line)))
+            if reg <= 5 and re.search(r'\b(?:CALL|JAL)\w*\b', line):
+                return None
             if reg not in register_effects(line)[1]:
                 continue
             match = load.fullmatch(line)
             copy = re.match(r'\s*\$([rw])(\d+) = (?:COPY|MOV_rr) (?:killed )?\$([rw])(\d+)\b', line)
             add = re.fullmatch(r'\s*\$([rw])(\d+) = ADD_ri(_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:, debug-location !\d+)?', line)
+            joined = re.fullmatch(r'\s*\$r\d+ = ADD_rr (?:killed )?\$r(\d+), (?:killed )?\$r(\d+)(?:, debug-location !\d+)?', line)
+            masked = re.fullmatch(r'\s*\$([rw])(\d+) = AND_ri(_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:, debug-location !\d+)?', line)
             if match and int(match[2]) in private:
-                return (int(match[2]), 0, 64), (), None, writes
-            if copy:
-                operation = ('truncate',) if copy[1] == 'w' or copy[3] == 'w' else None
-                return None, ((n, i, int(copy[4])),), operation, writes
-            if add:
-                return None, ((n, i, int(add[4])),), ('add', int(add[5]), bool(add[3])), writes
-            if ('INLINEASM &"$0 = $0"' in line and
-                    register_effects(line)[1] == {reg}):
-                operation = ('word_identity',) if 'regdef:GPR32' in line else None
-                return None, ((n, i, reg),), operation, writes
-            return None, (), None, writes
-        dependencies = tuple((parent, len(blocks[parent]['lines']), reg)
-                             for parent in sorted(parents[n])) if n != entry else ()
-        return None, dependencies, None, writes
-
-    def trace(n, end, reg, _seen):
-        root = n, end, reg
-        pending = [(root, None, None, None, None)]
-        active = set()
-        while pending:
-            key, dependencies, values, operation, writes = pending[-1]
-            if dependencies is None:
-                if key in memo:
-                    pending.pop()
-                    continue
-                value, dependencies, operation, writes = definition(key)
-                if not dependencies:
-                    memo[key] = value if value and value[0] not in writes else None
-                    pending.pop()
-                    continue
-                active.add(key)
-                values = []
-                pending[-1] = key, dependencies, values, operation, writes
-            if len(values) < len(dependencies):
-                child = dependencies[len(values)]
-                if child in active:
-                    values.append(None)
-                elif child in memo:
-                    values.append(memo[child])
+                result = int(match[2]), 0, 64
+            elif copy:
+                result = yield n, i, int(copy[4])
+                if result and (copy[1] == 'w' or copy[3] == 'w'):
+                    result = (*result[:2], 32, *result[3:]) if len(result) != 5 else None
+            elif add:
+                result = yield n, i, int(add[4])
+                if result and len(result) == 3 and (add[3] or result[2] == 64):
+                    root, offset, bits = result
+                    result = root, offset + int(add[5]), 32 if add[3] else bits
+                elif result and len(result) == 5 and not add[3]:
+                    result = result[0], result[1] + int(add[5]), *result[2:]
                 else:
-                    pending.append((child, None, None, None, None))
+                    result = None
+            elif lifetimes and global_addresses and joined:
+                for address, scalar in (joined.groups(), joined.groups()[::-1]):
+                    symbol = global_operand(n, i, int(address))
+                    if not symbol:
+                        continue
+                    value = yield n, i, int(scalar)
+                    if (value and len(value) == 3 and value[2] == 64 and
+                            not any(re.search(r'\b(?:volatile|atomic)\b', text)
+                                    for _, _, text in refs[value[0]])):
+                        result = *value, None, symbol
+                        break
+            elif lifetimes and masked:
+                result = yield n, i, int(masked[4])
+                if result and len(result) != 5:
+                    root, offset, bits = result[:3]
+                    bits = 32 if masked[3] else bits
+                    mask = int(masked[5])
+                    if len(result) == 4:
+                        mask &= result[3]
+                    result = root, offset, bits, mask
+                else:
+                    result = None
+            elif ('INLINEASM &"$0 = $0"' in line and
+                  register_effects(line)[1] == {reg}):
+                result = yield n, i, reg
+                if result and 'regdef:GPR32' in line and result[2] != 32:
+                    result = None
+            break
+        else:
+            # A join preserves a reconstruction only when every incoming
+            # path supplies the same full-width root and operations. Cache
+            # shared predecessor walks so diamonds do not multiply work.
+            if parents[n]:
+                for parent in sorted(parents[n]):
+                    incoming = yield parent, len(blocks[parent]['lines']), reg
+                    if not incoming or (result is not None and incoming != result):
+                        result = None
+                        break
+                    result = incoming
+        result = result if result and result[0] not in writes else None
+        return result
+
+    def trace(n, end, reg, seen):
+        # Keep predecessor and register-definition walks on an explicit stack.
+        # The active path detects cycles without copying its set at every edge.
+        key = n, end, reg
+        if key in seen:
+            return None
+        if key in trace_cache:
+            return trace_cache[key]
+        active = set(seen)
+        active.add(key)
+        pending = [(key, trace_step(*key))]
+        value = None
+        while pending:
+            key, frame = pending[-1]
+            try:
+                dependency = frame.send(value)
+            except StopIteration as completed:
+                value = completed.value
+                trace_cache[key] = value
+                active.remove(key)
+                pending.pop()
                 continue
-            value = values[0] if values[0] is not None and all(v == values[0] for v in values) else None
-            if value and operation:
-                if operation[0] == 'truncate':
-                    value = *value[:2], 32
-                elif operation[0] == 'word_identity':
-                    if value[2] != 32:
-                        value = None
-                elif operation[0] == 'add':
-                    slot, offset, bits = value
-                    value = ((slot, offset + operation[1], 32 if operation[2] else bits)
-                             if operation[2] or bits == 64 else None)
-            memo[key] = value if value and value[0] not in writes else None
-            active.remove(key)
-            pending.pop()
-        return memo[root]
+            if dependency in active:
+                value = None
+            elif dependency in trace_cache:
+                value = trace_cache[dependency]
+            else:
+                active.add(dependency)
+                pending.append((dependency, trace_step(*dependency)))
+                value = None
+        return value
+
+    if lifetimes:
+        return rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, store,
+                                            symbols_only=global_addresses)
 
     changes, replacements, removed = [], {}, set()
     for slot in sorted(private):
@@ -1748,7 +3091,7 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
         if payloads:
             before.write_text('\n---\n'.join(documents))
             changes.append(dict(scalar_payload_layout=payloads))
-        run([sys.executable, ROOT / 'kprog/verifier_shaping.py', before, shaped])
+        run([sys.executable, ROOT / 'kprog/verifier_shaping.py', before, shaped, '--source', source])
         documents = shaped.read_text().split('\n---\n')
         for index, document in enumerate(documents):
             if 'body:             |' not in document:
@@ -1830,6 +3173,425 @@ def shape_program(clang, source, frontend, obj, run, *, arch, flags,
                             flags=flags, compiler_state=compiler_state)
 
 
+def eliminate_redundant_private_zero_stores(document):
+    """Remove full-width spill clears proved redundant on every CFG path.
+
+    Non-addressed spill slots have no observers except their direct accesses.
+    A partial or nonzero write forgets the zero fact; joins intersect facts.
+    """
+    if 'body:             |' not in document:
+        return document, []
+    head, body = document.split('body:             |', 1)
+    slots = set(map(int, re.findall(
+        r'  - \{ id: (\d+),[^\n]*type: spill-slot,[^\n]*size: 8, alignment: 8,', head)))
+    blocks = machine_blocks(body)
+    accesses = {}
+    widths = {'LDD': 8, 'LDW32': 4, 'LDH32': 2, 'LDB32': 1,
+              'STD_imm': 8, 'STD': 8, 'STW32': 4, 'STH32': 2, 'STB32': 1}
+    for n, block in blocks.items():
+        for i, line in enumerate(block['lines']):
+            refs = set(map(int, re.findall(r'%stack\.(\d+)', line))) & slots
+            if not refs:
+                continue
+            match = re.fullmatch(r'\s*(?:(?:dead )?\$[rw]\d+ = )?'
+                r'(LDD|LDW32|LDH32|LDB32|STD_imm|STD|STW32|STH32|STB32) '
+                r'(?:.*?, )?%stack\.(\d+), (-?\d+)(?:, debug-location !\d+)?(?: ::.*)?', line)
+            if not match or refs != {int(match[2])}:
+                slots -= refs
+                continue
+            if int(match[3]) < 0 or int(match[3]) + widths[match[1]] > 8:
+                slots -= refs
+                continue
+            accesses[n, i] = (int(match[2]), match[1].startswith('ST'),
+                bool(re.match(r'\s*STD_imm 0, %stack\.\d+, 0(?:,|$)', line)))
+    if not slots or not blocks:
+        return document, []
+    masks = {slot: 1 << i for i, slot in enumerate(sorted(slots))}
+    universe = (1 << len(slots)) - 1
+    parents = {n: set() for n in blocks}
+    keep, generate = {}, {}
+    for n, block in blocks.items():
+        k, g = universe, 0
+        for i, _ in enumerate(block['lines']):
+            access = accesses.get((n, i))
+            if access and access[0] in slots and access[1]:
+                bit = masks[access[0]]
+                k &= ~bit
+                g = g | bit if access[2] else g & ~bit
+        keep[n], generate[n] = k, g
+        for target in block['successors']:
+            parents[target].add(n)
+    first = next(iter(blocks))
+    before = {n: 0 if n == first or not parents[n] else universe for n in blocks}
+    after = {n: (before[n] & keep[n]) | generate[n] for n in blocks}
+    queue = deque(blocks)
+    queued = set(queue)
+    while queue:
+        n = queue.popleft(); queued.remove(n)
+        incoming = 0 if n == first or not parents[n] else universe
+        if n != first:
+            for parent in parents[n]:
+                incoming &= after[parent]
+        before[n] = incoming
+        outgoing = (incoming & keep[n]) | generate[n]
+        if outgoing != after[n]:
+            after[n] = outgoing
+            for target in blocks[n]['successors']:
+                if target not in queued:
+                    queue.append(target); queued.add(target)
+    removed = []
+    for n, block in blocks.items():
+        known = before[n]
+        lines = []
+        for i, line in enumerate(block['lines']):
+            access = accesses.get((n, i))
+            if access and access[0] in slots and access[1]:
+                slot, _, zero = access
+                bit = masks[slot]
+                if zero and known & bit:
+                    removed.append(dict(block=n, slot=slot, redundant_zero=True))
+                    continue
+                known = known | bit if zero else known & ~bit
+            lines.append(line)
+        block['lines'] = lines
+    if not removed:
+        return document, []
+    return head + 'body:             |' + '\n'.join(
+        '\n' + b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values()) + '\n', removed
+
+
+
+def split_zero_extended_private_stores(document):
+    """Store a locally proved u32 spill as its exact low and zero high words.
+
+    The cell retains eight initialized bytes and the original frame size.
+    Addressed, partial, volatile and atomic accesses keep their prior lowering.
+    """
+    if 'body:             |' not in document:
+        return document, []
+    head, body = document.split('body:             |', 1)
+    slots = set(map(int, re.findall(
+        r'  - \{ id: (\d+),[^\n]*type: spill-slot,[^\n]*size: 8, alignment: 8,', head)))
+    lines = body.splitlines()
+    direct = re.compile(r'\s*(?:(?:dead )?\$r\d+ = LDD |'
+        r'STD (?:killed )?\$r\d+, |STD_imm -?\d+, )'
+        r'%stack\.(\d+), 0(?:, debug-location !\d+)?(?: ::.*)?')
+    for line in lines:
+        refs = set(map(int, re.findall(r'%stack\.(\d+)', line))) & slots
+        if refs and (not direct.fullmatch(line) or
+                     re.search(r'\b(?:volatile|atomic)\b', line)):
+            slots -= refs
+    # Interval metadata is needed only by lifetimes reaching a displacement
+    # reload. Other lifetimes in the same private cell keep exact word stores.
+    # A split cell must be reloaded as u32 only when every reaching store
+    # proves its high word zero. Keep full-width loads on all other paths.
+    blocks = machine_blocks(body)
+    accesses = {}
+    parents = {n: set() for n in blocks}
+    masks = {slot: 1 << i for i, slot in enumerate(sorted(slots))}
+    universe = (1 << len(slots)) - 1
+    keep, generate = {}, {}
+    line_keys = {}
+    for n, block in blocks.items():
+        proved_here = local_u32_stores('\n'.join(block['lines']), individual=True)
+        k, g = universe, 0
+        for i, line in enumerate(block['lines']):
+            refs = set(map(int, re.findall(r'%stack\.(\d+)', line))) & slots
+            if not refs:
+                continue
+            slot = next(iter(refs))
+            store = line.lstrip().startswith('STD')
+            immediate = re.match(r'\s*STD_imm (-?\d+),', line)
+            zero_high = i in proved_here or (immediate is not None and
+                                             0 <= int(immediate[1]) < 2**32)
+            accesses[n, i] = slot, store, zero_high
+            if store:
+                bit = masks[slot]
+                k &= ~bit
+                g = g | bit if zero_high else g & ~bit
+        keep[n], generate[n] = k, g
+        for target in block['successors']:
+            parents[target].add(n)
+    protected_loads, protected_stores = set(), set()
+    for n, block in blocks.items():
+        previous_load = None
+        for i, line in enumerate(block['lines']):
+            if not line.strip() or line.lstrip().startswith(('DBG_', ';')):
+                continue
+            addition = re.fullmatch(
+                r'\s*\$r\d+ = (?:(?:nuw|nsw) )+ADD_ri (?:killed )?'
+                r'\$r(\d+), -?\d+(?:, debug-location !\d+)?', line)
+            if addition and previous_load and int(addition[1]) == previous_load[0]:
+                _, slot, load_index = previous_load
+                protected_loads.add((n, load_index))
+                pending, visited = [(n, load_index)], set()
+                while pending:
+                    origin, end = pending.pop()
+                    if (origin, end) in visited:
+                        continue
+                    visited.add((origin, end))
+                    for j in range(end - 1, -1, -1):
+                        access = accesses.get((origin, j))
+                        if access and access[0] == slot and access[1]:
+                            protected_stores.add((origin, j))
+                            break
+                    else:
+                        pending.extend((parent, len(blocks[parent]['lines']))
+                                       for parent in parents[origin])
+            load = re.fullmatch(
+                r'\s*(?:dead )?\$r(\d+) = LDD %stack\.(\d+), 0'
+                r'(?:, debug-location !\d+)?(?: ::.*)?', line)
+            previous_load = ((int(load[1]), int(load[2]), i)
+                             if load and int(load[2]) in slots else None)
+    if not blocks:
+        return document, []
+    first = next(iter(blocks))
+    before = {n: 0 if n == first or not parents[n] else universe for n in blocks}
+    after = {n: (before[n] & keep[n]) | generate[n] for n in blocks}
+    queue = deque(blocks)
+    queued = set(queue)
+    while queue:
+        n = queue.popleft(); queued.remove(n)
+        incoming = 0 if n == first or not parents[n] else universe
+        if n != first:
+            for parent in parents[n]:
+                incoming &= after[parent]
+        before[n] = incoming
+        outgoing = (incoming & keep[n]) | generate[n]
+        if outgoing != after[n]:
+            after[n] = outgoing
+            for target in blocks[n]['successors']:
+                if target not in queued:
+                    queue.append(target); queued.add(target)
+    narrow_loads = set()
+    for n, block in blocks.items():
+        known = before[n]
+        for i, line in enumerate(block['lines']):
+            access = accesses.get((n, i))
+            if access:
+                slot, store, zero_high = access
+                bit = masks[slot]
+                if store:
+                    known = known | bit if zero_high else known & ~bit
+                elif known & bit and (n, i) not in protected_loads:
+                    narrow_loads.add((n, i))
+    # Relate the block-local facts to the original line positions.
+    block = None
+    position = 0
+    for index, line in enumerate(lines):
+        label = re.match(r'  bb\.(\d+)', line)
+        if label:
+            block, position = int(label[1]), 0
+        elif block is not None:
+            line_keys[index] = block, position
+            position += 1
+    proved = local_u32_stores(body, individual=True)
+    output, records = [], []
+    block = None
+    for index, line in enumerate(lines):
+        label = re.match(r'  bb\.(\d+)', line)
+        if label:
+            block = int(label[1])
+        match = re.fullmatch(r'(\s*)STD (?:killed )?\$r(\d+), %stack\.(\d+), 0'
+                             r'(, debug-location !\d+)?(?: ::.*)?', line)
+        load = re.fullmatch(r'(\s*)(dead )?\$r(\d+) = LDD %stack\.(\d+), 0'
+                            r'(, debug-location !\d+)?(?: ::.*)?', line)
+        if load and line_keys.get(index) in narrow_loads:
+            indent, dead, reg, slot, debug = load.groups()
+            output.append(f'{indent}{dead or ""}$w{reg} = LDW32 %stack.{slot}, 0{debug or ""}')
+            records.append(dict(block=block, slot=int(slot), u32_reload=True))
+        elif (match and index in proved and int(match[3]) in slots and
+              line_keys.get(index) not in protected_stores):
+            indent, reg, slot, debug = match.groups()
+            # The old access covered the whole cell; each new access names
+            # its own exact word, so omit the old eight-byte memory operand.
+            output += [f'{indent}STW32 $w{reg}, %stack.{slot}, 0{debug or ""}',
+                       f'{indent}STW_imm 0, %stack.{slot}, 4{debug or ""}']
+            records.append(dict(block=block, slot=int(slot), split_u32_store=True))
+        else:
+            output.append(line)
+    return head + 'body:             |' + '\n'.join(output) + '\n', records
+
+
+def retire_dead_pop_spills(text, source):
+    """End private spill lifetimes at POP handlers and native SP branches.
+
+    Spill slots with address computations or unrecognized accesses stay intact.
+    Zeroing a dead, non-addressed compiler cell changes no simulator value.
+    """
+    pop_lines = {i for i, line in enumerate(source.read_text().splitlines(), 1)
+                 if re.match(r"\s*X86_SIM_L_EXEC_POP(?:_DEFER_STACK|_DEFER_BYTES)?\(", line)}
+    sp_branch_lines = {i for i, line in enumerate(source.read_text().splitlines(), 1)
+                       if re.match(r"\s*if \(X86_SIM_L_STACK_SP\(\) == -?\d+LL\) \{", line)}
+    nodes = dict(re.findall(r'^  !(\d+) = (.*)$', text, re.M))
+    def source_line(line):
+        loc = re.search(r'debug-location !(\d+)', line)
+        node = nodes.get(loc[1], '') if loc else ''
+        number = re.search(r'!DILocation\(line: (\d+),', node)
+        scope = re.search(r'scope: !(\d+)', node)
+        seen = set()
+        while scope and scope[1] not in seen:
+            seen.add(scope[1]); value = nodes.get(scope[1], '')
+            file = re.search(r'file: !(\d+)', value)
+            if file:
+                filename = re.search(r'filename: "([^"\n]+)"', nodes.get(file[1], ''))
+                if filename:
+                    return int(number[1]) if number and Path(filename[1]).name == source.name else None
+            scope = re.search(r'scope: !(\d+)', value)
+        return None
+    records = []
+    documents = text.split('\n---\n')
+    for index, document in enumerate(documents):
+        if 'body:             |' not in document:
+            continue
+        head, body = document.split('body:             |', 1)
+        slots = set(map(int, re.findall(
+            r'  - \{ id: (\d+),[^\n]*type: spill-slot,[^\n]*size: 8, alignment: 8,', head)))
+        accesses = {}; blocks = machine_blocks(body); candidates = {}; seen_lines = set()
+        widths = {'LDD':8,'LDW32':4,'LDH32':2,'LDB32':1,
+                  'STD_imm':8,'STD':8,'STW32':4,'STH32':2,'STB32':1}
+        for n, block in blocks.items():
+            for i, line in enumerate(block['lines']):
+                native_line = source_line(line)
+                if native_line in pop_lines and native_line not in seen_lines:
+                    seen_lines.add(native_line); candidates[n, i] = native_line
+                if native_line in sp_branch_lines and re.match(r"\s*J(?:EQ|NE)_ri ", line):
+                    # The branch operand is already in a register. Retire only
+                    # cells whose bytes are dead on every successor edge.
+                    candidates[n, i] = native_line
+                refs = set(map(int, re.findall(r'%stack\.(\d+)', line))) & slots
+                if not refs:
+                    continue
+                match = re.fullmatch(r'\s*(?:(?:dead )?\$[rw]\d+ = )?'
+                    r'(LDD|LDW32|LDH32|LDB32|STD_imm|STD|STW32|STH32|STB32) '
+                    r'(?:.*?, )?%stack\.(\d+), (-?\d+)(?:, debug-location !\d+)?(?: ::.*)?', line)
+                if not match or refs != {int(match[2])}:
+                    slots -= refs; continue
+                width, offset = widths[match[1]], int(match[3])
+                if offset < 0 or offset + width > 8:
+                    slots -= refs; continue
+                accesses[n, i] = (int(match[2]), match[1].startswith('ST'), offset, width)
+        if not slots or not candidates:
+            continue
+        shifts = {slot:8*i for i, slot in enumerate(sorted(slots))}
+        effects = {}; uses = {}; kills = {}; parents = {n:set() for n in blocks}
+        for n, block in blocks.items():
+            read = written = 0
+            for i, line in enumerate(block['lines']):
+                a = accesses.get((n,i))
+                if not a or a[0] not in slots:
+                    continue
+                slot, store, offset, width = a
+                mask = ((1 << width)-1) << (shifts[slot]+offset)
+                effects[n,i] = (store,mask)
+                if store: written |= mask
+                else: read |= mask & ~written
+            uses[n], kills[n] = read, written
+            for target in block['successors']: parents[target].add(n)
+        before = dict.fromkeys(blocks,0); after = dict(before)
+        queue = deque(blocks); queued = set(queue)
+        while queue:
+            n = queue.popleft(); queued.remove(n)
+            live = 0
+            for target in blocks[n]['successors']: live |= before[target]
+            after[n] = live; incoming = uses[n] | (live & ~kills[n])
+            if incoming != before[n]:
+                before[n] = incoming
+                for parent in parents[n]-queued:queue.append(parent);queued.add(parent)
+        insertions = {}
+        for n, block in blocks.items():
+            live = after[n]
+            for i in range(len(block['lines'])-1,-1,-1):
+                a = effects.get((n,i))
+                if a:
+                    store, mask = a
+                    live = (live & ~mask) if store else live | mask
+                if (n,i) not in candidates:continue
+                dead = [slot for slot in sorted(slots) if not live & (255 << shifts[slot])]
+                if dead:
+                    insertions[n,i] = [f'    STD_imm 0, %stack.{slot}, 0' for slot in dead]
+                    records.append(dict(document=index,block=n,source_line=candidates[n,i],dead_slots=dead))
+        # Retire dead compiler storage on incoming backward layout edges.
+        # Keeping this on the edge preserves another successor's live bytes.
+        # A branch still consumes exactly the original register operands.
+        edge_blocks = []
+        order = {n: i for i, n in enumerate(blocks)}
+        headers = {n for (n, _), line in candidates.items()
+                   if line in sp_branch_lines}
+        for target in sorted(headers):
+            dead = [slot for slot in sorted(slots)
+                    if not before[target] & (255 << shifts[slot])]
+            if not dead:
+                continue
+            for parent in sorted(parents[target]):
+                if order[parent] < order[target]:
+                    continue
+                block = blocks[parent]
+                branches = [(i, line) for i, line in enumerate(block['lines'])
+                            if re.match(r'\s*J\w* ', line)]
+                if not branches or not any(re.search(
+                        r'%bb\.' + str(target) + r'(?!\d)', line)
+                        for _, line in branches):
+                    continue
+                edge = max(blocks) + len(edge_blocks) + 1
+                for i, line in enumerate(block['lines']):
+                    if line.lstrip().startswith('successors:') or any(i == j for j, _ in branches):
+                        block['lines'][i] = re.sub(
+                            r'%bb\.' + str(target) + r'(?!\d)', f'%bb.{edge}', line)
+                block['successors'] = [edge if n == target else n
+                                       for n in block['successors']]
+                liveins = blocks[target]['liveins'].copy()
+                lines = [f'    successors: %bb.{target}',
+                         '    liveins: ' + ', '.join(f'$r{r}' for r in sorted(liveins))]
+                lines += [f'    STD_imm 0, %stack.{slot}, 0' for slot in dead]
+                lines += [f'    JMP %bb.{target}']
+                edge_blocks.append((edge, dict(label=f'  bb.{edge}:',
+                    successors=[target], liveins=liveins, lines=lines)))
+                records.append(dict(document=index, predecessor=parent,
+                    successor=target, edge=edge, incoming_retirement=True,
+                    dead_slots=dead))
+        # A native SP dispatch can keep a spill live on one return context
+        # while its other successor never reads that value. Canonicalize the
+        # latter at block entry; the byte-liveness proof covers every parent.
+        # This changes only dead, non-addressed compiler storage.
+        edge_dead = {}
+        for (n, i), native_line in candidates.items():
+            if native_line not in sp_branch_lines:
+                continue
+            for target in blocks[n]['successors']:
+                dead = {slot for slot in slots
+                        if after[n] & (255 << shifts[slot])
+                        and not before[target] & (255 << shifts[slot])}
+                if dead:
+                    edge_dead.setdefault(target, set()).update(dead)
+        for n, block in blocks.items():
+            for i in range(len(block['lines'])-1,-1,-1):
+                if (n,i) in insertions:block['lines'][i:i] = insertions[n,i]
+            if n in edge_dead:
+                start = next((i for i, line in enumerate(block['lines'])
+                              if line.strip() and not line.lstrip().startswith(
+                                  ('successors:', 'liveins:', 'DBG_'))), len(block['lines']))
+                dead = sorted(edge_dead[n])
+                block['lines'][start:start] = [f'    STD_imm 0, %stack.{slot}, 0' for slot in dead]
+                records.append(dict(document=index, block=n,
+                                    successor_entry=True, dead_slots=dead))
+        if edge_blocks:
+            endings = []
+            for block in blocks.values():
+                endings += [line for line in block['lines'] if line.strip() == '...']
+                block['lines'] = [line for line in block['lines'] if line.strip() != '...']
+            blocks.update(edge_blocks)
+            blocks[next(reversed(blocks))]['lines'].extend(endings)
+        documents[index] = head + 'body:             |' + '\n'.join(
+            '\n' + b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values()) + '\n'
+    for index, document in enumerate(documents):
+        documents[index], removed = eliminate_redundant_private_zero_stores(document)
+        records.extend(dict(document=index, **record) for record in removed)
+        documents[index], split = split_zero_extended_private_stores(documents[index])
+        records.extend(dict(document=index, **record) for record in split)
+    return '\n---\n'.join(documents), records
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mir', type=Path)
@@ -1838,14 +3600,18 @@ if __name__ == '__main__':
     parser.add_argument('--high', type=int)
     parser.add_argument('--report', type=Path,
                         help='Write lowering observations independently of the MIR output path')
+    parser.add_argument('--source', type=Path)
     args = parser.parse_args()
     if (args.low is None) != (args.high is None):
         parser.error('--low and --high are supplied together')
     normalizations = []
     if args.low is None:
-        output, changes = automatic(args.mir, normalizations)
+        output, changes = automatic(args.mir, normalizations, comparison_spills=True)
     else:
         output, changes = lower(args.mir, args.low, args.high)
+    if args.source is not None:
+        output, retired = retire_dead_pop_spills(output, args.source)
+        normalizations.append(dict(dead_pop_spills=retired))
     args.output.write_text(output)
     report = args.report if args.report is not None else args.output.with_suffix('.lowering.json')
     report.write_text(json.dumps(dict(
@@ -1866,8 +3632,319 @@ def x86_range_identity_declarations():
     ]
 
 
+def x86_copy_tail_offset(body, end, offset, source, dest, bodies, *, isa):
+    """Prove the existing 4/2/1-byte diamond's word and byte offsets."""
+    positions = {i.addr: n for n, i in enumerate(body)}
+    def seq(address, size):
+        n = positions.get(address, len(body))
+        return body[n:n + size]
+    def target(i):
+        if not i.operands or not isa.has_direct_branch_target(i.operands[0]):
+            return None
+        return i.reloc_target if i.reloc_target is not None else isa.branch_target(i.operands[0])
+    head = seq(end.addr, 7)
+    if len(head) != 7 or [i.mnemonic for i in head] != ['test', 'jne', 'test', 'jne', 'test', 'je', 'jmp']:
+        return None
+    four = seq(target(head[1]), 6)
+    two = seq(target(head[3]), 10)
+    if (len(four) != 6 or len(two) != 10 or
+            [i.mnemonic for i in four] != ['mov', 'mov', 'mov', 'or', 'test', 'je'] or
+            [i.mnemonic for i in two] != ['mov', 'movzx', 'mov', 'add', 'test', 'je', 'mov', 'movzx', 'mov', 'jmp']):
+        return None
+    tests = [(head[0], 4), (head[2], 2), (head[4], 1), (four[4], 2), (two[4], 1)]
+    lane = isa.reg_info(head[0].operands[0]) if len(head[0].operands) == 2 else None
+    if lane is None or lane[1:] != (8, 0):
+        return None
+    for insn, bit in tests:
+        if (len(insn.operands) != 2 or isa.reg_info(insn.operands[0]) != lane or
+                not isa.is_int(insn.operands[1]) or isa.parse_int(insn.operands[1]) != bit):
+            return None
+    exit_address = target(head[5])
+    if (target(head[6]) != two[6].addr or target(four[5]) != head[4].addr or
+            target(two[5]) != exit_address or target(two[9]) != exit_address or
+            four[-1].addr >= two[0].addr or
+            positions[four[-1].addr] + 1 != positions[two[0].addr]):
+        return None
+    offset32 = (offset, 32, 0)
+    temporaries = set()
+    for group, width, prefix in [(four, 32, 'DWORD'), (two, 16, 'WORD')]:
+        move, load, store, update = group[:4]
+        if any(len(i.operands) != 2 for i in group[:4]):
+            return None
+        cursor, value = isa.reg_info(move.operands[0]), isa.reg_info(load.operands[0])
+        if (cursor is None or cursor[1:] != (32, 0) or value is None or value[1:] != (32, 0) or
+                isa.reg_info(move.operands[1]) != offset32 or
+                not load.operands[1].startswith(prefix + ' PTR [') or
+                not store.operands[0].startswith(prefix + ' PTR [') or
+                isa.parse_mem_terms(load.operands[1]) != (source, cursor[0], 0, 0) or
+                isa.parse_mem_terms(store.operands[0]) != (dest, cursor[0], 0, 0) or
+                isa.reg_info(store.operands[1]) != (value[0], width, 0) or
+                isa.reg_info(update.operands[0]) != offset32 or
+                not isa.is_int(update.operands[1]) or isa.parse_int(update.operands[1]) != width // 8):
+            return None
+        temporaries.update((cursor[0], value[0]))
+    move, load, store = two[6:9]
+    if any(len(i.operands) != 2 for i in (move, load, store)):
+        return None
+    value = isa.reg_info(load.operands[0])
+    if (isa.reg_info(move.operands[0]) != offset32 or isa.reg_info(move.operands[1]) != offset32 or
+            value is None or value[1:] != (32, 0) or
+            not load.operands[1].startswith('BYTE PTR [') or not store.operands[0].startswith('BYTE PTR [') or
+            isa.parse_mem_terms(load.operands[1]) != (source, offset, 0, 0) or
+            isa.parse_mem_terms(store.operands[0]) != (dest, offset, 0, 0) or
+            isa.reg_info(store.operands[1]) != (value[0], 8, 0) or
+            lane[0] in temporaries | {offset} or
+            temporaries & {offset, source, dest}):
+        return None
+    region = head + four + two
+    protected = {i.addr for i in region}
+    predecessor = body[positions[four[0].addr] - 1] if positions[four[0].addr] else None
+    if (exit_address in protected or predecessor is None or
+            predecessor.mnemonic not in ('jmp', 'ret')):
+        return None
+    allowed = {i.addr for i in region if i.mnemonic.startswith('j')}
+    for insn in region:
+        if insn.locked or insn.reloc_symbol is not None:
+            return None
+    for insn in (i for b in bodies for i in b):
+        if (insn.mnemonic.startswith('j') or insn.mnemonic == 'call') and insn.addr not in allowed:
+            # The loop's own small-count edge is the sole outside entry.
+            if target(insn) in protected - {end.addr}:
+                return None
+        if insn.code_table is not None and any(t in protected for _, t in insn.code_table):
+            return None
+        if isa.code_address(insn) in protected:
+            return None
+    return two[0].addr, two[6].addr, lane[0]
+
+
+def x86_copy_iterator_region(text, zero, index, back, end, offset):
+    """Give the proven eight-byte native induction its exact numeric positions."""
+    count = f'__x86_copy_count_{zero.addr:x}'
+    position = f'__x86_copy_position_{zero.addr:x}'
+    header = f'x86_l_{index.addr:x}:'
+    continuation = f'__x86_copy_next_{zero.addr:x}'
+    branch = (f'X86_SIM_X86_SUB_JCC(X86_CC_BE, 0x{back.addr:x}, '
+              f'0x{index.addr:x}, x86_l_{index.addr:x});')
+    if header not in text or text.count(branch) != 1:
+        return text
+    # count is uint32, so count/8 fits the iterator's signed end argument.
+    # The small-count edge precedes this region. Iteration j enters with
+    # offset=8*j; the original operations and conditional latch still run.
+    # Its taken edge advances the iterator, and its untaken edge breaks it.
+    opening = (header + '\n#if defined(__bpf__) || defined(__BPF__)\n'
+               '{\n' + f'\tint {position};\n'
+               f'\tbpf_for({position}, 0, {count} >> 3) {{\n'
+               f'\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset}, '
+               f'(__u32){position} << 3, X86_WIDTH_32, 0);\n#endif')
+    closing = ('#if defined(__bpf__) || defined(__BPF__)\n\t' +
+               branch.replace(f'x86_l_{index.addr:x});', continuation + ');') +
+               '\n\tbreak;\n' + continuation + ':;\n\t}\n}\n'
+               f'goto x86_l_{end.addr:x};\n#else\n\t' + branch + '\n#endif')
+    return text.replace(header, opening, 1).replace(branch, closing, 1)
+
+
+def x86_copy_offset_induction(text, bodies, *, isa, incoming):
+    """Reconstruct the exact offset at an eight-byte copy loop's exit."""
+    for body in bodies:
+        for start in range(len(body) - 12):
+            window = body[start:start + 13]
+            zero, compare, small, limit, reset, index, load, store, step, ahead, bound, back, end = window
+            if [i.mnemonic for i in window[:12]] != [
+                    'xor', 'cmp', 'jb', 'mov', 'xor', 'mov', 'mov',
+                    'mov', 'lea', 'add', 'cmp', 'jbe']:
+                continue
+            if (any(len(i.operands) != 2 for i in window[:12]
+                    if i not in (small, back)) or
+                    any(i.addr in incoming for i in window[1:5] + window[6:12])):
+                continue
+            offset = isa.reg_info(zero.operands[0])
+            count = isa.reg_info(compare.operands[0])
+            maximum = isa.reg_info(limit.operands[0])
+            cursor = isa.reg_info(index.operands[0])
+            value = isa.reg_info(load.operands[0])
+            if (None in (offset, count, maximum, cursor, value) or
+                    offset[1:] != (32, 0) or count[1:] != (32, 0) or
+                    maximum[1:] != (32, 0) or cursor[1:] != (64, 0) or
+                    value[1:] != (64, 0) or
+                    len({offset[0], maximum[0], cursor[0]}) != 3 or
+                    count[0] in {offset[0], maximum[0]} or
+                    value[0] in {maximum[0], cursor[0]}):
+                continue
+            target = lambda i: (i.reloc_target if i.reloc_target is not None
+                                else isa.branch_target(i.operands[0]))
+            if (not isa.has_direct_branch_target(small.operands[0]) or
+                    not isa.has_direct_branch_target(back.operands[0]) or
+                    target(small) != end.addr or target(back) != index.addr or
+                    zero.operands[0] != zero.operands[1] or
+                    reset.operands != zero.operands or
+                    isa.reg_info(limit.operands[1]) != count or
+                    isa.reg_info(index.operands[1]) != (offset[0], 64, 0) or
+                    isa.reg_info(step.operands[0]) != (offset[0], 64, 0) or
+                    isa.reg_info(ahead.operands[0]) != cursor or
+                    isa.reg_info(bound.operands[0]) != cursor or
+                    isa.reg_info(bound.operands[1]) != (maximum[0], 64, 0) or
+                    not isa.is_int(compare.operands[1]) or
+                    isa.parse_int(compare.operands[1]) != 8 or
+                    not isa.is_int(ahead.operands[1]) or
+                    isa.parse_int(ahead.operands[1]) != 16):
+                continue
+            if isa.parse_mem_terms(step.operands[1]) != (cursor[0], 'X86_REG_NONE', 0, 8):
+                continue
+            if (not load.operands[1].startswith('QWORD PTR [') or
+                    not store.operands[0].startswith('QWORD PTR [') or
+                    isa.reg_info(store.operands[1]) != value):
+                continue
+            source = isa.parse_mem_terms(load.operands[1])
+            dest = isa.parse_mem_terms(store.operands[0])
+            written = {offset[0], maximum[0], cursor[0], value[0]}
+            if (source[1:] != (offset[0], 0, 0) or
+                    dest[1:] != (cursor[0], 0, 0) or
+                    source[0] == 'X86_REG_NONE' or dest[0] == 'X86_REG_NONE' or
+                    source[0] in written or dest[0] in written):
+                continue
+            # The uint32 count is zero-extended into maximum. Starting at zero,
+            # each iteration copies at k, sets offset=k+8, then tests k+16<=n.
+            # The exit value is n&~7 (also zero on the n<8 path). All additions
+            # are 64-bit and cannot wrap for a uint32 n. Native flags are kept.
+            protected = {i.addr for i in window[1:]}
+            extra_entry = False
+            for other in (i for b in bodies for i in b):
+                if other in (small, back):
+                    continue
+                if (other.mnemonic.startswith('j') or other.mnemonic == 'call') and other.operands:
+                    if isa.has_direct_branch_target(other.operands[0]) and target(other) in protected:
+                        extra_entry = True
+                if other.code_table is not None and any(t in protected for _, t in other.code_table):
+                    extra_entry = True
+                if isa.code_address(other) in protected:
+                    extra_entry = True
+            if extra_entry or any(i.locked or i.reloc_symbol is not None for i in window[:12] if i not in (small, back)):
+                continue
+            name = f'__x86_copy_count_{zero.addr:x}'
+            capture = (f'\n\t;\n\t__u32 {name} = '
+                       f'(__u32)X86_SIM_L_READ_REG({count[0]});')
+            entry_label = f'x86_l_{zero.addr:x}:'
+            exit_label = f'x86_l_{end.addr:x}:'
+            if entry_label not in text or exit_label not in text:
+                continue
+            text = text.replace(entry_label, entry_label + capture, 1)
+            restore = (f'\n\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, '
+                       f'{name} & 4294967288U, X86_WIDTH_32, 0);')
+            text = text.replace(exit_label, exit_label + restore, 1)
+            # Before the latch, k+8 is an aligned uint32: k starts at zero,
+            # and each entered iteration has k+8 <= the captured uint32 n.
+            # Keep the cursor's following k+16 calculation 64-bit, including
+            # its possible 2**32 value at the largest uint32 count.
+            narrow = (f'\n\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, '
+                      f'(__u32)X86_SIM_L_READ_REG({offset[0]}) & 4294967288U, '
+                      'X86_WIDTH_32, 0);')
+            latch_label = f'x86_l_{ahead.addr:x}:'
+            text = text.replace(latch_label, latch_label + narrow, 1)
+            tail = x86_copy_tail_offset(body, end, offset[0], source[0], dest[0], bodies, isa=isa)
+            if tail is not None:
+                word_address, address, bits = tail
+                # The loop and the complete tail diamond leave this lane
+                # unchanged. Capture only the final offset before the loop:
+                # the aligned count and the low tail bits are disjoint.
+                # Clearing bit 1 recovers the word arm's entry offset.
+                if bits in written:
+                    continue
+                tail_name = f'__x86_copy_tail_{zero.addr:x}'
+                capture_tail = (f'\n\t__u32 {tail_name} = '
+                                f'({name} & 4294967288U) | '
+                                f'((__u32)X86_SIM_L_READ_REG({bits}) & 6U);')
+                text = text.replace(entry_label + capture,
+                                    entry_label + capture + capture_tail, 1)
+                restore_word = (f'\n\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, '
+                                f'{tail_name} & 4294967293U, X86_WIDTH_32, 0);')
+                word_label = f'x86_l_{word_address:x}:'
+                text = text.replace(word_label, word_label + restore_word, 1)
+                restore_tail = (f'\n\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, '
+                                f'{tail_name}, X86_WIDTH_32, 0);')
+                label = f'x86_l_{address:x}:'
+                text = text.replace(label, label + restore_tail, 1)
+            text = x86_copy_iterator_region(text, zero, index, back, end,
+                                            offset[0])
+    return text
+
+
+def x86_dead_rdi_joins(bodies, *, isa, register="X86_RDI"):
+    """Find joins where the selected register has no future native read.
+
+    Internal returns reach every recorded caller. Unknown calls observe the register;
+    the argument-free pid/tgid helper overwrites it under the existing helper
+    clobber contract. Outer returns keep the complete register state live.
+    """
+    bodies = [body for body in bodies if body]
+    instructions = {i.addr: i for body in bodies for i in body}
+    entries = {body[0].addr for body in bodies}
+    owner = {i.addr: body[0].addr for body in bodies for i in body}
+    returns = {entry: set() for entry in entries}
+
+    def target(i):
+        if i.reloc_target is not None:
+            return i.reloc_target
+        if i.mnemonic == 'call' and i.reloc_symbol is not None:
+            # The displacement printed for an external relocation is not an
+            # internal destination, even if it coincides with a local entry.
+            return None
+        if i.operands and isa.has_direct_branch_target(i.operands[0]):
+            return isa.branch_target(i.operands[0])
+        return None
+
+    for i in instructions.values():
+        if i.mnemonic == 'call' and target(i) in entries:
+            returns[target(i)].add(i.end_addr)
+    edges, reads, writes, predecessors = {}, {}, {}, {}
+    for i in instructions.values():
+        if i.effects is None:
+            return []
+        reads[i.addr] = any(r == register and mask for r, mask in i.effects.reads)
+        writes[i.addr] = any(r == register and mask == (1 << 64) - 1
+                             for r, mask in i.effects.writes)
+        successors = [i.end_addr]
+        if i.mnemonic == 'ret':
+            successors = sorted(returns[owner[i.addr]])
+            if not successors:
+                reads[i.addr] = True
+        elif i.mnemonic == 'call':
+            destination = target(i)
+            if destination in entries:
+                successors = [destination]
+            elif i.reloc_symbol == 'bpf_get_current_pid_tgid':
+                writes[i.addr] = True
+            else:
+                reads[i.addr] = True
+        elif i.mnemonic.startswith('j'):
+            destination = target(i)
+            if destination not in instructions:
+                # A computed or external transfer needs a separate CFG proof.
+                return []
+            successors = [destination] + ([] if i.mnemonic == 'jmp' else successors)
+        if any(a not in instructions for a in successors):
+            reads[i.addr] = True
+        edges[i.addr] = [a for a in successors if a in instructions]
+        for a in edges[i.addr]:
+            predecessors.setdefault(a, set()).add(i.addr)
+    live = {a for a, used in reads.items() if used}
+    pending = deque(live)
+    while pending:
+        for a in predecessors.get(pending.popleft(), ()):
+            if a not in live and not writes[a]:
+                live.add(a)
+                pending.append(a)
+    return sorted(a for a in instructions
+                  if len(predecessors.get(a, ())) > 1 and a not in live)
+
+
 def x86_affine_ranges(text, bodies, *, isa):
     """Pass 2: express an existing affine unsigned guard on its source value."""
+    for register in ('X86_RDI', 'X86_RSI'):
+        for addr in x86_dead_rdi_joins(bodies, isa=isa, register=register):
+            marker = f'x86_l_{addr:x}:\n'
+            text = text.replace(marker, marker +
+                                f'\tX86_SIM_L_WRITE_REG_PTR({register}, (void *)0);\n', 1)
     insns = [insn for body in bodies for insn in body]
     incoming = set()
     for insn in insns:
@@ -1880,6 +3957,7 @@ def x86_affine_ranges(text, bodies, *, isa):
         address = isa.code_address(insn)
         if address is not None:
             incoming.add(address)
+    text = x86_copy_offset_induction(text, bodies, isa=isa, incoming=incoming)
     for body in bodies:
         for lea, cmp, branch in zip(body, body[1:], body[2:]):
             if (lea.mnemonic != 'lea' or len(lea.operands) != 2 or
@@ -1923,8 +4001,8 @@ def x86_affine_ranges(text, bodies, *, isa):
     # complete low-bit value through the immediately following byte shift.
     # The original comparison and architectural byte result are unchanged.
     for body in bodies:
-        for pos, (move, maskop, cmp, branch, shift) in enumerate(zip(
-                body, body[1:], body[2:], body[3:], body[4:])):
+        for move, maskop, cmp, branch, shift in zip(
+                body, body[1:], body[2:], body[3:], body[4:]):
             if ([i.mnemonic for i in (move, maskop, cmp, branch, shift)] !=
                     ['mov', 'and', 'cmp', 'jb', 'shl'] or
                     any(i.addr in incoming for i in (maskop, cmp, branch, shift)) or
@@ -1966,29 +4044,6 @@ def x86_affine_ranges(text, bodies, *, isa):
             # High byte bits and the guarded low bits occupy disjoint lanes.
             value = (f'((X86_SIM_L_READ_REG({source[0]}) << {count}) & '
                      f'{255 ^ (full << count)}U) | ({variable} << {count})')
-            # An immediately preceding high-byte equality fixes every bit
-            # outside this low-bit lane. Reconstruct from that native fact,
-            # rather than merging a separately copied unconstrained scalar.
-            if pos >= 4:
-                highmove, highmask, highcmp, highbranch = body[pos - 4:pos]
-                if ([i.mnemonic for i in (highmove, highmask, highcmp, highbranch)] ==
-                        ['mov', 'and', 'cmp', 'jne'] and
-                        all(len(i.operands) == 2 for i in (highmove, highmask, highcmp)) and
-                        not any(i.addr in incoming for i in
-                                (highmask, highcmp, highbranch, move))):
-                    highdst = isa.reg_info(highmove.operands[0])
-                    highlane = (highdst[0], 8, 0) if highdst else None
-                    if (highdst is not None and highdst[1:] == (32, 0) and
-                            highdst[0] != source[0] and
-                            isa.reg_info(highmove.operands[1]) == source and
-                            isa.reg_info(highmask.operands[0]) == highlane and
-                            isa.reg_info(highcmp.operands[0]) == highlane and
-                            isa.is_int(highmask.operands[1]) and
-                            isa.is_int(highcmp.operands[1]) and
-                            isa.parse_int(highmask.operands[1]) == 255 ^ full):
-                        high = isa.parse_int(highcmp.operands[1])
-                        if 0 <= high <= 255 and high & full == 0:
-                            value = f'{(high << count) & 255}U | ({variable} << {count})'
             replacement = (f'\t\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({source[0]}, '
                            f'{value}, X86_WIDTH_8, 0);\n\t}}')
             # Select this native instruction, rather than another equal shift.
