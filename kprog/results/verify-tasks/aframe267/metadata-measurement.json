@@ -1,0 +1,52 @@
+{
+  "columns": {
+    "command": [
+      "clang-18",
+      "-target",
+      "bpf",
+      "-g",
+      "-O2",
+      "-Xclang",
+      "-disable-llvm-passes",
+      "-S",
+      "-emit-llvm",
+      "/var/tmp/kprog-tmp/aframe267/metadata.c",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe267/columns.ll"
+    ],
+    "ir_bytes": 1138320,
+    "stores": 2049,
+    "store_metadata_nodes": {
+      "tbaa": 2,
+      "dbg": 2048
+    },
+    "debug_locations": 6148,
+    "type_metadata": 3
+  },
+  "lines": {
+    "command": [
+      "clang-18",
+      "-target",
+      "bpf",
+      "-g",
+      "-O2",
+      "-gno-column-info",
+      "-Xclang",
+      "-disable-llvm-passes",
+      "-S",
+      "-emit-llvm",
+      "/var/tmp/kprog-tmp/aframe267/metadata.c",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe267/lines.ll"
+    ],
+    "ir_bytes": 774385,
+    "stores": 2049,
+    "store_metadata_nodes": {
+      "tbaa": 2,
+      "dbg": 1
+    },
+    "debug_locations": 3,
+    "type_metadata": 3
+  },
+  "same_code_without_debug": true
+}
