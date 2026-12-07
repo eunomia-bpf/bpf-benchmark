@@ -1,0 +1,152 @@
+{
+  "native_register": "X86_R14",
+  "loaded_at": "0x349f",
+  "loaded_from": "[rsp+0x10]",
+  "bits": "0xffffffff00000000",
+  "visited_instructions": 17,
+  "reads_before_overwrite": [],
+  "observable_boundaries_before_overwrite": [],
+  "overwrites": [
+    {
+      "P": "0x1b5e",
+      "instruction": "xor    r14d,r14d",
+      "killed_bits": "0xffffffff00000000"
+    },
+    {
+      "P": "0x1b7c",
+      "instruction": "xor    r14d,r14d",
+      "killed_bits": "0xffffffff00000000"
+    },
+    {
+      "P": "0x350b",
+      "instruction": "dec    r14d",
+      "killed_bits": "0xffffffff00000000"
+    }
+  ],
+  "native_slice": [
+    {
+      "P": "0x1b37",
+      "instruction": "mov    r12,rsi"
+    },
+    {
+      "P": "0x1b3a",
+      "instruction": "cmp    r14d,0x4000"
+    },
+    {
+      "P": "0x1b41",
+      "instruction": "jne    350b <trace_security_task_prctl+0x350b>"
+    },
+    {
+      "P": "0x1b47",
+      "instruction": "add    r12,0x20"
+    },
+    {
+      "P": "0x1b4b",
+      "instruction": "test   r12,r12"
+    },
+    {
+      "P": "0x1b4e",
+      "instruction": "jns    1b75 <trace_security_task_prctl+0x1b75>"
+    },
+    {
+      "P": "0x1b50",
+      "instruction": "mov    rax,QWORD PTR [r12]"
+    },
+    {
+      "P": "0x1b54",
+      "instruction": "mov    rax,QWORD PTR [r12+0x8]"
+    },
+    {
+      "P": "0x1b59",
+      "instruction": "test   rax,rax"
+    },
+    {
+      "P": "0x1b5c",
+      "instruction": "js     1b7c <trace_security_task_prctl+0x1b7c>"
+    },
+    {
+      "P": "0x1b5e",
+      "instruction": "xor    r14d,r14d"
+    },
+    {
+      "P": "0x1b61",
+      "instruction": "mov    edx,0x1000"
+    },
+    {
+      "P": "0x1b66",
+      "instruction": "mov    rdi,rbp"
+    },
+    {
+      "P": "0x1b69",
+      "instruction": "xor    esi,esi"
+    },
+    {
+      "P": "0x1b6b",
+      "instruction": "call   1b70 <trace_security_task_prctl+0x1b70>"
+    },
+    {
+      "P": "0x1b70",
+      "instruction": "jmp    3522 <trace_security_task_prctl+0x3522>"
+    },
+    {
+      "P": "0x1b75",
+      "instruction": "xor    eax,eax"
+    },
+    {
+      "P": "0x1b77",
+      "instruction": "test   rax,rax"
+    },
+    {
+      "P": "0x1b7a",
+      "instruction": "jns    1b5e <trace_security_task_prctl+0x1b5e>"
+    },
+    {
+      "P": "0x1b7c",
+      "instruction": "xor    r14d,r14d"
+    },
+    {
+      "P": "0x3497",
+      "instruction": "mov    rsi,r12"
+    },
+    {
+      "P": "0x349a",
+      "instruction": "mov    r13,QWORD PTR [rsp+0x8]"
+    },
+    {
+      "P": "0x349f",
+      "instruction": "mov    r14,QWORD PTR [rsp+0x10]"
+    },
+    {
+      "P": "0x34a4",
+      "instruction": "jmp    1b37 <trace_security_task_prctl+0x1b37>"
+    },
+    {
+      "P": "0x350b",
+      "instruction": "dec    r14d"
+    },
+    {
+      "P": "0x350e",
+      "instruction": "mov    eax,r14d"
+    },
+    {
+      "P": "0x3511",
+      "instruction": "and    eax,0x7fff"
+    },
+    {
+      "P": "0x3516",
+      "instruction": "mov    BYTE PTR [rbp+rax*1+0x0],0x2f"
+    },
+    {
+      "P": "0x351b",
+      "instruction": "mov    BYTE PTR [rbp+0x3fff],0x0"
+    },
+    {
+      "P": "0x3522",
+      "instruction": "and    r14d,0x3fff"
+    },
+    {
+      "P": "0x3529",
+      "instruction": "add    rbp,r14"
+    }
+  ]
+}

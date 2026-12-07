@@ -1,0 +1,3627 @@
+{
+  "request": "post-LSEu4v",
+  "source_commit": "e006bfb48db4c63c38a8ff28618195e61d31791e",
+  "B_sha256": "74d02dafa5373e4a5320a16cc7d506286420d76116b25d5c4eb6ba17851eaadc",
+  "sites": [
+    {
+      "site": {
+        "B": 235721,
+        "P": "0x349a",
+        "native": "mov    r13,QWORD PTR [rsp+0x8]",
+        "source": "\t\t__u64 __x86_fixed_value = X86_SIM_L_STACK_READ(-256, X86_WIDTH_64);",
+        "line": 15527
+      },
+      "explicit_arrivals": 139,
+      "state_records": 12,
+      "varying_fields": [
+        {
+          "field": "R1",
+          "normalized_values": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 4,
+            "scalar()": 6,
+            "1": 1,
+            "25465": 1
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 1,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 234821,
+                "P": "0x722d",
+                "native": "jl     724f <trace_security_task_prctl+0x724f>",
+                "source": "\tX86_SIM_X86_JCC(X86_CC_L, 0x722d, 0x724f, x86_l_724f);",
+                "line": 33740
+              },
+              {
+                "B": 234916,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32968
+              },
+              {
+                "B": 235652,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32968
+              },
+              {
+                "B": 220267,
+                "P": "0x3052",
+                "native": "jns    32d6 <trace_security_task_prctl+0x32d6>",
+                "source": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)(__x86_copy_request_3058 - 1U), X86_WIDTH_32);",
+                "line": 13879
+              },
+              {
+                "B": 221913,
+                "P": null,
+                "native": null,
+                "source": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+                "line": 93
+              }
+            ],
+            "visited": 311,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R2",
+          "normalized_values": {
+            "0": 7,
+            "scalar()": 4,
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 1
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 3,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 219512,
+                "P": "0x308b",
+                "native": "je     349a <trace_security_task_prctl+0x349a>",
+                "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x308b, 0x349a, x86_l_349a);",
+                "line": 13974
+              },
+              {
+                "B": 222781,
+                "P": "0x31b6",
+                "native": "je     3497 <trace_security_task_prctl+0x3497>",
+                "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x31b6, 0x3497, x86_l_3497);",
+                "line": 14400
+              },
+              {
+                "B": 226051,
+                "P": "0x32f5",
+                "native": "je     349a <trace_security_task_prctl+0x349a>",
+                "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x32f5, 0x349a, x86_l_349a);",
+                "line": 14876
+              },
+              {
+                "B": 229317,
+                "P": "0x341c",
+                "native": "je     3497 <trace_security_task_prctl+0x3497>",
+                "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x341c, 0x3497, x86_l_3497);",
+                "line": 15305
+              },
+              {
+                "B": 232607,
+                "P": "0x6cec",
+                "native": "je     724f <trace_security_task_prctl+0x724f>",
+                "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x6cec, 0x724f, x86_l_724f);",
+                "line": 32074
+              }
+            ],
+            "visited": 173,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R3",
+          "normalized_values": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 4,
+            "9": 4,
+            "0": 2,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))": 2
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 9,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 234901,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RAX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+                "line": 32967
+              },
+              {
+                "B": 235639,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32968
+              },
+              {
+                "B": 234914,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32968
+              },
+              {
+                "B": 235630,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32968
+              },
+              {
+                "B": 219509,
+                "P": "0x3087",
+                "native": "cmp    QWORD PTR [rsp],rdx",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RSP, X86_RDX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 13971
+              }
+            ],
+            "visited": 640,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R4",
+          "normalized_values": {
+            "0xffffffff": 4,
+            "9": 4
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 10,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 234972,
+                "P": null,
+                "native": null,
+                "source": "        asm volatile(\"%0 = *(u64 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+                "line": 59
+              },
+              {
+                "B": 234975,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32968
+              },
+              {
+                "B": 234919,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32968
+              },
+              {
+                "B": 235679,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32968
+              },
+              {
+                "B": 234984,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32968
+              }
+            ],
+            "visited": 1157,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R5",
+          "normalized_values": {
+            "0": 4,
+            "8": 4
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 71,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 234900,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RAX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+                "line": 32967
+              },
+              {
+                "B": 234915,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32968
+              },
+              {
+                "B": 234908,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32968
+              },
+              {
+                "B": 234879,
+                "P": "0x7242",
+                "native": "sub    r14d,r8d",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R14, X86_R8, X86_WIDTH_32, X86_ALU_SUB, 0);",
+                "line": 33768
+              },
+              {
+                "B": 235617,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32968
+              }
+            ],
+            "visited": 1058,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R6",
+          "normalized_values": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 4,
+            "scalar()": 6,
+            "1": 2
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 57,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 231327,
+                "P": null,
+                "native": null,
+                "source": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+                "line": 93
+              },
+              {
+                "B": 234892,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RAX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+                "line": 32967
+              },
+              {
+                "B": 230427,
+                "P": "0x33e3",
+                "native": "jns    32d9 <trace_security_task_prctl+0x32d9>",
+                "source": "\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R13, __x86_copy_byte, X86_WIDTH_32);",
+                "line": 15227
+              },
+              {
+                "B": 230586,
+                "P": "0x33e3",
+                "native": "jns    32d9 <trace_security_task_prctl+0x32d9>",
+                "source": "\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R13, __x86_byte, X86_WIDTH_32);",
+                "line": 15251
+              },
+              {
+                "B": 230589,
+                "P": "0x33e3",
+                "native": "jns    32d9 <trace_security_task_prctl+0x32d9>",
+                "source": "\t\t\t\tif (!__x86_byte) {",
+                "line": 15250
+              }
+            ],
+            "visited": 794,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R7",
+          "normalized_values": {
+            "0": 10,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 2
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 54,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 220355,
+                "P": "0x3052",
+                "native": "jns    32d6 <trace_security_task_prctl+0x32d6>",
+                "source": "\t\tX86_SIM_L_COPY_SCALAR8_INTO(__x86_copy_handled, __x86_copy_result, X86_SIM_L_READ_REG(X86_R10), X86_R9, X86_RDI);",
+                "line": 13911
+              },
+              {
+                "B": 227505,
+                "P": "0x32aa",
+                "native": "jns    32d6 <trace_security_task_prctl+0x32d6>",
+                "source": "\t\tX86_SIM_L_COPY_SCALAR8_INTO(__x86_copy_handled, __x86_copy_result, X86_SIM_L_READ_REG(X86_R10), X86_R9, X86_RDI);",
+                "line": 14767
+              },
+              {
+                "B": 233805,
+                "P": "0x6f65",
+                "native": "jns    721d <trace_security_task_prctl+0x721d>",
+                "source": "\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RCX, __x86_copy_bound, X86_WIDTH_32);",
+                "line": 32831
+              },
+              {
+                "B": 230566,
+                "P": null,
+                "native": null,
+                "source": "        if (!value || cursor + 1U == limit)",
+                "line": 121
+              },
+              {
+                "B": 230532,
+                "P": null,
+                "native": null,
+                "source": "    bpf_for(position, 0, limit) {",
+                "line": 112
+              }
+            ],
+            "visited": 1719,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R8",
+          "normalized_values": {
+            "0": 10,
+            "1": 2
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 127,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 230404,
+                "P": "0x33e3",
+                "native": "jns    32d9 <trace_security_task_prctl+0x32d9>",
+                "source": "\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, __x86_copy_bound, X86_WIDTH_32);",
+                "line": 15219
+              },
+              {
+                "B": 220292,
+                "P": "0x3052",
+                "native": "jns    32d6 <trace_security_task_prctl+0x32d6>",
+                "source": "\t\tif (__x86_copy_typed) {",
+                "line": 13888
+              },
+              {
+                "B": 227442,
+                "P": "0x32aa",
+                "native": "jns    32d6 <trace_security_task_prctl+0x32d6>",
+                "source": "\t\tif (__x86_copy_typed) {",
+                "line": 14744
+              },
+              {
+                "B": 230596,
+                "P": "0x33e3",
+                "native": "jns    32d9 <trace_security_task_prctl+0x32d9>",
+                "source": "\t\t\t\tif (!__x86_byte) {",
+                "line": 15250
+              },
+              {
+                "B": 233710,
+                "P": "0x6fa9",
+                "native": "mov    rax,QWORD PTR [rcx]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RCX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+                "line": 32943
+              }
+            ],
+            "visited": 2599,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R9",
+          "normalized_values": {
+            "0": 4,
+            "scalar()": 2,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 6
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 204,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 233773,
+                "P": "0x6f65",
+                "native": "jns    721d <trace_security_task_prctl+0x721d>",
+                "source": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RCX, (__u32)(__x86_copy_request_6f6b - 1U), X86_WIDTH_32);",
+                "line": 32824
+              },
+              {
+                "B": 223562,
+                "P": "0x317d",
+                "native": "jns    32d9 <trace_security_task_prctl+0x32d9>",
+                "source": "\t\tif (__x86_copy_typed) {",
+                "line": 14314
+              },
+              {
+                "B": 233938,
+                "P": "0x6f65",
+                "native": "jns    721d <trace_security_task_prctl+0x721d>",
+                "source": "\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R11, __x86_byte, X86_WIDTH_32);",
+                "line": 32863
+              },
+              {
+                "B": 233941,
+                "P": "0x6f65",
+                "native": "jns    721d <trace_security_task_prctl+0x721d>",
+                "source": "\t\t\t\tif (!__x86_byte) {",
+                "line": 32863
+              },
+              {
+                "B": 233804,
+                "P": "0x6f65",
+                "native": "jns    721d <trace_security_task_prctl+0x721d>",
+                "source": "\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RCX, __x86_copy_bound, X86_WIDTH_32);",
+                "line": 32831
+              }
+            ],
+            "visited": 1376,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-56",
+          "normalized_values": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0x80001003,smax32=16377,var_off=(0x0; 0xffffffff))": 2,
+            "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 8,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0x80002002,smax32=16379,var_off=(0x0; 0xffffffff))": 2
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 235764,
+                "P": "0x349f",
+                "native": "mov    r14,QWORD PTR [rsp+0x10]",
+                "source": "\t\t\t__x86_fixed_saved.pointer = X86_SIM_L_SV_PTR(2);",
+                "line": 15548
+              },
+              {
+                "B": 235998,
+                "P": "0x1b50",
+                "native": "mov    rax,QWORD PTR [r12]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R12, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 7105
+              },
+              {
+                "B": 236299,
+                "P": "0x1b54",
+                "native": "mov    rax,QWORD PTR [r12+0x8]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R12, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+                "line": 7110
+              },
+              {
+                "B": 237147,
+                "P": "0x3538",
+                "native": "mov    rcx,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 15750
+              },
+              {
+                "B": 237482,
+                "P": "0x354a",
+                "native": "mov    rcx,QWORD PTR [rcx]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 15776
+              }
+            ],
+            "visited": 1627,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 218733,
+                "P": "0x2fd9",
+                "native": "mov    QWORD PTR [rsp+0x10],rax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+                "line": 13731
+              },
+              {
+                "B": 222000,
+                "P": "0x30ff",
+                "native": "mov    QWORD PTR [rsp+0x10],rax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+                "line": 14159
+              },
+              {
+                "B": 225272,
+                "P": "0x3229",
+                "native": "mov    QWORD PTR [rsp+0x10],rax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+                "line": 14587
+              },
+              {
+                "B": 228537,
+                "P": "0x3369",
+                "native": "mov    QWORD PTR [rsp+0x10],rax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+                "line": 15063
+              },
+              {
+                "B": 231529,
+                "P": "0x3488",
+                "native": "mov    QWORD PTR [rsp+0x10],rax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+                "line": 15491
+              }
+            ],
+            "visited": 7595,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-224",
+          "normalized_values": {
+            "???????m": 6,
+            "???????scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffffff,var_off=(0x0; 0xffffff))": 6
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 236603,
+                "P": null,
+                "native": null,
+                "source": "        ((volatile __u8 *)dest->byte)[cursor] = value;",
+                "line": 120
+              },
+              {
+                "B": 241497,
+                "P": null,
+                "native": null,
+                "source": "        ((volatile __u8 *)dest->byte)[cursor] = value;",
+                "line": 120
+              }
+            ],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-232",
+          "normalized_values": {
+            "00??????": 4,
+            "mm??????": 8
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-264",
+          "normalized_values": {
+            "mmmm9": 4,
+            "mmmm0": 8
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 33,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 223482,
+                "P": "0x315a",
+                "native": "mov    rdi,QWORD PTR [rsp+0x10]",
+                "source": "\t__x86_component_318a_space = (__u32)X86_SIM_L_READ_REG(X86_RDI) - __x86_component_318a_request;",
+                "line": 14276
+              },
+              {
+                "B": 223475,
+                "P": "0x315a",
+                "native": "mov    rdi,QWORD PTR [rsp+0x10]",
+                "source": "\t__x86_component_318a_space = (__u32)X86_SIM_L_READ_REG(X86_RDI) - __x86_component_318a_request;",
+                "line": 14276
+              },
+              {
+                "B": 233531,
+                "P": "0x6f99",
+                "native": "mov    rcx,QWORD PTR [rsp]",
+                "source": "\t\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_RCX, __x86_fixed_saved.pointer, __x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_fixed_saved.tag);",
+                "line": 32925
+              },
+              {
+                "B": 232526,
+                "P": "0x34dc",
+                "native": "jns    34e5 <trace_security_task_prctl+0x34e5>",
+                "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x34dc, 0x34e5, x86_l_34e5);",
+                "line": 15617
+              },
+              {
+                "B": 232958,
+                "P": "0x34e1",
+                "native": "mov    rax,QWORD PTR [rcx+0x8]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RCX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(8ULL))) {",
+                "line": 15625
+              }
+            ],
+            "visited": 8973,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-272",
+          "normalized_values": {
+            "mmmm0": 10,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 2
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 6,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 220149,
+                "P": "0x301d",
+                "native": "mov    r9,QWORD PTR [rdi+0x8]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R9, X86_RDI, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+                "line": 13818
+              },
+              {
+                "B": 223420,
+                "P": "0x3148",
+                "native": "mov    r9,QWORD PTR [rdi+0x8]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R9, X86_RDI, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+                "line": 14244
+              },
+              {
+                "B": 227297,
+                "P": "0x3320",
+                "native": "mov    rax,QWORD PTR [rcx]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 14952
+              },
+              {
+                "B": 230243,
+                "P": "0x3433",
+                "native": "mov    rcx,QWORD PTR [rsp]",
+                "source": "\t\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_RCX, __x86_fixed_saved.pointer, __x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_fixed_saved.tag);",
+                "line": 15361
+              },
+              {
+                "B": 229236,
+                "P": "0x33a9",
+                "native": "jns    33b2 <trace_security_task_prctl+0x33b2>",
+                "source": "\tX86_SIM_X86_JCC(X86_CC_NS, 0x33a9, 0x33b2, x86_l_33b2);",
+                "line": 15141
+              }
+            ],
+            "visited": 9010,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-304",
+          "normalized_values": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 9,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 3
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 241471,
+                "P": null,
+                "native": null,
+                "source": "    bpf_for(position, 0, limit) {",
+                "line": 112
+              }
+            ],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 234820,
+                "P": null,
+                "native": null,
+                "source": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+                "line": 93
+              },
+              {
+                "B": 220266,
+                "P": "0x3052",
+                "native": "jns    32d6 <trace_security_task_prctl+0x32d6>",
+                "source": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)(__x86_copy_request_3058 - 1U), X86_WIDTH_32);",
+                "line": 13879
+              },
+              {
+                "B": 223535,
+                "P": "0x317d",
+                "native": "jns    32d9 <trace_security_task_prctl+0x32d9>",
+                "source": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)(__x86_copy_request_3183 - 1U), X86_WIDTH_32);",
+                "line": 14307
+              },
+              {
+                "B": 227415,
+                "P": "0x32aa",
+                "native": "jns    32d6 <trace_security_task_prctl+0x32d6>",
+                "source": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)(__x86_copy_request_32ac - 1U), X86_WIDTH_32);",
+                "line": 14735
+              },
+              {
+                "B": 230377,
+                "P": "0x33e3",
+                "native": "jns    32d9 <trace_security_task_prctl+0x32d9>",
+                "source": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)(__x86_copy_request_33e9 - 1U), X86_WIDTH_32);",
+                "line": 15211
+              }
+            ],
+            "visited": 516,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-320",
+          "normalized_values": {
+            "scalar()": 4,
+            "mmmm6": 8
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 221547,
+                "P": "0x3074",
+                "native": "test   r13b,r13b",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_8, 0, 0);",
+                "line": 13949
+              },
+              {
+                "B": 224818,
+                "P": "0x319f",
+                "native": "test   r13b,r13b",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_8, 0, 0);",
+                "line": 14375
+              },
+              {
+                "B": 227960,
+                "P": "0x32cc",
+                "native": "test   r13b,r13b",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_8, 0, 0);",
+                "line": 14805
+              },
+              {
+                "B": 220317,
+                "P": "0x3052",
+                "native": "jns    32d6 <trace_security_task_prctl+0x32d6>",
+                "source": "\t\t\t\tif (!__x86_copy_byte) {",
+                "line": 13896
+              },
+              {
+                "B": 221435,
+                "P": "0x3052",
+                "native": "jns    32d6 <trace_security_task_prctl+0x32d6>",
+                "source": "\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R13, __x86_byte, X86_WIDTH_32);",
+                "line": 13919
+              }
+            ],
+            "visited": 968,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-328",
+          "normalized_values": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 8,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 4
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 220258,
+                "P": null,
+                "native": null,
+                "source": "",
+                "line": 0
+              },
+              {
+                "B": 223526,
+                "P": null,
+                "native": null,
+                "source": "",
+                "line": 0
+              },
+              {
+                "B": 227406,
+                "P": null,
+                "native": null,
+                "source": "",
+                "line": 0
+              },
+              {
+                "B": 230368,
+                "P": null,
+                "native": null,
+                "source": "",
+                "line": 0
+              },
+              {
+                "B": 221825,
+                "P": "0x30da",
+                "native": "mov    BYTE PTR [rdi+r10*1],0x0",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R10, 0), 0ULL);",
+                "line": 14110
+              }
+            ],
+            "visited": 1080,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-336",
+          "normalized_values": {
+            "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 7,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 4,
+            "1": 1
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 233563,
+                "P": "0x34ec",
+                "native": "and    r8d,0xfff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+                "line": 15641
+              },
+              {
+                "B": 220181,
+                "P": "0x3028",
+                "native": "and    r8d,0xfff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+                "line": 13831
+              },
+              {
+                "B": 223449,
+                "P": "0x3153",
+                "native": "and    r8d,0xfff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+                "line": 14257
+              },
+              {
+                "B": 227329,
+                "P": "0x3280",
+                "native": "and    r8d,0xfff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+                "line": 14687
+              },
+              {
+                "B": 230275,
+                "P": "0x33b9",
+                "native": "and    r8d,0xfff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+                "line": 15163
+              }
+            ],
+            "visited": 6054,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-344",
+          "normalized_values": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 4,
+            "????0": 8
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-352",
+          "normalized_values": {
+            "mmmm0": 2,
+            "scalar()": 8,
+            "????0": 2
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-400",
+          "normalized_values": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 8,
+            "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 3,
+            "1": 1
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 1199,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 230966,
+                "P": "0x3405",
+                "native": "test   r13b,r13b",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_8, 0, 0);",
+                "line": 15281
+              },
+              {
+                "B": 221546,
+                "P": "0x3074",
+                "native": "test   r13b,r13b",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_8, 0, 0);",
+                "line": 13949
+              },
+              {
+                "B": 224817,
+                "P": "0x319f",
+                "native": "test   r13b,r13b",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_8, 0, 0);",
+                "line": 14375
+              },
+              {
+                "B": 227959,
+                "P": "0x32cc",
+                "native": "test   r13b,r13b",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_8, 0, 0);",
+                "line": 14805
+              },
+              {
+                "B": 230585,
+                "P": "0x33e3",
+                "native": "jns    32d9 <trace_security_task_prctl+0x32d9>",
+                "source": "\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R13, __x86_byte, X86_WIDTH_32);",
+                "line": 15251
+              }
+            ],
+            "visited": 912,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-432",
+          "normalized_values": {
+            "mmmm0": 4,
+            "0": 8
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 223689,
+                "P": null,
+                "native": null,
+                "source": "        if (!value || cursor + 1U == limit)",
+                "line": 121
+              },
+              {
+                "B": 226666,
+                "P": "0x3275",
+                "native": "mov    r9,QWORD PTR [rdi+0x8]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_R9, X86_RDI, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(8ULL))) {",
+                "line": 14673
+              },
+              {
+                "B": 227030,
+                "P": "0x3275",
+                "native": "mov    r9,QWORD PTR [rdi+0x8]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R9, X86_RDI, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+                "line": 14674
+              },
+              {
+                "B": 227032,
+                "P": "0x3275",
+                "native": "mov    r9,QWORD PTR [rdi+0x8]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R9, X86_RDI, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+                "line": 14674
+              },
+              {
+                "B": 229672,
+                "P": "0x33ae",
+                "native": "mov    rsi,QWORD PTR [rdi+0x8]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RSI, X86_RDI, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(8ULL))) {",
+                "line": 15149
+              }
+            ],
+            "visited": 9010,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-440",
+          "normalized_values": {
+            "scalar()": 4,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 4,
+            "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 3,
+            "1": 1
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 223507,
+                "P": "0x3168",
+                "native": "test   r8d,r8d",
+                "source": "\t\t__u32 __x86_copy_request_3183 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));",
+                "line": 14291
+              },
+              {
+                "B": 227387,
+                "P": "0x3295",
+                "native": "test   r8d,r8d",
+                "source": "\t\t__u32 __x86_copy_request_32ac = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));",
+                "line": 14721
+              },
+              {
+                "B": 230349,
+                "P": "0x33ce",
+                "native": "test   r8d,r8d",
+                "source": "\t\t__u32 __x86_copy_request_33e9 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));",
+                "line": 15197
+              },
+              {
+                "B": 220214,
+                "P": "0x302f",
+                "native": "mov    rdi,QWORD PTR [rsp+0x10]",
+                "source": "\t__x86_component_305f_space = (__u32)X86_SIM_L_READ_REG(X86_RDI) - __x86_component_305f_request;",
+                "line": 13850
+              },
+              {
+                "B": 220207,
+                "P": "0x302f",
+                "native": "mov    rdi,QWORD PTR [rsp+0x10]",
+                "source": "\t__x86_component_305f_space = (__u32)X86_SIM_L_READ_REG(X86_RDI) - __x86_component_305f_request;",
+                "line": 13850
+              }
+            ],
+            "visited": 2576,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-448",
+          "normalized_values": {
+            "0": 4,
+            "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 8
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 49,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 227362,
+                "P": "0x3287",
+                "native": "mov    rdi,QWORD PTR [rsp+0x10]",
+                "source": "\t__x86_component_32b3_space = (__u32)X86_SIM_L_READ_REG(X86_RDI) - __x86_component_32b3_request;",
+                "line": 14706
+              },
+              {
+                "B": 230324,
+                "P": "0x33c0",
+                "native": "mov    rdi,QWORD PTR [rsp+0x10]",
+                "source": "\t__x86_component_33f0_space = (__u32)X86_SIM_L_READ_REG(X86_RDI) - __x86_component_33f0_request;",
+                "line": 15182
+              },
+              {
+                "B": 227355,
+                "P": "0x3287",
+                "native": "mov    rdi,QWORD PTR [rsp+0x10]",
+                "source": "\t__x86_component_32b3_space = (__u32)X86_SIM_L_READ_REG(X86_RDI) - __x86_component_32b3_request;",
+                "line": 14706
+              },
+              {
+                "B": 230317,
+                "P": "0x33c0",
+                "native": "mov    rdi,QWORD PTR [rsp+0x10]",
+                "source": "\t__x86_component_33f0_space = (__u32)X86_SIM_L_READ_REG(X86_RDI) - __x86_component_33f0_request;",
+                "line": 15182
+              },
+              {
+                "B": 219865,
+                "P": "0x301d",
+                "native": "mov    r9,QWORD PTR [rdi+0x8]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_R9, X86_RDI, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(8ULL))) {",
+                "line": 13817
+              }
+            ],
+            "visited": 8785,
+            "bounded": true
+          }
+        }
+      ]
+    },
+    {
+      "site": {
+        "B": 254017,
+        "P": "0x3920",
+        "native": "mov    rax,QWORD PTR [rsp+0x48]",
+        "source": "\t\t__u64 __x86_fixed_value = X86_SIM_L_STACK_READ(-192, X86_WIDTH_64);",
+        "line": 16806
+      },
+      "explicit_arrivals": 128,
+      "state_records": 24,
+      "varying_fields": [
+        {
+          "field": "R0",
+          "normalized_values": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 12,
+            "6": 6,
+            "0": 6
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 6992,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 251338,
+                "P": "0x38a0",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RBX, X86_R15, X86_WIDTH_16, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+                "line": 16686
+              },
+              {
+                "B": 252178,
+                "P": "0x38ee",
+                "native": "call   38f3 <trace_security_task_prctl+0x38f3>",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+                "line": 16761
+              },
+              {
+                "B": 253678,
+                "P": "0x390c",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RBX, X86_R15, X86_WIDTH_16, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+                "line": 16786
+              },
+              {
+                "B": 252984,
+                "P": "0x391b",
+                "native": "mov    WORD PTR [rdi],0x0",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_16, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 16800
+              },
+              {
+                "B": 253412,
+                "P": "0x38ff",
+                "native": "inc    BYTE PTR [r13+0x0]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM_UNARY, X86_R13, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8) | X86_MEM_AUX_ALU_OP(X86_ALU_INC)), 0ULL);",
+                "line": 16777
+              }
+            ],
+            "visited": 432,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R6",
+          "normalized_values": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=31997,var_off=(0x0; 0x7fff))": 12,
+            "scalar(smin=umin=smin32=umin32=31998,smax=umax=smax32=umax32=31999,var_off=(0x7cfe; 0x1))": 12
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 7532,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 251574,
+                "P": "0x38a0",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16687
+              },
+              {
+                "B": 254013,
+                "P": "0x390c",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16787
+              },
+              {
+                "B": 251339,
+                "P": "0x38a0",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RBX, X86_R15, X86_WIDTH_16, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+                "line": 16686
+              },
+              {
+                "B": 251572,
+                "P": "0x38a0",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16687
+              },
+              {
+                "B": 253679,
+                "P": "0x390c",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RBX, X86_R15, X86_WIDTH_16, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+                "line": 16786
+              }
+            ],
+            "visited": 76,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R7",
+          "normalized_values": {
+            "map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=31997,var_off=(0x0; 0x7fff))": 12,
+            "6": 12
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 273765,
+                "P": "0x4d63",
+                "native": "mov    r14,rax",
+                "source": "\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(__fill_destination, (__u32)__fill_index), X86_WIDTH_8, __fill_value);",
+                "line": 22188
+              },
+              {
+                "B": 273803,
+                "P": null,
+                "native": null,
+                "source": "    bpf_for(position, 0, limit) {",
+                "line": 112
+              }
+            ],
+            "visited": 1376,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 251328,
+                "P": "0x389c",
+                "native": "inc    BYTE PTR [r13+0x0]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM_UNARY, X86_R13, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8) | X86_MEM_AUX_ALU_OP(X86_ALU_INC)), 0ULL);",
+                "line": 16681
+              },
+              {
+                "B": 253668,
+                "P": "0x3905",
+                "native": "mov    QWORD PTR [rdi],0x0",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 16783
+              },
+              {
+                "B": 253526,
+                "P": "0x38ff",
+                "native": "inc    BYTE PTR [r13+0x0]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM_UNARY, X86_R13, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8) | X86_MEM_AUX_ALU_OP(X86_ALU_INC)), 0ULL);",
+                "line": 16777
+              },
+              {
+                "B": 251930,
+                "P": "0x38c2",
+                "native": "lea    rdi,[rbx+rax*1]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_RBX, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);",
+                "line": 16723
+              },
+              {
+                "B": 251907,
+                "P": "0x38bd",
+                "native": "mov    rax,QWORD PTR [rsp+0x18]",
+                "source": "\t\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_RAX, __x86_fixed_saved.pointer, __x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_fixed_saved.tag);",
+                "line": 16717
+              }
+            ],
+            "visited": 2031,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R9",
+          "normalized_values": {
+            "6": 12,
+            "scalar()": 6,
+            "0": 6
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 5,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 252164,
+                "P": "0x38ee",
+                "native": "call   38f3 <trace_security_task_prctl+0x38f3>",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+                "line": 16761
+              },
+              {
+                "B": 249970,
+                "P": "0x388b",
+                "native": "call   3890 <trace_security_task_prctl+0x3890>",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+                "line": 16665
+              },
+              {
+                "B": 247451,
+                "P": "0x3800",
+                "native": "call   3805 <trace_security_task_prctl+0x3805>",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+                "line": 16547
+              },
+              {
+                "B": 252156,
+                "P": "0x38df",
+                "native": "mov    WORD PTR [rdi],ax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_16, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 16749
+              },
+              {
+                "B": 245443,
+                "P": "0x379d",
+                "native": "call   37a2 <trace_security_task_prctl+0x37a2>",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+                "line": 16451
+              }
+            ],
+            "visited": 3863,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-40",
+          "normalized_values": {
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 8,
+            "scalar()": 16
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 254664,
+                "P": "0x3d5c",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 17702
+              },
+              {
+                "B": 255096,
+                "P": "0x3db6",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 17773
+              },
+              {
+                "B": 255830,
+                "P": "0x3c1f",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 17431
+              },
+              {
+                "B": 257558,
+                "P": "0x3cd3",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 17573
+              },
+              {
+                "B": 256694,
+                "P": "0x3e10",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 17844
+              }
+            ],
+            "visited": 1777,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 252191,
+                "P": "0x38ee",
+                "native": "call   38f3 <trace_security_task_prctl+0x38f3>",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+                "line": 16761
+              },
+              {
+                "B": 252812,
+                "P": "0x391b",
+                "native": "mov    WORD PTR [rdi],0x0",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_16, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 16800
+              },
+              {
+                "B": 253240,
+                "P": "0x38ff",
+                "native": "inc    BYTE PTR [r13+0x0]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM_UNARY, X86_R13, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8) | X86_MEM_AUX_ALU_OP(X86_ALU_INC)), 0ULL);",
+                "line": 16777
+              },
+              {
+                "B": 249997,
+                "P": "0x388b",
+                "native": "call   3890 <trace_security_task_prctl+0x3890>",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+                "line": 16665
+              },
+              {
+                "B": 251605,
+                "P": "0x38ad",
+                "native": "mov    BYTE PTR [rbp+rbx*1+0x89],0x16",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RBP, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_RBX, 0), 588410519574ULL);",
+                "line": 16698
+              }
+            ],
+            "visited": 7746,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-56",
+          "normalized_values": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0x80001003,smax32=16377,var_off=(0x0; 0xffffffff))": 4,
+            "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 14,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0x80002002,smax32=16379,var_off=(0x0; 0xffffffff))": 2,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0x80003001,smax32=16381,var_off=(0x0; 0xffffffff))": 4
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 254676,
+                "P": "0x3d5c",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 17702
+              },
+              {
+                "B": 255108,
+                "P": "0x3db6",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 17773
+              },
+              {
+                "B": 255842,
+                "P": "0x3c1f",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 17431
+              },
+              {
+                "B": 257570,
+                "P": "0x3cd3",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 17573
+              },
+              {
+                "B": 256706,
+                "P": "0x3e10",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 17844
+              }
+            ],
+            "visited": 2005,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 252205,
+                "P": "0x38ee",
+                "native": "call   38f3 <trace_security_task_prctl+0x38f3>",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+                "line": 16761
+              },
+              {
+                "B": 252826,
+                "P": "0x391b",
+                "native": "mov    WORD PTR [rdi],0x0",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_16, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 16800
+              },
+              {
+                "B": 253254,
+                "P": "0x38ff",
+                "native": "inc    BYTE PTR [r13+0x0]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM_UNARY, X86_R13, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8) | X86_MEM_AUX_ALU_OP(X86_ALU_INC)), 0ULL);",
+                "line": 16777
+              },
+              {
+                "B": 250011,
+                "P": "0x388b",
+                "native": "call   3890 <trace_security_task_prctl+0x3890>",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+                "line": 16665
+              },
+              {
+                "B": 251619,
+                "P": "0x38ad",
+                "native": "mov    BYTE PTR [rbp+rbx*1+0x89],0x16",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RBP, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_RBX, 0), 588410519574ULL);",
+                "line": 16698
+              }
+            ],
+            "visited": 6929,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-224",
+          "normalized_values": {
+            "???????m": 16,
+            "???????scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffffff,var_off=(0x0; 0xffffff))": 8
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 269096,
+                "P": null,
+                "native": null,
+                "source": "        ((volatile __u8 *)dest->byte)[cursor] = value;",
+                "line": 120
+              },
+              {
+                "B": 262834,
+                "P": null,
+                "native": null,
+                "source": "        ((volatile __u8 *)dest->byte)[cursor] = value;",
+                "line": 120
+              }
+            ],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-232",
+          "normalized_values": {
+            "00??????": 10,
+            "mm??????": 14
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-256",
+          "normalized_values": {
+            "scalar()": 12,
+            "mmmm0": 12
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 267816,
+                "P": "0x3bf4",
+                "native": "test   rbx,rbx",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RBX, X86_RBX, X86_WIDTH_64, 0, 0);",
+                "line": 17393
+              }
+            ],
+            "visited": 5802,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 259299,
+                "P": "0x3879",
+                "native": "mov    QWORD PTR [rdi],rax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 16653
+              },
+              {
+                "B": 258865,
+                "P": "0x37f1",
+                "native": "mov    QWORD PTR [rdi],rax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 16535
+              },
+              {
+                "B": 242537,
+                "P": "0x36fc",
+                "native": "mov    DWORD PTR [rdx+rsi*1+0x8a],eax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_RSI, 0), 138ULL);",
+                "line": 16295
+              },
+              {
+                "B": 235919,
+                "P": "0x1b50",
+                "native": "mov    rax,QWORD PTR [r12]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_R12, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+                "line": 7104
+              },
+              {
+                "B": 234968,
+                "P": "0x7245",
+                "native": "mov    r13,QWORD PTR [rsp+0x8]",
+                "source": "\t\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_R13, __x86_fixed_saved.pointer, __x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_fixed_saved.tag);",
+                "line": 33781
+              }
+            ],
+            "visited": 18772,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-264",
+          "normalized_values": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 18,
+            "0": 6
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 254394,
+                "P": "0x3bb8",
+                "native": "mov    rbx,QWORD PTR [rsp+0x28]",
+                "source": "\t\tif (__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) {",
+                "line": 17339
+              },
+              {
+                "B": 272399,
+                "P": "0x4793",
+                "native": "mov    QWORD PTR [rsp],rcx",
+                "source": "\t\tif (__x86_copy_typed) {",
+                "line": 20257
+              },
+              {
+                "B": 272374,
+                "P": "0x4793",
+                "native": "mov    QWORD PTR [rsp],rcx",
+                "source": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R11, (__u32)(__x86_copy_request_4797 - 1U), X86_WIDTH_32);",
+                "line": 20248
+              },
+              {
+                "B": 272630,
+                "P": "0x4cbf",
+                "native": "mov    QWORD PTR [rsp],rcx",
+                "source": "\t\tif (__x86_copy_typed) {",
+                "line": 21896
+              },
+              {
+                "B": 272604,
+                "P": "0x4cbf",
+                "native": "mov    QWORD PTR [rsp],rcx",
+                "source": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R11, (__u32)(__x86_copy_request_4cc3 - 1U), X86_WIDTH_32);",
+                "line": 21887
+              }
+            ],
+            "visited": 12197,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 237034,
+                "P": "0x3522",
+                "native": "and    r14d,0x3fff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 16383ULL);",
+                "line": 15727
+              }
+            ],
+            "visited": 18149,
+            "bounded": false
+          }
+        },
+        {
+          "field": "fp-280",
+          "normalized_values": {
+            "map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=31991,var_off=(0x0; 0x7fff))": 12,
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 12
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 273741,
+                "P": "0x4d2c",
+                "native": "mov    rbp,QWORD PTR [rsp+0x30]",
+                "source": "\t\tif (__x86_fixed_saved.tag != X86_SIM_TAG_SCALAR)",
+                "line": 22083
+              },
+              {
+                "B": 273781,
+                "P": "0x4d63",
+                "native": "mov    r14,rax",
+                "source": "\t\tbpf_for(__fill_index, 0, __fill_count)",
+                "line": 22187
+              },
+              {
+                "B": 263920,
+                "P": "0x420f",
+                "native": "lea    rdi,[r14+r12*1+0x8a]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_R12, 0), 138ULL);",
+                "line": 18985
+              },
+              {
+                "B": 275612,
+                "P": "0x4270",
+                "native": "lea    rdi,[r14+r12*1+0x8a]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_R12, 0), 138ULL);",
+                "line": 19068
+              },
+              {
+                "B": 277926,
+                "P": "0x42d1",
+                "native": "lea    rdi,[r14+r12*1+0x8a]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_R12, 0), 138ULL);",
+                "line": 19151
+              }
+            ],
+            "visited": 14612,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 259300,
+                "P": "0x3879",
+                "native": "mov    QWORD PTR [rdi],rax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 16653
+              },
+              {
+                "B": 258866,
+                "P": "0x37f1",
+                "native": "mov    QWORD PTR [rdi],rax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 16535
+              },
+              {
+                "B": 241731,
+                "P": "0x36b6",
+                "native": "xor    ecx,ecx",
+                "source": "\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RDX, __x86_byte, X86_WIDTH_32);",
+                "line": 16179
+              },
+              {
+                "B": 242538,
+                "P": "0x36fc",
+                "native": "mov    DWORD PTR [rdx+rsi*1+0x8a],eax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_RSI, 0), 138ULL);",
+                "line": 16295
+              },
+              {
+                "B": 240481,
+                "P": "0x3675",
+                "native": "mov    rcx,QWORD PTR [rsp+0x30]",
+                "source": "\t\t\t__x86_fixed_saved.pointer = X86_SIM_L_SV_PTR(6);",
+                "line": 16107
+              }
+            ],
+            "visited": 14842,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-288",
+          "normalized_values": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 18,
+            "map_value(map=bufs,ks=4,vs=32768)": 6
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 263528,
+                "P": "0x3be9",
+                "native": "lea    rdi,[r14+r12*1]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_R12, 0), 0ULL);",
+                "line": 17387
+              },
+              {
+                "B": 263918,
+                "P": "0x420f",
+                "native": "lea    rdi,[r14+r12*1+0x8a]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_R12, 0), 138ULL);",
+                "line": 18985
+              },
+              {
+                "B": 275610,
+                "P": "0x4270",
+                "native": "lea    rdi,[r14+r12*1+0x8a]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_R12, 0), 138ULL);",
+                "line": 19068
+              },
+              {
+                "B": 277924,
+                "P": "0x42d1",
+                "native": "lea    rdi,[r14+r12*1+0x8a]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_R12, 0), 138ULL);",
+                "line": 19151
+              },
+              {
+                "B": 280083,
+                "P": "0x4332",
+                "native": "lea    rdi,[r14+r12*1+0x8a]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_R12, 0), 138ULL);",
+                "line": 19234
+              }
+            ],
+            "visited": 10573,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 237038,
+                "P": "0x3529",
+                "native": "add    rbp,r14",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RBP, X86_R14, X86_WIDTH_64, X86_ALU_ADD, 0);",
+                "line": 15730
+              }
+            ],
+            "visited": 18145,
+            "bounded": false
+          }
+        },
+        {
+          "field": "fp-304",
+          "normalized_values": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 12,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 12
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 264961,
+                "P": "0x422b",
+                "native": "call   4230 <trace_security_task_prctl+0x4230>",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+                "line": 19011
+              },
+              {
+                "B": 269316,
+                "P": "0x41e2",
+                "native": "mov    QWORD PTR [rdi],0x0",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 18952
+              },
+              {
+                "B": 269112,
+                "P": "0x4243",
+                "native": "mov    QWORD PTR [rdi],0x0",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 19035
+              },
+              {
+                "B": 275683,
+                "P": "0x428c",
+                "native": "call   4291 <trace_security_task_prctl+0x4291>",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+                "line": 19094
+              },
+              {
+                "B": 276320,
+                "P": "0x42a4",
+                "native": "mov    QWORD PTR [rdi],0x0",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 19118
+              }
+            ],
+            "visited": 12400,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-312",
+          "normalized_values": {
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 4,
+            "scalar()": 20
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-320",
+          "normalized_values": {
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 4,
+            "mmmm6": 14,
+            "mmmm0": 2,
+            "scalar()": 4
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-328",
+          "normalized_values": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 8,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 14,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0x80001003,smax32=16379,var_off=(0x0; 0xffffffff))": 2
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 274830,
+                "P": "0x4d87",
+                "native": "cmp    rcx,rsi",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_REG, X86_RCX, X86_RSI, X86_WIDTH_64, 0, 0);",
+                "line": 22227
+              }
+            ],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 220231,
+                "P": null,
+                "native": null,
+                "source": "",
+                "line": 0
+              },
+              {
+                "B": 223499,
+                "P": null,
+                "native": null,
+                "source": "",
+                "line": 0
+              },
+              {
+                "B": 227379,
+                "P": null,
+                "native": null,
+                "source": "",
+                "line": 0
+              },
+              {
+                "B": 230341,
+                "P": null,
+                "native": null,
+                "source": "",
+                "line": 0
+              },
+              {
+                "B": 233614,
+                "P": "0x34f8",
+                "native": "sub    edi,r8d",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_R8, X86_WIDTH_32, X86_ALU_SUB, 0);",
+                "line": 15660
+              }
+            ],
+            "visited": 19460,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-336",
+          "normalized_values": {
+            "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 8,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 14,
+            "0": 2
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-344",
+          "normalized_values": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 10,
+            "????0": 14
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-352",
+          "normalized_values": {
+            "mmmm0": 4,
+            "scalar()": 14,
+            "????0": 6
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-432",
+          "normalized_values": {
+            "mmmm0": 10,
+            "0": 14
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 272245,
+                "P": null,
+                "native": null,
+                "source": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+                "line": 93
+              }
+            ],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-440",
+          "normalized_values": {
+            "scalar()": 8,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 14,
+            "0": 2
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 220214,
+                "P": "0x302f",
+                "native": "mov    rdi,QWORD PTR [rsp+0x10]",
+                "source": "\t__x86_component_305f_space = (__u32)X86_SIM_L_READ_REG(X86_RDI) - __x86_component_305f_request;",
+                "line": 13850
+              },
+              {
+                "B": 220207,
+                "P": "0x302f",
+                "native": "mov    rdi,QWORD PTR [rsp+0x10]",
+                "source": "\t__x86_component_305f_space = (__u32)X86_SIM_L_READ_REG(X86_RDI) - __x86_component_305f_request;",
+                "line": 13850
+              }
+            ],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-456",
+          "normalized_values": {
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 4,
+            "scalar()": 20
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        }
+      ]
+    },
+    {
+      "site": {
+        "B": 244580,
+        "P": "0x3746",
+        "native": "jbe    36f7 <trace_security_task_prctl+0x36f7>",
+        "source": "\tX86_SIM_X86_JCC(X86_CC_BE, 0x3746, 0x36f7, x86_l_36f7);",
+        "line": 16355
+      },
+      "explicit_arrivals": 130,
+      "state_records": 35,
+      "varying_fields": [
+        {
+          "field": "R0",
+          "normalized_values": {
+            "scalar(smin=umin=smin32=umin32=27900,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))": 20,
+            "scalar()": 15
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 11861,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 239697,
+                "P": "0x3636",
+                "native": "movzx  eax,WORD PTR [r15]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_R15, X86_WIDTH_16, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+                "line": 16045
+              },
+              {
+                "B": 243420,
+                "P": "0x370d",
+                "native": "mov    WORD PTR [rsi+0x7d8a],cx",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSI, X86_RCX, X86_WIDTH_16, X86_MEM_AUX(X86_REG_NONE, 0), 32138ULL);",
+                "line": 16304
+              },
+              {
+                "B": 242454,
+                "P": "0x36ea",
+                "native": "movzx  edx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16266
+              },
+              {
+                "B": 242213,
+                "P": "0x36ea",
+                "native": "movzx  edx,WORD PTR [r15]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_R15, X86_WIDTH_16, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+                "line": 16265
+              },
+              {
+                "B": 242452,
+                "P": "0x36ea",
+                "native": "movzx  edx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16266
+              }
+            ],
+            "visited": 225,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R1",
+          "normalized_values": {
+            "scalar(smin=umin=smin32=umin32=27900,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))": 20,
+            "0x80000000": 15
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 12,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 240457,
+                "P": "0x3669",
+                "native": "cmp    rax,0x7cff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RAX, X86_REG_NONE, X86_WIDTH_64, 0, 31999ULL);",
+                "line": 16094
+              },
+              {
+                "B": 241367,
+                "P": "0x3689",
+                "native": "mov    WORD PTR [rcx+0x7db0],ax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RCX, X86_RAX, X86_WIDTH_16, X86_MEM_AUX(X86_REG_NONE, 0), 32176ULL);",
+                "line": 16125
+              },
+              {
+                "B": 242459,
+                "P": "0x36ee",
+                "native": "cmp    rdx,0x6cfb",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RDX, X86_REG_NONE, X86_WIDTH_64, 0, 27899ULL);",
+                "line": 16270
+              },
+              {
+                "B": 240459,
+                "P": "0x3669",
+                "native": "cmp    rax,0x7cff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RAX, X86_REG_NONE, X86_WIDTH_64, 0, 31999ULL);",
+                "line": 16094
+              },
+              {
+                "B": 241369,
+                "P": "0x3690",
+                "native": "cmp    rax,0x6cfb",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RAX, X86_REG_NONE, X86_WIDTH_64, 0, 27899ULL);",
+                "line": 16128
+              }
+            ],
+            "visited": 77,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R2",
+          "normalized_values": {
+            "0": 20,
+            "0x80000000": 15
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 15,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 242192,
+                "P": "0x36e6",
+                "native": "test   eax,eax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_32, 0, 0);",
+                "line": 16259
+              },
+              {
+                "B": 242195,
+                "P": "0x36e8",
+                "native": "jle    3748 <trace_security_task_prctl+0x3748>",
+                "source": "\tX86_SIM_X86_JCC(X86_CC_LE, 0x36e8, 0x3748, x86_l_3748);",
+                "line": 16262
+              },
+              {
+                "B": 240460,
+                "P": "0x3669",
+                "native": "cmp    rax,0x7cff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RAX, X86_REG_NONE, X86_WIDTH_64, 0, 31999ULL);",
+                "line": 16094
+              },
+              {
+                "B": 241370,
+                "P": "0x3690",
+                "native": "cmp    rax,0x6cfb",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RAX, X86_REG_NONE, X86_WIDTH_64, 0, 27899ULL);",
+                "line": 16128
+              },
+              {
+                "B": 242462,
+                "P": "0x36ee",
+                "native": "cmp    rdx,0x6cfb",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RDX, X86_REG_NONE, X86_WIDTH_64, 0, 27899ULL);",
+                "line": 16270
+              }
+            ],
+            "visited": 56,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R7",
+          "normalized_values": {
+            "0": 20,
+            "map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))": 15
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 2,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 242210,
+                "P": "0x36ea",
+                "native": "movzx  edx,WORD PTR [r15]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_R15, X86_WIDTH_16, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+                "line": 16265
+              },
+              {
+                "B": 243665,
+                "P": "0x3714",
+                "native": "inc    BYTE PTR [rsi+0x88]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM_UNARY, X86_RSI, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8) | X86_MEM_AUX_ALU_OP(X86_ALU_INC)), 136ULL);",
+                "line": 16307
+              },
+              {
+                "B": 243117,
+                "P": "0x3703",
+                "native": "add    cx,WORD PTR [rsi+0x7d8a]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM, X86_RCX, X86_RSI, X86_WIDTH_16, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16) | X86_MEM_AUX_ALU_OP(X86_ALU_ADD)), 32138ULL);",
+                "line": 16298
+              },
+              {
+                "B": 241465,
+                "P": null,
+                "native": null,
+                "source": "    bpf_for(position, 0, limit) {",
+                "line": 112
+              },
+              {
+                "B": 241482,
+                "P": null,
+                "native": null,
+                "source": "    bpf_for(position, 0, limit) {",
+                "line": 112
+              }
+            ],
+            "visited": 1647,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R8",
+          "normalized_values": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 20,
+            "scalar(smin=smin32=-4095,smax=smax32=4096)": 15
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 244577,
+                "P": "0x373f",
+                "native": "cmp    rdx,0x6cfb",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RDX, X86_REG_NONE, X86_WIDTH_64, 0, 27899ULL);",
+                "line": 16352
+              },
+              {
+                "B": 239933,
+                "P": "0x3636",
+                "native": "movzx  eax,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16046
+              },
+              {
+                "B": 239698,
+                "P": "0x3636",
+                "native": "movzx  eax,WORD PTR [r15]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_R15, X86_WIDTH_16, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+                "line": 16045
+              },
+              {
+                "B": 239931,
+                "P": "0x3636",
+                "native": "movzx  eax,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16046
+              },
+              {
+                "B": 239732,
+                "P": null,
+                "native": null,
+                "source": "\treturn KPROG_X86_APPLY_WIDTH(value, width);",
+                "line": 227
+              }
+            ],
+            "visited": 95,
+            "bounded": true
+          }
+        },
+        {
+          "field": "R9",
+          "normalized_values": {
+            "0": 20,
+            "scalar(smin=smin32=-4095,smax=smax32=4096)": 15
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 6007,
+            "bounded": false
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 242457,
+                "P": "0x36ea",
+                "native": "movzx  edx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16266
+              },
+              {
+                "B": 244568,
+                "P": "0x373b",
+                "native": "movzx  edx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16348
+              },
+              {
+                "B": 241737,
+                "P": "0x36b6",
+                "native": "xor    ecx,ecx",
+                "source": "\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RDX, __x86_byte, X86_WIDTH_32);",
+                "line": 16179
+              },
+              {
+                "B": 241740,
+                "P": "0x36b6",
+                "native": "xor    ecx,ecx",
+                "source": "\t\t\t\tif (!__x86_byte) {",
+                "line": 16180
+              },
+              {
+                "B": 241760,
+                "P": null,
+                "native": null,
+                "source": "",
+                "line": 0
+              }
+            ],
+            "visited": 612,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-32",
+          "normalized_values": {
+            "0x99099606906969": 33,
+            "0x99099606906069": 2
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 244838,
+                "P": "0x3753",
+                "native": "mov    rbp,QWORD PTR [rsp+0x30]",
+                "source": "\t\t__u8 __x86_fixed_tag = X86_SIM_L_SV_TAG_GET(6);",
+                "line": 16372
+              },
+              {
+                "B": 244634,
+                "P": "0x3748",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16362
+              },
+              {
+                "B": 244640,
+                "P": "0x3748",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16362
+              },
+              {
+                "B": 244646,
+                "P": "0x3748",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16362
+              },
+              {
+                "B": 244652,
+                "P": "0x3748",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16362
+              }
+            ],
+            "visited": 70,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 243772,
+                "P": "0x3714",
+                "native": "inc    BYTE PTR [rsi+0x88]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM_UNARY, X86_RSI, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8) | X86_MEM_AUX_ALU_OP(X86_ALU_INC)), 136ULL);",
+                "line": 16307
+              },
+              {
+                "B": 243763,
+                "P": "0x3714",
+                "native": "inc    BYTE PTR [rsi+0x88]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM_UNARY, X86_RSI, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8) | X86_MEM_AUX_ALU_OP(X86_ALU_INC)), 136ULL);",
+                "line": 16307
+              },
+              {
+                "B": 243754,
+                "P": "0x3714",
+                "native": "inc    BYTE PTR [rsi+0x88]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM_UNARY, X86_RSI, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8) | X86_MEM_AUX_ALU_OP(X86_ALU_INC)), 136ULL);",
+                "line": 16307
+              },
+              {
+                "B": 243227,
+                "P": "0x370d",
+                "native": "mov    WORD PTR [rsi+0x7d8a],cx",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSI, X86_RCX, X86_WIDTH_16, X86_MEM_AUX(X86_REG_NONE, 0), 32138ULL);",
+                "line": 16304
+              },
+              {
+                "B": 241165,
+                "P": "0x3689",
+                "native": "mov    WORD PTR [rcx+0x7db0],ax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RCX, X86_RAX, X86_WIDTH_16, X86_MEM_AUX(X86_REG_NONE, 0), 32176ULL);",
+                "line": 16125
+              }
+            ],
+            "visited": 2934,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-40",
+          "normalized_values": {
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 6,
+            "scalar()": 29
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 244638,
+                "P": "0x3748",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16362
+              },
+              {
+                "B": 246858,
+                "P": "0x37b2",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16473
+              },
+              {
+                "B": 249376,
+                "P": "0x3833",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16592
+              },
+              {
+                "B": 251385,
+                "P": "0x38a0",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16687
+              },
+              {
+                "B": 254664,
+                "P": "0x3d5c",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 17702
+              }
+            ],
+            "visited": 3578,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 243693,
+                "P": "0x3714",
+                "native": "inc    BYTE PTR [rsi+0x88]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM_UNARY, X86_RSI, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8) | X86_MEM_AUX_ALU_OP(X86_ALU_INC)), 136ULL);",
+                "line": 16307
+              },
+              {
+                "B": 243148,
+                "P": "0x370d",
+                "native": "mov    WORD PTR [rsi+0x7d8a],cx",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSI, X86_RCX, X86_WIDTH_16, X86_MEM_AUX(X86_REG_NONE, 0), 32138ULL);",
+                "line": 16304
+              },
+              {
+                "B": 241086,
+                "P": "0x3689",
+                "native": "mov    WORD PTR [rcx+0x7db0],ax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RCX, X86_RAX, X86_WIDTH_16, X86_MEM_AUX(X86_REG_NONE, 0), 32176ULL);",
+                "line": 16125
+              },
+              {
+                "B": 241538,
+                "P": "0x36de",
+                "native": "call   36e3 <trace_security_task_prctl+0x36e3>",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user_str);",
+                "line": 16250
+              },
+              {
+                "B": 243890,
+                "P": "0x3714",
+                "native": "inc    BYTE PTR [rsi+0x88]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM_UNARY, X86_RSI, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8) | X86_MEM_AUX_ALU_OP(X86_ALU_INC)), 136ULL);",
+                "line": 16307
+              }
+            ],
+            "visited": 4945,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-56",
+          "normalized_values": {
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0x80001003,smax32=16377,var_off=(0x0; 0xffffffff))": 6,
+            "0": 2,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 2,
+            "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 20,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0x80002002,smax32=16379,var_off=(0x0; 0xffffffff))": 3,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0x80003001,smax32=16381,var_off=(0x0; 0xffffffff))": 2
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 244650,
+                "P": "0x3748",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16362
+              },
+              {
+                "B": 246870,
+                "P": "0x37b2",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16473
+              },
+              {
+                "B": 249388,
+                "P": "0x3833",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16592
+              },
+              {
+                "B": 251397,
+                "P": "0x38a0",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 16687
+              },
+              {
+                "B": 254676,
+                "P": "0x3d5c",
+                "native": "movzx  ebx,WORD PTR [r15]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RBX, X86_R15, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+                "line": 17702
+              }
+            ],
+            "visited": 3831,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 243707,
+                "P": "0x3714",
+                "native": "inc    BYTE PTR [rsi+0x88]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_MEM_UNARY, X86_RSI, X86_REG_NONE, X86_WIDTH_8, (X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8) | X86_MEM_AUX_ALU_OP(X86_ALU_INC)), 136ULL);",
+                "line": 16307
+              },
+              {
+                "B": 243162,
+                "P": "0x370d",
+                "native": "mov    WORD PTR [rsi+0x7d8a],cx",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSI, X86_RCX, X86_WIDTH_16, X86_MEM_AUX(X86_REG_NONE, 0), 32138ULL);",
+                "line": 16304
+              },
+              {
+                "B": 241100,
+                "P": "0x3689",
+                "native": "mov    WORD PTR [rcx+0x7db0],ax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RCX, X86_RAX, X86_WIDTH_16, X86_MEM_AUX(X86_REG_NONE, 0), 32176ULL);",
+                "line": 16125
+              },
+              {
+                "B": 241552,
+                "P": "0x36de",
+                "native": "call   36e3 <trace_security_task_prctl+0x36e3>",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user_str);",
+                "line": 16250
+              },
+              {
+                "B": 244054,
+                "P": "0x372a",
+                "native": "mov    BYTE PTR [rdi+0xfff],0x0",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_REG_NONE, 0), 17587891077120ULL);",
+                "line": 16338
+              }
+            ],
+            "visited": 4809,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-224",
+          "normalized_values": {
+            "???????m": 22,
+            "???????scalar(smin=umin=smin32=umin32=48,smax=umax=smax32=umax32=63,var_off=(0x30; 0xf))": 1,
+            "???????scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffffff,var_off=(0x0; 0xffffff))": 12
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-232",
+          "normalized_values": {
+            "00??????": 13,
+            "mm??????": 22
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-264",
+          "normalized_values": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 22,
+            "0": 13
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 254394,
+                "P": "0x3bb8",
+                "native": "mov    rbx,QWORD PTR [rsp+0x28]",
+                "source": "\t\tif (__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) {",
+                "line": 17339
+              }
+            ],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 237034,
+                "P": "0x3522",
+                "native": "and    r14d,0x3fff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 16383ULL);",
+                "line": 15727
+              }
+            ],
+            "visited": 7546,
+            "bounded": false
+          }
+        },
+        {
+          "field": "fp-288",
+          "normalized_values": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 22,
+            "map_value(map=bufs,ks=4,vs=32768)": 13
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 263528,
+                "P": "0x3be9",
+                "native": "lea    rdi,[r14+r12*1]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_R12, 0), 0ULL);",
+                "line": 17387
+              },
+              {
+                "B": 271897,
+                "P": "0x40ec",
+                "native": "call   40f1 <trace_security_task_prctl+0x40f1>",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+                "line": 18641
+              },
+              {
+                "B": 263918,
+                "P": "0x420f",
+                "native": "lea    rdi,[r14+r12*1+0x8a]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_R12, 0), 138ULL);",
+                "line": 18985
+              },
+              {
+                "B": 275610,
+                "P": "0x4270",
+                "native": "lea    rdi,[r14+r12*1+0x8a]",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_R12, 0), 138ULL);",
+                "line": 19068
+              },
+              {
+                "B": 272233,
+                "P": "0x3879",
+                "native": "mov    QWORD PTR [rdi],rax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 16653
+              }
+            ],
+            "visited": 18972,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 237038,
+                "P": "0x3529",
+                "native": "add    rbp,r14",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RBP, X86_R14, X86_WIDTH_64, X86_ALU_ADD, 0);",
+                "line": 15730
+              }
+            ],
+            "visited": 7542,
+            "bounded": false
+          }
+        },
+        {
+          "field": "fp-296",
+          "normalized_values": {
+            "mmmm6": 20,
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 15
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 233853,
+                "P": "0x6f65",
+                "native": "jns    721d <trace_security_task_prctl+0x721d>",
+                "source": "\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RCX, __x86_copy_count, X86_WIDTH_32);",
+                "line": 32847
+              },
+              {
+                "B": 233803,
+                "P": "0x6f65",
+                "native": "jns    721d <trace_security_task_prctl+0x721d>",
+                "source": "\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RCX, __x86_copy_bound, X86_WIDTH_32);",
+                "line": 32831
+              },
+              {
+                "B": 221078,
+                "P": "0x30cc",
+                "native": "test   rdx,rdx",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RDX, X86_RDX, X86_WIDTH_64, 0, 0);",
+                "line": 14090
+              },
+              {
+                "B": 217807,
+                "P": "0x2fa6",
+                "native": "test   rdx,rdx",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RDX, X86_RDX, X86_WIDTH_64, 0, 0);",
+                "line": 13662
+              },
+              {
+                "B": 224349,
+                "P": "0x31f6",
+                "native": "test   rdx,rdx",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RDX, X86_RDX, X86_WIDTH_64, 0, 0);",
+                "line": 14518
+              }
+            ],
+            "visited": 17222,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-304",
+          "normalized_values": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 14,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 21
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 234820,
+                "P": null,
+                "native": null,
+                "source": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+                "line": 93
+              },
+              {
+                "B": 220266,
+                "P": "0x3052",
+                "native": "jns    32d6 <trace_security_task_prctl+0x32d6>",
+                "source": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)(__x86_copy_request_3058 - 1U), X86_WIDTH_32);",
+                "line": 13879
+              },
+              {
+                "B": 223535,
+                "P": "0x317d",
+                "native": "jns    32d9 <trace_security_task_prctl+0x32d9>",
+                "source": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)(__x86_copy_request_3183 - 1U), X86_WIDTH_32);",
+                "line": 14307
+              },
+              {
+                "B": 227415,
+                "P": "0x32aa",
+                "native": "jns    32d6 <trace_security_task_prctl+0x32d6>",
+                "source": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)(__x86_copy_request_32ac - 1U), X86_WIDTH_32);",
+                "line": 14735
+              },
+              {
+                "B": 230377,
+                "P": "0x33e3",
+                "native": "jns    32d9 <trace_security_task_prctl+0x32d9>",
+                "source": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R10, (__u32)(__x86_copy_request_33e9 - 1U), X86_WIDTH_32);",
+                "line": 15211
+              }
+            ],
+            "visited": 9749,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-312",
+          "normalized_values": {
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 2,
+            "scalar()": 33
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 219511,
+                "P": "0x3087",
+                "native": "cmp    QWORD PTR [rsp],rdx",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RSP, X86_RDX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 13971
+              },
+              {
+                "B": 222780,
+                "P": "0x31b2",
+                "native": "cmp    QWORD PTR [rsp],rdx",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RSP, X86_RDX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 14397
+              },
+              {
+                "B": 226050,
+                "P": "0x32f1",
+                "native": "cmp    QWORD PTR [rsp],rdx",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RSP, X86_RDX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 14873
+              },
+              {
+                "B": 229316,
+                "P": "0x3418",
+                "native": "cmp    QWORD PTR [rsp],rdx",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RSP, X86_RDX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 15302
+              },
+              {
+                "B": 232606,
+                "P": "0x6ce8",
+                "native": "cmp    QWORD PTR [rsp],rdx",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_CMP_MEM_REG, X86_RSP, X86_RDX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32071
+              }
+            ],
+            "visited": 9563,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-320",
+          "normalized_values": {
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 2,
+            "scalar()": 4,
+            "mmmm0": 11,
+            "mmmm6": 18
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 221547,
+                "P": "0x3074",
+                "native": "test   r13b,r13b",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_8, 0, 0);",
+                "line": 13949
+              },
+              {
+                "B": 224818,
+                "P": "0x319f",
+                "native": "test   r13b,r13b",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_8, 0, 0);",
+                "line": 14375
+              },
+              {
+                "B": 227960,
+                "P": "0x32cc",
+                "native": "test   r13b,r13b",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R13, X86_R13, X86_WIDTH_8, 0, 0);",
+                "line": 14805
+              },
+              {
+                "B": 220317,
+                "P": "0x3052",
+                "native": "jns    32d6 <trace_security_task_prctl+0x32d6>",
+                "source": "\t\t\t\tif (!__x86_copy_byte) {",
+                "line": 13896
+              },
+              {
+                "B": 221435,
+                "P": "0x3052",
+                "native": "jns    32d6 <trace_security_task_prctl+0x32d6>",
+                "source": "\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R13, __x86_byte, X86_WIDTH_32);",
+                "line": 13919
+              }
+            ],
+            "visited": 10252,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-328",
+          "normalized_values": {
+            "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff))": 12,
+            "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 10,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0x80000004,smax32=16377,var_off=(0x0; 0xffffffff))": 4,
+            "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 6,
+            "scalar(smin=0,smax=umax=0xffffffff,smin32=0x80001003,smax32=16379,var_off=(0x0; 0xffffffff))": 3
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 220231,
+                "P": null,
+                "native": null,
+                "source": "",
+                "line": 0
+              },
+              {
+                "B": 223499,
+                "P": null,
+                "native": null,
+                "source": "",
+                "line": 0
+              },
+              {
+                "B": 227379,
+                "P": null,
+                "native": null,
+                "source": "",
+                "line": 0
+              },
+              {
+                "B": 230341,
+                "P": null,
+                "native": null,
+                "source": "",
+                "line": 0
+              },
+              {
+                "B": 233614,
+                "P": "0x34f8",
+                "native": "sub    edi,r8d",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_R8, X86_WIDTH_32, X86_ALU_SUB, 0);",
+                "line": 15660
+              }
+            ],
+            "visited": 8857,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-336",
+          "normalized_values": {
+            "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 12,
+            "0": 11,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 10,
+            "1": 2
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 233563,
+                "P": "0x34ec",
+                "native": "and    r8d,0xfff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+                "line": 15641
+              },
+              {
+                "B": 220181,
+                "P": "0x3028",
+                "native": "and    r8d,0xfff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+                "line": 13831
+              },
+              {
+                "B": 223449,
+                "P": "0x3153",
+                "native": "and    r8d,0xfff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+                "line": 14257
+              },
+              {
+                "B": 227329,
+                "P": "0x3280",
+                "native": "and    r8d,0xfff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+                "line": 14687
+              },
+              {
+                "B": 230275,
+                "P": "0x33b9",
+                "native": "and    r8d,0xfff",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+                "line": 15163
+              }
+            ],
+            "visited": 11002,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-344",
+          "normalized_values": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 9,
+            "mmmm0": 2,
+            "????0": 24
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-352",
+          "normalized_values": {
+            "mmmm0": 8,
+            "scalar()": 24,
+            "????0": 3
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-384",
+          "normalized_values": {
+            "map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))": 20,
+            "0": 15
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 241449,
+                "P": "0x36b6",
+                "native": "xor    ecx,ecx",
+                "source": "\t\tX86_SIM_L_COPY_SCALAR8_INTO(__x86_copy_handled, __x86_copy_result, 4095ULL, X86_RBP, X86_RDI);",
+                "line": 16172
+              },
+              {
+                "B": 234422,
+                "P": "0x32de",
+                "native": "mov    r14,QWORD PTR [rsp+0x10]",
+                "source": "\t\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_R14, __x86_fixed_saved.pointer, __x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_fixed_saved.tag);",
+                "line": 14854
+              },
+              {
+                "B": 234966,
+                "P": "0x7245",
+                "native": "mov    r13,QWORD PTR [rsp+0x8]",
+                "source": "\t\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_R13, __x86_fixed_saved.pointer, __x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_fixed_saved.tag);",
+                "line": 33781
+              },
+              {
+                "B": 235032,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32968
+              },
+              {
+                "B": 222009,
+                "P": "0x30ff",
+                "native": "mov    QWORD PTR [rsp+0x10],rax",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+                "line": 14159
+              }
+            ],
+            "visited": 14955,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-416",
+          "normalized_values": {
+            "mmmm0": 33,
+            "scalar()": 2
+          },
+          "first_read_witness": {
+            "witnesses": [
+              {
+                "B": 272240,
+                "P": "0x46f5",
+                "native": "mov    BYTE PTR [rdi+r11*1],0x0",
+                "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_8, X86_MEM_AUX(X86_R11, 0), 0ULL);",
+                "line": 20095
+              }
+            ],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 233746,
+                "P": "0x6f50",
+                "native": "test   r8d,r8d",
+                "source": "\t\t__u32 __x86_copy_request_6f6b = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));",
+                "line": 32809
+              },
+              {
+                "B": 230564,
+                "P": null,
+                "native": null,
+                "source": "        if (!value || cursor + 1U == limit)",
+                "line": 121
+              },
+              {
+                "B": 227560,
+                "P": null,
+                "native": null,
+                "source": "        if (!value || cursor + 1U == limit)",
+                "line": 121
+              },
+              {
+                "B": 220418,
+                "P": null,
+                "native": null,
+                "source": "        if (!value || cursor + 1U == limit)",
+                "line": 121
+              }
+            ],
+            "visited": 20000,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-432",
+          "normalized_values": {
+            "mmmm0": 13,
+            "0": 22
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 223689,
+                "P": null,
+                "native": null,
+                "source": "        if (!value || cursor + 1U == limit)",
+                "line": 121
+              },
+              {
+                "B": 226666,
+                "P": "0x3275",
+                "native": "mov    r9,QWORD PTR [rdi+0x8]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_R9, X86_RDI, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(8ULL))) {",
+                "line": 14673
+              },
+              {
+                "B": 227030,
+                "P": "0x3275",
+                "native": "mov    r9,QWORD PTR [rdi+0x8]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R9, X86_RDI, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+                "line": 14674
+              },
+              {
+                "B": 227032,
+                "P": "0x3275",
+                "native": "mov    r9,QWORD PTR [rdi+0x8]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R9, X86_RDI, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+                "line": 14674
+              },
+              {
+                "B": 229672,
+                "P": "0x33ae",
+                "native": "mov    rsi,QWORD PTR [rdi+0x8]",
+                "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RSI, X86_RDI, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(8ULL))) {",
+                "line": 15149
+              }
+            ],
+            "visited": 13534,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-440",
+          "normalized_values": {
+            "scalar()": 6,
+            "0": 11,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 10,
+            "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))": 6,
+            "1": 2
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 220214,
+                "P": "0x302f",
+                "native": "mov    rdi,QWORD PTR [rsp+0x10]",
+                "source": "\t__x86_component_305f_space = (__u32)X86_SIM_L_READ_REG(X86_RDI) - __x86_component_305f_request;",
+                "line": 13850
+              },
+              {
+                "B": 220207,
+                "P": "0x302f",
+                "native": "mov    rdi,QWORD PTR [rsp+0x10]",
+                "source": "\t__x86_component_305f_space = (__u32)X86_SIM_L_READ_REG(X86_RDI) - __x86_component_305f_request;",
+                "line": 13850
+              },
+              {
+                "B": 223507,
+                "P": "0x3168",
+                "native": "test   r8d,r8d",
+                "source": "\t\t__u32 __x86_copy_request_3183 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));",
+                "line": 14291
+              },
+              {
+                "B": 227387,
+                "P": "0x3295",
+                "native": "test   r8d,r8d",
+                "source": "\t\t__u32 __x86_copy_request_32ac = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));",
+                "line": 14721
+              },
+              {
+                "B": 230349,
+                "P": "0x33ce",
+                "native": "test   r8d,r8d",
+                "source": "\t\t__u32 __x86_copy_request_33e9 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));",
+                "line": 15197
+              }
+            ],
+            "visited": 9727,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-448",
+          "normalized_values": {
+            "0": 33,
+            "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 2
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [
+              {
+                "B": 235769,
+                "P": "0x349f",
+                "native": "mov    r14,QWORD PTR [rsp+0x10]",
+                "source": "\t\tif (__x86_fixed_saved.tag != X86_SIM_TAG_SCALAR)",
+                "line": 15551
+              },
+              {
+                "B": 235771,
+                "P": "0x349f",
+                "native": "mov    r14,QWORD PTR [rsp+0x10]",
+                "source": "\t\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_R14, __x86_fixed_saved.pointer, __x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_fixed_saved.tag);",
+                "line": 15552
+              },
+              {
+                "B": 235774,
+                "P": "0x349f",
+                "native": "mov    r14,QWORD PTR [rsp+0x10]",
+                "source": "\t\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_R14, __x86_fixed_saved.pointer, __x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_fixed_saved.tag);",
+                "line": 15552
+              },
+              {
+                "B": 234962,
+                "P": "0x7245",
+                "native": "mov    r13,QWORD PTR [rsp+0x8]",
+                "source": "\t\tif (__x86_fixed_saved.tag != X86_SIM_TAG_SCALAR)",
+                "line": 33780
+              },
+              {
+                "B": 235030,
+                "P": "0x6fbd",
+                "native": "mov    rax,QWORD PTR [rax]",
+                "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+                "line": 32968
+              }
+            ],
+            "visited": 8495,
+            "bounded": true
+          }
+        },
+        {
+          "field": "fp-456",
+          "normalized_values": {
+            "scalar(umin=0x7ffffffffffffff0,umax=0xffffffffffffffef)": 8,
+            "scalar()": 27
+          },
+          "first_read_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          },
+          "producer_witness": {
+            "witnesses": [],
+            "visited": 20000,
+            "bounded": true
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "ID numbers removed only for grouping, original retained log unchanged.",
+    "Direct fp accesses are tracked; stack aliases and subprogram callees are not followed.",
+    "Read-before-write witnesses establish a possible future use, not checker precision or a failed state-inclusion comparison.",
+    "Predecessor searches are bounded at 20000 instructions and five witnesses; bounded=true marks an incomplete search.",
+    "Incoming logs report arrivals, not which pair failed state inclusion."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "request": "post-LSEu4v",
+  "baseline_source": "66f6bfbcb9b9c0e2952abde7be6fd03b232280ed",
+  "diagnostic_source": "e006bfb48db4c63c38a8ff28618195e61d31791e",
+  "native_stack_coordinate": -248,
+  "native_rsp_displacement": 16,
+  "saved_cell": 2,
+  "machine_slot": "fp-56",
+  "native_reload": "0x349f",
+  "baseline_target_read": 194907,
+  "diagnostic_target_read": 235764,
+  "baseline_normalized_intervals": {
+    "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16377,var_off=(0x0; 0x3fff))": 3,
+    "scalar(smin=0,smax=umax=0xffffffff,smin32=-4091,smax32=16375,var_off=(0x0; 0xffffffff))": 4,
+    "scalar(smin=umin=smin32=umin32=4098,smax=umax=smax32=umax32=16379,var_off=(0x0; 0x3fff))": 5,
+    "scalar(smin=umin=smin32=umin32=3,smax=umax=smax32=umax32=16377,var_off=(0x0; 0x3fff))": 2,
+    "scalar(smin=0,smax=umax=0xffffffff,smin32=-4092,smax32=16375,var_off=(0x0; 0xffffffff))": 3,
+    "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 1
+  },
+  "diagnostic_normalized_intervals": {
+    "scalar(smin=0,smax=umax=0xffffffff,smin32=0x80001003,smax32=16377,var_off=(0x0; 0xffffffff))": 2,
+    "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))": 8,
+    "scalar(smin=0,smax=umax=0xffffffff,smin32=0x80002002,smax32=16379,var_off=(0x0; 0xffffffff))": 2
+  },
+  "baseline_precise_prefix_count": 0,
+  "diagnostic_precise_prefix_count": 0,
+  "native_live_uses": [
+    "0x1b3a: cmp r14d,0x4000",
+    "0x350b: dec r14d",
+    "0x3511: and eax,0x7fff",
+    "0x3516: mov BYTE PTR [rbp+rax],0x2f",
+    "0x3522: and r14d,0x3fff",
+    "0x3529: add rbp,r14"
+  ],
+  "conclusion": "Saved cell 2 carries a live native copy count with different retained intervals. Arrivals do not establish which cached field prevented state inclusion.",
+  "precision_evidence": "The matching kernel log printer prefixes precise scalars with P; fp-56 has no such prefix in these recorded arrivals. A cached older state can acquire precision later, which is not reconstructed here.",
+  "limits": [
+    "No cached old/current state pairs are present in the grouped arrivals.",
+    "Bounded machine CFG witnesses may include infeasible paths and do not resolve indirect stack accesses.",
+    "R14 upper bits are dead; live lower bits affect native branches and memory offsets and are retained.",
+    "Machine use witnesses do not follow subprogram callees; live-field lists are incomplete."
+  ],
+  "files": {
+    "live-state-evidence.json": "006bf113e0e7ef98d9979297b06b53afe128b32a39d3a058f7ebb086723abde6",
+    "baseline-live-state-evidence.json": "14b8361f18adc8f90a04d432c0f5dabc454fd3ee094a633e1fd97257a34fa1e7",
+    "native-upper-bits.json": "a54cfa2140135373cb0952399276f9654fcd3741c55c8f5b74b4e7b113c6811c",
+    "analyze_live.py": "3c21fe6448ae06662a5b8459c05f1531090f12eb95c04a91059df1fa6001b24c",
+    "native_evidence.py": "d6f04f7ca57f8156ae87e58f6eb70f60fe76b8e1608935a5d8f38fdca2bd4a8a"
+  }
+}
