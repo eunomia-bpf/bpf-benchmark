@@ -1,0 +1,33 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "563cb3f09424c103af693f00323ac8f28bd6cefa",
+  "verdict": "refused",
+  "processed": 16777217,
+  "frames": [
+    480,
+    0
+  ],
+  "rounded_chain": 480,
+  "first_refusal": {
+    "B": 39098,
+    "file": "/var/tmp/kprog-tmp/xframe200/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-598033e98a28867bb48aff4920018cab3e252e3f619cbbd68227a2e70d37fd44-a4ykcmcz/generated/trusted_x86.bpf.c",
+    "text": "\t\tstruct x86_sim_stack_value __x86_ret_value = X86_SIM_L_STACK_VALUES_READ(136ULL, X86_WIDTH_64);",
+    "line": 7204,
+    "section": "kprobe/trusted",
+    "reconstructed_line": 7202,
+    "P": "/* 0x1585: ret; fixed native return slots */",
+    "instruction": {
+      "opcode": "0xbc",
+      "dst": 3,
+      "src": 2,
+      "offset": 0,
+      "immediate": 0
+    }
+  },
+  "previous": {
+    "commit": "b6e8daf711",
+    "B": 38766,
+    "P": "0x155b",
+    "processed": 16777217
+  }
+}
