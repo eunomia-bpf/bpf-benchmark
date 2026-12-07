@@ -1,0 +1,26 @@
+3101ee488f1c163e19227c6b1a91c1d415fb94af	Share scalar-store debug locations by source line
+de9c6cd252e5b727518cdd7269487e6345eef197	Check emitted BTF line record preservation
+28b5f895ff7438839f0556d4e5dd211d95460090	Retain native boundary labels without frontend temporary names
+4a8417e2b4a9f36a0f3784226e464a070556418e	Bound frontend expansion of stack write events
+e2cdf3b95996d1e6e2ac715e7ae596e152ab9174	Partition native source before frontend macro expansion
+720c617045e305bdb77d5dcc81652aa3a3b78b36	Retain canonical source state and remove frontend partition helpers
+cbeeed00364b720c251ea6c14425c29100101ad0	Exercise source regions across cleanup scopes and typed section data
+22451f33f6bdf092114153b11c0c3688d2617797	Keep the entry section on the reassembled source definition
+f69fc638017359dd5f7fe2543c22cfe7b55c7349	Carry entry macro bindings into the first source region
+2b81f237516e78675b0b00843d9a1803f0de6316	Complete useful native-region extraction beyond a fixed step count
+9fefae0aae5c60c45e7f61f2860cfa409b1ffc74	Retain typed region input and pre-frame-layout allocation diagnostics
+963f67bf3f8982c6fffff3a8bff496b480f7c873	Stream pre-layout machine diagnostics during object emission
+a2d37ac1415530726609559460f91c548f0986aa	Resolve finite merged indices before arm64 scalar replacement
+bda4571ee7d71d1d04c59cf79a49bcd71e9f89fd	Check BTF preservation for merged offset projection
+7b545dfa3b0d96609126582d0f3ec1fdd45680fb	Pass immutable private table cells by value across arm64 regions
+125dcb3776a13c4df3b8a809968c595b1c6fcc90	Keep outlined helper prototypes aligned with their private ABI
+66f94475d8d896e4c3885b8f828d682b2aa1688a	Remove unread private initialization through its closed address graph
+f27930d5fa97a149b1ffd3bf9455ca051350cb7d	Retain existing helper debug types when their ABI already agrees
+61d25dee79472ef6be392f371ae0c7b08647f192	Check the outlined fixture return width in emitted BTF
+ec702ba7b8c8b038c3f9fccad2016355e71bceb6	Rematerialize constant backend spills across equal reaching stores
+d2f003bb12fe2e46e01eb8747e3ac875637ede1f	Bound spill reaching-definition storage to one CFG state per block
+9189b2a3c4d048e0e534196b533cf7c7bf1bbf20	Include constant-spill lowering in the arm64 source content identity
+131895cb5c8bcbb82cf6200459037c137f4a0462	Record constant-spill eligibility before target frame layout
+b7728a6190a3291a6d1a8f754d57b61edc2eadbc	Recognize private BPF spill traffic without optional memory operands
+9261937b2d489073b547007462f34d2cf4ef258e	Compare the spill emitter with stock code generation under pressure
+546a7ab6b99824fe334527552f64708d6f8ee612	Run constant spill rematerialization after spill-slot coloring
