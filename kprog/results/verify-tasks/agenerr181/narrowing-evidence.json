@@ -1,0 +1,1708 @@
+{
+  "source_commit": "ec691a20b0f118ddf8b57e1af20feaa0a433d902",
+  "previous_evidence": "/workspaces/repository/kprog/results/verify-tasks/agenerr179/narrowing-evidence.json",
+  "heads": [
+    {
+      "B": 41334,
+      "P": "3c8c",
+      "call_records": 72,
+      "within_reference_differing": {
+        "R8": [
+          "scalar()",
+          "scalar(smin=0x8000000000000008,smax=7)",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ],
+        "R0": [
+          "rdonly_mem(sz=4)",
+          "scalar()"
+        ],
+        "R9": [
+          "0",
+          "scalar()",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "fp-192": [
+          "00??????",
+          "0m??????"
+        ],
+        "fp-8": [
+          "iter_num(state=active,depth=1)",
+          "iter_num(state=active,depth=2)"
+        ]
+      },
+      "instruction_value_trace": [
+        {
+          "B": 41328,
+          "opcode": 133,
+          "dst": 0,
+          "src": 1,
+          "offset": 0,
+          "immediate": -1,
+          "location": {
+            "B": 41328,
+            "section": "kprobe/trusted",
+            "line": 52068,
+            "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+            "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_3c8c",
+            "context": [
+              "            goto arm64_l_3ce8;",
+              "        }",
+              "#if defined(__bpf__) || defined(__BPF__)",
+              "        int __a64_copy_iter;",
+              "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)"
+            ]
+          }
+        },
+        {
+          "B": 41334,
+          "opcode": 133,
+          "dst": 0,
+          "src": 1,
+          "offset": 0,
+          "immediate": -1,
+          "location": {
+            "B": 41334,
+            "section": "kprobe/trusted",
+            "line": 52068,
+            "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+            "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_3c8c",
+            "context": [
+              "            goto arm64_l_3ce8;",
+              "        }",
+              "#if defined(__bpf__) || defined(__BPF__)",
+              "        int __a64_copy_iter;",
+              "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)"
+            ]
+          }
+        },
+        {
+          "B": 41337,
+          "opcode": 97,
+          "dst": 8,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "location": {
+            "B": 41337,
+            "section": "kprobe/trusted",
+            "line": 52068,
+            "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+            "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_3c8c",
+            "context": [
+              "            goto arm64_l_3ce8;",
+              "        }",
+              "#if defined(__bpf__) || defined(__BPF__)",
+              "        int __a64_copy_iter;",
+              "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)"
+            ]
+          }
+        },
+        {
+          "B": 41343,
+          "opcode": 84,
+          "dst": 8,
+          "src": 0,
+          "offset": 0,
+          "immediate": 4095,
+          "location": {
+            "B": 41343,
+            "section": "kprobe/trusted",
+            "line": 52069,
+            "text": "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+            "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_3c8c",
+            "context": [
+              "        }",
+              "#if defined(__bpf__) || defined(__BPF__)",
+              "        int __a64_copy_iter;",
+              "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)",
+              "            asm volatile(\"%0 &= 4095\" : \"+r\"(__a64_copy_index));"
+            ]
+          }
+        },
+        {
+          "B": 41344,
+          "opcode": 87,
+          "dst": 8,
+          "src": 0,
+          "offset": 0,
+          "immediate": 4095,
+          "location": {
+            "B": 41344,
+            "section": "kprobe/trusted",
+            "line": 52071,
+            "text": "            asm volatile(\"%0 &= 4095\" : \"+r\"(__a64_copy_index));",
+            "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_3c8c",
+            "context": [
+              "        int __a64_copy_iter;",
+              "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)",
+              "            asm volatile(\"%0 &= 4095\" : \"+r\"(__a64_copy_index));",
+              "#endif",
+              "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_index, ARM64_WIDTH_64);"
+            ]
+          }
+        },
+        {
+          "B": 41346,
+          "opcode": 103,
+          "dst": 8,
+          "src": 0,
+          "offset": 0,
+          "immediate": 32,
+          "location": {
+            "B": 41346,
+            "section": "kprobe/trusted",
+            "line": 52073,
+            "text": "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_index, ARM64_WIDTH_64);",
+            "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_3c8c",
+            "context": [
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)",
+              "            asm volatile(\"%0 &= 4095\" : \"+r\"(__a64_copy_index));",
+              "#endif",
+              "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_index, ARM64_WIDTH_64);",
+              "#else",
+              "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {"
+            ]
+          }
+        },
+        {
+          "B": 41347,
+          "opcode": 119,
+          "dst": 8,
+          "src": 0,
+          "offset": 0,
+          "immediate": 32,
+          "location": {
+            "B": 41347,
+            "section": "kprobe/trusted",
+            "line": 52073,
+            "text": "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_index, ARM64_WIDTH_64);",
+            "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_3c8c",
+            "context": [
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)",
+              "            asm volatile(\"%0 &= 4095\" : \"+r\"(__a64_copy_index));",
+              "#endif",
+              "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_index, ARM64_WIDTH_64);",
+              "#else",
+              "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {"
+            ]
+          }
+        },
+        {
+          "B": 41357,
+          "opcode": 180,
+          "dst": 9,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "location": {
+            "B": 41357,
+            "section": "kprobe/trusted",
+            "line": 52079,
+            "text": "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+            "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_3c8c",
+            "context": [
+              "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {",
+              "#endif",
+              "#ifdef ARM64_SIM_L_DEFAULT_READ_FAULT",
+              "            __u8 __a64_copy_byte;",
+              "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+              "            __u64 __a64_copy_next = ARM64_SIM_L_READ_REG(ARM64_X16) + 1ULL;",
+              "            if (!__a64_copy_byte || __a64_copy_next == __a64_copy_bound) {"
+            ]
+          }
+        },
+        {
+          "B": 41359,
+          "opcode": 180,
+          "dst": 9,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "location": {
+            "B": 41359,
+            "section": "kprobe/trusted",
+            "line": 52079,
+            "text": "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+            "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_3c8c",
+            "context": [
+              "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {",
+              "#endif",
+              "#ifdef ARM64_SIM_L_DEFAULT_READ_FAULT",
+              "            __u8 __a64_copy_byte;",
+              "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+              "            __u64 __a64_copy_next = ARM64_SIM_L_READ_REG(ARM64_X16) + 1ULL;",
+              "            if (!__a64_copy_byte || __a64_copy_next == __a64_copy_bound) {"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "B": 53448,
+      "P": "4b7c",
+      "call_records": 72,
+      "within_reference_differing": {
+        "R8": [
+          "scalar()",
+          "scalar(smin=0x8000000000000008,smax=7)",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ],
+        "R0": [
+          "rdonly_mem(sz=4)",
+          "scalar()"
+        ],
+        "R6": [
+          "0",
+          "scalar()",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "fp-192": [
+          "00??????",
+          "0m??????"
+        ],
+        "fp-8": [
+          "iter_num(state=active,depth=1)",
+          "iter_num(state=active,depth=2)"
+        ]
+      },
+      "instruction_value_trace": [
+        {
+          "B": 53442,
+          "opcode": 133,
+          "dst": 0,
+          "src": 1,
+          "offset": 0,
+          "immediate": -1,
+          "location": {
+            "B": 53442,
+            "section": "kprobe/trusted",
+            "line": 64387,
+            "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+            "P": "/* 0x4b78: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_4b7c",
+            "context": [
+              "            goto arm64_l_4c48;",
+              "        }",
+              "#if defined(__bpf__) || defined(__BPF__)",
+              "        int __a64_copy_iter;",
+              "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)"
+            ]
+          }
+        },
+        {
+          "B": 53448,
+          "opcode": 133,
+          "dst": 0,
+          "src": 1,
+          "offset": 0,
+          "immediate": -1,
+          "location": {
+            "B": 53448,
+            "section": "kprobe/trusted",
+            "line": 64387,
+            "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+            "P": "/* 0x4b78: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_4b7c",
+            "context": [
+              "            goto arm64_l_4c48;",
+              "        }",
+              "#if defined(__bpf__) || defined(__BPF__)",
+              "        int __a64_copy_iter;",
+              "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)"
+            ]
+          }
+        },
+        {
+          "B": 53451,
+          "opcode": 97,
+          "dst": 8,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "location": {
+            "B": 53451,
+            "section": "kprobe/trusted",
+            "line": 64387,
+            "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+            "P": "/* 0x4b78: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_4b7c",
+            "context": [
+              "            goto arm64_l_4c48;",
+              "        }",
+              "#if defined(__bpf__) || defined(__BPF__)",
+              "        int __a64_copy_iter;",
+              "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)"
+            ]
+          }
+        },
+        {
+          "B": 53457,
+          "opcode": 84,
+          "dst": 8,
+          "src": 0,
+          "offset": 0,
+          "immediate": 4095,
+          "location": {
+            "B": 53457,
+            "section": "kprobe/trusted",
+            "line": 64388,
+            "text": "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+            "P": "/* 0x4b78: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_4b7c",
+            "context": [
+              "        }",
+              "#if defined(__bpf__) || defined(__BPF__)",
+              "        int __a64_copy_iter;",
+              "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)",
+              "            asm volatile(\"%0 &= 4095\" : \"+r\"(__a64_copy_index));"
+            ]
+          }
+        },
+        {
+          "B": 53458,
+          "opcode": 87,
+          "dst": 8,
+          "src": 0,
+          "offset": 0,
+          "immediate": 4095,
+          "location": {
+            "B": 53458,
+            "section": "kprobe/trusted",
+            "line": 64390,
+            "text": "            asm volatile(\"%0 &= 4095\" : \"+r\"(__a64_copy_index));",
+            "P": "/* 0x4b78: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_4b7c",
+            "context": [
+              "        int __a64_copy_iter;",
+              "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)",
+              "            asm volatile(\"%0 &= 4095\" : \"+r\"(__a64_copy_index));",
+              "#endif",
+              "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_index, ARM64_WIDTH_64);"
+            ]
+          }
+        },
+        {
+          "B": 53460,
+          "opcode": 103,
+          "dst": 8,
+          "src": 0,
+          "offset": 0,
+          "immediate": 32,
+          "location": {
+            "B": 53460,
+            "section": "kprobe/trusted",
+            "line": 64392,
+            "text": "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_index, ARM64_WIDTH_64);",
+            "P": "/* 0x4b78: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_4b7c",
+            "context": [
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)",
+              "            asm volatile(\"%0 &= 4095\" : \"+r\"(__a64_copy_index));",
+              "#endif",
+              "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_index, ARM64_WIDTH_64);",
+              "#else",
+              "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {"
+            ]
+          }
+        },
+        {
+          "B": 53461,
+          "opcode": 119,
+          "dst": 8,
+          "src": 0,
+          "offset": 0,
+          "immediate": 32,
+          "location": {
+            "B": 53461,
+            "section": "kprobe/trusted",
+            "line": 64392,
+            "text": "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_index, ARM64_WIDTH_64);",
+            "P": "/* 0x4b78: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_4b7c",
+            "context": [
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)",
+              "            asm volatile(\"%0 &= 4095\" : \"+r\"(__a64_copy_index));",
+              "#endif",
+              "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_index, ARM64_WIDTH_64);",
+              "#else",
+              "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "B": 40410,
+      "P": "3b70",
+      "call_records": 70,
+      "within_reference_differing": {
+        "R8": [
+          "0",
+          "scalar()",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "R0": [
+          "rdonly_mem(sz=4)",
+          "scalar()"
+        ],
+        "R6": [
+          "0",
+          "scalar()",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ],
+        "fp-192": [
+          "00??????",
+          "0m??????"
+        ],
+        "fp-8": [
+          "iter_num(state=active,depth=1)",
+          "iter_num(state=active,depth=2)"
+        ]
+      },
+      "instruction_value_trace": [
+        {
+          "B": 40404,
+          "opcode": 133,
+          "dst": 0,
+          "src": 1,
+          "offset": 0,
+          "immediate": -1,
+          "location": {
+            "B": 40404,
+            "section": "kprobe/trusted",
+            "line": 51147,
+            "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+            "P": "/* 0x3b6c: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_3b70",
+            "context": [
+              "            goto arm64_l_3bcc;",
+              "        }",
+              "#if defined(__bpf__) || defined(__BPF__)",
+              "        int __a64_copy_iter;",
+              "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)"
+            ]
+          }
+        },
+        {
+          "B": 40410,
+          "opcode": 133,
+          "dst": 0,
+          "src": 1,
+          "offset": 0,
+          "immediate": -1,
+          "location": {
+            "B": 40410,
+            "section": "kprobe/trusted",
+            "line": 51147,
+            "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+            "P": "/* 0x3b6c: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_3b70",
+            "context": [
+              "            goto arm64_l_3bcc;",
+              "        }",
+              "#if defined(__bpf__) || defined(__BPF__)",
+              "        int __a64_copy_iter;",
+              "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+              "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+              "#if defined(__bpf__)"
+            ]
+          }
+        },
+        {
+          "B": 40433,
+          "opcode": 180,
+          "dst": 8,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "location": {
+            "B": 40433,
+            "section": "kprobe/trusted",
+            "line": 51158,
+            "text": "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+            "P": "/* 0x3b6c: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_3b70",
+            "context": [
+              "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {",
+              "#endif",
+              "#ifdef ARM64_SIM_L_DEFAULT_READ_FAULT",
+              "            __u8 __a64_copy_byte;",
+              "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+              "            __u64 __a64_copy_next = ARM64_SIM_L_READ_REG(ARM64_X16) + 1ULL;",
+              "            if (!__a64_copy_byte || __a64_copy_next == __a64_copy_bound) {"
+            ]
+          }
+        },
+        {
+          "B": 40435,
+          "opcode": 180,
+          "dst": 8,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0,
+          "location": {
+            "B": 40435,
+            "section": "kprobe/trusted",
+            "line": 51158,
+            "text": "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+            "P": "/* 0x3b6c: sub w15, w13, #0x1 */",
+            "native_label": "arm64_l_3b70",
+            "context": [
+              "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {",
+              "#endif",
+              "#ifdef ARM64_SIM_L_DEFAULT_READ_FAULT",
+              "            __u8 __a64_copy_byte;",
+              "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+              "            __u64 __a64_copy_next = ARM64_SIM_L_READ_REG(ARM64_X16) + 1ULL;",
+              "            if (!__a64_copy_byte || __a64_copy_next == __a64_copy_bound) {"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "P": "3c8c",
+      "current_B": 41334,
+      "current_call_records": 72,
+      "previous_B": null,
+      "previous_call_records": null,
+      "current_within_reference_differing": {
+        "R8": [
+          "scalar()",
+          "scalar(smin=0x8000000000000008,smax=7)",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ],
+        "R0": [
+          "rdonly_mem(sz=4)",
+          "scalar()"
+        ],
+        "R9": [
+          "0",
+          "scalar()",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "fp-192": [
+          "00??????",
+          "0m??????"
+        ],
+        "fp-8": [
+          "iter_num(state=active,depth=1)",
+          "iter_num(state=active,depth=2)"
+        ]
+      },
+      "previous_within_reference_differing": null
+    },
+    {
+      "P": "4b7c",
+      "current_B": 53448,
+      "current_call_records": 72,
+      "previous_B": 52769,
+      "previous_call_records": 80,
+      "current_within_reference_differing": {
+        "R8": [
+          "scalar()",
+          "scalar(smin=0x8000000000000008,smax=7)",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ],
+        "R0": [
+          "rdonly_mem(sz=4)",
+          "scalar()"
+        ],
+        "R6": [
+          "0",
+          "scalar()",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "fp-192": [
+          "00??????",
+          "0m??????"
+        ],
+        "fp-8": [
+          "iter_num(state=active,depth=1)",
+          "iter_num(state=active,depth=2)"
+        ]
+      },
+      "previous_within_reference_differing": {
+        "R0": [
+          "rdonly_mem(sz=4)",
+          "scalar()"
+        ],
+        "fp-72": [
+          "0",
+          "scalar()",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "R8": [
+          "scalar()",
+          "scalar(smin=0x8000000000000008,smax=7)",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ],
+        "fp-8": [
+          "iter_num(state=active,depth=1)",
+          "iter_num(state=active,depth=2)"
+        ],
+        "fp-192": [
+          "00??????",
+          "0m??????"
+        ]
+      }
+    },
+    {
+      "P": "3b70",
+      "current_B": 40410,
+      "current_call_records": 70,
+      "previous_B": null,
+      "previous_call_records": null,
+      "current_within_reference_differing": {
+        "R8": [
+          "0",
+          "scalar()",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "R0": [
+          "rdonly_mem(sz=4)",
+          "scalar()"
+        ],
+        "R6": [
+          "0",
+          "scalar()",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ],
+        "fp-192": [
+          "00??????",
+          "0m??????"
+        ],
+        "fp-8": [
+          "iter_num(state=active,depth=1)",
+          "iter_num(state=active,depth=2)"
+        ]
+      },
+      "previous_within_reference_differing": null
+    }
+  ],
+  "word_stores": [
+    {
+      "B": 14178,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 14178,
+        "section": "kprobe/trusted",
+        "line": 16898,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x12e4: exact recurrent word subtraction */",
+        "native_label": "arm64_l_12e4",
+        "context": [
+          "\t/* 0x12e4: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 14849,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 14849,
+        "section": "kprobe/trusted",
+        "line": 21875,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x186c: exact recurrent word subtraction */",
+        "native_label": "arm64_l_186c",
+        "context": [
+          "\t/* 0x186c: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 15666,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 15666,
+        "section": "kprobe/trusted",
+        "line": 23594,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x1a80: exact recurrent word subtraction */",
+        "native_label": "arm64_l_1a80",
+        "context": [
+          "\t/* 0x1a80: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 16636,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 16636,
+        "section": "kprobe/trusted",
+        "line": 24520,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x1b9c: exact recurrent word subtraction */",
+        "native_label": "arm64_l_1b9c",
+        "context": [
+          "\t/* 0x1b9c: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 17561,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 17561,
+        "section": "kprobe/trusted",
+        "line": 25446,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x1cb8: exact recurrent word subtraction */",
+        "native_label": "arm64_l_1cb8",
+        "context": [
+          "\t/* 0x1cb8: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 18491,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 18491,
+        "section": "kprobe/trusted",
+        "line": 26372,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x1dd4: exact recurrent word subtraction */",
+        "native_label": "arm64_l_1dd4",
+        "context": [
+          "\t/* 0x1dd4: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 19415,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 19415,
+        "section": "kprobe/trusted",
+        "line": 27298,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x1ef0: exact recurrent word subtraction */",
+        "native_label": "arm64_l_1ef0",
+        "context": [
+          "\t/* 0x1ef0: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 20344,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 20344,
+        "section": "kprobe/trusted",
+        "line": 28224,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x200c: exact recurrent word subtraction */",
+        "native_label": "arm64_l_200c",
+        "context": [
+          "\t/* 0x200c: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 21268,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 21268,
+        "section": "kprobe/trusted",
+        "line": 29315,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x2164: exact recurrent word subtraction */",
+        "native_label": "arm64_l_2164",
+        "context": [
+          "\t/* 0x2164: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 22197,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 22197,
+        "section": "kprobe/trusted",
+        "line": 30241,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x2280: exact recurrent word subtraction */",
+        "native_label": "arm64_l_2280",
+        "context": [
+          "\t/* 0x2280: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 23121,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 23121,
+        "section": "kprobe/trusted",
+        "line": 31167,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x239c: exact recurrent word subtraction */",
+        "native_label": "arm64_l_239c",
+        "context": [
+          "\t/* 0x239c: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 24049,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 24049,
+        "section": "kprobe/trusted",
+        "line": 32093,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x24b8: exact recurrent word subtraction */",
+        "native_label": "arm64_l_24b8",
+        "context": [
+          "\t/* 0x24b8: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 24974,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 24974,
+        "section": "kprobe/trusted",
+        "line": 33019,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x25d4: exact recurrent word subtraction */",
+        "native_label": "arm64_l_25d4",
+        "context": [
+          "\t/* 0x25d4: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 25903,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 25903,
+        "section": "kprobe/trusted",
+        "line": 33945,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x26f0: exact recurrent word subtraction */",
+        "native_label": "arm64_l_26f0",
+        "context": [
+          "\t/* 0x26f0: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 26827,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 26827,
+        "section": "kprobe/trusted",
+        "line": 34871,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x280c: exact recurrent word subtraction */",
+        "native_label": "arm64_l_280c",
+        "context": [
+          "\t/* 0x280c: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 27755,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 27755,
+        "section": "kprobe/trusted",
+        "line": 35797,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x2928: exact recurrent word subtraction */",
+        "native_label": "arm64_l_2928",
+        "context": [
+          "\t/* 0x2928: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 28718,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 28718,
+        "section": "kprobe/trusted",
+        "line": 36763,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x2a50: exact recurrent word subtraction */",
+        "native_label": "arm64_l_2a50",
+        "context": [
+          "\t/* 0x2a50: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 29679,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 29679,
+        "section": "kprobe/trusted",
+        "line": 37713,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x2b74: exact recurrent word subtraction */",
+        "native_label": "arm64_l_2b74",
+        "context": [
+          "\t/* 0x2b74: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 30721,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 30721,
+        "section": "kprobe/trusted",
+        "line": 68986,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x50f8: exact recurrent word subtraction */",
+        "native_label": "arm64_l_50f8",
+        "context": [
+          "\t/* 0x50f8: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X12);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X23, __a64_word, ARM64_WIDTH_32);"
+        ]
+      }
+    },
+    {
+      "B": 31256,
+      "opcode": 114,
+      "source_register": 0,
+      "offset": -186,
+      "width": 1,
+      "immediate": 0,
+      "location": {
+        "B": 31256,
+        "section": "kprobe/trusted",
+        "line": 57,
+        "text": "        __u8 value = 0;"
+      }
+    },
+    {
+      "B": 37692,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 37692,
+        "section": "kprobe/trusted",
+        "line": 46594,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x35e4: exact recurrent word subtraction */",
+        "native_label": "arm64_l_35e4",
+        "context": [
+          "\t/* 0x35e4: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 38647,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 38647,
+        "section": "kprobe/trusted",
+        "line": 47632,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x3730: exact recurrent word subtraction */",
+        "native_label": "arm64_l_3730",
+        "context": [
+          "\t/* 0x3730: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 39606,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 39606,
+        "section": "kprobe/trusted",
+        "line": 50562,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x3ac4: exact recurrent word subtraction */",
+        "native_label": "arm64_l_3ac4",
+        "context": [
+          "\t/* 0x3ac4: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 40591,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 40591,
+        "section": "kprobe/trusted",
+        "line": 51481,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x3be0: exact recurrent word subtraction */",
+        "native_label": "arm64_l_3be0",
+        "context": [
+          "\t/* 0x3be0: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 41515,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 41515,
+        "section": "kprobe/trusted",
+        "line": 52400,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x3cfc: exact recurrent word subtraction */",
+        "native_label": "arm64_l_3cfc",
+        "context": [
+          "\t/* 0x3cfc: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 42444,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 42444,
+        "section": "kprobe/trusted",
+        "line": 53319,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x3e18: exact recurrent word subtraction */",
+        "native_label": "arm64_l_3e18",
+        "context": [
+          "\t/* 0x3e18: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 43368,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 43368,
+        "section": "kprobe/trusted",
+        "line": 54238,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x3f34: exact recurrent word subtraction */",
+        "native_label": "arm64_l_3f34",
+        "context": [
+          "\t/* 0x3f34: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 44297,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 44297,
+        "section": "kprobe/trusted",
+        "line": 55157,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x4050: exact recurrent word subtraction */",
+        "native_label": "arm64_l_4050",
+        "context": [
+          "\t/* 0x4050: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 45221,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 45221,
+        "section": "kprobe/trusted",
+        "line": 56406,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x41e4: exact recurrent word subtraction */",
+        "native_label": "arm64_l_41e4",
+        "context": [
+          "\t/* 0x41e4: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 46150,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 46150,
+        "section": "kprobe/trusted",
+        "line": 57325,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x4300: exact recurrent word subtraction */",
+        "native_label": "arm64_l_4300",
+        "context": [
+          "\t/* 0x4300: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 47074,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 47074,
+        "section": "kprobe/trusted",
+        "line": 58244,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x441c: exact recurrent word subtraction */",
+        "native_label": "arm64_l_441c",
+        "context": [
+          "\t/* 0x441c: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 48003,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 48003,
+        "section": "kprobe/trusted",
+        "line": 59163,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x4538: exact recurrent word subtraction */",
+        "native_label": "arm64_l_4538",
+        "context": [
+          "\t/* 0x4538: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 48927,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 48927,
+        "section": "kprobe/trusted",
+        "line": 60082,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x4654: exact recurrent word subtraction */",
+        "native_label": "arm64_l_4654",
+        "context": [
+          "\t/* 0x4654: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 49855,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 49855,
+        "section": "kprobe/trusted",
+        "line": 61001,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x4770: exact recurrent word subtraction */",
+        "native_label": "arm64_l_4770",
+        "context": [
+          "\t/* 0x4770: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 50779,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 50779,
+        "section": "kprobe/trusted",
+        "line": 61920,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x488c: exact recurrent word subtraction */",
+        "native_label": "arm64_l_488c",
+        "context": [
+          "\t/* 0x488c: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 51707,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 51707,
+        "section": "kprobe/trusted",
+        "line": 62839,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x49a8: exact recurrent word subtraction */",
+        "native_label": "arm64_l_49a8",
+        "context": [
+          "\t/* 0x49a8: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 52667,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 52667,
+        "section": "kprobe/trusted",
+        "line": 63799,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x4ad0: exact recurrent word subtraction */",
+        "native_label": "arm64_l_4ad0",
+        "context": [
+          "\t/* 0x4ad0: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 53629,
+      "opcode": 107,
+      "source_register": 2,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 53629,
+        "section": "kprobe/trusted",
+        "line": 65116,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x4c5c: exact recurrent word subtraction */",
+        "native_label": "arm64_l_4c5c",
+        "context": [
+          "\t/* 0x4c5c: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\t__a64_word %= 16385U;"
+        ]
+      }
+    },
+    {
+      "B": 54695,
+      "opcode": 107,
+      "source_register": 3,
+      "offset": -186,
+      "width": 2,
+      "immediate": 0,
+      "location": {
+        "B": 54695,
+        "section": "kprobe/trusted",
+        "line": 69151,
+        "text": "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+        "P": "/* 0x5128: exact recurrent word subtraction */",
+        "native_label": "arm64_l_5128",
+        "context": [
+          "\t/* 0x5128: exact recurrent word subtraction */",
+          "\t{",
+          "\t\t__u32 __a64_word = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22) - (__u32)ARM64_SIM_L_READ_REG(ARM64_X13);",
+          "\t\tvolatile __u16 __a64_word_low = (__u16)__a64_word;",
+          "\t\tvolatile __u16 __a64_word_high = (__u16)(__a64_word >> 16);",
+          "\t\t__a64_word = (__u32)__a64_word_low | ((__u32)__a64_word_high << 16);",
+          "\t\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X22, __a64_word, ARM64_WIDTH_32);"
+        ]
+      }
+    },
+    {
+      "B": 55215,
+      "opcode": 114,
+      "source_register": 0,
+      "offset": -186,
+      "width": 1,
+      "immediate": 0,
+      "location": {
+        "B": 55215,
+        "section": "kprobe/trusted",
+        "line": 57,
+        "text": "        __u8 value = 0;"
+      }
+    }
+  ],
+  "value_origins": {
+    "R8": "At P0x3c8c this is the native copy index/next index, x16/x17, advanced by one after the ordered byte read and write.",
+    "R9": "At P0x3c8c this is the LDRB result, native w18, including the existing recovered-read zero; STRB writes its low byte.",
+    "R0": "Numeric-iterator helper return, not a native stored word.",
+    "fp-8": "Numeric-iterator state and depth, not a native stored word.",
+    "fp-192": "Byte-state summary containing writes at fp-186. 38 halfword writes materialize the high half of the native W-register subtraction result; two byte writes are copy-result locals."
+  },
+  "transformation": "Retain the unsigned 32-bit native subtraction result in one __u32 expression; remove the two volatile halfword round trips. Consumers read the same native zero-extended word. Existing proven guarded interval identity remains unchanged."
+}
