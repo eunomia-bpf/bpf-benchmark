@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "cases": 100000,
+  "checks": [
+    "exact numeric SP roundtrip",
+    "single input evaluation per invocation",
+    "changed environment retains initial snapshot",
+    "modular native stack coordinates",
+    "32-bit BPF stores and loads",
+    "one shared helper for both access directions"
+  ],
+  "functions": [
+    {
+      "name": "arm64_sim_numeric_sp_access",
+      "bytes": 112
+    },
+    {
+      "name": "snapshot",
+      "bytes": 104
+    }
+  ]
+}

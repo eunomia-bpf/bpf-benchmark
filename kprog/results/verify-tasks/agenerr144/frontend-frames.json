@@ -1,0 +1,122 @@
+[
+  {
+    "frame": 10,
+    "function": "(/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x1876ddd)"
+  },
+  {
+    "frame": 11,
+    "function": "(/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x1876cae)"
+  },
+  {
+    "frame": 12,
+    "function": "(/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x1876b2c)"
+  },
+  {
+    "frame": 13,
+    "function": "llvm::ValueEnumerator::ValueEnumerator(llvm::Module const&, bool)"
+  },
+  {
+    "frame": 14,
+    "function": "(/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x1853b0b)"
+  },
+  {
+    "frame": 15,
+    "function": "llvm::BitcodeWriter::writeModule(llvm::Module const&, bool, llvm::ModuleSummaryIndex const*, bool, std::array<unsigned int, 5ul>*)"
+  },
+  {
+    "frame": 16,
+    "function": "llvm::WriteBitcodeToFile(llvm::Module const&, llvm::raw_ostream&, bool, llvm::ModuleSummaryIndex const*, bool, std::array<unsigned int, 5ul>*)"
+  },
+  {
+    "frame": 17,
+    "function": "llvm::BitcodeWriterPass::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&)"
+  },
+  {
+    "frame": 18,
+    "function": "(/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x1c2a9d6)"
+  },
+  {
+    "frame": 19,
+    "function": "llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&)"
+  },
+  {
+    "frame": 20,
+    "function": "(/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x1c1f590)"
+  },
+  {
+    "frame": 21,
+    "function": "clang::EmitBackendOutput(clang::DiagnosticsEngine&, clang::HeaderSearchOptions const&, clang::CodeGenOptions const&, clang::TargetOptions const&, clang::LangOptions const&, llvm::StringRef, llvm::Module*, clang::BackendAction, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>, std::unique_ptr<llvm::raw_pwrite_stream, std::default_delete<llvm::raw_pwrite_stream>>, clang::BackendConsumer*)"
+  },
+  {
+    "frame": 22,
+    "function": "clang::BackendConsumer::HandleTranslationUnit(clang::ASTContext&)"
+  },
+  {
+    "frame": 23,
+    "function": "clang::ParseAST(clang::Sema&, bool, bool)"
+  },
+  {
+    "frame": 24,
+    "function": "clang::FrontendAction::Execute()"
+  },
+  {
+    "frame": 25,
+    "function": "clang::CompilerInstance::ExecuteAction(clang::FrontendAction&)"
+  },
+  {
+    "frame": 26,
+    "function": "clang::ExecuteCompilerInvocation(clang::CompilerInstance*)"
+  },
+  {
+    "frame": 27,
+    "function": "cc1_main(llvm::ArrayRef<char const*>, char const*, void*)"
+  },
+  {
+    "frame": 28,
+    "function": "(/usr/lib/llvm-18/bin/clang+0x11894)"
+  },
+  {
+    "frame": 29,
+    "function": "(/usr/lib/llvm-18/bin/../lib/libclang-cpp.so.18.1+0x2633972)"
+  },
+  {
+    "frame": 30,
+    "function": "llvm::CrashRecoveryContext::RunSafely(llvm::function_ref<void ()>)"
+  },
+  {
+    "frame": 31,
+    "function": "clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const"
+  },
+  {
+    "frame": 32,
+    "function": "clang::driver::Compilation::ExecuteCommand(clang::driver::Command const&, clang::driver::Command const*&, bool) const"
+  },
+  {
+    "frame": 33,
+    "function": "clang::driver::Compilation::ExecuteJobs(clang::driver::JobList const&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&, bool) const"
+  },
+  {
+    "frame": 34,
+    "function": "clang::driver::Driver::ExecuteCompilation(clang::driver::Compilation&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&)"
+  },
+  {
+    "frame": 35,
+    "function": "clang_main(int, char**, llvm::ToolContext const&)"
+  },
+  {
+    "frame": 36,
+    "function": "main"
+  },
+  {
+    "frame": 37,
+    "function": "(/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)"
+  },
+  {
+    "frame": 38,
+    "function": "__libc_start_main"
+  },
+  {
+    "frame": 39,
+    "function": "_start"
+  }
+]
