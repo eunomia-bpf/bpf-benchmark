@@ -1,0 +1,147 @@
+{
+  "source_commit": "48fdbf2649",
+  "B_sha256": "4485e751a3d16596117323d8a0da12f5c1f0224fbd6dff188571a08d7a8d9068",
+  "native_region": "0x1d00..0x1d3f",
+  "native_site": "0x1d30",
+  "candidate": "Drop redundant modulo-four reduction of the lane index after the existing exact RBX induction proof.",
+  "proof_source": "kprog/x86/micro-prog/x86_boolean_reduction.py:291 requires index_values[(pub.addr,X86_RBX)] == (0,4,8,12), and the next instruction is the unique add RBX,4.",
+  "old_expression": "((u32)RBX >> 2) & 3U",
+  "candidate_expression": "(u32)RBX >> 2",
+  "removed_B": {
+    "B": 21575,
+    "opcode": "0x54",
+    "immediate": 3
+  },
+  "intended_instruction_visits_removed": "one per visit to retained B21575; filled from full-run histogram",
+  "scope": "Only the already proved closed four-lane result lifetime; preserve all native iteration and scalar/map-value recovery.",
+  "publication_instructions": [
+    {
+      "B": 21573,
+      "opcode": "0xbc",
+      "dst": 2,
+      "src": 8,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 21574,
+      "opcode": "0x74",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "immediate": 2
+    },
+    {
+      "B": 21575,
+      "opcode": "0x54",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "immediate": 3
+    },
+    {
+      "B": 21576,
+      "opcode": "0xb4",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 1
+    },
+    {
+      "B": 21577,
+      "opcode": "0x6c",
+      "dst": 1,
+      "src": 2,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 21578,
+      "opcode": "0xa4",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": -1
+    },
+    {
+      "B": 21579,
+      "opcode": "0x61",
+      "dst": 3,
+      "src": 10,
+      "offset": -328,
+      "immediate": 0
+    },
+    {
+      "B": 21580,
+      "opcode": "0x5c",
+      "dst": 3,
+      "src": 1,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 21581,
+      "opcode": "0xbc",
+      "dst": 1,
+      "src": 4,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 21582,
+      "opcode": "0x54",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 255
+    },
+    {
+      "B": 21583,
+      "opcode": "0xbc",
+      "dst": 1,
+      "src": 1,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 21584,
+      "opcode": "0xbc",
+      "dst": 1,
+      "src": 1,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 21585,
+      "opcode": "0x6c",
+      "dst": 1,
+      "src": 2,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 21586,
+      "opcode": "0x4c",
+      "dst": 1,
+      "src": 3,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 21587,
+      "opcode": "0x57",
+      "dst": 1,
+      "src": 0,
+      "offset": 0,
+      "immediate": 15
+    },
+    {
+      "B": 21588,
+      "opcode": "0xb4",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    }
+  ]
+}
