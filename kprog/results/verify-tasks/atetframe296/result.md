@@ -10,8 +10,8 @@ Design basis: kprog/docs/design.md specifies a faithful ISA interpreter speciali
 Validation: the production-dispatch regression and exhaustive 32776 ordered-overlap cases check memory, registers and comparison operands. Focused restored-chain tests are in focused-tests-final.log. The 19 existing x86-specific shaping definitions are unchanged from the task base. Earlier test import failures and two generations stopped before B are preserved with their logs; neither generation was claimed or loaded.
 Retained predecessor: B at 9c027358b2 refused at the processing limit after 16777217 processed instructions; frame 472 B; most-visited observed loop B13429-B13443 / P0x1984-P0x1994, 180 visits. It was not loaded again.
 
-State: generation-in-progress; error: None.
-New B frame: {"instructions": null, "deepest_direct_access": null, "first_beyond_512": null, "native_counter_sites": null}.
+State: saved-and-dropped-pending-step; error: prepare.log exit 1.
+New B frame: {"instructions": 223929, "deepest_direct_access": -472, "first_beyond_512": null, "native_counter_sites": null}.
 Comparisons and claims: [].
 New verdicts: [].
 First refusal and loop mappings are retained in candidate-instruction-evidence.json and candidate-loop-evidence.json after collection. Verification-tool commit is named in candidate-comparisons.json.
@@ -20,9 +20,9 @@ Named counts before -> after:
 BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tetragon 0/1 -> 0/1; Tracee 0/0 -> 0/0.
 Application totals remain with the coordinator census. Candidate acceptance counts after landing.
 
-Exact next step: Read complete.json and the completion receipt after the detached generation/comparison/load pipeline finishes. It compares with retained B at 9c027358b2, claims the context, loads only a changed reserved B once in a 16 GiB Spark guest, indexes the verdict and records loop instruction evidence. It lands on named acceptance or saves and drops the worktree.
-Background PIDs: {"completion": "1369057", "generate": "1368351"}.
+Exact next step: Read completion-error.txt and frame-evidence.json, restore saved candidate 2dd8bc3f028f8affcc7f849010e90a53a7b0dc05 in a fresh task worktree, and address the recorded generation, frame or transfer fault. Existing verdicts and reservations remain in force.
+Background PIDs: {"completion": "1369057"}.
 Expected finish: generation normally completes within ten minutes of launch; a reserved Spark load follows within 5–15 minutes. Detached completion has a 25-minute deadline and writes /workspaces/kprog-raw/atetframe296/complete.json and updates this result.md.
 Raw output: /workspaces/kprog-raw/atetframe296.
 Worktree: /var/tmp/kprog-worktrees/kprog-atetframe296; completion lands or saves and drops it within its three-hour TTL.
-Blockers: named request has no landed acceptance.
+Blockers: prepare.log exit 1.
