@@ -1,0 +1,5 @@
+import KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseWord
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseWord.enter
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseWord.returned
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseWord.execute
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseWord.selected

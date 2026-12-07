@@ -1,0 +1,29 @@
+{
+  "source_commit": "49abd90267ed97ddd20b64abd3cecff06c8c86d9",
+  "proof_source_commit": "49abd90267ed97ddd20b64abd3cecff06c8c86d9",
+  "exit_code": 2,
+  "first_failure": {
+    "file": "KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseByteLoop.lean",
+    "line": 59,
+    "column": 99,
+    "diagnostic": "Application type mismatch in source-shape theorem: rfl does not establish the expected byte-loop body"
+  },
+  "other_byte_loop_diagnostic_lines": [
+    73,
+    121,
+    143,
+    150,
+    179
+  ],
+  "successful_targets": [
+    "X86RegisterWriteRspReleaseWord"
+  ],
+  "word_transition_counts": {
+    "enter": 2,
+    "returned": 3
+  },
+  "new_B_generations": 0,
+  "B_comparisons": 0,
+  "checker_loads": 0,
+  "running_jobs": []
+}

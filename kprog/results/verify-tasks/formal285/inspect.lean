@@ -1,0 +1,3 @@
+import KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseSelect
+set_option pp.universes false
+#print KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseSelect.wordArm
