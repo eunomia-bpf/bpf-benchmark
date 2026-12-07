@@ -1,0 +1,7 @@
+Keep paired stack-tag shifts immediate during arm64 lowering
+
+Design basis: kprog/docs/design.md describes a once-verified, faithful ISA interpreter specialized to the target program. Preserve architectural values, flags, stack bytes, and tag semantics while selecting packed tag nibbles using immediate target shifts.
+
+Restore the saved 7658dfaf67 arm64 dependency chain on current master. Isolate its allocation helpers behind the arm64 path so current x86 allocation definitions remain in place. The named post-BZEDvA predecessor stopped at B14783 / P0x1968 after 16777217 processed instructions with a 480-byte frame. Its retained log records 328 visits to the common region at P0x19b8; observed differing fields are recorded in the task evidence.
+
+Forty-one focused tests pass, covering packed tags across six capacities, all 256 saved-tag normalizations, frame reconstruction, and target immediate-shift emission.
