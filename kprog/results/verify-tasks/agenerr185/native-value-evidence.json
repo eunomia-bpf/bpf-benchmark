@@ -1,0 +1,169 @@
+{
+  "reference_commit": "9674a6d70a380a33d7fcba27d1588723a920f3e0",
+  "head": {
+    "B": 41164,
+    "P": "0x3c8c",
+    "call_records": 98
+  },
+  "differing_values": {
+    "R8": {
+      "forms": [
+        "scalar()",
+        "scalar(smin=0x8000000000000008,smax=7)",
+        "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+      ],
+      "native_source": "X16 copy index, X17 successor computed by ADD X17,X16,#1; register also reused for address intermediates",
+      "changed_lowering": "native successor remains __u64 from ADD through both native exits"
+    },
+    "fp-360": {
+      "forms": [
+        "0",
+        "scalar()",
+        "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+      ],
+      "native_source": "W18 copied byte, read-fault result, and memory helper scratch sharing a spill slot",
+      "stores": [
+        41188,
+        41191,
+        41219,
+        41261
+      ]
+    },
+    "R0": {
+      "forms": [
+        "rdonly_mem(sz=4)",
+        "scalar()"
+      ],
+      "native_source": "generated iterator-next helper return; no native register"
+    },
+    "fp-8": {
+      "forms": [
+        "iter_num(state=active,depth=1)",
+        "iter_num(state=active,depth=2)"
+      ],
+      "native_source": "generated iterator object; no native register"
+    }
+  },
+  "instruction_locations": {
+    "41164": {
+      "B": 41164,
+      "section": "kprobe/trusted",
+      "line": 51858,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3c8c",
+      "context": [
+        "            goto arm64_l_3ce8;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    },
+    "41188": {
+      "B": 41188,
+      "section": "kprobe/trusted",
+      "line": 51869,
+      "text": "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3c8c",
+      "context": [
+        "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {",
+        "#endif",
+        "#ifdef ARM64_SIM_L_DEFAULT_READ_FAULT",
+        "            __u8 __a64_copy_byte;",
+        "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "            __u32 __a64_copy_next = (__u32)ARM64_SIM_L_READ_REG(ARM64_X16) + 1U;",
+        "            if (!__a64_copy_byte) {"
+      ]
+    },
+    "41191": {
+      "B": 41191,
+      "section": "kprobe/trusted",
+      "line": 51869,
+      "text": "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3c8c",
+      "context": [
+        "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {",
+        "#endif",
+        "#ifdef ARM64_SIM_L_DEFAULT_READ_FAULT",
+        "            __u8 __a64_copy_byte;",
+        "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "            __u32 __a64_copy_next = (__u32)ARM64_SIM_L_READ_REG(ARM64_X16) + 1U;",
+        "            if (!__a64_copy_byte) {"
+      ]
+    },
+    "41219": {
+      "B": 41219,
+      "section": "kprobe/trusted",
+      "line": 51869,
+      "text": "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3c8c",
+      "context": [
+        "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {",
+        "#endif",
+        "#ifdef ARM64_SIM_L_DEFAULT_READ_FAULT",
+        "            __u8 __a64_copy_byte;",
+        "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "            __u32 __a64_copy_next = (__u32)ARM64_SIM_L_READ_REG(ARM64_X16) + 1U;",
+        "            if (!__a64_copy_byte) {"
+      ]
+    },
+    "41253": {
+      "B": 41253,
+      "section": "kprobe/trusted",
+      "line": 51869,
+      "text": "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3c8c",
+      "context": [
+        "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {",
+        "#endif",
+        "#ifdef ARM64_SIM_L_DEFAULT_READ_FAULT",
+        "            __u8 __a64_copy_byte;",
+        "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "            __u32 __a64_copy_next = (__u32)ARM64_SIM_L_READ_REG(ARM64_X16) + 1U;",
+        "            if (!__a64_copy_byte) {"
+      ]
+    },
+    "41261": {
+      "B": 41261,
+      "section": "kprobe/trusted",
+      "line": 51869,
+      "text": "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3c8c",
+      "context": [
+        "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {",
+        "#endif",
+        "#ifdef ARM64_SIM_L_DEFAULT_READ_FAULT",
+        "            __u8 __a64_copy_byte;",
+        "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "            __u32 __a64_copy_next = (__u32)ARM64_SIM_L_READ_REG(ARM64_X16) + 1U;",
+        "            if (!__a64_copy_byte) {"
+      ]
+    },
+    "41269": {
+      "B": 41269,
+      "section": "kprobe/trusted",
+      "line": 51878,
+      "text": "            if (__a64_copy_next == __a64_copy_bound) {",
+      "P": null,
+      "native_label": "arm64_l_3c8c",
+      "context": [
+        "                ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X18, __a64_copy_byte, ARM64_WIDTH_32);",
+        "                ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, ARM64_X18, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);",
+        "                goto arm64_l_3cac;",
+        "            }",
+        "            if (__a64_copy_next == __a64_copy_bound) {",
+        "                ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, __a64_copy_next, ARM64_WIDTH_64);",
+        "                ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X17, __a64_copy_next, ARM64_WIDTH_64);"
+      ]
+    }
+  },
+  "design": "I is a faithful 1:1 translation of native semantics without additional checks."
+}
