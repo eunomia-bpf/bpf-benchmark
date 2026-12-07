@@ -1,0 +1,282 @@
+{
+  "baseline_commit": "65423c034d119f18e73ee6a6ca81bcd7c1cff5fa",
+  "proof_source_commit": "3317045fb0754f23db5e5d6185f0afc1638a9c37",
+  "modules": [
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86LogicFlagStores.lean",
+      "declarations_before": 27,
+      "declarations_after": 27,
+      "declaration_names_unchanged": true,
+      "changes": [
+        {
+          "declaration": "cf_source",
+          "old_statement": "theorem cf_source : cf = storeStmt X86_program_profile_bpf._t'204\n    X86_program_profile_bpf._cf (.Econst_int (0#32) CC.tint)",
+          "new_statement": "theorem cf_source : cf = storeStmt X86_program_profile_bpf._t'196\n    X86_program_profile_bpf._cf (.Econst_int (0#32) CC.tint)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "of_source",
+          "old_statement": "theorem of_source : ofStmt = storeStmt X86_program_profile_bpf._t'201\n    X86_program_profile_bpf._of (.Econst_int (0#32) CC.tint)",
+          "new_statement": "theorem of_source : ofStmt = storeStmt X86_program_profile_bpf._t'193\n    X86_program_profile_bpf._of (.Econst_int (0#32) CC.tint)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "cf_internal",
+          "old_statement": "theorem cf_internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (bindingBlock cfBlock : CC.Block) (offset : CC.Integers.Ptrofs)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (pointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr cfBlock offset))\n    (stored : CC.Mem.store .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned offset)\n      (.Vint (0#32)) = some after) :\n    InternalRun ge 4 (.State function cf k e le m)\n      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'204 (.Vptr cfBlock offset)) after)",
+          "new_statement": "theorem cf_internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (bindingBlock cfBlock : CC.Block) (offset : CC.Integers.Ptrofs)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (pointer : CC.Mem.load CC.Mptr m bindingBlock 80 = some (.Vptr cfBlock offset))\n    (stored : CC.Mem.store .Mint8unsigned m cfBlock (CC.Integers.Ptrofs.unsigned offset)\n      (.Vint (0#32)) = some after) :\n    InternalRun ge 4 (.State function cf k e le m)\n      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'196 (.Vptr cfBlock offset)) after)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "of_internal",
+          "old_statement": "theorem of_internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (bindingBlock ofBlock : CC.Block) (offset : CC.Integers.Ptrofs)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (pointer : CC.Mem.load CC.Mptr m bindingBlock 104 = some (.Vptr ofBlock offset))\n    (stored : CC.Mem.store .Mint8unsigned m ofBlock (CC.Integers.Ptrofs.unsigned offset)\n      (.Vint (0#32)) = some after) :\n    InternalRun ge 4 (.State function ofStmt k e le m)\n      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'201 (.Vptr ofBlock offset)) after)",
+          "new_statement": "theorem of_internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (bindingBlock ofBlock : CC.Block) (offset : CC.Integers.Ptrofs)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (pointer : CC.Mem.load CC.Mptr m bindingBlock 104 = some (.Vptr ofBlock offset))\n    (stored : CC.Mem.store .Mint8unsigned m ofBlock (CC.Integers.Ptrofs.unsigned offset)\n      (.Vint (0#32)) = some after) :\n    InternalRun ge 4 (.State function ofStmt k e le m)\n      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'193 (.Vptr ofBlock offset)) after)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "zf_source",
+          "old_statement": "theorem zf_source : zf = storeStmt X86_program_profile_bpf._t'203\n    X86_program_profile_bpf._zf zfExpr",
+          "new_statement": "theorem zf_source : zf = storeStmt X86_program_profile_bpf._t'195\n    X86_program_profile_bpf._zf zfExpr",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "parity_source",
+          "old_statement": "theorem parity_source : parity = storeStmt X86_program_profile_bpf._t'200\n    X86_program_profile_bpf._pf parityExpr",
+          "new_statement": "theorem parity_source : parity = storeStmt X86_program_profile_bpf._t'192\n    X86_program_profile_bpf._pf parityExpr",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "zf_internal",
+          "old_statement": "theorem zf_internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (bindingBlock zfBlock : CC.Block) (offset : CC.Integers.Ptrofs)\n    (value : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (word : le.get X86_program_profile_bpf.___x86_fl_value = some (.Vlong value))\n    (pointer : CC.Mem.load CC.Mptr m bindingBlock 88 = some (.Vptr zfBlock offset))\n    (stored : CC.Mem.store .Mint8unsigned m zfBlock (CC.Integers.Ptrofs.unsigned offset)\n      (X86ShiftFlagZF.bit value) = some after) :\n    InternalRun ge 4 (.State function zf k e le m)\n      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'203 (.Vptr zfBlock offset)) after)",
+          "new_statement": "theorem zf_internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (bindingBlock zfBlock : CC.Block) (offset : CC.Integers.Ptrofs)\n    (value : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (word : le.get X86_program_profile_bpf.___x86_fl_value = some (.Vlong value))\n    (pointer : CC.Mem.load CC.Mptr m bindingBlock 88 = some (.Vptr zfBlock offset))\n    (stored : CC.Mem.store .Mint8unsigned m zfBlock (CC.Integers.Ptrofs.unsigned offset)\n      (X86ShiftFlagZF.bit value) = some after) :\n    InternalRun ge 4 (.State function zf k e le m)\n      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'195 (.Vptr zfBlock offset)) after)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "parity_internal",
+          "old_statement": "theorem parity_internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (bindingBlock pfBlock : CC.Block) (offset : CC.Integers.Ptrofs)\n    (value : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (word : le.get X86_program_profile_bpf.___x86_fl_value = some (.Vlong value))\n    (pointer : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr pfBlock offset))\n    (stored : CC.Mem.store .Mint8unsigned m pfBlock (CC.Integers.Ptrofs.unsigned offset)\n      (X86ShiftFlagPF.bit value) = some after) :\n    InternalRun ge 4 (.State function parity k e le m)\n      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'200 (.Vptr pfBlock offset)) after)",
+          "new_statement": "theorem parity_internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (bindingBlock pfBlock : CC.Block) (offset : CC.Integers.Ptrofs)\n    (value : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (word : le.get X86_program_profile_bpf.___x86_fl_value = some (.Vlong value))\n    (pointer : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr pfBlock offset))\n    (stored : CC.Mem.store .Mint8unsigned m pfBlock (CC.Integers.Ptrofs.unsigned offset)\n      (X86ShiftFlagPF.bit value) = some after) :\n    InternalRun ge 4 (.State function parity k e le m)\n      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'192 (.Vptr pfBlock offset)) after)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "sf_source",
+          "old_statement": "theorem sf_source : sf = storeStmt X86_program_profile_bpf._t'202\n    X86_program_profile_bpf._sf sfExpr",
+          "new_statement": "theorem sf_source : sf = storeStmt X86_program_profile_bpf._t'194\n    X86_program_profile_bpf._sf sfExpr",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "sf_internal",
+          "old_statement": "theorem sf_internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (bindingBlock sfBlock : CC.Block) (offset : CC.Integers.Ptrofs)\n    (value : BitVec 64) (size : X86.Size)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (word : le.get X86_program_profile_bpf.___x86_fl_value = some (.Vlong value))\n    (bitsRead : le.get X86_program_profile_bpf.___x86_fl_bits =\n      some (.Vint (BitVec.ofNat 32 size.bits)))\n    (pointer : CC.Mem.load CC.Mptr m bindingBlock 96 = some (.Vptr sfBlock offset))\n    (stored : CC.Mem.store .Mint8unsigned m sfBlock (CC.Integers.Ptrofs.unsigned offset)\n      (signByte value size) = some after) :\n    InternalRun ge 4 (.State function sf k e le m)\n      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'202 (.Vptr sfBlock offset)) after)",
+          "new_statement": "theorem sf_internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (bindingBlock sfBlock : CC.Block) (offset : CC.Integers.Ptrofs)\n    (value : BitVec 64) (size : X86.Size)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (word : le.get X86_program_profile_bpf.___x86_fl_value = some (.Vlong value))\n    (bitsRead : le.get X86_program_profile_bpf.___x86_fl_bits =\n      some (.Vint (BitVec.ofNat 32 size.bits)))\n    (pointer : CC.Mem.load CC.Mptr m bindingBlock 96 = some (.Vptr sfBlock offset))\n    (stored : CC.Mem.store .Mint8unsigned m sfBlock (CC.Integers.Ptrofs.unsigned offset)\n      (signByte value size) = some after) :\n    InternalRun ge 4 (.State function sf k e le m)\n      (.State function .Sskip k e (le.set X86_program_profile_bpf._t'194 (.Vptr sfBlock offset)) after)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        }
+      ],
+      "non_alignment_statement_changes": [],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "c8384049048ce837a0739fd18467315be3772220408d74183f0f3c3a6db5dee2",
+      "source_sha256_after": "eba00b1560b9efd05f9b376d4c3c9e21d13208a8ffd4a5beee42de018dffc35b"
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86ShiftWriteback.lean",
+      "declarations_before": 200,
+      "declarations_after": 200,
+      "declaration_names_unchanged": true,
+      "changes": [
+        {
+          "declaration": "load_temps",
+          "old_statement": "theorem load_temps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs)\n    (value : CC.Val) :\n    (loadTemps le block offset value).get X86_program_profile_bpf._t'168 =\n      some (.Vptr block offset) \u2227\n    (loadTemps le block offset value).get X86_program_profile_bpf._t'169 = some value \u2227\n    (loadTemps le block offset value).get X86_program_profile_bpf.___x86_write_old_sp__5 = some value \u2227\n    \u2200 id, id \u2260 X86_program_profile_bpf._t'168 \u2192 id \u2260 X86_program_profile_bpf._t'169 \u2192\n      id \u2260 X86_program_profile_bpf.___x86_write_old_sp__5 \u2192\n      (loadTemps le block offset value).get id = le.get id",
+          "new_statement": "theorem load_temps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs)\n    (value : CC.Val) :\n    (loadTemps le block offset value).get X86_program_profile_bpf._t'166 =\n      some (.Vptr block offset) \u2227\n    (loadTemps le block offset value).get X86_program_profile_bpf._t'167 = some value \u2227\n    (loadTemps le block offset value).get X86_program_profile_bpf.___x86_write_old_sp__5 = some value \u2227\n    \u2200 id, id \u2260 X86_program_profile_bpf._t'166 \u2192 id \u2260 X86_program_profile_bpf._t'167 \u2192\n      id \u2260 X86_program_profile_bpf.___x86_write_old_sp__5 \u2192\n      (loadTemps le block offset value).get id = le.get id",
+          "old_temporary_exclusions": [
+            "_t'168",
+            "_t'169",
+            "___x86_write_old_sp__5"
+          ],
+          "new_temporary_exclusions": [
+            "_t'166",
+            "_t'167",
+            "___x86_write_old_sp__5"
+          ]
+        },
+        {
+          "declaration": "cell_read",
+          "old_statement": "theorem cell_read (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (gprLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr =\n      some X86RegisterLayout.gprRecord)\n    (cellLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr_cell =\n      some X86RegisterLayout.cellRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem)\n    (bindingBlock cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs) (index : Fin 16) (value : CC.Val)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (cells : CC.Mem.load CC.Mptr m bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))\n    (current : CC.Mem.load CC.Mptr m cellsBlock\n      (CC.Integers.Ptrofs.unsigned (cellsOffset + CC.Integers.Ptrofs.repr (16 * (index.val : Int)))) = some value)\n    (word : CC.Cop.semCast value (CC.tptr CC.tvoid) (CC.tptr CC.tvoid) m = some value)\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((registerByte index).setWidth 32))) :\n    InternalRun ge 7\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_104 k e le m)\n      (.State function .Sskip k e (cellReadTemps le cellsBlock cellsOffset value) m)",
+          "new_statement": "theorem cell_read (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (gprLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr =\n      some X86RegisterLayout.gprRecord)\n    (cellLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr_cell =\n      some X86RegisterLayout.cellRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem)\n    (bindingBlock cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs) (index : Fin 16) (value : CC.Val)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (cells : CC.Mem.load CC.Mptr m bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))\n    (current : CC.Mem.load CC.Mptr m cellsBlock\n      (CC.Integers.Ptrofs.unsigned (cellsOffset + CC.Integers.Ptrofs.repr (16 * (index.val : Int)))) = some value)\n    (word : CC.Cop.semCast value (CC.tptr CC.tvoid) (CC.tptr CC.tvoid) m = some value)\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((registerByte index).setWidth 32))) :\n    InternalRun ge 7\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 k e le m)\n      (.State function .Sskip k e (cellReadTemps le cellsBlock cellsOffset value) m)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "cell_read_temps",
+          "old_statement": "theorem cell_read_temps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs)\n    (value : CC.Val) :\n    (cellReadTemps le block offset value).get X86_program_profile_bpf._t'166 =\n      some (.Vptr block offset) \u2227\n    (cellReadTemps le block offset value).get X86_program_profile_bpf._t'167 = some value \u2227\n    (cellReadTemps le block offset value).get X86_program_profile_bpf._t'106 = some value \u2227\n    \u2200 id, id \u2260 X86_program_profile_bpf._t'166 \u2192 id \u2260 X86_program_profile_bpf._t'167 \u2192\n      id \u2260 X86_program_profile_bpf._t'106 \u2192\n      (cellReadTemps le block offset value).get id = le.get id",
+          "new_statement": "theorem cell_read_temps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs)\n    (value : CC.Val) :\n    (cellReadTemps le block offset value).get X86_program_profile_bpf._t'164 =\n      some (.Vptr block offset) \u2227\n    (cellReadTemps le block offset value).get X86_program_profile_bpf._t'165 = some value \u2227\n    (cellReadTemps le block offset value).get X86_program_profile_bpf._t'106 = some value \u2227\n    \u2200 id, id \u2260 X86_program_profile_bpf._t'164 \u2192 id \u2260 X86_program_profile_bpf._t'165 \u2192\n      id \u2260 X86_program_profile_bpf._t'106 \u2192\n      (cellReadTemps le block offset value).get id = le.get id",
+          "old_temporary_exclusions": [
+            "_t'166",
+            "_t'167",
+            "_t'106"
+          ],
+          "new_temporary_exclusions": [
+            "_t'164",
+            "_t'165",
+            "_t'106"
+          ]
+        },
+        {
+          "declaration": "cell_choice_source",
+          "old_statement": "private theorem cell_choice_source : cellChoice =\n    .Sifthenelse cellTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_104\n      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_105",
+          "new_statement": "private theorem cell_choice_source : cellChoice =\n    .Sifthenelse cellTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114\n      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "cell_select",
+          "old_statement": "theorem cell_select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) (index : Fin 16)\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((registerByte index).setWidth 32))) :\n    InternalRun ge 3 (.State function cellWriter k e le m)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_104\n        (.Kseq cellInitialize (.Kseq tagWriter k)) e le m)",
+          "new_statement": "theorem cell_select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) (index : Fin 16)\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((registerByte index).setWidth 32))) :\n    InternalRun ge 3 (.State function cellWriter k e le m)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114\n        (.Kseq cellInitialize (.Kseq tagWriter k)) e le m)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "tag_body_source",
+          "old_statement": "private theorem tag_body_source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107 =\n    .Ssequence (.Sifthenelse tagTest tagValid tagInvalid) tagAssignment",
+          "new_statement": "private theorem tag_body_source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_117 =\n    .Ssequence (.Sifthenelse tagTest tagValid tagInvalid) tagAssignment",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "tag_enter",
+          "old_statement": "theorem tag_enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) (index : Fin 16)\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((registerByte index).setWidth 32))) :\n    InternalRun ge 5 (.State function tagWriter k e le m)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107\n        (tagCont k) e (tagRegTemps le index) m)",
+          "new_statement": "theorem tag_enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) (index : Fin 16)\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((registerByte index).setWidth 32))) :\n    InternalRun ge 5 (.State function tagWriter k e le m)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_117\n        (tagCont k) e (tagRegTemps le index) m)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "tag_body",
+          "old_statement": "theorem tag_body (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (gprLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr =\n      some X86RegisterLayout.gprRecord)\n    (cellLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr_cell =\n      some X86RegisterLayout.cellRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem)\n    (bindingBlock cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs) (index : Fin 16) (tag : BitVec 8)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (cells : CC.Mem.load CC.Mptr m bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))\n\n    (current : CC.Mem.load .Mint8unsigned m cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8)) =\n        some (.Vint (tag.setWidth 32)))\n    (indexValue : le.get X86_program_profile_bpf.___x86_tag_reg__2 =\n      some (.Vlong (BitVec.ofNat 64 index.val))) :\n    InternalRun ge 11\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_107 k e le m)\n      (.State function .Sskip k e (tagReadTemps le cellsBlock cellsOffset tag) m)",
+          "new_statement": "theorem tag_body (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (gprLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr =\n      some X86RegisterLayout.gprRecord)\n    (cellLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr_cell =\n      some X86RegisterLayout.cellRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem)\n    (bindingBlock cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs) (index : Fin 16) (tag : BitVec 8)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (cells : CC.Mem.load CC.Mptr m bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))\n\n    (current : CC.Mem.load .Mint8unsigned m cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((cellsOffset + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8)) =\n        some (.Vint (tag.setWidth 32)))\n    (indexValue : le.get X86_program_profile_bpf.___x86_tag_reg__2 =\n      some (.Vlong (BitVec.ofNat 64 index.val))) :\n    InternalRun ge 11\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_117 k e le m)\n      (.State function .Sskip k e (tagReadTemps le cellsBlock cellsOffset tag) m)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "tag_temps",
+          "old_statement": "theorem tag_temps (le : CC.TempEnv) (index : Fin 16) (block : CC.Block)\n    (offset : CC.Integers.Ptrofs) (tag : BitVec 8) :\n    (tagTemps le index block offset tag).get X86_program_profile_bpf.___x86_tag_reg__2 =\n      some (.Vlong (BitVec.ofNat 64 index.val)) \u2227\n    (tagTemps le index block offset tag).get X86_program_profile_bpf._t'164 =\n      some (.Vptr block offset) \u2227\n    (tagTemps le index block offset tag).get X86_program_profile_bpf._t'165 =\n      some (.Vint (tag.setWidth 32)) \u2227\n    (tagTemps le index block offset tag).get X86_program_profile_bpf._t'107 =\n      some (.Vint (tag.setWidth 32)) \u2227\n    (tagTemps le index block offset tag).get X86_program_profile_bpf.___x86_wr_cell_tag__2 =\n      some (.Vint (tag.setWidth 32)) \u2227\n    \u2200 id, id \u2260 X86_program_profile_bpf.___x86_tag_reg__2 \u2192\n      id \u2260 X86_program_profile_bpf._t'164 \u2192 id \u2260 X86_program_profile_bpf._t'165 \u2192\n      id \u2260 X86_program_profile_bpf._t'107 \u2192 id \u2260 X86_program_profile_bpf.___x86_wr_cell_tag__2 \u2192\n      (tagTemps le index block offset tag).get id = le.get id",
+          "new_statement": "theorem tag_temps (le : CC.TempEnv) (index : Fin 16) (block : CC.Block)\n    (offset : CC.Integers.Ptrofs) (tag : BitVec 8) :\n    (tagTemps le index block offset tag).get X86_program_profile_bpf.___x86_tag_reg__2 =\n      some (.Vlong (BitVec.ofNat 64 index.val)) \u2227\n    (tagTemps le index block offset tag).get X86_program_profile_bpf._t'162 =\n      some (.Vptr block offset) \u2227\n    (tagTemps le index block offset tag).get X86_program_profile_bpf._t'163 =\n      some (.Vint (tag.setWidth 32)) \u2227\n    (tagTemps le index block offset tag).get X86_program_profile_bpf._t'107 =\n      some (.Vint (tag.setWidth 32)) \u2227\n    (tagTemps le index block offset tag).get X86_program_profile_bpf.___x86_wr_cell_tag__2 =\n      some (.Vint (tag.setWidth 32)) \u2227\n    \u2200 id, id \u2260 X86_program_profile_bpf.___x86_tag_reg__2 \u2192\n      id \u2260 X86_program_profile_bpf._t'162 \u2192 id \u2260 X86_program_profile_bpf._t'163 \u2192\n      id \u2260 X86_program_profile_bpf._t'107 \u2192 id \u2260 X86_program_profile_bpf.___x86_wr_cell_tag__2 \u2192\n      (tagTemps le index block offset tag).get id = le.get id",
+          "old_temporary_exclusions": [
+            "___x86_tag_reg__2",
+            "_t'164",
+            "_t'165",
+            "_t'107",
+            "___x86_wr_cell_tag__2"
+          ],
+          "new_temporary_exclusions": [
+            "___x86_tag_reg__2",
+            "_t'162",
+            "_t'163",
+            "_t'107",
+            "___x86_wr_cell_tag__2"
+          ]
+        },
+        {
+          "declaration": "width_dispatch_source",
+          "old_statement": "theorem width_dispatch_source : widthDispatch =\n    .Ssequence (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108\n      widthBranch) storageTail",
+          "new_statement": "theorem width_dispatch_source : widthDispatch =\n    .Ssequence (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_118\n      widthBranch) storageTail",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "width_classify",
+          "old_statement": "theorem width_classify (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) (size : X86.Size)\n    (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =\n      some (X86ShiftLeft.argument size)) :\n    InternalRun ge (classifyLength size)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_108 k e le m)\n      (.State function .Sskip k e (classTemps le size) m)",
+          "new_statement": "theorem width_classify (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) (size : X86.Size)\n    (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =\n      some (X86ShiftLeft.argument size)) :\n    InternalRun ge (classifyLength size)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_118 k e le m)\n      (.State function .Sskip k e (classTemps le size) m)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "byte_source",
+          "old_statement": "theorem byte_source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 =\n    .Ssequence bytePrelude (.Sloop (.Ssequence byteLane (.Ssequence byteChoice byteTag)) .Sbreak)",
+          "new_statement": "theorem byte_source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_119 =\n    .Ssequence bytePrelude (.Sloop (.Ssequence byteLane (.Ssequence byteChoice byteTag)) .Sbreak)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "byte_enter",
+          "old_statement": "theorem byte_enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) (dst : BitVec 8) (next : BitVec 64)\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (dst.setWidth 32)))\n    (ordinary : dst.setWidth 32 \u2260 (4#32))\n    (tag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 = some (.Vint (0#32)))\n    (value : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong next)) :\n    InternalRun ge 10\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 k e le m)\n      (.State function byteScalar (.Kseq byteTag (byteCont k)) e (byteLaneTemps le next) m)",
+          "new_statement": "theorem byte_enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) (dst : BitVec 8) (next : BitVec 64)\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (dst.setWidth 32)))\n    (ordinary : dst.setWidth 32 \u2260 (4#32))\n    (tag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 = some (.Vint (0#32)))\n    (value : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong next)) :\n    InternalRun ge 10\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_119 k e le m)\n      (.State function byteScalar (.Kseq byteTag (byteCont k)) e (byteLaneTemps le next) m)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "byte_internal",
+          "old_statement": "theorem byte_internal (ge : CC.CGenv)\n    (gprLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr =\n      some X86RegisterLayout.gprRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (localBlock : CC.Block) (dst shift : BitVec 8) (next : BitVec 64)\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (dst.setWidth 32)))\n    (ordinary : dst.setWidth 32 \u2260 (4#32))\n    (tag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 = some (.Vint (0#32)))\n    (value : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong next))\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (observedShift : le.get X86_program_profile_bpf.___x86_wr_shift__2 =\n      some (.Vint (shift.setWidth 32)))\n    (stored : CC.Mem.store .Mint8unsigned m localBlock\n      (CC.Integers.Ptrofs.unsigned (byteOffset shift)) (.Vint (byteValue next)) = some after) :\n    InternalRun ge 16\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 k e le m)\n      (.State function .Sskip k e (byteTemps le next) after)",
+          "new_statement": "theorem byte_internal (ge : CC.CGenv)\n    (gprLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr =\n      some X86RegisterLayout.gprRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (localBlock : CC.Block) (dst shift : BitVec 8) (next : BitVec 64)\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (dst.setWidth 32)))\n    (ordinary : dst.setWidth 32 \u2260 (4#32))\n    (tag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 = some (.Vint (0#32)))\n    (value : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong next))\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (observedShift : le.get X86_program_profile_bpf.___x86_wr_shift__2 =\n      some (.Vint (shift.setWidth 32)))\n    (stored : CC.Mem.store .Mint8unsigned m localBlock\n      (CC.Integers.Ptrofs.unsigned (byteOffset shift)) (.Vint (byteValue next)) = some after) :\n    InternalRun ge 16\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_119 k e le m)\n      (.State function .Sskip k e (byteTemps le next) after)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "storage_tail_source",
+          "old_statement": "theorem storage_tail_source : storageTail =\n    .Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111\n      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116",
+          "new_statement": "theorem storage_tail_source : storageTail =\n    .Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_121\n      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_123",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "storage_enter",
+          "old_statement": "theorem storage_enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) (dst : BitVec 8)\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (dst.setWidth 32)))\n    (ordinary : dst.setWidth 32 \u2260 (4#32)) :\n    InternalRun ge 4 (.State function .Sskip (.Kseq storageTail k) e le m)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 k e le m)",
+          "new_statement": "theorem storage_enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) (dst : BitVec 8)\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (dst.setWidth 32)))\n    (ordinary : dst.setWidth 32 \u2260 (4#32)) :\n    InternalRun ge 4 (.State function .Sskip (.Kseq storageTail k) e le m)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_123 k e le m)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "table_source",
+          "old_statement": "theorem table_source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 =\n    .Ssequence tablePtr (.Ssequence tableTag\n      (.Ssequence (.Sloop (.Ssequence tableIndex tableChoice) .Sbreak) tableRelease))",
+          "new_statement": "theorem table_source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_123 =\n    .Ssequence tablePtr (.Ssequence tableTag\n      (.Ssequence (.Sloop (.Ssequence tableIndex tableChoice) .Sbreak) tableRelease))",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "table_prepare",
+          "old_statement": "theorem table_prepare (ge : CC.CGenv)\n    (gprLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr =\n      some X86RegisterLayout.gprRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m : CC.Mem) (localBlock : CC.Block) (value : CC.Val) (tag : BitVec 8)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (current : CC.Mem.load CC.Mptr m localBlock 0 = some value)\n    (observedTag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 =\n      some (.Vint (tag.setWidth 32))) :\n    InternalRun ge 7\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 k e le m)\n      (.State function (.Sloop tableBody .Sbreak) (.Kseq tableRelease k) e\n        (tableLoadTemps le value tag) m)",
+          "new_statement": "theorem table_prepare (ge : CC.CGenv)\n    (gprLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr =\n      some X86RegisterLayout.gprRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m : CC.Mem) (localBlock : CC.Block) (value : CC.Val) (tag : BitVec 8)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (current : CC.Mem.load CC.Mptr m localBlock 0 = some value)\n    (observedTag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 =\n      some (.Vint (tag.setWidth 32))) :\n    InternalRun ge 7\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_123 k e le m)\n      (.State function (.Sloop tableBody .Sbreak) (.Kseq tableRelease k) e\n        (tableLoadTemps le value tag) m)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "table_internal",
+          "old_statement": "theorem table_internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (gprLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr =\n      some X86RegisterLayout.gprRecord)\n    (cellLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr_cell =\n      some X86RegisterLayout.cellRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m middle final : CC.Mem) (localBlock bindingBlock cellsBlock : CC.Block)\n    (cellsOffset : CC.Integers.Ptrofs) (index : Fin 16) (value : CC.Val) (tag : BitVec 8)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (current : CC.Mem.load CC.Mptr m localBlock 0 = some value)\n    (observedTag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 =\n      some (.Vint (tag.setWidth 32)))\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((registerByte index).setWidth 32)))\n    (ordinary : (registerByte index).setWidth 32 \u2260 (4#32))\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (cells : CC.Mem.load CC.Mptr m bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))\n    (word : CC.Cop.semCast value (CC.tptr CC.tvoid) (CC.tptr CC.tvoid) m = some value)\n    (bindingSeparate : bindingBlock \u2260 cellsBlock)\n    (wordStored : CC.Mem.store CC.Mptr m cellsBlock\n      (CC.Integers.Ptrofs.unsigned (cellsOffset +\n        CC.Integers.Ptrofs.repr (16 * (index.val : Int)))) value = some middle)\n    (tagStored : CC.Mem.store .Mint8unsigned middle cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((cellsOffset +\n        CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8))\n      (.Vint (tag.setWidth 32)) = some final) :\n    InternalRun ge 29\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 k e le m)\n      (.State function .Sskip k e (tableTemps le value tag index cellsBlock cellsOffset) final)",
+          "new_statement": "theorem table_internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (gprLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr =\n      some X86RegisterLayout.gprRecord)\n    (cellLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr_cell =\n      some X86RegisterLayout.cellRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m middle final : CC.Mem) (localBlock bindingBlock cellsBlock : CC.Block)\n    (cellsOffset : CC.Integers.Ptrofs) (index : Fin 16) (value : CC.Val) (tag : BitVec 8)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (current : CC.Mem.load CC.Mptr m localBlock 0 = some value)\n    (observedTag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 =\n      some (.Vint (tag.setWidth 32)))\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((registerByte index).setWidth 32)))\n    (ordinary : (registerByte index).setWidth 32 \u2260 (4#32))\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (cells : CC.Mem.load CC.Mptr m bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))\n    (word : CC.Cop.semCast value (CC.tptr CC.tvoid) (CC.tptr CC.tvoid) m = some value)\n    (bindingSeparate : bindingBlock \u2260 cellsBlock)\n    (wordStored : CC.Mem.store CC.Mptr m cellsBlock\n      (CC.Integers.Ptrofs.unsigned (cellsOffset +\n        CC.Integers.Ptrofs.repr (16 * (index.val : Int)))) value = some middle)\n    (tagStored : CC.Mem.store .Mint8unsigned middle cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((cellsOffset +\n        CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8))\n      (.Vint (tag.setWidth 32)) = some final) :\n    InternalRun ge 29\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_123 k e le m)\n      (.State function .Sskip k e (tableTemps le value tag index cellsBlock cellsOffset) final)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "table_temps",
+          "old_statement": "theorem table_temps (le : CC.TempEnv) (value : CC.Val) (tag : BitVec 8) (index : Fin 16)\n    (block : CC.Block) (offset : CC.Integers.Ptrofs) :\n    (tableTemps le value tag index block offset).get X86_program_profile_bpf.___x86_wr_next_ptr__5 =\n      some value \u2227\n    (tableTemps le value tag index block offset).get X86_program_profile_bpf.___x86_wr_next_tag__5 =\n      some (.Vint (tag.setWidth 32)) \u2227\n    (tableTemps le value tag index block offset).get X86_program_profile_bpf.___x86_store_reg__5 =\n      some (.Vlong (BitVec.ofNat 64 index.val)) \u2227\n    (tableTemps le value tag index block offset).get X86_program_profile_bpf._t'146 =\n      some (.Vptr block offset) \u2227\n    (tableTemps le value tag index block offset).get X86_program_profile_bpf._t'145 =\n      some (.Vptr block offset) \u2227\n    \u2200 id, id \u2260 X86_program_profile_bpf.___x86_wr_next_ptr__5 \u2192\n      id \u2260 X86_program_profile_bpf.___x86_wr_next_tag__5 \u2192\n      id \u2260 X86_program_profile_bpf.___x86_store_reg__5 \u2192\n      id \u2260 X86_program_profile_bpf._t'146 \u2192 id \u2260 X86_program_profile_bpf._t'145 \u2192\n      (tableTemps le value tag index block offset).get id = le.get id",
+          "new_statement": "theorem table_temps (le : CC.TempEnv) (value : CC.Val) (tag : BitVec 8) (index : Fin 16)\n    (block : CC.Block) (offset : CC.Integers.Ptrofs) :\n    (tableTemps le value tag index block offset).get X86_program_profile_bpf.___x86_wr_next_ptr__5 =\n      some value \u2227\n    (tableTemps le value tag index block offset).get X86_program_profile_bpf.___x86_wr_next_tag__5 =\n      some (.Vint (tag.setWidth 32)) \u2227\n    (tableTemps le value tag index block offset).get X86_program_profile_bpf.___x86_store_reg__5 =\n      some (.Vlong (BitVec.ofNat 64 index.val)) \u2227\n    (tableTemps le value tag index block offset).get X86_program_profile_bpf._t'144 =\n      some (.Vptr block offset) \u2227\n    (tableTemps le value tag index block offset).get X86_program_profile_bpf._t'143 =\n      some (.Vptr block offset) \u2227\n    \u2200 id, id \u2260 X86_program_profile_bpf.___x86_wr_next_ptr__5 \u2192\n      id \u2260 X86_program_profile_bpf.___x86_wr_next_tag__5 \u2192\n      id \u2260 X86_program_profile_bpf.___x86_store_reg__5 \u2192\n      id \u2260 X86_program_profile_bpf._t'144 \u2192 id \u2260 X86_program_profile_bpf._t'143 \u2192\n      (tableTemps le value tag index block offset).get id = le.get id",
+          "old_temporary_exclusions": [
+            "___x86_wr_next_ptr__5",
+            "___x86_wr_next_tag__5",
+            "___x86_store_reg__5",
+            "_t'146",
+            "_t'145"
+          ],
+          "new_temporary_exclusions": [
+            "___x86_wr_next_ptr__5",
+            "___x86_wr_next_tag__5",
+            "___x86_store_reg__5",
+            "_t'144",
+            "_t'143"
+          ]
+        }
+      ],
+      "non_alignment_statement_changes": [],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "cc3901d8a95fbd193e2b88a1efc3af054a8c54a934e58b8748da77520f7bb6c9",
+      "source_sha256_after": "e7f0eacb9a15dcea710d8cb5be0e8c9bf1d71d5756c781d79fb482f164ecc0a5"
+    }
+  ]
+}
