@@ -1,0 +1,7 @@
+Preserve native count intervals in single-chunk byte fills
+
+Restore the unlanded predecessor source chain from 3e64886da9 and f93ad58511 on current master, preserving subsequent indexed-map-load changes. B at f93ad58511 refused post-0s9h2j at B30690 after1472673 instructions: the numeric iterator used an8388608-byte chunk although the native count was at most255. Use the original invariant count directly for a fill that fits in one chunk; larger native counts retain the exact ordered chunk traversal. Native byte values, full count, flags and clobbers are preserved.
+
+Design sentence: 逐指令 handler 内部的内存访问走普通 BPF 指针类型。verifier 用它现有的规则检查它们。
+
+Validation: native and bytecode-macro host fill tests pass lengths0..4096 and four chunk-boundary lengths. Per-request generation and first changed-bytecode load follow this commit.

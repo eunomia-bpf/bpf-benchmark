@@ -1,0 +1,77 @@
+[
+  {
+    "B": 1745,
+    "latch": 2248,
+    "visits": 5,
+    "source": {
+      "B": 1733,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RSI, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 144ULL);",
+      "line": 1010
+    },
+    "latch_source": {
+      "B": 2243,
+      "text": "\tX86_SIM_X86_JCC(X86_CC_B, 0x1ea, 0x298, x86_l_298);",
+      "line": 1188
+    }
+  },
+  {
+    "B": 30676,
+    "latch": 30695,
+    "visits": 2,
+    "source": {
+      "B": 30672,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6662
+    },
+    "latch_source": {
+      "B": 30692,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6662
+    }
+  },
+  {
+    "B": 30676,
+    "latch": 30698,
+    "visits": 2,
+    "source": {
+      "B": 30672,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6662
+    },
+    "latch_source": {
+      "B": 30692,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6662
+    }
+  },
+  {
+    "B": 30676,
+    "latch": 30700,
+    "visits": 2,
+    "source": {
+      "B": 30672,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6662
+    },
+    "latch_source": {
+      "B": 30692,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6662
+    }
+  },
+  {
+    "B": 30691,
+    "latch": 30713,
+    "visits": 2,
+    "source": {
+      "B": 30689,
+      "text": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "line": 93
+    },
+    "latch_source": {
+      "B": 30692,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "line": 6662
+    }
+  }
+]

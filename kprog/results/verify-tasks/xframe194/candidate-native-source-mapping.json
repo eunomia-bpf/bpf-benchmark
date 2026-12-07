@@ -1,0 +1,426 @@
+{
+  "source": "/var/tmp/kprog-tmp/xframe194/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-9eb520a1c6398fe3ebfda555cdd7704ee87849464b79274e7cead8014a88a99d-ntkcn2ka/generated/trusted_x86.bpf.c",
+  "P": "0x1449",
+  "lines": [
+    {
+      "line": 54,
+      "text": "X86_SIM_DECLARE_INSTRUCTION(__x86_instruction_X86_OP_CALL_MEMSET_REG, X86_OP_CALL_MEMSET_REG)",
+      "P": null,
+      "previous": [
+        "X86_SIM_DECLARE_INSTRUCTION(__x86_instruction_X86_OP_ALU_REG, X86_OP_ALU_REG)",
+        "X86_SIM_DECLARE_INSTRUCTION(__x86_instruction_X86_OP_ANDN_MEM, X86_OP_ANDN_MEM)",
+        "X86_SIM_DECLARE_INSTRUCTION(__x86_instruction_X86_OP_BT, X86_OP_BT)",
+        "X86_SIM_DECLARE_INSTRUCTION(__x86_instruction_X86_OP_CALL_HELPER, X86_OP_CALL_HELPER)",
+        "X86_SIM_DECLARE_INSTRUCTION(__x86_instruction_X86_OP_CALL_MEMSET_REG, X86_OP_CALL_MEMSET_REG)"
+      ]
+    },
+    {
+      "line": 5947,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "P": "0x1139",
+      "previous": [
+        "\t/* 0x1137: xor    esi,esi */",
+        "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RSI, X86_RSI, X86_WIDTH_32, X86_ALU_XOR, 0);",
+        "x86_l_1139:",
+        "\t/* 0x1139: call   3227 <filter_file_type+0xca9> */",
+        "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);"
+      ]
+    },
+    {
+      "line": 6662,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "P": "0x13ac",
+      "previous": [
+        "\t/* 0x13a9: mov    rbx,rax */",
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RBX, X86_RAX, X86_WIDTH_64, 0, 0);",
+        "x86_l_13ac:",
+        "\t/* 0x13ac: call   2fa4 <filter_file_type+0xa26> */",
+        "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);"
+      ]
+    },
+    {
+      "line": 6690,
+      "text": "x86_l_13cb:",
+      "P": "0x13cb",
+      "previous": [
+        "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_RCX, X86_WIDTH_64, X86_ALU_ADD, 0);",
+        "x86_l_13c8:",
+        "\t/* 0x13c8: mov    esi,r15d */",
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RSI, X86_R15, X86_WIDTH_32, 0, 0);",
+        "x86_l_13cb:"
+      ]
+    },
+    {
+      "line": 6691,
+      "text": "\t/* 0x13cb: and    esi,0xfff */",
+      "P": "0x13cb",
+      "previous": [
+        "x86_l_13c8:",
+        "\t/* 0x13c8: mov    esi,r15d */",
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RSI, X86_R15, X86_WIDTH_32, 0, 0);",
+        "x86_l_13cb:",
+        "\t/* 0x13cb: and    esi,0xfff */"
+      ]
+    },
+    {
+      "line": 6692,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RSI, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+      "P": "0x13cb",
+      "previous": [
+        "\t/* 0x13c8: mov    esi,r15d */",
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RSI, X86_R15, X86_WIDTH_32, 0, 0);",
+        "x86_l_13cb:",
+        "\t/* 0x13cb: and    esi,0xfff */",
+        "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RSI, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);"
+      ]
+    },
+    {
+      "line": 6819,
+      "text": "x86_l_143b:",
+      "P": "0x143b",
+      "previous": [
+        "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);",
+        "x86_l_1439:",
+        "\t/* 0x1439: jns    1487 <filter_char_buf_equal+0x2f6> */",
+        "\tX86_SIM_X86_SUB_JCC(X86_CC_NS, 0x1439, 0x1487, x86_l_1487);",
+        "x86_l_143b:"
+      ]
+    },
+    {
+      "line": 6820,
+      "text": "\t;",
+      "P": "0x143b",
+      "previous": [
+        "x86_l_1439:",
+        "\t/* 0x1439: jns    1487 <filter_char_buf_equal+0x2f6> */",
+        "\tX86_SIM_X86_SUB_JCC(X86_CC_NS, 0x1439, 0x1487, x86_l_1487);",
+        "x86_l_143b:",
+        "\t;"
+      ]
+    },
+    {
+      "line": 6821,
+      "text": "\t__u32 __x86_copy_count_143b = (__u32)X86_SIM_L_READ_REG(X86_RSI);",
+      "P": "0x143b",
+      "previous": [
+        "\t/* 0x1439: jns    1487 <filter_char_buf_equal+0x2f6> */",
+        "\tX86_SIM_X86_SUB_JCC(X86_CC_NS, 0x1439, 0x1487, x86_l_1487);",
+        "x86_l_143b:",
+        "\t;",
+        "\t__u32 __x86_copy_count_143b = (__u32)X86_SIM_L_READ_REG(X86_RSI);"
+      ]
+    },
+    {
+      "line": 6822,
+      "text": "\t__u32 __x86_copy_tail_143b = (__x86_copy_count_143b & 4294967288U) | ((__u32)X86_SIM_L_READ_REG(X86_R15) & 6U);",
+      "P": "0x143b",
+      "previous": [
+        "\tX86_SIM_X86_SUB_JCC(X86_CC_NS, 0x1439, 0x1487, x86_l_1487);",
+        "x86_l_143b:",
+        "\t;",
+        "\t__u32 __x86_copy_count_143b = (__u32)X86_SIM_L_READ_REG(X86_RSI);",
+        "\t__u32 __x86_copy_tail_143b = (__x86_copy_count_143b & 4294967288U) | ((__u32)X86_SIM_L_READ_REG(X86_R15) & 6U);"
+      ]
+    },
+    {
+      "line": 6823,
+      "text": "\t/* 0x143b: xor    ecx,ecx */",
+      "P": "0x143b",
+      "previous": [
+        "x86_l_143b:",
+        "\t;",
+        "\t__u32 __x86_copy_count_143b = (__u32)X86_SIM_L_READ_REG(X86_RSI);",
+        "\t__u32 __x86_copy_tail_143b = (__x86_copy_count_143b & 4294967288U) | ((__u32)X86_SIM_L_READ_REG(X86_R15) & 6U);",
+        "\t/* 0x143b: xor    ecx,ecx */"
+      ]
+    },
+    {
+      "line": 6824,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RCX, X86_WIDTH_32, X86_ALU_XOR, 0);",
+      "P": "0x143b",
+      "previous": [
+        "\t;",
+        "\t__u32 __x86_copy_count_143b = (__u32)X86_SIM_L_READ_REG(X86_RSI);",
+        "\t__u32 __x86_copy_tail_143b = (__x86_copy_count_143b & 4294967288U) | ((__u32)X86_SIM_L_READ_REG(X86_R15) & 6U);",
+        "\t/* 0x143b: xor    ecx,ecx */",
+        "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RCX, X86_WIDTH_32, X86_ALU_XOR, 0);"
+      ]
+    },
+    {
+      "line": 6837,
+      "text": "x86_l_1446:",
+      "P": "0x1446",
+      "previous": [
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDX, X86_RSI, X86_WIDTH_32, 0, 0);",
+        "x86_l_1444:",
+        "\t/* 0x1444: xor    ecx,ecx */",
+        "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RCX, X86_WIDTH_32, X86_ALU_XOR, 0);",
+        "x86_l_1446:"
+      ]
+    },
+    {
+      "line": 6838,
+      "text": "#if defined(__bpf__) || defined(__BPF__)",
+      "P": "0x1446",
+      "previous": [
+        "x86_l_1444:",
+        "\t/* 0x1444: xor    ecx,ecx */",
+        "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RCX, X86_WIDTH_32, X86_ALU_XOR, 0);",
+        "x86_l_1446:",
+        "#if defined(__bpf__) || defined(__BPF__)"
+      ]
+    },
+    {
+      "line": 6839,
+      "text": "{",
+      "P": "0x1446",
+      "previous": [
+        "\t/* 0x1444: xor    ecx,ecx */",
+        "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RCX, X86_WIDTH_32, X86_ALU_XOR, 0);",
+        "x86_l_1446:",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "{"
+      ]
+    },
+    {
+      "line": 6840,
+      "text": "\tint __x86_copy_position_143b;",
+      "P": "0x1446",
+      "previous": [
+        "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RCX, X86_WIDTH_32, X86_ALU_XOR, 0);",
+        "x86_l_1446:",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "{",
+        "\tint __x86_copy_position_143b;"
+      ]
+    },
+    {
+      "line": 6841,
+      "text": "\tbpf_for(__x86_copy_position_143b, 0, __x86_copy_count_143b >> 3) {",
+      "P": "0x1446",
+      "previous": [
+        "x86_l_1446:",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "{",
+        "\tint __x86_copy_position_143b;",
+        "\tbpf_for(__x86_copy_position_143b, 0, __x86_copy_count_143b >> 3) {"
+      ]
+    },
+    {
+      "line": 6842,
+      "text": "\t__u64 __x86_copy_position_143b_bounded = (__u32)__x86_copy_position_143b << 3;",
+      "P": "0x1446",
+      "previous": [
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "{",
+        "\tint __x86_copy_position_143b;",
+        "\tbpf_for(__x86_copy_position_143b, 0, __x86_copy_count_143b >> 3) {",
+        "\t__u64 __x86_copy_position_143b_bounded = (__u32)__x86_copy_position_143b << 3;"
+      ]
+    },
+    {
+      "line": 6843,
+      "text": "#if defined(__bpf__) || defined(__BPF__)",
+      "P": "0x1446",
+      "previous": [
+        "{",
+        "\tint __x86_copy_position_143b;",
+        "\tbpf_for(__x86_copy_position_143b, 0, __x86_copy_count_143b >> 3) {",
+        "\t__u64 __x86_copy_position_143b_bounded = (__u32)__x86_copy_position_143b << 3;",
+        "#if defined(__bpf__) || defined(__BPF__)"
+      ]
+    },
+    {
+      "line": 6844,
+      "text": "\tasm volatile(\"%0 &= 4088\" : \"+r\"(__x86_copy_position_143b_bounded));",
+      "P": "0x1446",
+      "previous": [
+        "\tint __x86_copy_position_143b;",
+        "\tbpf_for(__x86_copy_position_143b, 0, __x86_copy_count_143b >> 3) {",
+        "\t__u64 __x86_copy_position_143b_bounded = (__u32)__x86_copy_position_143b << 3;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "\tasm volatile(\"%0 &= 4088\" : \"+r\"(__x86_copy_position_143b_bounded));"
+      ]
+    },
+    {
+      "line": 6845,
+      "text": "#endif",
+      "P": "0x1446",
+      "previous": [
+        "\tbpf_for(__x86_copy_position_143b, 0, __x86_copy_count_143b >> 3) {",
+        "\t__u64 __x86_copy_position_143b_bounded = (__u32)__x86_copy_position_143b << 3;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "\tasm volatile(\"%0 &= 4088\" : \"+r\"(__x86_copy_position_143b_bounded));",
+        "#endif"
+      ]
+    },
+    {
+      "line": 6846,
+      "text": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RCX, __x86_copy_position_143b_bounded, X86_WIDTH_32, 0);",
+      "P": "0x1446",
+      "previous": [
+        "\t__u64 __x86_copy_position_143b_bounded = (__u32)__x86_copy_position_143b << 3;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "\tasm volatile(\"%0 &= 4088\" : \"+r\"(__x86_copy_position_143b_bounded));",
+        "#endif",
+        "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RCX, __x86_copy_position_143b_bounded, X86_WIDTH_32, 0);"
+      ]
+    },
+    {
+      "line": 6847,
+      "text": "#endif",
+      "P": "0x1446",
+      "previous": [
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "\tasm volatile(\"%0 &= 4088\" : \"+r\"(__x86_copy_position_143b_bounded));",
+        "#endif",
+        "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RCX, __x86_copy_position_143b_bounded, X86_WIDTH_32, 0);",
+        "#endif"
+      ]
+    },
+    {
+      "line": 6848,
+      "text": "\tX86_SIM_L_WRITE_REG_PTR(X86_RSI, (void *)0);",
+      "P": "0x1446",
+      "previous": [
+        "\tasm volatile(\"%0 &= 4088\" : \"+r\"(__x86_copy_position_143b_bounded));",
+        "#endif",
+        "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RCX, __x86_copy_position_143b_bounded, X86_WIDTH_32, 0);",
+        "#endif",
+        "\tX86_SIM_L_WRITE_REG_PTR(X86_RSI, (void *)0);"
+      ]
+    },
+    {
+      "line": 6849,
+      "text": "\t/* 0x1446: mov    rsi,rcx */",
+      "P": "0x1446",
+      "previous": [
+        "#endif",
+        "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RCX, __x86_copy_position_143b_bounded, X86_WIDTH_32, 0);",
+        "#endif",
+        "\tX86_SIM_L_WRITE_REG_PTR(X86_RSI, (void *)0);",
+        "\t/* 0x1446: mov    rsi,rcx */"
+      ]
+    },
+    {
+      "line": 6850,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RSI, X86_RCX, X86_WIDTH_64, 0, 0);",
+      "P": "0x1446",
+      "previous": [
+        "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RCX, __x86_copy_position_143b_bounded, X86_WIDTH_32, 0);",
+        "#endif",
+        "\tX86_SIM_L_WRITE_REG_PTR(X86_RSI, (void *)0);",
+        "\t/* 0x1446: mov    rsi,rcx */",
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RSI, X86_RCX, X86_WIDTH_64, 0, 0);"
+      ]
+    },
+    {
+      "line": 6851,
+      "text": "x86_l_1449:",
+      "P": "0x1449",
+      "previous": [
+        "#endif",
+        "\tX86_SIM_L_WRITE_REG_PTR(X86_RSI, (void *)0);",
+        "\t/* 0x1446: mov    rsi,rcx */",
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RSI, X86_RCX, X86_WIDTH_64, 0, 0);",
+        "x86_l_1449:"
+      ]
+    },
+    {
+      "line": 6852,
+      "text": "\t/* 0x1449: mov    rcx,QWORD PTR [rax+rcx*1] */",
+      "P": "0x1449",
+      "previous": [
+        "\tX86_SIM_L_WRITE_REG_PTR(X86_RSI, (void *)0);",
+        "\t/* 0x1446: mov    rsi,rcx */",
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RSI, X86_RCX, X86_WIDTH_64, 0, 0);",
+        "x86_l_1449:",
+        "\t/* 0x1449: mov    rcx,QWORD PTR [rax+rcx*1] */"
+      ]
+    },
+    {
+      "line": 6853,
+      "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {",
+      "P": "0x1449",
+      "previous": [
+        "\t/* 0x1446: mov    rsi,rcx */",
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RSI, X86_RCX, X86_WIDTH_64, 0, 0);",
+        "x86_l_1449:",
+        "\t/* 0x1449: mov    rcx,QWORD PTR [rax+rcx*1] */",
+        "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+      ]
+    },
+    {
+      "line": 6854,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_RCX, 0), 0ULL);",
+      "P": "0x1449",
+      "previous": [
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RSI, X86_RCX, X86_WIDTH_64, 0, 0);",
+        "x86_l_1449:",
+        "\t/* 0x1449: mov    rcx,QWORD PTR [rax+rcx*1] */",
+        "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {",
+        "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_RCX, 0), 0ULL);"
+      ]
+    },
+    {
+      "line": 6855,
+      "text": "\t}",
+      "P": "0x1449",
+      "previous": [
+        "x86_l_1449:",
+        "\t/* 0x1449: mov    rcx,QWORD PTR [rax+rcx*1] */",
+        "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {",
+        "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_RCX, 0), 0ULL);",
+        "\t}"
+      ]
+    },
+    {
+      "line": 6856,
+      "text": "x86_l_144d:",
+      "P": "0x144d",
+      "previous": [
+        "\t/* 0x1449: mov    rcx,QWORD PTR [rax+rcx*1] */",
+        "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {",
+        "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_RCX, 0), 0ULL);",
+        "\t}",
+        "x86_l_144d:"
+      ]
+    },
+    {
+      "line": 6857,
+      "text": "\t/* 0x144d: mov    QWORD PTR [rdi+rsi*1],rcx */",
+      "P": "0x144d",
+      "previous": [
+        "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {",
+        "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_RCX, 0), 0ULL);",
+        "\t}",
+        "x86_l_144d:",
+        "\t/* 0x144d: mov    QWORD PTR [rdi+rsi*1],rcx */"
+      ]
+    },
+    {
+      "line": 6858,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_RSI, 0), 0ULL);",
+      "P": "0x144d",
+      "previous": [
+        "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_RCX, 0), 0ULL);",
+        "\t}",
+        "x86_l_144d:",
+        "\t/* 0x144d: mov    QWORD PTR [rdi+rsi*1],rcx */",
+        "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_RSI, 0), 0ULL);"
+      ]
+    },
+    {
+      "line": 6926,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+      "P": "0x148b",
+      "previous": [
+        "\t/* 0x1489: xor    esi,esi */",
+        "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RSI, X86_RSI, X86_WIDTH_32, X86_ALU_XOR, 0);",
+        "x86_l_148b:",
+        "\t/* 0x148b: call   3083 <filter_file_type+0xb05> */",
+        "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);"
+      ]
+    }
+  ]
+}

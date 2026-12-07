@@ -1,0 +1,9 @@
+Candidate commit (unlanded): dc078f6782258c4c1ea4873b90247e293190c37b Preserve native count intervals in single-chunk byte fills.
+Counts: Tetragon named0/33→0/33; Tracee named0/19→0/19; candidate verdict pending.
+Retained f93ad58511 B: refused B30690/P0x13ac, processed1472673, frame480+0; indexed once by xframe193. This task read the completed result without repeating a claim/load.
+Compared cause: d3bceab95d B39097/P0x8b4 processed16777217; f93ad58511 has iterator position0..8388607 at a map store although native count is2..255. Max destination offset8388862 exceeds map extent16384. Observed loop heads in the first-load log: B1745,5 visits; B30676/P0x13ac,2 visits with two latches.
+Implemented direct invariant-count iterator for one-chunk fills; larger counts retain exact64-bit chunk traversal. Restored predecessor production dependencies on current master, retaining later indexed-map-load code. Host fill test and12 copy-count tests pass. Design sentence and freeze evidence in commit/receipt.
+Pipeline PID1611814, generation PID1611817, started13:49:50Z; expected outputs~14:10Z. Generation under6GiB; guest outside limit. Raw /workspaces/kprog-raw/xframe194; receipt kprog/results/verify-tasks/xframe194/README.md.
+Worktree /var/tmp/kprog-worktrees/kprog-xframe194 created13:47Z; TTL16:47Z. Predecessor xframe193 saved/dropped after completion.
+Exact next step: after pipeline exits, read generation.exit and load.exit/load.json once and verdict-summary.log from vlog.py. Compare uses retained193 B and bsame printed word; frame>512 stays unloaded; claim1 loads once,0/3 skip; actual verdict is added to index. On named acceptance wt.sh land xframe194; otherwise record first refusal/P/processed, save/drop worktree and target measured bound. Then clean scratch, keep raw evidence. No repeat load or diagnostic for the predecessor.
+Blocker: generation and first changed-B verdict are running; candidate is unlanded pending a named gain.

@@ -1,0 +1,78 @@
+{
+  "request": "post-0s9h2j",
+  "source_commit": "f93ad58511",
+  "processed": 1472673,
+  "first_refusal_B": 30690,
+  "source": {
+    "B": 30689,
+    "text": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+    "line": 93
+  },
+  "previous": {
+    "source_commit": "d3bceab95d",
+    "first_refusal_B": 39097,
+    "P": "0x8b4",
+    "processed": 16777217
+  },
+  "iterator_read_source": {
+    "B": 30692,
+    "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+    "line": 6662
+  },
+  "P": "0x13ac",
+  "mapping_basis": "Retained BTF source line6662, matched to candidate generated native source at the same line: x86_l_13ac / CALL_MEMSET_REG; native proof object relocation at0x13ad names memset.",
+  "measured_interval": {
+    "native_count_max": 255,
+    "iterator_position_max": 8388607,
+    "map_value_size": 16384,
+    "refused_offset": 8388862
+  },
+  "cycle_heads_scope": "Observed instruction visits in the first-load log; no full-state diagnostic rerun.",
+  "heaviest_observed_cycle_heads": [
+    {
+      "B": 1745,
+      "latch": 2248,
+      "visits": 5,
+      "source": {
+        "B": 1733,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RSI, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 144ULL);",
+        "line": 1010
+      },
+      "latch_source": {
+        "B": 2243,
+        "text": "\tX86_SIM_X86_JCC(X86_CC_B, 0x1ea, 0x298, x86_l_298);",
+        "line": 1188
+      }
+    },
+    {
+      "B": 30676,
+      "latch": 30695,
+      "visits": 2,
+      "source": {
+        "B": 30672,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+        "line": 6662
+      },
+      "latch_source": {
+        "B": 30692,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+        "line": 6662
+      }
+    },
+    {
+      "B": 30676,
+      "latch": 30698,
+      "visits": 2,
+      "source": {
+        "B": 30672,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+        "line": 6662
+      },
+      "latch_source": {
+        "B": 30692,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+        "line": 6662
+      }
+    }
+  ]
+}
