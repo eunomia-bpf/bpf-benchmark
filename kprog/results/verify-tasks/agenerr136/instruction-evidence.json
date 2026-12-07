@@ -1,0 +1,465 @@
+{
+  "source_commit": "e1b2dbe61b551b0a6cbb38d598b94e28534ca910",
+  "B_sha256": "19da0265c815248522a6b19e99d553918b3784a21cf70d054085a918ff99ae35",
+  "regions": [
+    {
+      "head": 27150,
+      "P": "0x2d74",
+      "source": {
+        "B": 27150,
+        "file": "/var/tmp/kprog-tmp/agenerr133/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-f29e14d75164fe39f9d70868f514241574254aff8d0f9fd00441c05b4b0f2386-b592afjj/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user_str();",
+        "line": 38786,
+        "P": "0x2d74",
+        "section": "kprobe/trusted"
+      },
+      "latches": [
+        27162
+      ],
+      "blocks": 31,
+      "exclusive_visits": 48618,
+      "inclusive_visits": 48618,
+      "head_visits": 584,
+      "capture_head_visits": 584,
+      "incoming_states": 0,
+      "incoming_differences": {},
+      "instruction_states": 8,
+      "instruction_differences": {
+        "R1": [
+          "0",
+          "16",
+          "24",
+          "32",
+          "40",
+          "48",
+          "56",
+          "8"
+        ],
+        "R2": [
+          "0",
+          "16",
+          "24",
+          "32",
+          "40",
+          "48",
+          "56",
+          "8"
+        ]
+      }
+    },
+    {
+      "head": 32862,
+      "P": "0x3540",
+      "source": {
+        "B": 32862,
+        "file": "/var/tmp/kprog-tmp/agenerr133/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-f29e14d75164fe39f9d70868f514241574254aff8d0f9fd00441c05b4b0f2386-b592afjj/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();",
+        "line": 45581,
+        "P": "0x3540",
+        "section": "kprobe/trusted"
+      },
+      "latches": [
+        33033
+      ],
+      "blocks": 36,
+      "exclusive_visits": 39221,
+      "inclusive_visits": 39221,
+      "head_visits": 361,
+      "capture_head_visits": 361,
+      "incoming_states": 123,
+      "incoming_differences": {
+        "R0": [
+          "0",
+          "16",
+          "8"
+        ],
+        "R1": [
+          "16",
+          "24",
+          "8"
+        ],
+        "R3": [
+          "0xb00000",
+          "0xbb0000",
+          "0xbbb000"
+        ],
+        "R5": [
+          "scalar(id=<identifier>-16,smin=umin=smin32=umin32=9,smax=umax=smax32=umax32=15,var_off=(0x8; 0x7))",
+          "scalar(id=<identifier>-8,smin=umin=smin32=umin32=9,smax=umax=smax32=umax32=23,var_off=(0x0; 0x1f))",
+          "scalar(smin=umin=smin32=umin32=9,smax=umax=smax32=umax32=31,var_off=(0x0; 0x1f))"
+        ],
+        "R7": [
+          "12",
+          "16",
+          "8"
+        ],
+        "R8": [
+          "scalar(id=<identifier>,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=31,var_off=(0x10; 0xf))",
+          "scalar(id=<identifier>,smin=umin=smin32=umin32=25,smax=umax=smax32=umax32=31,var_off=(0x18; 0x7))",
+          "scalar(id=<identifier>,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=31,var_off=(0x0; 0x1f))"
+        ],
+        "R9": [
+          "scalar(id=<identifier>,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=31,var_off=(0x10; 0xf))",
+          "scalar(id=<identifier>,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=31,var_off=(0x0; 0x1f))",
+          "scalar(id=<identifier>,smin=umin=smin32=umin32=9,smax=umax=smax32=umax32=31,var_off=(0x0; 0x1f))"
+        ],
+        "fp-32": [
+          "0",
+          "scalar(smin=-72,smax=0x7fffffffffffffb7,umin=1)",
+          "scalar(smin=-8,smax=0x7fffffffffffffb7,umin=1)",
+          "scalar(smin=smin32=-24,smax=smax32=-9,umin=0xffffffffffffffe8,umax=0xfffffffffffffff7,umin32=0xffffffe8,umax32=0xfffffff7,var_off=(0xffffffffffffffe0; 0x1f))",
+          "scalar(smin=umin=0x7fffffffffffffe0,smax=umax=0x7fffffffffffffe7,smin32=-32,smax32=-25,umin32=0xffffffe0,umax32=0xffffffe7,var_off=(0x7fffffffffffffe0; 0x7))",
+          "scalar(smin=umin=0x7fffffffffffffe8,smax=umax=0x7ffffffffffffff7,smin32=-24,smax32=-9,umin32=0xffffffe8,umax32=0xfffffff7,var_off=(0x7fffffffffffffe0; 0x1f))",
+          "scalar(umin=0x7fffffffffffffe0,umax=0xffffffffffffffdf)",
+          "scalar(umin=0x7ffffffffffffff8,umax=0xffffffffffffffdf)"
+        ],
+        "fp-40": [
+          "0",
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+        ],
+        "fp-48": [
+          "0",
+          "map_value(map=proc_info_map,ks=4,vs=368)"
+        ],
+        "fp-56": [
+          "0",
+          "map_value(map=config_map,ks=4,vs=272)"
+        ],
+        "fp-64": [
+          "0",
+          "scalar()"
+        ],
+        "fp-72": [
+          "0",
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+        ],
+        "fp-80": [
+          "0",
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+        ],
+        "fp-96": [
+          "0",
+          "11"
+        ],
+        "fp-120": [
+          "0xb0bb",
+          "187"
+        ],
+        "fp-144": [
+          "0",
+          "0xb000"
+        ],
+        "fp-152": [
+          "0xb00000",
+          "0xbb0000",
+          "0xbbb000"
+        ],
+        "fp-160": [
+          "0xb000",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=0xb000,var_off=(0x0; 0xb000))"
+        ],
+        "fp-216": [
+          "scalar(smin=0x80000000000000d0,smax=135)",
+          "scalar(smin=umin=smin32=umin32=136,smax=umax=smax32=umax32=199,var_off=(0x80; 0x7f))",
+          "scalar(smin=umin=smin32=umin32=136,smax=umax=smax32=umax32=207,var_off=(0x80; 0x7f))",
+          "scalar(smin=umin=smin32=umin32=200,smax=umax=smax32=umax32=207,var_off=(0xc8; 0x7))"
+        ],
+        "fp-240": [
+          "scalar(id=<identifier>,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=31,var_off=(0x10; 0xf))",
+          "scalar(id=<identifier>,smin=umin=smin32=umin32=25,smax=umax=smax32=umax32=31,var_off=(0x18; 0x7))",
+          "scalar(id=<identifier>,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=31,var_off=(0x0; 0x1f))"
+        ],
+        "fp-256": [
+          "scalar(id=<identifier>,smin=umin=smin32=umin32=17,smax=umax=smax32=umax32=31,var_off=(0x10; 0xf))",
+          "scalar(id=<identifier>,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=31,var_off=(0x0; 0x1f))",
+          "scalar(id=<identifier>,smin=umin=smin32=umin32=9,smax=umax=smax32=umax32=31,var_off=(0x0; 0x1f))"
+        ],
+        "fp-272": [
+          "scalar(smax=-9,umin=0x8000000000000000,umax=0xfffffffffffffff7,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+          "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+        ],
+        "fp-280": [
+          "0",
+          "????0",
+          "????1"
+        ]
+      },
+      "instruction_states": 4,
+      "instruction_differences": {
+        "R0": [
+          "0",
+          "16",
+          "24",
+          "8"
+        ],
+        "R1": [
+          "0",
+          "16",
+          "24",
+          "8"
+        ]
+      }
+    },
+    {
+      "head": 19608,
+      "P": "0x2d44",
+      "source": {
+        "B": 19608,
+        "file": "/var/tmp/kprog-tmp/agenerr133/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-f29e14d75164fe39f9d70868f514241574254aff8d0f9fd00441c05b4b0f2386-b592afjj/generated/trusted_arm64.bpf.c",
+        "text": "            if (ARM64_SIM_L_EVAL_COND(ARM64_COND_EQ)) goto arm64_l_2d64;",
+        "line": 38725,
+        "P": "0x2d44",
+        "section": "kprobe/trusted"
+      },
+      "latches": [
+        19602
+      ],
+      "blocks": 28,
+      "exclusive_visits": 13556,
+      "inclusive_visits": 13556,
+      "head_visits": 85,
+      "capture_head_visits": 85,
+      "incoming_states": 63,
+      "incoming_differences": {
+        "R8": [
+          "0",
+          "1"
+        ],
+        "R9": [
+          "1",
+          "2"
+        ],
+        "fp-8": [
+          "iter_num(ref_id=<identifier>,state=active,depth=1)",
+          "iter_num(ref_id=<identifier>,state=active,depth=2)"
+        ],
+        "fp-32": [
+          "scalar(smin=umin=0x7fffffffffffffe0,smax=umax=0x7fffffffffffffe7,smin32=-32,smax32=-25,umin32=0xffffffe0,umax32=0xffffffe7,var_off=(0x7fffffffffffffe0; 0x7))",
+          "scalar(smin=umin=0x7fffffffffffffe8,smax=umax=0x7ffffffffffffff7,smin32=-24,smax32=-9,umin32=0xffffffe8,umax32=0xfffffff7,var_off=(0x7fffffffffffffe0; 0x1f))",
+          "scalar(umin=0x7ffffffffffffff8,umax=0xffffffffffffffdf)"
+        ],
+        "fp-160": [
+          "0xb000",
+          "scalar(id=<identifier>,smin=smin32=0,smax=umax=smax32=umax32=0xb000,var_off=(0x0; 0xb000))",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=0xb000,var_off=(0x0; 0xb000))"
+        ],
+        "fp-200": [
+          "0",
+          "scalar()"
+        ],
+        "fp-248": [
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+          "scalar(smax=0x8000000000000007,umin=0x8000000000000000,umax=0x8000000000000007,smin32=0,smax32=umax32=7,var_off=(0x8000000000000000; 0x7))",
+          "scalar(smin=0x8000000000000008,smax=-1,umin=0x8000000000000008,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+        ],
+        "fp-256": [
+          "0",
+          "scalar()"
+        ],
+        "fp-280": [
+          "0",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))"
+        ]
+      },
+      "instruction_states": 1,
+      "instruction_differences": {}
+    }
+  ],
+  "leading_loop_live_registers": [
+    2,
+    5,
+    10
+  ],
+  "leading_loop_live_direct_stack_words": [
+    -328,
+    -320,
+    -312,
+    -304,
+    -280,
+    -272,
+    -264,
+    -256,
+    -248,
+    -240,
+    -232,
+    -224,
+    -216,
+    -208,
+    -200,
+    -192,
+    -184,
+    -176,
+    -168,
+    -160,
+    -152,
+    -144,
+    -136,
+    -128,
+    -120,
+    -112,
+    -104,
+    -96,
+    -88,
+    -80,
+    -72,
+    -32,
+    -24,
+    -16,
+    -8
+  ],
+  "leading_loop_observed_states": {
+    "27148": {},
+    "27141": {
+      "R2": [
+        "80"
+      ]
+    },
+    "27150": {
+      "R1": [
+        "0",
+        "16",
+        "24",
+        "32",
+        "40",
+        "48",
+        "56",
+        "8"
+      ],
+      "R2": [
+        "0",
+        "16",
+        "24",
+        "32",
+        "40",
+        "48",
+        "56",
+        "8"
+      ]
+    }
+  },
+  "liveness_method": "Backward bit liveness for registers and direct R10-relative bytes. Indirect memory uses retain address registers. Capture state lines are deltas; omitted values have no reconstructed value here.",
+  "measured_cause": "At B27150/P0x2d74 a constant destination index 80 and length 64 traverse tag slots 10..17 with byte-lane offsets 0,8,16,24,32,40,48,56. Fixed-range lowering can emit the same eight logical scalar-tag writes directly.",
+  "leading_loop_live_observed_differences": {
+    "fp-32": [
+      "scalar(id=<identifier>,smin=-8,smax=0x7fffffffffffffb7)",
+      "scalar(id=<identifier>,smin=smin32=-24,smax=smax32=-9,umin=0xffffffffffffffe8,umax=0xfffffffffffffff7,umin32=0xffffffe8,umax32=0xfffffff7,var_off=(0xffffffffffffffe0; 0x1f))",
+      "scalar(id=<identifier>,smin=smin32=-32,smax=smax32=-25,umin=0xffffffffffffffe0,umax=0xffffffffffffffe7,umin32=0xffffffe0,umax32=0xffffffe7,var_off=(0xffffffffffffffe0; 0x7))",
+      "scalar(id=<identifier>,smin=smin32=-72,smax=smax32=-25,umin=0xffffffffffffffb8,umax=0xffffffffffffffe7,umin32=0xffffffb8,umax32=0xffffffe7,var_off=(0xffffffffffffff80; 0x7f))",
+      "scalar(id=<identifier>,smin=smin32=-72,smax=smax32=-33,umin=0xffffffffffffffb8,umax=0xffffffffffffffdf,umin32=0xffffffb8,umax32=0xffffffdf,var_off=(0xffffffffffffff80; 0x7f))",
+      "scalar(id=<identifier>,smin=umin=0x7fffffffffffffe0,smax=umax=0x7fffffffffffffe7,smin32=-32,smax32=-25,umin32=0xffffffe0,umax32=0xffffffe7,var_off=(0x7fffffffffffffe0; 0x7))",
+      "scalar(id=<identifier>,smin=umin=0x7fffffffffffffe8,smax=umax=0x7ffffffffffffff7,smin32=-24,smax32=-9,umin32=0xffffffe8,umax32=0xfffffff7,var_off=(0x7fffffffffffffe0; 0x1f))",
+      "scalar(id=<identifier>,umin=0x7ffffffffffffff8,umax=0xffffffffffffffdf)"
+    ],
+    "fp-72": [
+      "0",
+      "1"
+    ],
+    "fp-80": [
+      "0",
+      "scalar()",
+      "scalar(id=<identifier>)"
+    ],
+    "fp-128": [
+      "0",
+      "0xbbbb"
+    ],
+    "fp-136": [
+      "0xbbbbb0b0",
+      "176"
+    ],
+    "fp-160": [
+      "0x6600bb00",
+      "0xb000"
+    ],
+    "fp-176": [
+      "0",
+      "11"
+    ],
+    "fp-200": [
+      "0",
+      "scalar()",
+      "scalar(id=<identifier>)"
+    ],
+    "fp-280": [
+      "0",
+      "scalar(id=<identifier>,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+      "scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))"
+    ],
+    "fp-256": [
+      "0",
+      "scalar(id=<identifier>)"
+    ],
+    "fp-144": [
+      "0xb0b0",
+      "0xb0bb"
+    ],
+    "fp-152": [
+      "0",
+      "0xb0000000",
+      "0xb0000006",
+      "0xbb000000",
+      "0xbb000006",
+      "0xbbb00000",
+      "0xbbb00006",
+      "0xbbbb0000",
+      "0xbbbb0006",
+      "0xbbbbb000",
+      "0xbbbbb006",
+      "0xbbbbbb00",
+      "0xbbbbbb06",
+      "6"
+    ],
+    "fp-248": [
+      "scalar(id=<identifier>,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "scalar(id=<identifier>,smax=-33,umin=0x8000000000000000,umax=0xffffffffffffffdf,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "scalar(id=<identifier>,smin=0,smax=umax=0x7fffffffffffffdf,var_off=(0x0; 0x7fffffffffffffff))",
+      "scalar(id=<identifier>,smin=0x8000000000000008,smax=-1,umin=0x8000000000000008,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "scalar(id=<identifier>,smin=smin32=-32,smax=smax32=-1,umin=0xffffffffffffffe0,umin32=0xffffffe0,var_off=(0xffffffffffffffe0; 0x1f))",
+      "scalar(id=<identifier>,smin=smin32=-40,smax=smax32=-1,umin=0xffffffffffffffd8,umin32=0xffffffd8,var_off=(0xffffffffffffffc0; 0x3f))",
+      "scalar(id=<identifier>,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+      "scalar(id=<identifier>,smin=umin=0x7fffffffffffffe0,umax=0x7fffffffffffffff,smin32=-32,smax32=-1,umin32=0xffffffe0,var_off=(0x7fffffffffffffe0; 0x1f))",
+      "scalar(id=<identifier>,smin=umin=8,smax=umax=0x7fffffffffffffd7,var_off=(0x0; 0x7fffffffffffffff))"
+    ],
+    "R2": [
+      "0",
+      "16",
+      "24",
+      "32",
+      "40",
+      "48",
+      "56",
+      "8"
+    ],
+    "R5": [
+      "0",
+      "8"
+    ]
+  },
+  "leading_loop_live_observed_invariants": {
+    "R10": "fp0",
+    "fp-8": "mmmmmmmm",
+    "fp-16": "scalar()",
+    "fp-24": "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+    "fp-88": "10",
+    "fp-96": "0",
+    "fp-104": "11",
+    "fp-112": "11",
+    "fp-120": "0",
+    "fp-168": "0",
+    "fp-192": "map_value(map=event_data_map,ks=4,vs=32536)",
+    "fp-208": "mmmm0",
+    "fp-216": "scalar(id=<identifier>,smin=umin=smin32=umin32=136,smax=umax=smax32=umax32=207,var_off=(0x80; 0x7f))",
+    "fp-224": "scalar()",
+    "fp-232": "ctx()",
+    "fp-240": "scalar()",
+    "fp-272": "scalar()",
+    "fp-304": "fp-160",
+    "fp-312": "fp-152",
+    "fp-320": "fp-128",
+    "fp-328": "fp-136",
+    "fp-264": "map_value(map=file_type_filte,ks=4,vs=4)"
+  },
+  "leading_loop_delta_head_samples": 584,
+  "leading_loop_pointer_offsets": "No differing live pointer register is observed at B27150; R10 is the fixed frame base. Stack pointer-value differences are recorded where present in reconstructed deltas."
+}
