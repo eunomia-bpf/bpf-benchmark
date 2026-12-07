@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/atetframe316/completion.py", line 37, in <module>
+    save(state)
+  File "/workspaces/kprog-raw/atetframe316/completion.py", line 16, in save
+    run(['bash',str(C/'csub/commit.sh'),'atetframe316-final',str(R/'receipt-message-final.txt'),*paths],'receipt-commit-final.log')
+  File "/workspaces/kprog-raw/atetframe316/completion.py", line 6, in run
+    if p.returncode:raise RuntimeError(name+' exit '+str(p.returncode))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: receipt-commit-final.log exit 3

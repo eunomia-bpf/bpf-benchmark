@@ -1,6 +1,6 @@
 {
-  "state": "changed B first verdict recorded; committed candidates saved and worktree removed",
+  "state": "continuation required",
+  "details": "Traceback (most recent call last):\n  File \"/workspaces/kprog-raw/atetframe316/completion.py\", line 37, in <module>\n    save(state)\n  File \"/workspaces/kprog-raw/atetframe316/completion.py\", line 16, in save\n    run(['bash',str(C/'csub/commit.sh'),'atetframe316-final',str(R/'receipt-message-final.txt'),*paths],'receipt-commit-final.log')\n  File \"/workspaces/kprog-raw/atetframe316/completion.py\", line 6, in run\n    if p.returncode:raise RuntimeError(name+' exit '+str(p.returncode))\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: receipt-commit-final.log exit 3\n",
   "tetragon": "0/1",
-  "details": "/workspaces/kprog-raw/atetframe316/results/atetframe316-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz\trefused\tB94682\tThe sequence of 65537 jumps is too complex.\tprocessed=4405273\tstack=464; first refusal P=None",
-  "next": "Read candidate-instruction-evidence.json and candidate-loop-evidence.json, compare the first refusal with B222136 / P0x1d48 / 2797109 and B123173 / P0x1b7c / 3416031, then change the next measured native value while preserving semantics and flags. Restore candidates 07ea518fc0 and 853c26a543 in a fresh task worktree and load only a changed B once. A busy claim first requires its owner verdict."
+  "next": "Read completion-error.txt and preserved generation, comparison and load outputs. Resume the first incomplete step without repeating a claim or load; restore committed candidates in a fresh worktree if needed."
 }
