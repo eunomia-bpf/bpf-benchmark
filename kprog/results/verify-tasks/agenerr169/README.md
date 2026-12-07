@@ -16,11 +16,17 @@ Validation: the generic native versus generated-fragment C comparison passes in 
 
 Current counts: Tracee named 2/3; post-xKDiTz 0/1. No new checker verdict yet. Raw output: /workspaces/kprog-raw/agenerr169/. Source commit for generation: e26e213a21 (test commit changes no lowering).
 
-Stage: generation running. Counts before -> after so far: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. Zero new claims and loads so far.
-
-Background Workspace PIDs: generation 1588852; transfer server 1589688 (http://10.42.1.20:42789/); collector/driver 1590325. Generation began at approximately 2026-12-07T13:30:28Z. Based on predecessor generation duration (815.7 s), generation and first-load collection are expected around 13:47Z. All guest loads run outside the generation memory limit, in a 16 GiB arm64 Spark guest. No Spark job has been dispatched yet.
-
-NEXT: the detached resume.py reads generate.done, preserves candidate.c.gz, computes static-frame.json, compares against the most recent retained B with bsame.py's printed word, and claims only a different B. It skips retained/busy claims, leaves a >512-byte rounded chain unloaded, dispatches one claimed load through a new agenerr169-2 Spark relay request, collects and indexes its verdict, and lands only an acceptance. Otherwise it saves and drops the worktree. It writes completion-summary.json, result.md and the committed final receipt automatically. After resume PID exits, read pipeline-state.json, completion-summary.json, receipt-completion.log and result.md; if pipeline-error.txt exists, resume only its unfinished stage with existing claims intact. Do not regenerate or reload an already indexed B.
-
-Task worktree: /var/tmp/kprog-worktrees/kprog-agenerr169. It is owned by the running driver until land/drop, with TTL under 3 hours. No other production path or request is changed.
-Blocker: generation and its dependent first verdict are pending. The measured loop-head evidence is complete.
+Completed stage: saved-and-dropped.
+New B: e26e213a21c4ba076b395039c3a382f74681d39b; refused; different: rel .relkprobe/trusted sec kprobe/trusted; processed 16777217 insns (limit 16777216) max_states_per_insn 85 total_states 1444590 peak_states 44618 mark_read 0; last checker instruction 53595.
+Instruction location: /* 0x4850: ldr x9, [x8] */; 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);.
+Static frames: {
+  "section_frame_bytes": {
+    ".text": 0,
+    "kprobe/trusted": 416
+  },
+  "rounded_chain_bytes": 416,
+  "method": "Conservative sum of rounded executable-section frames"
+}
+Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
+NEXT: read completion-summary.json and the new B instruction location. Preserve its indexed verdict. If processing-limited, the next step is its one diagnostic capture; if comparison was same, continue from the retained capture without a load. Saved candidate commits are in worktrees-saved.
+Blocker: named request remains refused.
