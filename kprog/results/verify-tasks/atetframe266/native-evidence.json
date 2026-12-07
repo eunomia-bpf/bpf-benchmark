@@ -1,0 +1,23 @@
+{
+  "native_proof": "/workspaces/kprog-raw/atetframe264/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.proof.o",
+  "instructions": [
+    "944: 940007e8     \tbl\t0x28e4 <filter_32ty_map>",
+    "aa8: 9400078f     \tbl\t0x28e4 <filter_32ty_map>",
+    "b28: 9400076f     \tbl\t0x28e4 <filter_32ty_map>",
+    "18f4: 90000000     \tadrp\tx0, 0x1000 <filter_64ty_selector_val+0x2ec>",
+    "00000000000018f4:  R_AARCH64_ADR_GOT_PAGE\tstring_maps_8",
+    "18f8: f9400000     \tldr\tx0, [x0]",
+    "00000000000018f8:  R_AARCH64_LD64_GOT_LO12_NC\tstring_maps_8",
+    "18fc: 910033e1     \tadd\tx1, sp, #0xc",
+    "1900: 94000000     \tbl\t0x1900 <filter_char_buf_equal+0x3e8>",
+    "0000000000001900:  R_AARCH64_CALL26\tbpf_map_lookup_elem",
+    "1904: b4ffe1c0     \tcbz\tx0, 0x153c <filter_char_buf_equal+0x24>",
+    "1908: aa1303e1     \tmov\tx1, x19",
+    "190c: 94000000     \tbl\t0x190c <filter_char_buf_equal+0x3f4>",
+    "000000000000190c:  R_AARCH64_CALL26\tbpf_map_lookup_elem",
+    "1910: f100001f     \tcmp\tx0, #0x0",
+    "28e8: f9000bfe     \tstr\tx30, [sp, #0x10]",
+    "2978: f9400bfe     \tldr\tx30, [sp, #0x10]",
+    "2980: d65f03c0     \tret"
+  ]
+}
