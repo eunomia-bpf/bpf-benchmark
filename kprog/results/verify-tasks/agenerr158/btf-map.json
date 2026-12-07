@@ -1,0 +1,94 @@
+[
+  {
+    "B": 43377,
+    "section": "kprobe/trusted",
+    "line": 51087,
+    "text": "\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(ARM64_X24), ARM64_SIM_L_READ_REG(ARM64_X8), ARM64_WIDTH_64);",
+    "P": "/* 0x3d30: cmp x24, x8; 0x3d34: b.eq 3d54 <trace_ret_vfs_writev_tail+0x3d54> */",
+    "source": [
+      "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+      "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+      "arm64_l_3d30:",
+      "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X0, 0ULL, ARM64_WIDTH_64);",
+      "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X20, 0ULL, ARM64_WIDTH_64);",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X24",
+      "\t/* 0x3d30: cmp x24, x8; 0x3d34: b.eq 3d54 <trace_ret_vfs_writev_tail+0x3d54> */",
+      "arm64_l_3d34:",
+      "#if defined(__bpf__) || defined(__BPF__)",
+      "\tdo {",
+      "\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(ARM64_X24), ARM64_SIM_L_READ_REG(ARM64_X8), ARM64_WIDTH_64);",
+      "\t\t__u64 __a64_join_z = __a64_z;",
+      "\t\tasm volatile(\"%0 |= 0\" : \"+r\"(__a64_join_z));"
+    ]
+  },
+  {
+    "B": 45243,
+    "section": "kprobe/trusted",
+    "line": 52773,
+    "text": "\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(ARM64_X24), ARM64_SIM_L_READ_REG(ARM64_X8), ARM64_WIDTH_64);",
+    "P": "/* 0x3f68: cmp x24, x8; 0x3f6c: b.eq 3f8c <trace_ret_vfs_writev_tail+0x3f8c> */",
+    "source": [
+      "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+      "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+      "arm64_l_3f68:",
+      "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X0, 0ULL, ARM64_WIDTH_64);",
+      "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X20, 0ULL, ARM64_WIDTH_64);",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X24",
+      "\t/* 0x3f68: cmp x24, x8; 0x3f6c: b.eq 3f8c <trace_ret_vfs_writev_tail+0x3f8c> */",
+      "arm64_l_3f6c:",
+      "#if defined(__bpf__) || defined(__BPF__)",
+      "\tdo {",
+      "\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(ARM64_X24), ARM64_SIM_L_READ_REG(ARM64_X8), ARM64_WIDTH_64);",
+      "\t\t__u64 __a64_join_z = __a64_z;",
+      "\t\tasm volatile(\"%0 |= 0\" : \"+r\"(__a64_join_z));"
+    ]
+  },
+  {
+    "B": 47098,
+    "section": "kprobe/trusted",
+    "line": 54789,
+    "text": "\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(ARM64_X24), ARM64_SIM_L_READ_REG(ARM64_X8), ARM64_WIDTH_64);",
+    "P": "/* 0x4218: cmp x24, x8; 0x421c: b.eq 423c <trace_ret_vfs_writev_tail+0x423c> */",
+    "source": [
+      "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+      "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+      "arm64_l_4218:",
+      "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X0, 0ULL, ARM64_WIDTH_64);",
+      "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X20, 0ULL, ARM64_WIDTH_64);",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X24",
+      "\t/* 0x4218: cmp x24, x8; 0x421c: b.eq 423c <trace_ret_vfs_writev_tail+0x423c> */",
+      "arm64_l_421c:",
+      "#if defined(__bpf__) || defined(__BPF__)",
+      "\tdo {",
+      "\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(ARM64_X24), ARM64_SIM_L_READ_REG(ARM64_X8), ARM64_WIDTH_64);",
+      "\t\t__u64 __a64_join_z = __a64_z;",
+      "\t\tasm volatile(\"%0 |= 0\" : \"+r\"(__a64_join_z));"
+    ]
+  },
+  {
+    "B": 44317,
+    "section": "kprobe/trusted",
+    "line": 51932,
+    "text": "\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(ARM64_X12), ARM64_SIM_L_READ_REG(ARM64_X8), ARM64_WIDTH_64);",
+    "P": "/* 0x3e4c: cmp x12, x8; 0x3e50: b.eq 3e70 <trace_ret_vfs_writev_tail+0x3e70> */",
+    "source": [
+      "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+      "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+      "arm64_l_3e4c:",
+      "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X0, 0ULL, ARM64_WIDTH_64);",
+      "\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X20, 0ULL, ARM64_WIDTH_64);",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X12",
+      "\t/* 0x3e4c: cmp x12, x8; 0x3e50: b.eq 3e70 <trace_ret_vfs_writev_tail+0x3e70> */",
+      "arm64_l_3e50:",
+      "#if defined(__bpf__) || defined(__BPF__)",
+      "\tdo {",
+      "\t\tARM64_SIM_L_SET_SUB_FLAGS(ARM64_SIM_L_READ_REG(ARM64_X12), ARM64_SIM_L_READ_REG(ARM64_X8), ARM64_WIDTH_64);",
+      "\t\t__u64 __a64_join_z = __a64_z;",
+      "\t\tasm volatile(\"%0 |= 0\" : \"+r\"(__a64_join_z));"
+    ]
+  }
+]

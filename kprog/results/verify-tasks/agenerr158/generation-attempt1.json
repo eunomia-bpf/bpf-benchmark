@@ -1,0 +1,32 @@
+{
+  "run": "arm64_qemu_corpus_19700101_000002_713901",
+  "app": "tracee",
+  "post": "post-xKDiTz",
+  "entry": "trace_ret_vfs_writev_tail",
+  "status": "error",
+  "seconds": 7.4,
+  "source_commit": "f32a8cd8d1bc541580066c7f7cab65b8a5e3f7d3",
+  "source_diff": "",
+  "source_content": "6227f5acd5552b41f3473aad5e10db96e22c447bfd960cbd3997d1dafb25a63f",
+  "tool_sha256": {
+    "native-link": "ee0b05a27c8c07fd021d2266ff91608ebb940c424cf5b508a3b499886d8d166d",
+    "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+  },
+  "error": "{\"command\": [\"/var/tmp/kprog-worktrees/kprog-agenerr158/.cache/qemu-arm64-root/usr/local/bin/native-link\", \"--input\", \"/var/tmp/kprog-tmp/agenerr158/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-0f834fdbf91c759d35edaff4412cf8fae092c3307a067139d191591f911cab1f-gdxrwxbe/generated/request.native.o\", \"--symbol\", \"trace_ret_vfs_writev_tail\", \"--mode\", \"proof\", \"--preserve-entry-",
+  "error_head": "Traceback (most recent call last):\n  File \"/var/tmp/kprog-worktrees/kprog-agenerr158/kprog/trusted_service.py\", line 425, in cached_post\n    adapter(arch).specialize(native, entry, context, generated, linker)\n  File \"/var/tmp/kprog-worktrees/kprog-agenerr158/kprog/arm64/trusted_specializer.py\", line 97, in specialize\n    run(frontend_command)\n  File \"/var/tmp/kprog-worktrees/kprog-agenerr158/kprog/arm64/trusted_specializer.py\", line 63, in run\n    result = subprocess.run(command, text=True, capture_output=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nPermissionError: [Errno 13] Permission denied: '/workspaces/kprog-raw/agenerr158/capture-clang.py'\n\ncommands.jsonl:\n{\"command\": [\"/var/tmp/kprog-worktrees/kprog-agenerr158/.cache/qemu-arm64-root/usr/local/bin/native-link\", \"--input\", \"/var/tmp/kprog-tmp/agenerr158/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-0f834fdbf91c759d35edaff4412cf8fae092c3307a067139d191591f911cab1f-gdxrwxbe/generated/request.native.o\", \"--symbol\", \"trace_ret_vfs_writev_tail\", \"--mode\", \"proof\", \"--preserve-entry-abi\", \"--output\", \"/var/tmp/kprog-tmp/agenerr158/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-0f834fdbf91c759d35edaff4412cf8fae092c3307a067139d191591f911cab1f-gdxrwxbe/generated/trusted_arm64.proof.o\"], \"returncode\": 0, \"stdout\": \"\", \"stderr\": \"native-link: arm64 entry=trace_ret_vfs_writev_tail (20800 bytes), 1 reachable symbol(s) total\\n  - trace_ret_vfs_writev_tail (vaddr 0xcb380, 20800 bytes) [entry]\\nnative-link: wrote proof object 20804 bytes, 203",
+  "source_identity_history": [
+    {
+      "source_commit": "f32a8cd8d1bc541580066c7f7cab65b8a5e3f7d3",
+      "source_diff": "",
+      "source_content": "6227f5acd5552b41f3473aad5e10db96e22c447bfd960cbd3997d1dafb25a63f",
+      "source_commit_end": "f32a8cd8d1bc541580066c7f7cab65b8a5e3f7d3",
+      "source_diff_end": "",
+      "source_content_end": "6227f5acd5552b41f3473aad5e10db96e22c447bfd960cbd3997d1dafb25a63f",
+      "reused": false
+    }
+  ],
+  "source_commit_end": "f32a8cd8d1bc541580066c7f7cab65b8a5e3f7d3",
+  "source_diff_end": "",
+  "source_content_end": "6227f5acd5552b41f3473aad5e10db96e22c447bfd960cbd3997d1dafb25a63f",
+  "attempt": 1
+}
