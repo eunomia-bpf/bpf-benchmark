@@ -8,10 +8,9 @@ Only arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz is generated. The curr
 
 The diagnostic capture of retained B at 6915659a00 completed: 582325 instruction records and 15853 distinct instructions. The most visited B54359 / native region P0x4934 has 270 visits; B52408 has 260. At B54365, R3 has scalar identities with intervals 0..4094 or 1..4094; at B54364, destination R2 and fp-344 have varying map offsets. These are observations from the retained rotating prefix. The indexed refusal is unchanged. The capture transfer server and collector have exited.
 
-Stage: diagnostic capture analyzed; generation running. Counts before -> current: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
-Local process IDs: generator 1528710, loadserver 1528711, server 1526957, capture-collector 1530098, resume 1530099. Spark diagnostic runner PID 2213609 (relay agenerr166-1, exit 0).
-Expected generation completion about 2026-12-07 12:41 UTC; capture and first-load completion depend on the Spark jobs and relay. Raw outputs stay under /workspaces/kprog-raw/agenerr166/. The detached pipeline owns the task worktree until it lands or drops it.
-NEXT: read pipeline-state.json, completion-summary.json, receipt-commit-completion.log, capture-complete.json and analysis.log. On pipeline-error read pipeline-error.txt and resume only the unfinished step. No repeated claim or load. The active pipeline compares, claims, loads, records, then lands on the named acceptance or saves/drops otherwise; it updates this receipt and result.md. If a later continuation is needed, map its new refusal through BTF and candidate.c.gz and use the diagnostic instruction evidence to choose the next live value.
-Pending outputs: candidate/*/gen.json, candidate/*/trusted_arm64.bpf.o, records.json, results/agenerr166-000/*.log.gz, agenerr166-diagnostic-result.tar.gz, histogram.json and instruction-evidence.json. No completed new-candidate verdict is claimed here.
+Completed stage: saved-and-dropped.
+/workspaces/kprog-raw/agenerr166/results/agenerr166-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz	refused	B42632	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=392+0
 
-Capture completion: instruction-evidence.json and histogram.json are retained. Live local jobs are generator 1528710, first-load transfer server 1528711 and pipeline collector 1530099. The next action is the pending candidate generation, comparison and first-load pipeline.
+Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
+First-load transfer server stopped after collection.
+NEXT: map the new first refusal in completion-summary.json through its BTF and candidate.c.gz; use the agenerr166 diagnostic evidence for 6915659a00 to compare the live copy index. The candidate was saved and its worktree dropped. Retained verdicts stay with their B.
