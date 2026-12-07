@@ -1,0 +1,13 @@
+Tracee post-xKDiTz: word-subtraction diagnostic handoff
+
+Candidate 59b868bcbab0fbc37bf2cf6db3cacf1c4a252774 was already loaded once by agenerr181. Its retained refusal is B42283 / P0x3e18 (native recurrent word subtraction), processed 16,777,217 instructions, rounded call chain 448 bytes. The earlier ec691a20b0 result stays recorded at B52533 / P0x4a54 / 16,777,217, rounded call chain 416 bytes. The executable comparison was different. This session read the indexed result and summarized its log; it repeated neither claim nor ordinary load.
+
+Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. Other applications retain their counts; none generated or loaded.
+
+The candidate was restored cleanly in the agenerr182 task worktree. Fourteen focused native semantic tests passed across generic copy, map copy, remaining-bound and stack-coordinate fixtures; restored-tests.log retains the groups. The candidate itself has no new production edit in this session. The restored worktree was saved to /workspaces/kprog-raw/worktrees-saved/kprog-agenerr182-20261207T174600Z and dropped.
+
+The single permitted state diagnostic for B at 59b868bcba is queued for spark1 as spark-relay/req/agenerr182-1.sh. Server PID 1849479 and collector PID 1850668 run on the Workspace. The relay output will name the remote diagnostic PID at spark-relay/res/agenerr182-1.out. Raw output is /workspaces/kprog-raw/agenerr182/; the expected archive is agenerr182-diagnostic-result.tar.gz. Estimated completion is around 18:00Z on 2026-12-07 after relay dispatch. collect.py analyzes that archive, maps iterator heads, compares them with agenerr180 and stops server 1849479. Predecessor server 1824442 had already exited. The ordinary indexed verdict stays unchanged.
+
+NEXT: Read collection.done, loop-head-evidence.json and head-comparison.json under /workspaces/kprog-raw/agenerr182; if incomplete, inspect relay result and collector log and finish only the missing diagnostic step. Compare the captured heads with /workspaces/kprog-raw/agenerr180/narrowing-evidence.json (or agenerr181/narrowing-evidence.json, its retained summary). Restore 59b868bcba on current master in a fresh task worktree, implement the next measured native lowering change with flags, accesses and exits preserved, run its focused semantic tests, generate only post-xKDiTz, compare with bsame.py, record frames, and claim/load a changed B once when the rounded chain is at most 512 bytes. Land on the named gain; otherwise retain its refusal and instruction evidence. Do not repeat this candidate's ordinary load or diagnostic capture.
+
+Blockers: the next measured lowering choice depends on the queued diagnostic. No session waits for that job.

@@ -1,0 +1,31 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "59b868bcbab0fbc37bf2cf6db3cacf1c4a252774",
+  "verify_commit": "59b868bcbab0fbc37bf2cf6db3cacf1c4a252774",
+  "B": "/workspaces/kprog-raw/agenerr181/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "B_sha256": "53638fa2fbdca7934ba3d6021cb788cf8e6d7483fcc2394daaea480eb33d7c54",
+  "context": "/workspaces/kprog-raw/agenerr181/contexts/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.json",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_rc": 1,
+  "status": "refused",
+  "log": "/workspaces/kprog-raw/agenerr181/results/agenerr181-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "first_refusal_B": 42283,
+  "first_refusal_P": "0x3e18",
+  "processed": 16777217,
+  "frames": {
+    "section_frame_bytes": {
+      ".text": 0,
+      "kprobe/trusted": 424
+    },
+    "rounded_chain_bytes": 448,
+    "method": "Conservative sum of rounded executable-section frames"
+  },
+  "previous": {
+    "source_commit": "ec691a20b0f118ddf8b57e1af20feaa0a433d902",
+    "B": 52533,
+    "P": "0x4a54",
+    "processed": 16777217,
+    "rounded_chain_bytes": 416
+  },
+  "ordinary_load_repeated": false
+}

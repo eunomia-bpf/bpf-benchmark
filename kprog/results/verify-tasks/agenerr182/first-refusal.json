@@ -1,0 +1,17 @@
+{
+  "B": 42283,
+  "section": "kprobe/trusted",
+  "line": 53019,
+  "text": "\t\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X22, __a64_word, ARM64_WIDTH_32);",
+  "P": "/* 0x3e18: exact recurrent word subtraction */",
+  "native_label": "arm64_l_3e18",
+  "context": [
+    "\t\t__a64_word %= 16385U;",
+    "#if defined(__bpf__)",
+    "\t\tasm volatile(\"%0 %%= 16385\" : \"+r\"(__a64_word));",
+    "#endif",
+    "\t\tARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X22, __a64_word, ARM64_WIDTH_32);",
+    "\t}",
+    "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE"
+  ]
+}
