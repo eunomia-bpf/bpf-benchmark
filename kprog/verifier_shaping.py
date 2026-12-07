@@ -5217,6 +5217,45 @@ class Arm64RangeProvenance:
                 '	}',
             ])
             return True
+        # Express a non-wrapping unsigned affine interval (sub wD, wS, #K;
+        # cmn wD, #M; b.lo/b.cc target) directly on the source W register while
+        # executing both sub and cmn verbatim so wD and NZCV stay intact.
+        if (insn.mnemonic == 'sub' and len(insn.operands) == 3
+                and insn.operands[0].startswith('w')
+                and insn.operands[1].startswith('w')
+                and insn.operands[0] != insn.operands[1]
+                and insn.operands[2].startswith('#')
+                and index + 2 < len(self.insns)):
+            cmn, branch = self.insns[index + 1], self.insns[index + 2]
+            if (cmn.mnemonic == 'cmn' and len(cmn.operands) == 2
+                    and cmn.operands[0] == insn.operands[0]
+                    and cmn.operands[1].startswith('#')
+                    and branch.mnemonic in {'b.lo', 'b.cc'}
+                    and cmn.addr not in self.incoming
+                    and branch.addr not in self.incoming
+                    and branch.addr not in self.branches):
+                k = self.isa.parse_imm(insn.operands[2])
+                m = self.isa.parse_imm(cmn.operands[1])
+                if 0 < m <= k < (1 << 32):
+                    low, high = k - m, k - 1
+                    src_reg = self.isa.reg_const(insn.operands[1])
+                    target_lbl = self.isa.label(self.isa.branch_target(branch.operands[0]))
+                    self.isa.calls.append_insn(lines, insn, self.all_addrs, self.next_by_addr.get(insn.addr),
+                        self.targets_by_addr.get(insn.addr), self.rodata_idents, self.reloc_idents)
+                    lines.append(f'{self.isa.label(cmn.addr)}:')
+                    self.isa.calls.append_insn(lines, cmn, self.all_addrs, self.next_by_addr.get(cmn.addr),
+                        self.targets_by_addr.get(cmn.addr), self.rodata_idents, self.reloc_idents)
+                    lines.extend([
+                        f'{self.isa.label(branch.addr)}:',
+                        '	{',
+                        f'		__u32 __a64_affine = (__u32)ARM64_SIM_L_READ_REG({src_reg});',
+                        f'		if (__a64_affine < {low}U) goto {target_lbl};',
+                        '		asm volatile("" : : "r"(__a64_affine));',
+                        f'		if (__a64_affine > {high}U) goto {target_lbl};',
+                        '	}',
+                    ])
+                    fused.update((cmn.addr, branch.addr))
+                    return True
         # SUBS writes the same NZCV as CMP and also retains the difference.
         # Expose the carry test on its captured operands before writeback,
         # so a destination alias cannot hide the unsigned interval relation.
@@ -5590,6 +5629,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                 # first-zero exit; its invariant tags are selected once.
                 lines.extend(['#if defined(ARM64_SIM_L_DEFAULT_READ_FAULT) && (defined(__bpf__) || defined(__BPF__))',
                               f'    if ((ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_SCALAR ||',
+                              f'         (ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_MAP_VALUE && __a64_sim_abi_kind != KPROG_ABI_KIND_SKB && !__a64_sim_is_xdp) ||',
                               f'         (ARM64_SIM_L_REG_TAG({isa.reg_const(src_base)}) == ARM64_SIM_TAG_ABI && __a64_sim_abi_kind == ARM64_SIM_ABI_KIND_RAW)) &&',
                               f'        ARM64_SIM_L_REG_TAG({isa.reg_const(dst_base)}) == ARM64_SIM_TAG_MAP_VALUE) {{',
                               '        __u64 __a64_copy_result = arm64_sim_bpf_copy_scalar8(',

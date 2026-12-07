@@ -397,6 +397,16 @@ do { \
    ARM64_SIM_L_RETURN_BASE_INTO(__a64_return_base_result); \
    __a64_return_base_result; })
 
+/* Keep numeric-base addition inside its coordinate-tag arm on BPF so LLVM
+ * cannot distribute `value + (tag == STACK ? base : 0)` across the join or
+ * rewrite `(value + base) == 0` into `base == (0 - value)` on pointer values. */
+#if defined(__bpf__) || defined(__BPF__)
+#define ARM64_SIM_L_ADD_COORD_BASE(VALUE, BASE) \
+    asm volatile("%0 += %1" : "+r"(VALUE) : "r"((__u64)(BASE)))
+#else
+#define ARM64_SIM_L_ADD_COORD_BASE(VALUE, BASE) ((VALUE) += (BASE))
+#endif
+
 #define ARM64_SIM_L_MATERIALIZE_INTO(OUTPUT, VALUE, TAG) \
 do { \
     __u64 __a64_mat_value = (VALUE); \
@@ -408,7 +418,7 @@ do { \
     if (__a64_mat_tag == ARM64_SIM_TAG_STACK) { \
         __u64 __a64_mat_base; \
         ARM64_SIM_L_STACK_BASE_INTO(__a64_mat_base); \
-        __a64_mat_value += __a64_mat_base; \
+        ARM64_SIM_L_ADD_COORD_BASE(__a64_mat_value, __a64_mat_base); \
     } else if (__a64_mat_tag == ARM64_SIM_TAG_RETURN) { \
         __u64 __a64_mat_base; \
         ARM64_SIM_L_RETURN_BASE_INTO(__a64_mat_base); \
@@ -1468,14 +1478,19 @@ arm64_sim_bpf_probe_load_into(
     ((TAG) != ARM64_SIM_TAG_STACK && ((TAG) != ARM64_SIM_TAG_ABI || __a64_sim_abi_kind == ARM64_SIM_ABI_KIND_RAW) && \
      (TAG) != ARM64_SIM_TAG_PACKET && (TAG) != ARM64_SIM_TAG_PACKET_END && \
      (TAG) != ARM64_SIM_TAG_MAP_PTR && (TAG) != ARM64_SIM_TAG_MAP_VALUE)
+#define ARM64_SIM_L_INDEXED_MAP_PROBE(OFF, TAG) \
+    ((TAG) == ARM64_SIM_TAG_MAP_VALUE && !__builtin_constant_p(OFF) && \
+     __a64_sim_abi_kind != KPROG_ABI_KIND_SKB && !__a64_sim_is_xdp)
 #define ARM64_SIM_L_KERNEL_LOAD_INTO(OUTPUT, BASE, OFF, WIDTH, TAG) \
     do { if ((TAG) == ARM64_SIM_TAG_ABI || (TAG) == ARM64_SIM_TAG_RELOC_ADDR || \
-             (TAG) == ARM64_SIM_TAG_RODATA_ADDR || (TAG) == ARM64_SIM_TAG_CODE) \
+             (TAG) == ARM64_SIM_TAG_RODATA_ADDR || (TAG) == ARM64_SIM_TAG_CODE || \
+             (TAG) == ARM64_SIM_TAG_MAP_VALUE) \
             (OUTPUT) = arm64_sim_bpf_probe_read_into(&(OUTPUT), (BASE), (OFF), (WIDTH)); \
         else arm64_sim_bpf_probe_load_into(&(OUTPUT), (__u64)(long)(BASE), (OFF), (WIDTH), (void *)0); \
     } while (0)
 #else
 #define ARM64_SIM_L_TAG_KERNEL_MEMORY(TAG) 0
+#define ARM64_SIM_L_INDEXED_MAP_PROBE(OFF, TAG) 0
 #define ARM64_SIM_L_KERNEL_LOAD_INTO(OUTPUT, BASE, OFF, WIDTH, TAG) \
     KPROG_ARM64_LOAD_BYTES_OFFSET_INTO((OUTPUT), (BASE), (OFF), (WIDTH))
 #endif
@@ -1495,7 +1510,9 @@ arm64_sim_bpf_probe_load_into(
             (__u64)(long)__a64_sim_helper_ctx + (__u64)(OFF)); \
         if ((TAG) == ARM64_SIM_TAG_ABI && __builtin_constant_p(__a64_mra_ctx_off)) { \
             KPROG_ARM64_LOAD_BYTES_OFFSET_INTO((OUTPUT), __a64_sim_helper_ctx, __a64_mra_ctx_off, (WIDTH)); \
-        } else if (((SOURCE) == KPROG_ARM64_MEM_SRC_NORMAL_LOAD || (SOURCE) == KPROG_ARM64_MEM_SRC_ABI_PTR_LOAD) && ARM64_SIM_L_TAG_KERNEL_MEMORY(TAG)) { \
+        } else if (((SOURCE) == KPROG_ARM64_MEM_SRC_NORMAL_LOAD || (SOURCE) == KPROG_ARM64_MEM_SRC_ABI_PTR_LOAD) && \
+                   (ARM64_SIM_L_TAG_KERNEL_MEMORY(TAG) || \
+                    (ARM64_SIM_L_INDEXED_MAP_PROBE((OFF), (TAG))))) { \
             ARM64_SIM_L_KERNEL_LOAD_INTO((OUTPUT), __a64_mra_pointer, (OFF), (WIDTH), (TAG)); \
         } else ARM64_SIM_L_MEM_READ_DISPATCH_INTO((OUTPUT), (BASE), (OFF), (WIDTH), (TAG), (SOURCE)); \
     } while (0)

@@ -57,7 +57,7 @@ def low_byte_discriminator_loads(body, machine_blocks, register_effects):
             zero |= incoming[target][2]
         for position, line in reversed(positions.get(n, [])):
             branch = re.match(
-                r'\s*J(?:(?:EQ|NE)_ri(?:_32)? (?:killed )?\$[rw](\d+), (?:4|9|10)|'
+                r'\s*J(?:(?:EQ|NE)_ri(?:_32)? (?:killed )?\$[rw](\d+), (?:4|7|9|10)|'
                 r'(?:UGT|ULE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 8|'
                 r'(?:ULT|UGE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 10),', line)
             if branch:
@@ -80,10 +80,10 @@ def low_byte_discriminator_loads(body, machine_blocks, register_effects):
                     1, 15, 255, 0xf0, 0xf00, 0xf000, 0xf0000, 0xf00000, 0xf000000, 0xf0000000):
                 mask = None
             load = re.match(
-                r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32) %stack\.(\d+), 0(?:,| ::|$)', line)
+                r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32) %stack\.(\d+), (\d+)(?:,| ::|$)', line)
             store = re.match(
                 r'\s*(?:STD|STW32) (?:killed )?\$[rw](\d+), '
-                r'%stack\.(\d+), 0(?:,| ::|$)', line)
+                r'%stack\.(\d+), (\d+)(?:,| ::|$)', line)
             if load and (masked | zero) & (1 << int(load[1])):
                 result.add(position)
             elif load and (plain & (1 << int(load[1]))):
@@ -102,7 +102,7 @@ def low_byte_discriminator_loads(body, machine_blocks, register_effects):
             # frame cells. Carry each demand through a spill/reload pair;
             # a direct store kills the preceding value of that cell.
             if load:
-                dst, slot = map(int, load.groups())
+                dst, slot, _off = map(int, load.groups())
                 cell = 1 << (11 + slot)
                 if old_plain & (1 << dst):
                     plain |= cell
@@ -111,7 +111,7 @@ def low_byte_discriminator_loads(body, machine_blocks, register_effects):
                 if old_zero & (1 << dst):
                     zero |= cell
             if store:
-                src, slot = map(int, store.groups())
+                src, slot, _off = map(int, store.groups())
                 cell = 1 << (11 + slot)
                 plain &= ~cell
                 masked &= ~cell

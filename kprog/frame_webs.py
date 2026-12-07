@@ -224,6 +224,28 @@ def pack_frame_webs(document):
                 neighbors[bit.bit_length() - 1] |= 1 << w
             live = (live & ~mask) if st else (live | mask)
             peak = max(peak, live.bit_count())
+    from verifier_shaping import register_effects
+    from scalar_payload_layout import low_byte_discriminator_loads
+    disc_lines = low_byte_discriminator_loads(body, machine_blocks, register_effects)
+    if disc_lines:
+        line_to_ni = {}
+        cur_b, pos_b = None, 0
+        for idx_l, raw_l in enumerate(body.splitlines()):
+            ml = re.match(r'  bb\.(\d+)[^:]*:', raw_l)
+            if ml:
+                cur_b, pos_b = int(ml[1]), 0
+            elif cur_b is not None:
+                line_to_ni[idx_l] = (cur_b, pos_b)
+                pos_b += 1
+        disc_webs = set()
+        for idx_l in disc_lines:
+            ni = line_to_ni.get(idx_l)
+            if ni in rewritten and not rewritten[ni][1]:
+                disc_webs.add(rewritten[ni][0])
+        for w in disc_webs:
+            if webs[w]['size'] < 8:
+                webs[w]['size'] = 8
+                webs[w]['alignment'] = 8
     extent, positions = place_frame_webs(webs, neighbors)
     selected = {w['slot'] for w in webs}
     if (extent + 7) // 8 * 8 >= sum(sizes[s] for s in selected):
