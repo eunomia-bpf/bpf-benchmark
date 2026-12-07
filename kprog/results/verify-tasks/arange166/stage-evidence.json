@@ -1,0 +1,70 @@
+{
+  "snapshot_utc": "2026-12-07T07:47:04Z",
+  "note": "Time gaps are intervals between timestamped pass-manager events, not exclusive pass timings. Active intervals and unfinished whole-stage times are lower bounds.",
+  "requests": [
+    {
+      "request": "post-3JT6pR",
+      "longest_opt_process_at_snapshot": [
+        {
+          "pid": 1306458,
+          "state": "complete",
+          "seconds": 35.595,
+          "command": [
+            "-passes=function(simplifycfg),default<O2>",
+            "/var/tmp/kprog-tmp/arange166/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-82ff6c5f22f0c0c73e6375f408840d180eafd0109afc52cbac93273fa14f2027-kin08oyd/generated/frontend-regions/region-12.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange166/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-82ff6c5f22f0c0c73e6375f408840d180eafd0109afc52cbac93273fa14f2027-kin08oyd/generated/frontend-regions/region-12.opt.bc"
+          ],
+          "largest_event_gap": {
+            "seconds": 8.461,
+            "event": "Running analysis: DominatorTreeAnalysis on __kprog_frontend_12"
+          },
+          "last_pass": "34.756854 Running pass: BitcodeWriterPass on [module]"
+        }
+      ]
+    },
+    {
+      "request": "post-7d0EC6",
+      "longest_opt_process_at_snapshot": [
+        {
+          "pid": 1306422,
+          "state": "complete",
+          "seconds": 34.017,
+          "command": [
+            "-passes=function(simplifycfg),default<O2>",
+            "/var/tmp/kprog-tmp/arange166/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-6583d118194978d867a9895368e5a4933f2eab6a0fc5d3f5098494ce6632e9f7-ic2hbd6v/generated/frontend-regions/region-12.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange166/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-6583d118194978d867a9895368e5a4933f2eab6a0fc5d3f5098494ce6632e9f7-ic2hbd6v/generated/frontend-regions/region-12.opt.bc"
+          ],
+          "largest_event_gap": {
+            "seconds": 8.291,
+            "event": "Running analysis: DominatorTreeAnalysis on __kprog_frontend_12"
+          },
+          "last_pass": "33.260936 Running pass: BitcodeWriterPass on [module]"
+        }
+      ]
+    },
+    {
+      "request": "post-fSeJSO",
+      "longest_opt_process_at_snapshot": [
+        {
+          "pid": 1306354,
+          "state": "running",
+          "seconds": 138.262,
+          "command": [
+            "-passes=function(simplifycfg),default<O2>",
+            "/var/tmp/kprog-tmp/arange166/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-eb96e62784da615912fa90e6e32556fdf2fe0dd0b8f45cef2e059df790ac402f-9xe6epox/generated/frontend-regions/combined.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange166/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-eb96e62784da615912fa90e6e32556fdf2fe0dd0b8f45cef2e059df790ac402f-9xe6epox/generated/trusted_arm64.bpf.frontend.bc"
+          ],
+          "largest_event_gap": {
+            "seconds": 79.875,
+            "event": "Running analysis: MemoryDependenceAnalysis on trusted_arm64_arm64_sim_xdp",
+            "ongoing": true
+          },
+          "last_pass": "58.387750 Running pass: GVNPass on trusted_arm64_arm64_sim_xdp (846685 instructions)"
+        }
+      ]
+    }
+  ]
+}

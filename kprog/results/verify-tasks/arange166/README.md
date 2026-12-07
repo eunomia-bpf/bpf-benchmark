@@ -15,3 +15,5 @@ The detached postprocessing driver runs analyze.py, compare.py and prepare.py on
 Counts before -> current snapshot: named Tetragon 0/4 -> 0/4; Tetragon cohort 0/17 -> 0/17; Tracee cohort 1/6 -> 1/6; supplied arm64 264/349 -> 264/349. These are supplied counts with no new acceptance at this snapshot, not a new census.
 
 Raw output: /workspaces/kprog-raw/arange166/. See result.md for process IDs, the worktree deadline, and the exact continuation.
+
+Additional stage snapshot at 2026-12-07T07:47:04Z: post-fSeJSO final whole-function O2 is active at 138.3 seconds, including an ongoing 79.875-second event interval after MemoryDependenceAnalysis begins. Its last entered pass is GVNPass. Completed regional opt processes for the two other active requests are at most 35.6 and 34.0 seconds. These are partial compiler-stage observations. The exact final stage totals and machine-frame objects remain pending; stage-evidence.json retains the commands and events.
