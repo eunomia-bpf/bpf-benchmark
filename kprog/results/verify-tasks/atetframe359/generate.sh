@@ -1,0 +1,4 @@
+#!/bin/bash
+cd /var/tmp/kprog-worktrees/kprog-atetframe359 || exit 1
+(ulimit -v 6291456; export ARCH=arm64 KERNEL_BTF=/workspaces/kprog-raw/verify-arm64-20261202/inputs/arm64-kernel-btf.bin; taskset -c 8-19 python3 kprog/verify/gen.py /workspaces/kprog-raw/atetframe359/requests.tsv /workspaces/kprog-raw/atetframe359/gen /var/tmp/kprog-tmp/atetframe359/gen 1) < /dev/null
+echo $? > /workspaces/kprog-raw/atetframe359/generate.rc
