@@ -1,0 +1,140 @@
+{
+  "request": "post-JJoagQ",
+  "source_commit": "2ed32b23be54289aeceb37e9c553a0a4dfec6d22",
+  "indexed_verdict": "refused",
+  "indexed_processed": 16777217,
+  "indexed_first_B": 63529,
+  "indexed_first_P": "0x1b64",
+  "diagnostic_only": true,
+  "captured_instruction_visits": 1015097,
+  "distinct_instructions": 2776,
+  "loop_head_method": "Targets of negative-offset jumps present in captured instruction records, ranked by captured target visits.",
+  "state_scope": "Register and stack values explicitly printed at a head or its preceding state record; annotation omissions are not reconstructed.",
+  "top_loop_heads": [
+    {
+      "B": 63520,
+      "P": "0x1b30",
+      "line": 20849,
+      "source_line_matches": true,
+      "visits": 22070,
+      "instruction": "63520: (25) if r4 > 0x62 goto pc-13",
+      "backedges": [
+        {
+          "B": 63555,
+          "captured_visits": 22070
+        },
+        {
+          "B": 63559,
+          "captured_visits": 22070
+        }
+      ],
+      "state_origins": {},
+      "differing_registers": {},
+      "differing_stack_slots": {},
+      "samples": []
+    },
+    {
+      "B": 63508,
+      "P": "0x1b24",
+      "line": 20819,
+      "source_line_matches": true,
+      "visits": 220,
+      "instruction": "63508: (07) r2 += 1",
+      "backedges": [
+        {
+          "B": 63516,
+          "captured_visits": 221
+        },
+        {
+          "B": 63520,
+          "captured_visits": 22070
+        },
+        {
+          "B": 63542,
+          "captured_visits": 21849
+        },
+        {
+          "B": 63545,
+          "captured_visits": 21849
+        }
+      ],
+      "state_origins": {
+        "preceding state record": 220
+      },
+      "differing_registers": {},
+      "differing_stack_slots": {},
+      "samples": [
+        "63520: R4=99",
+        "63520: R4=99"
+      ]
+    },
+    {
+      "B": 22636,
+      "P": null,
+      "line": 0,
+      "source_line_matches": false,
+      "visits": 114,
+      "instruction": "22636: (bf) r7 = r9",
+      "backedges": [
+        {
+          "B": 22656,
+          "captured_visits": 38
+        }
+      ],
+      "state_origins": {
+        "preceding state record": 76,
+        "instruction annotation": 38
+      },
+      "differing_registers": {
+        "R0": {
+          "distinct": 57,
+          "examples": [
+            "0 refs=160962",
+            "rdonly_mem(id=160982,ref_obj_id=160962,sz=4)"
+          ]
+        },
+        "R7": {
+          "distinct": 39,
+          "examples": [
+            "scalar(id=160981,smin=smin32=-6,smax=smax32=0xf087)",
+            "scalar(id=160985,smin=smin32=-6,smax=smax32=0xf087)"
+          ]
+        },
+        "R9": {
+          "distinct": 57,
+          "examples": [
+            "scalar(id=160981,smin=smin32=-6,smax=smax32=0xf087) refs=160962",
+            "scalar(id=160985,smin=smin32=-6,smax=smax32=0xf087) refs=160962"
+          ]
+        }
+      },
+      "differing_stack_slots": {
+        "fp-184": {
+          "distinct": 38,
+          "examples": [
+            "iter_num(ref_id=160962,state=active,depth=2)",
+            "iter_num(ref_id=160962,state=active,depth=1)"
+          ]
+        },
+        "fp-248": {
+          "distinct": 19,
+          "examples": [
+            "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=3960,smax=umax=smax32=umax32=3967,var_off=(0xf78; 0x7))",
+            "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=3968,smax=umax=smax32=umax32=3975,var_off=(0xf80; 0x7))"
+          ]
+        },
+        "fp-424": {
+          "distinct": 19,
+          "examples": [
+            "0 refs=160962",
+            "0 refs=161046"
+          ]
+        }
+      },
+      "samples": [
+        "22631: R0=0 refs=160962",
+        "R7=scalar(id=160981,smin=smin32=-6,smax=smax32=0xf087) R9=scalar(id=160981,smin=smin32=-6,smax=smax3"
+      ]
+    }
+  ]
+}

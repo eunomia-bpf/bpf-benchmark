@@ -1,0 +1,65 @@
+63501: (7b) *(u64 *)(r2 +32) = r1     ; R1=0 R2=map_value(map=.bss.kprog_stac,ks=4,vs=416)
+63502: (15) if r0 == 0x0 goto pc+1    ; R0=map_value(map=substring_map,ks=4,vs=100)
+63503: (05) goto pc+1
+63505: (79) r2 = *(u64 *)(r10 -208)   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R10=fp0 fp-208=map_v
+63506: (79) r3 = *(u64 *)(r10 -232)   ; R3=scalar(id=162603,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-232=scalar(id=162603,smin=umin=umin32=1,sm
+63507: (05) goto pc+6
+63514: (a5) if r3 < 0x64 goto pc+1    ; R3=scalar(id=162603,smin=umin=umin32=100,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-232=scalar(id=162603,smin=umin=umin32=100,smax=u
+63515: (b4) w3 = 100                  ; R3=100
+63516: (16) if w3 == 0x0 goto pc-9
+mark_precise: frame0: last_idx 63516 first_idx 63505 subseq_idx -1
+mark_precise: frame0: regs=r3 stack= before 63515: (b4) w3 = 100
+63516: R3=100
+63517: (b7) r4 = 0                    ; R4=0
+63518: (04) w3 += -1                  ; R3=99
+63519: (05) goto pc+26
+63546: (bf) r5 = r0                   ; R0=map_value(map=substring_map,ks=4,vs=100) R5=map_value(map=substring_map,ks=4,vs=100)
+63547: (15) if r5 == 0x0 goto pc+12   ; R5=map_value(map=substring_map,ks=4,vs=100)
+63548: (bf) r5 = r0                   ; R0=map_value(map=substring_map,ks=4,vs=100) R5=map_value(map=substring_map,ks=4,vs=100)
+63549: (0f) r5 += r4
+mark_precise: frame0: last_idx 63549 first_idx 63546 subseq_idx -1
+mark_precise: frame0: regs=r4 stack= before 63548: (bf) r5 = r0
+mark_precise: frame0: regs=r4 stack= before 63547: (15) if r5 == 0x0 goto pc+12
+mark_precise: frame0: regs=r4 stack= before 63546: (bf) r5 = r0
+mark_precise: frame0: parent state regs=r4 stack=:  R0=map_value(map=substring_map,ks=4,vs=100) R1=0 R2=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=
+mark_precise: frame0: last_idx 63519 first_idx 63505 subseq_idx 63546
+mark_precise: frame0: regs=r4 stack= before 63519: (05) goto pc+26
+mark_precise: frame0: regs=r4 stack= before 63518: (04) w3 += -1
+mark_precise: frame0: regs=r4 stack= before 63517: (b7) r4 = 0
+63550: R4=0 R5=map_value(map=substring_map,ks=4,vs=100)
+63550: (71) r6 = *(u8 *)(r5 +0)       ; R5=map_value(map=substring_map,ks=4,vs=100) R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+63551: (57) r6 &= 255                 ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+63552: (15) if r6 == 0x0 goto pc+7    ; R6=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+63553: (bf) r5 = r2                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R5=map_value(map=pro
+63554: (b7) r7 = 0                    ; R7=0
+63555: (15) if r5 == 0x0 goto pc-36   ; R5=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))
+63556: (bf) r5 = r2                   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R5=map_value(map=pro
+63557: (0f) r5 += r4
+mark_precise: frame0: last_idx 63557 first_idx 63555 subseq_idx -1
+mark_precise: frame0: regs=r4 stack= before 63556: (bf) r5 = r2
+mark_precise: frame0: regs=r4 stack= before 63555: (15) if r5 == 0x0 goto pc-36
+mark_precise: frame0: parent state regs=r4 stack=:  R0=map_value(map=substring_map,ks=4,vs=100) R1=0 R2=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=
+mark_precise: frame0: last_idx 63554 first_idx 63546 subseq_idx 63555
+mark_precise: frame0: regs=r4 stack= before 63554: (b7) r7 = 0
+mark_precise: frame0: regs=r4 stack= before 63553: (bf) r5 = r2
+mark_precise: frame0: regs=r4 stack= before 63552: (15) if r6 == 0x0 goto pc+7
+mark_precise: frame0: regs=r4 stack= before 63551: (57) r6 &= 255
+mark_precise: frame0: regs=r4 stack= before 63550: (71) r6 = *(u8 *)(r5 +0)
+mark_precise: frame0: regs=r4 stack= before 63549: (0f) r5 += r4
+mark_precise: frame0: regs=r4 stack= before 63548: (bf) r5 = r0
+mark_precise: frame0: regs=r4 stack= before 63547: (15) if r5 == 0x0 goto pc+12
+mark_precise: frame0: regs=r4 stack= before 63546: (bf) r5 = r0
+mark_precise: frame0: parent state regs= stack=:  R0=map_value(map=substring_map,ks=4,vs=100) R1=0 R2=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=sm
+63558: R4=0 R5=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))
+63558: (71) r7 = *(u8 *)(r5 +0)       ; R5=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R7=scalar(smin=smin3
+63559: (05) goto pc-40
+63520: (25) if r4 > 0x62 goto pc-13
+mark_precise: frame0: last_idx 63520 first_idx 63555 subseq_idx -1
+mark_precise: frame0: regs=r4 stack= before 63559: (05) goto pc-40
+mark_precise: frame0: regs=r4 stack= before 63558: (71) r7 = *(u8 *)(r5 +0)
+mark_precise: frame0: regs=r4 stack= before 63557: (0f) r5 += r4
+mark_precise: frame0: regs=r4 stack= before 63556: (bf) r5 = r2
+mark_precise: frame0: regs=r4 stack= before 63555: (15) if r5 == 0x0 goto pc-36
+mark_precise: frame0: parent state regs= stack=:  R0=map_value(map=substring_map,ks=4,vs=100) R1=0 R2=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=sm
+63520: R4=0
+63521: (57) r7 &= 255                 ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
