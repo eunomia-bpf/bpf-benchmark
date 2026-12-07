@@ -1,0 +1,20 @@
+{
+  "candidate_commit": "f22aad30ed1d1521ec6f3eb1e2bded5c6d8b60c3",
+  "output_join": "0xccb",
+  "capture": "0xb70",
+  "expression": "native_position + uint32(used) - uint32(kept)",
+  "arithmetic": "modulo 2^64",
+  "flags": "original native ADD operands",
+  "no_progress": {
+    "position_offset": 4086,
+    "used": 0,
+    "kept": 0,
+    "result": 4086
+  },
+  "positive_count_relation": "base+4096-kept requires cursor=base+remaining on this incoming path",
+  "pending_obligations": [
+    "initial count and position equality across suffix",
+    "compose count/pointer transactions at inline and callback sites",
+    "discharge guard exits and callback stack aliases"
+  ]
+}

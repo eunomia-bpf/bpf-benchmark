@@ -1,0 +1,11 @@
+{
+  "lines": [
+    "\t__u64 __x86_end_ccb_bits = 0;",
+    "\tvoid *__x86_end_ccb_ptr = 0;",
+    "\t__x86_end_ccb_bits = X86_SIM_L_READ_REG(X86_RBX) + (__u32)X86_SIM_L_READ_REG(X86_R15);",
+    "\t__x86_end_ccb_ptr = KPROG_PTR_ADD64_BITS(X86_SIM_L_REG_VALUE(X86_RBX), (__u32)X86_SIM_L_READ_REG(X86_R15));",
+    "\t  __u64 __bits = __x86_end_ccb_bits;",
+    "\t  void *__ptr = __x86_end_ccb_ptr;"
+  ],
+  "rendered_bytes": 2606023
+}

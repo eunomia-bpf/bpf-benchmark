@@ -1,0 +1,122 @@
+{
+  "root_calls_between_publication_and_output": [
+    {
+      "pc": "0x65c",
+      "symbol": "bpf_probe_read_user",
+      "target": null,
+      "operands": [
+        "53a1 <cwd_read_v61+0x2a79>"
+      ]
+    },
+    {
+      "pc": "0x69e",
+      "symbol": "bpf_probe_read_user",
+      "target": null,
+      "operands": [
+        "53e3 <cwd_read_v61+0x2abb>"
+      ]
+    },
+    {
+      "pc": "0x6ea",
+      "symbol": "bpf_probe_read_user",
+      "target": null,
+      "operands": [
+        "542f <cwd_read_v61+0x2b07>"
+      ]
+    },
+    {
+      "pc": "0x728",
+      "symbol": "bpf_probe_read_user",
+      "target": null,
+      "operands": [
+        "546d <cwd_read_v61+0x2b45>"
+      ]
+    },
+    {
+      "pc": "0x769",
+      "symbol": "bpf_probe_read_user",
+      "target": null,
+      "operands": [
+        "54b2 <cwd_read_v61+0x2b8a>"
+      ]
+    },
+    {
+      "pc": "0x7df",
+      "symbol": "bpf_probe_read_user",
+      "target": null,
+      "operands": [
+        "5532 <cwd_read_v61+0x2c0a>"
+      ]
+    },
+    {
+      "pc": "0x83b",
+      "symbol": "bpf_probe_read_user",
+      "target": null,
+      "operands": [
+        "55a5 <cwd_read_v61+0x2c7d>"
+      ]
+    },
+    {
+      "pc": "0x85a",
+      "symbol": "bpf_probe_read_user",
+      "target": null,
+      "operands": [
+        "55c4 <cwd_read_v61+0x2c9c>"
+      ]
+    },
+    {
+      "pc": "0x8e5",
+      "symbol": "bpf_probe_read_user",
+      "target": null,
+      "operands": [
+        "5662 <cwd_read_v61+0x2d3a>"
+      ]
+    },
+    {
+      "pc": "0x984",
+      "symbol": "bpf_probe_read_user",
+      "target": null,
+      "operands": [
+        "5701 <cwd_read_v61+0x2dd9>"
+      ]
+    },
+    {
+      "pc": "0xa4f",
+      "symbol": "bpf_probe_read_user",
+      "target": null,
+      "operands": [
+        "57e7 <cwd_read_v61+0x2ebf>"
+      ]
+    },
+    {
+      "pc": "0xa6a",
+      "symbol": "memset",
+      "target": null,
+      "operands": [
+        "5802 <cwd_read_v61+0x2eda>"
+      ]
+    },
+    {
+      "pc": "0xaf0",
+      "symbol": "bpf_loop",
+      "target": null,
+      "operands": [
+        "588a <cwd_read_v61+0x2f62>"
+      ]
+    }
+  ],
+  "callback": {
+    "entry": "0x2928",
+    "ctx_argument": "native RSI",
+    "copy": "P0x2936 RBX=RSI",
+    "base_offset": 16,
+    "position_offset": 48,
+    "remaining_offset": 56
+  },
+  "loop_context_setup": [
+    "P0xae4 RDX=RSP+0x40",
+    "P0xae9 EDI=0x800",
+    "P0xaee ECX=0"
+  ],
+  "required_alias_composition": "callback RBX+0x30 equals main RSP+0x70; callback RBX+0x38 equals main RSP+0x78"
+}

@@ -1,0 +1,11 @@
+{
+  "identity": "for uint32 used, kept=min(used,127), skip=max(used-127,0): cursor+skip=(cursor+used)-kept mod 2^64",
+  "flags": "computed with original cursor and original skip; CF,OF,SF,ZF,AF,PF retain original ADD64 inputs",
+  "stack_pointer": "end_bits uses reconstructed native address; end_ptr uses materialized pointer; original tag chooses representation at the unchanged output instruction",
+  "selector": "closed cap with preserved cursor in cap and every path to the output; rejects extra ingress and cursor writes",
+  "capacity_substitution": false,
+  "proof_inputs": {
+    "x86_boolean_reduction.py": "149f7cf01a95c99a3cf5182ee21059d24956aae1b1e88218c13ede9a06fe3476",
+    "generate_micro_sim_proofs.py": "d31604378dd3c54b5c0e7491aa3b033730e8b2b2d1f2362f9cbd7d710b99b358"
+  }
+}
