@@ -1,0 +1,82 @@
+{
+  "object": "/var/tmp/kprog-tmp/aframe297/post-5VMIVk.bpf.o",
+  "functions": [
+    {
+      "name": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+      "frame": 664,
+      "rounded_frame": 672,
+      "direct_calls": 1,
+      "witness": {
+        "instruction": 236,
+        "opcode": 123,
+        "offset": -664,
+        "immediate": 0
+      }
+    },
+    {
+      "name": "trusted_arm64_arm64_sim_xdp",
+      "frame": 3664,
+      "rounded_frame": 3680,
+      "direct_calls": 764,
+      "witness": {
+        "instruction": 289447,
+        "opcode": 123,
+        "offset": -3664,
+        "immediate": 0
+      }
+    }
+  ],
+  "rounded_chain": 4352,
+  "limit": 512,
+  "btf_types": 64,
+  "btf_functions": [
+    {
+      "id": 4,
+      "prototype": 2,
+      "valid": true,
+      "references": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": 12,
+      "prototype": 5,
+      "valid": true,
+      "references": [
+        3,
+        6,
+        3,
+        3
+      ]
+    },
+    {
+      "id": 15,
+      "prototype": 13,
+      "valid": true,
+      "references": [
+        14,
+        6
+      ]
+    },
+    {
+      "id": 17,
+      "prototype": 16,
+      "valid": true,
+      "references": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": 20,
+      "prototype": 18,
+      "valid": true,
+      "references": [
+        19,
+        1
+      ]
+    }
+  ],
+  "method": "negative R10 accesses and R10-derived immediate addresses; single-helper direct call chain; 32-byte rounding"
+}
