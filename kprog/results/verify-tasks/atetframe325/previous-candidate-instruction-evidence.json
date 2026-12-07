@@ -1,0 +1,20 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "9076e5d87dc8872fb63c85cd546cd4fcde30eddd",
+  "summary": "/workspaces/kprog-raw/atetframe322/results/atetframe322-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz\trefused\tB94606\tThe sequence of 65537 jumps is too complex.\tprocessed=4552149\tstack=464\n/workspaces/kprog-raw/atetframe320/results/atetframe320-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz\trefused\tB94607\tThe sequence of 65537 jumps is too complex.\tprocessed=4291128\tstack=464",
+  "first_refusal": {
+    "B": 94606,
+    "opcode": 165,
+    "registers": 9,
+    "offset": 3,
+    "immediate": 100,
+    "source": {
+      "B": 94606,
+      "file": "/var/tmp/kprog-tmp/atetframe322/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-6d72ee2cf399de2a7d38953b9538e408f345ffbe35ec402770b3a55e7e3dd771-8dls6cmq/generated/trusted_arm64.bpf.c",
+      "source": "        int __a64_byte_compare_end = __a64_byte_compare_bound < 100 ? (int)__a64_byte_compare_bound : 100;",
+      "line": 20640,
+      "column": 38
+    },
+    "P": "0x1b70"
+  }
+}
