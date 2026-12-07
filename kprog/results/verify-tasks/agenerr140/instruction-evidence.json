@@ -148,5 +148,6 @@
       "count": 9
     }
   ],
-  "measured_limit": "All 66 observed incoming states have fp-104 tagword 11 (saved scalar). The fp-32 four forms are live scalar intervals, not inactive representatives. This candidate preserves those intervals and canonicalizes only inactive full-word representatives elsewhere."
+  "measured_limit": "All 66 observed incoming states have fp-104 tagword 11 (saved scalar). The fp-32 four forms are live scalar intervals, not inactive representatives. This candidate preserves those intervals and canonicalizes only inactive full-word representatives elsewhere.",
+  "earlier_native_origin": "P0x48 ldp x20,x22,[x0], where x0 is the input context; P0x2c4 saves x20 into native SP40. The scalar intervals derive from input data, so no equality of the distinct values is established."
 }
