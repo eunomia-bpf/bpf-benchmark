@@ -49,6 +49,8 @@ def low_byte_discriminator_loads(body, machine_blocks, register_effects):
                 r'ADD_ri_32 (?:killed )?\$w(\d+), -1)(?:,|$)', line)
             mask = re.match(
                 r'\s*\$[rw](\d+) = AND_ri(?:_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:,|$)', line)
+            bit_update = re.match(
+                r'\s*\$[rw](\d+) = (?:AND|OR)_(?:ri|rr)(?:_32)? (?:killed )?\$[rw](\d+), (?:(?:killed )?\$[rw](\d+)|-?\d+)(?:,|$)', line)
             if mask and (int(mask[3]) & 0xffffffff) not in (
                     1, 15, 255, 0xf0, 0xf00, 0xf000, 0xf0000, 0xf00000, 0xf000000, 0xf0000000):
                 mask = None
@@ -114,6 +116,12 @@ def low_byte_discriminator_loads(body, machine_blocks, register_effects):
                 dst, src = int(mask[1]), int(mask[2])
                 if (old_plain | old_masked | old_zero) & (1 << dst):
                     masked |= 1 << src
+            elif bit_update:
+                dst, src1 = int(bit_update[1]), int(bit_update[2])
+                if old_masked & (1 << dst):
+                    masked |= 1 << src1
+                    if bit_update[3] is not None:
+                        masked |= 1 << int(bit_update[3])
         state = plain, masked, zero
         if state != incoming[n]:
             incoming[n] = state
