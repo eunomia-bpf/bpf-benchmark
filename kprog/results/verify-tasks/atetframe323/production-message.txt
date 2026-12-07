@@ -1,0 +1,5 @@
+Keep internal residual-copy targets eligible for native dispatch
+
+Follow kprog/docs/design.md: 特化忠实解释器; lowering 忠实, 当且仅当目标程序在 packet、ctx、map_value 和 stack 指针上的语义, 一对一地映射到 verifier 已经在检查的 eBPF 指针类型操作上. This source lowering precedes stock checking; post-check transformation remains LTO.
+
+The prior register-copy dispatch generated identical B because production incoming targets include its own branches. Use their recorded predecessors to distinguish internal targets from outside entries; preserve unknown incoming sources. Keep exact native accesses, modular register updates and flags. Five focused tests cover all residual selectors, alias exclusions and production branch metadata.
