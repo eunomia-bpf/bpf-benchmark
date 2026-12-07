@@ -1,0 +1,41 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "4677df2bddb44b521aff41723d21b6a4504c06e2",
+  "verify_commit": "4677df2bddb44b521aff41723d21b6a4504c06e2",
+  "generation": {
+    "seconds": 291.3157008769995,
+    "peak_rss_kib": 5054792,
+    "exit_code": 0
+  },
+  "frames": {
+    "section_frame_bytes": {
+      ".text": 0,
+      "kprobe/trusted": 312
+    },
+    "method": "Direct R10-relative BPF memory offsets"
+  },
+  "records_path": "/workspaces/kprog-raw/agenerr152/records.json",
+  "result_archive": "/workspaces/kprog-raw/agenerr152/agenerr152-000-result.tar.gz",
+  "previous": {
+    "request": "post-xKDiTz",
+    "source_commit": "2f0e5a30ad2fb83aa537c8c01efcf5187c21189e",
+    "B_instruction": 28404,
+    "native_P": "0x4f08",
+    "native_instruction": "ldr x9, [x9]",
+    "generated_C_line": 65251,
+    "processed": 5051255,
+    "refusal": "R7 invalid mem access 'scalar'",
+    "stack": "304+0",
+    "registers": {
+      "R7": "scalar negative",
+      "R8": "tag 4"
+    },
+    "previous": {
+      "source_commit": "e9faa9d649",
+      "B_instruction": 2414,
+      "native_P": "0x5048",
+      "processed": 3284035
+    },
+    "next_change": "Retain tag/address correlation at must-nonstack memory reads by omitting the empty inline-assembly identity barrier there; retain the ordinary load and dispatch."
+  }
+}

@@ -1,0 +1,35 @@
+
+/workspaces/kprog-raw/agenerr152/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <trace_ret_vfs_writev_tail>:
+    4c00:      	add	x14, x10, #0x1
+    4c04:      	ldrb	w15, [x8, x10]
+    4c08:      	tst	w15, #0xff
+    4c0c:      	strb	w15, [x0, x10]
+    4c10:      	mov	x10, x14
+    4c14:      	b.ne	0x4bf8 <trace_ret_vfs_writev_tail+0x4bf8>
+    4c18:      	mov	w12, w14
+    4c1c:      	b	0x50e8 <trace_ret_vfs_writev_tail+0x50e8>
+    4c20:      	mov	x11, xzr
+    4c24:      	add	x8, x8, #0x10
+    4c28:      	tbz	x8, #0x3f, 0x4c34 <trace_ret_vfs_writev_tail+0x4c34>
+    4c2c:      	ldr	x8, [x8]
+    4c30:      	b	0x4c38 <trace_ret_vfs_writev_tail+0x4c38>
+    4c34:      	mov	x8, xzr
+    4c38:      	add	x8, x8, #0x10
+    4c3c:      	tbz	x8, #0x3f, 0x2b90 <trace_ret_vfs_writev_tail+0x2b90>
+    4c40:      	ldr	x8, [x8]
+    4c44:      	b	0x2b90 <trace_ret_vfs_writev_tail+0x2b90>
+    4c48:      	strb	wzr, [x8, x15]
+    4c4c:      	cmp	w13, #0x2
+    4c50:      	b.lt	0x4c74 <trace_ret_vfs_writev_tail+0x4c74>
+    4c54:      	sub	w8, w22, #0x1
+    4c58:      	mov	w12, #0x2f              // =47
+    4c5c:      	sub	w22, w22, w13
+    4c60:      	and	x8, x8, #0x7fff
+    4c64:      	strb	w12, [x23, x8]
+    4c68:      	tbz	x10, #0x3f, 0x4c84 <trace_ret_vfs_writev_tail+0x4c84>
+    4c6c:      	ldr	x8, [x10]
+    4c70:      	b	0x4c88 <trace_ret_vfs_writev_tail+0x4c88>

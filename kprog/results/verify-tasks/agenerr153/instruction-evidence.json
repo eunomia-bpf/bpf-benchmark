@@ -1,0 +1,41 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "4677df2bddb44b521aff41723d21b6a4504c06e2",
+  "verify_commit": "4677df2bddb44b521aff41723d21b6a4504c06e2",
+  "verdict": "refused",
+  "log": "/workspaces/kprog-raw/agenerr152/results/agenerr152-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "processed": 29759,
+  "stack": "312+0",
+  "B_instruction": 30786,
+  "generated_location": "/var/tmp/kprog-tmp/agenerr152/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-c3f2769eca79f1e313c2be4c6004afac8db9dcc5e244649d27e1a08867ba1976-xdgiypl9/generated/trusted_arm64.bpf.c:63036",
+  "generated_C_line": 63036,
+  "native_P": "0x4c6c",
+  "native_instruction": "ldr x8, [x10]",
+  "refusal": "R1 invalid mem access 'scalar'",
+  "observed_address": "B30785 restores R1 from fp-96 as a negative scalar; B30786 dereferences R1.",
+  "observed_dispatch": "B30774 restores a 32-bit tag from fp-28; B30775-30777 tests (1U << tag) & 44 before the direct read.",
+  "native_predecessor": "P0x4c10: mov x10, x14; P0x4c68: tbz x10, #0x3f, 0x4c84; P0x4c6c: ldr x8, [x10]",
+  "previous": {
+    "request": "post-xKDiTz",
+    "source_commit": "2f0e5a30ad2fb83aa537c8c01efcf5187c21189e",
+    "B_instruction": 28404,
+    "native_P": "0x4f08",
+    "native_instruction": "ldr x9, [x9]",
+    "generated_C_line": 65251,
+    "processed": 5051255,
+    "refusal": "R7 invalid mem access 'scalar'",
+    "stack": "304+0",
+    "registers": {
+      "R7": "scalar negative",
+      "R8": "tag 4"
+    },
+    "previous": {
+      "source_commit": "e9faa9d649",
+      "B_instruction": 2414,
+      "native_P": "0x5048",
+      "processed": 3284035
+    },
+    "next_change": "Retain tag/address correlation at must-nonstack memory reads by omitting the empty inline-assembly identity barrier there; retain the ordinary load and dispatch."
+  },
+  "next_step": "Trace x14 payload/tag and its fp-96/fp-28 lowering before P0x4c10, and preserve their source provenance through the register copy and memory dispatch. Establish the source pointer type before selecting a lowering change."
+}
