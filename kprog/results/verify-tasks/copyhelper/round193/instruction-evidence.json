@@ -1,0 +1,27 @@
+{
+  "previous_source": "e57235bf0db5974363eb68d8cdf0161eb37523fd",
+  "requests": [
+    "post-fg2gAp",
+    "post-vGBOlO"
+  ],
+  "verdict": "refused",
+  "first_refusal_B": 14074,
+  "P": "0x1169",
+  "processed": 11320874,
+  "main_frame": 496,
+  "helper_frame": 0,
+  "native_instruction": "mov DWORD PTR [r14],r12d",
+  "checker_reason": "R1 invalid mem access 'scalar'",
+  "btf_line": "X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_R14, X86_R12, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+  "earlier": {
+    "source": "232e0fdcce",
+    "B": 14572,
+    "P": "0x1257",
+    "processed": 11304183,
+    "interval": [
+      -1,
+      4094
+    ]
+  },
+  "log": "/workspaces/kprog-raw/copyhelper192/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz"
+}
