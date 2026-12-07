@@ -1,0 +1,373 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "62a26f3d4a874e4c2c62f944a4cfbae83f0dff6d",
+  "source": "/workspaces/kprog-raw/xframe158/diagnostic/full-state.log.gz",
+  "scope": "Observed instruction annotations in the retained diagnostic buffer, grouped by direct BTF source location. The first tag mask per source group is kept separate from subsequent masks, which include normalized destination tags. Shapes do not establish equality of native runtime values; identity numbers are removed only in value_shape, and original annotations stay in example.",
+  "observed_POP_instructions": 567091,
+  "static_POP_source_groups": 203,
+  "observed_POP_source_groups": 9,
+  "sites": [
+    {
+      "file": "/var/tmp/kprog-tmp/xframe157/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-w5cqa02h/generated/trusted_x86.bpf.c",
+      "line": 2175,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+      "first_B": 321699,
+      "last_B": 321718,
+      "tags": [
+        {
+          "B": 321702,
+          "tag": "1",
+          "role": "first saved-tag mask",
+          "observations": 704
+        },
+        {
+          "B": 321711,
+          "tag": "1",
+          "role": "subsequent tag mask",
+          "observations": 704
+        }
+      ],
+      "stack_loads": [
+        {
+          "B": 321699,
+          "offset": -32,
+          "last_observed_tag": null,
+          "value_shape": "0x9608100",
+          "observations": 704,
+          "example": "321699: (79) r3 = *(u64 *)(r10 -32)   ; R3=0x9608100 R10=fp0 fp-32=0x9608100"
+        },
+        {
+          "B": 321709,
+          "offset": -168,
+          "last_observed_tag": "1",
+          "value_shape": "ctx()",
+          "observations": 704,
+          "example": "321709: (79) r4 = *(u64 *)(r10 -168)          ; R4=ctx() R10=fp0 fp-168=ctx()"
+        }
+      ],
+      "arrivals": [
+        {
+          "previous_B": 321698,
+          "B": 321699,
+          "observations": 704
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe157/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-w5cqa02h/generated/trusted_x86.bpf.c",
+      "line": 5807,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+      "first_B": 328517,
+      "last_B": 328523,
+      "tags": [
+        {
+          "B": 328519,
+          "tag": "6",
+          "role": "first saved-tag mask",
+          "observations": 7011
+        }
+      ],
+      "stack_loads": [],
+      "arrivals": [
+        {
+          "previous_B": 328516,
+          "B": 328517,
+          "observations": 7011
+        },
+        {
+          "previous_B": 328522,
+          "B": 328523,
+          "observations": 5842
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe157/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-w5cqa02h/generated/trusted_x86.bpf.c",
+      "line": 5823,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+      "first_B": 328520,
+      "last_B": 328544,
+      "tags": [],
+      "stack_loads": [
+        {
+          "B": 328522,
+          "offset": -296,
+          "last_observed_tag": null,
+          "value_shape": "0",
+          "observations": 5842,
+          "example": "328522: (61) r5 = *(u32 *)(r10 -296)          ; R5=0 R10=fp0 fp-296=????0"
+        },
+        {
+          "B": 328529,
+          "offset": -96,
+          "last_observed_tag": null,
+          "value_shape": "map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+          "observations": 5842,
+          "example": "328529: (79) r0 = *(u64 *)(r10 -96)   ; R0=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) R10=fp0 fp-96=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))"
+        }
+      ],
+      "arrivals": [
+        {
+          "previous_B": 328519,
+          "B": 328520,
+          "observations": 7011
+        },
+        {
+          "previous_B": 328523,
+          "B": 328524,
+          "observations": 5842
+        },
+        {
+          "previous_B": 328530,
+          "B": 328537,
+          "observations": 5842
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe157/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-w5cqa02h/generated/trusted_x86.bpf.c",
+      "line": 5809,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R12);",
+      "first_B": 328545,
+      "last_B": 328563,
+      "tags": [
+        {
+          "B": 328548,
+          "tag": "9",
+          "role": "first saved-tag mask",
+          "observations": 5842
+        },
+        {
+          "B": 328556,
+          "tag": "0",
+          "role": "subsequent tag mask",
+          "observations": 5842
+        }
+      ],
+      "stack_loads": [
+        {
+          "B": 328545,
+          "offset": -24,
+          "last_observed_tag": null,
+          "value_shape": "0x89669960",
+          "observations": 5842,
+          "example": "328545: (79) r3 = *(u64 *)(r10 -24)   ; R3=0x89669960 R10=fp0 fp-24=0x89669960"
+        },
+        {
+          "B": 328554,
+          "offset": -104,
+          "last_observed_tag": "9",
+          "value_shape": "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "observations": 5842,
+          "example": "328554: (79) r4 = *(u64 *)(r10 -104)          ; R4=scalar(id=662913,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-104=scalar(id=662913,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+        }
+      ],
+      "arrivals": [
+        {
+          "previous_B": 328544,
+          "B": 328545,
+          "observations": 5842
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe157/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-w5cqa02h/generated/trusted_x86.bpf.c",
+      "line": 5817,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R12);",
+      "first_B": 328569,
+      "last_B": 328579,
+      "tags": [],
+      "stack_loads": [
+        {
+          "B": 328573,
+          "offset": -16,
+          "last_observed_tag": null,
+          "value_shape": "0",
+          "observations": 5842,
+          "example": "328573: (79) r2 = *(u64 *)(r10 -16)   ; R2=0 R10=fp0 fp-16=0"
+        }
+      ],
+      "arrivals": [
+        {
+          "previous_B": 328563,
+          "B": 328570,
+          "observations": 5842
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe157/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-w5cqa02h/generated/trusted_x86.bpf.c",
+      "line": 5811,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R13);",
+      "first_B": 328580,
+      "last_B": 328600,
+      "tags": [
+        {
+          "B": 328582,
+          "tag": "9",
+          "role": "first saved-tag mask",
+          "observations": 5842
+        }
+      ],
+      "stack_loads": [
+        {
+          "B": 328580,
+          "offset": -24,
+          "last_observed_tag": null,
+          "value_shape": "0x89669960",
+          "observations": 5842,
+          "example": "328580: (79) r2 = *(u64 *)(r10 -24)   ; R2=0x89669960 R10=fp0 fp-24=0x89669960"
+        },
+        {
+          "B": 328590,
+          "offset": -408,
+          "last_observed_tag": "9",
+          "value_shape": "0",
+          "observations": 5841,
+          "example": "328590: (79) r2 = *(u64 *)(r10 -408)          ; R2=0 R10=fp0 fp-408=0"
+        },
+        {
+          "B": 328597,
+          "offset": -112,
+          "last_observed_tag": "9",
+          "value_shape": "scalar(smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))",
+          "observations": 5841,
+          "example": "328597: (79) r2 = *(u64 *)(r10 -112)          ; R2=scalar(id=662914,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) R10=fp0 fp-112=scalar(id=662914,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))"
+        }
+      ],
+      "arrivals": [
+        {
+          "previous_B": 328579,
+          "B": 328580,
+          "observations": 5842
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe157/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-w5cqa02h/generated/trusted_x86.bpf.c",
+      "line": 5813,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R14);",
+      "first_B": 328610,
+      "last_B": 328621,
+      "tags": [
+        {
+          "B": 328612,
+          "tag": "6",
+          "role": "first saved-tag mask",
+          "observations": 3504
+        }
+      ],
+      "stack_loads": [
+        {
+          "B": 328610,
+          "offset": -24,
+          "last_observed_tag": null,
+          "value_shape": "0x89669960",
+          "observations": 3504,
+          "example": "328610: (79) r2 = *(u64 *)(r10 -24)   ; R2=0x89669960 R10=fp0 fp-24=0x89669960"
+        },
+        {
+          "B": 328620,
+          "offset": -120,
+          "last_observed_tag": "6",
+          "value_shape": "map_value(map=process_call_he,ks=4,vs=25632)",
+          "observations": 2336,
+          "example": "328620: (79) r8 = *(u64 *)(r10 -120)          ; R8=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-120=map_value(map=process_call_he,ks=4,vs=25632)"
+        }
+      ],
+      "arrivals": [
+        {
+          "previous_B": 328609,
+          "B": 328610,
+          "observations": 3504
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe157/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-w5cqa02h/generated/trusted_x86.bpf.c",
+      "line": 5815,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R15);",
+      "first_B": 328631,
+      "last_B": 328648,
+      "tags": [
+        {
+          "B": 328633,
+          "tag": "6",
+          "role": "first saved-tag mask",
+          "observations": 2336
+        }
+      ],
+      "stack_loads": [
+        {
+          "B": 328631,
+          "offset": -24,
+          "last_observed_tag": null,
+          "value_shape": "0x89669960",
+          "observations": 2336,
+          "example": "328631: (79) r2 = *(u64 *)(r10 -24)   ; R2=0x89669960 R10=fp0 fp-24=0x89669960"
+        },
+        {
+          "B": 328641,
+          "offset": -128,
+          "last_observed_tag": "6",
+          "value_shape": "map_value(map=filter_map,ks=4,vs=4096)",
+          "observations": 2336,
+          "example": "328641: (79) r2 = *(u64 *)(r10 -128)          ; R2=map_value(map=filter_map,ks=4,vs=4096) R10=fp0 fp-128=map_value(map=filter_map,ks=4,vs=4096)"
+        }
+      ],
+      "arrivals": [
+        {
+          "previous_B": 328630,
+          "B": 328631,
+          "observations": 2336
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe157/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-w5cqa02h/generated/trusted_x86.bpf.c",
+      "line": 5817,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBP);",
+      "first_B": 328654,
+      "last_B": 328679,
+      "tags": [
+        {
+          "B": 328657,
+          "tag": "9",
+          "role": "first saved-tag mask",
+          "observations": 2336
+        }
+      ],
+      "stack_loads": [
+        {
+          "B": 328655,
+          "offset": -24,
+          "last_observed_tag": null,
+          "value_shape": "0x89669960",
+          "observations": 2336,
+          "example": "328655: (79) r2 = *(u64 *)(r10 -24)   ; R2=0x89669960 R10=fp0 fp-24=0x89669960"
+        },
+        {
+          "B": 328666,
+          "offset": -136,
+          "last_observed_tag": "9",
+          "value_shape": "5",
+          "observations": 2336,
+          "example": "328666: (79) r2 = *(u64 *)(r10 -136)          ; R2=5 R10=fp0 fp-136=5"
+        }
+      ],
+      "arrivals": [
+        {
+          "previous_B": 328653,
+          "B": 328654,
+          "observations": 2336
+        },
+        {
+          "previous_B": 328668,
+          "B": 328676,
+          "observations": 352
+        }
+      ]
+    }
+  ],
+  "same_shape_multiple_observed_tags": []
+}

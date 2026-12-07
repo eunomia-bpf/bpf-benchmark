@@ -1,0 +1,614 @@
+{
+  "generating_commit": "62a26f3d4a874e4c2c62f944a4cfbae83f0dff6d",
+  "B_sha256": "72d1f3af548c3f28f8896a354cce46ee962e0a82abd9e25fd8827158eab5a5a6",
+  "total_visits": 16777217,
+  "terminal": {
+    "processed": 16777217,
+    "limit": 16777216,
+    "max_states_per_insn": 38,
+    "total_states": 701198,
+    "peak_states": 815398,
+    "mark_read": 0,
+    "frame_bytes": "472+0",
+    "last_logged_B": 328589
+  },
+  "regions": [
+    {
+      "region": "Native POP restoration",
+      "visits": 8874043,
+      "source_groups": 61,
+      "top_B": [
+        {
+          "B": 328520,
+          "visits": 93640,
+          "opcode": "0xbc",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328521,
+          "visits": 93640,
+          "opcode": "0x4",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": -10
+        },
+        {
+          "B": 328522,
+          "visits": 93640,
+          "opcode": "0x61",
+          "dst": 5,
+          "src": 10,
+          "offset": -296,
+          "immediate": 0
+        },
+        {
+          "B": 328517,
+          "visits": 93640,
+          "opcode": "0x63",
+          "dst": 10,
+          "src": 2,
+          "offset": -368,
+          "immediate": 0
+        },
+        {
+          "B": 328518,
+          "visits": 93640,
+          "opcode": "0x74",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 4
+        },
+        {
+          "B": 328519,
+          "visits": 93640,
+          "opcode": "0x54",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 15
+        },
+        {
+          "B": 328523,
+          "visits": 93640,
+          "opcode": "0xa6",
+          "dst": 2,
+          "src": 0,
+          "offset": 6,
+          "immediate": -9
+        },
+        {
+          "B": 328524,
+          "visits": 88684,
+          "opcode": "0xbc",
+          "dst": 3,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328525,
+          "visits": 88684,
+          "opcode": "0x4",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 4087
+        },
+        {
+          "B": 328526,
+          "visits": 88684,
+          "opcode": "0x74",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 8
+        },
+        {
+          "B": 328527,
+          "visits": 88684,
+          "opcode": "0x5c",
+          "dst": 3,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328528,
+          "visits": 88684,
+          "opcode": "0x63",
+          "dst": 10,
+          "src": 3,
+          "offset": -368,
+          "immediate": 0
+        }
+      ],
+      "share_percent": 52.893414920960964,
+      "previous_visits": 7767479,
+      "visit_change": 1106564,
+      "share_change_points": 6.5956350209930505
+    },
+    {
+      "region": "Other P lowering",
+      "visits": 3905058,
+      "source_groups": 1678,
+      "top_B": [
+        {
+          "B": 328512,
+          "visits": 93640,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 4,
+          "offset": -416,
+          "immediate": 0
+        },
+        {
+          "B": 328513,
+          "visits": 93640,
+          "opcode": "0x55",
+          "dst": 9,
+          "src": 0,
+          "offset": 214,
+          "immediate": -184
+        },
+        {
+          "B": 328514,
+          "visits": 93640,
+          "opcode": "0xbf",
+          "dst": 7,
+          "src": 5,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328515,
+          "visits": 93640,
+          "opcode": "0xb7",
+          "dst": 0,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328516,
+          "visits": 93640,
+          "opcode": "0xb4",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328490,
+          "visits": 60564,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 1,
+          "offset": -280,
+          "immediate": 0
+        },
+        {
+          "B": 328507,
+          "visits": 60308,
+          "opcode": "0x63",
+          "dst": 10,
+          "src": 1,
+          "offset": -320,
+          "immediate": 0
+        },
+        {
+          "B": 328508,
+          "visits": 60308,
+          "opcode": "0x18",
+          "dst": 6,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328510,
+          "visits": 60308,
+          "opcode": "0x79",
+          "dst": 9,
+          "src": 10,
+          "offset": -16,
+          "immediate": 0
+        },
+        {
+          "B": 328491,
+          "visits": 60308,
+          "opcode": "0x18",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328267,
+          "visits": 30284,
+          "opcode": "0x47",
+          "dst": 9,
+          "src": 0,
+          "offset": 0,
+          "immediate": 4
+        },
+        {
+          "B": 328274,
+          "visits": 30282,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -440,
+          "immediate": 0
+        }
+      ],
+      "share_percent": 23.27595810437452,
+      "previous_visits": 4252914,
+      "visit_change": -347856,
+      "share_change_points": -2.0733832077155583
+    },
+    {
+      "region": "No source line",
+      "visits": 3174567,
+      "source_groups": 2,
+      "top_B": [
+        {
+          "B": 328511,
+          "visits": 93907,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -24,
+          "immediate": 0
+        },
+        {
+          "B": 328493,
+          "visits": 60308,
+          "opcode": "0x79",
+          "dst": 5,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328494,
+          "visits": 60308,
+          "opcode": "0x79",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328495,
+          "visits": 60308,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 2,
+          "offset": -264,
+          "immediate": 0
+        },
+        {
+          "B": 328496,
+          "visits": 60308,
+          "opcode": "0x79",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328497,
+          "visits": 60308,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 2,
+          "offset": -392,
+          "immediate": 0
+        },
+        {
+          "B": 328498,
+          "visits": 60308,
+          "opcode": "0x79",
+          "dst": 4,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328499,
+          "visits": 60308,
+          "opcode": "0xb4",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328500,
+          "visits": 60308,
+          "opcode": "0xb7",
+          "dst": 0,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328501,
+          "visits": 60308,
+          "opcode": "0x77",
+          "dst": 0,
+          "src": 0,
+          "offset": 0,
+          "immediate": 32
+        },
+        {
+          "B": 328502,
+          "visits": 60308,
+          "opcode": "0x67",
+          "dst": 0,
+          "src": 0,
+          "offset": 0,
+          "immediate": 32
+        },
+        {
+          "B": 328503,
+          "visits": 60308,
+          "opcode": "0xbc",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        }
+      ],
+      "share_percent": 18.921892707235056,
+      "previous_visits": 3826238,
+      "visit_change": -651671,
+      "share_change_points": -3.884261615022325
+    },
+    {
+      "region": "Native map-lookup calls",
+      "visits": 424805,
+      "source_groups": 41,
+      "top_B": [
+        {
+          "B": 328301,
+          "visits": 30282,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -48,
+          "immediate": 0
+        },
+        {
+          "B": 328302,
+          "visits": 30282,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -56,
+          "immediate": 0
+        },
+        {
+          "B": 328303,
+          "visits": 30282,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -64,
+          "immediate": 0
+        },
+        {
+          "B": 328304,
+          "visits": 30282,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -72,
+          "immediate": 0
+        },
+        {
+          "B": 328305,
+          "visits": 30282,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -80,
+          "immediate": 0
+        },
+        {
+          "B": 328306,
+          "visits": 30282,
+          "opcode": "0x18",
+          "dst": 8,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 328308,
+          "visits": 30282,
+          "opcode": "0x5",
+          "dst": 0,
+          "src": 0,
+          "offset": 42,
+          "immediate": 0
+        },
+        {
+          "B": 328415,
+          "visits": 30282,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -48,
+          "immediate": 0
+        },
+        {
+          "B": 328416,
+          "visits": 30282,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -56,
+          "immediate": 0
+        },
+        {
+          "B": 328417,
+          "visits": 30282,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -64,
+          "immediate": 0
+        },
+        {
+          "B": 328418,
+          "visits": 30282,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -72,
+          "immediate": 0
+        },
+        {
+          "B": 328419,
+          "visits": 30282,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -80,
+          "immediate": 0
+        }
+      ],
+      "share_percent": 2.532034961459937,
+      "previous_visits": 464944,
+      "visit_change": -40139,
+      "share_change_points": -0.23924706940370388
+    },
+    {
+      "region": "Native frame retirement",
+      "visits": 398744,
+      "source_groups": 27,
+      "top_B": [
+        {
+          "B": 321734,
+          "visits": 12865,
+          "opcode": "0x57",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": -65536
+        },
+        {
+          "B": 321735,
+          "visits": 12865,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 1,
+          "offset": -32,
+          "immediate": 0
+        },
+        {
+          "B": 321736,
+          "visits": 12865,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -48,
+          "immediate": 0
+        },
+        {
+          "B": 321737,
+          "visits": 12865,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -56,
+          "immediate": 0
+        },
+        {
+          "B": 321738,
+          "visits": 12865,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -64,
+          "immediate": 0
+        },
+        {
+          "B": 321739,
+          "visits": 12865,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -72,
+          "immediate": 0
+        },
+        {
+          "B": 321740,
+          "visits": 12865,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -80,
+          "immediate": 0
+        },
+        {
+          "B": 321741,
+          "visits": 12865,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -88,
+          "immediate": 0
+        },
+        {
+          "B": 321742,
+          "visits": 12865,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -96,
+          "immediate": 0
+        },
+        {
+          "B": 321743,
+          "visits": 12865,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -24,
+          "immediate": 0
+        },
+        {
+          "B": 321744,
+          "visits": 12865,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -16,
+          "immediate": 0
+        },
+        {
+          "B": 321745,
+          "visits": 12865,
+          "opcode": "0x7a",
+          "dst": 10,
+          "src": 0,
+          "offset": -104,
+          "immediate": 0
+        }
+      ],
+      "share_percent": 2.376699305969518,
+      "previous_visits": 465642,
+      "visit_change": -66898,
+      "share_change_points": -0.39874312885146557
+    }
+  ],
+  "previous_source": "/workspaces/kprog-raw/xframe157/P-region-evidence.json",
+  "source": "/workspaces/kprog-raw/xframe158/instruction-evidence.json"
+}
