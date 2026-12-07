@@ -1,0 +1,245 @@
+{
+  "baseline_commit": "d8f80ceb2fe7dae14458ae95e67ada5c897d8984",
+  "proof_source_commit": "3b503b2268ee7b4bac9f71b9ca7351b0c6a7e2fd",
+  "modules": [
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean",
+      "changes": [
+        {
+          "declaration": "advance",
+          "old_statement": "private noncomputable def advance : CC.Stmt",
+          "new_statement": null,
+          "old_definition": "private noncomputable def advance : CC.Stmt := by run_tac cachePart (\u2190 `(parts.advance))",
+          "new_definition": null
+        },
+        {
+          "declaration": "body",
+          "old_statement": "private noncomputable def body : CC.Stmt",
+          "new_statement": null,
+          "old_definition": "private noncomputable def body : CC.Stmt := by run_tac cachePart (\u2190 `(parts.body))",
+          "new_definition": null
+        },
+        {
+          "declaration": "body_source",
+          "old_statement": "private theorem body_source : body = .Ssequence guard (.Ssequence offset iteration)",
+          "new_statement": null,
+          "old_definition": null,
+          "new_definition": null
+        },
+        {
+          "declaration": "cachePart",
+          "old_statement": "private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit",
+          "new_statement": null,
+          "old_definition": "private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do\n  let term \u2190 Lean.Elab.Term.elabTerm source (some (\u2190 Lean.Elab.Tactic.getMainTarget))\n  Lean.Elab.Term.synthesizeSyntheticMVarsNoPostponing\n  Lean.Elab.Tactic.closeMainGoal `actual_x86_release_loop_part\n    (\u2190 Lean.Meta.withTransparency .all (Lean.Meta.whnf (\u2190 Lean.instantiateMVars term)))\n\nprivate structure Parts where\n  initial : CC.Stmt\n  body : CC.Stmt\n  advance : CC.Stmt\n  frame : CC.Stmt",
+          "new_definition": null
+        },
+        {
+          "declaration": "enter",
+          "old_statement": "theorem enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) :\n    InternalRun ge 11\n      (.State function X86RegisterWriteRspRelease.increasing k e le memory)\n      (.State function iteration (loopContinuation k) e (temps le) memory)",
+          "new_statement": "theorem enter (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (bindingBlock stack : CC.Block) (old next : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack 0))\n    (fromRead : le.get X86_program_profile_bpf.___x86_release_from__5 = some (.Vlong old))\n    (toRead : le.get X86_program_profile_bpf.___x86_release_to__5 = some (.Vlong next))\n    (increasing : CC.Integers.Int64.cmp .Cgt next old = true) :\n    InternalRun ge 22\n      (.State function X86RegisterWriteRspRelease.increasing k e le memory)\n      (.State function iteration (loopContinuation (wrapperContinuation k)) e\n        (temps (wrapperTemps le stack old next)) memory)",
+          "old_definition": null,
+          "new_definition": null
+        },
+        {
+          "declaration": "frame",
+          "old_statement": "private noncomputable def frame : CC.Stmt",
+          "new_statement": null,
+          "old_definition": "private noncomputable def frame : CC.Stmt := by run_tac cachePart (\u2190 `(parts.frame))",
+          "new_definition": null
+        },
+        {
+          "declaration": "from_table",
+          "old_statement": "theorem from_table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (bindingBlock cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs)\n    (old next : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))\n    (oldSp : le.get X86_program_profile_bpf.___x86_write_old_sp__5 = some (.Vlong old))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))\n    (newSp : CC.Mem.load CC.Mptr memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong next))\n    (increasingOffset : CC.Integers.Int64.cmp .Cgt next old = true) :\n    InternalRun ge 29\n      (.State function .Sskip (X86ShiftWriteback.tableCont k) e le memory)\n      (.State function iteration (loopContinuation (X86RegisterWriteRspRelease.releaseContinuation k)) e\n        (temps (X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next)) memory)",
+          "new_statement": "theorem from_table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (bindingBlock cellsBlock stack : CC.Block) (cellsOffset : CC.Integers.Ptrofs)\n    (old next : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))\n    (oldSp : le.get X86_program_profile_bpf.___x86_write_old_sp__5 = some (.Vlong old))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))\n    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack 0))\n    (newSp : CC.Mem.load CC.Mptr memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong next))\n    (increasing : CC.Integers.Int64.cmp .Cgt next old = true) :\n    InternalRun ge 40\n      (.State function .Sskip (X86ShiftWriteback.tableCont k) e le memory)\n      (.State function iteration\n        (loopContinuation (wrapperContinuation (X86RegisterWriteRspRelease.releaseContinuation k))) e\n        (temps (wrapperTemps (X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next)\n          stack old next)) memory)",
+          "old_definition": null,
+          "new_definition": null
+        },
+        {
+          "declaration": "guard",
+          "old_statement": "private noncomputable def guard : CC.Stmt",
+          "new_statement": null,
+          "old_definition": "private noncomputable def guard : CC.Stmt := by\n  run_tac cachePart (\u2190 `(match body with | .Ssequence guard _ => guard | _ => .Sskip))",
+          "new_definition": null
+        },
+        {
+          "declaration": "initial",
+          "old_statement": "private noncomputable def initial : CC.Stmt",
+          "new_statement": null,
+          "old_definition": "private noncomputable def initial : CC.Stmt := by run_tac cachePart (\u2190 `(parts.initial))",
+          "new_definition": null
+        },
+        {
+          "declaration": "iteration",
+          "old_statement": "noncomputable def iteration : CC.Stmt",
+          "new_statement": "noncomputable abbrev iteration",
+          "old_definition": "noncomputable def iteration : CC.Stmt := by\n  run_tac cachePart (\u2190 `(match body with | .Ssequence _ (.Ssequence _ iteration) => iteration | _ => .Sskip))\n\n/-- The original loop, all word/byte arms and frame-value call are retained. -/",
+          "new_definition": "noncomputable abbrev iteration := X86RegisterWriteRspReleaseShape.iteration"
+        },
+        {
+          "declaration": "loopContinuation",
+          "old_statement": "noncomputable def loopContinuation (k : CC.Cont) : CC.Cont",
+          "new_statement": "noncomputable abbrev loopContinuation",
+          "old_definition": "noncomputable def loopContinuation (k : CC.Cont) : CC.Cont := .Kloop1 body advance (.Kseq frame k)",
+          "new_definition": "noncomputable abbrev loopContinuation := X86RegisterWriteRspReleaseShape.loopContinuation"
+        },
+        {
+          "declaration": "offset",
+          "old_statement": "private noncomputable def offset : CC.Stmt",
+          "new_statement": null,
+          "old_definition": "private noncomputable def offset : CC.Stmt := by\n  run_tac cachePart (\u2190 `(match body with | .Ssequence _ (.Ssequence offset _) => offset | _ => .Sskip))",
+          "new_definition": null
+        },
+        {
+          "declaration": "parts",
+          "old_statement": "private noncomputable def parts : Parts",
+          "new_statement": null,
+          "old_definition": "private noncomputable def parts : Parts :=\n  match X86RegisterWriteRspRelease.increasing with\n  | .Ssequence (.Ssequence initial (.Sloop body advance)) frame =>\n      \u27e8initial, body, advance, frame\u27e9\n  | _ => \u27e8.Sskip, .Sskip, .Sskip, .Sskip\u27e9",
+          "new_definition": null
+        },
+        {
+          "declaration": "source",
+          "old_statement": "theorem source : X86RegisterWriteRspRelease.increasing =\n    .Ssequence (.Ssequence initial (.Sloop body advance)) frame",
+          "new_statement": "X86RegisterWriteRspReleaseShape.source (exported alias)",
+          "old_definition": null,
+          "new_definition": null
+        },
+        {
+          "declaration": "temps",
+          "old_statement": "noncomputable def temps (le : CC.TempEnv) : CC.TempEnv",
+          "new_statement": "noncomputable def temps (le : CC.TempEnv) : CC.TempEnv",
+          "old_definition": "noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=\n  (le.set X86_program_profile_bpf.___x86_release_i__5 (.Vint (0#32))).set\n    X86_program_profile_bpf.___x86_release_off__5 (.Vlong (0#64 - 48#64))\n\n/-- Actual initialization, unsigned0<48 guard and signed offset calculation\nreach the first unchanged word/byte release decision in11 source transitions.\nNo memory operation, provider call or final loop result is assumed. -/",
+          "new_definition": "noncomputable def temps (le : CC.TempEnv) : CC.TempEnv :=\n  (le.set X86_program_profile_bpf.___x86_release_i__5 (.Vint (0#32))).set\n    X86_program_profile_bpf.___x86_release_off__5 (.Vlong (0#64 - 48#64))"
+        },
+        {
+          "declaration": "wrapperContinuation",
+          "old_statement": null,
+          "new_statement": "noncomputable abbrev wrapperContinuation",
+          "old_definition": null,
+          "new_definition": "noncomputable abbrev wrapperContinuation := X86RegisterWriteRspReleaseShape.wrapperContinuation"
+        },
+        {
+          "declaration": "wrapperTemps",
+          "old_statement": null,
+          "new_statement": "noncomputable def wrapperTemps (le : CC.TempEnv) (stack : CC.Block) (old next : BitVec 64) : CC.TempEnv",
+          "old_definition": null,
+          "new_definition": "noncomputable def wrapperTemps (le : CC.TempEnv) (stack : CC.Block) (old next : BitVec 64) : CC.TempEnv :=\n  (((le.set X86_program_profile_bpf.___x86_release_mem__5 (.Vptr stack 0)).set\n    X86_program_profile_bpf.___x86_release_old__5 (.Vlong old)).set\n    X86_program_profile_bpf.___x86_release_new__5 (.Vlong next))\n\nexport X86RegisterWriteRspReleaseShape (source)\n\n/-- Header read, wrapper assignments and inner initialization compose in twenty-two steps. -/"
+        }
+      ],
+      "theorem_names_before": [
+        "body_source",
+        "enter",
+        "from_table",
+        "source"
+      ],
+      "theorem_names_after": [
+        "enter",
+        "from_table",
+        "source"
+      ],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "1aed265a9382f57d55875590b8fe232e546ea0a9ecdf59ca5b35418cf3f45aee",
+      "source_sha256_after": "135c38a592e4483163643c9f8af3f725ce50be13e00086aee114c4d2aa3e5752",
+      "committed_source_matches": true
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseSelect.lean",
+      "changes": [
+        {
+          "declaration": "arm",
+          "old_statement": "noncomputable def arm (slot : Fin 6) (old next : BitVec 64) : CC.Stmt",
+          "new_statement": "noncomputable def arm (slot : Fin 6) (old next : BitVec 64) : CC.Stmt",
+          "old_definition": "noncomputable def arm (slot : Fin 6) (old next : BitVec 64) : CC.Stmt :=\n  if whole slot old next then X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114\n  else X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115",
+          "new_definition": "noncomputable def arm (slot : Fin 6) (old next : BitVec 64) : CC.Stmt :=\n  if whole slot old next then wordArm\n  else byteArm"
+        },
+        {
+          "declaration": "byteArm",
+          "old_statement": null,
+          "new_statement": "noncomputable def byteArm : CC.Stmt",
+          "old_definition": null,
+          "new_definition": "noncomputable def byteArm : CC.Stmt := by\n  run_tac cachePart (\u2190 `(match X86RegisterWriteRspReleaseLoop.iteration with\n    | .Ssequence _ (.Sifthenelse _ _ no) => no | _ => .Sskip))\n\n/-- The original short-circuit decisions retain the whole-word and byte arms. -/"
+        },
+        {
+          "declaration": "choose",
+          "old_statement": "theorem choose (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) (slot : Fin 6) (old next : BitVec 64)\n    (observedIndex : le.get X86_program_profile_bpf.___x86_release_i__5 = some (.Vint (index slot)))\n    (observedOffset : le.get X86_program_profile_bpf.___x86_release_off__5 = some (.Vlong (offset slot)))\n    (observedOld : le.get X86_program_profile_bpf.___x86_release_old__5 = some (.Vlong old))\n    (observedNext : le.get X86_program_profile_bpf.___x86_release_new__5 = some (.Vlong next)) :\n    InternalRun ge 9 (.State function X86RegisterWriteRspReleaseLoop.iteration k e le memory)\n      (.State function (arm slot old next) k e (temps le slot old next) memory)",
+          "new_statement": "theorem choose (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) (slot : Fin 6) (old next : BitVec 64)\n    (observedIndex : le.get X86_program_profile_bpf.___x86_release_i__5 = some (.Vint (index slot)))\n    (observedOffset : le.get X86_program_profile_bpf.___x86_release_off__5 = some (.Vlong (offset slot)))\n    (observedOld : le.get X86_program_profile_bpf.___x86_release_old__5 = some (.Vlong old))\n    (observedNext : le.get X86_program_profile_bpf.___x86_release_new__5 = some (.Vlong next)) :\n    InternalRun ge 9 (.State function X86RegisterWriteRspReleaseLoop.iteration k e le memory)\n      (.State function (arm slot old next) k e (temps le slot old next) memory)",
+          "old_definition": null,
+          "new_definition": null
+        },
+        {
+          "declaration": "firstDecision",
+          "old_statement": null,
+          "new_statement": "private noncomputable def firstDecision : CC.Stmt",
+          "old_definition": null,
+          "new_definition": "private noncomputable def firstDecision : CC.Stmt := by\n  run_tac cachePart (\u2190 `(match X86RegisterWriteRspReleaseLoop.iteration with\n    | .Ssequence (.Ssequence first _) _ => first | _ => .Sskip))"
+        },
+        {
+          "declaration": "from_table",
+          "old_statement": "theorem from_table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (bindingBlock cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs)\n    (old next : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))\n    (oldSp : le.get X86_program_profile_bpf.___x86_write_old_sp__5 = some (.Vlong old))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))\n    (newSp : CC.Mem.load CC.Mptr memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong next))\n    (increasingOffset : CC.Integers.Int64.cmp .Cgt next old = true) :\n    InternalRun ge 38\n      (.State function .Sskip (X86ShiftWriteback.tableCont k) e le memory)\n      (.State function (arm (0 : Fin 6) old next)\n        (X86RegisterWriteRspReleaseLoop.loopContinuation (X86RegisterWriteRspRelease.releaseContinuation k)) e\n        (temps (X86RegisterWriteRspReleaseLoop.temps\n          (X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next)) (0 : Fin 6) old next) memory)",
+          "new_statement": "theorem from_table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (bindingBlock cellsBlock stack : CC.Block) (cellsOffset : CC.Integers.Ptrofs)\n    (old next : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))\n    (oldSp : le.get X86_program_profile_bpf.___x86_write_old_sp__5 = some (.Vlong old))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))\n    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack 0))\n    (newSp : CC.Mem.load CC.Mptr memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong next))\n    (increasingOffset : CC.Integers.Int64.cmp .Cgt next old = true) :\n    InternalRun ge 49\n      (.State function .Sskip (X86ShiftWriteback.tableCont k) e le memory)\n      (.State function (arm (0 : Fin 6) old next)\n        (X86RegisterWriteRspReleaseLoop.loopContinuation\n          (X86RegisterWriteRspReleaseLoop.wrapperContinuation (X86RegisterWriteRspRelease.releaseContinuation k))) e\n        (temps (X86RegisterWriteRspReleaseLoop.temps\n          (X86RegisterWriteRspReleaseLoop.wrapperTemps\n            (X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next) stack old next)) (0 : Fin 6) old next) memory)",
+          "old_definition": null,
+          "new_definition": null
+        },
+        {
+          "declaration": "nextTest",
+          "old_statement": "private noncomputable def nextTest : CC.Expr",
+          "new_statement": "private noncomputable def nextTest : CC.Expr",
+          "old_definition": "private noncomputable def nextTest : CC.Expr := by\n  run_tac cachePart (\u2190 `(match X86RegisterWriteRspReleaseLoop.iteration with\n    | .Ssequence _ (.Sifthenelse test _ _) => test\n    | _ => .Econst_int 0 CC.tint))\n\n/-- The original short-circuit decisions retain the whole-word and byte arms. -/",
+          "new_definition": "private noncomputable def nextTest : CC.Expr := by\n  run_tac cachePart (\u2190 `(match X86RegisterWriteRspReleaseLoop.iteration with\n    | .Ssequence _ (.Sifthenelse test _ _) => test\n    | _ => .Econst_int 0 CC.tint))"
+        },
+        {
+          "declaration": "oldThen",
+          "old_statement": null,
+          "new_statement": "private noncomputable def oldThen : CC.Stmt",
+          "old_definition": null,
+          "new_definition": "private noncomputable def oldThen : CC.Stmt := by\n  run_tac cachePart (\u2190 `(match X86RegisterWriteRspReleaseLoop.iteration with\n    | .Ssequence (.Ssequence _ (.Sifthenelse _ yes _)) _ => yes | _ => .Sskip))"
+        },
+        {
+          "declaration": "source",
+          "old_statement": "theorem source : X86RegisterWriteRspReleaseLoop.iteration =\n    .Ssequence\n      (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_112\n        (.Sifthenelse oldTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113 zero))\n      (.Sifthenelse nextTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114\n        X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115)",
+          "new_statement": "theorem source : X86RegisterWriteRspReleaseLoop.iteration =\n    .Ssequence\n      (.Ssequence firstDecision\n        (.Sifthenelse oldTest oldThen zero))\n      (.Sifthenelse nextTest wordArm\n        byteArm)",
+          "old_definition": null,
+          "new_definition": null
+        },
+        {
+          "declaration": "wordArm",
+          "old_statement": null,
+          "new_statement": "noncomputable def wordArm : CC.Stmt",
+          "old_definition": null,
+          "new_definition": "noncomputable def wordArm : CC.Stmt := by\n  run_tac cachePart (\u2190 `(match X86RegisterWriteRspReleaseLoop.iteration with\n    | .Ssequence _ (.Sifthenelse _ yes _) => yes | _ => .Sskip))"
+        }
+      ],
+      "theorem_names_before": [
+        "choose",
+        "fits",
+        "from_table",
+        "source"
+      ],
+      "theorem_names_after": [
+        "choose",
+        "fits",
+        "from_table",
+        "source"
+      ],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "74947da5bda4e2af196a7a482be9b26c9107511b1265a72b3889c4cec8905d9f",
+      "source_sha256_after": "19906bc409cfac2c95aed589f3c04412adc1540d1573783d5e4c71f6b3dff78d",
+      "committed_source_matches": true
+    }
+  ],
+  "operational_signature_changes": {
+    "enter": "11 -> 22 transitions; layout, binding/header, from/to temporary observations and increasing comparison are explicit local read/selection premises",
+    "from_table": "29 -> 40 transitions; explicit stack/header observation; wrapper temporary assignments and continuation",
+    "select_from_table": "38 -> 49 transitions; same local stack/header observation and wrapper state"
+  },
+  "native_state_assumptions": "No native invariant structure or higher-level memory/register refinement signature was edited. The local operational premises above are signature changes and are not counted as new axioms. Higher-level caller migration is incomplete.",
+  "existing_header_origin": "X86ReleaseProvider.View.header; X86ReleaseOuterComplete.View.cache.header and X86ReleaseOuterCacheFrame.View cache view",
+  "existing_axiom_dependencies": [
+    "propext",
+    "CC.externalFunctionsSem",
+    "CC.inlineAssemblySem",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
