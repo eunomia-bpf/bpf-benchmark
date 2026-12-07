@@ -1,0 +1,15 @@
+{
+  "point": "B8204 / P0x190c and B8409 / P0x1914",
+  "source_commit": "93fe750aa9c47596260726dec96a005d861fe5b0",
+  "slots": {
+    "8204": {
+      "280": 0,
+      "344": 0
+    },
+    "8409": {
+      "280": 0,
+      "344": 0
+    }
+  },
+  "cause": "Private slot final reads occur only on sibling CFG edges; both measured entries have no read before overwrite or exit."
+}
