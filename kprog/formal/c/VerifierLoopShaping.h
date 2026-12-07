@@ -152,7 +152,9 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
     do { \
         __u64 __x86_copy_limit = (BOUND) & 4095ULL; \
         int __x86_copy_contract = \
-            X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_SCALAR && \
+            (X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_SCALAR || \
+             X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_MAP_VALUE || \
+             X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_RODATA) && \
             X86_SIM_L_REG_TAG(DEST) == X86_SIM_TAG_MAP_VALUE; \
         (HANDLED) = 0; \
         if (__x86_copy_contract) { \
