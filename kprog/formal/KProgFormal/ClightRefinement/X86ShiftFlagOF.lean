@@ -41,9 +41,9 @@ def flag (value : Bool) : CC.Val := .Vint (if value then 1 else 0)
 def xorValue (sf cf : Bool) : CC.Val := flag (sf != cf)
 
 def afterTemps (le : CC.TempEnv) (ofPtr sfPtr cfPtr : CC.Val) (sf cf : Bool) : CC.TempEnv :=
-  ((((le.set X86_program_profile_bpf._t'212 ofPtr).set
-    X86_program_profile_bpf._t'213 sfPtr).set X86_program_profile_bpf._t'214 (flag sf)).set
-      X86_program_profile_bpf._t'215 cfPtr).set X86_program_profile_bpf._t'216 (flag cf)
+  ((((le.set X86_program_profile_bpf._t'204 ofPtr).set
+    X86_program_profile_bpf._t'205 sfPtr).set X86_program_profile_bpf._t'206 (flag sf)).set
+      X86_program_profile_bpf._t'207 cfPtr).set X86_program_profile_bpf._t'208 (flag cf)
 
 /-- The integer XOR of reloaded flag bytes is exactly the mature count-one OF expression. -/
 theorem native_value (size : X86.Size) (lhs value : BitVec 64)
@@ -103,41 +103,41 @@ theorem body_internal (ge : CC.CGenv)
   have assignment : CC.doAssignLoc ge.genv_cenv CC.tuchar m ofBlock ofOffset .Full
       (xorValue sf cf) = some after := by
     simp only [CC.doAssignLoc, charAccess, CC.Mem.storev, stored]
-  have distinct0 : X86_program_profile_bpf._t'212 ≠ X86_program_profile_bpf.___x86_bind := by decide +kernel
-  have distinct1 : X86_program_profile_bpf._t'213 ≠ X86_program_profile_bpf.___x86_bind := by decide +kernel
-  have distinct2 : X86_program_profile_bpf._t'214 ≠ X86_program_profile_bpf.___x86_bind := by decide +kernel
-  have distinct3 : X86_program_profile_bpf._t'213 ≠ X86_program_profile_bpf._t'212 := by decide +kernel
-  have distinct4 : X86_program_profile_bpf._t'214 ≠ X86_program_profile_bpf._t'212 := by decide +kernel
-  have distinct5 : X86_program_profile_bpf._t'215 ≠ X86_program_profile_bpf._t'212 := by decide +kernel
-  have distinct6 : X86_program_profile_bpf._t'216 ≠ X86_program_profile_bpf._t'212 := by decide +kernel
-  have distinct7 : X86_program_profile_bpf._t'215 ≠ X86_program_profile_bpf._t'214 := by decide +kernel
-  have distinct8 : X86_program_profile_bpf._t'216 ≠ X86_program_profile_bpf._t'214 := by decide +kernel
+  have distinct0 : X86_program_profile_bpf._t'204 ≠ X86_program_profile_bpf.___x86_bind := by decide +kernel
+  have distinct1 : X86_program_profile_bpf._t'205 ≠ X86_program_profile_bpf.___x86_bind := by decide +kernel
+  have distinct2 : X86_program_profile_bpf._t'206 ≠ X86_program_profile_bpf.___x86_bind := by decide +kernel
+  have distinct3 : X86_program_profile_bpf._t'205 ≠ X86_program_profile_bpf._t'204 := by decide +kernel
+  have distinct4 : X86_program_profile_bpf._t'206 ≠ X86_program_profile_bpf._t'204 := by decide +kernel
+  have distinct5 : X86_program_profile_bpf._t'207 ≠ X86_program_profile_bpf._t'204 := by decide +kernel
+  have distinct6 : X86_program_profile_bpf._t'208 ≠ X86_program_profile_bpf._t'204 := by decide +kernel
+  have distinct7 : X86_program_profile_bpf._t'207 ≠ X86_program_profile_bpf._t'206 := by decide +kernel
+  have distinct8 : X86_program_profile_bpf._t'208 ≠ X86_program_profile_bpf._t'206 := by decide +kernel
   have kept0 (v : CC.Val) (temps : CC.TempEnv) :
-      (temps.set X86_program_profile_bpf._t'212 v).get X86_program_profile_bpf.___x86_bind = temps.get X86_program_profile_bpf.___x86_bind :=
+      (temps.set X86_program_profile_bpf._t'204 v).get X86_program_profile_bpf.___x86_bind = temps.get X86_program_profile_bpf.___x86_bind :=
     CC.PTree.gso _ _ _ _ distinct0
   have kept1 (v : CC.Val) (temps : CC.TempEnv) :
-      (temps.set X86_program_profile_bpf._t'213 v).get X86_program_profile_bpf.___x86_bind = temps.get X86_program_profile_bpf.___x86_bind :=
+      (temps.set X86_program_profile_bpf._t'205 v).get X86_program_profile_bpf.___x86_bind = temps.get X86_program_profile_bpf.___x86_bind :=
     CC.PTree.gso _ _ _ _ distinct1
   have kept2 (v : CC.Val) (temps : CC.TempEnv) :
-      (temps.set X86_program_profile_bpf._t'214 v).get X86_program_profile_bpf.___x86_bind = temps.get X86_program_profile_bpf.___x86_bind :=
+      (temps.set X86_program_profile_bpf._t'206 v).get X86_program_profile_bpf.___x86_bind = temps.get X86_program_profile_bpf.___x86_bind :=
     CC.PTree.gso _ _ _ _ distinct2
   have kept3 (v : CC.Val) (temps : CC.TempEnv) :
-      (temps.set X86_program_profile_bpf._t'213 v).get X86_program_profile_bpf._t'212 = temps.get X86_program_profile_bpf._t'212 :=
+      (temps.set X86_program_profile_bpf._t'205 v).get X86_program_profile_bpf._t'204 = temps.get X86_program_profile_bpf._t'204 :=
     CC.PTree.gso _ _ _ _ distinct3
   have kept4 (v : CC.Val) (temps : CC.TempEnv) :
-      (temps.set X86_program_profile_bpf._t'214 v).get X86_program_profile_bpf._t'212 = temps.get X86_program_profile_bpf._t'212 :=
+      (temps.set X86_program_profile_bpf._t'206 v).get X86_program_profile_bpf._t'204 = temps.get X86_program_profile_bpf._t'204 :=
     CC.PTree.gso _ _ _ _ distinct4
   have kept5 (v : CC.Val) (temps : CC.TempEnv) :
-      (temps.set X86_program_profile_bpf._t'215 v).get X86_program_profile_bpf._t'212 = temps.get X86_program_profile_bpf._t'212 :=
+      (temps.set X86_program_profile_bpf._t'207 v).get X86_program_profile_bpf._t'204 = temps.get X86_program_profile_bpf._t'204 :=
     CC.PTree.gso _ _ _ _ distinct5
   have kept6 (v : CC.Val) (temps : CC.TempEnv) :
-      (temps.set X86_program_profile_bpf._t'216 v).get X86_program_profile_bpf._t'212 = temps.get X86_program_profile_bpf._t'212 :=
+      (temps.set X86_program_profile_bpf._t'208 v).get X86_program_profile_bpf._t'204 = temps.get X86_program_profile_bpf._t'204 :=
     CC.PTree.gso _ _ _ _ distinct6
   have kept7 (v : CC.Val) (temps : CC.TempEnv) :
-      (temps.set X86_program_profile_bpf._t'215 v).get X86_program_profile_bpf._t'214 = temps.get X86_program_profile_bpf._t'214 :=
+      (temps.set X86_program_profile_bpf._t'207 v).get X86_program_profile_bpf._t'206 = temps.get X86_program_profile_bpf._t'206 :=
     CC.PTree.gso _ _ _ _ distinct7
   have kept8 (v : CC.Val) (temps : CC.TempEnv) :
-      (temps.set X86_program_profile_bpf._t'216 v).get X86_program_profile_bpf._t'214 = temps.get X86_program_profile_bpf._t'214 :=
+      (temps.set X86_program_profile_bpf._t'208 v).get X86_program_profile_bpf._t'206 = temps.get X86_program_profile_bpf._t'206 :=
     CC.PTree.gso _ _ _ _ distinct8
   apply internalRun_of_steps
   all_goals
@@ -248,18 +248,18 @@ theorem one_returns (ge : CC.CGenv)
 
 /-- Every actual overflow temporary reads back its original pointer or loaded flag byte. -/
 theorem temps (le : CC.TempEnv) (ofPtr sfPtr cfPtr : CC.Val) (sf cf : Bool) :
-    (afterTemps le ofPtr sfPtr cfPtr sf cf).get X86_program_profile_bpf._t'212 = some ofPtr ∧
-    (afterTemps le ofPtr sfPtr cfPtr sf cf).get X86_program_profile_bpf._t'213 = some sfPtr ∧
-    (afterTemps le ofPtr sfPtr cfPtr sf cf).get X86_program_profile_bpf._t'214 = some (flag sf) ∧
-    (afterTemps le ofPtr sfPtr cfPtr sf cf).get X86_program_profile_bpf._t'215 = some cfPtr ∧
-    (afterTemps le ofPtr sfPtr cfPtr sf cf).get X86_program_profile_bpf._t'216 = some (flag cf) := by
+    (afterTemps le ofPtr sfPtr cfPtr sf cf).get X86_program_profile_bpf._t'204 = some ofPtr ∧
+    (afterTemps le ofPtr sfPtr cfPtr sf cf).get X86_program_profile_bpf._t'205 = some sfPtr ∧
+    (afterTemps le ofPtr sfPtr cfPtr sf cf).get X86_program_profile_bpf._t'206 = some (flag sf) ∧
+    (afterTemps le ofPtr sfPtr cfPtr sf cf).get X86_program_profile_bpf._t'207 = some cfPtr ∧
+    (afterTemps le ofPtr sfPtr cfPtr sf cf).get X86_program_profile_bpf._t'208 = some (flag cf) := by
   simp +decide [afterTemps, CC.PTree.gso]
 
 /-- The original five writes preserve every other incoming temporary. -/
 theorem frame (le : CC.TempEnv) (ofPtr sfPtr cfPtr : CC.Val) (sf cf : Bool) (id : CC.Ident)
-    (ofNe : id ≠ X86_program_profile_bpf._t'212) (sfPtrNe : id ≠ X86_program_profile_bpf._t'213)
-    (sfNe : id ≠ X86_program_profile_bpf._t'214) (cfPtrNe : id ≠ X86_program_profile_bpf._t'215)
-    (cfNe : id ≠ X86_program_profile_bpf._t'216) :
+    (ofNe : id ≠ X86_program_profile_bpf._t'204) (sfPtrNe : id ≠ X86_program_profile_bpf._t'205)
+    (sfNe : id ≠ X86_program_profile_bpf._t'206) (cfPtrNe : id ≠ X86_program_profile_bpf._t'207)
+    (cfNe : id ≠ X86_program_profile_bpf._t'208) :
     (afterTemps le ofPtr sfPtr cfPtr sf cf).get id = le.get id := by
   simp [afterTemps, CC.PTree.gso, Ne.symm ofNe, Ne.symm sfPtrNe, Ne.symm sfNe,
     Ne.symm cfPtrNe, Ne.symm cfNe]
