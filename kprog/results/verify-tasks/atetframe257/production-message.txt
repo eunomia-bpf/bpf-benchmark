@@ -1,0 +1,5 @@
+End private spill lifetimes after both arm64 frame allocators
+
+Follow kprog/docs/design.md specialization step 2: specialize the faithful interpreter to P and submit B to the stock checker. Restore saved 1c62a4d15b dependencies on current master. Preserve all native register values and addressable memory while clearing dead nonescaping eight-byte machine spills after their final reads on each CFG path. Exclude partial, indirect and unknown frame-index uses. Apply the lifetime pass after either ordinary or physical-component frame allocation.
+
+The first dce3689f03 candidate generated identical B because physical-component allocation skipped its document loop; that retained refusal was reused without a load. This candidate places the pass after both paths. The retained fp-312 lifetime has 24 direct reads, with six last-read sites depending on path; from B8006/B8078 the next direct accesses overwrite the cell. Twelve focused tests pass. New B needs its own executable comparison and first verdict.

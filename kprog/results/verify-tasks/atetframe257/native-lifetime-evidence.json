@@ -1,0 +1,527 @@
+{
+  "request": "post-JJoagQ",
+  "source_commit": "1c62a4d15be89f6698fd9c7eccfff4d1d74d10ca",
+  "native_definition": [
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0xbbc",
+      "op": "add",
+      "args": [
+        "x9",
+        "x1",
+        "w2",
+        "sxtw"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0xbc0",
+      "op": "ldur",
+      "args": [
+        "w2",
+        "[x9, #-4]"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0xbc4",
+      "op": "add",
+      "args": [
+        "x1",
+        "x1",
+        "w8",
+        "uxtw"
+      ],
+      "reloc": null
+    }
+  ],
+  "native_call": [
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0xc44",
+      "op": "mov",
+      "args": [
+        "x0",
+        "x19"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0xc48",
+      "op": "bl",
+      "args": [
+        "1518 <filter_char_buf_equal>"
+      ],
+      "reloc": null
+    }
+  ],
+  "explicit_X2_reads_in_equal": [
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x152c",
+      "op": "cmp",
+      "args": [
+        "w2",
+        "#0x1",
+        "lsl #12"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x1554",
+      "op": "and",
+      "args": [
+        "w9",
+        "w2",
+        "#0xffff"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x1564",
+      "op": "and",
+      "args": [
+        "w9",
+        "w2",
+        "#0xff"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x156c",
+      "op": "tst",
+      "args": [
+        "w2",
+        "#0xffff"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x157c",
+      "op": "msub",
+      "args": [
+        "w9",
+        "w9",
+        "w10",
+        "w2"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x1588",
+      "op": "mov",
+      "args": [
+        "w23",
+        "w2"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x1590",
+      "op": "sub",
+      "args": [
+        "w9",
+        "w2",
+        "w9",
+        "uxtb"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x1614",
+      "op": "and",
+      "args": [
+        "w9",
+        "w2",
+        "#0xffff"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x16cc",
+      "op": "mov",
+      "args": [
+        "w24",
+        "w2"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x1714",
+      "op": "tbz",
+      "args": [
+        "x2",
+        "#63",
+        "1750 <filter_char_buf_equal+0x238>"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x1734",
+      "op": "tbz",
+      "args": [
+        "x2",
+        "#63",
+        "1750 <filter_char_buf_equal+0x238>"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x1784",
+      "op": "cmp",
+      "args": [
+        "w2",
+        "#0x8"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x17a0",
+      "op": "cmp",
+      "args": [
+        "w2",
+        "#0x8"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x17b0",
+      "op": "mov",
+      "args": [
+        "w1",
+        "w2"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x17c0",
+      "op": "and",
+      "args": [
+        "w9",
+        "w2",
+        "#0xffff"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x1938",
+      "op": "ldr",
+      "args": [
+        "x8",
+        "[x2, w9, uxtw]"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x1978",
+      "op": "ldr",
+      "args": [
+        "x8",
+        "[x2, w9, uxtw]"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x19a4",
+      "op": "ldr",
+      "args": [
+        "w9",
+        "[x2, w8, uxtw]"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x19b4",
+      "op": "ldrh",
+      "args": [
+        "w9",
+        "[x2, w8, uxtw]"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x19c4",
+      "op": "ldrb",
+      "args": [
+        "w9",
+        "[x2, w8, uxtw]"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x19d0",
+      "op": "ldr",
+      "args": [
+        "w9",
+        "[x2, w8, uxtw]"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x19e0",
+      "op": "ldrh",
+      "args": [
+        "w9",
+        "[x2, w8, uxtw]"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x19f0",
+      "op": "ldrb",
+      "args": [
+        "w9",
+        "[x2, w8, uxtw]"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x1a14",
+      "op": "cmp",
+      "args": [
+        "x11",
+        "x2"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x1a44",
+      "op": "cmp",
+      "args": [
+        "x11",
+        "x2"
+      ],
+      "reloc": null
+    }
+  ],
+  "explicit_X2_definitions_in_equal": [
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x170c",
+      "op": "mov",
+      "args": [
+        "x2",
+        "x25"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x172c",
+      "op": "mov",
+      "args": [
+        "x2",
+        "x25"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x1750",
+      "op": "mov",
+      "args": [
+        "w2",
+        "w1"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x176c",
+      "op": "and",
+      "args": [
+        "w2",
+        "w8",
+        "#0xfff"
+      ],
+      "reloc": null
+    },
+    {
+      "function": "generic_retkprobe_filter_arg",
+      "P": "0x17b4",
+      "op": "mov",
+      "args": [
+        "x2",
+        "x20"
+      ],
+      "reloc": null
+    }
+  ],
+  "machine_spill_definition": {
+    "B": [
+      27784,
+      49163
+    ],
+    "native_region": "P0xbdc",
+    "value": "R1; zero-extended W2 load or the retained lowered load alternatives"
+  },
+  "first_machine_spill_read": {
+    "B": 52693,
+    "native_region": "P0x1534",
+    "operation": "R2 = *(u64 *)(fp-312); comparison against 4097"
+  },
+  "checkpoint_first_events": {
+    "8006": {
+      "visited": 487,
+      "events": [
+        {
+          "B": 8366,
+          "event": "write",
+          "instruction_fields": [
+            123,
+            10,
+            2,
+            -312,
+            0
+          ],
+          "source": {
+            "B": 8287,
+            "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+            "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+            "line": 18516,
+            "P": "0x191c",
+            "native": "ldp x22, x21, [sp, #48]"
+          }
+        },
+        {
+          "B": 10621,
+          "event": "write",
+          "instruction_fields": [
+            123,
+            10,
+            2,
+            -312,
+            0
+          ],
+          "source": {
+            "B": 10566,
+            "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+            "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+            "line": 18516,
+            "P": "0x191c",
+            "native": "ldp x22, x21, [sp, #48]"
+          }
+        }
+      ]
+    },
+    "8078": {
+      "visited": 1188,
+      "events": [
+        {
+          "B": 9899,
+          "event": "write",
+          "instruction_fields": [
+            123,
+            10,
+            2,
+            -312,
+            0
+          ],
+          "source": {
+            "B": 9792,
+            "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+            "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X25, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+            "line": 15755,
+            "P": "0x1548",
+            "native": "ldp x30, x25, [sp, #16]"
+          }
+        },
+        {
+          "B": 11837,
+          "event": "write",
+          "instruction_fields": [
+            123,
+            10,
+            2,
+            -312,
+            0
+          ],
+          "source": {
+            "B": 11730,
+            "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+            "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X25, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+            "line": 15755,
+            "P": "0x1548",
+            "native": "ldp x30, x25, [sp, #16]"
+          }
+        }
+      ]
+    },
+    "27785": {
+      "visited": 1382,
+      "events": [
+        {
+          "B": 52693,
+          "event": "read",
+          "instruction_fields": [
+            121,
+            2,
+            10,
+            -312,
+            0
+          ],
+          "source": {
+            "B": 52693,
+            "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+            "text": "\tARM64_SIM_A64_JCC(ARM64_COND_LS, 0x1534, 0x1554, arm64_l_1554);",
+            "line": 15685,
+            "P": "0x1534",
+            "native": "b.ls 1554 <filter_char_buf_equal+0x3c>"
+          }
+        }
+      ]
+    },
+    "49164": {
+      "visited": 1412,
+      "events": [
+        {
+          "B": 52693,
+          "event": "read",
+          "instruction_fields": [
+            121,
+            2,
+            10,
+            -312,
+            0
+          ],
+          "source": {
+            "B": 52693,
+            "file": "/var/tmp/kprog-tmp/atetframe250/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-b0d2a8741879cba4d39924c04966d3cacc4609ba2e8fcdb5abd468ceda1afb66-n665jz2y/generated/trusted_arm64.bpf.c",
+            "text": "\tARM64_SIM_A64_JCC(ARM64_COND_LS, 0x1534, 0x1554, arm64_l_1554);",
+            "line": 15685,
+            "P": "0x1534",
+            "native": "b.ls 1554 <filter_char_buf_equal+0x3c>"
+          }
+        }
+      ]
+    }
+  },
+  "scope": "Native explicit register operands and direct retained spill accesses. The production pass establishes its own complete nonescaping frame-index use set and CFG liveness, independent of native register attribution. Native helper effects and values copied into other registers are retained."
+}

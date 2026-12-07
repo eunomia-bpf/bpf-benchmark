@@ -1,0 +1,19 @@
+atetframe257: private spill lifetime lowering; corrected candidate generation running
+
+Production candidates (unlanded):
+- dce3689f03213a304143d71cba3bdfa5fb666333 — End private scalar spill lifetimes after their final reads. Generated B was executable-identical; retained refused verdict reused, zero loads. Saved worktree: /workspaces/kprog-raw/worktrees-saved/kprog-atetframe257-20261207T035130Z.
+- 50d248947fc8a9738370408cb9b022fee2fff61b — End private spill lifetimes after both arm64 frame allocators. Applies the pass after the physical-component path as well as the ordinary frame path. Contains saved 1c62a4d15b dependencies on current master. Twelve focused tests pass.
+
+Measured native definition: P0xbc0 LDUR W2,[X9,#-4], consumed by the P0xc48 call to filter_char_buf_equal. The retained fp-312 value has 24 direct reads and 12 subsequent writes; the six last direct reads on at least one path are B4241/P0x1554, B4267/P0x1584, B4271/P0x1590, B7202/P0x1760, B7224/P0x1768 and B52693/P0x1534. From B8006/B8078 its next direct accesses are overwrites. Full instruction evidence is in complete-slot312-lifetime.json; the implementation independently excludes non-direct or partial frame-index uses and proves dead storage by CFG liveness.
+
+Named counts before -> after: Tetragon 0/1 -> 0/1; BCC, Cilium, Katran, OTel and Tracee each 0/0 -> 0/0. Retained B at 1c62a4d15b remains refused at 16,777,217 processed instructions, stack 384 B, terminal B7878/P0x190c. No new verdict is claimed. New checkpoint counts await the candidate's first changed-B load.
+
+Running jobs:
+- Generation PID 1082010: /workspaces/kprog-raw/atetframe257/generate.sh; output generate.rc, gen/<request>/gen.json, trusted_arm64.bpf.o. One process, CPU 8-19, 6 GiB generation-only limit.
+- Pipeline PID 1082011: /workspaces/kprog-raw/atetframe257/continue.py; output pipeline-state.json and pipeline.done or pipeline.error. It compares with bsame, reuses same/retained/busy without a load, claims a changed B and submits its first 16 GiB Spark load with state logging. It indexes the verdict, then lands on acceptance or saves/drops otherwise. Source 50d248947fc8a9738370408cb9b022fee2fff61b stays attached to its generated B.
+- Expected generation finish about 03:58Z; first load and collection about 04:08Z, depending on guest completion. Transfer server PID appears in server.pid only if a changed B is claimed. Address freshly read: 10.42.1.20, port 47257. Expected Spark archive atetframe257-001-result.tar.gz and results/atetframe257-001/full-state.log.gz. No relay was submitted for round 1.
+- Current worktree /var/tmp/kprog-worktrees/kprog-atetframe257 was recreated at about 03:52Z; TTL ends about 06:52Z. The pipeline owns landing/drop.
+
+Exact next step: read pipeline-state.json and pipeline.error without rerunning generation or a completed load. If generation or a claimed load failed before producing a verdict, preserve its context and complete that step. If B is changed and a verdict was collected, run python3 /workspaces/kprog-raw/atetframe257/map_candidate.py then analyze_candidate.py to record complete state counts at candidate B positions corresponding to native P0x1910/P0x1918 (the retained B8006/B8078 indices must not be reused for different B). Check that BTF source lines match the reconstructed retained.c. Summarize the indexed load with vlog.py; record its new processed count, stack depth and first refusal index only. Confirm the pipeline land/drop action and update the receipt/result with the verdict, checkpoint counts and landed hash or saved candidate. If same B again, record zero new loads and inspect whether all accesses excluded the stale spill; do not reload it.
+
+Remaining work: corrected candidate comparison/verdict and checkpoint analysis. External blocker: none. This session leaves the named detached jobs running and does not wait for them. Receipt: kprog/results/verify-tasks/atetframe257/README.md.
