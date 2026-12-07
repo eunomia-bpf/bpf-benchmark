@@ -1,0 +1,47 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+  "source_commit": "40d0d4d219",
+  "method": "frame-lifetimes and order-frame on aframe278 retained final IR; diagnostic, not fresh-source generation or checker verdict",
+  "capture_bytes": 32,
+  "capture_store_evidence": [
+    "function=trusted_arm64_arm64_sim_xdp object=%0 instruction=146947 block=codeRepl585 operation=store direct=0 constant_offset=1 offset=16 bytes=8 value_name=__a64_stack_tag volatile=0 atomic=0 dominates_helper=1",
+    "function=trusted_arm64_arm64_sim_xdp object=%0 instruction=146949 block=codeRepl585 operation=store direct=0 constant_offset=1 offset=24 bytes=8 value_name=lane_bits9425 volatile=0 atomic=0 dominates_helper=1",
+    "function=trusted_arm64_arm64_sim_xdp object=%0 instruction=146951 block=codeRepl585 operation=store direct=0 constant_offset=1 offset=8 bytes=8 value_name=__a64_mat_value2918583.0.i.i volatile=0 atomic=0 dominates_helper=1",
+    "function=trusted_arm64_arm64_sim_xdp object=%0 instruction=146953 block=codeRepl585 operation=store direct=1 constant_offset=1 offset=0 bytes=8 value_name=.sroa.13.0..sroa.13.0..sroa.13.0..sroa.13.0..sroa.13.0..sroa.13.0..sroa.13.16.__a64_x8.sroa.0.0.__a64_x8.sroa.0.0.35411 volatile=0 atomic=0 dominates_helper=1"
+  ],
+  "capture_call_evidence": [
+    "function=trusted_arm64_arm64_sim_xdp object=%0 instruction=146954 block=codeRepl585 operation=trusted_arm64_arm64_sim_xdp.native_region.capture.capture direct=1",
+    "function=trusted_arm64_arm64_sim_xdp object=%0 instruction=146994 block=trusted_arm64_arm64_sim_xdp.native_region.capture.3.exit.i operation=llvm.lifetime.end.p0 direct=1",
+    "function=trusted_arm64_arm64_sim_xdp object=%0 instruction=147868 block=trusted_arm64_arm64_sim_xdp.native_region.capture.9.exit operation=llvm.lifetime.end.p0 direct=1"
+  ],
+  "capture_start_evidence": [
+    "function=trusted_arm64_arm64_sim_xdp object=%0 instruction=962 block=entry operation=llvm.lifetime.start.p0 direct=1"
+  ],
+  "capture_lifetime_ends": 22,
+  "entry_frame_before_after": [
+    520,
+    520
+  ],
+  "helper_frame_before_after": [
+    24,
+    24
+  ],
+  "rounded_chain_before_after": [
+    576,
+    576
+  ],
+  "resident_object_bytes_before_after": [
+    358,
+    358
+  ],
+  "resident_live_in_peak_before_after": [
+    310,
+    342
+  ],
+  "nonremat_live_bytes_before_after": [
+    208,
+    208
+  ],
+  "reason": "localizeFrameLifetimes::Kills recognizes only an individual whole-object store or memset. Each moved field store writes 8 of the capture record's 32 bytes; all four together are not recognized as a defining write. The call reads the whole record, so liveness reaches entry.",
+  "next_step": "Track complete capture-field definition coverage when propagating content liveness; use the measured four disjoint 8-byte fields and preserve partial-path, read-before-write and alias cases."
+}
