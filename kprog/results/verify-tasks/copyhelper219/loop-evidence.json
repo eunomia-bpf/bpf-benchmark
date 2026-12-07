@@ -1,0 +1,167 @@
+{
+  "loop": "0x395",
+  "mask": 4095,
+  "negative_cases": {
+    "nonzero_entry": true,
+    "stride_changed": true,
+    "count_modified": true,
+    "source_alias": true
+  },
+  "native_context": [
+    {
+      "P": "0x38b",
+      "mnemonic": "xor",
+      "operands": [
+        "eax",
+        "eax"
+      ]
+    },
+    {
+      "P": "0x38d",
+      "mnemonic": "cmp",
+      "operands": [
+        "r12d",
+        "0x8"
+      ]
+    },
+    {
+      "P": "0x391",
+      "mnemonic": "jb",
+      "operands": [
+        "3ae <generic_retkprobe_event+0x3ae>"
+      ]
+    },
+    {
+      "P": "0x393",
+      "mnemonic": "xor",
+      "operands": [
+        "eax",
+        "eax"
+      ]
+    },
+    {
+      "P": "0x395",
+      "mnemonic": "mov",
+      "operands": [
+        "rcx",
+        "rax"
+      ]
+    },
+    {
+      "P": "0x398",
+      "mnemonic": "mov",
+      "operands": [
+        "rax",
+        "QWORD PTR [rbp+rax*1+0x0]"
+      ]
+    },
+    {
+      "P": "0x39d",
+      "mnemonic": "mov",
+      "operands": [
+        "QWORD PTR [rdi+rcx*1]",
+        "rax"
+      ]
+    },
+    {
+      "P": "0x3a1",
+      "mnemonic": "lea",
+      "operands": [
+        "rax",
+        "[rcx+0x8]"
+      ]
+    },
+    {
+      "P": "0x3a5",
+      "mnemonic": "add",
+      "operands": [
+        "rcx",
+        "0x10"
+      ]
+    },
+    {
+      "P": "0x3a9",
+      "mnemonic": "cmp",
+      "operands": [
+        "rcx",
+        "r12"
+      ]
+    },
+    {
+      "P": "0x3ac",
+      "mnemonic": "jbe",
+      "operands": [
+        "395 <generic_retkprobe_event+0x395>"
+      ]
+    },
+    {
+      "P": "0x3ae",
+      "mnemonic": "test",
+      "operands": [
+        "r12b",
+        "0x4"
+      ]
+    },
+    {
+      "P": "0x3b2",
+      "mnemonic": "jne",
+      "operands": [
+        "5c3 <generic_retkprobe_event+0x5c3>"
+      ]
+    },
+    {
+      "P": "0x3b8",
+      "mnemonic": "test",
+      "operands": [
+        "r12b",
+        "0x2"
+      ]
+    },
+    {
+      "P": "0x3bc",
+      "mnemonic": "jne",
+      "operands": [
+        "5d9 <generic_retkprobe_event+0x5d9>"
+      ]
+    },
+    {
+      "P": "0x3c2",
+      "mnemonic": "test",
+      "operands": [
+        "r12b",
+        "0x1"
+      ]
+    },
+    {
+      "P": "0x3c6",
+      "mnemonic": "je",
+      "operands": [
+        "3d2 <generic_retkprobe_event+0x3d2>"
+      ]
+    },
+    {
+      "P": "0x3c8",
+      "mnemonic": "mov",
+      "operands": [
+        "eax",
+        "eax"
+      ]
+    },
+    {
+      "P": "0x3ca",
+      "mnemonic": "movzx",
+      "operands": [
+        "ecx",
+        "BYTE PTR [rbp+rax*1+0x0]"
+      ]
+    },
+    {
+      "P": "0x3cf",
+      "mnemonic": "mov",
+      "operands": [
+        "BYTE PTR [rdi+rax*1]",
+        "cl"
+      ]
+    }
+  ]
+}

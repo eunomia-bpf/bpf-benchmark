@@ -1,0 +1,80 @@
+[
+  {
+    "B": 12570,
+    "file": "/var/tmp/kprog-tmp/copyhelper218/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-0480576980dcacbcd03e259cff4c57cc8dc62ea9e5424f360a69c87489d765af-mwbvw_ch/generated/trusted_x86.bpf.c",
+    "source_line": "\t\tfor (struct bpf_iter_num __x86_copy_it __attribute__((aligned(8), cleanup(bpf_iter_num_destroy))), *__x86_copy_init __attribute__((unused)) = (bpf_iter_num_new(&__x86_copy_it, 0, __x86_native_copy_1135_count >> 3), (void)bpf_iter_num_destroy, (void *)0); ({ int *__x86_copy_next = bpf_iter_num_next(&__x86_copy_it); __x86_copy_next && ((__x86_native_copy_1135_position = *__x86_copy_next), 1); }); ) {",
+    "C_line": 11921
+  },
+  {
+    "B": 12573,
+    "file": "/var/tmp/kprog-tmp/copyhelper218/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-0480576980dcacbcd03e259cff4c57cc8dc62ea9e5424f360a69c87489d765af-mwbvw_ch/generated/trusted_x86.bpf.c",
+    "source_line": "\t\t__x86_native_copy_1135 = __x86_native_copy_1135_count & ~7U;",
+    "C_line": 11942
+  },
+  {
+    "B": 12574,
+    "file": "/var/tmp/kprog-tmp/copyhelper218/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-0480576980dcacbcd03e259cff4c57cc8dc62ea9e5424f360a69c87489d765af-mwbvw_ch/generated/trusted_x86.bpf.c",
+    "source_line": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RSI, __x86_native_copy_1135 + 8ULL, X86_WIDTH_64);",
+    "C_line": 11944
+  },
+  {
+    "B": 12581,
+    "file": "/var/tmp/kprog-tmp/copyhelper218/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-0480576980dcacbcd03e259cff4c57cc8dc62ea9e5424f360a69c87489d765af-mwbvw_ch/generated/trusted_x86.bpf.c",
+    "source_line": "\t\t\t__x86_native_copy_1135 = ((__u32)__x86_native_copy_1135_position & 511U) << 3;",
+    "C_line": 11922
+  },
+  {
+    "B": 12587,
+    "file": "/var/tmp/kprog-tmp/copyhelper218/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-0480576980dcacbcd03e259cff4c57cc8dc62ea9e5424f360a69c87489d765af-mwbvw_ch/generated/trusted_x86.bpf.c",
+    "source_line": "\t\tif (X86_SIM_L_REG_TAG(X86_R15) == X86_SIM_TAG_MAP_VALUE) {",
+    "C_line": 11926
+  },
+  {
+    "B": 12589,
+    "file": "/var/tmp/kprog-tmp/copyhelper218/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-0480576980dcacbcd03e259cff4c57cc8dc62ea9e5424f360a69c87489d765af-mwbvw_ch/generated/trusted_x86.bpf.c",
+    "source_line": "\t\t\t__u64 __x86_qword_value = KPROG_X86_MEM_LOAD(KPROG_PTR_ADD64_BITS(__x86_pair_copy_base_10b0, ((__u64)__x86_pair_remaining_10b0 + __x86_native_copy_1135_offset) & 4095ULL), X86_WIDTH_64);",
+    "C_line": 11927
+  },
+  {
+    "B": 12590,
+    "file": "/var/tmp/kprog-tmp/copyhelper218/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-0480576980dcacbcd03e259cff4c57cc8dc62ea9e5424f360a69c87489d765af-mwbvw_ch/generated/trusted_x86.bpf.c",
+    "source_line": "\t\t\t__u64 __x86_qword_value = KPROG_X86_MEM_LOAD(KPROG_PTR_ADD64_BITS(__x86_pair_copy_base_10b0, ((__u64)__x86_pair_remaining_10b0 + __x86_native_copy_1135_offset) & 4095ULL), X86_WIDTH_64);",
+    "C_line": 11927
+  },
+  {
+    "B": 12591,
+    "file": "/var/tmp/kprog-tmp/copyhelper218/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-0480576980dcacbcd03e259cff4c57cc8dc62ea9e5424f360a69c87489d765af-mwbvw_ch/generated/trusted_x86.bpf.c",
+    "source_line": "\t\t\t__u64 __x86_qword_value = KPROG_X86_MEM_LOAD(KPROG_PTR_ADD64_BITS(__x86_pair_copy_base_10b0, ((__u64)__x86_pair_remaining_10b0 + __x86_native_copy_1135_offset) & 4095ULL), X86_WIDTH_64);",
+    "C_line": 11927
+  },
+  {
+    "B": 12592,
+    "file": "/var/tmp/kprog-worktrees/kprog-copyhelper218/kprog/x86/../formal/generated/x86_mem_access.h",
+    "source_line": "        asm volatile(\"%0 = *(u64 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+    "C_line": 59
+  },
+  {
+    "B": 12594,
+    "file": "/var/tmp/kprog-tmp/copyhelper218/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-0480576980dcacbcd03e259cff4c57cc8dc62ea9e5424f360a69c87489d765af-mwbvw_ch/generated/trusted_x86.bpf.c",
+    "source_line": "\t\tif (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE) {",
+    "C_line": 11935
+  },
+  {
+    "B": 12596,
+    "file": "/var/tmp/kprog-tmp/copyhelper218/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-0480576980dcacbcd03e259cff4c57cc8dc62ea9e5424f360a69c87489d765af-mwbvw_ch/generated/trusted_x86.bpf.c",
+    "source_line": "\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR(X86_RDI), __x86_native_copy_1135_offset), X86_WIDTH_64, X86_SIM_L_READ_REG(X86_RCX));",
+    "C_line": 11937
+  },
+  {
+    "B": 12597,
+    "file": "/var/tmp/kprog-tmp/copyhelper218/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-0480576980dcacbcd03e259cff4c57cc8dc62ea9e5424f360a69c87489d765af-mwbvw_ch/generated/trusted_x86.bpf.c",
+    "source_line": "\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR(X86_RDI), __x86_native_copy_1135_offset), X86_WIDTH_64, X86_SIM_L_READ_REG(X86_RCX));",
+    "C_line": 11937
+  },
+  {
+    "B": 12599,
+    "file": "/var/tmp/kprog-tmp/copyhelper218/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-0480576980dcacbcd03e259cff4c57cc8dc62ea9e5424f360a69c87489d765af-mwbvw_ch/generated/trusted_x86.bpf.c",
+    "source_line": "\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR(X86_RDI), __x86_native_copy_1135_offset), X86_WIDTH_64, X86_SIM_L_READ_REG(X86_RCX));",
+    "C_line": 11937
+  }
+]

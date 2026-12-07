@@ -1,0 +1,25 @@
+12558: (07) r1 += 296                 ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=352,off=352) refs=25790
+12559: (05) goto pc+3
+12563: (bf) r1 = r10                  ; R1=fp0 R10=fp0 refs=25790
+12564: (07) r1 += -496                ; R1=fp-496 refs=25790
+12565: (85) call bpf_iter_num_next#70939 12566: R0=rdonly_mem(id=25791,ref_obj_id=25790,sz=4) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=-4096,smax=smax32=4095) R7=scalar(id=25789,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) R8=0 R9=6 R10=fp0 fp-8=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-16=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-24=scalar(id=25784,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-32=scalar(id=25788,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-40=scalar(id=25789,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) fp-48=0 fp-56=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-64=scalar() fp-72=6 fp-80=map_value(map=process_call_he,ks=4,vs=25632,off=160) fp-88=scalar(id=25788,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-96=scalar(id=25784,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-104=0 fp-112=0 fp-120=0 fp-128=0 fp-136=map_value(map=process_call_he,ks=4,vs=25632) fp-144=map_value(map=buffer_heap_map,ks=4,vs=4352) fp-152=0 fp-160=0 fp-168=0 fp-176=map_value(map=process_call_he,ks=4,vs=25632,off=156) fp-184=0 fp-192=0 fp-200=0 fp-208=0 fp-216=0 fp-224=0 fp-232=0 fp-240=0 fp-248=0 fp-256=0 fp-264=0 fp-272=0 fp-280=0 fp-288=0 fp-296=0 fp-304=0 fp-312=0 fp-320=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-328=0 fp-336=0 fp-344=0 fp-352=0 fp-360=0 fp-368=0 fp-376=0 fp-384=0x60000 fp-392=0 fp-400=0 fp-408=0 fp-416=0 fp-424=0 fp-432=0 fp-440=scalar() fp-448=0 fp-456=0 fp-464=map_value(map=process_call_he,ks=4,vs=25632,off=96) fp-472=map_value(map=process_call_he,ks=4,vs=25632) fp-480=ctx() fp-488=mmmmmmmm fp-496=iter_num(ref_id=25790,state=active,depth=1) refs=25790
+12566: (15) if r0 == 0x0 goto pc+1    ; R0=rdonly_mem(id=25791,ref_obj_id=25790,sz=4) refs=25790
+12567: (61) r8 = *(u32 *)(r0 +0)      ; R0=rdonly_mem(id=25791,ref_obj_id=25790,sz=4) R8=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=25790
+12568: (55) if r0 != 0x0 goto pc+12   ; R0=rdonly_mem(id=25791,ref_obj_id=25790,sz=4) refs=25790
+12581: (bc) w1 = w8                   ; R1=scalar(id=36947,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=scalar(id=36947,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=25790
+12582: (64) w1 <<= 3                  ; R1=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=25790
+12583: (bc) w7 = w1                   ; R1=scalar(id=36948,smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) R7=scalar(id=36948,smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=25790
+12584: (54) w7 &= 4088                ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=25790
+12585: (bc) w2 = w9                   ; R2=6 R9=6 refs=25790
+12586: (54) w2 &= 255                 ; R2=6 refs=25790
+12587: (56) if w2 != 0x6 goto pc+13   ; R2=6 refs=25790
+12588: (79) r2 = *(u64 *)(r10 -40)    ; R2=scalar(id=36949,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) R10=fp0 fp-40=scalar(id=36949,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) refs=25790
+12589: (0c) w1 += w2                  ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(id=36949,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) refs=25790
+12590: (54) w1 &= 4095                ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) refs=25790
+12591: (0f) r1 += r6                  ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=-4096,smax=smax32=8190) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=-4096,smax=smax32=4095) refs=25790
+12592: (79) r1 = *(u64 *)(r1 +0)
+R1 min value is negative, either use unsigned index or do a if (index >=0) check.
+verification time 1437732 usec
+stack depth 496+0
+processed 570080 insns (limit 16777216) max_states_per_insn 21 total_states 33660 peak_states 2351 mark_read 0
+
