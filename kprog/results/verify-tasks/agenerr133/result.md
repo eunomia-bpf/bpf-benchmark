@@ -6,11 +6,12 @@ Candidate production: e1b2dbe61b; restored prerequisite 746c182063 (c240dd01bd).
 
 Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. Application totals remain with the coordinator census.
 
-Candidate generation and first-verdict pipeline pending.
+Complete: candidate result recorded and saved without a named gain.
 Verification source: e1b2dbe61b. No production change landed yet.
 Workspace address: 10.42.1.20. PIDs: {"generate": "896888", "loadserver": "897501", "pipeline": "898581"}. Expected generation/first-verdict outputs under /workspaces/kprog-raw/agenerr133; pipeline deadline is 25 minutes from its start, plus relay availability. 16 GiB guest; 6 GiB applies to generation alone.
+Request arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz: refused; comparison different: rel .relkprobe/trusted sec kprobe/trusted; claim 1; log /workspaces/kprog-raw/agenerr133/results/agenerr133-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz.
 
 Pipeline start/deadline: 2026-12-07T02:26:32.938211+00:00 (deadline; relay availability remains external).
 
-NEXT: Read pipeline.done or pipeline.error, records.json and relay agenerr133-1. Collect an existing result archive with driver.py --collect only; do not repeat a claim or load. If generation is still running, preserve its worktree until it finishes; TTL ends about 2026-12-07T04:00Z.
-Blockers: generation or remote first-verdict output pending; see the recorded PIDs and files.
+NEXT: Read current-instruction-evidence.json and make the next faithful lowering change at the measured loop site; restore saved candidate e1b2dbe61b in a fresh task worktree.
+Blockers: none.
