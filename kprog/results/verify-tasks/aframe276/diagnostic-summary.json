@@ -1,0 +1,153 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+  "previous_source": "6bb9598a5f06be2f1ddea93e32cfee8ef8b09211",
+  "previous_final_ir_sha256": "9b50abb671460ed96d3adceb1c899a389da6728986fae3abc43c4e737c719607",
+  "candidate": "21a1e8c097a2911f352a5c0c1557ee7eb9659f48",
+  "entry_frame_bytes": 520,
+  "helper_frame_bytes": 24,
+  "rounded_chain_bytes": 576,
+  "resident_entry_bytes": 358,
+  "closed_objects_before": 92,
+  "closed_objects_after": 117,
+  "scalar_content_live_in_peak_bytes": 310,
+  "scalar_content_live_in_peak_block": "if.then1297891.i",
+  "fixtures": 105,
+  "inputs_per_semantic_fixture": 65536,
+  "native_optimization_levels": [
+    "O0",
+    "O2"
+  ],
+  "new_b_loads": 0,
+  "bsame_comparisons": 0,
+  "claims": 0,
+  "notes": "Frame measurements apply the candidate pass to the previous retained IR. Source generation at the candidate is running. Compiler-only frame measurement uses 65536 bytes; no checker setting changed.",
+  "raw_directory": "/workspaces/kprog-raw/aframe276",
+  "generation_pid": 940162,
+  "postdominator_failures": [
+    {
+      "object": ".sroa.13",
+      "reason": "postdom-join",
+      "block": "do.body3293392.i"
+    },
+    {
+      "object": ".sroa.4657",
+      "reason": "postdom-join",
+      "block": "if.end821455.sink.split.i"
+    },
+    {
+      "object": ".sroa.8388",
+      "reason": "postdom-join",
+      "block": "if.end821455.sink.split.i"
+    },
+    {
+      "object": ".sroa.11300",
+      "reason": "postdom-join",
+      "block": "do.body460186.i.i"
+    },
+    {
+      "object": ".sroa.11716",
+      "reason": "postdom-join",
+      "block": "if.end2767555.i"
+    },
+    {
+      "object": ".sroa.13205",
+      "reason": "postdom-join",
+      "block": "if.end381680.i"
+    },
+    {
+      "object": ".sroa.13973",
+      "reason": "postdom-join",
+      "block": "do.body1215723"
+    },
+    {
+      "object": ".sroa.14930",
+      "reason": "postdom-join",
+      "block": "if.end2490669.i"
+    },
+    {
+      "object": "__a64_x19.sroa.0",
+      "reason": "postdom-join",
+      "block": "if.end388705.i"
+    },
+    {
+      "object": "__a64_x24.sroa.0",
+      "reason": "postdom-join",
+      "block": "if.end1278738.i.i"
+    },
+    {
+      "object": "__a64_stack_tag",
+      "reason": "postdom-join",
+      "block": "cond.end1177063.i.i"
+    },
+    {
+      "object": ".sroa.15515",
+      "reason": "postdom-join",
+      "block": "do.body2297291.i"
+    },
+    {
+      "object": ".sroa.18825",
+      "reason": "postdom-join",
+      "block": "do.body3561762.i.i"
+    },
+    {
+      "object": ".sroa.21813",
+      "reason": "postdom-join",
+      "block": "do.body2519727.i.i"
+    },
+    {
+      "object": ".sroa.22212",
+      "reason": "postdom-join",
+      "block": "do.body2181014.i.i"
+    },
+    {
+      "object": ".sroa.23235",
+      "reason": "postdom-join",
+      "block": "do.body2539270.i.i"
+    },
+    {
+      "object": ".sroa.23972",
+      "reason": "postdom-join",
+      "block": "do.body2515626.i.i"
+    },
+    {
+      "object": ".sroa.31631",
+      "reason": "postdom-join",
+      "block": "do.body3156300.i.i"
+    },
+    {
+      "object": "__a64_x19_tag",
+      "reason": "postdom-join",
+      "block": "if.end3561933.i.i"
+    },
+    {
+      "object": "__a64_x23_tag",
+      "reason": "postdom-join",
+      "block": "if.end3585590.i.i"
+    },
+    {
+      "object": "__a64_x24_tag",
+      "reason": "postdom-join",
+      "block": "do.body421312.i.i"
+    },
+    {
+      "object": "__a64_x25_tag",
+      "reason": "postdom-join",
+      "block": "if.end446700.i.i"
+    },
+    {
+      "object": "__a64_x27_tag",
+      "reason": "postdom-join",
+      "block": "do.body2568538.i"
+    },
+    {
+      "object": "__a64_x28_tag",
+      "reason": "postdom-join",
+      "block": "if.end3193057.i.i"
+    },
+    {
+      "object": "__a64_x29_tag",
+      "reason": "postdom-join",
+      "block": "if.end808320.i"
+    }
+  ]
+}
