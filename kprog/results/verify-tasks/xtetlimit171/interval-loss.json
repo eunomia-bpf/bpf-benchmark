@@ -1,0 +1,69 @@
+{
+  "request": "post-13aOPX",
+  "candidate_commit": "9e66a4cac692a4ab0b0e649b8f6f50cee216c06b",
+  "B_sha256": "aa68309d09a199bff7aa5992da5044344337a2b0b45048dfa601ce0d19b6314e",
+  "retained_log": "/workspaces/kprog-raw/xtetlimit168/candidate2-load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "instructions": [
+    {
+      "B": 882,
+      "text": "882: (b7) r1 = 4096                   ; R1=4096"
+    },
+    {
+      "B": 883,
+      "text": "883: (63) *(u32 *)(r2 +0) = r1        ; R1=4096 R2=map_value(map=process_call_he,ks=4,vs=25632,off=25616)"
+    },
+    {
+      "B": 1029,
+      "text": "1029: (b4) w1 = 4096                  ; R1=4096"
+    },
+    {
+      "B": 1229,
+      "text": "1229: (bc) w1 = w1                    ; R1=4096"
+    },
+    {
+      "B": 1230,
+      "text": "1230: (63) *(u32 *)(r5 +120) = r1     ; R1=4096 R5=map_value(map=.bss.kprog_stac,ks=4,vs=416,off=136)"
+    },
+    {
+      "B": 4778,
+      "text": "4778: (07) r3 += 280                  ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=416,off=416)"
+    },
+    {
+      "B": 4779,
+      "text": "4779: (b7) r4 = -160                  ; R4=-160"
+    },
+    {
+      "B": 4780,
+      "text": "4780: (0f) r3 += r4                   ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=416,off=256) R4=-160"
+    },
+    {
+      "B": 4781,
+      "text": "4781: (61) r3 = *(u32 *)(r3 +0)       ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 4803,
+      "text": "4803: (bc) w7 = w3                    ; R3=scalar(id=64,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(id=64,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 4811,
+      "text": "4811: (c6) if w7 s< 0x1 goto pc+6     ; R7=scalar(id=64,smin=umin=smin32=umin32=1,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))"
+    },
+    {
+      "B": 4813,
+      "text": "4813: (1c) w1 -= w7                   ; R1=scalar(smin=0,smax=umax=0xffffffff,smin32=0x80001001,smax32=4095,var_off=(0x0; 0xffffffff)) R7=scalar(id=64,smin=umin=smin32=umin32=1,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))"
+    },
+    {
+      "B": 4835,
+      "text": "4835: (04) w2 += -127                 ; R2=scalar(id=66-127,smin=0,smax=umax=0xffffffff,smin32=0x80000f82,smax32=3968,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 4847,
+      "text": "4847: (7b) *(u64 *)(r10 -392) = r2    ; R2=scalar(id=67,smin=0,smax=umax=0xffffffff,smin32=0x80000f82,smax32=3968,var_off=(0x0; 0xffffffff)) R10=fp0 fp-392=scalar(id=67,smin=0,smax=umax=0xffffffff,smin32=0x80000f82,smax32=3968,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 5975,
+      "text": "5975: (79) r2 = *(u64 *)(r10 -392)    ; R2=scalar(id=58665,smin=0,smax=umax=0xffffffff,smin32=0x80000f82,smax32=3968,var_off=(0x0; 0xffffffff)) R10=fp0 fp-392=scalar(id=58665,smin=0,smax=umax=0xffffffff,smin32=0x80000f82,smax32=3968,var_off=(0x0; 0xffffffff))"
+    }
+  ],
+  "first_loss": "B4781 reloads the native count from private map storage. B1230 stored it as 4096 on this logged path. The min/borrow diamond has no instruction records on this path."
+}
