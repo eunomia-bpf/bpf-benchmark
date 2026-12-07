@@ -1,0 +1,21 @@
+{
+  "stage": "physical spill components before byte packing",
+  "block": 4324,
+  "lines": [
+    "  bb.4324 (%ir-block.13447, machine-block-address-taken, inlineasm-br-indirect-target):",
+    "    successors: %bb.4325(0x40000000), %bb.4326(0x40000000)",
+    "  ",
+    "    DBG_LABEL !60117, debug-location !465322",
+    "    $r1 = LDD %stack.67, 0, debug-location !465323",
+    "    $r2 = MOV_32_64 $w1, implicit killed $r1, debug-location !465323",
+    "    INLINEASM &\"$0 ^= 0\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r2, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !465324, debug-location !465323",
+    "    $w1 = MOV_ri_32 1, implicit-def $r1",
+    "    JEQ_ri_32 $w2, 40, %bb.4326, implicit killed $r2, debug-location !465325",
+    "  ",
+    "    JMP %bb.4325"
+  ],
+  "retained_frame": 584,
+  "peak_live_bytes": 584,
+  "pinned_bytes": 40,
+  "remaining_direct_live_bytes": 544
+}
