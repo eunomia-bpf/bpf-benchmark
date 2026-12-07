@@ -1,0 +1,19 @@
+Tracee post-xKDiTz: preserve the native copy bound at iterator exhaustion
+
+Candidate commits (not yet landed):
+45659c9865 Retain bounded arm64 copy and stack-coordinate prerequisites (restores de1676222a).
+b5b0e03984 Preserve arm64 copy bounds at iterator exhaustion (10 production additions, seven production deletions; five test additions, three deletions; one evidence row).
+
+The agenerr162 rotating capture contains 522,146 instruction records and 13,813 distinct instructions. B55800-B55802 at native P0x4934 has 267 visits; B49743-B49745 at P0x428c, B51762-B51764 at P0x44c4, and B53781-B53783 at P0x46fc have 263 visits each. These are iterator cleanup sites. The direct instruction samples retain identical frame-pointer values with different reference IDs. The reconstructed nearby state summary records copy positions 0..4094, some iterator scalar intervals extending to 0x7fffffff, map offsets 0..16383, and varying byte/count stack values. instruction-evidence.json retains the exact intervals and the distinction between the two summaries. The first refusal remains B50144 / native P0x4314 for B at d4a1604848; that B keeps its indexed refusal and receives no ordinary reload.
+
+The change expresses each iterator position within the existing native bound mask. A first-zero exit keeps its actual copied count, next register, zero byte and test flags. Normal exhaustion writes the original compared bound into the native count/next registers and retains the final byte and comparison flags. Forward overlap order, null-source behavior and untouched registers on zero length are preserved. The copy differential test, extended through bounds 4094/4095, and three stack-coordinate tests pass.
+
+Scope: arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz only. Earlier accepted requests receive zero generation and zero load. The source and verification commit is b5b0e03984. Generation has its own 6 GiB limit; the Spark guest uses 16 GiB outside that limit. The driver checks the rounded frame chain before comparison, uses the printed first word from bsame.py, and claims only a changed B. Claim exit 0 retains a verdict, exit 1 permits the first load, and exit 3 defers without loading. A collector indexes the result and lands on the named acceptance, otherwise saves and drops the task worktree. No timing or paper changes were made.
+
+Current stage: generation. No changed B has a new verdict yet.
+Counts before -> current: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1 (after-counts pending the generated B verdict).
+
+Background jobs: generation PID 1478118; collector/dispatch PID 1479642; transfer server PID 1478841 at current pod 10.42.1.20:40773. Raw output: /workspaces/kprog-raw/agenerr163/generate.log, generate.done, pipeline-state.json, records.json, completion-summary.json and results/agenerr163-000/. Expected completion around 2026-12-07 11:45 UTC, subject to generation and relay delivery. The worktree is /var/tmp/kprog-worktrees/kprog-agenerr163, created around 11:25 UTC; the pipeline lands or saves/drops it after collection, within its three-hour TTL.
+
+NEXT: the existing background pipeline finishes generation, records static-frame.json, compares the executable B, claims the changed B, and dispatches spark-relay/req/agenerr163-1.sh. Its load uses a 16 GiB guest outside the generation limit. On collection it indexes each actual verdict, summarizes it with vlog.py, lands on a named acceptance or saves/drops otherwise, stops its server, and commits the completion receipt. If pipeline-error.txt appears, continue from that exact stage without regenerating a completed B or loading an indexed B again. If processing remains the refusal, map its first instruction and capture this changed B once, then change the next measured live value while preserving native semantics.
+Blocker: no implementation blocker; generation and the first changed-B result remain pending.

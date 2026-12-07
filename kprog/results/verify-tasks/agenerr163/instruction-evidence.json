@@ -1,0 +1,455 @@
+{
+  "source_commit": "d4a1604848accaf778d5307508ec48ec766d2f48",
+  "capture_instruction_records": 522146,
+  "distinct_instructions": 13813,
+  "capture_scope": "Retained rotating state prefix; visit counts describe that prefix.",
+  "top": [
+    {
+      "B": 55800,
+      "visits": 267,
+      "instruction": "55800: (bf) r1 = r10",
+      "section": "kprobe/trusted",
+      "line": 60686,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4934: sub w15, w13, #0x1 */",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter;",
+        "#else"
+      ]
+    },
+    {
+      "B": 55801,
+      "visits": 267,
+      "instruction": "55801: (07) r1 += -8",
+      "section": "kprobe/trusted",
+      "line": 0,
+      "text": "",
+      "P": null,
+      "context": [
+        "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1",
+        "#define ARM64_SIM_RET_CASES_5048 "
+      ]
+    },
+    {
+      "B": 55802,
+      "visits": 267,
+      "instruction": "55802: (85) call bpf_iter_num_destroy#69612",
+      "section": "kprobe/trusted",
+      "line": 0,
+      "text": "",
+      "P": null,
+      "context": [
+        "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1",
+        "#define ARM64_SIM_RET_CASES_5048 "
+      ]
+    },
+    {
+      "B": 49743,
+      "visits": 263,
+      "instruction": "49743: (bf) r1 = r10",
+      "section": "kprobe/trusted",
+      "line": 55478,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x428c: sub w15, w13, #0x1 */",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter;",
+        "#else"
+      ]
+    },
+    {
+      "B": 49744,
+      "visits": 263,
+      "instruction": "49744: (07) r1 += -8",
+      "section": "kprobe/trusted",
+      "line": 0,
+      "text": "",
+      "P": null,
+      "context": [
+        "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1",
+        "#define ARM64_SIM_RET_CASES_5048 "
+      ]
+    },
+    {
+      "B": 49745,
+      "visits": 263,
+      "instruction": "49745: (85) call bpf_iter_num_destroy#69612",
+      "section": "kprobe/trusted",
+      "line": 0,
+      "text": "",
+      "P": null,
+      "context": [
+        "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1",
+        "#define ARM64_SIM_RET_CASES_5048 "
+      ]
+    },
+    {
+      "B": 51762,
+      "visits": 263,
+      "instruction": "51762: (bf) r1 = r10",
+      "section": "kprobe/trusted",
+      "line": 57214,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x44c4: sub w15, w13, #0x1 */",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter;",
+        "#else"
+      ]
+    },
+    {
+      "B": 51763,
+      "visits": 263,
+      "instruction": "51763: (07) r1 += -8",
+      "section": "kprobe/trusted",
+      "line": 0,
+      "text": "",
+      "P": null,
+      "context": [
+        "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1",
+        "#define ARM64_SIM_RET_CASES_5048 "
+      ]
+    },
+    {
+      "B": 51764,
+      "visits": 263,
+      "instruction": "51764: (85) call bpf_iter_num_destroy#69612",
+      "section": "kprobe/trusted",
+      "line": 0,
+      "text": "",
+      "P": null,
+      "context": [
+        "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1",
+        "#define ARM64_SIM_RET_CASES_5048 "
+      ]
+    },
+    {
+      "B": 53781,
+      "visits": 263,
+      "instruction": "53781: (bf) r1 = r10",
+      "section": "kprobe/trusted",
+      "line": 58950,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x46fc: sub w15, w13, #0x1 */",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter;",
+        "#else"
+      ]
+    },
+    {
+      "B": 53782,
+      "visits": 263,
+      "instruction": "53782: (07) r1 += -8",
+      "section": "kprobe/trusted",
+      "line": 0,
+      "text": "",
+      "P": null,
+      "context": [
+        "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1",
+        "#define ARM64_SIM_RET_CASES_5048 "
+      ]
+    },
+    {
+      "B": 53783,
+      "visits": 263,
+      "instruction": "53783: (85) call bpf_iter_num_destroy#69612",
+      "section": "kprobe/trusted",
+      "line": 0,
+      "text": "",
+      "P": null,
+      "context": [
+        "#define ARM64_SIM_STACK_NO_OPAQUE_ALIASES 1",
+        "#define ARM64_SIM_RET_CASES_5048 "
+      ]
+    }
+  ],
+  "first_refusal": {
+    "B": 50144,
+    "section": "kprobe/trusted",
+    "line": 55886,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "P": "/* 0x4314: ldr x8, [x8] */",
+    "context": [
+      "arm64_l_4314:",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X8",
+      "\t/* 0x4314: ldr x8, [x8] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "\tgoto arm64_l_4318;",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE"
+    ]
+  },
+  "varying_live_values": [
+    {
+      "B": 55800,
+      "P": "/* 0x4934: sub w15, w13, #0x1 */",
+      "visits": 267,
+      "varying": {
+        "R0": [
+          "0 refs=*",
+          "rdonly_mem(id=*,ref_obj_id=*,sz=4)"
+        ],
+        "R1": [
+          "0",
+          "fp-8 refs=*",
+          "scalar(id=*,smin=0xffffffff80000000,smax=smax32=-1,umin=0xffffffff80000000,umin32=0x80000000,var_off=(0xffffffff80000000; 0x7fffffff))",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+          "scalar(id=*,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ],
+        "R2": [
+          "0",
+          "scalar(id=*,smin=0xffffffff80000000,smax=smax32=-1,umin=0xffffffff80000000,umin32=0x80000000,var_off=(0xffffffff80000000; 0x7fffffff)) refs=*",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))",
+          "scalar(id=*,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))",
+          "scalar(id=*,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=*",
+          "scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))"
+        ],
+        "R3": [
+          "0",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ],
+        "R9": [
+          "1",
+          "scalar()",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "R10": [
+          "fp0",
+          "fp0 refs=*"
+        ],
+        "fp-8": [
+          "iter_num(ref_id=*,state=active,depth=1)",
+          "iter_num(ref_id=*,state=active,depth=2)",
+          "iter_num(ref_id=*,state=drained,depth=0) refs=*",
+          "iter_num(ref_id=*,state=drained,depth=1) refs=*"
+        ],
+        "fp-56": [
+          "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16382,var_off=(0x3000; 0xfff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))"
+        ],
+        "fp-64": [
+          "0",
+          "scalar()",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))"
+        ],
+        "fp-192": [
+          "??????0",
+          "???????m",
+          "??????mm",
+          "??????scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))"
+        ],
+        "fp-264": [
+          "0",
+          "16",
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+          "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+        ],
+        "fp-304": [
+          "-16",
+          "0",
+          "scalar()"
+        ],
+        "fp-320": [
+          "1",
+          "scalar(id=*,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+        ],
+        "fp-328": [
+          "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(id=*,smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+          "scalar(id=*,smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "scalar(id=*,smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16383,var_off=(0x2000; 0x1fff))",
+          "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+          "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16383,var_off=(0x2000; 0x1fff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+        ],
+        "fp-336": [
+          "0",
+          "0 refs=*"
+        ],
+        "fp-344": [
+          "0",
+          "scalar()"
+        ],
+        "fp-360": [
+          "6",
+          "scalar()",
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "fp-368": [
+          "scalar(id=*,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+        ],
+        "fp-376": [
+          "0",
+          "0 refs=*",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+          "scalar(id=*,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ],
+        "fp-384": [
+          "6",
+          "6 refs=*"
+        ],
+        "fp-392": [
+          "scalar()",
+          "scalar() refs=*"
+        ]
+      }
+    },
+    {
+      "B": 49743,
+      "P": "/* 0x428c: sub w15, w13, #0x1 */",
+      "visits": 263,
+      "varying": {
+        "R0": [
+          "0 refs=*",
+          "rdonly_mem(id=*,ref_obj_id=*,sz=4)"
+        ],
+        "R1": [
+          "0",
+          "fp-8 refs=*",
+          "scalar(id=*,smin=0xffffffff80000000,smax=smax32=-1,umin=0xffffffff80000000,umin32=0x80000000,var_off=(0xffffffff80000000; 0x7fffffff))",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+          "scalar(id=*,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ],
+        "R2": [
+          "0",
+          "scalar(id=*,smin=0xffffffff80000000,smax=smax32=-1,umin=0xffffffff80000000,umin32=0x80000000,var_off=(0xffffffff80000000; 0x7fffffff)) refs=*",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))",
+          "scalar(id=*,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))",
+          "scalar(id=*,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) refs=*",
+          "scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))"
+        ],
+        "R3": [
+          "0",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ],
+        "R9": [
+          "1",
+          "scalar()",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "R10": [
+          "fp0",
+          "fp0 refs=*"
+        ],
+        "fp-8": [
+          "iter_num(ref_id=*,state=active,depth=1)",
+          "iter_num(ref_id=*,state=active,depth=2)",
+          "iter_num(ref_id=*,state=drained,depth=0) refs=*",
+          "iter_num(ref_id=*,state=drained,depth=1) refs=*"
+        ],
+        "fp-56": [
+          "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16382,var_off=(0x3000; 0xfff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))"
+        ],
+        "fp-64": [
+          "0",
+          "scalar()",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))"
+        ],
+        "fp-192": [
+          "??????0",
+          "???????m",
+          "??????mm",
+          "??????scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))"
+        ],
+        "fp-264": [
+          "0",
+          "16",
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+          "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+        ],
+        "fp-304": [
+          "-16",
+          "0",
+          "scalar()"
+        ],
+        "fp-320": [
+          "1",
+          "scalar(id=*,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+        ],
+        "fp-328": [
+          "scalar(id=*,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(id=*,smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+          "scalar(id=*,smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "scalar(id=*,smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16383,var_off=(0x2000; 0x1fff))",
+          "scalar(id=*,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+          "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16383,var_off=(0x2000; 0x1fff))",
+          "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+        ],
+        "fp-336": [
+          "0",
+          "0 refs=*"
+        ],
+        "fp-344": [
+          "0",
+          "scalar()"
+        ],
+        "fp-360": [
+          "6",
+          "scalar()",
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+        ],
+        "fp-368": [
+          "scalar(id=*,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+        ],
+        "fp-376": [
+          "0",
+          "0 refs=*",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+          "scalar(id=*,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+          "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ],
+        "fp-384": [
+          "6",
+          "6 refs=*"
+        ],
+        "fp-392": [
+          "scalar()",
+          "scalar() refs=*"
+        ]
+      }
+    }
+  ],
+  "change": "Bound the numeric iterator index by the native mask and use the original bound for the exhaustion result. First-zero results and NZCV retain their native values."
+}
