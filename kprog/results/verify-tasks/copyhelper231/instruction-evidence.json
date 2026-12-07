@@ -1,0 +1,38 @@
+{
+  "candidate": "1d9b1fa0a02ccb0e313e4a5dde6c393190fb2da9",
+  "requests": [
+    "post-fg2gAp",
+    "post-vGBOlO"
+  ],
+  "checker_verdict": "refused",
+  "instruction": 11637,
+  "native_pc": "0x1138",
+  "native_mapping": "native copy window load w[1], emitted by append_x86_native_counter_copy",
+  "processed": 153730,
+  "previous": {
+    "candidate": "ad4842d55f41f66f04d36380806336b9316dd699",
+    "instruction": 11633,
+    "native_pc": "0x1138",
+    "processed": 153721,
+    "source_interval": [
+      -4096,
+      8190
+    ]
+  },
+  "checker_stack": "496+0",
+  "static_entry_frame": 488,
+  "rounded_chain": 512,
+  "instruction_lines": [
+    "11633: (0c) w1 += w2                  ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(id=9701,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) refs=9702",
+    "11634: (57) r1 &= 4095                ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) refs=9702",
+    "11635: (79) r2 = *(u64 *)(r10 -48)    ; R2=0 R10=fp0 fp-48=0 refs=9702",
+    "11636: (0f) r1 += r2                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R2=0 refs=9702",
+    "11637: (79) r1 = *(u64 *)(r1 +0)",
+    "R1 invalid mem access 'scalar'"
+  ],
+  "cause": "saved scalar base cell supplies zero pointer payload; live source cursor retains its independent domain",
+  "new_candidate": "4a34948578",
+  "new_capture": "saved pointer in matching non-scalar branch; live cursor minus remaining in other branch",
+  "actual_loads": 1,
+  "paired_request": "retained-index"
+}

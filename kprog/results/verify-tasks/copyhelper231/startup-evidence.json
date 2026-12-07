@@ -1,0 +1,25 @@
+{
+  "previous_guest": {
+    "vcpus": 3,
+    "cpus": "8-11",
+    "memory": "16G",
+    "console_bytes_before_stop": 0,
+    "termination": "signal 15",
+    "verdict": null
+  },
+  "completed_reference": "xframe205",
+  "reference_vcpus": 4,
+  "current_guest": {
+    "vcpus": 4,
+    "cpus": "8-11",
+    "memory": "16G",
+    "verbose": true,
+    "guest_exit": 0,
+    "boot_script_seconds": 5.126519,
+    "powerdown_seconds": 6.868016,
+    "actual_checker_loads": 1
+  },
+  "diagnosis": "Previous non-verbose console has only the termination line and no startup diagnostics. The startup stall cause cannot be determined from that retained console. The resumed launch used the completed reference default of four vCPUs and enabled boot console output; its first checker load completed.",
+  "reservation": "copyhelper229 existing key; zero new claims",
+  "key": "17686f6b1c9b24fc1fa07da77b1d02fe03d84d006b396fc568952ec173635b41"
+}
