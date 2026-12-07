@@ -1,0 +1,70 @@
+{
+  "source_commit": "8223ea2e2ddcc20b39c2e8b45f7303258dae3da3",
+  "B_sha256": "43ccd8d20c21ec521d0fdcf9dc41f7e5c500c09659f17aff17b6c2dd13bd850b",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "diagnostic_identity": {
+    "diagnostic": true,
+    "indexed_verdict_unchanged": true,
+    "source_commit": "8223ea2e2ddcc20b39c2e8b45f7303258dae3da3",
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+    "log_level": 6,
+    "capacity": 1073741823,
+    "Image_sha256": "0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265",
+    "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c",
+    "log_bytes": 1073741823
+  },
+  "indexed_verdict": "refused",
+  "processed": 16777217,
+  "frame_bytes": 376,
+  "first_refusal_B": 32955,
+  "first_refusal_P": "0x3540",
+  "capture_implementation": "/workspaces/kprog-raw/agenerr128/state_log.c",
+  "capture_implementation_sha256": "2f4d0f9864de3eacc7fd2b312975acaa6f90459324aa1448e4d9f3529f52d3cd",
+  "collection_cause": "log_level=6 uses the rotating log; capacity=1073741823. The capture saves the returned buffer after the load and emits no independent per-instruction counters. The buffer starts mid-state and ends at B32955. Earlier visits cannot be reconstructed from this archive.",
+  "kernel_evidence": "vendor/linux-framework/kernel/bpf/log.c:78-102 selects the rotating path without BPF_LOG_FIXED and advances start_pos once capacity is exceeded.",
+  "top_instruction_evidence": [
+    {
+      "B": 19686,
+      "visits": 2701,
+      "instruction": "19686: (4f) r4 |= r9",
+      "source_mapping": {
+        "B": 19686,
+        "file": "/var/tmp/kprog-worktrees/kprog-agenerr126/kprog/arm64/../verifier_range_shaping.h",
+        "text": "    ARM64_SIM_L_TAG_SET(index, tag);",
+        "line": 230,
+        "section": "kprobe/trusted"
+      }
+    },
+    {
+      "B": 19687,
+      "visits": 2701,
+      "instruction": "19687: (57) r7 &= 4",
+      "source_mapping": {
+        "B": 19687,
+        "file": "/var/tmp/kprog-worktrees/kprog-agenerr126/kprog/arm64/../verifier_range_shaping.h",
+        "text": "    ARM64_SIM_L_TAG_SET(index, tag);",
+        "line": 230,
+        "section": "kprobe/trusted"
+      }
+    },
+    {
+      "B": 19688,
+      "visits": 2701,
+      "instruction": "19688: (77) r7 >>= 2",
+      "source_mapping": {
+        "B": 19688,
+        "file": "/var/tmp/kprog-worktrees/kprog-agenerr126/kprog/arm64/../verifier_range_shaping.h",
+        "text": "    ARM64_SIM_L_TAG_SET(index, tag);",
+        "line": 230,
+        "section": "kprobe/trusted"
+      }
+    }
+  ],
+  "state_examples": [
+    "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+    "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=15,var_off=(0x8; 0x7))"
+  ],
+  "additional_loads": 0,
+  "generated_requests": 0,
+  "production_changes": 0
+}
