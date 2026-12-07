@@ -1,0 +1,15 @@
+# vfhist5: pointer-cell lifetime candidate frame and verdict
+
+Request post-x5cCW4 was generated at candidate 022f0a75bc192d8a2bd17e7c59f038e627b00b14 and refused by the standard checker. The candidate is saved and remains unlanded. This receipt completes the frame/verdict step by recording the measured cause and instruction evidence.
+
+The main/helper frame sizes for the four layouts are 584/16, 576/16, 576/16 and 752/16 bytes. The fourth layout permits LLVM-managed private pointer representatives. Its main frame has 30 spill objects beyond 512 bytes, source MIR objects 553–582 at fp−520 through fp−752. Object 553 has 370 stores and 197 loads. The full list is in remaining-frame-objects.json.
+
+The first refusal is B116879: an eight-byte store from R9 to R10−520. The checker processed 7,456 instructions and reports stack 472+0 at that point. BTF maps the site to generated line 3727, the branch at native 0xfdd targeting 0x1056. instruction-evidence.json and first-write.json retain that mapping and instruction. The main frame exceeds 512 bytes; the candidate adds 176 bytes over the smallest earlier layout.
+
+bsame.py reports a different executable section and relocation section from retained vfhist3 B. The shared index first reported a context error because the predecessor had no inner-map shapes. The existing vfhist3 shapes were copied verbatim; no checker load occurred with the incomplete context. The corrected context reserved the key once (claim exit 1), the candidate was loaded once, and the refusal was added successfully (exit 0). The generation and verification-tool commit is 022f0a75bc192d8a2bd17e7c59f038e627b00b14. See checks.json, context.json and post-x5cCW4.log.gz.
+
+Historical application counts before → after: Tracee 75/95 → 75/95; Tetragon 18/38 → 18/38; OTel 6/6 → 6/6; total 99/139 → 99/139. Named post-x5cCW4: 0/1 → 0/1. These are the task's historical cohort counts; no census or other request was regenerated or loaded.
+
+Candidate 022f0a75bc was saved through wt.sh drop vfhist4 to /workspaces/kprog-raw/worktrees-saved/kprog-vfhist4-20261207T013531Z/. The unused vfhist5 worktree was saved and removed through wt.sh drop. No new production change was committed or landed. Compiler intermediates under /var/tmp/kprog-tmp/vfhist4 were removed after their frame evidence was retained; persistent logs, objects, measurements and source patches remain.
+
+Exact next step: create the next task worktree at master, keep the existing smallest 576-byte layout, and inspect the baseline's overflowing MIR objects 554–562 against their native-stack-cell reads and writes. Implement a proven reduction in simultaneously live pointer/metadata cells or spill storage there, then generate only post-x5cCW4, compare its B with this indexed candidate and the retained baseline, and load a different, unindexed B once. The whole-cell SSA layout measured here should remain saved as the 752-byte candidate. Blocker: the measured main-frame bound. No background jobs or pending claims remain.
