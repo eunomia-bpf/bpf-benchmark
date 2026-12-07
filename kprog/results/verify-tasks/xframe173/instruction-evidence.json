@@ -1,0 +1,85 @@
+{
+  "request": "post-0s9h2j",
+  "retained_commit": "13fdc93443f275b7c95b89b97cef972dd14ac9ee",
+  "retained_comparison": "same as 632b88c3a4 B",
+  "retained_refusal": {
+    "B": 49051,
+    "P": "0x146c",
+    "processed": 16777217,
+    "frame": 448
+  },
+  "next_value": {
+    "frame_offset": -424,
+    "forms": 2773,
+    "head_B": 49057,
+    "first_reads_before_overwrite": [],
+    "first_overwrites": [
+      49068
+    ],
+    "visited": 12,
+    "end_paths": 0
+  },
+  "native_head": {
+    "P": "0x1490",
+    "source_line": 5695,
+    "operation": "mov DWORD PTR [rsp+0x4],r12d",
+    "stack_dispatch_offsets": [
+      -184,
+      -168
+    ]
+  },
+  "copy_tail_source": [
+    {
+      "line": 5606,
+      "text": "x86_l_1444:"
+    },
+    {
+      "line": 5607,
+      "text": "\t/* 0x1444: xor    ecx,ecx */"
+    },
+    {
+      "line": 5608,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RCX, X86_WIDTH_32, X86_ALU_XOR, 0);"
+    },
+    {
+      "line": 5609,
+      "text": "x86_l_1446:"
+    },
+    {
+      "line": 5610,
+      "text": "#if defined(__bpf__) || defined(__BPF__)"
+    },
+    {
+      "line": 5611,
+      "text": "{"
+    },
+    {
+      "line": 5612,
+      "text": "\tint __x86_copy_position_143b;"
+    },
+    {
+      "line": 5613,
+      "text": "\tbpf_for(__x86_copy_position_143b, 0, __x86_copy_count_143b >> 3) {"
+    },
+    {
+      "line": 5614,
+      "text": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RCX, (__u32)__x86_copy_position_143b << 3, X86_WIDTH_32, 0);"
+    },
+    {
+      "line": 5615,
+      "text": "#endif"
+    },
+    {
+      "line": 5616,
+      "text": "\tX86_SIM_L_WRITE_REG_PTR(X86_RSI, (void *)0);"
+    },
+    {
+      "line": 5617,
+      "text": "\t/* 0x1446: mov    rsi,rcx */"
+    },
+    {
+      "line": 5618,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RSI, X86_RCX, X86_WIDTH_64, 0, 0);"
+    }
+  ]
+}
