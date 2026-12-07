@@ -1,0 +1,210 @@
+{
+  "request": "post-x5cCW4",
+  "generation_commit": "dd71712c729647b8e7da32c359ea25bd68adb2bb",
+  "verify_source_commit": "dd71712c729647b8e7da32c359ea25bd68adb2bb",
+  "object": "/workspaces/kprog-raw/vfhist21/gen/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/trusted_x86.bpf.o",
+  "log": "/workspaces/kprog-raw/vfhist21/guest-001/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4.log.gz",
+  "verdict": "refused",
+  "first_refusal_B": 9884,
+  "native_PC": "0x3020",
+  "native_instruction": "add rdi,0x8e",
+  "generated_source_line": 50387,
+  "processed": 8301,
+  "stack_frames": [
+    432,
+    16
+  ],
+  "previous": {
+    "generation_commit": "8515424399",
+    "first_refusal_B": 9396,
+    "native_PC": "0x43b",
+    "processed": 1896
+  },
+  "comparison": [
+    {
+      "name": "prior_8515424399",
+      "exit": 0,
+      "result": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "error": ""
+    }
+  ],
+  "claim_exit": 1,
+  "add_exit": 0,
+  "loads": 1,
+  "new_loads_this_task": 0,
+  "checker_excerpt": [
+    "9875: (56) if w2 != 0x0 goto pc+1     ; R2=1",
+    "9877: (0f) r4 += r8                   ; R4=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+    "9878: (61) r1 = *(u32 *)(r10 -60)     ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-64=mmmmmmmm",
+    "9879: (54) w1 &= 255                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "9880: (bf) r2 = r4                    ; R2=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R4=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+    "9881: (56) if w1 != 0x4 goto pc+3     ; R1=4",
+    "9882: (bf) r2 = r4                    ; R2=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R4=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+    "9883: (79) r3 = *(u64 *)(r10 -400)    ; R3=scalar(id=751) R10=fp0 fp-400=scalar(id=751)",
+    "9884: (0f) r2 += r3",
+    "math between map_value pointer and register with unbounded min value is not allowed",
+    "verification time 48211 usec",
+    "stack depth 432+16",
+    "processed 8301 insns (limit 16777216) max_states_per_insn 1 total_states 495 peak_states 495 mark_read 0",
+    ""
+  ],
+  "disassembly_excerpt": [
+    "    9876:\tbf 14 00 00 00 00 00 00\tr4 = r1",
+    "",
+    "00000000000134a8 <LBB0_8310>:",
+    "; LBB0_8310():",
+    "; /var/tmp/kprog-tmp/vfhist21/generated/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/cache/.build-4e7d025ae5677d5f4c8ddec014a6d9ee6a103cf60ac0bd2ce5f66de269365cc6-2ug66mc6/generated/trusted_x86.bpf.c:50380",
+    "    9877:\t0f 84 00 00 00 00 00 00\tr4 += r8",
+    "    9878:\t61 a1 c4 ff 00 00 00 00\tr1 = *(u32 *)(r10 - 0x3c)",
+    "    9879:\t54 01 00 00 ff 00 00 00\tw1 &= 0xff",
+    "    9880:\tbf 42 00 00 00 00 00 00\tr2 = r4",
+    "; /var/tmp/kprog-tmp/vfhist21/generated/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/cache/.build-4e7d025ae5677d5f4c8ddec014a6d9ee6a103cf60ac0bd2ce5f66de269365cc6-2ug66mc6/generated/trusted_x86.bpf.c:50387",
+    "    9881:\t56 01 03 00 04 00 00 00\tif w1 != 0x4 goto +0x3 <LBB0_8312>",
+    "    9882:\tbf 42 00 00 00 00 00 00\tr2 = r4",
+    "    9883:\t79 a3 70 fe 00 00 00 00\tr3 = *(u64 *)(r10 - 0x190)",
+    "    9884:\t0f 32 00 00 00 00 00 00\tr2 += r3",
+    ""
+  ],
+  "source_sites": {
+    "0x43b": [
+      {
+        "line": 4200,
+        "text": "x86_l_43b:"
+      },
+      {
+        "line": 4201,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RAX), 0U);"
+      },
+      {
+        "line": 4202,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RBX), 6U);"
+      },
+      {
+        "line": 4203,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RCX), 0U);"
+      },
+      {
+        "line": 4204,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RDX), 0U);"
+      },
+      {
+        "line": 4205,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RBP), 6U);"
+      },
+      {
+        "line": 4206,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RSI), 0U);"
+      },
+      {
+        "line": 4207,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RDI), 0U);"
+      },
+      {
+        "line": 4208,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R8), 0U);"
+      },
+      {
+        "line": 4209,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R9), 0U);"
+      },
+      {
+        "line": 4210,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R10), 0U);"
+      },
+      {
+        "line": 4211,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R11), 0U);"
+      },
+      {
+        "line": 4212,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R13), 6U);"
+      },
+      {
+        "line": 4213,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R14), 1U);"
+      },
+      {
+        "line": 4214,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R15), 6U);"
+      },
+      {
+        "line": 4215,
+        "text": "\t/* 0x43b: movzx  ecx,BYTE PTR [rbx+0xb1] */"
+      },
+      {
+        "line": 4216,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(177ULL))) {"
+      },
+      {
+        "line": 4217,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_8), 177ULL);"
+      },
+      {
+        "line": 4218,
+        "text": "\t}"
+      }
+    ],
+    "0x301c": [
+      {
+        "line": 50374,
+        "text": "x86_l_301c:"
+      },
+      {
+        "line": 50375,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RAX), 0U);"
+      },
+      {
+        "line": 50376,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RBX), 0U);"
+      },
+      {
+        "line": 50377,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RBP), 6U);"
+      },
+      {
+        "line": 50378,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R11), 0U);"
+      },
+      {
+        "line": 50379,
+        "text": "\t/* 0x301c: lea    rdi,[rax+r15*1] */"
+      },
+      {
+        "line": 50380,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_R15, 0), 0ULL);"
+      }
+    ],
+    "0x3020": [
+      {
+        "line": 50381,
+        "text": "x86_l_3020:"
+      },
+      {
+        "line": 50382,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RAX), 0U);"
+      },
+      {
+        "line": 50383,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RBX), 0U);"
+      },
+      {
+        "line": 50384,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RBP), 6U);"
+      },
+      {
+        "line": 50385,
+        "text": "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R11), 0U);"
+      },
+      {
+        "line": 50386,
+        "text": "\t/* 0x3020: add    rdi,0x8e */"
+      },
+      {
+        "line": 50387,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 142ULL);"
+      }
+    ]
+  },
+  "measured_cause": "At B9883 fp-400 reloads a scalar with no interval bound; B9884 adds it to a map-value pointer. B9878 reloads the tag and B9881 refines it to 4, but that branch does not establish a lower bound on the separate value.",
+  "next_step": "Analyze the native value and tag contexts reaching P0x301c/P0x3020 and preserve the applicable value interval through LEA and ADD lowering; keep native semantics and the 512-byte frame limit."
+}
