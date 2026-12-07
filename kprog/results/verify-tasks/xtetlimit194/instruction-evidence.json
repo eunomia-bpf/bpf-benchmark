@@ -1,0 +1,210 @@
+{
+  "candidate": "f9334f66d683b96f4888d1fb7a95dd1ea2ac1083",
+  "relation_counts": {
+    "ordinary": {
+      "0xccb": {
+        "stable": 0,
+        "pending": 0,
+        "unsigned_bounds": {}
+      },
+      "0x792": {
+        "stable": 0,
+        "pending": 0,
+        "unsigned_bounds": {}
+      },
+      "0x9f5": {
+        "stable": 4,
+        "pending": 0,
+        "unsigned_bounds": {
+          "X86_RBP": [
+            0,
+            4095
+          ]
+        }
+      },
+      "0x9f0": {
+        "stable": 4,
+        "pending": 0,
+        "unsigned_bounds": {
+          "X86_RBP": [
+            0,
+            4095
+          ]
+        }
+      }
+    },
+    "callback-summary": {
+      "0xccb": {
+        "stable": 0,
+        "pending": 0,
+        "unsigned_bounds": {}
+      },
+      "0x792": {
+        "stable": 0,
+        "pending": 0,
+        "unsigned_bounds": {}
+      },
+      "0x9f5": {
+        "stable": 4,
+        "pending": 0,
+        "unsigned_bounds": {
+          "X86_RBP": [
+            0,
+            4095
+          ]
+        }
+      },
+      "0x9f0": {
+        "stable": 4,
+        "pending": 0,
+        "unsigned_bounds": {
+          "X86_RBP": [
+            0,
+            4095
+          ]
+        }
+      }
+    }
+  },
+  "native_bound": {
+    "register": "X86_RBP",
+    "unsigned_lower": 0,
+    "unsigned_upper": 4095,
+    "compare": "0x9de",
+    "branch": "0x9e5"
+  },
+  "join_loss_at_b22": [
+    {
+      "pc": "0xb22",
+      "left": [
+        "BoundedEquality(pointer=Cell(offset=-272, size=8, root='stack'), base=Cell(offset=-200, size=8, root='stack'), count=Cell(offset=-160, size=4, root='stack'), lower=4086, upper=4096)",
+        "BoundedEquality(pointer=Cell(offset=-168, size=8, root='stack'), base=Cell(offset=-200, size=8, root='stack'), count=Cell(offset=-160, size=4, root='stack'), lower=4086, upper=4096)",
+        "BoundedEquality(pointer=Cell(offset=0, size=8, root='reg:X86_RBP'), base=Cell(offset=-200, size=8, root='stack'), count=Cell(offset=-160, size=4, root='stack'), lower=4086, upper=4096)"
+      ],
+      "right": [
+        "PendingPublication(equality=BoundedEquality(pointer=Cell(offset=-168, size=8, root='stack'), base=Cell(offset=-200, size=8, root='stack'), count=Cell(offset=-160, size=4, root='stack'), lower=0, upper=4095), amount_register='X86_RSI', origin=2511, expected=((('amount', 2511), 18446744073709551615), (('constant', 4096), 1), (ExactValue(root='lookup:map:buffer_heap_map:445', offset=0), 1)))",
+        "PendingPublication(equality=BoundedEquality(pointer=Cell(offset=-272, size=8, root='stack'), base=Cell(offset=-200, size=8, root='stack'), count=Cell(offset=-160, size=4, root='stack'), lower=0, upper=4095), amount_register='X86_RSI', origin=2511, expected=((('amount', 2511), 18446744073709551615), (('constant', 4096), 1), (ExactValue(root='lookup:map:buffer_heap_map:445', offset=0), 1)))"
+      ],
+      "out": []
+    },
+    {
+      "pc": "0xb22",
+      "left": [],
+      "right": [
+        "PendingPublication(equality=BoundedEquality(pointer=Cell(offset=-168, size=8, root='stack'), base=Cell(offset=-200, size=8, root='stack'), count=Cell(offset=-160, size=4, root='stack'), lower=0, upper=4095), amount_register='X86_RSI', origin=2511, expected=((('amount', 2511), 18446744073709551615), (('constant', 4096), 1), (ExactValue(root='lookup:map:buffer_heap_map:445', offset=0), 1)))",
+        "PendingPublication(equality=BoundedEquality(pointer=Cell(offset=-272, size=8, root='stack'), base=Cell(offset=-200, size=8, root='stack'), count=Cell(offset=-160, size=4, root='stack'), lower=0, upper=4095), amount_register='X86_RSI', origin=2511, expected=((('amount', 2511), 18446744073709551615), (('constant', 4096), 1), (ExactValue(root='lookup:map:buffer_heap_map:445', offset=0), 1)))"
+      ],
+      "out": []
+    },
+    {
+      "pc": "0xb22",
+      "left": [],
+      "right": [
+        "BoundedEquality(pointer=Cell(offset=-168, size=8, root='stack'), base=Cell(offset=-200, size=8, root='stack'), count=Cell(offset=-160, size=4, root='stack'), lower=0, upper=4095)",
+        "PendingPublication(equality=BoundedEquality(pointer=Cell(offset=-272, size=8, root='stack'), base=Cell(offset=-200, size=8, root='stack'), count=Cell(offset=-160, size=4, root='stack'), lower=0, upper=4095), amount_register='X86_RSI', origin=2511, expected=((('amount', 2511), 18446744073709551615), (('constant', 4096), 1), (ExactValue(root='lookup:map:buffer_heap_map:445', offset=0), 1)))"
+      ],
+      "out": []
+    },
+    {
+      "pc": "0xb22",
+      "left": [],
+      "right": [
+        "BoundedEquality(pointer=Cell(offset=-168, size=8, root='stack'), base=Cell(offset=-200, size=8, root='stack'), count=Cell(offset=-160, size=4, root='stack'), lower=0, upper=4096)"
+      ],
+      "out": []
+    }
+  ],
+  "loop_join_losses": [
+    {
+      "pc": "0x792",
+      "left": [
+        "BoundedEquality(pointer=Cell(offset=-168, size=8, root='stack'), base=Cell(offset=-200, size=8, root='stack'), count=Cell(offset=-160, size=4, root='stack'), lower=0, upper=4096)"
+      ],
+      "right": [],
+      "out": []
+    },
+    {
+      "pc": "0x792",
+      "left": [],
+      "right": [
+        "BoundedEquality(pointer=Cell(offset=-168, size=8, root='stack'), base=Cell(offset=-200, size=8, root='stack'), count=Cell(offset=-160, size=4, root='stack'), lower=0, upper=4096)"
+      ],
+      "out": []
+    },
+    {
+      "pc": "0x78c",
+      "left": [
+        "BoundedEquality(pointer=Cell(offset=-168, size=8, root='stack'), base=Cell(offset=-200, size=8, root='stack'), count=Cell(offset=-160, size=4, root='stack'), lower=0, upper=4096)"
+      ],
+      "right": [],
+      "out": []
+    }
+  ],
+  "native_predecessors_b22": [
+    {
+      "pc": "0x9d8",
+      "op": "jb",
+      "args": [
+        "b22 <generic_kprobe_process_filter+0xb22>"
+      ],
+      "target": null,
+      "symbol": null
+    },
+    {
+      "pc": "0x9e5",
+      "op": "ja",
+      "args": [
+        "b22 <generic_kprobe_process_filter+0xb22>"
+      ],
+      "target": null,
+      "symbol": null
+    },
+    {
+      "pc": "0xa4a",
+      "op": "jmp",
+      "args": [
+        "b22 <generic_kprobe_process_filter+0xb22>"
+      ],
+      "target": null,
+      "symbol": null
+    },
+    {
+      "pc": "0xa61",
+      "op": "jmp",
+      "args": [
+        "b22 <generic_kprobe_process_filter+0xb22>"
+      ],
+      "target": null,
+      "symbol": null
+    },
+    {
+      "pc": "0xa7c",
+      "op": "jmp",
+      "args": [
+        "b22 <generic_kprobe_process_filter+0xb22>"
+      ],
+      "target": null,
+      "symbol": null
+    },
+    {
+      "pc": "0xab9",
+      "op": "jbe",
+      "args": [
+        "b22 <generic_kprobe_process_filter+0xb22>"
+      ],
+      "target": null,
+      "symbol": null
+    }
+  ],
+  "endpoint": {
+    "lines": [
+      "\t__u64 __x86_end_ccb_bits = 0;",
+      "\tvoid *__x86_end_ccb_ptr = 0;",
+      "\t__x86_end_ccb_bits = X86_SIM_L_READ_REG(X86_RBX) + (__u32)X86_SIM_L_READ_REG(X86_R15);",
+      "\t__x86_end_ccb_ptr = KPROG_PTR_ADD64_BITS(X86_SIM_L_REG_VALUE(X86_RBX), (__u32)X86_SIM_L_READ_REG(X86_R15));",
+      "\t  __u64 __bits = __x86_end_ccb_bits;",
+      "\t  void *__ptr = __x86_end_ccb_ptr;"
+    ],
+    "rendered_bytes": 2609592
+  }
+}
