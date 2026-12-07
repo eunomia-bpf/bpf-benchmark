@@ -1,0 +1,74 @@
+{
+  "request": "post-x5cCW4",
+  "generation_commit": "96dc97bca44677eab96dc2b4bfffdbea2ec9e1ba",
+  "verify_source_commit": "96dc97bca44677eab96dc2b4bfffdbea2ec9e1ba",
+  "verdict": "refused",
+  "B": 7773,
+  "B_operation": "r0 += r1",
+  "source_line": 4853,
+  "P_PC": "0x1432",
+  "P_instruction": "add rax,0x10",
+  "generated_source": "/var/tmp/kprog-tmp/vfhist11/generated/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/generated/trusted_x86.bpf.c",
+  "source_excerpt": [
+    "x86_l_142f:",
+    "\t/* 0x142f: mov    rax,r13 */",
+    "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_R13, X86_WIDTH_64, 0, 0);",
+    "x86_l_1432:",
+    "\t/* 0x1432: add    rax,0x10 */",
+    "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RAX, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 16ULL);",
+    "x86_l_1436:",
+    "\t/* 0x1436: test   rax,rax */",
+    "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);",
+    "x86_l_1439:",
+    "\t/* 0x1439: jns    1704 <trace_ret_do_splice+0x1704> */",
+    "\tX86_SIM_X86_JCC(X86_CC_NS, 0x1439, 0x1704, x86_l_1704);",
+    "x86_l_143f:",
+    "\t/* 0x143f: mov    rcx,QWORD PTR [rax] */",
+    "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+    "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);"
+  ],
+  "checker_excerpt": [
+    "7769: (79) r0 = *(u64 *)(r10 -168)    ; R0=map_value(map=config_map,ks=4,vs=272) R10=fp0 fp-168=map_value(map=config_map,ks=4,vs=272)\n",
+    "7770: (56) if w2 != 0x4 goto pc+3     ; R2=4\n",
+    "7771: (79) r0 = *(u64 *)(r10 -168)    ; R0=map_value(map=config_map,ks=4,vs=272) R10=fp0 fp-168=map_value(map=config_map,ks=4,vs=272)\n",
+    "7772: (79) r1 = *(u64 *)(r10 -432)    ; R1=scalar(id=32) R10=fp0 fp-432=scalar(id=32)\n",
+    "7773: (0f) r0 += r1\n",
+    "math between map_value pointer and register with unbounded min value is not allowed\n"
+  ],
+  "processed": 586,
+  "reported_stack": "512+0",
+  "measured_frames": [
+    512,
+    16
+  ],
+  "direct_web_live_peak_bytes": 488,
+  "direct_web_extent_bytes": 501,
+  "packed_allocation_bytes": 504,
+  "embedded_cell": {
+    "offset": 500,
+    "size": 1
+  },
+  "claim_exit": 1,
+  "add_exit": 0,
+  "loads": 1,
+  "this_session_loads": 0,
+  "lookup_exit": 0,
+  "completion": {
+    "status": "refused",
+    "claim_exit": 1,
+    "add_exit": 0,
+    "loads": 1,
+    "log": "/workspaces/kprog-raw/vfhist11/guest-001/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4.log.gz",
+    "generation_commit": "96dc97bca44677eab96dc2b4bfffdbea2ec9e1ba",
+    "verify_source_commit": "96dc97bca44677eab96dc2b4bfffdbea2ec9e1ba"
+  },
+  "comparison": [
+    {
+      "name": "prior_a576f90f5c",
+      "exit": 0,
+      "result": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "error": ""
+    }
+  ],
+  "native_instruction_object": "/workspaces/kprog-raw/vfhist11/gen/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/trusted_x86.proof.o"
+}
