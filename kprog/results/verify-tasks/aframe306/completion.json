@@ -1,0 +1,43 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+  "status": "above frame limit; unloaded",
+  "source_commit": "13a9e799e3c2f5bd31447082c01bc223d9422858",
+  "source_commit_end": "86fa2e095fe42e793db792b65afa5dc38cf52e08",
+  "compiler_source_content_identical": true,
+  "changed_paths_during_generation": [
+    "kprog/results/verify-tasks/aframe305/coordinate_store.c"
+  ],
+  "rounded_chain": 736,
+  "frame_limit": 512,
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claims": 0,
+  "loads": 0,
+  "landed": false,
+  "predecessor_worktree_saved": "/workspaces/kprog-raw/worktrees-saved/kprog-aframe305-20261207T112504Z",
+  "retained_verdicts": [
+    {
+      "commit": "7049ffee62",
+      "verdict": "refused",
+      "instruction": 144708,
+      "native_offset": "0x5d40",
+      "processed": 5120,
+      "frames": [
+        480,
+        16
+      ]
+    },
+    {
+      "commit": "beac4cbe34",
+      "verdict": "refused",
+      "instruction": 18522,
+      "native_offset": null,
+      "processed": 3104,
+      "frames": [
+        664,
+        56
+      ],
+      "reason": "invalid write to stack R10 off=-536 size=8"
+    }
+  ],
+  "background_jobs": []
+}
