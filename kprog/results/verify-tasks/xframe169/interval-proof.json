@@ -1,0 +1,49 @@
+{
+  "request": "post-0s9h2j",
+  "prior_commit": "6d789e5e7a",
+  "prior_refusal_B": 48683,
+  "prior_processed": 87992,
+  "prior_frame_bytes": 448,
+  "native_copy_loop": "0x13eb..0x140e",
+  "copy_count_interval": [
+    8,
+    4095
+  ],
+  "iteration_count": "copy_count >> 3",
+  "iteration_count_interval": [
+    1,
+    511
+  ],
+  "iterator_interval": [
+    0,
+    510
+  ],
+  "byte_offset_interval": [
+    0,
+    4080
+  ],
+  "prior_interval_loss": "B48826 stores OR-combined packed value before B48827 refines w3; B48675 reloads independent scalar identity",
+  "candidate": "632b88c3a40e67d674f7fcab76a45f8941c0ca4c",
+  "transformation": "keep original frame store; refresh identical scalar on compared taken edge; split edge when original successor has other predecessors",
+  "edge_record": [
+    {
+      "block": 33661,
+      "slot": 272,
+      "source": 3,
+      "successor": 33663,
+      "edge": 143998,
+      "split": true
+    }
+  ],
+  "native_count_definition": {
+    "0x13c8": "mov esi,r15d",
+    "0x13cb": "and esi,0xfff",
+    "0x13ed": "cmp esi,8",
+    "0x13f0": "jb 0x140e",
+    "0x13f4": "xor ecx,ecx",
+    "0x1401": "lea rcx,[rsi+8]",
+    "0x1405": "add rsi,16",
+    "0x1409": "cmp rsi,rdx",
+    "0x140c": "jbe 0x13f6"
+  }
+}

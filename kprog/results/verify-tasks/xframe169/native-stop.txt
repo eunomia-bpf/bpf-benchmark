@@ -1,0 +1,19 @@
+
+/workspaces/kprog-raw/xframe168/gen2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.proof.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000001191 <filter_char_buf_equal>:
+    1450:      	<unknown>
+    1451:      	leaq	0x8(%rsi), %rcx
+    1455:      	addq	$0x10, %rsi
+    1459:      	cmpq	%rdx, %rsi
+    145c:      	jbe	0x1446 <filter_char_buf_equal+0x2b5>
+    145e:      	testb	$0x4, %r15b
+    1462:      	jne	0x1640 <filter_char_buf_equal+0x4af>
+    1468:      	testb	$0x2, %r15b
+    146c:      	jne	0x1655 <filter_char_buf_equal+0x4c4>
+    1472:      	testb	$0x1, %r15b
+    1476:      	je	0x1490 <filter_char_buf_equal+0x2ff>
+    1478:      	jmp	0x166c <filter_char_buf_equal+0x4db>
+    147d:      	movq	%rax, %rdx

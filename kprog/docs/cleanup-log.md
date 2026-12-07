@@ -783,3 +783,5 @@ Removed /var/tmp/kprog-tmp/xframe69/reused.mir (199127732 bytes) and layout.mir 
 2026-12-06T18:28Z — xframe133: removed /var/tmp/kprog-tmp/xframe132/reconstructed.c (451,928 bytes) after completed instruction attribution analysis. Visit counts, source records, mismatch excerpts, observer identity and terminal statistics remain in kprog/results/verify-tasks/xframe133/ and /workspaces/kprog-raw/xframe132/.
 
 2026-12-07 xtetlimit143: removed the reconstructed compiler source `/var/tmp/kprog-tmp/xtetlimit143/trusted_x86.bpf.c`, its empty scratch directory and analysis bytecode caches under `/workspaces/kprog-raw/xtetlimit143/__pycache__` after source mapping. Raw counters, captures, logs, retained objects and receipts remain. Task worktree saved/dropped through wt.sh at 01:44:02Z.
+
+- 2026-12-07 xframe169: saved and dropped the completed xframe168 task worktree through wt.sh; removed /var/tmp/kprog-tmp/xframe168 compiler intermediates after extracting source and bytecode mapping evidence. Retained B, proof objects, verifier logs, verdicts and candidate patches under /workspaces/kprog-raw/.

@@ -1,0 +1,20 @@
+
+/workspaces/kprog-raw/xframe168/gen2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.bpf.o:	file format elf64-bpf
+
+Disassembly of section kprobe/trusted:
+
+000000000005ef18 <LBB0_19756>:
+   48673:	call -0x1
+   48674:	goto +0x8c <LBB0_19761>
+
+000000000005f118 <LBB0_19762>:
+   48675:	w1 &= 0x1
+   48676:	if w1 == 0x0 goto +0x83 <LBB0_19766>
+   48677:	r1 = *(u64 *)(r10 - 0x138)
+   48678:	r1 <<= 0x20
+   48679:	r1 >>= 0x20
+   48680:	w1 <<= 0x3
+   48681:	w1 = w1
+   48682:	r2 = r1
+   48683:	r3 = *(u64 *)(r10 - 0x130)
+   48684:	r2 += r3

@@ -1,0 +1,178 @@
+{
+  "task": "xframe169",
+  "request": "post-0s9h2j",
+  "generating_commit": "632b88c3a40e67d674f7fcab76a45f8941c0ca4c",
+  "verify_source_commit": "42fcceacadeccb063f960d8a1beeaca6b036c403",
+  "object": "/workspaces/kprog-raw/xframe168/gen2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.bpf.o",
+  "object_sha256": "5c07b8ccacba3fe0b045a7b64ab75ce5acf6952275c33b2b455c9dcd6f523fbf",
+  "log": "/workspaces/kprog-raw/xframe168/verdicts/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz",
+  "log_sha256": "3372702c490c15fb8814f477f8ba8f06c4042b698f9b6a836be14b1975a4136d",
+  "verdict": "refused",
+  "first_refusal_B": 49051,
+  "reason": "processing limit",
+  "processed": 16777217,
+  "processed_limit": 16777216,
+  "frame_bytes": 448,
+  "rounded_chain_bytes": 448,
+  "instruction_slots": 338539,
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "checker_loads_in_xframe168": 1,
+  "new_checker_loads_this_session": 0,
+  "new_generations_this_session": 0,
+  "instructions": [
+    {
+      "B": 49049,
+      "opcode": "0x54",
+      "dst": 7,
+      "src": 0,
+      "offset": 0,
+      "immediate": 2,
+      "source": {
+        "B": 49049,
+        "file": "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_NE, 0x146c, 0x1655, x86_l_1655);",
+        "line": 5662,
+        "native_label": "x86_l_146c:"
+      }
+    },
+    {
+      "B": 49050,
+      "opcode": "0x56",
+      "dst": 7,
+      "src": 0,
+      "offset": 1728,
+      "immediate": 0,
+      "source": {
+        "B": 49050,
+        "file": "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_NE, 0x146c, 0x1655, x86_l_1655);",
+        "line": 5662,
+        "native_label": "x86_l_146c:"
+      }
+    },
+    {
+      "B": 49051,
+      "opcode": "0x79",
+      "dst": 2,
+      "src": 10,
+      "offset": -360,
+      "immediate": 0,
+      "source": {
+        "B": 49050,
+        "file": "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_NE, 0x146c, 0x1655, x86_l_1655);",
+        "line": 5662,
+        "native_label": "x86_l_146c:"
+      }
+    },
+    {
+      "B": 49052,
+      "opcode": "0x54",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "immediate": 1,
+      "source": {
+        "B": 49052,
+        "file": "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_IMM, X86_R15, X86_REG_NONE, X86_WIDTH_8, 0, 1ULL);",
+        "line": 5666,
+        "native_label": "x86_l_1472:"
+      }
+    },
+    {
+      "B": 49053,
+      "opcode": "0x18",
+      "dst": 6,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0,
+      "source": {
+        "B": 49053,
+        "file": "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R13, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+        "line": 211,
+        "native_label": "x86_l_8d:"
+      }
+    }
+  ],
+  "interval_observations": [
+    {
+      "B": 49051,
+      "values": {},
+      "source": {
+        "B": 49050,
+        "file": "/var/tmp/kprog-tmp/xframe168/selected2/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-b037cd25c66be4b1a8b6d42bd58b61565f80eaf61dd5470541dec43623b3907a-q3vl0xlr/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_NE, 0x146c, 0x1655, x86_l_1655);",
+        "line": 5662,
+        "native_label": "x86_l_146c:"
+      }
+    }
+  ],
+  "prior_verdict": {
+    "commit": "6d789e5e7a89e5345215ad48be257488d00e51e7",
+    "first_refusal_B": 48683,
+    "processed": 87992,
+    "frame_bytes": 448
+  },
+  "terminal": "processed 16777217 insns (limit 16777216) max_states_per_insn 22 total_states 721075 peak_states 1178661 mark_read 0",
+  "native_interval_proof": {
+    "request": "post-0s9h2j",
+    "prior_commit": "6d789e5e7a",
+    "prior_refusal_B": 48683,
+    "prior_processed": 87992,
+    "prior_frame_bytes": 448,
+    "native_copy_loop": "0x13eb..0x140e",
+    "copy_count_interval": [
+      8,
+      4095
+    ],
+    "iteration_count": "copy_count >> 3",
+    "iteration_count_interval": [
+      1,
+      511
+    ],
+    "iterator_interval": [
+      0,
+      510
+    ],
+    "byte_offset_interval": [
+      0,
+      4080
+    ],
+    "prior_interval_loss": "B48826 stores OR-combined packed value before B48827 refines w3; B48675 reloads independent scalar identity",
+    "candidate": "632b88c3a40e67d674f7fcab76a45f8941c0ca4c",
+    "transformation": "keep original frame store; refresh identical scalar on compared taken edge; split edge when original successor has other predecessors",
+    "edge_record": [
+      {
+        "block": 33661,
+        "slot": 272,
+        "source": 3,
+        "successor": 33663,
+        "edge": 143998,
+        "split": true
+      }
+    ],
+    "native_count_definition": {
+      "0x13c8": "mov esi,r15d",
+      "0x13cb": "and esi,0xfff",
+      "0x13ed": "cmp esi,8",
+      "0x13f0": "jb 0x140e",
+      "0x13f4": "xor ecx,ecx",
+      "0x1401": "lea rcx,[rsi+8]",
+      "0x1405": "add rsi,16",
+      "0x1409": "cmp rsi,rdx",
+      "0x140c": "jbe 0x13f6"
+    }
+  },
+  "source_mapping_note": "B49051 is a compiler frame reload with no own source row; the nearest preceding BTF row is B49050/P0x146c, and the next row is B49052/P0x1472.",
+  "interval_note": "Native count interval 8..4095 establishes iterator 0..510 and byte offsets 0..4080. Candidate reload is B48677 (prior B48675). The retained checker log is a tail and contains no interval-state observation at that reload; this receipt makes no new measured register-interval claim.",
+  "native_stop_mapping": {
+    "previous_B": 49050,
+    "previous_P": "0x146c",
+    "next_B": 49052,
+    "next_P": "0x1472",
+    "function": "filter_char_buf_equal",
+    "stack_offset": -360
+  }
+}

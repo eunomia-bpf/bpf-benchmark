@@ -1,0 +1,13 @@
+5658: 	/* 0x1468: test   r15b,0x2 */
+5659: 	X86_SIM_RUN_OP(X86_OP_TEST_IMM, X86_R15, X86_REG_NONE, X86_WIDTH_8, 0, 2ULL);
+5660: x86_l_146c:
+5661: 	/* 0x146c: jne    1655 <filter_char_buf_equal+0x4c4> */
+5662: 	X86_SIM_X86_SUB_JCC(X86_CC_NE, 0x146c, 0x1655, x86_l_1655);
+5663: x86_l_1472:
+5664: 	X86_SIM_L_WRITE_REG_PTR(X86_RSI, (void *)0);
+5665: 	/* 0x1472: test   r15b,0x1 */
+5666: 	X86_SIM_RUN_OP(X86_OP_TEST_IMM, X86_R15, X86_REG_NONE, X86_WIDTH_8, 0, 1ULL);
+5667: x86_l_1476:
+5668: 	/* 0x1476: je     1490 <filter_char_buf_equal+0x2ff> */
+5669: 	X86_SIM_X86_SUB_JCC(X86_CC_E, 0x1476, 0x1490, x86_l_1490);
+5670: x86_l_1478:
