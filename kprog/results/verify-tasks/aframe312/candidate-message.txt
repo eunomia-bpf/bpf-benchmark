@@ -1,0 +1,5 @@
+Preserve native helper argument provenance and stable residual region selection
+
+Design basis: kprog/docs/design.md pipeline step 2 specializes the faithful interpreter and maps native pointer operations one-to-one to standard static types. Preserve the non-coordinate stores from 047d21e4fb. Match the measured residual operation by its three source origins instead of frontend block numbering. Native layout must facts select the existing non-stack helper argument representation, retaining unknown and stack dispatch. No native operations or helper effects change.
+
+Validation: four helper source-fact cases; production origin predicate matches across block renaming and rejects distinct or truncated origins; Python syntax; optimizer build. Prior instruction evidence: aframe311 B21960, P+0xcb0, map pointer entering the stack-coordinate helper branch.
