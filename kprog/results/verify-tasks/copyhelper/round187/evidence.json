@@ -1,0 +1,49 @@
+{
+  "candidate_commit": "5945a0e3ef891a03f932568520ccc16e84a93e18",
+  "verification_commit": "5945a0e3ef891a03f932568520ccc16e84a93e18",
+  "log": "/workspaces/kprog-raw/copyhelper185/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "first_refusal": {
+    "B": 12416,
+    "P": "0x113c",
+    "operation": "qword destination store",
+    "reason": "R2 invalid mem access 'scalar'",
+    "processed": 8990705,
+    "frame_bytes": 488
+  },
+  "source_load": {
+    "B": 11710,
+    "P": "0x1138",
+    "map": "buffer_heap_map",
+    "map_value_bytes": 4352,
+    "offset_interval": [
+      0,
+      4088
+    ]
+  },
+  "destination_path": {
+    "native_reload": "0x1100",
+    "native_add": "0x1105",
+    "native_store": "0x113c",
+    "checker_scalar_copy": 10009,
+    "checker_scalar_spill": 10051,
+    "checker_scalar_reload": 12138
+  },
+  "requests": [
+    {
+      "request": "post-fg2gAp",
+      "verdict": "refused",
+      "frame_bytes": 488,
+      "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "load_decision": "reserved",
+      "new_loads_in_round187": 0
+    },
+    {
+      "request": "post-vGBOlO",
+      "verdict": "refused",
+      "frame_bytes": 488,
+      "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "load_decision": "retained-index",
+      "new_loads_in_round187": 0
+    }
+  ]
+}

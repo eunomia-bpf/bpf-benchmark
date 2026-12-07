@@ -1,0 +1,46 @@
+Checker path retained from /workspaces/kprog-raw/copyhelper185/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz
+10009: (bf) r8 = r1                   ; R1=scalar(id=813154) R8=scalar(id=813154)
+10040: (bf) r2 = r8                   ; R2=scalar(id=813158) R8=scalar(id=813158)
+10051: (7b) *(u64 *)(r10 -384) = r2   ; R2=scalar(id=813160) R10=fp0 fp-384=scalar(id=813160)
+11705: (79) r2 = *(u64 *)(r10 -432)   ; R2=scalar(id=813167,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) R10=fp0 fp-432=scalar(id=813167,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))
+11707: (97) r1 %= 4089                ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xfff))
+11708: (79) r2 = *(u64 *)(r10 -440)   ; R2=map_value(map=buffer_heap_map,ks=4,vs=4352) R10=fp0 fp-440=map_value(map=buffer_heap_map,ks=4,vs=4352)
+11709: (0f) r1 += r2                  ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xfff)) R2=map_value(map=buffer_heap_map,ks=4,vs=4352)
+11710: (79) r1 = *(u64 *)(r1 +0)      ; R1=scalar()
+12138: (79) r2 = *(u64 *)(r10 -384)   ; R2=scalar(id=813169) R10=fp0 fp-384=scalar(id=813169)
+12145: (0f) r2 += r0                  ; R0=0 R2=scalar(id=813169+0)
+12416: (7b) *(u64 *)(r2 +0) = r4
+R2 invalid mem access 'scalar'
+stack depth 488
+processed 8990705 insns (limit 16777216) max_states_per_insn 25 total_states 543353 peak_states 2113 mark_read 0
+
+Rendered attribution excerpt (candidate source; P0x1138/P0x113c combined copy):
+x86_l_1100:
+	/* 0x1100: mov    rdi,QWORD PTR [rsp+0x8] */
+	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDI, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(8ULL))) {
+		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);
+	}
+x86_l_1105:
+	/* 0x1105: add    rdi,0xa0 */
+	X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 160ULL);
+x86_l_1138:
+#if defined(__bpf__) || defined(__BPF__)
+	{
+		if (X86_SIM_L_REG_TAG(X86_R15) == X86_SIM_TAG_MAP_VALUE) {
+			__u64 __x86_qword_value = KPROG_X86_MEM_LOAD(KPROG_PTR_ADD64_BITS(__x86_pair_base_10b0, (((__u64)__x86_pair_remaining_10b0 + X86_SIM_L_READ_REG(X86_RSI)) % 4089ULL)), X86_WIDTH_64);
+			X86_SIM_L_WRITE_REG_WIDTH(X86_RCX, __x86_qword_value, X86_WIDTH_64);
+		} else {
+			/* 0x1138: mov    rcx,QWORD PTR [r15+rcx*1] */
+			if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_R15, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {
+				X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R15, X86_WIDTH_64, X86_MEM_AUX(X86_RCX, 0), 0ULL);
+			}
+		}
+		if (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE) {
+			KPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR(X86_RDI), X86_SIM_L_READ_REG(X86_RSI)), X86_WIDTH_64, X86_SIM_L_READ_REG(X86_RCX));
+		} else {
+			/* 0x113c: mov    QWORD PTR [rdi+rsi*1],rcx */
+			X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_RSI, 0), 0ULL);
+		}
+		goto x86_l_1140;
+	}
+#endif
