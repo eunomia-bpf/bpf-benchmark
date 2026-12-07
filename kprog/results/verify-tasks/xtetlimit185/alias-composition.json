@@ -1,0 +1,63 @@
+{
+  "candidate_commit": "85e0ff8bdd8a6d45a1fd8d1df9c4aa9ece7eafe8",
+  "ordinary_extent": 280,
+  "summary_extent": 376,
+  "ordinary_missing": [
+    "0x2c02",
+    "0x2b4a",
+    "0x2c4d",
+    "0x2b57",
+    "0x2928",
+    "0x2936",
+    "0x2bb9",
+    "0x2b3f"
+  ],
+  "summary_missing": [],
+  "publications": [
+    {
+      "pc": "0x2b3f",
+      "callback_context": [
+        2800
+      ],
+      "context_origin": -216,
+      "field": 56,
+      "caller_stack_offset": -160,
+      "caller_rsp_displacement": 120
+    },
+    {
+      "pc": "0x2c02",
+      "callback_context": [
+        2800
+      ],
+      "context_origin": -216,
+      "field": 48,
+      "caller_stack_offset": -168,
+      "caller_rsp_displacement": 112
+    },
+    {
+      "pc": "0x2bb9",
+      "callback_context": [
+        2800
+      ],
+      "context_origin": -216,
+      "field": 48,
+      "caller_stack_offset": -168,
+      "caller_rsp_displacement": 112
+    },
+    {
+      "pc": "0x2c4d",
+      "callback_context": [
+        2800
+      ],
+      "context_origin": -216,
+      "field": 48,
+      "caller_stack_offset": -168,
+      "caller_rsp_displacement": 112
+    }
+  ],
+  "emitted_endpoint": [
+    "\t__x86_end_ccb_bits = X86_SIM_L_READ_REG(X86_RBX) + (__u32)X86_SIM_L_READ_REG(X86_R15);",
+    "\t__x86_end_ccb_ptr = KPROG_PTR_ADD64_BITS(X86_SIM_L_REG_VALUE(X86_RBX), (__u32)X86_SIM_L_READ_REG(X86_R15));"
+  ],
+  "next_relation": "Prove and carry published_position = base + remaining through callback return and loop joins; use the positive-count predecessor only to derive endpoint = base + 4096, retaining native no-progress positions."
+}
