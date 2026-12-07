@@ -10,3 +10,7 @@ Fuse arm64 32-bit signed immediate compare-and-branch (`cmp wS, #imm; b.lt/b.ge/
 | `arm64_qemu_corpus_19700101_000003_665543-post-vA39Fl` | `generic_retkprobe_actions` | target | **accepted** | `400` | `7,163,971` |
 | `arm64_qemu_corpus_19700101_000002_713901-post-5FEYzJ` | tracee control | control | `retained-index` (byte-identical) | `200` | — |
 | `arm64_qemu_corpus_19700101_000003_297251-post-L40QZp` | cilium control | control | `retained-index` (byte-identical) | `272` | — |
+
+## Coordinator note (2026-12-07T18:5xZ, review 1755Z Part A)
+
+The control rows marked `retained-index (byte-identical)` were generated again for this batch (their `gen.json` records `"status": "generated"`, `"reused": false`); the comparison then matched the retained accepted B, and zero checker loads ran for them. COMMON line 23 asks for zero regeneration of requests that already have a retained acceptance, so later batches leave such controls out. The acceptance records of those controls stay as they are.
