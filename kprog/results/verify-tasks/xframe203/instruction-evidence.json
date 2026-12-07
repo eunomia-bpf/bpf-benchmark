@@ -1,0 +1,57 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "f64d6b83d8b7620c5ea731e5c23b34069ff2f2e4",
+  "source_content": "9ea99640560f0324277a8ff5aee8757aa71e6f9472eb45bea4b9a670f77279e4",
+  "source_commit_end": "3fb5162a131ac6504ffb8442bd0c31bd5c8f47b3",
+  "verdict": "refused",
+  "checker_loads": 1,
+  "processed": 16777217,
+  "frames": [
+    480,
+    0
+  ],
+  "rounded_chain": 480,
+  "first_refusal": {
+    "B": 38886,
+    "file": "/var/tmp/kprog-tmp/xframe202/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-7e4d43cc7ecfe4d1eb3f579ef72617958d427762f9ae5182709a7d25f8e8303d-hp7utqo3/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBP);",
+    "line": 7197,
+    "instruction": {
+      "opcode": "0x79",
+      "dst": 2,
+      "src": 10,
+      "offset": -32,
+      "immediate": 0
+    },
+    "P": "0x1584",
+    "source_evidence": [
+      {
+        "line": 7196,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBP);",
+        "P": "0x1577",
+        "previous": [
+          "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R14);",
+          "\t/* 0x1582: pop    r15 */",
+          "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R15);",
+          "\t/* 0x1584: pop    rbp */",
+          "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBP);"
+        ]
+      }
+    ],
+    "mapping": "BTF line plus retained generated-source native instruction comment"
+  },
+  "previous": {
+    "commit": "563cb3f09424c103af693f00323ac8f28bd6cefa",
+    "B": 39098,
+    "P": "0x1585",
+    "processed": 16777217
+  },
+  "capture": "/workspaces/kprog-raw/xframe201/loop-heads.json",
+  "capture_head": {
+    "B": 31573,
+    "P": "0x1422",
+    "R5_distinct": 128
+  },
+  "next_candidate": "a767b52071",
+  "change": "Each proven single-bit TEST result keeps its identity mask at the native flag calculation; full native lane and flags are preserved."
+}

@@ -1,0 +1,10 @@
+Retain exact copy-tail TEST ranges at flag calculation
+
+Keep each proven TEST result explicitly masked to its tested bit at
+its flag use after CFG joins. The native lane and all flag results
+are unchanged. Eighteen focused tests pass. The previous candidate
+reached 16777217 processed instructions with a 480-byte call chain.
+
+Design sentence: 用 eBPF C 写一个目标 ISA 的忠实解释器。
+Evidence: /workspaces/kprog-raw/xframe201/loop-heads.json and
+/workspaces/kprog-raw/xframe202/verdict-summary.log.
