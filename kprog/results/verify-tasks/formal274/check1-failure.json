@@ -1,0 +1,40 @@
+{
+  "source_commit": "22ee5a8a25335bf96212d06acfc060b8839f02b0",
+  "exit_code": 2,
+  "first_error": "error: KProgFormal/ClightRefinement/X86ShiftFlagCF.lean:54:0: Not a definitional equality: the left-hand side",
+  "first_error_context": [
+    "error: KProgFormal/ClightRefinement/X86ShiftFlagCF.lean:54:0: Not a definitional equality: the left-hand side",
+    "  cf",
+    "is not definitionally equal to the right-hand side",
+    "  (CC.Stmt.Sset X86_program_profile_bpf._t'217 pointerExpr).Ssequence (CC.Stmt.Sassign targetExpr valueExpr)",
+    "error: KProgFormal/ClightRefinement/X86ShiftFlagCF.lean:56:41: Type mismatch",
+    "  rfl",
+    "has type",
+    "  ?m.5 = ?m.5",
+    "but is expected to have type",
+    "  cf = (CC.Stmt.Sset X86_program_profile_bpf._t'217 pointerExpr).Ssequence (CC.Stmt.Sassign targetExpr valueExpr)",
+    "error: KProgFormal/ClightRefinement/X86ShiftFlagCF.lean:90:39: unsolved goals",
+    "ge : CC.CGenv",
+    "bindingsLayout :",
+    "  CC.PTree.get X86_program_profile_bpf._x86_sim_inline_bindings ge.genv_cenv = some X86ShiftLeftCarry.bindingsRecord",
+    "valueLayout :",
+    "  CC.PTree.get X86_program_profile_bpf._x86_sim_inline_value ge.genv_cenv = some X86ShiftLeftCarry.valueRecord",
+    "function : CC.Function",
+    "e : CC.Env",
+    "le : CC.TempEnv",
+    "k : CC.Cont",
+    "m after : CC.Mem",
+    "bindingBlock cfBlock : CC.Block",
+    "offset : CC.Integers.Ptrofs",
+    "value : BitVec 64",
+    "binding : CC.PTree.get X86_program_profile_bpf.___x86_bind le = some (CC.Val.Vptr bindingBlock 0)"
+  ],
+  "errors": [
+    "error: KProgFormal/ClightRefinement/X86ShiftFlagCF.lean:54:0: Not a definitional equality: the left-hand side",
+    "error: KProgFormal/ClightRefinement/X86ShiftFlagCF.lean:56:41: Type mismatch",
+    "error: KProgFormal/ClightRefinement/X86ShiftFlagCF.lean:90:39: unsolved goals",
+    "error: KProgFormal/ClightRefinement/X86LogicFlagClassify.lean:40:43: unsolved goals",
+    "error: KProgFormal/ClightRefinement/X86LogicFlagClassify.lean:58:51: unsolved goals",
+    "error: build failed"
+  ]
+}
