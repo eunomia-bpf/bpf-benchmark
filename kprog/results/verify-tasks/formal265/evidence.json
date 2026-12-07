@@ -1,0 +1,59 @@
+{
+  "task": "formal265",
+  "diagnostic_commit": "0584f8aa1fc13e8b4b36945adb5e9327d28a441d",
+  "fixture_commit": "194d83c634c7497e3a1089621f60a37efc4fbb8f",
+  "production_lines_changed": 0,
+  "diagnostic_run": {
+    "exit": 1,
+    "cases": 164,
+    "failures": 2,
+    "helper": "bpf_task_pt_regs",
+    "helper_id": 175,
+    "condition": "return tag",
+    "stack_modes": [
+      0,
+      1
+    ],
+    "got": 6,
+    "expected": 0,
+    "file": "kprog/formal/oracles/test_arm64_helper_call_host.c",
+    "line": 1213,
+    "log_sha256": "da84ac6dce7e834976ed93cf35c0122d0c682f82b2853e23bc4c9cd8ab4f9047"
+  },
+  "fixture_change": {
+    "condition": "return tag",
+    "before": "ARM64_SIM_TAG_SCALAR",
+    "after": "ARM64_SIM_TAG_MAP_VALUE",
+    "result_bits": "unchanged",
+    "basis": [
+      "kprog/arm64/arm64_sim_local_bpf.h:2785",
+      "kprog/arm64/arm64_sim_local_bpf.h:2519",
+      "vendor/libbpf/src/bpf_helper_defs.h:4126"
+    ]
+  },
+  "new_generations": 0,
+  "new_loads": 0,
+  "focused_run": {
+    "source_commit": "194d83c634c7497e3a1089621f60a37efc4fbb8f",
+    "exit": 0,
+    "cases": 164,
+    "failures": 0,
+    "log_sha256": "44bc93c006ad7c07baffde07159113c7f0008fd2a0c8fb3ae7d4ddd5fb32b30e"
+  },
+  "check_run": {
+    "stage": "check",
+    "pid": 1040176,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "67abd1464210fefd759af108adcf2d5d211aa7db",
+    "started": "2026-12-07T03:35:39.699543+00:00",
+    "cpus": "16-19",
+    "LEAN_NUM_THREADS": 2,
+    "expected_finish_estimate": "2026-12-07T04:10:39.699543+00:00",
+    "live_log": "/workspaces/kprog-raw/formal265/check-build.log"
+  },
+  "theorem_sources_unchanged": true,
+  "fixture_sha256": "bef3e71e17c5176768f7aee9e286128ebc6696acf208921938a014ceef4c3a33"
+}
