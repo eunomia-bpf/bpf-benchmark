@@ -1,0 +1,31 @@
+{
+  "predecessor_candidate": "7852233ad2",
+  "requests": [
+    "post-13aOPX",
+    "post-1O5BCt"
+  ],
+  "comparison": "same retained B from xtetlimit171 for both; no new loads",
+  "retained_B_source_commit": "d26e741f5b",
+  "first_refusal": {
+    "B": 12731,
+    "P": "0xce4",
+    "processed": 624617,
+    "frames": [
+      440,
+      0
+    ]
+  },
+  "count_reload": {
+    "P": "0xb3d",
+    "native": "mov r15d,DWORD PTR [rsp+0x78]",
+    "native_cell": [
+      -160,
+      -156
+    ],
+    "B": 4755,
+    "instruction": "r3 = *(u32 *)(r3 +0)",
+    "checker_range": "0..0xffffffff",
+    "log": "/workspaces/kprog-raw/xtetlimit171/candidate2-load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz"
+  },
+  "candidate": "Fixed native-coordinate DWORD MOV with the original raw read, lifetime observation, saved-cell read, narrow selection and 32-bit register write."
+}

@@ -1,0 +1,25 @@
+x86_l_b3d:
+	__x86_inline_bindings.scalar_first=15U;
+	__x86_inline_bindings.scalar_last=15U;
+	__x86_inline_bindings.fixed_stack_sp_known=1U;
+	__x86_inline_bindings.fixed_stack_sp=-280LL;
+	__x86_inline_bindings.scalar_word_known=0U;
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RAX), 0U);
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R12), 0U);
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R14), 6U);
+	/* 0xb3d: mov    r15d,DWORD PTR [rsp+0x78] */
+	{
+		__u64 __x86_fixed_value = X86_SIM_L_STACK_READ(-160, X86_WIDTH_32);
+		struct x86_sim_stack_value __x86_fixed_saved = X86_SIM_L_STACK_VALUES_READ(X86_SIM_L_STACK_INDEX(-160), X86_WIDTH_32);
+		X86_SIM_L_SAVED_NARROW_INTO(__x86_fixed_value, __x86_fixed_saved, X86_OP_MOV_LOAD, X86_WIDTH_32);
+		X86_SIM_L_WRITE_REG_WIDTH(X86_R15, __x86_fixed_value, X86_WIDTH_32);
+	}
+x86_l_b42:
+	__x86_inline_bindings.scalar_first=1U;
+	__x86_inline_bindings.scalar_last=0U;
+	__x86_inline_bindings.fixed_stack_sp_known=1U;
+	__x86_inline_bindings.fixed_stack_sp=-280LL;
+	__x86_inline_bindings.scalar_word_known=0U;
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RAX), 0U);
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R12), 0U);
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R14), 6U);
