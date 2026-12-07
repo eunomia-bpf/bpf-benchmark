@@ -1,0 +1,20 @@
+aframe280: packed arm64 stack-tag words; fresh-source generation running.
+
+Named request: arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r.
+Candidate 583cbb3b4c1a2715eee7f20706af7be4ec649eb9: Pack arm64 stack tag groups into 32-bit words. Production +12/-9; freeze evidence +1; semantic fixture +52. Design conformance: design.md pipeline step 2, "compile-time specialization of trusted interpreter I to P". Twenty-two prerequisite commits restored with hooks; candidate-commits.txt records all 23 candidates. No candidate landed.
+
+Read aframe279 generation outputs once: generation/frame/live rc 0, source 40d0d4d2191c99361e701107f55b20e1b2734bf9. Entry/helper frames 520/24 B, rounded chain 576 B, resident entry 358 B. The stack-tag allocation remains 88 B. Saved and removed the completed aframe279 worktree; raw outputs remain.
+
+The existing nibble layout holds at most eight four-bit tags per word. The candidate uses 32-bit words at four-byte offsets with the same logical group mapping, dedicated slots and read/modify/write operations; storage rounds to eight bytes for existing whole-arena scalar invalidation. The 88-byte arena becomes 48 B. P, architectural bytes, tag values and checker are unchanged. Frame savings require the fresh-source measurement.
+
+Host fixtures pass at O0/O2 with address and undefined-behavior sanitizers: 512 capacities, all 16 tag values, 8192 executions and 266240 dynamic updates per optimization level. Each update checks every sibling tag. Constant dedicated/boundary slots, scalar-tag invalidation and exact storage guards pass. The first host-link attempt found the clang address-sanitizer runtime absent; the recorded passing tests use gcc's installed sanitizer runtime.
+
+Fresh generation PID 1093826 started 2026-12-07 04:03:01 UTC, expected about 04:19 UTC based on predecessor elapsed time, not guaranteed. Script /workspaces/kprog-raw/aframe280/generate.sh; one process on CPUs 8-19 under 6 GiB. Worktree /var/tmp/kprog-worktrees/kprog-aframe280 created about 03:58 UTC, TTL about 06:58 UTC. Only generation runs. Verification-tool source c65d03ba6587a59916d4e33853e8757c12664b10; zero comparisons, claims, loads or new verdicts.
+
+Expected outputs: /workspaces/kprog-raw/aframe280/generation.rc; generated/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/gen.json; final-identity.json; new-frames.log/rc; new-live.log/rc; pipeline.done. Compiler intermediates /var/tmp/kprog-tmp/aframe280. The script captures final bitcode and measures frames/resident bytes automatically after generation. The worktree remains for its running generation; land or save/drop it before its TTL.
+
+Counts before -> after, carried forward without census: bcc 23/23 -> 23/23; cilium 28/28 -> 28/28; katran 1/1 -> 1/1; otel 6/13 -> 6/13; tetragon 66/115 -> 66/115; Tracee 140/169 -> 140/169; arm64 264/349 -> 264/349; named 0/1 -> 0/1.
+
+Exact next step: after PID 1093826 exits, read generation.rc, gen.json, final-identity.json, new-frames.rc/log and new-live.rc/log once. Record entry/helper frames, rounded chain and resident bytes. When every rounded call chain fits 512 B, compare the fresh B with the most recent retained request B using bsame.py. The latest indexed refusal is /workspaces/kprog-raw/aframe246/gen/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.bpf.o (also check later task receipts for retained B). Stop on same. Use actual request context with vindex claim: exit 1 reserved permits one load; exit 0 retained and exit 3 busy stop. Use aregen's Spark KVM guest path with 16 GiB, read hostname -I for the current transfer address, preserve outputs, add the verdict, summarize with vlog.py, and land aframe280 only if the named request gains. If the chain remains above 512 B, record the measured allocation/instruction cause and save/drop the candidate for the next bounded task. No retained acceptance is regenerated or reloaded.
+
+Blocker: fresh-source generation and its frame measurement are running. The no-wait rule ends this session while those outputs are produced.
