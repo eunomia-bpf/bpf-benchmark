@@ -6,6 +6,11 @@ Candidate 6fd8a9f7e9b23ccbd38a60a59ccacaf47fde516b retains the bounded-copy prer
 
 Only arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz is generated. The retained index has 87 records and zero acceptances for this request. Earlier accepted requests receive zero generation and zero load. Source and verification commit: 6fd8a9f7e9b23ccbd38a60a59ccacaf47fde516b. Generation alone uses the 6 GiB limit. The pipeline compares B with its latest retained B using bsame.py's first word, skips same, retained and busy results, records a rounded frame chain above 512 bytes without loading, and otherwise reserves and loads a changed B once. The 16 GiB guest runs outside the generation limit. An accepted candidate is landed; a refused candidate is saved and dropped. No timing or paper work is included.
 
-Current stage: generation in progress. Counts before -> after so far: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. The candidate has no verdict yet.
-Generator PID 1552729; transfer server PID 1552730. resume.py completes comparison, frame accounting, claim, one changed-B load, collection, indexed verdict, disposition and receipt update. Resume PID 1555909; its stage is recorded in /workspaces/kprog-raw/agenerr167/pipeline-state.json. Expected completion around 2026-12-07 13:15 UTC, depending on generation and relay completion.
-NEXT: read /workspaces/kprog-raw/agenerr167/pipeline-state.json and completion-summary.json, then the updated result.md. If pipeline-error.txt exists, resume only its unfinished stage. Do not repeat a claim or load with a recorded verdict. If refused, use its first-refusal.json to locate the new native instruction and capture the new B once to measure the remaining repeated address state. The transfer server stops after collection.
+Completed stage: saved-and-dropped.
+/workspaces/kprog-raw/agenerr167/results/agenerr167-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz	refused	B52010	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=392+0
+
+New B: processed 16777217 insns (limit 16777216) max_states_per_insn 85 total_states 1455649 peak_states 31294 mark_read 0; stack depth 392+0.
+First refusal B52010 maps to /* 0x4684: mov x12, xzr */; 	ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X12, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);.
+Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
+Transfer server stopped after collection.
+NEXT: read completion-summary.json and first-refusal.json for B at 6fd8a9f7e9; if it reaches the processing limit, capture that B once to locate the remaining repeated address state, then change only the measured lowering. The candidate is saved and dropped.
