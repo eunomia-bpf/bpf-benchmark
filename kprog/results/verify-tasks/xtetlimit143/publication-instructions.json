@@ -1,0 +1,222 @@
+[
+  {
+    "B": 21551,
+    "opcode": "0x79",
+    "dst": 4,
+    "src": 10,
+    "offset": -408,
+    "immediate": 0,
+    "P": "0x16f7",
+    "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R11, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 32ULL);"
+  },
+  {
+    "B": 21552,
+    "opcode": "0x5",
+    "dst": 0,
+    "src": 0,
+    "offset": 17,
+    "immediate": 0,
+    "P": "0x16f7",
+    "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R11, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 32ULL);"
+  },
+  {
+    "B": 21553,
+    "opcode": "0xbc",
+    "dst": 1,
+    "src": 4,
+    "offset": 0,
+    "immediate": 0,
+    "P": "0x1d2c",
+    "source": "\tX86_SIM_RUN_OP(X86_OP_MOVZX_REG, X86_RAX, X86_RBP, X86_WIDTH_32, X86_WIDTH_8, 0);"
+  },
+  {
+    "B": 21554,
+    "opcode": "0x54",
+    "dst": 1,
+    "src": 0,
+    "offset": 0,
+    "immediate": 255,
+    "P": "0x1d2c",
+    "source": "\tX86_SIM_RUN_OP(X86_OP_MOVZX_REG, X86_RAX, X86_RBP, X86_WIDTH_32, X86_WIDTH_8, 0);"
+  },
+  {
+    "B": 21555,
+    "opcode": "0xbc",
+    "dst": 1,
+    "src": 1,
+    "offset": 0,
+    "immediate": 0,
+    "P": "0x1d2c",
+    "source": "\tX86_SIM_RUN_OP(X86_OP_MOVZX_REG, X86_RAX, X86_RBP, X86_WIDTH_32, X86_WIDTH_8, 0);"
+  },
+  {
+    "B": 21556,
+    "opcode": "0xbc",
+    "dst": 1,
+    "src": 1,
+    "offset": 0,
+    "immediate": 0,
+    "P": "0x1d30",
+    "source": "\t  __u32 __value = X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RAX, X86_WIDTH_32, 0);"
+  },
+  {
+    "B": 21557,
+    "opcode": "0x61",
+    "dst": 3,
+    "src": 10,
+    "offset": -328,
+    "immediate": 0,
+    "P": "0x1d30",
+    "source": "\t  __u32 __value = X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RAX, X86_WIDTH_32, 0);"
+  },
+  {
+    "B": 21558,
+    "opcode": "0xbc",
+    "dst": 2,
+    "src": 3,
+    "offset": 0,
+    "immediate": 0,
+    "P": "0x1d30",
+    "source": "\t  __u32 __seed = __x86_boolean_lanes >> 16;"
+  },
+  {
+    "B": 21559,
+    "opcode": "0x74",
+    "dst": 2,
+    "src": 0,
+    "offset": 0,
+    "immediate": 16,
+    "P": "0x1d30",
+    "source": "\t  __u32 __seed = __x86_boolean_lanes >> 16;"
+  },
+  {
+    "B": 21560,
+    "opcode": "0xac",
+    "dst": 1,
+    "src": 2,
+    "offset": 0,
+    "immediate": 0,
+    "P": "0x1d30",
+    "source": "\t  __x86_boolean_lanes ^= (__value ^ __seed) << __lane;"
+  },
+  {
+    "B": 21561,
+    "opcode": "0x6c",
+    "dst": 1,
+    "src": 6,
+    "offset": 0,
+    "immediate": 0,
+    "P": "0x1d30",
+    "source": "\t  __x86_boolean_lanes ^= (__value ^ __seed) << __lane;"
+  },
+  {
+    "B": 21562,
+    "opcode": "0xac",
+    "dst": 1,
+    "src": 3,
+    "offset": 0,
+    "immediate": 0,
+    "P": "0x1d30",
+    "source": "\t  __x86_boolean_lanes ^= (__value ^ __seed) << __lane;"
+  },
+  {
+    "B": 21563,
+    "opcode": "0x57",
+    "dst": 1,
+    "src": 0,
+    "offset": 0,
+    "immediate": 69905,
+    "P": "0x1d30",
+    "source": "\t  __asm__(\"%0 &= 69905\" : \"+r\"(__x86_boolean_lanes));"
+  },
+  {
+    "B": 21564,
+    "opcode": "0xb4",
+    "dst": 2,
+    "src": 0,
+    "offset": 0,
+    "immediate": 0,
+    "P": "0x1d30",
+    "source": "\t  __asm__(\"%0 &= 69905\" : \"+r\"(__x86_boolean_lanes));"
+  },
+  {
+    "B": 21565,
+    "opcode": "0x63",
+    "dst": 10,
+    "src": 2,
+    "offset": -424,
+    "immediate": 0,
+    "P": "0x1d38",
+    "source": "\t  X86_SIM_L_SET_SUB_FLAGS(__lhs, __rhs, __lhs - __rhs, X86_WIDTH_64);"
+  },
+  {
+    "B": 21566,
+    "opcode": "0xbf",
+    "dst": 2,
+    "src": 6,
+    "offset": 0,
+    "immediate": 0,
+    "P": "0x1d38",
+    "source": "\t  X86_SIM_L_SET_SUB_FLAGS(__lhs, __rhs, __lhs - __rhs, X86_WIDTH_64);"
+  },
+  {
+    "B": 21567,
+    "opcode": "0x7",
+    "dst": 2,
+    "src": 0,
+    "offset": 0,
+    "immediate": 4,
+    "P": "0x1d38",
+    "source": "\t  X86_SIM_L_SET_SUB_FLAGS(__lhs, __rhs, __lhs - __rhs, X86_WIDTH_64);"
+  },
+  {
+    "B": 21568,
+    "opcode": "0x79",
+    "dst": 3,
+    "src": 10,
+    "offset": -392,
+    "immediate": 0,
+    "P": "0x1d3b",
+    "source": "\tif (X86_SIM_L_READ_REG(X86_RBX) >= X86_SIM_L_READ_REG(X86_RCX)) goto x86_l_2137;"
+  },
+  {
+    "B": 21569,
+    "opcode": "0xbd",
+    "dst": 3,
+    "src": 6,
+    "offset": 1020,
+    "immediate": 0,
+    "P": "0x1d3b",
+    "source": "\tif (X86_SIM_L_READ_REG(X86_RBX) >= X86_SIM_L_READ_REG(X86_RCX)) goto x86_l_2137;"
+  },
+  {
+    "B": 21570,
+    "opcode": "0x63",
+    "dst": 10,
+    "src": 1,
+    "offset": -328,
+    "immediate": 0,
+    "P": null,
+    "source": ""
+  },
+  {
+    "B": 21571,
+    "opcode": "0xbf",
+    "dst": 9,
+    "src": 4,
+    "offset": 0,
+    "immediate": 0,
+    "P": null,
+    "source": ""
+  },
+  {
+    "B": 21572,
+    "opcode": "0xbf",
+    "dst": 6,
+    "src": 2,
+    "offset": 0,
+    "immediate": 0,
+    "P": null,
+    "source": ""
+  }
+]

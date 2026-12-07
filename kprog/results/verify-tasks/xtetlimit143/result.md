@@ -1,0 +1,11 @@
+xtetlimit143 completed the measured-cause branch. No production commit or landing.
+
+One allowed whole-run counter/state diagnostic of retained B at 0b281a7ac0: refused at B22561, processed 16,777,217, frame 488 B. Compressed capture and counter records retained under /workspaces/kprog-raw/xtetlimit143/diagnostic/. Indexed verdict unchanged; no newly generated B and no ordinary repeated load.
+
+Versus xtetlimit141: mapped region visits at 0x1d00 / 0x20c0 / 0x2100 were 2,515,387 / 1,948,059 / 1,232,966 -> 3,452,934 / 1,754,788 / 2,431,072. Explicit incoming signatures at P0x1cf5 / P0x1d1f were 221 / 367 -> 446 / 502 (2,442 / 2,010 captured snapshots). Current P0x1d41 and P0x20b8 have no explicit snapshots. Exact source mapping matches 2,698/2,916 generated-C BTF records; unmatched records remain unmapped.
+
+Measured removable difference: R8 at B22516/P0x1cf5 and R4 at B22578/P0x1d1f hold native RBP. Four representations at each head all have byte 1; upper 56 bits differ. Native-CFG analysis proves those upper bits dead from all four loop heads (293 visited instruction-mask pairs each); low-byte RBP and RBX controls remain live. binding-analysis.json lists every differing register and stack cell with full values and direct-use evidence. Dead physical bindings: P0x1cf5 R0/R6/R7/R9/fp-448; P0x1d1f R1/R2/R3/R7/R9. fp-328 packed history (54/50 values), fp-376 mode and fp-392 bound have direct reads and remain live.
+
+Counts before -> after: Tetragon 0/14 -> 0/14; representatives 0/2 -> 0/2. BCC/Cilium/Katran/OTel/Tracee have no named requests. All background jobs completed. Worktree saved and dropped at /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit143-20261207T014402Z.
+
+Exact next step: restore 0b281a7ac0 on current master through wt.sh; extend the existing dead_upper_byte_lanes proof to the earlier Boolean joins and canonicalize native RBP to its low byte only where proved safe. Preserve live history, mode and bound. Generate both representatives, compare with bsame.py, claim/load/add changed B once; expand to the other twelve only after a representative gains. No further diagnostic of this retained B. Blockers: no external blocker; the production join canonicalization is the next task.

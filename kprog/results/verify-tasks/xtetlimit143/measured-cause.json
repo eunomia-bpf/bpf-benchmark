@@ -1,0 +1,1535 @@
+{
+  "before_commit": "caee535dbe",
+  "after_commit": "0b281a7ac0",
+  "terminal": {
+    "processed": 16777217,
+    "limit": 16777216,
+    "max_states_per_insn": 48,
+    "total_states": 443962,
+    "peak_states": 3850,
+    "mark_read": 0,
+    "frame_bytes": 488,
+    "last_logged_B": 22561
+  },
+  "regions": [
+    {
+      "P_start": "0x1d00",
+      "before": 2515387,
+      "after": 3452934
+    },
+    {
+      "P_start": "0x20c0",
+      "before": 1948059,
+      "after": 1754788
+    },
+    {
+      "P_start": "0x2100",
+      "before": 1232966,
+      "after": 2431072
+    }
+  ],
+  "heads": [
+    {
+      "P": "0x1cf5",
+      "before_B": 22382,
+      "after_B": 22516,
+      "before_visits": 72616,
+      "after_visits": 56564,
+      "before_signatures": 221,
+      "after_signatures": 446,
+      "after_snapshots": 2442
+    },
+    {
+      "P": "0x1d1f",
+      "before_B": 22709,
+      "after_B": 22578,
+      "before_visits": 82903,
+      "after_visits": 126815,
+      "before_signatures": 367,
+      "after_signatures": 502,
+      "after_snapshots": 2010
+    },
+    {
+      "P": "0x1d41",
+      "before_B": 21574,
+      "after_B": 21573,
+      "before_visits": 14105,
+      "after_visits": 15890,
+      "before_signatures": 0,
+      "after_signatures": 0,
+      "after_snapshots": 0
+    },
+    {
+      "P": "0x20b8",
+      "before_B": 21970,
+      "after_B": 21984,
+      "before_visits": 40985,
+      "after_visits": 30509,
+      "before_signatures": 110,
+      "after_signatures": 0,
+      "after_snapshots": 0
+    }
+  ],
+  "exact_source_map": {
+    "total_generated_C_records": 2916,
+    "exact_line_matches": 2698,
+    "policy": "Only matching source-line/text records receive a P origin; unmatched records remain unmapped."
+  },
+  "native_liveness": {
+    "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+    "source": "xtetlimit141/native-analysis.json; unchanged P; every call observes all native registers",
+    "heads": [
+      {
+        "P": "0x1cf5",
+        "predecessors": [
+          "0x1e9d",
+          "0x1ea9",
+          "0x1ed5",
+          "0x1ee1",
+          "0x1f0d",
+          "0x2066",
+          "0x208f"
+        ],
+        "dead": [
+          "X86_RAX",
+          "X86_RCX",
+          "X86_RDX",
+          "X86_RSI",
+          "X86_RDI",
+          "X86_R8",
+          "X86_R9",
+          "X86_R10",
+          "X86_R11",
+          "X86_R15"
+        ],
+        "partial": {}
+      },
+      {
+        "P": "0x1d1f",
+        "predecessors": [
+          "0x1d1c",
+          "0x1d71",
+          "0x1d7a",
+          "0x1f6c",
+          "0x1f75",
+          "0x20dd",
+          "0x2125"
+        ],
+        "dead": [
+          "X86_RAX"
+        ],
+        "partial": {}
+      },
+      {
+        "P": "0x1d41",
+        "predecessors": [
+          "0x16ff",
+          "0x1d3b"
+        ],
+        "dead": [
+          "X86_RAX",
+          "X86_R12"
+        ],
+        "partial": {
+          "X86_RBP": "0xffffffffffffff00"
+        }
+      },
+      {
+        "P": "0x20b8",
+        "predecessors": [
+          "0x1f1e",
+          "0x20b5"
+        ],
+        "dead": [
+          "X86_RCX",
+          "X86_RDX",
+          "X86_RSI",
+          "X86_RDI",
+          "X86_R8",
+          "X86_R9",
+          "X86_R10",
+          "X86_R11"
+        ],
+        "partial": {}
+      }
+    ]
+  },
+  "bindings": {
+    "source_commit": "0b281a7ac0",
+    "B_sha256": "152b5e1b1f417cb2014f9005476f0318cab10b86a43433fec2cdceb3d7e1a8cf",
+    "liveness_iterations": 4,
+    "liveness_policy": "Byte-granular direct-frame accesses; all frame bytes observed at calls and indirect loads; all registers observed at calls. Dead means no possible read before overwrite under this conservative CFG.",
+    "heads": [
+      {
+        "P": "0x1cf5",
+        "B": 22516,
+        "snapshots": 2442,
+        "signatures": 446,
+        "varying": [
+          {
+            "binding": "R0",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 2,
+            "samples": [
+              [
+                "map_value(map=execve_map,ks=4,vs=896)",
+                1830
+              ],
+              [
+                "map_value(map=execve_map,ks=4,vs=896,off=16)",
+                612
+              ]
+            ],
+            "dead_in_generated_CFG": true,
+            "first_read": null,
+            "direct_read_witness": null
+          },
+          {
+            "binding": "R6",
+            "distinct": 4,
+            "distinct_without_identity_numbers": 4,
+            "samples": [
+              [
+                "12",
+                1406
+              ],
+              [
+                "8",
+                750
+              ],
+              [
+                "4",
+                252
+              ],
+              [
+                "0",
+                34
+              ]
+            ],
+            "dead_in_generated_CFG": true,
+            "first_read": null,
+            "direct_read_witness": null
+          },
+          {
+            "binding": "R7",
+            "distinct": 3,
+            "distinct_without_identity_numbers": 3,
+            "samples": [
+              [
+                "0",
+                2030
+              ],
+              [
+                "scalar(id=1,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                376
+              ],
+              [
+                "scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                36
+              ]
+            ],
+            "dead_in_generated_CFG": true,
+            "first_read": null,
+            "direct_read_witness": null
+          },
+          {
+            "binding": "R8",
+            "distinct": 4,
+            "distinct_without_identity_numbers": 4,
+            "samples": [
+              [
+                "1",
+                2408
+              ],
+              [
+                "0x18601",
+                16
+              ],
+              [
+                "scalar(id=1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=0x1ff01,var_off=(0x1; 0x1ff00))",
+                16
+              ],
+              [
+                "scalar(id=1,smin=umin=umin32=1,smax=umax=umax32=0xffffff01,smin32=0x80000001,smax32=0x7fffff01,var_off=(0x1; 0xffffff00))",
+                2
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22522,
+              "P": "0x1cf5",
+              "source": "\t  X86_SIM_L_WRITE_REG_PTR_TAG(X86_R15, X86_SIM_L_SV_GET(2, __tag), __tag & X86_SIM_TAG_MAP_VALUE); }",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            },
+            "direct_read_witness": {
+              "B": 22522,
+              "P": "0x1cf5",
+              "source": "\t  X86_SIM_L_WRITE_REG_PTR_TAG(X86_R15, X86_SIM_L_SV_GET(2, __tag), __tag & X86_SIM_TAG_MAP_VALUE); }",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "R9",
+            "distinct": 5,
+            "distinct_without_identity_numbers": 5,
+            "samples": [
+              [
+                "1",
+                2032
+              ],
+              [
+                "scalar(id=1,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                376
+              ],
+              [
+                "0x18601",
+                16
+              ],
+              [
+                "scalar(id=1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=0x1ff01,var_off=(0x1; 0x1ff00))",
+                16
+              ]
+            ],
+            "dead_in_generated_CFG": true,
+            "first_read": null,
+            "direct_read_witness": null
+          },
+          {
+            "binding": "fp-56",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 1,
+            "samples": [
+              [
+                "scalar(id=1,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=1031,var_off=(0x0; 0x7ff))",
+                2012
+              ],
+              [
+                "scalar(id=2,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=1031,var_off=(0x0; 0x7ff))",
+                430
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22529,
+              "P": "0x1cff",
+              "source": "\t  X86_SIM_L_WRITE_REG_PTR_TAG(X86_R10, X86_SIM_L_SV_GET(3, __tag), __tag & X86_SIM_TAG_MAP_VALUE); }",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            },
+            "direct_read_witness": {
+              "B": 22529,
+              "P": "0x1cff",
+              "source": "\t  X86_SIM_L_WRITE_REG_PTR_TAG(X86_R10, X86_SIM_L_SV_GET(3, __tag), __tag & X86_SIM_TAG_MAP_VALUE); }",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-80",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 2,
+            "samples": [
+              [
+                "map_value(map=process_call_he,ks=4,vs=25632,off=24336)",
+                1256
+              ],
+              [
+                "map_value(map=process_call_he,ks=4,vs=25632,off=24372)",
+                1186
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22534,
+              "P": "0x1d04",
+              "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": {
+              "B": 22552,
+              "P": "0x1d0d",
+              "source": "\t  X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDX, X86_SIM_L_SV_GET(6, __tag), __tag & X86_SIM_TAG_MAP_VALUE); }",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-88",
+            "distinct": 3,
+            "distinct_without_identity_numbers": 1,
+            "samples": [
+              [
+                "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                1680
+              ],
+              [
+                "scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                386
+              ],
+              [
+                "scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                376
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22534,
+              "P": "0x1d04",
+              "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": {
+              "B": 22550,
+              "P": "0x1d08",
+              "source": "\t  X86_SIM_L_WRITE_REG_PTR_TAG(X86_R8, X86_SIM_L_SV_GET(7, __tag), __tag & X86_SIM_TAG_MAP_VALUE); }",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-96",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 2,
+            "samples": [
+              [
+                "0x100000001",
+                1350
+              ],
+              [
+                "0",
+                1092
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22534,
+              "P": "0x1d04",
+              "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": null
+          },
+          {
+            "binding": "fp-104",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 2,
+            "samples": [
+              [
+                "0x100000001",
+                1350
+              ],
+              [
+                "0",
+                1092
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22534,
+              "P": "0x1d04",
+              "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": null
+          },
+          {
+            "binding": "fp-320",
+            "distinct": 3,
+            "distinct_without_identity_numbers": 2,
+            "samples": [
+              [
+                "0",
+                2030
+              ],
+              [
+                "scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                376
+              ],
+              [
+                "scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                36
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22534,
+              "P": "0x1d04",
+              "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": null
+          },
+          {
+            "binding": "fp-328",
+            "distinct": 54,
+            "distinct_without_identity_numbers": 54,
+            "samples": [
+              [
+                "mmmmscalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+                160
+              ],
+              [
+                "mmmmscalar(smin=umin=smin32=umin32=0x11100,smax=umax=smax32=umax32=0x11101,var_off=(0x11100; 0x1))",
+                148
+              ],
+              [
+                "mmmm0",
+                136
+              ],
+              [
+                "mmmmscalar(smin=umin=smin32=umin32=0x11110,smax=umax=smax32=umax32=0x11111,var_off=(0x11110; 0x1))",
+                132
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22534,
+              "P": "0x1d04",
+              "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": {
+              "B": 21557,
+              "P": "0x1d30",
+              "source": "\t  __u32 __value = X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RAX, X86_WIDTH_32, 0);",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-352",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 2,
+            "samples": [
+              [
+                "map_value(map=process_call_he,ks=4,vs=25632,off=24336)",
+                1256
+              ],
+              [
+                "map_value(map=process_call_he,ks=4,vs=25632,off=24372)",
+                1186
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22534,
+              "P": "0x1d04",
+              "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": null
+          },
+          {
+            "binding": "fp-376",
+            "distinct": 3,
+            "distinct_without_identity_numbers": 3,
+            "samples": [
+              [
+                "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                1378
+              ],
+              [
+                "5",
+                1046
+              ],
+              [
+                "6",
+                18
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22534,
+              "P": "0x1d04",
+              "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": null
+          },
+          {
+            "binding": "fp-392",
+            "distinct": 4,
+            "distinct_without_identity_numbers": 4,
+            "samples": [
+              [
+                "12",
+                2166
+              ],
+              [
+                "8",
+                152
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=8,var_off=(0x0; 0xc))",
+                108
+              ],
+              [
+                "scalar(smin=smin32=0,smax=umax=smax32=umax32=8,var_off=(0x0; 0xc))",
+                16
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22534,
+              "P": "0x1d04",
+              "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": {
+              "B": 21568,
+              "P": "0x1d3b",
+              "source": "\tif (X86_SIM_L_READ_REG(X86_RBX) >= X86_SIM_L_READ_REG(X86_RCX)) goto x86_l_2137;",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-408",
+            "distinct": 4,
+            "distinct_without_identity_numbers": 4,
+            "samples": [
+              [
+                "12",
+                1406
+              ],
+              [
+                "8",
+                750
+              ],
+              [
+                "4",
+                252
+              ],
+              [
+                "0",
+                34
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22523,
+              "P": "0x1cf5",
+              "source": "\t  X86_SIM_L_WRITE_REG_PTR_TAG(X86_R15, X86_SIM_L_SV_GET(2, __tag), __tag & X86_SIM_TAG_MAP_VALUE); }",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            },
+            "direct_read_witness": {
+              "B": 22523,
+              "P": "0x1cf5",
+              "source": "\t  X86_SIM_L_WRITE_REG_PTR_TAG(X86_R15, X86_SIM_L_SV_GET(2, __tag), __tag & X86_SIM_TAG_MAP_VALUE); }",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-448",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 1,
+            "samples": [
+              [
+                "scalar(id=1,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=1031,var_off=(0x0; 0x7ff))",
+                2012
+              ],
+              [
+                "scalar(id=2,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=1031,var_off=(0x0; 0x7ff))",
+                430
+              ]
+            ],
+            "dead_in_generated_CFG": true,
+            "first_read": null,
+            "direct_read_witness": null
+          },
+          {
+            "binding": "fp-488",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 2,
+            "samples": [
+              [
+                "16",
+                2166
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=12,var_off=(0x0; 0xc))",
+                276
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22534,
+              "P": "0x1d04",
+              "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": {
+              "B": 22648,
+              "P": "0x216d",
+              "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_R9, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R10, 0), x86_simm(8ULL))) {",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          }
+        ]
+      },
+      {
+        "P": "0x1d1f",
+        "B": 22578,
+        "snapshots": 2010,
+        "signatures": 502,
+        "varying": [
+          {
+            "binding": "R0",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 2,
+            "samples": [
+              [
+                "0",
+                1208
+              ],
+              [
+                "map_value(map=execve_map,ks=4,vs=896)",
+                802
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21644,
+              "P": "0x1f23",
+              "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_R12, X86_R11, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RBX, 0), x86_simm(0ULL))) {",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": null
+          },
+          {
+            "binding": "R1",
+            "distinct": 5,
+            "distinct_without_identity_numbers": 4,
+            "samples": [
+              [
+                "1",
+                724
+              ],
+              [
+                "scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                364
+              ],
+              [
+                "scalar(smin=0xffffffff00000001,smax=0)",
+                358
+              ],
+              [
+                "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                334
+              ]
+            ],
+            "dead_in_generated_CFG": true,
+            "first_read": null,
+            "direct_read_witness": null
+          },
+          {
+            "binding": "R2",
+            "distinct": 3,
+            "distinct_without_identity_numbers": 3,
+            "samples": [
+              [
+                "scalar(smin=0xffffffff00000001,smax=0)",
+                724
+              ],
+              [
+                "1",
+                698
+              ],
+              [
+                "0",
+                588
+              ]
+            ],
+            "dead_in_generated_CFG": true,
+            "first_read": null,
+            "direct_read_witness": null
+          },
+          {
+            "binding": "R3",
+            "distinct": 4,
+            "distinct_without_identity_numbers": 4,
+            "samples": [
+              [
+                "6",
+                724
+              ],
+              [
+                "scalar(smin=0xffffffff00000001,smax=0)",
+                698
+              ],
+              [
+                "1",
+                358
+              ],
+              [
+                "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                230
+              ]
+            ],
+            "dead_in_generated_CFG": true,
+            "first_read": null,
+            "direct_read_witness": null
+          },
+          {
+            "binding": "R4",
+            "distinct": 4,
+            "distinct_without_identity_numbers": 4,
+            "samples": [
+              [
+                "1",
+                1954
+              ],
+              [
+                "0x18601",
+                26
+              ],
+              [
+                "scalar(id=1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=0x1ff01,var_off=(0x1; 0x1ff00))",
+                26
+              ],
+              [
+                "scalar(id=1,smin=umin=umin32=1,smax=umax=umax32=0xffffff01,smin32=0x80000001,smax32=0x7fffff01,var_off=(0x1; 0xffffff00))",
+                4
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22585,
+              "P": "0x1d25",
+              "source": "\tX86_SIM_L_WRITE_REG_WIDTH(X86_RBP, X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RBP, X86_WIDTH_8, 0), X86_WIDTH_64);",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            },
+            "direct_read_witness": {
+              "B": 22585,
+              "P": "0x1d25",
+              "source": "\tX86_SIM_L_WRITE_REG_WIDTH(X86_RBP, X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RBP, X86_WIDTH_8, 0), X86_WIDTH_64);",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "R5",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 1,
+            "samples": [
+              [
+                "scalar(id=1,smin=umin=smin32=umin32=20,smax=umax=smax32=umax32=1043,var_off=(0x0; 0x7ff))",
+                1616
+              ],
+              [
+                "scalar(id=2,smin=umin=smin32=umin32=20,smax=umax=smax32=umax32=1043,var_off=(0x0; 0x7ff))",
+                394
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22590,
+              "P": null,
+              "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+              "exact": false,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            },
+            "direct_read_witness": {
+              "B": 22590,
+              "P": null,
+              "source": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);",
+              "exact": false,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "R6",
+            "distinct": 4,
+            "distinct_without_identity_numbers": 4,
+            "samples": [
+              [
+                "12",
+                1286
+              ],
+              [
+                "8",
+                620
+              ],
+              [
+                "0",
+                56
+              ],
+              [
+                "4",
+                48
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21561,
+              "P": "0x1d30",
+              "source": "\t  __x86_boolean_lanes ^= (__value ^ __seed) << __lane;",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            },
+            "direct_read_witness": {
+              "B": 21561,
+              "P": "0x1d30",
+              "source": "\t  __x86_boolean_lanes ^= (__value ^ __seed) << __lane;",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "R7",
+            "distinct": 3,
+            "distinct_without_identity_numbers": 3,
+            "samples": [
+              [
+                "0",
+                1628
+              ],
+              [
+                "scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                358
+              ],
+              [
+                "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                24
+              ]
+            ],
+            "dead_in_generated_CFG": true,
+            "first_read": null,
+            "direct_read_witness": null
+          },
+          {
+            "binding": "R9",
+            "distinct": 7,
+            "distinct_without_identity_numbers": 6,
+            "samples": [
+              [
+                "1",
+                1562
+              ],
+              [
+                "scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+                234
+              ],
+              [
+                "0",
+                120
+              ],
+              [
+                "scalar(id=2,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+                38
+              ]
+            ],
+            "dead_in_generated_CFG": true,
+            "first_read": null,
+            "direct_read_witness": null
+          },
+          {
+            "binding": "fp-56",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 1,
+            "samples": [
+              [
+                "scalar(id=2,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=1031,var_off=(0x0; 0x7ff))",
+                1578
+              ],
+              [
+                "scalar(id=3,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=1031,var_off=(0x0; 0x7ff))",
+                432
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21660,
+              "P": "0x1f23",
+              "source": "\t  X86_SIM_L_NATIVE_DATA_LOAD_TAGGED_INTO(__word, __base, __offset, X86_WIDTH_32, X86_SIM_L_REG_TAG(X86_R11));",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": {
+              "B": 22060,
+              "P": "0x2109",
+              "source": "\t  X86_SIM_L_WRITE_REG_PTR_TAG(X86_R10, X86_SIM_L_SV_GET(3, __tag), __tag & X86_SIM_TAG_MAP_VALUE); }",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-72",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 1,
+            "samples": [
+              [
+                "scalar(id=1,smin=umin=smin32=umin32=20,smax=umax=smax32=umax32=1043,var_off=(0x0; 0x7ff))",
+                1616
+              ],
+              [
+                "scalar(id=2,smin=umin=smin32=umin32=20,smax=umax=smax32=umax32=1043,var_off=(0x0; 0x7ff))",
+                394
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21660,
+              "P": "0x1f23",
+              "source": "\t  X86_SIM_L_NATIVE_DATA_LOAD_TAGGED_INTO(__word, __base, __offset, X86_WIDTH_32, X86_SIM_L_REG_TAG(X86_R11));",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": {
+              "B": 22554,
+              "P": "0x1d12",
+              "source": "\t  X86_SIM_L_WRITE_REG_PTR_TAG(X86_RSI, X86_SIM_L_SV_GET(5, __tag), __tag & X86_SIM_TAG_MAP_VALUE); }",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-80",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 2,
+            "samples": [
+              [
+                "map_value(map=process_call_he,ks=4,vs=25632,off=24336)",
+                1096
+              ],
+              [
+                "map_value(map=process_call_he,ks=4,vs=25632,off=24372)",
+                914
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21660,
+              "P": "0x1f23",
+              "source": "\t  X86_SIM_L_NATIVE_DATA_LOAD_TAGGED_INTO(__word, __base, __offset, X86_WIDTH_32, X86_SIM_L_REG_TAG(X86_R11));",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": {
+              "B": 22082,
+              "P": "0x2113",
+              "source": "\t  X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDX, X86_SIM_L_SV_GET(6, __tag), __tag & X86_SIM_TAG_MAP_VALUE); }",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-88",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 1,
+            "samples": [
+              [
+                "scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                1578
+              ],
+              [
+                "scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                432
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21660,
+              "P": "0x1f23",
+              "source": "\t  X86_SIM_L_NATIVE_DATA_LOAD_TAGGED_INTO(__word, __base, __offset, X86_WIDTH_32, X86_SIM_L_REG_TAG(X86_R11));",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": {
+              "B": 22062,
+              "P": "0x210e",
+              "source": "\t  X86_SIM_L_WRITE_REG_PTR_TAG(X86_R8, X86_SIM_L_SV_GET(7, __tag), __tag & X86_SIM_TAG_MAP_VALUE); }",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-96",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 2,
+            "samples": [
+              [
+                "0x100000001",
+                1152
+              ],
+              [
+                "0",
+                858
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21660,
+              "P": "0x1f23",
+              "source": "\t  X86_SIM_L_NATIVE_DATA_LOAD_TAGGED_INTO(__word, __base, __offset, X86_WIDTH_32, X86_SIM_L_REG_TAG(X86_R11));",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": null
+          },
+          {
+            "binding": "fp-104",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 2,
+            "samples": [
+              [
+                "0x100000001",
+                1152
+              ],
+              [
+                "0",
+                858
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21660,
+              "P": "0x1f23",
+              "source": "\t  X86_SIM_L_NATIVE_DATA_LOAD_TAGGED_INTO(__word, __base, __offset, X86_WIDTH_32, X86_SIM_L_REG_TAG(X86_R11));",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": null
+          },
+          {
+            "binding": "fp-320",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 1,
+            "samples": [
+              [
+                "scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                1578
+              ],
+              [
+                "scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                432
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21579,
+              "P": "0x1d54",
+              "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_8, 0, 2ULL);",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            },
+            "direct_read_witness": {
+              "B": 21579,
+              "P": "0x1d54",
+              "source": "\tX86_SIM_RUN_OP(X86_OP_TEST_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_8, 0, 2ULL);",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-328",
+            "distinct": 50,
+            "distinct_without_identity_numbers": 50,
+            "samples": [
+              [
+                "mmmmscalar(smin=umin=smin32=umin32=0x11110,smax=umax=smax32=umax32=0x11111,var_off=(0x11110; 0x1))",
+                112
+              ],
+              [
+                "mmmm0x11111",
+                108
+              ],
+              [
+                "mmmmscalar(smin=umin=smin32=umin32=16,smax=umax=smax32=umax32=17,var_off=(0x10; 0x1))",
+                88
+              ],
+              [
+                "mmmmscalar(smin=umin=smin32=umin32=0x11101,smax=umax=smax32=umax32=0x11111,var_off=(0x11101; 0x10))",
+                78
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21557,
+              "P": "0x1d30",
+              "source": "\t  __u32 __value = X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RAX, X86_WIDTH_32, 0);",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            },
+            "direct_read_witness": {
+              "B": 21557,
+              "P": "0x1d30",
+              "source": "\t  __u32 __value = X86_SIM_L_READ_REG_WIDTH_SHIFT(X86_RAX, X86_WIDTH_32, 0);",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-352",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 2,
+            "samples": [
+              [
+                "map_value(map=process_call_he,ks=4,vs=25632,off=24336)",
+                1096
+              ],
+              [
+                "map_value(map=process_call_he,ks=4,vs=25632,off=24372)",
+                914
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21660,
+              "P": "0x1f23",
+              "source": "\t  X86_SIM_L_NATIVE_DATA_LOAD_TAGGED_INTO(__word, __base, __offset, X86_WIDTH_32, X86_SIM_L_REG_TAG(X86_R11));",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": {
+              "B": 21706,
+              "P": "0x1f31",
+              "source": "\t  void *__base = X86_SIM_L_READ_REG_PTR(X86_RDX);",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-376",
+            "distinct": 3,
+            "distinct_without_identity_numbers": 3,
+            "samples": [
+              [
+                "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+                1460
+              ],
+              [
+                "5",
+                522
+              ],
+              [
+                "6",
+                28
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 22578,
+              "P": "0x1d1f",
+              "source": "\t  __x86_zf = x86_sim_bpf_zero_flag32((__u32)(__lhs - __rhs));",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            },
+            "direct_read_witness": {
+              "B": 22578,
+              "P": "0x1d1f",
+              "source": "\t  __x86_zf = x86_sim_bpf_zero_flag32((__u32)(__lhs - __rhs));",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-392",
+            "distinct": 4,
+            "distinct_without_identity_numbers": 4,
+            "samples": [
+              [
+                "12",
+                1562
+              ],
+              [
+                "8",
+                408
+              ],
+              [
+                "scalar(smin=smin32=0,smax=umax=smax32=umax32=8,var_off=(0x0; 0xc))",
+                28
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=8,var_off=(0x0; 0xc))",
+                12
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21568,
+              "P": "0x1d3b",
+              "source": "\tif (X86_SIM_L_READ_REG(X86_RBX) >= X86_SIM_L_READ_REG(X86_RCX)) goto x86_l_2137;",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            },
+            "direct_read_witness": {
+              "B": 21568,
+              "P": "0x1d3b",
+              "source": "\tif (X86_SIM_L_READ_REG(X86_RBX) >= X86_SIM_L_READ_REG(X86_RCX)) goto x86_l_2137;",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-408",
+            "distinct": 6,
+            "distinct_without_identity_numbers": 6,
+            "samples": [
+              [
+                "8",
+                1176
+              ],
+              [
+                "4",
+                730
+              ],
+              [
+                "0",
+                48
+              ],
+              [
+                "0x1869f",
+                26
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21660,
+              "P": "0x1f23",
+              "source": "\t  X86_SIM_L_NATIVE_DATA_LOAD_TAGGED_INTO(__word, __base, __offset, X86_WIDTH_32, X86_SIM_L_REG_TAG(X86_R11));",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": null
+          },
+          {
+            "binding": "fp-448",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 1,
+            "samples": [
+              [
+                "scalar(id=2,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=1031,var_off=(0x0; 0x7ff))",
+                1578
+              ],
+              [
+                "scalar(id=3,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=1031,var_off=(0x0; 0x7ff))",
+                432
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21660,
+              "P": "0x1f23",
+              "source": "\t  X86_SIM_L_NATIVE_DATA_LOAD_TAGGED_INTO(__word, __base, __offset, X86_WIDTH_32, X86_SIM_L_REG_TAG(X86_R11));",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": {
+              "B": 22671,
+              "P": "0x216d",
+              "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_R9, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R10, 0), x86_simm(8ULL))) {",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          },
+          {
+            "binding": "fp-488",
+            "distinct": 2,
+            "distinct_without_identity_numbers": 2,
+            "samples": [
+              [
+                "16",
+                1562
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=12,var_off=(0x0; 0xc))",
+                448
+              ]
+            ],
+            "dead_in_generated_CFG": false,
+            "first_read": {
+              "B": 21660,
+              "P": "0x1f23",
+              "source": "\t  X86_SIM_L_NATIVE_DATA_LOAD_TAGGED_INTO(__word, __base, __offset, X86_WIDTH_32, X86_SIM_L_REG_TAG(X86_R11));",
+              "exact": true,
+              "direct_binding_read": false,
+              "kind": "conservative alias or call boundary"
+            },
+            "direct_read_witness": {
+              "B": 22648,
+              "P": "0x216d",
+              "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_R9, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_R10, 0), x86_simm(8ULL))) {",
+              "exact": true,
+              "direct_binding_read": true,
+              "kind": "direct read"
+            }
+          }
+        ]
+      },
+      {
+        "P": "0x1d41",
+        "B": 21573,
+        "snapshots": 0,
+        "signatures": 0,
+        "varying": []
+      },
+      {
+        "P": "0x20b8",
+        "B": 21984,
+        "snapshots": 0,
+        "signatures": 0,
+        "varying": []
+      }
+    ]
+  },
+  "decision": "Inspect each differing live binding and its source origin before selecting a semantics-preserving lowering change. Native stack words are not proved dead by the retained conservative source analysis.",
+  "proven_cause": {
+    "register": "X86_RBP",
+    "physical_bindings": [
+      {
+        "P": "0x1cf5",
+        "B": 22516,
+        "binding": "R8",
+        "snapshots": 2442,
+        "distinct": 4,
+        "low_byte": 1,
+        "all_distinct_values_checked": true,
+        "source_register": "X86_RBP",
+        "upper_dead_mask": "0xffffffffffffff00"
+      },
+      {
+        "P": "0x1d1f",
+        "B": 22578,
+        "binding": "R4",
+        "snapshots": 2010,
+        "distinct": 4,
+        "low_byte": 1,
+        "all_distinct_values_checked": true,
+        "source_register": "X86_RBP",
+        "upper_dead_mask": "0xffffffffffffff00"
+      }
+    ],
+    "upper_bits_dead": [
+      {
+        "P": "0x1cf5",
+        "register": "X86_RBP",
+        "dead_mask": "0xffffffffffffff00",
+        "proved": true,
+        "visited_instruction_masks": 293,
+        "blockers": []
+      },
+      {
+        "P": "0x1d1f",
+        "register": "X86_RBP",
+        "dead_mask": "0xffffffffffffff00",
+        "proved": true,
+        "visited_instruction_masks": 293,
+        "blockers": []
+      },
+      {
+        "P": "0x1d41",
+        "register": "X86_RBP",
+        "dead_mask": "0xffffffffffffff00",
+        "proved": true,
+        "visited_instruction_masks": 293,
+        "blockers": []
+      },
+      {
+        "P": "0x20b8",
+        "register": "X86_RBP",
+        "dead_mask": "0xffffffffffffff00",
+        "proved": true,
+        "visited_instruction_masks": 293,
+        "blockers": []
+      }
+    ],
+    "live_bit_controls": [
+      {
+        "P": "0x1cf5",
+        "register": "X86_RBP",
+        "dead_mask": "0xff",
+        "proved": false,
+        "visited_instruction_masks": 12,
+        "blockers": [
+          {
+            "P": "0x1d25",
+            "reason": "native read"
+          }
+        ]
+      },
+      {
+        "P": "0x1cf5",
+        "register": "X86_RBX",
+        "dead_mask": "0xffffffffffffffff",
+        "proved": false,
+        "visited_instruction_masks": 15,
+        "blockers": [
+          {
+            "P": "0x1d30",
+            "reason": "native read"
+          }
+        ]
+      }
+    ],
+    "next_transformation": "Canonicalize the native Boolean low byte at proved loop joins, using a source-CFG lifetime proof. Retain other live state."
+  }
+}

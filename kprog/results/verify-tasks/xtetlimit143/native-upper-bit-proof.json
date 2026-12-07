@@ -1,0 +1,65 @@
+{
+  "source": "unchanged P from xtetlimit141/native-analysis.json; same call boundary convention as dead_upper_byte_lanes at 0b281a7ac0",
+  "proof": [
+    {
+      "P": "0x1cf5",
+      "register": "X86_RBP",
+      "dead_mask": "0xffffffffffffff00",
+      "proved": true,
+      "visited_instruction_masks": 293,
+      "blockers": []
+    },
+    {
+      "P": "0x1d1f",
+      "register": "X86_RBP",
+      "dead_mask": "0xffffffffffffff00",
+      "proved": true,
+      "visited_instruction_masks": 293,
+      "blockers": []
+    },
+    {
+      "P": "0x1d41",
+      "register": "X86_RBP",
+      "dead_mask": "0xffffffffffffff00",
+      "proved": true,
+      "visited_instruction_masks": 293,
+      "blockers": []
+    },
+    {
+      "P": "0x20b8",
+      "register": "X86_RBP",
+      "dead_mask": "0xffffffffffffff00",
+      "proved": true,
+      "visited_instruction_masks": 293,
+      "blockers": []
+    }
+  ],
+  "live_bit_controls": [
+    {
+      "P": "0x1cf5",
+      "register": "X86_RBP",
+      "dead_mask": "0xff",
+      "proved": false,
+      "visited_instruction_masks": 12,
+      "blockers": [
+        {
+          "P": "0x1d25",
+          "reason": "native read"
+        }
+      ]
+    },
+    {
+      "P": "0x1cf5",
+      "register": "X86_RBX",
+      "dead_mask": "0xffffffffffffffff",
+      "proved": false,
+      "visited_instruction_masks": 15,
+      "blockers": [
+        {
+          "P": "0x1d30",
+          "reason": "native read"
+        }
+      ]
+    }
+  ]
+}

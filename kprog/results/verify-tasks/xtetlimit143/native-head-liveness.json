@@ -1,0 +1,79 @@
+{
+  "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+  "source": "xtetlimit141/native-analysis.json; unchanged P; every call observes all native registers",
+  "heads": [
+    {
+      "P": "0x1cf5",
+      "predecessors": [
+        "0x1e9d",
+        "0x1ea9",
+        "0x1ed5",
+        "0x1ee1",
+        "0x1f0d",
+        "0x2066",
+        "0x208f"
+      ],
+      "dead": [
+        "X86_RAX",
+        "X86_RCX",
+        "X86_RDX",
+        "X86_RSI",
+        "X86_RDI",
+        "X86_R8",
+        "X86_R9",
+        "X86_R10",
+        "X86_R11",
+        "X86_R15"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d1f",
+      "predecessors": [
+        "0x1d1c",
+        "0x1d71",
+        "0x1d7a",
+        "0x1f6c",
+        "0x1f75",
+        "0x20dd",
+        "0x2125"
+      ],
+      "dead": [
+        "X86_RAX"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d41",
+      "predecessors": [
+        "0x16ff",
+        "0x1d3b"
+      ],
+      "dead": [
+        "X86_RAX",
+        "X86_R12"
+      ],
+      "partial": {
+        "X86_RBP": "0xffffffffffffff00"
+      }
+    },
+    {
+      "P": "0x20b8",
+      "predecessors": [
+        "0x1f1e",
+        "0x20b5"
+      ],
+      "dead": [
+        "X86_RCX",
+        "X86_RDX",
+        "X86_RSI",
+        "X86_RDI",
+        "X86_R8",
+        "X86_R9",
+        "X86_R10",
+        "X86_R11"
+      ],
+      "partial": {}
+    }
+  ]
+}
