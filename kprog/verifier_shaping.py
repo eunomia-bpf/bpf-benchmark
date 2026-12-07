@@ -1429,8 +1429,8 @@ def x86_affine_ranges(text, bodies, *, isa):
     # complete low-bit value through the immediately following byte shift.
     # The original comparison and architectural byte result are unchanged.
     for body in bodies:
-        for move, maskop, cmp, branch, shift in zip(
-                body, body[1:], body[2:], body[3:], body[4:]):
+        for pos, (move, maskop, cmp, branch, shift) in enumerate(zip(
+                body, body[1:], body[2:], body[3:], body[4:])):
             if ([i.mnemonic for i in (move, maskop, cmp, branch, shift)] !=
                     ['mov', 'and', 'cmp', 'jb', 'shl'] or
                     any(i.addr in incoming for i in (maskop, cmp, branch, shift)) or
@@ -1472,6 +1472,29 @@ def x86_affine_ranges(text, bodies, *, isa):
             # High byte bits and the guarded low bits occupy disjoint lanes.
             value = (f'((X86_SIM_L_READ_REG({source[0]}) << {count}) & '
                      f'{255 ^ (full << count)}U) | ({variable} << {count})')
+            # An immediately preceding high-byte equality fixes every bit
+            # outside this low-bit lane. Reconstruct from that native fact,
+            # rather than merging a separately copied unconstrained scalar.
+            if pos >= 4:
+                highmove, highmask, highcmp, highbranch = body[pos - 4:pos]
+                if ([i.mnemonic for i in (highmove, highmask, highcmp, highbranch)] ==
+                        ['mov', 'and', 'cmp', 'jne'] and
+                        all(len(i.operands) == 2 for i in (highmove, highmask, highcmp)) and
+                        not any(i.addr in incoming for i in
+                                (highmask, highcmp, highbranch, move))):
+                    highdst = isa.reg_info(highmove.operands[0])
+                    highlane = (highdst[0], 8, 0) if highdst else None
+                    if (highdst is not None and highdst[1:] == (32, 0) and
+                            highdst[0] != source[0] and
+                            isa.reg_info(highmove.operands[1]) == source and
+                            isa.reg_info(highmask.operands[0]) == highlane and
+                            isa.reg_info(highcmp.operands[0]) == highlane and
+                            isa.is_int(highmask.operands[1]) and
+                            isa.is_int(highcmp.operands[1]) and
+                            isa.parse_int(highmask.operands[1]) == 255 ^ full):
+                        high = isa.parse_int(highcmp.operands[1])
+                        if 0 <= high <= 255 and high & full == 0:
+                            value = f'{(high << count) & 255}U | ({variable} << {count})'
             replacement = (f'\t\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({source[0]}, '
                            f'{value}, X86_WIDTH_8, 0);\n\t}}')
             # Select this native instruction, rather than another equal shift.

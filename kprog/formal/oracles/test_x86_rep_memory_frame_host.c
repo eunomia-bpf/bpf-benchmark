@@ -59,7 +59,33 @@ struct cpu_result{__u8 *source,*destination;__u64 count,flags;};
 static struct cpu_result cpu(unsigned width,unsigned count,__u8 *src,__u8 *dst,__u64 old){struct cpu_result out;out.source=src;out.destination=dst;out.count=count;
 #define CPU(OP) asm volatile("pushq %[old]; popfq; rep " OP "; pushfq; popq %[flags]" : "+S"(out.source),"+D"(out.destination),"+c"(out.count),[flags]"=&r"(out.flags):[old]"r"(old|2):"memory","cc")
  switch(width){case 1:CPU("movsb");break;case 2:CPU("movsw");break;case 4:CPU("movsl");break;default:CPU("movsq");}return out;}
-int main(void){unsigned long cases=0,overlap=0;const unsigned flags[]={0,1,2,4,8};
+/* STOS must also advance stack-tagged cells without storing arena pointers. */
+static int check_stos(void){
+ const unsigned widths[]={0,1,2,4,8};unsigned cases=0;
+ for(unsigned w=0;w<5;w++)for(unsigned count=0;count<=64;count++)for(unsigned stack=0;stack<2;stack++){
+  X86_SIM_L_DECLARE_STATE();X86_SIM_L_DECLARE_STACK();__u8 __x86_sim_abi_kind=0;
+  __x86_native_stack_base=(__u64)(long)&native_stack[BYTES];
+  __x86_rsp.ptr=(void *)(long)-(__s64)BYTES;
+  unsigned width=widths[w]?widths[w]:8;__u64 value=0x8877665544332211ULL;
+  __u8 *dest=stack?(__u8 *)(void *)__x86_stack_mem.b:destination;
+  for(unsigned i=0;i<BYTES;i++)dest[i]=native_destination[i]=byte(i,1,0);
+  void *raw=stack?(void *)(long)(640-(__s64)BYTES):dest+640;
+  unsigned tag=stack?X86_SIM_TAG_STACK:X86_SIM_TAG_SCALAR;
+  X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI,raw,tag);
+  X86_SIM_L_WRITE_REG_WIDTH(X86_RAX,value,8);X86_SIM_L_WRITE_REG_WIDTH(X86_RCX,count,8);
+  __u64 numeric=X86_SIM_L_READ_REG(X86_RDI);
+  X86_SIM_L_EXEC_REP_STOS(widths[w]);
+  for(unsigned i=0;i<count;i++)for(unsigned b=0;b<width;b++)native_destination[640+i*width+b]=value>>(8*b);
+  if((__u64)(long)X86_SIM_L_REG_VALUE(X86_RDI)!=(__u64)(long)raw+count*width ||
+     X86_SIM_L_READ_REG(X86_RDI)!=numeric+count*width || X86_SIM_L_REG_TAG(X86_RDI)!=tag ||
+     X86_SIM_L_READ_REG(X86_RCX)!=0 || memcmp(dest,native_destination,BYTES)){
+   fprintf(stderr,"REP STOS frame width=%u count=%u stack=%u\n",width,count,stack);return 1;
+  }
+  cases++;
+ }
+ printf("x86 REP STOS stack-cell and memory frame: OK (%u cases)\n",cases);return 0;
+}
+int main(void){if(check_stos())return 1;unsigned long cases=0,overlap=0;const unsigned flags[]={0,1,2,4,8};
  for(unsigned w=0;w<5;w++)for(unsigned count=0;count<=64;count++)for(unsigned profile=0;profile<8;profile++)for(unsigned seed=0;seed<4;seed++)for(unsigned fs=0;fs<64;fs++){
   unsigned width=flags[w]?flags[w]:8,si,di,so,dof;locations(profile,seed,&si,&di,&so,&dof);struct observation a,b;
   simulate(&a,1,flags[w],count,profile,seed,fs);simulate(&b,0,flags[w],count,profile,seed,fs);

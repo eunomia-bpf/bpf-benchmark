@@ -157,22 +157,26 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
     do { (HANDLED) = 0; } while (0)
 #endif
 
+/* REP advances raw register cells: stack tags retain entry-relative offsets. */
 /* REP STOS in the native ABI's clear-DF profile uses the full RCX count. */
 #define X86_SIM_L_EXEC_REP_STOS(WIDTH)                                    \
     do {                                                                 \
         __u8 __x86_stos_width = X86_SIM_L_EFFECTIVE_WIDTH(WIDTH);           \
         __u64 __x86_stos_count = X86_SIM_L_READ_REG(X86_RCX);              \
         __u64 __x86_stos_value = X86_SIM_L_READ_REG(X86_RAX);              \
+        void *__x86_stos_cell = X86_SIM_L_REG_VALUE(X86_RDI);              \
         void *__x86_stos_dst = X86_SIM_L_READ_REG_PTR(X86_RDI);            \
         __u8 __x86_stos_tag = X86_SIM_L_REG_TAG(X86_RDI);                  \
         for (__u64 __x86_stos_i = 0; __x86_stos_i < __x86_stos_count;       \
              ++__x86_stos_i)                                             \
-            X86_SIM_L_STORE_ADDR_TAGGED(                                 \
+            X86_SIM_L_STORE_ADDR_TAGGED_OFFSET(                          \
                 KPROG_PTR_ADD64_BITS(__x86_stos_dst,                       \
                     __x86_stos_i * __x86_stos_width),                     \
-                __x86_stos_width, __x86_stos_value, __x86_stos_tag);        \
+                __x86_stos_width, __x86_stos_value, __x86_stos_tag,         \
+                (__s64)(long)__x86_stos_cell +                            \
+                    __x86_stos_i * __x86_stos_width);                     \
         X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI,                              \
-            KPROG_PTR_ADD64_BITS(__x86_stos_dst,                           \
+            KPROG_PTR_ADD64_BITS(__x86_stos_cell,                          \
                 __x86_stos_count * __x86_stos_width), __x86_stos_tag);      \
         X86_SIM_L_WRITE_REG_WIDTH(X86_RCX, 0, X86_WIDTH_64);               \
     } while (0)
@@ -187,8 +191,9 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
 			__u64 __x86_l_value; \
             X86_SIM_L_LOAD_ADDR_TAGGED_INTO(__x86_l_value,        \
 				__x86_l_src_addr, (WIDTH), __x86_l_src_tag);              \
-			X86_SIM_L_STORE_ADDR_TAGGED(__x86_l_dst_addr, (WIDTH),  \
-					     __x86_l_value, __x86_l_dst_tag);              \
+			X86_SIM_L_STORE_ADDR_TAGGED_OFFSET(__x86_l_dst_addr, (WIDTH), \
+				__x86_l_value, __x86_l_dst_tag,                       \
+				(__s64)(long)__x86_l_dst_cell + __x86_l_i * (WIDTH)); \
 		}                                                         \
 	} while (0)
 
@@ -196,6 +201,8 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
 	do {                                                               \
 		const __u8 __x86_l_width = KPROG_X86_REP_MOVS_WIDTH(FLAGS);    \
 		__u64 __x86_l_count = X86_SIM_L_READ_REG(X86_RCX);                             \
+		void *__x86_l_src_cell = X86_SIM_L_REG_VALUE(X86_RSI); \
+		void *__x86_l_dst_cell = X86_SIM_L_REG_VALUE(X86_RDI); \
 		void *__x86_l_src_ptr = X86_SIM_L_READ_REG_PTR(X86_RSI); \
 		void *__x86_l_dst_ptr = X86_SIM_L_READ_REG_PTR(X86_RDI); \
 		__u8 __x86_l_src_tag = X86_SIM_L_REG_TAG(X86_RSI);       \
@@ -212,10 +219,10 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
 			X86_SIM_L_REP_MOVS_ONE(__x86_l_width, __x86_l_i); \
         } \
 		X86_SIM_L_WRITE_REG_PTR_TAG(X86_RSI,                     \
-			KPROG_PTR_ADD64_BITS(__x86_l_src_ptr, __x86_l_count * __x86_l_width),\
+			KPROG_PTR_ADD64_BITS(__x86_l_src_cell, __x86_l_count * __x86_l_width),\
 			__x86_l_src_tag);                                \
 		X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI,                     \
-			KPROG_PTR_ADD64_BITS(__x86_l_dst_ptr, __x86_l_count * __x86_l_width),\
+			KPROG_PTR_ADD64_BITS(__x86_l_dst_cell, __x86_l_count * __x86_l_width),\
 			__x86_l_dst_tag);                                \
 		X86_SIM_L_WRITE_REG_WIDTH(X86_RCX, 0,                     \
 			KPROG_X86_REP_MOVS_COUNT_WIDTH);                         \
