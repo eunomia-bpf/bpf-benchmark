@@ -1,0 +1,62 @@
+{
+  "guard_cases": [
+    {
+      "name": "low-byte read",
+      "selected": true
+    },
+    {
+      "name": "wide read",
+      "selected": false
+    },
+    {
+      "name": "one branch observes upper bits",
+      "selected": false
+    },
+    {
+      "name": "all branches overwrite",
+      "selected": true
+    },
+    {
+      "name": "unknown instruction",
+      "selected": false
+    },
+    {
+      "name": "missing successor",
+      "selected": false
+    },
+    {
+      "name": "outer return reads RAX",
+      "selected": false
+    },
+    {
+      "name": "helper may observe argument",
+      "selected": false
+    },
+    {
+      "name": "overwritten before helper",
+      "selected": true
+    },
+    {
+      "name": "partial overwrite leaves upper bits",
+      "selected": false
+    },
+    {
+      "name": "backedge reaches wide read",
+      "selected": false
+    },
+    {
+      "name": "32-bit overwrite kills upper lanes",
+      "selected": true
+    },
+    {
+      "name": "stack pointer excluded",
+      "selected": false
+    },
+    {
+      "name": "high-byte destination excluded",
+      "selected": false
+    }
+  ],
+  "representation_cases": 2048,
+  "exhaustive_cfg_cases": 500
+}
