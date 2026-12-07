@@ -1,0 +1,17 @@
+#!/usr/bin/python3
+import os,sys,time,json,subprocess
+from pathlib import Path
+root=Path(os.environ['OPT_PROFILE_DIR']);root.mkdir(parents=True,exist_ok=True)
+pid=os.getpid();base=root/str(pid);start=time.monotonic()
+state=dict(pid=pid,command=sys.argv[1:],started=time.time(),state='running')
+base.with_suffix('.json').write_text(json.dumps(state))
+with base.with_suffix('.log').open('w') as log:
+ p=subprocess.Popen(['/usr/bin/opt-18','-debug-pass-manager',*sys.argv[1:]],stdin=subprocess.DEVNULL,stderr=subprocess.PIPE,text=True)
+ for line in p.stderr:
+  log.write('%.6f '%(time.monotonic()-start)+line);log.flush()
+ rc=p.wait()
+state.update(state='complete',returncode=rc,seconds=time.monotonic()-start)
+base.with_suffix('.json').write_text(json.dumps(state))
+if rc:
+ for line in base.with_suffix('.log').read_text().splitlines()[-15:]:print(line,file=sys.stderr)
+sys.exit(rc)
