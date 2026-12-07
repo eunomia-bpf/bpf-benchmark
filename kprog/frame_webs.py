@@ -132,7 +132,7 @@ def pack_frame_webs(document):
                 rematerialized += 1
                 continue
             values = private_tag_values(blocks, parents, slot, group)
-            if values and len(values) > 1:
+            if (values and len(values) > 1) or private_word_sources_zero_extended(blocks, parents, group):
                 for n, i, st, off, width in group:
                     line = blocks[n]['lines'][i].split(' :: ', 1)[0]
                     line = re.sub(r'\$w(\d+)', r'$r\1', line)
@@ -141,7 +141,7 @@ def pack_frame_webs(document):
                                   f'%stack.{slot}, 0', line)
                     blocks[n]['lines'][i] = line
                 group = [(n, i, st, 0, 8) for n, i, st, _, _ in group]
-                widened.append(dict(slot=slot, values=sorted(values)))
+                widened.append(dict(slot=slot, values=sorted(values) if values else None))
             kept_groups += 1
             low = min(v[3] for v in group)
             high = max(v[3] + v[4] for v in group)
@@ -499,3 +499,53 @@ def private_tag_values(blocks, parents, slot, group):
                 return None
             pending.extend((p, len(blocks[p]['lines']), reg) for p in parents[n])
     return constants
+
+
+def private_word_sources_zero_extended(blocks, parents, group):
+    """Prove the high word of every source of a private word web is zero."""
+    if not group or any(width != 4 or off != group[0][3] or
+                        'volatile' in blocks[n]['lines'][i]
+                        for n, i, st, off, width in group):
+        return False
+    pending = []
+    for n, i, st, _, _ in group:
+        if st:
+            source = re.search(r'STW32 (?:killed )?(\$w\d+)', blocks[n]['lines'][i])
+            if source is None:
+                return False
+            pending.append((n, i, source[1]))
+    if not pending:
+        return False
+    seen = set()
+    while pending:
+        n, end, reg = state = pending.pop()
+        if state in seen:
+            continue
+        seen.add(state)
+        for i in range(end - 1, -1, -1):
+            code = blocks[n]['lines'][i].split(' :: ', 1)[0]
+            lhs = re.search(r'(\$[rw]\d+) = (.*)', code)
+            defs = re.findall(r'(?:implicit-def (?:dead )?|def )(\$[rw]\d+)', code)
+            if lhs:
+                defs.append(lhs[1])
+            if not any(d[2:] == reg[2:] for d in defs):
+                continue
+            # Real BPF ALU32 and load32 definitions clear the high 32 bits.
+            # COPY is a machine pseudo and does not by itself establish this.
+            op = lhs[2].split(', debug-location', 1)[0] if lhs else ''
+            if lhs and lhs[1].startswith('$w') and not op.startswith(('COPY ', 'IMPLICIT_DEF', 'INLINEASM', 'PHI ')):
+                break
+            move = re.fullmatch(
+                r'(?:MOV_rr|COPY) (?:killed )?(\$[rw]\d+)'
+                r'(?:, implicit (?:killed )?\$[rw]\d+)*', op)
+            immediate = re.fullmatch(r'(?:MOV_ri|LD_imm64) (\d+)', op)
+            if move:
+                pending.append((n, i, move[1]))
+            elif not immediate or int(immediate[1]) > 0xffffffff:
+                return False
+            break
+        else:
+            if not parents[n] or n == next(iter(blocks)):
+                return False
+            pending.extend((p, len(blocks[p]['lines']), reg) for p in parents[n])
+    return True
