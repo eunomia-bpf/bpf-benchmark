@@ -1,0 +1,135 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+  "source": "21a1e8c097a2911f352a5c0c1557ee7eb9659f48",
+  "restored_source": "5589ca90ff",
+  "generated_ir_sha256": "82813591016d5155d321850fd5b2216c1cbba08c9ea1925ebdef2e1352fd4036",
+  "generation_rc": 0,
+  "entry_frame": 520,
+  "helper_frame": 24,
+  "rounded_chain": 576,
+  "entry_resident_bytes": 358,
+  "named_resident_bytes": 326,
+  "named_lifetime_peak": {
+    "block": "do.body1215723",
+    "instruction": 142042,
+    "bytes": 310,
+    "objects": [
+      ".sroa.13",
+      ".sroa.4657",
+      ".sroa.8388",
+      ".sroa.11300",
+      ".sroa.11716",
+      ".sroa.13205",
+      ".sroa.13973",
+      ".sroa.14930",
+      "__a64_x19.sroa.0",
+      "__a64_x24.sroa.0",
+      "__a64_stack_pointer_0",
+      "__a64_stack_pointer_1",
+      "__a64_stack_pointer_2",
+      "__a64_stack_pointer_3",
+      "__a64_stack_pointer_4",
+      "__a64_stack_pointer_5",
+      "__a64_stack_pointer_6",
+      "__a64_stack_pointer_7",
+      "__a64_stack_pointer_8",
+      "__a64_stack_pointer_9",
+      "__a64_stack_pointer_10",
+      "__a64_stack_pointer_11",
+      "__a64_stack_pointer_12",
+      "__a64_stack_pointer_13",
+      "__a64_stack_pointer_14",
+      "__a64_stack_payload.sroa.0",
+      "__a64_stack_tag",
+      ".sroa.15515",
+      ".sroa.18825",
+      ".sroa.21813",
+      ".sroa.22212",
+      ".sroa.23235",
+      ".sroa.23972",
+      ".sroa.31631",
+      "__a64_x19_tag",
+      "__a64_x23_tag",
+      "__a64_x24_tag",
+      "__a64_x25_tag",
+      "__a64_x27_tag",
+      "__a64_x28_tag",
+      "__a64_x29_tag"
+    ]
+  },
+  "disjoint_resident_pairs": [
+    [
+      "__a64_stack_pointer_1",
+      "__a64_memory_value3591907.i"
+    ],
+    [
+      "__a64_stack_pointer_1",
+      "___it3591115.i"
+    ],
+    [
+      "__a64_stack_pointer_2",
+      "__a64_memory_value3591907.i"
+    ],
+    [
+      "__a64_stack_pointer_2",
+      "___it3591115.i"
+    ],
+    [
+      "__a64_stack_pointer_10",
+      "__a64_memory_value3591907.i"
+    ],
+    [
+      "__a64_stack_pointer_10",
+      "___it3591115.i"
+    ],
+    [
+      "__a64_stack_pointer_12",
+      "__a64_memory_value3591907.i"
+    ],
+    [
+      "__a64_stack_pointer_12",
+      "___it3591115.i"
+    ]
+  ],
+  "maximum_storage_saving_from_pairs": 16,
+  "policy_diagnostics": {
+    "default": [
+      520,
+      24
+    ],
+    "marker_first_use_disabled": [
+      520,
+      24
+    ],
+    "escaped_alloca_protection_disabled": [
+      520,
+      24
+    ]
+  },
+  "machine_lifetime_markers_before_stack_coloring": {
+    "entry_start": 11511,
+    "entry_end": 13486,
+    "helper_start": 0,
+    "helper_end": 0
+  },
+  "bsame_comparisons": 0,
+  "claims": 0,
+  "loads": 0,
+  "new_verdicts": 0,
+  "production_landed": false,
+  "candidate": {
+    "commit": "d86a0200ffaa82fa488a10883485df1c57733cfb",
+    "closed_objects_before": 117,
+    "closed_objects_after": 118,
+    "entry_frame": 520,
+    "helper_frame": 24,
+    "rounded_chain": 576,
+    "all_closed_objects_content_live_in_peak": 342,
+    "targeted_semantic_fixtures": 12,
+    "pipeline_pid": 978603,
+    "full_tests_status": "passed",
+    "source_generation_status": "pending",
+    "full_fixture_groups": 107,
+    "generation_child_pid": 981594
+  }
+}
