@@ -1,0 +1,41 @@
+{
+  "source": "0a0ee1c601c60eab8473a87a2455279bfa38a7cd",
+  "first_refusal_B": 444593,
+  "source_rows": [
+    {
+      "B": 444590,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe118/kprog/x86/verifier_shaping.h",
+      "text": "        *(volatile __u8 *)((__u8 *)destination + index) = value;",
+      "line": 88
+    },
+    {
+      "B": 444592,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe118/kprog/x86/verifier_shaping.h",
+      "text": "        *(volatile __u8 *)((__u8 *)destination + index) = value;",
+      "line": 88
+    },
+    {
+      "B": 444593,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe118/kprog/x86/verifier_shaping.h",
+      "text": "        *(volatile __u8 *)((__u8 *)destination + index) = value;",
+      "line": 88
+    },
+    {
+      "B": 444595,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe118/kprog/x86/verifier_shaping.h",
+      "text": "        if (!value) {",
+      "line": 89
+    }
+  ],
+  "state_window": [
+    "mark_precise: frame0: regs=r3 stack= before 444560: (bc) w3 = w3",
+    "mark_precise: frame0: regs=r3 stack= before 444559: (79) r3 = *(u64 *)(r10 -416)",
+    "mark_precise: frame0: regs= stack=-416 before 444557: (16) if w3 == 0x0 goto pc+1",
+    "mark_precise: frame0: parent state regs= stack=:  R0=scalar() R1=0 R2=P1 R3=P0 R4=0 R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=0 R7=0 R8=scalar(id=1103,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R9=P1 R10=fp0 fp-8=mmmmmmmscalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-16=P9 fp-24=P0x9999991699000000 fp-32=P0x94009606906969 fp-40=0 fp-48=map_value(map=event_data_map,ks=4,vs=32536,off=136) fp-56=Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-64=map_value(map=event_data_map,ks=4,vs=32536) fp-72=scalar() fp-80=map_value(map=event_data_map,ks=4,vs=32536) fp-88=map_value(map=config_map,ks=4,vs=272) fp-96=P0 fp-104=0 fp-112=0 fp-120=scalar() fp-128=0 fp-136=scalar(smin=umin=1,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) fp-144=scalar() fp-152=map_value(map=task_info_map,ks=4,vs=200) fp-160=ctx() fp-168=scalar() fp-176=scalar() fp-184=scalar() fp-192=scalar() fp-200=scalar() fp-208=scalar() fp-216=scalar() fp-224=???????scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf)) fp-232=mm?????? fp-240=scalar(smin=0,smax=umax=0xffffffff,smin32=-1,smax32=4094,var_off=(0x0; 0xffffffff)) fp-248=Pscalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-264=ctx() fp-272=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-280=0 fp-288=Pscalar() fp-296=map_value(map=bufs,ks=4,vs=32768) fp-304=P0 fp-312=scalar() fp-320=map_value(map=event_data_map,ks=4,vs=32536) fp-328=P6 fp-336=Pscalar(id=1103,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-344=0 fp-352=0 fp-360=P0 fp-368=scalar(id=1089,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-376=0 fp-384=0 fp-392=scalar(id=1089,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-400=scalar(id=1096,umin=1) fp-408=0 fp-416=Pscalar(smin=0,smax=umax=0xffffffff,smin32=-1,smax32=4094,var_off=(0x0; 0xffffffff)) fp-424=scalar(id=1096,umin=1) fp-432=P0 fp-440=6 fp-448=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-456=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) fp-464=0 fp-472=scalar(id=1096,umin=1) fp-480=0 fp-488=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+    "444592: R1=map_value(map=bufs,ks=4,vs=32768,smin=0,smax=umax=0x100003ffd,var_off=(0x0; 0x1ffffffff)) R8=scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) refs=1233",
+    "444592: (71) r2 = *(u8 *)(r10 -224)   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R10=fp0 fp-224=???????m refs=1233",
+    "444593: (73) *(u8 *)(r1 +0) = r2",
+    "R1 unbounded memory access, make sure to bounds check any such access",
+    "verification time 1482656 usec"
+  ]
+}

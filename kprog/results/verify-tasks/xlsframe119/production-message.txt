@@ -1,0 +1,7 @@
+Preserve the positive interval of serialized native copy requests
+
+Store the proven nonzero request minus one in the existing byte pair and restore its bias before publishing native aliases. This preserves each native value while keeping the reconstructed request positive before count subtraction. Continue the saved bounded-copy representation changes.
+
+Follows kprog/docs/design.md: the specialized interpreter faithfully represents P and the stock checker performs its ordinary safety analysis. No post-verification transformation is added.
+
+Validation: 15 fixed-stack and byte/word-copy tests pass, including all 4095 target requests and all 65535 nonzero two-byte requests.
