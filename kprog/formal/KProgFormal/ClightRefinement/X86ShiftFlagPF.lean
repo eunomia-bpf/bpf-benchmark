@@ -176,14 +176,14 @@ theorem internal (ge : CC.CGenv)
 
 
 private def choice : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_94 with
     | .Ssequence first _ => first | _ => .Sskip))
 private def gate : CC.Expr := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_94 with
     | .Ssequence _ (.Sifthenelse test _ _) => test | _ => .Econst_int (0#32) CC.tint))
 
 /-- The real short-circuit selector and byte writer retain their original source identity. -/
-theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 =
+theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_94 =
     .Ssequence choice (.Sifthenelse gate writer .Sskip) := rfl
 
 def selectedTemps (le : CC.TempEnv) : CC.TempEnv :=
@@ -196,7 +196,7 @@ theorem select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.Te
     (count : le.get X86_program_profile_bpf.___x86_sh_count = some (.Vint code))
     (alu : le.get X86_program_profile_bpf.___x86_sh_alu = some (.Vint (5#32))) :
     InternalRun ge 10
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 k e le m)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_94 k e le m)
       (.State function writer k e (selectedTemps le) m) := by
   have different : code ≠ (0#32) := nonzero
   rw [source]
@@ -256,7 +256,7 @@ theorem positive_internal (ge : CC.CGenv)
     (count : le.get X86_program_profile_bpf.___x86_sh_count = some (.Vint code))
     (alu : le.get X86_program_profile_bpf.___x86_sh_alu = some (.Vint (5#32))) :
     InternalRun ge 14
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 k e le m)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_94 k e le m)
       (.State function .Sskip k e (afterTemps (selectedTemps le) pfBlock offset) after) := by
   have selected := select ge function e le k m code nonzero count alu
   have keptBinding : (selectedTemps le).get X86_program_profile_bpf.___x86_bind =
@@ -287,7 +287,7 @@ theorem positive_returns (ge : CC.CGenv)
     (count : le.get X86_program_profile_bpf.___x86_sh_count = some (.Vint code))
     (alu : le.get X86_program_profile_bpf.___x86_sh_alu = some (.Vint (5#32))) :
     CC.Star (CC.Step2 ge)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 k e le m) CC.E0
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_94 k e le m) CC.E0
       (.State function .Sskip k e (afterTemps (selectedTemps le) pfBlock offset) after) :=
   (positive_internal ge bindingsLayout valueLayout function e le k m after bindingBlock
     pfBlock offset value binding result pointer stored code nonzero count alu).sound
@@ -297,7 +297,7 @@ theorem positive_returns (ge : CC.CGenv)
 theorem resume_parity (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) :
     InternalRun ge 3 (.State function .Sskip (X86ShiftFlagZF.continuation k) e le m)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 k e le m) := by
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_94 k e le m) := by
   apply internalRun_of_steps
   all_goals
     simp only [steps, InternalPath, InternalState, X86ShiftFlagZF.continuation,
