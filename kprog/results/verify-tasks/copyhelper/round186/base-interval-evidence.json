@@ -1,0 +1,52 @@
+{
+  "candidate_restored": "20b6d4e62f",
+  "native_origin": {
+    "map_lookup": "P0xab3",
+    "nonnull": "P0xab8/P0xabb",
+    "base_copy": "P0xac1 r13=rax",
+    "base_store": "P0xc0c [rsp+0x40]=r13",
+    "initial_cursor_store": "P0xc2c [rsp+0x60]=r15",
+    "remaining_initializer": "P0xc35 [rsp+0x68]=eax",
+    "cursor_reload": "P0x10b0",
+    "qword_read": "P0x1138"
+  },
+  "source_intervals": {
+    "original_base_offset_from_lookup": [
+      0,
+      0
+    ],
+    "remaining": [
+      0,
+      4096
+    ],
+    "bulk_start_relative_to_base": [
+      0,
+      4088
+    ],
+    "bulk_bytes_relative_to_base": [
+      0,
+      4095
+    ]
+  },
+  "proof": {
+    "initializer": {
+      "remaining_store": 3125,
+      "cursor_slot": -200,
+      "base_slot": -232,
+      "bound": 4096,
+      "values": [
+        4086,
+        4096
+      ],
+      "affine_states": 47,
+      "definition_states": 12
+    },
+    "flow_states": 517,
+    "base_alias_region": [
+      -232,
+      8
+    ],
+    "alias_write_records": 50
+  },
+  "transformation": "Retain unchanged base at the dominating initializer; preserve cursor operations and original native loads. No offset masking or runtime check added."
+}
