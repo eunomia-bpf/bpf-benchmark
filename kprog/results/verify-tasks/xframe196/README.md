@@ -6,4 +6,4 @@ Candidate e36255f5b7 keeps saved pointer tags and saved scalars in separate assi
 
 Named counts remain Tetragon 0/33 and Tracee 0/19. The candidate generation and conditional first-load pipeline runs under /workspaces/kprog-raw/xframe196, PID 1664565, generation PID 1664567. It compares against the ccfbedf228 object, keeps identical verdicts, records chains above 512 without loading, and follows indexed claims for a changed B. Generation alone has the 6 GiB limit. Expected finish is around 15:05Z on 2026-12-07.
 
-The completed xframe195 worktree was saved/dropped through wt.sh; its raw logs remain. Completed predecessor compiler scratch was removed. The xframe196 worktree stays for the running pipeline, with TTL 17:44Z. result.md names the exact continuation.
+The completed xframe195 worktree was saved/dropped through wt.sh; its raw logs remain. Completed predecessor compiler scratch was removed. The xframe196 worktree stays for the running pipeline, with TTL 17:43:35Z. result.md names the exact continuation.
