@@ -1,0 +1,51 @@
+{
+  "task": "formal268",
+  "recorded_at": "2026-12-07T12:38:07.820901+00:00",
+  "receipt_source_commit": "9156a461968bd7e0f85c6b6fc6773bf8e6acc70c",
+  "check_run": {
+    "stage": "check",
+    "pid": 1527410,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "7f82f2fbfac6b81592c380bdb5abf12767053a45",
+    "started": "2026-12-07T12:25:40.043117+00:00",
+    "exit_code": 2,
+    "finished": "2026-12-07T12:27:07.886240+00:00"
+  },
+  "required_ancestor": "32ce72cb86c40d126df963d2e3e0f914ca675517",
+  "required_ancestor_in_check_source": true,
+  "raw_log": "/workspaces/kprog-raw/formal267/check-build.log",
+  "retained_log": "kprog/results/verify-tasks/formal268/check-build.log.gz",
+  "raw_log_sha256": "8af628774d5eab36960f4bfc5c910e677ea8a396412b13aa160bff4b2718c017",
+  "first_failure": {
+    "phase": "Clight source export during lake build",
+    "target": "KProgFormal/Clight/X86ContextSkb.lean",
+    "rule_file": "kprog/formal/Makefile",
+    "rule_line": 405,
+    "source_file": "kprog/x86/x86_sim_inline.h",
+    "line": 512,
+    "column": 5488,
+    "source_construct": "X86_SIM_L_FAMILIES(X86_SIM_INLINE_FAMILY)",
+    "diagnostic": "syntax error after '(' and before '{'. Ill-formed expression.",
+    "log_first_failure_line": 271,
+    "generated_input": "kprog/formal/build/x86_context_skb.bpf.c",
+    "lean_obligation": "not reached for the failing export"
+  },
+  "tag_change_scope": "VerifierLoopShaping.h:155-157 is guarded by __bpf__ or __BPF__; the recorded failing export command has no BPF-target define. The recorded failure is a parser diagnostic, not a tag-related Lean obligation.",
+  "application_sources_compared": 571,
+  "application_source_hash_differences": [],
+  "scoped_witnesses_compared": 6,
+  "scoped_witness_hash_differences": [],
+  "production_lines_changed": 0,
+  "proof_lines_changed": 0,
+  "new_generations": 0,
+  "new_loads": 0,
+  "new_check_runs": 0,
+  "running_jobs": [],
+  "blockers": [
+    "kprog/x86/x86_sim_inline.h:512:5488 Clight parser failure"
+  ],
+  "next_step": "Inspect the X86_SIM_L_FAMILIES expansion reported at x86_sim_inline.h:512:5488 in the X86ContextSkb Clight export. If a formal C adapter is needed, preserve production semantics and every theorem name, build that export and its dependents with at most two Lean jobs on CPUs 16-19, commit the proof-only group, and launch one new make check. Keep the landed MAP_VALUE/RODATA macro unchanged."
+}
