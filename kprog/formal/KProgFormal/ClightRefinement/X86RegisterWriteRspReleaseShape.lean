@@ -47,7 +47,7 @@ theorem enter_wrapper (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
       (.State function wrapperBody (.Kloop1 wrapperBody .Sbreak (.Kseq frame k)) e le memory) := by
   rw [source]
   apply internalRun_of_steps
-  all_goals simp only [steps, InternalPath, InternalState, CC.doStep, true_and]
+  all_goals simp only [steps, InternalPath, InternalState, CC.doStep, CC.Eapp, CC.E0, List.nil_append, true_and]
 
 private structure Parts where
   initial : CC.Stmt
