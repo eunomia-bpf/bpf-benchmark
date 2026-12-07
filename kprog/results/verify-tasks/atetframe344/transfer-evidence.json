@@ -1,0 +1,36 @@
+{
+  "request": "post-BZEDvA",
+  "candidate_source": "38d9aa56e153c2cefb166d5474210499176a434e",
+  "prior_archive": "/workspaces/kprog-raw/atetframe342/atetframe342-001-input.tar.gz",
+  "prepared_archive": "/workspaces/kprog-raw/atetframe344/atetframe344-001-input.tar.gz",
+  "prepared_archive_sha256": "c6123e1164e64e4ee3465a64bf2b959d65a662d5093539167a31d1d0d8e13d05",
+  "prior_artifact_paths": {
+    "native_object": "/var/tmp/kprog-tmp/atetframe340/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/generated/request.native.o",
+    "native_proof_object": "/workspaces/kprog-raw/atetframe340/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.proof.o",
+    "simulator_object": "/workspaces/kprog-raw/atetframe340/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o"
+  },
+  "prepared_artifact_paths": {
+    "native_object": {
+      "path": "/workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-BZEDvA/generated/request.native.o",
+      "shipped": true
+    },
+    "native_proof_object": {
+      "path": "/workspaces/kprog-raw/atetframe344/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.proof.o",
+      "shipped": true
+    },
+    "simulator_object": {
+      "path": "/workspaces/kprog-raw/atetframe344/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+      "shipped": true
+    }
+  },
+  "bytecode_sha256": "398aaad00b736d47a77ba9b27e04010a48375e87bbae326ca79d60ec8e4ce79d",
+  "bytecode_changed": false,
+  "new_claims": 0,
+  "new_loads": 0,
+  "checker_verdict": null,
+  "first_refusal_instruction": null,
+  "processed": null,
+  "jump_count": null,
+  "cause": "Archive objects were staged under atetframe342, while artifact paths referenced atetframe340.",
+  "next": "Use the prepared archive in a fresh Spark output directory with prefix kprog-raw/atetframe344 and phase atetframe344-001; check the shared verdict index before the first actual checker load."
+}
