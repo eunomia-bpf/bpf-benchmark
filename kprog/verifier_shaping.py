@@ -4387,6 +4387,7 @@ class Arm64RangeProvenance:
         contexts = {"ARM64_X0"} if contexts is None else set(contexts)
         values = {}
         comparison = None
+        comparison_flipped = False
         guard = None
         success = None
         data_register = None
@@ -4409,15 +4410,23 @@ class Arm64RangeProvenance:
                         return None
                     index = by_addr[self.isa.branch_target(args[0])]
                     continue
-            if guard is None and op in {"b.cs", "b.hs", "b.cc", "b.lo", "b.hi", "b.ne"}:
+            if guard is None and op in {"b.cs", "b.hs", "b.cc", "b.lo", "b.hi", "b.ls", "b.ne"}:
                 if comparison is None or (not joined and self.isa.branch_target(args[0]) <= insn.addr):
                     return None
-                if op in {"b.hi", "b.ne"} and (data_register is None or not isinstance(comparison, int)):
-                    return None
+                if comparison_flipped:
+                    if op not in {"b.hi", "b.ls"}:
+                        return None
+                else:
+                    if op == "b.ls":
+                        return None
+                    if op == "b.ne" and (data_register is None or not isinstance(comparison, int)):
+                        return None
+                    if op == "b.hi" and not isinstance(comparison, int):
+                        return None
                 if isinstance(comparison, str) and (index < 2 or insns[index - 2].mnemonic != "cmp"):
                     return None
-                at_least = op in {"b.cs", "b.hs", "b.hi"}
-                if op == "b.hi":
+                at_least = (op == "b.ls") if comparison_flipped else (op in {"b.cs", "b.hs", "b.hi"})
+                if op == "b.hi" and not comparison_flipped:
                     comparison += 1
                 if data_register is not None:
                     if index < 2 or insns[index - 2].mnemonic != "cmp":
@@ -4473,10 +4482,16 @@ class Arm64RangeProvenance:
                   values.get(args[1]) == "len" and values.get(args[2]) == "data_len"):
                 result = ("headlen",)
             elif op == "cmp":
-                comparison = (self.isa.parse_imm(args[1]) if len(args) == 2 and
-                              values.get(args[0]) == "headlen" and args[1].startswith("#") else
-                              f"(__u32)ARM64_SIM_L_READ_REG({self.isa.reg_const(args[1])})" if
-                              len(args) == 2 and values.get(args[0]) == "headlen" and args[1].startswith("w") else None)
+                comparison_flipped = False
+                if len(args) == 2 and values.get(args[0]) == "headlen" and args[1].startswith("#"):
+                    comparison = self.isa.parse_imm(args[1])
+                elif len(args) == 2 and values.get(args[0]) == "headlen" and args[1].startswith("w"):
+                    comparison = f"(__u32)ARM64_SIM_L_READ_REG({self.isa.reg_const(args[1])})"
+                elif len(args) == 2 and values.get(args[1]) == "headlen" and args[0].startswith("w"):
+                    comparison = f"(__u32)ARM64_SIM_L_READ_REG({self.isa.reg_const(args[0])})"
+                    comparison_flipped = True
+                else:
+                    comparison = None
                 if isinstance(comparison, int) and not 0 < comparison < 2**32:
                     return None
             copied_context = (op == "mov" and len(args) == 2 and
@@ -4666,7 +4681,8 @@ class Arm64RangeProvenance:
                 following_branch = by_addr.get(following.get(branch.addr))
                 # HI falls through with headlen <= N. The following NE leaves
                 # exactly N bytes on its fallthrough, using the same NZCV flags.
-                if (guard[0] == guard[3] and branch.mnemonic == "b.hi" and
+                if (guard[0] == guard[3] and guard[2] and isinstance(guard[1], int) and
+                        branch.mnemonic == "b.hi" and
                         following_branch is not None and following_branch.mnemonic == "b.ne" and
                         not incoming.get(following_branch.addr)):
                     candidates.append((following_branch.addr, guard[1] - 1, False,
