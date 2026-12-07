@@ -1,0 +1,18 @@
+X86_RAX join1490 True join13b7 False total 65
+X86_RBX join1490 True join13b7 False total 52
+X86_RCX join1490 True join13b7 True total 84
+X86_RDX join1490 True join13b7 True total 164
+X86_RSI join1490 True join13b7 False total 120
+X86_RDI join1490 True join13b7 True total 118
+X86_R8 join1490 False join13b7 False total 30
+X86_R9 join1490 False join13b7 False total 30
+X86_R10 join1490 False join13b7 False total 27
+X86_R11 join1490 False join13b7 False total 27
+X86_R12 join1490 False join13b7 False total 21
+X86_R13 join1490 True join13b7 False total 25
+X86_R14 join1490 False join13b7 False total 29
+X86_R15 join1490 True join13b7 False total 24
+5186 mov ('edx', 'esi') None None NativeEffects(reads=(('X86_RSI', 4294967295),), writes=(('X86_RDX', 18446744073709551615),), flags_read=0, flags_written=0)
+5264 mov ('DWORD PTR [rsp+0x4]', 'r12d') None None NativeEffects(reads=(('X86_R12', 4294967295), ('X86_RSP', 18446744073709551615)), writes=(), flags_read=0, flags_written=0)
+5459 call ('3147 <filter_file_type+0xbc9>',) bpf_map_lookup_elem None NativeEffects(reads=(('X86_RSP', 18446744073709551615),), writes=(('X86_RSP', 18446744073709551615),), flags_read=0, flags_written=0)
+5475 call ('3157 <filter_file_type+0xbd9>',) bpf_map_lookup_elem None NativeEffects(reads=(('X86_RSP', 18446744073709551615),), writes=(('X86_RSP', 18446744073709551615),), flags_read=0, flags_written=0)

@@ -1,0 +1,26 @@
+[
+  {
+    "P": "0x1490",
+    "lines": [
+      "x86_l_1490:",
+      "\tX86_SIM_L_WRITE_REG_PTR(X86_R15, (void *)0);",
+      "\tX86_SIM_L_WRITE_REG_PTR(X86_RDX, (void *)0);",
+      "\tX86_SIM_L_WRITE_REG_PTR(X86_RSI, (void *)0);",
+      "\tX86_SIM_L_WRITE_REG_PTR(X86_RDI, (void *)0);",
+      "\t/* 0x1490: mov    DWORD PTR [rsp+0x4],r12d; fixed allocated stack bytes */",
+      "\tif (X86_SIM_L_STACK_SP() == -184LL) {"
+    ]
+  },
+  {
+    "P": "0x13b7",
+    "lines": [
+      "x86_l_13b7:",
+      "\tX86_SIM_L_WRITE_REG_PTR(X86_RDX, (void *)0);",
+      "\tX86_SIM_L_WRITE_REG_PTR(X86_RDI, (void *)0);",
+      "\t/* 0x13b7: sub    r15d,esi */",
+      "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R15, X86_RSI, X86_WIDTH_32, X86_ALU_SUB, 0);",
+      "x86_l_13ba:",
+      "\t/* 0x13ba: jle    1490 <filter_char_buf_equal+0x2ff> */"
+    ]
+  }
+]
