@@ -1,0 +1,155 @@
+{
+  "candidate_commit": "95ecd560cd5a239df8a0423c3b1245ab7e696f11",
+  "proof_object": "/workspaces/kprog-raw/xtetlimit176/gen/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/trusted_x86.proof.o",
+  "proof_sha256": "25010daa39f5700e68cb87d651ddf9d261be33e82f0b63cc4403ec98bcd940f5",
+  "coefficient_order": [
+    "base",
+    "prior_remaining",
+    "decrement",
+    "constant"
+  ],
+  "arithmetic": "modulo 2^64",
+  "summaries": [
+    {
+      "region": "inline",
+      "input": {
+        "X86_R15": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "X86_RBP": [
+          0,
+          1,
+          18446744073709551615,
+          0
+        ]
+      },
+      "stores": [
+        {
+          "pc": "0xa40",
+          "instruction": "mov    QWORD PTR [rsp+0x70],r15",
+          "reached": true,
+          "expression": [
+            1,
+            1,
+            18446744073709551615,
+            0
+          ],
+          "equals_base_plus_remaining_minus_decrement": true
+        },
+        {
+          "pc": "0xa57",
+          "instruction": "mov    QWORD PTR [rsp+0x70],r15",
+          "reached": true,
+          "expression": [
+            1,
+            1,
+            18446744073709551615,
+            0
+          ],
+          "equals_base_plus_remaining_minus_decrement": true
+        },
+        {
+          "pc": "0xa72",
+          "instruction": "mov    QWORD PTR [rsp+0x70],r15",
+          "reached": true,
+          "expression": [
+            1,
+            1,
+            18446744073709551615,
+            0
+          ],
+          "equals_base_plus_remaining_minus_decrement": true
+        },
+        {
+          "pc": "0xab1",
+          "instruction": "mov    QWORD PTR [rsp+0x70],r15",
+          "reached": true,
+          "expression": [
+            1,
+            1,
+            18446744073709551615,
+            0
+          ],
+          "equals_base_plus_remaining_minus_decrement": true
+        }
+      ],
+      "opaque_helper_calls": [
+        "bpf_probe_read_user",
+        "memset"
+      ],
+      "exits_before_publication": [],
+      "native_instruction_states": 57
+    },
+    {
+      "region": "callback",
+      "input": {
+        "X86_RDI": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "X86_R8": [
+          0,
+          1,
+          18446744073709551615,
+          0
+        ]
+      },
+      "stores": [
+        {
+          "pc": "0x2bb9",
+          "instruction": "mov    QWORD PTR [rbx+0x30],r12",
+          "reached": true,
+          "expression": [
+            1,
+            1,
+            18446744073709551615,
+            0
+          ],
+          "equals_base_plus_remaining_minus_decrement": true
+        },
+        {
+          "pc": "0x2c02",
+          "instruction": "mov    QWORD PTR [rbx+0x30],r12",
+          "reached": true,
+          "expression": [
+            1,
+            1,
+            18446744073709551615,
+            0
+          ],
+          "equals_base_plus_remaining_minus_decrement": true
+        },
+        {
+          "pc": "0x2c4d",
+          "instruction": "mov    QWORD PTR [rbx+0x30],r12",
+          "reached": true,
+          "expression": [
+            1,
+            1,
+            18446744073709551615,
+            0
+          ],
+          "equals_base_plus_remaining_minus_decrement": true
+        }
+      ],
+      "opaque_helper_calls": [
+        "bpf_probe_read_user",
+        "memset"
+      ],
+      "exits_before_publication": [],
+      "native_instruction_states": 54
+    }
+  ],
+  "remaining_obligations": [
+    "establish initial cursor/count relation",
+    "prove bounded scalar count subtraction and guard exits",
+    "compose callback stack aliases and helper memory effects",
+    "retain path qualification through the positive output arm"
+  ],
+  "new_checker_verdict": false
+}

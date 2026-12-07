@@ -1,0 +1,227 @@
+{
+  "source": "/workspaces/kprog-raw/xtetlimit178/proof-native.txt",
+  "sha256": "ec7a440f53f2a541d1654f0ce4b01d18386b7bde73da877f0a09581e65da1518",
+  "candidate_commit": "95ecd560cd5a239df8a0423c3b1245ab7e696f11",
+  "native_cfg_scope": "intraprocedural direct branches; helper calls opaque; no feasibility inference",
+  "writes": [
+    {
+      "pc": "0x45b",
+      "location": "published_count",
+      "operation": "mov    DWORD PTR [r14+0x6410],0x1000"
+    },
+    {
+      "pc": "0x599",
+      "location": "published_count",
+      "operation": "mov    DWORD PTR [r14+0x6410],r15d"
+    },
+    {
+      "pc": "0x5fa",
+      "location": "base",
+      "operation": "mov    QWORD PTR [rsp+0x50],r13"
+    },
+    {
+      "pc": "0x61f",
+      "location": "position",
+      "operation": "mov    QWORD PTR [rsp+0x70],rax"
+    },
+    {
+      "pc": "0x62b",
+      "location": "remaining",
+      "operation": "mov    DWORD PTR [rsp+0x78],eax"
+    },
+    {
+      "pc": "0x9d1",
+      "location": "remaining",
+      "operation": "mov    DWORD PTR [rsp+0x78],edi"
+    },
+    {
+      "pc": "0xa40",
+      "location": "position",
+      "operation": "mov    QWORD PTR [rsp+0x70],r15"
+    },
+    {
+      "pc": "0xa57",
+      "location": "position",
+      "operation": "mov    QWORD PTR [rsp+0x70],r15"
+    },
+    {
+      "pc": "0xa72",
+      "location": "position",
+      "operation": "mov    QWORD PTR [rsp+0x70],r15"
+    },
+    {
+      "pc": "0xab1",
+      "location": "position",
+      "operation": "mov    QWORD PTR [rsp+0x70],r15"
+    },
+    {
+      "pc": "0xaff",
+      "location": "published_count",
+      "operation": "mov    DWORD PTR [r14+0x6410],0x0"
+    },
+    {
+      "pc": "0xb42",
+      "location": "published_count",
+      "operation": "mov    DWORD PTR [r14+0x6410],r15d"
+    },
+    {
+      "pc": "0xb5d",
+      "location": "published_count",
+      "operation": "mov    DWORD PTR [r14+0x6410],eax"
+    },
+    {
+      "pc": "0xb97",
+      "location": "published_count",
+      "operation": "mov    DWORD PTR [r14+0x6410],esi"
+    },
+    {
+      "pc": "0x2b3f",
+      "location": "callback_remaining",
+      "operation": "mov    DWORD PTR [rbx+0x38],eax"
+    },
+    {
+      "pc": "0x2bb9",
+      "location": "callback_position",
+      "operation": "mov    QWORD PTR [rbx+0x30],r12"
+    },
+    {
+      "pc": "0x2c02",
+      "location": "callback_position",
+      "operation": "mov    QWORD PTR [rbx+0x30],r12"
+    },
+    {
+      "pc": "0x2c4d",
+      "location": "callback_position",
+      "operation": "mov    QWORD PTR [rbx+0x30],r12"
+    }
+  ],
+  "paths": {
+    "no_progress_bypasses_positive_arm": [
+      "0xaff",
+      "0xb0a",
+      "0xb15",
+      "0xb18",
+      "0xb1b",
+      "0xb70",
+      "0xb72",
+      "0xb75",
+      "0xb79",
+      "0xb7e",
+      "0xb82",
+      "0xb86",
+      "0xb89",
+      "0xb90",
+      "0xb97",
+      "0xb9e",
+      "0xba1",
+      "0xbf7",
+      "0xbfc",
+      "0xc04",
+      "0xc07",
+      "0xc09",
+      "0xcc4",
+      "0xccb"
+    ],
+    "positive_arm": [
+      "0xb55",
+      "0xb5a",
+      "0xb5d",
+      "0xb64",
+      "0xb67",
+      "0xb6a",
+      "0xb70",
+      "0xb72",
+      "0xb75",
+      "0xb79",
+      "0xb7e",
+      "0xb82",
+      "0xb86",
+      "0xb89",
+      "0xb90",
+      "0xb97",
+      "0xb9e",
+      "0xba1",
+      "0xbf7",
+      "0xbfc",
+      "0xc04",
+      "0xc07",
+      "0xc09",
+      "0xcc4",
+      "0xccb"
+    ],
+    "zero_remaining_bypasses_positive_arm": [
+      "0xb67",
+      "0xb6a",
+      "0xb70",
+      "0xb72",
+      "0xb75",
+      "0xb79",
+      "0xb7e",
+      "0xb82",
+      "0xb86",
+      "0xb89",
+      "0xb90",
+      "0xb97",
+      "0xb9e",
+      "0xba1",
+      "0xbf7",
+      "0xbfc",
+      "0xc04",
+      "0xc07",
+      "0xc09",
+      "0xcc4",
+      "0xccb"
+    ],
+    "inline_count_to_guard_exit": [
+      "0x9d1",
+      "0x9d5",
+      "0x9d8",
+      "0xb22"
+    ],
+    "callback_count_to_return": [
+      "0x2b3f",
+      "0x2b42",
+      "0x2b47",
+      "0x2b4a",
+      "0x2bde"
+    ]
+  },
+  "publication_obligations": {
+    "inline": {
+      "count": "0x9d1",
+      "position": [
+        "0xa40",
+        "0xa57",
+        "0xa72",
+        "0xab1"
+      ],
+      "underflow_exit": "0x9d8",
+      "capacity_exit": "0x9e5"
+    },
+    "callback": {
+      "count": "0x2b3f",
+      "position": [
+        "0x2bb9",
+        "0x2c02",
+        "0x2c4d"
+      ],
+      "underflow_exit": "0x2b4a",
+      "capacity_exit": "0x2b57"
+    }
+  },
+  "unconditional_rewrite_counterexample": {
+    "path": "no_progress_bypasses_positive_arm",
+    "cursor_offset": 4086,
+    "used": 0,
+    "kept": 0,
+    "native_result": 4086,
+    "unconditional_result": 4096
+  },
+  "required_fact_forms": [
+    "position=base+remaining at loop boundaries",
+    "position=base+remaining+pending_amount between count and cursor publication",
+    "position+used=base+4096 only on the positive output arm",
+    "used=0 and retained original cursor on no-progress arm"
+  ],
+  "status": "CFG obligations recorded; affine transfer and lowering outstanding"
+}
