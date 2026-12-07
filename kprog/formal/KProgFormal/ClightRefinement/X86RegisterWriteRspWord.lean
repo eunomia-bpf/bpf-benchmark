@@ -18,9 +18,9 @@ theorem source : X86WordStorage.word = .Ssequence materialize afterMaterialize :
 
 noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)
     (value nativeBase : BitVec 64) : CC.TempEnv :=
-  ((le.set X86_program_profile_bpf._t'154 (.Vlong value)).set
-    X86_program_profile_bpf._t'155 (.Vptr baseBlock baseOffset)).set
-    X86_program_profile_bpf._t'156 (.Vlong nativeBase)
+  ((le.set X86_program_profile_bpf._t'152 (.Vlong value)).set
+    X86_program_profile_bpf._t'153 (.Vptr baseBlock baseOffset)).set
+    X86_program_profile_bpf._t'154 (.Vlong nativeBase)
 
 /-- The real low16 writer first materializes its RSP local using the
 actual native-base header and word. No tag restriction is needed for this

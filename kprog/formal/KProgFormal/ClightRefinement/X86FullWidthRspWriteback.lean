@@ -38,7 +38,7 @@ theorem from_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock
       (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) .Writable = true) :
     ∃ final finalTemps, InternalRun ge (26 + (if narrow then 10 else 7) + 59 + 2)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_120
         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont k)) e le memory)
       (.State function .Sskip k e finalTemps final) ∧
       RegistersRepresent addresses origins final cellsBlock cellsOffset
