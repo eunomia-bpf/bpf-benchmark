@@ -1,0 +1,7 @@
+Completed vfhist20 continuation of vfhist19. Receipt: kprog/results/verify-tasks/vfhist19/README.md.
+Candidate 8515424399 rematerializes proven map-value tags at P 0x142f/0x1432; generated B differs from retained 8d0abd1aac. One indexed load: refused at B9396, processed=1896, stack=512+0. No generation or load repeated in this continuation.
+New measured cause: P 0x43b byte load through rbx; fp-140 tag reload is [0,2^32-1], masked [0,255], and tag-4 branch uses a task_info_map pointer in pointer-plus-pointer arithmetic. Native proof SHA256 remains cecf01591f695601a3f1f1187c036c5fa5b1f603444fd94bfdbd75bd7a494584.
+Counts before -> after: named Tracee 0/1 -> 0/1; Tracee 75/95 -> 75/95; Tetragon 18/38 -> 18/38; OTel 6/6 -> 6/6; total 99/139 -> 99/139 (retained totals; no census).
+No production landing. Candidate chain 8515424399, bd46182990, f60afbb6e7, 2ad45c13c4, 022d00d813, 67db17156c, 0a883c3bc1 saved by wt.sh drop vfhist19 at /workspaces/kprog-raw/worktrees-saved/kprog-vfhist19-20261207T051548Z; worktree removed. Raw evidence remains /workspaces/kprog-raw/vfhist19/. No background PIDs.
+Exact next step: recover saved chain in next task worktree; trace rbx native origin and incoming tag at P 0x43b/fp-140. Carry a proven singleton tag into existing byte-load lowering when established on all incoming paths. Preserve native arithmetic and frame bound. Generate only still-refused post-x5cCW4; compare against retained B at 8515424399; claim/load a different B once; land if it gains.
+Blocker: current B is refused at B9396/P 0x43b. No external blocker.
