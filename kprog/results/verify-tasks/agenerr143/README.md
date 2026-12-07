@@ -10,18 +10,18 @@ Earlier capture at 8b30b64c18: leading loop B19608/P0x2d44, 769154 visits, 66 in
 
 Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. Application totals remain with the coordinator census.
 
-State: continuation required. Current generation: error. Candidate verdict: pending.
+State: completed generation step; LLVM frontend reached the 6 GiB limit; candidate commits saved and worktree removed; no B produced, comparison or load. Current generation: error. Candidate verdict: pending.
 Comparison: pending; claim: pending; log: pending.
 
 First generation at fee7fc0cbb reached the 6 GiB LLVM frontend memory limit in 65.9 seconds; its error and source identity remain under candidate-attempt1. A subsequent invocation retained that error because the request input digest did not change with the shared-header edit. Generation for 3345efdbf2 uses a fresh output directory and scratch. No process limit was increased.
 
-Services: generate.pid=1104596, loadserver.pid=1101342, pipeline.pid=1105090. Raw outputs: /workspaces/kprog-raw/agenerr143. Pipeline deadline: 2026-12-07T04:45:00Z.
+Services (finished; transfer server stopped by pipeline): generate.pid=1104596, loadserver.pid=1101342, pipeline.pid=1105090. Raw outputs: /workspaces/kprog-raw/agenerr143. All task services have exited.
 
-NEXT: Inspect pipeline.error, records.json and relay outputs; finish only the missing generation/comparison/first-load/collection step. Keep reservations and do not repeat a completed load. Task worktree expires within 3 hours of creation.
+NEXT: Restore saved candidate commits fee7fc0cbb and 3345efdbf2 in the next task worktree. Reduce frontend expansion for the exact numeric SP representation within the 6 GiB generation limit, using fresh output after a shared-header edit. Then generate only post-xKDiTz, compare with the latest retained B using bsame.py, claim and load each changed B once, and land only on the named gain. No claim or Spark request was made in agenerr143.
 Blockers: Traceback (most recent call last):
   File "/workspaces/kprog-raw/agenerr143/pipeline.py", line 10, in <module>
     waitfile(R/'generate.done');assert (R/'generate.done').read_text().strip()=='0', 'Generation ended before B; inspect candidate generation.log'
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: Generation ended before B; inspect candidate generation.log
 
-Recorded: 2026-12-07T04:16:02.516006+00:00
+Recorded: 2026-12-07T04:16:29.674391+00:00
