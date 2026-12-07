@@ -1,0 +1,44 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "f18d24b0deefe09106ac2662c5b4f3f30a7049f8",
+  "first_refusal": {
+    "B": 94715,
+    "opcode": 15,
+    "registers": 25,
+    "offset": 0,
+    "immediate": 0,
+    "source": {
+      "B": 94714,
+      "file": "/var/tmp/kprog-tmp/atetframe338/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-1461ea07ba9c56df6c81d4842f83344eecd5cbac1b35c49ac170182a4de17045-zdt92ssd/generated/trusted_arm64.bpf.c",
+      "source": "        ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, ARM64_SIM_L_READ_REG(ARM64_X20) + ARM64_SIM_L_READ_REG(ARM64_X8), ARM64_WIDTH_64);",
+      "line": 20632,
+      "column": 9
+    }
+  },
+  "native_P": "0x1b64",
+  "mapping_evidence": "f48d41c661 commit message and native tail lowering",
+  "summary": "/workspaces/kprog-raw/atetframe338/results/atetframe338-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz\trefused\tB94715\tvalue -4294967194 makes map_value pointer be out of bounds\tprocessed=3700962\tstack=472",
+  "processed": 3700962,
+  "jump_log_lines": [
+    "processed 3700962 insns (limit 16777216) max_states_per_insn 22 total_states 276788 peak_states 314456 mark_read 0"
+  ],
+  "loop_instruction_records": 3920,
+  "endpoint_sites": 4,
+  "comparisons": [
+    {
+      "source_commit": "2e673d3b09",
+      "B": 93280,
+      "P": "0x1b70",
+      "processed": 4451218,
+      "jumps": 65537
+    },
+    {
+      "task": "atetframe322",
+      "B": 94606,
+      "P": "0x1b70",
+      "processed": 4552149,
+      "jumps": 65537
+    }
+  ],
+  "read_at": "2026-12-07T15:23:00.060223+00:00"
+}

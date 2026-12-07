@@ -1,0 +1,14 @@
+atetframe342: first verdict of the remaining-length reconstruction.
+
+Continued the further change already committed and generated in the atetframe340 task worktree, as the task directs. Generation source: 38d9aa56e153c2cefb166d5474210499176a434e; verification sources are retained in its input archive. Production f48d41c661 derives X10=X24-X8 modulo 2^64 after the native unit increment. Test correction 38d9aa56e1 matches its native addition encoding; source-opening record 5ae75f2667 names the prior task. The prior committed chain is in candidate-commits.txt. These candidate commits stay off master until acceptance.
+Design sentence: a once-verified, faithful ISA interpreter specialized to the target native code (kprog/docs/design.md). The update preserves native modular arithmetic, ordered reads, exits and NZCV. Seven focused tests passed in atetframe340; the log is retained. Generation completed in 519.2 seconds. The direct frame is 472 B; the single-function rounded call chain is 480 B.
+
+Retained predecessor f18d24b0de: refused B94715/P0x1b64, processed 3700962, map-pointer interval offset -4294967194. Its log does not report a jump count. The instruction maps to X9=X20+X8. Earlier comparison: 2e673d3b09 B93280/P0x1b70, processed 4451218, jumps 65537; atetframe322 B94606/P0x1b70, processed 4552149, jumps 65537. The predecessor evidence was read once and summarized in predecessor-verdict-evidence.json. Each B keeps its own verdict.
+
+The current B differs from f18d24b0de in the executable section and relocations. The verdict index claim reserved its first load for atetframe342. No predecessor or accepted request was generated or reloaded. The relay request is spark-relay/req/atetframe342-1.sh, selecting spark1 and a 16 GiB guest; it downloads from the measured pod address 10.42.1.20. Raw output: /workspaces/kprog-raw/atetframe342. Spark output: /home/yunwei37/kprog-verify/atetframe342.
+
+State: changed B reserved; Spark relay submitted
+
+Named counts before -> after: Tetragon 0/1 -> 0/1; BCC, Cilium, Katran, OTel and Tracee each 0/0 -> 0/0 in this task. Application-wide counts come from the coordinator census.
+Next: Read completion-state.json and completion.done. Relay execution and the first load are pending; retain the existing atetframe342 reservation, without a new claim or load. The detached completion driver will collect, index, map and land or save the candidate.
+Jobs: completion PID 1703703; load-server PID 1701851. Completion expects the relay response and result archive within 30 minutes of 15:26Z. Read completion-state.json and completion.done before continuing. The detached driver indexes an actual load once, maps its result, then lands the atetframe340 candidate on acceptance or saves and drops that worktree on refusal. A timeout keeps the reservation and records the first incomplete step.
