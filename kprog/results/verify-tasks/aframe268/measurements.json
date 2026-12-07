@@ -1,0 +1,54 @@
+[
+  {
+    "stage": "scalar",
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe266/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe266/snapshots/trusted_arm64.bpf.bounds.storage-28.bc",
+      "/var/tmp/kprog-tmp/aframe268/storage29.bc",
+      "--scalar-late",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.6112637049991463,
+    "log": "/workspaces/kprog-raw/aframe268/scalar.log"
+  },
+  {
+    "stage": "align",
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe266/kprog/arm64/.build/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe268/storage29.bc",
+      "/var/tmp/kprog-tmp/aframe268/final.bc",
+      "--compact-align",
+      "0"
+    ],
+    "rc": 0,
+    "seconds": 1.3461033090025012,
+    "log": "/workspaces/kprog-raw/aframe268/align.log"
+  },
+  {
+    "stage": "frames",
+    "command": [
+      "/var/tmp/kprog-tmp/aframe230/measure-final-frames",
+      "/var/tmp/kprog-tmp/aframe268/final.bc",
+      "-stop-after=prologepilog",
+      "-regalloc=basic",
+      "-bpf-stack-size=65536"
+    ],
+    "rc": 0,
+    "seconds": 10.85825794899938,
+    "log": "/workspaces/kprog-raw/aframe268/frames.log"
+  },
+  {
+    "stage": "live",
+    "command": [
+      "/var/tmp/kprog-tmp/aframe238/segment-bound",
+      "/var/tmp/kprog-tmp/aframe268/final.bc",
+      "-stop-before=regallocbasic",
+      "-regalloc=basic",
+      "-bpf-stack-size=65536"
+    ],
+    "rc": 0,
+    "seconds": 10.054256067000097,
+    "log": "/workspaces/kprog-raw/aframe268/live.log"
+  }
+]

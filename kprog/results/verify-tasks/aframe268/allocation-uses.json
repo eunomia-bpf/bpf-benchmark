@@ -1,0 +1,360 @@
+[
+  {
+    "type": "i64",
+    "operations": [
+      "call",
+      "load",
+      "store"
+    ],
+    "count": 919,
+    "example": {
+      "alloca": "%__a64_memory_value100180",
+      "uses": {
+        "call": 1,
+        "load": 1,
+        "store": 1
+      },
+      "evidence": [
+        {
+          "line": 9984,
+          "instruction": "%call6.i82676.i = call i64 inttoptr (i64 113 to ptr)(ptr nocapture noundef writeonly %__a64_memory_value100180, i64 noundef 4, ptr nocapture noundef readonly %3535) #8, !dbg !6792"
+        },
+        {
+          "line": 9985,
+          "instruction": "%3590 = load i32, ptr %__a64_memory_value100180, align 4, !dbg !6792"
+        },
+        {
+          "line": 10146,
+          "instruction": "store i64 %conv7.i82677.sink.i, ptr %__a64_memory_value100180, align 8, !dbg !7062"
+        }
+      ]
+    }
+  },
+  {
+    "type": "i16",
+    "operations": [
+      "volatile load",
+      "volatile store"
+    ],
+    "count": 76,
+    "example": {
+      "alloca": "%__a64_word_low",
+      "uses": {
+        "volatile store": 1,
+        "volatile load": 1
+      },
+      "evidence": [
+        {
+          "line": 191378,
+          "instruction": "store volatile i16 %conv1287937.i, ptr %__a64_word_low, align 2, !dbg !164206"
+        },
+        {
+          "line": 191382,
+          "instruction": "%__a64_word_low.0.__a64_word_low.0.__a64_word_low.0.__a64_word_low.0.__a64_word_low.0.__a64_word_low.0.__a64_word_low.0.__a64_word_low.0.__a64_word_low.0.__a64_word_low.0.__a64_word_low.0.__a64_word_low.0.__a64_word_low.0.__a64_word_low.0.__a64_word_low.0.__a64_word_low.0.__a64_word_low.0. = load volatile i16, ptr %__a64_word_low, align 2, !dbg !164210"
+        }
+      ]
+    }
+  },
+  {
+    "type": "%struct.bpf_iter_num",
+    "operations": [
+      "call"
+    ],
+    "count": 65,
+    "example": {
+      "alloca": "%___it.i.i1",
+      "uses": {
+        "call": 6
+      },
+      "evidence": [
+        {
+          "line": 13697,
+          "instruction": "call void @llvm.lifetime.start.p0(i64 8, ptr nonnull %___it.i.i1), !dbg !11184"
+        },
+        {
+          "line": 13704,
+          "instruction": "%call.i82782.i = call i32 @bpf_iter_num_new(ptr noundef nonnull %___it.i.i1, i32 noundef 0, i32 noundef %and.i.i90) #7, !dbg !11206"
+        },
+        {
+          "line": 13705,
+          "instruction": "%call4.i84244.i = call ptr @bpf_iter_num_next(ptr noundef nonnull %___it.i.i1) #7, !dbg !11210"
+        }
+      ]
+    }
+  },
+  {
+    "type": "%union.arm64_sim_gpr",
+    "operations": [
+      "store"
+    ],
+    "count": 31,
+    "example": {
+      "alloca": "%__a64_x0",
+      "uses": {
+        "store": 3
+      },
+      "evidence": [
+        {
+          "line": 1210,
+          "instruction": "store i64 %8, ptr %__a64_x0, align 8, !dbg !325"
+        },
+        {
+          "line": 1301,
+          "instruction": "store ptr %__a64_x0, ptr %__a64_cells, align 8, !dbg !445"
+        },
+        {
+          "line": 1519,
+          "instruction": "store ptr %ctx, ptr %__a64_x0, align 8, !dbg !599"
+        }
+      ]
+    }
+  },
+  {
+    "type": "i8",
+    "operations": [
+      "store"
+    ],
+    "count": 31,
+    "example": {
+      "alloca": "%__a64_x0_tag",
+      "uses": {
+        "store": 3
+      },
+      "evidence": [
+        {
+          "line": 1211,
+          "instruction": "store i8 0, ptr %__a64_x0_tag, align 1, !dbg !326"
+        },
+        {
+          "line": 1368,
+          "instruction": "store ptr %__a64_x0_tag, ptr %__a64_tag_cells, align 8, !dbg !446"
+        },
+        {
+          "line": 1521,
+          "instruction": "store i8 1, ptr %__a64_x0_tag, align 1, !dbg !601"
+        }
+      ]
+    }
+  },
+  {
+    "type": "i64",
+    "operations": [
+      "load",
+      "store",
+      "volatile store"
+    ],
+    "count": 15,
+    "example": {
+      "alloca": "%__a64_stack_pointer_0",
+      "uses": {
+        "store": 1,
+        "volatile store": 3,
+        "load": 6
+      },
+      "evidence": [
+        {
+          "line": 1503,
+          "instruction": "store i64 0, ptr %__a64_stack_pointer_0, align 8, !dbg !583"
+        },
+        {
+          "line": 45514,
+          "instruction": "store volatile i64 %__a64_mat_value1955969143.0.i, ptr %__a64_stack_pointer_0, align 8, !dbg !40757"
+        },
+        {
+          "line": 119969,
+          "instruction": "%__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.__a64_stack_pointer_0.0.11817 = load i64, ptr %__a64_stack_pointe"
+        }
+      ]
+    }
+  },
+  {
+    "type": "i8",
+    "operations": [
+      "call",
+      "load",
+      "store"
+    ],
+    "count": 6,
+    "example": {
+      "alloca": "%value.i.i.i",
+      "uses": {
+        "call": 3,
+        "store": 2,
+        "load": 2
+      },
+      "evidence": [
+        {
+          "line": 332551,
+          "instruction": "call void @llvm.lifetime.start.p0(i64 1, ptr nonnull %value.i.i.i), !dbg !290652"
+        },
+        {
+          "line": 332566,
+          "instruction": "store i8 0, ptr %value.i.i.i, align 1, !dbg !290661"
+        },
+        {
+          "line": 332579,
+          "instruction": "store i8 0, ptr %value.i.i.i, align 1, !dbg !290666"
+        }
+      ]
+    }
+  },
+  {
+    "type": "[31 x ptr]",
+    "operations": [
+      "getelementptr",
+      "load",
+      "phi",
+      "store"
+    ],
+    "count": 2,
+    "example": {
+      "alloca": "%__a64_cells",
+      "uses": {
+        "store": 2,
+        "getelementptr": 18294,
+        "load": 1372,
+        "phi": 1
+      },
+      "evidence": [
+        {
+          "line": 131,
+          "instruction": "store ptr %__a64_cells, ptr %3, align 8, !dbg !315"
+        },
+        {
+          "line": 1301,
+          "instruction": "store ptr %__a64_x0, ptr %__a64_cells, align 8, !dbg !445"
+        },
+        {
+          "line": 1302,
+          "instruction": "%arrayinit.element = getelementptr inbounds ptr, ptr %__a64_cells, i64 1, !dbg !445"
+        }
+      ]
+    }
+  },
+  {
+    "type": "{ ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, i64, i64, ptr, i16, i8 }",
+    "operations": [
+      "call",
+      "define",
+      "getelementptr"
+    ],
+    "count": 1,
+    "example": {
+      "alloca": "%0",
+      "uses": {
+        "getelementptr": 14241,
+        "call": 1,
+        "define": 1
+      },
+      "evidence": [
+        {
+          "line": 46,
+          "instruction": "%1 = getelementptr i8, ptr %0, i64 80"
+        },
+        {
+          "line": 50,
+          "instruction": "%2 = getelementptr i8, ptr %0, i64 56"
+        },
+        {
+          "line": 130,
+          "instruction": "%3 = getelementptr i8, ptr %0, i64 16"
+        }
+      ]
+    }
+  },
+  {
+    "type": "i8",
+    "operations": [
+      "load",
+      "phi",
+      "store"
+    ],
+    "count": 1,
+    "example": {
+      "alloca": "%.sroa.22498",
+      "uses": {
+        "store": 302,
+        "load": 3504,
+        "phi": 3199
+      },
+      "evidence": [
+        {
+          "line": 51,
+          "instruction": "store ptr %.sroa.22498, ptr %2, align 8, !dbg !315"
+        },
+        {
+          "line": 1206,
+          "instruction": "store i8 0, ptr %.sroa.22498, align 8, !dbg !321"
+        },
+        {
+          "line": 1523,
+          "instruction": "%.sroa.22498.0..sroa.22498.0..sroa.22498.936. = load i8, ptr %.sroa.22498, align 8, !dbg !604"
+        }
+      ]
+    }
+  },
+  {
+    "type": "i64",
+    "operations": [
+      "volatile load",
+      "volatile store"
+    ],
+    "count": 1,
+    "example": {
+      "alloca": "%__a64_stack_payload.sroa.0",
+      "uses": {
+        "volatile store": 17,
+        "volatile load": 79
+      },
+      "evidence": [
+        {
+          "line": 1761,
+          "instruction": "store volatile i64 %__a64_unmat_value7725.0, ptr %__a64_stack_payload.sroa.0, align 8, !dbg !804"
+        },
+        {
+          "line": 47101,
+          "instruction": "%__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0. = load volatile i64, ptr %__a64_stack_payl"
+        },
+        {
+          "line": 47312,
+          "instruction": "%__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.__a64_stack_payload.sroa.0.0.21109 = load volatile i64, ptr %__a64_stack"
+        }
+      ]
+    }
+  },
+  {
+    "type": "[88 x i8]",
+    "operations": [
+      "call",
+      "getelementptr",
+      "phi",
+      "volatile load",
+      "volatile store"
+    ],
+    "count": 1,
+    "example": {
+      "alloca": "%__a64_stack_tag",
+      "uses": {
+        "call": 1,
+        "volatile load": 134,
+        "volatile store": 134,
+        "getelementptr": 7165,
+        "phi": 472
+      },
+      "evidence": [
+        {
+          "line": 1518,
+          "instruction": "call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %__a64_stack_tag, i8 0, i64 88, i1 false), !dbg !598"
+        },
+        {
+          "line": 1621,
+          "instruction": "%147 = load volatile i64, ptr %__a64_stack_tag, align 8, !dbg !705"
+        },
+        {
+          "line": 1625,
+          "instruction": "store volatile i64 %or2664, ptr %__a64_stack_tag, align 8, !dbg !716"
+        }
+      ]
+    }
+  }
+]
