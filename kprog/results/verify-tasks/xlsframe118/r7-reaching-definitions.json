@@ -1,0 +1,146 @@
+[
+  {
+    "B": 242387,
+    "instruction": "242387: (b7) r7 = 0                   ; R7=0",
+    "origin": {
+      "B": 242384,
+      "file": "/var/tmp/kprog-tmp/xlsframe117/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-c86e47ca1956ebeaec78c8d23c8c02d38dda18b6ae6b02b488a6f4def59d2b63-f3u5__ne/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_16, X86_MEM_AUX(X86_REG_NONE, 0), 38ULL);",
+      "line": 15032,
+      "source_line_matches": true,
+      "P": "0x3631",
+      "native": "mov    WORD PTR [rsp+0x26],ax"
+    }
+  },
+  {
+    "B": 196329,
+    "instruction": "196329: (61) r7 = *(u32 *)(r0 +0)     ; R0=rdonly_mem(id=1082183,ref_obj_id=1077349,sz=4) R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1077349",
+    "origin": {
+      "B": 196329,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe117/kprog/x86/../formal/c/VerifierLoopShaping.h",
+      "text": "    bpf_for(position, 0, limit) {",
+      "line": 112
+    }
+  },
+  {
+    "B": 187337,
+    "instruction": "187337: (04) w7 += 1                  ; R7=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=1043924",
+    "origin": {
+      "B": 187337,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe117/kprog/x86/verifier_shaping.h",
+      "text": "            count = index + 1U;",
+      "line": 90
+    }
+  },
+  {
+    "B": 198445,
+    "instruction": "198445: (bc) w7 = w7                  ; R7=scalar(id=1082453,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+    "origin": {
+      "B": 198445,
+      "file": "/var/tmp/kprog-tmp/xlsframe117/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-c86e47ca1956ebeaec78c8d23c8c02d38dda18b6ae6b02b488a6f4def59d2b63-f3u5__ne/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+      "line": 9783,
+      "source_line_matches": true,
+      "P": "0x26e8",
+      "native": "and    r8d,0xfff"
+    }
+  },
+  {
+    "B": 198445,
+    "instruction": "198445: (bc) w7 = w7                  ; R7=scalar(id=1082453,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+    "origin": {
+      "B": 198445,
+      "file": "/var/tmp/kprog-tmp/xlsframe117/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-c86e47ca1956ebeaec78c8d23c8c02d38dda18b6ae6b02b488a6f4def59d2b63-f3u5__ne/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+      "line": 9783,
+      "source_line_matches": true,
+      "P": "0x26e8",
+      "native": "and    r8d,0xfff"
+    }
+  },
+  {
+    "B": 198445,
+    "instruction": "198445: (bc) w7 = w7                  ; R7=scalar(id=1082453,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+    "origin": {
+      "B": 198445,
+      "file": "/var/tmp/kprog-tmp/xlsframe117/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-c86e47ca1956ebeaec78c8d23c8c02d38dda18b6ae6b02b488a6f4def59d2b63-f3u5__ne/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+      "line": 9783,
+      "source_line_matches": true,
+      "P": "0x26e8",
+      "native": "and    r8d,0xfff"
+    }
+  },
+  {
+    "B": 193784,
+    "instruction": "193784: (bc) w7 = w7                  ; R7=scalar(id=1082506,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+    "origin": {
+      "B": 193784,
+      "file": "/var/tmp/kprog-tmp/xlsframe117/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-c86e47ca1956ebeaec78c8d23c8c02d38dda18b6ae6b02b488a6f4def59d2b63-f3u5__ne/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+      "line": 9382,
+      "source_line_matches": true,
+      "P": "0x25c3",
+      "native": "and    r8d,0xfff"
+    }
+  },
+  {
+    "B": 190534,
+    "instruction": "190534: (bc) w7 = w7                  ; R7=scalar(id=1083569,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+    "origin": {
+      "B": 190532,
+      "file": "/var/tmp/kprog-tmp/xlsframe117/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-c86e47ca1956ebeaec78c8d23c8c02d38dda18b6ae6b02b488a6f4def59d2b63-f3u5__ne/generated/trusted_x86.bpf.c",
+      "text": "\t\t__u32 __x86_copy_request_24d0 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));",
+      "line": 9071,
+      "source_line_matches": true,
+      "P": "0x24b5",
+      "native": "test   r8d,r8d"
+    }
+  },
+  {
+    "B": 190534,
+    "instruction": "190534: (bc) w7 = w7                  ; R7=scalar(id=1083569,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+    "origin": {
+      "B": 190532,
+      "file": "/var/tmp/kprog-tmp/xlsframe117/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-c86e47ca1956ebeaec78c8d23c8c02d38dda18b6ae6b02b488a6f4def59d2b63-f3u5__ne/generated/trusted_x86.bpf.c",
+      "text": "\t\t__u32 __x86_copy_request_24d0 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));",
+      "line": 9071,
+      "source_line_matches": true,
+      "P": "0x24b5",
+      "native": "test   r8d,r8d"
+    }
+  },
+  {
+    "B": 187337,
+    "instruction": "187337: (04) w7 += 1                  ; R7=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=1083545",
+    "origin": {
+      "B": 187337,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe117/kprog/x86/verifier_shaping.h",
+      "text": "            count = index + 1U;",
+      "line": 90
+    }
+  },
+  {
+    "B": 193784,
+    "instruction": "193784: (bc) w7 = w7                  ; R7=scalar(id=1083923,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+    "origin": {
+      "B": 193784,
+      "file": "/var/tmp/kprog-tmp/xlsframe117/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-c86e47ca1956ebeaec78c8d23c8c02d38dda18b6ae6b02b488a6f4def59d2b63-f3u5__ne/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+      "line": 9382,
+      "source_line_matches": true,
+      "P": "0x25c3",
+      "native": "and    r8d,0xfff"
+    }
+  },
+  {
+    "B": 193960,
+    "instruction": "193960: (04) w7 += 1                  ; R7=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) refs=1083931",
+    "origin": {
+      "B": 193960,
+      "file": "/var/tmp/kprog-worktrees/kprog-xlsframe117/kprog/x86/verifier_shaping.h",
+      "text": "            count = index + 1U;",
+      "line": 90
+    }
+  }
+]

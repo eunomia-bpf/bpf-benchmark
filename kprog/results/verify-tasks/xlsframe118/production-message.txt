@@ -1,0 +1,10 @@
+Normalize bounded native copy requests before bound subtraction
+
+Continue saved 8804541b47 and serialize the proven nonzero native request
+through two byte cells before restoring its low-word alias and subtracting
+one for the copy bound. Keep the zero path, flags, reads and writes.
+
+Design: kprog/docs/design.md: "is LTO, which preserves its semantics."
+This generation representation preserves native semantics before checking.
+Validation: 15 fixed-stack and byte/word-copy tests passed; the new test
+executes all 4095 nonzero request values and the emitted alias write.

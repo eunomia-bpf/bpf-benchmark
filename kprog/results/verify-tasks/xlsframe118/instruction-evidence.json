@@ -1,0 +1,162 @@
+{
+  "request": "post-LSEu4v",
+  "retained_source": "8804541b478af26490c7869176f2e69ffc2d9f33",
+  "candidate": "0a0ee1c601c60eab8473a87a2455279bfa38a7cd",
+  "head_B": 195512,
+  "head_P": "0x349a",
+  "retained_samples": 12,
+  "R7_sample_forms": 5,
+  "source_register": "native R8D request on selected copy paths",
+  "static_selected_definitions": [
+    {
+      "B": 187337,
+      "opcode": "0x4",
+      "source_reg": 0,
+      "offset": 0,
+      "immediate": 1,
+      "origin": {
+        "B": 187337,
+        "file": "/var/tmp/kprog-worktrees/kprog-xlsframe117/kprog/x86/verifier_shaping.h",
+        "text": "            count = index + 1U;",
+        "line": 90
+      }
+    },
+    {
+      "B": 190534,
+      "opcode": "0xbc",
+      "source_reg": 7,
+      "offset": 0,
+      "immediate": 0,
+      "origin": {
+        "B": 190532,
+        "file": "/var/tmp/kprog-tmp/xlsframe117/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-c86e47ca1956ebeaec78c8d23c8c02d38dda18b6ae6b02b488a6f4def59d2b63-f3u5__ne/generated/trusted_x86.bpf.c",
+        "text": "\t\t__u32 __x86_copy_request_24d0 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));",
+        "line": 9071,
+        "source_line_matches": true,
+        "P": "0x24b5",
+        "native": "test   r8d,r8d"
+      }
+    },
+    {
+      "B": 193784,
+      "opcode": "0xbc",
+      "source_reg": 7,
+      "offset": 0,
+      "immediate": 0,
+      "origin": {
+        "B": 193784,
+        "file": "/var/tmp/kprog-tmp/xlsframe117/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-c86e47ca1956ebeaec78c8d23c8c02d38dda18b6ae6b02b488a6f4def59d2b63-f3u5__ne/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+        "line": 9382,
+        "source_line_matches": true,
+        "P": "0x25c3",
+        "native": "and    r8d,0xfff"
+      }
+    },
+    {
+      "B": 193960,
+      "opcode": "0x4",
+      "source_reg": 0,
+      "offset": 0,
+      "immediate": 1,
+      "origin": {
+        "B": 193960,
+        "file": "/var/tmp/kprog-worktrees/kprog-xlsframe117/kprog/x86/verifier_shaping.h",
+        "text": "            count = index + 1U;",
+        "line": 90
+      }
+    },
+    {
+      "B": 198445,
+      "opcode": "0xbc",
+      "source_reg": 7,
+      "offset": 0,
+      "immediate": 0,
+      "origin": {
+        "B": 198445,
+        "file": "/var/tmp/kprog-tmp/xlsframe117/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-c86e47ca1956ebeaec78c8d23c8c02d38dda18b6ae6b02b488a6f4def59d2b63-f3u5__ne/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_R8, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);",
+        "line": 9783,
+        "source_line_matches": true,
+        "P": "0x26e8",
+        "native": "and    r8d,0xfff"
+      }
+    }
+  ],
+  "proof": [
+    "x86_copy_iterator_bound proves a native mask bounds the unchanged request and its zero test precedes bound=request-1.",
+    "Serialization is only emitted for maximum < 65536 and on the nonzero edge.",
+    "Two byte cells reconstruct the full proven request; the mask only removes already-zero bits.",
+    "Restore the low-word native request alias before bound subtraction; the zero edge executes its existing branch without new writes.",
+    "Native flags and byte reads and writes retain their existing operations."
+  ],
+  "earlier_visits": {
+    "57d02b036a": {
+      "P1654": 7766698,
+      "P349a_head": 15926
+    },
+    "8804541b47": {
+      "P1654": 5302200,
+      "P349a_head": 9670
+    }
+  },
+  "earlier_verdict": "refused at 16777217 processed; indexed, no reload",
+  "candidate_render_sha256": "8f2dfa77ac6c817afe29ca41d735a0ed06352bf0f1e228a51b4a945342502a33",
+  "request_serializations": 54,
+  "rendered_request_fragments": [
+    "\t\t__u32 __x86_copy_request_20fd = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_20fd == 0) goto x86_l_1b34;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_20fd;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_20fd >> 8);\n\t\t__x86_copy_request_20fd = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_20fd, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_24d0 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_24d0 == 0) goto x86_l_349a;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_24d0;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_24d0 >> 8);\n\t\t__x86_copy_request_24d0 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_24d0, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_25f3 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_25f3 == 0) goto x86_l_3497;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_25f3;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_25f3 >> 8);\n\t\t__x86_copy_request_25f3 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_25f3, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_2718 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_2718 == 0) goto x86_l_349a;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_2718;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_2718 >> 8);\n\t\t__x86_copy_request_2718 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_2718, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_2843 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_2843 == 0) goto x86_l_3497;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_2843;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_2843 >> 8);\n\t\t__x86_copy_request_2843 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_2843, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_2968 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_2968 == 0) goto x86_l_349a;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_2968;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_2968 >> 8);\n\t\t__x86_copy_request_2968 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_2968, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_2a93 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_2a93 == 0) goto x86_l_3497;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_2a93;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_2a93 >> 8);\n\t\t__x86_copy_request_2a93 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_2a93, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_2bb8 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_2bb8 == 0) goto x86_l_349a;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_2bb8;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_2bb8 >> 8);\n\t\t__x86_copy_request_2bb8 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_2bb8, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_2ce3 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_2ce3 == 0) goto x86_l_3497;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_2ce3;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_2ce3 >> 8);\n\t\t__x86_copy_request_2ce3 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_2ce3, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_2e08 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_2e08 == 0) goto x86_l_349a;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_2e08;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_2e08 >> 8);\n\t\t__x86_copy_request_2e08 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_2e08, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_2f33 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_2f33 == 0) goto x86_l_3497;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_2f33;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_2f33 >> 8);\n\t\t__x86_copy_request_2f33 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_2f33, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_3058 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_3058 == 0) goto x86_l_349a;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_3058;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_3058 >> 8);\n\t\t__x86_copy_request_3058 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_3058, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_3183 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_3183 == 0) goto x86_l_3497;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_3183;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_3183 >> 8);\n\t\t__x86_copy_request_3183 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_3183, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_32ac = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_32ac == 0) goto x86_l_349a;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_32ac;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_32ac >> 8);\n\t\t__x86_copy_request_32ac = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_32ac, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_33e9 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_33e9 == 0) goto x86_l_3497;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_33e9;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_33e9 >> 8);\n\t\t__x86_copy_request_33e9 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_33e9, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_4797 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_4797 == 0) goto x86_l_4d04;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_4797;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_4797 >> 8);\n\t\t__x86_copy_request_4797 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_4797, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_4b57 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_4b57 == 0) goto x86_l_4e94;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_4b57;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_4b57 >> 8);\n\t\t__x86_copy_request_4b57 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_4b57, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_4cc3 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_4cc3 == 0) goto x86_l_4da1;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_4cc3;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_4cc3 >> 8);\n\t\t__x86_copy_request_4cc3 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_4cc3, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_4e53 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_4e53 == 0) goto x86_l_4f2a;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_4e53;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_4e53 >> 8);\n\t\t__x86_copy_request_4e53 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_4e53, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_5038 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_5038 == 0) goto x86_l_74da;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_5038;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_5038 >> 8);\n\t\t__x86_copy_request_5038 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_5038, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_5142 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_5142 == 0) goto x86_l_7966;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_5142;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_5142 >> 8);\n\t\t__x86_copy_request_5142 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_5142, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_52a5 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_52a5 == 0) goto x86_l_74d3;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_52a5;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_52a5 >> 8);\n\t\t__x86_copy_request_52a5 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_52a5, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_5398 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_5398 == 0) goto x86_l_795f;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_5398;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_5398 >> 8);\n\t\t__x86_copy_request_5398 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_5398, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_54e2 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_54e2 == 0) goto x86_l_74d6;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_54e2;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_54e2 >> 8);\n\t\t__x86_copy_request_54e2 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_54e2, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_55d5 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_55d5 == 0) goto x86_l_7962;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_55d5;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_55d5 >> 8);\n\t\t__x86_copy_request_55d5 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_55d5, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_571e = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_571e == 0) goto x86_l_74d3;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_571e;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_571e >> 8);\n\t\t__x86_copy_request_571e = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_571e, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_5812 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_5812 == 0) goto x86_l_795f;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_5812;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_5812 >> 8);\n\t\t__x86_copy_request_5812 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_5812, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_595c = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_595c == 0) goto x86_l_74d6;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_595c;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_595c >> 8);\n\t\t__x86_copy_request_595c = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_595c, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_5a4f = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_5a4f == 0) goto x86_l_7962;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_5a4f;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_5a4f >> 8);\n\t\t__x86_copy_request_5a4f = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_5a4f, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_5b98 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_5b98 == 0) goto x86_l_74d3;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_5b98;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_5b98 >> 8);\n\t\t__x86_copy_request_5b98 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_5b98, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_5c8c = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_5c8c == 0) goto x86_l_795f;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_5c8c;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_5c8c >> 8);\n\t\t__x86_copy_request_5c8c = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_5c8c, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_5dd6 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_5dd6 == 0) goto x86_l_74d6;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_5dd6;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_5dd6 >> 8);\n\t\t__x86_copy_request_5dd6 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_5dd6, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_5ec9 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_5ec9 == 0) goto x86_l_7962;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_5ec9;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_5ec9 >> 8);\n\t\t__x86_copy_request_5ec9 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_5ec9, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_6012 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_6012 == 0) goto x86_l_74d3;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_6012;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_6012 >> 8);\n\t\t__x86_copy_request_6012 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_6012, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_6106 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_6106 == 0) goto x86_l_795f;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_6106;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_6106 >> 8);\n\t\t__x86_copy_request_6106 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_6106, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_6250 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_6250 == 0) goto x86_l_74d6;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_6250;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_6250 >> 8);\n\t\t__x86_copy_request_6250 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_6250, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_6343 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_6343 == 0) goto x86_l_7962;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_6343;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_6343 >> 8);\n\t\t__x86_copy_request_6343 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_6343, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_648c = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_648c == 0) goto x86_l_74d3;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_648c;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_648c >> 8);\n\t\t__x86_copy_request_648c = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_648c, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_6580 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_6580 == 0) goto x86_l_795f;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_6580;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_6580 >> 8);\n\t\t__x86_copy_request_6580 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_6580, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_66ca = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_66ca == 0) goto x86_l_74d6;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_66ca;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_66ca >> 8);\n\t\t__x86_copy_request_66ca = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_66ca, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_67bd = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_67bd == 0) goto x86_l_7962;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_67bd;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_67bd >> 8);\n\t\t__x86_copy_request_67bd = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_67bd, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_6906 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_6906 == 0) goto x86_l_74d3;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_6906;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_6906 >> 8);\n\t\t__x86_copy_request_6906 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_6906, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_69fa = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_69fa == 0) goto x86_l_795f;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_69fa;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_69fa >> 8);\n\t\t__x86_copy_request_69fa = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_69fa, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_6b44 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_6b44 == 0) goto x86_l_74d6;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_6b44;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_6b44 >> 8);\n\t\t__x86_copy_request_6b44 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_6b44, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_6c37 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_6c37 == 0) goto x86_l_7962;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_6c37;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_6c37 >> 8);\n\t\t__x86_copy_request_6c37 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_6c37, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_6dac = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_6dac == 0) goto x86_l_74d3;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_6dac;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_6dac >> 8);\n\t\t__x86_copy_request_6dac = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_6dac, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_6ea0 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_6ea0 == 0) goto x86_l_795f;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_6ea0;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_6ea0 >> 8);\n\t\t__x86_copy_request_6ea0 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_6ea0, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_6f6b = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R8));\n\t\tif (__x86_copy_request_6f6b == 0) goto x86_l_724f;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_6f6b;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_6f6b >> 8);\n\t\t__x86_copy_request_6f6b = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R8, __x86_copy_request_6f6b, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_7065 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_7065 == 0) goto x86_l_74d6;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_7065;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_7065 >> 8);\n\t\t__x86_copy_request_7065 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_7065, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_7165 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_7165 == 0) goto x86_l_7962;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_7165;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_7165 >> 8);\n\t\t__x86_copy_request_7165 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_7165, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_72f8 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_72f8 == 0) goto x86_l_74d3;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_72f8;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_72f8 >> 8);\n\t\t__x86_copy_request_72f8 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_72f8, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_73f6 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_73f6 == 0) goto x86_l_795f;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_73f6;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_73f6 >> 8);\n\t\t__x86_copy_request_73f6 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_73f6, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_7908 = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_7908 == 0) goto x86_l_84c2;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_7908;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_7908 >> 8);\n\t\t__x86_copy_request_7908 = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_7908, X86_WIDTH_32);\n",
+    "\t\t__u32 __x86_copy_request_83ff = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_R9));\n\t\tif (__x86_copy_request_83ff == 0) goto x86_l_84ef;\n\t\tvolatile __u8 __x86_request_bytes[2];\n\t\t__x86_request_bytes[0] = (__u8)__x86_copy_request_83ff;\n\t\t__x86_request_bytes[1] = (__u8)(__x86_copy_request_83ff >> 8);\n\t\t__x86_copy_request_83ff = ((__u32)__x86_request_bytes[0] | ((__u32)__x86_request_bytes[1] << 8)) & 4095U;\n\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R9, __x86_copy_request_83ff, X86_WIDTH_32);\n"
+  ]
+}
