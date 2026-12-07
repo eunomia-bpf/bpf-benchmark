@@ -1,0 +1,58 @@
+[
+  {
+    "case": "closed",
+    "scalar": true
+  },
+  {
+    "case": "duplicate_store",
+    "scalar": false
+  },
+  {
+    "case": "volatile_field",
+    "scalar": false
+  },
+  {
+    "case": "caller_read",
+    "scalar": true
+  },
+  {
+    "case": "callee_write",
+    "scalar": false
+  },
+  {
+    "case": "identity",
+    "scalar": false
+  },
+  {
+    "case": "caller_early_read",
+    "scalar": false
+  },
+  {
+    "case": "caller_volatile_read",
+    "scalar": false
+  },
+  {
+    "case": "caller_wrong_width",
+    "scalar": false
+  },
+  {
+    "optimization": "-O0",
+    "inputs": 65536,
+    "result": "4294901760"
+  },
+  {
+    "optimization": "-O2",
+    "inputs": 65536,
+    "result": "4294901760"
+  },
+  {
+    "optimization": "-O0",
+    "inputs": 65536,
+    "result": "4294934528"
+  },
+  {
+    "optimization": "-O2",
+    "inputs": 65536,
+    "result": "4294934528"
+  }
+]
