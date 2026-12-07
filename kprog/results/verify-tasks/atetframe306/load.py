@@ -10,6 +10,8 @@ def execute(job):
   for m in t.getmembers():
    assert m.isfile() and not m.name.startswith('/') and '..' not in Path(m.name).parts,m.name
    p=WS/m.name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(t.extractfile(m).read());p.chmod(m.mode)
+ alias=WS/'kprog-raw/atetframe303/gen'; alias.parent.mkdir(parents=True,exist_ok=True)
+ if not alias.exists():alias.symlink_to('../atetframe306/gen')
  manifest=json.loads((WS/PREFIX/(phase+'-identity.json')).read_text())
  for name,h in manifest['files'].items():assert sha(WS/name)==h,name
  logpath=D/(phase+'-guest.log');out='/workspaces/'+PREFIX+'/'+phase+'-verdicts'

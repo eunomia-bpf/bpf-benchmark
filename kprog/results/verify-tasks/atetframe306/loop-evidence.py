@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 import gzip, json, re, runpy
 R = Path('/workspaces/kprog-raw/atetframe306')
 d = runpy.run_path(str(R/'frame.py'))
-log = next((R/'results').glob('**/*.log.gz'))
+log = next((R/'results'/'atetframe306-002').glob('*.log.gz'))
 visits = Counter()
 with gzip.open(log, 'rt', errors='replace') as f:
     for line in f:
