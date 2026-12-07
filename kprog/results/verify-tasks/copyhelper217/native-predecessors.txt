@@ -1,0 +1,448 @@
+9d1: mov QWORD PTR [rax+0xc4], r12
+9d8: mov rax, QWORD PTR [rsp+0x8]
+9dd: lea rdi, [rax+0xc2]
+9e4: mov rdx, r12
+9e7: add rdx, 0x10
+9eb: jns 1d4d <generic_retkprobe_event+0x1d4d>
+9f1: test rdx, rdx
+9f4: jns 25e6 <generic_retkprobe_event+0x25e6>
+9fa: movzx eax, WORD PTR [rdx]
+9fd: mov WORD PTR [rdi], ax
+a00: jmp 25eb <generic_retkprobe_event+0x25eb>
+a05: mov ecx, eax
+a07: mov esi, DWORD PTR [rdx+rcx*1]
+a0a: mov DWORD PTR [rdi+rcx*1], esi
+a0d: or eax, 0x4
+a10: test r13b, 0x2
+a14: je 4b6 <generic_retkprobe_event+0x4b6>
+a1a: mov ecx, eax
+a1c: movzx esi, WORD PTR [rdx+rcx*1]
+a20: mov WORD PTR [rdi+rcx*1], si
+a24: add eax, 0x2
+a27: test r13b, 0x1
+a2b: je 4c0 <generic_retkprobe_event+0x4c0>
+a31: mov eax, eax
+a33: movzx ecx, BYTE PTR [rdx+rax*1]
+a37: mov BYTE PTR [rdi+rax*1], cl
+a3a: test r8, r8
+a3d: jne 4c9 <generic_retkprobe_event+0x4c9>
+a43: jmp 61a <generic_retkprobe_event+0x61a>
+a48: mov QWORD PTR [rsp+0x18], 0x0
+a51: jmp a92 <generic_retkprobe_event+0xa92>
+a53: mov QWORD PTR [rsp+0x18], 0x0
+a5c: xor eax, eax
+a5e: mov QWORD PTR [rsp+0x30], rax
+a63: test r13, r13
+a66: jns a77 <generic_retkprobe_event+0xa77>
+a68: lea rax, [rsp+0x30]
+a6d: test rax, rax
+a70: jns a92 <generic_retkprobe_event+0xa92>
+a72: mov r12, QWORD PTR [rax]
+a75: jmp a95 <generic_retkprobe_event+0xa95>
+a77: lea rdi, [rsp+0x18]
+a7c: lea rdx, [rsp+0x30]
+a81: mov esi, 0x8
+a86: call a8b <generic_retkprobe_event+0xa8b>
+a8b: mov r12, QWORD PTR [rsp+0x18]
+a90: jmp a95 <generic_retkprobe_event+0xa95>
+a92: xor r12d, r12d
+a95: add r12, 0x40
+a99: mov DWORD PTR [rsp+0xec], 0x0
+aa4: mov rdi, QWORD PTR [rip+0x0]
+aab: lea rsi, [rsp+0xec]
+ab3: call ab8 <generic_retkprobe_event+0xab8>
+ab8: test rax, rax
+abb: je 10e9 <generic_retkprobe_event+0x10e9>
+ac1: mov r13, rax
+ac4: call ac9 <generic_retkprobe_event+0xac9>
+ac9: add rax, 0xd50
+acf: jns ae3 <generic_retkprobe_event+0xae3>
+ad1: test rax, rax
+ad4: jns b02 <generic_retkprobe_event+0xb02>
+ad6: mov rbp, QWORD PTR [rax]
+ad9: mov QWORD PTR [rsp+0xd8], rbp
+ae1: jmp b10 <generic_retkprobe_event+0xb10>
+ae3: lea rdi, [rsp+0xd8]
+aeb: mov esi, 0x8
+af0: mov rdx, rax
+af3: call af8 <generic_retkprobe_event+0xaf8>
+af8: mov rbp, QWORD PTR [rsp+0xd8]
+b00: jmp b10 <generic_retkprobe_event+0xb10>
+b02: mov QWORD PTR [rsp+0xd8], 0x0
+b0e: xor ebp, ebp
+b10: mov rdx, r12
+b13: add rdx, 0x8
+b17: mov QWORD PTR [rsp+0x90], rdx
+b1f: jns b36 <generic_retkprobe_event+0xb36>
+b21: mov rax, rdx
+b24: test rax, rax
+b27: jns b52 <generic_retkprobe_event+0xb52>
+b29: mov r14, QWORD PTR [rax]
+b2c: mov QWORD PTR [rsp+0xb0], r14
+b34: jmp b61 <generic_retkprobe_event+0xb61>
+b36: lea rdi, [rsp+0xb0]
+b3e: mov esi, 0x8
+b43: call b48 <generic_retkprobe_event+0xb48>
+b48: mov r14, QWORD PTR [rsp+0xb0]
+b50: jmp b61 <generic_retkprobe_event+0xb61>
+b52: mov QWORD PTR [rsp+0xb0], 0x0
+b5e: xor r14d, r14d
+b61: lea r15, [r13+0x1000]
+b68: mov rdx, r14
+b6b: add rdx, 0x10
+b6f: jns b7b <generic_retkprobe_event+0xb7b>
+b71: test rdx, rdx
+b74: jns b99 <generic_retkprobe_event+0xb99>
+b76: mov rcx, QWORD PTR [rdx]
+b79: jmp b8f <generic_retkprobe_event+0xb8f>
+b7b: lea rdi, [rsp+0x30]
+b80: mov esi, 0x8
+b85: call b8a <generic_retkprobe_event+0xb8a>
+b8a: mov rcx, QWORD PTR [rsp+0x30]
+b8f: mov eax, 0x1000
+b94: test rcx, rcx
+b97: jne bfa <generic_retkprobe_event+0xbfa>
+b99: mov rdx, r14
+b9c: add rdx, 0x18
+ba0: jns bac <generic_retkprobe_event+0xbac>
+ba2: test rdx, rdx
+ba5: jns bc2 <generic_retkprobe_event+0xbc2>
+ba7: mov rax, QWORD PTR [rdx]
+baa: jmp bc4 <generic_retkprobe_event+0xbc4>
+bac: lea rdi, [rsp+0x30]
+bb1: mov esi, 0x8
+bb6: call bbb <generic_retkprobe_event+0xbbb>
+bbb: mov rax, QWORD PTR [rsp+0x30]
+bc0: jmp bc4 <generic_retkprobe_event+0xbc4>
+bc2: xor eax, eax
+bc4: cmp rax, r14
+bc7: je bf5 <generic_retkprobe_event+0xbf5>
+bc9: mov r15, r13
+bcc: add r15, 0xff6
+bd3: movabs rax, 0x6574656c65642820
+bdd: mov QWORD PTR [r13+0xff6], rax
+be4: mov WORD PTR [r13+0xffe], 0x2964
+bee: mov eax, 0xff6
+bf3: jmp bfa <generic_retkprobe_event+0xbfa>
+bf5: mov eax, 0x1000
+bfa: mov QWORD PTR [rsp+0x38], 0x0
+c03: mov QWORD PTR [rsp+0x30], 0x0
+c0c: mov QWORD PTR [rsp+0x40], r13
+c11: mov QWORD PTR [rsp+0x48], 0x0
+c1a: mov QWORD PTR [rsp+0x50], 0x0
+c23: mov QWORD PTR [rsp+0x58], 0x0
+c2c: mov QWORD PTR [rsp+0x60], r15
+c31: lea r13, [rbp+0x18]
+c35: mov DWORD PTR [rsp+0x68], eax
+c39: mov BYTE PTR [rsp+0x6c], 0x0
+c3e: add rbp, 0x20
+c42: jns c54 <generic_retkprobe_event+0xc54>
+c44: test rbp, rbp
+c47: jns c68 <generic_retkprobe_event+0xc68>
+c49: mov rax, QWORD PTR [rbp+0x0]
+c4d: mov QWORD PTR [rsp+0x30], rax
+c52: jmp c71 <generic_retkprobe_event+0xc71>
+c54: lea rdi, [rsp+0x30]
+c59: mov esi, 0x8
+c5e: mov rdx, rbp
+c61: call c66 <generic_retkprobe_event+0xc66>
+c66: jmp c71 <generic_retkprobe_event+0xc71>
+c68: mov QWORD PTR [rsp+0x30], 0x0
+c71: test r13, r13
+c74: jns c86 <generic_retkprobe_event+0xc86>
+c76: test r13, r13
+c79: jns c9a <generic_retkprobe_event+0xc9a>
+c7b: mov rax, QWORD PTR [r13+0x0]
+c7f: mov QWORD PTR [rsp+0x38], rax
+c84: jmp ca3 <generic_retkprobe_event+0xca3>
+c86: lea rdi, [rsp+0x38]
+c8b: mov esi, 0x8
+c90: mov rdx, r13
+c93: call c98 <generic_retkprobe_event+0xc98>
+c98: jmp ca3 <generic_retkprobe_event+0xca3>
+c9a: mov QWORD PTR [rsp+0x38], 0x0
+ca3: mov r13d, 0x4
+ca9: mov rdx, QWORD PTR [rsp+0x90]
+cb1: lea rdi, [rsp+0x48]
+cb6: test rdx, rdx
+cb9: jns ccd <generic_retkprobe_event+0xccd>
+cbb: mov rax, rdx
+cbe: test rax, rax
+cc1: jns cd9 <generic_retkprobe_event+0xcd9>
+cc3: mov rax, QWORD PTR [rax]
+cc6: mov QWORD PTR [rsp+0x48], rax
+ccb: jmp ce2 <generic_retkprobe_event+0xce2>
+ccd: mov esi, 0x8
+cd2: call cd7 <generic_retkprobe_event+0xcd7>
+cd7: jmp ce2 <generic_retkprobe_event+0xce2>
+cd9: mov QWORD PTR [rsp+0x48], 0x0
+ce2: test r12, r12
+ce5: jns cf7 <generic_retkprobe_event+0xcf7>
+ce7: test r12, r12
+cea: jns d10 <generic_retkprobe_event+0xd10>
+cec: mov rax, QWORD PTR [r12]
+cf0: mov QWORD PTR [rsp+0x50], rax
+cf5: jmp d1b <generic_retkprobe_event+0xd1b>
+cf7: lea rdi, [rsp+0x50]
+cfc: mov esi, 0x8
+d01: mov rdx, r12
+d04: call d09 <generic_retkprobe_event+0xd09>
+d09: mov rax, QWORD PTR [rsp+0x50]
+d0e: jmp d1b <generic_retkprobe_event+0xd1b>
+d10: mov QWORD PTR [rsp+0x50], 0x0
+d19: xor eax, eax
+d1b: add rax, 0xffffffffffffffe0
+d1f: mov QWORD PTR [rsp+0x58], rax
+d24: mov rax, QWORD PTR [rip+0x0]
+d2b: cmp BYTE PTR [rax], 0x0
+d2e: je 1076 <generic_retkprobe_event+0x1076>
+d34: xor r14d, r14d
+d37: mov QWORD PTR [rsp+0xb8], r15
+d3f: jmp d7c <generic_retkprobe_event+0xd7c>
+d41: lea rdi, [rsp+0x48]
+d46: mov esi, 0x8
+d4b: mov rdx, r13
+d4e: call d53 <generic_retkprobe_event+0xd53>
+d53: mov r13d, 0x4
+d59: mov rax, QWORD PTR [rsp+0x18]
+d5e: mov QWORD PTR [rsp+0x58], rax
+d63: add rax, 0x20
+d67: mov QWORD PTR [rsp+0x50], rax
+d6c: inc r14d
+d6f: cmp r14d, 0x800
+d76: je 10b0 <generic_retkprobe_event+0x10b0>
+d7c: mov r12, QWORD PTR [rsp+0x48]
+d81: mov rdx, QWORD PTR [rsp+0x50]
+d86: mov r13, QWORD PTR [rsp+0x58]
+d8b: cmp r12, QWORD PTR [rsp+0x30]
+d90: jne d9d <generic_retkprobe_event+0xd9d>
+d92: cmp rdx, QWORD PTR [rsp+0x38]
+d97: je 1090 <generic_retkprobe_event+0x1090>
+d9d: test rdx, rdx
+da0: jns dbc <generic_retkprobe_event+0xdbc>
+da2: test rdx, rdx
+da5: jns de0 <generic_retkprobe_event+0xde0>
+da7: mov rax, QWORD PTR [rdx]
+daa: mov QWORD PTR [rsp+0x88], rax
+db2: cmp r12, rax
+db5: jne df3 <generic_retkprobe_event+0xdf3>
+db7: jmp e5d <generic_retkprobe_event+0xe5d>
+dbc: lea rdi, [rsp+0x88]
+dc4: mov esi, 0x8
+dc9: call dce <generic_retkprobe_event+0xdce>
+dce: mov rax, QWORD PTR [rsp+0x88]
+dd6: cmp r12, rax
+dd9: jne df3 <generic_retkprobe_event+0xdf3>
+ddb: jmp e5d <generic_retkprobe_event+0xe5d>
+de0: mov QWORD PTR [rsp+0x88], 0x0
+dec: xor eax, eax
+dee: cmp r12, rax
+df1: je e5d <generic_retkprobe_event+0xe5d>
+df3: mov rbp, r12
+df6: add rbp, 0x18
+dfa: jns e0e <generic_retkprobe_event+0xe0e>
+dfc: mov rax, rbp
+dff: test rax, rax
+e02: jns e41 <generic_retkprobe_event+0xe41>
+e04: mov rax, QWORD PTR [rax]
+e07: cmp r12, rax
+e0a: jne e46 <generic_retkprobe_event+0xe46>
+e0c: jmp e5d <generic_retkprobe_event+0xe5d>
+e0e: lea rdi, [rsp+0x18]
+e13: mov esi, 0x8
+e18: mov rdx, rbp
+e1b: call e20 <generic_retkprobe_event+0xe20>
+e20: cmp QWORD PTR [rsp+0x18], r12
+e25: je e5d <generic_retkprobe_event+0xe5d>
+e27: lea rdi, [rsp+0xc8]
+e2f: mov esi, 0x8
+e34: mov rdx, rbp
+e37: call e3c <generic_retkprobe_event+0xe3c>
+e3c: jmp ed8 <generic_retkprobe_event+0xed8>
+e41: test r12, r12
+e44: je e5d <generic_retkprobe_event+0xe5d>
+e46: test rbp, rbp
+e49: jns ecc <generic_retkprobe_event+0xecc>
+e4f: mov rax, QWORD PTR [rbp+0x0]
+e53: mov QWORD PTR [rsp+0xc8], rax
+e5b: jmp ed8 <generic_retkprobe_event+0xed8>
+e5d: mov rdx, r13
+e60: add rdx, 0x10
+e64: jns e75 <generic_retkprobe_event+0xe75>
+e66: test rdx, rdx
+e69: jns e8b <generic_retkprobe_event+0xe8b>
+e6b: mov rax, QWORD PTR [rdx]
+e6e: mov QWORD PTR [rsp+0x18], rax
+e73: jmp e96 <generic_retkprobe_event+0xe96>
+e75: lea rdi, [rsp+0x18]
+e7a: mov esi, 0x8
+e7f: call e84 <generic_retkprobe_event+0xe84>
+e84: mov rax, QWORD PTR [rsp+0x18]
+e89: jmp e96 <generic_retkprobe_event+0xe96>
+e8b: mov QWORD PTR [rsp+0x18], 0x0
+e94: xor eax, eax
+e96: cmp QWORD PTR [rsp+0x58], rax
+e9b: je 10a5 <generic_retkprobe_event+0x10a5>
+ea1: add r13, 0x18
+ea5: jns d41 <generic_retkprobe_event+0xd41>
+eab: test r13, r13
+eae: jns ebe <generic_retkprobe_event+0xebe>
+eb0: mov rax, QWORD PTR [r13+0x0]
+eb4: mov QWORD PTR [rsp+0x48], rax
+eb9: jmp d53 <generic_retkprobe_event+0xd53>
+ebe: mov QWORD PTR [rsp+0x48], 0x0
+ec7: jmp d53 <generic_retkprobe_event+0xd53>
+ecc: mov QWORD PTR [rsp+0xc8], 0x0
+ed8: add r12, 0x20
+edc: jns ef8 <generic_retkprobe_event+0xef8>
+ede: test r12, r12
+ee1: jns f11 <generic_retkprobe_event+0xf11>
+ee3: mov rax, QWORD PTR [r12]
+ee7: mov QWORD PTR [rsp+0x70], rax
+eec: mov rdx, QWORD PTR [r12+0x8]
+ef1: mov QWORD PTR [rsp+0x78], rdx
+ef6: jmp f25 <generic_retkprobe_event+0xf25>
+ef8: lea rdi, [rsp+0x70]
+efd: mov esi, 0x10
+f02: mov rdx, r12
+f05: call f0a <generic_retkprobe_event+0xf0a>
+f0a: mov rdx, QWORD PTR [rsp+0x78]
+f0f: jmp f25 <generic_retkprobe_event+0xf25>
+f11: mov QWORD PTR [rsp+0x78], 0x0
+f1a: mov QWORD PTR [rsp+0x70], 0x0
+f23: xor edx, edx
+f25: mov r12, QWORD PTR [rsp+0x40]
+f2a: mov r15, QWORD PTR [rsp+0x60]
+f2f: mov ebp, DWORD PTR [rsp+0x74]
+f33: mov r13d, DWORD PTR [rsp+0x68]
+f38: xor esi, esi
+f3a: mov ecx, ebp
+f3c: mov eax, r13d
+f3f: sub ecx, r13d
+f42: mov edi, 0x0
+f47: cmovb ecx, edi
+f4a: setb dil
+f4e: ja f52 <generic_retkprobe_event+0xf52>
+f50: mov eax, ebp
+f52: sub r15, r12
+f55: mov sil, dil
+f58: add esi, eax
+f5a: mov edi, r13d
+f5d: sub edi, esi
+f5f: mov DWORD PTR [rsp+0x68], edi
+f63: sub r15, rsi
+f66: jb 1095 <generic_retkprobe_event+0x1095>
+f6c: cmp r15, 0xfff
+f73: ja 1095 <generic_retkprobe_event+0x1095>
+f79: cmp r13d, ebp
+f7c: jbe f83 <generic_retkprobe_event+0xf83>
+f7e: mov BYTE PTR [r12+r15*1], 0x2f
+f83: add rdx, rcx
+f86: cmp ebp, r13d
+f89: movzx esi, al
+f8c: mov rdi, r12
+f8f: adc rdi, r15
+f92: test rdx, rdx
+f95: jns fdd <generic_retkprobe_event+0xfdd>
+f97: test rdx, rdx
+f9a: jns ff4 <generic_retkprobe_event+0xff4>
+f9c: xor ecx, ecx
+f9e: cmp esi, 0x8
+fa1: jb fbf <generic_retkprobe_event+0xfbf>
+fa3: mov esi, esi
+fa5: xor ecx, ecx
+fa7: mov r8, rcx
+faa: mov rcx, QWORD PTR [rdx+rcx*1]
+fae: mov QWORD PTR [rdi+r8*1], rcx
+fb2: lea rcx, [r8+0x8]
+fb6: add r8, 0x10
+fba: cmp r8, rsi
+fbd: jbe fa7 <generic_retkprobe_event+0xfa7>
+fbf: test al, 0x4
+fc1: jne 100f <generic_retkprobe_event+0x100f>
+fc3: test al, 0x2
+fc5: jne 1020 <generic_retkprobe_event+0x1020>
+fc7: test al, 0x1
+fc9: jne 1033 <generic_retkprobe_event+0x1033>
+fcb: add r12, r15
+fce: mov QWORD PTR [rsp+0x60], r12
+fd3: cmp r13d, ebp
+fd6: ja 1049 <generic_retkprobe_event+0x1049>
+fd8: jmp 1095 <generic_retkprobe_event+0x1095>
+fdd: call fe2 <generic_retkprobe_event+0xfe2>
+fe2: add r12, r15
+fe5: mov QWORD PTR [rsp+0x60], r12
+fea: cmp r13d, ebp
+fed: ja 1049 <generic_retkprobe_event+0x1049>
+fef: jmp 1095 <generic_retkprobe_event+0x1095>
+ff4: mov edx, esi
+ff6: xor esi, esi
+ff8: call ffd <generic_retkprobe_event+0xffd>
+ffd: add r12, r15
+1000: mov QWORD PTR [rsp+0x60], r12
+1005: cmp r13d, ebp
+1008: ja 1049 <generic_retkprobe_event+0x1049>
+100a: jmp 1095 <generic_retkprobe_event+0x1095>
+100f: mov esi, ecx
+1011: mov r8d, DWORD PTR [rdx+rsi*1]
+1015: mov DWORD PTR [rdi+rsi*1], r8d
+1019: or ecx, 0x4
+101c: test al, 0x2
+101e: je fc7 <generic_retkprobe_event+0xfc7>
+1020: mov esi, ecx
+1022: movzx r8d, WORD PTR [rdx+rsi*1]
+1027: mov WORD PTR [rdi+rsi*1], r8w
+102c: add ecx, 0x2
+102f: test al, 0x1
+1031: je fcb <generic_retkprobe_event+0xfcb>
+1033: mov eax, ecx
+1035: movzx ecx, BYTE PTR [rdx+rax*1]
+1039: mov BYTE PTR [rdi+rax*1], cl
+103c: add r12, r15
+103f: mov QWORD PTR [rsp+0x60], r12
+1044: cmp r13d, ebp
+1047: jbe 1095 <generic_retkprobe_event+0x1095>
+1049: mov rax, QWORD PTR [rsp+0xc8]
+1051: mov QWORD PTR [rsp+0x48], rax
+1056: mov r13d, 0x4
+105c: mov r15, QWORD PTR [rsp+0xb8]
+1064: inc r14d
+1067: cmp r14d, 0x800
+106e: jne d7c <generic_retkprobe_event+0xd7c>
+1074: jmp 10b0 <generic_retkprobe_event+0x10b0>
+1076: lea rsi, [rip+0x0]
+107d: lea rdx, [rsp+0x30]
+1082: mov edi, 0x800
+1087: xor ecx, ecx
+1089: call 108e <generic_retkprobe_event+0x108e>
+108e: jmp 10b0 <generic_retkprobe_event+0x10b0>
+1090: mov BYTE PTR [rsp+0x6c], 0x1
+1095: mov r13d, 0x4
+109b: mov r15, QWORD PTR [rsp+0xb8]
+10a3: jmp 10b0 <generic_retkprobe_event+0x10b0>
+10a5: mov BYTE PTR [rsp+0x6c], 0x1
+10aa: mov r13d, 0x4
+10b0: mov rcx, QWORD PTR [rsp+0x60]
+10b5: xor ebp, ebp
+10b7: cmp rcx, r15
+10ba: je 10f9 <generic_retkprobe_event+0x10f9>
+10bc: cmp BYTE PTR [rsp+0x6c], 0x0
+10c1: sete dl
+10c4: mov eax, DWORD PTR [rsp+0x68]
+10c8: test eax, eax
+10ca: mov r14, QWORD PTR [rsp+0x10]
+10cf: jle 10da <generic_retkprobe_event+0x10da>
+10d1: mov esi, 0x1000
+10d6: sub esi, eax
+10d8: mov eax, esi
+10da: test rcx, rcx
+10dd: je 10e9 <generic_retkprobe_event+0x10e9>
+10df: mov bpl, dl
+10e2: add ebp, ebp
+10e4: mov r15, rcx
+10e7: jmp 1100 <generic_retkprobe_event+0x1100>
+10e9: xor r12d, r12d
+10ec: mov rbp, QWORD PTR [rsp+0x80]
+10f4: jmp 11db <generic_retkprobe_event+0x11db>
+10f9: xor eax, eax
+10fb: mov r14, QWORD PTR [rsp+0x10]

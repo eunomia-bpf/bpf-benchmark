@@ -1,0 +1,23 @@
+12967: (0f) r8 += r2                  ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=160) R8=map_value(map=process_call_he,ks=4,vs=25632,off=408)
+12968: (7b) *(u64 *)(r8 +0) = r1      ; R1=scalar() R8=map_value(map=process_call_he,ks=4,vs=25632,off=408)
+12969: (05) goto pc-443
+12527: (bf) r8 = r9                   ; R8=248 R9=248
+12528: (07) r8 += 8                   ; R8=256
+12529: (bf) r1 = r9                   ; R1=248 R9=248
+12530: (07) r1 += 16                  ; R1=264
+12531: (bf) r9 = r8                   ; R8=256 R9=256
+12532: (bd) if r1 <= r3 goto pc+5 12538: R0=0 R1=264 R2=map_value(map=process_call_he,ks=4,vs=25632,off=160) R3=scalar(id=8652,smin=umin=smin32=umin32=264,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R4=8 R5=scalar(id=8649,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) R7=6 R8=256 R9=256 R10=fp0 fp-8=????0 fp-24=scalar(id=8649,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-40=scalar() fp-48=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) fp-56=scalar(id=8649,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-64=0 fp-72=scalar(id=8651,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-80=map_value(map=process_call_he,ks=4,vs=25632,off=160) fp-88=0 fp-96=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086) fp-104=scalar() fp-112=scalar(id=8652,smin=umin=smin32=umin32=264,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-120=scalar() fp-128=scalar() fp-136=map_value(map=process_call_he,ks=4,vs=25632,off=156) fp-144=map_value(map=buffer_heap_map,ks=4,vs=4352) fp-152=scalar() fp-160=scalar() fp-168=scalar() fp-176=map_value(map=process_call_he,ks=4,vs=25632) fp-184=ctx() fp-192=0 fp-200=scalar(umin=0x7fffffffffffffe8,umax=0xffffffffffffffdf) fp-208=map_value(map=config_map,ks=4,vs=736) fp-216=0 fp-224=scalar() fp-232=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086) fp-240=scalar() fp-248=scalar() fp-256=0 fp-264=0 fp-272=scalar(id=8651,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-280=0 fp-288=scalar() fp-296=scalar() fp-304=0 fp-312=0 fp-320=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086) fp-328=scalar() fp-336=scalar() fp-344=0x99600666 fp-352=scalar() fp-360=scalar() fp-368=0x69900909 fp-376=map_value(map=buffer_heap_map,ks=4,vs=4352) fp-384=0x69996 fp-392=0x91009609 fp-400=map_value(map=process_call_he,ks=4,vs=25632) fp-408=0 fp-416=0x99999 fp-424=0 fp-432=map_value(map=process_call_he,ks=4,vs=25632,off=156) fp-440=scalar() fp-448=map_value(map=process_call_he,ks=4,vs=25632) fp-456=map_value(map=process_call_he,ks=4,vs=25632) fp-464=map_value(map=process_call_he,ks=4,vs=25632,off=96) fp-472=map_value(map=process_call_he,ks=4,vs=25632) fp-480=ctx() fp-488=mmmmmmmm
+12538: (bf) r8 = r9                   ; R8=256 R9=256
+12539: (57) r8 &= 4088                ; R8=256
+12540: (bc) w2 = w7                   ; R2=6 R7=6
+12541: (54) w2 &= 255                 ; R2=6
+12542: (56) if w2 != 0x6 goto pc+5    ; R2=6
+12543: (bf) r1 = r8                   ; R1=256 R8=256
+12544: (0f) r1 += r6                  ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=256,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))
+12545: (79) r1 = *(u64 *)(r1 +0)
+invalid access to map value, value_size=4352 off=4352 size=8
+R1 max value is outside of the allowed memory range
+verification time 10520055 usec
+stack depth 496+0
+processed 5116078 insns (limit 16777216) max_states_per_insn 32 total_states 303413 peak_states 2648 mark_read 0
+

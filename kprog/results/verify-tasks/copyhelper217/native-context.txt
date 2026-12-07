@@ -1,0 +1,39 @@
+10c1: sete dl
+10c4: mov eax, DWORD PTR [rsp+0x68]
+10c8: test eax, eax
+10ca: mov r14, QWORD PTR [rsp+0x10]
+10cf: jle 10da <generic_retkprobe_event+0x10da>
+10d1: mov esi, 0x1000
+10d6: sub esi, eax
+10d8: mov eax, esi
+10da: test rcx, rcx
+10dd: je 10e9 <generic_retkprobe_event+0x10e9>
+10df: mov bpl, dl
+10e2: add ebp, ebp
+10e4: mov r15, rcx
+10e7: jmp 1100 <generic_retkprobe_event+0x1100>
+10e9: xor r12d, r12d
+10ec: mov rbp, QWORD PTR [rsp+0x80]
+10f4: jmp 11db <generic_retkprobe_event+0x11db>
+10f9: xor eax, eax
+10fb: mov r14, QWORD PTR [rsp+0x10]
+1100: mov rdi, QWORD PTR [rsp+0x8]
+1105: add rdi, 0xa0
+110c: mov r12d, eax
+110f: and r12d, 0xfff
+1116: test r15, r15
+1119: jns 1176 <generic_retkprobe_event+0x1176>
+111b: test r15, r15
+111e: jns 1183 <generic_retkprobe_event+0x1183>
+1120: xor ecx, ecx
+1122: cmp r12d, 0x8
+1126: mov r8, QWORD PTR [rsp+0x90]
+112e: jb 114d <generic_retkprobe_event+0x114d>
+1130: mov edx, r12d
+1133: xor ecx, ecx
+1135: mov rsi, rcx
+1138: mov rcx, QWORD PTR [r15+rcx*1]
+113c: mov QWORD PTR [rdi+rsi*1], rcx
+1140: lea rcx, [rsi+0x8]
+1144: add rsi, 0x10
+1148: cmp rsi, rdx
