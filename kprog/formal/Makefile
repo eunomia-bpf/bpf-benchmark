@@ -401,8 +401,10 @@ $(filter-out KProgFormal/Clight/Arm64CiliumCaller.lean $(CLIGHT_PACKAGED_OUTPUTS
 	external/clean/clightgen -lean -normalize $(CLIGHT_OPTIONS) $(CLIGHT_INCLUDES) -MD -MP -MF build/clight-$(@F:.lean=.d) -MT $@ -o $@ $(firstword $(filter %.c,$^))
 
 # Complete large exports use the same logical AST packaging as the caller.
-$(CLIGHT_PACKAGED_OUTPUTS): Makefile tools/package_clight_export.py external/clean/clightgen | build KProgFormal/Clight
-	external/clean/clightgen -lean -normalize $(CLIGHT_OPTIONS) $(CLIGHT_INCLUDES) -MD -MP -MF build/clight-$(@F:.lean=.d) -MT $@ -o build/$(@F) $(firstword $(filter %.c,$^))
+$(CLIGHT_PACKAGED_OUTPUTS): Makefile tools/package_clight_export.py tools/normalize_clight_pop.py external/clean/clightgen | build KProgFormal/Clight
+	external/clean/clightgen -E $(CLIGHT_OPTIONS) $(CLIGHT_INCLUDES) -MD -MP -MF build/clight-$(@F:.lean=.d) -MT $@ $(firstword $(filter %.c,$^)) > build/clight-$(@F:.lean=.i)
+	python3 tools/normalize_clight_pop.py build/clight-$(@F:.lean=.i)
+	external/clean/clightgen -lean -normalize $(CLIGHT_OPTIONS) $(CLIGHT_INCLUDES) -o build/$(@F) build/clight-$(@F:.lean=.i)
 	python3 tools/package_clight_export.py build/$(@F) $@ build/clight-package-$(@F:.lean=.json)
 
 # One complete retained caller; only module packaging changes after export.
