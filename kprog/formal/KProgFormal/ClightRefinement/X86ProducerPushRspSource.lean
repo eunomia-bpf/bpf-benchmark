@@ -50,9 +50,9 @@ noncomputable def target : CC.Expr := parts.target
 noncomputable def rhs : CC.Expr := parts.rhs
 
 theorem source : update = .Ssequence first (.Ssequence second (.Ssequence third store)) := rfl
-theorem reads : first = .Sset X86_program_profile_bpf._t'294 headerRead ∧
-    second = .Sset X86_program_profile_bpf._t'295 headerRead ∧
-    third = .Sset X86_program_profile_bpf._t'296 currentRead ∧ store = .Sassign target rhs := by
+theorem reads : first = .Sset X86_program_profile_bpf._t'326 headerRead ∧
+    second = .Sset X86_program_profile_bpf._t'327 headerRead ∧
+    third = .Sset X86_program_profile_bpf._t'328 currentRead ∧ store = .Sassign target rhs := by
   exact ⟨rfl,rfl,rfl,rfl⟩
 
 noncomputable def returnControl (binding : CC.Block) (k : CC.Cont) (memory : CC.Mem) : CC.Cont := by
