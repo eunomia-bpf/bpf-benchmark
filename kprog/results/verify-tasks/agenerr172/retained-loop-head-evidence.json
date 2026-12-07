@@ -1,0 +1,274 @@
+{
+  "capture": "/workspaces/kprog-raw/agenerr170/diagnostic/full-state.log.gz",
+  "source_commit": "e26e213a21",
+  "heads": [
+    {
+      "B": 52654,
+      "visits": 96,
+      "location": {
+        "B": 52654,
+        "section": "kprobe/trusted",
+        "line": 59751,
+        "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "P": "/* 0x46fc: sub w15, w13, #0x1 */",
+        "context": [
+          "            goto arm64_l_475c;",
+          "        }",
+          "#if defined(__bpf__) || defined(__BPF__)",
+          "        int __a64_copy_iter;",
+          "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+          "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+          "#if defined(__bpf__)"
+        ]
+      },
+      "snapshots": 96,
+      "differing": {
+        "R6": [
+          "0",
+          "scalar()"
+        ],
+        "R9": [
+          "scalar()",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+        ],
+        "fp-8": [
+          "iter_num(ref_id=*,state=active,depth=1)",
+          "iter_num(ref_id=*,state=active,depth=2)"
+        ],
+        "fp-264": [
+          "16",
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+          "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+        ],
+        "fp-304": [
+          "0",
+          "scalar()"
+        ],
+        "fp-320": [
+          "scalar(id=*,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+        ],
+        "fp-328": [
+          "16384",
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16383,var_off=(0x2000; 0x1fff))"
+        ],
+        "fp-336": [
+          "0",
+          "scalar()"
+        ],
+        "fp-344": [
+          "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))"
+        ],
+        "fp-192": [
+          "??????0",
+          "??????mm",
+          "??????scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))"
+        ],
+        "fp-360": [
+          "????0",
+          "scalar()",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ]
+      },
+      "native_loop_head": "0x4700",
+      "liveness_note": "Full checker snapshots include spills; native liveness of each spill is not established by the snapshots alone.",
+      "varying_live_direct_fields": [
+        "fp-8",
+        "fp-264",
+        "fp-304",
+        "fp-320",
+        "fp-328",
+        "fp-336",
+        "fp-344",
+        "fp-192"
+      ],
+      "liveness_method": "Backward bytecode register and direct-fp-slot liveness at iterator return; helper arguments conservatively R1..R5. Indirect memory aliases are not resolved."
+    },
+    {
+      "B": 50682,
+      "visits": 96,
+      "location": {
+        "B": 50682,
+        "section": "kprobe/trusted",
+        "line": 57969,
+        "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "P": "/* 0x44c4: sub w15, w13, #0x1 */",
+        "context": [
+          "            goto arm64_l_4524;",
+          "        }",
+          "#if defined(__bpf__) || defined(__BPF__)",
+          "        int __a64_copy_iter;",
+          "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+          "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+          "#if defined(__bpf__)"
+        ]
+      },
+      "snapshots": 96,
+      "differing": {
+        "R6": [
+          "0",
+          "scalar()"
+        ],
+        "R9": [
+          "scalar()",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+        ],
+        "fp-8": [
+          "iter_num(ref_id=*,state=active,depth=1)",
+          "iter_num(ref_id=*,state=active,depth=2)"
+        ],
+        "fp-264": [
+          "16",
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+          "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+        ],
+        "fp-304": [
+          "0",
+          "scalar()"
+        ],
+        "fp-320": [
+          "scalar(id=*,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+        ],
+        "fp-328": [
+          "16384",
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16383,var_off=(0x2000; 0x1fff))"
+        ],
+        "fp-336": [
+          "0",
+          "scalar()"
+        ],
+        "fp-344": [
+          "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))"
+        ],
+        "fp-192": [
+          "??????0",
+          "??????mm",
+          "??????scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))"
+        ],
+        "fp-360": [
+          "????0",
+          "scalar()",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ]
+      },
+      "native_loop_head": "0x44c8",
+      "liveness_note": "Full checker snapshots include spills; native liveness of each spill is not established by the snapshots alone.",
+      "varying_live_direct_fields": [
+        "fp-8",
+        "fp-264",
+        "fp-304",
+        "fp-320",
+        "fp-328",
+        "fp-336",
+        "fp-344",
+        "fp-192"
+      ],
+      "liveness_method": "Backward bytecode register and direct-fp-slot liveness at iterator return; helper arguments conservatively R1..R5. Indirect memory aliases are not resolved."
+    },
+    {
+      "B": 54626,
+      "visits": 92,
+      "location": {
+        "B": 54626,
+        "section": "kprobe/trusted",
+        "line": 61533,
+        "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "P": "/* 0x4934: sub w15, w13, #0x1 */",
+        "context": [
+          "            goto arm64_l_4994;",
+          "        }",
+          "#if defined(__bpf__) || defined(__BPF__)",
+          "        int __a64_copy_iter;",
+          "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+          "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+          "#if defined(__bpf__)"
+        ]
+      },
+      "snapshots": 93,
+      "differing": {
+        "R6": [
+          "0",
+          "scalar()"
+        ],
+        "R9": [
+          "scalar()",
+          "scalar(id=*,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+        ],
+        "fp-8": [
+          "iter_num(ref_id=*,state=active,depth=1)",
+          "iter_num(ref_id=*,state=active,depth=2)"
+        ],
+        "fp-264": [
+          "16",
+          "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+          "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+        ],
+        "fp-304": [
+          "0",
+          "scalar()"
+        ],
+        "fp-320": [
+          "scalar(id=*,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+        ],
+        "fp-328": [
+          "16384",
+          "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+          "scalar(smin=umin=smin32=umin32=12289,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+          "scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "scalar(smin=umin=smin32=umin32=4099,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "scalar(smin=umin=smin32=umin32=8194,smax=umax=smax32=umax32=16383,var_off=(0x2000; 0x1fff))"
+        ],
+        "fp-336": [
+          "0",
+          "scalar()"
+        ],
+        "fp-344": [
+          "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16382,var_off=(0x0; 0x3fff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=12288,smax=umax=smax32=umax32=16383,var_off=(0x3000; 0xfff))",
+          "map_value(map=bufs,ks=4,vs=32768,smin=umin=smin32=umin32=8192,smax=umax=smax32=umax32=16382,var_off=(0x2000; 0x1fff))"
+        ],
+        "fp-192": [
+          "??????0",
+          "??????mm",
+          "??????scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))"
+        ],
+        "fp-360": [
+          "????0",
+          "scalar()",
+          "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+        ]
+      },
+      "native_loop_head": "0x4938",
+      "liveness_note": "Full checker snapshots include spills; native liveness of each spill is not established by the snapshots alone.",
+      "varying_live_direct_fields": [
+        "fp-8",
+        "fp-264",
+        "fp-304",
+        "fp-320",
+        "fp-328",
+        "fp-336",
+        "fp-344",
+        "fp-192"
+      ],
+      "liveness_method": "Backward bytecode register and direct-fp-slot liveness at iterator return; helper arguments conservatively R1..R5. Indirect memory aliases are not resolved."
+    }
+  ],
+  "change": "Complete native equality exit after the nonzero copied byte, before requesting another iterator position; keep native memory, byte, next-index and NZCV behavior."
+}
