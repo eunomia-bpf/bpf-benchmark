@@ -10,10 +10,9 @@ The change expresses each iterator position within the existing native bound mas
 
 Scope: arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz only. Earlier accepted requests receive zero generation and zero load. The source and verification commit is b5b0e03984. Generation has its own 6 GiB limit; the Spark guest uses 16 GiB outside that limit. The driver checks the rounded frame chain before comparison, uses the printed first word from bsame.py, and claims only a changed B. Claim exit 0 retains a verdict, exit 1 permits the first load, and exit 3 defers without loading. A collector indexes the result and lands on the named acceptance, otherwise saves and drops the task worktree. No timing or paper changes were made.
 
-Current stage: generation. No changed B has a new verdict yet.
-Counts before -> current: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1 (after-counts pending the generated B verdict).
+Completed stage: saved-and-dropped.
+/workspaces/kprog-raw/agenerr163/results/agenerr163-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz	refused	B51793	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=392+0
 
-Background jobs: generation PID 1478118; collector/dispatch PID 1479642; transfer server PID 1478841 at current pod 10.42.1.20:40773. Raw output: /workspaces/kprog-raw/agenerr163/generate.log, generate.done, pipeline-state.json, records.json, completion-summary.json and results/agenerr163-000/. Expected completion around 2026-12-07 11:45 UTC, subject to generation and relay delivery. The worktree is /var/tmp/kprog-worktrees/kprog-agenerr163, created around 11:25 UTC; the pipeline lands or saves/drops it after collection, within its three-hour TTL.
-
-NEXT: the existing background pipeline finishes generation, records static-frame.json, compares the executable B, claims the changed B, and dispatches spark-relay/req/agenerr163-1.sh. Its load uses a 16 GiB guest outside the generation limit. On collection it indexes each actual verdict, summarizes it with vlog.py, lands on a named acceptance or saves/drops otherwise, stops its server, and commits the completion receipt. If pipeline-error.txt appears, continue from that exact stage without regenerating a completed B or loading an indexed B again. If processing remains the refusal, map its first instruction and capture this changed B once, then change the next measured live value while preserving native semantics.
-Blocker: no implementation blocker; generation and the first changed-B result remain pending.
+Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
+Transfer server stopped after collection.
+NEXT: read completion-summary.json and the retained first-load log; map the first refusal through BTF and candidate.c. If processing remains the cause, capture the current B once using agenerr21 diagnostics, compare the most-visited instruction with agenerr163/instruction-evidence.json, and change its next live value. No B with an indexed verdict is loaded again. Candidate commits were saved and the task worktree dropped.
