@@ -1,11 +1,9 @@
-Resume saved-link candidate first-verdict collection
+Resume slot-26 candidate first-verdict collection
 
-Candidate production: 8223ea2e2d; prerequisites 1d7e292ef8 (90fc14e2e0) and 41ee7c35a7 (cdaf63d77a). Prior evidence d3e5ab834e; prior receipt 11d650b6bb.
-Counts before -> current: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. Candidate first verdict pending.
-The predecessor generation completed and bsame reported different. Its vindex claim returned 1 (reserved). The first relay failed to connect before downloading or starting the load driver: the Workspace pod address is now 10.42.1.20, replacing 10.42.1.21. The transfer endpoint responds with HTTP 200 at the current address.
-Recovery changes only the transfer address. Relay request agenerr127-1.sh starts the existing first-load driver under the original reserved claim, after checking that no guest log exists. Generation, comparison and claim are not repeated. The guest uses the existing verification files and 16 GiB memory. Verification source commit: 8223ea2e2ddcc20b39c2e8b45f7303258dae3da3.
-Recorded host checks: 512 capacities, 1024 reset cases, 8192 executions passed. Direct R10-relative frame offsets: 376 bytes in kprobe/trusted, zero bytes in .text. No production change in this session.
-Background collector PID: 719134; script /workspaces/kprog-raw/agenerr127/complete.py. Existing transfer server PID: 644420. Spark driver PID appears in spark-relay/res/agenerr127-1.out after relay dispatch. Expected completion by approximately 2026-12-07T00:35Z, including the relay, first load and collection; collector exits after 20 minutes if output is missing.
-The collector indexes the first verdict, runs vlog.py, records the instruction and its native mapping, then lands the existing agenerr126 worktree on acceptance or saves and drops it on refusal. It commits the final receipts. The agenerr126 worktree was created near 2026-12-06T23:33Z and expires at 2026-12-07T02:33Z. Its original candidate and outputs remain on the PVC.
-Exact next step: read /workspaces/kprog-raw/agenerr127/complete.done or complete.error, /workspaces/kprog-raw/agenerr126/finalize.done, and verdict-summary.json. On completion use the committed outcome. On an incomplete transfer inspect relay agenerr127-1 outputs and Spark /home/yunwei37/kprog-verify/agenerr126/run.log, and resume only the missing step under the existing claim. Before any further load inspect the guest log and result archive. On refusal continue from the saved candidate and the recorded first-instruction mapping in a fresh task worktree. On acceptance include the landed source in the coordinator census.
-Blocker: relay dispatch and candidate first-verdict output remain pending. No timing runs.
+Candidate: 8223ea2e2d; prerequisites 1d7e292ef8 and 41ee7c35a7; prior evidence d3e5ab834e.
+Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
+The original transfer failed before the load driver started: pod address changed from 10.42.1.21 to 10.42.1.20. The existing generation, different-B comparison and reserved claim are retained. Recovery uses relay agenerr127-1, the existing 16 GiB guest path and the existing per-program verification files. No regeneration or repeated claim.
+Frame: 376 bytes direct R10 offsets; host checks: 512 capacities, 1024 reset cases, 8192 executions passed.
+Outcome: []
+Exact next step: Inspect /workspaces/kprog-raw/agenerr127/complete.error and relay agenerr127-1 outputs. Preserve the existing reserved claim; recover the exact missing transfer, collection or finalization step. The previous task worktree expires at 2026-12-07T02:33Z.
+Raw evidence: /workspaces/kprog-raw/agenerr126/ and /workspaces/kprog-raw/agenerr127/.
