@@ -13,8 +13,9 @@ The previous collector failed after recording and indexing its first verdict, wh
 
 Scope: arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz only. Earlier acceptances keep their verdicts with zero generation or load. Current source/verification-tool commit: d4a1604848. Generation has its own 6 GiB virtual-memory limit; the Spark guest has 16 GiB outside that limit. Generation and all raw output live under /workspaces/kprog-raw/agenerr161/; compiler intermediates are under /var/tmp/kprog-tmp/agenerr161/. The pipeline uses bsame.py, then vindex claim, and loads only a changed B with a newly reserved claim, once. It indexes the result, lands on a named acceptance, otherwise saves and drops the worktree, stops the transfer server, and commits the completion receipt.
 
-Counts before -> currently recorded after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
+Completed stage: saved-and-dropped.
+/workspaces/kprog-raw/agenerr161/results/agenerr161-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz	refused	B50144	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=392+0
 
-Stage: generation. Generator PID 1450219; transfer server PID 1450495; collector/dispatch PID 1451168. Generation began at 11:00:58Z; estimated generation/load completion about 11:15Z, based on the prior 697-second generation. The session ends under the no-wait rule.
-
-NEXT: read pipeline-state.json, records.json and verdict-summary.txt after collector completion. The collector performs generation, bsame comparison, claim, one first load, indexing, worktree disposition, transfer-server cleanup, and the completion receipt. If pipeline-error, resume only its missing step; preserve existing claims and indexed verdicts. On refusal, map the new first instruction using the retained BTF and /var/tmp/kprog-tmp/agenerr161/candidate.c, then capture that B once for its dominant state and change the next live value. No external blocker is established.
+Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
+Transfer server stopped after collection.
+NEXT: read completion-summary.json and the retained first-load log; map the first refusal through BTF and candidate.c. If processing remains the cause, capture the current B once using agenerr21 diagnostics, compare the most-visited instruction with the P0x4934-P0x496c copy evidence, and change its next live value. No B with an indexed verdict is loaded again. Candidate commits were saved and the task worktree dropped.
