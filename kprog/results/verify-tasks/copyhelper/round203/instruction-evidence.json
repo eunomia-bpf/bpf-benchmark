@@ -1,0 +1,39 @@
+{
+  "candidate": "975f1a1a710a87441da940b2283c688173108985",
+  "request": "post-fg2gAp",
+  "reused_by": "post-vGBOlO",
+  "verdict": "refused",
+  "B": 9482,
+  "P": "0x10b7",
+  "native_operation": "cmp rcx,r15",
+  "processed": 2790283,
+  "frame": 496,
+  "source_line": 11386,
+  "first_refusal": "math between map_value pointer and register with unbounded min value is not allowed",
+  "prior": {
+    "candidate": "85c3038ca4",
+    "B": 284943,
+    "P": "0x2b1",
+    "processed": 10298631,
+    "frame": 480
+  },
+  "log": "/workspaces/kprog-raw/copyhelper202/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "mapping": "ELF line table: B9482 -> trusted_x86.bpf.c:11386; reconstructed specializer output -> P0x10b7",
+  "new_candidate": "52ed25e28d",
+  "new_transports": [
+    {
+      "P": "0x105c",
+      "initializer": "0xd37",
+      "slot": -112,
+      "region_instructions": 209
+    },
+    {
+      "P": "0x109b",
+      "initializer": "0xd37",
+      "slot": -112,
+      "region_instructions": 214
+    }
+  ],
+  "native_initializer_tag_bitset": 65,
+  "tag_bitset_meaning": "possible scalar or map-value; capture preserves either original tag rather than assigning a pointer type"
+}

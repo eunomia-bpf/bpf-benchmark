@@ -1,0 +1,56 @@
+{
+  "instructions": [
+    {
+      "P": "0xd37",
+      "instruction": "mov    QWORD PTR [rsp+0xb8],r15"
+    },
+    {
+      "P": "0x105c",
+      "instruction": "mov    r15,QWORD PTR [rsp+0xb8]"
+    },
+    {
+      "P": "0x109b",
+      "instruction": "mov    r15,QWORD PTR [rsp+0xb8]"
+    },
+    {
+      "P": "0x10b0",
+      "instruction": "mov    rcx,QWORD PTR [rsp+0x60]"
+    },
+    {
+      "P": "0x10b7",
+      "instruction": "cmp    rcx,r15"
+    }
+  ],
+  "states": [
+    {
+      "P": "0xd37",
+      "context": "()",
+      "R15_tags": 65,
+      "RCX_tags": 83
+    },
+    {
+      "P": "0x10b0",
+      "context": "()",
+      "R15_tags": 83,
+      "RCX_tags": 511
+    },
+    {
+      "P": "0x10b7",
+      "context": "()",
+      "R15_tags": 83,
+      "RCX_tags": 83
+    },
+    {
+      "P": "0x109b",
+      "context": "()",
+      "R15_tags": 83,
+      "RCX_tags": 511
+    },
+    {
+      "P": "0x105c",
+      "context": "()",
+      "R15_tags": 83,
+      "RCX_tags": 511
+    }
+  ]
+}
