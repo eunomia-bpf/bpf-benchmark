@@ -1,15 +1,14 @@
 Tracee post-LSEu4v scalar copy-result merge
 
-Production candidate: 939827e048 Preserve a scalar copy result across private handled-state joins (unlanded). Continues b936e3aadf on current master. The new delta initializes the packed result to zero and materializes it before the handled test; the retained candidate lowering and its source tests are included.
+Candidate 939827e048755e57a8f76f1e5d02c48a43173931: continue b936e3aadf on current master; initialize the packed copy result to zero and keep it live before the handled test. Native byte-copy values, memory accesses and fallback behavior stay equivalent.
+Retained cause: B at b936e3aadf skipped the copy on the unhandled edge, then reloaded private handled storage. The checker allowed that flag to be one; the undefined result used R8's event_data_map pointer at B486613. Every return inside x86_sim_bpf_copy_bytes is a packed scalar or zero. The missing definition is the caller's unhandled edge.
+Focused validation: 15 source tests passed, including ordered byte-copy values, zero/fault/overlap cases, request intervals and fixed stack lowering.
 
-Measured cause: the caller never defined __x86_copy_result on the unhandled edge. The retained load stored handled=0 at B486174, skipped the copy at B486175, then reloaded private handled storage at B486609. The checker permitted handled=1 at B486611 and decoded R8's destination pointer at B486613. The helper's own return expressions are numeric on every path. The correction defines a scalar on the unhandled edge and keeps that definition live through the merge without changing the native byte-copy sequence or fallback behavior.
+Counts: named Tracee cohort before 0/1 accepted; after on landed source 0/1. Recorded x86 census baseline 299/385; whole-application counts belong to the census.
+Outcome: changed B refused; one load; indexed. Verdict: refused. Frame: {'object': '/workspaces/kprog-raw/xlsframe122/gen/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/trusted_x86.bpf.o', 'frames': {'.text': {'bytes': 0, 'rounded': 0}, 'kprobe/trusted': {'bytes': 512, 'rounded': 512}}, 'rounded_chain': 512}.
+Production landed: False. Error: none.
+Checker summary: /workspaces/kprog-raw/xlsframe122/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz	refused	B383991	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=512
 
-Validation: 15 focused source tests passed. The new candidate has no checker verdict yet. The prior B at b936e3aadf retains its refusal: 1,057,677 processed, first refusal B486613, rounded chain 512 bytes.
-Counts: named Tracee cohort before 0/1 accepted, after on landed source 0/1; new verdict pending. Recorded x86 census baseline remains 299/385. No new whole-application count is established.
-
-Background PID: 1117316; child generation PID file /workspaces/kprog-raw/xlsframe122/generate.pid. Source worktree: /var/tmp/kprog-worktrees/kprog-xlsframe122. Started 2026-12-07T04:25:03.863249+00:00; expected generation/pipeline completion around 2026-12-07T04:45Z based on predecessor generation of 1,056 seconds. The worktree remains within its 3-hour TTL.
-Outputs: /workspaces/kprog-raw/xlsframe122/pipeline-status.json, generate.log, gen/, frames.log, bsame.log, claim.log, verdicts/, summary.log, land.log or drop.log, finish.exit.
-The background driver performs generation with the 6 GiB limit applied only to generation, frame analysis, bsame comparison, durable claim, one changed-B load outside that limit, indexed verdict recording, and conditional landing. It drops and saves an unaccepted candidate, removes completed compiler intermediates, and commits its final receipt.
-
-Exact next step: read finish.exit and pipeline-status.json when output is ready. On acceptance read land.log and receipt-final.log, and continue the census from the landed commit. On refusal read summary.log and verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.json and map its first refusal; do not reload that indexed B. If generation or loading stopped before a verdict, resume only that unfinished step using the recorded candidate and claim state. If generation remains active, leave this job to finish.
-Blocker: generation and the new candidate's first verdict are pending. No landing is claimed.
+Exact next step: Read pipeline-status.json, summary.log and the first-load verdict. If refused, map the first refusal to generated source and address that measured instruction. If no B was produced or loaded, correct the recorded failure and resume that unfinished step. Do not regenerate or reload an indexed B.
+Blockers: no landed acceptance gain.
+Background: pipeline finished; no task job remains. Raw evidence: /workspaces/kprog-raw/xlsframe122.
