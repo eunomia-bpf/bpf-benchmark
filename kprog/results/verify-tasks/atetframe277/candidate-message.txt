@@ -1,0 +1,5 @@
+Preserve unsigned compare intervals across neutral native instructions
+
+Design: kprog/docs/design.md specializes a faithful ISA interpreter to the target native program. Retain the reaching comparison across stores and independent moves, excluding alternate entries, compared-register changes and writeback. Keep the established 0..4096 copy bound through numeric iteration.
+
+The four native call contexts establish W1 <= 4096 at P0x1980; the previous analysis retained only the full 32-bit range. Focused tests execute boundary, overlap, register and flag cases.
