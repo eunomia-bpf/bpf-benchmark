@@ -1,0 +1,15 @@
+Unsigned source comparison bounds
+
+Production candidate (not landed): ff392a419b9e66eaf2b4ec484d1c1a6b2a38cd7d Preserve unsigned source bounds across adjacent comparison branches.
+Continues ed0dd57962 on current shared source. Restored candidate additions were applied with a three-way patch without conflicts.
+
+B at ed0dd57962: post-13aOPX refused at B22563 / P0x2244 after 12,118 processed instructions; checker stack depth 440 B, maximum object frame 448 B. post-1O5BCt reused that indexed refusal without another load. The instruction reads a 32-bit filter_map value through an offset whose checker interval is 0..0xfffffffc. Native P0x2235 compares r15d with 1000, P0x223c skips the read when above 1000, P0x223e copies r15d to edx, and P0x2241 aligns edx down to four bytes. The source guard bounds the executed read's offset by 1000. Earlier B at 322e8d3ce1 remains refused at B23822 / P0x1f0d after 16,777,217 processed instructions, frame 480 B.
+
+The change retains the source flags and lowers a sole adjacent forward unsigned branch consumer as its equivalent direct operand comparison. Independent entries keep the ordinary flag route. Source rendering confirms P0x223c directly compares the source low word with 1000; native stack storage remains 280 B. It follows design.md: a once-verified, faithful ISA interpreter specialized to the target program. Twenty focused tests pass, including native CMP flag equivalence over 32/64-bit signed and unsigned boundaries and branch-entry exclusion cases.
+
+Retained Tetragon 0/14 -> 0/14; representatives 0/2 -> 0/2. Candidate verdicts pending. Other applications are outside scope.
+Pipeline PID 1277872; started 2026-12-07T07:08:40Z; expected completion about 07:16Z. Outputs: /workspaces/kprog-raw/xtetlimit163/generation.exit, pipeline.exit, candidate2-load-results-post-*.json. Generation alone has the 6 GB limit; guest loads run outside it. The driver compares with retained B at ed0dd57962 using bsame.py, then skips same, retained, or busy keys. Each newly reserved B receives one stock-checker load. Representatives run sequentially to share identical-bytecode verdicts.
+
+Worktree /var/tmp/kprog-worktrees/kprog-xtetlimit163 created about 07:04Z; remove before 10:04Z. Predecessor xtetlimit162 was saved and dropped after completed analysis. Raw evidence remains on /workspaces.
+Exact next step: once pipeline.exit exists, run /workspaces/kprog-raw/xtetlimit163/analyze.py and frames2.py once, read-only, with no repeated claim or load. Rendered source: /var/tmp/kprog-tmp/xtetlimit163/render.c. If a representative gains, generate only the other twelve still-refused named requests, compare/claim/load each changed B once, then wt.sh land xtetlimit163. Otherwise record the first refusal's B/P mapping, processed count and frame alongside B22563/P0x2244 and B23822/P0x1f0d, then save/drop the worktree before the next source-value change. Remove completed compiler scratch after its analysis.
+No external blocker. Background generation and first-verdict completion remain.

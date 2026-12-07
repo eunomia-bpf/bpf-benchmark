@@ -1,0 +1,5 @@
+Preserve unsigned source bounds across adjacent comparison branches
+
+Follows kprog/docs/design.md: a once-verified, faithful ISA interpreter specialized to the target program. Retains the preceding source flag computation and uses the equivalent unsigned operand comparison for its sole adjacent forward branch consumer. Independent branch entries retain the ordinary flag route.
+
+Continues the unlanded narrow typed-read candidate ed0dd57962. Its B22563/P0x2244 refusal has 12118 processed instructions and frame 448 B; P0x2235 already guards the native offset with an unsigned 1000 bound. No new runtime condition or refusal is introduced. Twenty focused tests pass, including native CMP flag comparisons at 32/64-bit boundaries.
