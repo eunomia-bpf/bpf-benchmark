@@ -1,0 +1,468 @@
+{
+  "input_candidate": "2e5443b44e",
+  "candidate": "da2589bfe6",
+  "experiment": "standard LLVM inlining and scalar promotion on predecessor final IR",
+  "frames": [
+    {
+      "function": "trusted_arm64_arm64_sim_xdp",
+      "bytes": 544,
+      "objects": [
+        {
+          "index": 0,
+          "name": "__a64_probe_scratch",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -8
+        },
+        {
+          "index": 1,
+          "name": "__a64_stack_pointer_0",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -16
+        },
+        {
+          "index": 2,
+          "name": "__a64_stack_pointer_3",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -24
+        },
+        {
+          "index": 3,
+          "name": "__a64_stack_pointer_4",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -32
+        },
+        {
+          "index": 4,
+          "name": "__a64_stack_pointer_5",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -40
+        },
+        {
+          "index": 5,
+          "name": "__a64_stack_pointer_8",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -48
+        },
+        {
+          "index": 6,
+          "name": "__a64_stack_pointer_11",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -56
+        },
+        {
+          "index": 7,
+          "name": "__a64_stack_pointer_13",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -64
+        },
+        {
+          "index": 8,
+          "name": "__a64_stack_pointer_14",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -72
+        },
+        {
+          "index": 9,
+          "name": "__a64_stack_payload.sroa.0",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -80
+        },
+        {
+          "index": 10,
+          "name": "__a64_stack_tag",
+          "kind": "allocation",
+          "bytes": 88,
+          "offset": -168
+        },
+        {
+          "index": 11,
+          "name": "__a64_stack_pointer_6",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -176
+        },
+        {
+          "index": 12,
+          "name": "__a64_stack_pointer_7",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -184
+        },
+        {
+          "index": 13,
+          "name": "__a64_stack_pointer_9",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -192
+        },
+        {
+          "index": 14,
+          "name": "__a64_stack_pointer_1",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -200
+        },
+        {
+          "index": 15,
+          "name": "__a64_stack_pointer_2",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -208
+        },
+        {
+          "index": 16,
+          "name": "__a64_stack_pointer_10",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -216
+        },
+        {
+          "index": 17,
+          "name": "__a64_stack_pointer_12",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -224
+        },
+        {
+          "index": 18,
+          "name": "___it.i78761",
+          "kind": "allocation",
+          "bytes": 8,
+          "offset": -232
+        },
+        {
+          "index": 84,
+          "name": "__a64_word_low3579886.i.i",
+          "kind": "allocation",
+          "bytes": 2,
+          "offset": -234
+        },
+        {
+          "index": 159,
+          "name": "__a64_x28_tag",
+          "kind": "allocation",
+          "bytes": 1,
+          "offset": -235
+        },
+        {
+          "index": 160,
+          "name": "__a64_x29_tag",
+          "kind": "allocation",
+          "bytes": 1,
+          "offset": -236
+        },
+        {
+          "index": 161,
+          "name": "__a64_x24_tag",
+          "kind": "allocation",
+          "bytes": 1,
+          "offset": -237
+        },
+        {
+          "index": 162,
+          "name": "__a64_x27_tag",
+          "kind": "allocation",
+          "bytes": 1,
+          "offset": -238
+        },
+        {
+          "index": 163,
+          "name": "__a64_x23_tag",
+          "kind": "allocation",
+          "bytes": 1,
+          "offset": -239
+        },
+        {
+          "index": 165,
+          "name": "value.i",
+          "kind": "allocation",
+          "bytes": 1,
+          "offset": -240
+        },
+        {
+          "index": 169,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -248
+        },
+        {
+          "index": 170,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -256
+        },
+        {
+          "index": 171,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -264
+        },
+        {
+          "index": 172,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -272
+        },
+        {
+          "index": 173,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -280
+        },
+        {
+          "index": 174,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -288
+        },
+        {
+          "index": 175,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -296
+        },
+        {
+          "index": 176,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -304
+        },
+        {
+          "index": 177,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -312
+        },
+        {
+          "index": 178,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -320
+        },
+        {
+          "index": 179,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -328
+        },
+        {
+          "index": 180,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -336
+        },
+        {
+          "index": 181,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -344
+        },
+        {
+          "index": 182,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -352
+        },
+        {
+          "index": 183,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -360
+        },
+        {
+          "index": 184,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -368
+        },
+        {
+          "index": 185,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -376
+        },
+        {
+          "index": 186,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -384
+        },
+        {
+          "index": 187,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -392
+        },
+        {
+          "index": 188,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -400
+        },
+        {
+          "index": 189,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -408
+        },
+        {
+          "index": 190,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -416
+        },
+        {
+          "index": 191,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -424
+        },
+        {
+          "index": 192,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -432
+        },
+        {
+          "index": 193,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -440
+        },
+        {
+          "index": 194,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -448
+        },
+        {
+          "index": 195,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -456
+        },
+        {
+          "index": 196,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -464
+        },
+        {
+          "index": 197,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -472
+        },
+        {
+          "index": 198,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -480
+        },
+        {
+          "index": 199,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -488
+        },
+        {
+          "index": 200,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -496
+        },
+        {
+          "index": 201,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -504
+        },
+        {
+          "index": 202,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -512
+        },
+        {
+          "index": 203,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -520
+        },
+        {
+          "index": 204,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 4,
+          "offset": -528
+        },
+        {
+          "index": 205,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 8,
+          "offset": -536
+        },
+        {
+          "index": 206,
+          "name": "spill",
+          "kind": "spill",
+          "bytes": 4,
+          "offset": -544
+        }
+      ]
+    }
+  ],
+  "rounded_chain": 544,
+  "bytes_by_kind": {
+    "allocation": 240,
+    "spill": 296
+  },
+  "capture_compact_removed": true,
+  "loaded": false
+}
