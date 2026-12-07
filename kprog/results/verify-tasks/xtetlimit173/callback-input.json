@@ -1,0 +1,177 @@
+[
+  {
+    "pc": "0xac3",
+    "raw": "mov    QWORD PTR [rsp+0x58],rax",
+    "symbol": null,
+    "offset": 0,
+    "target": null
+  },
+  {
+    "pc": "0xac8",
+    "raw": "mov    rbp,QWORD PTR [rsp+0x8]",
+    "symbol": null,
+    "offset": 0,
+    "target": null
+  },
+  {
+    "pc": "0xacd",
+    "raw": "inc    ebx",
+    "symbol": null,
+    "offset": 0,
+    "target": null
+  },
+  {
+    "pc": "0xacf",
+    "raw": "cmp    ebx,0x800",
+    "symbol": null,
+    "offset": 0,
+    "target": null
+  },
+  {
+    "pc": "0xad5",
+    "raw": "jne    792 <generic_kprobe_process_filter+0x792>",
+    "symbol": null,
+    "offset": 0,
+    "target": null
+  },
+  {
+    "pc": "0xadb",
+    "raw": "jmp    b27 <generic_kprobe_process_filter+0xb27>",
+    "symbol": null,
+    "offset": 0,
+    "target": null
+  },
+  {
+    "pc": "0xadd",
+    "raw": "lea    rsi,[rip+0x4d95]",
+    "symbol": "cwd_read_v61",
+    "offset": 0,
+    "target": 10536
+  },
+  {
+    "pc": "0xae4",
+    "raw": "lea    rdx,[rsp+0x40]",
+    "symbol": null,
+    "offset": 0,
+    "target": null
+  },
+  {
+    "pc": "0xae9",
+    "raw": "mov    edi,0x800",
+    "symbol": null,
+    "offset": 0,
+    "target": null
+  },
+  {
+    "pc": "0xaee",
+    "raw": "xor    ecx,ecx",
+    "symbol": null,
+    "offset": 0,
+    "target": null
+  },
+  {
+    "pc": "0xaf0",
+    "raw": "call   588a <cwd_read_v61+0x2f62>",
+    "symbol": "bpf_loop",
+    "offset": 0,
+    "target": null
+  },
+  {
+    "pc": "0xaf5",
+    "raw": "mov    rbx,QWORD PTR [rsp+0x70]",
+    "symbol": null,
+    "offset": 0,
+    "target": null
+  },
+  {
+    "pc": "0xafa",
+    "raw": "cmp    rbx,rbp",
+    "symbol": null,
+    "offset": 0,
+    "target": null
+  },
+  {
+    "pc": "0xafd",
+    "raw": "jne    b31 <generic_kprobe_process_filter+0xb31>",
+    "symbol": null,
+    "offset": 0,
+    "target": null
+  },
+  {
+    "pc": "0xaff",
+    "raw": "mov    DWORD PTR [r14+0x6410],0x0",
+    "symbol": null,
+    "offset": 0,
+    "target": null
+  },
+  {
+    "pc": "0xaf0",
+    "registers": {
+      "X86_RSI": {
+        "alias": "False",
+        "constant": null,
+        "tag": 481
+      },
+      "X86_RDX": {
+        "alias": "-216",
+        "constant": null,
+        "tag": 17
+      },
+      "X86_RSP": {
+        "alias": "-280",
+        "constant": null,
+        "tag": 17
+      },
+      "X86_RBX": {
+        "alias": "False",
+        "constant": null,
+        "tag": 1
+      },
+      "X86_RAX": {
+        "alias": "False",
+        "constant": null,
+        "tag": 481
+      },
+      "X86_RBP": {
+        "alias": "False",
+        "constant": null,
+        "tag": 65
+      }
+    }
+  },
+  {
+    "pc": "0xb3d",
+    "registers": {
+      "X86_RSI": {
+        "alias": "None",
+        "constant": null,
+        "tag": 511
+      },
+      "X86_RDX": {
+        "alias": "None",
+        "constant": null,
+        "tag": 511
+      },
+      "X86_RSP": {
+        "alias": "-280",
+        "constant": null,
+        "tag": 17
+      },
+      "X86_RBX": {
+        "alias": "False",
+        "constant": null,
+        "tag": 65
+      },
+      "X86_RAX": {
+        "alias": "False",
+        "constant": null,
+        "tag": 1
+      },
+      "X86_RBP": {
+        "alias": "False",
+        "constant": null,
+        "tag": 65
+      }
+    }
+  }
+]
