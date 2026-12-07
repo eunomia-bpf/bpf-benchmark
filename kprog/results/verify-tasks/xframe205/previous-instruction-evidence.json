@@ -1,0 +1,39 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "a767b52071e359f9f5d79800d8479ceddd0e687d",
+  "verdict": "refused",
+  "checker_loads": 1,
+  "processed": 16777217,
+  "frames": [
+    480,
+    0
+  ],
+  "rounded_chain": 480,
+  "first_refusal": {
+    "B": 112832,
+    "file": "/var/tmp/kprog-worktrees/kprog-xframe203/kprog/x86/x86_sim_local_bpf.h",
+    "text": "            for (; word + 4U <= end; word += 4U) {",
+    "line": 866,
+    "section": ".text",
+    "instruction": {
+      "opcode": "0xbc",
+      "dst": 1,
+      "src": 3,
+      "offset": 0,
+      "immediate": 0
+    },
+    "P": null,
+    "mapping": "BTF line in shared stack-release helper; no unique native instruction"
+  },
+  "previous": {
+    "commit": "3fb5162a13",
+    "B": 38886,
+    "P": "0x1584",
+    "processed": 16777217
+  },
+  "capture": "/workspaces/kprog-raw/xframe204/diagnostic",
+  "verify_source_commit": "42fcceacadeccb063f960d8a1beeaca6b036c403",
+  "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_exit": 1,
+  "add_exit": 0
+}

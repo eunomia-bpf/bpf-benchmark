@@ -1,0 +1,75 @@
+{
+  "helper_entry": 112815,
+  "helper_entry_visits": 2954,
+  "captured_callsite_visits": {},
+  "loop_latches": {
+    "112876": {
+      "visits": 3932,
+      "values": {}
+    },
+    "112860": {
+      "visits": 988,
+      "values": {}
+    },
+    "112832": {
+      "visits": 2954,
+      "values": {
+        "R1": {
+          "18": 1966,
+          "10": 987
+        },
+        "R3": {
+          "18": 1966,
+          "10": 987
+        }
+      }
+    }
+  },
+  "heaviest": [
+    {
+      "B": 112872,
+      "file": "/var/tmp/kprog-worktrees/kprog-xframe203/kprog/x86/x86_sim_local_bpf.h",
+      "text": "                __x86_sim_stack_arena.q[word] = X86_SIM_L_UNSPECIFIED();",
+      "line": 873,
+      "section": ".text",
+      "instruction": {
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 4,
+        "offset": 0,
+        "immediate": 0
+      },
+      "visits": 3932
+    },
+    {
+      "B": 112846,
+      "file": "/var/tmp/kprog-worktrees/kprog-xframe203/kprog/x86/x86_sim_local_bpf.h",
+      "text": "                __x86_sim_stack_arena.q[word] = X86_SIM_L_UNSPECIFIED();",
+      "line": 867,
+      "section": ".text",
+      "instruction": {
+        "opcode": "0x79",
+        "dst": 6,
+        "src": 5,
+        "offset": 0,
+        "immediate": 0
+      },
+      "visits": 1976
+    },
+    {
+      "B": 107758,
+      "file": "/var/tmp/kprog-tmp/xframe203/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-73df6afa4a183e0d2e97ef3003fbe922dcb92aa27314d80d71eb98f299dc2038-x7im5dl3/generated/trusted_x86.bpf.c",
+      "text": "\tswitch (__x86_sim_ret_addr) {",
+      "line": 12270,
+      "section": "kprobe/trusted",
+      "instruction": {
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 9,
+        "offset": -312,
+        "immediate": 0
+      },
+      "visits": 1966
+    }
+  ]
+}

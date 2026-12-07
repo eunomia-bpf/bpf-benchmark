@@ -1,0 +1,948 @@
+{
+  "xframe201": [
+    {
+      "B": 31573,
+      "P": "/* 0x1422: test   r15b,0x1 */",
+      "line": 6726,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_IMM, X86_R15, X86_REG_NONE, X86_WIDTH_8, 0, 1ULL);",
+      "visits": 254,
+      "backedges": [
+        31979
+      ],
+      "true_cyclic_head": true,
+      "differing": {
+        "R5": {
+          "forms": 128,
+          "examples": [
+            [
+              "scalar(id=621873,smin=0,smax=umax=0xffffffff,smin32=-3055,smax32=0xf417,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+              254
+            ],
+            [
+              "scalar(id=622217,smin=0,smax=umax=0xffffffff,smin32=-3063,smax32=0xf40f,var_off=(0x0; 0xffffffff))",
+              1
+            ]
+          ]
+        },
+        "R7": {
+          "forms": 43,
+          "examples": [
+            [
+              "4",
+              85
+            ],
+            [
+              "scalar(id=622216,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=4092,var_off=(0x4; 0xff8))",
+              1
+            ],
+            [
+              "scalar(id=622918,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=4092,var_off=(0x4; 0xff8))",
+              1
+            ]
+          ]
+        },
+        "fp-288": {
+          "forms": 43,
+          "examples": [
+            [
+              "3052",
+              1
+            ],
+            [
+              "3056",
+              3
+            ],
+            [
+              "3060",
+              3
+            ]
+          ]
+        },
+        "fp-296": {
+          "forms": 43,
+          "examples": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+              85
+            ],
+            [
+              "scalar(id=621991,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(id=622693,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              1
+            ]
+          ]
+        },
+        "fp-304": {
+          "forms": 127,
+          "examples": [
+            [
+              "scalar(id=621873,smin=0,smax=umax=0xffffffff,smin32=-3055,smax32=0xf417,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(id=622217,smin=0,smax=umax=0xffffffff,smin32=-3063,smax32=0xf40f,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(id=622341,smin=0,smax=umax=0xffffffff,smin32=-3063,smax32=0xf40f,var_off=(0x0; 0xffffffff))",
+              1
+            ]
+          ]
+        },
+        "fp-312": {
+          "forms": 43,
+          "examples": [
+            [
+              "0",
+              85
+            ],
+            [
+              "scalar(id=622215,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+              1
+            ],
+            [
+              "scalar(id=622917,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+              1
+            ]
+          ]
+        },
+        "fp-320": {
+          "forms": 22,
+          "examples": [
+            [
+              "scalar(smin=umin=smin32=umin32=3048,smax=umax=smax32=umax32=3055,var_off=(0xbe8; 0x7))",
+              1
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=3056,smax=umax=smax32=umax32=3063,var_off=(0xbf0; 0x7))",
+              6
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=3064,smax=umax=smax32=umax32=3071,var_off=(0xbf8; 0x7))",
+              6
+            ]
+          ]
+        },
+        "fp-376": {
+          "forms": 22,
+          "examples": [
+            [
+              "map_value(map=string_maps_hea,ks=4,vs=16384,off=1,smin=umin=smin32=umin32=3048,smax=umax=smax32=umax32=3055,var_off=(0xbe8; 0x7))",
+              1
+            ],
+            [
+              "map_value(map=string_maps_hea,ks=4,vs=16384,off=1,smin=umin=smin32=umin32=3056,smax=umax=smax32=umax32=3063,var_off=(0xbf0; 0x7))",
+              6
+            ],
+            [
+              "map_value(map=string_maps_hea,ks=4,vs=16384,off=1,smin=umin=smin32=umin32=3064,smax=umax=smax32=umax32=3071,var_off=(0xbf8; 0x7))",
+              6
+            ]
+          ]
+        },
+        "fp-392": {
+          "forms": 2,
+          "examples": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              64
+            ],
+            [
+              "scalar()",
+              63
+            ]
+          ]
+        },
+        "fp-424": {
+          "forms": 2,
+          "examples": [
+            [
+              "scalar(id=88937)",
+              43
+            ],
+            [
+              "scalar()",
+              84
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "B": 31764,
+      "P": null,
+      "line": 0,
+      "text": "",
+      "visits": 254,
+      "backedges": [
+        32120,
+        32249,
+        32527,
+        32656
+      ],
+      "true_cyclic_head": true,
+      "differing": {
+        "R1": {
+          "forms": 2,
+          "examples": [
+            [
+              "0",
+              85
+            ],
+            [
+              "0x66996c00",
+              254
+            ]
+          ]
+        },
+        "R3": {
+          "forms": 85,
+          "examples": [
+            [
+              "scalar(id=621757,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+              1
+            ],
+            [
+              "scalar(id=621989,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+              1
+            ],
+            [
+              "scalar(id=622454,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+              1
+            ]
+          ]
+        },
+        "R4": {
+          "forms": 22,
+          "examples": [
+            [
+              "scalar(id=88930,smin=umin=smin32=umin32=3048,smax=umax=smax32=umax32=3055,var_off=(0xbe8; 0x7))",
+              1
+            ],
+            [
+              "scalar(id=88930,smin=umin=smin32=umin32=3056,smax=umax=smax32=umax32=3063,var_off=(0xbf0; 0x7))",
+              4
+            ],
+            [
+              "scalar(id=88930,smin=umin=smin32=umin32=3064,smax=umax=smax32=umax32=3071,var_off=(0xbf8; 0x7))",
+              4
+            ]
+          ]
+        },
+        "R5": {
+          "forms": 85,
+          "examples": [
+            [
+              "scalar(id=621758,smin=0,smax=umax=0xffffffff,smin32=-3055,smax32=0xf417,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(id=621990,smin=0,smax=umax=0xffffffff,smin32=-3063,smax32=0xf40f,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(id=622455,smin=0,smax=umax=0xffffffff,smin32=-3063,smax32=0xf40f,var_off=(0x0; 0xffffffff))",
+              1
+            ]
+          ]
+        },
+        "R6": {
+          "forms": 43,
+          "examples": [
+            [
+              "3054",
+              1
+            ],
+            [
+              "3056",
+              2
+            ],
+            [
+              "3062",
+              2
+            ]
+          ]
+        },
+        "R7": {
+          "forms": 85,
+          "examples": [
+            [
+              "scalar(id=621288,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(id=621988,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(id=621985,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              1
+            ]
+          ]
+        },
+        "fp-280": {
+          "forms": 85,
+          "examples": [
+            [
+              "scalar(id=621288,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(id=621988,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(id=621985,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              1
+            ]
+          ]
+        },
+        "fp-288": {
+          "forms": 43,
+          "examples": [
+            [
+              "3052",
+              1
+            ],
+            [
+              "3056",
+              2
+            ],
+            [
+              "3060",
+              2
+            ]
+          ]
+        },
+        "fp-296": {
+          "forms": 85,
+          "examples": [
+            [
+              "scalar(id=621757,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+              1
+            ],
+            [
+              "scalar(id=621989,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+              1
+            ],
+            [
+              "scalar(id=622454,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+              1
+            ]
+          ]
+        },
+        "fp-304": {
+          "forms": 2,
+          "examples": [
+            [
+              "6",
+              43
+            ],
+            [
+              "scalar()",
+              42
+            ]
+          ]
+        },
+        "fp-312": {
+          "forms": 2,
+          "examples": [
+            [
+              "scalar(id=88937)",
+              43
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              42
+            ]
+          ]
+        },
+        "fp-320": {
+          "forms": 22,
+          "examples": [
+            [
+              "scalar(id=88930,smin=umin=smin32=umin32=3048,smax=umax=smax32=umax32=3055,var_off=(0xbe8; 0x7))",
+              1
+            ],
+            [
+              "scalar(id=88930,smin=umin=smin32=umin32=3056,smax=umax=smax32=umax32=3063,var_off=(0xbf0; 0x7))",
+              4
+            ],
+            [
+              "scalar(id=88930,smin=umin=smin32=umin32=3064,smax=umax=smax32=umax32=3071,var_off=(0xbf8; 0x7))",
+              4
+            ]
+          ]
+        },
+        "fp-392": {
+          "forms": 2,
+          "examples": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              43
+            ],
+            [
+              "scalar()",
+              42
+            ]
+          ]
+        },
+        "fp-424": {
+          "forms": 2,
+          "examples": [
+            [
+              "scalar(id=88937)",
+              43
+            ],
+            [
+              "scalar()",
+              42
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "B": 75122,
+      "P": null,
+      "line": 33,
+      "text": "        return (__u8)value;",
+      "visits": 86,
+      "backedges": [
+        93679
+      ],
+      "true_cyclic_head": true,
+      "differing": {}
+    }
+  ],
+  "xframe201-release": [],
+  "xframe204": [
+    {
+      "B": 107758,
+      "P": null,
+      "line": 12270,
+      "text": "\tswitch (__x86_sim_ret_addr) {",
+      "visits": 1966,
+      "backedges": [
+        108592,
+        108593
+      ],
+      "true_cyclic_head": true,
+      "differing": {}
+    },
+    {
+      "B": 31628,
+      "P": null,
+      "line": 0,
+      "text": "",
+      "visits": 162,
+      "backedges": [
+        31981,
+        32113,
+        32394,
+        32526
+      ],
+      "true_cyclic_head": true,
+      "differing": {
+        "R1": {
+          "forms": 2,
+          "examples": [
+            [
+              "0x66996c00",
+              162
+            ],
+            [
+              "1",
+              18
+            ]
+          ]
+        },
+        "R3": {
+          "forms": 2,
+          "examples": [
+            [
+              "0",
+              27
+            ],
+            [
+              "0x80000000",
+              18
+            ]
+          ]
+        },
+        "R4": {
+          "forms": 24,
+          "examples": [
+            [
+              "scalar(id=353120,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(id=353107,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              2
+            ],
+            [
+              "scalar(id=342062,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              6
+            ]
+          ]
+        },
+        "R7": {
+          "forms": 26,
+          "examples": [
+            [
+              "scalar(id=353113,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=4092,var_off=(0x0; 0xffc))",
+              27
+            ],
+            [
+              "scalar(id=353111,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1
+            ]
+          ]
+        },
+        "R9": {
+          "forms": 18,
+          "examples": [
+            [
+              "scalar(id=353110,smin=0,smax=umax=0xffffffff,smin32=-1,smax32=5,var_off=(0x0; 0xffffffff))",
+              6
+            ],
+            [
+              "scalar(id=354002,smin=0,smax=umax=0xffffffff,smin32=-1,smax32=5,var_off=(0x0; 0xffffffff))",
+              4
+            ],
+            [
+              "scalar(id=354493,smin=0,smax=umax=0xffffffff,smin32=-1,smax32=5,var_off=(0x0; 0xffffffff))",
+              6
+            ]
+          ]
+        },
+        "fp-280": {
+          "forms": 69,
+          "examples": [
+            [
+              "scalar(id=353120,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(id=353442,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(id=353107,smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))",
+              2
+            ]
+          ]
+        },
+        "fp-288": {
+          "forms": 9,
+          "examples": [
+            [
+              "688",
+              10
+            ],
+            [
+              "692",
+              10
+            ],
+            [
+              "696",
+              10
+            ]
+          ]
+        },
+        "fp-296": {
+          "forms": 15,
+          "examples": [
+            [
+              "scalar(id=353113,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              2
+            ],
+            [
+              "scalar()",
+              36
+            ],
+            [
+              "scalar(id=353105)",
+              8
+            ]
+          ]
+        },
+        "fp-304": {
+          "forms": 5,
+          "examples": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,smin32=-695,smax32=0xfd4f,var_off=(0x0; 0xffffffff))",
+              20
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,smin32=-703,smax32=0xfd47,var_off=(0x0; 0xffffffff))",
+              20
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,smin32=-711,smax32=0xfd3f,var_off=(0x0; 0xffffffff))",
+              20
+            ]
+          ]
+        },
+        "fp-312": {
+          "forms": 6,
+          "examples": [
+            [
+              "map_value(map=string_maps_hea,ks=4,vs=16384,off=1,smin=umin=smin32=umin32=688,smax=umax=smax32=umax32=695,var_off=(0x2b0; 0x7))",
+              16
+            ],
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+              18
+            ],
+            [
+              "map_value(map=string_maps_hea,ks=4,vs=16384,off=1,smin=umin=smin32=umin32=696,smax=umax=smax32=umax32=703,var_off=(0x2b8; 0x7))",
+              16
+            ]
+          ]
+        },
+        "fp-320": {
+          "forms": 6,
+          "examples": [
+            [
+              "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              72
+            ],
+            [
+              "scalar(id=118197,smin=umin=smin32=umin32=688,smax=umax=smax32=umax32=695,var_off=(0x2b0; 0x7))",
+              4
+            ],
+            [
+              "scalar(id=118197,smin=umin=smin32=umin32=696,smax=umax=smax32=umax32=703,var_off=(0x2b8; 0x7))",
+              4
+            ]
+          ]
+        },
+        "fp-328": {
+          "forms": 5,
+          "examples": [
+            [
+              "scalar(id=118197,smin=umin=smin32=umin32=688,smax=umax=smax32=umax32=695,var_off=(0x2b0; 0x7))",
+              20
+            ],
+            [
+              "scalar(id=118197,smin=umin=smin32=umin32=696,smax=umax=smax32=umax32=703,var_off=(0x2b8; 0x7))",
+              20
+            ],
+            [
+              "scalar(id=118197,smin=umin=smin32=umin32=704,smax=umax=smax32=umax32=711,var_off=(0x2c0; 0x7))",
+              20
+            ]
+          ]
+        },
+        "fp-376": {
+          "forms": 25,
+          "examples": [
+            [
+              "scalar(id=353113,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              2
+            ],
+            [
+              "scalar(id=353111,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              18
+            ]
+          ]
+        },
+        "fp-392": {
+          "forms": 2,
+          "examples": [
+            [
+              "scalar()",
+              50
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              40
+            ]
+          ]
+        },
+        "fp-416": {
+          "forms": 5,
+          "examples": [
+            [
+              "scalar(id=118197,smin=umin=smin32=umin32=688,smax=umax=smax32=umax32=695,var_off=(0x2b0; 0x7))",
+              20
+            ],
+            [
+              "scalar(id=118197,smin=umin=smin32=umin32=696,smax=umax=smax32=umax32=703,var_off=(0x2b8; 0x7))",
+              20
+            ],
+            [
+              "scalar(id=118197,smin=umin=smin32=umin32=704,smax=umax=smax32=umax32=711,var_off=(0x2c0; 0x7))",
+              20
+            ]
+          ]
+        },
+        "fp-456": {
+          "forms": 18,
+          "examples": [
+            [
+              "scalar(id=353110,smin=0,smax=umax=0xffffffff,smin32=-1,smax32=5,var_off=(0x0; 0xffffffff))",
+              6
+            ],
+            [
+              "scalar(id=354002,smin=0,smax=umax=0xffffffff,smin32=-1,smax32=5,var_off=(0x0; 0xffffffff))",
+              4
+            ],
+            [
+              "scalar(id=354493,smin=0,smax=umax=0xffffffff,smin32=-1,smax32=5,var_off=(0x0; 0xffffffff))",
+              6
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "B": 31429,
+      "P": "0x1422",
+      "line": 6828,
+      "text": "\t__u64 __x86_copy_test_13eb_1422_result = __x86_copy_test_13eb & 1U;",
+      "visits": 54,
+      "backedges": [
+        31838
+      ],
+      "true_cyclic_head": true,
+      "differing": {
+        "R6": {
+          "forms": 10,
+          "examples": [
+            [
+              "scalar(id=353465,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=4092,var_off=(0x4; 0xff8))",
+              1
+            ],
+            [
+              "4",
+              18
+            ],
+            [
+              "scalar(id=354848,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=4092,var_off=(0x4; 0xff8))",
+              1
+            ]
+          ]
+        },
+        "R7": {
+          "forms": 10,
+          "examples": [
+            [
+              "scalar(id=353464,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+              1
+            ],
+            [
+              "0",
+              18
+            ],
+            [
+              "scalar(id=354847,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+              1
+            ]
+          ]
+        },
+        "R9": {
+          "forms": 18,
+          "examples": [
+            [
+              "scalar(id=353110,smin=0,smax=umax=0xffffffff,smin32=-1,smax32=5,var_off=(0x0; 0xffffffff))",
+              2
+            ],
+            [
+              "scalar(id=354002,smin=0,smax=umax=0xffffffff,smin32=-1,smax32=5,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(id=354493,smin=0,smax=umax=0xffffffff,smin32=-1,smax32=5,var_off=(0x0; 0xffffffff))",
+              2
+            ]
+          ]
+        },
+        "fp-288": {
+          "forms": 9,
+          "examples": [
+            [
+              "688",
+              3
+            ],
+            [
+              "692",
+              3
+            ],
+            [
+              "696",
+              3
+            ]
+          ]
+        },
+        "fp-296": {
+          "forms": 15,
+          "examples": [
+            [
+              "scalar(id=353113,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar()",
+              9
+            ],
+            [
+              "scalar(id=353105)",
+              2
+            ]
+          ]
+        },
+        "fp-304": {
+          "forms": 5,
+          "examples": [
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,smin32=-695,smax32=0xfd4f,var_off=(0x0; 0xffffffff))",
+              6
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,smin32=-703,smax32=0xfd47,var_off=(0x0; 0xffffffff))",
+              6
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,smin32=-711,smax32=0xfd3f,var_off=(0x0; 0xffffffff))",
+              6
+            ]
+          ]
+        },
+        "fp-312": {
+          "forms": 5,
+          "examples": [
+            [
+              "map_value(map=string_maps_hea,ks=4,vs=16384,off=1,smin=umin=smin32=umin32=688,smax=umax=smax32=umax32=695,var_off=(0x2b0; 0x7))",
+              6
+            ],
+            [
+              "map_value(map=string_maps_hea,ks=4,vs=16384,off=1,smin=umin=smin32=umin32=696,smax=umax=smax32=umax32=703,var_off=(0x2b8; 0x7))",
+              6
+            ],
+            [
+              "map_value(map=string_maps_hea,ks=4,vs=16384,off=1,smin=umin=smin32=umin32=704,smax=umax=smax32=umax32=711,var_off=(0x2c0; 0x7))",
+              6
+            ]
+          ]
+        },
+        "fp-320": {
+          "forms": 27,
+          "examples": [
+            [
+              "scalar(id=353466,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ],
+            [
+              "scalar(id=353819,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ],
+            [
+              "scalar(id=354350,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ]
+          ]
+        },
+        "fp-328": {
+          "forms": 5,
+          "examples": [
+            [
+              "scalar(id=118197,smin=umin=smin32=umin32=688,smax=umax=smax32=umax32=695,var_off=(0x2b0; 0x7))",
+              6
+            ],
+            [
+              "scalar(id=118197,smin=umin=smin32=umin32=696,smax=umax=smax32=umax32=703,var_off=(0x2b8; 0x7))",
+              6
+            ],
+            [
+              "scalar(id=118197,smin=umin=smin32=umin32=704,smax=umax=smax32=umax32=711,var_off=(0x2c0; 0x7))",
+              6
+            ]
+          ]
+        },
+        "fp-376": {
+          "forms": 15,
+          "examples": [
+            [
+              "scalar(id=353113,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              9
+            ],
+            [
+              "scalar(id=353105)",
+              2
+            ]
+          ]
+        },
+        "fp-392": {
+          "forms": 2,
+          "examples": [
+            [
+              "scalar()",
+              15
+            ],
+            [
+              "scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+              12
+            ]
+          ]
+        },
+        "fp-416": {
+          "forms": 5,
+          "examples": [
+            [
+              "scalar(id=118197,smin=umin=smin32=umin32=688,smax=umax=smax32=umax32=695,var_off=(0x2b0; 0x7))",
+              6
+            ],
+            [
+              "scalar(id=118197,smin=umin=smin32=umin32=696,smax=umax=smax32=umax32=703,var_off=(0x2b8; 0x7))",
+              6
+            ],
+            [
+              "scalar(id=118197,smin=umin=smin32=umin32=704,smax=umax=smax32=umax32=711,var_off=(0x2c0; 0x7))",
+              6
+            ]
+          ]
+        },
+        "fp-456": {
+          "forms": 18,
+          "examples": [
+            [
+              "scalar(id=353110,smin=0,smax=umax=0xffffffff,smin32=-1,smax32=5,var_off=(0x0; 0xffffffff))",
+              2
+            ],
+            [
+              "scalar(id=354002,smin=0,smax=umax=0xffffffff,smin32=-1,smax32=5,var_off=(0x0; 0xffffffff))",
+              1
+            ],
+            [
+              "scalar(id=354493,smin=0,smax=umax=0xffffffff,smin32=-1,smax32=5,var_off=(0x0; 0xffffffff))",
+              2
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "xframe204-release": []
+}
