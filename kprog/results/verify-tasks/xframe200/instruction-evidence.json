@@ -1,0 +1,48 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "b6e8daf711cd053c30745ce1a3e6aece8241de44",
+  "verdict": "refused",
+  "checker_loads": 1,
+  "processed": 16777217,
+  "frames": [
+    480,
+    0
+  ],
+  "rounded_chain": 480,
+  "first_refusal": {
+    "B": 38766,
+    "file": "/var/tmp/kprog-tmp/xframe199/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-292f0d0a019b2c8d7c0fde7a30bd60deeb4c3dc0dbd95d0e987cb2672ba57180-myiz8sj1/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_E, 0x155b, 0x1572, x86_l_1572);",
+    "line": 7071,
+    "instruction": {
+      "opcode": "0x15",
+      "dst": 1,
+      "src": 0,
+      "offset": 114,
+      "immediate": 0
+    },
+    "reconstructed_line": 7069,
+    "P": "/* 0x155b: je     1572 <filter_char_buf_equal+0x3e1> */",
+    "mapping_basis": "BTF source text matched to retained generated source"
+  },
+  "previous": {
+    "commit": "e29f6e9d57",
+    "B": 39132,
+    "processed": 16777217,
+    "frames": [
+      488,
+      0
+    ],
+    "rounded_chain": 512
+  },
+  "retained_cyclic_head": {
+    "B": 31409,
+    "P": "0x13f6",
+    "visits": 218,
+    "R1_values": [
+      0,
+      1
+    ]
+  },
+  "candidate_change": "Preserve native CMP flags and branch on 8*j+16 <= captured_count at the numeric copy latch."
+}
