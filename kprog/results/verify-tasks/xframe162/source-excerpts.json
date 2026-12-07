@@ -1,0 +1,133 @@
+{
+  "scope": "Selected rendered statements around the named branch and native epilogue; full compiler source is a disposable intermediate.",
+  "branches": [
+    {
+      "line": 5790,
+      "text": "x86_l_1572:"
+    },
+    {
+      "line": 5791,
+      "text": "\t/* 0x1572: xor    ecx,ecx */"
+    },
+    {
+      "line": 5792,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RCX, X86_WIDTH_32, X86_ALU_XOR, 0);"
+    },
+    {
+      "line": 5793,
+      "text": "x86_l_1574:"
+    },
+    {
+      "line": 5794,
+      "text": "\t/* 0x1574: mov    rax,rcx */"
+    },
+    {
+      "line": 5795,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_RCX, X86_WIDTH_64, 0, 0);"
+    },
+    {
+      "line": 5796,
+      "text": "x86_l_1577:"
+    },
+    {
+      "line": 5797,
+      "text": "\tif (X86_SIM_L_STACK_SP() == -184LL) {"
+    },
+    {
+      "line": 5798,
+      "text": "\t__x86_rsp.ptr = (void *)(long)-184LL; /* proved native SP */"
+    },
+    {
+      "line": 5799,
+      "text": "\t{"
+    },
+    {
+      "line": 5800,
+      "text": "\t/* Monotone native epilogue; retire storage after its last read. */"
+    },
+    {
+      "line": 5801,
+      "text": "\t__s64 __x86_frame_release_from = X86_SIM_L_STACK_SP();"
+    },
+    {
+      "line": 5802,
+      "text": "#undef X86_SIM_L_STACK_RELEASE"
+    },
+    {
+      "line": 5803,
+      "text": "#define X86_SIM_L_STACK_RELEASE(OLD) X86_SIM_L_STACK_RELEASE_DEFERRED(OLD)"
+    },
+    {
+      "line": 5804,
+      "text": "\t/* 0x1577: add    rsp,0x8 */"
+    },
+    {
+      "line": 5805,
+      "text": "\tX86_SIM_L_EXEC_ALU_IMM(X86_RSP, X86_WIDTH_64, X86_ALU_ADD, 8ULL);"
+    },
+    {
+      "line": 5806,
+      "text": "\t/* 0x157b: pop    rbx */"
+    },
+    {
+      "line": 5870,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);"
+    },
+    {
+      "line": 5871,
+      "text": "\t/* 0x157c: pop    r12 */"
+    },
+    {
+      "line": 5872,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R12);"
+    },
+    {
+      "line": 5873,
+      "text": "\t/* 0x157e: pop    r13 */"
+    },
+    {
+      "line": 5874,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R13);"
+    },
+    {
+      "line": 5875,
+      "text": "\t/* 0x1580: pop    r14 */"
+    },
+    {
+      "line": 5876,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R14);"
+    },
+    {
+      "line": 5877,
+      "text": "\t/* 0x1582: pop    r15 */"
+    },
+    {
+      "line": 5878,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R15);"
+    },
+    {
+      "line": 5879,
+      "text": "\t/* 0x1584: pop    rbp */"
+    },
+    {
+      "line": 5880,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBP);"
+    },
+    {
+      "line": 5881,
+      "text": "\t/* 0x1585: ret; fixed native return slots */"
+    },
+    {
+      "line": 5882,
+      "text": "\tif (X86_SIM_L_STACK_SP() == -128LL) {"
+    },
+    {
+      "line": 5883,
+      "text": "\t\t__x86_sim_ret_addr = X86_SIM_L_STACK_READ(-128LL, X86_WIDTH_64);"
+    },
+    {
+      "line": 5884,
+      "text": "\t\tstruct x86_sim_stack_value __x86_ret_value = X86_SIM_L_STACK_VALUES_READ(120ULL, X86_WIDTH_64);"
+    }
+  ]
+}

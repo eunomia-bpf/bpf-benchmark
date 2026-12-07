@@ -1,0 +1,56 @@
+{
+  "task": "xframe162",
+  "request": "post-0s9h2j",
+  "retained_B_commit": "30582e4bc42bdf565c7f7102ebd3d0ad265189cc",
+  "retained_verdict": "refused",
+  "retained_processed": 16777217,
+  "retained_terminal_B": 329015,
+  "frame_bytes": 472,
+  "rounded_chain_bytes": 480,
+  "new_generations": 0,
+  "new_checker_loads": 0,
+  "new_diagnostics": 0,
+  "production_landed": false,
+  "saved_commits": [
+    "eead372863",
+    "350413f977"
+  ],
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-xframe162-20261207T015438Z",
+  "worktree_removed": true,
+  "retained_visits": {
+    "B543_body": 16687008,
+    "line5797": 2417010,
+    "B329160": 142282,
+    "B329161": 142282
+  },
+  "incoming_observations_per_target": 5859,
+  "excluded_observations_per_target": 2704,
+  "branch_R9_values": [
+    -168
+  ],
+  "branch_successor": 329458,
+  "shape_states_per_target": 5427,
+  "direct_read_shape_states_per_target": 159,
+  "unit_tests": {
+    "run": 6,
+    "status": "passed"
+  },
+  "new_after_measurement": null,
+  "counts_source": "Supplied task snapshot; no new census",
+  "counts": {
+    "Tetragon": {
+      "named_before": "0/33",
+      "named_after": "0/33",
+      "application_before": "68/116",
+      "application_after": "68/116"
+    },
+    "Tracee": {
+      "named_before": "0/19",
+      "named_after": "0/19",
+      "application_before": "132/165",
+      "application_after": "132/165"
+    }
+  },
+  "jobs_running": [],
+  "next_step": "Restore saved commits; symbolically trace R5/fp-264/fp-280/fp-296 from B329141/B329143/B329138/B329154 and snapshot predecessors, and R4 -> fp-416 at B329160, to native saved-value/tag channels. Prove their relationship through P0x157b/0x1585 and caller P0x4b3 before changing stack-SP branch lowering. Generate only after a semantics-preserving change, then bsame, claim and first-load changed B once."
+}
