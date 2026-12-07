@@ -11,15 +11,13 @@ B54626 / P0x4938: 92 visits, 93 snapshots; varying live fields fp-8, fp-264, fp-
 
 Seven tests passed: generic native memory/register/NZCV comparisons (including zero and bound exits and overlapping copies), map-copy comparisons, and stack-coordinate checks.
 
-Pipeline state: generation-running. Source and verification commit: 336c922b4a51276414231471f12fd42623cdf549. Generation is restricted to post-xKDiTz, CPUs 8-19, one process limited to 6 GiB. Guest loads use 16 GiB outside that limit. bsame decides by its printed word; indexed claims decide reuse, reservation or busy before a changed B is loaded once.
+Pipeline state: complete. Source and verification commit: 336c922b4a51276414231471f12fd42623cdf549. Generation is restricted to post-xKDiTz, CPUs 8-19, one process limited to 6 GiB. Guest loads use 16 GiB outside that limit. bsame decides by its printed word; indexed claims decide reuse, reservation or busy before a changed B is loaded once.
+{"B": "/workspaces/kprog-raw/agenerr171/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o", "B_sha256": "6317ffb5834ae9ea20b411ec3ef34687df43661aa6fcc97c09cb57343b8156d7", "claim_rc": 1, "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted", "context": "/workspaces/kprog-raw/agenerr171/contexts/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.json", "log": "/workspaces/kprog-raw/agenerr171/results/agenerr171-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz", "mode": "one-changed-B-load", "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz", "source_commit": "336c922b4a51276414231471f12fd42623cdf549", "status": "refused", "verify_commit": "336c922b4a51276414231471f12fd42623cdf549"}
 
 Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. No other application is generated or loaded.
 
 Retained e26e213a21 B remains refused: processed 16777217, total_states 1444590, peak_states 44618, first final instruction B53595/P0x4850, checker stack 384+0, rounded static section-frame sum 416 bytes. That verdict stays with that B.
 
-Background jobs: generator PID 1623404, collector PID 1625327, loadserver PID 1623593, postprocess PID 1625979.
-Expected finish: generation and one Spark first-load result usually within ten minutes; the relay starts within about 30 seconds of dispatch. Outputs: generate.done, static-frame.json, records.json, jobs.json, dispatch.log, results/agenerr171-000/, completion-summary.json, collection.done and worktree-land.log or worktree-drop.log under /workspaces/kprog-raw/agenerr171/.
-
-NEXT: the detached collector finishes generation, compares B, records a rounded frame chain above 512 bytes without loading, otherwise claims and dispatches a different B once via agenerr171-2.sh on spark1. It collects and indexes the result, lands on acceptance or saves and drops the worktree on refusal, then updates this receipt. The coordinator reads completion-summary.json, summarizes the checker log with vlog.py (verdict, processed count and final instruction only), and uses candidate.c.gz plus BTF mapping to name the next native instruction if refused. No second diagnostic capture is scheduled.
+NEXT: read completion-summary.json and the worktree action log. On refusal, summarize its single checker log with vlog.py and map its final instruction using candidate.c.gz. On a landing conflict, restore the saved candidate commits in the next task worktree and resolve that conflict before landing. The indexed verdict remains with this B.
 
 Blocker: the named request has no landed acceptance.
