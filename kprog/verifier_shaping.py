@@ -5797,7 +5797,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
     # Alignment NOPs between native definitions and the loop have no effect.
     # Keep any externally entered NOP in the window so it cannot match.
     left, right = index, index + 1
-    for _ in range(2):
+    for _ in range(3):
         if left:
             left -= 1
             while left and insns[left].mnemonic == 'nop' and insns[left].addr not in incoming:
@@ -6007,6 +6007,23 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
     # A zero-based unit-stride byte copy reaches equality before
     # its counter can exceed the fixed W bound. Expose that bound.
     window = insns[index - 2:index + 8] if index >= 2 else []
+    window_gap = set()
+    if (not (len(window) == 10 and window[0].mnemonic == 'mov'
+             and len(window[0].operands) == 2 and window[0].operands[1] == 'xzr')
+            and index >= 3):
+        init_g, gap_g, limit_g = insns[index - 3:index]
+        if (init_g.mnemonic == 'mov' and len(init_g.operands) == 2
+                and gap_g.mnemonic == 'mov' and len(gap_g.operands) == 2
+                and limit_g.mnemonic == 'sub' and len(limit_g.operands) == 3
+                and gap_g.operands[0].startswith(('x', 'w'))
+                and isa.reg_const(gap_g.operands[0]) not in {
+                    isa.reg_const(init_g.operands[0]),
+                    isa.reg_const(limit_g.operands[0]),
+                    isa.reg_const(limit_g.operands[1]),
+                }
+                and gap_g.addr not in incoming):
+            window = [init_g, *insns[index - 1:index + 8]]
+            window_gap = {gap_g.addr}
     if ([i.mnemonic for i in window] ==
             ['mov', 'sub', 'cmp', 'b.eq', 'add', 'ldrb', 'tst', 'strb', 'mov', 'b.ne']
             and [len(i.operands) for i in window] == [2, 3, 2, 1, 3, 2, 2, 2, 2, 1]):
@@ -6029,7 +6046,7 @@ def append_bounded_copy(lines, index, fused, *, isa, insns, incoming, headlen_in
                 and isa.branch_target(branch.operands[0]) not in {i.addr for i in window}
                 and headlen_incoming.get(compare.addr) == {back.addr}
                 and all(i.addr not in incoming for i in window[1:] if i is not compare)
-                and all(all(pc in padding for pc in range(a.addr + 4, b.addr, 4)) for a, b in zip(window, window[1:]))):
+                and all(all(pc in padding | window_gap for pc in range(a.addr + 4, b.addr, 4)) for a, b in zip(window, window[1:]))):
             if (test.operands[1].startswith('#') and isa.parse_imm(test.operands[1]) == 255
                     and back.addr + 4 in all_addrs
                     and all(isa.reg_const(isa.split_operands(i.operands[1][1:-1])[0]) not in
