@@ -2878,9 +2878,7 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
             for slot in map(int, re.findall(r'%stack\.(\d+)', line)):
                 refs.setdefault(slot, []).append((n, i, line))
     direct = re.compile(r'\s*(?:(?:dead )?\$[rw]\d+ = LD[DWHB]\w* |ST\w+ (?:killed )?(?:\$[rw]\d+|-?\d+), )%stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
-    private = {s for s, uses in refs.items() if all(
-        direct.fullmatch(l) and not re.search(r'\b(?:volatile|atomic|undef)\b', l)
-        for _, _, l in uses)}
+    private = {s for s, uses in refs.items() if all(direct.fullmatch(l) for _, _, l in uses)}
     load = re.compile(r'\s*(?:dead )?\$r(\d+) = LDD %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
     store = re.compile(r'\s*STD (?:killed )?\$r(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
 
@@ -2899,6 +2897,7 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
 
     def trace_step(n, end, reg):
         writes = set()
+        result = None
         for i in range(end - 1, -1, -1):
             line = blocks[n]['lines'][i]
             if line.lstrip().startswith('ST'):
