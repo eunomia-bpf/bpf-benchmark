@@ -1,0 +1,15 @@
+{
+  "source_commit": "d3027ec42d",
+  "integer_width": 32,
+  "boundary_transition_checks": 73713,
+  "copy_load_checks": 120988,
+  "transition_identity": "r - (min(n,r) + (n < r)) = (n < r ? r - n - 1 : 0)",
+  "transition_domain": "0 <= r <= 4096; arbitrary uint32 n",
+  "incoming_invariant": "cursor = buffer_base + remaining; initial pairs are (4096,4096) or (4086,4086)",
+  "cursor_update": "cursor_next = buffer_base + (cursor - buffer_base - amount)",
+  "guard": "amount <= remaining implies no borrow at P0x9d5/P0x2b47; result <=4095 whenever the iteration consumes at least one byte",
+  "final_copy": "L=4096-remaining; skip=max(L-127,0); cap=min(L,127); each reached load has index+8 <= cap",
+  "analytical_bound": "remaining + skip + index + 8 <= 4096",
+  "qualifications": "The arithmetic identity is exact on the stated domain. Boundary sampling validates its transcription; it is not a machine-checked whole-program induction. Callback effects and all CFG ingress must be covered before using the invariant in production.",
+  "lowering_status": "Existing B loses the count/cursor relation. No native-unbounded conclusion is made. No narrowing or new assumptions were added."
+}
