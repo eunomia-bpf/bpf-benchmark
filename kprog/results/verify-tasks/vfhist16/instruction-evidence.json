@@ -1,0 +1,80 @@
+{
+  "request": "post-x5cCW4",
+  "generation_commit": "8d0abd1aacb139137585d7bab6bb947124a9f739",
+  "native_proof_sha256": "cecf01591f695601a3f1f1187c036c5fa5b1f603444fd94bfdbd75bd7a494584",
+  "native_proof_identical_to": "vfhist11",
+  "current_B_to_P_mapping": {
+    "B": 7773,
+    "source_line": 4853,
+    "P": "0x1432",
+    "source_evidence": [
+      "4848: x86_l_142f:",
+      "4849: \t/* 0x142f: mov    rax,r13 */",
+      "4850: \tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_R13, X86_WIDTH_64, 0, 0);",
+      "4851: x86_l_1432:",
+      "4852: \t/* 0x1432: add    rax,0x10 */",
+      "4853: \tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RAX, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 16ULL);",
+      "4854: x86_l_1436:"
+    ]
+  },
+  "checker_evidence": [
+    "878: (63) *(u32 *)(r10 -132) = r6     ; R6=6 R10=fp0 fp-136=mmmmmmmm",
+    "7766: (61) r6 = *(u32 *)(r10 -132)    ; R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-136=mmmmmmmm",
+    "7767: (bc) w2 = w6                    ; R2=scalar(id=31,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=31,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "7768: (54) w2 &= 255                  ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))",
+    "7769: (79) r0 = *(u64 *)(r10 -168)    ; R0=map_value(map=config_map,ks=4,vs=272) R10=fp0 fp-168=map_value(map=config_map,ks=4,vs=272)",
+    "7770: (56) if w2 != 0x4 goto pc+3     ; R2=4",
+    "7771: (79) r0 = *(u64 *)(r10 -168)    ; R0=map_value(map=config_map,ks=4,vs=272) R10=fp0 fp-168=map_value(map=config_map,ks=4,vs=272)",
+    "7772: (79) r1 = *(u64 *)(r10 -432)    ; R1=scalar(id=32) R10=fp0 fp-432=scalar(id=32)",
+    "7773: (0f) r0 += r1",
+    "math between map_value pointer and register with unbounded min value is not allowed",
+    "stack depth 512+0",
+    "processed 586 insns (limit 16777216) max_states_per_insn 0 total_states 29 peak_states 29 mark_read 0"
+  ],
+  "native_interval_evidence": {
+    "request": "post-x5cCW4",
+    "native_object": "/workspaces/kprog-raw/vfhist11/gen/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/trusted_x86.proof.o",
+    "target": "0x142f",
+    "predecessors": [
+      "0x357"
+    ],
+    "reaching_r13_definitions": [
+      "0xdb"
+    ],
+    "definition": "db:\t49 89 c5             \tmov    r13,rax",
+    "native_spill": "0x29a mov [rsp+0x30],r13",
+    "native_reloads": [
+      "0x19be",
+      "0x1b52",
+      "0x1b75"
+    ],
+    "lookup_map_relocation": "0xc1 config_map",
+    "lookup_helper_relocation": "0xce bpf_map_lookup_elem",
+    "nonnull_branch": "0xd2 test rax,rax; 0xd5 je 0x1428; continuation to 0xdb",
+    "native_base_offset_before_add": [
+      0,
+      0
+    ],
+    "native_base_offset_after_add": [
+      16,
+      16
+    ],
+    "tag_constants": {
+      "STACK": 4,
+      "MAP_VALUE": 6
+    },
+    "B_generation_commit": "96dc97bca44677eab96dc2b4bfffdbea2ec9e1ba",
+    "B_spill": "B46 stores entry scalar to fp-432",
+    "B_tag_store": "B878 writes constant 6 to fp-132",
+    "B_tag_reload": "B7766 reads fp-132 as scalar [0,2^32-1]; B7768 masks to [0,255]",
+    "B_branch": "B7770 permits tag 4",
+    "B_refusal": {
+      "instruction": 7773,
+      "processed": 586
+    },
+    "interpretation": "The native map-relative offset is finite. The checker explores a stack-tag case after losing the constant map-value tag; that case uses the unrelated entry scalar at fp-432.",
+    "evidence_method": "Instruction CFG propagation follows r13 and native [rsp+0x30] save/restore; all definitions reaching 0x142f originate at 0xdb.",
+    "entry_scalar_relocation": "B37 R_BPF_64_64 kprog_unspecified_input; B45 loads scalar; B46 spills to fp-432"
+  },
+  "cause": "The relevant slot 534 value group is absent from the widened groups; the u32 tag reload has interval [0, 2^32-1], then [0,255] after masking. The tag-4 branch still reaches an unbounded entry scalar. Native P instead retains MAP_VALUE tag 6 with map-relative offset exactly 0 before P 0x1432 and exactly 16 afterward."
+}
