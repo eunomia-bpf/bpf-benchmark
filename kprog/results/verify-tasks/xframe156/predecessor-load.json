@@ -1,0 +1,78 @@
+{
+  "task": "xframe155",
+  "request": "post-0s9h2j",
+  "checker_loads": 1,
+  "started": "2026-12-06T23:59:49.132357+00:00",
+  "generating_commit": "3cf86f1f7b7d14d976435d32f490cd2bbd74716e",
+  "generation": {
+    "run": "x86_kvm_corpus_20261201_164031_677736",
+    "app": "tetragon",
+    "post": "post-0s9h2j",
+    "entry": "generic_retkprobe_filter_arg",
+    "status": "generated",
+    "seconds": 310.5,
+    "source_commit": "3cf86f1f7b7d14d976435d32f490cd2bbd74716e",
+    "source_diff": "",
+    "source_content": "e720da79d9cf9653376aed68761e660fd9845a0e5e9a3da8e8b9f41f57a4c57c",
+    "tool_sha256": {
+      "native-link": "49c80d1f35d466fe03bda200b5acca982bc70ce2f32c9b8146afd223a01b2ecc",
+      "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+    },
+    "error": "",
+    "error_head": "",
+    "source_identity_history": [
+      {
+        "source_commit": "3cf86f1f7b7d14d976435d32f490cd2bbd74716e",
+        "source_diff": "",
+        "source_content": "e720da79d9cf9653376aed68761e660fd9845a0e5e9a3da8e8b9f41f57a4c57c",
+        "source_commit_end": "3cf86f1f7b7d14d976435d32f490cd2bbd74716e",
+        "source_diff_end": "",
+        "source_content_end": "e720da79d9cf9653376aed68761e660fd9845a0e5e9a3da8e8b9f41f57a4c57c",
+        "reused": false
+      }
+    ],
+    "source_commit_end": "3cf86f1f7b7d14d976435d32f490cd2bbd74716e",
+    "source_diff_end": "",
+    "source_content_end": "e720da79d9cf9653376aed68761e660fd9845a0e5e9a3da8e8b9f41f57a4c57c",
+    "attempt": 1
+  },
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "comparison_exit": 0,
+  "old_object": "/workspaces/kprog-raw/xframe154/gen/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.bpf.o",
+  "functions": [
+    {
+      "name": "x86_sim_bpf_release_stack_bytes",
+      "section": ".text",
+      "frame": 0,
+      "slots": 1614
+    },
+    {
+      "name": "trusted_x86_x86_sim_xdp",
+      "section": "kprobe/trusted",
+      "frame": 488,
+      "slots": 333271
+    }
+  ],
+  "frames": [
+    0,
+    488
+  ],
+  "rounded_chain": 512,
+  "instruction_slots": 334885,
+  "within_requested_layout": true,
+  "inner_shapes_source": "/workspaces/repository/kprog/results/verify-baseline-20261202/inner-shapes/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.json",
+  "verify_source_commit": "42fcceacadeccb063f960d8a1beeaca6b036c403",
+  "verify_guest_sha256": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+  "claim_exit": 1,
+  "status": "refused",
+  "guest_exit": 0,
+  "load_result": {
+    "key": "x86_kvm_corpus_20261201_164031_677736-post-0s9h2j",
+    "app": "tetragon",
+    "entry": "generic_retkprobe_filter_arg",
+    "rc": 2,
+    "status": "refused"
+  },
+  "add_exit": 0,
+  "finished": "2026-12-07T00:00:19.437081+00:00"
+}
