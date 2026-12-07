@@ -1,0 +1,57 @@
+[
+  {
+    "debug": 50198,
+    "generated_line": 58143,
+    "source": [
+      "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R15), 0U);",
+      "\t/* 0x31ca: mov    esi,DWORD PTR [rcx+rsi*1+0x8a] */",
+      "\tx86_sim_inline_scalar_fault_load(&__x86_inline_bindings, X86_RSI, X86_RCX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RSI, 0), x86_simm(138ULL));",
+      "x86_l_31d1:",
+      "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RAX), 6U);"
+    ]
+  },
+  {
+    "debug": 50200,
+    "generated_line": 58160,
+    "source": [
+      "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R15), 0U);",
+      "\t/* 0x31d1: mov    ecx,esi */",
+      "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RSI, X86_WIDTH_32, 0, 0);",
+      "x86_l_31d3:",
+      "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RAX), 6U);"
+    ]
+  },
+  {
+    "debug": 50260,
+    "generated_line": 58446,
+    "source": [
+      "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R15), 0U);",
+      "\t/* 0x3217: lea    esi,[rcx-0x1] */",
+      "\tX86_SIM_RUN_OP(X86_OP_LEA, X86_RSI, X86_RCX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 18446744073709551615ULL);",
+      "x86_l_321a:",
+      "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RAX), 6U);"
+    ]
+  },
+  {
+    "debug": 50262,
+    "generated_line": 58463,
+    "source": [
+      "#if defined(__bpf__) || defined(__BPF__)",
+      "\t{",
+      "\t\t\t__u64 __x86_copy_bound = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_RSI));",
+      "\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RSI, __x86_copy_bound, X86_WIDTH_32);",
+      "\t\tint __x86_copy_typed = X86_SIM_L_REG_TAG(X86_RDX) == X86_SIM_TAG_SCALAR && X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE;"
+    ]
+  },
+  {
+    "debug": 50264,
+    "generated_line": 58464,
+    "source": [
+      "\t{",
+      "\t\t\t__u64 __x86_copy_bound = X86_SIM_L_TRUNC32(X86_SIM_L_READ_REG(X86_RSI));",
+      "\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RSI, __x86_copy_bound, X86_WIDTH_32);",
+      "\t\tint __x86_copy_typed = X86_SIM_L_REG_TAG(X86_RDX) == X86_SIM_TAG_SCALAR && X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE;",
+      "\t\tif (__x86_copy_typed) {"
+    ]
+  }
+]

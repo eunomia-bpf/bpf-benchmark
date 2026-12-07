@@ -1,0 +1,38 @@
+{
+  "request": "post-MtIuQx",
+  "source_commit": "654d4e77e95e71cb901632a4107bbf3aec105ea7",
+  "native_fixed_full_width_stack_reads": {
+    "sites": 90,
+    "distinct_offsets": 12,
+    "single_site_offset": -320,
+    "metadata_cell": 5,
+    "store_pc": "0x3adc",
+    "store_instruction": "mov QWORD PTR [rsp+0x28],rax",
+    "load_pc": "0x3b2d",
+    "load_instruction": "mov rsi,QWORD PTR [rsp+0x28]",
+    "saved_tag": 6,
+    "saved_type": "map-value pointer",
+    "intervening_instructions": [
+      {"pc": "0x3ae3", "instruction": "mov rax,QWORD PTR [rsp+0x18]"},
+      {"pc": "0x3b19", "instruction": "call 0x7253"},
+      {"pc": "0x3b2a", "instruction": "mov rdi,rax"}
+    ],
+    "other_accesses": "The same raw offset also has narrow writes and reads on other paths; the single-site count covers fixed full-width STACK_READ sites only.",
+    "required_preservation": "The saved pointer must survive replacement of native RAX and the intervening call. Removing its representative needs an equal surviving typed root, not a repeated native memory read or helper call."
+  },
+  "private_bound_spill": {
+    "slot": 841,
+    "frame_offset": -568,
+    "bytes": 8,
+    "stores": 1,
+    "reloads": 2,
+    "store_block": 10705,
+    "reload_blocks": [10715, 10722],
+    "source_pc": "0x3217",
+    "source_instruction": "lea esi,[rcx-0x1]",
+    "origin_pc": "0x31ca",
+    "origin_instruction": "mov esi,DWORD PTR [rcx+rsi*1+0x8a]",
+    "origin_lowering": "JAL 113 writes stack.0, followed by LDD stack.0 and 32-bit copies; another incoming path supplies constant 256.",
+    "required_preservation": "Keep the selected 32-bit bound across the copy loop. Its incoming paths do not share the unchanged root required by the existing reconstruction."
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "block": 10671,
+    "register": 1,
+    "definitions": [
+      {
+        "index": 7,
+        "instruction": "$r1 = MOV_rr %stack.0"
+      },
+      {
+        "index": 9,
+        "instruction": "JAL 113, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, implicit $r2, implicit $r3, debug-location !50198"
+      },
+      {
+        "index": 11,
+        "instruction": "$r1 = LDD %stack.0, 0, debug-location !50198 :: (dereferenceable load (s64) from %ir.2)"
+      },
+      {
+        "index": 12,
+        "instruction": "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !37717, implicit killed $r1, implicit-def $r1, debug-location !50198"
+      }
+    ]
+  },
+  {
+    "block": 10704,
+    "register": 7,
+    "definitions": [
+      {
+        "index": 6,
+        "instruction": "$w7 = COPY $w0, implicit killed $r0, implicit-def $r7, debug-location !50260"
+      },
+      {
+        "index": 7,
+        "instruction": "$w7 = ADD_ri_32 $w7, -1, implicit killed $r7, implicit-def $r7, debug-location !50260"
+      },
+      {
+        "index": 8,
+        "instruction": "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w7, 2147483657 /* reguse tiedto:$0 */, $w7(tied-def 3), !40853, implicit killed $r7, implicit-def $r7, debug-location !50260"
+      },
+      {
+        "index": 10,
+        "instruction": "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w7, 2147483657 /* reguse tiedto:$0 */, $w7(tied-def 3), !50263, implicit killed $r7, implicit-def $r7, debug-location !50262"
+      },
+      {
+        "index": 11,
+        "instruction": "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w7, 2147483657 /* reguse tiedto:$0 */, $w7(tied-def 3), !50265, implicit killed $r7, implicit-def $r7, debug-location !50264"
+      }
+    ]
+  }
+]

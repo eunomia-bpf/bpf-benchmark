@@ -1,0 +1,20 @@
+[
+  {
+    "block": 10672,
+    "text": "$w0 = MOV_ri_32 256, implicit-def $r0",
+    "preceding": [
+      "successors: %bb.10673(0x80000000)",
+      "liveins: $r1, $r7, $r8, $r9",
+      ""
+    ]
+  },
+  {
+    "block": 10671,
+    "text": "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w0, 2147483657 /* reguse tiedto:$0 */, $w0(tied-def 3), !37437, implicit killed $r0, implicit-def $r0, debug-location !50200",
+    "preceding": [
+      "INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !37717, implicit killed $r1, implicit-def $r1, debug-location !50198",
+      "DBG_LABEL !31098, debug-location !50199",
+      "$w0 = COPY $w1, implicit-def $r0, debug-location !50200"
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "block": 10705,
+    "index": 7,
+    "text": "STD $r7, %stack.841, 0",
+    "last_r7_defs": [],
+    "context": [
+      "$w9 = IMPLICIT_DEF",
+      "$r1 = IMPLICIT_DEF",
+      "KILL killed $r1",
+      "STD $r7, %stack.841, 0",
+      ""
+    ]
+  },
+  {
+    "block": 10715,
+    "index": 22,
+    "text": "$r4 = LDD %stack.841, 0",
+    "last_r7_defs": [],
+    "context": [
+      "$r8 = nuw nsw ADD_ri killed $r8, 1, debug-location !50316",
+      "$w1 = MOV_ri_32 1",
+      "$w3 = MOV_ri_32 1",
+      "$r4 = LDD %stack.841, 0",
+      "JNE_rr $r8, killed $r4, %bb.10717",
+      ""
+    ]
+  },
+  {
+    "block": 10722,
+    "index": 10,
+    "text": "$r7 = LDD %stack.841, 0",
+    "last_r7_defs": [],
+    "context": [
+      "$r1 = LDD %stack.662, 0",
+      "$r8 = nuw nsw ADD_rr killed $r8, killed $r1",
+      "$r4 = LDD %stack.711, 0",
+      "$r7 = LDD %stack.841, 0",
+      "JEQ_ri_32 killed $w6, 0, %bb.10706",
+      "JMP %bb.10723",
+      ""
+    ]
+  }
+]

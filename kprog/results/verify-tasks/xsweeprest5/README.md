@@ -1,0 +1,5 @@
+post-MtIuQx at candidate 654d4e77e9 has a 568-byte frame and 576-byte rounded call chain. Its B differs from retained xframesweep4 B. The frame exceeds 512 bytes and stays unloaded. Tracee named acceptance count: 0/3 -> 0/3; post-NJvQpp and post-cFmuAG retain their earlier verdicts.
+
+The predecessor recorded layouts 832/560/568 bytes. A separate copy-tag diagnostic at the candidate commit produced 568 bytes. Both frame inventories have no single-read private object. The native cell at -320 has one fixed full-width read, but its typed map-value pointer survives replacement of RAX and a call. The private bound at fp-568 has two reload sites and distinct incoming roots. See result.md, both source-mapped inventories and once-read-evidence.json.
+
+No production change landed and no checker load occurred. The candidate worktree was saved and removed. The next step is reaching-value analysis of the pointer stored at P 0x3adc and read at P 0x3b2d, identifying an equal typed root across the intervening call before any reconstruction.
