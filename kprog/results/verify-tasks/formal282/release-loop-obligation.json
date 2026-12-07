@@ -1,0 +1,20 @@
+{
+  "legacy_module": "KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean",
+  "legacy_source_error_line": 34,
+  "export_file": "KProgFormal/Clight/X86ProgramProfileParts/Part019.lean",
+  "export_stack_read_line": 732,
+  "current_shape": "Ssequence (Sloop (Ssequence setMem (Ssequence setOld (Ssequence setNew (Sifthenelse test ALU_REG_122 Sskip)))) Sbreak) frame",
+  "checked_new_module": "KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseShape.lean",
+  "checked_entry_counts": {
+    "wrapper_body": 2,
+    "inner_first_iteration": 10
+  },
+  "legacy_entry_counts": {
+    "increasing_to_first_iteration": 11,
+    "table_to_first_iteration": 29
+  },
+  "native_state_assumptions_added": 0,
+  "refinement_conclusions_changed": 0,
+  "obstruction": "The wrapper evaluates binding._stack as a pointer-valued field and doDerefLoc reads Mptr memory. The generic legacy enter has no layout, binding or header-load premise. Legacy from_table supplies binding layout, cells and raw-SP reads but no stack-header read. Its current conclusion also omits the three wrapper temporary assignments. These transitions cannot be derived from its present premises.",
+  "next_step": "Resolve the legacy generic wrapper-entry contract under the zero-new-native-assumption requirement; use the checked source/wrapper/inner shapes to migrate the existing caller proofs with their own native-state observations. Keep the existing from_table conclusion unchanged until derivable."
+}

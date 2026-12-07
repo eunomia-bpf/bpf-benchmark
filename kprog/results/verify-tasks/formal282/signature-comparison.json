@@ -1,0 +1,256 @@
+{
+  "baseline_commit": "eb5b30fc3d6693eff36d8e8e7ed30ee85c0f7e8b",
+  "proof_source_commit": "0ac3e86d75cee1c97db6d8b45fe814bdb1b364b7",
+  "modules": [
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean",
+      "declarations_before": 15,
+      "declarations_after": 15,
+      "declaration_names_unchanged": true,
+      "changes": [],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "1aed265a9382f57d55875590b8fe232e546ea0a9ecdf59ca5b35418cf3f45aee",
+      "source_sha256_after": "1aed265a9382f57d55875590b8fe232e546ea0a9ecdf59ca5b35418cf3f45aee"
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86WordWriteback.lean",
+      "declarations_before": 3,
+      "declarations_after": 3,
+      "declaration_names_unchanged": true,
+      "changes": [
+        {
+          "declaration": "table",
+          "old_statement": "theorem table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (localBlock bindingBlock cellsBlock : CC.Block)\n    (base : CC.Integers.Ptrofs) (index : Fin 16) (old next : BitVec 64)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (current : CC.Mem.load CC.Mptr memory localBlock 0 =\n      some (.Vlong (X86.Value.writeView .w old next)))\n    (tag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 = some (.Vint (0#32)))\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((X86RegisterReadValue.registerByte index).setWidth 32)))\n    (ordinary : index \u2260 4)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock base))\n    (bindingSeparate : bindingBlock \u2260 cellsBlock)\n    (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Provenance.X86.Origins)\n    (cpu : X86.Cpu) (represented : RegistersRepresent addresses origins memory cellsBlock base cpu)\n    (selected : CC.Mem.load CC.Mptr memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned (base + CC.Integers.Ptrofs.repr (16 * (index.val : Int)))) =\n      some (.Vlong old))\n    (scalar : CC.Mem.load .Mint8unsigned memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8)) =\n      some (.Vint (0#32)))\n    (wordPermission : CC.Mem.validAccess memory CC.Mptr cellsBlock\n      (CC.Integers.Ptrofs.unsigned (base + CC.Integers.Ptrofs.repr (16 * (index.val : Int)))) .Writable = true)\n    (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8))\n      .Writable = true) :\n    \u2203 middle final,\n      InternalRun ge 29\n        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 k e le memory)\n        (.State function .Sskip k e\n          (X86ShiftWriteback.tableTemps le (.Vlong (X86.Value.writeView .w old next))\n            (0#8) index cellsBlock base) final) \u2227\n      CC.Mem.store CC.Mptr memory cellsBlock\n        (CC.Integers.Ptrofs.unsigned (base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))))\n        (.Vlong (X86.Value.writeView .w old next)) = some middle \u2227\n      CC.Mem.store .Mint8unsigned middle cellsBlock\n        (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8))\n        (.Vint (0#32)) = some final \u2227\n      RegistersRepresent addresses origins final cellsBlock base\n        (cpu.setReg .w (X86.GPR.ofIndex index) next) \u2227\n      final.access = memory.access \u2227 final.nextblock = memory.nextblock \u2227\n      (\u2200 chunk other offset, other \u2260 cellsBlock \u2192\n        CC.Mem.load chunk final other offset = CC.Mem.load chunk memory other offset)",
+          "new_statement": "theorem table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (localBlock bindingBlock cellsBlock : CC.Block)\n    (base : CC.Integers.Ptrofs) (index : Fin 16) (old next : BitVec 64)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (current : CC.Mem.load CC.Mptr memory localBlock 0 =\n      some (.Vlong (X86.Value.writeView .w old next)))\n    (tag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 = some (.Vint (0#32)))\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((X86RegisterReadValue.registerByte index).setWidth 32)))\n    (ordinary : index \u2260 4)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock base))\n    (bindingSeparate : bindingBlock \u2260 cellsBlock)\n    (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Provenance.X86.Origins)\n    (cpu : X86.Cpu) (represented : RegistersRepresent addresses origins memory cellsBlock base cpu)\n    (selected : CC.Mem.load CC.Mptr memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned (base + CC.Integers.Ptrofs.repr (16 * (index.val : Int)))) =\n      some (.Vlong old))\n    (scalar : CC.Mem.load .Mint8unsigned memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8)) =\n      some (.Vint (0#32)))\n    (wordPermission : CC.Mem.validAccess memory CC.Mptr cellsBlock\n      (CC.Integers.Ptrofs.unsigned (base + CC.Integers.Ptrofs.repr (16 * (index.val : Int)))) .Writable = true)\n    (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8))\n      .Writable = true) :\n    \u2203 middle final,\n      InternalRun ge 29\n        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_123 k e le memory)\n        (.State function .Sskip k e\n          (X86ShiftWriteback.tableTemps le (.Vlong (X86.Value.writeView .w old next))\n            (0#8) index cellsBlock base) final) \u2227\n      CC.Mem.store CC.Mptr memory cellsBlock\n        (CC.Integers.Ptrofs.unsigned (base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))))\n        (.Vlong (X86.Value.writeView .w old next)) = some middle \u2227\n      CC.Mem.store .Mint8unsigned middle cellsBlock\n        (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8))\n        (.Vint (0#32)) = some final \u2227\n      RegistersRepresent addresses origins final cellsBlock base\n        (cpu.setReg .w (X86.GPR.ofIndex index) next) \u2227\n      final.access = memory.access \u2227 final.nextblock = memory.nextblock \u2227\n      (\u2200 chunk other offset, other \u2260 cellsBlock \u2192\n        CC.Mem.load chunk final other offset = CC.Mem.load chunk memory other offset)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "from_storage",
+          "old_statement": "theorem from_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (before memory : CC.Mem) (localBlock bindingBlock cellsBlock : CC.Block)\n    (base : CC.Integers.Ptrofs) (index : Fin 16) (old next : BitVec 64)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (initialized : CC.Mem.store CC.Mptr before localBlock 0 (.Vlong old) = some memory)\n    (width : le.get X86_program_profile_bpf.___x86_wr_width__2 = some (X86ShiftLeft.argument .w))\n    (observed : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong next))\n    (tag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 = some (.Vint (0#32)))\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((X86RegisterReadValue.registerByte index).setWidth 32)))\n    (ordinary : index \u2260 4)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock base))\n    (bindingSeparate : bindingBlock \u2260 cellsBlock)\n    (localSeparate : bindingBlock \u2260 localBlock \u2227 cellsBlock \u2260 localBlock)\n    (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Provenance.X86.Origins)\n    (cpu : X86.Cpu) (represented : RegistersRepresent addresses origins memory cellsBlock base cpu)\n    (selected : CC.Mem.load CC.Mptr memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned (base + CC.Integers.Ptrofs.repr (16 * (index.val : Int)))) =\n      some (.Vlong old))\n    (scalar : CC.Mem.load .Mint8unsigned memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8)) =\n      some (.Vint (0#32)))\n    (wordPermission : CC.Mem.validAccess memory CC.Mptr cellsBlock\n      (CC.Integers.Ptrofs.unsigned (base + CC.Integers.Ptrofs.repr (16 * (index.val : Int)))) .Writable = true)\n    (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8))\n      .Writable = true) :\n    let ready",
+          "new_statement": "theorem from_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (before memory : CC.Mem) (localBlock bindingBlock cellsBlock : CC.Block)\n    (base : CC.Integers.Ptrofs) (index : Fin 16) (old next : BitVec 64)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (initialized : CC.Mem.store CC.Mptr before localBlock 0 (.Vlong old) = some memory)\n    (width : le.get X86_program_profile_bpf.___x86_wr_width__2 = some (X86ShiftLeft.argument .w))\n    (observed : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong next))\n    (tag : le.get X86_program_profile_bpf.___x86_wr_cell_tag__2 = some (.Vint (0#32)))\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((X86RegisterReadValue.registerByte index).setWidth 32)))\n    (ordinary : index \u2260 4)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock base))\n    (bindingSeparate : bindingBlock \u2260 cellsBlock)\n    (localSeparate : bindingBlock \u2260 localBlock \u2227 cellsBlock \u2260 localBlock)\n    (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Provenance.X86.Origins)\n    (cpu : X86.Cpu) (represented : RegistersRepresent addresses origins memory cellsBlock base cpu)\n    (selected : CC.Mem.load CC.Mptr memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned (base + CC.Integers.Ptrofs.repr (16 * (index.val : Int)))) =\n      some (.Vlong old))\n    (scalar : CC.Mem.load .Mint8unsigned memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8)) =\n      some (.Vint (0#32)))\n    (wordPermission : CC.Mem.validAccess memory CC.Mptr cellsBlock\n      (CC.Integers.Ptrofs.unsigned (base + CC.Integers.Ptrofs.repr (16 * (index.val : Int)))) .Writable = true)\n    (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * (index.val : Int))) + 8))\n      .Writable = true) :\n    let ready",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        }
+      ],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "8d26cbd4bdaae6998907eb143206853cffb9e3c4f41a4e2b3361c565522788d6",
+      "source_sha256_after": "cd064f73276676062f06df51debcee72b530bf3cf6a2666465a46fa672497b58"
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspWord.lean",
+      "declarations_before": 6,
+      "declarations_after": 6,
+      "declaration_names_unchanged": true,
+      "changes": [
+        {
+          "declaration": "temps",
+          "old_statement": "noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)\n    (value nativeBase : BitVec 64) : CC.TempEnv",
+          "new_statement": "noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)\n    (value nativeBase : BitVec 64) : CC.TempEnv",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": [],
+          "old_definition": "noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)\n    (value nativeBase : BitVec 64) : CC.TempEnv :=\n  ((le.set X86_program_profile_bpf._t'154 (.Vlong value)).set\n    X86_program_profile_bpf._t'155 (.Vptr baseBlock baseOffset)).set\n    X86_program_profile_bpf._t'156 (.Vlong nativeBase)\n\n/-- The real low16 writer first materializes its RSP local using the\nactual native-base header and word. No tag restriction is needed for this\n13-step prefix; both subsequent scalar and volatile partial-store branches remain. -/",
+          "new_definition": "noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)\n    (value nativeBase : BitVec 64) : CC.TempEnv :=\n  ((le.set X86_program_profile_bpf._t'152 (.Vlong value)).set\n    X86_program_profile_bpf._t'153 (.Vptr baseBlock baseOffset)).set\n    X86_program_profile_bpf._t'154 (.Vlong nativeBase)\n\n/-- The real low16 writer first materializes its RSP local using the\nactual native-base header and word. No tag restriction is needed for this\n13-step prefix; both subsequent scalar and volatile partial-store branches remain. -/"
+        }
+      ],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "f4a162a28ddb38bfac561807e3be1d4866be79a09dc4959a21952b52e65ac1f5",
+      "source_sha256_after": "b2680f079cd05363a3d9293c16b1a62ab82f6b881e932708d942fd4ef488f775"
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86FullWidthRspWriteback.lean",
+      "declarations_before": 1,
+      "declarations_after": 1,
+      "declaration_names_unchanged": true,
+      "changes": [
+        {
+          "declaration": "from_storage",
+          "old_statement": "theorem from_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (localBlock bindingBlock cellsBlock baseBlock : CC.Block)\n    (cellsOffset baseOffset : CC.Integers.Ptrofs) (value old : BitVec 64) (narrow : Bool)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =\n      some (X86ShiftLeft.argument (if narrow then .d else .q)))\n    (observed : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong value))\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (oldSp : le.get X86_program_profile_bpf.___x86_write_old_sp__5 = some (.Vlong old))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))\n    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))\n    (bindingSeparate : bindingBlock \u2260 cellsBlock)\n    (localSeparate : bindingBlock \u2260 localBlock \u2227 cellsBlock \u2260 localBlock \u2227 baseBlock \u2260 localBlock)\n    (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Provenance.X86.Origins)\n    (nativeBase : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =\n      some (.Vlong origins.stack))\n    (cpu : X86.Cpu) (represented : RegistersRepresent addresses origins memory cellsBlock cellsOffset cpu)\n    (nonIncreasing : CC.Integers.Int64.cmp .Cgt\n      (X86FullWidthStorage.result narrow value - origins.stack) old = false)\n    (localPermission : CC.Mem.validAccess memory CC.Mptr localBlock 0 .Writable = true)\n    (wordPermission : CC.Mem.validAccess memory CC.Mptr cellsBlock\n      (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) .Writable = true)\n    (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) .Writable = true) :\n    \u2203 final finalTemps, InternalRun ge (26 + (if narrow then 10 else 7) + 59 + 2)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110\n        (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont k)) e le memory)\n      (.State function .Sskip k e finalTemps final) \u2227\n      RegistersRepresent addresses origins final cellsBlock cellsOffset\n        (cpu.setReg (if narrow then .d else .q) (X86.GPR.ofIndex 4) value) \u2227\n      final.access = memory.access \u2227 final.nextblock = memory.nextblock \u2227\n      (\u2200 chunk other offset, other \u2260 localBlock \u2192 other \u2260 cellsBlock \u2192\n        CC.Mem.load chunk final other offset = CC.Mem.load chunk memory other offset)",
+          "new_statement": "theorem from_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (localBlock bindingBlock cellsBlock baseBlock : CC.Block)\n    (cellsOffset baseOffset : CC.Integers.Ptrofs) (value old : BitVec 64) (narrow : Bool)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =\n      some (X86ShiftLeft.argument (if narrow then .d else .q)))\n    (observed : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong value))\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (oldSp : le.get X86_program_profile_bpf.___x86_write_old_sp__5 = some (.Vlong old))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))\n    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))\n    (bindingSeparate : bindingBlock \u2260 cellsBlock)\n    (localSeparate : bindingBlock \u2260 localBlock \u2227 cellsBlock \u2260 localBlock \u2227 baseBlock \u2260 localBlock)\n    (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Provenance.X86.Origins)\n    (nativeBase : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =\n      some (.Vlong origins.stack))\n    (cpu : X86.Cpu) (represented : RegistersRepresent addresses origins memory cellsBlock cellsOffset cpu)\n    (nonIncreasing : CC.Integers.Int64.cmp .Cgt\n      (X86FullWidthStorage.result narrow value - origins.stack) old = false)\n    (localPermission : CC.Mem.validAccess memory CC.Mptr localBlock 0 .Writable = true)\n    (wordPermission : CC.Mem.validAccess memory CC.Mptr cellsBlock\n      (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) .Writable = true)\n    (tagPermission : CC.Mem.validAccess memory .Mint8unsigned cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((cellsOffset + 64) + 8)) .Writable = true) :\n    \u2203 final finalTemps, InternalRun ge (26 + (if narrow then 10 else 7) + 59 + 2)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_120\n        (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont k)) e le memory)\n      (.State function .Sskip k e finalTemps final) \u2227\n      RegistersRepresent addresses origins final cellsBlock cellsOffset\n        (cpu.setReg (if narrow then .d else .q) (X86.GPR.ofIndex 4) value) \u2227\n      final.access = memory.access \u2227 final.nextblock = memory.nextblock \u2227\n      (\u2200 chunk other offset, other \u2260 localBlock \u2192 other \u2260 cellsBlock \u2192\n        CC.Mem.load chunk final other offset = CC.Mem.load chunk memory other offset)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        }
+      ],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "3d8915701110663f7c8b7e2c6762118bcc97dd35100b21564680457e8aa7e2a4",
+      "source_sha256_after": "282993127cc39d655eae4d63164ebf85a26874cf0e4adc800b066b6980d5eed8"
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseShape.lean",
+      "declarations_before": 0,
+      "declarations_after": 23,
+      "declaration_names_unchanged": false,
+      "changes": [
+        {
+          "declaration": "setNew",
+          "old_statement": null,
+          "new_statement": "private noncomputable def setNew : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "test",
+          "old_statement": null,
+          "new_statement": "private noncomputable def test : CC.Expr",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "setMem",
+          "old_statement": null,
+          "new_statement": "private noncomputable def setMem : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "source",
+          "old_statement": null,
+          "new_statement": "theorem source : X86RegisterWriteRspRelease.increasing =\n    .Ssequence (.Sloop wrapperBody .Sbreak) frame",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "wrapperBody",
+          "old_statement": null,
+          "new_statement": "private noncomputable def wrapperBody : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "guard",
+          "old_statement": null,
+          "new_statement": "private noncomputable def guard : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "temps",
+          "old_statement": null,
+          "new_statement": "noncomputable def temps (le : CC.TempEnv) : CC.TempEnv",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "iteration",
+          "old_statement": null,
+          "new_statement": "noncomputable def iteration : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "advance",
+          "old_statement": null,
+          "new_statement": "private noncomputable def advance : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "setOld",
+          "old_statement": null,
+          "new_statement": "private noncomputable def setOld : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "offset",
+          "old_statement": null,
+          "new_statement": "private noncomputable def offset : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "cachePart",
+          "old_statement": null,
+          "new_statement": "private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "loopContinuation",
+          "old_statement": null,
+          "new_statement": "noncomputable def loopContinuation (k : CC.Cont) : CC.Cont",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "initial",
+          "old_statement": null,
+          "new_statement": "private noncomputable def initial : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "wrapper_source",
+          "old_statement": null,
+          "new_statement": "theorem wrapper_source : wrapperBody =\n    .Ssequence setMem (.Ssequence setOld (.Ssequence setNew\n      (.Sifthenelse test X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_122 .Sskip)))",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "frame",
+          "old_statement": null,
+          "new_statement": "private noncomputable def frame : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "body",
+          "old_statement": null,
+          "new_statement": "private noncomputable def body : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "inner_source",
+          "old_statement": null,
+          "new_statement": "theorem inner_source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_122 =\n    .Ssequence initial (.Sloop body advance)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "enter_wrapper",
+          "old_statement": null,
+          "new_statement": "theorem enter_wrapper (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) :\n    InternalRun ge 2\n      (.State function X86RegisterWriteRspRelease.increasing k e le memory)\n      (.State function wrapperBody (.Kloop1 wrapperBody .Sbreak (.Kseq frame k)) e le memory)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "body_source",
+          "old_statement": null,
+          "new_statement": "private theorem body_source : body = .Ssequence guard (.Ssequence offset iteration)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "parts",
+          "old_statement": null,
+          "new_statement": "private noncomputable def parts : Parts",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "enter",
+          "old_statement": null,
+          "new_statement": "theorem enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) :\n    InternalRun ge 10\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_122 k e le memory)\n      (.State function iteration (loopContinuation k) e (temps le) memory)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "wrapper",
+          "old_statement": null,
+          "new_statement": "private noncomputable def wrapper : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        }
+      ],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_after": "32dc6ead53d577c405845cec64ff17a1dcd32d072db1a2aedeb68056732f2be2"
+    }
+  ]
+}

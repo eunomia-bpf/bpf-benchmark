@@ -1,0 +1,30 @@
+{
+  "status": {
+    "stage": "check",
+    "pid": 1868208,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "0ac3e86d75cee1c97db6d8b45fe814bdb1b364b7",
+    "started": "2026-12-07T18:14:50.082318+00:00",
+    "exit_code": 2,
+    "finished": "2026-12-07T18:15:29.939358+00:00"
+  },
+  "first_error": "error: KProgFormal/ClightRefinement/X86RegisterWriteRspPartial.lean:56:6: Type mismatch",
+  "errors": [
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspPartial.lean:56:6: Type mismatch",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:34:0: Not a definitional equality: the left-hand side",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:36:67: Type mismatch",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:38:0: Not a definitional equality: the left-hand side",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:38:87: Type mismatch",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:69:12: Tactic `rfl` failed: The left-hand side",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:69:12: Tactic `rfl` failed: The left-hand side",
+    "error: KProgFormal/ClightRefinement/X86DwordRspSetup.lean:113:26: Application type mismatch: The argument",
+    "error: KProgFormal/ClightRefinement/X86QwordRspSetup.lean:151:26: Application type mismatch: The argument",
+    "error: build failed"
+  ],
+  "first_failing_module": "KProgFormal/ClightRefinement/X86RegisterWriteRspPartial.lean",
+  "first_failing_line": 56,
+  "next_direct_alignment": "X86RegisterWriteRspPartial.leaf false still names ALU_REG_109; X86RegisterWriteRspByte.run starts at current ALU_REG_119."
+}
