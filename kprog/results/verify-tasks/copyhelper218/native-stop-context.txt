@@ -1,0 +1,11 @@
+    42f1:	e9 a5 e5 ff ff       	jmp    289b <generic_retkprobe_event+0x289b>
+    42f6:	b9 fe ff ff ff       	mov    ecx,0xfffffffe
+    42fb:	48 85 d2             	test   rdx,rdx
+    42fe:	0f 89 a5 c3 ff ff    	jns    6a9 <generic_retkprobe_event+0x6a9>
+    4304:	48 8b 02             	mov    rax,QWORD PTR [rdx]
+    4307:	48 89 44 24 30       	mov    QWORD PTR [rsp+0x30],rax
+    430c:	48 8b 4a 08          	mov    rcx,QWORD PTR [rdx+0x8]
+    4310:	48 89 c8             	mov    rax,rcx
+    4313:	48 89 4c 24 20       	mov    QWORD PTR [rsp+0x20],rcx
+    4318:	48 89 4c 24 38       	mov    QWORD PTR [rsp+0x38],rcx
+    431d:	48 8b 44 24 20       	mov    rax,QWORD PTR [rsp+0x20]
