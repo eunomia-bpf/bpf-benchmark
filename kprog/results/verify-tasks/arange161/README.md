@@ -8,8 +8,8 @@ The predecessor's completed pipeline reported two generation errors and two gene
 | --- | --- | ---: | ---: |
 | post-3JT6pR | LLVM Live Interval Analysis: out of memory | unavailable | unavailable |
 | post-7d0EC6 | LLVM Live Interval Analysis: out of memory | unavailable | unavailable |
-| post-fSeJSO | generated; corrected transfer queued | 2,918,299 | 3,344 |
-| post-pzCbRM | same candidate/context key; busy claim | 2,918,299 | 3,344 |
+| post-fSeJSO | stock checker refused B80 | 2,918,299 | 3,344 |
+| post-pzCbRM | same key; retained refusal after collection | 2,918,299 | 3,344 |
 
 Both generation processes used a 6,291,456 KiB virtual-memory limit. Their retained `generation.log` files identify the failing LLVM pass. Guest loads use a 16 GiB guest without that generation limit.
 
@@ -21,6 +21,10 @@ The earlier B at `5f58291573` keeps its indexed refusal. Its whole-run observer 
 
 Before -> receipt counts: named Tetragon 0/4 -> 0/4; Tetragon cohort 0/17 -> 0/17; Tracee cohort 1/6 -> 1/6; supplied arm64 census 264/349 -> 264/349. No new acceptance is inferred from the queued transfer.
 
-Raw output: `/workspaces/kprog-raw/arange161/`. Collector PID 959470 serves `http://10.42.1.20:19961/`. Relay `arange161-2.sh` starts `/home/yunwei37/kprog-verify/arange161-retry-load/load.py` on spark1; its PID will be in `worker.pid` and the relay result. Expected completion is around 02:55 UTC if relay delivery proceeds. Result paths: `arange161-004-result.tar.gz`, `arange161-004-collect.log`, `arange161-004-verdicts.json`, and `arange161-004-vlog.txt`. Collection checks archive, image, binary and source identities before indexing the observed status. The session ends with that detached collection pending.
+Phase arange161-004 completed: stock checker refused B at `2fe955e751` at B80 (`invalid write to stack R10 off=-513 size=1`), processed 80 instructions, reported stack 512. The indexed key is `b8bb1e63d946459a2d4e279e577d997e0fd71a4bfbce00488dc9576b7a2e2125`. Read-only lookups for both generated requests retain that one refusal; no second checker load occurred. The entry-frame refusal precedes the native P0x1680 region. Its BTF source mapping and the earlier P mapping remain separate evidence.
 
-Exact next step: read the phase arange161-004 collection files once, retain the first checker result with this candidate, and use read-only index lookup for post-pzCbRM. Do not claim or load either unchanged B again. Stop collector PID 959470 after collection. If no named gain is recorded, use the retained B80/B369 frame evidence and LLVM Live Interval Analysis failures to reduce source-region capture/dispatch live storage before another generation; recover saved commits only inside the next task worktree. P0x1680 incoming-register analysis remains on the retained 5f58291573 B. Benchmark configuration, paper and timing remain unchanged.
+Raw output: `/workspaces/kprog-raw/arange161/`. The corrected transfer and collection completed; collector PID 959470 was stopped after collection. No task jobs remain running. The predecessor's preexisting collector PID 911814 was left unchanged.
+
+This step ends with the measured cause recorded: entry storage exceeds the checker frame limit, and two requests exhaust memory in LLVM Live Interval Analysis. No named acceptance was gained, so the candidate was saved and dropped.
+
+Exact next step: in a new task worktree, use the saved candidate's source-region capture/dispatch representation to reduce live entry storage, with B80/B369 as the frame evidence and Live Interval Analysis as the generation-memory evidence; check the local partition fixture, then generate only the four still-refused requests, compare against the retained B, and load each different B once. The first refusal is before P0x1680, so its incoming-register analysis still refers to the retained 5f58291573 B and existing observer evidence. Benchmark configuration, paper and timing remain unchanged.
