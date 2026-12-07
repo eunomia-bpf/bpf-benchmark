@@ -1,0 +1,81 @@
+{
+  "request": "post-0s9h2j",
+  "retained": {
+    "40253dc308": {
+      "frame": 440,
+      "offsets": 59,
+      "bytes_directly_accessed": 436,
+      "width_signatures": {
+        "1_and_8": 4,
+        "8": 44,
+        "4_and_8": 4,
+        "4": 7
+      },
+      "entry_zero_stores": 1
+    },
+    "4fac9fcf36": {
+      "frame": 840,
+      "offsets": 105,
+      "bytes_directly_accessed": 836,
+      "width_signatures": {
+        "1_and_8": 1,
+        "8": 103,
+        "4": 1
+      },
+      "entry_zero_stores": 20,
+      "zero_store_offsets": [
+        -824,
+        -816,
+        -808,
+        -800,
+        -792,
+        -784,
+        -776,
+        -768,
+        -760,
+        -752,
+        -744,
+        -736,
+        -728,
+        -720,
+        -712,
+        -704,
+        -696,
+        -688,
+        -680,
+        -832
+      ]
+    }
+  },
+  "frame_delta": 400,
+  "causal_limit": "The retained objects differ in five compiler Python files (1471 insertions, 2205 deletions). Original MIR was removed by the previous task. These objects do not identify which original frame object or byte range d85a0b9e57 alone added.",
+  "candidate": "c03109b5e3",
+  "change": "Remove nonvolatile, nonatomic direct private reaching-definition components with no reads before widening and placement.",
+  "tests_passed": 9,
+  "pipeline_pid": 1400187,
+  "generation_pid": 1400189,
+  "started": "2026-12-07T10:01:58.558479+00:00",
+  "expected_generation_duration_seconds": 5832,
+  "expected_finish_utc": "2026-12-07T11:42:00Z",
+  "worktree_ttl_utc": "2026-12-07T12:55:38.492019+00:00",
+  "actual_loads_this_session": 0,
+  "counts": {
+    "Tetragon": {
+      "named_before": 0,
+      "named_after": 0,
+      "named_total": 33,
+      "application_before": 68,
+      "application_after": 68,
+      "application_total": 116
+    },
+    "Tracee": {
+      "named_before": 0,
+      "named_after": 0,
+      "named_total": 19,
+      "application_before": 132,
+      "application_after": 132,
+      "application_total": 165
+    }
+  },
+  "counts_source": "Supplied snapshot; no new census or verdict."
+}
