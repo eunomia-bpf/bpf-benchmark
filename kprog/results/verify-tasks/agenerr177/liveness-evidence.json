@@ -1,0 +1,30 @@
+{
+  "measured_heads": [
+    "B55133/P0x4938",
+    "B56162/P0x4a54",
+    "B54143/P0x481c"
+  ],
+  "evidence": "kprog/results/verify-tasks/agenerr176/loop-head-evidence.json",
+  "matched_loop": [
+    "cmp bound,index",
+    "b.eq bound_exit",
+    "add next,index,1",
+    "ldrb byte,[src,index]",
+    "tst byte,255",
+    "strb byte,[dst,index]",
+    "mov index,next",
+    "b.ne head"
+  ],
+  "backedge": {
+    "byte": "LDRB overwrites before TST/STRB reads",
+    "next": "ADD overwrites before MOV reads",
+    "NZCV": "CMP overwrites before the bound branch; TST overwrites before B.NE",
+    "index": "iterator reconstructs the native unit-stride index"
+  },
+  "zero_bound_exit": "counter 0; byte and next unchanged; CMP equality flags",
+  "first_zero_exit": "counter and next index+1; byte 0; TST flags N0 Z1 C0 V0",
+  "full_bound_exit": "counter and next bound; byte final nonzero; CMP equality flags N0 Z1 C1 V0",
+  "access_order": "one read-fault observation then one recovered byte read (unless fault), followed by one scalar-byte write at the same native index; overlap order retained",
+  "custom_faults": "original instruction sequence retained",
+  "semantic_tests": "14 pass; generic-copy model covers default/custom fault forms, native-loop/iterator forms, zero and nonzero/full bounds, early zeros, overlapping buffers and read-fault recovery"
+}
