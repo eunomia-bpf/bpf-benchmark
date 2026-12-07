@@ -1,0 +1,75 @@
+{
+  "stack_min": -288,
+  "stack_max": 0,
+  "slot": 26,
+  "offset": -80,
+  "accesses": [
+    {
+      "pc": "0x8",
+      "native": "stp x30, x28, [sp, #208]",
+      "access": {
+        "reads": [],
+        "writes": [
+          -72,
+          -80
+        ],
+        "successors": [
+          12
+        ],
+        "kills": [
+          -72,
+          -80
+        ]
+      }
+    },
+    {
+      "pc": "0x5040",
+      "native": "ldp x30, x28, [sp, #208]",
+      "access": {
+        "reads": [
+          -80
+        ],
+        "writes": [],
+        "successors": [
+          20548
+        ],
+        "wide_read": true,
+        "kills": []
+      }
+    }
+  ],
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "before_source_commit": "90fc14e2e0ac6807aa81e9ca31ae69298ff1480d",
+  "candidate_source_commit": "8223ea2e2d",
+  "entry_tag": 10,
+  "entry_raw_return": 0,
+  "retained_B_refusal": {
+    "instruction": 2352,
+    "native_pc": "0x5048",
+    "processed": 321777
+  },
+  "old_shared_word": {
+    "number": 5,
+    "slot26_shift": 8,
+    "observed_interval": [
+      0,
+      2560
+    ],
+    "extracted_interval": [
+      0,
+      10
+    ]
+  },
+  "old_reset": {
+    "count": 58,
+    "representative_slot": 25,
+    "mask": 4294963440,
+    "slot26_mask": 3840,
+    "intersects_slot26": false
+  },
+  "new_reset": {
+    "slot26_resets": 0,
+    "neighbor_reset": "ARM64_SIM_L_TAG_CLEAR_WORD(25ULL);"
+  },
+  "conclusion": "Native slot26 has one save and one restore in the stack-access analysis; generated lifetime resets preserve the live tag. Independent storage preserves logical updates while removing sibling packed fields from its abstract value."
+}
