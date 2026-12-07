@@ -7,7 +7,7 @@ prov=read('candidate-provenance.json',{});loads=read('load-results.json',[]);acc
 new_count=1 if accepted else 0
 counts='application\tbefore\tafter\n'+''.join(f'{app}\t{before}\t{after}\n' for app,before,after in [('BCC','0/0','0/0'),('Cilium','0/0','0/0'),('Katran','0/0','0/0'),('OTel','0/0','0/0'),('Tetragon','0/1',f'{new_count}/1'),('Tracee','0/0','0/0')])
 (D/'counts.tsv').write_text(counts)
-for name in ['candidate-provenance.json','preparation-repair.json','candidate-comparisons.json','candidate-frame-measurements.json','frame-evidence.json','candidate-instruction-evidence.json','candidate-loop-evidence.json','load-results.json','restored-tests.log','complete.json','post-BZEDvA.bsame.txt','post-BZEDvA.claim.json','post-BZEDvA.claim.rc','post-BZEDvA.context.json','post-BZEDvA.context.vlog.txt','post-BZEDvA.vlog.txt','prepare-candidate.py','collect.py','map-verdict.py','loop-evidence.py','frame.py','load.py','load-server.py','completion.py','report.py','transfer-repair.json','transfer1-complete.json','transfer1-completion-error.txt']:
+for name in ['candidate-provenance.json','preparation-repair.json','candidate-comparisons.json','candidate-frame-measurements.json','frame-evidence.json','candidate-instruction-evidence.json','candidate-loop-evidence.json','load-results.json','restored-tests.log','complete.json','post-BZEDvA.bsame.txt','post-BZEDvA.claim.json','post-BZEDvA.claim.rc','post-BZEDvA.context.json','post-BZEDvA.context.vlog.txt','post-BZEDvA.vlog.txt','prepare-candidate.py','collect.py','map-verdict.py','loop-evidence.py','frame.py','load.py','load-server.py','completion.py','report.py','transfer-repair.json','transfer1-complete.json','transfer1-completion-error.txt','transfer-path-check.json','transfer1-vlog.txt']:
  if (R/name).exists():shutil.copyfile(R/name,D/name)
 for p in (R/'results').glob('**/*') if (R/'results').exists() else []:
  if p.is_file() and (p.name.endswith('.json') or p.name.endswith('.log.gz')):
@@ -41,7 +41,7 @@ Retained before: B at 9c027358b2 refused after 16777217 processed instructions a
 Named application counts: BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tetragon 0/1 -> {new_count}/1; Tracee 0/0 -> 0/0. Application-wide counts belong to the coordinator census.
 Exact next step: {nextstep}
 Background PIDs: {json.dumps(pids)}. A PID is active only when its /proc entry still exists.
-Expected finish: Spark relay dispatch plus one guest load, normally within 15 minutes; detached completion deadline 25 minutes after launch. Its durable output is /workspaces/kprog-raw/atetframe299/complete.json. A deadline without output preserves the reservation and upload server for later collection.
+Expected finish: Spark relay dispatch plus one guest load, normally within 15 minutes; detached completion deadline about 09:59 UTC on 2026-12-07 (25 minutes after launch). Its durable output is /workspaces/kprog-raw/atetframe299/complete.json. A deadline without output preserves the reservation and upload server for later collection.
 Raw output: /workspaces/kprog-raw/atetframe299; candidate B retained at /workspaces/kprog-raw/atetframe296/gen.
 '''
 for p in [D/'README.md',R/'result.md',C/'cx/atetframe299/result.md']:p.write_text(text)
