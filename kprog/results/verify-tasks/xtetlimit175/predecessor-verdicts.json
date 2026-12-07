@@ -1,0 +1,61 @@
+{
+  "candidate": "2a581b2eb6cf916efcb9cf510c9b60cf64baa845",
+  "markers": {
+    "generation.exit": "0",
+    "pipeline.exit": "0 0",
+    "job.exit": "0"
+  },
+  "requests": [
+    {
+      "request": "post-13aOPX",
+      "status": "refused",
+      "action": "first-load",
+      "guest_exit": 0,
+      "log": "/workspaces/kprog-raw/xtetlimit174/candidate2-load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+    },
+    {
+      "request": "post-1O5BCt",
+      "status": "refused",
+      "action": "retained",
+      "log": "/workspaces/kprog-raw/xtetlimit174/candidate2-load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+      "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted"
+    }
+  ],
+  "baseline": {
+    "commit": "d26e741f5b",
+    "B": 12731,
+    "P": "0xce4",
+    "processed": 624617
+  },
+  "first_refusal": {
+    "B": 12728,
+    "P": "0xce4",
+    "processed": 624614
+  },
+  "count_reload": {
+    "P": "0xb3d",
+    "B": 4759,
+    "range": "0..0xffffffff",
+    "tag_bits_at_reload": "0",
+    "native_cell": [
+      -160,
+      -156
+    ]
+  },
+  "initial_count_store": {
+    "P": "0x62b",
+    "B": 1231,
+    "value": 4096,
+    "native_cell": [
+      -160,
+      -156
+    ],
+    "lowering": "STACK_VALUES_ERASE(120, DWORD), STACK_WRITE_OWNED(-160, DWORD, READ_REG(RAX)); no matching-width save"
+  },
+  "frame_bytes": [
+    440,
+    0
+  ],
+  "rounded_combined_frame": 448
+}
