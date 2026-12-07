@@ -1,0 +1,144 @@
+{
+  "snapshot_utc": "2026-12-07T15:14:15.064243+00:00",
+  "source": {
+    "source_commit": "95911482dd907803b72e782e3ba2d96c2db1105c",
+    "verify_commit": "a8a175f07dfddceb184ddb70209e77c37ac75ac2",
+    "started_utc": "2026-12-07T15:12:27Z",
+    "worktree": "/var/tmp/kprog-worktrees/kprog-arange170"
+  },
+  "generation_driver_pid": 1694387,
+  "generation_deadline_utc": "2026-12-07T17:02:28Z",
+  "generation_state": {
+    "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR-memory.json": {
+      "pid": 1694393,
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+      "peak_process_rss_kib": 972216,
+      "peak_process_virtual_kib": 991408,
+      "peak_tree_rss_kib": 1168936
+    },
+    "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO-memory.json": {
+      "pid": 1694391,
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+      "peak_process_rss_kib": 447412,
+      "peak_process_virtual_kib": 608816,
+      "peak_tree_rss_kib": 762092
+    },
+    "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6-memory.json": {
+      "pid": 1694392,
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+      "peak_process_rss_kib": 972348,
+      "peak_process_virtual_kib": 986304,
+      "peak_tree_rss_kib": 1199168
+    }
+  },
+  "predecessor": {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "source_commit": "3450bfe859492cc5ea54121207a2513278586f9f",
+    "event_log": "/workspaces/kprog-raw/arange168/profiles/post-3JT6pR/1509198.log",
+    "measurement": "Intervals between timestamped pass-manager events, associated with the last running-pass event; analysis time is included and exclusive pass timing is unavailable for this predecessor.",
+    "largest_intervals": [
+      {
+        "seconds": 1009.206304,
+        "preceding_event": "Running analysis: BasicAA on trusted_arm64_arm64_sim_xdp",
+        "active_pass": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (1495362 instructions)",
+        "next_event": "Running pass: AggressiveInstCombinePass on trusted_arm64_arm64_sim_xdp (1493684 instructions)"
+      },
+      {
+        "seconds": 816.743216,
+        "preceding_event": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (1414470 instructions)",
+        "active_pass": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (1414470 instructions)",
+        "next_event": "Running pass: LoopUnrollPass on trusted_arm64_arm64_sim_xdp (1414470 instructions)"
+      },
+      {
+        "seconds": 770.262941,
+        "preceding_event": "Running analysis: BasicAA on trusted_arm64_arm64_sim_xdp",
+        "active_pass": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (1490146 instructions)",
+        "next_event": "Running pass: LoopSimplifyPass on trusted_arm64_arm64_sim_xdp (1489639 instructions)"
+      },
+      {
+        "seconds": 755.912712,
+        "preceding_event": "Running pass: IndVarSimplifyPass on <unnamed loop>",
+        "active_pass": "Running pass: IndVarSimplifyPass on <unnamed loop>",
+        "next_event": "Running pass: LoopDeletionPass on <unnamed loop>"
+      },
+      {
+        "seconds": 755.626343,
+        "preceding_event": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (1416172 instructions)",
+        "active_pass": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (1416172 instructions)",
+        "next_event": "Running pass: LoopSimplifyPass on trusted_arm64_arm64_sim_xdp (1415297 instructions)"
+      },
+      {
+        "seconds": 654.074899,
+        "preceding_event": "Running analysis: BasicAA on trusted_arm64_arm64_sim_xdp",
+        "active_pass": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (1415122 instructions)",
+        "next_event": "Running pass: SimplifyCFGPass on trusted_arm64_arm64_sim_xdp (1414631 instructions)"
+      },
+      {
+        "seconds": 653.405273,
+        "preceding_event": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (1416316 instructions)",
+        "active_pass": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (1416316 instructions)",
+        "next_event": "Clearing all analysis results for: <possibly invalidated loop>"
+      },
+      {
+        "seconds": 549.167426,
+        "preceding_event": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (1415484 instructions)",
+        "active_pass": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (1415484 instructions)",
+        "next_event": "Running pass: SimplifyCFGPass on trusted_arm64_arm64_sim_xdp (1415477 instructions)"
+      },
+      {
+        "seconds": 547.480209,
+        "preceding_event": "Running analysis: OuterAnalysisManagerProxy<ModuleAnalysisManager, Function> on trusted_arm64_arm64_sim_xdp",
+        "active_pass": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (1596660 instructions)",
+        "next_event": "Running pass: SimplifyCFGPass on trusted_arm64_arm64_sim_xdp (1594212 instructions)"
+      },
+      {
+        "seconds": 329.597844,
+        "preceding_event": "Running analysis: MemorySSAAnalysis on trusted_arm64_arm64_sim_xdp",
+        "active_pass": "Running pass: NewGVNPass on trusted_arm64_arm64_sim_xdp (1491330 instructions)",
+        "next_event": "Invalidating analysis: LoopAnalysis on trusted_arm64_arm64_sim_xdp"
+      },
+      {
+        "seconds": 190.315614,
+        "preceding_event": "Running analysis: DemandedBitsAnalysis on trusted_arm64_arm64_sim_xdp",
+        "active_pass": "Running pass: SLPVectorizerPass on trusted_arm64_arm64_sim_xdp (1414470 instructions)",
+        "next_event": "Running pass: VectorCombinePass on trusted_arm64_arm64_sim_xdp (1414470 instructions)"
+      },
+      {
+        "seconds": 63.766574,
+        "preceding_event": "Running analysis: LazyValueAnalysis on trusted_arm64_arm64_sim_xdp",
+        "active_pass": "Running pass: JumpThreadingPass on trusted_arm64_arm64_sim_xdp (1589177 instructions)",
+        "next_event": "Invalidating analysis: MemorySSAAnalysis on trusted_arm64_arm64_sim_xdp"
+      }
+    ],
+    "largest_function": {
+      "instructions": 1859915,
+      "event": "Running pass: CorrelatedValuePropagationPass on trusted_arm64_arm64_sim_xdp (1859915 instructions)"
+    },
+    "first_newgvn": "3228.855621 Running pass: NewGVNPass on trusted_arm64_arm64_sim_xdp (1491330 instructions)"
+  },
+  "fixture": {
+    "command": "python3 kprog/arm64/test_frontend_regions.py < /dev/null",
+    "returncode": 0,
+    "native_executions_matched": 4096,
+    "btf_retained": true,
+    "single_entry": true
+  },
+  "counts": {
+    "named_tetragon": [
+      0,
+      4
+    ],
+    "tetragon_cohort": [
+      0,
+      17
+    ],
+    "tracee_cohort": [
+      1,
+      6
+    ],
+    "arm64": [
+      275,
+      349
+    ]
+  }
+}

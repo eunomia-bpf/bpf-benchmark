@@ -1,0 +1,19 @@
+# arange170: optimize explicit-state regions before entry inlining
+
+Candidate `95911482dd907803b72e782e3ba2d96c2db1105c` runs whole-function O2 on separate noinline source-region functions with explicit typed boundary state. It then inlines the optimized functions and runs storage promotion and CFG simplification. The expanded entry no longer enters another O2 pipeline. Candidate 3450bfe859's individual typed boundary objects are restored. This follows design.md step 2, specialization of the faithful interpreter to P before ordinary static checking.
+
+The native fixture matched 4096 executions across cells, pointer identity, shared globals, private arrays, backward edges, early returns and cleanup scopes. BTF and the single entry layout were retained. The fixture completed with status 0.
+
+For predecessor request post-3JT6pR at 3450bfe859, the timestamped optimizer events associate 1009.206, 816.743, 770.263 and 755.626 second intervals with InstCombine, and 755.913 seconds with IndVarSimplify. The first interval begins during BasicAA invoked after InstCombine on a 1,495,362-instruction entry. NewGVN entered with 1,491,330 instructions. These are intervals between events, including analysis time; exclusive predecessor pass timings are unavailable. Exact events and instruction counts are in evidence.json. The new region pipeline records LLVM pass timers and instruction-count events.
+
+Generation started at 2026-12-07T15:12:28Z for post-3JT6pR, post-7d0EC6, post-fSeJSO and post-pzCbRM, at most three concurrent processes, each limited to 6 GiB. Raw logs, per-process memory samples and region-stage measurements are under /workspaces/kprog-raw/arange170/. Compiler intermediates are under /var/tmp/kprog-tmp/arange170/. The generation driver PID is 1694387. The global generation deadline is approximately 17:02:28Z, within the worktree TTL. The fourth request starts after a generation slot is free. A deadline ends the generation process group and records its outcome.
+
+At the receipt snapshot, generation is running and no B is available. Generation times and final peak memory remain pending. The 88 B / 16 B objects, final frames, rounded chains, comparisons, claims and load verdicts remain unmeasured for this candidate. No comparison, claim, load, landing or census has occurred. Earlier verdicts stay recorded with their B.
+
+Supplied counts before -> after: named Tetragon 0/4 -> 0/4; Tetragon cohort 0/17 -> 0/17; Tracee cohort 1/6 -> 1/6; arm64 275/349 -> 275/349. These are the task prompt's receipt counts, carried forward without a new census.
+
+The task worktree /var/tmp/kprog-worktrees/kprog-arange170 remains present for its running generations. Preserve it until all its generation processes finish. Candidate commits are 7bfa0bb562 (restore region lowering), abce82011b (restore typed aliases), 3115c9ec6d (restore MemorySSA pipeline), 01157fd493 (restore individual typed objects and freeze evidence), and 95911482dd (optimize before inlining). These commits are unlanded.
+
+Next step: read generation.rc, generation.log and gen/results.tsv after driver 1694387 exits; summarize logs with vlog.py. Record each request's completed seconds, peak RSS and per-pass times; retain MIR object/frame evidence. For each produced B, calculate frame sizes and rounded combined chain. Record any chain above 512 B without loading it. For each fitting chain, locate its latest retained B and context, compare using bsame.py's printed word, and claim only a different B. Claim 0 reuses the verdict, 3 defers, and 1 permits one stock-checker load on the Spark guest path outside the generation memory limit. Record that load with vindex add. Land with wt.sh land arange170 if the named requests gain; otherwise save/drop after all generation jobs end. Finish before the 3-hour TTL. Spark transfer addresses must use hostname -I at setup.
+
+Current blocker: generation is still running; final B and stock-checker outcomes are unavailable.
