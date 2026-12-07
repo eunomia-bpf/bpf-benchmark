@@ -1,0 +1,61 @@
+{
+  "request": "post-5VMIVk",
+  "source_commit": "359f85e7f9",
+  "nonconstant_geps": 9396,
+  "index_producers": {
+    "phi": 8971,
+    "select": 425
+  },
+  "users": {
+    "load": 9396
+  },
+  "resolved_dynamic_geps": 9396,
+  "scalar_storage_before": {
+    "objects": 1372,
+    "bytes": 12030
+  },
+  "scalar_storage_after": {
+    "objects": 1372,
+    "bytes": 12030
+  },
+  "source_boundary": "arm64_l_27f8",
+  "source_line": 35606,
+  "table_bytes": 760,
+  "capture_bytes": 128,
+  "observed_field_to_capture_offsets": [
+    [
+      16,
+      88
+    ],
+    [
+      24,
+      64
+    ],
+    [
+      32,
+      72
+    ],
+    [
+      40,
+      16
+    ],
+    [
+      48,
+      24
+    ],
+    [
+      56,
+      80
+    ],
+    [
+      64,
+      96
+    ],
+    [
+      72,
+      104
+    ]
+  ],
+  "capture_evidence": "/workspaces/kprog-raw/aframe289/capture-offsets.log",
+  "notes": "Constant-index pointer merges retain selected addresses. Captured field addresses prevent the ordinary nonescaping-load reduction. Helper slot/alias analysis is needed before region-local storage."
+}

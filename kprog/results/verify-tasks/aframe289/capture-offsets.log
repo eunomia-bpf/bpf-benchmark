@@ -1,0 +1,40 @@
+allocation bytes=128 captured=1
+allocation bytes=216 captured=1
+ store allocation_is_value=1 destination_offset=0 destination_base=alloca:760 line=400
+allocation bytes=248 captured=1
+ store allocation_is_value=1 destination_offset=576 destination_base=alloca:760 line=400
+ store allocation_is_value=0 destination_offset=0 destination_base=alloca:248 line=389
+allocation bytes=248 captured=1
+ store allocation_is_value=1 destination_offset=584 destination_base=alloca:760 line=400
+ store allocation_is_value=0 destination_offset=0 destination_base=alloca:248 line=389
+allocation bytes=512 captured=1
+ store allocation_is_value=1 destination_offset=632 destination_base=alloca:760 line=400
+ store allocation_is_value=0 destination_offset=0 destination_base=alloca:512 line=389
+allocation bytes=80 captured=1
+ store allocation_is_value=1 destination_offset=720 destination_base=alloca:760 line=400
+capture opcode=store operand=0 line=35606 source_offset=16 source_base_alloca=1 destination_offset=88 destination_bytes=128
+capture opcode=store operand=0 line=35606 source_offset=24 source_base_alloca=1 destination_offset=64 destination_bytes=128
+capture opcode=store operand=0 line=35606 source_offset=32 source_base_alloca=1 destination_offset=72 destination_bytes=128
+capture opcode=store operand=0 line=35606 source_offset=40 source_base_alloca=1 destination_offset=16 destination_bytes=128
+capture opcode=store operand=0 line=35606 source_offset=48 source_base_alloca=1 destination_offset=24 destination_bytes=128
+capture opcode=store operand=0 line=35606 source_offset=56 source_base_alloca=1 destination_offset=80 destination_bytes=128
+capture opcode=store operand=0 line=35606 source_offset=64 source_base_alloca=1 destination_offset=96 destination_bytes=128
+capture opcode=store operand=0 line=35606 source_offset=72 source_base_alloca=1 destination_offset=104 destination_bytes=128
+allocation bytes=760 captured=1
+ store allocation_is_value=0 destination_offset=0 destination_base=alloca:760 line=400
+helper capture_offset=0 load=20
+helper capture_offset=8 load=19
+helper capture_offset=16 load=9
+helper capture_offset=24 load=9
+helper capture_offset=32 load=4
+helper capture_offset=40 load=2
+helper capture_offset=48 load=2
+helper capture_offset=56 load=2
+helper capture_offset=64 load=3 phi=14
+helper capture_offset=72 load=3 phi=14
+helper capture_offset=80 load=2
+helper capture_offset=88 load=3
+helper capture_offset=96 load=3
+helper capture_offset=104 load=2
+helper capture_offset=112 call=1
+helper capture_offset=120 zext=1

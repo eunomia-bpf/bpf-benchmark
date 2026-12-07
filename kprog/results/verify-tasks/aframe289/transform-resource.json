@@ -1,0 +1,26 @@
+[
+  {
+    "command": [
+      "/var/tmp/kprog-tmp/aframe289/optimizer-region",
+      "/var/tmp/kprog-tmp/aframe281/codegen-capture/codegen-input.bc",
+      "/var/tmp/kprog-tmp/aframe289/resolved.bc",
+      "--resolve-offsets",
+      "0"
+    ],
+    "returncode": 0,
+    "seconds": 10.147265949999564,
+    "maxrss_kib": 1198464
+  },
+  {
+    "command": [
+      "opt-18",
+      "-passes=function(sroa,simplifycfg),globaldce,verify",
+      "/var/tmp/kprog-tmp/aframe289/resolved.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe289/scalar.bc"
+    ],
+    "returncode": 0,
+    "seconds": 15.181380936002824,
+    "maxrss_kib": 1249788
+  }
+]
