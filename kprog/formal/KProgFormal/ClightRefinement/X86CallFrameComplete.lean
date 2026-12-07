@@ -55,44 +55,43 @@ private theorem stage_run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout 
     intro chunk block offset outside
     rfl
   · have safe := separate slot
-    obtain ⟨word, wordRead⟩ := view.words slot
-    obtain ⟨middle, after, tagStored, pointerStored, run, tagBack, pointerBack, access, frontier, frame⟩ :=
+    obtain ⟨after, pointerStored, run, pointerBack, access, frontier, frame⟩ :=
       X86CallFrameClear.selected ge layout valueLayout function e le k memory slot binding
-        (places.tag slot).1 (places.pointer slot).1 (places.tag slot).2 (places.pointer slot).2 word sp
-        ready.1 ready.2 decision (view.tags slot) (view.pointers slot) wordRead safe.1 safe.2.2
-        (quiet slot).1 (quiet slot).2 (view.tag_rights slot) (view.pointer_rights slot)
+        (places.pointer slot).1 (places.pointer slot).2 sp
+        ready.1 ready.2 decision (view.pointers slot) (quiet slot).2 (view.pointer_rights slot)
     have afterView : View after binding places := by
       constructor
       · intro i
-        exact (frame CC.Mptr binding _ (Ne.symm safe.1) (Ne.symm safe.2.1)).trans (view.tags i)
+        exact (frame CC.Mptr binding _ (Ne.symm safe.2.1)).trans (view.tags i)
       · intro i
-        exact (frame CC.Mptr binding _ (Ne.symm safe.1) (Ne.symm safe.2.1)).trans (view.pointers i)
+        exact (frame CC.Mptr binding _ (Ne.symm safe.2.1)).trans (view.pointers i)
       · intro i
         exact (CC.Mem.validAccess_store_eq pointerStored .Mint64 (places.tag i).1 _ .Writable).trans
-          ((CC.Mem.validAccess_store_eq tagStored .Mint64 (places.tag i).1 _ .Writable).trans (view.tag_rights i))
+          (view.tag_rights i)
       · intro i
         exact (CC.Mem.validAccess_store_eq pointerStored .Mint64 (places.pointer i).1 _ .Writable).trans
-          ((CC.Mem.validAccess_store_eq tagStored .Mint64 (places.pointer i).1 _ .Writable).trans (view.pointer_rights i))
+          (view.pointer_rights i)
       · intro i
         have same : places.tag i = places.tag slot := by
           have h := CC.Val.Vptr.inj (Option.some.inj ((view.tags i).symm.trans (view.tags slot)))
           exact Prod.ext h.1 h.2
-        rw [same]
-        exact ⟨_, tagBack⟩
+        obtain ⟨word, read⟩ := view.words i
+        refine ⟨word, ?_⟩
+        exact (frame .Mint64 (places.tag i).1 _ (by rw [same]; exact safe.2.2)).trans read
     have tempsKept := X86CallFrameClear.stable_temps le slot
-      (places.tag slot).1 (places.pointer slot).1 (places.tag slot).2 (places.pointer slot).2 word
+      (places.pointer slot).1 (places.pointer slot).2
     refine ⟨after, _, run, afterView, ⟨tempsKept.1.trans ready.1, tempsKept.2.trans ready.2⟩,
       access, frontier, ?_⟩
     intro chunk block offset outside
-    exact frame chunk block offset (outside slot).1 (outside slot).2
+    exact frame chunk block offset (outside slot).2
 
 private def chain : List (Fin 6) → CC.Stmt
   | [] => .Sskip
   | [slot] => X86CallFrameStages.stage slot
   | slot :: rest => .Ssequence (X86CallFrameStages.stage slot) (chain rest)
 
-private theorem original_chain : X86CallFrameEntry.afterSp = chain [0, 1, 2, 3, 4, 5] :=
-  X86CallFrameStages.source
+private theorem original_chain : X86CallFramePrefixes.slots = chain [0, 1, 2, 3, 4, 5] :=
+  X86CallFrameStages.slots_source
 
 private theorem chain_run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)
@@ -130,6 +129,72 @@ private theorem chain_run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout 
       intro chunk block offset outside
       exact (secondFrame chunk block offset outside).trans (firstFrame chunk block offset outside)
 
+/-- Both exported prefixes preserve the headers, rights and native inputs. -/
+private theorem prefixes_run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
+    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)
+    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)
+    (binding : CC.Block) (places : Places) (sp : BitVec 64)
+    (separate : Separated binding places) (view : View memory binding places) (ready : Ready le binding sp) :
+    ∃ after finalTemps, CC.Star (CC.Step2 ge)
+      (.State function X86CallFrameEntry.afterSp k e le memory) CC.E0
+      (.State function X86CallFramePrefixes.slots k e finalTemps after) ∧
+    View after binding places ∧ Ready finalTemps binding sp ∧
+    after.access = memory.access ∧ after.nextblock = memory.nextblock ∧ Frame places memory after := by
+  let l1 := X86CallFramePrefixes.temps le sp
+  let rest := CC.Stmt.Ssequence X86CallFramePrefixes.wordPrefix X86CallFramePrefixes.slots
+  let n : Fin 7 := ⟨(X86CallFramePrefixes.cells sp).toNat, by
+    have bounded := X86CallFramePrefixes.cells_bounded sp
+    simpa [BitVec.ult] using bounded⟩
+  have countRead : l1.get X86_program_profile_bpf.___x86_sv_cells =
+      some (.Vlong (CC.Integers.Int64.repr n.val)) := by
+    simp [l1, X86CallFramePrefixes.temps, CC.PTree.gss, n,
+      CC.Integers.Int64.repr, CC.Integers.MI.repr]
+  have kept1 := X86CallFramePrefixes.stable_temps le sp
+  have ready1 : Ready l1 binding sp := ⟨kept1.1.trans ready.1, kept1.2.trans ready.2⟩
+  obtain ⟨word, wordRead⟩ := view.words 0
+  obtain ⟨after, finalTemps, wordRun, access, frontier, frame, bindingKept, spKept, wordBack⟩ :=
+    X86CallFramePrefixes.word_run ge function e l1 (.Kseq X86CallFramePrefixes.slots k) memory
+      binding (places.tag 0).1 (places.tag 0).2 word n layout.bindings valueLayout
+      ready1.1 countRead (view.tags 0) wordRead (view.tag_rights 0)
+  have afterView : View after binding places := by
+    constructor
+    · intro i
+      exact (frame CC.Mptr binding _ (Ne.symm (separate 0).1)).trans (view.tags i)
+    · intro i
+      exact (frame CC.Mptr binding _ (Ne.symm (separate 0).1)).trans (view.pointers i)
+    · intro i
+      exact (CC.Mem.validAccess_congr (m1 := after) (m2 := memory)
+        (fun _ => by simp only [CC.Mem.perm, access])).trans (view.tag_rights i)
+    · intro i
+      exact (CC.Mem.validAccess_congr (m1 := after) (m2 := memory)
+        (fun _ => by simp only [CC.Mem.perm, access])).trans (view.pointer_rights i)
+    · intro i
+      have same : places.tag i = places.tag 0 := by
+        have h := CC.Val.Vptr.inj (Option.some.inj ((view.tags i).symm.trans (view.tags 0)))
+        exact Prod.ext h.1 h.2
+      rw [same]
+      exact wordBack
+  have enter : InternalRun ge 1
+      (.State function X86CallFrameEntry.afterSp k e le memory)
+      (.State function X86CallFramePrefixes.cellsPrefix (.Kseq rest k) e le memory) := by
+    rw [X86CallFramePrefixes.source]
+    exact .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
+  have cellsRun := X86CallFramePrefixes.cells_run ge function e le (.Kseq rest k) memory sp ready.2
+  have next : InternalRun ge 2
+      (.State function .Sskip (.Kseq rest k) e l1 memory)
+      (.State function X86CallFramePrefixes.wordPrefix (.Kseq X86CallFramePrefixes.slots k) e l1 memory) :=
+    .step trivial (CC.doStep_sound _ _ _ _ rfl)
+      (.step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _))
+  have leave : InternalRun ge 1
+      (.State function .Sskip (.Kseq X86CallFramePrefixes.slots k) e finalTemps after)
+      (.State function X86CallFramePrefixes.slots k e finalTemps after) :=
+    .step trivial (CC.doStep_sound _ _ _ _ rfl) (.refl _)
+  refine ⟨after, finalTemps, star_trans enter.sound (star_trans cellsRun.sound
+      (star_trans next.sound (star_trans wordRun leave.sound))), afterView,
+    ⟨bindingKept.trans ready1.1, spKept.trans ready1.2⟩, access, frontier, ?_⟩
+  intro chunk block offset outside
+  exact frame chunk block offset (outside 0).1
+
 private theorem finish (ge : CC.CGenv) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)
     (boundary : CC.isCallCont k = true) :
     InternalRun ge 3
@@ -154,11 +219,18 @@ theorem body (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       (.State X86CallFrameEntry.handler X86CallFrameEntry.afterSp (X86CallFrameEntry.continuation k) CC.emptyEnv le memory) CC.E0
       (.Returnstate .Vundef k after) ∧ View after binding places ∧
       after.access = memory.access ∧ after.nextblock = memory.nextblock ∧ Frame places memory after := by
+  obtain ⟨middle, middleTemps, prefixes, middleView, middleReady, prefixAccess, prefixNext, prefixFrame⟩ :=
+    prefixes_run ge layout valueLayout X86CallFrameEntry.handler CC.emptyEnv le
+      (X86CallFrameEntry.continuation k) memory binding places sp separate view ready
   obtain ⟨after, finalTemps, run, finalView, finalReady, access, frontier, frame⟩ :=
     chain_run ge layout valueLayout X86CallFrameEntry.handler CC.emptyEnv
-      (X86CallFrameEntry.continuation k) binding places sp separate quiet [0,1,2,3,4,5] le memory view ready
+      (X86CallFrameEntry.continuation k) binding places sp separate quiet [0,1,2,3,4,5]
+      middleTemps middle middleView middleReady
   rw [← original_chain] at run
-  exact ⟨after, star_trans run (finish ge finalTemps k after boundary).sound, finalView, access, frontier, frame⟩
+  refine ⟨after, star_trans prefixes (star_trans run (finish ge finalTemps k after boundary).sound),
+    finalView, access.trans prefixAccess, frontier.trans prefixNext, ?_⟩
+  intro chunk block offset outside
+  exact (frame chunk block offset outside).trans (prefixFrame chunk block offset outside)
 
 /-- Complete genuine helper call for arbitrary signed raw SP, with both
 real clearing/skip outcomes at all six slots and the exact caller return. -/
@@ -232,7 +304,8 @@ theorem after_last (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       (CC.Integers.Ptrofs.unsigned (CC.Integers.Ptrofs.add base (64#64))) = some (.Vlong sp))
     (separate : Separated binding places) (quiet : Nonvolatile ge places) (view : View memory binding places) :
     ∃ after, CC.Star (CC.Step2 ge)
-      (.State caller .Sskip (X86RegisterWriteRspReleaseLoop.loopContinuation k) e le memory) CC.E0
+      (.State caller .Sskip (X86RegisterWriteRspReleaseLoop.loopContinuation
+        (X86RegisterWriteRspReleaseLoop.wrapperContinuation k)) e le memory) CC.E0
       (.State caller .Sskip k e (le.set X86_program_profile_bpf.___x86_release_i__5 (.Vint (48#32))) after) ∧
     View after binding places ∧ after.access = memory.access ∧ after.nextblock = memory.nextblock ∧
     Frame places memory after := by
