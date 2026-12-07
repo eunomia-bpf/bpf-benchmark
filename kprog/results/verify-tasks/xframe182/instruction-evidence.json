@@ -1,0 +1,99 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "4fac9fcf36103c67eb974ce9b5b3802fafacb574",
+  "first_refusal": {
+    "B": 1,
+    "source": {
+      "B": 0,
+      "file": "/var/tmp/kprog-tmp/xframe181/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-178bd4ce1bc5e7f0bb843f7cd09dee57ddbf4ee817d7565563337897621647cd-rp94ktli/generated/trusted_x86.bpf.c",
+      "text": "int trusted_x86_x86_sim_xdp(void *ctx)",
+      "line": 80
+    },
+    "P": null,
+    "P_mapping": "compiler frame initialization before the first native operation",
+    "processed": 2,
+    "frame": 840,
+    "rounded_chain": 864,
+    "opcode": [
+      123,
+      10,
+      -824,
+      0
+    ],
+    "message": "invalid write to stack R10 off=-824 size=8"
+  },
+  "previous_refusals": [
+    {
+      "generating_commit": "40253dc30837ee200dee43b745f01025e3b784ac",
+      "B": 336894,
+      "P": "0x3e7",
+      "processed": 416,
+      "frame": 440
+    },
+    {
+      "B": 61083,
+      "P": "0x2d8",
+      "processed": 74539
+    }
+  ],
+  "first_instructions": [
+    {
+      "B": 0,
+      "opcode": [
+        183,
+        0,
+        0,
+        0
+      ],
+      "source": {
+        "B": 0,
+        "file": "/var/tmp/kprog-tmp/xframe181/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-178bd4ce1bc5e7f0bb843f7cd09dee57ddbf4ee817d7565563337897621647cd-rp94ktli/generated/trusted_x86.bpf.c",
+        "text": "int trusted_x86_x86_sim_xdp(void *ctx)",
+        "line": 80
+      }
+    },
+    {
+      "B": 1,
+      "opcode": [
+        123,
+        10,
+        -824,
+        0
+      ],
+      "source": {
+        "B": 0,
+        "file": "/var/tmp/kprog-tmp/xframe181/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-178bd4ce1bc5e7f0bb843f7cd09dee57ddbf4ee817d7565563337897621647cd-rp94ktli/generated/trusted_x86.bpf.c",
+        "text": "int trusted_x86_x86_sim_xdp(void *ctx)",
+        "line": 80
+      }
+    },
+    {
+      "B": 2,
+      "opcode": [
+        123,
+        10,
+        -816,
+        0
+      ],
+      "source": {
+        "B": 0,
+        "file": "/var/tmp/kprog-tmp/xframe181/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-178bd4ce1bc5e7f0bb843f7cd09dee57ddbf4ee817d7565563337897621647cd-rp94ktli/generated/trusted_x86.bpf.c",
+        "text": "int trusted_x86_x86_sim_xdp(void *ctx)",
+        "line": 80
+      }
+    }
+  ],
+  "measured_cause": {
+    "form": "eight-byte compiler-frame initialization",
+    "frame_offset": -824,
+    "stored_value": 0,
+    "frame_choices": [
+      1088,
+      1088,
+      840
+    ],
+    "instruction_slots": 1114271,
+    "native_operation_reached": false
+  },
+  "next_step": "Reduce compiler-private frame extent to at most 512 bytes while preserving the zero initialization, native values, and typed spill lifetimes; generate post-0s9h2j in a fresh task worktree, compare its B, claim, and load changed B once."
+}
