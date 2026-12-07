@@ -1,0 +1,11 @@
+Formal290 aligns both full-width release execute theorems with exported ALU_REG_120. Production changes: 0.
+e64c4956bf0fc67b7c6e9457afeea39af77d68f7 — Align full-width release proofs with exported ALU storage fragment (proof +2/-2; signature record +20).
+The existing storage and release composition carries Core stack/base/releaseMem and wrapperContinuation through the migrated dependencies. Only the two local starting statements changed; theorem names, native-state assumptions and higher conclusions are unchanged. signature-comparison.json records both statements.
+Targeted X86FullWidthReleaseReturn and X86FullWidthReleaseCacheFrame build: exit 0. Axiom report: both execute declarations pass; new axioms / unfinished proofs 0 / 0. Dependencies remain propext, externalFunctionsSem, inlineAssemblySem, Classical.choice and Quot.sound.
+Full make check source: e64c4956bf0fc67b7c6e9457afeea39af77d68f7; exit 2 (2026-12-07T20:35:20Z–20:35:50Z). First failure: KProgFormal/ClightRefinement/X86ProducerGprLayout.lean:14:2, unknown exported identifier X86_program_profile_bpf.__3130. The following diagnostic at the same site is original named GPR struct missing; line 29 repeats the missing identifier, and line 37 cannot reduce its layout equality.
+Inventory before -> after, application modules/theorems: Cilium 571/4798 -> 571/4798; BCC 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tetragon 0/0 -> 0/0; Tracee 0/0 -> 0/0.
+O1/O2/O4: 4/1/1 -> 4/1/1. Hash differences: 0/571 application sources; 0/6 scoped witnesses.
+Retained checker verdicts: OTel 1/1; Tracee 4/4. New B generations/comparisons/loads: 0/0/0 (proof-only).
+Exact next step: align X86ProducerGprLayout.namedRecord and its original layout equality with the currently exported named GPR composite instead of __3130, preserve its fields, offsets and higher refinement assumptions, then build that module and continue make check in dependency order.
+No background jobs remain. Check status: /workspaces/kprog-raw/formal290/check-status.json; log: /workspaces/kprog-raw/formal290/check-build.log. This task ends at the first failing full check, as specified.
+Evidence: kprog/results/verify-tasks/formal290/ and /workspaces/kprog-raw/formal290/. Proof-only shared-tree task; no task worktree was created.

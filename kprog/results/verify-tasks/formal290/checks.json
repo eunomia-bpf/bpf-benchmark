@@ -1,0 +1,83 @@
+{
+  "fullwidth": {
+    "stage": "fullwidth",
+    "pid": 1993841,
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86FullWidthReleaseReturn",
+      "KProgFormal.ClightRefinement.X86FullWidthReleaseCacheFrame"
+    ],
+    "source_commit": "8a64a44fec4ae8d4159deed71e9de1128a7e7e7f",
+    "started": "2026-12-07T20:34:26.537569+00:00",
+    "exit_code": 0,
+    "finished": "2026-12-07T20:34:28.964620+00:00"
+  },
+  "check": {
+    "stage": "check",
+    "pid": 1994474,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "e64c4956bf0fc67b7c6e9457afeea39af77d68f7",
+    "started": "2026-12-07T20:35:20.189904+00:00",
+    "exit_code": 2,
+    "finished": "2026-12-07T20:35:50.017139+00:00"
+  },
+  "axioms": {
+    "stage": "axioms",
+    "pid": 1994108,
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "../results/verify-tasks/formal290/axiom-report.lean"
+    ],
+    "source_commit": "4c1b8a7bf5430676907a159ee2612b7d410b041f",
+    "started": "2026-12-07T20:34:52.630708+00:00",
+    "exit_code": 0,
+    "finished": "2026-12-07T20:34:54.075201+00:00"
+  },
+  "proof_commits": [
+    "e64c4956bf0fc67b7c6e9457afeea39af77d68f7"
+  ],
+  "new_axioms": 0,
+  "unfinished_proofs": 0,
+  "axiom_report_declarations": 2,
+  "axiom_dependencies": [
+    "propext",
+    "externalFunctionsSem",
+    "inlineAssemblySem",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "production_changes": 0,
+  "new_B_generations": 0,
+  "new_B_comparisons": 0,
+  "new_B_loads": 0,
+  "first_failure": {
+    "file": "KProgFormal/ClightRefinement/X86ProducerGprLayout.lean",
+    "line": 14,
+    "column": 2,
+    "message": "Unknown identifier `X86_program_profile_bpf.__3130\u271d`"
+  },
+  "proof_sha256": {
+    "X86FullWidthReleaseReturn": "04609e2d7ba65706cd8f9c72f69fd3f4094d81cdd51ae0af93a277a1cb243365",
+    "X86FullWidthReleaseCacheFrame": "f610158955c4fbc2748396e5b0dd17bbadc2a01bf32539277efb2f0c8ed0fbbd"
+  },
+  "related_diagnostics": [
+    {
+      "line": 14,
+      "message": "original named GPR struct missing"
+    },
+    {
+      "line": 29,
+      "message": "Unknown identifier X86_program_profile_bpf.__3130"
+    },
+    {
+      "line": 37,
+      "message": "Tactic decide failed to reduce"
+    }
+  ]
+}
