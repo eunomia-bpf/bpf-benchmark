@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/atetframe299/completion.py", line 15, in <module>
+    if not (R/'load-results.json').exists():run('collect.log',['python3',str(R/'collect.py')])
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/kprog-raw/atetframe299/completion.py", line 9, in run
+    if q.returncode:raise RuntimeError(name+' exit '+str(q.returncode))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: collect.log exit 1

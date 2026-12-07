@@ -8,7 +8,7 @@ def run(name,args):
  (R/(name+'.rc')).write_text(str(q.returncode)+'\n')
  if q.returncode:raise RuntimeError(name+' exit '+str(q.returncode))
 try:
- archive=R/'atetframe299-001-result.tar.gz'
+ archive=R/'atetframe299-002-result.tar.gz'
  while not archive.exists():
   if time.monotonic()>deadline:raise TimeoutError('Spark first-load result archive pending; reservation retained, do not dispatch another load')
   time.sleep(3)

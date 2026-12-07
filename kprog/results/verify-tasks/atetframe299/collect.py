@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,tarfile,hashlib,subprocess
-R=Path('/workspaces/kprog-raw/atetframe299');phase='atetframe299-001';archive=R/(phase+'-result.tar.gz');assert archive.exists(),'result archive not yet present'
+R=Path('/workspaces/kprog-raw/atetframe299');phase='atetframe299-002';archive=R/(phase+'-result.tar.gz');assert archive.exists(),'result archive not yet present'
 out=R/'results'/phase;out.mkdir(parents=True,exist_ok=True)
 with tarfile.open(archive) as t:
  for m in t:
