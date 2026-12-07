@@ -8,7 +8,7 @@ def run(args,name):
 try:
  # The capture owns its one diagnostic load; this driver only reads its completion.
  for _ in range(600):
-  if (D/'exit').exists() and (D/'end.utc').exists() and (D/'full-state.log.gz').exists():break
+  if (D/'exit').exists() and (D/'end.utc').exists() and (D/'full-state.log.gz').exists() and not (D/'full-state.log').exists():break
   time.sleep(3)
  else:raise RuntimeError('diagnostic completion not yet available; retain the running job')
  assert (D/'exit').read_text().strip()=='0','capture runner failed'
