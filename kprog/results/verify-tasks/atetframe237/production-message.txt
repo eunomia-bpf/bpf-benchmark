@@ -1,0 +1,5 @@
+Share the observed stack-write coordinate with tag storage
+
+Design: kprog/docs/design.md step 2 specializes the faithful ISA interpreter to P, compiles B and submits it to the stock checker. Restore the saved clipped-release candidate and observe the stack index before sharing it between byte and tag storage. The identity observation retains the same value, stores and tag semantics.
+
+Measured cause: bc1b0f5061 has 52 spill objects and a 592 B frame versus 41 and 504 B at e15887d196. Ordered MIR slots 98 and 176 save alignment masks; 111 and 200 save stack-store coordinates at generated line 5232.

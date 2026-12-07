@@ -1,0 +1,736 @@
+{
+  "baseline_commit": "e15887d196",
+  "candidate_commit": "bc1b0f5061",
+  "baseline_frame": 504,
+  "candidate_frame": 592,
+  "baseline_spill_count": 41,
+  "candidate_spill_count": 52,
+  "net_added_spills": 11,
+  "candidate_only_ids": [
+    30,
+    46,
+    55,
+    56,
+    57,
+    58,
+    60,
+    61,
+    62,
+    63,
+    68,
+    69,
+    98,
+    105,
+    111,
+    176,
+    200
+  ],
+  "baseline_only_ids": [
+    48,
+    51,
+    84,
+    92,
+    95,
+    146
+  ],
+  "numbering": "Object IDs are local; set difference does not identify semantic correspondence.",
+  "candidate_uses": {
+    "30": {
+      "count": 927,
+      "examples": [
+        {
+          "line": 192030,
+          "instructions": [
+            "  ",
+            "    STD $r1, %stack.34, 0",
+            "    $r6 = LD_imm64 @kprog_unspecified_input, debug-location !460185",
+            "    $r1 = LDD $r6, 0, debug-location !460185 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !460187)",
+            "    STD killed $r1, %stack.30, 0, debug-location !460185",
+            "    $r1 = LDD $r6, 0, debug-location !460185 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !460187)",
+            "    $r0 = LD_imm64 @__kprog_scalar_spills"
+          ]
+        },
+        {
+          "line": 192166,
+          "instructions": [
+            "    $r1 = LDD %stack.17, 24, debug-location !460288 :: (volatile dereferenceable load (s64) from %ir.95, !tbaa !460218)",
+            "    $r1 = AND_ri killed $r1, -3841, debug-location !460288",
+            "    $r1 = OR_ri killed $r1, 2816, debug-location !460288",
+            "    STD killed $r1, %stack.17, 24, debug-location !460288 :: (volatile store (s64) into %ir.95, !tbaa !460218)",
+            "    $r1 = LDD %stack.30, 0, debug-location !460288",
+            "    STD killed $r1, $r2, 280, debug-location !460288 :: (volatile store (s64) into `ptr getelementptr inbounds (%union.anon, ptr @__a64_stack, i64 0, i32 0, i64 35)`, !tbaa !460218)",
+            "    INLINEASM &\"\", 9 /* sideeffect mayload attdialect */, 131082 /* regdef:GPR */, def dead $r0, 13 /* imm */, 11, 2147483657 /* reguse tiedto:$0 */, killed $r0(tied-def 3), !460299, debug-location !460288"
+          ]
+        },
+        {
+          "line": 192940,
+          "instructions": [
+            "    DBG_LABEL !15957, debug-location !460589",
+            "    DBG_LABEL !15956, debug-location !460588",
+            "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !460591, debug-location !460590",
+            "    $r2 = MOV_ri -112",
+            "    STD killed $r2, %stack.30, 0",
+            "    $w2 = MOV_ri_32 0",
+            "    $r4 = LDD %stack.35, 0"
+          ]
+        }
+      ]
+    },
+    "46": {
+      "count": 492,
+      "examples": [
+        {
+          "line": 196596,
+          "instructions": [
+            "    DBG_LABEL !26234, debug-location !461388",
+            "    DBG_LABEL !125393, debug-location !461389",
+            "    $r1 = COPY $r7, debug-location !461390",
+            "    $r1 = AND_ri killed $r1, 15, debug-location !461390",
+            "    STD $r1, %stack.46, 0",
+            "    JEQ_ri killed $r1, 0, %bb.13771, debug-location !461390",
+            "    JMP %bb.13770, debug-location !461390"
+          ]
+        },
+        {
+          "line": 216923,
+          "instructions": [
+            "    $r6 = ADD_ri killed $r6, 272, debug-location !462418",
+            "    $r9 = COPY $r6, debug-location !462418",
+            "    $r9 = SRL_ri killed $r9, 3, debug-location !462418",
+            "    $r1 = AND_ri killed $r1, 7, debug-location !462418",
+            "    STD $r1, %stack.46, 0",
+            "    JEQ_ri killed $r1, 0, %bb.1868, debug-location !462418",
+            "    JMP %bb.1866, debug-location !462418"
+          ]
+        },
+        {
+          "line": 218630,
+          "instructions": [
+            "  bb.2049 (%ir-block.7032):",
+            "    successors: %bb.2050(0x30000000), %bb.2144(0x50000000)",
+            "    liveins: $r6, $r7, $r8, $r9",
+            "  ",
+            "    $r1 = LDD %stack.46, 0, debug-location !462548",
+            "    STD $r6, %stack.37, 0, debug-location !462548",
+            "    JNE_ri killed $r1, 0, %bb.2144, debug-location !462548"
+          ]
+        }
+      ]
+    },
+    "55": {
+      "count": 418,
+      "examples": [
+        {
+          "line": 240900,
+          "instructions": [
+            "    liveins: $r0, $r1, $r7, $r8",
+            "  ",
+            "    DBG_LABEL !50284, debug-location !463318",
+            "    DBG_LABEL !50353, debug-location !463319",
+            "    STD killed $r0, %stack.55, 0",
+            "    STD killed $r7, %stack.47, 0",
+            "    $r7 = LD_imm64 @kprog_unspecified_input"
+          ]
+        },
+        {
+          "line": 240915,
+          "instructions": [
+            "    liveins: $r0, $r1, $r7, $r8",
+            "  ",
+            "    DBG_LABEL !50284, debug-location !463318",
+            "    DBG_LABEL !50353, debug-location !463319",
+            "    STD killed $r0, %stack.55, 0",
+            "    STD killed $r7, %stack.47, 0",
+            "    $r7 = LD_imm64 @kprog_unspecified_input"
+          ]
+        },
+        {
+          "line": 240930,
+          "instructions": [
+            "    liveins: $r0, $r1, $r7, $r8",
+            "  ",
+            "    DBG_LABEL !50284, debug-location !463318",
+            "    DBG_LABEL !50353, debug-location !463319",
+            "    STD killed $r0, %stack.55, 0",
+            "    STD killed $r7, %stack.47, 0",
+            "    $r7 = LD_imm64 @kprog_unspecified_input"
+          ]
+        }
+      ]
+    },
+    "56": {
+      "count": 516,
+      "examples": [
+        {
+          "line": 240998,
+          "instructions": [
+            "    DBG_LABEL !50616, debug-location !463326",
+            "    DBG_LABEL !411877, debug-location !463327",
+            "    $r1 = MOV_ri 0",
+            "    $r3 = MOV_ri 0",
+            "    STD killed $r3, %stack.56, 0, debug-location !463328",
+            "    JEQ_ri killed $r2, 0, %bb.28652, debug-location !463328",
+            "    JMP %bb.28651, debug-location !463328"
+          ]
+        },
+        {
+          "line": 241010,
+          "instructions": [
+            "    DBG_LABEL !50616, debug-location !463326",
+            "    DBG_LABEL !411877, debug-location !463327",
+            "    $r1 = MOV_ri 0",
+            "    $r3 = MOV_ri 0",
+            "    STD killed $r3, %stack.56, 0, debug-location !463328",
+            "    JEQ_ri killed $r2, 0, %bb.53888, debug-location !463328",
+            "    JMP %bb.53887, debug-location !463328"
+          ]
+        },
+        {
+          "line": 241022,
+          "instructions": [
+            "    DBG_LABEL !50616, debug-location !463326",
+            "    DBG_LABEL !411877, debug-location !463327",
+            "    $r1 = MOV_ri 0",
+            "    $r3 = MOV_ri 0",
+            "    STD killed $r3, %stack.56, 0, debug-location !463328",
+            "    JEQ_ri killed $r2, 0, %bb.43733, debug-location !463328",
+            "    JMP %bb.43732, debug-location !463328"
+          ]
+        }
+      ]
+    },
+    "57": {
+      "count": 44,
+      "examples": [
+        {
+          "line": 262686,
+          "instructions": [
+            "    $w1 = KILL $w1, implicit killed $r1, implicit-def $r1, debug-location !463752",
+            "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), implicit killed $r1, implicit-def $r1, debug-location !463752",
+            "    DBG_LABEL !55032, debug-location !463764",
+            "    DBG_LABEL !54977, debug-location !463763",
+            "    STD killed $r1, %stack.57, 0",
+            "    $r1 = LDD %stack.176, 0, debug-location !463765",
+            "    JEQ_ri killed $r1, 0, %bb.3902, debug-location !463765"
+          ]
+        },
+        {
+          "line": 262700,
+          "instructions": [
+            "    $w1 = KILL $w1, implicit killed $r1, implicit-def $r1, debug-location !463752",
+            "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), implicit killed $r1, implicit-def $r1, debug-location !463752",
+            "    DBG_LABEL !55032, debug-location !463764",
+            "    DBG_LABEL !54977, debug-location !463763",
+            "    STD killed $r1, %stack.57, 0",
+            "    $r1 = LDD %stack.176, 0, debug-location !463765",
+            "    JEQ_ri killed $r1, 0, %bb.33235, debug-location !463765"
+          ]
+        },
+        {
+          "line": 272798,
+          "instructions": [
+            "    successors: %bb.4450(0x40000000), %bb.4451(0x40000000)",
+            "    liveins: $r0, $r1, $r5, $r6, $r7, $r8, $r9, $w2, $w3",
+            "  ",
+            "    STD killed $r5, %stack.69, 0",
+            "    $r4 = LDD %stack.57, 0, debug-location !463836",
+            "    JNE_ri_32 $w4, 39, %bb.4451, implicit killed $r4, debug-location !463836",
+            "  "
+          ]
+        }
+      ]
+    },
+    "58": {
+      "count": 33,
+      "examples": [
+        {
+          "line": 270779,
+          "instructions": [
+            "    liveins: $r6, $r7, $r8, $r9",
+            "  ",
+            "    $r4 = COPY $r7, debug-location !463942",
+            "    $r4 = ADD_ri killed $r4, 248, debug-location !463942",
+            "    STD $r4, %stack.58, 0",
+            "    $r4 = SRL_ri killed $r4, 3, debug-location !463942",
+            "    JNE_ri $r4, 24, %bb.4339, debug-location !463942"
+          ]
+        },
+        {
+          "line": 270790,
+          "instructions": [
+            "    liveins: $r6, $r7, $r8, $r9",
+            "  ",
+            "    $r4 = COPY $r7, debug-location !463942",
+            "    $r4 = ADD_ri killed $r4, 248, debug-location !463942",
+            "    STD $r4, %stack.58, 0",
+            "    $r4 = SRL_ri killed $r4, 3, debug-location !463942",
+            "    JNE_ri $r4, 24, %bb.33672, debug-location !463942"
+          ]
+        },
+        {
+          "line": 270833,
+          "instructions": [
+            "  bb.4340 (%ir-block.13899):",
+            "    successors: %bb.4341(0x40000000), %bb.4342(0x40000000)",
+            "    liveins: $r4, $r6, $r7, $r8, $r9",
+            "  ",
+            "    $r2 = LDD %stack.58, 0, debug-location !463942",
+            "    $r2 = AND_ri killed $r2, -32, debug-location !463942",
+            "    $r1 = MOV_ri 7"
+          ]
+        }
+      ]
+    },
+    "60": {
+      "count": 30,
+      "examples": [
+        {
+          "line": 272243,
+          "instructions": [
+            "    liveins: $r0, $r4, $r6, $r7, $r8, $r9",
+            "  ",
+            "    $r5 = LDD %stack.30, 0, debug-location !463962",
+            "    $r5 = ADD_ri killed $r5, 175, debug-location !463962",
+            "    STD $r5, %stack.60, 0",
+            "    $r5 = SRL_ri killed $r5, 3, debug-location !463962",
+            "    JEQ_rr $r5, $r7, %bb.4445, debug-location !463962"
+          ]
+        },
+        {
+          "line": 272254,
+          "instructions": [
+            "    liveins: $r0, $r4, $r6, $r7, $r8, $r9",
+            "  ",
+            "    $r5 = LDD %stack.30, 0, debug-location !463962",
+            "    $r5 = ADD_ri killed $r5, 175, debug-location !463962",
+            "    STD $r5, %stack.60, 0",
+            "    $r5 = SRL_ri killed $r5, 3, debug-location !463962",
+            "    JEQ_rr $r5, $r7, %bb.33778, debug-location !463962"
+          ]
+        },
+        {
+          "line": 272311,
+          "instructions": [
+            "  bb.4422 (%ir-block.14074):",
+            "    successors: %bb.4423(0x40000000), %bb.4424(0x40000000)",
+            "    liveins: $r0, $r4, $r5, $r6, $r7, $r8, $r9",
+            "  ",
+            "    $r2 = LDD %stack.60, 0, debug-location !463962",
+            "    $r2 = AND_ri killed $r2, -32, debug-location !463962",
+            "    $r1 = MOV_ri 7"
+          ]
+        }
+      ]
+    },
+    "61": {
+      "count": 474,
+      "examples": [
+        {
+          "line": 254339,
+          "instructions": [
+            "    $r1 = COPY $r7, debug-location !463548",
+            "    $r1 = AND_ri killed $r1, 7, debug-location !463548",
+            "    $r6 = LDD %stack.105, 0",
+            "    STD $r1, %stack.47, 0",
+            "    STD $r5, %stack.61, 0",
+            "    STD $r0, %stack.67, 0, debug-location !463548",
+            "    JEQ_ri killed $r1, 0, %bb.3461, debug-location !463548"
+          ]
+        },
+        {
+          "line": 254356,
+          "instructions": [
+            "    $r1 = COPY $r7, debug-location !463548",
+            "    $r1 = AND_ri killed $r1, 7, debug-location !463548",
+            "    $r6 = LDD %stack.105, 0",
+            "    STD $r1, %stack.47, 0",
+            "    STD $r5, %stack.61, 0",
+            "    STD $r0, %stack.67, 0, debug-location !463548",
+            "    JEQ_ri killed $r1, 0, %bb.32794, debug-location !463548"
+          ]
+        },
+        {
+          "line": 293944,
+          "instructions": [
+            "  bb.5521 (%ir-block.17191):",
+            "    successors: %bb.5522(0x80000000)",
+            "    liveins: $r0, $r2, $r6, $r8, $r9",
+            "  ",
+            "    $r1 = LDD %stack.61, 0, debug-location !465355",
+            "    $r2 = AND_rr killed $r2, killed $r1, debug-location !465355",
+            "    $r2 = nuw nsw SLL_ri killed $r2, 2, debug-location !465355"
+          ]
+        }
+      ]
+    },
+    "62": {
+      "count": 31,
+      "examples": [
+        {
+          "line": 264320,
+          "instructions": [
+            "    STB_imm 0, killed $r2, 206, debug-location !463765 :: (volatile store (s8) into %ir.13035, !tbaa !460218)",
+            "    STB_imm 0, killed $r1, 0, debug-location !463765 :: (volatile store (s8) into %ir.13036, !tbaa !460218)",
+            "    $r1 = COPY $r7, debug-location !463765",
+            "    $r1 = ADD_ri killed $r1, 208, debug-location !463765",
+            "    STD $r1, %stack.62, 0",
+            "    $r3 = COPY killed $r1, debug-location !463765",
+            "    $r3 = SRL_ri killed $r3, 3, debug-location !463765"
+          ]
+        },
+        {
+          "line": 264348,
+          "instructions": [
+            "    STB_imm 0, killed $r2, 206, debug-location !463765 :: (volatile store (s8) into %ir.13035, !tbaa !460218)",
+            "    STB_imm 0, killed $r1, 0, debug-location !463765 :: (volatile store (s8) into %ir.13036, !tbaa !460218)",
+            "    $r1 = COPY $r7, debug-location !463765",
+            "    $r1 = ADD_ri killed $r1, 208, debug-location !463765",
+            "    STD $r1, %stack.62, 0",
+            "    $r3 = COPY killed $r1, debug-location !463765",
+            "    $r3 = SRL_ri killed $r3, 3, debug-location !463765"
+          ]
+        },
+        {
+          "line": 264384,
+          "instructions": [
+            "    $r1 = ADD_rr killed $r1, $r2, debug-location !463765",
+            "    STD_imm 0, killed $r1, 0, debug-location !463765 :: (volatile store (s64) into %ir.13045, !tbaa !460218)",
+            "    $r1 = MOV_ri 1, debug-location !463765",
+            "    INLINEASM &\"\", 9 /* sideeffect mayload attdialect */, 131082 /* regdef:GPR */, def $r1, 13 /* imm */, 11, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !463812, debug-location !463765",
+            "    STD $r2, %stack.62, 0",
+            "    $r3 = COPY killed $r2, debug-location !463765",
+            "    $r3 = exact SRL_ri killed $r3, 3, debug-location !463765"
+          ]
+        }
+      ]
+    },
+    "63": {
+      "count": 28,
+      "examples": [
+        {
+          "line": 272855,
+          "instructions": [
+            "    STB_imm 0, killed $r4, 174, debug-location !463962 :: (volatile store (s8) into %ir.14129, !tbaa !460218)",
+            "    STD $r5, %stack.70, 0",
+            "    STB_imm 0, killed $r5, 0, debug-location !463962 :: (volatile store (s8) into %ir.14130, !tbaa !460218)",
+            "    STD killed $r8, %stack.45, 0",
+            "    STD killed $r0, %stack.63, 0",
+            "    INLINEASM_BR &\"if $0 == 0 goto +1\\0A\\09gotol ${1:l}\", 1 /* sideeffect attdialect */, 131081 /* reguse:GPR */, killed $r1, 13 /* imm */, %bb.4466, !463997, debug-location !463982",
+            "    JMP %bb.4452, debug-location !463982"
+          ]
+        },
+        {
+          "line": 272889,
+          "instructions": [
+            "    STB_imm 0, killed $r4, 174, debug-location !463962 :: (volatile store (s8) into %ir.14129, !tbaa !460218)",
+            "    STD $r5, %stack.70, 0",
+            "    STB_imm 0, killed $r5, 0, debug-location !463962 :: (volatile store (s8) into %ir.14130, !tbaa !460218)",
+            "    STD killed $r8, %stack.45, 0",
+            "    STD killed $r0, %stack.63, 0",
+            "    INLINEASM_BR &\"if $0 == 0 goto +1\\0A\\09gotol ${1:l}\", 1 /* sideeffect attdialect */, 131081 /* reguse:GPR */, killed $r1, 13 /* imm */, %bb.33799, !463997, debug-location !463982",
+            "    JMP %bb.33785, debug-location !463982"
+          ]
+        },
+        {
+          "line": 273167,
+          "instructions": [
+            "    DBG_LABEL !59601, debug-location !464066",
+            "    DBG_LABEL !59600, debug-location !464065",
+            "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r1, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !464068, debug-location !464067",
+            "    $r9 = LDD %stack.37, 0",
+            "    $r0 = LDD %stack.63, 0",
+            "    JULT_ri killed $r1, 2, %bb.4802",
+            "    JMP %bb.4465"
+          ]
+        }
+      ]
+    },
+    "68": {
+      "count": 28,
+      "examples": [
+        {
+          "line": 266024,
+          "instructions": [
+            "    $r4 = ADD_ri killed $r4, 176, debug-location !463838",
+            "    $r0 = COPY $r4, debug-location !463838",
+            "    $r0 = SRL_ri killed $r0, 3, debug-location !463838",
+            "    $r1 = LDD %stack.47, 0, debug-location !463838",
+            "    STD $r4, %stack.68, 0, debug-location !463838",
+            "    STD $r0, %stack.82, 0, debug-location !463838",
+            "    JEQ_ri killed $r1, 0, %bb.4083, debug-location !463838"
+          ]
+        },
+        {
+          "line": 266038,
+          "instructions": [
+            "    $r4 = ADD_ri killed $r4, 176, debug-location !463838",
+            "    $r0 = COPY $r4, debug-location !463838",
+            "    $r0 = SRL_ri killed $r0, 3, debug-location !463838",
+            "    $r1 = LDD %stack.47, 0, debug-location !463838",
+            "    STD $r4, %stack.68, 0, debug-location !463838",
+            "    STD $r0, %stack.82, 0, debug-location !463838",
+            "    JEQ_ri killed $r1, 0, %bb.33416, debug-location !463838"
+          ]
+        },
+        {
+          "line": 267492,
+          "instructions": [
+            "    successors: %bb.4161(0x80000000)",
+            "    liveins: $r1, $r7, $r8, $r9",
+            "  ",
+            "    $r2 = LD_imm64 @__a64_stack, debug-location !463838",
+            "    $r3 = LDD %stack.68, 0, debug-location !463838",
+            "    $r2 = ADD_rr killed $r2, killed $r3, debug-location !463838",
+            "    STB_imm 0, killed $r2, 0, debug-location !463838 :: (volatile store (s8) into %ir.13451, !tbaa !460218)"
+          ]
+        }
+      ]
+    },
+    "69": {
+      "count": 19,
+      "examples": [
+        {
+          "line": 272797,
+          "instructions": [
+            "  bb.4449..loopexit961970:",
+            "    successors: %bb.4450(0x40000000), %bb.4451(0x40000000)",
+            "    liveins: $r0, $r1, $r5, $r6, $r7, $r8, $r9, $w2, $w3",
+            "  ",
+            "    STD killed $r5, %stack.69, 0",
+            "    $r4 = LDD %stack.57, 0, debug-location !463836",
+            "    JNE_ri_32 $w4, 39, %bb.4451, implicit killed $r4, debug-location !463836"
+          ]
+        },
+        {
+          "line": 272806,
+          "instructions": [
+            "  bb.33782..loopexit961970:",
+            "    successors: %bb.33783(0x40000000), %bb.33784(0x40000000)",
+            "    liveins: $r0, $r1, $r5, $r6, $r7, $r8, $r9, $w2, $w3",
+            "  ",
+            "    STD killed $r5, %stack.69, 0",
+            "    $r4 = LDD %stack.57, 0, debug-location !463836",
+            "    JNE_ri_32 $w4, 39, %bb.33784, implicit killed $r4, debug-location !463836"
+          ]
+        },
+        {
+          "line": 279502,
+          "instructions": [
+            "  bb.4811..critedge942296:",
+            "    successors: %bb.4812(0x40000000), %bb.4813(0x40000000)",
+            "    liveins: $r0, $r4, $r6, $r7, $r8, $r9",
+            "  ",
+            "    $r5 = LDD %stack.69, 0",
+            "    JNE_ri $r7, 24, %bb.4813, debug-location !464514",
+            "    JMP %bb.4812, debug-location !464514"
+          ]
+        }
+      ]
+    },
+    "98": {
+      "count": 1189,
+      "examples": [
+        {
+          "line": 195594,
+          "instructions": [
+            "    DBG_LABEL !22790, debug-location !461201",
+            "    DBG_LABEL !48587, debug-location !461202",
+            "    $r1 = COPY $r6, debug-location !461203",
+            "    $r1 = AND_ri killed $r1, 15, debug-location !461203",
+            "    STD $r1, %stack.98, 0",
+            "    JEQ_ri killed $r1, 0, %bb.2682, debug-location !461203",
+            "    JMP %bb.2681, debug-location !461203"
+          ]
+        },
+        {
+          "line": 195606,
+          "instructions": [
+            "    DBG_LABEL !22790, debug-location !461201",
+            "    DBG_LABEL !48587, debug-location !461202",
+            "    $r1 = COPY $r6, debug-location !461203",
+            "    $r1 = AND_ri killed $r1, 15, debug-location !461203",
+            "    STD $r1, %stack.98, 0",
+            "    JEQ_ri killed $r1, 0, %bb.43983, debug-location !461203",
+            "    JMP %bb.43982, debug-location !461203"
+          ]
+        },
+        {
+          "line": 195618,
+          "instructions": [
+            "    DBG_LABEL !22790, debug-location !461201",
+            "    DBG_LABEL !48587, debug-location !461202",
+            "    $r1 = COPY $r6, debug-location !461203",
+            "    $r1 = AND_ri killed $r1, 15, debug-location !461203",
+            "    STD $r1, %stack.98, 0",
+            "    JEQ_ri killed $r1, 0, %bb.38914, debug-location !461203",
+            "    JMP %bb.38913, debug-location !461203"
+          ]
+        }
+      ]
+    },
+    "105": {
+      "count": 289,
+      "examples": [
+        {
+          "line": 192640,
+          "instructions": [
+            "  bb.10 (%ir-block.455):",
+            "    successors: %bb.53(0x30000000), %bb.11(0x50000000)",
+            "    liveins: $r0, $r6, $r8",
+            "  ",
+            "    STD killed $r8, %stack.105, 0",
+            "    $w8 = MOV_rr_32 $w6, implicit-def $r8",
+            "    $r7 = MOV_ri -112"
+          ]
+        },
+        {
+          "line": 193709,
+          "instructions": [
+            "    successors: %bb.1390(0x80000000)",
+            "    liveins: $r7, $r8",
+            "  ",
+            "    $w8 = ADD_ri_32 $w8, 1, implicit killed $r8, implicit-def $r8, debug-location !460795",
+            "    $r2 = LDD %stack.105, 0",
+            "    JMP %bb.1390",
+            "  "
+          ]
+        },
+        {
+          "line": 196829,
+          "instructions": [
+            "  bb.219..thread951068:",
+            "    successors: %bb.221(0x40000000), %bb.220(0x40000000)",
+            "    liveins: $r2",
+            "  ",
+            "    $r1 = LDD %stack.105, 0",
+            "    $r1 = nuw ADD_ri killed $r1, 67, debug-location !461424",
+            "    $r2 = SLL_ri killed $r2, 32, debug-location !461424"
+          ]
+        }
+      ]
+    },
+    "111": {
+      "count": 225,
+      "examples": [
+        {
+          "line": 260933,
+          "instructions": [
+            "    $r1 = SRL_ri killed $r1, 56, debug-location !463674",
+            "    STB32 $w1, killed $r2, 0, implicit killed $r1, debug-location !463674 :: (volatile store (s8) into %ir.12588, !tbaa !460218)",
+            "    $r1 = COPY $r7, debug-location !463674",
+            "    $r1 = ADD_ri killed $r1, 280, debug-location !463674",
+            "    STD $r1, %stack.111, 0",
+            "    $r3 = COPY killed $r1, debug-location !463674",
+            "    $r3 = SRL_ri killed $r3, 3, debug-location !463674"
+          ]
+        },
+        {
+          "line": 260978,
+          "instructions": [
+            "    $r1 = SRL_ri killed $r1, 56, debug-location !463674",
+            "    STB32 $w1, killed $r2, 0, implicit killed $r1, debug-location !463674 :: (volatile store (s8) into %ir.12588, !tbaa !460218)",
+            "    $r1 = COPY $r7, debug-location !463674",
+            "    $r1 = ADD_ri killed $r1, 280, debug-location !463674",
+            "    STD $r1, %stack.111, 0",
+            "    $r3 = COPY killed $r1, debug-location !463674",
+            "    $r3 = SRL_ri killed $r3, 3, debug-location !463674"
+          ]
+        },
+        {
+          "line": 261015,
+          "instructions": [
+            "    $r2 = LDD %stack.34, 0, debug-location !463674",
+            "    STD killed $r2, killed $r1, 0, debug-location !463674 :: (volatile store (s64) into %ir.12598, !tbaa !460218)",
+            "    $r1 = MOV_ri 1, debug-location !463674",
+            "    INLINEASM &\"\", 9 /* sideeffect mayload attdialect */, 131082 /* regdef:GPR */, def $r1, 13 /* imm */, 1, 2147483657 /* reguse tiedto:$0 */, killed $r1(tied-def 3), !463728, debug-location !463674",
+            "    STD $r3, %stack.111, 0",
+            "    $r3 = exact SRL_ri killed $r3, 3, debug-location !463674",
+            "    STD $r3, %stack.52, 0, debug-location !463674"
+          ]
+        }
+      ]
+    },
+    "176": {
+      "count": 127,
+      "examples": [
+        {
+          "line": 254285,
+          "instructions": [
+            "    $r2 = COPY $r7, debug-location !463548",
+            "    $r2 = AND_ri killed $r2, 15, debug-location !463548",
+            "    $w1 = MOV_ri_32 1",
+            "    $w0 = MOV_rr_32 $w1, implicit-def $r0",
+            "    STD $r2, %stack.176, 0",
+            "    JEQ_ri killed $r2, 0, %bb.3456, debug-location !463548",
+            "  "
+          ]
+        },
+        {
+          "line": 254301,
+          "instructions": [
+            "  bb.3456..loopexit962038:",
+            "    successors: %bb.3458(0x30000000), %bb.3457(0x50000000)",
+            "    liveins: $r7, $r9",
+            "  ",
+            "    $r1 = LDD %stack.176, 0, debug-location !463548",
+            "    JEQ_ri killed $r1, 0, %bb.3458, debug-location !463548",
+            "    JMP %bb.3457, debug-location !463548"
+          ]
+        },
+        {
+          "line": 254309,
+          "instructions": [
+            "  bb.32789..loopexit962038:",
+            "    successors: %bb.32791(0x30000000), %bb.32790(0x50000000)",
+            "    liveins: $r7, $r9",
+            "  ",
+            "    $r1 = LDD %stack.176, 0, debug-location !463548",
+            "    JEQ_ri killed $r1, 0, %bb.32791, debug-location !463548",
+            "    JMP %bb.32790, debug-location !463548"
+          ]
+        }
+      ]
+    },
+    "200": {
+      "count": 164,
+      "examples": [
+        {
+          "line": 259293,
+          "instructions": [
+            "    STD $r1, %stack.46, 0",
+            "    $r3 = COPY killed $r1, debug-location !463674",
+            "    $r3 = SRL_ri killed $r3, 3, debug-location !463674",
+            "    $r1 = LDD %stack.47, 0, debug-location !463674",
+            "    STD $r3, %stack.200, 0",
+            "    JEQ_ri killed $r1, 0, %bb.3725, debug-location !463674",
+            "    JMP %bb.3723, debug-location !463674"
+          ]
+        },
+        {
+          "line": 259307,
+          "instructions": [
+            "    STD $r1, %stack.46, 0",
+            "    $r3 = COPY killed $r1, debug-location !463674",
+            "    $r3 = SRL_ri killed $r3, 3, debug-location !463674",
+            "    $r1 = LDD %stack.47, 0, debug-location !463674",
+            "    STD $r3, %stack.200, 0",
+            "    JEQ_ri killed $r1, 0, %bb.33058, debug-location !463674",
+            "    JMP %bb.33056, debug-location !463674"
+          ]
+        },
+        {
+          "line": 259409,
+          "instructions": [
+            "  bb.3728 (%ir-block.12372):",
+            "    successors: %bb.3731(0x55555555), %bb.3736(0x2aaaaaab)",
+            "    liveins: $r4, $r7, $r8, $r9",
+            "  ",
+            "    $r1 = LDD %stack.200, 0, debug-location !463674",
+            "    JEQ_ri killed $r1, 20, %bb.3731, debug-location !463674",
+            "    JMP %bb.3736, debug-location !463674"
+          ]
+        }
+      ]
+    }
+  }
+}
