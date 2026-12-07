@@ -1,0 +1,8 @@
+Keep native bounded comparison equality within a fixed iterator domain
+
+At B63500 / P0x1b30, candidate 580ebaf099 reached 65537 jumps after
+16748374 processed instructions. Use the existing native HI bound as the
+constant numeric iterator limit and retain the equality CMP and branch
+at each native head. Read order, index, exits and NZCV stay native.
+Twelve focused tests pass, including finite traces and 64-bit lengths.
+Design: "因为 `I` 是一个不插任何检查的纯忠实翻译器。"
