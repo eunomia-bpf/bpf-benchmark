@@ -1,0 +1,2772 @@
+[
+  {
+    "B": 634,
+    "location": {
+      "B": 634,
+      "section": "kprobe/trusted",
+      "line": 1465,
+      "text": "            bpf_for(next, 0, limit)"
+    }
+  },
+  {
+    "B": 672,
+    "location": {
+      "B": 672,
+      "section": "kprobe/trusted",
+      "line": 1465,
+      "text": "            bpf_for(next, 0, limit)"
+    }
+  },
+  {
+    "B": 12900,
+    "location": {
+      "B": 12900,
+      "section": "kprobe/trusted",
+      "line": 12580,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0xe0c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_e10",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 12911,
+    "location": {
+      "B": 12911,
+      "section": "kprobe/trusted",
+      "line": 12580,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0xe0c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_e10",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 12960,
+    "location": {
+      "B": 12960,
+      "section": "kprobe/trusted",
+      "line": 12618,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0xe0c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_e10",
+      "context": [
+        "            goto arm64_l_f10;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 13834,
+    "location": {
+      "B": 13834,
+      "section": "kprobe/trusted",
+      "line": 14546,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1030: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1034",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 13856,
+    "location": {
+      "B": 13856,
+      "section": "kprobe/trusted",
+      "line": 1465,
+      "text": "            bpf_for(next, 0, limit)"
+    }
+  },
+  {
+    "B": 13871,
+    "location": {
+      "B": 13871,
+      "section": "kprobe/trusted",
+      "line": 1465,
+      "text": "            bpf_for(next, 0, limit)"
+    }
+  },
+  {
+    "B": 13901,
+    "location": {
+      "B": 13901,
+      "section": "kprobe/trusted",
+      "line": 13353,
+      "text": "\t\tbpf_for(__a64_consumed, 0, 16385) {",
+      "P": "/* 0xec8: cmp w23, #0x4, lsl #12 */",
+      "native_label": "arm64_l_ec8",
+      "context": [
+        "\t{",
+        "\t\t__u64 __a64_join_lhs = (__u32)ARM64_SIM_L_READ_REG(ARM64_X23);",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "\t\tint __a64_consumed;",
+        "\t\tbpf_for(__a64_consumed, 0, 16385) {",
+        "\t\t\t__u32 __a64_remaining = 16384U - (__u32)__a64_consumed;",
+        "\t\t\tif (__a64_remaining != __a64_join_lhs) continue;"
+      ]
+    }
+  },
+  {
+    "B": 13973,
+    "location": {
+      "B": 13973,
+      "section": "kprobe/trusted",
+      "line": 13998,
+      "text": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4096);",
+      "P": "/* 0xf88: mov w2, #0x1000 */",
+      "native_label": "arm64_l_f8c",
+      "context": [
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_f8c:",
+        "\tARM64_SIM_A64_LINK(0xf90ULL);",
+        "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4096);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+      ]
+    }
+  },
+  {
+    "B": 13986,
+    "location": {
+      "B": 13986,
+      "section": "kprobe/trusted",
+      "line": 13998,
+      "text": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4096);",
+      "P": "/* 0xf88: mov w2, #0x1000 */",
+      "native_label": "arm64_l_f8c",
+      "context": [
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_f8c:",
+        "\tARM64_SIM_A64_LINK(0xf90ULL);",
+        "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4096);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+      ]
+    }
+  },
+  {
+    "B": 13991,
+    "location": {
+      "B": 13991,
+      "section": "kprobe/trusted",
+      "line": 14546,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1030: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1034",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 14035,
+    "location": {
+      "B": 14035,
+      "section": "kprobe/trusted",
+      "line": 14584,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1030: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1034",
+      "context": [
+        "            goto arm64_l_12d0;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 14506,
+    "location": {
+      "B": 14506,
+      "section": "kprobe/trusted",
+      "line": 17444,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x138c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1390",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 14606,
+    "location": {
+      "B": 14606,
+      "section": "kprobe/trusted",
+      "line": 17444,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x138c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1390",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 14701,
+    "location": {
+      "B": 14701,
+      "section": "kprobe/trusted",
+      "line": 17482,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x138c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1390",
+      "context": [
+        "            goto arm64_l_1858;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 15194,
+    "location": {
+      "B": 15194,
+      "section": "kprobe/trusted",
+      "line": 22424,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1914: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1918",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 15390,
+    "location": {
+      "B": 15390,
+      "section": "kprobe/trusted",
+      "line": 22424,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1914: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1918",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 15485,
+    "location": {
+      "B": 15485,
+      "section": "kprobe/trusted",
+      "line": 22462,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1914: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1918",
+      "context": [
+        "            goto arm64_l_1a6c;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 16156,
+    "location": {
+      "B": 16156,
+      "section": "kprobe/trusted",
+      "line": 24146,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1b28: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1b2c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 16359,
+    "location": {
+      "B": 16359,
+      "section": "kprobe/trusted",
+      "line": 24146,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1b28: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1b2c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 16455,
+    "location": {
+      "B": 16455,
+      "section": "kprobe/trusted",
+      "line": 24184,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1b28: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1b2c",
+      "context": [
+        "            goto arm64_l_1b88;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 17089,
+    "location": {
+      "B": 17089,
+      "section": "kprobe/trusted",
+      "line": 25074,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1c44: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1c48",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 17285,
+    "location": {
+      "B": 17285,
+      "section": "kprobe/trusted",
+      "line": 25074,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1c44: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1c48",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 17380,
+    "location": {
+      "B": 17380,
+      "section": "kprobe/trusted",
+      "line": 25112,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1c44: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1c48",
+      "context": [
+        "            goto arm64_l_1ca4;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 18015,
+    "location": {
+      "B": 18015,
+      "section": "kprobe/trusted",
+      "line": 25998,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1d60: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1d64",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 18214,
+    "location": {
+      "B": 18214,
+      "section": "kprobe/trusted",
+      "line": 25998,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1d60: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1d64",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 18310,
+    "location": {
+      "B": 18310,
+      "section": "kprobe/trusted",
+      "line": 26036,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1d60: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1d64",
+      "context": [
+        "            goto arm64_l_1dc0;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 18943,
+    "location": {
+      "B": 18943,
+      "section": "kprobe/trusted",
+      "line": 26926,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1e7c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1e80",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 19139,
+    "location": {
+      "B": 19139,
+      "section": "kprobe/trusted",
+      "line": 26926,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1e7c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1e80",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 19234,
+    "location": {
+      "B": 19234,
+      "section": "kprobe/trusted",
+      "line": 26964,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1e7c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1e80",
+      "context": [
+        "            goto arm64_l_1edc;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 19868,
+    "location": {
+      "B": 19868,
+      "section": "kprobe/trusted",
+      "line": 27850,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1f98: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1f9c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 20067,
+    "location": {
+      "B": 20067,
+      "section": "kprobe/trusted",
+      "line": 27850,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1f98: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1f9c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 20163,
+    "location": {
+      "B": 20163,
+      "section": "kprobe/trusted",
+      "line": 27888,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x1f98: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_1f9c",
+      "context": [
+        "            goto arm64_l_1ff8;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 20796,
+    "location": {
+      "B": 20796,
+      "section": "kprobe/trusted",
+      "line": 28778,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x20b4: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_20b8",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 20992,
+    "location": {
+      "B": 20992,
+      "section": "kprobe/trusted",
+      "line": 28778,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x20b4: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_20b8",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 21087,
+    "location": {
+      "B": 21087,
+      "section": "kprobe/trusted",
+      "line": 28816,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x20b4: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_20b8",
+      "context": [
+        "            goto arm64_l_2150;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 21721,
+    "location": {
+      "B": 21721,
+      "section": "kprobe/trusted",
+      "line": 29867,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x220c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2210",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 21920,
+    "location": {
+      "B": 21920,
+      "section": "kprobe/trusted",
+      "line": 29867,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x220c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2210",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 22016,
+    "location": {
+      "B": 22016,
+      "section": "kprobe/trusted",
+      "line": 29905,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x220c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2210",
+      "context": [
+        "            goto arm64_l_226c;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 22649,
+    "location": {
+      "B": 22649,
+      "section": "kprobe/trusted",
+      "line": 30795,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2328: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_232c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 22845,
+    "location": {
+      "B": 22845,
+      "section": "kprobe/trusted",
+      "line": 30795,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2328: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_232c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 22940,
+    "location": {
+      "B": 22940,
+      "section": "kprobe/trusted",
+      "line": 30833,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2328: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_232c",
+      "context": [
+        "            goto arm64_l_2388;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 23574,
+    "location": {
+      "B": 23574,
+      "section": "kprobe/trusted",
+      "line": 31719,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2444: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2448",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 23772,
+    "location": {
+      "B": 23772,
+      "section": "kprobe/trusted",
+      "line": 31719,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2444: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2448",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 23868,
+    "location": {
+      "B": 23868,
+      "section": "kprobe/trusted",
+      "line": 31757,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2444: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2448",
+      "context": [
+        "            goto arm64_l_24a4;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 24502,
+    "location": {
+      "B": 24502,
+      "section": "kprobe/trusted",
+      "line": 32647,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2560: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2564",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 24698,
+    "location": {
+      "B": 24698,
+      "section": "kprobe/trusted",
+      "line": 32647,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2560: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2564",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 24793,
+    "location": {
+      "B": 24793,
+      "section": "kprobe/trusted",
+      "line": 32685,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2560: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2564",
+      "context": [
+        "            goto arm64_l_25c0;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 25428,
+    "location": {
+      "B": 25428,
+      "section": "kprobe/trusted",
+      "line": 33571,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x267c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2680",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 25626,
+    "location": {
+      "B": 25626,
+      "section": "kprobe/trusted",
+      "line": 33571,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x267c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2680",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 25722,
+    "location": {
+      "B": 25722,
+      "section": "kprobe/trusted",
+      "line": 33609,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x267c: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2680",
+      "context": [
+        "            goto arm64_l_26dc;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 26355,
+    "location": {
+      "B": 26355,
+      "section": "kprobe/trusted",
+      "line": 34499,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2798: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_279c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 26551,
+    "location": {
+      "B": 26551,
+      "section": "kprobe/trusted",
+      "line": 34499,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2798: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_279c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 26646,
+    "location": {
+      "B": 26646,
+      "section": "kprobe/trusted",
+      "line": 34537,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2798: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_279c",
+      "context": [
+        "            goto arm64_l_27f8;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 27280,
+    "location": {
+      "B": 27280,
+      "section": "kprobe/trusted",
+      "line": 35423,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x28b4: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_28b8",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 27478,
+    "location": {
+      "B": 27478,
+      "section": "kprobe/trusted",
+      "line": 35423,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x28b4: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_28b8",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 27574,
+    "location": {
+      "B": 27574,
+      "section": "kprobe/trusted",
+      "line": 35461,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x28b4: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_28b8",
+      "context": [
+        "            goto arm64_l_2914;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 28207,
+    "location": {
+      "B": 28207,
+      "section": "kprobe/trusted",
+      "line": 36351,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x29d0: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_29d4",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 28442,
+    "location": {
+      "B": 28442,
+      "section": "kprobe/trusted",
+      "line": 36351,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x29d0: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_29d4",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 28537,
+    "location": {
+      "B": 28537,
+      "section": "kprobe/trusted",
+      "line": 36389,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x29d0: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_29d4",
+      "context": [
+        "            goto arm64_l_2a3c;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 29172,
+    "location": {
+      "B": 29172,
+      "section": "kprobe/trusted",
+      "line": 37316,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2af8: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2afc",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 29404,
+    "location": {
+      "B": 29404,
+      "section": "kprobe/trusted",
+      "line": 37316,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2af8: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2afc",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 29498,
+    "location": {
+      "B": 29498,
+      "section": "kprobe/trusted",
+      "line": 37354,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x2af8: sub w14, w12, #0x1 */",
+      "native_label": "arm64_l_2afc",
+      "context": [
+        "            goto arm64_l_2b60;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 30307,
+    "location": {
+      "B": 30307,
+      "section": "kprobe/trusted",
+      "line": 64775,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4bf4: sub w9, w12, #0x1 */",
+      "native_label": "arm64_l_4bf8",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 30417,
+    "location": {
+      "B": 30417,
+      "section": "kprobe/trusted",
+      "line": 64775,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4bf4: sub w9, w12, #0x1 */",
+      "native_label": "arm64_l_4bf8",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 30532,
+    "location": {
+      "B": 30532,
+      "section": "kprobe/trusted",
+      "line": 64813,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4bf4: sub w9, w12, #0x1 */",
+      "native_label": "arm64_l_4bf8",
+      "context": [
+        "            goto arm64_l_50e4;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 31109,
+    "location": {
+      "B": 31109,
+      "section": "kprobe/trusted",
+      "line": 12376,
+      "text": "        bpf_for(__a64_copy_iter, 0, 4095) {",
+      "P": "/* 0xdbc: mov x9, xzr */",
+      "native_label": "arm64_l_dc0",
+      "context": [
+        "#endif",
+        "    {",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, 4095) {",
+        "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, (__u32)__a64_copy_iter, ARM64_WIDTH_64);",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 31248,
+    "location": {
+      "B": 31248,
+      "section": "kprobe/trusted",
+      "line": 54,
+      "text": "    bpf_for(next, 0, limit) {"
+    }
+  },
+  {
+    "B": 31278,
+    "location": {
+      "B": 31278,
+      "section": "kprobe/trusted",
+      "line": 54,
+      "text": "    bpf_for(next, 0, limit) {"
+    }
+  },
+  {
+    "B": 31304,
+    "location": {
+      "B": 31304,
+      "section": "kprobe/trusted",
+      "line": 13925,
+      "text": "        bpf_for(__a64_copy_iter, 0, 4095) {",
+      "P": "/* 0xf5c: mov x9, xzr */",
+      "native_label": "arm64_l_f60",
+      "context": [
+        "#endif",
+        "    {",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, 4095) {",
+        "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, (__u32)__a64_copy_iter, ARM64_WIDTH_64);",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 31428,
+    "location": {
+      "B": 31428,
+      "section": "kprobe/trusted",
+      "line": 10594,
+      "text": "bpf_for(__a64_path_iter, 0, 32) {",
+      "P": "/* 0xc1c: nop */",
+      "native_label": "arm64_l_c1c",
+      "context": [
+        "\t/* 0xc1c: nop */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_NOP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "{ int __a64_path_iter;",
+        "bpf_for(__a64_path_iter, 0, 32) {",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+      ]
+    }
+  },
+  {
+    "B": 31658,
+    "location": {
+      "B": 31658,
+      "section": "kprobe/trusted",
+      "line": 11439,
+      "text": "bpf_for(__a64_path_iter, 0, 32) {",
+      "P": "/* 0xce0: mov x8, xzr */",
+      "native_label": "arm64_l_ce0",
+      "context": [
+        "\t/* 0xce0: mov x8, xzr */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X8, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "{ int __a64_path_iter;",
+        "bpf_for(__a64_path_iter, 0, 32) {",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+      ]
+    }
+  },
+  {
+    "B": 31896,
+    "location": {
+      "B": 31896,
+      "section": "kprobe/trusted",
+      "line": 12849,
+      "text": "bpf_for(__a64_path_iter, 0, 32) {",
+      "P": "/* 0xe64: mov x8, xzr */",
+      "native_label": "arm64_l_e64",
+      "context": [
+        "\t/* 0xe64: mov x8, xzr */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X8, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "{ int __a64_path_iter;",
+        "bpf_for(__a64_path_iter, 0, 32) {",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+      ]
+    }
+  },
+  {
+    "B": 33456,
+    "location": {
+      "B": 33456,
+      "section": "kprobe/trusted",
+      "line": 39318,
+      "text": "        bpf_for(__a64_copy_iter, 0, 63) {",
+      "P": "/* 0x2d44: add x10, sp, #0x50 */",
+      "native_label": "arm64_l_2d48",
+      "context": [
+        "#endif",
+        "    {",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, 63) {",
+        "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, (__u32)__a64_copy_iter, ARM64_WIDTH_64);",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 36806,
+    "location": {
+      "B": 36806,
+      "section": "kprobe/trusted",
+      "line": 43293,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x31e0: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_31e4",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 36829,
+    "location": {
+      "B": 36829,
+      "section": "kprobe/trusted",
+      "line": 1465,
+      "text": "            bpf_for(next, 0, limit)"
+    }
+  },
+  {
+    "B": 36844,
+    "location": {
+      "B": 36844,
+      "section": "kprobe/trusted",
+      "line": 1465,
+      "text": "            bpf_for(next, 0, limit)"
+    }
+  },
+  {
+    "B": 36849,
+    "location": {
+      "B": 36849,
+      "section": "kprobe/trusted",
+      "line": 43293,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x31e0: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_31e4",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 36894,
+    "location": {
+      "B": 36894,
+      "section": "kprobe/trusted",
+      "line": 43331,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x31e0: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_31e4",
+      "context": [
+        "            goto arm64_l_3344;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 37362,
+    "location": {
+      "B": 37362,
+      "section": "kprobe/trusted",
+      "line": 45385,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3468: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_346c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 37459,
+    "location": {
+      "B": 37459,
+      "section": "kprobe/trusted",
+      "line": 45385,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3468: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_346c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 37552,
+    "location": {
+      "B": 37552,
+      "section": "kprobe/trusted",
+      "line": 45423,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3468: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_346c",
+      "context": [
+        "            goto arm64_l_35d0;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 38125,
+    "location": {
+      "B": 38125,
+      "section": "kprobe/trusted",
+      "line": 43506,
+      "text": "\t\tbpf_for(__a64_consumed, 0, 16385) {",
+      "P": "/* 0x322c: cmp w22, #0x4, lsl #12 */",
+      "native_label": "arm64_l_322c",
+      "context": [
+        "\t{",
+        "\t\t__u64 __a64_join_lhs = (__u32)ARM64_SIM_L_READ_REG(ARM64_X22);",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "\t\tint __a64_consumed;",
+        "\t\tbpf_for(__a64_consumed, 0, 16385) {",
+        "\t\t\t__u32 __a64_remaining = 16384U - (__u32)__a64_consumed;",
+        "\t\t\tif (__a64_remaining != __a64_join_lhs) continue;"
+      ]
+    }
+  },
+  {
+    "B": 38198,
+    "location": {
+      "B": 38198,
+      "section": "kprobe/trusted",
+      "line": 44827,
+      "text": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4096);",
+      "P": "/* 0x33bc: mov x22, x0 */",
+      "native_label": "arm64_l_33c0",
+      "context": [
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_33c0:",
+        "\tARM64_SIM_A64_LINK(0x33c4ULL);",
+        "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4096);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+      ]
+    }
+  },
+  {
+    "B": 38212,
+    "location": {
+      "B": 38212,
+      "section": "kprobe/trusted",
+      "line": 44827,
+      "text": "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4096);",
+      "P": "/* 0x33bc: mov x22, x0 */",
+      "native_label": "arm64_l_33c0",
+      "context": [
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_33c0:",
+        "\tARM64_SIM_A64_LINK(0x33c4ULL);",
+        "\tARM64_SIM_L_NONSTACK_BOUNDED_MEMSET(4096);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+      ]
+    }
+  },
+  {
+    "B": 38271,
+    "location": {
+      "B": 38271,
+      "section": "kprobe/trusted",
+      "line": 47130,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x368c: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3690",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 38377,
+    "location": {
+      "B": 38377,
+      "section": "kprobe/trusted",
+      "line": 47130,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x368c: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3690",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 38473,
+    "location": {
+      "B": 38473,
+      "section": "kprobe/trusted",
+      "line": 47168,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x368c: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3690",
+      "context": [
+        "            goto arm64_l_3718;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 39134,
+    "location": {
+      "B": 39134,
+      "section": "kprobe/trusted",
+      "line": 48182,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x37e0: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_37e4",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 39330,
+    "location": {
+      "B": 39330,
+      "section": "kprobe/trusted",
+      "line": 48182,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x37e0: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_37e4",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 39425,
+    "location": {
+      "B": 39425,
+      "section": "kprobe/trusted",
+      "line": 48220,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x37e0: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_37e4",
+      "context": [
+        "            goto arm64_l_3ab0;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 40111,
+    "location": {
+      "B": 40111,
+      "section": "kprobe/trusted",
+      "line": 51109,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3b6c: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3b70",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 40314,
+    "location": {
+      "B": 40314,
+      "section": "kprobe/trusted",
+      "line": 51109,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3b6c: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3b70",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 40410,
+    "location": {
+      "B": 40410,
+      "section": "kprobe/trusted",
+      "line": 51147,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3b6c: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3b70",
+      "context": [
+        "            goto arm64_l_3bcc;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 41043,
+    "location": {
+      "B": 41043,
+      "section": "kprobe/trusted",
+      "line": 52030,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3c8c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 41239,
+    "location": {
+      "B": 41239,
+      "section": "kprobe/trusted",
+      "line": 52030,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3c8c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 41334,
+    "location": {
+      "B": 41334,
+      "section": "kprobe/trusted",
+      "line": 52068,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3c88: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3c8c",
+      "context": [
+        "            goto arm64_l_3ce8;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 41968,
+    "location": {
+      "B": 41968,
+      "section": "kprobe/trusted",
+      "line": 52947,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3da4: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3da8",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 42167,
+    "location": {
+      "B": 42167,
+      "section": "kprobe/trusted",
+      "line": 52947,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3da4: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3da8",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 42263,
+    "location": {
+      "B": 42263,
+      "section": "kprobe/trusted",
+      "line": 52985,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3da4: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3da8",
+      "context": [
+        "            goto arm64_l_3e04;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 42896,
+    "location": {
+      "B": 42896,
+      "section": "kprobe/trusted",
+      "line": 53868,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3ec0: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3ec4",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 43092,
+    "location": {
+      "B": 43092,
+      "section": "kprobe/trusted",
+      "line": 53868,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3ec0: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3ec4",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 43187,
+    "location": {
+      "B": 43187,
+      "section": "kprobe/trusted",
+      "line": 53906,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3ec0: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3ec4",
+      "context": [
+        "            goto arm64_l_3f20;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 43821,
+    "location": {
+      "B": 43821,
+      "section": "kprobe/trusted",
+      "line": 54785,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3fdc: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3fe0",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 44020,
+    "location": {
+      "B": 44020,
+      "section": "kprobe/trusted",
+      "line": 54785,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3fdc: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3fe0",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 44116,
+    "location": {
+      "B": 44116,
+      "section": "kprobe/trusted",
+      "line": 54823,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x3fdc: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_3fe0",
+      "context": [
+        "            goto arm64_l_403c;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 44749,
+    "location": {
+      "B": 44749,
+      "section": "kprobe/trusted",
+      "line": 55706,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x40f8: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_40fc",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 44945,
+    "location": {
+      "B": 44945,
+      "section": "kprobe/trusted",
+      "line": 55706,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x40f8: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_40fc",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 45040,
+    "location": {
+      "B": 45040,
+      "section": "kprobe/trusted",
+      "line": 55744,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x40f8: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_40fc",
+      "context": [
+        "            goto arm64_l_41d0;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 45674,
+    "location": {
+      "B": 45674,
+      "section": "kprobe/trusted",
+      "line": 56953,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x428c: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4290",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 45873,
+    "location": {
+      "B": 45873,
+      "section": "kprobe/trusted",
+      "line": 56953,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x428c: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4290",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 45969,
+    "location": {
+      "B": 45969,
+      "section": "kprobe/trusted",
+      "line": 56991,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x428c: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4290",
+      "context": [
+        "            goto arm64_l_42ec;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 46602,
+    "location": {
+      "B": 46602,
+      "section": "kprobe/trusted",
+      "line": 57874,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x43a8: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_43ac",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 46798,
+    "location": {
+      "B": 46798,
+      "section": "kprobe/trusted",
+      "line": 57874,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x43a8: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_43ac",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 46893,
+    "location": {
+      "B": 46893,
+      "section": "kprobe/trusted",
+      "line": 57912,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x43a8: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_43ac",
+      "context": [
+        "            goto arm64_l_4408;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 47527,
+    "location": {
+      "B": 47527,
+      "section": "kprobe/trusted",
+      "line": 58791,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x44c4: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_44c8",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 47726,
+    "location": {
+      "B": 47726,
+      "section": "kprobe/trusted",
+      "line": 58791,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x44c4: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_44c8",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 47822,
+    "location": {
+      "B": 47822,
+      "section": "kprobe/trusted",
+      "line": 58829,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x44c4: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_44c8",
+      "context": [
+        "            goto arm64_l_4524;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 48455,
+    "location": {
+      "B": 48455,
+      "section": "kprobe/trusted",
+      "line": 59712,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x45e0: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_45e4",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 48651,
+    "location": {
+      "B": 48651,
+      "section": "kprobe/trusted",
+      "line": 59712,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x45e0: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_45e4",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 48746,
+    "location": {
+      "B": 48746,
+      "section": "kprobe/trusted",
+      "line": 59750,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x45e0: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_45e4",
+      "context": [
+        "            goto arm64_l_4640;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 49380,
+    "location": {
+      "B": 49380,
+      "section": "kprobe/trusted",
+      "line": 60629,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x46fc: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4700",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 49578,
+    "location": {
+      "B": 49578,
+      "section": "kprobe/trusted",
+      "line": 60629,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x46fc: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4700",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 49674,
+    "location": {
+      "B": 49674,
+      "section": "kprobe/trusted",
+      "line": 60667,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x46fc: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4700",
+      "context": [
+        "            goto arm64_l_475c;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 50307,
+    "location": {
+      "B": 50307,
+      "section": "kprobe/trusted",
+      "line": 61550,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4818: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_481c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 50503,
+    "location": {
+      "B": 50503,
+      "section": "kprobe/trusted",
+      "line": 61550,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4818: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_481c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 50598,
+    "location": {
+      "B": 50598,
+      "section": "kprobe/trusted",
+      "line": 61588,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4818: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_481c",
+      "context": [
+        "            goto arm64_l_4878;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 51232,
+    "location": {
+      "B": 51232,
+      "section": "kprobe/trusted",
+      "line": 62467,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4934: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4938",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 51430,
+    "location": {
+      "B": 51430,
+      "section": "kprobe/trusted",
+      "line": 62467,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4934: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4938",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 51526,
+    "location": {
+      "B": 51526,
+      "section": "kprobe/trusted",
+      "line": 62505,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4934: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4938",
+      "context": [
+        "            goto arm64_l_4994;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 52159,
+    "location": {
+      "B": 52159,
+      "section": "kprobe/trusted",
+      "line": 63388,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4a50: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4a54",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 52391,
+    "location": {
+      "B": 52391,
+      "section": "kprobe/trusted",
+      "line": 63388,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4a50: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4a54",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 52486,
+    "location": {
+      "B": 52486,
+      "section": "kprobe/trusted",
+      "line": 63426,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4a50: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4a54",
+      "context": [
+        "            goto arm64_l_4abc;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 53120,
+    "location": {
+      "B": 53120,
+      "section": "kprobe/trusted",
+      "line": 64349,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4b78: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4b7c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 53354,
+    "location": {
+      "B": 53354,
+      "section": "kprobe/trusted",
+      "line": 64349,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4b78: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4b7c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 53448,
+    "location": {
+      "B": 53448,
+      "section": "kprobe/trusted",
+      "line": 64387,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x4b78: sub w15, w13, #0x1 */",
+      "native_label": "arm64_l_4b7c",
+      "context": [
+        "            goto arm64_l_4c48;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 54264,
+    "location": {
+      "B": 54264,
+      "section": "kprobe/trusted",
+      "line": 68577,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x5078: sub w10, w13, #0x1 */",
+      "native_label": "arm64_l_507c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 54373,
+    "location": {
+      "B": 54373,
+      "section": "kprobe/trusted",
+      "line": 68577,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x5078: sub w10, w13, #0x1 */",
+      "native_label": "arm64_l_507c",
+      "context": [
+        "        __u32 __a64_copy_count = 0;",
+        "        __u64 __a64_copy_byte = 0;",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 54488,
+    "location": {
+      "B": 54488,
+      "section": "kprobe/trusted",
+      "line": 68615,
+      "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "P": "/* 0x5078: sub w10, w13, #0x1 */",
+      "native_label": "arm64_l_507c",
+      "context": [
+        "            goto arm64_l_5110;",
+        "        }",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "            __u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "#if defined(__bpf__)"
+      ]
+    }
+  },
+  {
+    "B": 55067,
+    "location": {
+      "B": 55067,
+      "section": "kprobe/trusted",
+      "line": 43089,
+      "text": "        bpf_for(__a64_copy_iter, 0, 4095) {",
+      "P": "/* 0x3190: mov x9, xzr */",
+      "native_label": "arm64_l_3194",
+      "context": [
+        "#endif",
+        "    {",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, 4095) {",
+        "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, (__u32)__a64_copy_iter, ARM64_WIDTH_64);",
+        "#else"
+      ]
+    }
+  },
+  {
+    "B": 55207,
+    "location": {
+      "B": 55207,
+      "section": "kprobe/trusted",
+      "line": 54,
+      "text": "    bpf_for(next, 0, limit) {"
+    }
+  },
+  {
+    "B": 55242,
+    "location": {
+      "B": 55242,
+      "section": "kprobe/trusted",
+      "line": 54,
+      "text": "    bpf_for(next, 0, limit) {"
+    }
+  },
+  {
+    "B": 55268,
+    "location": {
+      "B": 55268,
+      "section": "kprobe/trusted",
+      "line": 44754,
+      "text": "        bpf_for(__a64_copy_iter, 0, 4095) {",
+      "P": "/* 0x3390: mov x9, xzr */",
+      "native_label": "arm64_l_3394",
+      "context": [
+        "#endif",
+        "    {",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "        int __a64_copy_iter;",
+        "        bpf_for(__a64_copy_iter, 0, 4095) {",
+        "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, (__u32)__a64_copy_iter, ARM64_WIDTH_64);",
+        "#else"
+      ]
+    }
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "post": "post-xKDiTz",
+  "app": "tracee",
+  "source_commit": "ec691a20b0f118ddf8b57e1af20feaa0a433d902",
+  "verify_commit": "ec691a20b0f118ddf8b57e1af20feaa0a433d902",
+  "B": "/workspaces/kprog-raw/agenerr179/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "B_sha256": "8f955ccab2483ef1e0ca9ceb552822eace5cf09ff75e220c50c328bf0f970589",
+  "previous_B": "/workspaces/kprog-raw/agenerr177/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "status": "refused",
+  "log": "/workspaces/kprog-raw/agenerr179/results/agenerr179-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "first_refusal_B": 52533,
+  "first_refusal_P": "0x4a54",
+  "processed_instructions": 16777217,
+  "frames": {
+    "section_frame_bytes": {
+      ".text": 0,
+      "kprobe/trusted": 416
+    },
+    "rounded_chain_bytes": 416,
+    "method": "Conservative sum of rounded executable-section frames"
+  },
+  "instruction": {
+    "B": 52533,
+    "section": "kprobe/trusted",
+    "line": 63437,
+    "text": "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "P": "/* 0x4a50: sub w15, w13, #0x1 */",
+    "native_label": "arm64_l_4a54",
+    "context": [
+      "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {",
+      "#endif",
+      "#ifdef ARM64_SIM_L_DEFAULT_READ_FAULT",
+      "            __u8 __a64_copy_byte;",
+      "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "            __u64 __a64_copy_next = ARM64_SIM_L_READ_REG(ARM64_X16) + 1ULL;",
+      "            if (!__a64_copy_byte || __a64_copy_next == __a64_copy_bound) {"
+    ]
+  },
+  "previous_first_refusal": {
+    "B": 45538,
+    "P": "0x40a0",
+    "processed_instructions": 16777217,
+    "source_commit": "b3393e6e3c44a7f5412fffd1a143564f5d47b17d"
+  },
+  "indexed_verdict_unchanged": true
+}
