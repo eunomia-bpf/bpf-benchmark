@@ -1,0 +1,31 @@
+{
+  "check": {
+    "stage": "check",
+    "pid": 1572310,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "1c349ab1b568136ece86741ac2229aec79209e73",
+    "started": "2026-12-07T13:13:00.902786+00:00",
+    "exit_code": 2,
+    "finished": "2026-12-07T15:14:50.917316+00:00"
+  },
+  "first_failure": {
+    "file": "kprog/formal/KProgFormal/ClightRefinement/X86WidthSign64.lean",
+    "line": 11,
+    "column": 29,
+    "log_line": 6532,
+    "message": "error: KProgFormal/ClightRefinement/X86WidthSign64.lean:11:29: Unknown identifier `X86_program_profile_bpf.f_x86_width_sign_mask`"
+  },
+  "failure_files": [
+    "KProgFormal/ClightRefinement/X86ShiftCount.lean",
+    "KProgFormal/ClightRefinement/X86ShiftLeft.lean",
+    "KProgFormal/ClightRefinement/X86StoreImmediate32.lean",
+    "KProgFormal/ClightRefinement/X86Width.lean",
+    "KProgFormal/ClightRefinement/X86WidthShape.lean",
+    "KProgFormal/ClightRefinement/X86WidthSign64.lean"
+  ],
+  "diagnosis": "The preprocessed input used the Lean output basename X86ProgramProfile instead of the original C basename x86_program_profile.bpf, changing the generated namespace.",
+  "correction_commit": "694457be3dc665876301647a3b6078451f89fd67"
+}
