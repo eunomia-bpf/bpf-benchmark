@@ -1,0 +1,12 @@
+Use unsigned word values for proved native copy-tail tests
+
+Capture d497a13a6d records B31640/P0x1472 at 615 visits and
+B31645 at 1644 visits after the release-helper cyclic heads disappear.
+Represent the unchanged three-bit snapshot and each single-bit TEST
+result with unsigned 32-bit operations. Masking the low three bits
+after truncation preserves every result, native register and TEST flag.
+Twenty focused tests pass, including flag-result comparisons across
+all byte values with changing high bits.
+
+Design sentence: 用 eBPF C 写一个目标 ISA 的忠实解释器。
+Evidence: /workspaces/kprog-raw/xframe206/all-section-loop-heads.json.
