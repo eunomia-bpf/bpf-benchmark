@@ -476,7 +476,7 @@ def append_x86_fixed_stack_load(lines, insn, states, *, isa, stack_bytes,
     # Exact reaching full-width native stores can prove a pointer cell.
     # Select its existing saved-pointer arm without introducing a scalar join.
     cell_tags = [dict(getattr(state, 'cell_tags', ())).get(offset) for state in states]
-    pointer_tags = {64: 6}
+    pointer_tags = {2: 1, 4: 2, 8: 3, 16: 4, 32: 5, 64: 6}
     if allocated and cell_tags[0] in pointer_tags and all(tag == cell_tags[0] for tag in cell_tags):
         tag = pointer_tags[cell_tags[0]]
         lines.extend([f'x86_l_{insn.addr:x}:',
@@ -3280,6 +3280,9 @@ def split_zero_extended_private_stores(document):
         if refs and (not direct.fullmatch(line) or
                      re.search(r'\b(?:volatile|atomic)\b', line)):
             slots -= refs
+    from scalar_payload_layout import low_byte_discriminator_loads
+    for pos in low_byte_discriminator_loads(body, machine_blocks, register_effects):
+        slots -= set(map(int, re.findall(r'%stack\.(\d+)', lines[pos])))
     # Interval metadata is needed only by lifetimes reaching a displacement
     # reload. Other lifetimes in the same private cell keep exact word stores.
     # A split cell must be reloaded as u32 only when every reaching store

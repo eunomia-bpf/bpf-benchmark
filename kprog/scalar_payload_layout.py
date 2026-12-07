@@ -32,18 +32,26 @@ def low_byte_discriminator_loads(body, machine_blocks, register_effects):
             zero |= incoming[target][2]
         for position, line in reversed(positions.get(n, [])):
             branch = re.match(
-                r'\s*J(?:EQ|NE)_ri_32 (?:killed )?\$w(\d+), 4,', line)
+                r'\s*J(?:(?:EQ|NE)_ri(?:_32)? (?:killed )?\$[rw](\d+), (?:4|9|10)|'
+                r'(?:UGT|ULE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 8|'
+                r'(?:ULT|UGE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 10),', line)
             if branch:
-                plain |= 1 << int(branch[1])
+                plain |= 1 << int(next(g for g in branch.groups() if g is not None))
             scalar_branch = re.match(
-                r'\s*J(?:EQ|NE)_ri_32 (?:killed )?\$w(\d+), 0,', line)
+                r'\s*J(?:EQ|NE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 0,', line)
             if scalar_branch:
                 zero |= 1 << int(scalar_branch[1])
             copy = re.match(
                 r'\s*\$[rw](\d+) = (?:COPY|MOV_rr(?:_32)?) '
                 r'(?:killed )?\$[rw](\d+)(?:,|$)', line)
+            shift_or_bias = re.match(
+                r'\s*\$[rw](\d+) = (?:SRL_ri(?:_32)? (?:killed )?\$[rw](\d+), (?:4|8|12|16|20|24|28|32|36|40|44|48|52|56|60)|'
+                r'ADD_ri_32 (?:killed )?\$w(\d+), -1)(?:,|$)', line)
             mask = re.match(
-                r'\s*\$w(\d+) = AND_ri_32 (?:killed )?\$w(\d+), 255(?:,|$)', line)
+                r'\s*\$[rw](\d+) = AND_ri(?:_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:,|$)', line)
+            if mask and (int(mask[3]) & 0xffffffff) not in (
+                    1, 15, 255, 0xf0, 0xf00, 0xf000, 0xf0000, 0xf00000, 0xf000000, 0xf0000000):
+                mask = None
             load = re.match(
                 r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32) %stack\.(\d+), 0(?:,|$)', line)
             store = re.match(
@@ -93,8 +101,17 @@ def low_byte_discriminator_loads(body, machine_blocks, register_effects):
                     masked |= 1 << src
                 if old_zero & (1 << dst):
                     zero |= 1 << src
+            elif shift_or_bias:
+                dst = int(shift_or_bias[1])
+                src = int(shift_or_bias[2] if shift_or_bias[2] is not None else shift_or_bias[3])
+                if old_plain & (1 << dst):
+                    plain |= 1 << src
+                if old_masked & (1 << dst):
+                    masked |= 1 << src
+                if old_zero & (1 << dst):
+                    zero |= 1 << src
             elif mask:
-                dst, src = map(int, mask.groups())
+                dst, src = int(mask[1]), int(mask[2])
                 if (old_plain | old_masked | old_zero) & (1 << dst):
                     masked |= 1 << src
         state = plain, masked, zero
