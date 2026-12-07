@@ -1,0 +1,5 @@
+Compact immutable fields in final native helper captures
+
+Design basis: kprog/docs/design.md pipeline step 2 specializes the faithful interpreter while preserving native pointer operations and standard static types. Retain c13c0c6ac0 source-origin selection and helper provenance. Remove only closed capture fields with one dominating constant initialization and no later write; preserve mutable outputs, typed access widths, alignment, native operations and BTF helper prototypes.
+
+Evidence: aframe312 entry/helper frames 648/56 B and a 128-byte capture record. Final byte projections expose two immutable fields. Four fixtures cover mutable outputs, partial stores, multiple writes and escaped addresses; 64 input outputs agree.
