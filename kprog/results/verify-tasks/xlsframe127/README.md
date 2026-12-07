@@ -1,12 +1,13 @@
 Tracee post-LSEu4v fixed-stack live scalar word
 
-Production candidate f3f65beaf326d33a7cb484956bbf424456d44a55: Preserve live scalar word on proven fixed-stack reloads. It continues saved candidate afb28a73408214ff5de122451a04645b2a7a6c96 on current master.
-The predecessor was refused after 16777217 processed instructions at B205435, stack 504 B, rounded chain 512 B. Nearest BTF record B205432 names STACK_READ(-248,64); the reconstructed source maps it to P0x293f, mov rdi,QWORD PTR [rsp+0x10]. Native effects prove the upper word unobserved before redefinition. The new lowering uses a 32-bit write for the raw scalar arm as it already does for saved scalars; pointer values and tags and read order are retained. The stopping instruction reports the global processing limit, with no type or interval error there.
+Candidate f3f65beaf326d33a7cb484956bbf424456d44a55 continues saved candidate afb28a73408214ff5de122451a04645b2a7a6c96 on current master. The predecessor was refused at B205435 after 16777217 processed instructions, stack 504 B and rounded chain 512 B. BTF maps that instruction to the raw fixed-stack read at -248 for P0x293f, mov rdi,[rsp+0x10]. The native effect analysis proves the upper word unobserved before redefinition. The candidate writes the live low scalar word in the raw-cell arm, retaining full pointer values, tags, read order and the saved-scalar arm. No type or interval error was reported at the predecessor stopping instruction.
 
-Eight fixed-stack tests pass, including compiled native-reference comparisons over raw scalar, saved scalar and pointer classes, and native liveness over both control-flow successors. The B for afb28a73408214ff5de122451a04645b2a7a6c96 is not regenerated or reloaded.
-Counts before -> after on landed source: named Tracee 0/1 -> 0/1; recorded x86 census 299/385 -> 299/385. No other applications were generated or loaded; no census was run.
-Current outcome: generation running; candidate generation is running, with no candidate checker verdict yet. Production is committed in the task worktree and has not landed.
+Focused validation: eight fixed-stack tests pass, including compiled reference comparisons across scalar and pointer classes and instruction-effect liveness across both control-flow successors.
+Counts before -> after on landed source: named Tracee cohort 0/1 -> 0/1; recorded x86 census 299/385 -> 299/385. Other application counts are unchanged; no census was run.
+Outcome: changed B refused; one load; indexed. Verdict: refused.
+Rounded frame chain: 512 bytes. Production landed: False. Error: none.
+Checker summary: /workspaces/kprog-raw/xlsframe127/verdicts/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v.log.gz	refused	B208126	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=504
 
-Background driver PID 1197267; generation PID 1197270. Expected completion about 2026-12-07T06:15Z based on the predecessor's 1260.5-second generation plus the first load. Driver log: /workspaces/kprog-raw/xlsframe127/pipeline.log; durable state: /workspaces/kprog-raw/xlsframe127/pipeline-status.json; output: /workspaces/kprog-raw/xlsframe127/gen; checker results: /workspaces/kprog-raw/xlsframe127/verdicts; final receipt commit log: /workspaces/kprog-raw/xlsframe127/receipt-final.log.
-Exact next step: after the driver exits, read pipeline-status.json, frames.log, bsame.log and summary.log once. The driver compares with xlsframe126 B, claims and loads a changed B once, records the index, then lands an accepted candidate or saves and drops a refused candidate and commits the final receipt. If refused, reconstruct generated C from the saved candidate and retained proof object and map the newly reported instruction to P; keep its indexed verdict. If generation or loading did not finish, resume only that missing step. Do not repeat a claim or checker load with a retained verdict.
-Blockers: none; generation and its first-verdict pipeline are active.
+Exact next step: Read the first-load summary and map the newly reported instruction to P using BTF and retained generated source. Keep the indexed verdict and address the measured native value without another load of this B.
+Blockers: no landed acceptance gain.
+Background: pipeline finished; no task job remains. Raw evidence: /workspaces/kprog-raw/xlsframe127.
