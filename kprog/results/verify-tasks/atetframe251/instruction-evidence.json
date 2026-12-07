@@ -1,0 +1,158 @@
+{
+  "request": "post-JJoagQ",
+  "source_commit": "1c62a4d15be89f6698fd9c7eccfff4d1d74d10ca",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "verdict": "refused",
+  "B_digest": "230f2f3ca2f838067db2af152eaee295fbbc13689a1f9fbcf5c2efe1b4e057b9",
+  "object_sha256": "894c43c49c3e6f56bdebca929693363658ae3f40ebb0f5cb6ab859019f651be1",
+  "log_sha256": "45f357d5cd2bf6d0ab8fb547f03e464d31814cba61813b273b6b8bb299dabf15",
+  "processed": 16777217,
+  "stack_bytes": 384,
+  "max_states_per_insn": 25,
+  "total_states": 551737,
+  "peak_states": 669229,
+  "terminal_instruction": 7878,
+  "terminal_source": {
+    "B": 7762,
+    "line": 18464,
+    "text": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+  },
+  "retained_log_instruction_records": 16107,
+  "retained_log_distinct_instructions": 3974,
+  "whole_run_coverage": false,
+  "checkpoint_states": {
+    "B40281": null,
+    "B40605": null
+  },
+  "checkpoint_log_records": {
+    "40281": 0,
+    "40605": 0
+  },
+  "old_checkpoint_current_source": {
+    "40281": {
+      "B": 40278,
+      "line": 6857,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 112ULL);"
+    },
+    "40605": {
+      "B": 40409,
+      "line": 6908,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 128ULL);"
+    }
+  },
+  "missing_measurements": "The retained first-load log is a partial instruction trace; no complete checkpoint states or whole-run native-region visit counts can be reconstructed.",
+  "native_regions": {
+    "0x1900": {
+      "source_line": 18429,
+      "B_locations": [
+        7519
+      ],
+      "source_operation": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+      "retained_log_instruction_records": 209,
+      "whole_run_visits": null
+    },
+    "0x190c": {
+      "source_line": 18464,
+      "B_locations": [
+        7762
+      ],
+      "source_operation": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+      "retained_log_instruction_records": 115,
+      "whole_run_visits": null
+    },
+    "0x1918": {
+      "source_line": 18503,
+      "B_locations": [
+        8016,
+        8144,
+        8167,
+        8168,
+        8180,
+        8181,
+        8186,
+        8194,
+        9220,
+        9228,
+        12345,
+        12347
+      ],
+      "source_operation": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);",
+      "retained_log_instruction_records": 0,
+      "whole_run_visits": null
+    },
+    "0x191c": {
+      "source_line": 18516,
+      "B_locations": [
+        8198,
+        8287,
+        8370,
+        8378,
+        9232,
+        9321,
+        10566,
+        10625,
+        10633
+      ],
+      "source_operation": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+      "retained_log_instruction_records": 0,
+      "whole_run_visits": null
+    },
+    "0x1920": {
+      "source_line": 18529,
+      "B_locations": [
+        8383,
+        8463,
+        8474,
+        9206,
+        10638,
+        10718,
+        10729,
+        12376
+      ],
+      "source_operation": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X24, ARM64_X23, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 32ULL);",
+      "retained_log_instruction_records": 0,
+      "whole_run_visits": null
+    },
+    "0x1924": {
+      "source_line": 18542,
+      "B_locations": [
+        8539,
+        8594,
+        8916,
+        10794,
+        10849,
+        11171
+      ],
+      "source_operation": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X25, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+      "retained_log_instruction_records": 0,
+      "whole_run_visits": null
+    },
+    "0x1928": {
+      "source_line": 18554,
+      "B_locations": [
+        8702,
+        8919,
+        10957,
+        11174
+      ],
+      "source_operation": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 80ULL);",
+      "retained_log_instruction_records": 0,
+      "whole_run_visits": null
+    }
+  },
+  "pipeline": {
+    "stage": "complete",
+    "verdict": "refused",
+    "action": "drop",
+    "outcome": {
+      "stage": "verdict indexed",
+      "verdicts": [
+        "refused"
+      ]
+    },
+    "detail": "saved /workspaces/kprog-raw/worktrees-saved/kprog-atetframe250-20261207T025101Z\nremoved /var/tmp/kprog-worktrees/kprog-atetframe250"
+  },
+  "loads_this_task": 0,
+  "claims_this_task": 0,
+  "diagnostics_this_task": 0
+}
