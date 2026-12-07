@@ -1,0 +1,35 @@
+{
+  "source_commit": "a8e1c772336ee67f74fcaac6e85f7b07a263a295",
+  "verdict": "refused",
+  "processed": 16777217,
+  "rounded_chain_bytes": 448,
+  "first_refusal": {
+    "B": 63880,
+    "section": ".text",
+    "line": 314,
+    "text": "}"
+  },
+  "caller": {
+    "B": 35462,
+    "section": "kprobe/trusted",
+    "line": 42534,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 152ULL);",
+    "P": "/* 0x30b0: str wzr, [sp, #152] */",
+    "native_label": "arm64_l_30b0",
+    "context": [
+      "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+      "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+      "arm64_l_30b0:",
+      "\t/* 0x30b0: str wzr, [sp, #152] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 152ULL);",
+      "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+      "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+    ]
+  },
+  "reference": {
+    "source_commit": "9674a6d70a380a33d7fcba27d1588723a920f3e0",
+    "first_refusal_B": 43295,
+    "first_refusal_P": "0x3d4c",
+    "processed": 16777217
+  }
+}
