@@ -1,0 +1,19 @@
+{
+  "candidate": "670b84d864",
+  "request": "post-xKDiTz",
+  "native_semantics": [
+    "One native SP input evaluation saved as two exact 32-bit words",
+    "Low and high word recombine into the original unsigned 64-bit value",
+    "Full native stack coordinate arithmetic retained",
+    "Host and formal storage retains full-width representation"
+  ],
+  "frontend": [
+    "Initial -S -emit-llvm preserves LLVM instructions and debug metadata",
+    "Existing simplifycfg and O2 pipeline consumes textual LLVM IR",
+    "Existing frontend bitcode and BTF emission stages retained"
+  ],
+  "checks": [
+    "focused-checks.json",
+    "text-ir-check.json"
+  ]
+}
