@@ -1,0 +1,38 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk",
+  "source_commit": "fda20b19f87f5f00869a0fdc55b2e19ae63c1dd8",
+  "status": "error",
+  "seconds": 6803.0,
+  "frontend_stages": 97,
+  "frontend_peak_rss_kib": 2807132,
+  "whole_generation": {
+    "command": [
+      "taskset",
+      "-c",
+      "8-19",
+      "python3",
+      "kprog/verify/gen.py",
+      "/workspaces/kprog-raw/aframe267/requests.tsv",
+      "/workspaces/kprog-raw/aframe273/generated-current",
+      "/var/tmp/kprog-tmp/aframe273/generation",
+      "1"
+    ],
+    "returncode": 1,
+    "max_rss_kib": 5891868,
+    "seconds": 6806.008
+  },
+  "source_changes_since_b59cee7895": [
+    "kprog/arm64/optimizer_region_impl.h",
+    "kprog/arm64/test_optimizer_region.py"
+  ],
+  "gen_json": "/workspaces/kprog-raw/aframe273/generated-current/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/gen.json",
+  "compiler_stage": "llc-18 -regalloc=basic object emission",
+  "compiler_frame_allowance_bytes": 4096,
+  "first_source_line": 35606,
+  "native_boundary": "0x27f8",
+  "input_module_retained": false,
+  "B_produced": false,
+  "bsame": "no B produced",
+  "claim": "none",
+  "guest_loads": 0
+}
