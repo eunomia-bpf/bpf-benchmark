@@ -1,0 +1,78 @@
+{
+  "baseline_commit": "75387ba859854ad5cb7af0ad177a1cbaf2d5436f",
+  "proof_source_commit": "75387ba859854ad5cb7af0ad177a1cbaf2d5436f",
+  "modules": [
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86LogicFlagOrder.lean",
+      "declarations_before": 10,
+      "declarations_after": 10,
+      "declaration_names_unchanged": true,
+      "changes": [
+        {
+          "declaration": "temps",
+          "old_statement": "noncomputable def temps (le : CC.TempEnv) (places : Locations) : CC.TempEnv",
+          "new_statement": "noncomputable def temps (le : CC.TempEnv) (places : Locations) : CC.TempEnv",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": [],
+          "old_definition": "noncomputable def temps (le : CC.TempEnv) (places : Locations) : CC.TempEnv :=\n  ((((le.set X86_program_profile_bpf._t'204 (.Vptr places.cf.1 places.cf.2)).set\n    X86_program_profile_bpf._t'203 (.Vptr places.zf.1 places.zf.2)).set\n    X86_program_profile_bpf._t'202 (.Vptr places.sf.1 places.sf.2)).set\n    X86_program_profile_bpf._t'201 (.Vptr places.overflow.1 places.overflow.2)).set\n    X86_program_profile_bpf._t'200 (.Vptr places.pf.1 places.pf.2)",
+          "new_definition": "noncomputable def temps (le : CC.TempEnv) (places : Locations) : CC.TempEnv :=\n  ((((le.set X86_program_profile_bpf._t'196 (.Vptr places.cf.1 places.cf.2)).set\n    X86_program_profile_bpf._t'195 (.Vptr places.zf.1 places.zf.2)).set\n    X86_program_profile_bpf._t'194 (.Vptr places.sf.1 places.sf.2)).set\n    X86_program_profile_bpf._t'193 (.Vptr places.overflow.1 places.overflow.2)).set\n    X86_program_profile_bpf._t'192 (.Vptr places.pf.1 places.pf.2)"
+        },
+        {
+          "declaration": "internal",
+          "old_statement": "theorem internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m cfHeap zfHeap sfHeap ofHeap after : CC.Mem) (bindingBlock : CC.Block) (places : Locations)\n    (value : BitVec 64) (size : X86.Size)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (word : le.get X86_program_profile_bpf.___x86_fl_value = some (.Vlong value))\n    (bitsRead : le.get X86_program_profile_bpf.___x86_fl_bits = some (.Vint (BitVec.ofNat 32 size.bits)))\n    (headers : HeaderLoads m bindingBlock places)\n    (separate : places.cf.1 \u2260 bindingBlock \u2227 places.zf.1 \u2260 bindingBlock \u2227\n      places.sf.1 \u2260 bindingBlock \u2227 places.overflow.1 \u2260 bindingBlock \u2227 places.pf.1 \u2260 bindingBlock)\n    (cfStored : CC.Mem.store .Mint8unsigned m places.cf.1 (CC.Integers.Ptrofs.unsigned places.cf.2)\n      (.Vint (0#32)) = some cfHeap)\n    (zfStored : CC.Mem.store .Mint8unsigned cfHeap places.zf.1 (CC.Integers.Ptrofs.unsigned places.zf.2)\n      (X86ShiftFlagZF.bit value) = some zfHeap)\n    (sfStored : CC.Mem.store .Mint8unsigned zfHeap places.sf.1 (CC.Integers.Ptrofs.unsigned places.sf.2)\n      (signByte value size) = some sfHeap)\n    (ofStored : CC.Mem.store .Mint8unsigned sfHeap places.overflow.1\n      (CC.Integers.Ptrofs.unsigned places.overflow.2) (.Vint (0#32)) = some ofHeap)\n    (pfStored : CC.Mem.store .Mint8unsigned ofHeap places.pf.1 (CC.Integers.Ptrofs.unsigned places.pf.2)\n      (X86ShiftFlagPF.bit value) = some after) :\n    InternalRun ge 31 (.State function X86LogicFlagWidths.rest k e le m)\n      (.State function .Sskip k e (temps le places) after) \u2227 HeaderLoads after bindingBlock places",
+          "new_statement": "theorem internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m cfHeap zfHeap sfHeap ofHeap after : CC.Mem) (bindingBlock : CC.Block) (places : Locations)\n    (value : BitVec 64) (size : X86.Size)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (word : le.get X86_program_profile_bpf.___x86_fl_value = some (.Vlong value))\n    (bitsRead : le.get X86_program_profile_bpf.___x86_fl_bits = some (.Vint (BitVec.ofNat 32 size.bits)))\n    (headers : HeaderLoads m bindingBlock places)\n    (separate : places.cf.1 \u2260 bindingBlock \u2227 places.zf.1 \u2260 bindingBlock \u2227\n      places.sf.1 \u2260 bindingBlock \u2227 places.overflow.1 \u2260 bindingBlock \u2227 places.pf.1 \u2260 bindingBlock)\n    (cfStored : CC.Mem.store .Mint8unsigned m places.cf.1 (CC.Integers.Ptrofs.unsigned places.cf.2)\n      (.Vint (0#32)) = some cfHeap)\n    (zfStored : CC.Mem.store .Mint8unsigned cfHeap places.zf.1 (CC.Integers.Ptrofs.unsigned places.zf.2)\n      (X86ShiftFlagZF.bit value) = some zfHeap)\n    (sfStored : CC.Mem.store .Mint8unsigned zfHeap places.sf.1 (CC.Integers.Ptrofs.unsigned places.sf.2)\n      (signByte value size) = some sfHeap)\n    (ofStored : CC.Mem.store .Mint8unsigned sfHeap places.overflow.1\n      (CC.Integers.Ptrofs.unsigned places.overflow.2) (.Vint (0#32)) = some ofHeap)\n    (pfStored : CC.Mem.store .Mint8unsigned ofHeap places.pf.1 (CC.Integers.Ptrofs.unsigned places.pf.2)\n      (X86ShiftFlagPF.bit value) = some after) :\n    InternalRun ge 31 (.State function X86LogicFlagWidths.rest k e le m)\n      (.State function .Sskip k e (temps le places) after) \u2227 HeaderLoads after bindingBlock places",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        }
+      ],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "59a922c72b67ebe8429c465142c0e68f41c35cd791a5d8a8ea762942b4f27a96",
+      "source_sha256_after": "ac1224ddd0155907f7a2f40583dcce3799f8b971082bf39faf7441b1d4dba29a"
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspRelease.lean",
+      "declarations_before": 22,
+      "declarations_after": 22,
+      "declaration_names_unchanged": true,
+      "changes": [],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "72284bdbcd35c8819ecf04eede2fa292a31c249901eb844a4a56fc0f5e4834a3",
+      "source_sha256_after": "72284bdbcd35c8819ecf04eede2fa292a31c249901eb844a4a56fc0f5e4834a3"
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86FullWidthStorage.lean",
+      "declarations_before": 20,
+      "declarations_after": 20,
+      "declaration_names_unchanged": true,
+      "changes": [],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "e10658085f351bf271fbb29b050cd500cf9646220cb787ed2e17dbe8d31d67ea",
+      "source_sha256_after": "e10658085f351bf271fbb29b050cd500cf9646220cb787ed2e17dbe8d31d67ea"
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspByte.lean",
+      "declarations_before": 6,
+      "declarations_after": 6,
+      "declaration_names_unchanged": true,
+      "changes": [],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "7f26b31ac5430b0aecd19e58da4e33d1c2ebae054d1cf9d1e49f139d7bbf8762",
+      "source_sha256_after": "7f26b31ac5430b0aecd19e58da4e33d1c2ebae054d1cf9d1e49f139d7bbf8762"
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRsp.lean",
+      "declarations_before": 2,
+      "declarations_after": 2,
+      "declaration_names_unchanged": true,
+      "changes": [],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "98ee63c577164d462641b5f7aefae1dafed9405bce8355a00d24ea44d578dea5",
+      "source_sha256_after": "98ee63c577164d462641b5f7aefae1dafed9405bce8355a00d24ea44d578dea5"
+    }
+  ]
+}
