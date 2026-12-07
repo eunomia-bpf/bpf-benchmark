@@ -1,0 +1,45 @@
+{
+  "request": "post-x5cCW4",
+  "native_object": "/workspaces/kprog-raw/vfhist11/gen/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/trusted_x86.proof.o",
+  "target": "0x142f",
+  "predecessors": [
+    "0x357"
+  ],
+  "reaching_r13_definitions": [
+    "0xdb"
+  ],
+  "definition": "db:\t49 89 c5             \tmov    r13,rax",
+  "native_spill": "0x29a mov [rsp+0x30],r13",
+  "native_reloads": [
+    "0x19be",
+    "0x1b52",
+    "0x1b75"
+  ],
+  "lookup_map_relocation": "0xc1 config_map",
+  "lookup_helper_relocation": "0xce bpf_map_lookup_elem",
+  "nonnull_branch": "0xd2 test rax,rax; 0xd5 je 0x1428; continuation to 0xdb",
+  "native_base_offset_before_add": [
+    0,
+    0
+  ],
+  "native_base_offset_after_add": [
+    16,
+    16
+  ],
+  "tag_constants": {
+    "STACK": 4,
+    "MAP_VALUE": 6
+  },
+  "B_generation_commit": "96dc97bca44677eab96dc2b4bfffdbea2ec9e1ba",
+  "B_spill": "B46 stores entry scalar to fp-432",
+  "B_tag_store": "B878 writes constant 6 to fp-132",
+  "B_tag_reload": "B7766 reads fp-132 as scalar [0,2^32-1]; B7768 masks to [0,255]",
+  "B_branch": "B7770 permits tag 4",
+  "B_refusal": {
+    "instruction": 7773,
+    "processed": 586
+  },
+  "interpretation": "The native map-relative offset is finite. The checker explores a stack-tag case after losing the constant map-value tag; that case uses the unrelated entry scalar at fp-432.",
+  "evidence_method": "Instruction CFG propagation follows r13 and native [rsp+0x30] save/restore; all definitions reaching 0x142f originate at 0xdb.",
+  "entry_scalar_relocation": "B37 R_BPF_64_64 kprog_unspecified_input; B45 loads scalar; B46 spills to fp-432"
+}

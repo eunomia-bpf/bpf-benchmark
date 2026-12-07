@@ -1,0 +1,136 @@
+{
+  "prior": [
+    {
+      "passed": 16,
+      "cases": [
+        {
+          "case": "independent full definitions",
+          "webs": 2,
+          "extent": 8
+        },
+        {
+          "case": "branch definitions join",
+          "webs": 1,
+          "extent": 8
+        },
+        {
+          "case": "partial overwrite retains upper bytes",
+          "webs": 1,
+          "extent": 8
+        },
+        {
+          "case": "partial overwrite with independent low read",
+          "webs": 2,
+          "extent": 8
+        },
+        {
+          "case": "undefined predecessor retained",
+          "webs": 0,
+          "extent": null
+        },
+        {
+          "case": "address taken retained",
+          "webs": 0,
+          "extent": null
+        },
+        {
+          "case": "private volatile bytes",
+          "webs": 1,
+          "extent": 1
+        },
+        {
+          "case": "physical reuse of disjoint values",
+          "extent": 8
+        },
+        {
+          "case": "global address",
+          "rematerialized": 1
+        },
+        {
+          "case": "address with offset",
+          "rematerialized": 1
+        },
+        {
+          "case": "call clobber",
+          "rematerialized": 0
+        },
+        {
+          "case": "subregister clobber",
+          "rematerialized": 0
+        },
+        {
+          "case": "volatile write",
+          "rematerialized": 0
+        },
+        {
+          "case": "volatile read",
+          "rematerialized": 0
+        },
+        {
+          "case": "join False",
+          "rematerialized": 0
+        },
+        {
+          "case": "join True",
+          "rematerialized": 1
+        }
+      ]
+    },
+    {
+      "extra_cases": [
+        {
+          "case": "signed immediate",
+          "rematerialized": 1
+        },
+        {
+          "case": "wide immediate",
+          "rematerialized": 1
+        },
+        {
+          "case": "unknown expression",
+          "rematerialized": 0
+        },
+        {
+          "case": "immediate clobber",
+          "rematerialized": 0
+        }
+      ]
+    }
+  ],
+  "words": [
+    [
+      {
+        "case": "constant",
+        "rematerialized": 1
+      },
+      {
+        "case": "copy",
+        "rematerialized": 1
+      },
+      {
+        "case": "clobber",
+        "rematerialized": 0
+      },
+      {
+        "case": "volatile",
+        "rematerialized": 0
+      },
+      {
+        "case": "mixed-width",
+        "rematerialized": 0
+      }
+    ]
+  ],
+  "joins": [
+    [
+      {
+        "other": 6,
+        "rematerialized": 1
+      },
+      {
+        "other": 4,
+        "rematerialized": 0
+      }
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+      be:	48 8b 3d 00 00 00 00 	mov    rdi,QWORD PTR [rip+0x0]        # c5 <trace_ret_do_splice+0xc5>
+			c1: R_X86_64_REX_GOTPCRELX	config_map-0x4
+      c5:	48 8d b4 24 d8 00 00 	lea    rsi,[rsp+0xd8]
+      cc:	00 
+      cd:	e8 00 00 00 00       	call   d2 <trace_ret_do_splice+0xd2>
+			ce: R_X86_64_PLT32	bpf_map_lookup_elem-0x4
+      d2:	48 85 c0             	test   rax,rax
+      d5:	0f 84 4d 13 00 00    	je     1428 <trace_ret_do_splice+0x1428>
+      db:	49 89 c5             	mov    r13,rax
+      de:	4c 89 fd             	mov    rbp,r15
+     29a:	4c 89 6c 24 30       	mov    QWORD PTR [rsp+0x30],r13
+     29f:	0f 84 e5 10 00 00    	je     138a <trace_ret_do_splice+0x138a>
+     2a5:	41 f6 45 04 20       	test   BYTE PTR [r13+0x4],0x20
+     34e:	0f b7 45 7e          	movzx  eax,WORD PTR [rbp+0x7e]
+     352:	66 41 3b 45 0e       	cmp    ax,WORD PTR [r13+0xe]
+     357:	0f 85 d2 10 00 00    	jne    142f <trace_ret_do_splice+0x142f>
+     35d:	48 c7 85 d8 7d 00 00 	mov    QWORD PTR [rbp+0x7dd8],0x0
+    142f:	4c 89 e8             	mov    rax,r13
+    1432:	48 83 c0 10          	add    rax,0x10
+    1436:	48 85 c0             	test   rax,rax
+    1439:	0f 89 c5 02 00 00    	jns    1704 <trace_ret_do_splice+0x1704>
+    143f:	48 8b 08             	mov    rcx,QWORD PTR [rax]
+    19be:	4c 8b 6c 24 30       	mov    r13,QWORD PTR [rsp+0x30]
+    1b52:	4c 8b 6c 24 30       	mov    r13,QWORD PTR [rsp+0x30]
+    1b75:	4c 8b 6c 24 30       	mov    r13,QWORD PTR [rsp+0x30]
