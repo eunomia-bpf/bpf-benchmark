@@ -1,0 +1,28 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+  "app": "tetragon",
+  "candidate_commit": "fc544ce3c9339fdd8dfb99e28fe6af62183748fd",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "verdict": "refused",
+  "B_digest": "9f705ec84ad56cf8fcf5660e24dbc6baebbf1e79e9f522f4d598912cf1db3947",
+  "processed": 16777217,
+  "stack_bytes": 400,
+  "last_instruction": 40994,
+  "last_instruction_P": "0x191c: ldp x22, x21, [sp, #48]",
+  "ordinary_log_hotspot": {
+    "B": 37808,
+    "visits": 350,
+    "P": "0x1978: ldr x8, [x2, w9, uxtw]"
+  },
+  "ordinary_log_copy_offsets": {
+    "B": 37812,
+    "visits": 350,
+    "min": 0,
+    "max": 2792,
+    "stride": 8
+  },
+  "diagnostic": "queued; logging-only; indexed verdict unchanged",
+  "diagnostic_server_pid": 862637,
+  "prior_transfer_server_pid": 669318,
+  "production_changes": 0
+}

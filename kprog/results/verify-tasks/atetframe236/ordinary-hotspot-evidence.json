@@ -1,0 +1,31 @@
+{
+  "first_visit": [
+    "37808: (79) r4 = *(u64 *)(r10 -240)   ; R4=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R10=fp0 fp-240=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))",
+    "37809: (b7) r2 = 0                    ; R2=0",
+    "37810: (15) if r4 == 0x0 goto pc+3    ; R4=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))",
+    "37811: (79) r2 = *(u64 *)(r10 -240)   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R10=fp0 fp-240=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))",
+    "37812: (0f) r2 += r3                  ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R3=0",
+    "37813: (79) r2 = *(u64 *)(r2 +0)      ; R2=scalar()",
+    "37814: (bf) r4 = r1                   ; R1=map_value(map=string_maps_hea,ks=4,vs=16384,off=2) R4=map_value(map=string_maps_hea,ks=4,vs=16384,off=2)",
+    "37815: (0f) r4 += r3                  ; R3=0 R4=map_value(map=string_maps_hea,ks=4,vs=16384,off=2)",
+    "37816: (7b) *(u64 *)(r4 +0) = r2      ; R2=scalar() R4=map_value(map=string_maps_hea,ks=4,vs=16384,off=2)",
+    "37817: (bc) w2 = w3                   ; R2=0 R3=0",
+    "37818: (04) w2 += 8                   ; R2=8",
+    "37819: (bc) w4 = w3                   ; R3=0 R4=0",
+    "37820: (04) w4 += 16                  ; R4=16",
+    "37821: (bf) r3 = r2                   ; R2=8 R3=8",
+    "37822: (79) r5 = *(u64 *)(r10 -200)   ; R5=scalar(id=61242,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) R10=fp0 fp-200=scalar(id=61242,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))",
+    "37823: (be) if w4 <= w5 goto pc-16 37808: R0=0 R1=map_value(map=string_maps_hea,ks=4,vs=16384,off=2) R2=8 R3=8 R4=16 R5=scalar(id=61242,smin=umin=smin32=umin32=16,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) R6=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=144,var_off=(0x0; 0xff)) R7=88 R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R9=128 R10=fp0 fp-8=0 fp-16=0 fp-24=0 fp-32=0 fp-40=0 fp-48=1232 fp-56=scalar(smin=umin=8,smax=umax=0x100000023,var_off=(0x0; 0x1ffffffff)) fp-64=scalar(smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-72=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-80=map_value(map=process_call_he,ks=4,vs=25632,off=24257) fp-88=map_value(map=filter_map,ks=4,vs=4096) fp-96=map_value(map=process_call_he,ks=4,vs=25632) fp-104=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-112=ctx() fp-120=25 fp-128=0xbbbb fp-136=0xbbbbba00 fp-144=26214 fp-152=0xbbb90000 fp-160=0 fp-168=0 fp-176=11 fp-184=????mmmm fp-192=scalar(smin=umin=smin32=umin32=6,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) fp-200=scalar(id=61242,smin=umin=smin32=umin32=16,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) fp-208=scalar() fp-216=scalar() fp-224=2 fp-232=128 fp-240=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) fp-248=16 fp-256=20 fp-264=80 fp-272=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-280=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-288=96 fp-296=11 fp-304=map_value(map=string_maps_hea,ks=4,vs=16384) fp-312=0 fp-320=0 fp-328=0 fp-336=112 fp-344=128 fp-352=map_value(map=heap_ro_zero,ks=4,vs=16384) fp-368=144 fp-376=736 fp-384=0 fp-392=-208 fp-400=152",
+    "37808: (79) r4 = *(u64 *)(r10 -240)   ; R4=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R10=fp0 fp-240=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))",
+    "37809: (b7) r2 = 0                    ; R2=0",
+    "37810: (15) if r4 == 0x0 goto pc+3    ; R4=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))",
+    "37811: (79) r2 = *(u64 *)(r10 -240)   ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R10=fp0 fp-240=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))",
+    "37812: (0f) r2 += r3                  ; R2=map_value(map=process_call_he,ks=4,vs=25632,off=156,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R3=8",
+    "37813: (79) r2 = *(u64 *)(r2 +0)      ; R2=scalar()",
+    "37814: (bf) r4 = r1                   ; R1=map_value(map=string_maps_hea,ks=4,vs=16384,off=2) R4=map_value(map=string_maps_hea,ks=4,vs=16384,off=2)"
+  ],
+  "B37808_visits": 350,
+  "B37808_sample_states": [
+    "37808: (79) r4 = *(u64 *)(r10 -240)   ; R4=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) R10=fp0 fp-240=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))"
+  ]
+}
