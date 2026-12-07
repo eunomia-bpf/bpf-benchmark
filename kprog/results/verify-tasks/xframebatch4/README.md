@@ -20,3 +20,7 @@ Regression checks (zero regressions):
 - `post-LSEu4v` (`tracee`, `trace_security_task_prctl`): `accepted`, stack `368+0`, `5,136,934` insns.
 
 Focused validation: `test_x86_byte_copy` (2/2), `test_x86_fixed_stack` (12/12), `test_x86_word_copy` (5/5), compiled C nibble round-trip check, and MIR discriminator unit checks pass.
+
+## Correction (coordinator, 2026-12-07T09:5xZ, review 20261207T0855Z Part A)
+- The "Regression checks" above loaded post-x5cCW4 again although it already had a retained acceptance (vfhist23, landed 56d8a1e9a7, generated at 0cdeb5990b). COMMON line 23: accepted requests get zero regeneration and zero reload. Both records stay; later work handles only requests that are still refused.
+- post-LSEu4v has no load in verdicts-20261207T080552Z (load-requests.tsv lists five requests). Its acceptance at 368 B comes from xlsframe129 (kprog/results/verify-tasks/xlsframe129/README.md); the line above reports that earlier acceptance.
