@@ -1,0 +1,30 @@
+{
+  "source_commit": "d216426a3faee35bf37a00ed2a59a1c83f6a0f3f",
+  "source_file": "kprog/formal/KProgFormal/ClightRefinement/X86ShiftFlagOF.lean",
+  "definitions": [
+    {
+      "name": "flag",
+      "matches_source_exactly": true,
+      "sha256": "5a4294eb40ee99724e320d62d4b18f1bb39d7235c67ea12d1aa5702c42130844"
+    },
+    {
+      "name": "afterTemps",
+      "matches_source_exactly": true,
+      "sha256": "ad48bb76d181c2f1f61299dcfdbad66cb9df692263368bcc70f6eb095f14cdd0"
+    }
+  ],
+  "witness": {
+    "le": "CC.PTree.empty",
+    "ofPtr": "CC.Val.Vundef",
+    "sfPtr": "CC.Val.Vundef",
+    "cfPtr": "CC.Val.Vundef",
+    "sf": false,
+    "cf": false,
+    "id": "X86_program_profile_bpf._t'204",
+    "all_five_incoming_exclusions": true,
+    "after_get": "some CC.Val.Vundef",
+    "before_get": "none"
+  },
+  "validation": "counterexample2-status.json",
+  "first_diagnostic": "counterexample-status.json records the initial missing noncomputable declaration"
+}
