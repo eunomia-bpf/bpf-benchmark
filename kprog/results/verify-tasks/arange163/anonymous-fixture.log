@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/var/tmp/kprog-worktrees/kprog-arange163/kprog/arm64/test_frontend_regions.py", line 96, in <module>
+    check()
+  File "/var/tmp/kprog-worktrees/kprog-arange163/kprog/arm64/test_frontend_regions.py", line 70, in check
+    combined = compile_partitioned(source, ['clang-18', '-g', '-O2'], run, budget=3)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-arange163/kprog/frontend_regions.py", line 225, in compile_partitioned
+    measured([*flags, '-Xclang', '-disable-llvm-passes', '-fdiscard-value-names', '-emit-llvm', '-c', src, '-o', unoptimized], T)
+  File "/var/tmp/kprog-worktrees/kprog-arange163/kprog/frontend_regions.py", line 26, in measured
+    raise subprocess.CalledProcessError(child.returncode, command, stdout, stderr)
+subprocess.CalledProcessError: Command '['clang-18', '-g', '-O2', '-Xclang', '-disable-llvm-passes', '-fdiscard-value-names', '-emit-llvm', '-c', '/tmp/arm64-source-regions-b5gbzb32/frontend-regions/region-0.c', '-o', '/tmp/arm64-source-regions-b5gbzb32/frontend-regions/region-0.bc']' returned non-zero exit status 1.
