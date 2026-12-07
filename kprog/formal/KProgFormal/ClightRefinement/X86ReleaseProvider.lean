@@ -1,4 +1,4 @@
-import KProgFormal.ClightRefinement.X86CallFrameComplete
+import KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseByteCall
 
 namespace KProgFormal.ClightRefinement.X86ReleaseProvider
 
@@ -58,7 +58,8 @@ theorem view_transport (binding stack : CC.Block) (base : CC.Integers.Ptrofs) (b
     exact (access_rights before after same _ _ _ _).trans (view.words slot)
 
 /-- Exact original release observations; the changing lane is kept separate. -/
-structure Core (le : CC.TempEnv) (binding : CC.Block) (slot : Fin 6) (old next : BitVec 64) : Prop where
+structure Core (le : CC.TempEnv) (binding stack : CC.Block) (base : CC.Integers.Ptrofs) (slot : Fin 6) (old next : BitVec 64) : Prop where
+  releaseMem : le.get X86_program_profile_bpf.___x86_release_mem__5 = some (.Vptr stack base)
   binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0)
   index : le.get X86_program_profile_bpf.___x86_release_i__5 =
     some (.Vint (X86RegisterWriteRspReleaseSelect.index slot))
@@ -67,34 +68,45 @@ structure Core (le : CC.TempEnv) (binding : CC.Block) (slot : Fin 6) (old next :
   old : le.get X86_program_profile_bpf.___x86_release_old__5 = some (.Vlong old)
   next : le.get X86_program_profile_bpf.___x86_release_new__5 = some (.Vlong next)
 
+/-- The wrapper establishes the release pointer and original bounds before the inner loop. -/
+theorem core_initialized (le : CC.TempEnv) (binding stack : CC.Block)
+    (base : CC.Integers.Ptrofs) (old next : BitVec 64)
+    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0)) :
+    Core (X86RegisterWriteRspReleaseLoop.temps
+      (X86RegisterWriteRspReleaseLoop.wrapperTemps le stack old next base)) binding stack base 0 old next := by
+  constructor <;> simp +decide [X86RegisterWriteRspReleaseLoop.temps,
+    X86RegisterWriteRspReleaseLoop.wrapperTemps,
+    X86RegisterWriteRspReleaseSelect.index, X86RegisterWriteRspReleaseSelect.offset,
+    CC.PTree.gss, CC.PTree.gso, bindingRead]
+
 /-- Original byte decisions and provider-return temporaries preserve Core. -/
 theorem core_byte (le : CC.TempEnv) (binding stack : CC.Block) (base : CC.Integers.Ptrofs)
-    (slot : Fin 6) (lane : Fin 8) (old next value : BitVec 64) (core : Core le binding slot old next) :
+    (slot : Fin 6) (lane : Fin 8) (old next value : BitVec 64) (core : Core le binding stack base slot old next) :
     Core (X86RegisterWriteRspReleaseByteCall.temps
-      (X86RegisterWriteRspReleaseByteLoop.temps le slot lane old next) value stack base) binding slot old next := by
+      (X86RegisterWriteRspReleaseByteLoop.temps le slot lane old next) value stack base) binding stack base slot old next := by
   constructor <;> simp +decide [X86RegisterWriteRspReleaseByteCall.temps, X86RegisterWriteRspReleaseByteLoop.temps,
-    CC.PTree.gso, core.binding, core.index, core.offset, core.old, core.next]
+    CC.PTree.gso, core.releaseMem, core.binding, core.index, core.offset, core.old, core.next]
 
 /-- The skip decisions and the actual lane assignment preserve Core. -/
-theorem core_control (le : CC.TempEnv) (binding : CC.Block) (slot : Fin 6) (lane : Fin 8)
-    (old next : BitVec 64) (value : BitVec 32) (core : Core le binding slot old next) :
+theorem core_control (le : CC.TempEnv) (binding stack : CC.Block) (base : CC.Integers.Ptrofs) (slot : Fin 6) (lane : Fin 8)
+    (old next : BitVec 64) (value : BitVec 32) (core : Core le binding stack base slot old next) :
     Core ((X86RegisterWriteRspReleaseByteLoop.temps le slot lane old next).set
-      X86_program_profile_bpf.___x86_release_lane__5 (.Vint value)) binding slot old next := by
+      X86_program_profile_bpf.___x86_release_lane__5 (.Vint value)) binding stack base slot old next := by
   constructor <;> simp +decide [X86RegisterWriteRspReleaseByteLoop.temps, CC.PTree.gso,
-    core.binding, core.index, core.offset, core.old, core.next]
+    core.releaseMem, core.binding, core.index, core.offset, core.old, core.next]
 
 /-- The real lane assignment alone preserves all original Core observations. -/
-theorem core_lane (le : CC.TempEnv) (binding : CC.Block) (slot : Fin 6) (old next : BitVec 64)
-    (value : BitVec 32) (core : Core le binding slot old next) :
-    Core (le.set X86_program_profile_bpf.___x86_release_lane__5 (.Vint value)) binding slot old next := by
-  constructor <;> simp +decide [CC.PTree.gso, core.binding, core.index, core.offset, core.old, core.next]
+theorem core_lane (le : CC.TempEnv) (binding stack : CC.Block) (base : CC.Integers.Ptrofs) (slot : Fin 6) (old next : BitVec 64)
+    (value : BitVec 32) (core : Core le binding stack base slot old next) :
+    Core (le.set X86_program_profile_bpf.___x86_release_lane__5 (.Vint value)) binding stack base slot old next := by
+  constructor <;> simp +decide [CC.PTree.gso, core.releaseMem, core.binding, core.index, core.offset, core.old, core.next]
 
 /-- Original whole-word selection and provider-return temps preserve Core. -/
 theorem core_word (le : CC.TempEnv) (binding stack : CC.Block) (base : CC.Integers.Ptrofs)
-    (slot : Fin 6) (old next value : BitVec 64) (core : Core le binding slot old next) :
+    (slot : Fin 6) (old next value : BitVec 64) (core : Core le binding stack base slot old next) :
     Core (X86RegisterWriteRspReleaseWord.temps
-      (X86RegisterWriteRspReleaseSelect.temps le slot old next) value stack base) binding slot old next := by
+      (X86RegisterWriteRspReleaseSelect.temps le slot old next) value stack base) binding stack base slot old next := by
   constructor <;> simp +decide [X86RegisterWriteRspReleaseWord.temps, X86RegisterWriteRspReleaseSelect.temps,
-    CC.PTree.gso, core.binding, core.index, core.offset, core.old, core.next]
+    CC.PTree.gso, core.releaseMem, core.binding, core.index, core.offset, core.old, core.next]
 
 end KProgFormal.ClightRefinement.X86ReleaseProvider

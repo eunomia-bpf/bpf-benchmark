@@ -106,8 +106,8 @@ theorem enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     List.nil_append, true_and, ite_true]
   all_goals rfl
 
-noncomputable def wrapperTemps (le : CC.TempEnv) (stack : CC.Block) (old next : BitVec 64) : CC.TempEnv :=
-  (((le.set X86_program_profile_bpf.___x86_release_mem__5 (.Vptr stack 0)).set
+noncomputable def wrapperTemps (le : CC.TempEnv) (stack : CC.Block) (old next : BitVec 64) (base : CC.Integers.Ptrofs := 0) : CC.TempEnv :=
+  (((le.set X86_program_profile_bpf.___x86_release_mem__5 (.Vptr stack base)).set
     X86_program_profile_bpf.___x86_release_old__5 (.Vlong old)).set
     X86_program_profile_bpf.___x86_release_new__5 (.Vlong next))
 
@@ -117,16 +117,16 @@ noncomputable def wrapperContinuation (k : CC.Cont) : CC.Cont :=
 /-- The actual wrapper reads the header and selects the inner release loop. -/
 theorem select_inner (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
-    (memory : CC.Mem) (bindingBlock stack : CC.Block) (old next : BitVec 64)
+    (memory : CC.Mem) (bindingBlock stack : CC.Block) (old next : BitVec 64) (base : CC.Integers.Ptrofs := 0)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack 0))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack base))
     (fromRead : le.get X86_program_profile_bpf.___x86_release_from__5 = some (.Vlong old))
     (toRead : le.get X86_program_profile_bpf.___x86_release_to__5 = some (.Vlong next))
     (increasing : CC.Integers.Int64.cmp .Cgt next old = true) :
     InternalRun ge 12
       (.State function X86RegisterWriteRspRelease.increasing k e le memory)
       (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_122
-        (wrapperContinuation k) e (wrapperTemps le stack old next) memory) := by
+        (wrapperContinuation k) e (wrapperTemps le stack old next base) memory) := by
   have comparison : CC.Cop.semBinaryOperation ge.genv_cenv .Ogt (.Vlong next) CC.tlong
       (.Vlong old) CC.tlong memory = some (.Vint (1#32)) := by
     change some (CC.Val.ofBool (CC.Integers.Int64.cmp .Cgt next old)) = _
@@ -150,31 +150,31 @@ theorem select_inner (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
 /-- Header read, wrapper assignments and inner initialization compose in twenty-two steps. -/
 theorem from_header (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
-    (memory : CC.Mem) (bindingBlock stack : CC.Block) (old next : BitVec 64)
+    (memory : CC.Mem) (bindingBlock stack : CC.Block) (old next : BitVec 64) (base : CC.Integers.Ptrofs := 0)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack 0))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack base))
     (fromRead : le.get X86_program_profile_bpf.___x86_release_from__5 = some (.Vlong old))
     (toRead : le.get X86_program_profile_bpf.___x86_release_to__5 = some (.Vlong next))
     (increasing : CC.Integers.Int64.cmp .Cgt next old = true) :
     InternalRun ge 22
       (.State function X86RegisterWriteRspRelease.increasing k e le memory)
       (.State function iteration (loopContinuation (wrapperContinuation k)) e
-        (temps (wrapperTemps le stack old next)) memory) := by
-  exact (select_inner ge layout function e le k memory bindingBlock stack old next
+        (temps (wrapperTemps le stack old next base)) memory) := by
+  exact (select_inner ge layout function e le k memory bindingBlock stack old next base
     binding header fromRead toRead increasing).trans
-    (enter ge function e (wrapperTemps le stack old next) (wrapperContinuation k) memory)
+    (enter ge function e (wrapperTemps le stack old next base) (wrapperContinuation k) memory)
 
 /-- The original table frontier and constructed stack-header observation reach
     the same inner release decision with the wrapper's actual temporaries. -/
 theorem from_table_with_header (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
     (memory : CC.Mem) (bindingBlock cellsBlock stack : CC.Block) (cellsOffset : CC.Integers.Ptrofs)
-    (old next : BitVec 64)
+    (old next : BitVec 64) (base : CC.Integers.Ptrofs := 0)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
     (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))
     (oldSp : le.get X86_program_profile_bpf.___x86_write_old_sp__5 = some (.Vlong old))
     (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack 0))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack base))
     (newSp : CC.Mem.load CC.Mptr memory cellsBlock
       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong next))
     (increasing : CC.Integers.Int64.cmp .Cgt next old = true) :
@@ -183,7 +183,7 @@ theorem from_table_with_header (ge : CC.CGenv) (layout : X86RegisterReadValue.La
       (.State function iteration
         (loopContinuation (wrapperContinuation (X86RegisterWriteRspRelease.releaseContinuation k))) e
         (temps (wrapperTemps (X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next)
-          stack old next)) memory) := by
+          stack old next base)) memory) := by
   let ready := X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next
   have bound : ready.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0) := by
     simp +decide [ready, X86RegisterWriteRspRelease.temps, CC.PTree.gss, CC.PTree.gso, binding]
@@ -194,6 +194,6 @@ theorem from_table_with_header (ge : CC.CGenv) (layout : X86RegisterReadValue.La
   exact (X86RegisterWriteRspRelease.increasing_enter ge layout function e le k memory
     bindingBlock cellsBlock cellsOffset old next binding destination oldSp cells newSp increasing).trans
     (from_header ge layout function e ready (X86RegisterWriteRspRelease.releaseContinuation k)
-      memory bindingBlock stack old next bound header fromRead toRead increasing)
+      memory bindingBlock stack old next base bound header fromRead toRead increasing)
 
 end KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseShape

@@ -82,6 +82,7 @@ theorem selected (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (released : X86RegisterWriteRspReleaseByteLoop.released slot lane old next = true)
     (provider : CC.externalCall inputEF (CC.Genv.toSenv ge.genv_genv)
       [.Vint (6#32)] before trace (.Vlong value) supplied)
+    (releaseMem : le.get X86_program_profile_bpf.___x86_release_mem__5 = some (.Vptr stack base))
     (header : CC.Mem.load CC.Mptr supplied binding 8 = some (.Vptr stack base))
     (writable : CC.Mem.validAccess supplied .Mint8unsigned stack
       (CC.Integers.Ptrofs.unsigned (address base slot lane)) .Writable = true)
@@ -103,7 +104,7 @@ theorem selected (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   obtain ⟨after, run, stored, readback, access, frontier, frame, bytes⟩ :=
     X86RegisterWriteRspReleaseByteCall.selected ge layout stackLayout function e le k before supplied binding stack input base
       slot lane old next value trace symbol global notLocal bindingRead indexRead laneRead offsetRead oldRead nextRead
-      released provider header writable
+      released provider releaseMem header writable
   refine ⟨after, run, stored, readback, access, frontier, frame, bytes, ?_⟩
   intro readSlot readLane above
   have different := released_distinct_address base slot lane readSlot readLane old next released above

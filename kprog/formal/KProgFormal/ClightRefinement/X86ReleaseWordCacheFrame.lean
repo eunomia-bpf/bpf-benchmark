@@ -93,6 +93,7 @@ theorem selected (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (whole : X86RegisterWriteRspReleaseSelect.whole slot old next = true)
     (provider : CC.externalCall inputEF (CC.Genv.toSenv ge.genv_genv)
       [.Vint (6#32)] before trace (.Vlong value) supplied)
+    (releaseMem : le.get X86_program_profile_bpf.___x86_release_mem__5 = some (.Vptr stack base))
     (header : CC.Mem.load CC.Mptr supplied binding 8 = some (.Vptr stack base))
     (writable : CC.Mem.validAccess supplied .Mint64 stack
       (CC.Integers.Ptrofs.unsigned (address base slot)) .Writable = true)
@@ -111,7 +112,7 @@ theorem selected (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   obtain ⟨after, run, stored, readback, access, frontier, frame⟩ :=
     X86RegisterWriteRspReleaseWord.selected ge layout stackLayout function e le k before supplied binding stack input base
       slot old next value trace symbol global notLocal bindingRead indexRead offsetRead oldRead nextRead whole
-      provider header writable
+      provider releaseMem header writable
   exact ⟨after, run, stored, readback, access, frontier, frame,
     store_frame base stack slot old next value before supplied after whole stored providerFrame⟩
 

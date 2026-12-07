@@ -19,9 +19,64 @@
         "selected"
       ],
       "change": "Keep only t114 in the returned temporary update. The direct release_mem byte store returns in 3 transitions; returned/execute/selected take the established release_mem temporary observation. Provider, memory and frame premises are preserved."
+    },
+    {
+      "modules": [
+        "X86RegisterWriteRspReleaseShape",
+        "X86RegisterWriteRspReleaseLoop",
+        "X86RegisterWriteRspReleaseSelect"
+      ],
+      "declarations": [
+        "wrapperTemps",
+        "select_inner",
+        "from_header",
+        "from_table_with_header",
+        "enter",
+        "from_table"
+      ],
+      "change": "Generalize the wrapper temporary and header observation to the existing cache base (default 0). Keep each exported transition count and continuation."
+    },
+    {
+      "module": "X86ReleaseProvider",
+      "declarations": [
+        "Core",
+        "core_initialized",
+        "core_byte",
+        "core_control",
+        "core_lane",
+        "core_word"
+      ],
+      "change": "Core takes stack and base and records releaseMem. core_initialized proves it from actual wrapper assignments; all byte/word/control updates preserve it. Import the byte-call prerequisite directly."
+    },
+    {
+      "modules": [
+        "X86ReleaseByteComplete",
+        "X86ReleaseByteCompleteFrame"
+      ],
+      "declarations": [
+        "lane_run",
+        "lanes",
+        "execute"
+      ],
+      "change": "Carry stack/base and releaseMem through the internal Core invariant and byte provider call. Execute starts at Select.byteArm."
+    },
+    {
+      "modules": [
+        "X86ReleaseByteCacheFrame",
+        "X86ReleaseWordCacheFrame"
+      ],
+      "declarations": [
+        "selected"
+      ],
+      "change": "The local source-call compositions explicitly pass the releaseMem observation to the direct store theorem."
+    },
+    {
+      "module": "X86ReleaseOuterComplete",
+      "change": "Import CallFrameComplete directly after Provider narrows its prerequisite. All theorem statements remain unchanged."
     }
   ],
   "production_changes": 0,
   "new_axioms": 0,
-  "unfinished_proofs": 0
+  "unfinished_proofs": 0,
+  "remaining": "Advance still describes the previous loop/frame shape; OuterComplete and OuterCacheFrame caller migration follows its corrected exported continuation."
 }

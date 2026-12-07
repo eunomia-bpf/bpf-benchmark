@@ -21,13 +21,13 @@ private theorem iteration (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout 
     (global : CC.Genv.findFunctPtr ge.genv_genv input = some X86RegisterWriteRspReleaseWord.inputFunction)
     (notLocal : e.get X86_program_profile_bpf._native_lab_entry_input = none)
     (separate : binding ≠ stack) (available : PreservingInputs ge binding stack base next)
-    (view : View memory binding stack base) (core : Core le binding slot old next) (atLane : AtLane le lane.val) :
+    (view : View memory binding stack base) (core : Core le binding stack base slot old next) (atLane : AtLane le lane.val) :
     ∃ trace after finalTemps, CC.Star (CC.Step2 ge)
       (.State function X86RegisterWriteRspReleaseByteLoop.body
         (X86RegisterWriteRspReleaseByteLoop.loopContinuation k) e le memory) trace
       (.State function X86RegisterWriteRspReleaseByteLoop.body
         (X86RegisterWriteRspReleaseByteLoop.loopContinuation k) e finalTemps after) ∧
-    View after binding stack base ∧ Core finalTemps binding slot old next ∧ AtLane finalTemps (lane.val + 1) ∧
+    View after binding stack base ∧ Core finalTemps binding stack base slot old next ∧ AtLane finalTemps (lane.val + 1) ∧
     after.access = memory.access ∧ after.nextblock = memory.nextblock ∧ Frame stack memory after ∧ AboveFrame stack base next memory after := by
   have laneRead : le.get X86_program_profile_bpf.___x86_release_lane__5 =
       some (.Vint (X86RegisterWriteRspReleaseByteLoop.laneArg lane)) := atLane
@@ -37,7 +37,7 @@ private theorem iteration (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout 
     refine ⟨[], memory, ready,
       (X86RegisterWriteRspReleaseByteCall.skipped ge function e le k memory slot lane old next
         laneRead core.index core.offset core.old core.next decision).sound,
-      view, X86ReleaseProvider.core_control le binding slot lane old next _ core, ?_, rfl, rfl, ?_, ?_⟩
+      view, X86ReleaseProvider.core_control le binding stack base slot lane old next _ core, ?_, rfl, rfl, ?_, ?_⟩
     · exact CC.PTree.gss _ _ _
     · intro chunk block offset different
       rfl
@@ -48,7 +48,7 @@ private theorem iteration (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout 
     obtain ⟨after, selectedRun, stored, readback, access, frontier, frame, bytes, aboveFrame⟩ :=
       X86ReleaseByteCacheFrame.selected ge layout stackLayout function e le k memory outcome.supplied
         binding stack input base slot lane old next outcome.value outcome.trace symbol global notLocal
-        core.binding core.index laneRead core.offset core.old core.next decision outcome.call suppliedView.header
+        core.binding core.index laneRead core.offset core.old core.next decision outcome.call core.releaseMem suppliedView.header
         (suppliedView.bytes slot lane) outcomeFrame
     let ready := X86RegisterWriteRspReleaseByteCall.temps
       (X86RegisterWriteRspReleaseByteLoop.temps le slot lane old next) outcome.value stack base
@@ -66,7 +66,7 @@ private theorem iteration (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout 
     refine ⟨outcome.trace, after,
       ready.set X86_program_profile_bpf.___x86_release_lane__5 (.Vint (BitVec.ofNat 32 (lane.val + 1))),
       ?_, X86ReleaseProvider.view_transport binding stack base memory after view separate sameAccess entireFrame,
-      X86ReleaseProvider.core_lane ready binding slot old next _ coreReady,
+      X86ReleaseProvider.core_lane ready binding stack base slot old next _ coreReady,
       CC.PTree.gss _ _ _, sameAccess, sameFrontier, entireFrame, aboveFrame⟩
     simpa only [CC.E0, CC.Eapp, List.append_nil] using star_trans selectedRun advance.sound
 
@@ -80,12 +80,12 @@ private theorem lanes (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (separate : binding ≠ stack) (available : PreservingInputs ge binding stack base next)
     (fuel : Nat) (start : Nat) (le : CC.TempEnv) (memory : CC.Mem)
     (remaining : start + fuel = 8) (view : View memory binding stack base)
-    (core : Core le binding slot old next) (atLane : AtLane le start) :
+    (core : Core le binding stack base slot old next) (atLane : AtLane le start) :
     ∃ trace after finalTemps, CC.Star (CC.Step2 ge)
       (.State function X86RegisterWriteRspReleaseByteLoop.body
         (X86RegisterWriteRspReleaseByteLoop.loopContinuation k) e le memory) trace
       (.State function .Sskip k e finalTemps after) ∧
-    View after binding stack base ∧ Core finalTemps binding slot old next ∧ AtLane finalTemps 8 ∧
+    View after binding stack base ∧ Core finalTemps binding stack base slot old next ∧ AtLane finalTemps 8 ∧
     after.access = memory.access ∧ after.nextblock = memory.nextblock ∧ Frame stack memory after ∧ AboveFrame stack base next memory after := by
   induction fuel generalizing start le memory with
   | zero =>
@@ -128,14 +128,14 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (global : CC.Genv.findFunctPtr ge.genv_genv input = some X86RegisterWriteRspReleaseWord.inputFunction)
     (notLocal : e.get X86_program_profile_bpf._native_lab_entry_input = none)
     (separate : binding ≠ stack) (available : PreservingInputs ge binding stack base next)
-    (view : View memory binding stack base) (core : Core le binding slot old next) :
+    (view : View memory binding stack base) (core : Core le binding stack base slot old next) :
     ∃ trace after finalTemps, CC.Star (CC.Step2 ge)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115 k e le memory) trace
+      (.State function X86RegisterWriteRspReleaseSelect.byteArm k e le memory) trace
       (.State function .Sskip k e finalTemps after) ∧
-    View after binding stack base ∧ Core finalTemps binding slot old next ∧ AtLane finalTemps 8 ∧
+    View after binding stack base ∧ Core finalTemps binding stack base slot old next ∧ AtLane finalTemps 8 ∧
     after.access = memory.access ∧ after.nextblock = memory.nextblock ∧ Frame stack memory after ∧ AboveFrame stack base next memory after := by
   let ready := le.set X86_program_profile_bpf.___x86_release_lane__5 (.Vint (0#32))
-  have readyCore := X86ReleaseProvider.core_lane le binding slot old next (0#32) core
+  have readyCore := X86ReleaseProvider.core_lane le binding stack base slot old next (0#32) core
   have readyLane : AtLane ready 0 := CC.PTree.gss _ _ _
   obtain ⟨trace, after, finalTemps, run, finalView, finalCore, finalLane, access, frontier, frame, aboveFrame⟩ :=
     lanes ge layout stackLayout function e k binding stack input base slot old next symbol global notLocal separate

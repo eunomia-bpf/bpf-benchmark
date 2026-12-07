@@ -106,12 +106,12 @@ input is derived from the same original execution, not assumed afterward. -/
 theorem from_table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
     (memory : CC.Mem) (bindingBlock cellsBlock stack : CC.Block) (cellsOffset : CC.Integers.Ptrofs)
-    (old next : BitVec 64)
+    (old next : BitVec 64) (base : CC.Integers.Ptrofs := 0)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
     (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))
     (oldSp : le.get X86_program_profile_bpf.___x86_write_old_sp__5 = some (.Vlong old))
     (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))
-    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack 0))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack base))
     (newSp : CC.Mem.load CC.Mptr memory cellsBlock
       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong next))
     (increasingOffset : CC.Integers.Int64.cmp .Cgt next old = true) :
@@ -122,10 +122,10 @@ theorem from_table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
           (X86RegisterWriteRspReleaseLoop.wrapperContinuation (X86RegisterWriteRspRelease.releaseContinuation k))) e
         (temps (X86RegisterWriteRspReleaseLoop.temps
           (X86RegisterWriteRspReleaseLoop.wrapperTemps
-            (X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next) stack old next)) (0 : Fin 6) old next) memory) := by
+            (X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next) stack old next base)) (0 : Fin 6) old next) memory) := by
   let ready := X86RegisterWriteRspReleaseLoop.temps
     (X86RegisterWriteRspReleaseLoop.wrapperTemps
-      (X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next) stack old next)
+      (X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next) stack old next base)
   have readyIndex : ready.get X86_program_profile_bpf.___x86_release_i__5 = some (.Vint (index (0 : Fin 6))) := by
     simp +decide [ready, X86RegisterWriteRspReleaseLoop.temps, index, CC.PTree.gss, CC.PTree.gso]
   have readyOffset : ready.get X86_program_profile_bpf.___x86_release_off__5 = some (.Vlong (offset (0 : Fin 6))) := by
@@ -138,7 +138,7 @@ theorem from_table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     simp +decide [ready, X86RegisterWriteRspReleaseLoop.temps, X86RegisterWriteRspRelease.temps, X86RegisterWriteRspReleaseLoop.wrapperTemps,
       CC.PTree.gss, CC.PTree.gso]
   exact (X86RegisterWriteRspReleaseLoop.from_table ge layout function e le k memory bindingBlock cellsBlock stack
-    cellsOffset old next binding destination oldSp cells header newSp increasingOffset).trans
+    cellsOffset old next base binding destination oldSp cells header newSp increasingOffset).trans
     (choose ge function e ready
       (X86RegisterWriteRspReleaseLoop.loopContinuation
           (X86RegisterWriteRspReleaseLoop.wrapperContinuation (X86RegisterWriteRspRelease.releaseContinuation k)))
