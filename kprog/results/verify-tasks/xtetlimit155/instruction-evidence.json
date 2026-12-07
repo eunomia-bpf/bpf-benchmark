@@ -1,0 +1,47 @@
+{
+  "previous_commit": "ee04bcff357233f396dab8ebcb0ef1bc785db1bf",
+  "previous": {
+    "first_refusal_B": 12339,
+    "P": "0xce4",
+    "processed": 7462611,
+    "frame_bytes": 488
+  },
+  "predecessor_commit": "a1e1e6c7a266ebe9673a24048f8d05b154865261",
+  "predecessor": {
+    "first_refusal_B": 12528,
+    "P": "0xce4",
+    "processed": 11508992,
+    "frame_bytes": 496
+  },
+  "count_reload": {
+    "B": 10699,
+    "P": "0xb3d",
+    "native_cell": "[rsp+0x78]",
+    "map_offset": 120,
+    "interval": "uint32 [0,0xffffffff]"
+  },
+  "disjoint_write": {
+    "P": "0x62f",
+    "native_cell": "[rsp+0x7c]",
+    "width": 1,
+    "B_clear_tag": 2276,
+    "B_clear_value": 2278,
+    "before_tag_word": "0xc699969900000660",
+    "after_tag_word": "0x0699969900000660"
+  },
+  "earlier_external_reload": {
+    "B": 2241,
+    "P": "0x624",
+    "map": "process_call_heap",
+    "offset": 25616,
+    "interval": "uint32 [0,0xffffffff]",
+    "preceding_initialization": {
+      "P": "0x45b",
+      "B": 941,
+      "value": 4096
+    }
+  },
+  "candidate_commit": "48db5d7fa7",
+  "candidate_change": "Invalidate narrow cached prefixes only for byte-overlapping writes. Other bytes in the same native word retain the cached prefix.",
+  "native_accesses": "unchanged"
+}

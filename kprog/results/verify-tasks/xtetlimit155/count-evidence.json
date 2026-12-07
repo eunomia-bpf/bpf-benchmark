@@ -1,0 +1,254 @@
+[
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10694:\t18 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00\tr3 = 0x0 ll",
+    "state": "10694: (18) r3 = 0xffff8c7104c73d30   ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=280)"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10696:\t07 03 00 00 18 01 00 00\tr3 += 0x118",
+    "state": "10696: (07) r3 += 280                 ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=280)"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10697:\tb7 04 00 00 60 ff ff ff\tr4 = -0xa0",
+    "state": "10697: (b7) r4 = -160                 ; R4=-160"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10698:\t0f 43 00 00 00 00 00 00\tr3 += r4",
+    "state": "10698: (0f) r3 += r4                  ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=280,off=120) R4=-160"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10699:\t61 33 00 00 00 00 00 00\tr3 = *(u32 *)(r3 + 0x0)",
+    "state": "10699: (61) r3 = *(u32 *)(r3 +0)      ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10700:\t18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 f0\tr4 = -0x1000000000000000 ll",
+    "state": "10700: (18) r4 = 0xf000000000000000   ; R4=0xf000000000000000"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10702:\t79 a5 f0 ff 00 00 00 00\tr5 = *(u64 *)(r10 - 0x10)",
+    "state": "10702: (79) r5 = *(u64 *)(r10 -16)    ; R5=0x690069900000660 R10=fp0 fp-16=0x690069900000660"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10703:\t5f 45 00 00 00 00 00 00\tr5 &= r4",
+    "state": "10703: (5f) r5 &= r4                  ; R4=0xf000000000000000 R5=0"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10704:\tb7 06 00 00 00 00 00 00\tr6 = 0x0",
+    "state": "10704: (b7) r6 = 0                    ; R6=0"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10705:\t18 00 00 00 00 00 00 00 00 00 00 00 00 00 00 90\tr0 = -0x7000000000000000 ll",
+    "state": "10705: (18) r0 = 0x9000000000000000   ; R0=0x9000000000000000"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10707:\t5d 05 04 00 00 00 00 00\tif r5 != r0 goto +0x4 <LBB0_2460>",
+    "state": "10707: (5d) if r5 != r0 goto pc+4     ; R0=0x9000000000000000 R5=0"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10712:\t79 a5 f0 ff 00 00 00 00\tr5 = *(u64 *)(r10 - 0x10)",
+    "state": "10712: (79) r5 = *(u64 *)(r10 -16)    ; R5=0x690069900000660 R10=fp0 fp-16=0x690069900000660"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10713:\t5f 45 00 00 00 00 00 00\tr5 &= r4",
+    "state": "10713: (5f) r5 &= r4                  ; R4=0xf000000000000000 R5=0"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10714:\t18 04 00 00 00 00 00 00 00 00 00 00 00 00 00 c0\tr4 = -0x4000000000000000 ll",
+    "state": "10714: (18) r4 = 0xc000000000000000   ; R4=0xc000000000000000"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10716:\t5d 45 02 00 00 00 00 00\tif r5 != r4 goto +0x2 <LBB0_2462>",
+    "state": "10716: (5d) if r5 != r4 goto pc+2     ; R4=0xc000000000000000 R5=0"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10719:\tbf 70 00 00 00 00 00 00\tr0 = r7",
+    "state": "10719: (bf) r0 = r7                   ; R0=scalar(id=100) R7=scalar(id=100)"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10720:\tbf 64 00 00 00 00 00 00\tr4 = r6",
+    "state": "10720: (bf) r4 = r6                   ; R4=0 R6=0"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10721:\t26 02 01 00 09 00 00 00\tif w2 > 0x9 goto +0x1 <LBB0_2464>",
+    "state": "10721: (26) if w2 > 0x9 goto pc+1     ; R2=0"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10722:\tbc 34 00 00 00 00 00 00\tw4 = w3",
+    "state": "10722: (bc) w4 = w3                   ; R3=scalar(id=101,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(id=101,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10723:\tbc 44 00 00 00 00 00 00\tw4 = w4",
+    "state": "10723: (bc) w4 = w4                   ; R4=scalar(id=101,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10724:\t79 a3 38 fe 00 00 00 00\tr3 = *(u64 *)(r10 - 0x1c8)",
+    "state": "10724: (79) r3 = *(u64 *)(r10 -456)   ; R3=map_value(map=process_call_he,ks=4,vs=25632,off=25616) R10=fp0 fp-456=map_value(map=process_call_he,ks=4,vs=25632,off=25616)"
+  },
+  {
+    "P": "0xb3d",
+    "line": 5836,
+    "B": "10725:\t63 43 00 00 00 00 00 00\t*(u32 *)(r3 + 0x0) = r4",
+    "state": "10725: (63) *(u32 *)(r3 +0) = r4      ; R3=map_value(map=process_call_he,ks=4,vs=25632,off=25616) R4=scalar(id=101,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+  },
+  {
+    "P": "0xb53",
+    "line": 5869,
+    "B": "10731:\tc6 04 06 00 01 00 00 00\tif w4 s< 0x1 goto +0x6 <LBB0_2466>",
+    "state": "10731: (c6) if w4 s< 0x1 goto pc+6    ; R4=scalar(id=101,smin=umin=smin32=umin32=1,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))"
+  },
+  {
+    "P": "0xb53",
+    "line": 5869,
+    "B": "10732:\tb4 01 00 00 00 10 00 00\tw1 = 0x1000",
+    "state": "10732: (b4) w1 = 4096                 ; R1=4096"
+  },
+  {
+    "P": "0xb5a",
+    "line": 5885,
+    "B": "10733:\t1c 41 00 00 00 00 00 00\tw1 -= w4",
+    "state": "10733: (1c) w1 -= w4                  ; R1=scalar(smin=0,smax=umax=0xffffffff,smin32=0x80001001,smax32=4095,var_off=(0x0; 0xffffffff)) R4=scalar(id=101,smin=umin=smin32=umin32=1,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))"
+  },
+  {
+    "P": "0xb5a",
+    "line": 5885,
+    "B": "10734:\tbc 11 00 00 00 00 00 00\tw1 = w1",
+    "state": "10734: (bc) w1 = w1                   ; R1=scalar(id=102,smin=0,smax=umax=0xffffffff,smin32=0x80001001,smax32=4095,var_off=(0x0; 0xffffffff))"
+  },
+  {
+    "P": "0xb5a",
+    "line": 5885,
+    "B": "10735:\t63 13 00 00 00 00 00 00\t*(u32 *)(r3 + 0x0) = r1",
+    "state": "10735: (63) *(u32 *)(r3 +0) = r1      ; R1=scalar(id=102,smin=0,smax=umax=0xffffffff,smin32=0x80001001,smax32=4095,var_off=(0x0; 0xffffffff)) R3=map_value(map=process_call_he,ks=4,vs=25632,off=25616)"
+  },
+  {
+    "P": "0xb64",
+    "line": 5901,
+    "B": "10736:\tbc 11 00 00 00 00 00 00\tw1 = w1",
+    "state": "10736: (bc) w1 = w1                   ; R1=scalar(id=102,smin=0,smax=umax=0xffffffff,smin32=0x80001001,smax32=4095,var_off=(0x0; 0xffffffff))"
+  },
+  {
+    "P": "0xb64",
+    "line": 5901,
+    "B": "10737:\tbf 14 00 00 00 00 00 00\tr4 = r1",
+    "state": "10737: (bf) r4 = r1                   ; R1=scalar(id=102,smin=0,smax=umax=0xffffffff,smin32=0x80001001,smax32=4095,var_off=(0x0; 0xffffffff)) R4=scalar(id=102,smin=0,smax=umax=0xffffffff,smin32=0x80001001,smax32=4095,var_off=(0x0; 0xffffffff))"
+  },
+  {
+    "P": "0xcd3",
+    "line": 6688,
+    "B": "12466:\t65 01 ad 01 ff ff ff ff\tif r1 s> -0x1 goto +0x1ad <LBB0_4567>",
+    "state": "12466: (65) if r1 s> 0xffffffff goto pc+429   ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=0,smax=umax=umax32=0xffffff80,var_off=(0x0; 0xffffffff))"
+  },
+  {
+    "P": "0xcd3",
+    "line": 6688,
+    "B": "12467:\t7b 9a b8 fe 00 00 00 00\t*(u64 *)(r10 - 0x148) = r9",
+    "state": "12467: (7b) *(u64 *)(r10 -328) = r9   ; R9=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-328=map_value(map=process_call_he,ks=4,vs=25632,off=25232)"
+  },
+  {
+    "P": "0xcd3",
+    "line": 6688,
+    "B": "12468:\tb7 09 00 00 00 00 00 00\tr9 = 0x0",
+    "state": "12468: (b7) r9 = 0                    ; R9=0"
+  },
+  {
+    "P": "0xcd3",
+    "line": 6688,
+    "B": "12469:\t7b 4a 50 fe 00 00 00 00\t*(u64 *)(r10 - 0x1b0) = r4",
+    "state": "12469: (7b) *(u64 *)(r10 -432) = r4   ; R4=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=0,smax=umax=umax32=0xffffff80,var_off=(0x0; 0xffffffff)) R10=fp0 fp-432=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=0,smax=umax=umax32=0xffffff80,var_off=(0x0; 0xffffffff))"
+  },
+  {
+    "P": "0xce4",
+    "line": 6747,
+    "B": "12502:\t56 08 0a 00 00 00 00 00\tif w8 != 0x0 goto +0xa <LBB0_4429>",
+    "state": "12502: (56) if w8 != 0x0 goto pc+10   ; R8=6"
+  },
+  {
+    "P": "0xce4",
+    "line": 6747,
+    "B": "12513:\tb4 01 00 00 00 00 00 00\tw1 = 0x0",
+    "state": "12513: (b4) w1 = 0                    ; R1=0"
+  },
+  {
+    "P": "0xce4",
+    "line": 6747,
+    "B": "12514:\t16 08 64 01 00 00 00 00\tif w8 == 0x0 goto +0x164 <LBB0_4554>",
+    "state": "12514: (16) if w8 == 0x0 goto pc+356          ; R8=6"
+  },
+  {
+    "P": "0xce4",
+    "line": 6747,
+    "B": "12515:\tbc 72 00 00 00 00 00 00\tw2 = w7",
+    "state": "12515: (bc) w2 = w7                   ; R2=6 R7=6"
+  },
+  {
+    "P": "0xce4",
+    "line": 6747,
+    "B": "12516:\t54 02 00 00 ff 00 00 00\tw2 &= 0xff",
+    "state": "12516: (54) w2 &= 255                 ; R2=6"
+  },
+  {
+    "P": "0xce4",
+    "line": 6748,
+    "B": "12517:\t56 02 03 00 04 00 00 00\tif w2 != 0x4 goto +0x3 <LBB0_4432>",
+    "state": "12517: (56) if w2 != 0x4 goto pc+3    ; R2=6"
+  },
+  {
+    "P": "0xce4",
+    "line": 6748,
+    "B": "12521:\t0f 04 00 00 00 00 00 00\tr4 += r0",
+    "state": "12521: (0f) r4 += r0                  ; R0=0 R4=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=0,smax=umax=umax32=0xffffff80,var_off=(0x0; 0xffffffff))"
+  },
+  {
+    "P": "0xce4",
+    "line": 6748,
+    "B": "12522:\t56 02 05 00 01 00 00 00\tif w2 != 0x1 goto +0x5 <LBB0_4434>",
+    "state": "12522: (56) if w2 != 0x1 goto pc+5    ; R2=6"
+  },
+  {
+    "P": "0xce4",
+    "line": 6748,
+    "B": "12528:\t79 42 00 00 00 00 00 00\tr2 = *(u64 *)(r4 + 0x0)",
+    "state": "12528: (79) r2 = *(u64 *)(r4 +0)"
+  }
+]

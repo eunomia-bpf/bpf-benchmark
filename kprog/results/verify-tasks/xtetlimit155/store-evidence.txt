@@ -1,0 +1,22 @@
+0x62b 2245: (79) r3 = *(u64 *)(r10 -16)     ; R3=0x699969900000660 R10=fp0 fp-16=0x699969900000660
+0x62b 2246: (5f) r3 &= r2                   ; R2=0xfffffffffffffff R3=0x699969900000660
+0x62b 2247: (7b) *(u64 *)(r10 -16) = r3     ; R3=0x699969900000660 R10=fp0 fp-16=0x699969900000660
+0x62b 2248: (63) *(u32 *)(r1 +120) = r0     ; R0=scalar(id=78,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R1=map_value(map=.bss.kprog_stac,ks=4,vs=280)
+0x62b 2249: (7a) *(u64 *)(r10 -152) = 0     ; R10=fp0 fp-152=0
+0x62b 2250: (7b) *(u64 *)(r10 -152) = r0    ; R0=scalar(id=78,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-152=scalar(id=78,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+0x62b 2251: (79) r3 = *(u64 *)(r10 -16)     ; R3=0x699969900000660 R10=fp0 fp-16=0x699969900000660
+0x62b 2252: (5f) r3 &= r2                   ; R2=0xfffffffffffffff R3=0x699969900000660
+0x62b 2253: (18) r4 = 0xc000000000000000    ; R4=0xc000000000000000
+0x62b 2255: (4f) r3 |= r4                   ; R3=0xc699969900000660 R4=0xc000000000000000
+0x62b 2256: (7b) *(u64 *)(r10 -16) = r3     ; R3=0xc699969900000660 R10=fp0 fp-16=0xc699969900000660
+0x62b 2257: (b7) r3 = 0                     ; R3=0
+0x62b 2258: (b4) w5 = 1                     ; R5=1
+0x62b 2259: (b4) w4 = 1                     ; R4=1
+0x62f 2260: (56) if w5 != 0x0 goto pc+13    ; R5=1
+0x62f 2274: (79) r5 = *(u64 *)(r10 -16)     ; R5=0xc699969900000660 R10=fp0 fp-16=0xc699969900000660
+0x62f 2275: (5f) r5 &= r2                   ; R2=0xfffffffffffffff R5=0x699969900000660
+0x62f 2276: (7b) *(u64 *)(r10 -16) = r5     ; R5=0x699969900000660 R10=fp0 fp-16=0x699969900000660
+0x62f 2277: (72) *(u8 *)(r1 +124) = 0       ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=280)
+0x62f 2278: (7a) *(u64 *)(r10 -152) = 0     ; R10=fp0 fp-152=0
+0x62f 2279: (56) if w4 != 0x0 goto pc+9     ; R4=1
+0x62f 2289: (61) r4 = *(u32 *)(r10 -400)    ; R4=0 R10=fp0 fp-400=mmmm0
