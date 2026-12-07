@@ -1,0 +1,83 @@
+{
+  "candidate": "9e66a4cac692a4ab0b0e649b8f6f50cee216c06b",
+  "request": "post-13aOPX",
+  "raw_log": "/workspaces/kprog-raw/xtetlimit168/candidate2-load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+  "instructions": [
+    {
+      "B": 4832,
+      "log_line": 1370,
+      "text": "4832: (bc) w1 = w7                    ; R1=scalar(id=66,smin=0,smax=umax=0xffffffff,smin32=0x80001001,smax32=4095,var_off=(0x0; 0xffffffff)) R7=scalar(id=66,smin=0,smax=umax=0xffffffff,smin32=0x80001001,smax32=4095,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 4834,
+      "log_line": 1372,
+      "text": "4834: (bc) w2 = w1                    ; R1=scalar(id=66,smin=0,smax=umax=0xffffffff,smin32=0x80001001,smax32=4095,var_off=(0x0; 0xffffffff)) R2=scalar(id=66,smin=0,smax=umax=0xffffffff,smin32=0x80001001,smax32=4095,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 4835,
+      "log_line": 1373,
+      "text": "4835: (04) w2 += -127                 ; R2=scalar(id=66-127,smin=0,smax=umax=0xffffffff,smin32=0x80000f82,smax32=3968,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 4836,
+      "log_line": 1374,
+      "text": "4836: (bc) w2 = w2                    ; R2=scalar(id=67,smin=0,smax=umax=0xffffffff,smin32=0x80000f82,smax32=3968,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 4837,
+      "log_line": 1375,
+      "text": "4837: (26) if w1 > 0x7e goto pc+1 4839: R0=6 R1=scalar(id=66,smin=umin=umin32=127,smax=umax=0xffffffff,smin32=0x80001001,smax32=4095,var_off=(0x0; 0xffffffff)) R2=scalar(id=67,smin=0,smax=umax=0xffffffff,smin32=0x80000f82,smax32=3968,var_off=(0x0; 0xffffffff)) R3=map_value(map=process_call_he,ks=4,vs=25632,off=25616) R4=0xc0000000 R5=0 R6=6 R7=scalar(id=66,smin=umin=umin32=127,smax=umax=0xffffffff,smin32=0x80001001,smax32=4095,var_off=(0x0; 0xffffffff)) R8=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R9=scalar(smax=-9,umin=0x8000000000000000,umax=0xfffffffffffffff7,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+    },
+    {
+      "B": 4844,
+      "log_line": 1380,
+      "text": "4844: (bc) w1 = w1                    ; R1=127"
+    },
+    {
+      "B": 4845,
+      "log_line": 1381,
+      "text": "4845: (7b) *(u64 *)(r10 -336) = r1    ; R1=127"
+    },
+    {
+      "B": 4846,
+      "log_line": 1382,
+      "text": "4846: (bc) w2 = w2                    ; R2=scalar(id=67,smin=0,smax=umax=0xffffffff,smin32=0x80000f82,smax32=3968,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 4847,
+      "log_line": 1383,
+      "text": "4847: (7b) *(u64 *)(r10 -392) = r2    ; R2=scalar(id=67,smin=0,smax=umax=0xffffffff,smin32=0x80000f82,smax32=3968,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 5970,
+      "log_line": 3186,
+      "text": "5970: (79) r3 = *(u64 *)(r10 -336)    ; R3=127"
+    },
+    {
+      "B": 5971,
+      "log_line": 3187,
+      "text": "5971: (1f) r6 -= r3                   ; R3=127 R6=scalar(id=58664-127,smin=umin=umin32=128,smax=umax=umax32=0xffffff80,smin32=0x80000f82,smax32=3968,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 5975,
+      "log_line": 3190,
+      "text": "5975: (79) r2 = *(u64 *)(r10 -392)    ; R2=scalar(id=58665,smin=0,smax=umax=0xffffffff,smin32=0x80000f82,smax32=3968,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 5976,
+      "log_line": 3191,
+      "text": "5976: (5f) r6 &= r2                   ; R2=scalar(id=58665,smin=0,smax=umax=0xffffffff,smin32=0x80000f82,smax32=3968,var_off=(0x0; 0xffffffff)) R6=scalar(smin=0,smax=umax=umax32=0xffffff80,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 5979,
+      "log_line": 3194,
+      "text": "5979: (0f) r6 += r4                   ; R4=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=0,smax=umax=umax32=0xffffff80,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 12757,
+      "log_line": 3226,
+      "text": "12757: (79) r1 = *(u64 *)(r3 +0)"
+    }
+  ],
+  "finding": "B4847 stores actual R2 with STD; B5975 loads it with LDD and preserves the recorded bounds. The unsigned skip maximum is already 0xffffffff at B4835, before cap branch B4837. No evidence supports assigning a narrower interval only at B5975."
+}

@@ -1,0 +1,52 @@
+     452:	je     dd0 <generic_kprobe_process_filter+0xdd0>
+     458:	mov    r13,rax
+     45b:	mov    DWORD PTR [r14+0x6410],0x1000
+     466:	call   51ab <cwd_read_v61+0x2883>
+     589:	cmp    rax,r15
+     58c:	je     5e3 <generic_kprobe_process_filter+0x5e3>
+     58e:	mov    eax,DWORD PTR [r14+0x6410]
+     595:	lea    r15d,[rax-0xa]
+     58e:	mov    eax,DWORD PTR [r14+0x6410]
+     595:	lea    r15d,[rax-0xa]
+     599:	mov    DWORD PTR [r14+0x6410],r15d
+     5a0:	cmp    eax,0x9
+     61a:	mov    rax,QWORD PTR [rsp+0x8]
+     61f:	mov    QWORD PTR [rsp+0x70],rax
+     624:	mov    eax,DWORD PTR [r14+0x6410]
+     62b:	mov    DWORD PTR [rsp+0x78],eax
+     61f:	mov    QWORD PTR [rsp+0x70],rax
+     624:	mov    eax,DWORD PTR [r14+0x6410]
+     62b:	mov    DWORD PTR [rsp+0x78],eax
+     62f:	mov    BYTE PTR [rsp+0x7c],0x0
+     996:	mov    rbp,QWORD PTR [rsp+0x70]
+     99b:	mov    r12d,DWORD PTR [rsp+0x9c]
+     9a3:	mov    r13d,DWORD PTR [rsp+0x78]
+     9a8:	xor    esi,esi
+     9cc:	mov    edi,r13d
+     9cf:	sub    edi,esi
+     9d1:	mov    DWORD PTR [rsp+0x78],edi
+     9d5:	sub    rbp,rsi
+     afa:	cmp    rbx,rbp
+     afd:	jne    b31 <generic_kprobe_process_filter+0xb31>
+     aff:	mov    DWORD PTR [r14+0x6410],0x0
+     b0a:	mov    DWORD PTR [r14+0x6414],0x0
+     b38:	sete   al
+     b3b:	add    eax,eax
+     b3d:	mov    r15d,DWORD PTR [rsp+0x78]
+     b42:	mov    DWORD PTR [r14+0x6410],r15d
+     b3b:	add    eax,eax
+     b3d:	mov    r15d,DWORD PTR [rsp+0x78]
+     b42:	mov    DWORD PTR [r14+0x6410],r15d
+     b49:	mov    DWORD PTR [r14+0x6414],eax
+     b55:	mov    eax,0x1000
+     b5a:	sub    eax,r15d
+     b5d:	mov    DWORD PTR [r14+0x6410],eax
+     b64:	mov    r15d,eax
+     b90:	jb     b97 <generic_kprobe_process_filter+0xb97>
+     b92:	mov    esi,0xff
+     b97:	mov    DWORD PTR [r14+0x6410],esi
+     b9e:	test   rbx,rbx
+     dc9:	movzx  ecx,BYTE PTR [rbx+rax*1]
+     dcd:	mov    BYTE PTR [rdi+rax*1],cl
+     dd0:	mov    eax,DWORD PTR [r14+0x6410]
+     dd7:	lea    ecx,[rax-0x101]

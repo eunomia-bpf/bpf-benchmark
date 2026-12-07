@@ -1,0 +1,60 @@
+     9cc:	mov    edi,r13d
+     9cf:	sub    edi,esi
+     9d1:	mov    DWORD PTR [rsp+0x78],edi
+     9d5:	sub    rbp,rsi
+     9d8:	jb     b22 <generic_kprobe_process_filter+0xb22>
+     9de:	cmp    rbp,0xfff
+     9e5:	ja     b22 <generic_kprobe_process_filter+0xb22>
+     9eb:	cmp    r13d,r12d
+     9ee:	jbe    9f5 <generic_kprobe_process_filter+0x9f5>
+     9f0:	mov    BYTE PTR [r15+rbp*1],0x2f
+     9f5:	add    rdx,rcx
+     9f8:	cmp    r12d,r13d
+     9fb:	movzx  esi,al
+     9fe:	mov    rdi,r15
+     a01:	adc    rdi,rbp
+     a04:	test   rdx,rdx
+     a07:	jns    a4f <generic_kprobe_process_filter+0xa4f>
+     a09:	test   rdx,rdx
+     a0c:	jns    a66 <generic_kprobe_process_filter+0xa66>
+     a0e:	xor    ecx,ecx
+     a10:	cmp    esi,0x8
+     a13:	jb     a31 <generic_kprobe_process_filter+0xa31>
+     a15:	mov    esi,esi
+     a17:	xor    ecx,ecx
+     a19:	mov    r8,rcx
+     a1c:	mov    rcx,QWORD PTR [rdx+rcx*1]
+     a20:	mov    QWORD PTR [rdi+r8*1],rcx
+     afd:	jne    b31 <generic_kprobe_process_filter+0xb31>
+     aff:	mov    DWORD PTR [r14+0x6410],0x0
+     b0a:	mov    DWORD PTR [r14+0x6414],0x0
+     b15:	xor    r15d,r15d
+     b18:	mov    rbx,rbp
+     b1b:	jmp    b70 <generic_kprobe_process_filter+0xb70>
+     b1d:	mov    BYTE PTR [rsp+0x7c],0x1
+     b22:	mov    rbp,QWORD PTR [rsp+0x8]
+     b27:	mov    rbx,QWORD PTR [rsp+0x70]
+     b2c:	cmp    rbx,rbp
+     b2f:	je     aff <generic_kprobe_process_filter+0xaff>
+     b31:	xor    eax,eax
+     b33:	cmp    BYTE PTR [rsp+0x7c],0x0
+     b38:	sete   al
+     b3b:	add    eax,eax
+     b3d:	mov    r15d,DWORD PTR [rsp+0x78]
+     b42:	mov    DWORD PTR [r14+0x6410],r15d
+     b49:	mov    DWORD PTR [r14+0x6414],eax
+     b50:	test   r15d,r15d
+     b53:	jle    b67 <generic_kprobe_process_filter+0xb67>
+     b55:	mov    eax,0x1000
+     b5a:	sub    eax,r15d
+     b5d:	mov    DWORD PTR [r14+0x6410],eax
+     b64:	mov    r15d,eax
+     b67:	test   rbx,rbx
+     b6a:	je     dd0 <generic_kprobe_process_filter+0xdd0>
+     b70:	xor    eax,eax
+     b72:	mov    r12d,r15d
+     b75:	sub    r12d,0x7f
+     b79:	mov    ebp,0x7f
+     b7e:	cmovb  ebp,r15d
+     b82:	cmovb  r12d,eax
+     b86:	mov    esi,r15d

@@ -1,0 +1,5 @@
+native arithmetic cases: 240 passed
+remaining = n < r ? r - n - 1 : 0; remaining <= r for all uint32 inputs
+skip = used < 127 ? 0 : used - 127; kept = min(used,127)
+advance = uint64(used) - kept = skip; 0 <= advance <= 3969 if used <= 4096
+used=0xffffffff is a local-cap input: skip=0xffffff80; its earlier exclusion is needed
