@@ -1,13 +1,26 @@
-aframe318: generation running for post-HZ4h1r; candidate 8d3ac69962a45de02d5f0659633d777e12d583fa. Production is committed in the task worktree and has not landed.
+aframe318: above frame limit; unloaded. Candidate 8d3ac69962a45de02d5f0659633d777e12d583fa; cleanup saved and dropped.
 
-Previous step completed: candidate 30c834c278 had frames 952/48 B, rounded chain 1024 B, and was recorded unloaded. Compared with ba172398b5 (480/16 B), its main frame changed named objects from 326 to 639 bytes and spill objects from 152 to 300 bytes; capture.compact is 128 bytes. The earlier ba172398b5 verdict remains refused at B98937 / P+0x1430 after 9,229 processed.
+Branch-free per-nibble scalar-tag invalidation preserves the prior packed arithmetic semantics on 4,096 adjacent-tag combinations. Four helper provenance fixtures pass. Native source, flags, helper effects and architectural bytes are preserved.
 
-Recovered the predecessor's arm64 lowering prerequisites in the task worktree. Expressed scalar invalidation independently per nibble with arithmetic: for four-bit t, ((t XOR scalar_tag)+15)>>4 is zero exactly for that tag. Both scalar representatives clear; other nibbles and architectural bytes retain their values. 4,096 adjacent-tag combinations match the preceding packed arithmetic expression; four helper provenance cases and repeated-origin fixtures pass. Isolated BPF lowering has 0 conditional jumps and 44 stack references, versus 48 jumps and 74 stack references in the conditional form. These isolated counts do not determine full-program frames or acceptance.
+Retained verdict: B at 44205744ae refused at B21960 / P+0xcb0 after 5,057 processed, frames 472/16 B and rounded chain 512 B. B at ba172398b5 refused at B98937 / P+0x1430 after 9,229 processed, frames 480/16 B and rounded chain 512 B. The latter key becomes scalar during the slot-32 reload at P+0xf9c: B29056 reads .bss.kprog_stack+32; B27884 spills that scalar. Packed tag bits are widened before the reload. The candidate changes that bookkeeping expression without a new refusal or safety condition.
 
-Generation PID 1743025, detached driver PID 1743023. Expected generation/frame completion around 2026-12-07T16:24Z, with Spark verification following only for a changed B within the frame limit. Outputs: /workspaces/kprog-raw/aframe318/generation.log, new-frames.log, generated-checks.json, comparison.txt, claim.json, completion.json and followthrough.log. Transport uses current pod 10.42.1.20; no Spark request has yet been dispatched. Task worktree /var/tmp/kprog-worktrees/kprog-aframe318 created around 16:01Z; TTL 3 hours.
+Isolated tag update: {
+  "conditional": {
+    "conditional_jumps": 48,
+    "stack_accesses": 74,
+    "instruction_lines": 298
+  },
+  "arithmetic": {
+    "conditional_jumps": 0,
+    "stack_accesses": 44,
+    "instruction_lines": 284
+  }
+}
 
-Detached driver runs generation under 6 GB, measures frames, compares B with bsame.py, records over-limit B unloaded, and otherwise claims a first load through the verdict index. It loads only when reserved, collects and summarizes one verdict, maps the first refusal, then lands on acceptance or saves and drops otherwise. It writes the completed receipt and result.md. No session is held waiting.
+New frames [952, 48] B; rounded chain 1024 B; metadata agreement True.
 
-Named counts before -> after (no new verdict yet): Tracee 140/169 -> 140/169; post-HZ4h1r 0/1 -> 0/1; arm64 275/349 -> 275/349. Other applications retain their existing receipts.
+comparison.txt: different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted
 
-Exact next step: After PID 1743023 exits, read completion.json and generated-checks.json. If completed, retain its single verdict and landed commit without regeneration or reload. On refusal inspect refusal-mapping.json at this candidate's instruction and native offset, alongside ba172398b5 B98937 / P+0x1430 / 9,229 processed, and change the next measured value with native semantics preserved. If over 512 B, compare frame objects against predecessor-frame-objects.json, reduce the measured allocations and spills, and keep that B unloaded. On follow-through error finish only the missing step, preserving any existing claim and verdict.
+Named application counts before -> after: Tracee 140/169 -> 140/169; post-HZ4h1r 0/1 -> 0/1; arm64 275/349 -> 275/349. Other applications keep their receipts.
+
+Exact next step: Compare aframe318 frame allocations with ba172398b5 (480/16 bytes); reduce the measured frame objects while preserving the independent tag arithmetic, then generate and compare. Retain the over-limit B without loading.
