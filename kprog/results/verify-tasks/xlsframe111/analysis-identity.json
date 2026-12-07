@@ -1,0 +1,44 @@
+{
+  "task": "xlsframe111",
+  "request": "post-LSEu4v",
+  "source_commit": "66f6bfbcb9b9c0e2952abde7be6fd03b232280ed",
+  "verify_source_commit": "f8f4cc77b580d00f9152b22e110b3b275d67a299",
+  "diagnostic_capture_task": "xlsframe110",
+  "capture_start": "2026-12-07T00:36:33Z",
+  "capture_end": "2026-12-07T00:42:57Z",
+  "analyzed_utc": "2026-12-07T00:50:34.874990+00:00",
+  "input_sha256": {
+    "/workspaces/kprog-raw/xlsframe110/diagnostic/visits.tsv": "e1dcbba4cfa26d6db488a9b9b720beb83ec74d3133ce01b4ca3a3603474c76c8",
+    "/workspaces/kprog-raw/xlsframe110/diagnostic/preflight.tsv": "eb65bdea12fb32afeb5d1f5d698ae460865fe11feebfc931dfdba2ed31483c82",
+    "/workspaces/kprog-raw/xlsframe110/diagnostic/full-state.log.gz": "904b05d1c84c65d18598415b33adda7f5ee586eada533b95eb2acbdc112b0001",
+    "/workspaces/kprog-raw/xlsframe110/diagnostic/identity.json": "32e33d5134c92edbaafb2b8576d0d3f74807ad8a9a438b7a1ff043f22304f7a2",
+    "/workspaces/kprog-raw/xlsframe110/btf-native-map.json.gz": "02cbf20db14eb9c8eab51ddb81d216bb6f8f4f8ae3818f1e9529c91eca55e8b6",
+    "/workspaces/repository/kprog/results/verify-tasks/xlsframe100/grouped-visits.json": "3ec69b55694028fd135ea562ec7987e7f8d96b59ecbe5d4aeda13dbd80d41df4",
+    "/workspaces/kprog-raw/xlsframe109/grouped-visits.json": "aebffcf8d932008afd9187bd7f158ab83d42aad57a5a222071ea05295ccf2e9b",
+    "/workspaces/kprog-raw/xlsframe111/analysis/analyze.py": "2238049c5b7caaf965546d40f9d48780c5dc415bd4d4a7b69ae62335da3d01c9",
+    "/workspaces/kprog-raw/xlsframe100/grouped-visits.json.zst": "c17da04efdaf7f31ec419b5ea433dc4731988910920fc5e78a1b2e11d5e157a6"
+  },
+  "analysis_repairs": [
+    "Read the existing native CFG partition from its committed xlsframe100 receipt; the raw copy is compressed.",
+    "Represent selected sites absent from the sparse visit table with zero visits."
+  ],
+  "checks": {
+    "target_slots": 572044,
+    "counter_capacity": 1048576,
+    "target_visits": 16777217,
+    "sum_per_instruction_visits": 16777217,
+    "unmapped_visits": 1846914,
+    "read_failures": 0,
+    "out_of_range": 0,
+    "selected_incoming_sites": 443,
+    "sites_with_explicit_arrivals": 10,
+    "native_loop_heads": 24,
+    "lowered_backward_edges": 1100,
+    "retained_compressed_CFG_equals_committed_CFG": true
+  },
+  "generation_count": 0,
+  "comparison_count": 0,
+  "claim_count": 0,
+  "load_count": 0,
+  "production_landed": false
+}
