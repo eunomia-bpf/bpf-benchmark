@@ -6,12 +6,17 @@ Candidate 8b30b64c18d4754e0f2ff8287c00473418bc64e9 restores the saved tag-lifeti
 
 Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. Application totals come from the coordinator census.
 
-Pipeline running; source candidate is in its task worktree.
+Candidate saved and worktree removed; no named acceptance gained
 
 Generation and verification source: 8b30b64c18d4754e0f2ff8287c00473418bc64e9.
+Request arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz: refused; comparison different: rel .relkprobe/trusted sec kprobe/trusted; claim 1; mode one-changed-B-load; log /workspaces/kprog-raw/agenerr138/results/agenerr138-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz.
 
-Recorded 2026-12-07T03:02:14.626495+00:00. PIDs {"generate": "992413", "loadserver": "992414", "pipeline": "993275"}. Workspace address 10.42.1.20. Only generation has a 6 GiB limit; the guest has 16 GiB.
+Checker summary: /workspaces/kprog-raw/agenerr138/results/agenerr138-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz	refused	B32092	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=392
+
+Frame: {   "section_frame_bytes": {     ".text": 0,     "kprobe/trusted": 392   },   "method": "Direct R10-relative BPF memory offsets" }
+
+Recorded 2026-12-07T03:06:12.634939+00:00. PIDs {"generate": "992413", "loadserver": "992414", "pipeline": "993275"}. Workspace address 10.42.1.20. Only generation has a 6 GiB limit; the guest has 16 GiB.
 Expected outputs: /workspaces/kprog-raw/agenerr138/generate.done, records.json, static-frame.json, agenerr138-000-result.tar.gz, pipeline.done or pipeline.error. Remote directory /home/yunwei37/kprog-verify/agenerr138. Pipeline deadline: 2026-12-07T03:27:14.605251+00:00.
 
-NEXT: Read pipeline.done or pipeline.error and records.json once after the pipeline exits. The pipeline compares B, claims only a different B, loads once, records the verdict, and lands on acceptance or saves and removes the worktree on refusal. Do not repeat completed claims or loads.
+NEXT: Read current-instruction-evidence.json and B-mapping.json.gz; select the next faithful lowering for the measured live interval. Restore candidate 8b30b64c18d4754e0f2ff8287c00473418bc64e9 in a fresh task worktree if needed.
 Blockers: none.
