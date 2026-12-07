@@ -1,0 +1,2992 @@
+{
+  "basis": "Application-named ClightRefinement modules and theorem/lemma declarations, including private declarations; proof counts, not verifier acceptance counts.",
+  "inventory_commit": "15d694c34bf6f9096b97d2a1f2ded462b3547f3a",
+  "check_source_commit": "15d694c34bf6f9096b97d2a1f2ded462b3547f3a",
+  "prior_inventory": "kprog/results/verify-tasks/formal288/inventory.json",
+  "before": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4798
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "after": {
+    "Cilium": {
+      "modules": 571,
+      "theorems": 4798
+    },
+    "BCC": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Katran": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "OTel": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tetragon": {
+      "modules": 0,
+      "theorems": 0
+    },
+    "Tracee": {
+      "modules": 0,
+      "theorems": 0
+    }
+  },
+  "scoped_obligations_before": {
+    "O1": 4,
+    "O2": 1,
+    "O4": 1
+  },
+  "scoped_obligations_after": {
+    "O1": 4,
+    "O2": 1,
+    "O4": 1
+  },
+  "application_sources": [
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerABIBase.lean",
+      "sha256": "95d821d1d1240bab56c0e890678d4c525cc619319c8345886c7ab51df01fe5c7",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerABIEntry.lean",
+      "sha256": "1abd0767ebe76b28647724d0b84a78185944072363bb50ba66e88eb710bac553",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerABIMemory.lean",
+      "sha256": "a9d32295802f20b16c7cf870144cf4255e2c57102f93d3d05561d51190ac1b46",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerADRPMOVGOTFragment.lean",
+      "sha256": "e31f2b72c9c485f1c80a6e16ad07ad4bc18bf086bbcb73374f5bcb23be8ae638",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerCB.lean",
+      "sha256": "56b4fed804e2a0aea3ae1fce026596f90d58be95ee1ca1e65348175903e5b9e5",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerCodeRegisters.lean",
+      "sha256": "e9b11b9e384c70d52e1440964d862808e786ba597ac1a9469e1340d0ded1b399",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteAddress.lean",
+      "sha256": "c21b47d6eb212daa6a8d0df08997a9f9bdb29938fac91c537deb9d087cd1e149",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZCall.lean",
+      "sha256": "abe7d68aef15078b65102a54e657020b761ae1428bed2be6f38f35e6cb5300f6",
+      "declarations": 23
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZContinue.lean",
+      "sha256": "94e0464947f3dcbf7f9b58aaa7ecd81fe36ebd2fa0137d5a33da2c0e7c13e47c",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZEntry.lean",
+      "sha256": "73cfbbad015750a0665681c531c61281803615ae98132a7704302d89100ecd2f",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZPair.lean",
+      "sha256": "cf388aa406102e66a45d9e56985009dc4724a6900f382d8c6f9a9942b120238f",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZRead.lean",
+      "sha256": "92f88ad83b43d346a9d5d67de8cd13b98295c1fb0a5fd63ca9c043685a47b004",
+      "declarations": 27
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZSelect.lean",
+      "sha256": "7577cb0c5427d94e733a71f6e74ed508ae4548f3abfd01a3c5082dfcf56552c0",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCBZTest.lean",
+      "sha256": "41bf23f964120500c64aaaa825cdb175222f7678cd7b3b71aa3a65b5440b7502",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopy.lean",
+      "sha256": "29dd340c117b30d66ddc0393383e35add664b9e5f42c3dfffe88be0f31762cf0",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopyFrames.lean",
+      "sha256": "c711297dd356c83d43f68e05a7d1096b5658e67fe6f85586cd9c4670a3e21b1a",
+      "declarations": 19
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopyPath.lean",
+      "sha256": "9bd35e1677d32baa1ab2825c9564348969e8e27b4d65d1a5b0814ae1374944f8",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteCopyRead.lean",
+      "sha256": "ca329e2509aafe65aeec5bbcf39a6d9458a58dcf944cad96983cb45c117247c3",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataPointer.lean",
+      "sha256": "10a747041df9fc2863b4d8fafac7e02feee94b2085b35c00899896cdb13a5d8e",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRead.lean",
+      "sha256": "c39238ec527d7aca2d887f1a2aeb60950ab914e3af94a8e41c3450f3a8fcff28",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataRoute.lean",
+      "sha256": "6c9eed07db95cb11581de4f4ebb3472da3dec0b781f539bd9cbd53976456ef52",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataSelect.lean",
+      "sha256": "fa6a45413246d1834626097391ef5143713a8271d1ef624b521abb8f26213329",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataTag.lean",
+      "sha256": "d1d6451add10179c1504b4f72b6ae2886a2813b02e5ff28217f3fc618c176cb2",
+      "declarations": 21
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteDataTagLoop.lean",
+      "sha256": "f9d157e0542374eaa0306da03f4081d733fb7d11a977ee56c2baa2771f49208a",
+      "declarations": 13
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFault.lean",
+      "sha256": "47099e8ad4775e9c16a619f11dd6229cc4bc6397d4c00fb47b62ec59f0177931",
+      "declarations": 44
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFaultExit.lean",
+      "sha256": "431cc4b8324edd17091c60624bd94ae9e5dc1e742632e4ae66fe965cd87cb026",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteFrames.lean",
+      "sha256": "4abcc4f6bc2f792c7393a45144a6e69a7c2028a33cdb14c7c0c6dac872baf2a1",
+      "declarations": 19
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteInput.lean",
+      "sha256": "f4d67241d5cb49cf6400175f5eb9808cfc28df61f61ec6302e3837da5e619dc3",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteMemory.lean",
+      "sha256": "5ba8854f09778e97c26a67c44449229928cd439ee37644035444987b7c82570b",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteMetadataWrite.lean",
+      "sha256": "c32a6421368f34616ffeebf61ae5e264352ce55fe09c826a079660361c372e22",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteNativeSecond.lean",
+      "sha256": "ef103b5ab7ba0d52d61f9005b161f11ea671394a2ffe3c9cf575fe6e0d4d07d5",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePair.lean",
+      "sha256": "8605a2be1fa90ea0cfeacf15bf26582eb55155539a13be598205158969872dc0",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePost.lean",
+      "sha256": "73b98e11954908d70125670a55f36bd7b1e15c559f126682eff989c0d2b2c46d",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigBytePrefix.lean",
+      "sha256": "057c82513f6a4c94a59ba561a08daffdd3bd5e4b15cb0ab1a1acdc2b89af4769",
+      "declarations": 32
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteReadWrite.lean",
+      "sha256": "3aa4b8427b17851aa296d50aab17fbf31a83df09dc3b8c8d6b80fdd1f9dc2387",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteRegisters.lean",
+      "sha256": "2a67b0cdc4d66f87c3a8387f6d7ceed2be4b245ddc2e08512ff9848042f96993",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteResultTag.lean",
+      "sha256": "a437518d82f00eed0700711df24624ed1b3ff8abf6761258346338e852100d73",
+      "declarations": 34
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondAll.lean",
+      "sha256": "d9940f99c3ace3a053510cfc98f1ac8f52d77db77b33505f71a3bcd24cebe993",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopy.lean",
+      "sha256": "4a3d7cbdd8c3c71b1ddb88eccddf7b82a5948cab8bccbf941285531721245bd3",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopyFrames.lean",
+      "sha256": "479938768c2c78244f6389e8d281f8e44cea5b3de59d0c38f0b92715f73fff3c",
+      "declarations": 19
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopyPath.lean",
+      "sha256": "6b30909cfa7839635d5bdd10658d7a19a5837729b5c598f01e795cde79545832",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondCopyRead.lean",
+      "sha256": "a86ebe6eb80b33b466675bd482d216f535603af801bd11110a1400cec67638fd",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataDone.lean",
+      "sha256": "8f3ed5aa7503d4cbcf7e8328f156e97346705fe29a5f1adb43113eba3126f26e",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataEntry.lean",
+      "sha256": "1ab9d9c6eacd9eae14260b1690b127441d3ff3e02183782ac08ce07450c80e69",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataPointer.lean",
+      "sha256": "128ee7ae7fa942d0804ca0fb0c8f992116fd4e47768a189a1884334fc042c403",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataPrefix.lean",
+      "sha256": "9bd4f4e5350a955846ec6c20b5dedaec5e680a1e57ffcdba65a68fe9e959ff1f",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataRead.lean",
+      "sha256": "ceb4320d461b3906d2d138fa3eedd88aff5b776539fde63f03309af08201a231",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataRoute.lean",
+      "sha256": "f28772dfec0625d975a0818a7f2b07c76d55253ca2536866ecb269a775642308",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataSelect.lean",
+      "sha256": "9507c7732be3dc2cd05b9b2631920dd675e47189764496586ee42b281c8cf11d",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDataTag.lean",
+      "sha256": "c7e822c609c7a100604b5f46be99ee1cdc8fb8c288c47507a2f3dbe905e1774a",
+      "declarations": 35
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondDone.lean",
+      "sha256": "0c4f7a8d937c91584facbe734411f2532871cdc1e6297a6638feea6a8403bc1b",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondExit.lean",
+      "sha256": "5f8feb7254ce249636bf0b921009f8bea9b83593fbd329131f9f8e16e76c64af",
+      "declarations": 12
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFault.lean",
+      "sha256": "9b5245a9105ccb7a7b2846194c83a52ca2f177668fc6671e3c29f7698d63e74c",
+      "declarations": 29
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultCall.lean",
+      "sha256": "f42320526745a5c9222e6cb86bb2fceca372f75d540641d5bd5a8176e4f6041e",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultDone.lean",
+      "sha256": "fb4a247e93d8dd676138d73ab232b89aa5bc9cb3f4122e4e3a50c6e952cea164",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultHelper.lean",
+      "sha256": "c497944105df3321a55bfc8e89b7c7f04be806a594378292ef6a29b4e6ef7fed",
+      "declarations": 19
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultLeave.lean",
+      "sha256": "f7055c86c9a9df12cea36e3529bf19ee75fbd52431220abddd0a468a8c8d4ebc",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFaultWrite.lean",
+      "sha256": "6533652d067912f972a28ccf2280f1fb670f96d5d717676a1222dc5fc0bcbf85",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFrames.lean",
+      "sha256": "6983a097541cd81002c3efb564aac5322cfa8a9aa65296bc2a89eaf92c28ebc2",
+      "declarations": 19
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondFull.lean",
+      "sha256": "3ecaf8bde70e7e3d2e19acd303af77144a2c36399a8b3e902c1c52928eca8a99",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondInput.lean",
+      "sha256": "f51aa8fbb20ddd2246f3ea1fc4090d969faa1c091057b1ddf26140fba34c5bb0",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondLabel20.lean",
+      "sha256": "7184f3f5cf09b752b08251533572df72c8bf2ad991466c8a3b2b1cd8d57b9e81",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondMetadataWrite.lean",
+      "sha256": "b2a36ec409f36bdf19ea7c38ab3033e39bcc47ad1e79fdf946594d8426ec1ab0",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondPair.lean",
+      "sha256": "2c2d8756b16c97f41740c38b47b0a1e555f7a63c044d7ff33948103db9cadc17",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondPost.lean",
+      "sha256": "d69e5cb07000cba9ee0dece8aa5e6204edddea547e87abd88b3e1d00ca5c0fdc",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondProvider.lean",
+      "sha256": "c26c8494bc9971deb0f6c64c63cd4c1228880e6fa0e12860124b5eaf0fe0e9e7",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondReadWrite.lean",
+      "sha256": "0e397f892e2165b42609d3d0a3e26ae65659a740ea04170e018bc3c71cb53fa1",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondRegisters.lean",
+      "sha256": "a247c818868e54411649fea64c3e4e83080a5edec90bd17c2026c4e7d7f0aaee",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondResultTag.lean",
+      "sha256": "97f9b3d1e276d3171fdc3e935ee182845d501708027b3ebb7c2ca954b235aa41",
+      "declarations": 35
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondTag.lean",
+      "sha256": "8c23bce897a2316a5948a1ea177ab25a6ae6ff3657948750ca1adf9ef579193d",
+      "declarations": 15
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondTagPrefix.lean",
+      "sha256": "00413b5dded09e4e7322ce457862d8c922e8ae7a06ff9266502cd5ac1de36c76",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWidth.lean",
+      "sha256": "e3fa7e771c32b19a1b7672cf126025512130f8006af30bca4f059d97c88daa76",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWrite.lean",
+      "sha256": "4af4db48fd382b2ef6d17a544c47400535667f3332d1b2d94e05206766f9cc10",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWriterCall.lean",
+      "sha256": "8a723ba350731e29e0cb96c152742a3730a2f40a944f6067b82e4128db8c9025",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteSecondWriterReady.lean",
+      "sha256": "3c2f7e23f0912b4b098c2ab81496f494e1c0896a101bb92c88c18e9303a35efd",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteTagPrefix.lean",
+      "sha256": "36690cda84dbd39507c1e066f90cace2bcc1b057bed2271032f8294806e20627",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteWrite.lean",
+      "sha256": "710b90e0b86c0188a82b6765c4645c919d8a9e8b0761e2bd86a14d062e0b04f1",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteWriter.lean",
+      "sha256": "8c2c015ee1026ed514cc2847b60d288886f3433d601bdfa7ad16aef7062de7df",
+      "declarations": 20
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteWriterCall.lean",
+      "sha256": "d7d15c248b625f9c5644c11f5a363f9d66ff3d00fe4597d5d527122f62aa1ff0",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigByteWriterReady.lean",
+      "sha256": "26988ebb78f49888b9096469f5bb5d097e282833ce7ec63a82b5e2b8a51aa72a",
+      "declarations": 32
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopy.lean",
+      "sha256": "e099aca977bffc8e657483a33d1cac2c21a7cf7dda223fcf5218ce73929c2dca",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfCopyRead.lean",
+      "sha256": "c356dd5a3abc63b21f140c94179653e823e09087f2d97e60c728c76d821b7528",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataPointer.lean",
+      "sha256": "4a39c2bab9ea1c42db97bcbeaad1149a390ef591c779b683768ab40dcec1a5f5",
+      "declarations": 18
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataRead.lean",
+      "sha256": "359d34981a1dfb55a58ce6dea979ae592079b6f21b14ae6af9fa1c72f357ec8d",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfDataSelect.lean",
+      "sha256": "46ba9ac82b1c3ab37eb4afdd37130678bbf5b90bfdffd47f1cd7cb72e3f23eae",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFault.lean",
+      "sha256": "b6bf596e9330e5bc323e3aaeb69e4978f4e2814a4da9b6d94dd1c2622985f1cb",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultInput.lean",
+      "sha256": "798993ddb0eb95425c429c65f90096e9fabdf3cca35e6cc720a7377d2686c48c",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfFaultRun.lean",
+      "sha256": "25c6bfbb66b8bcc767f47ed48b4bc14b39c016939b874c90d464e10736ba35f8",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfNext.lean",
+      "sha256": "ded919a91f449dd054a5cbcfd68c1897127419d810ea271c6d189f5d8806d3a8",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfNumericPointer.lean",
+      "sha256": "2ef737a7c747d8ee65ac8e8bd466b41b25622a311832ab51cc204d217996c830",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPair.lean",
+      "sha256": "3b718d6aa2b47af36b4f8c6b42ba4cd638fd353aaf49ff1aa2bac72186000374",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfPre.lean",
+      "sha256": "610be8f8be525159900b8585e39ab1ad7361ed330de1bc59f301c7f11c911a3c",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadHead.lean",
+      "sha256": "f985bca36a143ecf8b8060d7a086cc0d032be22ab8b1a1184a7a4aedaf2c4b1d",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfReadSequence.lean",
+      "sha256": "3328b25288d63b327c5622cca36d4882b2b9b71cff601a19372abd6e5906743b",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfResultTag.lean",
+      "sha256": "df312350c406d23e53d65f8456fc659a1b6f50df327db5db34f72cae4871c108",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfScalarStore.lean",
+      "sha256": "ece13ae9d909ae972d95b7d3fb2110787a7af7e8a085c30dd4aaa345d61da13b",
+      "declarations": 24
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfSequence.lean",
+      "sha256": "23e283b7a158e1e96c166ed4398a0b74c20dbf11d3349e12d954243477e5714b",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfValue.lean",
+      "sha256": "b06a72aa38e9fc139318605f8e8530f0dfa67584aa2410b82f7ec08c5a1a2ead",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfWrite.lean",
+      "sha256": "295a3792e12b0317762cb04113334c184bba5a7e20ccabde246571431c8feb41",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfWriteSequence.lean",
+      "sha256": "ad4d56359337bd9ceffa72f2a02b098f0c1122e59aea5e1457b762c10f872126",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddCalls.lean",
+      "sha256": "0c62109cc225e1bc3e3ea73d412fb0db7271a8d77889007b91b06954d8a5a02e",
+      "declarations": 16
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddLink.lean",
+      "sha256": "f09eeeb3e0bc8587a6c29476b239ef6a8905aeeef2578807f72baa8cf4108958",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddOperands.lean",
+      "sha256": "d5735c4f518d85a521a9732e11c477f06c9e9fd7f98ffe69c462d31e67ba0ff5",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddResult.lean",
+      "sha256": "7c231b54b64f56a6c3272243e76f8cd87d1c24e299548b10ba0cff6c08b14668",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddStuck.lean",
+      "sha256": "055d522e11438f439d9901809ec6af653af2ac99d152c1cd30b8953e4fe02aa6",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddWrite.lean",
+      "sha256": "e33d60cf5f32bde1c06b814ad9243977f7a12dd594d156d57cf62d36745ca909",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpAddress.lean",
+      "sha256": "4193aae100788a4001ad35d72713ce199eee8b78d6739d625814cc7901cec9cf",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpBody.lean",
+      "sha256": "e03d2e34bc92710902d116924bf5648030ce369fc2d909a7a9a78747e2b1b72f",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpCalls.lean",
+      "sha256": "f76bcfa7f226e0347586a1766a039f6ed37a0c90e3caf6c66af14288795287fd",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpFlagRun.lean",
+      "sha256": "eebbee78034d18c3ce1c1076d5e9fc5a86044e505672f5244c4d103dd453e902",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpFlags.lean",
+      "sha256": "3040dfe0df6f63ecfce903005bbdc22870780e2b5ebcf1e31d2a96167a33df0c",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpLink.lean",
+      "sha256": "160340040cf844e8672fd0eb01366950a376f10d26e633a64377ff9059a93dc3",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpRhs.lean",
+      "sha256": "cbf332b1b3e8732ccf506ec6bc265fddd78f685ee5e8233273794d8c0518d2fc",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpCmpStores.lean",
+      "sha256": "d979f9ae37cb47c1afa8c5558d1be41ef2adeaa904c7536e22cfd354b10ef081",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpComponent.lean",
+      "sha256": "45dcdaeb39acbdff21fbaa0450e82af75bb6ccac0cb5296d1bb6158b63f895e3",
+      "declarations": 0
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpDone.lean",
+      "sha256": "2bf9431700e50c67819f322974c6308be22c2458ce72729ffc7dd2a9a441e515",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpEntryTie.lean",
+      "sha256": "0cdaf6907eec1129536bbe62a82586805776ae65d3fddcfd6fdfba472581888d",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpFault.lean",
+      "sha256": "b91740a28c5cda725934b23c02ff646ca3b34475f83ea90548fe62b3c25c5c8a",
+      "declarations": 19
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpFirstRead.lean",
+      "sha256": "0bc76fcf5a87f36cb13997cdec135a752ae75cd3fe7e92e691f5b8c9d4bcfb51",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccFlags.lean",
+      "sha256": "00ca691336b0030780e4bd2143eb572a09857234d38f22a1691562395717d3b8",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccParts.lean",
+      "sha256": "b425c40f705b82a7e60d39da75dd528c74e81dd0c95fc80b8825ac95cc30af71",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpJccRun.lean",
+      "sha256": "5b55875e0fb05b0890a38a19e1c8bcad308b31933e2b15fe5f8cfa4b6640d7d2",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpLabel24.lean",
+      "sha256": "05bebe32115ef8f6129c78eda3a74ed07dac16d0a7261469f8f1a66dad397e72",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpLabel28.lean",
+      "sha256": "00311316a7376fe36a0656539da2e0b9f5133a676b31ef781c855b24e0e84e3e",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpLabel2c.lean",
+      "sha256": "1c40ca276a0e8e989fc404334126e0ec540aa20328060a2afc9eec32229a0525",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpLabel30.lean",
+      "sha256": "057002c5f5e3b2774929e5044a7c4d325253607120c5ba77fbc638a94d4632f0",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpLink.lean",
+      "sha256": "cec98af217c9ec2e7ff6f8bc91026772ccaeed5bd37c68d2e9e71d2b54e90933",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtHead.lean",
+      "sha256": "f976e621ee95827f19522772c70a2c0f91dc86f129a360264492965f4b23fa87",
+      "declarations": 13
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtRoute.lean",
+      "sha256": "b0af80b3c3ddb9b5678cbce9f6c6175407b5cb6bc1d1b1f5625c2127f8d9ac9a",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtSecond.lean",
+      "sha256": "111609640af1358966c833be11d606695a9f0d5868ee6ba946171c5dc0d05123",
+      "declarations": 21
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtSecondDone.lean",
+      "sha256": "5620eb7ccb216ba30fb5fd96403fcda8a16ef65ea98dfef3808f50b33840da8b",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtSwitch.lean",
+      "sha256": "c7d6eff98b5e3874c0c33b1eb638053ee2e53a343ba6471da44c4e614c89fab2",
+      "declarations": 13
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpMrtTag.lean",
+      "sha256": "421fd9bedf5384013b7e9c8e4f5e963515074273a218f3a079f082cf77895d85",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpOverlap.lean",
+      "sha256": "721c3577ac459a7317a0a95012ca7e341856937a510b77651947138186a109f6",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpPayload.lean",
+      "sha256": "a9914e85cb13471f0704fc23434bbe97701b65ae6a7cff594cc44ae665408907",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpPost.lean",
+      "sha256": "1b3570e67f5974808e271199c2a7b865420d5d1d4a461ee437db776568207923",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpPre.lean",
+      "sha256": "8c2e030067dbb27a106b7c6028271ba0dc924ba5a820d00c7913dabd967c76df",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpPrefix.lean",
+      "sha256": "f47964756ca388a7c70df041f5d347c8bf49a387de11030af89f6481e33ff914",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpReadHead.lean",
+      "sha256": "b33d7aaa182da8a0a3d7e31a2ee7d9dc85476a5f422d088def4ca51c35f2c290",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpResult.lean",
+      "sha256": "5f63409191cee8762ce8be17d7fad6450acaac1d06e297239ef52c8b62a6549d",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSecondHead.lean",
+      "sha256": "d7eebd40929f2c18669379d5ca89221a3265e27cafe0351c2bacbc37dc0897e5",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSecondRead.lean",
+      "sha256": "297d6eec1ccdde419fbec692793808e4538c3cb92834f70c152c377d9ee90194",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSecondXdpCall.lean",
+      "sha256": "5b86c79fda7bf1c3ef64da52f36a55feff9d5f9bac59bcccb9df96bf9bba493d",
+      "declarations": 15
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSecondXdpPointer.lean",
+      "sha256": "0e29b8011810a96f6a0dd2c557d721f86e9635d6482d09fbd1d60da722f8b343",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSequence.lean",
+      "sha256": "a18e6bb65782a64188396beb1d28da1b6b66833f87287ee995aa46a2855d992a",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSequence28.lean",
+      "sha256": "1cd928d0b7e428b3468949bad424581529284a3b23f64b2187b3b084dc1bf47f",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSequence2c.lean",
+      "sha256": "42b9644722582ac8a08976ec7b2b2e7e90f4d7ba93f05bff7b084588e2b6548c",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpSetup.lean",
+      "sha256": "9446651e4661591ce5444a957ffe67916b8bd2adce93eb8ae71b64092cd2b345",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpTie.lean",
+      "sha256": "6849bef7cff1f5123d1814f7eddcd53bcfcaca5d57cbffc83d9c734933b3e91a",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpValues.lean",
+      "sha256": "347591f55a70280aeab4a30c9cca8eb0245365abab0ad724d16cb0f3fc87a796",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth.lean",
+      "sha256": "84cca1302cb32db8f69fd92624eb8447b1d94e37f1fc694b05ce3fa4e13ef370",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth24.lean",
+      "sha256": "be5ffe418f5d45b52a9a430bbe241646a6e18c9ab15c3ad6f42e834de44f826e",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth28.lean",
+      "sha256": "eca7d14b1c8e34888b7252dcf4752ff6a76b75e89203355cbec477f2c80742fc",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWidth30.lean",
+      "sha256": "18a87b7413c982f6b4fa2b6740241b35772d9d8241f471b28ef6dff908415f19",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpWrite.lean",
+      "sha256": "00cb29d2efaa1280ae92cb9aa7cd348827f60473eb0bc90222bba959ea0a0bd2",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpXdpCall.lean",
+      "sha256": "755c02c9f265a3ad8b041ffe5af84e3b009ec16e99aab4297ed669e575536c2d",
+      "declarations": 19
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigLdpXdpPointer.lean",
+      "sha256": "fcd9889272ee602079f53a0b45c77c9bc9742924e1abb0149dfb9d8a6431e5e2",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextALU.lean",
+      "sha256": "738fdf9b0cf02cdeda585146282729f92264b48b30cf21dcfbb9e973dd286605",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextImmediate.lean",
+      "sha256": "520418b9a0ed993a67c245f4b204b6c3f900d8de0b5a60766517acd9f208f401",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextLabel.lean",
+      "sha256": "2b59e561d1f3b0fb12b8042288b5b70cf1c2ebdaa79ccea8ac59cd024fda9d75",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextPair.lean",
+      "sha256": "ffd52407053b0e8a91366da94266a63bf66c7dbfff1cdefc5481d5e418086337",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextRead.lean",
+      "sha256": "063bd95026f14b27f6c5c21f15531ae485f5c28292ad009d47dc7625c4fe4c6c",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextSequence.lean",
+      "sha256": "464f24f9a566cb36205bc356090364aead8e98ad7df59104ed8a01f912b49ec4",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextTag.lean",
+      "sha256": "0c4d7e6486673ab37b32921ded037daa5e4e05acfe9aabbb29a66360d5ccbabf",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextWidth.lean",
+      "sha256": "d61cc1c9d98a3e0f431cfa3eab68a9a7218f71147660ecacc4d42dfed72c203c",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigNextWrite.lean",
+      "sha256": "9b007812b3c79676177a4fb4c1f2d449737a35d4574e11599fb63ade05ca7abe",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerContext.lean",
+      "sha256": "f79ed6e9d6967443d73ee46b2b97e80ba8014f5db6c016fe8e362b8d93b68219",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerContextEntry.lean",
+      "sha256": "662d3414f4be1cdb7de7c9190c2df7e849900bc2df4adac8967f53243c56a575",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerContextGPR.lean",
+      "sha256": "3b0c25bb56d3d9a6c8e88c42582f6abf5c3011f1d1d2ed6d5a46c1eb93cf7eed",
+      "declarations": 15
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerContextPrefix.lean",
+      "sha256": "d0188797a39346e310db17dfcdb0febdc42655770e8eba62905eae636162dd7e",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerDefaults.lean",
+      "sha256": "9e72c27e8ef9d614dc217a78c6e03e68690be1e10fb97b7240d744ae3fa2ee47",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerEntryScalars.lean",
+      "sha256": "e4b175d24a2e5be0945e36c7b02e75cb406abb1b9e2e4f9f45531d06f8140e94",
+      "declarations": 16
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerExit.lean",
+      "sha256": "b46167d58df1d18c061690dd1dbc0b4e23fccc6121f6cd703e5bd8acae926f15",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerFirstSTRPair.lean",
+      "sha256": "05fa1c6fbce17d296431c4dcca73055ebc79d1a99a57dcadd0ad422dabdf77bf",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerFirstSTRRegisters.lean",
+      "sha256": "6d25af837e53705231eecda71f87ca4b21d5c981a2b1df7edf7b460b2124621d",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerFlagEntry.lean",
+      "sha256": "e765d43f021d62f8ea72830bb0fc5e69020dab6e72efd752a0daad9911ae35a5",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerFlagSequence.lean",
+      "sha256": "792ee6ef1bb5e7aed55d0bfe21d0def88a0390dd8c6db9fd7c4eebe185e0587b",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerFlags.lean",
+      "sha256": "31645ba25f6caa1795bbd858c42d1c0178a07b2aaa39749faa81a6a1e29c71ea",
+      "declarations": 12
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerFragmentResources.lean",
+      "sha256": "f9025ec35bf46c5bd877cda2e9126a4fcd3b3f67ad0a992e7847fee6f5bfd9d0",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerGOTFrames.lean",
+      "sha256": "aed5176d58d1373c31ffd6426f80013b859a0adcf368e60fef599595f3d89e0c",
+      "declarations": 19
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerGOTPair.lean",
+      "sha256": "8b2bda4acece7ce7f26fee3b35ff7360a3d9679eb7269576a7972cef65fc3de8",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerGOTRegisters.lean",
+      "sha256": "41311404ec132930563640fb87824bb11c9505e7b7a5c55d4ab90dda71a7af58",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerGOTSource.lean",
+      "sha256": "0bcd58e74537ee8132d9befcbc9fd7fb2b076348a738d2540fdefc8dae41e0bb",
+      "declarations": 25
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerGOTWrite.lean",
+      "sha256": "7baefbbb58f020d4a04e7d7b22796852ed5bd581d6a7ae9cde75f0a9a4d8113e",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerGPREntry.lean",
+      "sha256": "bedf30727e0b66061a79cfc45b3309eabc5414310854bd583e89c5cefd0027a9",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerGPRFrames.lean",
+      "sha256": "b5346cb524f061abc271c2d331e016bbabc5793bfc39fddc6a7f12a21bb5f50c",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerGPRMemory.lean",
+      "sha256": "2b178d90307bac14bfead8c13db3769339299aa3b32e92e0c2baab41e822b76d",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerGPRSequence.lean",
+      "sha256": "4caf2153cfa5892b4956b638153fa70f8d061df39cd8955e2261c24f8d53acab",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerGPRSource.lean",
+      "sha256": "d21e901d35dda65e37be9aaadcdb188eaffc2bc1258062aa10b02a706db237e3",
+      "declarations": 12
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerGPRView.lean",
+      "sha256": "a01b85e9bd73c81a7feda9bb27885b1fe5d637ec038947c09fb606b33db4157a",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderEntry.lean",
+      "sha256": "33c077bef6a357718c6b87b05d2b7a98e8b1396263e71034d7c1e3dd3a8dad4d",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderMemory.lean",
+      "sha256": "1cc863c51d52378ab9b3d6f672276bae8d33ee7e19088a1df70691882d81e3cf",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSequence.lean",
+      "sha256": "fe6748354eb7f43352e4747636f0152a0b5436761c21749b2d900c7fc09cb253",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderSource.lean",
+      "sha256": "6c4aafda5d8c8293fedc85bfeb39d5480806f8c8e263735e1d9605290a3fb794",
+      "declarations": 13
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderTailEntry.lean",
+      "sha256": "b2e2a966c1b602ca9fdfc69b6dc5a8f63c588ea69d1b18451733bb9a9ac2c5f2",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderTailMemory.lean",
+      "sha256": "54e58ef5d3f5a034a8fe56a882acd55c7488ed94ee96674c2386d2f17c2efe3b",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderTailSequence.lean",
+      "sha256": "4fcf3c71d76896ed9c1c9b8fc339e72282445ef766e45bdc30c9f55023b82bb6",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderTailSource.lean",
+      "sha256": "5b61f95348c46631b76961c0daddcd332c0cb9ffab688deb9ed4159011055a56",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderTailValues.lean",
+      "sha256": "823aa01ce66d128987029948ad3faa8767d36077d5f792768319dc06247b54fc",
+      "declarations": 12
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderVectorNullEntry.lean",
+      "sha256": "f95b150fd77822ec86414c958d30abb7c17e09d9d71cf9f72a98ae5564be30f8",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderVectorNullMemory.lean",
+      "sha256": "c48327da868dd2c5b223e72f5edd7625928f6ab9d272fb30c0025ccb15ee8af6",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderVectorNullSequence.lean",
+      "sha256": "b67b72f8802a6975652635d9a02dbeffa9f55d992724ba52855fcb43beede550",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHeaderVectorNullSource.lean",
+      "sha256": "a69b95997c97275e6a3690572a1837f9fb26629ef83b47acc401fefa2dd359c7",
+      "declarations": 12
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHelperEntry.lean",
+      "sha256": "42bfe22bc0192d11e932822bfb4e52d2b45afe552bcb6c750595fa5ff1a0281f",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerHelperSetup.lean",
+      "sha256": "404294b4fe490acde92487d3791f5b6288ffc7bc6a500738b99e3cc41471115b",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerInitializers.lean",
+      "sha256": "2b47c4199a04aa26cfe4025bd5351f8cb00b57a7eb79b4e6dbf11f2e86a4a20e",
+      "declarations": 15
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerInvocation.lean",
+      "sha256": "03aa151c51c529bad5aada9ed29ca452bec7081751f1197b4fefcd328ee07d29",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLR.lean",
+      "sha256": "d08b2b0ca023d41f65285a8d9bd963f367303ed8ecb817b31d0901d9f022cf46",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLink.lean",
+      "sha256": "dff72279b8915ae25548df5b7e57153b03cf2511dfc72aabe01d4654552564d5",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkEntry.lean",
+      "sha256": "1c86140f926e5934866cd427656f96c3b4cb82f3d7d14ab8ee19bb8801ae8b19",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkLayout.lean",
+      "sha256": "95f96f7aedede312d8eca269692e2f629ed90c54faa3d1ef7db8a33804200bc7",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNameCheck.lean",
+      "sha256": "a80248da3946d0680bf96aafe89e63f8a82c2e2f29697678dd3560e1aff1e578",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumberAssembly.lean",
+      "sha256": "92003737e7bef351d0c1776dd2f32265592123d777cdd9d6729066ca8d962823",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers00.lean",
+      "sha256": "8e0009ad07f2bbfbe379343638dc5e2a00fd35a43461a1331692aa024e0f7083",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers01.lean",
+      "sha256": "9deee1ee6a414133267a084834f76eaa49caa94099782a2312aa43e75d5c0933",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers02.lean",
+      "sha256": "65b4789212c820dc56da6dbde8f77a2a8e9397ea672e9b6fc15a5d83587671f8",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers03.lean",
+      "sha256": "0c958a6f20753162dc24adbcbaff24a4567f7123197d78d39e5b98d4e0d6a600",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers04.lean",
+      "sha256": "ea1478c38ddb304083a30d4809bd96e2930ff9aa71489cbd37409966b849d64d",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers05.lean",
+      "sha256": "975217feb2c7d70cade1c02b92ee6d21d673743a33b4c42b4149cfa515bec27f",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers06.lean",
+      "sha256": "da34aebc39af0ec58fb0166fe81c5f7c3344078c38b670793bd056807925bff9",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers07.lean",
+      "sha256": "2cebc19a49e4c7d114f45316f57c5b9d36bef9db7c9846e50ffd99c8a46c93be",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers08.lean",
+      "sha256": "7aa692cbfac0f419c90dd64337fce43d61f35a7f2594bc0dfb4a0f0f453c5f76",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers09.lean",
+      "sha256": "b95754420622515fb036b3eb99b986c7572b06cd9e03cc582aa3b8cd08d8e61d",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers10.lean",
+      "sha256": "374de9e992b1428c1c74051683089e91064d0b76a0a40b119f2a926e7c85936d",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers11.lean",
+      "sha256": "b770504f05ad0d43437af9a4baf4eb63145d75a7c8e68cefa054a08a5687808c",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkNumbers12.lean",
+      "sha256": "19ed6b3230b0febbe8cf54ad440c0bb0775f8cbb6b81a6085989dab75d965dad",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen00.lean",
+      "sha256": "4859ee2d79e164a12d075beadd693524de55d26c37a0f8e1e3e51001adacaec6",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen01.lean",
+      "sha256": "f3d76cb9e6cc46d9dc91510d77b8790fdd9752374d16e3734488404fa8381770",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen02.lean",
+      "sha256": "1a3a2cdc29176db6f74d115dda44253a8523726cdab33fe18cd8c0951f811d0e",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen03.lean",
+      "sha256": "e3def41c75b5699d82d40f151ac3bf250aa4bf038d8b4edb07d1ff423d09fd27",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen04.lean",
+      "sha256": "d668eb76ca128ad4652dd9b88dd261e20497f1cf3ce2572f9ea46b78221d433a",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen05.lean",
+      "sha256": "6484698792be754ca8030388fcc2d9f67b8b10edc06c50a320b303d33a4041c8",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen06.lean",
+      "sha256": "079f26b199b1f22d6d8d9f0e3693a17f4289dc36741af2501343a584f711f093",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen07.lean",
+      "sha256": "52b724757667e496d399c7a6c026e5b03dcdcb6fea0b6ea6b40438a5199213cd",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen08.lean",
+      "sha256": "04219d4cb767891625694df83c8473ff85a2e2242448e5ee95a380064ea90bfd",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen09.lean",
+      "sha256": "5eab37068f6d3e4acb7523207a0795ed861dae5ab07ad41dd1f1989d972ecfc9",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen10.lean",
+      "sha256": "cc34d353f7568befc31d2ccf278e3f2978b1ced618b4724ac131cd28b84ae912",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen11.lean",
+      "sha256": "eaccc5c569407302fa3dea06ecc23ff04773a6db6c4efb36a4dab1d4bdfab3de",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSeen12.lean",
+      "sha256": "92071b920e869b77275acdef7b53b31698c6339bddeaf397e32522b1d34752ed",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSite.lean",
+      "sha256": "76e74adfa2d2ab6d53f1639acb78f06f7e0a97dcda45fa1c51a93244c2770fa9",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkSource.lean",
+      "sha256": "a1817eef5834299450f2a4dbb2b01ac621fac3573e60652889b4e8abd84234fa",
+      "declarations": 0
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkTemps0.lean",
+      "sha256": "816a93f08ee9573dc109cf652a582d9712d8fab153b31b090e3ffb0ebd7dce03",
+      "declarations": 64
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkTemps1.lean",
+      "sha256": "57098a81cd3ac365ccbdf7dde55c0dcb4d76e852c8817842d6d153677a32eed0",
+      "declarations": 64
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkTemps2.lean",
+      "sha256": "50a79f210aac7cf47a406f428b0d6a35cf02a9a0154280518f403cde0ed0d62a",
+      "declarations": 64
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkTemps3.lean",
+      "sha256": "c405165e79822f1799e711f890c260b79c413c516a1f8168ee505c98a806a9f4",
+      "declarations": 64
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkVariableNames.lean",
+      "sha256": "64ab2c747847aefc6d4286f499c1cb0677c6a03ca62698707604a86c1ffd13e0",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkVariables.lean",
+      "sha256": "7121b06ed98d1e950d22ae2ecf984625a17b73fde78d177edc9f39555af6bbf3",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedABIBase.lean",
+      "sha256": "922da4829fa87a7a5da10ea44af549fce89d51acdca8689c2bd864ea1ec0b171",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedABIEntry.lean",
+      "sha256": "a6c7e19dc91394a68c6822ba8cde7a16dee6326048309f62dd7511e3c6a35546",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedCB.lean",
+      "sha256": "2bd94292aa53d37d385e0420bc8c3366d73ef91595433e3ee665d505751fd6a8",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedContext.lean",
+      "sha256": "049dcc3a297f6df3938974881df0227f7a0572772a6fa6d657cf0976ccea5589",
+      "declarations": 15
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedContextEntry.lean",
+      "sha256": "51d40905ce1ec5df47d342c63f188a97e07bf715b45d5ede02c8e722ad4360f0",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedContextGPR.lean",
+      "sha256": "8bf7fb4474e9b468792004829126695906c778f87d0ff05075673226599b564e",
+      "declarations": 12
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedContextPrefix.lean",
+      "sha256": "9516342ed81ec55aed6c2e00a0a6b4a431f861894b5969af6fd6116a5386ca5f",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedContextStack.lean",
+      "sha256": "a42e8a56482918b1b52d2cbd6abe907be1bc2249fbc51a07ffea42f43f162761",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedDefaults.lean",
+      "sha256": "de8b40cece40ceea0b78a351e3752f2cb2763c21a5ba0e39d59bf6c69fdb4a14",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedEntrySPPrefix.lean",
+      "sha256": "a8ece3e199db41881539dd35b666967eb648ab3e6e2cec7671a1cf9aace19394",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedEntryScalars.lean",
+      "sha256": "34acf868dfc33710493a666ec542ab55a61c7a75d0da6119ac804468d34d07b0",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedFlagEntry.lean",
+      "sha256": "251a1bef3863543c574003975859910e308abfdbee431dee02b869329dee3b64",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedFlagSequence.lean",
+      "sha256": "dad7b562ab8f78a2e9c7026a920a4339d2e964845bae3492d31fa60a7376c1f9",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedFlags.lean",
+      "sha256": "aed0624e697c55fd4791a526773b338e8b2e5485e55a75e5aaa682bdd95939e5",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedFunctionPermissions.lean",
+      "sha256": "e52a388d12ef0b5ece8d04e856f0ca49bfd802846005f01b88b5c2584b673d5a",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedGPR.lean",
+      "sha256": "ca493a9e86ddd151d958fd1dbeb6346bd1cceeca19e233661968b5ffaf817859",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedGPREntry.lean",
+      "sha256": "412300fdd19b0379a2ef05c3c1ccc871d3434dbf24569e2b487eb2a635627c71",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedGPRSequence.lean",
+      "sha256": "ee1ebfc86ea442b2151f5f212cbd4681611509132bb235e610192da2777977fe",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderEntry.lean",
+      "sha256": "570d8631e83e79cf66d77f1f1b4be771e24206a74ab8b0c29663ef6c474afe80",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderMemory.lean",
+      "sha256": "fd3bfa9ca5016e9bd0237ebeab5a26942855eaa9bd94f6a3537aef297c9edb03",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderSequence.lean",
+      "sha256": "c82dc3111c3c8692b72dfa2c9c6eb5fefae254d43a34b5c9f8350cac2a021b19",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderSource.lean",
+      "sha256": "fdd9fb463522f7c16d5266e344528e663a4ce764224cb47e312e7986ee15808a",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderTailEntry.lean",
+      "sha256": "bda73b7425fc32c684a455e5b0e12893f0b9a9f91025c5619a2bc34bdaf74f91",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderTailMemory.lean",
+      "sha256": "8310b2235bd93dfbc565a378cb522a63efebae3f18fe68e77d4e13dd4c39c8ab",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderTailSequence.lean",
+      "sha256": "0cb9acebb1000169a2741b6c09b53d9bd69afc4cbbad7ea4945522b99a123816",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderTailSource.lean",
+      "sha256": "976a0eafce539b0ef4f6115510f686adf226feb12f38bcade7d6d6d823f0d8db",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderTailSymbols.lean",
+      "sha256": "df35bfd56ee2d5314721aebaf56c84327d5cd087a9bb0472aaccd81df52946a1",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderTailValues.lean",
+      "sha256": "3721c775c05cba05fece9ca2096cfebb4c34c5afb6513ae42ffa63b0a7e83475",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderVectorNullEntry.lean",
+      "sha256": "0a52305237a514461ff8fcd94c49125c7774fe04076d67ab6b9470d556e9d953",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderVectorNullMemory.lean",
+      "sha256": "1685d236fa5ffa8107c3b8ffe002d3971b120d2fc975e3b01b46ed8f01e09f3f",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderVectorNullSequence.lean",
+      "sha256": "8d2dfd11e222c0d678cdaf25123ebddc49176b935738ea6bb6bebb27e4aa8070",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHeaderVectorNullSource.lean",
+      "sha256": "fb886d961e94766e7b61eb18d8e2918c9246f6a6faa0f57088632e53bd98bf25",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperEntry.lean",
+      "sha256": "a797b7ee228483104cdd563555410e6b041b6e2ac32680386502adc075f86177",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedHelperSetup.lean",
+      "sha256": "c4028bbf61aa95e50d396092b9d22dc39eb63244423fa3110d059d11d1f36e0b",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedInitializers.lean",
+      "sha256": "f85bc82d4026da9313c696bf894d420d3d7d7eca106f7e2831a061e5e6f745f9",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedInlineLink.lean",
+      "sha256": "c4febb7f5fcd6c07e87ad5f187b301e7625bc22a3e29c17c0b5e4c3c973b7226",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLR.lean",
+      "sha256": "10c9977006c354af85737d0d124ae29206a99572519c1f4effeeb7c33bd398b8",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkExit.lean",
+      "sha256": "9e04b63c85320531ebd251183d970b98aa00cef525e2d0c824bfde98c0cda983",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkFrame.lean",
+      "sha256": "b96b8557e38b95b9af80e8c64e3d0e8e036e976fc0193a3344dfdb587c8c91f0",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkGPRFrame.lean",
+      "sha256": "576bd7264403ac13729d8467cbb456bc7003748c74655933caceb7afd7a9b73a",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkNative.lean",
+      "sha256": "ad30dfbb54789c1212eae9e489e3f3e78c7ba1226409b17a95bf484fe43c192f",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkRegisters.lean",
+      "sha256": "d9812c7350daaa8ccd22ff4095ce6cdf005e70905c56985588a80ebbf3608d55",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkScalarFrame.lean",
+      "sha256": "aa910af406020b7e5d4f6776ae92b4658cbd8db923dcfcad52be0946646acfb2",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkVectorFrame.lean",
+      "sha256": "068a17d2ad1c29a99f1e3d1a84e69294c7e10aec384e254fff86460f27787e11",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedLinkView.lean",
+      "sha256": "5e279468c90b7c4559029fc24bc0bb8c52fd0118c430600d10fd34408f715571",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMOVProgram.lean",
+      "sha256": "a942ef5a2e801fc8a479732ef5b67a84ae867dae389b270b5d11ea08378299ef",
+      "declarations": 16
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMemory.lean",
+      "sha256": "83c25493d4aa3cc0d4eeda11cf15e8cde35ed6e5911603b64bd49e1baf917f3a",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMemoryWriterSuffix.lean",
+      "sha256": "8d6cde2e40523eb61264002f8566700b7167d2fad57f21f9401bdb5f6301d204",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge0.lean",
+      "sha256": "024f4ebf56d442b5d270ab0ddee7c72010a9c7d4380cee1de709fd46fb0c2fde",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge1.lean",
+      "sha256": "5d39c2c909a8dee7b2a8807be4cace0aa232d85cfbdbe9c08a7ada9a5faa3a5c",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge2.lean",
+      "sha256": "ba5ce387129e9da447170eedc6b0c5d225ca7abaf6c3ffb22a47fb967f30d864",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge3.lean",
+      "sha256": "0d1b7b95b6d61a61b73aa15bcacde54f99e575f6abac05422bf95b92fa4cf577",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge4.lean",
+      "sha256": "c92df16b99558d3a2e2e81ed0777b31c7251a8f39f9ac5a81b822e3e00cf0308",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMerge5.lean",
+      "sha256": "cf26ebe209904fe08a1a494d83f09e262bd4a8b1bfec0fa1a32bc6561e59f6a2",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedMergeSeed.lean",
+      "sha256": "742e9d3d3693ba06013f9b2c4f0215c4efb586de08d6b903f6b75a18d43985af",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedNames.lean",
+      "sha256": "ad7a6d77cbc1e5a87758d38872c8b3b1926cd3f19e3bbbb5a43be21cb3fc14ce",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedNativeEntry.lean",
+      "sha256": "c117d8501172b7f2c9b6d3066c4bb7752b261757eee96eabf6f104da8bd8b41e",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedPhysicalEntry.lean",
+      "sha256": "aa1daec9dd632ca45205f1fa67f5ccfdd277fd5a75bbdf5934bf5aa72ac85074",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedProgram.lean",
+      "sha256": "f5a193898a80f8c15e75b85dc2a8836100b5f2d06f4de3a59f52ada5ea05f802",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedReachedStackTagEntry.lean",
+      "sha256": "bff57c84cca0857beb9165a0a6774b90d1321451c6f737cb594193df9c83c473",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedReaderEntry.lean",
+      "sha256": "c597f70061749191bbd4081fc9132fbd0beb0afe571c1615cc6091c1f535f1df",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedReturnOutcomes.lean",
+      "sha256": "822b678cfacea0d4162b96911ed60bfacde9e62f318a87223d72d17a2d48ab89",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedReturnSuffix.lean",
+      "sha256": "25221cf543ee43c7822e4c421a5f31afbedea75d25040134519c795c426bf0da",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedSPCall.lean",
+      "sha256": "4038d3ca3218d58b985baa338e23d65c9ca44642c5c33c06b0e2e9d9457d9a42",
+      "declarations": 14
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedSPPreindex.lean",
+      "sha256": "1e19d3f5fbc3b44bf3d05729194a428b4919a08f6fcebf2f2c40508603a41283",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedSPReturn.lean",
+      "sha256": "f04578d0fe8dae56f497661845f3ecb27d24b7373ef68d621ce53cc18127c715",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedScalarEntry.lean",
+      "sha256": "0d37e7e1ab7eb09ca56cd6d4a56b84153228ac7311098a57d3d3938716342b42",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedSource.lean",
+      "sha256": "e2797326561878f2631fd7992fa0b4a84f9cf79eaf870a43aad03387b6e78a4a",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackABIEntry.lean",
+      "sha256": "f487122da0ffaa78007c44d606d330f6ed9b94976ff2c8b9c8167b2a550845b2",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackCodeEntry.lean",
+      "sha256": "3ffcd3d5a5c04b4c1fe4ec8380af384dec86fd5b8c6aaf3847a60ce4a2eba539",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackContextEntry.lean",
+      "sha256": "ceecc21f0f6dec0374bc56a39ec41fcb1dbcb7c86bdf2f444a43a16fe95a4f4e",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackFlagEntry.lean",
+      "sha256": "dd6180476c6510aa0171d6909ec10ad9297eac15496771c8b43ca953c608add3",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackGPREntry.lean",
+      "sha256": "ac9fa4984aedd55c5c920f70ca98c7ff59264a688fbc152788bfbe7f83df4e83",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackHeaderEntry.lean",
+      "sha256": "6a1bc55fbef8a9492e223696ba5d94dc505a663d544780fc2c3848195b2ec6d0",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackHeaderTailEntry.lean",
+      "sha256": "d37deca260983fcb0c0acf526bae9a86babc064f5ceaa72dc7103dc5028c0547",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackHeaderVectorNullEntry.lean",
+      "sha256": "422d02e7ef124d93458a6b52086333c0a47a0051f8d303d0914a756da6d48f1c",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackHelperEntry.lean",
+      "sha256": "1565538b0f139a66994c439a3611e5023db0d8836de8f9c67a256d681b8efa38",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackLR.lean",
+      "sha256": "f27baa4a9563fd12ee3166124e507cba3ae0a1ba2fe2b9be6218a08560b624fc",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackNativeEntry.lean",
+      "sha256": "2009ce9791f5f584323d0e607fd07dba88d0df582c2ed9f27ceca528b75b2b9b",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackReaderEntry.lean",
+      "sha256": "cfd218231204c3e11a72819ed40a0688d9f34642a4f3d98bd929db6e03b56fca",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackReturnEntry.lean",
+      "sha256": "5caee6a34ea1b6b9236b8c76edf2587c1cfda8d9a7e871c6986b2dae33373cf7",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackReturnOutcomes.lean",
+      "sha256": "135d6eb1a7d51cb023823d6efb0cab4827f06d34f63d0ac04ef650f36cd5eeac",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackSPEntry.lean",
+      "sha256": "7dc977d3e706e4b9ad0deb246b9d6352f27b1c32b0d93c691fb02a0642948968",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackScalarEntry.lean",
+      "sha256": "ccd3908b19a35169257b19c84fdb041be7d9e535194fe5f90c8e5a4ae3ba6519",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackStoreEntry.lean",
+      "sha256": "294129fbc7f6563326914e73c035c8ce738fc14ecf35bc9a45030c8b8c499028",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackTableEntry.lean",
+      "sha256": "7cbb749f27ceed1af6a6b817f1a8b1140a73098329f228df5b784b6d16710174",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackTagEntry.lean",
+      "sha256": "d5290f0d079097c00822c4604bf27c14d120279f7516525bc993c1bd9a3b540f",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackVectorEntry.lean",
+      "sha256": "214336751d3fe354c1393206c676278ad479ff1e370e3bb89ad86e01313eaee6",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStackVectorPointerLoopEntry.lean",
+      "sha256": "21de8d1f449c00244707fccdbd72bb7bf9c7165c6dba42a3e78d623d579969fa",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedStoreResources.lean",
+      "sha256": "7cf92de9bca3d05e6b99accaa5326e43fce2830d08df734001ba0a05d6533d4a",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedTableEntry.lean",
+      "sha256": "1c4ba62bc2ec139363346346e510cb0439c9069ebc93f3a0e0cde721e3ddd1d9",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedTableWrites.lean",
+      "sha256": "3882f0e392048e6e4b1b924f6c1d8b37bfd83285d19768c44e8cfcd4874abeef",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectorEntry.lean",
+      "sha256": "31b3a380760f1c7dca90bba8cc8eb7adcd49c0219d4268d058ca56d0ba2904b3",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectorPointerLoopEntry.lean",
+      "sha256": "35a4856f43745f903d2fba35281084cb280734ffd98895ceca9a8c7b46fd26d5",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectorPointerLoopIteration.lean",
+      "sha256": "e85ba2b0165293971242704aad5b5cfc564bbd2abe4057134882ec2960c74539",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectorPointerLoopMemory.lean",
+      "sha256": "d0dbaf75ace78b6510a941fda09eb7dec7f700e91ccaac2134ecf10a4eeccc4f",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectorPointerLoopSequence.lean",
+      "sha256": "efaa5cba901af703611d2d4b6cf6eb3370fa6949fe1d8db2a2ec84722075d8d5",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectorPointerLoopValues.lean",
+      "sha256": "b8bb2dcc6c382538dacdd2a03467316d94131cb78a0cc0e3e75fea7d7fdd423f",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectorSequence.lean",
+      "sha256": "bbdc9b8943869c2803a1e314c4943118f1f1a023c759c657c842e74d629a3903",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedVectors.lean",
+      "sha256": "01bb1d8cc67ff2ef16fc9f40bf253661697ab09d14e891cd9865a1dbf0decc42",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedWholeStoreEntry.lean",
+      "sha256": "5a54749768794fe453808924a45fdef1514e83e837cc027f4c8f2801f3fbed8f",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedWidthEntry.lean",
+      "sha256": "2f3aadc8ef16e2d218d51b7f7f684a5b65311557d6ddb68aeeae47fde78f3fbf",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerLinkedWriter.lean",
+      "sha256": "18db817adc562efb13eb44d0384bdce9e7914fd945e23743016570aa32b1d708",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVABIBase.lean",
+      "sha256": "dd491a01bd9a8c97cc3fc4f75262aa133d137a93792971c799f0dea7097b0b85",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPFrames.lean",
+      "sha256": "1872ac17553ceba1518b0fa108d2c7c70255c12d1464bcffa9bb3dd206df410f",
+      "declarations": 19
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPPair.lean",
+      "sha256": "d838013dc12851f9aaf061515889a59bbaa1667653fb5d6685a85260c9fcaf3a",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPPending.lean",
+      "sha256": "e8f89c33b9547fb55250eab575571ef972e0e1ec9117e1768cc81a688570cf8a",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPSource.lean",
+      "sha256": "bb4de9e1b1df6edb5697885589390ddf73da70097b21dfc9f7775f2c5e334e4f",
+      "declarations": 28
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVADRPWrite.lean",
+      "sha256": "3c01ec1f7272c911b6e63f904a43cfc47c9111164c89dc46568198df006c3fb5",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVAllocation.lean",
+      "sha256": "6e6fdcc6736f181bd215067f49cb6afeb4309c2cfde0a13bcd658e02d81577af",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVCB.lean",
+      "sha256": "027f2205518b33ad1399333d8b404342ee0d4607c4f567e98e85bbcdd8384c58",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContext.lean",
+      "sha256": "ebf90d15122a63afcef9fff51745d94f0ef86857384d97aaf8abf4d67fff27ec",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextCall.lean",
+      "sha256": "2cd3f88c8b86a6584526c74fa45d0559583df0b897e1dfeef9d519c60259d8be",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextGPR.lean",
+      "sha256": "d176ea5c126d648677ec9f57cfb10f6555ffe2c41adc2c1e9c59165fb397928e",
+      "declarations": 14
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextPrefix.lean",
+      "sha256": "409c8b10fab9c071a66a2404e6e9e5d24fe48353a1f24163f8ced1c22b32cc81",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVContextWriteback.lean",
+      "sha256": "c1e89d430ec5bc3da749e597e0ac6a87e82e2ca2845d73651c9e4d5b94a32c8f",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVDefaults.lean",
+      "sha256": "1b8120f565b9a09fca7297fe5d87cd3c9ea874d841b290eba62fa4ad420b1b46",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVEntryFirstSTR.lean",
+      "sha256": "a689e7278d48a5cc83f353a6988af86984b5e0b0ad22f607073e476d34dd8641",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVEntryInitializers.lean",
+      "sha256": "089cb889f7ff96d0233e7b1e6bc7412830d86a8e7eb454a00e420a761c32f7fb",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVEntryScalars.lean",
+      "sha256": "ca45707a42f5148b938a93380ffdb46798227676804b6e4a66d462c222cda4bc",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVEntryStorePrefix.lean",
+      "sha256": "bf74d5f17062085b3b690b9db73f470604ede42a001d451293f57c2e86689114",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVFirstSTRGuards.lean",
+      "sha256": "ef81e26acac7fb64c60059c53cc030c7e103cad702aeb958de954a44b077c013",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVFirstSTRPair.lean",
+      "sha256": "45ae3cb23e116f6d4c0715dc198b9e5f500467146cdf3d468c893591bf98e8b4",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVFirstSTRRegisters.lean",
+      "sha256": "0ff13257130042da3d35adcd0a25781796d335a7329908a0ac7ac1a947d9e976",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVFlags.lean",
+      "sha256": "6364ddfa76844080eecb3024d417bc431829c2f0caa1de1873d3f573af0c6dd6",
+      "declarations": 14
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVGPR.lean",
+      "sha256": "559c9053276c99fc0dcefdfb90c0dd476221b8994fc6b6c451053f5f2112085a",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVGPRFrame.lean",
+      "sha256": "3dc937790265f38b3ef5d30a647ae7a0b40b76bcdbbed5d6f3fac0ecdfa1fb78",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVGPRFrames.lean",
+      "sha256": "bb9dc5ec3b75954d96123a78649a4f03ea3bf051ea0e92971d0213b07a749bf1",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVGPRSequence.lean",
+      "sha256": "e18a5634251335b94e9468e1a6df107f076334841d349aea8b9d8e4edba43270",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHeader.lean",
+      "sha256": "ca50854921b0362f13a751866ac8df99f948c6aa079a5953248869086ce46fe1",
+      "declarations": 12
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHeaderTail.lean",
+      "sha256": "e17a7d76166fbd1311e15752a9849ac7aac30d326b90aae62a967f629a4da33d",
+      "declarations": 12
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHeaderTailValues.lean",
+      "sha256": "36319bca1a74bac15e1ac2ce26561f42519a1323a0c994967fcaaf661e91ff4f",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHeaderVectorNull.lean",
+      "sha256": "c2db683c21a43103c71218d71ffa051fc4b38ea227c15472d6861ea7634ceb70",
+      "declarations": 13
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVHelperSetup.lean",
+      "sha256": "9682f93521777d794175430e015fcf74e7690d83b53c65cb71205c88cdfe219d",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVInitializerPrefix.lean",
+      "sha256": "ebf2017421f4db98f1e84e679831219afd380288c7bed4a55285ddc676480928",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVInitializers.lean",
+      "sha256": "6acd0042413158fe224bd258e21d28943b28e944d5cc342f99ee196854069466",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVLRPlaceholder.lean",
+      "sha256": "5a8625600dbe5b03806a79db206205637f79beddc5eee42d340d5f88f2002cb6",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemOffset.lean",
+      "sha256": "2e848318a8ea5b2ef8c22d6a8d0fecedd899068cc54a5973ad7befef920f983f",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterAddress.lean",
+      "sha256": "ca7f34c4f2655a1e6a0bd85ba26ff0a8df7d81e0525094c9a263c9145f2ad099",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterGuard.lean",
+      "sha256": "eb710191d129806c47e993d174de549c08dc94ab6ed358b967771c1f1675dfe3",
+      "declarations": 22
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterMask.lean",
+      "sha256": "5a82821b85113cae824a7a4082f7fc01a64ca3c58f4be6f124bc44958754d5ba",
+      "declarations": 34
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterPayload.lean",
+      "sha256": "afd6020c13317c215376461282d8cb945efea0b8c6f0c0949757e7be83918d65",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterPrefix.lean",
+      "sha256": "61d1eedde8e04742f35a8f23affad170819e5b8f75074561d6142da253e961c0",
+      "declarations": 18
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterSP.lean",
+      "sha256": "f8009eec918bd7980095737a2e826372d57187d63d9432cfbfa7e4565b78754e",
+      "declarations": 16
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterSuffix.lean",
+      "sha256": "ec556974a39306baedf47f93923293aa264210d9bd16e79c0e2338029c1ad76e",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTag.lean",
+      "sha256": "f311f98840c44c0c2f8cfdd8c6039d7c777973460114cd60b610873519b5b7d5",
+      "declarations": 18
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTagLoop.lean",
+      "sha256": "1a339a545c3562b596af10dc57034a79b9a1714e11d7d6e7a0b0d832bfa576b8",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterTail.lean",
+      "sha256": "70af20fdd35ddc184f30901d9905a1fb184a2fb30e5d1b98aa4b6069e42d7551",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterUnmaterialize.lean",
+      "sha256": "0ead860154fbd60160a5f319d37076a4cf4ce67faed636e82885258beeaabf7c",
+      "declarations": 33
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVMemoryWriterWord.lean",
+      "sha256": "38cdd13fdac940c221bc25b8a89136da3d0304d6729f9c82ea3eba203912a2da",
+      "declarations": 16
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVPendingCaller.lean",
+      "sha256": "3b41344c1fb2b6517c0016fea324997c80689df7bb0bf79136032b6ca8178100",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVPendingCopy.lean",
+      "sha256": "f80c4a161a87cad38162226cc9b8c99e1194ad23df18c4f287fd8454fdcd9023",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVPrefix.lean",
+      "sha256": "75842a67a7b64a0a3839539ca5b0ed12f3b9ae05bfe236326723021685fc9318",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVR30Tag.lean",
+      "sha256": "7108e534bac67d8755544276b1ea185151bfd8d817602266fbf1a58e651e0fb7",
+      "declarations": 21
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVR30Word.lean",
+      "sha256": "2ef8ebceb5e91d7c5ec44eca940d866131fd6cdb376c346c5c5d74729fe85f55",
+      "declarations": 20
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReaders.lean",
+      "sha256": "6d7428c1b7b3d18c0e9e9c1461b9f6ac1722e619ce709c849b8b61ed9b6da921",
+      "declarations": 13
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVRegisters.lean",
+      "sha256": "10aa29110fd0e61e05235405de2e2e6aba349d330215d555af4e235236a4d53d",
+      "declarations": 12
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReturnCache.lean",
+      "sha256": "56cd308f0038b18d1337affd08902765a25b4beeb90dcaf86ef6a509bf779bb3",
+      "declarations": 18
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReturnEntry.lean",
+      "sha256": "35f103df1e017f9d8a5e9d86ed2a0869a1351e111d92a15890380befd2c5a093",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVReturnProvider.lean",
+      "sha256": "5d94816fa02c46696ef8a85114e39844af446cdf547a8af943a1ad3705cbbaf6",
+      "declarations": 31
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSPInitializer.lean",
+      "sha256": "10d8f3884c49099df72118248c9ffe042c5ddc41798212ec8cf2fbf5b141918e",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSPWriter.lean",
+      "sha256": "1eec648d1285edc78f431221f83192110ceec0c4d976e6d8122b85f520446c54",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPAlignment.lean",
+      "sha256": "dcd6053316843b59a7417176ec28d9821d647f8b6836b8b83f67e6f19ccd3060",
+      "declarations": 20
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPBytes.lean",
+      "sha256": "f431b8d500e9aa343b61887022a38f126df67511fea35043ddb88be39ef2d079",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPFirstStore.lean",
+      "sha256": "a5fe5aad548282f04613c2745d4d13f2349c62323fda4884069565f8da64d4cb",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPFirstStoreFrame.lean",
+      "sha256": "105c3f0aca163ed1478354c49b4af2e23f8f50d4f58ecb14e3864a5feea5e0bb",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPFirstStoreTemps.lean",
+      "sha256": "144b51da4d8e9ac2a0cfd3bb26fd410d724759c60c8efecda7b1f66207fbc912",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPGuards.lean",
+      "sha256": "47014b19ef791b1568d55485780359aae359bcf4930d68955dce3ade0eb3e95a",
+      "declarations": 14
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPMemOffset.lean",
+      "sha256": "401c0725b62a57eb3cd9f3e992ecc82ce8a4b062ad03ab01d993e72deef99824",
+      "declarations": 24
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPMemOffsetNumeric.lean",
+      "sha256": "a5b45dec7cfb93dd3e91509dd8cff9cd67595f1ebf95bc49918a1bcb77000322",
+      "declarations": 32
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPNativeBytes.lean",
+      "sha256": "4a1ae77f97bd0f3ac3c4e33dab68793d48a8c63f872c327ecebcdef55ddbda0a",
+      "declarations": 13
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPOperands.lean",
+      "sha256": "af2ec84924bd6fffc6ab5809d99bd55c3c41d7f37c2f830bafe6e415cfc51935",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPPair.lean",
+      "sha256": "4953bdb039703267f9fe151b3d7d2646aae5c285c7522e05838f3cf36ba3ad49",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPPostindex.lean",
+      "sha256": "44cc2a9c7bfe1f154cc833732ff02df8dd3c0513f258f3de883caede2a750605",
+      "declarations": 14
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPPrefix.lean",
+      "sha256": "caf1bfad49faeeaec0b19e3d2b10272a60071ff1659dbeab928de17ee229b46f",
+      "declarations": 22
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPReaders.lean",
+      "sha256": "44477fa032292522467c21055ecdcbd911b1669ce8d29726df3a0529b58e7040",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPRegisters.lean",
+      "sha256": "bcd580044d2d98de5cc5eef2b977a5a16759d320e38369200ef84e492516fdf8",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPScalar19.lean",
+      "sha256": "6ce52b42a8efbfb563b1138eb6a98cea15251bbfcbd9fe1d9d2cfbeb2bcfab7e",
+      "declarations": 16
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPScalar20.lean",
+      "sha256": "52b538d70da858b28636eec1caaedf7f2472d0459e801143026d7b15934cadbd",
+      "declarations": 16
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffset.lean",
+      "sha256": "4c8a740178789fc8e4d21590b470dd32a8d1674f5895acdc3caf23515b1b7ad7",
+      "declarations": 27
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondOffsetNumeric.lean",
+      "sha256": "b3f37ec5ef0e62f6226088c26d61ffc1b801c60168026be159f3aab247742f7e",
+      "declarations": 33
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSecondStore.lean",
+      "sha256": "aca05415b1a8dd038e211c25fa7e370a5cf32ebc5c3b89297c4b149e2999492f",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPSource.lean",
+      "sha256": "9aef20cd8da83dd01f11de5787026f428374b0e1413c20706da0e028db061e5a",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPStoreFrames.lean",
+      "sha256": "f8a834ef3d95424dd48212eacb3165fbf817bedb767d11dbec0e6cb3df807925",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPStores.lean",
+      "sha256": "cb002942a758d63b2e23309917b13b8e92748e8c38821c2c97a044c21a6ca2a6",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPTag19.lean",
+      "sha256": "6c18fae147140e99b2dd59f94186e71f0f8c55e5582287465501b021bf133180",
+      "declarations": 22
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPTag20.lean",
+      "sha256": "21fbd4c2008a2f0b2df6c8daaa91de992466ce1b8686bb2e75eaa76f7f2370d2",
+      "declarations": 22
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord19.lean",
+      "sha256": "147acf9f381d0cdb393c77139269206a69b90895c788b760f484803550b0bcb9",
+      "declarations": 20
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWord20.lean",
+      "sha256": "f12c046db88669ceaf8fe255d0a5e8755010886473bf5c8d073a0d6a47357191",
+      "declarations": 20
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWordBytes.lean",
+      "sha256": "574499d0145212fe67fdfdfc0224a8f0ae394f119becbd8a76d6ca0a6209b6f7",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriteTag19.lean",
+      "sha256": "d4ec6547f3c95f3dc35902f83dc31da27143688badb2434e29cf5be80906c24d",
+      "declarations": 22
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriteTag20.lean",
+      "sha256": "5bd713790534e177dc1f08b5cfe254335acc0d9fb62852982219b6f5a1641708",
+      "declarations": 22
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterAddress19.lean",
+      "sha256": "7d0141534a3f4c8f471290b09378907ad788643253da5db7f69dd1c7f0656e4e",
+      "declarations": 12
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterAddress20.lean",
+      "sha256": "1c07243498c8bc9f0401a81e2d61c9cb4717ed5c760f088bb79a383fbe56e3a8",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterGuard19.lean",
+      "sha256": "e6da01d34aee11aad77b88b7fdb7bd010cfab8094670fa01d6d5c4e41f64d7eb",
+      "declarations": 20
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterGuard20.lean",
+      "sha256": "d9b600d047da3effc4ce1d17f3aa10c86d8febd7dabaaa45858d81c2c33a3e93",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterMask19.lean",
+      "sha256": "51d2f35f7827d2b5f65724bac02d6733e6980cf6d3a502f868a70f7f375b5a4f",
+      "declarations": 33
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterMask20.lean",
+      "sha256": "81fde038eb962fc6213288307935709fd7ee7b76744e2196fb883a5aa8ac5f71",
+      "declarations": 33
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterPrefix19.lean",
+      "sha256": "22f21ffa2b82fb16a7cd1d040fd4e4709d89f51fc68cfaba31e8edf6caf567a6",
+      "declarations": 14
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterPrefix20.lean",
+      "sha256": "9c08f203e5027aa349beab776a26c61c15d0c3dc829d5586ba388e428ace3074",
+      "declarations": 18
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSP19.lean",
+      "sha256": "9c643783e51f10fc371f4ac86ddbbec2f3b55fcf8b3c5fe77be105db5dd9fdd5",
+      "declarations": 15
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSP20.lean",
+      "sha256": "c1b599b776b11d5365455fb387a183daf8ec8f708e90f94856b870535a64bb3c",
+      "declarations": 15
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterScalar19.lean",
+      "sha256": "1246a06e88714c8d535b667563b3ba8dc92b1fb8039ef47a583f406d36274ca9",
+      "declarations": 16
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterScalar20.lean",
+      "sha256": "9de3d86dd5e70ea48cf9cf3f32e9baba82e3babbf22537d15d43145c1d37fa1f",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSuffix19.lean",
+      "sha256": "217c1a8ae7f4e350639ce3b4bd6812d0c18744f1dd5f7050c85dea262c5005dc",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterSuffix20.lean",
+      "sha256": "3dd3e86fe13c8c0cf98a9ba56e818eb4fd7c9e961aa36dacf705d6ee9418c11f",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTag19.lean",
+      "sha256": "90287d84127bebd924674e8ceff03e6cefc8a3ee5452dfd072c6a0acb6395fef",
+      "declarations": 21
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTag20.lean",
+      "sha256": "507d3d13553cdcc970e118cb475416fdd526507c42c94f4beec689d752a1fdc7",
+      "declarations": 19
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTagIndex19.lean",
+      "sha256": "7a7951ad958df2a1ece02abafce8ee3c69e0324e991070fea4494444cd4344f1",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTagIndex20.lean",
+      "sha256": "ee1dd71ba77772f3aab8b49e3d139212061f13d5f86e065078b2d3adf97e8dfb",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTail19.lean",
+      "sha256": "05f965f07a41e913662c73011d54f0eea77fa7aba4dd231d1ee413ba599ef617",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterTail20.lean",
+      "sha256": "67198a1bc7581b721d83b82d2f019f71449ba62f9e4f7c9c68b9e2958166372b",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterWord19.lean",
+      "sha256": "3373d3d1873db8dfb549e8a78acbdfe7a210ac90109c7ea46e9da2e19c18df5e",
+      "declarations": 18
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSTPWriterWord20.lean",
+      "sha256": "c12859dd08e0e10465082160a1313b10e13fcc5435a7bbab315e89fb138d49c2",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVSelectedWrite.lean",
+      "sha256": "ca4a42dc6490c977be4874097f798302d6f7440f89b9fc7f0d7727ef1522eca6",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStackTags.lean",
+      "sha256": "735d26c46f941071c85c434b5a92263341dce1a4e5f718861b60606a213bc25a",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreFrames.lean",
+      "sha256": "40568c8d80e41a290219eaba5fda65ae59c8e6d0466cc4f4ab24fdce93f47661",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreReaders.lean",
+      "sha256": "1db98a67e7eba8fe0a69506f4fb991484c54db4e2386a5e8d7470869d663b73a",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreReturnSuffix.lean",
+      "sha256": "3712a2734a0d28caf41c5baf04b6a4e60914cc9657ab094087dc0a1c9a286c35",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreSuccessor.lean",
+      "sha256": "0c6e90e3e34afe1f607add2111dae393ef2406a2108e83199979ef9fcb6d63f8",
+      "declarations": 14
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVStoreTag.lean",
+      "sha256": "c5712a16c81ed65d28af40b7b47593de31504cce1b8ecd8d95e7f6a024d00295",
+      "declarations": 21
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVVector.lean",
+      "sha256": "ffb7aa59a8b237c2d469eb821c9bb5fd0479c2beaf39d9ab306f7912d549302d",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVVectorPointerLoop.lean",
+      "sha256": "7f953c076b6b6908ede7fe669bbd3fd935dfafdc7779119cf81d1ab5f48681a8",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVVectorPointerLoopValues.lean",
+      "sha256": "f5a77fad3912638de744dec032106e87cc6cb148ec737b2c7475be76fc21aedd",
+      "declarations": 14
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVVectorSequence.lean",
+      "sha256": "a7037afe9554f5f75de4859318bc886af28dd1a3a6f35dd99a850618361fc80e",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVWidthPrefix.lean",
+      "sha256": "447c7c595e92a8365b4a2651e1b75aaba5fdee09830ab2c665668c8338b2cb40",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMOVWrite.lean",
+      "sha256": "8755e7a19046179f7f79157ef2584b76a1d19a08e83e3cd483097550d57ef8ea",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemOffset.lean",
+      "sha256": "e89b1d6e6b843d4d983b0ccb9b7185279d138fd3d8ae77b0a2cf089884cfe128",
+      "declarations": 41
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemOffsetPrefix.lean",
+      "sha256": "9fa1ecd034f017d3c146d56387286c65cd717b7c6a014fc87b544c41b195f6c7",
+      "declarations": 21
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterAddress.lean",
+      "sha256": "e8156b8086139eb562f5035d8d25e49240384420e96958433be5ad6904565026",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterGuard.lean",
+      "sha256": "1c1bff3592aeeb31543f339960aba5af2e91caf8dce95187d13671b2915ac843",
+      "declarations": 21
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterMask.lean",
+      "sha256": "8d78822c1d70712ac2a8af7414d3884eaacee7f33127052734dba3abecb3ea7d",
+      "declarations": 34
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterOutcomes.lean",
+      "sha256": "34d7cb62c34c935d817014d8c936cf4c9194d921b5ee8bd1eb6f505e8e5c3109",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterPayload.lean",
+      "sha256": "703bad5dc2ce14ad67f14d6b91fd72698d5f21a4614df458b4127680c44f7a50",
+      "declarations": 19
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterPrefix.lean",
+      "sha256": "2444c7a7d445637922866ead062b6096db77c6b5c9ec9cc52832c93fd1946a5a",
+      "declarations": 21
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterSP.lean",
+      "sha256": "e29b34f4ef365220e3cec0f064dc693a7c535614b2f1c3a4a52714d20ef7dcb0",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterTag.lean",
+      "sha256": "d20bb5d87334cb39e4778edbe34b3148d4cb71ae23053fa59a24e766162643cf",
+      "declarations": 19
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterTagLoop.lean",
+      "sha256": "925d84b47a4786add3fb4fea450505dead2f30b4a3605a59db9eec12e3d05850",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterTail.lean",
+      "sha256": "07be1578a5c54868fb05785871991c7d60b24cd08a71efa454fed9225aaef6ef",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterUnmaterialize.lean",
+      "sha256": "513dbfc0619a6413f30592a691733ab62491cba77248b3d5123bbc90d3558a22",
+      "declarations": 35
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerMemoryWriterWord.lean",
+      "sha256": "76fbbe87ec46e95233c51583a74e37c3ddf0782d79399e120e022e0e93948d67",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeCode.lean",
+      "sha256": "6ca2211a9064aca477578c0ae03f84aab1940f6085648a37c1fd295ceaa16b0a",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigADRP.lean",
+      "sha256": "26cd020794ab4d22c281444d425f506f39188d78fddcc16327247e1198901b5d",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigAdd.lean",
+      "sha256": "36e6cbfb5effcbaf7a71ea83144d597560f2c73d496245c2eadc82019a5ed384",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigBhi.lean",
+      "sha256": "8df694c6ff3d032f6d536a0468a31149cab55bba130dd02cd833c7cc107e29e9",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigByte.lean",
+      "sha256": "a5a54676f532fa032901b1556d309213539e8e8287e9369db51837eccfdcb0a9",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigCBZ.lean",
+      "sha256": "4e4c87ede7ff355a540499ddecdb343bf94dea0033f009467eb7d20786885fdb",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigCmp.lean",
+      "sha256": "377d60f50c5eaef263cbfd0800c6ad2f59c8ead05ed2e31ddc06341e1156d8a7",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigFlow.lean",
+      "sha256": "87d9966d20bec30a0087a750f648fa32c788d675b8572eed52f90db32dd34e5a",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigGOT.lean",
+      "sha256": "e8d47b56dda7a5d79e5739e7ff755441027db0a0bcdfb71e623b0a58477a9666",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigHalf.lean",
+      "sha256": "149761f70ce4f8adc91504634a10373cb7887fad4c04abbb77acaf2a3b50658d",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigLdp.lean",
+      "sha256": "c9d0189fbc9c4382e0600839c52827fa38425243b1df5ebe406dca86c71a71ae",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeConfigNext.lean",
+      "sha256": "360633330947ce29682a873eae53652a01c30e02de34ba8ecdc038a266ea9ab2",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeContextMOV.lean",
+      "sha256": "55d359dc889208113779c7cf4e47fde37dce730afb3945f4601baf186b254481",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeContextPair.lean",
+      "sha256": "21c7b52b26b993abf0223c653b7d75d17d609f31765650f25f19c396142c8cab",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeContextPrefix.lean",
+      "sha256": "c43cefe608cd96881d1b8d03a98d8f578f5b12740dbde66de15cf52e9b3d94d6",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeEntryContext.lean",
+      "sha256": "5e6014b39dea3240725f25a8d824cdd25c83171572d03cc9e1adf41e742fa8e8",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeEntryFlow.lean",
+      "sha256": "ed016fccc216df14c705bd7aa65655bedda37b9d7566cf45d75e349f1e8748a8",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeFirstSTR.lean",
+      "sha256": "986eeaf94c47fb8c84ae96ac678a3712b4434ca48a8aaffd9272d6a88a7403ba",
+      "declarations": 45
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeMemory.lean",
+      "sha256": "eb85c8be80768041b069ab0e93de0166d1b1e011362b2b8a2f518f5c2e7ffd98",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeRegisters.lean",
+      "sha256": "6852942f352592143830ba80845c80244e28caacd469a80ff7fd88f4f051183e",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeSTP.lean",
+      "sha256": "7ceaa11ef7fdd6f6d7612cf0d02c4f794b8cf82476623ca90761668b7ad8ff17",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeSTRBytes.lean",
+      "sha256": "332ff5d58ca27d200535ebbdd898167d77a2c2ee3a3763ee18c62352f1b3d450",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeSpills.lean",
+      "sha256": "22fba08c11df8a2e53ce0ad9124e00d0402b92a7c4f55b9c11fe616841d377e2",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerNativeStackMemory.lean",
+      "sha256": "4ad223372b0814fd29f97a3754256543e3cb488e0e197a9ec688dd279470a584",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerOperandGuard.lean",
+      "sha256": "b776fcbe16c285c1a4948f9280e49b2830f10b50e275c962f0c1d7cd256075f0",
+      "declarations": 16
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerOutsideMemory.lean",
+      "sha256": "d07b4f1833551fbc8f9b62203a53bf32bd8cef9e425ec1d0b832dabd5a51fbd4",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerPostindex.lean",
+      "sha256": "4cd5cbead780b02850cabf627496da84986f9c19bd016f480c725e3f741c9027",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerR30Tag.lean",
+      "sha256": "3140704bdfda2dc9471ad3d6f649401f28832ec36f9b5df65fdeb5cb3a6ab899",
+      "declarations": 20
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerR30Word.lean",
+      "sha256": "e098b5524d9c7d3ee1e601a36653183dd5dad1c4ad0944be5800820ae404b61a",
+      "declarations": 19
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerReaderEntry.lean",
+      "sha256": "a82411709d9308347c90d93806851a911fbdb43971514415d38a207ed981eea9",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerResourceView.lean",
+      "sha256": "1415384c0f8d41e6b4e6b770215fccae460f8e4d36a4f4fa1d647153c0a5c12c",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerReturnMaterialize.lean",
+      "sha256": "a5e1af7255f889c1922b84197ef3778c203ede2a5b99355d65c47461283c8361",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerReturnMemory.lean",
+      "sha256": "5063c8f3424c1637a7dc74d2fef881aff6e6eea8ab201b1152bb1553a41d4417",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerReturnOutcomes.lean",
+      "sha256": "e71014995661442b89e86c1abc1616b8590413b2df4314f5af1260fc444931ee",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerReturnProvider.lean",
+      "sha256": "be4b5a6a3c492b0f62ee77974893ceb60aef807bb948656b82437d05f25330bd",
+      "declarations": 31
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerSPAlignment.lean",
+      "sha256": "190668f5e9fbd9a9cfe29d8e355fe650f9825e36278bd0ae9633a385a321dc0d",
+      "declarations": 17
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerSPAlignmentEntry.lean",
+      "sha256": "a3382a3d90a13a1f1bc4fb552aba9a97043fa18f7f52dd7dc08324590f4b4728",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerSPGPRFrame.lean",
+      "sha256": "4191696763ccdaedaeaffb3a7f61289e2834f07be556747c0ac66b2887be6868",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerSPPreindex.lean",
+      "sha256": "87304b391ed9d8a0b15d9acc241cebf663f38a3af57d51d53e04a38b0ec8e1b9",
+      "declarations": 16
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriteMemory.lean",
+      "sha256": "fb028737fb2d6e98852f7143cf818843f324fc233bd572aaa5eebacf83da967d",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriterCall.lean",
+      "sha256": "f26b79d5f617ebbd2002357aca79f7985cd087c8e32907634f65ef07201567e7",
+      "declarations": 20
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriterEntry.lean",
+      "sha256": "4a2d0ff43faea91987505922150d0d9e61617fb2bf9974c74bf6a32774303643",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerSPWriterExecute.lean",
+      "sha256": "5f9175d846a1f8f9241c6e280103eb6c6fb67b00205a9ad0033ac244f8d924dd",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerScalarEntry.lean",
+      "sha256": "28febaca7b0d45d07363c9e04d776e90ee622fa9c62fd93070f0be9c355d7e25",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerScalarView.lean",
+      "sha256": "4500c98e7a5d3b3b590a66547cfad4d8bc563d0e18ef61f88562480ba0212326",
+      "declarations": 6
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerStackBytes.lean",
+      "sha256": "3776b7088c512ff6733d023a312760e034f0fa09dbf9cfcd6fb7b9fde5b8246d",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerStackTagEntry.lean",
+      "sha256": "50a9696afa9fbc0b8f5625e6c3ac7ebedc6b6e4983658f51deee691c25e1f870",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerStackTags.lean",
+      "sha256": "0fe07345d746962105e698736606005c06928a06ec9d7c95f8f3b2e342bd659d",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerStoreFrames.lean",
+      "sha256": "6b38cc64d037162b7373c460a550be5bbc309c17dd687086c8da207206cfeded",
+      "declarations": 11
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerStoreReaders.lean",
+      "sha256": "9ad0bd4805a5fdd12700b7128f27ede105929c30d5a052b66b5e5a4847a987a9",
+      "declarations": 7
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerStoreSuccessor.lean",
+      "sha256": "2ad4c0d038720eddf68c8e552cd1d1bb6ee5f5608fdb7ebd33defbc126eae737",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerStoreTag.lean",
+      "sha256": "58c4c1b057bfef3d4b4fddf8b4fa14ebeca62217b0eed38e304aca012d0b15c7",
+      "declarations": 21
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerTableEntry.lean",
+      "sha256": "beeed1f5e2119b8a972cbf4f233f0225fbcf47e8e5f77a6dbbba7fd29e277791",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerTableWrites.lean",
+      "sha256": "e59a584c7bcb06c93db62e00e2fc7183c8f95fede1e362c22127fde0b3f04e23",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerTables.lean",
+      "sha256": "9c5fdf7116401c0748f4c5960de95681b50443d8fe7a73433ed183b1ca52ba2f",
+      "declarations": 8
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerVectorEntry.lean",
+      "sha256": "73a67a19dd15acb4cfae84340b780725d9ae4d9416fcba75af7474b913c32324",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerVectorMemory.lean",
+      "sha256": "7d02d2c56e54a81a44540dfc74434e57df20ccc8452c016f92835652ccb6b1db",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerVectorPointerLoopEntry.lean",
+      "sha256": "b7f4e52ed14fcc31af36ebc84c5ac9529c2d3d7d6c1656aba3d3ec04a0edc70f",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerVectorPointerLoopIteration.lean",
+      "sha256": "f8d5a42beafaeb8ac3ad5139f0df063c9c1ea45aa0ea8476f95e39491ecf12e0",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerVectorPointerLoopMemory.lean",
+      "sha256": "0214a0fa11190520472b823ba7617674f03258c7fcc0c2013f2c7bfdc4115f22",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerVectorPointerLoopSequence.lean",
+      "sha256": "8d31f000a7fb973cbaf09ffe6d08875a0770b46de7a208a688e7363fb8d42ee7",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerVectorPointerLoopSource.lean",
+      "sha256": "2efbddb3437566fbb76201448a65994a69f654279dbab3ee09453d31dbef5308",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerVectorPointerLoopValues.lean",
+      "sha256": "a18ebcb1d64e78581d7d346d97fc17a7aad020945b5804d5d67ed9eec2b0fa60",
+      "declarations": 12
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerVectorSequence.lean",
+      "sha256": "b41a0a1487f8b54b9101413886f1e50f47b4c2614db0c99dba6d3fe9a8739d34",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerVectorSource.lean",
+      "sha256": "ec804809726f14e4b38df3c19016ba303e4d51f8a5cc7986dd2890da1f37deec",
+      "declarations": 9
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerVectorView.lean",
+      "sha256": "323f9322abb4f32f9310c907a88d0e0cf3b123723cd5edfe9c4e8b735e2a5d07",
+      "declarations": 4
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerWidthEntry.lean",
+      "sha256": "a32750db3c4480660969d8cdc683da3208a15d04c4a0f95c215e6646938a1bd1",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerWidthPrefix.lean",
+      "sha256": "5d9b1fae65d375cbb5f3d76aff32075b354d4480acec761724458ef43bc309fc",
+      "declarations": 12
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerWordBytes.lean",
+      "sha256": "c037f3442d901d1ca3728250e43c87cc4c0efc52d05fe78edc8961218329f13d",
+      "declarations": 12
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerWriter.lean",
+      "sha256": "8e33760cfda28c03bdf5a7725cd4ab20739e4aef5be100691515f100d8682b0d",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerWriterGuard.lean",
+      "sha256": "71b6823109c07a58913508111b066a75d4ec20cb019ac3a249801dcdf467ee67",
+      "declarations": 3
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerWriterLocal.lean",
+      "sha256": "edee0ff3bfa1d549ba48f52567b88e9fc0ad44daaf8ecde9e599a9886f687ce5",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerWriterPrefix.lean",
+      "sha256": "e711bfdaae1eaddc7aadbf3c449059463381c1bd4b665fc185c759d2228b4966",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerWriterRead.lean",
+      "sha256": "0e2524384a8c6a99190174eefa3c566b7cfa985a5ae2a8f22358fcec70f61d4d",
+      "declarations": 2
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerWriterSource.lean",
+      "sha256": "652e6e43e7063bb22968ccb6b06b5455e1c4ff9277e380d8e978a6e57cf4f7b6",
+      "declarations": 1
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPContext.lean",
+      "sha256": "d676c0a8ba1c5beee2e02a427d803e10b865bd7ecade499c819f03ac91e810a2",
+      "declarations": 16
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPField.lean",
+      "sha256": "8d6b7c4d86dd803d19d8ceb07658d74f84ed1fe745fde304d399f269691d0f7c",
+      "declarations": 10
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPPointer.lean",
+      "sha256": "bc9ee6d4cb2d3f21797272f18bdeaa5481bc7b81df2f7933e5d1980f86da319d",
+      "declarations": 20
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPReadRoute.lean",
+      "sha256": "f309154e8ad34f358be0e0966dbe327e058881ce40357ddad986e1c5b76e9a9a",
+      "declarations": 13
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPReaderEntry.lean",
+      "sha256": "a8ce7d25da1f558560bb7abd29dce9b1f1339567e9663f6c1827be1a80342d55",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPReaderReturn.lean",
+      "sha256": "50077e29a375344a39d78d04ab5d7bb61355742a85e8d1df962f419269c780cd",
+      "declarations": 5
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPReaderTag.lean",
+      "sha256": "07f1c813cb41f52813d6562cec31caf0cb3fdbdb4ab0d675a5d7b3f29132bdd2",
+      "declarations": 25
+    },
+    {
+      "file": "KProgFormal/ClightRefinement/Arm64CiliumCallerXDPSelectedRead.lean",
+      "sha256": "d8f0f88067ecfc2e5040eb420fb0a4fbdd5646a6eefc341a61fed908a4249972",
+      "declarations": 6
+    }
+  ],
+  "scoped_witnesses": [
+    {
+      "obligation": "O1",
+      "scope": "x86 complete NOP handler",
+      "declaration": "KProgFormal.ClightRefinement.X86NopNative.execute",
+      "file": "KProgFormal/ClightRefinement/X86NopNative.lean",
+      "source_sha256": "3910642ef86ffa7a2629b8e9e7f4955f9491f0b048f282252e11a0254b5de600",
+      "statement_scope": "NOP only; native step is supplied .nop nextPc; GPR/flags represented; C heap unchanged",
+      "current_source_sha256": "3910642ef86ffa7a2629b8e9e7f4955f9491f0b048f282252e11a0254b5de600",
+      "declaration_present": true
+    },
+    {
+      "obligation": "O2",
+      "scope": "x86 generic dispatcher NOP case",
+      "declaration": "KProgFormal.ClightRefinement.X86NopDispatch.refines",
+      "file": "KProgFormal/ClightRefinement/X86NopDispatch.lean",
+      "source_sha256": "7e1f8d4fb3760f974bfc5673e96f946cf0f48969b0c4481179628f268a8039b6",
+      "statement_scope": "NOP only; actual width-helper and handler symbol bindings are premises; not an all-op dispatcher theorem",
+      "current_source_sha256": "7e1f8d4fb3760f974bfc5673e96f946cf0f48969b0c4481179628f268a8039b6",
+      "declaration_present": true
+    },
+    {
+      "obligation": "O1",
+      "scope": "AArch64 linked NOP GPR representation",
+      "declaration": "KProgFormal.ClightRefinement.Arm64LinkedNop.return_registers_correspond",
+      "file": "KProgFormal/ClightRefinement/Arm64LinkedNop.lean",
+      "source_sha256": "a7517d67409d22aa2fe30d5a2950f127d03869dbd7f76fe2f075b4f8e3b68161",
+      "statement_scope": "NOP only; initial GPR representation, origins, fetched NOP and observed return; memory/events/control correspondence stated separately",
+      "current_source_sha256": "a7517d67409d22aa2fe30d5a2950f127d03869dbd7f76fe2f075b4f8e3b68161",
+      "declaration_present": true
+    },
+    {
+      "obligation": "O1",
+      "scope": "AArch64 NOP flag representation",
+      "declaration": "KProgFormal.ClightRefinement.Arm64Nop.return_flags_correspond",
+      "file": "KProgFormal/ClightRefinement/Arm64NopEntry.lean",
+      "source_sha256": "519493899db725c23d48df75fe96be27f688683016f5e65edf6504380af116a6",
+      "statement_scope": "NOP only; entry flag representation and fetched NOP; not the full implemented operation catalogue",
+      "current_source_sha256": "519493899db725c23d48df75fe96be27f688683016f5e65edf6504380af116a6",
+      "declaration_present": true
+    },
+    {
+      "obligation": "O1",
+      "scope": "x86 retained producer SUB saved result",
+      "declaration": "KProgFormal.ClightRefinement.X86ProducerSubNativeResult.execute",
+      "file": "KProgFormal/ClightRefinement/X86ProducerSubNativeResult.lean",
+      "source_sha256": "07e73d80c380d48116df9a04ca69c662558385ebacb89ae90e1b244074dafc74",
+      "statement_scope": "PUSH access domain and initial register view; reaches SUB body Sskip and proves saved RSP number; not SUB writeback/release/return",
+      "current_source_sha256": "07e73d80c380d48116df9a04ca69c662558385ebacb89ae90e1b244074dafc74",
+      "declaration_present": true
+    },
+    {
+      "obligation": "O4",
+      "scope": "link-source wire equality",
+      "declaration": "KProgFormal.NativeLinkSourceRefinement.source_wire",
+      "file": "KProgFormal/NativeLinkSourceRefinement.lean",
+      "source_sha256": "932b692b2d5eaf95b2d26e7714e3a6e1ad8528b72875227193c3af9eb658c139",
+      "statement_scope": "record serialization equality; actual compiler, relocation, executable image and kernel semantics are separate interfaces",
+      "current_source_sha256": "932b692b2d5eaf95b2d26e7714e3a6e1ad8528b72875227193c3af9eb658c139",
+      "declaration_present": true
+    }
+  ],
+  "application_source_hash_differences": [],
+  "scoped_witness_hash_differences": [],
+  "application_sources_compared": 571,
+  "scoped_witnesses_compared": 6,
+  "proof_source_commit": "15d694c34bf6f9096b97d2a1f2ded462b3547f3a"
+}

@@ -1,0 +1,29 @@
+import KProgFormal.ClightRefinement.X86CallFrameClearWord
+import KProgFormal.ClightRefinement.X86CallFrameClear
+import KProgFormal.ClightRefinement.X86CallFrameComplete
+import KProgFormal.ClightRefinement.X86CallFramePrefixes
+import KProgFormal.ClightRefinement.X86ReleaseOuterComplete
+import KProgFormal.ClightRefinement.X86ReleaseOuterCacheFrame
+#print axioms KProgFormal.ClightRefinement.X86CallFrameClearWord.two
+#print axioms KProgFormal.ClightRefinement.X86CallFrameClearWord.source
+#print axioms KProgFormal.ClightRefinement.X86CallFrameClearWord.clearPointer_source
+#print axioms KProgFormal.ClightRefinement.X86CallFrameClearWord.clearPointer_step
+#print axioms KProgFormal.ClightRefinement.X86CallFrameClearWord.readPointer_step
+#print axioms KProgFormal.ClightRefinement.X86CallFrameClearWord.stable_temps
+#print axioms KProgFormal.ClightRefinement.X86CallFrameClearWord.execute_stores
+#print axioms KProgFormal.ClightRefinement.X86CallFrameClear.execute
+#print axioms KProgFormal.ClightRefinement.X86CallFrameClear.selected
+#print axioms KProgFormal.ClightRefinement.X86CallFrameComplete.body
+#print axioms KProgFormal.ClightRefinement.X86CallFrameComplete.call
+#print axioms KProgFormal.ClightRefinement.X86CallFrameComplete.from_site
+#print axioms KProgFormal.ClightRefinement.X86CallFrameComplete.after_last
+#print axioms KProgFormal.ClightRefinement.X86CallFramePrefixes.cells_bounded
+#print axioms KProgFormal.ClightRefinement.X86CallFramePrefixes.word_run
+#print axioms KProgFormal.ClightRefinement.X86ReleaseOuterComplete.from_first
+#print axioms KProgFormal.ClightRefinement.X86ReleaseOuterComplete.execute
+#print axioms KProgFormal.ClightRefinement.X86ReleaseOuterComplete.from_table
+#print axioms KProgFormal.ClightRefinement.X86ReleaseOuterComplete.all_offsets
+#print axioms KProgFormal.ClightRefinement.X86ReleaseOuterCacheFrame.from_first
+#print axioms KProgFormal.ClightRefinement.X86ReleaseOuterCacheFrame.execute
+#print axioms KProgFormal.ClightRefinement.X86ReleaseOuterCacheFrame.from_table
+#print axioms KProgFormal.ClightRefinement.X86ReleaseOuterCacheFrame.all_offsets

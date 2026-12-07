@@ -1,0 +1,132 @@
+{
+  "complete3": {
+    "stage": "complete3",
+    "pid": 1983627,
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86CallFrameComplete"
+    ],
+    "source_commit": "2c873c62e27a5ece78d98008a3df11a39b14cb06",
+    "started": "2026-12-07T20:21:57.227035+00:00",
+    "exit_code": 0,
+    "finished": "2026-12-07T20:21:59.369401+00:00"
+  },
+  "check": {
+    "stage": "check",
+    "pid": 1984561,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "15d694c34bf6f9096b97d2a1f2ded462b3547f3a",
+    "started": "2026-12-07T20:23:05.195817+00:00"
+  },
+  "complete2": {
+    "stage": "complete2",
+    "pid": 1983374,
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86CallFrameComplete"
+    ],
+    "source_commit": "2c873c62e27a5ece78d98008a3df11a39b14cb06",
+    "started": "2026-12-07T20:21:31.001754+00:00",
+    "exit_code": 1,
+    "finished": "2026-12-07T20:21:33.134821+00:00"
+  },
+  "complete": {
+    "stage": "complete",
+    "pid": 1983032,
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86CallFrameComplete"
+    ],
+    "source_commit": "3cfbabe7bc24c0f8d24bbe75dd0c5cbc05ca7447",
+    "started": "2026-12-07T20:20:52.409029+00:00",
+    "exit_code": 1,
+    "finished": "2026-12-07T20:20:56.911190+00:00"
+  },
+  "outer": {
+    "stage": "outer",
+    "pid": 1984088,
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ReleaseOuterComplete",
+      "KProgFormal.ClightRefinement.X86ReleaseOuterCacheFrame"
+    ],
+    "source_commit": "ecdcacf0d1a2beb743f79919ad534a248f83914e",
+    "started": "2026-12-07T20:22:28.900180+00:00",
+    "exit_code": 0,
+    "finished": "2026-12-07T20:22:34.146893+00:00"
+  },
+  "axioms": {
+    "stage": "axioms",
+    "pid": 1984560,
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal289/axiom-report.lean"
+    ],
+    "source_commit": "15d694c34bf6f9096b97d2a1f2ded462b3547f3a",
+    "started": "2026-12-07T20:23:05.195817+00:00",
+    "exit_code": 0,
+    "finished": "2026-12-07T20:23:06.649919+00:00"
+  },
+  "clearword": {
+    "stage": "clearword",
+    "pid": 1982334,
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86CallFrameClearWord",
+      "KProgFormal.ClightRefinement.X86CallFrameClear"
+    ],
+    "source_commit": "3cfbabe7bc24c0f8d24bbe75dd0c5cbc05ca7447",
+    "started": "2026-12-07T20:19:32.002626+00:00",
+    "exit_code": 0,
+    "finished": "2026-12-07T20:20:06.740469+00:00"
+  },
+  "proof_commits": [
+    "2c873c62e27a5ece78d98008a3df11a39b14cb06",
+    "ecdcacf0d1a2beb743f79919ad534a248f83914e",
+    "15d694c34bf6f9096b97d2a1f2ded462b3547f3a"
+  ],
+  "new_axioms": 0,
+  "unfinished_proofs": 0,
+  "axiom_report_declarations": 23,
+  "first_failure": {
+    "file": "KProgFormal/ClightRefinement/X86FullWidthReleaseReturn.lean",
+    "line": 145,
+    "column": 4,
+    "message": "composed run starts at exported ALU statement s_x86_sim_inline_arm_ALU_REG_120; theorem expects s_x86_sim_inline_arm_ALU_REG_110"
+  },
+  "additional_failure": {
+    "file": "KProgFormal/ClightRefinement/X86FullWidthReleaseCacheFrame.lean",
+    "line": 149,
+    "column": 4,
+    "message": "same exported ALU statement 120 versus expected statement 110"
+  },
+  "production_changes": 0,
+  "new_B_generations": 0,
+  "new_B_comparisons": 0,
+  "new_B_loads": 0,
+  "proof_sha256": {
+    "X86CallFramePrefixes": "8bb82df6d5166a880c140bf2e9c0d9e19a726a545c9f23d3050d8726176b9421",
+    "X86CallFrameClearWord": "81ef05f22576515ce7b0445e3de4c13f04efffd5de3715060db9932418fc19db",
+    "X86CallFrameClear": "ec4e3acfb621a9032426cc4d274ad6f55b0b0168453b60bbfcdd736e722ab478",
+    "X86CallFrameComplete": "92d35e32b17eebf0f8a31e132e792a24cc757229f7bd79f6c63fe7571575fd3a",
+    "X86ReleaseOuterComplete": "ca71bbb996853db66b39e1ad459ff17d291aee63d1b782216c6a41a0eb488bb5",
+    "X86ReleaseOuterCacheFrame": "8c71c11ee901e42a9198bc49ff9b4c85341cf76584afba785997590d167bec8d"
+  },
+  "axiom_dependencies": [
+    "propext",
+    "externalFunctionsSem",
+    "inlineAssemblySem",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
