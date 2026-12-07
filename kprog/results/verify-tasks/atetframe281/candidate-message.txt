@@ -1,0 +1,5 @@
+Group ordered stack releases under eight-byte cursors
+
+Design: kprog/docs/design.md specializes a faithful ISA interpreter to the target native program. Group the clipped release interval into eight ordered byte operations per bounded cursor step. Preserve every independent environment read, byte value, and intersecting provenance-tag update.
+
+Evidence: retained df7cce5ecc post-BZEDvA stops at B57216 / P0x1950 after 16777217 processed instructions, frame 472 B; the last release cursor is 63 with endpoint 80. Focused stack-release and word-copy tests pass.
