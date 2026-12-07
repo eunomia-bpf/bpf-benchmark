@@ -2,7 +2,7 @@ Tracee post-xKDiTz: consumed-capacity candidate diagnostic
 
 Candidate ce148f32982bddb5c75a55a8a38d68a0d3321f4d remains refused: B45576, native copy-loop label P0x40fc (preceding native subtraction P0x40f8), processed 16,777,217; predecessor beccfc5588: B41166 / P0x3bf0 / 16,777,217. Rounded call chain 448 B. The ordinary load is retained and was not repeated. Generation and verification source: ce148f32982bddb5c75a55a8a38d68a0d3321f4d.
 
-Diagnostic state: relay-pending. Relay request /workspaces/.agent-state/kprog-lanes/coordinator/spark-relay/req/agenerr195-1.sh is submitted to spark1; no response has arrived. Background PIDs {'server': 2022198, 'collector': 2022269}. Expected output /workspaces/kprog-raw/agenerr195/agenerr195-diagnostic-result.tar.gz and diagnostic.done; expected completion within about five minutes after relay dispatch.
+Diagnostic state: relay-pending. Relay request /workspaces/.agent-state/kprog-lanes/coordinator/spark-relay/req/agenerr195-1.sh is submitted to spark1; no response has arrived. Background PIDs {'server': 2022198, 'collector': 2024330}. Expected output /workspaces/kprog-raw/agenerr195/agenerr195-diagnostic-result.tar.gz and diagnostic.done; expected completion within about five minutes after relay dispatch.
 
 Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. Other applications retain their counts; none generated or loaded.
 

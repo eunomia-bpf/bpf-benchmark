@@ -9,5 +9,9 @@ try:
 except Exception:
  (R/'diagnostic.error').write_text(traceback.format_exc())
 finally:
+ try:
+  subprocess.run(['python3',str(R/'receipt.py')],stdin=subprocess.DEVNULL,check=True)
+ except Exception:
+  (R/'receipt.error').write_text(traceback.format_exc())
  try: os.kill(int((R/'server.pid').read_text()),signal.SIGTERM)
  except ProcessLookupError: pass
