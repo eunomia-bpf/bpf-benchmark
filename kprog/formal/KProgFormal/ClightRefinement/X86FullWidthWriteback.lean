@@ -34,7 +34,7 @@ theorem table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       .Writable = true) :
     ∃ middle final,
       InternalRun ge 29
-        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 k e le memory)
+        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_123 k e le memory)
         (.State function .Sskip k e
           (X86ShiftWriteback.tableTemps le (.Vlong (X86FullWidthStorage.result narrow value))
             (0#8) index cellsBlock base) final) ∧
@@ -87,7 +87,7 @@ theorem from_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       .Writable = true) :
     let ready := X86FullWidthStorage.temps (X86FullWidthStorage.selectionTemps le narrow) narrow value
     ∃ final, InternalRun ge (26 + (if narrow then 10 else 7) + 4 + 29 + 2)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_120
         (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont k)) e le memory)
       (.State function .Sskip k e
         (X86ShiftWriteback.tableTemps ready (.Vlong (X86FullWidthStorage.result narrow value))

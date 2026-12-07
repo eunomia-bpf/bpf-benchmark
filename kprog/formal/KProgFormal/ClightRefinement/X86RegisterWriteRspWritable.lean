@@ -22,7 +22,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     ∃ after, CC.Mem.store CC.Mptr memory localBlock 0 (.Vlong (value - nativeBase)) = some after ∧
     InternalRun ge 14
       (.State function .Sskip (.Kseq X86ShiftWriteback.storageTail k) e le memory)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 k e
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_123 k e
         (X86RegisterWriteRsp.temps le baseBlock baseOffset value nativeBase) after) ∧
       CC.Mem.load CC.Mptr after localBlock 0 = some (.Vlong (value - nativeBase)) ∧
       after.access = memory.access ∧ after.nextblock = memory.nextblock ∧

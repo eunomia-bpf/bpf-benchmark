@@ -49,7 +49,7 @@ def length (size : X86.Size) : Nat := 64 + X86LogicFlagWidths.length size + 31 +
 private theorem selected_get (le : CC.TempEnv) (places : Locations) (old : BitVec 8) (id : CC.Ident)
     (kind : id ≠ X86_program_profile_bpf._t'43)
     (carry : id ≠ X86_program_profile_bpf.___x86_l_old_cf)
-    (byte : id ≠ X86_program_profile_bpf._t'263) (pointer : id ≠ X86_program_profile_bpf._t'262) :
+    (byte : id ≠ X86_program_profile_bpf._t'255) (pointer : id ≠ X86_program_profile_bpf._t'254) :
     (selectedTemps le places old).get id = le.get id := by
   exact ((X86LogicFlagClassify.observations
     (X86ShiftLeftCarry.afterTemps le places.cf.1 places.cf.2 old)).2 id kind).trans

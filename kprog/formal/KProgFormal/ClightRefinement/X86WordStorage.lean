@@ -10,7 +10,7 @@ private structure Pieces where
   rest : CC.Stmt
 
 private noncomputable def pieces : Pieces :=
-  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 with
+  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_120 with
   | .Ssequence first (.Sifthenelse test word rest) => ⟨first, test, word, rest⟩
   | _ => ⟨.Sskip, .Econst_int 0 CC.tint, .Sskip, .Sskip⟩
 
@@ -26,7 +26,7 @@ noncomputable def word : CC.Stmt := by run_tac cachePart (← `(pieces.word))
 private noncomputable def rest : CC.Stmt := by run_tac cachePart (← `(pieces.rest))
 
 /-- The word leaf is selected from the original handler's complete branch. -/
-theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 =
+theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_120 =
     .Ssequence first (.Sifthenelse test word rest) := rfl
 
 private theorem set_twice (id : CC.Ident) (value : CC.Val) (le : CC.TempEnv) :
@@ -45,7 +45,7 @@ theorem select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =
       some (X86ShiftLeft.argument .w)) :
     InternalRun ge 9
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 k e le memory)
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_120 k e le memory)
       (.State function word k e (selectionTemps le) memory) := by
   rw [source]
   apply internalRun_of_steps
@@ -225,7 +225,7 @@ theorem execute (ge : CC.CGenv)
     ∃ after, CC.Mem.store .Mint16unsigned memory block 0
         (.Vint (X86WordMemory.lane next)) = some after ∧
       InternalRun ge 24
-        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 k e le memory)
+        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_120 k e le memory)
         (.State function .Sskip k e (temps (selectionTemps le) next) after) ∧
       CC.Mem.load CC.Mptr after block 0 = some (.Vlong (X86.Value.writeView .w old next)) ∧
       CC.Cop.semCast (.Vlong (X86.Value.writeView .w old next)) (CC.tptr CC.tvoid)
