@@ -1,0 +1,63 @@
+{
+  "generation": {
+    "run": "x86_kvm_corpus_20261201_143829_608812",
+    "app": "tracee",
+    "post": "post-MtIuQx",
+    "entry": "kernel_write_magic_return",
+    "status": "generated",
+    "seconds": 911.8,
+    "source_commit": "3e907a6fd952fbee7c957c547c5d742709d78f4b",
+    "source_diff": "",
+    "source_content": "595e10a9f626e9b8b3cae9f7248f370b90e2d085da9ceac4a5f538c104d636f3",
+    "tool_sha256": {
+      "native-link": "49c80d1f35d466fe03bda200b5acca982bc70ce2f32c9b8146afd223a01b2ecc",
+      "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+    },
+    "error": "",
+    "error_head": "",
+    "source_identity_history": [
+      {
+        "source_commit": "3e907a6fd952fbee7c957c547c5d742709d78f4b",
+        "source_diff": "",
+        "source_content": "595e10a9f626e9b8b3cae9f7248f370b90e2d085da9ceac4a5f538c104d636f3",
+        "source_commit_end": "3e907a6fd952fbee7c957c547c5d742709d78f4b",
+        "source_diff_end": "",
+        "source_content_end": "595e10a9f626e9b8b3cae9f7248f370b90e2d085da9ceac4a5f538c104d636f3",
+        "reused": false
+      }
+    ],
+    "source_commit_end": "3e907a6fd952fbee7c957c547c5d742709d78f4b",
+    "source_diff_end": "",
+    "source_content_end": "595e10a9f626e9b8b3cae9f7248f370b90e2d085da9ceac4a5f538c104d636f3",
+    "attempt": 1
+  },
+  "frame_choices": [
+    {
+      "copy_tag_storage": false,
+      "tag_word_storage": false,
+      "frames": [
+        832,
+        0
+      ]
+    },
+    {
+      "copy_tag_storage": true,
+      "tag_word_storage": false,
+      "frames": [
+        560,
+        0
+      ]
+    },
+    {
+      "copy_tag_storage": false,
+      "tag_word_storage": true,
+      "frames": [
+        568,
+        0
+      ]
+    }
+  ],
+  "rounded_chain_bytes": 576,
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "state": "layout-exceeded"
+}

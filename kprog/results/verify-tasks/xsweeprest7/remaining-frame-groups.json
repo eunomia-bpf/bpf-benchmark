@@ -1,0 +1,2823 @@
+{
+  "request": "post-MtIuQx",
+  "inventory_source": "/workspaces/kprog-raw/xsweeprest5/tag-word-inventory.json",
+  "source_commit": "654d4e77e9",
+  "layout": "selected tag-word storage",
+  "groups": {
+    "volatile scalar words": [
+      {
+        "slot": 0,
+        "allocated_slot": 0,
+        "size": 8,
+        "offset": -8,
+        "stores": 421,
+        "reads": 936,
+        "volatile": true,
+        "source_alloca": "%2 = alloca i64, align 8",
+        "examples": [
+          {
+            "mir_line": 461,
+            "block": 4,
+            "instruction": "STD_imm 0, %stack.0, 0, debug-location !37715 :: (store (s64) into %ir.2)",
+            "source": {
+              "debug": 37715,
+              "generated_line": 1956,
+              "native_instruction": "/* 0x1e4: mov    ecx,DWORD PTR [rax] */"
+            }
+          },
+          {
+            "mir_line": 463,
+            "block": 4,
+            "instruction": "$r1 = MOV_rr %stack.0",
+            "source": null
+          },
+          {
+            "mir_line": 467,
+            "block": 4,
+            "instruction": "$r2 = LDD %stack.0, 0, debug-location !37715 :: (dereferenceable load (s64) from %ir.2)",
+            "source": {
+              "debug": 37715,
+              "generated_line": 1956,
+              "native_instruction": "/* 0x1e4: mov    ecx,DWORD PTR [rax] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 449,
+        "allocated_slot": 2,
+        "size": 8,
+        "offset": -24,
+        "stores": 1825,
+        "reads": 2266,
+        "volatile": true,
+        "source_alloca": "%451 = alloca i64, align 8",
+        "examples": [
+          {
+            "mir_line": 6,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.449, 0, debug-location !37300 :: (store (s64) into %ir.451)",
+            "source": {
+              "debug": 37300,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 189,
+            "block": 1,
+            "instruction": "$r2 = LDD %stack.449, 0, debug-location !37500 :: (volatile dereferenceable load (s64) from %ir.451, !tbaa !37397)",
+            "source": {
+              "debug": 37500,
+              "generated_line": 817,
+              "native_instruction": "/* 0x4e: mov    QWORD PTR [rsp+0x10],rcx */"
+            }
+          },
+          {
+            "mir_line": 195,
+            "block": 1,
+            "instruction": "$r1 = LDD %stack.449, 0, debug-location !37500 :: (volatile dereferenceable load (s64) from %ir.451, !tbaa !37397)",
+            "source": {
+              "debug": 37500,
+              "generated_line": 817,
+              "native_instruction": "/* 0x4e: mov    QWORD PTR [rsp+0x10],rcx */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 450,
+        "allocated_slot": 3,
+        "size": 8,
+        "offset": -32,
+        "stores": 1866,
+        "reads": 2274,
+        "volatile": true,
+        "source_alloca": "%452 = alloca i64, align 8",
+        "examples": [
+          {
+            "mir_line": 7,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.450, 0, debug-location !37300 :: (store (s64) into %ir.452)",
+            "source": {
+              "debug": 37300,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 145,
+            "block": 0,
+            "instruction": "$r1 = LDD %stack.450, 0, debug-location !37456 :: (volatile dereferenceable load (s64) from %ir.452, !tbaa !37397)",
+            "source": {
+              "debug": 37456,
+              "generated_line": 657,
+              "native_instruction": "/* 0x28: mov    QWORD PTR [rsp+0x50],rax */"
+            }
+          },
+          {
+            "mir_line": 154,
+            "block": 0,
+            "instruction": "$r1 = LDD %stack.450, 0, debug-location !37456 :: (volatile dereferenceable load (s64) from %ir.452, !tbaa !37397)",
+            "source": {
+              "debug": 37456,
+              "generated_line": 657,
+              "native_instruction": "/* 0x28: mov    QWORD PTR [rsp+0x50],rax */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 451,
+        "allocated_slot": 4,
+        "size": 8,
+        "offset": -40,
+        "stores": 1847,
+        "reads": 2246,
+        "volatile": true,
+        "source_alloca": "%453 = alloca i64, align 8",
+        "examples": [
+          {
+            "mir_line": 8,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.451, 0, debug-location !37300 :: (store (s64) into %ir.453)",
+            "source": {
+              "debug": 37300,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 603,
+            "block": 14,
+            "instruction": "$r1 = LDD %stack.451, 0, debug-location !37786 :: (dereferenceable load (s64) from %ir.453, !tbaa !37397)",
+            "source": {
+              "debug": 37786,
+              "generated_line": 2354,
+              "native_instruction": "/* 0x231: mov    DWORD PTR [rsp+0xac],eax; fixed allocated stack bytes */"
+            }
+          },
+          {
+            "mir_line": 646,
+            "block": 15,
+            "instruction": "$r1 = LDD %stack.451, 0, debug-location !37811 :: (dereferenceable load (s64) from %ir.453, !tbaa !37397)",
+            "source": {
+              "debug": 37811,
+              "generated_line": 2505,
+              "native_instruction": "/* 0x25d: mov    DWORD PTR [rsp+0xa8],eax; fixed allocated stack bytes */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 452,
+        "allocated_slot": 5,
+        "size": 8,
+        "offset": -48,
+        "stores": 1808,
+        "reads": 2202,
+        "volatile": true,
+        "source_alloca": "%454 = alloca i64, align 8",
+        "examples": [
+          {
+            "mir_line": 9,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.452, 0, debug-location !37300 :: (store (s64) into %ir.454)",
+            "source": {
+              "debug": 37300,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 1259,
+            "block": 43,
+            "instruction": "$r1 = LDD %stack.452, 0, debug-location !38284 :: (volatile dereferenceable load (s64) from %ir.454, !tbaa !37397)",
+            "source": {
+              "debug": 38284,
+              "generated_line": 4850,
+              "native_instruction": "/* 0x4bd: mov    QWORD PTR [rsp+0xf8],rbx */"
+            }
+          },
+          {
+            "mir_line": 1267,
+            "block": 43,
+            "instruction": "$r4 = LDD %stack.452, 0, debug-location !38284 :: (volatile dereferenceable load (s64) from %ir.454, !tbaa !37397)",
+            "source": {
+              "debug": 38284,
+              "generated_line": 4850,
+              "native_instruction": "/* 0x4bd: mov    QWORD PTR [rsp+0xf8],rbx */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 453,
+        "allocated_slot": 6,
+        "size": 8,
+        "offset": -56,
+        "stores": 1859,
+        "reads": 2284,
+        "volatile": true,
+        "source_alloca": "%455 = alloca i64, align 8",
+        "examples": [
+          {
+            "mir_line": 10,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.453, 0, debug-location !37300 :: (store (s64) into %ir.455)",
+            "source": {
+              "debug": 37300,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 124,
+            "block": 0,
+            "instruction": "$r3 = LDD %stack.453, 0, debug-location !37429 :: (volatile dereferenceable load (s64) from %ir.455, !tbaa !37397)",
+            "source": {
+              "debug": 37429,
+              "generated_line": 532,
+              "native_instruction": "/* 0x9: push   rbx */"
+            }
+          },
+          {
+            "mir_line": 130,
+            "block": 0,
+            "instruction": "$r1 = LDD %stack.453, 0, debug-location !37429 :: (volatile dereferenceable load (s64) from %ir.455, !tbaa !37397)",
+            "source": {
+              "debug": 37429,
+              "generated_line": 532,
+              "native_instruction": "/* 0x9: push   rbx */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 454,
+        "allocated_slot": 7,
+        "size": 8,
+        "offset": -64,
+        "stores": 1161,
+        "reads": 1430,
+        "volatile": true,
+        "source_alloca": "%456 = alloca i64, align 8",
+        "examples": [
+          {
+            "mir_line": 11,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.454, 0, debug-location !37300 :: (store (s64) into %ir.456)",
+            "source": {
+              "debug": 37300,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 67,
+            "block": 0,
+            "instruction": "$r0 = LDD %stack.454, 0, debug-location !37418 :: (volatile dereferenceable load (s64) from %ir.456, !tbaa !37397)",
+            "source": {
+              "debug": 37418,
+              "generated_line": 442,
+              "native_instruction": "/* 0x0: push   rbp */"
+            }
+          },
+          {
+            "mir_line": 74,
+            "block": 0,
+            "instruction": "$r0 = LDD %stack.454, 0, debug-location !37418 :: (volatile dereferenceable load (s64) from %ir.456, !tbaa !37397)",
+            "source": {
+              "debug": 37418,
+              "generated_line": 442,
+              "native_instruction": "/* 0x0: push   rbp */"
+            }
+          }
+        ]
+      }
+    ],
+    "other addressed storage": [
+      {
+        "slot": 5,
+        "allocated_slot": 1,
+        "size": 1,
+        "offset": -9,
+        "stores": 98,
+        "reads": 158,
+        "volatile": true,
+        "source_alloca": "%7 = alloca i8, align 1",
+        "examples": [
+          {
+            "mir_line": 5349,
+            "block": 316,
+            "instruction": "STB32 killed $w1, %stack.5, 0, debug-location !40349 :: (volatile store (s8) into %ir.7)",
+            "source": {
+              "debug": 40349,
+              "generated_line": 17344,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 5351,
+            "block": 316,
+            "instruction": "$w1 = LDB32 %stack.5, 0, implicit-def $r1, debug-location !40353 :: (volatile dereferenceable load (s8) from %ir.7)",
+            "source": {
+              "debug": 40353,
+              "generated_line": 17345,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 5478,
+            "block": 326,
+            "instruction": "$r1 = MOV_rr %stack.5",
+            "source": null
+          }
+        ]
+      }
+    ],
+    "pointer representatives": [
+      {
+        "slot": 455,
+        "allocated_slot": 8,
+        "size": 8,
+        "offset": -72,
+        "stores": 232,
+        "reads": 50,
+        "volatile": true,
+        "source_alloca": "%457 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 12,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.455, 0, debug-location !37302 :: (volatile store (s64) into %ir.457, !tbaa !37303)",
+            "source": {
+              "debug": 37302,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 34572,
+            "block": 2122,
+            "instruction": "$r1 = LDD %stack.455, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.457, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44047,
+            "block": 3266,
+            "instruction": "$r5 = LDD %stack.455, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.457, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 456,
+        "allocated_slot": 9,
+        "size": 8,
+        "offset": -80,
+        "stores": 235,
+        "reads": 72,
+        "volatile": true,
+        "source_alloca": "%458 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 13,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.456, 0, debug-location !37308 :: (volatile store (s64) into %ir.458, !tbaa !37303)",
+            "source": {
+              "debug": 37308,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 681,
+            "block": 15,
+            "instruction": "$r9 = LDD %stack.456, 0",
+            "source": null
+          },
+          {
+            "mir_line": 2539,
+            "block": 149,
+            "instruction": "$r1 = LDD %stack.456, 0, debug-location !38867 :: (volatile dereferenceable load (s64) from %ir.458, !tbaa !37303)",
+            "source": {
+              "debug": 38867,
+              "generated_line": 7635,
+              "native_instruction": "/* 0x71c: mov    r13,QWORD PTR [rsp+0x8] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 457,
+        "allocated_slot": 10,
+        "size": 8,
+        "offset": -88,
+        "stores": 236,
+        "reads": 59,
+        "volatile": true,
+        "source_alloca": "%459 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 14,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.457, 0, debug-location !37310 :: (volatile store (s64) into %ir.459, !tbaa !37303)",
+            "source": {
+              "debug": 37310,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 4506,
+            "block": 259,
+            "instruction": "$r2 = LDD %stack.457, 0, debug-location !40030 :: (volatile dereferenceable load (s64) from %ir.459, !tbaa !37303)",
+            "source": {
+              "debug": 40030,
+              "generated_line": 14614,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 7103,
+            "block": 440,
+            "instruction": "$r3 = LDD %stack.457, 0, debug-location !40890 :: (volatile dereferenceable load (s64) from %ir.459, !tbaa !37303)",
+            "source": {
+              "debug": 40890,
+              "generated_line": 19333,
+              "native_instruction": "/* 0x10c7: mov    r12,QWORD PTR [rsp+0x10] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 458,
+        "allocated_slot": 11,
+        "size": 8,
+        "offset": -96,
+        "stores": 235,
+        "reads": 79,
+        "volatile": true,
+        "source_alloca": "%460 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 15,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.458, 0, debug-location !37312 :: (volatile store (s64) into %ir.460, !tbaa !37303)",
+            "source": {
+              "debug": 37312,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 641,
+            "block": 15,
+            "instruction": "$r1 = LDD %stack.458, 0, debug-location !37804",
+            "source": {
+              "debug": 37804,
+              "generated_line": 2488,
+              "native_instruction": "/* 0x25a: mov    eax,DWORD PTR [rbp+0x28] */"
+            }
+          },
+          {
+            "mir_line": 1677,
+            "block": 74,
+            "instruction": "$r4 = LDD %stack.458, 0, debug-location !38504 :: (volatile dereferenceable load (s64) from %ir.460, !tbaa !37303)",
+            "source": {
+              "debug": 38504,
+              "generated_line": 5789,
+              "native_instruction": "/* 0x596: mov    rax,QWORD PTR [rsp+0x18] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 459,
+        "allocated_slot": 12,
+        "size": 8,
+        "offset": -104,
+        "stores": 234,
+        "reads": 53,
+        "volatile": true,
+        "source_alloca": "%461 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 16,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.459, 0, debug-location !37314 :: (volatile store (s64) into %ir.461, !tbaa !37303)",
+            "source": {
+              "debug": 37314,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 12596,
+            "block": 858,
+            "instruction": "$r3 = LDD %stack.459, 0, debug-location !42750 :: (volatile dereferenceable load (s64) from %ir.461, !tbaa !37303)",
+            "source": {
+              "debug": 42750,
+              "generated_line": 28816,
+              "native_instruction": "/* 0x18d8: mov    r12,QWORD PTR [rsp+0x20] */"
+            }
+          },
+          {
+            "mir_line": 13487,
+            "block": 888,
+            "instruction": "$r4 = LDD %stack.459, 0, debug-location !43070 :: (volatile dereferenceable load (s64) from %ir.461, !tbaa !37303)",
+            "source": {
+              "debug": 43070,
+              "generated_line": 30981,
+              "native_instruction": "/* 0x1a80: mov    r12,QWORD PTR [rsp+0x20] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 460,
+        "allocated_slot": 13,
+        "size": 8,
+        "offset": -112,
+        "stores": 240,
+        "reads": 74,
+        "volatile": true,
+        "source_alloca": "%462 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 17,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.460, 0, debug-location !37316 :: (volatile store (s64) into %ir.462, !tbaa !37303)",
+            "source": {
+              "debug": 37316,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 704,
+            "block": 15,
+            "instruction": "$r4 = LDD %stack.460, 0",
+            "source": null
+          },
+          {
+            "mir_line": 936,
+            "block": 28,
+            "instruction": "$r6 = LDD %stack.460, 0, debug-location !37977",
+            "source": {
+              "debug": 37977,
+              "generated_line": 3543,
+              "native_instruction": "/* 0x352: cmp    ax,WORD PTR [r12+0xe] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 461,
+        "allocated_slot": 14,
+        "size": 8,
+        "offset": -120,
+        "stores": 236,
+        "reads": 59,
+        "volatile": true,
+        "source_alloca": "%463 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 18,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.461, 0, debug-location !37318 :: (volatile store (s64) into %ir.463, !tbaa !37303)",
+            "source": {
+              "debug": 37318,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 2413,
+            "block": 136,
+            "instruction": "$r3 = LDD %stack.461, 0",
+            "source": null
+          },
+          {
+            "mir_line": 2739,
+            "block": 161,
+            "instruction": "$r9 = LDD %stack.461, 0",
+            "source": null
+          }
+        ]
+      },
+      {
+        "slot": 462,
+        "allocated_slot": 15,
+        "size": 8,
+        "offset": -128,
+        "stores": 240,
+        "reads": 56,
+        "volatile": true,
+        "source_alloca": "%464 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 19,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.462, 0, debug-location !37320 :: (volatile store (s64) into %ir.464, !tbaa !37303)",
+            "source": {
+              "debug": 37320,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 1285,
+            "block": 44,
+            "instruction": "$r3 = LDD %stack.462, 0, debug-location !38293 :: (volatile dereferenceable load (s64) from %ir.464, !tbaa !37303)",
+            "source": {
+              "debug": 38293,
+              "generated_line": 4900,
+              "native_instruction": "/* 0x4ca: mov    rcx,QWORD PTR [rsp+0x38] */"
+            }
+          },
+          {
+            "mir_line": 4236,
+            "block": 242,
+            "instruction": "$r2 = LDD %stack.462, 0, debug-location !39853 :: (volatile dereferenceable load (s64) from %ir.464, !tbaa !37303)",
+            "source": {
+              "debug": 39853,
+              "generated_line": 13787,
+              "native_instruction": "/* 0xc3f: mov    rax,QWORD PTR [rsp+0x38] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 463,
+        "allocated_slot": 16,
+        "size": 8,
+        "offset": -136,
+        "stores": 236,
+        "reads": 57,
+        "volatile": true,
+        "source_alloca": "%465 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 20,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.463, 0, debug-location !37322 :: (volatile store (s64) into %ir.465, !tbaa !37303)",
+            "source": {
+              "debug": 37322,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 4459,
+            "block": 254,
+            "instruction": "$r2 = LDD %stack.463, 0, debug-location !40013 :: (volatile dereferenceable load (s64) from %ir.465, !tbaa !37303)",
+            "source": {
+              "debug": 40013,
+              "generated_line": 14569,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 5101,
+            "block": 299,
+            "instruction": "$r6 = LDD %stack.463, 0, debug-location !40242 :: (volatile dereferenceable load (s64) from %ir.465, !tbaa !37303)",
+            "source": {
+              "debug": 40242,
+              "generated_line": 16523,
+              "native_instruction": null
+            }
+          }
+        ]
+      },
+      {
+        "slot": 464,
+        "allocated_slot": 17,
+        "size": 8,
+        "offset": -144,
+        "stores": 236,
+        "reads": 54,
+        "volatile": true,
+        "source_alloca": "%466 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 21,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.464, 0, debug-location !37324 :: (volatile store (s64) into %ir.466, !tbaa !37303)",
+            "source": {
+              "debug": 37324,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 1470,
+            "block": 51,
+            "instruction": "$r9 = LDD %stack.464, 0, debug-location !38453 :: (volatile dereferenceable load (s64) from %ir.466, !tbaa !37303)",
+            "source": {
+              "debug": 38453,
+              "generated_line": 5570,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 1885,
+            "block": 90,
+            "instruction": "$r4 = LDD %stack.464, 0, debug-location !38619 :: (volatile dereferenceable load (s64) from %ir.466, !tbaa !37303)",
+            "source": {
+              "debug": 38619,
+              "generated_line": 6449,
+              "native_instruction": null
+            }
+          }
+        ]
+      },
+      {
+        "slot": 465,
+        "allocated_slot": 18,
+        "size": 8,
+        "offset": -152,
+        "stores": 373,
+        "reads": 149,
+        "volatile": true,
+        "source_alloca": "%467 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 22,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.465, 0, debug-location !37326 :: (volatile store (s64) into %ir.467, !tbaa !37303)",
+            "source": {
+              "debug": 37326,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 569,
+            "block": 10,
+            "instruction": "$r1 = LDD %stack.465, 0, debug-location !37766 :: (volatile dereferenceable load (s64) from %ir.467, !tbaa !37303)",
+            "source": {
+              "debug": 37766,
+              "generated_line": 2298,
+              "native_instruction": "/* 0x227: mov    eax,DWORD PTR [rsp+0x50] */"
+            }
+          },
+          {
+            "mir_line": 1516,
+            "block": 56,
+            "instruction": "$r3 = LDD %stack.465, 0, debug-location !38469 :: (volatile dereferenceable load (s64) from %ir.467, !tbaa !37303)",
+            "source": {
+              "debug": 38469,
+              "generated_line": 5600,
+              "native_instruction": null
+            }
+          }
+        ]
+      },
+      {
+        "slot": 466,
+        "allocated_slot": 19,
+        "size": 8,
+        "offset": -160,
+        "stores": 244,
+        "reads": 56,
+        "volatile": true,
+        "source_alloca": "%468 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 23,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.466, 0, debug-location !37328 :: (volatile store (s64) into %ir.468, !tbaa !37303)",
+            "source": {
+              "debug": 37328,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 1844,
+            "block": 87,
+            "instruction": "$r0 = LDD %stack.466, 0",
+            "source": null
+          },
+          {
+            "mir_line": 1967,
+            "block": 100,
+            "instruction": "$r0 = LDD %stack.466, 0",
+            "source": null
+          }
+        ]
+      },
+      {
+        "slot": 467,
+        "allocated_slot": 20,
+        "size": 8,
+        "offset": -168,
+        "stores": 242,
+        "reads": 54,
+        "volatile": true,
+        "source_alloca": "%469 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 24,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.467, 0, debug-location !37330 :: (volatile store (s64) into %ir.469, !tbaa !37303)",
+            "source": {
+              "debug": 37330,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 1526,
+            "block": 57,
+            "instruction": "$r9 = LDD %stack.467, 0",
+            "source": null
+          },
+          {
+            "mir_line": 2376,
+            "block": 134,
+            "instruction": "$r2 = LDD %stack.467, 0",
+            "source": null
+          }
+        ]
+      },
+      {
+        "slot": 468,
+        "allocated_slot": 21,
+        "size": 8,
+        "offset": -176,
+        "stores": 236,
+        "reads": 50,
+        "volatile": true,
+        "source_alloca": "%470 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 25,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.468, 0, debug-location !37332 :: (volatile store (s64) into %ir.470, !tbaa !37303)",
+            "source": {
+              "debug": 37332,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 34873,
+            "block": 2161,
+            "instruction": "$r1 = LDD %stack.468, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.470, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44350,
+            "block": 3305,
+            "instruction": "$r5 = LDD %stack.468, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.470, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 469,
+        "allocated_slot": 22,
+        "size": 8,
+        "offset": -184,
+        "stores": 236,
+        "reads": 50,
+        "volatile": true,
+        "source_alloca": "%471 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 26,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.469, 0, debug-location !37334 :: (volatile store (s64) into %ir.471, !tbaa !37303)",
+            "source": {
+              "debug": 37334,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 34896,
+            "block": 2164,
+            "instruction": "$r1 = LDD %stack.469, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.471, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44373,
+            "block": 3308,
+            "instruction": "$r5 = LDD %stack.469, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.471, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 470,
+        "allocated_slot": 23,
+        "size": 8,
+        "offset": -192,
+        "stores": 236,
+        "reads": 50,
+        "volatile": true,
+        "source_alloca": "%472 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 27,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.470, 0, debug-location !37336 :: (volatile store (s64) into %ir.472, !tbaa !37303)",
+            "source": {
+              "debug": 37336,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 34921,
+            "block": 2167,
+            "instruction": "$r1 = LDD %stack.470, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.472, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44399,
+            "block": 3311,
+            "instruction": "$r0 = LDD %stack.470, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.472, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 471,
+        "allocated_slot": 24,
+        "size": 8,
+        "offset": -200,
+        "stores": 236,
+        "reads": 50,
+        "volatile": true,
+        "source_alloca": "%473 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 28,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.471, 0, debug-location !37338 :: (volatile store (s64) into %ir.473, !tbaa !37303)",
+            "source": {
+              "debug": 37338,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 34944,
+            "block": 2170,
+            "instruction": "$r1 = LDD %stack.471, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.473, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44423,
+            "block": 3314,
+            "instruction": "$r5 = LDD %stack.471, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.473, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 472,
+        "allocated_slot": 25,
+        "size": 8,
+        "offset": -208,
+        "stores": 236,
+        "reads": 50,
+        "volatile": true,
+        "source_alloca": "%474 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 29,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.472, 0, debug-location !37340 :: (volatile store (s64) into %ir.474, !tbaa !37303)",
+            "source": {
+              "debug": 37340,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 34967,
+            "block": 2173,
+            "instruction": "$r1 = LDD %stack.472, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.474, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44446,
+            "block": 3317,
+            "instruction": "$r5 = LDD %stack.472, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.474, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 473,
+        "allocated_slot": 26,
+        "size": 8,
+        "offset": -216,
+        "stores": 275,
+        "reads": 92,
+        "volatile": true,
+        "source_alloca": "%475 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 30,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.473, 0, debug-location !37342 :: (volatile store (s64) into %ir.475, !tbaa !37303)",
+            "source": {
+              "debug": 37342,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 6736,
+            "block": 411,
+            "instruction": "$w1 = LDB32 %stack.473, 0, debug-location !40762 :: (volatile dereferenceable load (s8) from %ir.509)",
+            "source": {
+              "debug": 40762,
+              "generated_line": 18649,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 6739,
+            "block": 411,
+            "instruction": "$w1 = LDB32 %stack.473, 1, debug-location !40767",
+            "source": {
+              "debug": 40767,
+              "generated_line": 18649,
+              "native_instruction": null
+            }
+          }
+        ]
+      },
+      {
+        "slot": 474,
+        "allocated_slot": 27,
+        "size": 8,
+        "offset": -224,
+        "stores": 234,
+        "reads": 51,
+        "volatile": true,
+        "source_alloca": "%476 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 31,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.474, 0, debug-location !37344 :: (volatile store (s64) into %ir.476, !tbaa !37303)",
+            "source": {
+              "debug": 37344,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35013,
+            "block": 2179,
+            "instruction": "$r1 = LDD %stack.474, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.476, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44492,
+            "block": 3323,
+            "instruction": "$r5 = LDD %stack.474, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.476, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 475,
+        "allocated_slot": 28,
+        "size": 8,
+        "offset": -232,
+        "stores": 232,
+        "reads": 50,
+        "volatile": true,
+        "source_alloca": "%477 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 32,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.475, 0, debug-location !37346 :: (volatile store (s64) into %ir.477, !tbaa !37303)",
+            "source": {
+              "debug": 37346,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35036,
+            "block": 2182,
+            "instruction": "$r1 = LDD %stack.475, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.477, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44515,
+            "block": 3326,
+            "instruction": "$r5 = LDD %stack.475, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.477, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 476,
+        "allocated_slot": 29,
+        "size": 8,
+        "offset": -240,
+        "stores": 234,
+        "reads": 51,
+        "volatile": true,
+        "source_alloca": "%478 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 33,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.476, 0, debug-location !37348 :: (volatile store (s64) into %ir.478, !tbaa !37303)",
+            "source": {
+              "debug": 37348,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 8069,
+            "block": 515,
+            "instruction": "$r1 = LDD %stack.476, 0, debug-location !41258 :: (volatile dereferenceable load (s64) from %ir.478, !tbaa !37303)",
+            "source": {
+              "debug": 41258,
+              "generated_line": 21919,
+              "native_instruction": "/* 0x12ca: mov    eax,DWORD PTR [rsp+0xa8] */"
+            }
+          },
+          {
+            "mir_line": 35059,
+            "block": 2185,
+            "instruction": "$r1 = LDD %stack.476, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.478, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 477,
+        "allocated_slot": 30,
+        "size": 8,
+        "offset": -248,
+        "stores": 262,
+        "reads": 60,
+        "volatile": true,
+        "source_alloca": "%479 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 34,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.477, 0, debug-location !37350 :: (volatile store (s64) into %ir.479, !tbaa !37303)",
+            "source": {
+              "debug": 37350,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 4699,
+            "block": 272,
+            "instruction": "$r2 = LDD %stack.477, 0, debug-location !40093 :: (volatile dereferenceable load (s64) from %ir.479, !tbaa !37303)",
+            "source": {
+              "debug": 40093,
+              "generated_line": 15097,
+              "native_instruction": "/* 0xd7e: mov    rcx,QWORD PTR [rcx] */"
+            }
+          },
+          {
+            "mir_line": 7905,
+            "block": 503,
+            "instruction": "$r1 = LDD %stack.477, 0, debug-location !41207 :: (volatile dereferenceable load (s64) from %ir.479, !tbaa !37303)",
+            "source": {
+              "debug": 41207,
+              "generated_line": 21615,
+              "native_instruction": "/* 0x1271: mov    eax,DWORD PTR [rsp+0xb0] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 478,
+        "allocated_slot": 31,
+        "size": 8,
+        "offset": -256,
+        "stores": 237,
+        "reads": 51,
+        "volatile": true,
+        "source_alloca": "%480 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 35,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.478, 0, debug-location !37352 :: (volatile store (s64) into %ir.480, !tbaa !37303)",
+            "source": {
+              "debug": 37352,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 4768,
+            "block": 279,
+            "instruction": "$r2 = LDD %stack.478, 0, debug-location !40113 :: (volatile dereferenceable load (s64) from %ir.480, !tbaa !37303)",
+            "source": {
+              "debug": 40113,
+              "generated_line": 15250,
+              "native_instruction": "/* 0xd99: mov    rdx,QWORD PTR [rdx] */"
+            }
+          },
+          {
+            "mir_line": 35107,
+            "block": 2191,
+            "instruction": "$r1 = LDD %stack.478, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.480, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 479,
+        "allocated_slot": 32,
+        "size": 8,
+        "offset": -264,
+        "stores": 234,
+        "reads": 50,
+        "volatile": true,
+        "source_alloca": "%481 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 36,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.479, 0, debug-location !37354 :: (volatile store (s64) into %ir.481, !tbaa !37303)",
+            "source": {
+              "debug": 37354,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35130,
+            "block": 2194,
+            "instruction": "$r1 = LDD %stack.479, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.481, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44611,
+            "block": 3338,
+            "instruction": "$r5 = LDD %stack.479, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.481, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 480,
+        "allocated_slot": 33,
+        "size": 8,
+        "offset": -272,
+        "stores": 234,
+        "reads": 50,
+        "volatile": true,
+        "source_alloca": "%482 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 37,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.480, 0, debug-location !37356 :: (volatile store (s64) into %ir.482, !tbaa !37303)",
+            "source": {
+              "debug": 37356,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35153,
+            "block": 2197,
+            "instruction": "$r1 = LDD %stack.480, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.482, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44634,
+            "block": 3341,
+            "instruction": "$r5 = LDD %stack.480, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.482, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 481,
+        "allocated_slot": 34,
+        "size": 8,
+        "offset": -280,
+        "stores": 232,
+        "reads": 50,
+        "volatile": true,
+        "source_alloca": "%483 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 38,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.481, 0, debug-location !37358 :: (volatile store (s64) into %ir.483, !tbaa !37303)",
+            "source": {
+              "debug": 37358,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35176,
+            "block": 2200,
+            "instruction": "$r1 = LDD %stack.481, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.483, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44657,
+            "block": 3344,
+            "instruction": "$r5 = LDD %stack.481, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.483, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 482,
+        "allocated_slot": 35,
+        "size": 8,
+        "offset": -288,
+        "stores": 232,
+        "reads": 50,
+        "volatile": true,
+        "source_alloca": "%484 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 39,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.482, 0, debug-location !37360 :: (volatile store (s64) into %ir.484, !tbaa !37303)",
+            "source": {
+              "debug": 37360,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35199,
+            "block": 2203,
+            "instruction": "$r1 = LDD %stack.482, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.484, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44680,
+            "block": 3347,
+            "instruction": "$r5 = LDD %stack.482, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.484, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 483,
+        "allocated_slot": 36,
+        "size": 8,
+        "offset": -296,
+        "stores": 232,
+        "reads": 50,
+        "volatile": true,
+        "source_alloca": "%485 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 40,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.483, 0, debug-location !37362 :: (volatile store (s64) into %ir.485, !tbaa !37303)",
+            "source": {
+              "debug": 37362,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35222,
+            "block": 2206,
+            "instruction": "$r1 = LDD %stack.483, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.485, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44703,
+            "block": 3350,
+            "instruction": "$r5 = LDD %stack.483, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.485, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 484,
+        "allocated_slot": 37,
+        "size": 8,
+        "offset": -304,
+        "stores": 232,
+        "reads": 50,
+        "volatile": true,
+        "source_alloca": "%486 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 41,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.484, 0, debug-location !37364 :: (volatile store (s64) into %ir.486, !tbaa !37303)",
+            "source": {
+              "debug": 37364,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35245,
+            "block": 2209,
+            "instruction": "$r1 = LDD %stack.484, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.486, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44726,
+            "block": 3353,
+            "instruction": "$r5 = LDD %stack.484, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.486, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 485,
+        "allocated_slot": 38,
+        "size": 8,
+        "offset": -312,
+        "stores": 232,
+        "reads": 50,
+        "volatile": true,
+        "source_alloca": "%487 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 42,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.485, 0, debug-location !37366 :: (volatile store (s64) into %ir.487, !tbaa !37303)",
+            "source": {
+              "debug": 37366,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35268,
+            "block": 2212,
+            "instruction": "$r1 = LDD %stack.485, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.487, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44749,
+            "block": 3356,
+            "instruction": "$r5 = LDD %stack.485, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.487, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 486,
+        "allocated_slot": 39,
+        "size": 8,
+        "offset": -320,
+        "stores": 238,
+        "reads": 55,
+        "volatile": true,
+        "source_alloca": "%488 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 43,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.486, 0, debug-location !37368 :: (volatile store (s64) into %ir.488, !tbaa !37303)",
+            "source": {
+              "debug": 37368,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 4331,
+            "block": 246,
+            "instruction": "$r6 = LDD %stack.486, 0, debug-location !39933 :: (volatile dereferenceable load (s64) from %ir.488, !tbaa !37303)",
+            "source": {
+              "debug": 39933,
+              "generated_line": 14266,
+              "native_instruction": "/* 0xc99: mov    rbx,QWORD PTR [rsp+0xf8] */"
+            }
+          },
+          {
+            "mir_line": 8280,
+            "block": 531,
+            "instruction": "$r1 = LDD %stack.486, 0, debug-location !41330",
+            "source": {
+              "debug": 41330,
+              "generated_line": 22375,
+              "native_instruction": "/* 0x1355: mov    r15,QWORD PTR [rbp+0x7dd0] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 487,
+        "allocated_slot": 40,
+        "size": 8,
+        "offset": -328,
+        "stores": 246,
+        "reads": 55,
+        "volatile": true,
+        "source_alloca": "%489 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 44,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.487, 0, debug-location !37370 :: (volatile store (s64) into %ir.489, !tbaa !37303)",
+            "source": {
+              "debug": 37370,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 7325,
+            "block": 457,
+            "instruction": "$r8 = LDD %stack.487, 0",
+            "source": null
+          },
+          {
+            "mir_line": 9773,
+            "block": 668,
+            "instruction": "$r3 = LDD %stack.487, 0",
+            "source": null
+          }
+        ]
+      },
+      {
+        "slot": 488,
+        "allocated_slot": 41,
+        "size": 8,
+        "offset": -336,
+        "stores": 238,
+        "reads": 53,
+        "volatile": true,
+        "source_alloca": "%490 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 45,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.488, 0, debug-location !37372 :: (volatile store (s64) into %ir.490, !tbaa !37303)",
+            "source": {
+              "debug": 37372,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35339,
+            "block": 2221,
+            "instruction": "$r1 = LDD %stack.488, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.490, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44822,
+            "block": 3365,
+            "instruction": "$r5 = LDD %stack.488, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.490, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 489,
+        "allocated_slot": 42,
+        "size": 8,
+        "offset": -344,
+        "stores": 238,
+        "reads": 53,
+        "volatile": true,
+        "source_alloca": "%491 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 46,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.489, 0, debug-location !37374 :: (volatile store (s64) into %ir.491, !tbaa !37303)",
+            "source": {
+              "debug": 37374,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35362,
+            "block": 2224,
+            "instruction": "$r1 = LDD %stack.489, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.491, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44845,
+            "block": 3368,
+            "instruction": "$r5 = LDD %stack.489, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.491, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 490,
+        "allocated_slot": 43,
+        "size": 8,
+        "offset": -352,
+        "stores": 238,
+        "reads": 53,
+        "volatile": true,
+        "source_alloca": "%492 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 47,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.490, 0, debug-location !37376 :: (volatile store (s64) into %ir.492, !tbaa !37303)",
+            "source": {
+              "debug": 37376,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35385,
+            "block": 2227,
+            "instruction": "$r1 = LDD %stack.490, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.492, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44868,
+            "block": 3371,
+            "instruction": "$r5 = LDD %stack.490, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.492, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 491,
+        "allocated_slot": 44,
+        "size": 8,
+        "offset": -360,
+        "stores": 241,
+        "reads": 55,
+        "volatile": true,
+        "source_alloca": "%493 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 48,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.491, 0, debug-location !37378 :: (volatile store (s64) into %ir.493, !tbaa !37303)",
+            "source": {
+              "debug": 37378,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35408,
+            "block": 2230,
+            "instruction": "$r1 = LDD %stack.491, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.493, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 36668,
+            "block": 2288,
+            "instruction": "$r3 = LDD %stack.491, 0, debug-location !49056 :: (volatile dereferenceable load (s64) from %ir.493, !tbaa !37303)",
+            "source": {
+              "debug": 49056,
+              "generated_line": 55001,
+              "native_instruction": null
+            }
+          }
+        ]
+      },
+      {
+        "slot": 492,
+        "allocated_slot": 45,
+        "size": 8,
+        "offset": -368,
+        "stores": 239,
+        "reads": 55,
+        "volatile": true,
+        "source_alloca": "%494 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 49,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.492, 0, debug-location !37380 :: (volatile store (s64) into %ir.494, !tbaa !37303)",
+            "source": {
+              "debug": 37380,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 4397,
+            "block": 251,
+            "instruction": "dead $r3 = LDD %stack.492, 0, debug-location !39983 :: (volatile dereferenceable load (s64) from %ir.494, !tbaa !37303)",
+            "source": {
+              "debug": 39983,
+              "generated_line": 14453,
+              "native_instruction": "/* 0xcd2: mov    rax,QWORD PTR [rsp+0x128] */"
+            }
+          },
+          {
+            "mir_line": 35431,
+            "block": 2233,
+            "instruction": "$r1 = LDD %stack.492, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.494, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 493,
+        "allocated_slot": 46,
+        "size": 8,
+        "offset": -376,
+        "stores": 239,
+        "reads": 57,
+        "volatile": true,
+        "source_alloca": "%495 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 50,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.493, 0, debug-location !37382 :: (volatile store (s64) into %ir.495, !tbaa !37303)",
+            "source": {
+              "debug": 37382,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 1607,
+            "block": 66,
+            "instruction": "$r3 = LDD %stack.493, 0, debug-location !38492 :: (volatile dereferenceable load (s64) from %ir.495, !tbaa !37303)",
+            "source": {
+              "debug": 38492,
+              "generated_line": 5751,
+              "native_instruction": "/* 0x58b: and    r14,QWORD PTR [rsp+0x130] */"
+            }
+          },
+          {
+            "mir_line": 1655,
+            "block": 72,
+            "instruction": "dead $r3 = LDD %stack.493, 0, debug-location !38492 :: (volatile dereferenceable load (s64) from %ir.495, !tbaa !37303)",
+            "source": {
+              "debug": 38492,
+              "generated_line": 5751,
+              "native_instruction": "/* 0x58b: and    r14,QWORD PTR [rsp+0x130] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 494,
+        "allocated_slot": 47,
+        "size": 8,
+        "offset": -384,
+        "stores": 238,
+        "reads": 55,
+        "volatile": true,
+        "source_alloca": "%496 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 51,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.494, 0, debug-location !37384 :: (volatile store (s64) into %ir.496, !tbaa !37303)",
+            "source": {
+              "debug": 37384,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35479,
+            "block": 2239,
+            "instruction": "$r1 = LDD %stack.494, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.496, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44963,
+            "block": 3383,
+            "instruction": "$r0 = LDD %stack.494, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.496, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 495,
+        "allocated_slot": 48,
+        "size": 8,
+        "offset": -392,
+        "stores": 237,
+        "reads": 55,
+        "volatile": true,
+        "source_alloca": "%497 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 52,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.495, 0, debug-location !37386 :: (volatile store (s64) into %ir.497, !tbaa !37303)",
+            "source": {
+              "debug": 37386,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35502,
+            "block": 2242,
+            "instruction": "$r1 = LDD %stack.495, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.497, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 44987,
+            "block": 3386,
+            "instruction": "$r5 = LDD %stack.495, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.497, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 496,
+        "allocated_slot": 49,
+        "size": 8,
+        "offset": -400,
+        "stores": 236,
+        "reads": 55,
+        "volatile": true,
+        "source_alloca": "%498 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 53,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.496, 0, debug-location !37388 :: (volatile store (s64) into %ir.498, !tbaa !37303)",
+            "source": {
+              "debug": 37388,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35525,
+            "block": 2245,
+            "instruction": "$r1 = LDD %stack.496, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.498, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 45010,
+            "block": 3389,
+            "instruction": "$r5 = LDD %stack.496, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.498, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 497,
+        "allocated_slot": 50,
+        "size": 8,
+        "offset": -408,
+        "stores": 235,
+        "reads": 55,
+        "volatile": true,
+        "source_alloca": "%499 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 54,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.497, 0, debug-location !37390 :: (volatile store (s64) into %ir.499, !tbaa !37303)",
+            "source": {
+              "debug": 37390,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35548,
+            "block": 2248,
+            "instruction": "$r1 = LDD %stack.497, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.499, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 45033,
+            "block": 3392,
+            "instruction": "$r5 = LDD %stack.497, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.499, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 498,
+        "allocated_slot": 51,
+        "size": 8,
+        "offset": -416,
+        "stores": 234,
+        "reads": 55,
+        "volatile": true,
+        "source_alloca": "%500 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 55,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.498, 0, debug-location !37392 :: (volatile store (s64) into %ir.500, !tbaa !37303)",
+            "source": {
+              "debug": 37392,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35571,
+            "block": 2251,
+            "instruction": "$r1 = LDD %stack.498, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.500, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 45056,
+            "block": 3395,
+            "instruction": "$r5 = LDD %stack.498, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.500, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 499,
+        "allocated_slot": 52,
+        "size": 8,
+        "offset": -424,
+        "stores": 233,
+        "reads": 55,
+        "volatile": true,
+        "source_alloca": "%501 = alloca ptr, align 8",
+        "examples": [
+          {
+            "mir_line": 56,
+            "block": 0,
+            "instruction": "STD_imm 0, %stack.499, 0, debug-location !37394 :: (volatile store (s64) into %ir.501, !tbaa !37303)",
+            "source": {
+              "debug": 37394,
+              "generated_line": 399,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 35597,
+            "block": 2254,
+            "instruction": "$r1 = LDD %stack.499, 0, debug-location !48918 :: (volatile dereferenceable load (s64) from %ir.501, !tbaa !37303)",
+            "source": {
+              "debug": 48918,
+              "generated_line": 54673,
+              "native_instruction": "/* 0x2bf0: movzx  esi,BYTE PTR [rdx+rcx*1] */"
+            }
+          },
+          {
+            "mir_line": 45079,
+            "block": 3398,
+            "instruction": "$r5 = LDD %stack.499, 0, debug-location !49178 :: (volatile dereferenceable load (s64) from %ir.501, !tbaa !37303)",
+            "source": {
+              "debug": 49178,
+              "generated_line": 55457,
+              "native_instruction": "/* 0x2d05: movzx  ebx,WORD PTR [r14+0x7d8a] */"
+            }
+          }
+        ]
+      }
+    ],
+    "private spills": [
+      {
+        "slot": 662,
+        "allocated_slot": 53,
+        "size": 8,
+        "offset": -432,
+        "stores": 156,
+        "reads": 164,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 173,
+            "block": 0,
+            "instruction": "STD killed $r1, %stack.662, 0, debug-location !37466",
+            "source": {
+              "debug": 37466,
+              "generated_line": 758,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 597,
+            "block": 14,
+            "instruction": "$r1 = LDD %stack.662, 0, debug-location !37778",
+            "source": {
+              "debug": 37778,
+              "generated_line": 2336,
+              "native_instruction": "/* 0x22e: mov    eax,DWORD PTR [rbp+0x24] */"
+            }
+          },
+          {
+            "mir_line": 866,
+            "block": 25,
+            "instruction": "$r1 = LDD %stack.662, 0, debug-location !37915",
+            "source": {
+              "debug": 37915,
+              "generated_line": 3309,
+              "native_instruction": "/* 0x315: mov    QWORD PTR [rbx+0x8],rax */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 681,
+        "allocated_slot": 54,
+        "size": 8,
+        "offset": -440,
+        "stores": 1,
+        "reads": 6,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 5,
+            "block": 0,
+            "instruction": "STD $r1, %stack.681, 0",
+            "source": null
+          },
+          {
+            "mir_line": 667,
+            "block": 15,
+            "instruction": "$r1 = LDD %stack.681, 0",
+            "source": null
+          },
+          {
+            "mir_line": 4399,
+            "block": 251,
+            "instruction": "$r3 = LDD %stack.681, 0, debug-location !39985",
+            "source": {
+              "debug": 39985,
+              "generated_line": 14457,
+              "native_instruction": "/* 0xcda: mov    eax,DWORD PTR [rax+0x50] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 682,
+        "allocated_slot": 55,
+        "size": 8,
+        "offset": -448,
+        "stores": 4,
+        "reads": 40,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 66,
+            "block": 0,
+            "instruction": "STD $r0, %stack.682, 0",
+            "source": null
+          },
+          {
+            "mir_line": 1629,
+            "block": 69,
+            "instruction": "$r2 = LDD %stack.682, 0",
+            "source": null
+          },
+          {
+            "mir_line": 2047,
+            "block": 108,
+            "instruction": "$r1 = LDD %stack.682, 0",
+            "source": null
+          }
+        ]
+      },
+      {
+        "slot": 683,
+        "allocated_slot": 56,
+        "size": 8,
+        "offset": -456,
+        "stores": 79,
+        "reads": 139,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 184,
+            "block": 1,
+            "instruction": "STD killed $r1, %stack.683, 0, debug-location !37494",
+            "source": {
+              "debug": 37494,
+              "generated_line": 798,
+              "native_instruction": "/* 0x4a: mov    rcx,QWORD PTR [rax+0x8] */"
+            }
+          },
+          {
+            "mir_line": 295,
+            "block": 3,
+            "instruction": "$r1 = LDD %stack.683, 0",
+            "source": null
+          },
+          {
+            "mir_line": 1420,
+            "block": 47,
+            "instruction": "$r1 = LDD %stack.683, 0, debug-location !38418",
+            "source": {
+              "debug": 38418,
+              "generated_line": 5409,
+              "native_instruction": "/* 0x556: call   3c7b <kernel_write_magic_return+0x3c7b> */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 694,
+        "allocated_slot": 57,
+        "size": 8,
+        "offset": -464,
+        "stores": 40,
+        "reads": 82,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 2540,
+            "block": 149,
+            "instruction": "STD killed $r1, %stack.694, 0, debug-location !38873",
+            "source": {
+              "debug": 38873,
+              "generated_line": 7653,
+              "native_instruction": "/* 0x721: cmp    QWORD PTR [rbp+0x7e28],0x0 */"
+            }
+          },
+          {
+            "mir_line": 2683,
+            "block": 157,
+            "instruction": "$r2 = LDD %stack.694, 0, debug-location !38956",
+            "source": {
+              "debug": 38956,
+              "generated_line": 8263,
+              "native_instruction": "/* 0x7a4: lea    rsi,[r13+0x34] */"
+            }
+          },
+          {
+            "mir_line": 2935,
+            "block": 173,
+            "instruction": "$r2 = LDD %stack.694, 0, debug-location !39115",
+            "source": {
+              "debug": 39115,
+              "generated_line": 9343,
+              "native_instruction": "/* 0x880: lea    rsi,[r13+0x38] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 701,
+        "allocated_slot": 58,
+        "size": 8,
+        "offset": -472,
+        "stores": 50,
+        "reads": 78,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 4526,
+            "block": 262,
+            "instruction": "STD killed $r5, %stack.701, 0",
+            "source": null
+          },
+          {
+            "mir_line": 15626,
+            "block": 986,
+            "instruction": "$r1 = LDD %stack.701, 0",
+            "source": null
+          },
+          {
+            "mir_line": 15713,
+            "block": 992,
+            "instruction": "$r2 = LDD %stack.701, 0",
+            "source": null
+          }
+        ]
+      },
+      {
+        "slot": 702,
+        "allocated_slot": 59,
+        "size": 8,
+        "offset": -480,
+        "stores": 157,
+        "reads": 105,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 4527,
+            "block": 262,
+            "instruction": "STD $r0, %stack.702, 0",
+            "source": null
+          },
+          {
+            "mir_line": 4538,
+            "block": 263,
+            "instruction": "$r6 = LDD %stack.702, 0, debug-location !40040",
+            "source": {
+              "debug": 40040,
+              "generated_line": 14653,
+              "native_instruction": "/* 0xd17: lea    rax,[r14+0x20] */"
+            }
+          },
+          {
+            "mir_line": 5024,
+            "block": 294,
+            "instruction": "$r3 = LDD %stack.702, 0, debug-location !40212",
+            "source": {
+              "debug": 40212,
+              "generated_line": 16224,
+              "native_instruction": "/* 0xe60: lea    rax,[r14+0x48] */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 703,
+        "allocated_slot": 60,
+        "size": 8,
+        "offset": -488,
+        "stores": 74,
+        "reads": 151,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 5013,
+            "block": 293,
+            "instruction": "STD killed $r2, %stack.703, 0",
+            "source": null
+          },
+          {
+            "mir_line": 5290,
+            "block": 313,
+            "instruction": "$r7 = LDD %stack.703, 0",
+            "source": null
+          },
+          {
+            "mir_line": 6503,
+            "block": 408,
+            "instruction": "$r3 = LDD %stack.703, 0",
+            "source": null
+          }
+        ]
+      },
+      {
+        "slot": 704,
+        "allocated_slot": 61,
+        "size": 8,
+        "offset": -496,
+        "stores": 13,
+        "reads": 136,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 5014,
+            "block": 293,
+            "instruction": "STD $r0, %stack.704, 0",
+            "source": null
+          },
+          {
+            "mir_line": 5368,
+            "block": 316,
+            "instruction": "$r2 = LDD %stack.704, 0, debug-location !40370",
+            "source": {
+              "debug": 40370,
+              "generated_line": 17414,
+              "native_instruction": "/* 0xf37: add    rdi,rbx */"
+            }
+          },
+          {
+            "mir_line": 6187,
+            "block": 376,
+            "instruction": "$r9 = LDD %stack.704, 0",
+            "source": null
+          }
+        ]
+      },
+      {
+        "slot": 705,
+        "allocated_slot": 62,
+        "size": 8,
+        "offset": -504,
+        "stores": 45,
+        "reads": 114,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 5141,
+            "block": 304,
+            "instruction": "STD $r5, %stack.705, 0",
+            "source": null
+          },
+          {
+            "mir_line": 5155,
+            "block": 305,
+            "instruction": "$r5 = LDD %stack.705, 0",
+            "source": null
+          },
+          {
+            "mir_line": 5202,
+            "block": 308,
+            "instruction": "$r5 = LDD %stack.705, 0",
+            "source": null
+          }
+        ]
+      },
+      {
+        "slot": 706,
+        "allocated_slot": 63,
+        "size": 8,
+        "offset": -512,
+        "stores": 64,
+        "reads": 80,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 5254,
+            "block": 311,
+            "instruction": "STD killed $r9, %stack.706, 0",
+            "source": null
+          },
+          {
+            "mir_line": 6084,
+            "block": 367,
+            "instruction": "$r1 = LDD %stack.706, 0, debug-location !40589",
+            "source": {
+              "debug": 40589,
+              "generated_line": 17751,
+              "native_instruction": "/* 0xf79: jne    1609 <kernel_write_magic_return+0x1609> */"
+            }
+          },
+          {
+            "mir_line": 6747,
+            "block": 411,
+            "instruction": "$r9 = LDD %stack.706, 0",
+            "source": null
+          }
+        ]
+      },
+      {
+        "slot": 708,
+        "allocated_slot": 64,
+        "size": 8,
+        "offset": -520,
+        "stores": 76,
+        "reads": 24,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 5277,
+            "block": 313,
+            "instruction": "STD killed $r2, %stack.708, 0",
+            "source": null
+          },
+          {
+            "mir_line": 6745,
+            "block": 411,
+            "instruction": "$r4 = LDD %stack.708, 0",
+            "source": null
+          },
+          {
+            "mir_line": 6773,
+            "block": 413,
+            "instruction": "$r4 = LDD %stack.708, 0",
+            "source": null
+          }
+        ]
+      },
+      {
+        "slot": 709,
+        "allocated_slot": 65,
+        "size": 8,
+        "offset": -528,
+        "stores": 60,
+        "reads": 11,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 5278,
+            "block": 313,
+            "instruction": "STD killed $r8, %stack.709, 0",
+            "source": null
+          },
+          {
+            "mir_line": 6746,
+            "block": 411,
+            "instruction": "$r7 = LDD %stack.709, 0",
+            "source": null
+          },
+          {
+            "mir_line": 10007,
+            "block": 680,
+            "instruction": "$r3 = LDD %stack.709, 0, debug-location !41994",
+            "source": {
+              "debug": 41994,
+              "generated_line": 24384,
+              "native_instruction": "/* 0x15ba: jns    15e9 <kernel_write_magic_return+0x15e9> */"
+            }
+          }
+        ]
+      },
+      {
+        "slot": 710,
+        "allocated_slot": 66,
+        "size": 8,
+        "offset": -536,
+        "stores": 55,
+        "reads": 119,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 5280,
+            "block": 313,
+            "instruction": "STD killed $r1, %stack.710, 0, debug-location !40313",
+            "source": {
+              "debug": 40313,
+              "generated_line": 17152,
+              "native_instruction": "/* 0xefc: lea    rdi,[rbp+0x20] */"
+            }
+          },
+          {
+            "mir_line": 5482,
+            "block": 326,
+            "instruction": "$r1 = LDD %stack.710, 0, debug-location !40431",
+            "source": {
+              "debug": 40431,
+              "generated_line": 17504,
+              "native_instruction": null
+            }
+          },
+          {
+            "mir_line": 5669,
+            "block": 344,
+            "instruction": "$r4 = LDD %stack.710, 0, debug-location !40528",
+            "source": {
+              "debug": 40528,
+              "generated_line": 17532,
+              "native_instruction": null
+            }
+          }
+        ]
+      },
+      {
+        "slot": 711,
+        "allocated_slot": 67,
+        "size": 8,
+        "offset": -544,
+        "stores": 52,
+        "reads": 145,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 5288,
+            "block": 313,
+            "instruction": "STD killed $r1, %stack.711, 0",
+            "source": null
+          },
+          {
+            "mir_line": 5375,
+            "block": 316,
+            "instruction": "$r3 = LDD %stack.711, 0, debug-location !40376",
+            "source": {
+              "debug": 40376,
+              "generated_line": 17464,
+              "native_instruction": "/* 0xf43: jns    15ec <kernel_write_magic_return+0x15ec> */"
+            }
+          },
+          {
+            "mir_line": 5475,
+            "block": 326,
+            "instruction": "$r3 = LDD %stack.711, 0, debug-location !40427",
+            "source": {
+              "debug": 40427,
+              "generated_line": 17504,
+              "native_instruction": null
+            }
+          }
+        ]
+      },
+      {
+        "slot": 712,
+        "allocated_slot": 68,
+        "size": 8,
+        "offset": -552,
+        "stores": 45,
+        "reads": 145,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 5399,
+            "block": 319,
+            "instruction": "STD killed $r6, %stack.712, 0",
+            "source": null
+          },
+          {
+            "mir_line": 6703,
+            "block": 410,
+            "instruction": "$r3 = LDD %stack.712, 0",
+            "source": null
+          },
+          {
+            "mir_line": 6876,
+            "block": 420,
+            "instruction": "$w4 = LDW32 %stack.712, 0",
+            "source": null
+          }
+        ]
+      },
+      {
+        "slot": 735,
+        "allocated_slot": 69,
+        "size": 8,
+        "offset": -560,
+        "stores": 6,
+        "reads": 8,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 14290,
+            "block": 909,
+            "instruction": "STD killed $r1, %stack.735, 0, debug-location !43200",
+            "source": {
+              "debug": 43200,
+              "generated_line": 31549,
+              "native_instruction": "/* 0x1af6: lea    rdi,[rbp+0x20] */"
+            }
+          },
+          {
+            "mir_line": 14392,
+            "block": 913,
+            "instruction": "$r3 = LDD %stack.735, 0, debug-location !43262",
+            "source": {
+              "debug": 43262,
+              "generated_line": 31880,
+              "native_instruction": "/* 0x1b3e: jns    28a5 <kernel_write_magic_return+0x28a5> */"
+            }
+          },
+          {
+            "mir_line": 14498,
+            "block": 923,
+            "instruction": "$r3 = LDD %stack.735, 0, debug-location !43295",
+            "source": {
+              "debug": 43295,
+              "generated_line": 31920,
+              "native_instruction": null
+            }
+          }
+        ]
+      },
+      {
+        "slot": 841,
+        "allocated_slot": 70,
+        "size": 8,
+        "offset": -568,
+        "stores": 1,
+        "reads": 2,
+        "volatile": false,
+        "source_alloca": null,
+        "examples": [
+          {
+            "mir_line": 107707,
+            "block": 10705,
+            "instruction": "STD $r7, %stack.841, 0",
+            "source": null
+          },
+          {
+            "mir_line": 107805,
+            "block": 10715,
+            "instruction": "$r4 = LDD %stack.841, 0",
+            "source": null
+          },
+          {
+            "mir_line": 107861,
+            "block": 10722,
+            "instruction": "$r7 = LDD %stack.841, 0",
+            "source": null
+          }
+        ]
+      }
+    ]
+  },
+  "next_group": "private spills after candidate frames are measured"
+}
