@@ -3,7 +3,7 @@
   "source_commit": "0a6b92a808781935cac4ca749f3f079494408a46",
   "restored_candidate": "fd22f18c50b0579b5a8f00d954e9c72d510d1ebe",
   "candidate_base_chain": "32d4b8d49f",
-  "status": "diagnostic completion queued; relay acknowledgment pending",
+  "status": "diagnostic worker started; archive pending",
   "server_pid": 1975769,
   "collector_pid": 1977019,
   "server_expiry": "2026-12-07T20:41:42.940001+00:00",
@@ -14,7 +14,9 @@
   "relay_request": "/workspaces/.agent-state/kprog-lanes/coordinator/spark-relay/req/atetframe357-1.sh",
   "relay_response": "/workspaces/.agent-state/kprog-lanes/coordinator/spark-relay/res/atetframe357-1.out",
   "expected_archive": "/workspaces/kprog-raw/atetframe357/atetframe357-diagnostic-result.tar.gz",
-  "expected_finish": "About 2\u201310 minutes after relay delivery; delivery acknowledgment pending.",
+  "expected_finish": "2026-12-07T20:16:57.319810+00:00 through 2026-12-07T20:24:57.319810+00:00 (estimate)",
   "analysis": "/workspaces/kprog-raw/atetframe357/collect-capture.py",
-  "next": "Read relay acknowledgment without resubmitting. Collector runs each retained analysis once when the archive arrives; inspect loop-head-evidence.json. Continue the measured lowering in a fresh task worktree from the saved chain."
+  "next": "Read relay acknowledgment without resubmitting. Collector runs each retained analysis once when the archive arrives; inspect loop-head-evidence.json. Continue the measured lowering in a fresh task worktree from the saved chain.",
+  "spark_worker_pid": 2299938,
+  "relay_acknowledgment": "2026-12-07T20:14:57.319810+00:00"
 }
