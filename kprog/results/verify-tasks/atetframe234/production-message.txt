@@ -1,0 +1,5 @@
+Keep fixed-release arena coordinates local to each byte
+
+Design: kprog/docs/design.md step 2 specializes the faithful ISA interpreter to P, compiles B and submits B to the stock checker. Restore the 18819515f2 interpreter route and retain each coordinate derivation beside its independent byte input using an identity register dependency. The ordered byte values and clipped tag endpoints remain unchanged.
+
+Measured evidence: 18819515f2 adds eleven 8-byte spill objects over e15887d196, growing the frame from 504 to 592 B. The nineteen default objects retain identical sizes. No source-program, checker, kernel or timing changes.
