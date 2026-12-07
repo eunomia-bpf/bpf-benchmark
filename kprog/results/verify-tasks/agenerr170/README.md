@@ -1,0 +1,17 @@
+Tracee post-xKDiTz: retained verdict and state-capture handoff
+
+The agenerr169 collector completed and saved its task worktree at /workspaces/kprog-raw/worktrees-saved/kprog-agenerr169-20261207T134839Z. The generation, collector and transfer server PIDs 1588852, 1590325 and 1589688 have exited. This task read completion-summary.json and summarized its checker log once with vlog.py. It made zero claims and zero ordinary loads.
+
+B generated at e26e213a21c4ba076b395039c3a382f74681d39b was refused at the processing limit: B53595 / P0x4850 (ldr x9, [x8]), processed 16777217 instructions, max_states_per_insn 85, total_states 1444590, peak_states 44618, checker stack depth 384+0. The static rounded executable-section frame sum is 416 bytes. The retained comparison is different: rel .relkprobe/trusted sec kprobe/trusted. B sha256: abe0ee8dec4756ef14356f614061ff4da78ad5fcd4ed3a3d6e8ed736cb669c96. The verification source commit is e26e213a21c4ba076b395039c3a382f74681d39b. Commit 79d181488c adds native semantics comparison tests and does not change the lowering.
+
+The earlier 6fd8a9f7e9 B remains refused at B52010 / P0x4684 (mov x12, xzr), processed 16777217 instructions, max_states_per_insn 85, total_states 1455649, peak_states 31294. Both indexed verdicts stay with their objects. predecessor-first-refusal.json records their instruction locations and state counts together.
+
+Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. No other application was generated or loaded. No production change was made or landed in this task.
+
+One diagnostic capture of the exact retained e26e213a21 B is queued on spark1 with request agenerr170-1.sh. It uses the existing agenerr169 Spark workspace, the unchanged checker with the existing state-log instrumentation, and a 16 GiB guest. The diagnostic leaves the indexed refusal unchanged. Relay request pending; the detached capture PID will be in spark-relay/res/agenerr170-1.out.
+
+Workspace transfer server PID 1614116; collector PID 1614221. Transfer base: http://10.42.1.20:34907/. Raw output: /workspaces/kprog-raw/agenerr170/. Expected output: diagnostic/, histogram.json, instruction-evidence.json and collection.done. The collector analyzes the uploaded archive and stops its transfer server. Expected completion is within approximately five minutes after the relay starts the capture. The capture and collector run detached; this session does not wait. The scripts passed Python compilation.
+
+NEXT: once collection.done exists, read histogram.json and instruction-evidence.json once. Locate the largest iterator-head state growth and the varying live value, comparing the mapped P sites with the prior B52521/P0x4700, B50554/P0x44c8 and B46620/P0x3fe0 evidence. Create the continuation task worktree with wt.sh, restore candidate commits 806668c173, 14c25742bd, e26e213a21 and 79d181488c in order, and change the measured lowering while preserving native memory, next-index, zero-byte, overlapping-copy and NZCV behavior. Generate only post-xKDiTz, compare to the retained agenerr169 B using bsame.py's printed word, record rounded chains above 512 bytes without loading, otherwise use the indexed claim protocol and load a different B once. Land only on the named request's gain. If collection.done is absent, inspect agenerr170-1.out and Spark /home/yunwei37/kprog-verify/agenerr170/driver.log, and finish the missing capture or transfer step without starting a second diagnostic load.
+
+Blocker: the named request remains refused; its new diagnostic evidence is pending.
