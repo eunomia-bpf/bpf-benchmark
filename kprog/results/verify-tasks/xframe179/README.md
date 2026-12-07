@@ -30,10 +30,10 @@ Counts before -> after (supplied snapshot; no new census or verdict yet):
 Tetragon named 0/33 -> 0/33; application 68/116 -> 68/116.
 Tracee named 0/19 -> 0/19; application 132/165 -> 132/165.
 
-Pipeline PID 1263474 started about 2026-12-07T06:57Z. It generates only
+Pipeline PID 1263474 started 2026-12-07T06:53:33Z. It generates only
 request post-0s9h2j with this worktree's gen.py, CPUs 16-19, generation-only
 6 GB limit. Guest loads run outside that limit. Expected generation finish
-about 07:10Z and load finish about 07:15Z. Outputs:
+about 07:05Z and load finish about 07:10Z. Outputs:
 /workspaces/kprog-raw/xframe179/generation.exit, load.exit, load.json,
 bsame.log, claim.log, candidate-layout.json and verdict-summary.log.
 The pipeline compares against retained xframe178 B; same retains its verdict.
