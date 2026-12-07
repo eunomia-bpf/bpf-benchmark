@@ -42,9 +42,11 @@ Generation uses the f57e623443 snapshot; final rendered-source equality
 is recorded separately and does not substitute for a bytecode comparison.
 
 Exact next step: read rdi/generation.exit, rdi/load.exit and rdi/load.json.
-If the new B is accepted, generate with final ff1588f7e2 only if needed
-to compare its B; bsame and vindex prevent a duplicate load. Land the named
-gain using wt.sh land xframe163, then update this receipt and clean scratch.
+If the new B is accepted, keep its generating-source attribution at
+f57e623443 and its verdict without regeneration or reload. The final
+relocation fix has identical rendered source for this representative.
+Land the named gain using wt.sh land xframe163, then update this receipt
+and clean scratch.
 If refused at the processing limit, perform the permitted single diagnostic
 for this B to count visits at the new instruction corresponding to retained
 B329160; use the xframe161 capture driver and update paths to rdi/gen.
