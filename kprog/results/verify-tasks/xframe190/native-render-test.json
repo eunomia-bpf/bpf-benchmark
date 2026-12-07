@@ -1,0 +1,22 @@
+[
+  {
+    "line": 1416,
+    "text": "\tint __x86_copy_position_13eb;"
+  },
+  {
+    "line": 1417,
+    "text": "\tbpf_for(__x86_copy_position_13eb, 0, __x86_copy_count_13eb >> 3) {"
+  },
+  {
+    "line": 1418,
+    "text": "\t__u64 __x86_copy_position_13eb_bounded = (__u32)__x86_copy_position_13eb << 3;"
+  },
+  {
+    "line": 1420,
+    "text": "\tasm volatile(\"%0 &= 4088\" : \"+r\"(__x86_copy_position_13eb_bounded));"
+  },
+  {
+    "line": 1422,
+    "text": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RCX, __x86_copy_position_13eb_bounded, X86_WIDTH_32, 0);"
+  }
+]
