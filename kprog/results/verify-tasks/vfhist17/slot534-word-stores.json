@@ -1,0 +1,352 @@
+[
+  {
+    "block": 12538,
+    "index": 9,
+    "preceding": [
+      "    $r2 = MOV_ri 0",
+      "    STD killed $r2, %stack.531, 0",
+      "    $w2 = MOV_ri_32 0",
+      "    STW32 killed $w2, %stack.534, 0, debug-location !23145"
+    ]
+  },
+  {
+    "block": 12539,
+    "index": 7,
+    "preceding": [
+      "    $w9 = COPY $w4, debug-location !23147",
+      "    $w9 = AND_ri_32 killed $w9, 255, debug-location !23147",
+      "    $w1 = LDW32 %stack.541, 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 12540,
+    "index": 15,
+    "preceding": [
+      "    $r0 = LDD %stack.527, 0",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !23147",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0, debug-location !23147"
+    ]
+  },
+  {
+    "block": 12651,
+    "index": 7,
+    "preceding": [
+      "    $w1 = COPY $w3, debug-location !23150",
+      "    $w1 = AND_ri_32 killed $w1, 255, debug-location !23150",
+      "    $w2 = MOV_ri_32 0",
+      "    STW32 killed $w2, %stack.534, 0, debug-location !23150"
+    ]
+  },
+  {
+    "block": 12652,
+    "index": 4,
+    "preceding": [
+      "    liveins: $r0, $r3",
+      "  ",
+      "    $w1 = COPY $w3, implicit killed $r3",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 12654,
+    "index": 4,
+    "preceding": [
+      "    liveins: $r0, $r1",
+      "  ",
+      "    $w2 = MOV_ri_32 0",
+      "    STW32 killed $w2, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 50403,
+    "index": 14,
+    "preceding": [
+      "    $w1 = SRL_ri_32 killed $w1, 20, debug-location !33130",
+      "    $w1 = AND_ri_32 killed $w1, 15, debug-location !33130",
+      "    $w1 = nsw ADD_ri_32 killed $w1, -10, debug-location !33130",
+      "    STW32 $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 50896,
+    "index": 6,
+    "preceding": [
+      "    DBG_LABEL !18046, debug-location !33268",
+      "    STD killed $r9, %stack.527, 0",
+      "    STW32 $w7, %stack.537, 0",
+      "    STW32 killed $w7, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 51041,
+    "index": 5,
+    "preceding": [
+      "  ",
+      "    DBG_LABEL !18054, debug-location !33279",
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), implicit killed $r1, implicit-def $r1, debug-location !33280",
+      "    STW32 killed $w7, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 51872,
+    "index": 20,
+    "preceding": [
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.537, 0",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0, debug-location !33323"
+    ]
+  },
+  {
+    "block": 52013,
+    "index": 8,
+    "preceding": [
+      "    $r3 = LDD %stack.532, 0, debug-location !33331",
+      "    $r3 = ADD_ri killed $r3, 136, debug-location !33331",
+      "    $w4 = LDW32 %stack.537, 0",
+      "    STW32 killed $w4, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 52014,
+    "index": 7,
+    "preceding": [
+      "    $r3 = LDD killed $r3, 0, debug-location !33331 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !20343)",
+      "    $r3 = AND_ri killed $r3, 1, debug-location !33331",
+      "    $w4 = LDW32 %stack.537, 0",
+      "    STW32 killed $w4, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 52257,
+    "index": 9,
+    "preceding": [
+      "    $w1 = LDW32 %stack.530, 0, debug-location !33273",
+      "    $w1 = AND_ri_32 killed $w1, 255, debug-location !33273",
+      "    $w2 = LDW32 %stack.537, 0",
+      "    STW32 killed $w2, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 52258,
+    "index": 8,
+    "preceding": [
+      "    $r2 = COPY $r4, debug-location !33331",
+      "    INLINEASM &\"$0 -= $2\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r2, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), 131081 /* reguse:GPR */, killed $r1, debug-location !33331",
+      "    $w1 = LDW32 %stack.537, 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 52259,
+    "index": 7,
+    "preceding": [
+      "    $r1 = LDD killed $r1, 0, debug-location !33331 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !20343)",
+      "    STB32 $w1, killed $r4, 0, implicit killed $r1, debug-location !33331 :: (store (s8) into %ir.172737)",
+      "    $w1 = LDW32 %stack.537, 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 52393,
+    "index": 8,
+    "preceding": [
+      "    $w2 = LDW32 %stack.535, 0, debug-location !33346",
+      "    $w2 = AND_ri_32 killed $w2, 255, debug-location !33346",
+      "    $w3 = LDW32 %stack.537, 0",
+      "    STW32 killed $w3, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 52394,
+    "index": 4,
+    "preceding": [
+      "    liveins: $r1, $r9",
+      "  ",
+      "    $w2 = LDW32 %stack.537, 0",
+      "    STW32 killed $w2, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 52407,
+    "index": 7,
+    "preceding": [
+      "    STW32 killed $w2, %stack.535, 0, debug-location !33346",
+      "    $r9 = ADD_ri killed $r9, 145, debug-location !33346",
+      "    $w2 = LDW32 %stack.537, 0",
+      "    STW32 killed $w2, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 52408,
+    "index": 7,
+    "preceding": [
+      "    $r2 = LDD killed $r2, 0, debug-location !33346 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !20343)",
+      "    STB32 $w2, killed $r1, 7, implicit killed $r2, debug-location !33346 :: (store (s8) into %ir.173108)",
+      "    $w1 = LDW32 %stack.537, 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 52671,
+    "index": 3,
+    "preceding": [
+      "    successors: %bb.53453(0x30000000), %bb.52672(0x50000000)",
+      "    liveins: $r9, $w6, $w7, $w8",
+      "  ",
+      "    STW32 $w7, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 52780,
+    "index": 5,
+    "preceding": [
+      "  ",
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w9, 2147483657 /* reguse tiedto:$0 */, $w9(tied-def 3), !20719, implicit killed $r9, implicit-def $r9, debug-location !33381",
+      "    $w8 = MOV_ri_32 0",
+      "    STW32 killed $w7, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 53065,
+    "index": 19,
+    "preceding": [
+      "    STW32 killed $w1, %stack.523, 0",
+      "    $w7 = MOV_ri_32 0",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 53879,
+    "index": 9,
+    "preceding": [
+      "    STD killed $r1, %stack.540, 0",
+      "    $w2 = MOV_ri_32 12961",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 53894,
+    "index": 11,
+    "preceding": [
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !33595, implicit killed $r1, implicit-def $r1, debug-location !33594",
+      "    STD killed $r1, %stack.540, 0",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 53899,
+    "index": 7,
+    "preceding": [
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !21091, implicit killed $r1, implicit-def $r1, debug-location !33607",
+      "    STD killed $r1, %stack.540, 0",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 53901,
+    "index": 15,
+    "preceding": [
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !20669, implicit killed $r1, implicit-def $r1, debug-location !33607",
+      "    STD killed $r1, %stack.540, 0",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 53906,
+    "index": 6,
+    "preceding": [
+      "    $r1 = MOV_ri 0",
+      "    STD killed $r1, %stack.540, 0",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 54013,
+    "index": 7,
+    "preceding": [
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !20719, implicit killed $r1, implicit-def $r1, debug-location !33612",
+      "    STD killed $r1, %stack.540, 0",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 54427,
+    "index": 11,
+    "preceding": [
+      "    $r1 = LDD killed $r1, 0, debug-location !33093 :: (volatile load (s64) from @kprog_unspecified_input, !tbaa !20343)",
+      "    STD killed $r1, %stack.536, 0",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 54437,
+    "index": 7,
+    "preceding": [
+      "    JAL @bpf_iter_num_destroy, implicit-def dead $r0, implicit-def dead $r1, implicit-def dead $r2, implicit-def dead $r3, implicit-def dead $r4, implicit-def dead $r5, implicit $r11, implicit $r1, debug-location !33652",
+      "    ADJCALLSTACKUP 0, 0, implicit-def dead $r11, implicit $r11, debug-location !33652",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0, debug-location !33653"
+    ]
+  },
+  {
+    "block": 54577,
+    "index": 4,
+    "preceding": [
+      "    liveins: $r0, $r4, $r6",
+      "  ",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0, debug-location !33667"
+    ]
+  },
+  {
+    "block": 54715,
+    "index": 15,
+    "preceding": [
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !20669, implicit killed $r1, implicit-def $r1, debug-location !33678",
+      "    STD killed $r1, %stack.540, 0",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 54825,
+    "index": 7,
+    "preceding": [
+      "    INLINEASM &\"$0 = $0\", 1 /* sideeffect attdialect */, 65546 /* regdef:GPR32 */, def $w1, 2147483657 /* reguse tiedto:$0 */, $w1(tied-def 3), !20719, implicit killed $r1, implicit-def $r1, debug-location !33681",
+      "    STD killed $r1, %stack.540, 0",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 56565,
+    "index": 13,
+    "preceding": [
+      "    DBG_LABEL !18891, debug-location !33791",
+      "    STD killed $r1, %stack.536, 0",
+      "    $w1 = MOV_ri_32 0",
+      "    STW32 killed $w1, %stack.534, 0"
+    ]
+  },
+  {
+    "block": 61674,
+    "index": 9,
+    "preceding": [
+      "    $r7 = COPY killed $r2, debug-location !34114",
+      "    $r7 = ADD_ri killed $r7, 2816, debug-location !34114",
+      "    DBG_LABEL !19070, debug-location !34115",
+      "    STW32 $w3, %stack.534, 0"
+    ]
+  }
+]
