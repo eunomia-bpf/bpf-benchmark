@@ -9,7 +9,7 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
     (← Lean.Meta.withTransparency .all (Lean.Meta.whnf (← Lean.instantiateMVars term)))
 
 private noncomputable def release : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_123 with
     | .Ssequence _ (.Ssequence _ (.Ssequence _ release)) => release | _ => .Sskip))
 
 private noncomputable def gate : CC.Expr := by
@@ -40,8 +40,8 @@ private theorem choice_source : choice = .Sifthenelse test growing .Sskip := rfl
 noncomputable def temps (le : CC.TempEnv) (cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs)
     (old next : BitVec 64) : CC.TempEnv :=
   (((le.set X86_program_profile_bpf.___x86_release_old__5 (.Vlong old)).set
-    X86_program_profile_bpf._t'143 (.Vptr cellsBlock cellsOffset)).set
-    X86_program_profile_bpf._t'144 (.Vlong next)).set
+    X86_program_profile_bpf._t'141 (.Vptr cellsBlock cellsOffset)).set
+    X86_program_profile_bpf._t'142 (.Vlong next)).set
     X86_program_profile_bpf.___x86_release_new__5 (.Vlong next)
 
 /-- Original increasing-SP branch and its unchanged enclosing release loop. -/

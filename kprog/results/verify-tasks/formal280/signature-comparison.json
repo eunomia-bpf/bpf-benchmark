@@ -1,6 +1,6 @@
 {
   "baseline_commit": "75387ba859854ad5cb7af0ad177a1cbaf2d5436f",
-  "proof_source_commit": "75387ba859854ad5cb7af0ad177a1cbaf2d5436f",
+  "proof_source_commit": "42e7d66f8b23ac7e39fdb2292aa0e58397c0be22",
   "modules": [
     {
       "module": "kprog/formal/KProgFormal/ClightRefinement/X86LogicFlagOrder.lean",
@@ -35,44 +35,153 @@
       "declarations_before": 22,
       "declarations_after": 22,
       "declaration_names_unchanged": true,
-      "changes": [],
+      "changes": [
+        {
+          "declaration": "release",
+          "old_statement": "private noncomputable def release : CC.Stmt",
+          "new_statement": "private noncomputable def release : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": [],
+          "old_definition": "private noncomputable def release : CC.Stmt := by\n  run_tac cachePart (\u2190 `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 with\n    | .Ssequence _ (.Ssequence _ (.Ssequence _ release)) => release | _ => .Sskip))",
+          "new_definition": "private noncomputable def release : CC.Stmt := by\n  run_tac cachePart (\u2190 `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_123 with\n    | .Ssequence _ (.Ssequence _ (.Ssequence _ release)) => release | _ => .Sskip))"
+        },
+        {
+          "declaration": "temps",
+          "old_statement": "noncomputable def temps (le : CC.TempEnv) (cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs)\n    (old next : BitVec 64) : CC.TempEnv",
+          "new_statement": "noncomputable def temps (le : CC.TempEnv) (cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs)\n    (old next : BitVec 64) : CC.TempEnv",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": [],
+          "old_definition": "noncomputable def temps (le : CC.TempEnv) (cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs)\n    (old next : BitVec 64) : CC.TempEnv :=\n  (((le.set X86_program_profile_bpf.___x86_release_old__5 (.Vlong old)).set\n    X86_program_profile_bpf._t'143 (.Vptr cellsBlock cellsOffset)).set\n    X86_program_profile_bpf._t'144 (.Vlong next)).set\n    X86_program_profile_bpf.___x86_release_new__5 (.Vlong next)\n\n/-- Original increasing-SP branch and its unchanged enclosing release loop. -/",
+          "new_definition": "noncomputable def temps (le : CC.TempEnv) (cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs)\n    (old next : BitVec 64) : CC.TempEnv :=\n  (((le.set X86_program_profile_bpf.___x86_release_old__5 (.Vlong old)).set\n    X86_program_profile_bpf._t'141 (.Vptr cellsBlock cellsOffset)).set\n    X86_program_profile_bpf._t'142 (.Vlong next)).set\n    X86_program_profile_bpf.___x86_release_new__5 (.Vlong next)\n\n/-- Original increasing-SP branch and its unchanged enclosing release loop. -/"
+        }
+      ],
       "new_axioms": 0,
       "new_unfinished_proofs": 0,
       "source_sha256_before": "72284bdbcd35c8819ecf04eede2fa292a31c249901eb844a4a56fc0f5e4834a3",
-      "source_sha256_after": "72284bdbcd35c8819ecf04eede2fa292a31c249901eb844a4a56fc0f5e4834a3"
+      "source_sha256_after": "5642d14760a70e5e6b6409f10789a27e210a9dee01bd11631bb6bdd46dadbc53"
     },
     {
       "module": "kprog/formal/KProgFormal/ClightRefinement/X86FullWidthStorage.lean",
       "declarations_before": 20,
       "declarations_after": 20,
       "declaration_names_unchanged": true,
-      "changes": [],
+      "changes": [
+        {
+          "declaration": "pieces",
+          "old_statement": "private noncomputable def pieces : Pieces",
+          "new_statement": "private noncomputable def pieces : Pieces",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": [],
+          "old_definition": "private noncomputable def pieces : Pieces :=\n  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 with\n  | .Ssequence first (.Sifthenelse firstTest word\n      (.Ssequence second (.Sifthenelse secondTest dword qword))) =>\n      \u27e8first, firstTest, word, second, secondTest, dword, qword\u27e9\n  | _ => \u27e8.Sskip, .Econst_int 0 CC.tint, .Sskip, .Sskip,\n      .Econst_int 0 CC.tint, .Sskip, .Sskip\u27e9",
+          "new_definition": "private noncomputable def pieces : Pieces :=\n  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_120 with\n  | .Ssequence first (.Sifthenelse firstTest word\n      (.Ssequence second (.Sifthenelse secondTest dword qword))) =>\n      \u27e8first, firstTest, word, second, secondTest, dword, qword\u27e9\n  | _ => \u27e8.Sskip, .Econst_int 0 CC.tint, .Sskip, .Sskip,\n      .Econst_int 0 CC.tint, .Sskip, .Sskip\u27e9"
+        },
+        {
+          "declaration": "source",
+          "old_statement": "theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 =\n    .Ssequence first (.Sifthenelse firstTest word\n      (.Ssequence second (.Sifthenelse secondTest dword qword)))",
+          "new_statement": "theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_120 =\n    .Ssequence first (.Sifthenelse firstTest word\n      (.Ssequence second (.Sifthenelse secondTest dword qword)))",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "select",
+          "old_statement": "theorem select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) (narrow : Bool)\n    (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =\n      some (X86ShiftLeft.argument (if narrow then .d else .q))) :\n    InternalRun ge 26\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 k e le memory)\n      (.State function (if narrow then dword else qword) k e (selectionTemps le narrow) memory)",
+          "new_statement": "theorem select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) (narrow : Bool)\n    (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =\n      some (X86ShiftLeft.argument (if narrow then .d else .q))) :\n    InternalRun ge 26\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_120 k e le memory)\n      (.State function (if narrow then dword else qword) k e (selectionTemps le narrow) memory)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "execute",
+          "old_statement": "theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (block : CC.Block) (value : BitVec 64) (narrow : Bool)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (block, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =\n      some (X86ShiftLeft.argument (if narrow then .d else .q)))\n    (observed : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong value))\n    (permission : CC.Mem.validAccess memory CC.Mptr block 0 .Writable = true) :\n    \u2203 after, CC.Mem.store CC.Mptr memory block 0 (.Vlong (result narrow value)) = some after \u2227\n      InternalRun ge (26 + (if narrow then 10 else 7))\n        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110 k e le memory)\n        (.State function .Sskip k e (temps (selectionTemps le narrow) narrow value) after) \u2227\n      CC.Mem.load CC.Mptr after block 0 = some (.Vlong (result narrow value)) \u2227\n      after.access = memory.access \u2227 after.nextblock = memory.nextblock \u2227\n      (\u2200 chunk other offset, other \u2260 block \u2192\n        CC.Mem.load chunk after other offset = CC.Mem.load chunk memory other offset)",
+          "new_statement": "theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (block : CC.Block) (value : BitVec 64) (narrow : Bool)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (block, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (width : le.get X86_program_profile_bpf.___x86_wr_width__2 =\n      some (X86ShiftLeft.argument (if narrow then .d else .q)))\n    (observed : le.get X86_program_profile_bpf.___x86_wr_next__2 = some (.Vlong value))\n    (permission : CC.Mem.validAccess memory CC.Mptr block 0 .Writable = true) :\n    \u2203 after, CC.Mem.store CC.Mptr memory block 0 (.Vlong (result narrow value)) = some after \u2227\n      InternalRun ge (26 + (if narrow then 10 else 7))\n        (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_120 k e le memory)\n        (.State function .Sskip k e (temps (selectionTemps le narrow) narrow value) after) \u2227\n      CC.Mem.load CC.Mptr after block 0 = some (.Vlong (result narrow value)) \u2227\n      after.access = memory.access \u2227 after.nextblock = memory.nextblock \u2227\n      (\u2200 chunk other offset, other \u2260 block \u2192\n        CC.Mem.load chunk after other offset = CC.Mem.load chunk memory other offset)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        }
+      ],
       "new_axioms": 0,
       "new_unfinished_proofs": 0,
       "source_sha256_before": "e10658085f351bf271fbb29b050cd500cf9646220cb787ed2e17dbe8d31d67ea",
-      "source_sha256_after": "e10658085f351bf271fbb29b050cd500cf9646220cb787ed2e17dbe8d31d67ea"
+      "source_sha256_after": "0be947bc1afe3bdeca6392cd6139f54c2c10cc640f35d16c7cd8ba0996efa78d"
     },
     {
       "module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspByte.lean",
       "declarations_before": 6,
       "declarations_after": 6,
       "declaration_names_unchanged": true,
-      "changes": [],
+      "changes": [
+        {
+          "declaration": "materialize",
+          "old_statement": "private noncomputable def materialize : CC.Stmt",
+          "new_statement": "private noncomputable def materialize : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": [],
+          "old_definition": "private noncomputable def materialize : CC.Stmt := by\n  run_tac cachePart (\u2190 `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 with | .Ssequence first _ => first | _ => .Sskip))",
+          "new_definition": "private noncomputable def materialize : CC.Stmt := by\n  run_tac cachePart (\u2190 `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_119 with | .Ssequence first _ => first | _ => .Sskip))"
+        },
+        {
+          "declaration": "afterMaterialize",
+          "old_statement": "noncomputable def afterMaterialize : CC.Stmt",
+          "new_statement": "noncomputable def afterMaterialize : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": [],
+          "old_definition": "noncomputable def afterMaterialize : CC.Stmt := by\n  run_tac cachePart (\u2190 `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 with | .Ssequence _ rest => rest | _ => .Sskip))",
+          "new_definition": "noncomputable def afterMaterialize : CC.Stmt := by\n  run_tac cachePart (\u2190 `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_119 with | .Ssequence _ rest => rest | _ => .Sskip))"
+        },
+        {
+          "declaration": "source",
+          "old_statement": "theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 = .Ssequence materialize afterMaterialize",
+          "new_statement": "theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_119 = .Ssequence materialize afterMaterialize",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "temps",
+          "old_statement": "noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)\n    (value nativeBase : BitVec 64) : CC.TempEnv",
+          "new_statement": "noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)\n    (value nativeBase : BitVec 64) : CC.TempEnv",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": [],
+          "old_definition": "noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)\n    (value nativeBase : BitVec 64) : CC.TempEnv :=\n  ((le.set X86_program_profile_bpf._t'161 (.Vlong value)).set\n    X86_program_profile_bpf._t'162 (.Vptr baseBlock baseOffset)).set\n    X86_program_profile_bpf._t'163 (.Vlong nativeBase)\n\n/-- The real byte writer first materializes its RSP local using the\nactual native-base header and word. No tag restriction is needed for this\n13-step prefix; both subsequent scalar and volatile partial-store branches remain. -/",
+          "new_definition": "noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)\n    (value nativeBase : BitVec 64) : CC.TempEnv :=\n  ((le.set X86_program_profile_bpf._t'159 (.Vlong value)).set\n    X86_program_profile_bpf._t'160 (.Vptr baseBlock baseOffset)).set\n    X86_program_profile_bpf._t'161 (.Vlong nativeBase)\n\n/-- The real byte writer first materializes its RSP local using the\nactual native-base header and word. No tag restriction is needed for this\n13-step prefix; both subsequent scalar and volatile partial-store branches remain. -/"
+        },
+        {
+          "declaration": "run",
+          "old_statement": "theorem run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory after : CC.Mem) (bindingBlock localBlock baseBlock : CC.Block)\n    (baseOffset : CC.Integers.Ptrofs) (value nativeBase : BitVec 64)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))\n    (current : CC.Mem.load CC.Mptr memory localBlock 0 = some (.Vlong value))\n    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))\n    (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =\n      some (.Vlong nativeBase))\n    (stored : CC.Mem.store CC.Mptr memory localBlock 0 (.Vlong (value + nativeBase)) = some after) :\n    InternalRun ge 13\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109 k e le memory)\n      (.State function afterMaterialize k e\n        (temps le baseBlock baseOffset value nativeBase) after)",
+          "new_statement": "theorem run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory after : CC.Mem) (bindingBlock localBlock baseBlock : CC.Block)\n    (baseOffset : CC.Integers.Ptrofs) (value nativeBase : BitVec 64)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))\n    (current : CC.Mem.load CC.Mptr memory localBlock 0 = some (.Vlong value))\n    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))\n    (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =\n      some (.Vlong nativeBase))\n    (stored : CC.Mem.store CC.Mptr memory localBlock 0 (.Vlong (value + nativeBase)) = some after) :\n    InternalRun ge 13\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_119 k e le memory)\n      (.State function afterMaterialize k e\n        (temps le baseBlock baseOffset value nativeBase) after)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        }
+      ],
       "new_axioms": 0,
       "new_unfinished_proofs": 0,
       "source_sha256_before": "7f26b31ac5430b0aecd19e58da4e33d1c2ebae054d1cf9d1e49f139d7bbf8762",
-      "source_sha256_after": "7f26b31ac5430b0aecd19e58da4e33d1c2ebae054d1cf9d1e49f139d7bbf8762"
+      "source_sha256_after": "e66e775021023ba28264d356f2e31db02eaf2592aa0533b94d9dd34237bd0762"
     },
     {
       "module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRsp.lean",
       "declarations_before": 2,
       "declarations_after": 2,
       "declaration_names_unchanged": true,
-      "changes": [],
+      "changes": [
+        {
+          "declaration": "temps",
+          "old_statement": "noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)\n    (value nativeBase : BitVec 64) : CC.TempEnv",
+          "new_statement": "noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)\n    (value nativeBase : BitVec 64) : CC.TempEnv",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": [],
+          "old_definition": "noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)\n    (value nativeBase : BitVec 64) : CC.TempEnv :=\n  ((le.set X86_program_profile_bpf._t'147 (.Vlong value)).set\n    X86_program_profile_bpf._t'148 (.Vptr baseBlock baseOffset)).set\n    X86_program_profile_bpf._t'149 (.Vlong nativeBase)\n\n/-- The actual RSP reverse-materialization gate loads the local numerical\nword, the real native-base pointer and its word, then stores their difference\nin the local union. The following table writer is reached in14 transitions. -/",
+          "new_definition": "noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)\n    (value nativeBase : BitVec 64) : CC.TempEnv :=\n  ((le.set X86_program_profile_bpf._t'145 (.Vlong value)).set\n    X86_program_profile_bpf._t'146 (.Vptr baseBlock baseOffset)).set\n    X86_program_profile_bpf._t'147 (.Vlong nativeBase)\n\n/-- The actual RSP reverse-materialization gate loads the local numerical\nword, the real native-base pointer and its word, then stores their difference\nin the local union. The following table writer is reached in14 transitions. -/"
+        },
+        {
+          "declaration": "run",
+          "old_statement": "theorem run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory after : CC.Mem) (bindingBlock localBlock baseBlock : CC.Block)\n    (baseOffset : CC.Integers.Ptrofs) (value nativeBase : BitVec 64)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))\n    (current : CC.Mem.load CC.Mptr memory localBlock 0 = some (.Vlong value))\n    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))\n    (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =\n      some (.Vlong nativeBase))\n    (stored : CC.Mem.store CC.Mptr memory localBlock 0 (.Vlong (value - nativeBase)) = some after) :\n    InternalRun ge 14\n      (.State function .Sskip (.Kseq X86ShiftWriteback.storageTail k) e le memory)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 k e\n        (temps le baseBlock baseOffset value nativeBase) after)",
+          "new_statement": "theorem run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory after : CC.Mem) (bindingBlock localBlock baseBlock : CC.Block)\n    (baseOffset : CC.Integers.Ptrofs) (value nativeBase : BitVec 64)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))\n    (current : CC.Mem.load CC.Mptr memory localBlock 0 = some (.Vlong value))\n    (header : CC.Mem.load CC.Mptr memory bindingBlock 72 = some (.Vptr baseBlock baseOffset))\n    (native : CC.Mem.load .Mint64 memory baseBlock (CC.Integers.Ptrofs.unsigned baseOffset) =\n      some (.Vlong nativeBase))\n    (stored : CC.Mem.store CC.Mptr memory localBlock 0 (.Vlong (value - nativeBase)) = some after) :\n    InternalRun ge 14\n      (.State function .Sskip (.Kseq X86ShiftWriteback.storageTail k) e le memory)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_123 k e\n        (temps le baseBlock baseOffset value nativeBase) after)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        }
+      ],
       "new_axioms": 0,
       "new_unfinished_proofs": 0,
       "source_sha256_before": "98ee63c577164d462641b5f7aefae1dafed9405bce8355a00d24ea44d578dea5",
-      "source_sha256_after": "98ee63c577164d462641b5f7aefae1dafed9405bce8355a00d24ea44d578dea5"
+      "source_sha256_after": "7a044e88ed414d060c2dd109c6740b23e325a2a88fa2bb3f31290cad86e17e90"
     }
   ]
 }

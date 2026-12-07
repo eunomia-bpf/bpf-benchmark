@@ -5,9 +5,9 @@ namespace KProgFormal.ClightRefinement.X86RegisterWriteRsp
 
 noncomputable def temps (le : CC.TempEnv) (baseBlock : CC.Block) (baseOffset : CC.Integers.Ptrofs)
     (value nativeBase : BitVec 64) : CC.TempEnv :=
-  ((le.set X86_program_profile_bpf._t'147 (.Vlong value)).set
-    X86_program_profile_bpf._t'148 (.Vptr baseBlock baseOffset)).set
-    X86_program_profile_bpf._t'149 (.Vlong nativeBase)
+  ((le.set X86_program_profile_bpf._t'145 (.Vlong value)).set
+    X86_program_profile_bpf._t'146 (.Vptr baseBlock baseOffset)).set
+    X86_program_profile_bpf._t'147 (.Vlong nativeBase)
 
 /-- The actual RSP reverse-materialization gate loads the local numerical
 word, the real native-base pointer and its word, then stores their difference
@@ -29,7 +29,7 @@ theorem run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (stored : CC.Mem.store CC.Mptr memory localBlock 0 (.Vlong (value - nativeBase)) = some after) :
     InternalRun ge 14
       (.State function .Sskip (.Kseq X86ShiftWriteback.storageTail k) e le memory)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_116 k e
+      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_123 k e
         (temps le baseBlock baseOffset value nativeBase) after) := by
   have localAddress : CC.lvalOfVar ge e X86_program_profile_bpf.___x86_wr_cell__2
       (.Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr) = some (localBlock, 0, .Full) := by
@@ -60,7 +60,7 @@ theorem run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   rw [X86ShiftWriteback.storage_tail_source]
   apply internalRun_of_steps
   all_goals simp only [steps, InternalPath, InternalState, CC.doStep,
-    X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_111, temps,
+    X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_121, temps,
     CC.doEvalExpr, CC.doEvalLvalue, CC.doDerefLoc, CC.doAssignLoc, CC.typeof,
     localAddress, pointerBits, field, unionAccess, structAccess, ptrAccess, ptrLongAccess,
     longAccess, CC.Mem.loadv, CC.Mem.storev, current, header, native, stored, unsigned72, unsigned0,
