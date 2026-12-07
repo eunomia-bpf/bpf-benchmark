@@ -1,0 +1,15 @@
+import KProgFormal.ClightRefinement.X86ReleaseByteCompleteFrame
+import KProgFormal.ClightRefinement.X86ReleaseWordCacheFrame
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseByteLoop.source
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseByteLoop.enter
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseByteLoop.choose
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseByteLoop.advance
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseByteLoop.fallback
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseByteCall.returned
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseByteCall.selected
+#print axioms KProgFormal.ClightRefinement.X86ReleaseProvider.core_initialized
+#print axioms KProgFormal.ClightRefinement.X86ReleaseProvider.core_byte
+#print axioms KProgFormal.ClightRefinement.X86ReleaseProvider.core_word
+#print axioms KProgFormal.ClightRefinement.X86ReleaseByteComplete.execute
+#print axioms KProgFormal.ClightRefinement.X86ReleaseByteCompleteFrame.execute
+#print axioms KProgFormal.ClightRefinement.X86ReleaseWordCacheFrame.selected

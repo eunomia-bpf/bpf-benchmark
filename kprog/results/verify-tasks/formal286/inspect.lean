@@ -1,0 +1,2 @@
+import KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseSelect
+#print KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseSelect.byteArm
