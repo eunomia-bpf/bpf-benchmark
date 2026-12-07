@@ -1,0 +1,51 @@
+
+/workspaces/kprog-raw/xframe190/gen/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.proof.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000013cb <filter_char_buf_equal+0x23a>:
+    13cb:	81 e6 ff 0f 00 00    	and    esi,0xfff
+    13d1:	83 fd 05             	cmp    ebp,0x5
+    13d4:	7f 57                	jg     142d <filter_char_buf_equal+0x29c>
+    13d6:	48 ff c7             	inc    rdi
+    13d9:	48 85 c0             	test   rax,rax
+    13dc:	0f 89 9b 00 00 00    	jns    147d <filter_char_buf_equal+0x2ec>
+    13e2:	48 85 c0             	test   rax,rax
+    13e5:	0f 89 9c 00 00 00    	jns    1487 <filter_char_buf_equal+0x2f6>
+    13eb:	31 c9                	xor    ecx,ecx
+    13ed:	83 fe 08             	cmp    esi,0x8
+    13f0:	72 1c                	jb     140e <filter_char_buf_equal+0x27d>
+    13f2:	89 f2                	mov    edx,esi
+    13f4:	31 c9                	xor    ecx,ecx
+    13f6:	48 89 ce             	mov    rsi,rcx
+    13f9:	48 8b 0c 08          	mov    rcx,QWORD PTR [rax+rcx*1]
+    13fd:	48 89 0c 37          	mov    QWORD PTR [rdi+rsi*1],rcx
+    1401:	48 8d 4e 08          	lea    rcx,[rsi+0x8]
+    1405:	48 83 c6 10          	add    rsi,0x10
+    1409:	48 39 d6             	cmp    rsi,rdx
+    140c:	76 e8                	jbe    13f6 <filter_char_buf_equal+0x265>
+    140e:	41 f6 c7 04          	test   r15b,0x4
+    1412:	0f 85 ee 01 00 00    	jne    1606 <filter_char_buf_equal+0x475>
+    1418:	41 f6 c7 02          	test   r15b,0x2
+    141c:	0f 85 f9 01 00 00    	jne    161b <filter_char_buf_equal+0x48a>
+    1422:	41 f6 c7 01          	test   r15b,0x1
+    1426:	74 68                	je     1490 <filter_char_buf_equal+0x2ff>
+    1428:	e9 05 02 00 00       	jmp    1632 <filter_char_buf_equal+0x4a1>
+    142d:	48 83 c7 02          	add    rdi,0x2
+    1431:	48 85 c0             	test   rax,rax
+    1434:	79 47                	jns    147d <filter_char_buf_equal+0x2ec>
+    1436:	48 85 c0             	test   rax,rax
+    1439:	79 4c                	jns    1487 <filter_char_buf_equal+0x2f6>
+    143b:	31 c9                	xor    ecx,ecx
+    143d:	83 fe 08             	cmp    esi,0x8
+    1440:	72 1c                	jb     145e <filter_char_buf_equal+0x2cd>
+    1442:	89 f2                	mov    edx,esi
+    1444:	31 c9                	xor    ecx,ecx
+    1446:	48 89 ce             	mov    rsi,rcx
+    1449:	48 8b 0c 08          	mov    rcx,QWORD PTR [rax+rcx*1]
+    144d:	48 89 0c 37          	mov    QWORD PTR [rdi+rsi*1],rcx
+    1451:	48 8d 4e 08          	lea    rcx,[rsi+0x8]
+    1455:	48 83 c6 10          	add    rsi,0x10
+    1459:	48 39 d6             	cmp    rsi,rdx
+    145c:	76 e8                	jbe    1446 <filter_char_buf_equal+0x2b5>

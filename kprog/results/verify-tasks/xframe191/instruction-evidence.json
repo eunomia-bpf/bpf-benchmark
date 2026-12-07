@@ -1,0 +1,28 @@
+{
+  "request": "post-0s9h2j",
+  "prior_B_commit": "57f9e77e53",
+  "prior_refusal": {
+    "B": 31014,
+    "P": "0x13f9",
+    "processed": 65763
+  },
+  "new_B_commit": "8a09452554",
+  "new_refusal": {
+    "B": 31203,
+    "P": "0x1449",
+    "processed": 6552401,
+    "frame": 480,
+    "helper_frame": 0
+  },
+  "count_definition": "P0x13cb AND4095",
+  "direct_edge": "P0x13d4 -> P0x142d",
+  "consumer": "second copy loop P0x143b / native load P0x1449",
+  "cause": "linear backward walk reaches an incoming branch target and does not recover the dominating count mask",
+  "candidate": "d3bceab95d",
+  "candidate_change": "Recover bit envelopes along every explicit acyclic predecessor path; retain unknown bounds for unsupported paths",
+  "tests": {
+    "cases": 25,
+    "status": "passed"
+  },
+  "native_proof_mask": 4095
+}
