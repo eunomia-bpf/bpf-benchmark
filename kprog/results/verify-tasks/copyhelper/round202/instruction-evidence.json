@@ -1,0 +1,72 @@
+{
+  "candidate_commit": "975f1a1a710a87441da940b2283c688173108985",
+  "restored_candidate": "85c3038ca4570f04d999ea0e32f6f0772489d87b",
+  "native_path": [
+    {
+      "P": "0x3a",
+      "operation": "bpf_map_lookup_elem(process_call_heap)"
+    },
+    {
+      "P": "0x4a",
+      "operation": "mov r12,rax"
+    },
+    {
+      "P": "0x334",
+      "operation": "mov [rsp+0x28],r12",
+      "native_tag": 6,
+      "private_offset": -256
+    },
+    {
+      "P": "0x1207",
+      "operation": "mov r12,[rsp+0x28]",
+      "private_offset": -256
+    },
+    {
+      "P": "0x295",
+      "operation": "add r12,0x90"
+    },
+    {
+      "P": "0x2b1",
+      "operation": "mov DWORD PTR [r12+r13],0"
+    }
+  ],
+  "reload_transport": {
+    "reload": "0x1207",
+    "initializer": "0x334",
+    "slot": -256,
+    "source": "X86_R12",
+    "destination": "X86_R12",
+    "region_instructions": 3276,
+    "alias_writes": 569
+  },
+  "packed_tag": {
+    "scalar": 0,
+    "map_value": 6,
+    "native_abstract_bitset_at_334": 64,
+    "native_abstract_bitset_before_1207": 83,
+    "meaning_83": "possible tags 0, 1, 4, 6; global private-cell tag analysis"
+  },
+  "checks": [
+    "native initializer and private offset recognized",
+    "incoming entry at initializer blocks transport",
+    "unproved helper writes block transport",
+    "Python syntax"
+  ],
+  "kernel_helper_evidence": {
+    "path": "vendor/linux-framework/kernel/bpf/helpers.c",
+    "clock_body_line": 190,
+    "pid_body_line": 225,
+    "effect": "no caller memory argument or write"
+  },
+  "generated_reload": [
+    "x86_l_1207:",
+    "\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RBX), 6U);",
+    "\t/* 0x1207: mov    r12,QWORD PTR [rsp+0x28] */",
+    "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_R12, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(40ULL))) {",
+    "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R12, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 40ULL);",
+    "\t}",
+    "#if defined(__bpf__) || defined(__BPF__)",
+    "\tX86_SIM_L_STORE_REG_CELL(X86_R12, __x86_destination_334.pointer, __x86_destination_334.tag);",
+    "#endif"
+  ]
+}
