@@ -1,0 +1,48 @@
+{
+  "request": "post-8wjan3",
+  "candidate_commit": "4dc9aadfd5b3cbcdc4ff3764bb9054007df24890",
+  "generation_seconds": 88.4,
+  "previous": {
+    "candidate_commit": "5c44e93251",
+    "verdict": "refused",
+    "instruction": 38010,
+    "processed": 15410,
+    "frame_bytes": 384,
+    "native_pc": "0x21c0",
+    "cause": "helper length interval 0..4294967295"
+  },
+  "current": {
+    "verdict": "refused",
+    "instruction": 112438,
+    "processed": 29290,
+    "frame_bytes": 384,
+    "native_pc": "0x2204",
+    "native_instruction": "movzx ecx,BYTE PTR [rbx+rax*1]",
+    "map": "task_info_map",
+    "map_value_size": 200,
+    "map_pointer_offset": 152,
+    "copy_offset": 48,
+    "effective_offset": 200,
+    "access_bytes": 1,
+    "cause": "read exceeds map value boundary",
+    "checker_excerpt": [
+      "112427: (61) r3 = *(u32 *)(r10 -72)   ; R3=6 R10=fp0 fp-72=mmmm6",
+      "112428: (54) w3 &= 255                ; R3=6",
+      "112429: (79) r2 = *(u64 *)(r10 -48)   ; R2=map_value(map=task_info_map,ks=4,vs=200,off=152) R10=fp0 fp-48=map_value(map=task_info_map,ks=4,vs=200,off=152)",
+      "112430: (56) if w3 != 0x4 goto pc+5   ; R3=6",
+      "112436: (79) r1 = *(u64 *)(r10 -288)          ; R1=48 R10=fp0 fp-288=48",
+      "112437: (0f) r2 += r1                 ; R1=48 R2=map_value(map=task_info_map,ks=4,vs=200,off=200)",
+      "112438: (71) r1 = *(u8 *)(r2 +0)",
+      "invalid access to map value, value_size=200 off=200 size=1",
+      "R2 min value is outside of the allowed memory range"
+    ]
+  },
+  "native_length_interval": [
+    1,
+    110
+  ],
+  "claim": "reserved",
+  "index_add_rc": 0,
+  "comparison": "different: rel .relraw_tracepoint/trusted sec raw_tracepoint/trusted",
+  "next_step": "Restore saved candidate on current master. At native P0x2204 trace RBX map-pointer provenance and EBP copy-length correlation along all predecessors; establish whether P constrains the read to the remaining 48 bytes. Preserve a proved native interval, or record the native semantic refusal. Generate only post-8wjan3; compare retained B, claim, and load a different B once."
+}

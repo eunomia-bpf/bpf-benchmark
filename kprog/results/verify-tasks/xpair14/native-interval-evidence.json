@@ -1,0 +1,32 @@
+{
+  "request": "post-8wjan3",
+  "native_proof_object": "/workspaces/kprog-raw/xpair13/candidate-gen/x86_kvm_corpus_20261201_143829_608812-post-8wjan3/trusted_x86.proof.o",
+  "sha256": "17b5927aa7bbef636d133e894d335ceae57694f8f339bb492c050ef722624fcc",
+  "instructions": [
+    "    1fed:\t8b 2c 8a             \tmov    ebp,DWORD PTR [rdx+rcx*4]",
+    "    1ff8:\t8d 45 91             \tlea    eax,[rbp-0x6f]",
+    "    1ffb:\t83 f8 92             \tcmp    eax,0xffffff92",
+    "    1ffe:\t0f 83 38 01 00 00    \tjae    213c <sys_exit_submit+0x213c>",
+    "    2139:\t44 89 fd             \tmov    ebp,r15d",
+    "    213c:\t41 0f b7 8e 8a 7d 00 \tmovzx  ecx,WORD PTR [r14+0x7d8a]",
+    "    2144:\t81 f9 ff 7c 00 00    \tcmp    ecx,0x7cff",
+    "    214a:\t0f 87 0a 01 00 00    \tja     225a <sys_exit_submit+0x225a>",
+    "    2150:\t48 8d 41 01          \tlea    rax,[rcx+0x1]",
+    "    215f:\t44 8d 3c 28          \tlea    r15d,[rax+rbp*1]",
+    "    2163:\t41 81 ff 00 7d 00 00 \tcmp    r15d,0x7d00",
+    "    216a:\t0f 87 ea 00 00 00    \tja     225a <sys_exit_submit+0x225a>",
+    "    217b:\t48 85 db             \ttest   rbx,rbx",
+    "    217e:\t79 3b                \tjns    21bb <sys_exit_submit+0x21bb>",
+    "    21bb:\t89 ee                \tmov    esi,ebp",
+    "    21bd:\t48 89 da             \tmov    rdx,rbx",
+    "    21c0:\te8 00 00 00 00       \tcall   21c5 <sys_exit_submit+0x21c5>"
+  ],
+  "interval_derivation": "((uint32_t)(EBP - 111) >= 4294967186) iff 1 <= (uint32_t)EBP <= 110. The taken edge P0x1ffe -> P0x213c skips P0x2139 and keeps EBP. The P0x2139 path assigns sizes 16, 28 or 110. Neither path changes EBP before P0x21bb. P0x21bb zero-extends EBP into ESI; P0x21c0 uses that length.",
+  "baseline": {
+    "candidate": "5c44e93251",
+    "verdict": "refused",
+    "processed": 15410,
+    "first_refusal": 38010,
+    "frame_bytes": 384
+  }
+}

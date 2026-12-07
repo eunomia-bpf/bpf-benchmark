@@ -1,0 +1,11 @@
+{
+  "comparisons": 19275492,
+  "negative_cases": 6,
+  "native_interval": [
+    1,
+    110
+  ],
+  "branch": "P0x1ffe",
+  "helper": "P0x21c0",
+  "matched_source": "\t{\n\t\t__u32 __x86_affine = (__u32)X86_SIM_L_READ_REG(X86_RBP);\n\t\tif (__x86_affine >= 1U) {\n\t\t\tasm volatile(\"\" : : \"r\"(__x86_affine));\n\t\t\tif (__x86_affine <= 110U) goto x86_l_213c;\n\t\t}\n\t\tKPROG_C_MEMORY_BARRIER();\n\t}"
+}
