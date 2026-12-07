@@ -1,0 +1,34 @@
+{
+  "commit": "d49ffc61fe",
+  "B": 10100,
+  "C_line": 11496,
+  "line": "if (saved.tag != X86_SIM_TAG_SCALAR && saved.tag == tag) {",
+  "native": "/* 0x10b0: mov    rcx,QWORD PTR [rsp+0x60] */",
+  "nearby": [
+    {
+      "line": 11494,
+      "text": "\t\t__u8 tag = X86_SIM_L_REG_TAG(X86_RCX);"
+    },
+    {
+      "line": 11495,
+      "text": "\t\tvoid *pointer = X86_SIM_L_REG_VALUE(X86_RCX);"
+    },
+    {
+      "line": 11496,
+      "text": "\t\tif (saved.tag != X86_SIM_TAG_SCALAR && saved.tag == tag) {"
+    },
+    {
+      "line": 11497,
+      "text": "\t\t\tpointer = saved.pointer;"
+    },
+    {
+      "line": 11498,
+      "text": "\t\t\tX86_SIM_L_STORE_REG_CELL(X86_RCX, KPROG_PTR_ADD64_BITS(pointer, (__u64)__x86_pair_remaining_10b0), tag);"
+    },
+    {
+      "line": 11499,
+      "text": "\t\t} else {"
+    }
+  ],
+  "object": "/workspaces/kprog-raw/copyhelper207/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o"
+}
