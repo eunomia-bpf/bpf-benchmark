@@ -117,14 +117,14 @@ def pack_frame_webs(document):
         for group in groups.values():
             stores = [recipes.get((n, i)) for n, i, st, _, _ in group if st]
             if (stores and stores[0] is not None and all(r == stores[0] for r in stores)
-                    and all(off == 0 and width == 8 and
+                    and all(off == 0 and width == group[0][4] and width in (4, 8) and
                             'volatile' not in blocks[n]['lines'][i] for n, i, st, off, width in group)):
                 for n, i, st, _, _ in group:
                     line = blocks[n]['lines'][i]
                     if st:
                         blocks[n]['lines'][i] = ''
                     else:
-                        dest = re.search(r'\$(r\d+) = LDD', line)[1]
+                        dest = re.search(r'\$([rw]\d+) = (?:LDD|LDW32)', line)[1]
                         blocks[n]['lines'][i] = '\n'.join('    $' + dest + ' = ' +
                             op.format(reg='$' + dest) for op in stores[0])
                 rematerialized += 1
@@ -348,10 +348,10 @@ def frame_address_recipes(blocks):
         values = {}
         for i, line in enumerate(block['lines']):
             code = line.split(' :: ', 1)[0]
-            store = re.search(r'\bSTD (?:killed )?(\$r\d+), %stack\.\d+, 0(?:,|$)', code)
+            store = re.search(r'\b(?:STD|STW32) (?:killed )?(\$[rw]\d+), %stack\.\d+, 0(?:,|$)', code)
             if store and store[1] in values:
                 stores[n, i] = values[store[1]]
-            assign = re.search(r'(\$r\d+) = (.*)', code)
+            assign = re.search(r'(\$[rw]\d+) = (.*)', code)
             recipe = None
             if assign:
                 op = assign[2].split(', debug-location', 1)[0]
@@ -363,6 +363,10 @@ def frame_address_recipes(blocks):
                         recipe = values[add[1]] + ('ADD_ri {reg}, ' + add[2],)
                 elif (move := re.fullmatch(r'MOV_rr (?:killed )?(\$r\d+)', op)):
                     recipe = values.get(move[1])
+                elif re.fullmatch(r'MOV_ri_32 -?\d+', op):
+                    recipe = (op,)
+                elif (move := re.fullmatch(r'MOV_rr_32 (?:killed )?(\$w\d+)', op)):
+                    recipe = values.get(move[1])
             # Every explicit, tied or implicit physical definition invalidates
             # both views of the register, including call-clobbered registers.
             defs = re.findall(r'(?:implicit-def (?:dead )?|def )(\$[rw]\d+)', code)
@@ -371,6 +375,7 @@ def frame_address_recipes(blocks):
                 defs.append(lhs[1])
             for reg in defs:
                 values.pop('$r' + reg[2:], None)
+                values.pop('$w' + reg[2:], None)
             if assign and recipe is not None:
                 values[assign[1]] = recipe
     return stores
