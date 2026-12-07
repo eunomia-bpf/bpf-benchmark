@@ -1,0 +1,101 @@
+{
+  "check2": {
+    "stage": "check2",
+    "pid": 2014270,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "fdcf6300138f1c1e88f0acd0c5d513493d6f58d5",
+    "started": "2026-12-07T20:57:03.381669+00:00"
+  },
+  "check": {
+    "stage": "check",
+    "pid": 2012768,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "05faa75893c72ff15b4c163b0a46f8be6b2034d7",
+    "started": "2026-12-07T20:54:56.728760+00:00",
+    "exit_code": 2,
+    "finished": "2026-12-07T20:55:29.776676+00:00"
+  },
+  "gpr": {
+    "stage": "gpr",
+    "pid": 2011694,
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ProducerGprLayout"
+    ],
+    "source_commit": "010e1a6ce037e8d02e9aa59609b07627a59dab78",
+    "started": "2026-12-07T20:54:06.067567+00:00",
+    "exit_code": 0,
+    "finished": "2026-12-07T20:54:24.284536+00:00"
+  },
+  "address": {
+    "stage": "address",
+    "pid": 2013674,
+    "command": [
+      "lake",
+      "build",
+      "KProgFormal.ClightRefinement.X86ProducerGprAddress"
+    ],
+    "source_commit": "05faa75893c72ff15b4c163b0a46f8be6b2034d7",
+    "started": "2026-12-07T20:56:13.105523+00:00",
+    "exit_code": 0,
+    "finished": "2026-12-07T20:56:34.942460+00:00"
+  },
+  "axioms2": {
+    "stage": "axioms2",
+    "pid": 2014269,
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal291/axiom-report2.lean"
+    ],
+    "source_commit": "fdcf6300138f1c1e88f0acd0c5d513493d6f58d5",
+    "started": "2026-12-07T20:57:03.381322+00:00",
+    "exit_code": 0,
+    "finished": "2026-12-07T20:57:04.840518+00:00"
+  },
+  "axioms": {
+    "stage": "axioms",
+    "pid": 2012300,
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal291/axiom-report.lean"
+    ],
+    "source_commit": "7e3a5d1f4a054ce13f4d2cc24f97a4821c21ddd6",
+    "started": "2026-12-07T20:54:37.217257+00:00",
+    "exit_code": 0,
+    "finished": "2026-12-07T20:54:38.522203+00:00"
+  },
+  "proof_commits": [
+    "b2beacb3979e8e72bf0c99920edc8480527ced2f",
+    "9596e46e8ae9faa361aa4fe2f0eaecfb31edb04f"
+  ],
+  "new_axioms": 0,
+  "unfinished_proofs": 0,
+  "axiom_report_declarations": 9,
+  "axiom_dependencies": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "first_failure": null,
+  "production_changes": 0,
+  "new_B_generations": 0,
+  "new_B_comparisons": 0,
+  "new_B_loads": 0,
+  "observed_at": "2026-12-07T20:57:44.156246+00:00",
+  "logs_are_snapshots": true,
+  "proof_sha256": {
+    "X86ProducerGprLayout": "e930779b174d293da10083d415d6a5478f9b4b2209fa25ce8cb7b8b5b412a1b4",
+    "X86ProducerGprAddress": "ad84f0999be12f8929fc6eb67364ebfe8f2f0848f1b8b703b8c7c10bc618fa6b"
+  }
+}

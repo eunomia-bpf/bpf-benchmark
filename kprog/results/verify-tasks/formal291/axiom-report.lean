@@ -1,0 +1,5 @@
+import KProgFormal.ClightRefinement.X86ProducerGprLayout
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprLayout.namedRecord
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprLayout.source_layouts
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprLayout.field_offsets
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprLayout.nested_offsets

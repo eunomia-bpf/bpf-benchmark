@@ -1,0 +1,6 @@
+import KProgFormal.ClightRefinement.X86ProducerGprAddress
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprAddress.pointer_address
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprAddress.tag_address
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprAddress.array_tag_address
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprAddress.source_destination
+#print axioms KProgFormal.ClightRefinement.X86ProducerGprAddress.source_tag
