@@ -1,6 +1,6 @@
 atetframe347: first checker invocation for post-BZEDvA.
 
-State: first checker invocation reserved; Spark relay submitted.
+State: first invocation result indexed; exact next production step recorded.
 
 Prepared archive: /workspaces/kprog-raw/atetframe344/atetframe344-001-input.tar.gz; runtime prefix kprog-raw/atetframe344; phase atetframe344-001; fresh Spark directory /home/yunwei37/kprog-verify/atetframe347; 16 GiB guest. Pod address 10.42.1.20 was read for this launch. Lookup returned match=false and claim returned reserved, exit 1. The earlier atetframe342 load-error observation remains preserved.
 
@@ -8,8 +8,10 @@ Candidate production f48d41c661; generated source 38d9aa56e153c2cefb166d54742104
 
 Named counts before -> after: Tetragon 0/1 -> 0/1; BCC, Cilium, Katran, OTel and Tracee each 0/0 -> 0/0. Application-wide counts belong to the coordinator census.
 
+Verdict: refused; processed 4584887; first refusal {"B": 94770, "opcode": 165, "registers": 8, "offset": 1, "immediate": 100, "source": {"B": 94770, "file": "/var/tmp/kprog-tmp/atetframe340/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-ab923147066bc826a09e4744d073bf07a726fedd503832b82e97cbec2fee185a-ig5hzgqw/generated/trusted_arm64.bpf.c", "source": "        int __a64_byte_compare_end = __a64_byte_compare_bound < 100ULL ? (int)__a64_byte_compare_bound : 100;", "line": 20640, "column": 38}, "P": null}; jumps None. Earlier f18d24b0de: B94715/P0x1b64, processed 3700962. Each verdict stays with its B and source commit.
+
 Background PIDs: {"load-server": "1746379", "completion": "1747944"}. Expected output /workspaces/kprog-raw/atetframe347/atetframe344-001-result.tar.gz and completion-state.json. The transfer server and collector have 30-minute deadlines after launch; the relay normally dispatches in about 30 seconds, and guest completion depends on the checker.
 
-Next: Read completion-state.json and completion.done. The existing atetframe347 claim belongs to the submitted first checker invocation. Collect its output before any new claim or load. The detached collector indexes the result and updates this receipt.
+Next: Read instruction-evidence.json and vlog.txt once. Restore the saved atetframe340 candidate chain in a fresh wt.sh task worktree and change the next native value at the measured instruction while preserving full-width native semantics and NZCV. Generate only post-BZEDvA, record frames, compare with bsame.py, and claim/load a different B once if the rounded chain is at most 512 B.
 
-Blocker: the checker result is pending.
+Blocker: none for collection; the next production step is recorded above.
