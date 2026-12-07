@@ -1,0 +1,209 @@
+{
+  "ast": {
+    "whole": {
+      "AST Context Stats": 77296,
+      "ast_allocated_bytes": 4210556928,
+      "Decl Stats": 229883008,
+      "statement_nodes": 117323787,
+      "Stmt/Expr Stats": 3596755456
+    },
+    "bounded": {
+      "AST Context Stats": 73136,
+      "ast_allocated_bytes": 3841458176,
+      "Decl Stats": 209057632,
+      "statement_nodes": 106746113,
+      "Stmt/Expr Stats": 3273102624
+    },
+    "baseline": {
+      "AST Context Stats": 66224,
+      "ast_allocated_bytes": 983040,
+      "Decl Stats": 314960,
+      "statement_nodes": 14326,
+      "Stmt/Expr Stats": 431304
+    },
+    "store": {
+      "AST Context Stats": 67872,
+      "ast_allocated_bytes": 2080768,
+      "Decl Stats": 376200,
+      "statement_nodes": 44940,
+      "Stmt/Expr Stats": 1368320
+    },
+    "load-baseline": {
+      "AST Context Stats": 66224,
+      "ast_allocated_bytes": 983040,
+      "Decl Stats": 314960,
+      "statement_nodes": 14326,
+      "Stmt/Expr Stats": 431304
+    },
+    "load16": {
+      "AST Context Stats": 68208,
+      "ast_allocated_bytes": 1933312,
+      "Decl Stats": 363096,
+      "statement_nodes": 40700,
+      "Stmt/Expr Stats": 1237808
+    }
+  },
+  "llvm_values": {
+    "baseline": {
+      "result_defining_instructions": 556,
+      "debug_local_variables": 93,
+      "debug_composite_types": 28
+    },
+    "store": {
+      "result_defining_instructions": 3707,
+      "debug_local_variables": 438,
+      "debug_composite_types": 28
+    },
+    "store-loop": {
+      "result_defining_instructions": 2497,
+      "debug_local_variables": 300,
+      "debug_composite_types": 28
+    },
+    "store16": {
+      "result_defining_instructions": 50837,
+      "debug_local_variables": 5598,
+      "debug_composite_types": 28
+    },
+    "store64": {
+      "result_defining_instructions": 201653,
+      "debug_local_variables": 22110,
+      "debug_composite_types": 28
+    },
+    "load-baseline": {
+      "result_defining_instructions": 556,
+      "debug_local_variables": 93,
+      "debug_composite_types": 28
+    },
+    "load16": {
+      "result_defining_instructions": 1895,
+      "debug_local_variables": 215,
+      "debug_composite_types": 34
+    }
+  },
+  "stages": [
+    {
+      "name": "baseline",
+      "seconds": 0.047,
+      "rc": 0,
+      "maxrss_kib": 98872,
+      "ir_instructions": 1152,
+      "blocks": 0,
+      "allocas": 191,
+      "metadata": 520,
+      "ir_bytes": 116365
+    },
+    {
+      "name": "store",
+      "seconds": 0.078,
+      "rc": 0,
+      "maxrss_kib": 100296,
+      "ir_instructions": 6843,
+      "blocks": 830,
+      "allocas": 606,
+      "metadata": 1694,
+      "ir_bytes": 569596
+    },
+    {
+      "name": "whole-syntax",
+      "seconds": 56.521,
+      "rc": 0,
+      "maxrss_kib": 5134608
+    },
+    {
+      "name": "store-bounded",
+      "seconds": 0.081,
+      "rc": 0,
+      "maxrss_kib": 102628,
+      "ir_instructions": 6843,
+      "blocks": 830,
+      "allocas": 606,
+      "metadata": 1694,
+      "ir_bytes": 569947
+    },
+    {
+      "name": "store16",
+      "seconds": 0.595,
+      "rc": 0,
+      "maxrss_kib": 151540,
+      "ir_instructions": 92028,
+      "blocks": 13235,
+      "allocas": 6801,
+      "metadata": 18974,
+      "ir_bytes": 7663916
+    },
+    {
+      "name": "store64",
+      "seconds": 2.336,
+      "rc": 0,
+      "maxrss_kib": 313140,
+      "ir_instructions": 364620,
+      "blocks": 52931,
+      "allocas": 26625,
+      "metadata": 74270,
+      "ir_bytes": 30904102
+    },
+    {
+      "name": "baseline-syntax",
+      "seconds": 0.038,
+      "rc": 0,
+      "maxrss_kib": 104488
+    },
+    {
+      "name": "store-syntax",
+      "seconds": 0.055,
+      "rc": 0,
+      "maxrss_kib": 104488
+    },
+    {
+      "name": "store-loop",
+      "seconds": 0.072,
+      "rc": 0,
+      "maxrss_kib": 101004,
+      "ir_instructions": 4794,
+      "blocks": 644,
+      "allocas": 436,
+      "metadata": 1304,
+      "ir_bytes": 413246
+    },
+    {
+      "name": "load-baseline",
+      "seconds": 0.053,
+      "rc": 0,
+      "maxrss_kib": 98740,
+      "ir_instructions": 1152,
+      "blocks": 0,
+      "allocas": 191,
+      "metadata": 520,
+      "ir_bytes": 116436
+    },
+    {
+      "name": "load-baseline-syntax",
+      "seconds": 0.041,
+      "rc": 0,
+      "maxrss_kib": 93972
+    },
+    {
+      "name": "load16",
+      "seconds": 0.078,
+      "rc": 0,
+      "maxrss_kib": 103700,
+      "ir_instructions": 3728,
+      "blocks": 648,
+      "allocas": 319,
+      "metadata": 1398,
+      "ir_bytes": 356806
+    },
+    {
+      "name": "load16-syntax",
+      "seconds": 0.058,
+      "rc": 0,
+      "maxrss_kib": 97512
+    },
+    {
+      "name": "bounded-syntax",
+      "seconds": 51.69,
+      "rc": 0,
+      "maxrss_kib": 4736796
+    }
+  ]
+}

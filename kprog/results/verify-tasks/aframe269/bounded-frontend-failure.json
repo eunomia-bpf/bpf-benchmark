@@ -1,0 +1,42 @@
+[
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe269/kprog/stock-path/bin/clang",
+      "-w",
+      "-g",
+      "-gno-column-info",
+      "-O2",
+      "-mcpu=v4",
+      "-target",
+      "bpf",
+      "-mllvm",
+      "-bpf-stack-size=4096",
+      "-D__TARGET_ARCH_arm64",
+      "-I",
+      "/var/tmp/kprog-worktrees/kprog-aframe269/vendor/libbpf/include/uapi",
+      "-I",
+      "/var/tmp/kprog-worktrees/kprog-aframe269/vendor/libbpf/src",
+      "--sysroot=/var/tmp/kprog-worktrees/kprog-aframe269/.cache/qemu-arm64-root",
+      "-I",
+      "/var/tmp/kprog-worktrees/kprog-aframe269/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu",
+      "-Xclang",
+      "-disable-llvm-passes",
+      "-fdiscard-value-names",
+      "-emit-llvm",
+      "-c",
+      "/var/tmp/kprog-tmp/aframe269/generation-bounded/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-07220e29ecf4a1713a96cf8929dc5555723f060047080a3b31e76e8c513aba14-jccf2czt/generated/trusted_arm64.bpf.i",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe269/generation-bounded/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-07220e29ecf4a1713a96cf8929dc5555723f060047080a3b31e76e8c513aba14-jccf2czt/generated/trusted_arm64.bpf.unoptimized.bc"
+    ],
+    "returncode": -6,
+    "diagnostics": [
+      "LLVM ERROR: out of memory",
+      "1.\t/var/tmp/kprog-tmp/aframe269/generation-bounded/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-07220e29ecf4a1713a96cf8929dc5555723f060047080a3b31e76e8c513aba14-jccf2czt/generated/trusted_arm64.bpf.c:117958:1: current parser token 'char'",
+      "2.\t/var/tmp/kprog-tmp/aframe269/generation-bounded/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-07220e29ecf4a1713a96cf8929dc5555723f060047080a3b31e76e8c513aba14-jccf2czt/generated/trusted_arm64.bpf.c:340:5: LLVM IR generation of declaration 'trusted_arm64_arm64_sim_xdp'",
+      "3.\t/var/tmp/kprog-tmp/aframe269/generation-bounded/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-07220e29ecf4a1713a96cf8929dc5555723f060047080a3b31e76e8c513aba14-jccf2czt/generated/trusted_arm64.bpf.c:340:5: Generating code for declaration 'trusted_arm64_arm64_sim_xdp'",
+      "4.\t/var/tmp/kprog-tmp/aframe269/generation-bounded/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-07220e29ecf4a1713a96cf8929dc5555723f060047080a3b31e76e8c513aba14-jccf2czt/generated/trusted_arm64.bpf.c:77816:5: LLVM IR generation of compound statement ('{}')",
+      "5.\t/var/tmp/kprog-tmp/aframe269/generation-bounded/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-07220e29ecf4a1713a96cf8929dc5555723f060047080a3b31e76e8c513aba14-jccf2czt/generated/trusted_arm64.bpf.c:77816:85: LLVM IR generation of compound statement ('{}')",
+      "LLVM ERROR: out of memory"
+    ]
+  }
+]

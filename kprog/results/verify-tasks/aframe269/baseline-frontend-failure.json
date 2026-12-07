@@ -1,0 +1,90 @@
+[
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe269/.cache/qemu-arm64-root/usr/local/bin/native-link",
+      "--input",
+      "/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/request.native.o",
+      "--symbol",
+      "trace_security_bprm_check",
+      "--mode",
+      "proof",
+      "--preserve-entry-abi",
+      "--output",
+      "/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/trusted_arm64.proof.o"
+    ],
+    "returncode": 0,
+    "diagnostics": []
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe269/kprog/stock-path/bin/clang",
+      "-w",
+      "-g",
+      "-gno-column-info",
+      "-O2",
+      "-mcpu=v4",
+      "-target",
+      "bpf",
+      "-mllvm",
+      "-bpf-stack-size=4096",
+      "-D__TARGET_ARCH_arm64",
+      "-I",
+      "/var/tmp/kprog-worktrees/kprog-aframe269/vendor/libbpf/include/uapi",
+      "-I",
+      "/var/tmp/kprog-worktrees/kprog-aframe269/vendor/libbpf/src",
+      "--sysroot=/var/tmp/kprog-worktrees/kprog-aframe269/.cache/qemu-arm64-root",
+      "-I",
+      "/var/tmp/kprog-worktrees/kprog-aframe269/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu",
+      "-E",
+      "/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/trusted_arm64.bpf.c",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/trusted_arm64.bpf.i"
+    ],
+    "returncode": 0,
+    "diagnostics": []
+  },
+  {
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe269/kprog/stock-path/bin/clang",
+      "-w",
+      "-g",
+      "-gno-column-info",
+      "-O2",
+      "-mcpu=v4",
+      "-target",
+      "bpf",
+      "-mllvm",
+      "-bpf-stack-size=4096",
+      "-D__TARGET_ARCH_arm64",
+      "-I",
+      "/var/tmp/kprog-worktrees/kprog-aframe269/vendor/libbpf/include/uapi",
+      "-I",
+      "/var/tmp/kprog-worktrees/kprog-aframe269/vendor/libbpf/src",
+      "--sysroot=/var/tmp/kprog-worktrees/kprog-aframe269/.cache/qemu-arm64-root",
+      "-I",
+      "/var/tmp/kprog-worktrees/kprog-aframe269/.cache/qemu-arm64-root/usr/include/aarch64-linux-gnu",
+      "-Xclang",
+      "-disable-llvm-passes",
+      "-fdiscard-value-names",
+      "-emit-llvm",
+      "-c",
+      "/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/trusted_arm64.bpf.i",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/trusted_arm64.bpf.unoptimized.bc"
+    ],
+    "returncode": -6,
+    "diagnostics": [
+      "LLVM ERROR: out of memory",
+      "1.\t/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/trusted_arm64.bpf.c:117958:1: current parser token 'char'",
+      "2.\t/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/trusted_arm64.bpf.c:340:5: LLVM IR generation of declaration 'trusted_arm64_arm64_sim_xdp'",
+      "3.\t/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/trusted_arm64.bpf.c:340:5: Generating code for declaration 'trusted_arm64_arm64_sim_xdp'",
+      "4.\t/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/trusted_arm64.bpf.c:51614:5: LLVM IR generation of compound statement ('{}')",
+      "5.\t/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/trusted_arm64.bpf.c:51614:85: LLVM IR generation of compound statement ('{}')",
+      "6.\t/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/trusted_arm64.bpf.c:51614:7648: LLVM IR generation of compound statement ('{}')",
+      "7.\t/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/trusted_arm64.bpf.c:51614:836: LLVM IR generation of compound statement ('{}')",
+      "8.\t/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/trusted_arm64.bpf.c:51614:23610: LLVM IR generation of compound statement ('{}')",
+      "9.\t/var/tmp/kprog-tmp/aframe269/generation/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/cache/.build-4745ec271de334946ac6ba2f3450810c22191691997c8db97e3cc02926001f9f-ewc42mdq/generated/trusted_arm64.bpf.c:51614:24012: LLVM IR generation of compound statement ('{}')",
+      "LLVM ERROR: out of memory"
+    ]
+  }
+]
