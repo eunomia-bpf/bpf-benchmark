@@ -1,0 +1,6 @@
+Keep nonregister scan roots on their original lowering
+
+Skip pointer reconstruction before encoding roots that are not registers.
+The existing difference induction remains unchanged. Focused tests include
+a MOV-immediate root and twelve tests pass.
+Design: "因为 `I` 是一个不插任何检查的纯忠实翻译器。"

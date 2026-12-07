@@ -1,0 +1,402 @@
+[
+  {
+    "addr": "0x1ae0",
+    "op": "adrp",
+    "args": [
+      "x22",
+      "0 <substring_map>"
+    ]
+  },
+  {
+    "addr": "0x1ae4",
+    "op": "mov",
+    "args": [
+      "x25",
+      "xzr"
+    ]
+  },
+  {
+    "addr": "0x1ae8",
+    "op": "mov",
+    "args": [
+      "w27",
+      "wzr"
+    ]
+  },
+  {
+    "addr": "0x1aec",
+    "op": "ldr",
+    "args": [
+      "x22",
+      "[x22]"
+    ]
+  },
+  {
+    "addr": "0x1af0",
+    "op": "mov",
+    "args": [
+      "w21",
+      "#0x1"
+    ]
+  },
+  {
+    "addr": "0x1af4",
+    "op": "ldr",
+    "args": [
+      "w8",
+      "[x23, x25, lsl #2]"
+    ]
+  },
+  {
+    "addr": "0x1af8",
+    "op": "add",
+    "args": [
+      "x1",
+      "sp",
+      "#0xc"
+    ]
+  },
+  {
+    "addr": "0x1afc",
+    "op": "mov",
+    "args": [
+      "x0",
+      "x22"
+    ]
+  },
+  {
+    "addr": "0x1b00",
+    "op": "str",
+    "args": [
+      "w8",
+      "[sp, #12]"
+    ]
+  },
+  {
+    "addr": "0x1b04",
+    "op": "bl",
+    "args": [
+      "0 <bpf_map_lookup_elem>"
+    ]
+  },
+  {
+    "addr": "0x1b08",
+    "op": "cbz",
+    "args": [
+      "x0",
+      "1cec <filter_char_substring+0x238>"
+    ]
+  },
+  {
+    "addr": "0x1b0c",
+    "op": "mov",
+    "args": [
+      "x8",
+      "xzr"
+    ]
+  },
+  {
+    "addr": "0x1b10",
+    "op": "mov",
+    "args": [
+      "x9",
+      "x20"
+    ]
+  },
+  {
+    "addr": "0x1b14",
+    "op": "mov",
+    "args": [
+      "x10",
+      "x24"
+    ]
+  },
+  {
+    "addr": "0x1b18",
+    "op": "b",
+    "args": [
+      "1b30 <filter_char_substring+0x7c>"
+    ]
+  },
+  {
+    "addr": "0x1b1c",
+    "op": "add",
+    "args": [
+      "x8",
+      "x8",
+      "#0x1"
+    ]
+  },
+  {
+    "addr": "0x1b20",
+    "op": "sub",
+    "args": [
+      "x10",
+      "x10",
+      "#0x1"
+    ]
+  },
+  {
+    "addr": "0x1b24",
+    "op": "add",
+    "args": [
+      "x9",
+      "x9",
+      "#0x1"
+    ]
+  },
+  {
+    "addr": "0x1b28",
+    "op": "cmp",
+    "args": [
+      "x8",
+      "x24"
+    ]
+  },
+  {
+    "addr": "0x1b2c",
+    "op": "b.eq",
+    "args": [
+      "1b84 <filter_char_substring+0xd0>"
+    ]
+  },
+  {
+    "addr": "0x1b30",
+    "op": "mov",
+    "args": [
+      "x11",
+      "xzr"
+    ]
+  },
+  {
+    "addr": "0x1b34",
+    "op": "cmp",
+    "args": [
+      "x10",
+      "x11"
+    ]
+  },
+  {
+    "addr": "0x1b38",
+    "op": "b.eq",
+    "args": [
+      "1b1c <filter_char_substring+0x68>"
+    ]
+  },
+  {
+    "addr": "0x1b3c",
+    "op": "ldrb",
+    "args": [
+      "w12",
+      "[x0, x11]"
+    ]
+  },
+  {
+    "addr": "0x1b40",
+    "op": "cbz",
+    "args": [
+      "w12",
+      "1b80 <filter_char_substring+0xcc>"
+    ]
+  },
+  {
+    "addr": "0x1b44",
+    "op": "ldrb",
+    "args": [
+      "w13",
+      "[x9, x11]"
+    ]
+  },
+  {
+    "addr": "0x1b48",
+    "op": "sub",
+    "args": [
+      "w14",
+      "w13",
+      "#0x41"
+    ]
+  },
+  {
+    "addr": "0x1b4c",
+    "op": "orr",
+    "args": [
+      "w15",
+      "w13",
+      "#0x20"
+    ]
+  },
+  {
+    "addr": "0x1b50",
+    "op": "cmp",
+    "args": [
+      "w14",
+      "#0x1a"
+    ]
+  },
+  {
+    "addr": "0x1b54",
+    "op": "sub",
+    "args": [
+      "w14",
+      "w12",
+      "#0x41"
+    ]
+  },
+  {
+    "addr": "0x1b58",
+    "op": "csel",
+    "args": [
+      "w13",
+      "w15",
+      "w13",
+      "cc"
+    ]
+  },
+  {
+    "addr": "0x1b5c",
+    "op": "orr",
+    "args": [
+      "w15",
+      "w12",
+      "#0x20"
+    ]
+  },
+  {
+    "addr": "0x1b60",
+    "op": "cmp",
+    "args": [
+      "w14",
+      "#0x1a"
+    ]
+  },
+  {
+    "addr": "0x1b64",
+    "op": "csel",
+    "args": [
+      "w12",
+      "w15",
+      "w12",
+      "cc"
+    ]
+  },
+  {
+    "addr": "0x1b68",
+    "op": "cmp",
+    "args": [
+      "x11",
+      "#0x62"
+    ]
+  },
+  {
+    "addr": "0x1b6c",
+    "op": "b.hi",
+    "args": [
+      "1b1c <filter_char_substring+0x68>"
+    ]
+  },
+  {
+    "addr": "0x1b70",
+    "op": "add",
+    "args": [
+      "x11",
+      "x11",
+      "#0x1"
+    ]
+  },
+  {
+    "addr": "0x1b74",
+    "op": "cmp",
+    "args": [
+      "w13",
+      "w12"
+    ]
+  },
+  {
+    "addr": "0x1b78",
+    "op": "b.eq",
+    "args": [
+      "1b34 <filter_char_substring+0x80>"
+    ]
+  },
+  {
+    "addr": "0x1b7c",
+    "op": "b",
+    "args": [
+      "1b1c <filter_char_substring+0x68>"
+    ]
+  },
+  {
+    "addr": "0x1b80",
+    "op": "tbz",
+    "args": [
+      "w8",
+      "#31",
+      "1cf0 <filter_char_substring+0x23c>"
+    ]
+  },
+  {
+    "addr": "0x1b84",
+    "op": "ldr",
+    "args": [
+      "w9",
+      "[x19, #8]"
+    ]
+  },
+  {
+    "addr": "0x1b88",
+    "op": "add",
+    "args": [
+      "w8",
+      "w27",
+      "#0xc"
+    ]
+  },
+  {
+    "addr": "0x1b8c",
+    "op": "cmp",
+    "args": [
+      "w8",
+      "w9"
+    ]
+  },
+  {
+    "addr": "0x1b90",
+    "op": "b.cs",
+    "args": [
+      "1cec <filter_char_substring+0x238>"
+    ]
+  },
+  {
+    "addr": "0x1b94",
+    "op": "add",
+    "args": [
+      "x25",
+      "x25",
+      "#0x1"
+    ]
+  },
+  {
+    "addr": "0x1b98",
+    "op": "add",
+    "args": [
+      "w27",
+      "w27",
+      "#0x4"
+    ]
+  },
+  {
+    "addr": "0x1b9c",
+    "op": "cmp",
+    "args": [
+      "x25",
+      "#0x64"
+    ]
+  },
+  {
+    "addr": "0x1ba0",
+    "op": "b.ne",
+    "args": [
+      "1af4 <filter_char_substring+0x40>"
+    ]
+  }
+]

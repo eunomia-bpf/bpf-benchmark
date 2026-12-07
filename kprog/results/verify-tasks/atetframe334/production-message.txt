@@ -1,0 +1,8 @@
+Reconstruct native scan pointers from their stable root and index
+
+B63546 -> B63489 / P0x1b24 occurred 7383 times in the first load of
+37b05d66ce. Express its advancing pointer as root + native counter,
+retaining the original ADD position, 64-bit modular address, and NZCV.
+Require the recognized single-entry induction, stable root and unit step.
+Twelve focused tests pass, including wrap and unchanged-path cases.
+Design: "因为 `I` 是一个不插任何检查的纯忠实翻译器。"
