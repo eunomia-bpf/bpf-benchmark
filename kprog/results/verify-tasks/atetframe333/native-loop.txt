@@ -1,0 +1,58 @@
+
+/workspaces/kprog-raw/atetframe330/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000001af4 <filter_char_substring>:
+    1af4:      	str	x30, [sp, #-0x50]!
+    1af8:      	stp	x27, x25, [sp, #0x10]
+    1afc:      	stp	x24, x23, [sp, #0x20]
+    1b00:      	stp	x22, x21, [sp, #0x30]
+    1b04:      	stp	x20, x19, [sp, #0x40]
+    1b08:      	mov	x20, x1
+    1b0c:      	mov	x19, x0
+    1b10:      	add	x23, x0, #0x10
+    1b14:      	mov	w24, w2
+    1b18:      	tbz	w3, #0x0, 0x1be8 <filter_char_substring+0xf4>
+    1b1c:      	cbz	w2, 0x1ca8 <filter_char_substring+0x1b4>
+    1b20:      	adrp	x22, 0x1000 <filter_64ty_selector_val+0x29c>
+    1b24:      	mov	x25, xzr
+    1b28:      	mov	w27, wzr
+    1b2c:      	ldr	x22, [x22]
+    1b30:      	mov	w21, #0x1               // =1
+    1b34:      	ldr	w8, [x23, x25, lsl #2]
+    1b38:      	add	x1, sp, #0xc
+    1b3c:      	mov	x0, x22
+    1b40:      	str	w8, [sp, #0xc]
+    1b44:      	bl	0x1b44 <filter_char_substring+0x50>
+    1b48:      	cbz	x0, 0x1d2c <filter_char_substring+0x238>
+    1b4c:      	mov	x8, xzr
+    1b50:      	mov	x9, x20
+    1b54:      	mov	x10, x24
+    1b58:      	b	0x1b70 <filter_char_substring+0x7c>
+    1b5c:      	add	x8, x8, #0x1
+    1b60:      	sub	x10, x10, #0x1
+    1b64:      	add	x9, x9, #0x1
+    1b68:      	cmp	x8, x24
+    1b6c:      	b.eq	0x1bc4 <filter_char_substring+0xd0>
+    1b70:      	mov	x11, xzr
+    1b74:      	cmp	x10, x11
+    1b78:      	b.eq	0x1b5c <filter_char_substring+0x68>
+    1b7c:      	ldrb	w12, [x0, x11]
+    1b80:      	cbz	w12, 0x1bc0 <filter_char_substring+0xcc>
+    1b84:      	ldrb	w13, [x9, x11]
+    1b88:      	sub	w14, w13, #0x41
+    1b8c:      	orr	w15, w13, #0x20
+    1b90:      	cmp	w14, #0x1a
+    1b94:      	sub	w14, w12, #0x41
+    1b98:      	csel	w13, w15, w13, lo
+    1b9c:      	orr	w15, w12, #0x20
+    1ba0:      	cmp	w14, #0x1a
+    1ba4:      	csel	w12, w15, w12, lo
+    1ba8:      	cmp	x11, #0x62
+    1bac:      	b.hi	0x1b5c <filter_char_substring+0x68>
+    1bb0:      	add	x11, x11, #0x1
+    1bb4:      	cmp	w13, w12
+    1bb8:      	b.eq	0x1b74 <filter_char_substring+0x80>
+    1bbc:      	b	0x1b5c <filter_char_substring+0x68>
+    1bc0:      	tbz	w8, #0x1f, 0x1d30 <filter_char_substring+0x23c>
