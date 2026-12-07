@@ -8,9 +8,15 @@ Candidate 50473b8667c70ff26474a2edaeba1c9c24bba60e specializes compile-time non-
 
 Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. Application totals belong to the coordinator census.
 
-Generation/comparison/first-verdict pipeline pending.
+Candidate verdict recorded; saved candidate and removed task worktree.
 Generation and verification source: 50473b8667c70ff26474a2edaeba1c9c24bba60e. No production change landed yet.
-Workspace address: 10.42.1.20. Local PIDs: {"generate": "950529", "loadserver": "950530", "pipeline": "951462"}. Expected files: /workspaces/kprog-raw/agenerr135/generate.done, records.json, static-frame.json, agenerr135-000-result.tar.gz, pipeline.done or pipeline.error. Spark directory: /home/yunwei37/kprog-verify/agenerr135. The guest is 16 GiB; only generation has the 6 GiB limit.
+Request arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz: refused; comparison different: rel .relkprobe/trusted sec kprobe/trusted; claim 1; log /workspaces/kprog-raw/agenerr135/results/agenerr135-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz.
 
-NEXT: Read pipeline.done or pipeline.error, records.json and spark-relay/res/agenerr135-1.out. Collect an existing returned archive with driver.py --collect only; do not repeat a claim or load. Continue the already-started generation or first load. The task worktree expires about 2026-12-07T05:27Z.
-Blockers: generation or remote output pending; continue from the recorded outputs without repeating a retained verdict.
+Checker summary:
+/workspaces/kprog-raw/agenerr135/results/agenerr135-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz	refused	B32029	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=392
+
+Workspace address: 10.42.1.20. Local PIDs: {"generate": "950529", "loadserver": "950530", "pipeline": "951462"}. Expected files: /workspaces/kprog-raw/agenerr135/generate.done, records.json, static-frame.json, agenerr135-000-result.tar.gz, pipeline.done or pipeline.error. Spark directory: /home/yunwei37/kprog-verify/agenerr135. The guest is 16 GiB; only generation has the 6 GiB limit.
+Pipeline deadline: 2026-12-07T03:01:10.102881+00:00; relay availability is external.
+
+NEXT: Read current-instruction-evidence.json, B-mapping.json.gz and candidate-vlog.txt; select the next faithful lowering at the new refusal. Restore saved candidate 50473b8667c70ff26474a2edaeba1c9c24bba60e in a fresh task worktree.
+Blockers: none.
