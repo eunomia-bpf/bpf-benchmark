@@ -1,0 +1,102 @@
+{
+  "pair_504B": {
+    "source_commit": "fbeb27cf070f87ec5023583e6be863286b239244",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "total": 16777217,
+    "groups": [
+      {
+        "instruction": "/* 0xbac: cmp x12, x8; 0xbb0: b.ls b9c <generic_kprobe_process_event+0xb9c> */",
+        "visits": 3145143
+      },
+      {
+        "instruction": "/* 0xb64: bl 0 <bpf_probe_read_user> */",
+        "visits": 2932551
+      },
+      {
+        "instruction": "/* 0x9e8: bl 0 <bpf_probe_read_user> */",
+        "visits": 1315370
+      },
+      {
+        "instruction": "/* 0xac8: bl 0 <bpf_probe_read_user> */",
+        "visits": 1311557
+      },
+      {
+        "instruction": "/* 0xa08: bl 0 <bpf_probe_read_user> */",
+        "visits": 1110252
+      },
+      {
+        "instruction": "/* 0xb9c: ldr x12, [x2, x11] */",
+        "visits": 564486
+      },
+      {
+        "instruction": "/* 0xafc: csel w11, wzr, w9, cc */",
+        "visits": 524637
+      },
+      {
+        "instruction": "/* 0x93c: bl 0 <bpf_probe_read_user> */",
+        "visits": 457760
+      },
+      {
+        "instruction": "/* 0xb98: and w10, w9, #0xf8 */",
+        "visits": 360055
+      },
+      {
+        "instruction": "/* 0xa4c: bl 0 <bpf_probe_read_user> */",
+        "visits": 307118
+      }
+    ]
+  },
+  "pair_472B": {
+    "source_commit": "ffac362139579251c0146ea2e085df4b82ed36f9",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+    "B_sha256": "75207e8f9894207eab0105e19a80bdf2b240209fc3c97f133afe40abe9ae0560",
+    "total_instruction_visits": 16777217,
+    "native_groups": [
+      {
+        "instruction": "/* 0x16b4: bl 0 <bpf_probe_read_user> */",
+        "visits": 4955334
+      },
+      {
+        "instruction": "/* 0x1680: ldrb w9, [x2, w8, uxtw] */",
+        "visits": 1876737
+      },
+      {
+        "instruction": "/* 0x16d4: ldrh w9, [x2, w8, uxtw] */",
+        "visits": 995611
+      },
+      {
+        "instruction": "/* 0x1684: strb w9, [x0, w8, uxtw] */",
+        "visits": 929710
+      },
+      {
+        "instruction": "/* 0x1a74: cmp x8, x28 */",
+        "visits": 835654
+      },
+      {
+        "instruction": "/* 0x16d8: strh w9, [x0, w8, uxtw] */",
+        "visits": 568657
+      },
+      {
+        "instruction": "/* 0x16c4: ldr w9, [x2, w8, uxtw] */",
+        "visits": 513448
+      },
+      {
+        "instruction": "/* 0x1668: CMP across a flag-preserving MOV. */",
+        "visits": 355428
+      },
+      {
+        "instruction": "/* 0x714: ldrb w9, [x2, w8, uxtw] */",
+        "visits": 301225
+      },
+      {
+        "instruction": "/* 0x1658: ldr x8, [x2, w9, uxtw] */",
+        "visits": 291926
+      }
+    ]
+  },
+  "mapping_note": "Native groups use the nearest preceding native comment. Fused emitted blocks can cover subsequent native instructions; exact BTF source text remains in instruction-counts.json.",
+  "shared_change": "Hoist source-kind and helper-result dispatch outside memory-tag transfer iteration; remove the loop alignment predicate implied by its first iteration and eight-byte-boundary step.",
+  "transfer_test": {
+    "equivalent_transfer_cases": 2433024
+  }
+}
