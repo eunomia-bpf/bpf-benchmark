@@ -1,5 +1,6 @@
 {
-  "state": "generation running",
+  "state": "changed B first verdict recorded; committed candidate saved and worktree removed",
   "tetragon": "0/1",
-  "next": "Read generate.rc, measure frame, compare with retained B, claim and load only changed B once."
+  "next": "Read candidate-instruction-evidence.json and candidate-loop-evidence.json. Compare with B94639 / P0x1b70 / 4626261 and B94682 / P0x1bb8 / 4405273, each at 65537 jumps. Continue from the new first refusal while preserving native flags, memory order and exits. A busy reservation requires the owner verdict before any load.",
+  "details": "/workspaces/kprog-raw/atetframe320/results/atetframe320-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz\trefused\tB94607\tThe sequence of 65537 jumps is too complex.\tprocessed=4291128\tstack=464"
 }
