@@ -1,0 +1,120 @@
+{
+  "proof": "0 <= counter <= bound < 2**23 implies counter+8 < 2**24; all comparison operands are exactly represented in u32",
+  "cases": [
+    {
+      "bound": 8,
+      "counter": 0,
+      "equal": true
+    },
+    {
+      "bound": 8,
+      "counter": 8,
+      "equal": true
+    },
+    {
+      "bound": 15,
+      "counter": 0,
+      "equal": true
+    },
+    {
+      "bound": 15,
+      "counter": 8,
+      "equal": true
+    },
+    {
+      "bound": 16,
+      "counter": 0,
+      "equal": true
+    },
+    {
+      "bound": 16,
+      "counter": 8,
+      "equal": true
+    },
+    {
+      "bound": 16,
+      "counter": 16,
+      "equal": true
+    },
+    {
+      "bound": 4095,
+      "counter": 0,
+      "equal": true
+    },
+    {
+      "bound": 4095,
+      "counter": 8,
+      "equal": true
+    },
+    {
+      "bound": 4095,
+      "counter": 4080,
+      "equal": true
+    },
+    {
+      "bound": 4095,
+      "counter": 4088,
+      "equal": true
+    },
+    {
+      "bound": 4096,
+      "counter": 0,
+      "equal": true
+    },
+    {
+      "bound": 4096,
+      "counter": 8,
+      "equal": true
+    },
+    {
+      "bound": 4096,
+      "counter": 4088,
+      "equal": true
+    },
+    {
+      "bound": 4096,
+      "counter": 4096,
+      "equal": true
+    },
+    {
+      "bound": 8388606,
+      "counter": 0,
+      "equal": true
+    },
+    {
+      "bound": 8388606,
+      "counter": 8,
+      "equal": true
+    },
+    {
+      "bound": 8388606,
+      "counter": 8388592,
+      "equal": true
+    },
+    {
+      "bound": 8388606,
+      "counter": 8388600,
+      "equal": true
+    },
+    {
+      "bound": 8388607,
+      "counter": 0,
+      "equal": true
+    },
+    {
+      "bound": 8388607,
+      "counter": 8,
+      "equal": true
+    },
+    {
+      "bound": 8388607,
+      "counter": 8388592,
+      "equal": true
+    },
+    {
+      "bound": 8388607,
+      "counter": 8388600,
+      "equal": true
+    }
+  ]
+}

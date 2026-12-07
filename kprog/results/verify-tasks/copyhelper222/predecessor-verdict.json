@@ -1,0 +1,45 @@
+{
+  "candidate": "62124e9be90322ebc6cdf53e5812d479989bbcb4",
+  "generation_exit": 0,
+  "pipeline_exit": 0,
+  "requests": [
+    {
+      "request": "post-fg2gAp",
+      "decision": "reserved",
+      "actual_loads": 1,
+      "verdict": "refused",
+      "bsame_vs_e49923a5e0": "different: btf rel .relkprobe/trusted sec .text sec kprobe/trusted"
+    },
+    {
+      "request": "post-vGBOlO",
+      "decision": "retained-index",
+      "actual_loads": 0,
+      "verdict": "refused",
+      "index_key": "060f0acc48ad57f9cdb329f5751008c8423934c922cb912a77a0f7419ac9ab9c",
+      "indexed_request": "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp",
+      "bsame_vs_e49923a5e0": "different: btf rel .relkprobe/trusted sec .text sec kprobe/trusted"
+    }
+  ],
+  "refusal": {
+    "B": 107954,
+    "P": "0x1365",
+    "processed": 16777217,
+    "checker_stack": "496+0",
+    "rounded_chain": 512
+  },
+  "prior_refusal": {
+    "candidate": "e49923a5e0",
+    "B": 109421,
+    "P": "0x42cd",
+    "processed": 16777217
+  },
+  "most_visited": {
+    "first_B": 11591,
+    "P": "0x1135",
+    "visits": 182
+  },
+  "emitted_frame": {
+    "kprobe/trusted": 488,
+    ".text": 0
+  }
+}

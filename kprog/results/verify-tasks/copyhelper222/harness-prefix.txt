@@ -1,0 +1,27 @@
+#include <stdint.h>
+#include <string.h>
+#include <stdio.h>
+typedef uint64_t __u64;typedef uint32_t __u32;
+#define __BPF__ 1
+#define X86_WIDTH_32 32
+#define X86_WIDTH_64 64
+#define X86_SIM_TAG_MAP_VALUE 1
+enum {X86_RAX,X86_RCX,X86_RSI,X86_RDX,X86_RDI,X86_R15};
+struct bpf_iter_num {int at,end;};
+static int bpf_iter_num_new(struct bpf_iter_num *i,int a,int b){i->at=a-1;i->end=b;return 0;}
+static int *bpf_iter_num_next(struct bpf_iter_num *i){return ++i->at<i->end?&i->at:0;}
+static void bpf_iter_num_destroy(struct bpf_iter_num*i){(void)i;}
+static __u64 ld(void*p){__u64 x;memcpy(&x,p,8);return x;}
+static void st(void*p,__u64 x){memcpy(p,&x,8);}
+static __u64 cmpflags(uint32_t a,uint32_t b){__u64 f;asm volatile("cmp %2,%1;pushfq;pop %0":"=r"(f):"r"(a),"r"(b):"cc");return f&0x8d5;}
+#define KPROG_X86_SBB_RESULT(a,b,c) ((a)-(b)-(c))
+#define X86_SIM_L_SET_SUB_FLAGS(a,b,v,w) (flags=cmpflags((a),(b)))
+#define X86_SIM_L_READ_MEM_VALUE(...) n
+#define X86_SIM_L_READ_REG(a) r[a]
+#define X86_SIM_L_READ_REG_PTR(a) ((void*)(uintptr_t)r[a])
+#define X86_SIM_L_WRITE_REG_WIDTH(a,b,w) (r[a]=((w)==32?(uint32_t)(b):(uint64_t)(b)))
+#define X86_SIM_L_REG_TAG(a) ((a)==X86_R15?mode:1)
+#define KPROG_PTR_ADD64_BITS(a,b) ((void*)((char*)(a)+(b)))
+#define KPROG_X86_MEM_LOAD(a,...) ld(a)
+#define KPROG_X86_MEM_STORE(a,w,b) st(a,b)
+static void lowered(char*src,char*dst,__u64 n,int mode,__u64*out){__u64 r[6]={0,0,0,n,(uintptr_t)dst,(uintptr_t)src},flags=0;void *__x86_pair_copy_base_0=src;__u64 __x86_pair_remaining_0=0;

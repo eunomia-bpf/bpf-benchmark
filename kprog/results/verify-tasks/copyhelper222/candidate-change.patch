@@ -1,0 +1,19 @@
+--- 62124e9be9/kprog/verifier_shaping.py
++++ candidate/kprog/verifier_shaping.py
+@@ -7300,11 +7300,11 @@
+     if source_interval is None:
+         lines.extend(['\t\t}', f'\t\t{name} = {name}_count & ~7U;'])
+     else:
+-        lines.extend([f'\t\t\t{name} += 8ULL;',
+-        f'\t\t\t__u64 {name}_bound = X86_SIM_L_READ_REG({bound});',
+-        # Keep the native bound's scalar identity at the induction comparison.
+-        # The entry proof already bounds it, so no identity mask is needed.
+-        f'\t\t\tif ({name} + 8ULL > {name}_bound) break;',
++        # The same entry proof bounds the comparison and its +8 operand.
++        # Keep both operands in the induction's exact 32-bit representation.
++        lines.extend([f'\t\t\t{name} += 8U;',
++        f'\t\t\t__u32 {name}_bound = X86_SIM_L_READ_REG({bound});',
++        f'\t\t\tif ({name} + 8U > {name}_bound) break;',
+         '\t\t} while (1);'])
+     lines.extend([
+         f'\t\tX86_SIM_L_WRITE_REG_WIDTH({counter}, {name}, X86_WIDTH_64);',
