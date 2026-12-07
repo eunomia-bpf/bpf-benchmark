@@ -9,7 +9,7 @@ The previous rotating capture covers only 823,469 final visits (4.908%). This ta
 
 Local validation: both C inputs compile; synthetic instruction visits include B3 and B35737 with exact counts and sequence bounds. The three transfer inputs returned HTTP 200 at Workspace address 10.42.1.20:20330. Spark guest memory is 16 GiB, outside the generation-only 6 GiB limit. No timing run.
 
-Status at 2026-12-07T00:59:11.212466+00:00: Complete whole-run counters collected.
+Status at 2026-12-07T00:59:45.569175+00:00: Complete whole-run counters collected.
 Relay: out=2080821, rc=0.
 Workspace PIDs: {"server": {"pid": "784918", "process_present": false}, "collector": {"pid": "790103", "process_present": false}}. Remote worker PID/log: /home/yunwei37/kprog-verify/agenerr130/worker.pid and worker.log. Expected remote completion: 5-15 minutes after relay pickup, with a 600-second guest bound. Archive: /workspaces/kprog-raw/agenerr130/agenerr130-diagnostic-result.tar.gz. The collector analyzes and commits the arriving result and stops only this task's transfer server after collection.
 
@@ -23,5 +23,7 @@ Compiler follow-up: candidate c240dd01bda73ce93f8fc2fde1678d30228bfc74 (unlanded
 generate PID 799663; log /workspaces/kprog-raw/agenerr130/generate.log.
 pipeline PID 804416; log /workspaces/kprog-raw/agenerr130/pipeline.log.
 loadserver PID 802847; log /workspaces/kprog-raw/agenerr130/loadserver.log.
+generate estimated finish/deadline 2026-12-07T01:11:14.692570+00:00 (generation is an estimate; pipeline has a finite 30-minute bound).
+pipeline estimated finish/deadline 2026-12-07T01:28:09.717936+00:00 (generation is an estimate; pipeline has a finite 30-minute bound).
 Blocker: candidate generation or its first-verdict pipeline is still active unless pipeline.done records completion.
 Exact compiler continuation: read pipeline.done or pipeline.error and records.json. The finite pipeline waits for the existing generation, performs bsame/frame/claim checks, loads only a different reserved B once on Spark, records its indexed verdict, then lands a named acceptance or saves/drops a refused candidate. No repeat generation or diagnostic is requested. Retain the worktree while its generator is active; its current creation was about 2026-12-07T00:55Z and the 3-hour TTL ends about 03:55Z.

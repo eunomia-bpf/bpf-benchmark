@@ -39,6 +39,9 @@ if (R/'source-commit.txt').exists():
  for name in ['generate','pipeline','loadserver']:
   p=R/(name+'.pid')
   if p.exists():text+=name+' PID '+p.read_text().strip()+'; log '+str(R/(name+'.log'))+'.\n'
+ for name,seconds in [('generate',900),('pipeline',1800)]:
+  stamp=R/(name+'.pid')
+  if stamp.exists():text+=name+' estimated finish/deadline '+datetime.datetime.fromtimestamp(stamp.stat().st_mtime+seconds,datetime.timezone.utc).isoformat()+' (generation is an estimate; pipeline has a finite 30-minute bound).\n'
  for name in ['generate.done','pipeline.done','pipeline.error','landing.done','worktree.done']:
   p=R/name
   if p.exists():text+=name+': '+p.read_text()[:1500].strip()+'.\n'
