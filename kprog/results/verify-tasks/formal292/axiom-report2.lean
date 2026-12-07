@@ -1,0 +1,16 @@
+import KProgFormal.ClightRefinement.X86ProducerPushStackSetup
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspSource.reads
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspAddress.original
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspAddress.current_value
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspRead.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspRead.from_ready
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspValue.source
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspValue.evaluate
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspExecute.assignment
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushRspExecute.from_ready
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushStackSource.reads_source
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushStackSetup.index_source
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushStackSetup.index_value
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushStackSetup.execute
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushStackSetup.from_rsp
+#print axioms KProgFormal.ClightRefinement.X86ProducerPushStackSetup.inputs

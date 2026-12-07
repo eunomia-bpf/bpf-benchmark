@@ -1,0 +1,111 @@
+{
+  "statuses": {
+    "check2": {
+      "stage": "check2",
+      "pid": 2023938,
+      "command": [
+        "make",
+        "check"
+      ],
+      "source_commit": "0532e05a199e8f074331231109e88a9046cc7c4a",
+      "started": "2026-12-07T21:11:01.352417+00:00",
+      "exit_code": 2,
+      "finished": "2026-12-07T21:11:24.872750+00:00"
+    },
+    "check": {
+      "stage": "check",
+      "pid": 2022821,
+      "command": [
+        "make",
+        "check"
+      ],
+      "source_commit": "ed4f219d79ffcdca125ed09ded1517a27524a93b",
+      "started": "2026-12-07T21:09:46.641838+00:00",
+      "exit_code": 2,
+      "finished": "2026-12-07T21:10:09.306567+00:00"
+    },
+    "axioms2": {
+      "stage": "axioms2",
+      "pid": 2024546,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "/workspaces/kprog-raw/formal292/axiom-report2.lean"
+      ],
+      "source_commit": "c4b0f16413923c6a0f0a4ae78e0def9b33e13824",
+      "started": "2026-12-07T21:12:06.651418+00:00",
+      "exit_code": 0,
+      "finished": "2026-12-07T21:12:07.893893+00:00"
+    },
+    "axioms": {
+      "stage": "axioms",
+      "pid": 2023314,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "/workspaces/kprog-raw/formal292/axiom-report.lean"
+      ],
+      "source_commit": "ed4f219d79ffcdca125ed09ded1517a27524a93b",
+      "started": "2026-12-07T21:10:09.331149+00:00",
+      "exit_code": 0,
+      "finished": "2026-12-07T21:10:10.584870+00:00"
+    }
+  },
+  "proof_commits": [
+    "ed4f219d79ffcdca125ed09ded1517a27524a93b",
+    "0532e05a199e8f074331231109e88a9046cc7c4a"
+  ],
+  "first_failures": {
+    "check": {
+      "file": "KProgFormal/ClightRefinement/X86ProducerPushStackSource.lean",
+      "line": 62,
+      "column": 85,
+      "message": "Application type mismatch: The argument"
+    },
+    "check2": {
+      "file": "KProgFormal/ClightRefinement/X86ProducerPushStorageSource.lean",
+      "line": 80,
+      "column": 116,
+      "message": "Application type mismatch: The argument"
+    }
+  },
+  "production_changes": 0,
+  "new_B_generations": 0,
+  "new_B_comparisons": 0,
+  "new_B_loads": 0,
+  "new_axiom_declarations": 0,
+  "unfinished_proofs": 0,
+  "observed_at": "2026-12-07T21:12:18.537618+00:00",
+  "logs_are_snapshots": false,
+  "proof_sha256": {
+    "kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspAddress.lean": "46186305b46e36c454547ba2b45e77ccc374d1b7603183757dfc01de650b151e",
+    "kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspExecute.lean": "884a62ba8745f1015ad60d07905e567fea4adbb43fff87e15d667f0fe8c2c087",
+    "kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspRead.lean": "d4ffc712121f095c7e7d90b90a58d65b998e611e72b3ab713a56cc41b78f01d9",
+    "kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspSource.lean": "6fca430034b507f1a6aa7ddda2ffb733af84b140c806a5dc16adb918697f899e",
+    "kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushRspValue.lean": "6fb482da49dbcd31495109ae086984155638b9bcb5728989add122f7d133adc6",
+    "kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackSetup.lean": "5b01fc100019fccc727e924a7b235a7879399bd45e3c56277647f613e683c6fa",
+    "kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackSource.lean": "f861b4f663d9fc0863074b6d3eb947a4dac76cf7b57cdafb3579877755d948b2"
+  },
+  "axiom_reports": {
+    "axioms": {
+      "exit_code": 0,
+      "declarations": 9,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "axioms2": {
+      "exit_code": 0,
+      "declarations": 15,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}
