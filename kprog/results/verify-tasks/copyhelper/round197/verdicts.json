@@ -1,0 +1,45 @@
+[
+  {
+    "request": "post-fg2gAp",
+    "source_commit": "77036b6204fc8074aa38c0429ed2f35cdfa22507",
+    "verify_source": "77036b6204fc8074aa38c0429ed2f35cdfa22507",
+    "generation_seconds": 481.8,
+    "object": "/workspaces/kprog-raw/copyhelper196/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+    "object_sha256": "4ed6b4a914556f941d2d65c8e90f6af978c22ca31b1a61552f54e634b7cc00d1",
+    "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "frames": {
+      ".text": 0,
+      "kprobe/trusted": 480
+    },
+    "decision": {
+      "request": "post-fg2gAp",
+      "status": "reserved"
+    },
+    "verdict": "refused",
+    "processed": 16777217,
+    "first_refusal_instruction": 286879,
+    "native_pc": "0x1327"
+  },
+  {
+    "request": "post-vGBOlO",
+    "source_commit": "77036b6204fc8074aa38c0429ed2f35cdfa22507",
+    "verify_source": "77036b6204fc8074aa38c0429ed2f35cdfa22507",
+    "generation_seconds": 435.0,
+    "object": "/workspaces/kprog-raw/copyhelper196/gen/x86_kvm_corpus_20261201_164031_677736-post-vGBOlO/trusted_x86.bpf.o",
+    "object_sha256": "5c137e80bf12473a56a1689cf510a6f64e6a9c3c396f3c1bbbc99fd332b79af1",
+    "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "frames": {
+      ".text": 0,
+      "kprobe/trusted": 480
+    },
+    "decision": {
+      "request": "post-vGBOlO",
+      "status": "retained-index",
+      "record": "{\"B_digest\":\"dc28af96d3f6d531ce3399d053cbd1d47aa9aab44fe7005c7e8a4ef9f19dd2e1\",\"context\":\"{\\\"app\\\":\\\"tetragon\\\",\\\"attach_btf_id\\\":0,\\\"expected_attach_type\\\":0,\\\"globals\\\":{\\\"CONFIG_ITER_NUM\\\":\\\"01\\\",\\\"PARENTS_MAP_ENABLED\\\":\\\"00\\\"},\\\"inner_shapes\\\":{},\\\"maps\\\":[{\\\"key_size\\\":4,\\\"map_flags\\\":1152,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"CONFIG_ITER_NUM\\\",\\\"value_offset\\\":0,\\\"value_size\\\":2},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"buffer_heap_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4352},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"config_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":736},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":32768,\\\"name\\\":\\\"execve_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":896},{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":1,\\\"name\\\":\\\"fdinstall_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4104},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"process_call_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":25632},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":3,\\\"max_entries\\\":13,\\\"name\\\":\\\"retkprobe_calls\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":1024,\\\"name\\\":\\\"retprobe_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":24},{\\\"key_size\\\":8,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":32000,\\\"name\\\":\\\"socktrack_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":16},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_ipv6_ext_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":8}],\\\"prog_type\\\":2,\\\"request\\\":\\\"x86_kvm_corpus_20261201_164031_677736-post-fg2gAp\\\",\\\"simulator_program\\\":\\\"trusted_x86_x86_sim_xdp\\\",\\\"verify_b_sha256\\\":\\\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\\\"}\",\"context_digest\":\"251e3fa6321e7bce8daa4f4a0ed3c82e7c32fade3d50b5a05515aa027a5441ce\",\"key\":\"1df48a12d0869494ecb7b1c7b9aee1b42b3e9cc338ea858b90d022866593bf7b\",\"log\":\"/workspaces/kprog-raw/copyhelper196/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz\",\"match\":true,\"matching_loads\":1,\"object\":\"/workspaces/kprog-raw/copyhelper196/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o\",\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-fg2gAp\",\"task\":\"copyhelper196\",\"time\":\"2026-12-07T04:54:19.236613+00:00\",\"verdict\":\"refused\"}"
+    },
+    "verdict": "refused",
+    "processed": 16777217,
+    "first_refusal_instruction": 286879,
+    "native_pc": "0x1327"
+  }
+]
