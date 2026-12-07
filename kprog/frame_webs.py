@@ -477,7 +477,12 @@ def private_tag_values(blocks, parents, slot, group):
                 continue
             op = lhs[2].split(', debug-location', 1)[0] if lhs else ''
             immediate = re.fullmatch(r'(?:MOV_ri_32|MOV_ri|LD_imm64) (\d+)', op)
-            move = re.fullmatch(r'(?:MOV_rr_32|MOV_rr|COPY) (?:killed )?(\$[rw]\d+)', op)
+            # Implicit register uses carry source-liveness information. They
+            # do not change the copied value; implicit definitions remain
+            # visible to the clobber checks above and cannot match this form.
+            move = re.fullmatch(
+                r'(?:MOV_rr_32|MOV_rr|COPY) (?:killed )?(\$[rw]\d+)'
+                r'(?:, implicit (?:killed )?\$[rw]\d+)*', op)
             load = re.fullmatch(r'LDW32 %stack\.(\d+), (\d+)', op)
             if immediate and int(immediate[1]) <= 255:
                 constants.add(int(immediate[1]))
