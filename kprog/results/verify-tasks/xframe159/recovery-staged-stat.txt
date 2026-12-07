@@ -1,0 +1,27 @@
+ kprog/docs/freeze-open.tsv                        |   25 +
+ kprog/verifier_range_shaping.h                    |   72 +-
+ kprog/verifier_shaping.py                         | 1655 ++++++++++++++++++++-
+ kprog/verify/test_byte_frame_lifetimes.py         |  157 ++
+ kprog/verify/test_byte_frame_reuse.py             |  211 +++
+ kprog/verify/test_comparison_rematerialize.py     |  415 ++++++
+ kprog/verify/test_copy_offset_induction.py        |  240 +++
+ kprog/verify/test_fixed_helper_stack_release.py   |   97 ++
+ kprog/verify/test_fixed_partial_stack_store.py    |   84 ++
+ kprog/verify/test_fixed_stack_return.py           |  152 ++
+ kprog/verify/test_frame_lifetimes.py              |  521 +++++++
+ kprog/verify/test_frame_release_groups.py         |   75 +
+ kprog/verify/test_frame_storage_reuse.py          |  303 ++++
+ kprog/verify/test_local_word_lifetimes.py         |  129 ++
+ kprog/verify/test_packed_half_lifetimes.py        |  135 ++
+ kprog/verify/test_pop_cell_restore.py             |  103 ++
+ kprog/verify/test_pop_release_groups.py           |  142 ++
+ kprog/verify/test_pop_saved_transfer.py           |   61 +
+ kprog/verify/test_saved_cell_interval.py          |   73 +
+ kprog/verify/test_saved_tag_word_binding.py       |   94 ++
+ kprog/verify/test_stack_frame_tag_prefix.py       |   71 +
+ kprog/verify/test_stack_release_ranges.py         |  139 ++
+ kprog/verify/test_word_lifetime_webs.py           |  221 +++
+ kprog/x86/micro-prog/generate_micro_sim_proofs.py |  334 ++++-
+ kprog/x86/x86_sim_inline.h                        |    4 +-
+ kprog/x86/x86_sim_local_bpf.h                     |  146 +-
+ 26 files changed, 5569 insertions(+), 90 deletions(-)

@@ -1,0 +1,308 @@
+{
+  "request": "post-0s9h2j",
+  "native_proof_object": "/workspaces/kprog-raw/xframe157/gen/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.proof.o",
+  "native_proof_sha256": "2b52ae2047873cf1684257a857ecbc037343482d50d7c679b6ce53524c05ef6a",
+  "native_effects": [
+    {
+      "bytes": [
+        65,
+        92
+      ],
+      "flags_read": 0,
+      "flags_written": 0,
+      "offset": 5500,
+      "reads": {
+        "X86_RSP": 18446744073709551615
+      },
+      "writes": {
+        "X86_R12": 18446744073709551615,
+        "X86_RSP": 18446744073709551615
+      }
+    },
+    {
+      "bytes": [
+        65,
+        93
+      ],
+      "flags_read": 0,
+      "flags_written": 0,
+      "offset": 5502,
+      "reads": {
+        "X86_RSP": 18446744073709551615
+      },
+      "writes": {
+        "X86_R13": 18446744073709551615,
+        "X86_RSP": 18446744073709551615
+      }
+    },
+    {
+      "bytes": [
+        65,
+        94
+      ],
+      "flags_read": 0,
+      "flags_written": 0,
+      "offset": 5504,
+      "reads": {
+        "X86_RSP": 18446744073709551615
+      },
+      "writes": {
+        "X86_R14": 18446744073709551615,
+        "X86_RSP": 18446744073709551615
+      }
+    },
+    {
+      "bytes": [
+        65,
+        95
+      ],
+      "flags_read": 0,
+      "flags_written": 0,
+      "offset": 5506,
+      "reads": {
+        "X86_RSP": 18446744073709551615
+      },
+      "writes": {
+        "X86_R15": 18446744073709551615,
+        "X86_RSP": 18446744073709551615
+      }
+    },
+    {
+      "bytes": [
+        93
+      ],
+      "flags_read": 0,
+      "flags_written": 0,
+      "offset": 5508,
+      "reads": {
+        "X86_RSP": 18446744073709551615
+      },
+      "writes": {
+        "X86_RBP": 18446744073709551615,
+        "X86_RSP": 18446744073709551615
+      }
+    },
+    {
+      "bytes": [
+        195
+      ],
+      "flags_read": 0,
+      "flags_written": 0,
+      "offset": 5509,
+      "reads": {
+        "X86_RSP": 18446744073709551615
+      },
+      "writes": {
+        "X86_RSP": 18446744073709551615
+      }
+    }
+  ],
+  "dead_old_native_registers": [
+    {
+      "native_register": "X86_R12",
+      "first_full_write_P": "0x157c",
+      "old_value_read_before_write": false
+    },
+    {
+      "native_register": "X86_R13",
+      "first_full_write_P": "0x157e",
+      "old_value_read_before_write": false
+    },
+    {
+      "native_register": "X86_R14",
+      "first_full_write_P": "0x1580",
+      "old_value_read_before_write": false
+    },
+    {
+      "native_register": "X86_R15",
+      "first_full_write_P": "0x1582",
+      "old_value_read_before_write": false
+    },
+    {
+      "native_register": "X86_RBP",
+      "first_full_write_P": "0x1584",
+      "old_value_read_before_write": false
+    }
+  ],
+  "scope": "The full native register write precedes any read in this straight epilogue. These facts do not identify a B spill with a P register, nor equate any restored runtime values.",
+  "bytecode_instruction_evidence": [
+    {
+      "B": 328386,
+      "diagnostic_full_visits": 30282,
+      "P_line": 5753,
+      "operation": "X86_SIM_X86_SUB_JCC(X86_CC_E, 0x155b, 0x1572, x86_l_1572);"
+    },
+    {
+      "B": 328488,
+      "diagnostic_full_visits": 30282,
+      "P_line": 5783,
+      "operation": "X86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);"
+    },
+    {
+      "B": 328545,
+      "diagnostic_full_visits": 88681,
+      "P_line": 5809,
+      "operation": "X86_SIM_L_EXEC_POP_DEFER_STACK(X86_R12);"
+    },
+    {
+      "B": 328580,
+      "diagnostic_full_visits": 88679,
+      "P_line": 5811,
+      "operation": "X86_SIM_L_EXEC_POP_DEFER_STACK(X86_R13);"
+    },
+    {
+      "B": 328952,
+      "diagnostic_full_visits": 7170,
+      "P_line": 0,
+      "operation": ""
+    },
+    {
+      "B": 328971,
+      "diagnostic_full_visits": 0,
+      "P_line": 1047,
+      "operation": "if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(4ULL))) {"
+    }
+  ],
+  "boolean_result_evidence": {
+    "bytecode": [
+      {
+        "B": 328486,
+        "opcode": "0xb4",
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 1
+      },
+      {
+        "B": 328487,
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -408,
+        "immediate": 0
+      },
+      {
+        "B": 328488,
+        "opcode": "0x55",
+        "dst": 2,
+        "src": 0,
+        "offset": 1,
+        "immediate": 0
+      },
+      {
+        "B": 328489,
+        "opcode": "0xb4",
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 0
+      },
+      {
+        "B": 328490,
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -280,
+        "immediate": 0
+      },
+      {
+        "B": 328952,
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -280,
+        "immediate": 0
+      }
+    ],
+    "native_effects": [
+      {
+        "bytes": [
+          49,
+          201
+        ],
+        "flags_read": 0,
+        "flags_written": 63,
+        "offset": 5480,
+        "reads": {},
+        "writes": {
+          "X86_RCX": 18446744073709551615
+        }
+      },
+      {
+        "bytes": [
+          72,
+          133,
+          192
+        ],
+        "flags_read": 0,
+        "flags_written": 63,
+        "offset": 5482,
+        "reads": {
+          "X86_RAX": 18446744073709551615
+        },
+        "writes": {}
+      },
+      {
+        "bytes": [
+          15,
+          149,
+          193
+        ],
+        "flags_read": 4,
+        "flags_written": 0,
+        "offset": 5485,
+        "reads": {},
+        "writes": {
+          "X86_RCX": 255
+        }
+      },
+      {
+        "bytes": [
+          235,
+          2
+        ],
+        "flags_read": 0,
+        "flags_written": 0,
+        "offset": 5488,
+        "reads": {},
+        "writes": {}
+      },
+      {
+        "bytes": [
+          49,
+          201
+        ],
+        "flags_read": 0,
+        "flags_written": 63,
+        "offset": 5490,
+        "reads": {},
+        "writes": {
+          "X86_RCX": 18446744073709551615
+        }
+      },
+      {
+        "bytes": [
+          72,
+          137,
+          200
+        ],
+        "flags_read": 0,
+        "flags_written": 0,
+        "offset": 5492,
+        "reads": {
+          "X86_RCX": 18446744073709551615
+        },
+        "writes": {
+          "X86_RAX": 18446744073709551615
+        }
+      }
+    ],
+    "native_instructions": [
+      "P0x1568 xor ecx,ecx",
+      "P0x156a test rax,rax",
+      "P0x156d setne cl",
+      "P0x1574 mov rax,rcx"
+    ],
+    "interpretation": "B328486-B328490 forms fp-280 = (fp-408 != 0), matching the final native test/setne return-result sequence. B328952 reads the Boolean spill after the POP group; its observed 0 and 1 values represent distinct native return results, so they are retained."
+  }
+}

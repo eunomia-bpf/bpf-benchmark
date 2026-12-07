@@ -1,0 +1,3435 @@
+[
+  {
+    "start_B": 328545,
+    "location": "fp-280",
+    "states_visited": 178,
+    "first_direct_reads": [
+      {
+        "B": 328952,
+        "line": 0,
+        "text": "",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -280,
+        "immediate": 0
+      }
+    ],
+    "full_overwrites": [],
+    "possible_alias_or_call_B_count": 13,
+    "possible_alias_or_call_B_first": [
+      328569,
+      328606,
+      328627,
+      328649,
+      328674,
+      328705,
+      328707,
+      328711
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 328490,
+        "line": 5783,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -280,
+        "immediate": 0
+      },
+      {
+        "B": 323972,
+        "line": 4502,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R14, X86_R14, X86_WIDTH_64, 0, 0);",
+        "opcode": "0x79",
+        "dst": 8,
+        "src": 10,
+        "offset": -280,
+        "immediate": 0
+      },
+      {
+        "B": 323615,
+        "line": 4630,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_R14, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RDX, 0, X86_WIDTH_16), 0ULL);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -280,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328545,
+    "location": "fp-288",
+    "states_visited": 180,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 328954,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -288,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 13,
+    "possible_alias_or_call_B_first": [
+      328569,
+      328606,
+      328627,
+      328649,
+      328674,
+      328705,
+      328707,
+      328711
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 328224,
+        "line": 6139,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_8, X86_MEM_AUX(X86_RCX, 0), 0ULL);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -288,
+        "immediate": 0
+      },
+      {
+        "B": 328132,
+        "line": 6124,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_IMM, X86_R15, X86_REG_NONE, X86_WIDTH_8, 0, 1ULL);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -288,
+        "immediate": 0
+      },
+      {
+        "B": 327956,
+        "line": 6097,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RSI, X86_WIDTH_32, X86_MEM_AUX(X86_RDX, 0), 0ULL);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -288,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328545,
+    "location": "fp-304",
+    "states_visited": 128,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 328677,
+        "line": 5817,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBP);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 8,
+        "offset": -304,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 5,
+    "possible_alias_or_call_B_first": [
+      328569,
+      328606,
+      328627,
+      328649,
+      328674
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 327808,
+        "line": 5039,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R12, X86_REG_NONE, X86_WIDTH_32, 0, 4294967295ULL);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -304,
+        "immediate": 0
+      },
+      {
+        "B": 327795,
+        "line": 5039,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R12, X86_REG_NONE, X86_WIDTH_32, 0, 4294967295ULL);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -304,
+        "immediate": 0
+      },
+      {
+        "B": 327301,
+        "line": 211,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R13, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -304,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328545,
+    "location": "fp-328",
+    "states_visited": 321532,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 35207,
+        "line": 4905,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_R15, X86_WIDTH_32, 0, 0);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 3,
+        "offset": -328,
+        "immediate": 0
+      },
+      {
+        "B": 35238,
+        "line": 4974,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_G, 0x1255, 0x1267, x86_l_1267);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 3,
+        "offset": -328,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 2440,
+    "possible_alias_or_call_B_first": [
+      548,
+      588,
+      614,
+      624,
+      1322,
+      1340,
+      1359,
+      1368
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 319954,
+        "line": 715,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RBP, X86_REG_NONE, X86_WIDTH_64, 0, 6ULL);",
+        "opcode": "0x61",
+        "dst": 9,
+        "src": 10,
+        "offset": -328,
+        "immediate": 0
+      },
+      {
+        "B": 145947,
+        "line": 10425,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R14);",
+        "opcode": "0x63",
+        "dst": 10,
+        "src": 5,
+        "offset": -328,
+        "immediate": 0
+      },
+      {
+        "B": 103660,
+        "line": 7801,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R14);",
+        "opcode": "0x63",
+        "dst": 10,
+        "src": 5,
+        "offset": -328,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328545,
+    "location": "fp-336",
+    "states_visited": 104,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 328652,
+        "line": 5823,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R15);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -336,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 4,
+    "possible_alias_or_call_B_first": [
+      328569,
+      328606,
+      328627,
+      328649
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 328130,
+        "line": 6121,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_ADD, 2ULL);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -336,
+        "immediate": 0
+      },
+      {
+        "B": 327993,
+        "line": 6103,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_IMM, X86_R15, X86_REG_NONE, X86_WIDTH_8, 0, 2ULL);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -336,
+        "immediate": 0
+      },
+      {
+        "B": 327779,
+        "line": 5520,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_NE, 0x146c, 0x1655, x86_l_1655);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -336,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328545,
+    "location": "fp-344",
+    "states_visited": 3712,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 95579,
+        "line": 1978,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R12);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 3,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 103742,
+        "line": 2591,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 146029,
+        "line": 1299,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 256025,
+        "line": 2423,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 273576,
+        "line": 2303,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 273634,
+        "line": 2455,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 299055,
+        "line": 2547,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 303818,
+        "line": 2359,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 314982,
+        "line": 1267,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 315056,
+        "line": 1203,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 320890,
+        "line": 1151,
+        "text": "\t\tstruct x86_sim_stack_value __x86_ret_value = X86_SIM_L_STACK_VALUES_READ(152ULL, X86_WIDTH_64);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 321721,
+        "line": 2174,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 322626,
+        "line": 2780,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 331207,
+        "line": 2495,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 47,
+    "possible_alias_or_call_B_first": [
+      95565,
+      256012,
+      273539,
+      273574,
+      299041,
+      303798,
+      303802,
+      314968
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 325895,
+        "line": 5269,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_NE, 0x137d, 0x15c6, x86_l_15c6);",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 324435,
+        "line": 5192,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_NE, 0x1327, 0x1586, x86_l_1586);",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 322626,
+        "line": 2780,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -344,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328545,
+    "location": "fp-352",
+    "states_visited": 189,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 328963,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -352,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 13,
+    "possible_alias_or_call_B_first": [
+      328569,
+      328606,
+      328627,
+      328649,
+      328674,
+      328705,
+      328707,
+      328711
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 322624,
+        "line": 2780,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -352,
+        "immediate": 0
+      },
+      {
+        "B": 322571,
+        "line": 2746,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_A, 0xa42, 0xa61, x86_l_a61);",
+        "opcode": "0x79",
+        "dst": 0,
+        "src": 10,
+        "offset": -352,
+        "immediate": 0
+      },
+      {
+        "B": 321688,
+        "line": 16,
+        "text": "\treturn (__u8)((KPROG_X86_APPLY_WIDTH(base, width) >> bit) & 1U);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -352,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328545,
+    "location": "fp-360",
+    "states_visited": 317038,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 45418,
+        "line": 4458,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -360,
+        "immediate": 0
+      },
+      {
+        "B": 45476,
+        "line": 4467,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -360,
+        "immediate": 0
+      },
+      {
+        "B": 51188,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -360,
+        "immediate": 0
+      },
+      {
+        "B": 54797,
+        "line": 4104,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_E, 0xf5d, 0x1064, x86_l_1064);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -360,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 2341,
+    "possible_alias_or_call_B_first": [
+      548,
+      588,
+      614,
+      624,
+      1322,
+      1340,
+      1359,
+      1368
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 328137,
+        "line": 6135,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RCX, 0, X86_WIDTH_8), 0ULL);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -360,
+        "immediate": 0
+      },
+      {
+        "B": 328003,
+        "line": 6114,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RAX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RDX, 0, X86_WIDTH_16), 0ULL);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -360,
+        "immediate": 0
+      },
+      {
+        "B": 327870,
+        "line": 6093,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_RDX, 0), 0ULL);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -360,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328545,
+    "location": "fp-384",
+    "states_visited": 316038,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 20899,
+        "line": 6228,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_E, 0x16c2, 0x1873, x86_l_1873);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -384,
+        "immediate": 0
+      },
+      {
+        "B": 35252,
+        "line": 4998,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_E, 0x126a, 0x1286, x86_l_1286);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 9,
+        "offset": -384,
+        "immediate": 0
+      },
+      {
+        "B": 45257,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -384,
+        "immediate": 0
+      },
+      {
+        "B": 329784,
+        "line": 6415,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_E, 0x1789, 0x1873, x86_l_1873);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -384,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 2332,
+    "possible_alias_or_call_B_first": [
+      548,
+      588,
+      614,
+      624,
+      1322,
+      1340,
+      1359,
+      1368
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 327819,
+        "line": 0,
+        "text": "",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -384,
+        "immediate": 0
+      },
+      {
+        "B": 319926,
+        "line": 709,
+        "text": "\tX86_SIM_X86_JCC(X86_CC_E, 0x32e, 0xb3, x86_l_b3);",
+        "opcode": "0x61",
+        "dst": 5,
+        "src": 10,
+        "offset": -384,
+        "immediate": 0
+      },
+      {
+        "B": 52309,
+        "line": 5341,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_G, 0x13d4, 0x142d, x86_l_142d);",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -384,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328545,
+    "location": "fp-392",
+    "states_visited": 127144,
+    "first_direct_reads": [
+      {
+        "B": 6467,
+        "line": 337,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RDI, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 108670,
+        "line": 3678,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 108673,
+        "line": 3678,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 133648,
+        "line": 3551,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 133654,
+        "line": 3551,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 133656,
+        "line": 3551,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 144382,
+        "line": 8548,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 144385,
+        "line": 8548,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 171726,
+        "line": 8421,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 171733,
+        "line": 8421,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 171735,
+        "line": 8421,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      }
+    ],
+    "full_overwrites": [
+      {
+        "B": 4941,
+        "line": 16,
+        "text": "\treturn (__u8)((KPROG_X86_APPLY_WIDTH(base, width) >> bit) & 1U);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 5051,
+        "line": 580,
+        "text": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x292, 0x334, x86_l_334);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 5554,
+        "line": 595,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, 0, 30ULL);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 10533,
+        "line": 3911,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 11025,
+        "line": 3933,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 15498,
+        "line": 1089,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDI, X86_RBX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(16ULL))) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 20891,
+        "line": 6223,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 23052,
+        "line": 6607,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 24700,
+        "line": 6543,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 40723,
+        "line": 8732,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_PUSH, X86_REG_NONE, X86_R14, X86_WIDTH_64, 0, 0);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 3,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 43980,
+        "line": 2714,
+        "text": "\tX86_SIM_X86_CALL(x86_l_106e, 0xa26ULL);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 48251,
+        "line": 2463,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RDI, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 51290,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 54789,
+        "line": 4093,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 3,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 88840,
+        "line": 10505,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 329782,
+        "line": 6407,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 3,
+        "offset": -392,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 1047,
+    "possible_alias_or_call_B_first": [
+      548,
+      588,
+      614,
+      624,
+      1322,
+      1340,
+      1359,
+      1368
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 328497,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 328371,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 326931,
+        "line": 6007,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_R9, X86_WIDTH_16, X86_MEM_AUX(X86_R8, 0), 0ULL);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328545,
+    "location": "fp-408",
+    "states_visited": 34,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 328579,
+        "line": 5817,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R12);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -408,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 1,
+    "possible_alias_or_call_B_first": [
+      328569
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 328487,
+        "line": 5783,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -408,
+        "immediate": 0
+      },
+      {
+        "B": 328390,
+        "line": 5762,
+        "text": "\tif (X86_SIM_L_STACK_SP() == -184LL) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -408,
+        "immediate": 0
+      },
+      {
+        "B": 328384,
+        "line": 211,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R13, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+        "opcode": "0x79",
+        "dst": 9,
+        "src": 10,
+        "offset": -408,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328545,
+    "location": "fp-416",
+    "states_visited": 267294,
+    "first_direct_reads": [
+      {
+        "B": 12157,
+        "line": 1347,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RDX, X86_REG_NONE, X86_WIDTH_32, 0, 39ULL);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 15228,
+        "line": 211,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R13, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 34996,
+        "line": 4827,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 46690,
+        "line": 1097,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(4ULL))) {",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 108834,
+        "line": 3705,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 108840,
+        "line": 3705,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 109147,
+        "line": 3705,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 114240,
+        "line": 1072,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(4ULL))) {",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 133844,
+        "line": 3578,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 0,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 133850,
+        "line": 3578,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 134162,
+        "line": 3578,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 160333,
+        "line": 8575,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 160340,
+        "line": 8575,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 160342,
+        "line": 8575,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 195744,
+        "line": 8448,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 0,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 195750,
+        "line": 8448,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 195752,
+        "line": 8448,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 213049,
+        "line": 7456,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_AE, 0);",
+        "opcode": "0x79",
+        "dst": 0,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 213055,
+        "line": 7456,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_AE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 213057,
+        "line": 7456,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_AE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 247956,
+        "line": 7329,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_GE, 0);",
+        "opcode": "0x79",
+        "dst": 8,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 247964,
+        "line": 7329,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_GE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 247972,
+        "line": 7329,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_GE, 0);",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 262446,
+        "line": 10080,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_AE, 0);",
+        "opcode": "0x79",
+        "dst": 0,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 262452,
+        "line": 10080,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_AE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 262454,
+        "line": 10080,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_AE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 273540,
+        "line": 9,
+        "text": "\tasm volatile(\"call -1\" ::: \"r0\", \"r1\", \"r2\", \"r3\", \"r4\", \"r5\", \"memory\");",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 287084,
+        "line": 9953,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_GE, 0);",
+        "opcode": "0x79",
+        "dst": 8,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 287092,
+        "line": 9953,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_GE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 287100,
+        "line": 9953,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_GE, 0);",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 316600,
+        "line": 9,
+        "text": "\tasm volatile(\"call -1\" ::: \"r0\", \"r1\", \"r2\", \"r3\", \"r4\", \"r5\", \"memory\");",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 328971,
+        "line": 1047,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(4ULL))) {",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      }
+    ],
+    "full_overwrites": [
+      {
+        "B": 10535,
+        "line": 3911,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 11029,
+        "line": 3933,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 46372,
+        "line": 4692,
+        "text": "\tif (X86_SIM_L_STACK_SP() == -168LL) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 3,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 48930,
+        "line": 7662,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R14, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 49384,
+        "line": 7679,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 57551,
+        "line": 4342,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R14);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 59115,
+        "line": 337,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RDI, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 69856,
+        "line": 10285,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_R14, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 70407,
+        "line": 337,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RDI, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 95552,
+        "line": 1974,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 273545,
+        "line": 10826,
+        "text": "\tswitch (__x86_sim_ret_addr) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 330946,
+        "line": 6648,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -416,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 1937,
+    "possible_alias_or_call_B_first": [
+      548,
+      588,
+      614,
+      624,
+      1322,
+      1340,
+      1359,
+      1368
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 328512,
+        "line": 5797,
+        "text": "\tif (X86_SIM_L_STACK_SP() == -184LL) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 320863,
+        "line": 1143,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 5,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 320792,
+        "line": 1048,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328545,
+    "location": "fp-472",
+    "states_visited": 326256,
+    "first_direct_reads": [
+      {
+        "B": 52276,
+        "line": 5317,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R15, X86_RSI, X86_WIDTH_32, X86_ALU_SUB, 0);",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -472,
+        "immediate": 0
+      }
+    ],
+    "full_overwrites": [],
+    "possible_alias_or_call_B_count": 2508,
+    "possible_alias_or_call_B_first": [
+      548,
+      588,
+      614,
+      624,
+      1322,
+      1340,
+      1359,
+      1368
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 327818,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -472,
+        "immediate": 0
+      },
+      {
+        "B": 327813,
+        "line": 0,
+        "text": "",
+        "opcode": "0x79",
+        "dst": 0,
+        "src": 10,
+        "offset": -472,
+        "immediate": 0
+      },
+      {
+        "B": 52482,
+        "line": 5379,
+        "text": "\tbpf_for(__x86_copy_position_13eb, 0, __x86_copy_count_13eb >> 3) {",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -472,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328580,
+    "location": "fp-280",
+    "states_visited": 144,
+    "first_direct_reads": [
+      {
+        "B": 328952,
+        "line": 0,
+        "text": "",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -280,
+        "immediate": 0
+      }
+    ],
+    "full_overwrites": [],
+    "possible_alias_or_call_B_count": 12,
+    "possible_alias_or_call_B_first": [
+      328606,
+      328627,
+      328649,
+      328674,
+      328705,
+      328707,
+      328711,
+      328713
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 328490,
+        "line": 5783,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -280,
+        "immediate": 0
+      },
+      {
+        "B": 323972,
+        "line": 4502,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_R14, X86_R14, X86_WIDTH_64, 0, 0);",
+        "opcode": "0x79",
+        "dst": 8,
+        "src": 10,
+        "offset": -280,
+        "immediate": 0
+      },
+      {
+        "B": 323615,
+        "line": 4630,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_R14, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RDX, 0, X86_WIDTH_16), 0ULL);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -280,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328580,
+    "location": "fp-288",
+    "states_visited": 146,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 328954,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -288,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 12,
+    "possible_alias_or_call_B_first": [
+      328606,
+      328627,
+      328649,
+      328674,
+      328705,
+      328707,
+      328711,
+      328713
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 328224,
+        "line": 6139,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RAX, X86_WIDTH_8, X86_MEM_AUX(X86_RCX, 0), 0ULL);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -288,
+        "immediate": 0
+      },
+      {
+        "B": 328132,
+        "line": 6124,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_IMM, X86_R15, X86_REG_NONE, X86_WIDTH_8, 0, 1ULL);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -288,
+        "immediate": 0
+      },
+      {
+        "B": 327956,
+        "line": 6097,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RSI, X86_WIDTH_32, X86_MEM_AUX(X86_RDX, 0), 0ULL);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -288,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328580,
+    "location": "fp-304",
+    "states_visited": 94,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 328677,
+        "line": 5817,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBP);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 8,
+        "offset": -304,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 4,
+    "possible_alias_or_call_B_first": [
+      328606,
+      328627,
+      328649,
+      328674
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 327808,
+        "line": 5039,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R12, X86_REG_NONE, X86_WIDTH_32, 0, 4294967295ULL);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -304,
+        "immediate": 0
+      },
+      {
+        "B": 327795,
+        "line": 5039,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_R12, X86_REG_NONE, X86_WIDTH_32, 0, 4294967295ULL);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -304,
+        "immediate": 0
+      },
+      {
+        "B": 327301,
+        "line": 211,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R13, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -304,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328580,
+    "location": "fp-328",
+    "states_visited": 321498,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 35207,
+        "line": 4905,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_R15, X86_WIDTH_32, 0, 0);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 3,
+        "offset": -328,
+        "immediate": 0
+      },
+      {
+        "B": 35238,
+        "line": 4974,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_G, 0x1255, 0x1267, x86_l_1267);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 3,
+        "offset": -328,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 2440,
+    "possible_alias_or_call_B_first": [
+      548,
+      588,
+      614,
+      624,
+      1322,
+      1340,
+      1359,
+      1368
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 319954,
+        "line": 715,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RBP, X86_REG_NONE, X86_WIDTH_64, 0, 6ULL);",
+        "opcode": "0x61",
+        "dst": 9,
+        "src": 10,
+        "offset": -328,
+        "immediate": 0
+      },
+      {
+        "B": 145947,
+        "line": 10425,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R14);",
+        "opcode": "0x63",
+        "dst": 10,
+        "src": 5,
+        "offset": -328,
+        "immediate": 0
+      },
+      {
+        "B": 103660,
+        "line": 7801,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R14);",
+        "opcode": "0x63",
+        "dst": 10,
+        "src": 5,
+        "offset": -328,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328580,
+    "location": "fp-336",
+    "states_visited": 70,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 328652,
+        "line": 5823,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R15);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -336,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 3,
+    "possible_alias_or_call_B_first": [
+      328606,
+      328627,
+      328649
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 328130,
+        "line": 6121,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_ADD, 2ULL);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -336,
+        "immediate": 0
+      },
+      {
+        "B": 327993,
+        "line": 6103,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_IMM, X86_R15, X86_REG_NONE, X86_WIDTH_8, 0, 2ULL);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -336,
+        "immediate": 0
+      },
+      {
+        "B": 327779,
+        "line": 5520,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_NE, 0x146c, 0x1655, x86_l_1655);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -336,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328580,
+    "location": "fp-344",
+    "states_visited": 3678,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 95579,
+        "line": 1978,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R12);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 3,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 103742,
+        "line": 2591,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 146029,
+        "line": 1299,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 256025,
+        "line": 2423,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 273576,
+        "line": 2303,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 273634,
+        "line": 2455,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 299055,
+        "line": 2547,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 303818,
+        "line": 2359,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 314982,
+        "line": 1267,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 315056,
+        "line": 1203,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 320890,
+        "line": 1151,
+        "text": "\t\tstruct x86_sim_stack_value __x86_ret_value = X86_SIM_L_STACK_VALUES_READ(152ULL, X86_WIDTH_64);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 321721,
+        "line": 2174,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 322626,
+        "line": 2780,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 331207,
+        "line": 2495,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RCX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -344,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 46,
+    "possible_alias_or_call_B_first": [
+      95565,
+      256012,
+      273539,
+      273574,
+      299041,
+      303798,
+      303802,
+      314968
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 325895,
+        "line": 5269,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_NE, 0x137d, 0x15c6, x86_l_15c6);",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 324435,
+        "line": 5192,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_NE, 0x1327, 0x1586, x86_l_1586);",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -344,
+        "immediate": 0
+      },
+      {
+        "B": 322626,
+        "line": 2780,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -344,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328580,
+    "location": "fp-352",
+    "states_visited": 155,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 328963,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -352,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 12,
+    "possible_alias_or_call_B_first": [
+      328606,
+      328627,
+      328649,
+      328674,
+      328705,
+      328707,
+      328711,
+      328713
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 322624,
+        "line": 2780,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -352,
+        "immediate": 0
+      },
+      {
+        "B": 322571,
+        "line": 2746,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_A, 0xa42, 0xa61, x86_l_a61);",
+        "opcode": "0x79",
+        "dst": 0,
+        "src": 10,
+        "offset": -352,
+        "immediate": 0
+      },
+      {
+        "B": 321688,
+        "line": 16,
+        "text": "\treturn (__u8)((KPROG_X86_APPLY_WIDTH(base, width) >> bit) & 1U);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -352,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328580,
+    "location": "fp-360",
+    "states_visited": 317004,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 45418,
+        "line": 4458,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -360,
+        "immediate": 0
+      },
+      {
+        "B": 45476,
+        "line": 4467,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -360,
+        "immediate": 0
+      },
+      {
+        "B": 51188,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -360,
+        "immediate": 0
+      },
+      {
+        "B": 54797,
+        "line": 4104,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_E, 0xf5d, 0x1064, x86_l_1064);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -360,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 2341,
+    "possible_alias_or_call_B_first": [
+      548,
+      588,
+      614,
+      624,
+      1322,
+      1340,
+      1359,
+      1368
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 328137,
+        "line": 6135,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RCX, 0, X86_WIDTH_8), 0ULL);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -360,
+        "immediate": 0
+      },
+      {
+        "B": 328003,
+        "line": 6114,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RAX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RDX, 0, X86_WIDTH_16), 0ULL);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -360,
+        "immediate": 0
+      },
+      {
+        "B": 327870,
+        "line": 6093,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_RDX, 0), 0ULL);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -360,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328580,
+    "location": "fp-384",
+    "states_visited": 316004,
+    "first_direct_reads": [],
+    "full_overwrites": [
+      {
+        "B": 20899,
+        "line": 6228,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_E, 0x16c2, 0x1873, x86_l_1873);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -384,
+        "immediate": 0
+      },
+      {
+        "B": 35252,
+        "line": 4998,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_E, 0x126a, 0x1286, x86_l_1286);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 9,
+        "offset": -384,
+        "immediate": 0
+      },
+      {
+        "B": 45257,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -384,
+        "immediate": 0
+      },
+      {
+        "B": 329784,
+        "line": 6415,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_E, 0x1789, 0x1873, x86_l_1873);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -384,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 2332,
+    "possible_alias_or_call_B_first": [
+      548,
+      588,
+      614,
+      624,
+      1322,
+      1340,
+      1359,
+      1368
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 327819,
+        "line": 0,
+        "text": "",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -384,
+        "immediate": 0
+      },
+      {
+        "B": 319926,
+        "line": 709,
+        "text": "\tX86_SIM_X86_JCC(X86_CC_E, 0x32e, 0xb3, x86_l_b3);",
+        "opcode": "0x61",
+        "dst": 5,
+        "src": 10,
+        "offset": -384,
+        "immediate": 0
+      },
+      {
+        "B": 52309,
+        "line": 5341,
+        "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_G, 0x13d4, 0x142d, x86_l_142d);",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -384,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328580,
+    "location": "fp-392",
+    "states_visited": 127144,
+    "first_direct_reads": [
+      {
+        "B": 6467,
+        "line": 337,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RDI, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 108670,
+        "line": 3678,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 108673,
+        "line": 3678,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 133648,
+        "line": 3551,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 133654,
+        "line": 3551,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 133656,
+        "line": 3551,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 144382,
+        "line": 8548,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 144385,
+        "line": 8548,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 171726,
+        "line": 8421,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 171733,
+        "line": 8421,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 171735,
+        "line": 8421,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R8, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      }
+    ],
+    "full_overwrites": [
+      {
+        "B": 4941,
+        "line": 16,
+        "text": "\treturn (__u8)((KPROG_X86_APPLY_WIDTH(base, width) >> bit) & 1U);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 5051,
+        "line": 580,
+        "text": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x292, 0x334, x86_l_334);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 5554,
+        "line": 595,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, 0, 30ULL);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 10533,
+        "line": 3911,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 11025,
+        "line": 3933,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 15498,
+        "line": 1089,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDI, X86_RBX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(16ULL))) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 20891,
+        "line": 6223,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 23052,
+        "line": 6607,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 24700,
+        "line": 6543,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 40723,
+        "line": 8732,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_PUSH, X86_REG_NONE, X86_R14, X86_WIDTH_64, 0, 0);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 3,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 43980,
+        "line": 2714,
+        "text": "\tX86_SIM_X86_CALL(x86_l_106e, 0xa26ULL);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 48251,
+        "line": 2463,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RDI, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 51290,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 54789,
+        "line": 4093,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 3,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 88840,
+        "line": 10505,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 329782,
+        "line": 6407,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 3,
+        "offset": -392,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 1047,
+    "possible_alias_or_call_B_first": [
+      548,
+      588,
+      614,
+      624,
+      1322,
+      1340,
+      1359,
+      1368
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 328497,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 328371,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -392,
+        "immediate": 0
+      },
+      {
+        "B": 326931,
+        "line": 6007,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_R9, X86_WIDTH_16, X86_MEM_AUX(X86_R8, 0), 0ULL);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328580,
+    "location": "fp-408",
+    "states_visited": 298079,
+    "first_direct_reads": [
+      {
+        "B": 350,
+        "line": 220,
+        "text": "\tX86_SIM_X86_JCC(X86_CC_AE, 0x9e, 0x108, x86_l_108);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -408,
+        "immediate": 0
+      },
+      {
+        "B": 378,
+        "line": 232,
+        "text": "\tX86_SIM_X86_JCC(X86_CC_NE, 0xad, 0x346, x86_l_346);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -408,
+        "immediate": 0
+      },
+      {
+        "B": 5096,
+        "line": 365,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RSI, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 144ULL);",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -408,
+        "immediate": 0
+      },
+      {
+        "B": 19907,
+        "line": 6147,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_PUSH, X86_REG_NONE, X86_RBP, X86_WIDTH_64, 0, 0);",
+        "opcode": "0x79",
+        "dst": 6,
+        "src": 10,
+        "offset": -408,
+        "immediate": 0
+      },
+      {
+        "B": 33951,
+        "line": 4812,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_PUSH, X86_REG_NONE, X86_R14, X86_WIDTH_64, 0, 0);",
+        "opcode": "0x79",
+        "dst": 6,
+        "src": 10,
+        "offset": -408,
+        "immediate": 0
+      },
+      {
+        "B": 95637,
+        "line": 1980,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R15);",
+        "opcode": "0x79",
+        "dst": 0,
+        "src": 10,
+        "offset": -408,
+        "immediate": 0
+      },
+      {
+        "B": 328590,
+        "line": 5811,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R13);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -408,
+        "immediate": 0
+      }
+    ],
+    "full_overwrites": [],
+    "possible_alias_or_call_B_count": 2100,
+    "possible_alias_or_call_B_first": [
+      548,
+      588,
+      614,
+      624,
+      1322,
+      1340,
+      1359,
+      1368
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 328579,
+        "line": 5817,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R12);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -408,
+        "immediate": 0
+      },
+      {
+        "B": 328487,
+        "line": 5783,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -408,
+        "immediate": 0
+      },
+      {
+        "B": 328390,
+        "line": 5762,
+        "text": "\tif (X86_SIM_L_STACK_SP() == -184LL) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -408,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328580,
+    "location": "fp-416",
+    "states_visited": 267260,
+    "first_direct_reads": [
+      {
+        "B": 12157,
+        "line": 1347,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, X86_RDX, X86_REG_NONE, X86_WIDTH_32, 0, 39ULL);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 15228,
+        "line": 211,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R13, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 34996,
+        "line": 4827,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_RSP, X86_REG_NONE, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 46690,
+        "line": 1097,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(4ULL))) {",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 108834,
+        "line": 3705,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 108840,
+        "line": 3705,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 109147,
+        "line": 3705,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 114240,
+        "line": 1072,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(4ULL))) {",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 133844,
+        "line": 3578,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 0,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 133850,
+        "line": 3578,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 134162,
+        "line": 3578,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 160333,
+        "line": 8575,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 160340,
+        "line": 8575,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 160342,
+        "line": 8575,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_BE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 195744,
+        "line": 8448,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 0,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 195750,
+        "line": 8448,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 195752,
+        "line": 8448,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_LE, 0);",
+        "opcode": "0x79",
+        "dst": 3,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 213049,
+        "line": 7456,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_AE, 0);",
+        "opcode": "0x79",
+        "dst": 0,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 213055,
+        "line": 7456,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_AE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 213057,
+        "line": 7456,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_AE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 247956,
+        "line": 7329,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_GE, 0);",
+        "opcode": "0x79",
+        "dst": 8,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 247964,
+        "line": 7329,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_GE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 247972,
+        "line": 7329,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_GE, 0);",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 262446,
+        "line": 10080,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_AE, 0);",
+        "opcode": "0x79",
+        "dst": 0,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 262452,
+        "line": 10080,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_AE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 262454,
+        "line": 10080,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_AE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 273540,
+        "line": 9,
+        "text": "\tasm volatile(\"call -1\" ::: \"r0\", \"r1\", \"r2\", \"r3\", \"r4\", \"r5\", \"memory\");",
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 287084,
+        "line": 9953,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_GE, 0);",
+        "opcode": "0x79",
+        "dst": 8,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 287092,
+        "line": 9953,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_GE, 0);",
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 287100,
+        "line": 9953,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_SETCC, X86_R9, X86_REG_NONE, X86_WIDTH_8, X86_CC_GE, 0);",
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 316600,
+        "line": 9,
+        "text": "\tasm volatile(\"call -1\" ::: \"r0\", \"r1\", \"r2\", \"r3\", \"r4\", \"r5\", \"memory\");",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 328971,
+        "line": 1047,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(4ULL))) {",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      }
+    ],
+    "full_overwrites": [
+      {
+        "B": 10535,
+        "line": 3911,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R14, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 11029,
+        "line": 3933,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 46372,
+        "line": 4692,
+        "text": "\tif (X86_SIM_L_STACK_SP() == -168LL) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 3,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 48930,
+        "line": 7662,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_R14, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_16), 0ULL);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 49384,
+        "line": 7679,
+        "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 57551,
+        "line": 4342,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R14);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 59115,
+        "line": 337,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RDI, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 69856,
+        "line": 10285,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_R14, X86_WIDTH_8, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 2,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 70407,
+        "line": 337,
+        "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RDI, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 1,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 95552,
+        "line": 1974,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 273545,
+        "line": 10826,
+        "text": "\tswitch (__x86_sim_ret_addr) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 330946,
+        "line": 6648,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 7,
+        "offset": -416,
+        "immediate": 0
+      }
+    ],
+    "possible_alias_or_call_B_count": 1936,
+    "possible_alias_or_call_B_first": [
+      548,
+      588,
+      614,
+      624,
+      1322,
+      1340,
+      1359,
+      1368
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 328512,
+        "line": 5797,
+        "text": "\tif (X86_SIM_L_STACK_SP() == -184LL) {",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 4,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 320863,
+        "line": 1143,
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 5,
+        "offset": -416,
+        "immediate": 0
+      },
+      {
+        "B": 320792,
+        "line": 1048,
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -416,
+        "immediate": 0
+      }
+    ]
+  },
+  {
+    "start_B": 328580,
+    "location": "fp-472",
+    "states_visited": 326256,
+    "first_direct_reads": [
+      {
+        "B": 52276,
+        "line": 5317,
+        "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_R15, X86_RSI, X86_WIDTH_32, X86_ALU_SUB, 0);",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -472,
+        "immediate": 0
+      }
+    ],
+    "full_overwrites": [],
+    "possible_alias_or_call_B_count": 2508,
+    "possible_alias_or_call_B_first": [
+      548,
+      588,
+      614,
+      624,
+      1322,
+      1340,
+      1359,
+      1368
+    ],
+    "direct_access_scope": "Direct fp-relative reads and byte-covering writes only. Non-fp loads and calls are possible aliases; no native deadness is inferred from a direct-only result.",
+    "preceding_static_accesses": [
+      {
+        "B": 327818,
+        "line": 0,
+        "text": "",
+        "opcode": "0x7b",
+        "dst": 10,
+        "src": 0,
+        "offset": -472,
+        "immediate": 0
+      },
+      {
+        "B": 327813,
+        "line": 0,
+        "text": "",
+        "opcode": "0x79",
+        "dst": 0,
+        "src": 10,
+        "offset": -472,
+        "immediate": 0
+      },
+      {
+        "B": 52482,
+        "line": 5379,
+        "text": "\tbpf_for(__x86_copy_position_13eb, 0, __x86_copy_count_13eb >> 3) {",
+        "opcode": "0x79",
+        "dst": 5,
+        "src": 10,
+        "offset": -472,
+        "immediate": 0
+      }
+    ]
+  }
+]
