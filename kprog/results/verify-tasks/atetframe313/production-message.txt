@@ -1,0 +1,5 @@
+Derive native remaining length from its count and unchanged bound
+
+Follow kprog/docs/design.md: 特化忠实解释器; lowering 忠实, 当且仅当目标程序在 packet、ctx、map_value 和 stack 指针上的语义, 一对一地映射到 verifier 已经在检查的 eBPF 指针类型操作上. This representation precedes stock checking; post-check transformation remains LTO.
+
+Restore the saved atetframe311 dependency chain from 72d95f1365. Match the single-entry paired count/remaining induction and derive remaining=N-k at the decrement and its comparison reads. Preserve full-width modular arithmetic, native exits and NZCV. Reject alternate entries into the initializer or the paired update, bound/counter redefinitions and writeback. Compose the substitution with existing inner comparison regions without adding a length bound or an exit.

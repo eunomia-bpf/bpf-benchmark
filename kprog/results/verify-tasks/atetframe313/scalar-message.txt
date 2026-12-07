@@ -1,0 +1,3 @@
+Require scalar reaching definitions for difference induction
+
+Follow kprog/docs/design.md: 特化忠实解释器. The bound must reach the initializer through word definitions, with its scalar tag preserved, before remaining is refreshed at a comparison. Reject undefined entries, full-width pointer definitions and unknown call clobbers. Native map lookup preserves the bound only in the callee-saved register set. The named native sites keep the same derived arithmetic.

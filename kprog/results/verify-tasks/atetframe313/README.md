@@ -1,0 +1,22 @@
+# Native substring difference induction
+
+Production commits in the task worktree, pending verification and landing:
+
+- 80d914576c — Derive native remaining length from its count and unchanged bound. Restores the saved atetframe311 dependency chain and adds the difference-induction matcher and tests (33 files, 4,840 insertions/336 deletions including inherited dependencies).
+- f336733bb3 — Require scalar reaching definitions for difference induction (2 files, 49 insertions/10 deletions).
+
+The matcher recognizes the native initial k=0 and remaining=N definitions, the paired increment/decrement, and the existing equality exit against N. It replaces the remaining update with N-k and refreshes that value at its comparison reads, composing with existing inner comparison lowering. It preserves the full-width arithmetic, native exits and NZCV. It requires scalar word reaching definitions of N and rejects external entries into the paired updates, bound/counter redefinitions, writeback and unmodeled call clobbers. This follows kprog/docs/design.md's faithful interpreter specialization. No native bound, runtime check, or refusal is added.
+
+The restored arm64 suite passed 127 tests. After adding the scalar-reaching-definition condition, the three affected induction tests passed. The final condition matches primary-loop native P0x1b20 and P0x1b34 in the retained proof. The prior condition also matched P0x1bf8/P0x1c14; those secondary-loop sites stay on their original lowering when the scalar condition is not established. Targeted tests cover unsigned modular boundaries, comparison flags, alternate entries, aliases and clobbers.
+
+Only post-JJoagQ is submitted for generation, CPUs 8-19, one process under the 6 GiB generation limit. Source changed while the first compile was running; gen.py's source-identity check will retry against f336733bb333ff283adcf765992f19b95bbd905c before generate.rc is written. The intermediate attempt gets no load. The completion driver compares the final B against the 51466d1844 B using bsame.py, computes rounded frames, leaves a chain above 512 bytes unloaded, and claims only a different B. Claim retained/busy stops; reserved permits its first stock-checker load in a 16 GiB Spark guest, outside the generation memory limit. The driver captures input/image/source/verification identities and indexes the collected verdict before analysis. It then runs map-source.py and analyze-log.py to record processed count, jumps, the endpoint and twelve most-resumed branch pairs from that same log. It adds no diagnostic load.
+
+At this receipt, generation and the dependent comparison/load are pending. There is no new verdict or landed production change. B at 51466d1844 keeps its refusal: 3,400,277 processed, 65,537 jumps, B54705/P0x1b3c, frame 416 bytes.
+
+Named-cohort counts (accepted/requests), before -> after: BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tetragon 0/1 -> 0/1; Tracee 0/0 -> 0/0. The new candidate is pending; application totals remain with the census.
+
+Background generation PID 1459306; completion PID 1461082. Raw output: /workspaces/kprog-raw/atetframe313/. Expected finish: about 2026-12-07T11:35:00Z, subject to compilation and relay completion. Worktree /var/tmp/kprog-worktrees/kprog-atetframe313 expires at 2026-12-07T14:10:12.619252+00:00. Relay request atetframe313-1 is submitted by the driver only after a different/reserved B. Pod address is read at submission; server port 38513.
+
+Exact next step: read finish-status.json, generate.rc, candidate-bsame.txt, candidate-frame.json, claim.rc and load-results.json under the raw directory. A completed load's indexed verdict remains recorded even if later analysis fails; finish only that analysis, never reload. Read instruction-evidence.json and map-source.py.log/analyze-log.py.log for the endpoint and resumption counts. On a named acceptance (including retained acceptance), land with bash /workspaces/.agent-state/kprog-lanes/coordinator/wt.sh land atetframe313 before TTL and commit the final receipt naming the landed commit and counts. On refusal/same retained refusal, save/drop with wt.sh drop atetframe313 and commit the measured instruction evidence. On busy, record the reservation owner without a load; on error, complete only the missing phase under the existing claim. Keep every earlier verdict attributed to its B and source commit.
+
+Only background completion remains. This session ends under the no-wait rule; the pending verification result is the landing blocker.
