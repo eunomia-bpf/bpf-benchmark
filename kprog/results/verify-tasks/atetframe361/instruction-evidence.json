@@ -1,0 +1,55 @@
+{
+  "request": "post-BZEDvA",
+  "production_commit": "77f7336f63db4a6dea22aed38988223d9b75e0c7",
+  "source_commit": "77f7336f63db4a6dea22aed38988223d9b75e0c7",
+  "status": "refused",
+  "processed": 16777217,
+  "first_refusal": {
+    "B": 89571,
+    "opcode": 183,
+    "registers": 3,
+    "offset": 0,
+    "immediate": 1,
+    "source": {
+      "B": 89044,
+      "file": "/var/tmp/kprog-tmp/atetframe359/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-92528f977fb9015c17a4b875f85c9d128547b02ab6e8e020a24e83c76bfc1b91-f2zt6qyl/generated/trusted_arm64.bpf.c",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X25, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+      "line": 19124,
+      "column": 2
+    },
+    "P": "0x1974"
+  },
+  "direct_frame": 416,
+  "rounded_call_chain": 416,
+  "log": "/workspaces/kprog-raw/atetframe359/results/atetframe359-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz",
+  "predecessor": {
+    "source_commit": "0a6b92a808781935cac4ca749f3f079494408a46",
+    "processed": 16777217,
+    "first_refusal": {
+      "B": 83381,
+      "opcode": 95,
+      "registers": 67,
+      "offset": 0,
+      "immediate": 0,
+      "source": {
+        "B": 83274,
+        "file": "/var/tmp/kprog-tmp/atetframe349/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-a322b1eb781ddd42f9676c4dccec4027b9f1036e6a204277a322a60efb8ca4bf-z6ca73lg/generated/trusted_arm64.bpf.c",
+        "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+        "line": 19189,
+        "column": 2
+      },
+      "P": "0x196c"
+    },
+    "direct_frame": 488,
+    "rounded_call_chain": 512
+  },
+  "verification_tool_commit": "a8a175f07dfddceb184ddb70209e77c37ac75ac2",
+  "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+  "this_task": {
+    "generations": 0,
+    "claims": 0,
+    "verdict_loads": 0,
+    "diagnostic_requests": 1,
+    "indexed_verdict_unchanged": true
+  }
+}
