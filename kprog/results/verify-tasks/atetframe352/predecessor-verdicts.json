@@ -1,0 +1,68 @@
+[
+  {
+    "task": "atetframe348",
+    "evidence": {
+      "request": "post-JJoagQ",
+      "source_commit": "4fdf9fc498f1a9b461cc7e4d1e3f67548471d573",
+      "verify_commit": "a8a175f07dfddceb184ddb70209e77c37ac75ac2",
+      "verdict": "refused",
+      "processed": 23362,
+      "jumps": null,
+      "first_endpoint": {
+        "B": 56994,
+        "P": null,
+        "nearest_generated_P": "0x150c",
+        "source_line_matches": false,
+        "line": 1526
+      },
+      "message": "math between map_value pointer and register with unbounded min value is not allowed",
+      "logged_resumptions": 0,
+      "top_resumed": [],
+      "scope": "Existing first-load log; resumption counts are logged events, not peak pending depth."
+    },
+    "frame": {
+      "kprobe/trusted": {
+        "instructions": 62671,
+        "direct_fp_depth": 368
+      }
+    },
+    "bsame": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "claim_exit": 1,
+    "B": "/workspaces/kprog-raw/atetframe348/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "verdict_log": "/workspaces/kprog-raw/atetframe348/results/atetframe348-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+    "verify_commit": "a8a175f07dfddceb184ddb70209e77c37ac75ac2"
+  },
+  {
+    "task": "atetframe350",
+    "evidence": {
+      "request": "post-JJoagQ",
+      "source_commit": "8a2ee35673a7b56c1337fbb1bb629add66feea7c",
+      "verify_commit": "a8a175f07dfddceb184ddb70209e77c37ac75ac2",
+      "verdict": "refused",
+      "processed": 16777217,
+      "jumps": null,
+      "first_endpoint": {
+        "B": 17576,
+        "P": "0x1918",
+        "nearest_generated_P": "0x1918",
+        "source_line_matches": true,
+        "line": 19205
+      },
+      "message": "BPF program is too large. Processed 16777217 insn",
+      "logged_resumptions": 0,
+      "top_resumed": [],
+      "scope": "Existing first-load log; resumption counts are logged events, not peak pending depth."
+    },
+    "frame": {
+      "kprobe/trusted": {
+        "instructions": 63452,
+        "direct_fp_depth": 368
+      }
+    },
+    "bsame": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "claim_exit": 1,
+    "B": "/workspaces/kprog-raw/atetframe350/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.o",
+    "verdict_log": "/workspaces/kprog-raw/atetframe350/results/atetframe350-001/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ.log.gz",
+    "verify_commit": "a8a175f07dfddceb184ddb70209e77c37ac75ac2"
+  }
+]

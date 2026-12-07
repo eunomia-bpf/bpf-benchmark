@@ -1,0 +1,14 @@
+{
+  "status": "capture submitted",
+  "request": "post-JJoagQ",
+  "source_commit": "8a2ee35673a7b56c1337fbb1bb629add66feea7c",
+  "verify_commit": "a8a175f07dfddceb184ddb70209e77c37ac75ac2",
+  "workspace_server_pid": 1809448,
+  "spark_worker_pid": null,
+  "relay_request": "/workspaces/.agent-state/kprog-lanes/coordinator/spark-relay/req/atetframe352-1.sh",
+  "relay_response": "/workspaces/.agent-state/kprog-lanes/coordinator/spark-relay/res/atetframe352-1.out",
+  "expected_archive": "/workspaces/kprog-raw/atetframe352/atetframe352-diagnostic-result.tar.gz",
+  "expected_finish": "After relay delivery: approximately 2\u201310 minutes; delivery acknowledgment pending.",
+  "worktree350": "saved and dropped at 2026-12-07T17:09:13Z",
+  "next": "Read relay response and archive once; run python3 /workspaces/kprog-raw/atetframe352/analyze.py. Inspect the three heaviest loop heads and their differing printed values; restore candidate 8a2ee35673 in an atetframe352 worktree and change lowering of the heaviest-head value while preserving native semantics and NZCV; generate only post-JJoagQ, compare with bsame, claim and load a changed B once if rounded frame <=512 B; land only on a gain."
+}
