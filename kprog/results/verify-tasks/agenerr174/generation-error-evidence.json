@@ -1,0 +1,11 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "b2e44aa532e65fb05432303bc8ae11750d17558b",
+  "status": "generation-error",
+  "stage": "llc-18 object assembly",
+  "diagnostic": "invalid operand for instruction: r7 0 16385",
+  "cause": "Unescaped %= in extended assembly expands to a unique integer instead of the BPF remainder assignment operator.",
+  "correction": "Escape the literal percent as %%=; source-proved interval and native subtraction remain unchanged.",
+  "previous_log": "/workspaces/kprog-raw/agenerr173/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/generation.log",
+  "previous_checker_verdict": "336c922b4a refused at processing limit; no new checker load in agenerr173"
+}
