@@ -1,0 +1,5 @@
+Select the residual projection for repeated native source origins
+
+Design basis: kprog/docs/design.md pipeline step 2 specializes the faithful interpreter while preserving native operations and standard static types. Match the final projected block of the measured residual native store when expansion repeats the same debug origin; preserve extraction, memory effects and helper prototypes.
+
+Evidence: aframe314/origin-inspection.json and current-origin-matches.json identify three repeated projections. The earlier block-name selection used the final projection. The first projection retains a 128-byte aggregate capture with 696/48-byte frames, compared with 472/16 bytes at 44205744ae. The repeated-origin fixture passes with renamed blocks, a shallow debug chain and absent origins.
