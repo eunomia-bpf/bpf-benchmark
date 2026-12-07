@@ -1,0 +1,12 @@
+[
+  "21a4:\t40 f6 c5 04                                     \ttest   bpl,0x4",
+  "21a8:\t75 34                                           \tjne    21de <sys_exit_submit+0x21de>",
+  "21aa:\t40 f6 c5 02                                     \ttest   bpl,0x2",
+  "21ae:\t75 3f                                           \tjne    21ef <sys_exit_submit+0x21ef>",
+  "21b0:\t40 f6 c5 01                                     \ttest   bpl,0x1",
+  "21b4:\t75 4c                                           \tjne    2202 <sys_exit_submit+0x2202>",
+  "21b6:\te9 90 00 00 00                                  \tjmp    224b <sys_exit_submit+0x224b>",
+  "21bb:\t89 ee                                           \tmov    esi,ebp",
+  "21bd:\t48 89 da                                        \tmov    rdx,rbx",
+  "21c0:\te8 00 00 00 00                                  \tcall   21c5 <sys_exit_submit+0x21c5>"
+]

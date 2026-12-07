@@ -1,0 +1,97 @@
+{
+  "facts": {
+    "0xf65": {
+      "counter": "X86_RCX",
+      "count": "X86_R15",
+      "count_range": [
+        8,
+        110
+      ],
+      "maximum": 102,
+      "mask": 120,
+      "temp": "X86_RAX",
+      "value": "X86_RDX",
+      "source": "X86_RBP",
+      "dest": "X86_RDI",
+      "after": 3965
+    },
+    "0x169e": {
+      "counter": "X86_RCX",
+      "count": "X86_RBP",
+      "count_range": [
+        8,
+        110
+      ],
+      "maximum": 102,
+      "mask": 120,
+      "temp": "X86_RAX",
+      "value": "X86_RDX",
+      "source": "X86_RBX",
+      "dest": "X86_RDI",
+      "after": 5812
+    },
+    "0x195a": {
+      "counter": "X86_RCX",
+      "count": "X86_RBP",
+      "count_range": [
+        8,
+        110
+      ],
+      "maximum": 102,
+      "mask": 120,
+      "temp": "X86_RAX",
+      "value": "X86_RDX",
+      "source": "X86_RBX",
+      "dest": "X86_RDI",
+      "after": 6512
+    },
+    "0x1c16": {
+      "counter": "X86_RCX",
+      "count": "X86_RBP",
+      "count_range": [
+        8,
+        110
+      ],
+      "maximum": 102,
+      "mask": 120,
+      "temp": "X86_RAX",
+      "value": "X86_RDX",
+      "source": "X86_RBX",
+      "dest": "X86_RDI",
+      "after": 7212
+    },
+    "0x1ed2": {
+      "counter": "X86_RCX",
+      "count": "X86_RBP",
+      "count_range": [
+        8,
+        110
+      ],
+      "maximum": 102,
+      "mask": 120,
+      "temp": "X86_RAX",
+      "value": "X86_RDX",
+      "source": "X86_RBX",
+      "dest": "X86_RDI",
+      "after": 7912
+    },
+    "0x218e": {
+      "counter": "X86_RCX",
+      "count": "X86_RBP",
+      "count_range": [
+        8,
+        110
+      ],
+      "maximum": 102,
+      "mask": 120,
+      "temp": "X86_RAX",
+      "value": "X86_RDX",
+      "source": "X86_RBX",
+      "dest": "X86_RDI",
+      "after": 8612
+    }
+  },
+  "induction_identities": 715,
+  "negative_cases": 7,
+  "native_semantics": "head c=0 or old c+8 with old c+16<=count; head c<=count-8<=102"
+}
