@@ -1,0 +1,60 @@
+{
+  "request": "post-JJoagQ",
+  "candidate_commit": "51a41c96680154621bfdb3315afcdcc492a1e713",
+  "verify_commit": "a8a175f07dfddceb184ddb70209e77c37ac75ac2",
+  "verdict": "refused",
+  "processed": 15027,
+  "jumps": null,
+  "missing_fields": [
+    "jump count absent from first-load log"
+  ],
+  "direct_frame": 440,
+  "rounded_frame": 448,
+  "instructions": 49789,
+  "locations": [
+    {
+      "B": 33641,
+      "P": "0x1894",
+      "source_line": 18522,
+      "source_line_matches": true,
+      "operation": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X20, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 64ULL);"
+    },
+    {
+      "B": 39014,
+      "P": "0xa2c",
+      "source_line": 8079,
+      "source_line_matches": true,
+      "operation": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X19, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);"
+    },
+    {
+      "B": 39020,
+      "P": "0x4d0",
+      "source_line": 4221,
+      "source_line_matches": true,
+      "operation": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X19, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 4ULL);"
+    }
+  ],
+  "checker_excerpt": [
+    "33637: (b7) r1 = 0                    ; R1=0",
+    "33638: (16) if w3 == 0xa goto pc+1    ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))",
+    "33639: (bf) r1 = r2                   ; R1=scalar(id=172) R2=scalar(id=172)",
+    "33640: (16) if w3 == 0x4 goto pc+1    ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))",
+    "33641: (7b) *(u64 *)(r10 -200) = r1   ; R1=scalar(id=172) R10=fp0 fp-200=scalar(id=172)",
+    "39014: (79) r2 = *(u64 *)(r10 -200)   ; R2=scalar(id=190) R10=fp0 fp-200=scalar(id=190)",
+    "39015: (bf) r1 = r2                   ; R1=scalar(id=190) R2=scalar(id=190)",
+    "39016: (b7) r3 = 0                    ; R3=0",
+    "39017: (79) r5 = *(u64 *)(r10 -296)   ; R5=0 R10=fp0 fp-296=0",
+    "39018: (7a) *(u64 *)(r10 -296) = 0    ; R10=fp0 fp-296=0",
+    "39019: (15) if r1 == 0x0 goto pc+400          ; R1=scalar(id=190,umin=1) R2=scalar(id=190,umin=1) fp-200=scalar(id=190,umin=1)",
+    "39020: (61) r1 = *(u32 *)(r2 +4)"
+  ],
+  "previous": {
+    "commit": "18e757ef0679c4c1aa4c01cd739f8353c45403fc",
+    "B": 63522,
+    "P": "0x1b30",
+    "processed": 16519241,
+    "jumps": 65537
+  },
+  "observation": "At P0x1894 the lowered LDP stores a scalar in fp-200. At B39014 it is restored into R2; the native P0x4d0 load then uses that scalar as its memory base. No pointer-provenance repair is assumed.",
+  "next_step": "Trace native X19 stack slot and tag/payload stores before P0x1894; preserve its proved static pointer provenance through LDP and the P0xa2c restore. Generate only post-JJoagQ, compare against the retained 51a41c9668 B, and load only a different eligible B under a fresh claim."
+}
