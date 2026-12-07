@@ -30,6 +30,18 @@
       "name": "assignment",
       "before": "theorem assignment (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory after : CC.Mem) (cells : CC.Block)\n    (first : le.get X86_program_profile_bpf._t'294 = some (.Vptr cells 0))\n    (current : le.get X86_program_profile_bpf._t'296 = some (.Vlong 0))\n    (eight : le.get X86_program_profile_bpf.___x86_l_pp_step = some (.Vlong (8#64)))\n    (stored : CC.Mem.store CC.Mptr memory cells 64 (.Vlong X86ProducerPushRspStore.nextRsp) = some after) :\n    InternalRun ge 3\n      (.State handler X86ProducerPushRspSource.store (.Kseq (.Ssequence X86ProducerPushRspSource.stackLoop X86ProducerPushRspSource.stackTail) k) e le memory)\n      (.State handler X86ProducerPushRspSource.stackLoop (.Kseq X86ProducerPushRspSource.stackTail k) e le after)",
       "after": "theorem assignment (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory after : CC.Mem) (cells : CC.Block)\n    (first : le.get X86_program_profile_bpf._t'326 = some (.Vptr cells 0))\n    (current : le.get X86_program_profile_bpf._t'328 = some (.Vlong 0))\n    (eight : le.get X86_program_profile_bpf.___x86_l_pp_step = some (.Vlong (8#64)))\n    (stored : CC.Mem.store CC.Mptr memory cells 64 (.Vlong X86ProducerPushRspStore.nextRsp) = some after) :\n    InternalRun ge 3\n      (.State handler X86ProducerPushRspSource.store (.Kseq (.Ssequence X86ProducerPushRspSource.stackLoop X86ProducerPushRspSource.stackTail) k) e le memory)\n      (.State handler X86ProducerPushRspSource.stackLoop (.Kseq X86ProducerPushRspSource.stackTail k) e le after)"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackSource.lean",
+      "name": "reads_source",
+      "before": "theorem reads_source : first = .Sset X86_program_profile_bpf._t'292 X86ProducerPushRspSource.headerRead \u2227\n    second = .Sset X86_program_profile_bpf._t'293 (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'292) \u2227\n    indexSet = .Sset X86_program_profile_bpf.___x86_sv_index indexExpression",
+      "after": "theorem reads_source : first = .Sset X86_program_profile_bpf._t'324 X86ProducerPushRspSource.headerRead \u2227\n    second = .Sset X86_program_profile_bpf._t'325 (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'324) \u2227\n    indexSet = .Sset X86_program_profile_bpf.___x86_sv_index indexExpression"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackSetup.lean",
+      "name": "index_value",
+      "before": "theorem index_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)\n    (current : le.get X86_program_profile_bpf._t'293 = some (.Vlong X86ProducerPushRspStore.nextRsp)) :\n    CC.doEvalExpr ge e le memory indexExpression = some (.Vlong (40#64))",
+      "after": "theorem index_value (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)\n    (current : le.get X86_program_profile_bpf._t'325 = some (.Vlong X86ProducerPushRspStore.nextRsp)) :\n    CC.doEvalExpr ge e le memory indexExpression = some (.Vlong (40#64))"
     }
   ],
   "definition_changes": [
@@ -71,6 +83,20 @@
         "_t'294": "_t'326",
         "_t'295": "_t'327",
         "_t'296": "_t'328"
+      }
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackSource.lean",
+      "replacements": {
+        "_t'292": "_t'324",
+        "_t'293": "_t'325"
+      }
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushStackSetup.lean",
+      "replacements": {
+        "_t'292": "_t'324",
+        "_t'293": "_t'325"
       }
     }
   ],

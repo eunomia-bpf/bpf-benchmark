@@ -57,8 +57,8 @@ theorem body_source : body = .Ssequence (.Sloop prepare .Sbreak) storage := rfl
 theorem prepare_source : prepare = .Ssequence (.Ssequence first (.Ssequence second indexSet))
     (.Ssequence (.Ssequence widthCall widthSave) stages) := rfl
 
-theorem reads_source : first = .Sset X86_program_profile_bpf._t'292 X86ProducerPushRspSource.headerRead ∧
-    second = .Sset X86_program_profile_bpf._t'293 (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'292) ∧
+theorem reads_source : first = .Sset X86_program_profile_bpf._t'324 X86ProducerPushRspSource.headerRead ∧
+    second = .Sset X86_program_profile_bpf._t'325 (X86ProducerPushRspAddress.pointer X86_program_profile_bpf._t'324) ∧
     indexSet = .Sset X86_program_profile_bpf.___x86_sv_index indexExpression := ⟨rfl,rfl,rfl⟩
 
 theorem width_source : widthCall = .Scall (some X86_program_profile_bpf._t'11)
