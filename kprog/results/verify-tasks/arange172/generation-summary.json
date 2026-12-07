@@ -1,0 +1,696 @@
+{
+  "task": "arange172",
+  "source": {
+    "source_commit": "13e8576cdb",
+    "verify_commit": "a8a175f07dfddceb184ddb70209e77c37ac75ac2",
+    "started_utc": "2026-12-07T17:07:03Z",
+    "worktree": "/var/tmp/kprog-worktrees/kprog-arange171"
+  },
+  "generation_rc": "1",
+  "generation_log": "/workspaces/kprog-raw/arange171/generation.log",
+  "aggregate_results_tsv": "absent; individual gen.json records retained",
+  "requests": [
+    {
+      "request": "post-3JT6pR",
+      "application": "tetragon",
+      "status": "error",
+      "source_commit": "13e8576cdb5e82db9434204e8564a265c22452a1",
+      "source_content": "6b5251557f43f3482c3dd24c009b52c42f1565e92c4d296c86bd6554f7b26dad",
+      "generation_seconds": 5552.575,
+      "peak_process_rss_kib": 6247884,
+      "peak_process_virtual_kib": 6291424,
+      "peak_tree_rss_kib": 6269296,
+      "generation_deadline_reached": false,
+      "backend_record": "/workspaces/kprog-raw/arange171/clang/1818080.json",
+      "backend_seconds": 2346.5748841479945,
+      "backend_peak_rss_kib": 4703492,
+      "backend_returncode": 0,
+      "final_region_stages": [
+        {
+          "command": [
+            "llvm-link-18",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/partition-main.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-0.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-1.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-2.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-3.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-4.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-5.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-6.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-7.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-8.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-9.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-10.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-11.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-12.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-13.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-14.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-15.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-16.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-17.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-18.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-19.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-20.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-21.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-22.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/region-23.opt.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/linked.bc"
+          ],
+          "returncode": 0,
+          "max_rss_kib": 2613816,
+          "seconds": 29.158
+        },
+        {
+          "command": [
+            "opt-18",
+            "-enable-newgvn",
+            "-time-passes",
+            "-passes=function(simplifycfg),default<O2>",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/linked.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/optimized-regions.bc"
+          ],
+          "returncode": 0,
+          "max_rss_kib": 2362124,
+          "seconds": 419.526
+        },
+        {
+          "command": [
+            "opt-18",
+            "-force-remove-attribute=__kprog_frontend_0:noinline",
+            "-force-attribute=__kprog_frontend_0:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_1:noinline",
+            "-force-attribute=__kprog_frontend_1:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_10:noinline",
+            "-force-attribute=__kprog_frontend_10:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_11:noinline",
+            "-force-attribute=__kprog_frontend_11:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_12:noinline",
+            "-force-attribute=__kprog_frontend_12:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_13:noinline",
+            "-force-attribute=__kprog_frontend_13:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_14:noinline",
+            "-force-attribute=__kprog_frontend_14:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_15:noinline",
+            "-force-attribute=__kprog_frontend_15:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_16:noinline",
+            "-force-attribute=__kprog_frontend_16:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_17:noinline",
+            "-force-attribute=__kprog_frontend_17:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_18:noinline",
+            "-force-attribute=__kprog_frontend_18:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_19:noinline",
+            "-force-attribute=__kprog_frontend_19:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_2:noinline",
+            "-force-attribute=__kprog_frontend_2:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_20:noinline",
+            "-force-attribute=__kprog_frontend_20:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_21:noinline",
+            "-force-attribute=__kprog_frontend_21:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_22:noinline",
+            "-force-attribute=__kprog_frontend_22:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_23:noinline",
+            "-force-attribute=__kprog_frontend_23:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_3:noinline",
+            "-force-attribute=__kprog_frontend_3:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_4:noinline",
+            "-force-attribute=__kprog_frontend_4:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_5:noinline",
+            "-force-attribute=__kprog_frontend_5:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_6:noinline",
+            "-force-attribute=__kprog_frontend_6:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_7:noinline",
+            "-force-attribute=__kprog_frontend_7:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_8:noinline",
+            "-force-attribute=__kprog_frontend_8:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_9:noinline",
+            "-force-attribute=__kprog_frontend_9:alwaysinline",
+            "-internalize-public-api-file=/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/public-api.txt",
+            "-passes=forceattrs,internalize,always-inline,function(sroa,simplifycfg),globaldce",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/optimized-regions.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange171/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-147cb113a28d3d311b9d1f2b80b4a4ab192e4456bc7837f2939c66a81693d0cf-elm1yew9/generated/frontend-regions/combined.bc"
+          ],
+          "returncode": 0,
+          "max_rss_kib": 2675968,
+          "seconds": 44.345
+        }
+      ],
+      "last_entry_ir_log": "/workspaces/kprog-raw/arange171/profiles/post-3JT6pR/1817750.log",
+      "last_entry_ir_events": [
+        {
+          "event": "8.999007 Running pass: SROAPass on trusted_arm64_arm64_sim_xdp (1792596 instructions)",
+          "instructions": 1792596,
+          "pass": "SROAPass"
+        },
+        {
+          "event": "9.333073 Running pass: SimplifyCFGPass on trusted_arm64_arm64_sim_xdp (1792596 instructions)",
+          "instructions": 1792596,
+          "pass": "SimplifyCFGPass"
+        }
+      ],
+      "maximum_observed_entry_ir_instructions": 2006146,
+      "failure_trace": "Traceback (most recent call last):\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/trusted_service.py\", line 425, in cached_post\n    adapter(arch).specialize(native, entry, context, generated, linker)\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/arm64/trusted_specializer.py\", line 113, in specialize\n    layout = shape_program(clang, source, frontend, obj, run, arch='arm64',\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/verifier_shaping.py\", line 3178, in shape_program\n    return frame_allocation(clang, source, lowered, obj, run, arch=arch,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/verifier_shaping.py\", line 3146, in frame_allocation\n    packed, packing = automatic(shaped, changes)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/verifier_shaping.py\", line 1916, in automatic\n    document, web_layout = pack_frame_webs(document)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nMemoryError",
+      "before_mir_retained": false,
+      "final_entry_frame": null,
+      "final_helper_frame": null,
+      "rounded_chain": null,
+      "frame_note": "Final bytecode and frame layout were not emitted.",
+      "comparison": "not run: final bytecode absent",
+      "claim": "not run",
+      "load": "not run",
+      "verifier_verdict": null
+    },
+    {
+      "request": "post-7d0EC6",
+      "application": "tetragon",
+      "status": "error",
+      "source_commit": "13e8576cdb5e82db9434204e8564a265c22452a1",
+      "source_content": "a37366621171ec996b1b09194fd5bbb8bb7d82672fdd8f0208cc4740ccc447dc",
+      "generation_seconds": 5589.376,
+      "peak_process_rss_kib": 6242312,
+      "peak_process_virtual_kib": 6291400,
+      "peak_tree_rss_kib": 6261132,
+      "generation_deadline_reached": false,
+      "backend_record": "/workspaces/kprog-raw/arange171/clang/1818192.json",
+      "backend_seconds": 2370.8934228090075,
+      "backend_peak_rss_kib": 4702592,
+      "backend_returncode": 0,
+      "final_region_stages": [
+        {
+          "command": [
+            "llvm-link-18",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/partition-main.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-0.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-1.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-2.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-3.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-4.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-5.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-6.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-7.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-8.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-9.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-10.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-11.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-12.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-13.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-14.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-15.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-16.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-17.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-18.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-19.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-20.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-21.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-22.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/region-23.opt.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/linked.bc"
+          ],
+          "returncode": 0,
+          "max_rss_kib": 2614524,
+          "seconds": 27.211
+        },
+        {
+          "command": [
+            "opt-18",
+            "-enable-newgvn",
+            "-time-passes",
+            "-passes=function(simplifycfg),default<O2>",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/linked.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/optimized-regions.bc"
+          ],
+          "returncode": 0,
+          "max_rss_kib": 2360404,
+          "seconds": 429.523
+        },
+        {
+          "command": [
+            "opt-18",
+            "-force-remove-attribute=__kprog_frontend_0:noinline",
+            "-force-attribute=__kprog_frontend_0:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_1:noinline",
+            "-force-attribute=__kprog_frontend_1:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_10:noinline",
+            "-force-attribute=__kprog_frontend_10:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_11:noinline",
+            "-force-attribute=__kprog_frontend_11:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_12:noinline",
+            "-force-attribute=__kprog_frontend_12:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_13:noinline",
+            "-force-attribute=__kprog_frontend_13:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_14:noinline",
+            "-force-attribute=__kprog_frontend_14:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_15:noinline",
+            "-force-attribute=__kprog_frontend_15:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_16:noinline",
+            "-force-attribute=__kprog_frontend_16:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_17:noinline",
+            "-force-attribute=__kprog_frontend_17:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_18:noinline",
+            "-force-attribute=__kprog_frontend_18:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_19:noinline",
+            "-force-attribute=__kprog_frontend_19:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_2:noinline",
+            "-force-attribute=__kprog_frontend_2:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_20:noinline",
+            "-force-attribute=__kprog_frontend_20:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_21:noinline",
+            "-force-attribute=__kprog_frontend_21:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_22:noinline",
+            "-force-attribute=__kprog_frontend_22:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_23:noinline",
+            "-force-attribute=__kprog_frontend_23:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_3:noinline",
+            "-force-attribute=__kprog_frontend_3:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_4:noinline",
+            "-force-attribute=__kprog_frontend_4:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_5:noinline",
+            "-force-attribute=__kprog_frontend_5:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_6:noinline",
+            "-force-attribute=__kprog_frontend_6:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_7:noinline",
+            "-force-attribute=__kprog_frontend_7:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_8:noinline",
+            "-force-attribute=__kprog_frontend_8:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_9:noinline",
+            "-force-attribute=__kprog_frontend_9:alwaysinline",
+            "-internalize-public-api-file=/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/public-api.txt",
+            "-passes=forceattrs,internalize,always-inline,function(sroa,simplifycfg),globaldce",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/optimized-regions.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange171/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-72b0e8a6d85e2b800c2e970411ad8f8b08e151d8a704da488531cdcce32498d7-yuyf0vih/generated/frontend-regions/combined.bc"
+          ],
+          "returncode": 0,
+          "max_rss_kib": 2676500,
+          "seconds": 48.143
+        }
+      ],
+      "last_entry_ir_log": "/workspaces/kprog-raw/arange171/profiles/post-7d0EC6/1817799.log",
+      "last_entry_ir_events": [
+        {
+          "event": "9.641114 Running pass: SROAPass on trusted_arm64_arm64_sim_xdp (1792596 instructions)",
+          "instructions": 1792596,
+          "pass": "SROAPass"
+        },
+        {
+          "event": "9.995262 Running pass: SimplifyCFGPass on trusted_arm64_arm64_sim_xdp (1792596 instructions)",
+          "instructions": 1792596,
+          "pass": "SimplifyCFGPass"
+        }
+      ],
+      "maximum_observed_entry_ir_instructions": 2006146,
+      "failure_trace": "Traceback (most recent call last):\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/trusted_service.py\", line 425, in cached_post\n    adapter(arch).specialize(native, entry, context, generated, linker)\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/arm64/trusted_specializer.py\", line 113, in specialize\n    layout = shape_program(clang, source, frontend, obj, run, arch='arm64',\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/verifier_shaping.py\", line 3178, in shape_program\n    return frame_allocation(clang, source, lowered, obj, run, arch=arch,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/verifier_shaping.py\", line 3146, in frame_allocation\n    packed, packing = automatic(shaped, changes)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/verifier_shaping.py\", line 1916, in automatic\n    document, web_layout = pack_frame_webs(document)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nMemoryError",
+      "before_mir_retained": false,
+      "final_entry_frame": null,
+      "final_helper_frame": null,
+      "rounded_chain": null,
+      "frame_note": "Final bytecode and frame layout were not emitted.",
+      "comparison": "not run: final bytecode absent",
+      "claim": "not run",
+      "load": "not run",
+      "verifier_verdict": null
+    },
+    {
+      "request": "post-fSeJSO",
+      "application": "tetragon",
+      "status": "error",
+      "source_commit": "13e8576cdb5e82db9434204e8564a265c22452a1",
+      "source_content": "4559ac6b7c7fa7d1f0a76c4ffaaca3478bbd59703074aada727a1f468ba87f2b",
+      "generation_seconds": 2876.909,
+      "peak_process_rss_kib": 6258664,
+      "peak_process_virtual_kib": 6291392,
+      "peak_tree_rss_kib": 6177540,
+      "generation_deadline_reached": false,
+      "backend_record": "/workspaces/kprog-raw/arange171/clang/1813614.json",
+      "backend_seconds": 566.4272561649996,
+      "backend_peak_rss_kib": 2508088,
+      "backend_returncode": 0,
+      "final_region_stages": [
+        {
+          "command": [
+            "llvm-link-18",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/partition-main.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-0.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-1.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-2.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-3.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-4.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-5.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-6.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-7.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-8.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-9.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-10.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-11.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-12.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-13.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-14.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-15.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-16.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-17.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/region-18.opt.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/linked.bc"
+          ],
+          "returncode": 0,
+          "max_rss_kib": 1637332,
+          "seconds": 15.588
+        },
+        {
+          "command": [
+            "opt-18",
+            "-enable-newgvn",
+            "-time-passes",
+            "-passes=function(simplifycfg),default<O2>",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/linked.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/optimized-regions.bc"
+          ],
+          "returncode": 0,
+          "max_rss_kib": 1510128,
+          "seconds": 165.894
+        },
+        {
+          "command": [
+            "opt-18",
+            "-force-remove-attribute=__kprog_frontend_0:noinline",
+            "-force-attribute=__kprog_frontend_0:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_1:noinline",
+            "-force-attribute=__kprog_frontend_1:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_10:noinline",
+            "-force-attribute=__kprog_frontend_10:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_11:noinline",
+            "-force-attribute=__kprog_frontend_11:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_12:noinline",
+            "-force-attribute=__kprog_frontend_12:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_13:noinline",
+            "-force-attribute=__kprog_frontend_13:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_14:noinline",
+            "-force-attribute=__kprog_frontend_14:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_15:noinline",
+            "-force-attribute=__kprog_frontend_15:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_16:noinline",
+            "-force-attribute=__kprog_frontend_16:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_17:noinline",
+            "-force-attribute=__kprog_frontend_17:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_18:noinline",
+            "-force-attribute=__kprog_frontend_18:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_2:noinline",
+            "-force-attribute=__kprog_frontend_2:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_3:noinline",
+            "-force-attribute=__kprog_frontend_3:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_4:noinline",
+            "-force-attribute=__kprog_frontend_4:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_5:noinline",
+            "-force-attribute=__kprog_frontend_5:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_6:noinline",
+            "-force-attribute=__kprog_frontend_6:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_7:noinline",
+            "-force-attribute=__kprog_frontend_7:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_8:noinline",
+            "-force-attribute=__kprog_frontend_8:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_9:noinline",
+            "-force-attribute=__kprog_frontend_9:alwaysinline",
+            "-internalize-public-api-file=/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/public-api.txt",
+            "-passes=forceattrs,internalize,always-inline,function(sroa,simplifycfg),globaldce",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/optimized-regions.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated/frontend-regions/combined.bc"
+          ],
+          "returncode": 0,
+          "max_rss_kib": 1513028,
+          "seconds": 26.476
+        }
+      ],
+      "last_entry_ir_log": "/workspaces/kprog-raw/arange171/profiles/post-fSeJSO/1813257.log",
+      "last_entry_ir_events": [
+        {
+          "event": "5.006072 Running pass: SROAPass on trusted_arm64_arm64_sim_xdp (966854 instructions)",
+          "instructions": 966854,
+          "pass": "SROAPass"
+        },
+        {
+          "event": "5.187032 Running pass: SimplifyCFGPass on trusted_arm64_arm64_sim_xdp (966854 instructions)",
+          "instructions": 966854,
+          "pass": "SimplifyCFGPass"
+        }
+      ],
+      "maximum_observed_entry_ir_instructions": 1078161,
+      "failure_trace": "FileExistsError: [Errno 17] File exists: '/var/tmp/kprog-tmp/arange171/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-j8p5vct8/generated'",
+      "before_mir_retained": false,
+      "final_entry_frame": null,
+      "final_helper_frame": null,
+      "rounded_chain": null,
+      "frame_note": "Final bytecode and frame layout were not emitted.",
+      "comparison": "not run: final bytecode absent",
+      "claim": "not run",
+      "load": "not run",
+      "verifier_verdict": null
+    },
+    {
+      "request": "post-pzCbRM",
+      "application": "tetragon",
+      "status": "error",
+      "source_commit": "13e8576cdb5e82db9434204e8564a265c22452a1",
+      "source_content": "4559ac6b7c7fa7d1f0a76c4ffaaca3478bbd59703074aada727a1f468ba87f2b",
+      "generation_seconds": 2675.274,
+      "peak_process_rss_kib": 6256508,
+      "peak_process_virtual_kib": 6291356,
+      "peak_tree_rss_kib": 6158212,
+      "generation_deadline_reached": false,
+      "backend_record": "/workspaces/kprog-raw/arange171/clang/1861361.json",
+      "backend_seconds": 628.0953743899881,
+      "backend_peak_rss_kib": 2508328,
+      "backend_returncode": 0,
+      "final_region_stages": [
+        {
+          "command": [
+            "llvm-link-18",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/partition-main.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-0.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-1.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-2.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-3.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-4.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-5.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-6.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-7.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-8.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-9.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-10.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-11.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-12.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-13.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-14.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-15.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-16.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-17.opt.bc",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/region-18.opt.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/linked.bc"
+          ],
+          "returncode": 0,
+          "max_rss_kib": 1608588,
+          "seconds": 18.848
+        },
+        {
+          "command": [
+            "opt-18",
+            "-enable-newgvn",
+            "-time-passes",
+            "-passes=function(simplifycfg),default<O2>",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/linked.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/optimized-regions.bc"
+          ],
+          "returncode": 0,
+          "max_rss_kib": 1530268,
+          "seconds": 205.802
+        },
+        {
+          "command": [
+            "opt-18",
+            "-force-remove-attribute=__kprog_frontend_0:noinline",
+            "-force-attribute=__kprog_frontend_0:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_1:noinline",
+            "-force-attribute=__kprog_frontend_1:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_10:noinline",
+            "-force-attribute=__kprog_frontend_10:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_11:noinline",
+            "-force-attribute=__kprog_frontend_11:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_12:noinline",
+            "-force-attribute=__kprog_frontend_12:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_13:noinline",
+            "-force-attribute=__kprog_frontend_13:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_14:noinline",
+            "-force-attribute=__kprog_frontend_14:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_15:noinline",
+            "-force-attribute=__kprog_frontend_15:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_16:noinline",
+            "-force-attribute=__kprog_frontend_16:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_17:noinline",
+            "-force-attribute=__kprog_frontend_17:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_18:noinline",
+            "-force-attribute=__kprog_frontend_18:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_2:noinline",
+            "-force-attribute=__kprog_frontend_2:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_3:noinline",
+            "-force-attribute=__kprog_frontend_3:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_4:noinline",
+            "-force-attribute=__kprog_frontend_4:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_5:noinline",
+            "-force-attribute=__kprog_frontend_5:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_6:noinline",
+            "-force-attribute=__kprog_frontend_6:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_7:noinline",
+            "-force-attribute=__kprog_frontend_7:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_8:noinline",
+            "-force-attribute=__kprog_frontend_8:alwaysinline",
+            "-force-remove-attribute=__kprog_frontend_9:noinline",
+            "-force-attribute=__kprog_frontend_9:alwaysinline",
+            "-internalize-public-api-file=/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/public-api.txt",
+            "-passes=forceattrs,internalize,always-inline,function(sroa,simplifycfg),globaldce",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/optimized-regions.bc",
+            "-o",
+            "/var/tmp/kprog-tmp/arange171/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-a5d90e0d32d47845dd1b78103cee198da91f6c567b98d53b63c6acf90198a4d4-ujni4a3v/generated/frontend-regions/combined.bc"
+          ],
+          "returncode": 0,
+          "max_rss_kib": 1513220,
+          "seconds": 28.9
+        }
+      ],
+      "last_entry_ir_log": "/workspaces/kprog-raw/arange171/profiles/post-pzCbRM/1861133.log",
+      "last_entry_ir_events": [
+        {
+          "event": "5.124434 Running pass: SROAPass on trusted_arm64_arm64_sim_xdp (966854 instructions)",
+          "instructions": 966854,
+          "pass": "SROAPass"
+        },
+        {
+          "event": "5.321315 Running pass: SimplifyCFGPass on trusted_arm64_arm64_sim_xdp (966854 instructions)",
+          "instructions": 966854,
+          "pass": "SimplifyCFGPass"
+        }
+      ],
+      "maximum_observed_entry_ir_instructions": 1078161,
+      "failure_trace": "Traceback (most recent call last):\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/trusted_service.py\", line 425, in cached_post\n    adapter(arch).specialize(native, entry, context, generated, linker)\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/arm64/trusted_specializer.py\", line 113, in specialize\n    layout = shape_program(clang, source, frontend, obj, run, arch='arm64',\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/verifier_shaping.py\", line 3178, in shape_program\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/verifier_shaping.py\", line 3146, in frame_allocation\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/verifier_shaping.py\", line 1916, in automatic\n  File \"/var/tmp/kprog-worktrees/kprog-arange171/kprog/frame_webs.py\", line 196, in pack_frame_webs\n    value = uses[n] | (live & ~kills[n])\n                       ~~~~~^~~~~~~~~~~\nMemoryError",
+      "before_mir_retained": false,
+      "final_entry_frame": null,
+      "final_helper_frame": null,
+      "rounded_chain": null,
+      "frame_note": "Final bytecode and frame layout were not emitted.",
+      "comparison": "not run: final bytecode absent",
+      "claim": "not run",
+      "load": "not run",
+      "verifier_verdict": null
+    }
+  ],
+  "failure_source": {
+    "path": "kprog/frame_webs.py",
+    "commit": "13e8576cdb",
+    "sha256": "ce56ddad55c8b0a5a949565c1d2e6c77af52cc0f892170c5cbd45a12db8fc4a2",
+    "lines": [
+      {
+        "line": 179,
+        "text": "            seq.append((w, st, mask))"
+      },
+      {
+        "line": 180,
+        "text": "            if st:"
+      },
+      {
+        "line": 181,
+        "text": "                written |= mask"
+      },
+      {
+        "line": 182,
+        "text": "            else:"
+      },
+      {
+        "line": 183,
+        "text": "                used |= mask & ~written"
+      },
+      {
+        "line": 184,
+        "text": "        effects[n], uses[n], kills[n] = seq, used, written"
+      },
+      {
+        "line": 185,
+        "text": "    before = dict.fromkeys(blocks, 0)"
+      },
+      {
+        "line": 186,
+        "text": "    after = dict(before)"
+      },
+      {
+        "line": 187,
+        "text": "    queue = deque(blocks)"
+      },
+      {
+        "line": 188,
+        "text": "    queued = set(queue)"
+      },
+      {
+        "line": 189,
+        "text": "    while queue:"
+      },
+      {
+        "line": 190,
+        "text": "        n = queue.popleft()"
+      },
+      {
+        "line": 191,
+        "text": "        queued.remove(n)"
+      },
+      {
+        "line": 192,
+        "text": "        live = 0"
+      },
+      {
+        "line": 193,
+        "text": "        for target in blocks[n]['successors']:"
+      },
+      {
+        "line": 194,
+        "text": "            live |= before[target]"
+      },
+      {
+        "line": 195,
+        "text": "        after[n] = live"
+      },
+      {
+        "line": 196,
+        "text": "        value = uses[n] | (live & ~kills[n])"
+      },
+      {
+        "line": 197,
+        "text": "        if value != before[n]:"
+      },
+      {
+        "line": 198,
+        "text": "            before[n] = value"
+      },
+      {
+        "line": 199,
+        "text": "            for p in parents[n] - queued:"
+      },
+      {
+        "line": 200,
+        "text": "                queue.append(p)"
+      },
+      {
+        "line": 201,
+        "text": "                queued.add(p)"
+      },
+      {
+        "line": 202,
+        "text": "    # Project byte liveness to the placement web. Every write interferes with"
+      }
+    ],
+    "measurement": "post-pzCbRM failed at line 196 computing byte liveness; post-3JT6pR and post-7d0EC6 report pack_frame_webs without an inner line; post-fSeJSO reports FileExistsError in generation error recovery."
+  }
+}
