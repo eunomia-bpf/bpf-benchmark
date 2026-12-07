@@ -27,11 +27,13 @@ private structure Gates where
   sbbBody : CC.Stmt
   adcTest : CC.Expr
   adcBody : CC.Stmt
+  flagStage : CC.Stmt
 
 private noncomputable def gates : Gates :=
   match pieces.dispatch with
-  | .Sifthenelse a b (.Sifthenelse c d _) => ⟨a, b, c, d⟩
-  | _ => ⟨.Econst_int (0#32) CC.tint, .Sskip, .Econst_int (0#32) CC.tint, .Sskip⟩
+  | .Sifthenelse a b (.Sifthenelse c d (.Ssequence _ flagStage)) =>
+      ⟨a, b, c, d, flagStage⟩
+  | _ => ⟨.Econst_int (0#32) CC.tint, .Sskip, .Econst_int (0#32) CC.tint, .Sskip, .Sskip⟩
 
 private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := do
   let term ← Lean.Elab.Term.elabTerm source none
@@ -43,7 +45,7 @@ private noncomputable def sbbBody : CC.Stmt := by run_tac cachePart (← `(gates
 private noncomputable def adcTest : CC.Expr := by run_tac cachePart (← `(gates.adcTest))
 private noncomputable def adcBody : CC.Stmt := by run_tac cachePart (← `(gates.adcBody))
 
-noncomputable def flags : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_117
+noncomputable def flags : CC.Stmt := by run_tac cachePart (← `(gates.flagStage))
 
 private noncomputable def adcGate : CC.Stmt :=
   .Sifthenelse adcTest adcBody

@@ -1,0 +1,42 @@
+{
+  "check": {
+    "stage": "check",
+    "pid": 1711861,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "2bb49035d47bc61381e7c01f0cdbcaca2063723c",
+    "started": "2026-12-07T15:33:40.456767+00:00",
+    "exit_code": 2,
+    "finished": "2026-12-07T15:33:52.559601+00:00"
+  },
+  "first_failure": {
+    "file": "kprog/formal/KProgFormal/ClightRefinement/X86ShiftLeftRoute.lean",
+    "line": 59,
+    "column": 0,
+    "log_line": 16427,
+    "message": "error: KProgFormal/ClightRefinement/X86ShiftLeftRoute.lean:59:0: Not a definitional equality: the left-hand side"
+  },
+  "all_error_locations": [
+    "error: KProgFormal/ClightRefinement/X86ShiftLeftRoute.lean:59:0: Not a definitional equality: the left-hand side",
+    "error: KProgFormal/ClightRefinement/X86ShiftLeftRoute.lean:60:93: Type mismatch"
+  ],
+  "correction": "Extract the flag continuation structurally from the actual SBB/ADC dispatch using the existing cached route extraction.",
+  "theorem_names_before": [
+    "body_source",
+    "select_arithmetic",
+    "select",
+    "to_flags",
+    "returns"
+  ],
+  "theorem_names_after": [
+    "body_source",
+    "select_arithmetic",
+    "select",
+    "to_flags",
+    "returns"
+  ],
+  "theorem_names_preserved": true,
+  "site_module_built": true
+}
