@@ -1,0 +1,46 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "4b9ee7cc88696987bd7ad1ba846ef7a135f0c22f",
+  "first_refusal": {
+    "B": 61084,
+    "source": {
+      "B": 61083,
+      "file": "/var/tmp/kprog-tmp/xframe176/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-4a0d240510248e533577e68d661eddfeee77baefc37da81eaf5f23e9a5eee95d-ufshd14f/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ANDN_MEM, X86_RCX, X86_RCX, X86_WIDTH_64, (X86_MEM_AUX_FULL(X86_RDX, 0, X86_WIDTH_64) | X86_REG_AUX_SRC_SHIFT(X86_R14)), 618475290624ULL);",
+      "line": 646
+    },
+    "processed": 74621,
+    "frame": 448,
+    "rounded_chain": 448,
+    "P": "0x2d8"
+  },
+  "interval_reload": {
+    "B": 61057,
+    "source": {
+      "B": 61051,
+      "file": "/var/tmp/kprog-tmp/xframe176/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-4a0d240510248e533577e68d661eddfeee77baefc37da81eaf5f23e9a5eee95d-ufshd14f/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ANDN_MEM, X86_RCX, X86_RCX, X86_WIDTH_64, (X86_MEM_AUX_FULL(X86_RDX, 0, X86_WIDTH_64) | X86_REG_AUX_SRC_SHIFT(X86_R14)), 618475290624ULL);",
+      "line": 646
+    },
+    "offset": -352,
+    "P": "0x2d8",
+    "width": 32
+  },
+  "previous_refusal": {
+    "B": 61083,
+    "P": "0x2d8",
+    "processed": 74539,
+    "frame": 448
+  },
+  "checker_fact": "fp-352=0000mmmm; full-width reload produces scalar()",
+  "cause": {
+    "spill_reload": 61057,
+    "width": 32,
+    "reload_interval": "0..0xffffffff",
+    "displacement": 144,
+    "address_interval": "144..0x10000008f",
+    "map_value_size": 25632,
+    "instruction": "u64 load",
+    "planned_storage": "retain whole scalar stores and reloads for no-wrap displacement operands"
+  }
+}
