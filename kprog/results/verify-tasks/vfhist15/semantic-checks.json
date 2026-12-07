@@ -1,0 +1,48 @@
+{
+  "transformation": "direct private word cells become full-width private cells",
+  "premises": [
+    "Every access to the private cell is a direct nonvolatile word load or store at offset zero.",
+    "Every reaching store source is a nonnegative byte constant, a copy of one, or a zero-extending word load with recursively checked stores.",
+    "All writes and reads of a selected cell are widened together before byte-interference placement."
+  ],
+  "semantics": [
+    "The full physical source register equals the original truncated word value.",
+    "Every initialized load reads the same scalar value before and after widening.",
+    "Distinct constants are stored on their original control-flow paths.",
+    "The eight-byte accesses participate in frame interference placement."
+  ],
+  "checks": [
+    {
+      "case": "mixed path tags",
+      "widened": 1
+    },
+    {
+      "case": "full register constants",
+      "widened": 1
+    },
+    {
+      "case": "high word",
+      "widened": 0
+    },
+    {
+      "case": "clobbered",
+      "widened": 0
+    },
+    {
+      "case": "address taken",
+      "widened": 0
+    },
+    {
+      "case": "volatile",
+      "widened": 0
+    },
+    {
+      "case": "partial load",
+      "widened": 0
+    },
+    {
+      "case": "loop",
+      "widened": 1
+    }
+  ]
+}
