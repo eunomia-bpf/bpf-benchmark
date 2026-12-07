@@ -1,0 +1,29 @@
+{
+  "object": "/workspaces/kprog-raw/aframe293/generated/arm64_qemu_corpus_19700101_000002_713901-post-5VMIVk/trusted_arm64.bpf.o",
+  "method": "negative R10 memory references and immediate R10-derived frame addresses; direct calls; 32-byte rounding",
+  "functions": [
+    {
+      "name": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+      "section": 2,
+      "start": 0,
+      "size": 11296,
+      "frame": 664,
+      "calls": [],
+      "rounded_frame": 672,
+      "rounded_chain": 672
+    },
+    {
+      "name": "trusted_arm64_arm64_sim_xdp",
+      "section": 4,
+      "start": 0,
+      "size": 26790768,
+      "frame": 3880,
+      "calls": [
+        "trusted_arm64_arm64_sim_xdp.native_region.capture.capture"
+      ],
+      "rounded_frame": 3904,
+      "rounded_chain": 4576
+    }
+  ],
+  "max_rounded_chain": 4576
+}

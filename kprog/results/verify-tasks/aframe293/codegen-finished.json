@@ -1,0 +1,21 @@
+{
+  "command": [
+    "llc-18",
+    "-O2",
+    "-march=bpf",
+    "-mcpu=v4",
+    "-regalloc=basic",
+    "-bpf-stack-size=4096",
+    "-print-before=prologepilog",
+    "-filter-print-funcs=trusted_arm64_arm64_sim_xdp",
+    "-filetype=obj",
+    "/var/tmp/kprog-tmp/aframe291/final.bc",
+    "-o",
+    "/var/tmp/kprog-tmp/aframe291/post-5VMIVk.bpf.o"
+  ],
+  "returncode": 0,
+  "seconds": 308.02659108900116,
+  "maxrss_kib": 5929012,
+  "object_exists": true,
+  "object_bytes": 72209256
+}
