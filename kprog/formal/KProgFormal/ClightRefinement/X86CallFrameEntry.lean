@@ -23,8 +23,8 @@ noncomputable def initialTemps (binding : CC.Val) : CC.TempEnv :=
   (CC.createUndefTemps handler.fn_temps).set X86_program_profile_bpf.___x86_bind binding
 
 noncomputable def temps (le : CC.TempEnv) (cells : CC.Block) (base : CC.Integers.Ptrofs) (sp : BitVec 64) : CC.TempEnv :=
-  ((le.set X86_program_profile_bpf._t'19 (.Vptr cells base)).set
-    X86_program_profile_bpf._t'20 (.Vlong sp)).set X86_program_profile_bpf.___x86_sv_sp (.Vlong sp)
+  ((le.set X86_program_profile_bpf._t'12 (.Vptr cells base)).set
+    X86_program_profile_bpf._t'13 (.Vlong sp)).set X86_program_profile_bpf.___x86_sv_sp (.Vlong sp)
 
 private theorem declarations : CC.listNorepet (CC.varNames handler.fn_vars) ∧
     CC.listNorepet (CC.varNames handler.fn_params) ∧
@@ -133,7 +133,7 @@ theorem from_site (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   exact invoked.trans (call ge layout (.Kcall none caller e le k) memory binding cells base sp header stackPointer)
 
 /-- The final real slot backedge/exit, original caller transition and helper
-entry/read prefix compose in21 transitions, with the exact saved caller state. -/
+entry/read prefix compose in23 transitions, with the exact saved caller state. -/
 theorem from_last (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (caller : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)
     (binding cells helper : CC.Block) (base : CC.Integers.Ptrofs) (sp : BitVec 64)
@@ -146,8 +146,9 @@ theorem from_last (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (header : CC.Mem.load CC.Mptr memory binding 0 = some (.Vptr cells base))
     (stackPointer : CC.Mem.load CC.Mptr memory cells
       (CC.Integers.Ptrofs.unsigned (CC.Integers.Ptrofs.add base (64#64))) = some (.Vlong sp)) :
-    InternalRun ge 21
-      (.State caller .Sskip (X86RegisterWriteRspReleaseLoop.loopContinuation k) e le memory)
+    InternalRun ge 23
+      (.State caller .Sskip (X86RegisterWriteRspReleaseLoop.loopContinuation
+        (X86RegisterWriteRspReleaseLoop.wrapperContinuation k)) e le memory)
       (.State handler afterSp
         (continuation (.Kcall none caller e
           (le.set X86_program_profile_bpf.___x86_release_i__5 (.Vint (48#32))) k)) CC.emptyEnv
