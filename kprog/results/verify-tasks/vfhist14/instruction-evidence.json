@@ -1,0 +1,139 @@
+{
+  "request": "x86_kvm_corpus_20261201_143829_608812-post-x5cCW4",
+  "commit": "36c3756a89ce57b24cb4f71c925563323c1d949d",
+  "verdict": "refused",
+  "first_instruction": 7773,
+  "processed": 586,
+  "checker_stack": "512+0",
+  "selected_frames": [
+    512,
+    16
+  ],
+  "verifier_instructions": {
+    "46": [
+      "46: (7b) *(u64 *)(r10 -432) = r3      ; R3=scalar(id=1) R10=fp0 fp-432=scalar(id=1)"
+    ],
+    "878": [
+      "878: (63) *(u32 *)(r10 -132) = r6     ; R6=6 R10=fp0 fp-136=mmmmmmmm"
+    ],
+    "7766": [
+      "7766: (61) r6 = *(u32 *)(r10 -132)    ; R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-136=mmmmmmmm"
+    ],
+    "7768": [
+      "7768: (54) w2 &= 255                  ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+    ],
+    "7770": [
+      "7770: (56) if w2 != 0x4 goto pc+3     ; R2=4"
+    ],
+    "7772": [
+      "7772: (79) r1 = *(u64 *)(r10 -432)    ; R1=scalar(id=32) R10=fp0 fp-432=scalar(id=32)"
+    ],
+    "7773": [
+      "7773: (0f) r0 += r1"
+    ]
+  },
+  "bytecode_source_mapping": {
+    "46": {
+      "instruction": "46:\t7b 3a 50 fe 00 00 00 00\t*(u64 *)(r10 - 0x1b0) = r3",
+      "source": "/var/tmp/kprog-tmp/vfhist13/round2/generated/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/cache/.build-a8bac2ffea49e0bf21a960435aa855c2fbc90223ad8e9e5eef3649fcdef46630-1mdslccf/generated/trusted_x86.bpf.c:415"
+    },
+    "878": {
+      "instruction": "878:\t63 6a 7c ff 00 00 00 00\t*(u32 *)(r10 - 0x84) = r6",
+      "source": "/var/tmp/kprog-tmp/vfhist13/round2/generated/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/cache/.build-a8bac2ffea49e0bf21a960435aa855c2fbc90223ad8e9e5eef3649fcdef46630-1mdslccf/generated/trusted_x86.bpf.c:952"
+    },
+    "7766": {
+      "instruction": "7766:\t61 a6 7c ff 00 00 00 00\tr6 = *(u32 *)(r10 - 0x84)",
+      "source": "/var/tmp/kprog-tmp/vfhist13/round2/generated/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/cache/.build-a8bac2ffea49e0bf21a960435aa855c2fbc90223ad8e9e5eef3649fcdef46630-1mdslccf/generated/trusted_x86.bpf.c:1120"
+    },
+    "7768": {
+      "instruction": "7768:\t54 02 00 00 ff 00 00 00\tw2 &= 0xff",
+      "source": "/var/tmp/kprog-tmp/vfhist13/round2/generated/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/cache/.build-a8bac2ffea49e0bf21a960435aa855c2fbc90223ad8e9e5eef3649fcdef46630-1mdslccf/generated/trusted_x86.bpf.c:4853"
+    },
+    "7770": {
+      "instruction": "7770:\t56 02 03 00 04 00 00 00\tif w2 != 0x4 goto +0x3 <LBB0_2503>",
+      "source": "/var/tmp/kprog-tmp/vfhist13/round2/generated/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/cache/.build-a8bac2ffea49e0bf21a960435aa855c2fbc90223ad8e9e5eef3649fcdef46630-1mdslccf/generated/trusted_x86.bpf.c:4853"
+    },
+    "7772": {
+      "instruction": "7772:\t79 a1 50 fe 00 00 00 00\tr1 = *(u64 *)(r10 - 0x1b0)",
+      "source": "/var/tmp/kprog-tmp/vfhist13/round2/generated/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/cache/.build-a8bac2ffea49e0bf21a960435aa855c2fbc90223ad8e9e5eef3649fcdef46630-1mdslccf/generated/trusted_x86.bpf.c:4853"
+    },
+    "7773": {
+      "instruction": "7773:\t0f 10 00 00 00 00 00 00\tr0 += r1",
+      "source": "/var/tmp/kprog-tmp/vfhist13/round2/generated/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/cache/.build-a8bac2ffea49e0bf21a960435aa855c2fbc90223ad8e9e5eef3649fcdef46630-1mdslccf/generated/trusted_x86.bpf.c:4853"
+    }
+  },
+  "source_points": {
+    "415": [
+      "#endif",
+      "x86_l_0:",
+      "\t/* 0x0: push   rbp */",
+      "\tX86_SIM_RUN_OP(X86_OP_PUSH, X86_REG_NONE, X86_RBP, X86_WIDTH_64, 0, 0);",
+      "x86_l_1:",
+      "\t/* 0x1: push   r15 */",
+      "\tX86_SIM_RUN_OP(X86_OP_PUSH, X86_REG_NONE, X86_R15, X86_WIDTH_64, 0, 0);"
+    ],
+    "952": [
+      "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RBP, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 16ULL);",
+      "x86_l_31b:",
+      "\t/* 0x31b: mov    QWORD PTR [rbx+0x8],rax */",
+      "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RBX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);",
+      "x86_l_31f:",
+      "\t/* 0x31f: mov    DWORD PTR [rsp+0x40],eax */",
+      "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 64ULL);"
+    ],
+    "4853": [
+      "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_R13, X86_WIDTH_64, 0, 0);",
+      "x86_l_1432:",
+      "\t/* 0x1432: add    rax,0x10 */",
+      "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RAX, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 16ULL);",
+      "x86_l_1436:",
+      "\t/* 0x1436: test   rax,rax */",
+      "\tX86_SIM_RUN_OP(X86_OP_TEST_REG, X86_RAX, X86_RAX, X86_WIDTH_64, 0, 0);"
+    ]
+  },
+  "native_interval": {
+    "request": "post-x5cCW4",
+    "native_object": "/workspaces/kprog-raw/vfhist11/gen/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/trusted_x86.proof.o",
+    "target": "0x142f",
+    "predecessors": [
+      "0x357"
+    ],
+    "reaching_r13_definitions": [
+      "0xdb"
+    ],
+    "definition": "db:\t49 89 c5             \tmov    r13,rax",
+    "native_spill": "0x29a mov [rsp+0x30],r13",
+    "native_reloads": [
+      "0x19be",
+      "0x1b52",
+      "0x1b75"
+    ],
+    "lookup_map_relocation": "0xc1 config_map",
+    "lookup_helper_relocation": "0xce bpf_map_lookup_elem",
+    "nonnull_branch": "0xd2 test rax,rax; 0xd5 je 0x1428; continuation to 0xdb",
+    "native_base_offset_before_add": [
+      0,
+      0
+    ],
+    "native_base_offset_after_add": [
+      16,
+      16
+    ],
+    "tag_constants": {
+      "STACK": 4,
+      "MAP_VALUE": 6
+    },
+    "B_generation_commit": "96dc97bca44677eab96dc2b4bfffdbea2ec9e1ba",
+    "B_spill": "B46 stores entry scalar to fp-432",
+    "B_tag_store": "B878 writes constant 6 to fp-132",
+    "B_tag_reload": "B7766 reads fp-132 as scalar [0,2^32-1]; B7768 masks to [0,255]",
+    "B_branch": "B7770 permits tag 4",
+    "B_refusal": {
+      "instruction": 7773,
+      "processed": 586
+    },
+    "interpretation": "The native map-relative offset is finite. The checker explores a stack-tag case after losing the constant map-value tag; that case uses the unrelated entry scalar at fp-432.",
+    "evidence_method": "Instruction CFG propagation follows r13 and native [rsp+0x30] save/restore; all definitions reaching 0x142f originate at 0xdb.",
+    "entry_scalar_relocation": "B37 R_BPF_64_64 kprog_unspecified_input; B45 loads scalar; B46 spills to fp-432"
+  }
+}
