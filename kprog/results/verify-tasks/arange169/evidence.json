@@ -1,0 +1,306 @@
+{
+  "source": {
+    "source_commit": "3450bfe859492cc5ea54121207a2513278586f9f",
+    "verify_commit": "6f5979a76ee584e25d5208d04cb6db9d696d782e",
+    "pod_address": "10.42.1.20",
+    "port": 19968
+  },
+  "records": [
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+      "source_commit": "3450bfe859492cc5ea54121207a2513278586f9f",
+      "verify_commit": "6f5979a76ee584e25d5208d04cb6db9d696d782e",
+      "status": "error",
+      "generation_seconds": 7200.1,
+      "generation_error": "timeout 7200 s",
+      "peak_process_rss_kib": 3401312,
+      "peak_process_virtual_kib": 3552940,
+      "largest_region_stage": {
+        "command": [
+          "opt-18",
+          "-internalize-public-api-file=/var/tmp/kprog-tmp/arange168/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-05b5ef7ea329f9e9bcb5eadd79562fe1c7723e5401813dcdcf493fc01406173d-wgusshao/generated/frontend-regions/public-api.txt",
+          "-passes=internalize,always-inline,function(sroa,simplifycfg),globaldce",
+          "/var/tmp/kprog-tmp/arange168/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-05b5ef7ea329f9e9bcb5eadd79562fe1c7723e5401813dcdcf493fc01406173d-wgusshao/generated/frontend-regions/linked.bc",
+          "-o",
+          "/var/tmp/kprog-tmp/arange168/generate/post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/cache/.build-05b5ef7ea329f9e9bcb5eadd79562fe1c7723e5401813dcdcf493fc01406173d-wgusshao/generated/frontend-regions/combined.bc"
+        ],
+        "seconds": 61.829,
+        "max_rss_kib": 2679480
+      },
+      "whole_function_optimization": {
+        "pid": 1509198,
+        "seconds": 7241.312710818995,
+        "returncode": 0,
+        "pipeline": [
+          "-enable-newgvn",
+          "-passes=function(simplifycfg),default<O2>"
+        ],
+        "largest_event_gap": {
+          "seconds": 1009.206304,
+          "event": "Running analysis: BasicAA on trusted_arm64_arm64_sim_xdp"
+        },
+        "newgvn_events": [
+          "Running pass: NewGVNPass on trusted_arm64_arm64_sim_xdp (1491330 instructions)"
+        ],
+        "last_event": "Running pass: BitcodeWriterPass on [module]"
+      },
+      "machine_headers": [],
+      "final_entry_frame": null,
+      "rounded_call_chain": null,
+      "largest_memory_pass": null,
+      "memory_attribution": "Whole-run peak only; per-pass memory was not sampled. Pass-event intervals are not exclusive pass timings.",
+      "comparison": "not performed: no B produced",
+      "claim": "not performed: no B produced",
+      "load": "not performed: no B produced"
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+      "source_commit": "3450bfe859492cc5ea54121207a2513278586f9f",
+      "verify_commit": "6f5979a76ee584e25d5208d04cb6db9d696d782e",
+      "status": "error",
+      "generation_seconds": 7200.1,
+      "generation_error": "timeout 7200 s",
+      "peak_process_rss_kib": 3390320,
+      "peak_process_virtual_kib": 3552924,
+      "largest_region_stage": {
+        "command": [
+          "opt-18",
+          "-internalize-public-api-file=/var/tmp/kprog-tmp/arange168/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-de46fbcd11a6509d88f081bb8e1e0fc1f2effaa79a5f81699894f869c900c6ea-b8cna97c/generated/frontend-regions/public-api.txt",
+          "-passes=internalize,always-inline,function(sroa,simplifycfg),globaldce",
+          "/var/tmp/kprog-tmp/arange168/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-de46fbcd11a6509d88f081bb8e1e0fc1f2effaa79a5f81699894f869c900c6ea-b8cna97c/generated/frontend-regions/linked.bc",
+          "-o",
+          "/var/tmp/kprog-tmp/arange168/generate/post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache/.build-de46fbcd11a6509d88f081bb8e1e0fc1f2effaa79a5f81699894f869c900c6ea-b8cna97c/generated/frontend-regions/combined.bc"
+        ],
+        "seconds": 58.367,
+        "max_rss_kib": 2680092
+      },
+      "whole_function_optimization": {
+        "pid": 1509254,
+        "seconds": 7244.074077548008,
+        "returncode": 0,
+        "pipeline": [
+          "-enable-newgvn",
+          "-passes=function(simplifycfg),default<O2>"
+        ],
+        "largest_event_gap": {
+          "seconds": 1036.050113,
+          "event": "Running analysis: BasicAA on trusted_arm64_arm64_sim_xdp"
+        },
+        "newgvn_events": [
+          "Running pass: NewGVNPass on trusted_arm64_arm64_sim_xdp (1491330 instructions)"
+        ],
+        "last_event": "Running pass: BitcodeWriterPass on [module]"
+      },
+      "machine_headers": [],
+      "final_entry_frame": null,
+      "rounded_call_chain": null,
+      "largest_memory_pass": null,
+      "memory_attribution": "Whole-run peak only; per-pass memory was not sampled. Pass-event intervals are not exclusive pass timings.",
+      "comparison": "not performed: no B produced",
+      "claim": "not performed: no B produced",
+      "load": "not performed: no B produced"
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+      "source_commit": "3450bfe859492cc5ea54121207a2513278586f9f",
+      "verify_commit": "6f5979a76ee584e25d5208d04cb6db9d696d782e",
+      "status": "error",
+      "generation_seconds": 7200.6,
+      "generation_error": "timeout 7200 s",
+      "peak_process_rss_kib": 4180696,
+      "peak_process_virtual_kib": 4719140,
+      "largest_region_stage": {
+        "command": [
+          "opt-18",
+          "-internalize-public-api-file=/var/tmp/kprog-tmp/arange168/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-5d1b82d5efad3f0027022bade8852b0a89e84bd538ad6447d4e91c90e8f0b9ab-96k36ncx/generated/frontend-regions/public-api.txt",
+          "-passes=internalize,always-inline,function(sroa,simplifycfg),globaldce",
+          "/var/tmp/kprog-tmp/arange168/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-5d1b82d5efad3f0027022bade8852b0a89e84bd538ad6447d4e91c90e8f0b9ab-96k36ncx/generated/frontend-regions/linked.bc",
+          "-o",
+          "/var/tmp/kprog-tmp/arange168/generate/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-5d1b82d5efad3f0027022bade8852b0a89e84bd538ad6447d4e91c90e8f0b9ab-96k36ncx/generated/frontend-regions/combined.bc"
+        ],
+        "seconds": 25.065,
+        "max_rss_kib": 1513624
+      },
+      "whole_function_optimization": {
+        "pid": 1504978,
+        "seconds": 1976.3316276439873,
+        "returncode": 0,
+        "pipeline": [
+          "-enable-newgvn",
+          "-passes=function(simplifycfg),default<O2>"
+        ],
+        "largest_event_gap": {
+          "seconds": 297.643297,
+          "event": "Running pass: InstCombinePass on trusted_arm64_arm64_sim_xdp (742045 instructions)"
+        },
+        "newgvn_events": [
+          "Running pass: NewGVNPass on trusted_arm64_arm64_sim_xdp (771663 instructions)"
+        ],
+        "last_event": "Running pass: BitcodeWriterPass on [module]"
+      },
+      "machine_headers": [
+        {
+          "path": "/workspaces/kprog-raw/arange168/machine-headers/post-fSeJSO/trusted_arm64.bpf.before.mir.headers",
+          "function_names": [
+            "trusted_arm64_arm64_sim_xdp"
+          ],
+          "stackSize": [
+            0
+          ],
+          "largest_objects": [
+            {
+              "id": 415,
+              "size": 88,
+              "offset": 0
+            },
+            {
+              "id": 414,
+              "size": 16,
+              "offset": 0
+            },
+            {
+              "id": 0,
+              "size": 8,
+              "offset": 0
+            },
+            {
+              "id": 1,
+              "size": 8,
+              "offset": 0
+            }
+          ],
+          "stage": "before final frame layout"
+        },
+        {
+          "path": "/workspaces/kprog-raw/arange168/machine-headers/post-fSeJSO/trusted_arm64.bpf.ordered.mir.headers",
+          "function_names": [
+            "trusted_arm64_arm64_sim_xdp"
+          ],
+          "stackSize": [
+            0
+          ],
+          "largest_objects": [
+            {
+              "id": 415,
+              "size": 88,
+              "offset": 0
+            },
+            {
+              "id": 414,
+              "size": 16,
+              "offset": 0
+            },
+            {
+              "id": 0,
+              "size": 8,
+              "offset": 0
+            },
+            {
+              "id": 1,
+              "size": 8,
+              "offset": 0
+            }
+          ],
+          "stage": "before final frame layout"
+        }
+      ],
+      "final_entry_frame": null,
+      "rounded_call_chain": null,
+      "largest_memory_pass": null,
+      "memory_attribution": "Whole-run peak only; per-pass memory was not sampled. Pass-event intervals are not exclusive pass timings.",
+      "comparison": "not performed: no B produced",
+      "claim": "not performed: no B produced",
+      "load": "not performed: no B produced"
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM",
+      "source_commit": "3450bfe859492cc5ea54121207a2513278586f9f",
+      "verify_commit": "6f5979a76ee584e25d5208d04cb6db9d696d782e",
+      "status": "error",
+      "generation_seconds": 3328.1,
+      "generation_error": "worktree removed during generation; ModuleNotFoundError scalar_payload_layout",
+      "peak_process_rss_kib": 4179568,
+      "peak_process_virtual_kib": 4719140,
+      "largest_region_stage": {
+        "command": [
+          "opt-18",
+          "-internalize-public-api-file=/var/tmp/kprog-tmp/arange168/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-5d1b82d5efad3f0027022bade8852b0a89e84bd538ad6447d4e91c90e8f0b9ab-bv75wxoe/generated/frontend-regions/public-api.txt",
+          "-passes=internalize,always-inline,function(sroa,simplifycfg),globaldce",
+          "/var/tmp/kprog-tmp/arange168/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-5d1b82d5efad3f0027022bade8852b0a89e84bd538ad6447d4e91c90e8f0b9ab-bv75wxoe/generated/frontend-regions/linked.bc",
+          "-o",
+          "/var/tmp/kprog-tmp/arange168/generate/post-pzCbRM/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/cache/.build-5d1b82d5efad3f0027022bade8852b0a89e84bd538ad6447d4e91c90e8f0b9ab-bv75wxoe/generated/frontend-regions/combined.bc"
+        ],
+        "seconds": 26.762,
+        "max_rss_kib": 1512728
+      },
+      "whole_function_optimization": {
+        "pid": 1621762,
+        "seconds": 1617.6836353260005,
+        "returncode": 0,
+        "pipeline": [
+          "-enable-newgvn",
+          "-passes=function(simplifycfg),default<O2>"
+        ],
+        "largest_event_gap": {
+          "seconds": 240.38757,
+          "event": "Running analysis: BasicAA on trusted_arm64_arm64_sim_xdp"
+        },
+        "newgvn_events": [
+          "Running pass: NewGVNPass on trusted_arm64_arm64_sim_xdp (771663 instructions)"
+        ],
+        "last_event": "Running pass: BitcodeWriterPass on [module]"
+      },
+      "machine_headers": [
+        {
+          "path": "/workspaces/kprog-raw/arange168/machine-headers/post-pzCbRM/trusted_arm64.bpf.before.mir.headers",
+          "function_names": [
+            "trusted_arm64_arm64_sim_xdp"
+          ],
+          "stackSize": [
+            0
+          ],
+          "largest_objects": [
+            {
+              "id": 415,
+              "size": 88,
+              "offset": 0
+            },
+            {
+              "id": 414,
+              "size": 16,
+              "offset": 0
+            },
+            {
+              "id": 0,
+              "size": 8,
+              "offset": 0
+            },
+            {
+              "id": 1,
+              "size": 8,
+              "offset": 0
+            }
+          ],
+          "stage": "before final frame layout"
+        }
+      ],
+      "final_entry_frame": null,
+      "rounded_call_chain": null,
+      "largest_memory_pass": null,
+      "memory_attribution": "Whole-run peak only; per-pass memory was not sampled. Pass-event intervals are not exclusive pass timings.",
+      "comparison": "not performed: no B produced",
+      "claim": "not performed: no B produced",
+      "load": "not performed: no B produced"
+    }
+  ],
+  "pipeline": {
+    "stage": "loads-submitted",
+    "jobs": [],
+    "port": 19968
+  },
+  "collector": {
+    "pid": 1501004,
+    "action": "stopped after jobs=[] and no remote submissions"
+  },
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-arange169-20261207T145956Z"
+}
