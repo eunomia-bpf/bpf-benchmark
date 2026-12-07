@@ -14,3 +14,5 @@ NEXT: read relay agenerr131-1/2 responses; when archive exists run agenerr130/dr
 If accepted: wt.sh land agenerr130 and census line. If refused: map new first instruction to P, select next change using incoming-state evidence, save/drop predecessor, then generate only the named refused request from the next task worktree.
 Predecessor worktree TTL ends about 03:55 UTC; save/drop by then if unlanded.
 Blocker: first-load outcome unavailable; relay response pending. No task-local background job remains.
+
+Recovery update: relay agenerr131-1 returned exit 2 with "missing or unknown host line" before remote execution, despite its retained first line being "# host: spark1". Status retry agenerr131-3 was published atomically. Read agenerr131-2 (existing archive upload) and agenerr131-3 (status) next. Receipt 099b50a8e8b3d7e7fc9f4459cb6a4dfe1d031304 was pushed after a transient remote ref-lock rejection.
