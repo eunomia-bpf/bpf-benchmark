@@ -7,8 +7,8 @@ Retained predecessor f18d24b0de: refused B94715/P0x1b64, processed 3700962, map-
 
 The current B differs from f18d24b0de in the executable section and relocations. The verdict index claim reserved its first load for atetframe342. No predecessor or accepted request was generated or reloaded. The relay request is spark-relay/req/atetframe342-1.sh, selecting spark1 and a 16 GiB guest; it downloads from the measured pod address 10.42.1.20. Raw output: /workspaces/kprog-raw/atetframe342. Spark output: /home/yunwei37/kprog-verify/atetframe342.
 
-State: changed B reserved; Spark relay submitted
-
+State: first verdict indexed; candidate saved and worktree removed
+/workspaces/kprog-raw/atetframe342/results/atetframe342-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz	load-error	B-	error: open service simulator: No such file or directory	processed=-	stack=-
 Named counts before -> after: Tetragon 0/1 -> 0/1; BCC, Cilium, Katran, OTel and Tracee each 0/0 -> 0/0 in this task. Application-wide counts come from the coordinator census.
-Next: Read completion-state.json and completion.done. Relay execution and the first load are pending; retain the existing atetframe342 reservation, without a new claim or load. The detached completion driver will collect, index, map and land or save the candidate.
+Next: Read candidate-instruction-evidence.json and candidate-loop-evidence.json. Continue from the newly measured instruction and interval with full-width native semantics, NZCV and a rounded frame at most 512 B; keep this B verdict and issue no repeat load.
 Jobs: completion PID 1703703; load-server PID 1701851. Completion expects the relay response and result archive within 30 minutes of 15:26Z. Read completion-state.json and completion.done before continuing. The detached driver indexes an actual load once, maps its result, then lands the atetframe340 candidate on acceptance or saves and drops that worktree on refusal. A timeout keeps the reservation and records the first incomplete step.
