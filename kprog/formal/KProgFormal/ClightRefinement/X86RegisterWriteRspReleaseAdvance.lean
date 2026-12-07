@@ -11,15 +11,16 @@ private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit := 
 private structure Parts where
   body : CC.Stmt
   increment : CC.Stmt
-  frame : CC.Stmt
 private noncomputable def parts : Parts :=
-  match X86RegisterWriteRspRelease.increasing with
-  | .Ssequence (.Ssequence _ (.Sloop body increment)) frame => ⟨body, increment, frame⟩
-  | _ => ⟨.Sskip, .Sskip, .Sskip⟩
+  match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_122 with
+  | .Ssequence _ (.Sloop body increment) => ⟨body, increment⟩
+  | _ => ⟨.Sskip, .Sskip⟩
 
 noncomputable def body : CC.Stmt := by run_tac cachePart (← `(parts.body))
 private noncomputable def increment : CC.Stmt := by run_tac cachePart (← `(parts.increment))
-noncomputable def frameCall : CC.Stmt := by run_tac cachePart (← `(parts.frame))
+noncomputable def frameCall : CC.Stmt := by
+  run_tac cachePart (← `(match X86RegisterWriteRspRelease.increasing with
+    | .Ssequence _ frame => frame | _ => .Sskip))
 private noncomputable def guard : CC.Stmt := by
   run_tac cachePart (← `(match body with | .Ssequence guard _ => guard | _ => .Sskip))
 private noncomputable def offset : CC.Stmt := by
@@ -27,7 +28,7 @@ private noncomputable def offset : CC.Stmt := by
 
 /-- Both backedges and final frame call are the original source continuation. -/
 theorem source (k : CC.Cont) :
-    X86RegisterWriteRspReleaseLoop.loopContinuation k = .Kloop1 body increment (.Kseq frameCall k) ∧
+    X86RegisterWriteRspReleaseLoop.loopContinuation k = .Kloop1 body increment k ∧
     body = .Ssequence guard (.Ssequence offset X86RegisterWriteRspReleaseLoop.iteration) := ⟨rfl, rfl⟩
 
 noncomputable def temps (le : CC.TempEnv) (slot : Fin 6) : CC.TempEnv :=
@@ -117,12 +118,14 @@ loop and reaches the existing frame-value clobber call. That call is retained. -
 theorem exit (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
     (k : CC.Cont) (memory : CC.Mem)
     (observedIndex : le.get X86_program_profile_bpf.___x86_release_i__5 = some (.Vint (48#32))) :
-    InternalRun ge 5
-      (.State function body (X86RegisterWriteRspReleaseLoop.loopContinuation k) e le memory)
+    InternalRun ge 7
+      (.State function body (X86RegisterWriteRspReleaseLoop.loopContinuation
+        (X86RegisterWriteRspReleaseLoop.wrapperContinuation k)) e le memory)
       (.State function frameCall k e le memory) := by
-  rw [(source k).1, (source k).2]
+  rw [(source (X86RegisterWriteRspReleaseLoop.wrapperContinuation k)).1, (source k).2]
   apply internalRun_of_steps
   all_goals simp +decide [steps, InternalPath, InternalState, guard,
+    X86RegisterWriteRspReleaseLoop.wrapperContinuation, X86RegisterWriteRspReleaseShape.wrapperContinuation,
     CC.doStep, CC.doEvalExpr, CC.typeof, observedIndex,
     CC.Cop.semBinaryOperation, CC.Cop.semCmp, CC.Cop.classifyCmp,
     CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
@@ -130,6 +133,8 @@ theorem exit (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.Temp
     CC.Cop.boolVal, CC.Cop.classifyBool, CC.typeconv, CC.removeAttributes, CC.tattr,
     CC.Integers.Int.cmpu, CC.Integers.Int.eq, CC.Integers.MI.eq,
     CC.Val.ofBool, CC.Val.Vtrue, CC.Val.Vfalse, CC.tint, CC.tuint, CC.E0, CC.Eapp]
+
+  all_goals rfl
 
 /-- The endpoint is exactly the existing frame-value helper call, not skip. -/
 theorem frame_source : frameCall = .Scall none
@@ -140,18 +145,19 @@ theorem frame_source : frameCall = .Scall none
       (CC.tptr (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr))] := rfl
 
 /-- The final original slot increment and false loop guard reach the real
-frame-value helper call in9 transitions, retaining its full body and heap. -/
+frame-value helper call in11 transitions, retaining its full body and heap. -/
 theorem after_last (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)
     (k : CC.Cont) (memory : CC.Mem)
     (observedIndex : le.get X86_program_profile_bpf.___x86_release_i__5 =
       some (.Vint (X86RegisterWriteRspReleaseSelect.index (5 : Fin 6)))) :
-    InternalRun ge 9
-      (.State function .Sskip (X86RegisterWriteRspReleaseLoop.loopContinuation k) e le memory)
+    InternalRun ge 11
+      (.State function .Sskip (X86RegisterWriteRspReleaseLoop.loopContinuation
+        (X86RegisterWriteRspReleaseLoop.wrapperContinuation k)) e le memory)
       (.State function frameCall k e
         (le.set X86_program_profile_bpf.___x86_release_i__5 (.Vint (48#32))) memory) := by
   let ready := le.set X86_program_profile_bpf.___x86_release_i__5 (.Vint (48#32))
   have observed : ready.get X86_program_profile_bpf.___x86_release_i__5 = some (.Vint (48#32)) := CC.PTree.gss _ _ _
-  exact (advance ge function e le k memory (5 : Fin 6) observedIndex).trans
+  exact (advance ge function e le (X86RegisterWriteRspReleaseLoop.wrapperContinuation k) memory (5 : Fin 6) observedIndex).trans
     (exit ge function e ready k memory observed)
 
 end KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseAdvance
