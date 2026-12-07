@@ -1,0 +1,102 @@
+{
+  "request": "post-JJoagQ",
+  "candidate_commit": "c69067191d760668e1847c21902937bbf5f471e5",
+  "baseline_commit": "51a41c96680154621bfdb3315afcdcc492a1e713",
+  "baseline_verdict": "refused",
+  "baseline_B": 39020,
+  "baseline_P": "0x4d0",
+  "baseline_processed": 15027,
+  "native_pairs": [
+    {
+      "save_P": "0x1528",
+      "restore_P": "0x1894",
+      "first_register": "x20",
+      "second_register": "x19",
+      "base": "sp",
+      "offsets": [
+        64,
+        72
+      ],
+      "width_bits": 64
+    },
+    {
+      "save_P": "0x9cc",
+      "restore_P": "0xa2c",
+      "first_register": "x30",
+      "second_register": "x19",
+      "base": "sp",
+      "offsets": [
+        16,
+        24
+      ],
+      "width_bits": 64
+    }
+  ],
+  "baseline_pointer_save": {
+    "B": 42169,
+    "slot": "fp-200",
+    "value": "filter_map map-value pointer",
+    "native_register": "x19",
+    "typed_snapshot_B": 42218,
+    "typed_snapshot_slot": "fp-104",
+    "architectural_store_B": 42214,
+    "architectural_arena_byte": 216
+  },
+  "baseline_loss": {
+    "tag_update_B": [
+      42227,
+      42231
+    ],
+    "shift_interval": [
+      4,
+      12
+    ],
+    "tag_constant": 6,
+    "restore_raw_B": 34730,
+    "restore_arena_byte": 216,
+    "scalar_register_store_B": 33641,
+    "scalar_register_slot": "fp-200",
+    "later_restore_B": 39014
+  },
+  "analysis": "Native X19 is saved and restored at the second doubleword of each pair. The retained checker log shows its typed save and a later architectural-byte fallback. The saved tag insertion has a shift in {4,12}; the checker does not retain the pointer tag at the restore. Current master has a 288-byte native arena versus the retained B 352-byte arena, so numeric arena indexes are tied to their own generating commit.",
+  "change": "Specialize native LDP/STP at each finite source SP value, keeping each operation, 64-bit width, register identity, offsets, flags, exits, and the original generic default. Keep the predecessor native outer increment.",
+  "focused_tests": 13,
+  "jobs": {
+    "generation_pid": 1749087,
+    "pipeline_pid": 1749359,
+    "expected_generation_seconds": 323,
+    "pipeline_output": "/workspaces/kprog-raw/atetframe346/finish-status.json"
+  },
+  "counts": {
+    "Tetragon": {
+      "before": [
+        0,
+        1
+      ],
+      "after": [
+        0,
+        1
+      ]
+    },
+    "BCC": [
+      0,
+      0
+    ],
+    "Cilium": [
+      0,
+      0
+    ],
+    "Katran": [
+      0,
+      0
+    ],
+    "OTel": [
+      0,
+      0
+    ],
+    "Tracee": [
+      0,
+      0
+    ]
+  }
+}

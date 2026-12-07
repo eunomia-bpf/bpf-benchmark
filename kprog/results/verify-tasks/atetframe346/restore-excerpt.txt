@@ -1,0 +1,27 @@
+33610: (26) if w1 > 0x9 goto pc+1115          ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))
+33611: (b4) w0 = 1                    ; R0=1
+33612: (6c) w0 <<= w1                 ; R0=scalar() R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))
+33613: (54) w0 &= 622                 ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=622,var_off=(0x0; 0x26e))
+33614: (56) if w0 != 0x0 goto pc+1    ; R0=0
+33615: (05) goto pc+1110
+33621: (4c) w4 |= w5                  ; R4=0 R5=0
+33622: (54) w4 &= 1                   ; R4=0
+33623: (b7) r5 = 0                    ; R5=0
+33624: (7b) *(u64 *)(r10 -200) = r5   ; R5=0 R10=fp0 fp-200=0
+33625: (7b) *(u64 *)(r10 -408) = r5   ; R5=0 R10=fp0 fp-408=0
+33626: (56) if w4 != 0x0 goto pc+3    ; R4=0
+33627: (62) *(u32 *)(r10 -408) = 0    ; R10=fp0 fp-408=mmmm0
+33628: (62) *(u32 *)(r10 -404) = 0    ; R10=fp0 fp-408=0000mmmm
+33629: (7b) *(u64 *)(r10 -408) = r3   ; R3=scalar(id=170) R10=fp0 fp-408=scalar(id=170)
+33630: (b4) w4 = 12                   ; R4=12
+33631: (1c) w4 -= w1                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf)) R4=scalar(smin=umin=smin32=umin32=3,smax=umax=smax32=umax32=12,var_off=(0x0; 0xf))
+33632: (bc) w3 = w1                   ; R1=scalar(id=171,smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf)) R3=scalar(id=171,smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))
+33633: (04) w3 += -11                 ; R3=scalar(id=171-11,smin=umin=umin32=0xfffffff5,smax=umax=umax32=0xfffffffe,smin32=-11,smax32=-2,var_off=(0xfffffff0; 0xf))
+33634: (4c) w3 |= w4                  ; R3=scalar(smin=umin=umin32=0xfffffff5,smax=umax=0xffffffff,smin32=-11,smax32=-1,var_off=(0xfffffff0; 0xf)) R4=scalar(smin=umin=smin32=umin32=3,smax=umax=smax32=umax32=12,var_off=(0x0; 0xf))
+33635: (c4) w3 s>>= 31                ; R3=0xffffffff
+33636: (5c) w3 &= w1                  ; R1=scalar(id=171,smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf)) R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))
+33637: (b7) r1 = 0                    ; R1=0
+33638: (16) if w3 == 0xa goto pc+1    ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))
+33639: (bf) r1 = r2                   ; R1=scalar(id=172) R2=scalar(id=172)
+33640: (16) if w3 == 0x4 goto pc+1    ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))
+33641: (7b) *(u64 *)(r10 -200) = r1   ; R1=scalar(id=172) R10=fp0 fp-200=scalar(id=172)

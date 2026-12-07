@@ -1,0 +1,75 @@
+33520: (bf) r2 = r7                   ; R2=2 R7=2
+33521: (47) r2 |= 24                  ; R2=26
+33522: (bf) r1 = r2                   ; R1=26 R2=26
+33523: (87) r1 = -r1                  ; R1=-26
+33524: (4f) r2 |= r1                  ; R1=-26 R2=-2
+33525: (bf) r1 = r7                   ; R1=2 R7=2
+33526: (47) r1 |= 8                   ; R1=10
+33527: (bf) r3 = r1                   ; R1=10 R3=10
+33528: (87) r3 = -r3                  ; R3=-10
+33529: (4f) r1 |= r3                  ; R1=-2 R3=-10
+33530: (bf) r3 = r7                   ; R3=2 R7=2
+33531: (47) r3 |= 25                  ; R3=27
+33532: (bf) r4 = r3                   ; R3=27 R4=27
+33533: (87) r4 = -r4                  ; R4=-27
+33534: (4f) r3 |= r4                  ; R3=-1 R4=-27
+33535: (77) r3 >>= 63                 ; R3=1
+33536: (07) r3 += -1                  ; R3=0
+33537: (77) r1 >>= 63                 ; R1=1
+33538: (07) r1 += -1                  ; R1=0
+33539: (77) r2 >>= 63                 ; R2=1
+33540: (07) r2 += -1                  ; R2=0
+33541: (bf) r4 = r8                   ; R4=11 R8=11
+33542: (87) r4 = -r4                  ; R4=-11
+33543: (4f) r8 |= r4                  ; R4=-11 R8=-1
+33544: (77) r8 >>= 63                 ; R8=1
+33545: (07) r8 += -1                  ; R8=0
+33546: (bf) r4 = r8                   ; R4=0 R8=0
+33547: (57) r4 &= 4                   ; R4=0
+33548: (bf) r5 = r2                   ; R2=0 R5=0
+33549: (57) r5 &= 5                   ; R5=0
+33550: (4f) r5 |= r4                  ; R4=0 R5=0
+33551: (bf) r4 = r1                   ; R1=0 R4=0
+33552: (57) r4 &= 4                   ; R4=0
+33553: (bf) r0 = r3                   ; R0=0 R3=0
+33554: (57) r0 &= 5                   ; R0=0
+33555: (4f) r0 |= r4                  ; R0=0 R4=0
+33556: (67) r0 <<= 3                  ; R0=0
+33557: (a7) r0 ^= 32                  ; R0=32
+33558: (67) r5 <<= 3                  ; R5=0
+33559: (a7) r5 ^= 32                  ; R5=32
+33560: (bf) r4 = r10                  ; R4=fp0 R10=fp0
+33561: (07) r4 += -176                ; R4=fp-176
+33562: (bf) r6 = r4                   ; R4=fp-176 R6=fp-176
+33563: (0f) r6 += r5                  ; R5=32 R6=fp-144
+33564: (0f) r4 += r0                  ; R0=32 R4=fp-144
+33565: (4f) r1 |= r3                  ; R1=0 R3=0
+33566: (a7) r1 ^= -1                  ; R1=-1
+33567: (bf) r3 = r7                   ; R3=2 R7=2
+33568: (5f) r3 &= r1                  ; R1=-1 R3=2
+33569: (67) r3 <<= 2                  ; R3=8
+33570: (79) r4 = *(u64 *)(r4 +0)      ; R4=scalar(id=168,smin=0x8000000000000066,umin=umin32=102,smin32=0x80000066,var_off=(0x66; 0xffffffffffffff99)) fp-144=scalar(id=168,smin=0x8000000000000066,umin=umin32=102,smin32=0x80000066,var_off=(0
+33571: (7f) r4 >>= r3                 ; R3=8 R4=scalar(smin=0,smax=umax=0xffffffffffffff,var_off=(0x0; 0xffffffffffffff))
+33572: (79) r1 = *(u64 *)(r6 +0)      ; R1=scalar(id=168,smin=0x8000000000000066,umin=umin32=102,smin32=0x80000066,var_off=(0x66; 0xffffffffffffff99)) R6=fp-144 fp-144=scalar(id=168,smin=0x8000000000000066,umin=umin32=102,smin32=0x80000066,
+33573: (54) w4 &= 15                  ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))
+33574: (16) if w4 == 0xb goto pc+6    ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))
+33575: (26) if w4 > 0x9 goto pc+1142          ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))
+33576: (b4) w3 = 1                    ; R3=1
+33577: (6c) w3 <<= w4                 ; R3=scalar() R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))
+33578: (54) w3 &= 622                 ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=622,var_off=(0x0; 0x26e))
+33579: (56) if w3 != 0x0 goto pc+1    ; R3=0
+33580: (05) goto pc+1137
+33586: (b4) w5 = 12                   ; R5=12
+33587: (1c) w5 -= w4                  ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf)) R5=scalar(smin=umin=smin32=umin32=3,smax=umax=smax32=umax32=12,var_off=(0x0; 0xf))
+33588: (bc) w0 = w4                   ; R0=scalar(id=169,smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf)) R4=scalar(id=169,smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))
+33589: (04) w0 += -11                 ; R0=scalar(id=169-11,smin=umin=umin32=0xfffffff5,smax=umax=umax32=0xfffffffe,smin32=-11,smax32=-2,var_off=(0xfffffff0; 0xf))
+33590: (4c) w0 |= w5                  ; R0=scalar(smin=umin=umin32=0xfffffff5,smax=umax=0xffffffff,smin32=-11,smax32=-1,var_off=(0xfffffff0; 0xf)) R5=scalar(smin=umin=smin32=umin32=3,smax=umax=smax32=umax32=12,var_off=(0x0; 0xf))
+33591: (c4) w0 s>>= 31                ; R0=0xffffffff
+33592: (5c) w0 &= w4                  ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf)) R4=scalar(id=169,smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))
+33593: (b4) w4 = 1                    ; R4=1
+33594: (b4) w5 = 1                    ; R5=1
+33595: (16) if w0 == 0xa goto pc+1    ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))
+33596: (b4) w5 = 0                    ; R5=0
+33597: (16) if w0 == 0x4 goto pc+1    ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=9,var_off=(0x0; 0xf))
+33598: (b4) w4 = 0                    ; R4=0
+33599: (4c) w8 |= w2                  ; R2=0 R8=0
