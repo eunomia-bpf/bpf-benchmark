@@ -36,7 +36,7 @@ theorem source : X86ShiftFlagSF.rest =
 def byte (value : BitVec 64) : CC.Val := .Vint (value.setWidth 32 &&& (255#32))
 
 def afterTemps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs) : CC.TempEnv :=
-  le.set X86_program_profile_bpf._t'217 (.Vptr block offset)
+  le.set X86_program_profile_bpf._t'209 (.Vptr block offset)
 
 private def pointerExpr : CC.Expr := by
   run_tac cachePart (← `(match cf with
@@ -52,7 +52,7 @@ private def valueExpr : CC.Expr := by
     | _ => .Econst_int (0#32) CC.tint))
 
 private theorem cf_source : cf =
-    .Ssequence (.Sset X86_program_profile_bpf._t'217 pointerExpr)
+    .Ssequence (.Sset X86_program_profile_bpf._t'209 pointerExpr)
       (.Sassign targetExpr valueExpr) := rfl
 
 /-- The actual CF pointer read and byte store execute with the original current-heap operations. -/
@@ -191,8 +191,8 @@ theorem returns (ge : CC.CGenv)
 
 /-- The sole source pointer write frames every other temporary. -/
 theorem temps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs) :
-    (afterTemps le block offset).get X86_program_profile_bpf._t'217 = some (.Vptr block offset) ∧
-    ∀ id, id ≠ X86_program_profile_bpf._t'217 →
+    (afterTemps le block offset).get X86_program_profile_bpf._t'209 = some (.Vptr block offset) ∧
+    ∀ id, id ≠ X86_program_profile_bpf._t'209 →
       (afterTemps le block offset).get id = le.get id := by
   refine ⟨by simp [afterTemps], ?_⟩
   intro id different
