@@ -1,0 +1,47 @@
+{
+  "source_commit": "e9faa9d649140924101bc1dfadd94b75a4b0aa6a",
+  "verify_commit": "e9faa9d649140924101bc1dfadd94b75a4b0aa6a",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "B": "/workspaces/kprog-raw/agenerr147/candidate2/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "B_sha256": "a9c378c30e58ce61382a3cb9e89b9386992b449fd5b077b3726995143a46829a",
+  "verdict": "refused",
+  "processed": 3284035,
+  "first_instruction": 2414,
+  "native_P": "0x5048",
+  "native_instruction": "ret",
+  "native_restore": {
+    "P": "0x5040",
+    "instruction": "ldp x30, x28, [sp, #208]",
+    "logical_stack_slot": 26
+  },
+  "source_line": 66263,
+  "generated_macro": "ARM64_SIM_A64_RET_TO(ARM64_X30, ARM64_SIM_RET_CASES_5048)",
+  "static_frame_bytes": 376,
+  "checker_stack": "344+0",
+  "evidence": [
+    "2403: (79) r1 = *(u64 *)(r10 -136)    ; R1=0xbbb0 R10=fp0 fp-136=0xbbb0",
+    "2404: (57) r1 &= -241                 ; R1=0xbb00",
+    "2405: (7b) *(u64 *)(r10 -136) = r1    ; R1=0xbb00 R10=fp0 fp-136=0xbb00",
+    "2406: (79) r1 = *(u64 *)(r10 -136)    ; R1=0xbb00 R10=fp0 fp-136=0xbb00",
+    "2407: (57) r1 &= -3841                ; R1=0xb000",
+    "2408: (7b) *(u64 *)(r10 -136) = r1    ; R1=0xb000 R10=fp0 fp-136=0xb000",
+    "2409: (79) r1 = *(u64 *)(r10 -136)    ; R1=0xb000 R10=fp0 fp-136=0xb000",
+    "2410: (57) r1 &= -61441               ; R1=0",
+    "2411: (7b) *(u64 *)(r10 -136) = r1    ; R1=0 R10=fp0 fp-136=0",
+    "2412: (55) if r6 != 0x0 goto pc+1     ; R6=0",
+    "2413: (16) if w7 == 0xa goto pc+1     ; R7=0",
+    "2414: (85) call unknown#-1",
+    "invalid func unknown#-1",
+    "verification time 5181642 usec",
+    "stack depth 344+0",
+    "processed 3284035 insns (limit 16777216) max_states_per_insn 82 total_states 276043 peak_states 11586 mark_read 0"
+  ],
+  "next_change": "Dispatch slot 26 explicitly; exclude its word from all other dynamic writes",
+  "claim": "reserved by agenerr145; collected first load and indexed refusal without a new claim",
+  "previous": {
+    "source_commit": "670b84d864",
+    "first_instruction": 2416,
+    "processed": 6742500,
+    "native_P": "0x5048"
+  }
+}
