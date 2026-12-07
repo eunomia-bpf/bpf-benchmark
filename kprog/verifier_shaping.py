@@ -3999,7 +3999,162 @@ def x86_dead_rdi_joins(bodies, *, isa, register="X86_RDI"):
                   if len(predecessors.get(a, ())) > 1 and a not in live)
 
 
-def x86_affine_ranges(text, bodies, *, isa):
+def _x86_rodata_table_loads(text, bodies, *, isa, rodata_blobs):
+    """Materialize indexed 32-bit loads from small immutable .rodata tables."""
+    if not rodata_blobs:
+        return text
+    import struct
+    tables = {}
+    for sym, blob in rodata_blobs.items():
+        if not isinstance(blob, (bytes, bytearray)):
+            continue
+        if len(blob) < 4 or len(blob) % 4 != 0 or len(blob) > 256:
+            continue
+        entries = struct.unpack(f"<{len(blob) // 4}I", blob)
+        if len(entries) > 64:
+            continue
+        nonzero = sorted({v for v in entries if v != 0})
+        if not nonzero or len(nonzero) > 8:
+            continue
+        tables[sym] = (entries, nonzero)
+    if not tables:
+        return text
+
+    caller_saved = {
+        'X86_RAX', 'X86_RCX', 'X86_RDX', 'X86_RSI', 'X86_RDI',
+        'X86_R8', 'X86_R9', 'X86_R10', 'X86_R11',
+    }
+    uncond_jumps = {'jmp', 'ret', 'ud2'}
+    no_write_ops = {'cmp', 'test', 'bt', 'nop', 'endbr64', 'push'}
+
+    for body in bodies:
+        if not body:
+            continue
+        addr_to_idx = {ins.addr: idx for idx, ins in enumerate(body)}
+        preds = {idx: [] for idx in range(len(body))}
+        for idx, ins in enumerate(body):
+            mn = ins.mnemonic
+            if mn not in uncond_jumps and idx + 1 < len(body):
+                preds[idx + 1].append(idx)
+            if (mn.startswith('j') or mn == 'jmp') and ins.operands and isa.has_direct_branch_target(ins.operands[0]):
+                tgt = ins.reloc_target if ins.reloc_target is not None else isa.branch_target(ins.operands[0])
+                if tgt in addr_to_idx:
+                    preds[addr_to_idx[tgt]].append(idx)
+            if ins.code_table is not None:
+                for _, tgt in ins.code_table:
+                    if tgt in addr_to_idx:
+                        preds[addr_to_idx[tgt]].append(idx)
+
+        in_state = [None] * len(body)
+        out_state = [None] * len(body)
+        changed = True
+        while changed:
+            changed = False
+            for idx, ins in enumerate(body):
+                if idx == 0:
+                    st = {}
+                else:
+                    p_outs = [out_state[p] for p in preds[idx] if out_state[p] is not None]
+                    if not p_outs:
+                        continue
+                    st = dict(p_outs[0])
+                    for po in p_outs[1:]:
+                        st = {r: k for r, k in st.items() if po.get(r) == k}
+                if in_state[idx] == st and out_state[idx] is not None:
+                    continue
+                in_state[idx] = dict(st)
+                nxt = dict(st)
+                mn = ins.mnemonic
+                if mn == 'lea' and len(ins.operands) == 2 and ins.reloc_symbol in tables:
+                    dst = isa.reg_info(ins.operands[0])
+                    if dst is not None and dst[1:] == (64, 0):
+                        nxt[dst[0]] = ins.reloc_symbol
+                    elif dst is not None:
+                        nxt.pop(dst[0], None)
+                elif mn == 'mov' and len(ins.operands) == 2:
+                    dst = isa.reg_info(ins.operands[0])
+                    src = isa.reg_info(ins.operands[1])
+                    if dst is not None:
+                        if dst[1:] == (64, 0) and src is not None and src[1:] == (64, 0) and src[0] in nxt:
+                            nxt[dst[0]] = nxt[src[0]]
+                        else:
+                            nxt.pop(dst[0], None)
+                elif mn == 'call':
+                    for r in caller_saved:
+                        nxt.pop(r, None)
+                elif mn not in no_write_ops and not mn.startswith('j') and ins.operands:
+                    dst = isa.reg_info(ins.operands[0])
+                    if dst is not None:
+                        nxt.pop(dst[0], None)
+                    if mn in {'xchg'} and len(ins.operands) == 2:
+                        src = isa.reg_info(ins.operands[1])
+                        if src is not None:
+                            nxt.pop(src[0], None)
+                    if mn in {'mul', 'imul', 'div', 'idiv', 'cdq', 'cqo'}:
+                        nxt.pop('X86_RAX', None)
+                        nxt.pop('X86_RDX', None)
+                if out_state[idx] != nxt:
+                    out_state[idx] = nxt
+                    changed = True
+
+        for idx, ins in enumerate(body):
+            st = in_state[idx]
+            if not st or ins.mnemonic != 'mov' or len(ins.operands) != 2 or ins.reloc_symbol is not None:
+                continue
+            dst = isa.reg_info(ins.operands[0])
+            if dst is None or dst[1:] != (32, 0):
+                continue
+            src_op = ins.operands[1]
+            if '[' not in src_op or 'DWORD PTR' not in src_op:
+                continue
+            try:
+                base, index, scale, offset = isa.parse_mem_terms(src_op)
+            except Exception:
+                continue
+            if base not in st or index == 'X86_REG_NONE' or scale != 2 or offset != 0:
+                continue
+            entries, nonzero = tables[st[base]]
+            count = len(entries)
+            orig_stmt = (
+                f'X86_SIM_RUN_OP(X86_OP_MOV_LOAD, {dst[0]}, {base}, '
+                f'X86_WIDTH_32, X86_MEM_AUX({index}, 2), 0ULL);'
+            )
+            anchor = f'x86_l_{ins.addr:x}:'
+            pos = text.find(anchor)
+            if pos < 0:
+                continue
+            next_lbl = text.find('\nx86_l_', pos + len(anchor))
+            end_pos = next_lbl if next_lbl >= 0 else len(text)
+            chunk = text[pos:end_pos]
+            if orig_stmt not in chunk:
+                continue
+            disp_lines = [
+                '{',
+                f'\t\t__u64 __x86_ro_idx = X86_SIM_L_READ_REG({index});',
+                f'\t\tif (__x86_ro_idx < {count}ULL) {{',
+                '\t\t\t__u64 __x86_ro_bit = 1ULL << (__u32)__x86_ro_idx;',
+                '\t\t\t__u32 __x86_ro_val = 0U;',
+            ]
+            for val in nonzero:
+                mask = 0
+                for j, e in enumerate(entries):
+                    if e == val:
+                        mask |= (1 << j)
+                disp_lines.append(f'\t\t\tif (__x86_ro_bit & 0x{mask:x}ULL) __x86_ro_val = {val}U;')
+            disp_lines.extend([
+                f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({dst[0]}, __x86_ro_val, X86_WIDTH_32, 0);',
+                '\t\t} else {',
+                f'\t\t\t{orig_stmt}',
+                '\t\t}',
+                '\t}',
+            ])
+            repl = '\n'.join(disp_lines)
+            new_chunk = chunk.replace(orig_stmt, repl, 1)
+            text = text[:pos] + new_chunk + text[end_pos:]
+    return text
+
+
+def x86_affine_ranges(text, bodies, *, isa, rodata_blobs=None):
     """Pass 2: express an existing affine unsigned guard on its source value."""
     for register in ('X86_RDI', 'X86_RSI'):
         for addr in x86_dead_rdi_joins(bodies, isa=isa, register=register):
@@ -4018,6 +4173,7 @@ def x86_affine_ranges(text, bodies, *, isa):
         address = isa.code_address(insn)
         if address is not None:
             incoming.add(address)
+    text = _x86_rodata_table_loads(text, bodies, isa=isa, rodata_blobs=rodata_blobs)
     text = x86_copy_offset_induction(text, bodies, isa=isa, incoming=incoming)
     for body in bodies:
         for lea, cmp, branch in zip(body, body[1:], body[2:]):

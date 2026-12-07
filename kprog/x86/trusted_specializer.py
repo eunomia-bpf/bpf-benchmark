@@ -156,7 +156,7 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
         text = 'extern void *bpf_cast_to_kern_ctx(void *) __attribute__((section(".ksyms")));\n' + text
         text = text.replace("X86_SIM_L_CTX_FIXED_LOAD(ctx,",
                             "X86_SIM_L_CTX_FIXED_LOAD(__x86_native_perf_ctx,")
-    text = x86_affine_ranges(text, [instructions, *functions.values()], isa=gen)
+    text = x86_affine_ranges(text, [instructions, *functions.values()], isa=gen, rodata_blobs=rodata)
     text = text.replace('#include "../x86_sim_local_bpf.h"',
                         '#include ' + json.dumps(str(ROOT / "kprog/x86/x86_sim_local_bpf.h")))
     marker = chr(10) + 'x86_l_'
