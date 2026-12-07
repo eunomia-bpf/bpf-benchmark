@@ -23,11 +23,18 @@
       "new_statement": "theorem frame (le : CC.TempEnv) (ofPtr sfPtr cfPtr : CC.Val) (sf cf : Bool) (id : CC.Ident)\n    (ofNe : id \u2260 X86_program_profile_bpf._t'204) (sfPtrNe : id \u2260 X86_program_profile_bpf._t'205)\n    (sfNe : id \u2260 X86_program_profile_bpf._t'206) (cfPtrNe : id \u2260 X86_program_profile_bpf._t'207)\n    (cfNe : id \u2260 X86_program_profile_bpf._t'208) :\n    (afterTemps le ofPtr sfPtr cfPtr sf cf).get id = le.get id ",
       "source_sha256_before": "3b2f1ca68d5fb563b7f75b2ec4880dacac4930e8ae6e2031a9c07b754911e5f5",
       "source_sha256_after": "74e929d2f3ee6b467c2b8ecccdfb50b8100d9acf703fe71c91537e4088d23bb3",
-      "all_other_source_unchanged": true
+      "all_other_source_unchanged": true,
+      "declarations_before": 21,
+      "declarations_after": 21,
+      "declaration_names_unchanged": true,
+      "changed_public_or_private_signatures": [
+        "frame"
+      ],
+      "introduced_axioms_or_unfinished_proofs": 0
     },
     {
       "module": "kprog/formal/KProgFormal/ClightRefinement/X86ShiftFlagPF.lean",
-      "declaration": "route_through_overflow.local.preserved",
+      "declaration": "route_through_parity.local.preserved",
       "old_exclusions": [
         "_t'212",
         "_t'213",
@@ -46,9 +53,16 @@
       "new_statement": "  have preserved (id : CC.Ident)\n      (ne214 : id \u2260 X86_program_profile_bpf._t'204)\n      (ne215 : id \u2260 X86_program_profile_bpf._t'205)\n      (ne216 : id \u2260 X86_program_profile_bpf._t'206)\n      (ne217 : id \u2260 X86_program_profile_bpf._t'207)\n      (ne218 : id \u2260 X86_program_profile_bpf._t'208) :\n      completedTemps.get id = finalTemps.get id ",
       "source_sha256_before": "5e245823656b0f2ca011aad6de0434f9457e97d486d846f55ecdb71e8fea5096",
       "source_sha256_after": "4aca43a0b092430d7aa4520ce0df02bd200457dda7921f4b5c9aab0f049b3077",
-      "all_other_source_unchanged": true
+      "all_other_source_unchanged": true,
+      "declarations_before": 30,
+      "declarations_after": 30,
+      "declaration_names_unchanged": true,
+      "changed_public_or_private_signatures": [],
+      "introduced_axioms_or_unfinished_proofs": 0
     }
   ],
   "new_axioms": 0,
-  "new_unfinished_proofs": 0
+  "new_unfinished_proofs": 0,
+  "proof_commit": "21665a7676498b29cbb05cdf959f7499fffb7dbd",
+  "check_source_commit": "21665a7676498b29cbb05cdf959f7499fffb7dbd"
 }

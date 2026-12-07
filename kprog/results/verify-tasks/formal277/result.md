@@ -1,0 +1,11 @@
+Formal277 completed the requested frame-contract correction and full check step.
+Proof commit 21665a7676498b29cbb05cdf959f7499fffb7dbd — Align overflow frame exclusions with current Clight temporaries.
+Formal proof changes: 8 added / 8 removed lines in X86ShiftFlagOF.lean and X86ShiftFlagPF.lean. Production source changes: 0.
+The frame exclusions and route_through_parity's local preserved fact now name _t'204.._t'208, matching current afterTemps, instead of _t'212.._t'216. Theorem names, other hypotheses and conclusions stay unchanged. signature-comparison.json records both lists and statements. OF has 21 declarations and PF has 30; only the public frame signature changes. New axioms / unfinished proofs: 0 / 0.
+make check at 21665a7676498b29cbb05cdf959f7499fffb7dbd exited 2, finished 2026-12-07T17:08:36.937406+00:00. The corrected X86ShiftFlagOF module built successfully. First remaining failure: KProgFormal/ClightRefinement/X86ShiftFlagPF.lean:99:0, private writer_source, not a definitional equality. Eight module errors are recorded at lines 99, 101, 129, 132, 185, 187, 200 and 300; none at the adjusted frame caller.
+Inventory before -> after (modules/declarations): Cilium 571/4798 -> 571/4798; BCC 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tetragon 0/0 -> 0/0; Tracee 0/0 -> 0/0.
+Compared 571 application-source hashes and 6 scoped-witness hashes: 0 / 0 changes. O1/O2/O4 remain 4/1/1. Retained OTel 1/1 and Tracee 4/4 verdicts stay recorded. New B generations / comparisons / loads: 0 / 0 / 0.
+No background jobs remain (check PID 1808867 completed). No task worktree was created: the task directs formal-only edits and commits in the shared tree.
+Blocker to a passing full check: parity proof fragments still differ from the current Clight export.
+Exact next step: migrate X86ShiftFlagPF.lean in dependency order, starting with writer_source at line 99 and its pointer temporary, then the selected-source fragment at line 185, their internal/temps proofs, and resume_parity at line 300. Preserve theorem names, other hypotheses and conclusions, align temporary exclusions with actual writes, and run make check once after those corrections.
+Evidence: kprog/results/verify-tasks/formal277/; raw logs and statuses: /workspaces/kprog-raw/formal277/.
