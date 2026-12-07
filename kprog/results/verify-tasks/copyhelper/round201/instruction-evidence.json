@@ -1,0 +1,168 @@
+{
+  "B": 284943,
+  "btf": {
+    "B": 284943,
+    "file": "/var/tmp/kprog-worktrees/kprog-copyhelper200/kprog/x86/../formal/generated/x86_mem_access.h",
+    "text": "        asm volatile(\"*(u32 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+    "line": 111
+  },
+  "preceding_main_source": {
+    "B": 284800,
+    "file": "/var/tmp/kprog-tmp/copyhelper200/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-884b6df3d8104e04a97654093e9dc04f29ca12cde1d5d6770e1c24361f1648ce-kcb3t2y9/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R12, X86_REG_NONE, X86_WIDTH_32, X86_MEM_AUX(X86_R13, 0), 0ULL);",
+    "line": 562
+  },
+  "nearby": [
+    {
+      "B": 284778,
+      "file": "/var/tmp/kprog-tmp/copyhelper200/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-884b6df3d8104e04a97654093e9dc04f29ca12cde1d5d6770e1c24361f1648ce-kcb3t2y9/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_R15, X86_RCX, X86_WIDTH_32, X86_MEM_AUX(X86_R12, 0), 0ULL);",
+      "line": 1373
+    },
+    {
+      "B": 284800,
+      "file": "/var/tmp/kprog-tmp/copyhelper200/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-884b6df3d8104e04a97654093e9dc04f29ca12cde1d5d6770e1c24361f1648ce-kcb3t2y9/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R12, X86_REG_NONE, X86_WIDTH_32, X86_MEM_AUX(X86_R13, 0), 0ULL);",
+      "line": 562
+    },
+    {
+      "B": 284943,
+      "file": "/var/tmp/kprog-worktrees/kprog-copyhelper200/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"*(u32 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+      "line": 111
+    },
+    {
+      "B": 284944,
+      "file": "/var/tmp/kprog-tmp/copyhelper200/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-884b6df3d8104e04a97654093e9dc04f29ca12cde1d5d6770e1c24361f1648ce-kcb3t2y9/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R12, X86_REG_NONE, X86_WIDTH_32, X86_MEM_AUX(X86_R13, 0), 0ULL);",
+      "line": 562
+    },
+    {
+      "B": 284967,
+      "file": "/var/tmp/kprog-tmp/copyhelper200/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-884b6df3d8104e04a97654093e9dc04f29ca12cde1d5d6770e1c24361f1648ce-kcb3t2y9/generated/trusted_x86.bpf.c",
+      "text": "\t\t__u64 value = X86_SIM_L_STACK_READ(-104, X86_WIDTH_64);",
+      "line": 565
+    }
+  ],
+  "source_commit": "85c3038ca4570f04d999ea0e32f6f0772489d87b",
+  "verify_source_commit": "85c3038ca4570f04d999ea0e32f6f0772489d87b",
+  "native_P": "0x2b1",
+  "native_instruction": "mov DWORD PTR [r12+r13*1],0x0",
+  "source_line_difference": 14,
+  "native_following_instruction": "P0x2b9: mov r15,QWORD PTR [rsp+0xc0]",
+  "following_private_stack_offset": -104,
+  "verdict": "refused",
+  "reason": "R1 invalid mem access 'scalar'",
+  "processed": 10298631,
+  "observed_stack_depth": 480,
+  "static_frames": {
+    ".text": 0,
+    "kprobe/trusted": 480
+  },
+  "scalar_address_origin": {
+    "B": 283558,
+    "operation": "r1 += r3",
+    "R1_before": "scalar offset in [0,4117], var_off (0x0;0x1fff)",
+    "R3": "scalar(id=1002536)",
+    "R2_tag": 0
+  },
+  "instructions": [
+    {
+      "B": 283548,
+      "opcode": "0xbf",
+      "dst": 0,
+      "src": 8,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 283551,
+      "opcode": "0xbf",
+      "dst": 3,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 283552,
+      "opcode": "0x56",
+      "dst": 2,
+      "src": 0,
+      "offset": 4,
+      "immediate": 4
+    },
+    {
+      "B": 283557,
+      "opcode": "0xbf",
+      "dst": 1,
+      "src": 9,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 283558,
+      "opcode": "0xf",
+      "dst": 1,
+      "src": 3,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 283560,
+      "opcode": "0x56",
+      "dst": 2,
+      "src": 0,
+      "offset": 1239,
+      "immediate": 4
+    },
+    {
+      "B": 284800,
+      "opcode": "0xbc",
+      "dst": 2,
+      "src": 6,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 284801,
+      "opcode": "0x54",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "immediate": 255
+    },
+    {
+      "B": 284802,
+      "opcode": "0x56",
+      "dst": 2,
+      "src": 0,
+      "offset": 139,
+      "immediate": 0
+    },
+    {
+      "B": 284943,
+      "opcode": "0x63",
+      "dst": 1,
+      "src": 2,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 286806,
+      "opcode": "0xc5",
+      "dst": 2,
+      "src": 0,
+      "offset": 4,
+      "immediate": 265
+    }
+  ],
+  "prior_stop": {
+    "source_commit": "315a94df8b",
+    "B": 286806,
+    "P": "0x131c",
+    "processed": 16777217,
+    "reason": "processing limit"
+  },
+  "pointer_invariant": "Not established by this trace; no pointer type assigned to the scalar address",
+  "B_sha256": "b539cb0e1286f630e64481a684837af9c3ba1396ef1599f52d0d3745692d1516"
+}

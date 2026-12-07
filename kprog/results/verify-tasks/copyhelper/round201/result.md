@@ -1,0 +1,15 @@
+Copyhelper201: exact tag-selection verdict and scalar-store mapping
+
+Candidate 85c3038ca4570f04d999ea0e32f6f0772489d87b — Specialize masked address additions with exact tag selection — remains unlanded. This task changes no production source. Its measured refusal and instruction evidence complete this step.
+
+The copyhelper200 pipeline exited 0; generation exited 0. Both named objects differ from their copyhelper199 objects. B at 85c3038ca4 for post-fg2gAp was refused at B284943 after 10,298,631 processed instructions, with reason R1 invalid mem access 'scalar'. Static frames: .text=0, kprobe/trusted=480 bytes; observed stack depth=480. Verification source: 85c3038ca4570f04d999ea0e32f6f0772489d87b. post-vGBOlO retained that indexed refusal with zero additional loads. This task generated zero objects and performed zero claims or loads.
+
+B284943 maps through BTF to the 32-bit immediate store at generated source line 562, native P0x2b1: mov DWORD PTR [r12+r13*1],0x0. The following source line 565 reloads private-stack offset -104, matching P0x2b9. Reconstructed source lines 548/551 retain the predecessor's 14-line prefix difference. On this path B283549-283552 extracts tag 0; B283557-283558 adds scalar offset [0,4117] to scalar(id=1002536). B284802 follows the tag-0 branch into the store. This trace establishes the scalar-address refusal; it does not establish a native pointer invariant for that value. No pointer type or additional runtime condition was introduced.
+
+The previous B at 315a94df8b keeps its processing-limit refusal at B286806 / P0x131c after 16,777,217 instructions. The new B stops at the scalar store above; both verdicts remain recorded with their generating commits.
+
+Counts before -> after: named x86 Tetragon 0/2 -> 0/2; copy/fill cohort 33/43 -> 33/43; x86 Tracee 7/8 -> 7/8. No gain or landing is claimed.
+
+Evidence: instruction-evidence.json, native-mapping.json, verdicts.json, refusal-tail.txt, vlog.txt and the original compressed load log copied here. Original logs and objects remain under /workspaces/kprog-raw/copyhelper200/. Task raw evidence is /workspaces/kprog-raw/copyhelper201/. Both task worktrees were saved and dropped at 2026-12-07T06:21Z, before their TTL; candidate 85c3038ca4 and its patch remain in the object store and /workspaces/kprog-raw/worktrees-saved/kprog-copyhelper200-20261207T062157Z. No background job remains for this step.
+
+Exact next step: in a fresh task worktree, restore the saved candidate's production changes against current master, trace native R12 and its packed tag into P0x295 and P0x2b1, and establish whether lowering lost pointer provenance or the source path supplies a scalar address. Only a proven lowering discrepancy supports a semantics-preserving change; a genuine source refusal keeps its verdict. Then generate only these still-refused requests, compare executable objects, and load only a newly reserved, changed object once. The unresolved native pointer invariant is the technical blocker to selecting a faithful next rewrite; no infrastructure blocker is recorded.
