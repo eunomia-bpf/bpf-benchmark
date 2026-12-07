@@ -1,0 +1,26 @@
+{
+  "request": "post-LSEu4v",
+  "source_commit": "e006bfb48db4c63c38a8ff28618195e61d31791e",
+  "B_sha256": "74d02dafa5373e4a5320a16cc7d506286420d76116b25d5c4eb6ba17851eaadc",
+  "verdict": "refused",
+  "processed": 16777217,
+  "frame": 472,
+  "rounded_chain": 480,
+  "stop_B": 373696,
+  "site": {
+    "B": 373694,
+    "file": "/var/tmp/kprog-tmp/xlsframe112/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-c0bc171c79439d6102543e455845c9c3b4838b5f3d0318ac4958fabff2c1fca5-2q_dgcny/generated/trusted_x86.bpf.c",
+    "text": "\t\tint __x86_copy_typed = X86_SIM_L_REG_TAG(X86_RAX) == X86_SIM_TAG_SCALAR && X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE;",
+    "line": 25975,
+    "source_line_matches": true,
+    "P": "0x5956",
+    "native": "jns    7091 <trace_security_task_prctl+0x7091>"
+  },
+  "instruction": [
+    "373696: (79) r3 = *(u64 *)(r10 -440)"
+  ],
+  "source_mapping": "Exact BTF text at recorded line or within 32 lines with one native origin; nearest preceding native label; unmatched rows stay unmapped",
+  "generated_source_BTF_rows_matched": 20072,
+  "generated_source_BTF_rows_relocated": 630,
+  "generated_source_BTF_rows_mismatched": 0
+}
