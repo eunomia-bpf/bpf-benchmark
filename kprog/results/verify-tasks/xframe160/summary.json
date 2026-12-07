@@ -1,0 +1,58 @@
+{
+  "task": "xframe160",
+  "recovery_commit": "6d9525e5fdf70b0b8bea9e11916229dfad2e0b17",
+  "candidate_commit": "30582e4bc42bdf565c7f7102ebd3d0ad265189cc",
+  "landed": false,
+  "request": "post-0s9h2j",
+  "baseline_comparison": "same 3cf5371fb1cf79593133c1c4352c1dfdc63dcdfe96189283f0f030817cf03e68",
+  "baseline_generating_commit": "6d9525e5fdf70b0b8bea9e11916229dfad2e0b17",
+  "retained_generating_commit": "62a26f3d4a874e4c2c62f944a4cfbae83f0dff6d",
+  "retained_verdict": "refused",
+  "retained_processed": 16777217,
+  "retained_terminal_B": 328589,
+  "retained_frame_bytes": 472,
+  "retained_rounded_chain_bytes": 480,
+  "verification_source_commit": "42fcceacadeccb063f960d8a1beeaca6b036c403",
+  "new_checker_loads": 0,
+  "new_claims": 0,
+  "states_before_per_POP": 4673,
+  "distinct_alpha_states_before_per_POP": 2346,
+  "states_after": null,
+  "source_POP_lines": [
+    5809,
+    5811
+  ],
+  "private_spill_mapping": {
+    "-344": 255,
+    "-352": 256,
+    "-384": 260
+  },
+  "proof_no_read_before_overwrite": true,
+  "focused_tests": 4,
+  "saved_cell_tests": 2,
+  "generation": {
+    "pid": 836220,
+    "status": "running",
+    "expected_finish_UTC": "2026-12-07T01:24:00Z",
+    "exit_file": "/workspaces/kprog-raw/xframe160/generation.exit",
+    "log": "/workspaces/kprog-raw/xframe160/generation.log"
+  },
+  "worktree": "/var/tmp/kprog-worktrees/kprog-xframe160",
+  "worktree_created_approximately_UTC": "2026-12-07T00:59:00Z",
+  "worktree_TTL_hours": 3,
+  "counts_source": "Supplied task snapshot; no new census",
+  "counts": {
+    "Tetragon": {
+      "named_before": "0/33",
+      "named_after": "0/33",
+      "application_before": "68/116",
+      "application_after": "68/116"
+    },
+    "Tracee": {
+      "named_before": "0/19",
+      "named_after": "0/19",
+      "application_before": "132/165",
+      "application_after": "132/165"
+    }
+  }
+}
