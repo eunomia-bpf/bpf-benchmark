@@ -1,0 +1,44 @@
+{
+  "candidate": {
+    "source": "d49ffc61fe3e79b39a82ea3503813c1f5542df4f",
+    "entry_reload_at_0x846": "No unique EntryPointer survives every incoming context; guarded identity rule retains the fallback.",
+    "native_reload_identity": "PointerAlternatives(offsets=frozenset(), external=True)",
+    "native_reload_tag": null,
+    "rendered_entry_identity_transports": 0
+  },
+  "request": "post-fg2gAp",
+  "reused_by": "post-vGBOlO",
+  "B": 41594,
+  "P": "0x853",
+  "native_operation": "call bpf_tail_call",
+  "processed": 4925200,
+  "reported_stack": 488,
+  "max_entry_stack_offset": 504,
+  "refusal": "R1 type=scalar expected=ctx",
+  "mapping": "ELF line table B41594 -> C5702 -> native instruction comment P0x853; generated render line numbers before masked-add delta are unchanged through this instruction",
+  "argument_reload": {
+    "P": "0x846",
+    "slot": -56,
+    "operation": "mov rdi,QWORD PTR [rsp+0xf0]"
+  },
+  "previous": [
+    {
+      "candidate": "6e63a81931",
+      "B": 51581,
+      "P": "0x48de",
+      "processed": 110613
+    },
+    {
+      "candidate": "52ed25e28d",
+      "B": 48790,
+      "P": "0x4758",
+      "processed": 113742
+    }
+  ],
+  "next_proof": {
+    "P": "0x40b2",
+    "operation": "bpf_probe_read_user",
+    "nearby_definition": "P0x40a5 mov esi,0x10",
+    "finding": "The unchanged-cell proof stops at this helper; its all-context length is not known to that proof. Prove its reaching length and stack disjointness before retaining the context-cell identity."
+  }
+}
