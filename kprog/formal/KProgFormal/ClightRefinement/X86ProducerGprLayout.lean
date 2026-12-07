@@ -12,7 +12,7 @@ def tagName (i : Fin 16) : CC.Ident :=
 
 def namedRecord : CC.Composite := by
   run_tac do
-    let lookup ← Lean.Elab.Term.elabTerm (← `(ge.genv_cenv.get X86_program_profile_bpf.__3130)) none
+    let lookup ← Lean.Elab.Term.elabTerm (← `(ge.genv_cenv.get X86_program_profile_bpf.__3131)) none
     let result ← Lean.Meta.withTransparency .all (Lean.Meta.whnf lookup)
     unless result.isAppOfArity ``Option.some 2 do throwError "original named GPR struct missing"
     Lean.Elab.Tactic.closeMainGoal `original_x86_named_gpr_record result.getAppArgs[1]!
@@ -26,7 +26,7 @@ private def source_equality : Lean.Elab.Tactic.TacticM Unit := do
 
 /-- The same complete original source environment supplies each nested record. -/
 theorem source_layouts :
-    ge.genv_cenv.get X86_program_profile_bpf.__3130 = some namedRecord ∧
+    ge.genv_cenv.get X86_program_profile_bpf.__3131 = some namedRecord ∧
     ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr = some X86RegisterLayout.gprRecord ∧
     ge.genv_cenv.get X86_program_profile_bpf._x86_sim_gpr_cell = some X86RegisterLayout.cellRecord := by
   refine ⟨?_, ?_, ?_⟩ <;> run_tac source_equality
