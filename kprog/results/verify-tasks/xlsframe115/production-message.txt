@@ -1,0 +1,11 @@
+Keep proven low-word scalar reloads in x86 lowering
+
+Restore the 66f6bfbcb9 fixed-cell lowering baseline and select a scalar
+low-word representation only where linked native instruction effects
+prove all upper bits unread before overwrite. Retain the raw stack read,
+pointer-tag alternatives and native lower-bit values.
+
+Design: kprog/docs/design.md: "is LTO, which preserves its semantics."
+This change is in simulator generation before the static checker.
+Validation: eight fixed-stack cases, six byte/word-copy cases; the linked
+post-LSEu4v image proves the P0x349f upper half unobserved.
