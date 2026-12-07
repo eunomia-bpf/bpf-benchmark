@@ -1,0 +1,15 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 9fc81ecacc..59a07f10cd 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -7341,7 +7341,9 @@ def append_x86_strided_copy(lines, copy, *, isa):
+     lines.append('\t\t' + x86_masked_copy_iterator('__x86_copy_position', f'{name}_length >> 3'))
+     # Reconstruct the decoded index for the general memory-domain path.
+     if 'X86_RSP' not in {counter, index}:
+-        lines.append(f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({index}, ((__u32)__x86_copy_position & {mask >> 3}U) << 3, X86_WIDTH_32);')
++        # The masked index is below 2**23. Its scalar full-width write
++        # equals the native zero-extension without a second truncation.
++        lines.append(f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({index}, ((__u32)__x86_copy_position & {mask >> 3}U) << 3, X86_WIDTH_64);')
+     else:
+         lines.append(f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({counter}, ((__u32)__x86_copy_position & {mask >> 3}U) << 3, X86_WIDTH_32);')
+         isa.append_step(lines, w[0], indent='\t\t\t')

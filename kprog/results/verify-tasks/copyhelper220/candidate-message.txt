@@ -1,0 +1,5 @@
+Preserve the masked copy index as a full-width scalar
+
+At P0x43a9 the masked index is below 2**23, so its full-width scalar write equals native 32-bit zero-extension and keeps the same scalar tag. Keep RSP handling and all ordered memory operations, final registers and flags. 65,408 native differential cases cover counts 8..4095, overlaps and both source-domain paths. Includes the retained bounded copy candidate addd526a48.
+
+Design: "交给 stock eBPF verifier 做它平常那套安全分析" (kprog/docs/design.md).

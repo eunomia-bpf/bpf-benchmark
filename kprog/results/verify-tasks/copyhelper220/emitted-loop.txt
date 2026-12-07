@@ -1,0 +1,43 @@
+#if defined(__bpf__) || defined(__BPF__)
+	{
+		__u32 __x86_qword_43a9_length = X86_SIM_L_READ_MEM_VALUE(X86_RSP, X86_MEM_AUX(X86_REG_NONE, 0), 32ULL, X86_WIDTH_32, 0) & 4095U;
+		if (X86_SIM_L_REG_TAG(X86_RDX) == X86_SIM_TAG_MAP_VALUE && X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE) {
+			for (struct bpf_iter_num __x86_copy_it __attribute__((aligned(8), cleanup(bpf_iter_num_destroy))), *__x86_copy_init __attribute__((unused)) = (bpf_iter_num_new(&__x86_copy_it, 0, __x86_qword_43a9_length >> 3), (void)bpf_iter_num_destroy, (void *)0); ({ int *__x86_copy_next = bpf_iter_num_next(&__x86_copy_it); __x86_copy_next && ((__x86_copy_position = *__x86_copy_next), 1); }); ) {
+				__u64 __x86_qword_offset = ((__u32)__x86_copy_position & 511U) << 3;
+				__u64 __x86_qword_value = KPROG_X86_MEM_LOAD(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR(X86_RDX), __x86_qword_offset), X86_WIDTH_64);
+				X86_SIM_L_WRITE_REG_WIDTH(X86_RSI, __x86_qword_value, X86_WIDTH_64);
+				KPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR(X86_RDI), __x86_qword_offset), X86_WIDTH_64, __x86_qword_value);
+			}
+		} else {
+		for (struct bpf_iter_num __x86_copy_it __attribute__((aligned(8), cleanup(bpf_iter_num_destroy))), *__x86_copy_init __attribute__((unused)) = (bpf_iter_num_new(&__x86_copy_it, 0, __x86_qword_43a9_length >> 3), (void)bpf_iter_num_destroy, (void *)0); ({ int *__x86_copy_next = bpf_iter_num_next(&__x86_copy_it); __x86_copy_next && ((__x86_copy_position = *__x86_copy_next), 1); }); ) {
+			X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, ((__u32)__x86_copy_position & 511U) << 3, X86_WIDTH_64);
+		if (X86_SIM_L_REG_TAG(X86_RDX) == X86_SIM_TAG_MAP_VALUE) {
+			__u64 __x86_qword_value = KPROG_X86_MEM_LOAD(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR(X86_RDX), (((__u32)__x86_copy_position & 511U) << 3)), X86_WIDTH_64);
+			X86_SIM_L_WRITE_REG_WIDTH(X86_RSI, __x86_qword_value, X86_WIDTH_64);
+		} else {
+			/* 0x43ab: mov    rsi,QWORD PTR [rdx+rax*1] */
+			if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RSI, X86_RDX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {
+				X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_RDX, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);
+			}
+		}
+		if (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE) {
+			KPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR(X86_RDI), (((__u32)__x86_copy_position & 511U) << 3)), X86_WIDTH_64, X86_SIM_L_READ_REG(X86_RSI));
+		} else {
+			/* 0x43af: mov    QWORD PTR [rdi+rax*1],rsi */
+			X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RSI, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);
+		}
+		}
+		}
+		X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_qword_43a9_length & ~7U, X86_WIDTH_32);
+		X86_SIM_L_WRITE_REG_WIDTH(X86_RCX, X86_SIM_L_READ_REG(X86_RAX) + 8U, X86_WIDTH_32);
+	{
+		__u32 __x86_l_lhs = X86_SIM_L_READ_REG(X86_RCX);
+		__u32 __x86_l_rhs = X86_SIM_L_READ_MEM_VALUE(X86_RSP, X86_MEM_AUX(X86_REG_NONE, 0), 32ULL, X86_WIDTH_32, 0);
+		__x86_l_rhs &= 4095ULL;
+		X86_SIM_L_SET_SUB_FLAGS(__x86_l_lhs, __x86_l_rhs, KPROG_X86_SBB_RESULT(__x86_l_lhs, __x86_l_rhs, 0), X86_WIDTH_32);
+	}
+		/* 0x43bd: mov    ecx,eax */
+		X86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RAX, X86_WIDTH_32, 0, 0);
+		goto x86_l_43c1;
+	}
+#endif

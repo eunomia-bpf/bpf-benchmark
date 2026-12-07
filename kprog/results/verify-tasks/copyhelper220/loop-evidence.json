@@ -1,0 +1,153 @@
+{
+  "loop": "0x43a9",
+  "mask": 4095,
+  "native_context": [
+    {
+      "P": "0x439e",
+      "mnemonic": "xor",
+      "operands": [
+        "eax",
+        "eax"
+      ]
+    },
+    {
+      "P": "0x43a0",
+      "mnemonic": "cmp",
+      "operands": [
+        "DWORD PTR [rsp+0x20]",
+        "0x8"
+      ]
+    },
+    {
+      "P": "0x43a5",
+      "mnemonic": "jb",
+      "operands": [
+        "43c1 <generic_retkprobe_event+0x43c1>"
+      ]
+    },
+    {
+      "P": "0x43a7",
+      "mnemonic": "xor",
+      "operands": [
+        "ecx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x43a9",
+      "mnemonic": "mov",
+      "operands": [
+        "eax",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x43ab",
+      "mnemonic": "mov",
+      "operands": [
+        "rsi",
+        "QWORD PTR [rdx+rax*1]"
+      ]
+    },
+    {
+      "P": "0x43af",
+      "mnemonic": "mov",
+      "operands": [
+        "QWORD PTR [rdi+rax*1]",
+        "rsi"
+      ]
+    },
+    {
+      "P": "0x43b3",
+      "mnemonic": "lea",
+      "operands": [
+        "eax",
+        "[rcx+0x8]"
+      ]
+    },
+    {
+      "P": "0x43b6",
+      "mnemonic": "add",
+      "operands": [
+        "ecx",
+        "0x10"
+      ]
+    },
+    {
+      "P": "0x43b9",
+      "mnemonic": "cmp",
+      "operands": [
+        "ecx",
+        "DWORD PTR [rsp+0x20]"
+      ]
+    },
+    {
+      "P": "0x43bd",
+      "mnemonic": "mov",
+      "operands": [
+        "ecx",
+        "eax"
+      ]
+    },
+    {
+      "P": "0x43bf",
+      "mnemonic": "jbe",
+      "operands": [
+        "43a9 <generic_retkprobe_event+0x43a9>"
+      ]
+    },
+    {
+      "P": "0x43c1",
+      "mnemonic": "test",
+      "operands": [
+        "BYTE PTR [rsp+0x20]",
+        "0x4"
+      ]
+    },
+    {
+      "P": "0x43c6",
+      "mnemonic": "jne",
+      "operands": [
+        "4440 <generic_retkprobe_event+0x4440>"
+      ]
+    },
+    {
+      "P": "0x43c8",
+      "mnemonic": "test",
+      "operands": [
+        "BYTE PTR [rsp+0x20]",
+        "0x2"
+      ]
+    },
+    {
+      "P": "0x43cd",
+      "mnemonic": "jne",
+      "operands": [
+        "4452 <generic_retkprobe_event+0x4452>"
+      ]
+    },
+    {
+      "P": "0x43d3",
+      "mnemonic": "test",
+      "operands": [
+        "BYTE PTR [rsp+0x20]",
+        "0x1"
+      ]
+    },
+    {
+      "P": "0x43d8",
+      "mnemonic": "jne",
+      "operands": [
+        "4466 <generic_retkprobe_event+0x4466>"
+      ]
+    },
+    {
+      "P": "0x43de",
+      "mnemonic": "jmp",
+      "operands": [
+        "446f <generic_retkprobe_event+0x446f>"
+      ]
+    }
+  ],
+  "identity": "((uint32_t)position & (mask >> 3)) << 3 is below 2**23; scalar u32 and u64 writes coincide for the same value; RSP retains existing path"
+}
