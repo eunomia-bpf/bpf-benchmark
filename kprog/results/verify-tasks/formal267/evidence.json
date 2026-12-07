@@ -1,0 +1,38 @@
+{
+  "task": "formal267",
+  "recorded_at": "2026-12-07T12:26:31.201661+00:00",
+  "check_run": {
+    "stage": "check",
+    "pid": 1527410,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "7f82f2fbfac6b81592c380bdb5abf12767053a45",
+    "started": "2026-12-07T12:25:40.043117+00:00"
+  },
+  "cpus": "16-19",
+  "LEAN_NUM_THREADS": 2,
+  "RUSTUP_HOME": "/usr/local/rustup",
+  "CARGO_HOME": "/usr/local/cargo",
+  "PATH_prefix": "/usr/local/cargo/bin",
+  "raw_log": "/workspaces/kprog-raw/formal267/check-build.log",
+  "expected_finish": "approximately 2026-12-07T12:36:00Z based on formal265 duration; completion is recorded in check-status.json",
+  "xcopytag_commit": "32ce72cb86c40d126df963d2e3e0f914ca675517",
+  "header_sha256": "440d658cce77d919f33259318a68d83f4381992d057628447bc4592d0d16e574",
+  "changes_since_prior_check": [
+    "kprog/formal/c/VerifierLoopShaping.h"
+  ],
+  "application_sources_compared": 571,
+  "application_source_hash_differences": [],
+  "scoped_witness_hash_differences": [],
+  "production_lines_changed": 0,
+  "proof_lines_changed": 0,
+  "new_generations": 0,
+  "new_loads": 0,
+  "running_jobs": [
+    1527410
+  ],
+  "blockers": [],
+  "next_step": "Read /workspaces/kprog-raw/formal267/check-status.json and summarize the existing check-build.log without restarting make check. If exit 0, retain compressed log and first/last success markers and record completion with the inventory. If a check fails, record its first file and line; if caused by the two added source tags, extend only the corresponding proof model or obligation while preserving theorem names, build dependents in dependency order, commit and launch the next make check."
+}
