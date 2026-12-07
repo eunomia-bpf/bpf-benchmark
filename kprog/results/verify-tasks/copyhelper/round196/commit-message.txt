@@ -1,0 +1,11 @@
+Separate copy iterator position storage from native cursors
+
+Restore the saved-destination specialization from fbafcefb93 and put
+strided-copy iterator positions in one function-scoped volatile object.
+The iterator writes its position before every body read; ordered memory
+operations, native register updates, pointer tags and full-width saves
+retain their values. This distinguishes the iterator storage lifetime
+from the cursor temporaries sharing fp-296 in the preceding measurement.
+
+Design: kprog/docs/design.md: "a once-verified, faithful ISA interpreter"
+specialized to the target native code. This is pre-check specialization.
