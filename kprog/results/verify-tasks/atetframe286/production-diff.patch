@@ -1,0 +1,28 @@
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index 1a4acd2154..9cfe4b7bd2 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -153,7 +153,8 @@ typedef __u64 arm64_sim_local_tag_word __attribute__((may_alias));
+ #define ARM64_SIM_L_TAG_WORD_NUMBER(INDEX) ((__u64)(INDEX)==24ULL ? 0ULL : (__u64)(INDEX)==9ULL ? 1ULL : ((__u64)(INDEX)>>2)==5ULL ? ARM64_SIM_L_TAG_EXTRA_WORD(ARM64_SIM_STACK_BYTES) : 2ULL+((__u64)(INDEX)>>3))
+ #define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((volatile arm64_sim_local_tag_word *)(void *)&__a64_stack_tag[(ARM64_SIM_L_TAG_WORD_NUMBER(INDEX)&~1ULL)*4U])
+ /* Read the selected logical word through a fixed cell offset, as writes do.
+- * The slot selects the same nibble within the same paired 64-bit cell. */
++ * The slot selects the same nibble within the same paired 64-bit cell.
++ * Four scalar bit selections compose the fixed shifts for that nibble. */
+ #define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) \
+     do { __u64 __ti=(INDEX); \
+          __u64 __tn=ARM64_SIM_L_TAG_WORD_NUMBER(__ti); \
+@@ -165,7 +166,12 @@ typedef __u64 arm64_sim_local_tag_word __attribute__((may_alias));
+              if ((__tn&~1ULL)==__tw) \
+                  __tv=*(volatile arm64_sim_local_tag_word *)(void *)&__a64_stack_tag[__tw*4U]; \
+          } \
+-         (OUTPUT)=(__u8)((__tv >> (__ts+(__tn&1ULL)*32U))&15U); \
++         __u32 __tr=__ts+(__tn&1ULL)*32U; \
++         __tv ^= (__tv ^ (__tv >> 32U)) & (0ULL-((__tr>>5U)&1U)); \
++         __tv ^= (__tv ^ (__tv >> 16U)) & (0ULL-((__tr>>4U)&1U)); \
++         __tv ^= (__tv ^ (__tv >> 8U)) & (0ULL-((__tr>>3U)&1U)); \
++         __tv ^= (__tv ^ (__tv >> 4U)) & (0ULL-((__tr>>2U)&1U)); \
++         (OUTPUT)=(__u8)(__tv&15U); \
+     } while (0)
+ /* Constant tag-word indexes use one fixed access. Dynamic indexes select
+  * one fixed-offset word before reading it; unrelated words are untouched.
