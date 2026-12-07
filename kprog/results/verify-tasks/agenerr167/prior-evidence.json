@@ -1,0 +1,36 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "status": "refused",
+  "source_commit": "bc65207e9503f9a172d3c0dc83f862ff174714e0",
+  "verify_commit": "bc65207e9503f9a172d3c0dc83f862ff174714e0",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_rc": 1,
+  "mode": "one-changed-B-load",
+  "log": "/workspaces/kprog-raw/agenerr166/results/agenerr166-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "stack": "stack depth 392+0",
+  "processing": "processed 16777217 insns (limit 16777216) max_states_per_insn 85 total_states 1458355 peak_states 31294 mark_read 0",
+  "B": 42632,
+  "section": "kprobe/trusted",
+  "line": 50138,
+  "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+  "P": "/* 0x3b6c: sub w15, w13, #0x1 */",
+  "context": [
+    "        __u64 __a64_copy_bound = ARM64_SIM_L_READ_REG(ARM64_X15) & 4095ULL;",
+    "        ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X15, __a64_copy_bound, ARM64_WIDTH_32);",
+    "#if defined(__bpf__) || defined(__BPF__)",
+    "        int __a64_copy_iter;",
+    "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+    "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, (__u32)__a64_copy_iter & 4095U, ARM64_WIDTH_64);",
+    "#else"
+  ],
+  "previous": {
+    "source_commit": "6915659a00",
+    "B": 53312,
+    "P": "0x4818",
+    "processed": 16777217,
+    "total_states": 1459220,
+    "peak_states": 33145,
+    "stack": "392+0"
+  },
+  "instruction_evidence_path": "/workspaces/kprog-raw/agenerr166/instruction-evidence.json"
+}

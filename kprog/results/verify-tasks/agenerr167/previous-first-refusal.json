@@ -1,0 +1,16 @@
+{
+  "B": 42632,
+  "section": "kprobe/trusted",
+  "line": 50138,
+  "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+  "P": "/* 0x3b6c: sub w15, w13, #0x1 */",
+  "context": [
+    "        __u64 __a64_copy_bound = ARM64_SIM_L_READ_REG(ARM64_X15) & 4095ULL;",
+    "        ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X15, __a64_copy_bound, ARM64_WIDTH_32);",
+    "#if defined(__bpf__) || defined(__BPF__)",
+    "        int __a64_copy_iter;",
+    "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+    "            ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X16, (__u32)__a64_copy_iter & 4095U, ARM64_WIDTH_64);",
+    "#else"
+  ]
+}
