@@ -1,0 +1,99 @@
+FUNCTION trusted_arm64_arm64_sim_xdp args=1
+ALLOCA 1342 insn=1351   %1353 = alloca [31 x ptr], align 8
+  call void @llvm.lifetime.end.p0(i64 248, ptr nonnull %1353) #7, !dbg !1791049
+  %1410000 = load ptr, ptr %1353, align 8, !dbg !1791022, !tbaa !1132470
+  %1409995 = phi ptr [ %1353, %arm64_l_8ad8 ], [ %1353, %1409982 ], [ %.pre, %.sink.split4912.i ], !dbg !1791010
+  %1409995 = phi ptr [ %1353, %arm64_l_8ad8 ], [ %1353, %1409982 ], [ %.pre, %.sink.split4912.i ], !dbg !1791010
+  %.pre = phi ptr [ %1353, %1409983 ], [ %1353, %1409985 ], [ %1353, %.sink.split4912.sink.split.i ], !dbg !1791010
+ALLOCA 1343 insn=2222   %1354 = alloca [31 x ptr], align 8
+  call void @llvm.lifetime.end.p0(i64 248, ptr nonnull %1354) #7, !dbg !1791049
+  %1410002 = load ptr, ptr %1354, align 8, !dbg !1791026, !tbaa !1132470
+  %1409997 = load ptr, ptr %1354, align 8, !dbg !1791015, !tbaa !1132470
+  %1409973 = getelementptr inbounds [31 x ptr], ptr %1354, i64 0, i64 7, !dbg !1790990
+  %1409968 = getelementptr inbounds [31 x ptr], ptr %1354, i64 0, i64 7, !dbg !1790982
+WITNESS   store ptr %1319, ptr %280946, align 8, !dbg !1417337
+WITNESS   %280947 = getelementptr inbounds { ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, i32, i8, i8, i8, i8, i8, i8, i8 }, ptr %2, i32 0, i32 4, !dbg !1417337
+FUNCTION trusted_arm64_arm64_sim_xdp.native_region.capture.capture.capture args=1
+CAPTURE_LOAD   %2 = load ptr, ptr %1, align 8
+USE   store i64 0, ptr %2, align 8, !dbg !1132782, !tbaa !1132787
+CAPTURE_LOAD   %4 = load ptr, ptr %3, align 8
+USE   store i64 0, ptr %4, align 8, !dbg !1132791, !tbaa !1132787
+CAPTURE_LOAD   %6 = load ptr, ptr %5, align 8
+USE   %region.cell7 = phi ptr [ %region.cell5, %289 ], [ %region.cell5, %291 ], [ %6, %.sink.split29392.sink.split.i.i ], !dbg !1133079
+USE   %region.cell6 = phi ptr [ %6, %248 ], [ %6, %250 ], [ %6, %.sink.split29388.sink.split.i.i ], !dbg !1133022
+USE   %region.cell6 = phi ptr [ %6, %248 ], [ %6, %250 ], [ %6, %.sink.split29388.sink.split.i.i ], !dbg !1133022
+USE   %region.cell6 = phi ptr [ %6, %248 ], [ %6, %250 ], [ %6, %.sink.split29388.sink.split.i.i ], !dbg !1133022
+USE   %region.cell5 = phi ptr [ %6, %arm64_l_280c.i ], [ %6, %209 ], [ %region.cell6, %.sink.split29388.i.i ], !dbg !1133022
+USE   %region.cell5 = phi ptr [ %6, %arm64_l_280c.i ], [ %6, %209 ], [ %region.cell6, %.sink.split29388.i.i ], !dbg !1133022
+CAPTURE_LOAD   %8 = load ptr, ptr %7, align 8
+USE   %237 = load ptr, ptr %8, align 8, !dbg !1133048, !tbaa !1132787
+USE   %228 = load ptr, ptr %8, align 8, !dbg !1133039, !tbaa !1132787
+USE   %193 = load ptr, ptr %8, align 8, !dbg !1132996, !tbaa !1132787
+USE   %168 = load i64, ptr %8, align 8, !dbg !1132956, !tbaa !1132787
+USE   %134 = load ptr, ptr %8, align 8, !dbg !1132907, !tbaa !1132787
+CAPTURE_LOAD   %10 = load ptr, ptr %9, align 8
+USE   %54 = load i64, ptr %10, align 8, !dbg !1132804, !tbaa !1132787
+CAPTURE_LOAD   %12 = load ptr, ptr %11, align 8
+USE   store ptr %336, ptr %12, align 8, !dbg !1133188, !tbaa !1132787
+USE   %180 = load i64, ptr %12, align 8, !dbg !1132974, !tbaa !1132787
+USE   %169 = load i64, ptr %12, align 8, !dbg !1132960, !tbaa !1132787
+USE   %137 = load i64, ptr %12, align 8, !dbg !1132914, !tbaa !1132787
+USE   %121 = load ptr, ptr %12, align 8, !dbg !1132894, !tbaa !1132787
+USE   %99 = load i64, ptr %12, align 8, !dbg !1132862, !tbaa !1132787
+CAPTURE_LOAD   %14 = load ptr, ptr %13, align 8
+USE   %336 = load ptr, ptr %14, align 8, !dbg !1133187, !tbaa !1132787
+USE   store ptr %124, ptr %14, align 8, !dbg !1132895, !tbaa !1132787
+USE   store i64 %119, ptr %14, align 8, !dbg !1132889, !tbaa !1132787
+CAPTURE_LOAD   %16 = load ptr, ptr %15, align 8
+USE   %region.cell1 = phi ptr [ %16, %248 ], [ %16, %250 ], [ %16, %.sink.split29388.sink.split.i.i ], !dbg !1133022
+USE   %region.cell1 = phi ptr [ %16, %248 ], [ %16, %250 ], [ %16, %.sink.split29388.sink.split.i.i ], !dbg !1133022
+USE   %region.cell1 = phi ptr [ %16, %248 ], [ %16, %250 ], [ %16, %.sink.split29388.sink.split.i.i ], !dbg !1133022
+USE   %region.cell = phi ptr [ %16, %arm64_l_280c.i ], [ %16, %209 ], [ %region.cell1, %.sink.split29388.i.i ], !dbg !1133022
+USE   %region.cell = phi ptr [ %16, %arm64_l_280c.i ], [ %16, %209 ], [ %region.cell1, %.sink.split29388.i.i ], !dbg !1133022
+USE   %150 = load i64, ptr %16, align 8, !dbg !1132933, !tbaa !1132787
+CAPTURE_LOAD   %18 = load ptr, ptr %17, align 8
+USE   store i8 0, ptr %18, align 1, !dbg !1132790, !tbaa !1132787
+CAPTURE_LOAD   %20 = load ptr, ptr %19, align 8
+USE   store i8 0, ptr %20, align 1, !dbg !1132796, !tbaa !1132787
+CAPTURE_LOAD   %22 = load ptr, ptr %21, align 8
+USE   %region.cell19 = phi ptr [ %region.cell16, %289 ], [ %region.cell16, %291 ], [ %22, %.sink.split29392.sink.split.i.i ], !dbg !1133080
+USE   %region.cell18 = phi ptr [ %22, %248 ], [ %22, %250 ], [ %22, %.sink.split29388.sink.split.i.i ], !dbg !1133018
+USE   %region.cell18 = phi ptr [ %22, %248 ], [ %22, %250 ], [ %22, %.sink.split29388.sink.split.i.i ], !dbg !1133018
+USE   %region.cell18 = phi ptr [ %22, %248 ], [ %22, %250 ], [ %22, %.sink.split29388.sink.split.i.i ], !dbg !1133018
+USE   %region.cell16 = phi ptr [ %22, %arm64_l_280c.i ], [ %22, %209 ], [ %region.cell18, %.sink.split29388.i.i ], !dbg !1133018
+USE   %region.cell16 = phi ptr [ %22, %arm64_l_280c.i ], [ %22, %209 ], [ %region.cell18, %.sink.split29388.i.i ], !dbg !1133018
+CAPTURE_LOAD   %24 = load ptr, ptr %23, align 8
+USE   %region.cell11 = phi ptr [ %24, %188 ], [ %24, %190 ], [ %24, %.sink.split29375.sink.split.i.i ], !dbg !1132944
+USE   %region.cell11 = phi ptr [ %24, %188 ], [ %24, %190 ], [ %24, %.sink.split29375.sink.split.i.i ], !dbg !1132944
+USE   %region.cell11 = phi ptr [ %24, %188 ], [ %24, %190 ], [ %24, %.sink.split29375.sink.split.i.i ], !dbg !1132944
+USE   %region.cell10 = phi ptr [ %24, %.critedge28193.i.i ], [ %24, %158 ], [ %region.cell11, %.sink.split29375.i.i ], !dbg !1132944
+USE   %region.cell10 = phi ptr [ %24, %.critedge28193.i.i ], [ %24, %158 ], [ %region.cell11, %.sink.split29375.i.i ], !dbg !1132944
+USE   %130 = load i8, ptr %24, align 1, !dbg !1132901, !tbaa !1132787
+CAPTURE_LOAD   %26 = load ptr, ptr %25, align 8
+USE   %55 = load i8, ptr %26, align 1, !dbg !1132808, !tbaa !1132787
+CAPTURE_LOAD   %28 = load ptr, ptr %27, align 8
+USE   store i8 %335, ptr %28, align 1, !dbg !1133188, !tbaa !1132787
+USE   %265 = load i8, ptr %28, align 1, !dbg !1133099, !tbaa !1132787
+USE   %181 = load i8, ptr %28, align 1, !dbg !1132978, !tbaa !1132787
+USE   %170 = load i8, ptr %28, align 1, !dbg !1132964, !tbaa !1132787
+USE   %138 = load i8, ptr %28, align 1, !dbg !1132918, !tbaa !1132787
+USE   %.pre10.pre.i40981 = load i8, ptr %28, align 1, !dbg !1132874, !tbaa !1132787
+CAPTURE_LOAD   %30 = load ptr, ptr %29, align 8
+USE   %335 = load i8, ptr %30, align 1, !dbg !1133186, !tbaa !1132787
+USE   store i8 %112, ptr %30, align 1, !dbg !1132875, !tbaa !1132787
+CAPTURE_LOAD   %32 = load ptr, ptr %31, align 8
+USE   %region.cell9 = phi ptr [ %32, %248 ], [ %32, %250 ], [ %32, %.sink.split29388.sink.split.i.i ], !dbg !1133018
+USE   %region.cell9 = phi ptr [ %32, %248 ], [ %32, %250 ], [ %32, %.sink.split29388.sink.split.i.i ], !dbg !1133018
+USE   %region.cell9 = phi ptr [ %32, %248 ], [ %32, %250 ], [ %32, %.sink.split29388.sink.split.i.i ], !dbg !1133018
+USE   %region.cell8 = phi ptr [ %32, %arm64_l_280c.i ], [ %32, %209 ], [ %region.cell9, %.sink.split29388.i.i ], !dbg !1133018
+USE   %region.cell8 = phi ptr [ %32, %arm64_l_280c.i ], [ %32, %209 ], [ %region.cell9, %.sink.split29388.i.i ], !dbg !1133018
+USE   %151 = load i8, ptr %32, align 1, !dbg !1132937, !tbaa !1132787
+CAPTURE_LOAD   %39 = load ptr, ptr %38, align 8
+USE   store i8 0, ptr %39, align 1, !dbg !1132972, !tbaa !1132787
+USE   store i8 %88, ptr %39, align 1, !dbg !1132838, !tbaa !1132787
+CAPTURE_LOAD   %41 = load ptr, ptr %40, align 8
+USE   store ptr %41, ptr %region.cell15, align 8
+CAPTURE_LOAD   %43 = load ptr, ptr %42, align 8
+USE   store ptr %43, ptr %region.cell17, align 8
+CAPTURE_LOAD   %49 = load ptr, ptr %48, align 8
+USE   call void @bpf_iter_num_destroy(ptr noundef nonnull %49) #7, !dbg !1133226

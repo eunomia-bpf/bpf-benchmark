@@ -1,0 +1,18 @@
+{
+  "returncode": 0,
+  "seconds": 348.314444913005,
+  "maxrss_kib": 5928012,
+  "command": [
+    "/var/tmp/kprog-worktrees/kprog-aframe310/kprog/arm64/.build/region-codegen",
+    "/var/tmp/kprog-tmp/aframe297/retained-closed.bc",
+    "-o",
+    "/workspaces/kprog-raw/aframe310/retained-colored.bpf.o",
+    "-regalloc=basic",
+    "-bpf-stack-size=4096",
+    "-print-before=prologepilog"
+  ],
+  "source_commit": "d567fd0f1a",
+  "diagnostic_codegen_ceiling": 4096,
+  "checker_chain_limit": 512,
+  "input_provenance": "aframe297 retained-closed.bc; diagnostic emission, not fresh frontend generation"
+}

@@ -1,0 +1,26 @@
+FUNCTION trusted_arm64_arm64_sim_xdp args=1
+ALLOCA 0 insn=0   %2 = alloca { ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, i32 }, align 8
+  %280945 = call i16 @trusted_arm64_arm64_sim_xdp.native_region.capture.capture(ptr %2), !dbg !1112761
+  %280943 = getelementptr i8, ptr %2, i64 120, !dbg !1417334
+  %1546 = getelementptr i8, ptr %2, i64 56, !dbg !1112761
+  %1545 = getelementptr i8, ptr %2, i64 48, !dbg !1112761
+  %1544 = getelementptr i8, ptr %2, i64 32, !dbg !1112761
+ALLOCA 1348 insn=1350   %1351 = alloca [31 x ptr], align 8
+  call void @llvm.lifetime.end.p0(i64 248, ptr nonnull %1351) #7, !dbg !1791049
+  %1409979 = load ptr, ptr %1351, align 8, !dbg !1791022, !tbaa !1132957
+  %1409974 = phi ptr [ %1351, %arm64_l_8ad8 ], [ %1351, %1409961 ], [ %.pre, %.sink.split4912.i ], !dbg !1791010
+  %1409974 = phi ptr [ %1351, %arm64_l_8ad8 ], [ %1351, %1409961 ], [ %.pre, %.sink.split4912.i ], !dbg !1791010
+  %.pre = phi ptr [ %1351, %1409962 ], [ %1351, %1409964 ], [ %1351, %.sink.split4912.sink.split.i ], !dbg !1791010
+STORED_ADDRESS   store ptr %1351, ptr %1541, align 8, !dbg !1112761
+ALLOCA 1349 insn=2221   %1352 = alloca [31 x ptr], align 8
+  call void @llvm.lifetime.end.p0(i64 248, ptr nonnull %1352) #7, !dbg !1791049
+  %1409981 = load ptr, ptr %1352, align 8, !dbg !1791026, !tbaa !1132957
+  %1409976 = load ptr, ptr %1352, align 8, !dbg !1791015, !tbaa !1132957
+  %1409952 = getelementptr inbounds [31 x ptr], ptr %1352, i64 0, i64 7, !dbg !1790990
+  %1409947 = getelementptr inbounds [31 x ptr], ptr %1352, i64 0, i64 7, !dbg !1790982
+STORED_ADDRESS   store ptr %1352, ptr %1542, align 8, !dbg !1112761
+WITNESS   store ptr %1351, ptr %1541, align 8, !dbg !1112761
+WITNESS   store ptr %1352, ptr %1542, align 8, !dbg !1112761
+FUNCTION trusted_arm64_arm64_sim_xdp.native_region.capture.capture args=1
+GRAPH field=0 nodes=29 reads=23 other=0
+GRAPH field=8 nodes=28 reads=20 other=0

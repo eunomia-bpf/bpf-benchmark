@@ -1,0 +1,88 @@
+FUNCTION trusted_arm64_arm64_sim_xdp args=1
+ALLOCA 0 insn=0   %2 = alloca { ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, i32 }, align 8
+  %280945 = call i16 @trusted_arm64_arm64_sim_xdp.native_region.capture.capture(ptr %2), !dbg !1112761
+  %280943 = getelementptr i8, ptr %2, i64 120, !dbg !1417334
+  %1546 = getelementptr i8, ptr %2, i64 56, !dbg !1112761
+  %1545 = getelementptr i8, ptr %2, i64 48, !dbg !1112761
+  %1544 = getelementptr i8, ptr %2, i64 32, !dbg !1112761
+ALLOCA 1348 insn=1350   %1351 = alloca [31 x ptr], align 8
+  call void @llvm.lifetime.end.p0(i64 248, ptr nonnull %1351) #7, !dbg !1791049
+  %1409979 = load ptr, ptr %1351, align 8, !dbg !1791022, !tbaa !1132957
+  %1409974 = phi ptr [ %1351, %arm64_l_8ad8 ], [ %1351, %1409961 ], [ %.pre, %.sink.split4912.i ], !dbg !1791010
+  %1409974 = phi ptr [ %1351, %arm64_l_8ad8 ], [ %1351, %1409961 ], [ %.pre, %.sink.split4912.i ], !dbg !1791010
+  %.pre = phi ptr [ %1351, %1409962 ], [ %1351, %1409964 ], [ %1351, %.sink.split4912.sink.split.i ], !dbg !1791010
+STORED_ADDRESS   store ptr %1351, ptr %1541, align 8, !dbg !1112761
+ALLOCA 1349 insn=2221   %1352 = alloca [31 x ptr], align 8
+  call void @llvm.lifetime.end.p0(i64 248, ptr nonnull %1352) #7, !dbg !1791049
+  %1409981 = load ptr, ptr %1352, align 8, !dbg !1791026, !tbaa !1132957
+  %1409976 = load ptr, ptr %1352, align 8, !dbg !1791015, !tbaa !1132957
+  %1409952 = getelementptr inbounds [31 x ptr], ptr %1352, i64 0, i64 7, !dbg !1790990
+  %1409947 = getelementptr inbounds [31 x ptr], ptr %1352, i64 0, i64 7, !dbg !1790982
+STORED_ADDRESS   store ptr %1352, ptr %1542, align 8, !dbg !1112761
+WITNESS   store ptr %1351, ptr %1541, align 8, !dbg !1112761
+WITNESS   store ptr %1352, ptr %1542, align 8, !dbg !1112761
+FUNCTION trusted_arm64_arm64_sim_xdp.native_region.capture.capture args=1
+CAPTURE_LOAD   %region.value = load ptr, ptr %1, align 1
+USE   %387 = getelementptr inbounds [31 x ptr], ptr %region.value, i64 0, i64 16, !dbg !1133188
+USE   %381 = getelementptr inbounds [31 x ptr], ptr %region.value, i64 0, i64 17, !dbg !1133186
+USE   %.pre15.i40967 = phi ptr [ %240, %335 ], [ %240, %337 ], [ %region.value, %.sink.split29392.sink.split.i.i ], !dbg !1133079
+USE   %.pre12.i40972 = phi ptr [ %region.value, %286 ], [ %region.value, %288 ], [ %region.value, %.sink.split29388.sink.split.i.i ], !dbg !1133022
+USE   %.pre12.i40972 = phi ptr [ %region.value, %286 ], [ %region.value, %288 ], [ %region.value, %.sink.split29388.sink.split.i.i ], !dbg !1133022
+USE   %.pre12.i40972 = phi ptr [ %region.value, %286 ], [ %region.value, %288 ], [ %region.value, %.sink.split29388.sink.split.i.i ], !dbg !1133022
+CAPTURE_LOAD   %region.value2 = load ptr, ptr %2, align 1
+USE   %389 = getelementptr inbounds [31 x ptr], ptr %region.value2, i64 0, i64 16, !dbg !1133188
+USE   %383 = getelementptr inbounds [31 x ptr], ptr %region.value2, i64 0, i64 17, !dbg !1133186
+USE   %.pre14.i40968 = phi ptr [ %239, %335 ], [ %239, %337 ], [ %region.value2, %.sink.split29392.sink.split.i.i ], !dbg !1133080
+USE   %.pre13.i40971 = phi ptr [ %region.value2, %286 ], [ %region.value2, %288 ], [ %region.value2, %.sink.split29388.sink.split.i.i ], !dbg !1133018
+USE   %.pre13.i40971 = phi ptr [ %region.value2, %286 ], [ %region.value2, %288 ], [ %region.value2, %.sink.split29388.sink.split.i.i ], !dbg !1133018
+USE   %.pre13.i40971 = phi ptr [ %region.value2, %286 ], [ %region.value2, %288 ], [ %region.value2, %.sink.split29388.sink.split.i.i ], !dbg !1133018
+CAPTURE_LOAD   %region.value4 = load ptr, ptr %3, align 1
+USE   %.sink29380.i.i = phi ptr [ %region.value4, %392 ], [ %region.value6, %394 ]
+USE   %393 = load i8, ptr %region.value4, align 1, !dbg !1133201, !tbaa !1132791
+USE   %.sink30027.i.i = phi ptr [ %region.value4, %335 ], [ %region.value6, %337 ]
+USE   %336 = load i8, ptr %region.value4, align 1, !dbg !1133114, !tbaa !1132791
+USE   %.sink30022.i.i = phi ptr [ %region.value4, %286 ], [ %region.value6, %288 ]
+USE   %.sink30011.i.i = phi ptr [ %region.value4, %277 ], [ %region.value6, %279 ]
+CAPTURE_LOAD   %region.value6 = load ptr, ptr %4, align 1
+USE   %.sink29380.i.i = phi ptr [ %region.value4, %392 ], [ %region.value6, %394 ]
+USE   %395 = load i8, ptr %region.value6, align 1, !dbg !1133207, !tbaa !1132791
+USE   %.sink30027.i.i = phi ptr [ %region.value4, %335 ], [ %region.value6, %337 ]
+USE   %338 = load i8, ptr %region.value6, align 1, !dbg !1133120, !tbaa !1132791
+USE   %.sink30022.i.i = phi ptr [ %region.value4, %286 ], [ %region.value6, %288 ]
+USE   %.sink30011.i.i = phi ptr [ %region.value4, %277 ], [ %region.value6, %279 ]
+CAPTURE_LOAD   %region.value8 = load ptr, ptr %5, align 1
+USE   %391 = load i8, ptr %region.value8, align 1, !dbg !1133193, !tbaa !1132791
+USE   store i8 %201, ptr %region.value8, align 1, !dbg !1132972, !tbaa !1132791
+USE   %74 = load i8, ptr %region.value8, align 1, !dbg !1132842, !tbaa !1132791
+USE   store i8 %64, ptr %region.value8, align 1, !dbg !1132840, !tbaa !1132791
+CAPTURE_LOAD   %region.value10 = load ptr, ptr %6, align 1
+USE   store i8 0, ptr %region.value10, align 1, !dbg !1132972, !tbaa !1132791
+USE   store i8 %66, ptr %region.value10, align 1, !dbg !1132840, !tbaa !1132791
+CAPTURE_LOAD   %region.value12 = load ptr, ptr %7, align 1
+USE   store i8 0, ptr %region.value12, align 1, !dbg !1132972, !tbaa !1132791
+USE   store i8 %68, ptr %region.value12, align 1, !dbg !1132840, !tbaa !1132791
+CAPTURE_LOAD   %region.value14 = load ptr, ptr %8, align 1
+USE   store i8 0, ptr %region.value14, align 1, !dbg !1132972, !tbaa !1132791
+USE   store i8 %73, ptr %region.value14, align 1, !dbg !1132840, !tbaa !1132791
+CAPTURE_LOAD   %region.value16 = load ptr, ptr %9, align 1
+USE   store ptr %region.value16, ptr %region.cell15, align 8
+CAPTURE_LOAD   %region.value18 = load ptr, ptr %10, align 1
+USE   store ptr %region.value18, ptr %region.cell17, align 8
+CAPTURE_LOAD   %region.value20 = load ptr, ptr %11, align 1
+USE   %177 = load i8, ptr %region.value20, align 1, !dbg !1132949, !tbaa !1132791
+USE   %131 = load i8, ptr %region.value20, align 1, !dbg !1132906, !tbaa !1132791
+CAPTURE_LOAD   %region.value22 = load ptr, ptr %12, align 1
+USE   %297 = load i8, ptr %region.value22, align 1, !dbg !1133079, !tbaa !1132791
+USE   %227 = load i8, ptr %region.value22, align 1, !dbg !1133002, !tbaa !1132791
+USE   %151 = load i8, ptr %region.value22, align 1, !dbg !1132906, !tbaa !1132791
+CAPTURE_LOAD   %region.value24 = load ptr, ptr %13, align 1
+USE   %378 = load ptr, ptr %region.value24, align 8, !dbg !1133183, !tbaa !1132787
+USE   %269 = load ptr, ptr %region.value24, align 8, !dbg !1133044, !tbaa !1132787
+USE   %222 = load ptr, ptr %region.value24, align 8, !dbg !1133000, !tbaa !1132787
+CAPTURE_LOAD   %region.value26 = load ptr, ptr %14, align 1
+USE   %340 = load ptr, ptr %region.value26, align 8, !dbg !1133126, !tbaa !1132787
+USE   %265 = load ptr, ptr %region.value26, align 8, !dbg !1133043, !tbaa !1132787
+CAPTURE_LOAD   %16 = load i32, ptr %15, align 4
+USE   %26 = zext nneg i32 %16 to i64, !dbg !1132804
+CAPTURE_LOAD   %409 = load ptr, ptr %408, align 8
+USE   call void @bpf_iter_num_destroy(ptr noundef nonnull %409) #7, !dbg !1133226

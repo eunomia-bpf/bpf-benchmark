@@ -1,0 +1,67 @@
+{
+  "request": "post-5VMIVk",
+  "application": "tracee",
+  "entry": "trace_security_bprm_check",
+  "source_commit": "512e08a755",
+  "predecessor_emission": {
+    "returncode": 0,
+    "seconds": 348.314444913005,
+    "maxrss_kib": 5928012,
+    "command": [
+      "/var/tmp/kprog-worktrees/kprog-aframe310/kprog/arm64/.build/region-codegen",
+      "/var/tmp/kprog-tmp/aframe297/retained-closed.bc",
+      "-o",
+      "/workspaces/kprog-raw/aframe310/retained-colored.bpf.o",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096",
+      "-print-before=prologepilog"
+    ],
+    "source_commit": "d567fd0f1a",
+    "diagnostic_codegen_ceiling": 4096,
+    "checker_chain_limit": 512,
+    "input_provenance": "aframe297 retained-closed.bc; diagnostic emission, not fresh frontend generation"
+  },
+  "predecessor_frames": {
+    "entry": 3664,
+    "helper": 664,
+    "rounded_chain": 4352,
+    "comparison": "same 4705ba61013b679d5e112c27d0cf11fa0c2f9871631e26af4364d706df253b32"
+  },
+  "stored_address_instructions": [
+    372323,
+    372324
+  ],
+  "stored_address_block": 55974,
+  "source_arrays": [
+    {
+      "allocation_ordinal": 1348,
+      "bytes": 248,
+      "capture_offset": 0,
+      "helper_address_nodes": 29,
+      "helper_reads": 23,
+      "cells": 31,
+      "forwarded_cells": 8
+    },
+    {
+      "allocation_ordinal": 1349,
+      "bytes": 248,
+      "capture_offset": 8,
+      "helper_address_nodes": 28,
+      "helper_reads": 20,
+      "cells": 31,
+      "forwarded_cells": 8
+    }
+  ],
+  "capture_bytes_before": 128,
+  "capture_bytes_after": 192,
+  "remaining_source_arrays_after_sroa": 2,
+  "native_fixtures": 8,
+  "native_inputs": 524288,
+  "optimizations": [
+    "O0",
+    "O2"
+  ],
+  "prototype_test": "passed; identical executable bytes, valid FUNC_PROTO, native location retained",
+  "optimizer_suite": "all checks reached report write; driver omitted report output argument and ended with IndexError",
+  "pod_address": "10.42.1.20"
+}
