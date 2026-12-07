@@ -1,0 +1,15 @@
+# Guarded remaining-length interval and byte output lifetime
+
+Only Tracee request `post-xKDiTz` is generated. Candidate source and verification source: `b2e44aa532`. No new checker verdict exists at receipt creation. Counts: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
+
+The saved candidates 9e5c64509c, c5afd4e876, bcbd098b4b, 4156887568 and 336c922b4a were restored on c9bfad2443 as 5d4ade2977, 68f07050ba, 991114b1cb, 1ad5d6572b and 722af60221. Production candidates are committed but unlanded.
+
+Native reaching definitions establish remaining w22 in [0,16384]. At P0x441c, P0x4654 and P0x488c, unsigned guards at P0x438c, P0x45c4 and P0x47fc leave the subtraction only when the old remaining length covers the masked length. The complete zero-based byte-copy loop can replace that length by a next position at most its original length minus one. A dominating zero test excludes a zero-length wrapped loop. All reaching w22 roots in this region are the literal 16384 or earlier guarded subtractions, including the initial literal-minus-length subtraction. Hence each requested subtraction is nonwrapping and stays in [0,16384]. The JSON records the individual reaching definitions and guards. Calls and memory-base writeback terminate facts; alternate guard entries and indirect native control flow prevent proof.
+
+The lowering applies modulo maximum+1 only where this source-derived interval makes it an identity. Unproved subtractions keep all modulo-32 values. The exact native value and NZCV stay intact; x10, x9, x13, x12 and x8 are carried unchanged. A byte probe uses a local byte object, so its output lifetime starts at the helper write instead of reading a preceding caller word. Native memory order and helper behavior are retained. The generated C contains 36 bounded remaining-length subtractions, including the three named sites. Actual stack allocation and checker effects will be read from the generated object and its first load.
+
+13 focused tests pass: carry-guard proof and counterexamples, modular underflow, calls, post-indexed bases, zero-length and nonunit loops, plus existing native/generic-copy memory/register/NZCV, map-copy and stack-coordinate comparisons. Two generations were stopped before claims or loads while these conservative proof cases were completed; their logs remain as generation.log.first and generation.log.second.
+
+The current detached generation uses the task worktree's gen.py, CPUs 8-19, one process under 6 GiB. The continuation compares the executable object with the latest retained object by bsame's printed word, records a rounded frame chain over 512 B without loading, and otherwise uses vindex claim/lookup/add to schedule one changed object load in a 16 GiB Spark guest. Retained or busy claims skip loading. Guest loads are outside the generation memory limit. The transfer server reads the current pod address 10.42.1.20. The continuation lands on an acceptance and saves/drops on refusal or generation failure.
+
+Raw output: /workspaces/kprog-raw/agenerr173/. Expected completion: approximately 15:05 UTC, including generation and relay dispatch. No further session waits are performed.
