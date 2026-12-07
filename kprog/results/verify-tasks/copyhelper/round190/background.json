@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-12-07T03:16:32.909908+00:00",
+  "pipeline_pid": 1006328,
+  "processes": [
+    {
+      "pid": 1006328,
+      "ppid": 1,
+      "elapsed": "02:39",
+      "command": "bash"
+    },
+    {
+      "pid": 1006329,
+      "ppid": 1006328,
+      "elapsed": "02:39",
+      "command": "python3"
+    },
+    {
+      "pid": 1009590,
+      "ppid": 1006329,
+      "elapsed": "00:38",
+      "command": "python3"
+    },
+    {
+      "pid": 1009983,
+      "ppid": 1009590,
+      "elapsed": "00:28",
+      "command": "clang"
+    }
+  ],
+  "worktree": "/var/tmp/kprog-worktrees/kprog-copyhelper190",
+  "candidate": "60eaebdc3983b60d1d1296bd2649c8c74ead30bb",
+  "expected_finish": "approximately 03:20Z\u201303:25Z on 2026-12-07",
+  "outputs": [
+    "generation.exit",
+    "pipeline.exit",
+    "gen/*/gen.json",
+    "loads/load-decisions-*.json",
+    "loads/loads-*/"
+  ],
+  "driver": "/workspaces/kprog-raw/copyhelper190/run.sh"
+}

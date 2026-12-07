@@ -1,0 +1,1757 @@
+{
+  "source_commit": "e51132bdc8",
+  "captured": 719404,
+  "regions": [
+    {
+      "P": "0x22f2",
+      "visits": 86546,
+      "B_min": 61814,
+      "B_max": 62377,
+      "instructions": [
+        {
+          "B": 61814,
+          "visits": 794,
+          "instruction": "61814: (b4) w2 = 0",
+          "states": [
+            "R2=0"
+          ]
+        },
+        {
+          "B": 61815,
+          "visits": 794,
+          "instruction": "61815: (85) call bpf_iter_num_new#70938",
+          "states": [
+            "R0=scalar() fp-136=iter_num(ref_id=1633178,state=active,depth=0) refs=1633178",
+            "R0=scalar() fp-136=iter_num(ref_id=1633252,state=active,depth=0) refs=1633252",
+            "R0=scalar() fp-136=iter_num(ref_id=1633383,state=active,depth=0) refs=1633383",
+            "R0=scalar() fp-136=iter_num(ref_id=1633475,state=active,depth=0) refs=1633475",
+            "R0=scalar() fp-136=iter_num(ref_id=1633604,state=active,depth=0) refs=1633604",
+            "R0=scalar() fp-136=iter_num(ref_id=1633699,state=active,depth=0) refs=1633699",
+            "R0=scalar() fp-136=iter_num(ref_id=1633815,state=active,depth=0) refs=1633815",
+            "R0=scalar() fp-136=iter_num(ref_id=1633888,state=active,depth=0) refs=1633888",
+            "R0=scalar() fp-136=iter_num(ref_id=1633989,state=active,depth=0) refs=1633989",
+            "R0=scalar() fp-136=iter_num(ref_id=1634063,state=active,depth=0) refs=1634063",
+            "R0=scalar() fp-136=iter_num(ref_id=1634195,state=active,depth=0) refs=1634195",
+            "R0=scalar() fp-136=iter_num(ref_id=1634287,state=active,depth=0) refs=1634287"
+          ]
+        },
+        {
+          "B": 61816,
+          "visits": 794,
+          "instruction": "61816: (18) r1 = 0xffff8ae9c7875d30",
+          "states": [
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296) refs=1633178",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296) refs=1633252",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296) refs=1633383",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296) refs=1633475",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296) refs=1633604",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296) refs=1633699",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296) refs=1633815",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296) refs=1633888",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296) refs=1633989",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296) refs=1634063",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296) refs=1634195",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296) refs=1634287"
+          ]
+        },
+        {
+          "B": 61818,
+          "visits": 794,
+          "instruction": "61818: (07) r1 += 296",
+          "states": [
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296) refs=1633178",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296) refs=1633252",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296) refs=1633383",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296) refs=1633475",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296) refs=1633604",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296) refs=1633699",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296) refs=1633815",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296) refs=1633888",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296) refs=1633989",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296) refs=1634063",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296) refs=1634195",
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296) refs=1634287"
+          ]
+        },
+        {
+          "B": 61819,
+          "visits": 794,
+          "instruction": "61819: (79) r8 = *(u64 *)(r10 -104)",
+          "states": [
+            "R8=0x9100960969900909 R10=fp0 fp-104=0x9100960969900909 refs=1633178",
+            "R8=0x9100960969900909 R10=fp0 fp-104=0x9100960969900909 refs=1633252",
+            "R8=0x9100960969900909 R10=fp0 fp-104=0x9100960969900909 refs=1633383",
+            "R8=0x9100960969900909 R10=fp0 fp-104=0x9100960969900909 refs=1633475",
+            "R8=0x9100960969900909 R10=fp0 fp-104=0x9100960969900909 refs=1633604",
+            "R8=0x9100960969900909 R10=fp0 fp-104=0x9100960969900909 refs=1633699",
+            "R8=0x9100960969900909 R10=fp0 fp-104=0x9100960969900909 refs=1633815",
+            "R8=0x9100960969900909 R10=fp0 fp-104=0x9100960969900909 refs=1633888",
+            "R8=0x9100960969900909 R10=fp0 fp-104=0x9100960969900909 refs=1633989",
+            "R8=0x9100960969900909 R10=fp0 fp-104=0x9100960969900909 refs=1634063",
+            "R8=0x9100960969900909 R10=fp0 fp-104=0x9100960969900909 refs=1634195",
+            "R8=0x9100960969900909 R10=fp0 fp-104=0x9100960969900909 refs=1634287"
+          ]
+        },
+        {
+          "B": 61820,
+          "visits": 794,
+          "instruction": "61820: (05) goto pc+321",
+          "states": []
+        },
+        {
+          "B": 61821,
+          "visits": 794,
+          "instruction": "61821: (79) r8 = *(u64 *)(r10 -456)",
+          "states": [
+            "R8=6 R10=fp0 fp-456=6"
+          ]
+        },
+        {
+          "B": 61822,
+          "visits": 794,
+          "instruction": "61822: (67) r8 <<= 32",
+          "states": [
+            "R8=0x600000000"
+          ]
+        },
+        {
+          "B": 61823,
+          "visits": 794,
+          "instruction": "61823: (77) r8 >>= 32",
+          "states": [
+            "R8=6"
+          ]
+        },
+        {
+          "B": 62142,
+          "visits": 2382,
+          "instruction": "62142: (bf) r1 = r10",
+          "states": [
+            "R1=fp0 R10=fp0 refs=1633178",
+            "R1=fp0 R10=fp0 refs=1633252",
+            "R1=fp0 R10=fp0 refs=1633383",
+            "R1=fp0 R10=fp0 refs=1633475",
+            "R1=fp0 R10=fp0 refs=1633604",
+            "R1=fp0 R10=fp0 refs=1633699",
+            "R1=fp0 R10=fp0 refs=1633815",
+            "R1=fp0 R10=fp0 refs=1633888",
+            "R1=fp0 R10=fp0 refs=1633989",
+            "R1=fp0 R10=fp0 refs=1634063",
+            "R1=fp0 R10=fp0 refs=1634195",
+            "R1=fp0 R10=fp0 refs=1634287"
+          ]
+        },
+        {
+          "B": 62143,
+          "visits": 2382,
+          "instruction": "62143: (07) r1 += -136",
+          "states": [
+            "R1=fp-136 refs=1633178",
+            "R1=fp-136 refs=1633252",
+            "R1=fp-136 refs=1633383",
+            "R1=fp-136 refs=1633475",
+            "R1=fp-136 refs=1633604",
+            "R1=fp-136 refs=1633699",
+            "R1=fp-136 refs=1633815",
+            "R1=fp-136 refs=1633888",
+            "R1=fp-136 refs=1633989",
+            "R1=fp-136 refs=1634063",
+            "R1=fp-136 refs=1634195",
+            "R1=fp-136 refs=1634287"
+          ]
+        },
+        {
+          "B": 62144,
+          "visits": 1588,
+          "instruction": "62144: (85) call bpf_iter_num_next#70939",
+          "states": [
+            "R0=0 fp-136=iter_num(ref_id=1633178,state=drained,depth=0) refs=1633178",
+            "R0=0 fp-136=iter_num(ref_id=1633178,state=drained,depth=1) refs=1633178",
+            "R0=0 fp-136=iter_num(ref_id=1633252,state=drained,depth=0) refs=1633252",
+            "R0=0 fp-136=iter_num(ref_id=1633252,state=drained,depth=1) refs=1633252",
+            "R0=0 fp-136=iter_num(ref_id=1633383,state=drained,depth=0) refs=1633383",
+            "R0=0 fp-136=iter_num(ref_id=1633383,state=drained,depth=1) refs=1633383",
+            "R0=0 fp-136=iter_num(ref_id=1633475,state=drained,depth=0) refs=1633475",
+            "R0=0 fp-136=iter_num(ref_id=1633475,state=drained,depth=1) refs=1633475",
+            "R0=0 fp-136=iter_num(ref_id=1633604,state=drained,depth=0) refs=1633604",
+            "R0=0 fp-136=iter_num(ref_id=1633604,state=drained,depth=1) refs=1633604",
+            "R0=0 fp-136=iter_num(ref_id=1633699,state=drained,depth=0) refs=1633699",
+            "R0=0 fp-136=iter_num(ref_id=1633699,state=drained,depth=1) refs=1633699"
+          ]
+        },
+        {
+          "B": 62145,
+          "visits": 3176,
+          "instruction": "62145: (15) if r0 == 0x0 goto pc+1",
+          "states": [
+            "R0=rdonly_mem(id=1633179,ref_obj_id=1633178,sz=4) refs=1633178",
+            "R0=rdonly_mem(id=1633211,ref_obj_id=1633178,sz=4) refs=1633178",
+            "R0=rdonly_mem(id=1633253,ref_obj_id=1633252,sz=4) refs=1633252",
+            "R0=rdonly_mem(id=1633285,ref_obj_id=1633252,sz=4) refs=1633252",
+            "R0=rdonly_mem(id=1633384,ref_obj_id=1633383,sz=4) refs=1633383",
+            "R0=rdonly_mem(id=1633423,ref_obj_id=1633383,sz=4) refs=1633383",
+            "R0=rdonly_mem(id=1633476,ref_obj_id=1633475,sz=4) refs=1633475",
+            "R0=rdonly_mem(id=1633518,ref_obj_id=1633475,sz=4) refs=1633475",
+            "R0=rdonly_mem(id=1633605,ref_obj_id=1633604,sz=4) refs=1633604",
+            "R0=rdonly_mem(id=1633647,ref_obj_id=1633604,sz=4) refs=1633604",
+            "R0=rdonly_mem(id=1633700,ref_obj_id=1633699,sz=4) refs=1633699",
+            "R0=rdonly_mem(id=1633742,ref_obj_id=1633699,sz=4) refs=1633699"
+          ]
+        },
+        {
+          "B": 62146,
+          "visits": 1588,
+          "instruction": "62146: (61) r9 = *(u32 *)(r0 +0)",
+          "states": [
+            "R0=rdonly_mem(id=1633179,ref_obj_id=1633178,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633178",
+            "R0=rdonly_mem(id=1633211,ref_obj_id=1633178,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633178",
+            "R0=rdonly_mem(id=1633253,ref_obj_id=1633252,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633252",
+            "R0=rdonly_mem(id=1633285,ref_obj_id=1633252,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633252",
+            "R0=rdonly_mem(id=1633384,ref_obj_id=1633383,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633383",
+            "R0=rdonly_mem(id=1633423,ref_obj_id=1633383,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633383",
+            "R0=rdonly_mem(id=1633476,ref_obj_id=1633475,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633475",
+            "R0=rdonly_mem(id=1633518,ref_obj_id=1633475,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633475",
+            "R0=rdonly_mem(id=1633605,ref_obj_id=1633604,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633604",
+            "R0=rdonly_mem(id=1633647,ref_obj_id=1633604,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633604",
+            "R0=rdonly_mem(id=1633700,ref_obj_id=1633699,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633699",
+            "R0=rdonly_mem(id=1633742,ref_obj_id=1633699,sz=4) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633699"
+          ]
+        },
+        {
+          "B": 62147,
+          "visits": 3176,
+          "instruction": "62147: (55) if r0 != 0x0 goto pc+13",
+          "states": [
+            "R0=rdonly_mem(id=1633179,ref_obj_id=1633178,sz=4) refs=1633178",
+            "R0=rdonly_mem(id=1633211,ref_obj_id=1633178,sz=4) refs=1633178",
+            "R0=rdonly_mem(id=1633253,ref_obj_id=1633252,sz=4) refs=1633252",
+            "R0=rdonly_mem(id=1633285,ref_obj_id=1633252,sz=4) refs=1633252",
+            "R0=rdonly_mem(id=1633384,ref_obj_id=1633383,sz=4) refs=1633383",
+            "R0=rdonly_mem(id=1633423,ref_obj_id=1633383,sz=4) refs=1633383",
+            "R0=rdonly_mem(id=1633476,ref_obj_id=1633475,sz=4) refs=1633475",
+            "R0=rdonly_mem(id=1633518,ref_obj_id=1633475,sz=4) refs=1633475",
+            "R0=rdonly_mem(id=1633605,ref_obj_id=1633604,sz=4) refs=1633604",
+            "R0=rdonly_mem(id=1633647,ref_obj_id=1633604,sz=4) refs=1633604",
+            "R0=rdonly_mem(id=1633700,ref_obj_id=1633699,sz=4) refs=1633699",
+            "R0=rdonly_mem(id=1633742,ref_obj_id=1633699,sz=4) refs=1633699"
+          ]
+        },
+        {
+          "B": 62148,
+          "visits": 1588,
+          "instruction": "62148: (bf) r1 = r10",
+          "states": [
+            "R1=fp0 R10=fp0 refs=1633178",
+            "R1=fp0 R10=fp0 refs=1633252",
+            "R1=fp0 R10=fp0 refs=1633383",
+            "R1=fp0 R10=fp0 refs=1633475",
+            "R1=fp0 R10=fp0 refs=1633604",
+            "R1=fp0 R10=fp0 refs=1633699",
+            "R1=fp0 R10=fp0 refs=1633815",
+            "R1=fp0 R10=fp0 refs=1633888",
+            "R1=fp0 R10=fp0 refs=1633989",
+            "R1=fp0 R10=fp0 refs=1634063",
+            "R1=fp0 R10=fp0 refs=1634195",
+            "R1=fp0 R10=fp0 refs=1634287"
+          ]
+        },
+        {
+          "B": 62149,
+          "visits": 1588,
+          "instruction": "62149: (07) r1 += -136",
+          "states": [
+            "R1=fp-136 refs=1633178",
+            "R1=fp-136 refs=1633252",
+            "R1=fp-136 refs=1633383",
+            "R1=fp-136 refs=1633475",
+            "R1=fp-136 refs=1633604",
+            "R1=fp-136 refs=1633699",
+            "R1=fp-136 refs=1633815",
+            "R1=fp-136 refs=1633888",
+            "R1=fp-136 refs=1633989",
+            "R1=fp-136 refs=1634063",
+            "R1=fp-136 refs=1634195",
+            "R1=fp-136 refs=1634287"
+          ]
+        },
+        {
+          "B": 62150,
+          "visits": 1588,
+          "instruction": "62150: (85) call bpf_iter_num_destroy#70936",
+          "states": []
+        },
+        {
+          "B": 62151,
+          "visits": 1588,
+          "instruction": "62151: (79) r2 = *(u64 *)(r10 -176)",
+          "states": [
+            "R2=scalar(id=1633176,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633176,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633212,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633212,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633250,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633250,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633286,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633286,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633381,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633381,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633424,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633424,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633473,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633473,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633519,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633519,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633602,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633602,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633648,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633648,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633697,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633697,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633743,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633743,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+          ]
+        },
+        {
+          "B": 62152,
+          "visits": 1588,
+          "instruction": "62152: (bc) w9 = w2",
+          "states": [
+            "R2=scalar(id=1633176,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R9=scalar(id=1633176,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633212,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R9=scalar(id=1633212,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633250,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R9=scalar(id=1633250,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633286,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R9=scalar(id=1633286,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633381,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R9=scalar(id=1633381,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633424,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R9=scalar(id=1633424,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633473,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R9=scalar(id=1633473,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633519,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R9=scalar(id=1633519,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633602,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R9=scalar(id=1633602,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633648,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R9=scalar(id=1633648,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633697,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R9=scalar(id=1633697,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R2=scalar(id=1633743,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R9=scalar(id=1633743,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+          ]
+        },
+        {
+          "B": 62153,
+          "visits": 1588,
+          "instruction": "62153: (54) w9 &= 4088",
+          "states": [
+            "R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))"
+          ]
+        },
+        {
+          "B": 62154,
+          "visits": 1588,
+          "instruction": "62154: (bc) w9 = w9",
+          "states": [
+            "R9=scalar(id=1633180,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R9=scalar(id=1633213,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R9=scalar(id=1633254,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R9=scalar(id=1633287,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R9=scalar(id=1633385,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R9=scalar(id=1633425,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R9=scalar(id=1633477,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R9=scalar(id=1633520,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R9=scalar(id=1633606,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R9=scalar(id=1633649,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R9=scalar(id=1633701,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R9=scalar(id=1633744,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))"
+          ]
+        },
+        {
+          "B": 62155,
+          "visits": 1588,
+          "instruction": "62155: (bc) w1 = w9",
+          "states": [
+            "R1=scalar(id=1633180,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633180,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633213,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633213,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633254,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633254,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633287,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633287,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633385,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633385,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633425,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633425,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633477,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633477,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633520,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633520,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633606,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633606,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633649,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633649,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633701,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633701,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633744,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633744,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))"
+          ]
+        },
+        {
+          "B": 62156,
+          "visits": 1588,
+          "instruction": "62156: (04) w1 += 8",
+          "states": [
+            "R1=scalar(id=1633180+8,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633213+8,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633254+8,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633287+8,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633385+8,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633425+8,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633477+8,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633520+8,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633606+8,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633649+8,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633701+8,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633744+8,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))"
+          ]
+        },
+        {
+          "B": 62157,
+          "visits": 1588,
+          "instruction": "62157: (bc) w1 = w1",
+          "states": [
+            "R1=scalar(id=1633181,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633214,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633255,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633288,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633386,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633426,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633478,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633521,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633607,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633650,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633702,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))",
+            "R1=scalar(id=1633745,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1ff8))"
+          ]
+        },
+        {
+          "B": 62158,
+          "visits": 1588,
+          "instruction": "62158: (bc) w1 = w9",
+          "states": [
+            "R1=scalar(id=1633180,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633180,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633213,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633213,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633254,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633254,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633287,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633287,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633385,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633385,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633425,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633425,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633477,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633477,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633520,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633520,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633606,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633606,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633649,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633649,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633701,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633701,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633744,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) R9=scalar(id=1633744,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))"
+          ]
+        },
+        {
+          "B": 62159,
+          "visits": 1588,
+          "instruction": "62159: (bc) w1 = w1",
+          "states": [
+            "R1=scalar(id=1633180,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633213,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633254,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633287,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633385,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633425,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633477,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633520,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633606,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633649,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633701,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R1=scalar(id=1633744,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))"
+          ]
+        },
+        {
+          "B": 62160,
+          "visits": 1588,
+          "instruction": "62160: (05) goto pc+1328",
+          "states": []
+        },
+        {
+          "B": 62161,
+          "visits": 1588,
+          "instruction": "62161: (bc) w7 = w9",
+          "states": [
+            "R7=scalar(id=1633208,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=1633208,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633178",
+            "R7=scalar(id=1633215,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=1633215,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633178",
+            "R7=scalar(id=1633282,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=1633282,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633252",
+            "R7=scalar(id=1633289,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=1633289,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633252",
+            "R7=scalar(id=1633420,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=1633420,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633383",
+            "R7=scalar(id=1633427,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=1633427,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633383",
+            "R7=scalar(id=1633515,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=1633515,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633475",
+            "R7=scalar(id=1633522,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=1633522,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633475",
+            "R7=scalar(id=1633644,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=1633644,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633604",
+            "R7=scalar(id=1633651,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=1633651,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633604",
+            "R7=scalar(id=1633739,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=1633739,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633699",
+            "R7=scalar(id=1633746,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=1633746,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) refs=1633699"
+          ]
+        },
+        {
+          "B": 62162,
+          "visits": 1588,
+          "instruction": "62162: (64) w7 <<= 3",
+          "states": [
+            "R7=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=1633178",
+            "R7=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=1633252",
+            "R7=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=1633383",
+            "R7=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=1633475",
+            "R7=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=1633604",
+            "R7=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=1633699",
+            "R7=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=1633815",
+            "R7=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=1633888",
+            "R7=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=1633989",
+            "R7=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=1634063",
+            "R7=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=1634195",
+            "R7=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=1634287"
+          ]
+        },
+        {
+          "B": 62163,
+          "visits": 1588,
+          "instruction": "62163: (54) w7 &= 4088",
+          "states": [
+            "R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633178",
+            "R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633252",
+            "R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633383",
+            "R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633475",
+            "R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633604",
+            "R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633699",
+            "R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633815",
+            "R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633888",
+            "R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633989",
+            "R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1634063",
+            "R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1634195",
+            "R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1634287"
+          ]
+        },
+        {
+          "B": 62164,
+          "visits": 1588,
+          "instruction": "62164: (bc) w7 = w7",
+          "states": [
+            "R7=scalar(id=1633209,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633178",
+            "R7=scalar(id=1633216,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633178",
+            "R7=scalar(id=1633283,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633252",
+            "R7=scalar(id=1633290,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633252",
+            "R7=scalar(id=1633421,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633383",
+            "R7=scalar(id=1633428,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633383",
+            "R7=scalar(id=1633516,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633475",
+            "R7=scalar(id=1633523,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633475",
+            "R7=scalar(id=1633645,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633604",
+            "R7=scalar(id=1633652,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633604",
+            "R7=scalar(id=1633740,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633699",
+            "R7=scalar(id=1633747,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633699"
+          ]
+        },
+        {
+          "B": 62165,
+          "visits": 1588,
+          "instruction": "62165: (79) r3 = *(u64 *)(r10 -56)",
+          "states": [
+            "R3=scalar(id=1633210,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633210,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1633178",
+            "R3=scalar(id=1633217,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633217,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1633178",
+            "R3=scalar(id=1633284,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633284,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1633252",
+            "R3=scalar(id=1633291,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633291,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1633252",
+            "R3=scalar(id=1633422,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633422,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1633383",
+            "R3=scalar(id=1633429,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633429,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1633383",
+            "R3=scalar(id=1633517,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633517,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1633475",
+            "R3=scalar(id=1633524,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633524,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1633475",
+            "R3=scalar(id=1633646,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633646,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1633604",
+            "R3=scalar(id=1633653,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633653,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1633604",
+            "R3=scalar(id=1633741,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633741,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1633699",
+            "R3=scalar(id=1633748,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633748,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) refs=1633699"
+          ]
+        },
+        {
+          "B": 62166,
+          "visits": 1588,
+          "instruction": "62166: (0f) r3 += r7",
+          "states": [
+            "R3=scalar(smax=4087) R7=scalar(id=1633209,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633178",
+            "R3=scalar(smax=4087) R7=scalar(id=1633216,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633178",
+            "R3=scalar(smax=4087) R7=scalar(id=1633283,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633252",
+            "R3=scalar(smax=4087) R7=scalar(id=1633290,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633252",
+            "R3=scalar(smax=4087) R7=scalar(id=1633421,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633383",
+            "R3=scalar(smax=4087) R7=scalar(id=1633428,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633383",
+            "R3=scalar(smax=4087) R7=scalar(id=1633516,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633475",
+            "R3=scalar(smax=4087) R7=scalar(id=1633523,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633475",
+            "R3=scalar(smax=4087) R7=scalar(id=1633645,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633604",
+            "R3=scalar(smax=4087) R7=scalar(id=1633652,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633604",
+            "R3=scalar(smax=4087) R7=scalar(id=1633740,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633699",
+            "R3=scalar(smax=4087) R7=scalar(id=1633747,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8)) refs=1633699"
+          ]
+        },
+        {
+          "B": 62167,
+          "visits": 1588,
+          "instruction": "62167: (bf) r1 = r10",
+          "states": [
+            "R1=fp0 R10=fp0 refs=1633178",
+            "R1=fp0 R10=fp0 refs=1633252",
+            "R1=fp0 R10=fp0 refs=1633383",
+            "R1=fp0 R10=fp0 refs=1633475",
+            "R1=fp0 R10=fp0 refs=1633604",
+            "R1=fp0 R10=fp0 refs=1633699",
+            "R1=fp0 R10=fp0 refs=1633815",
+            "R1=fp0 R10=fp0 refs=1633888",
+            "R1=fp0 R10=fp0 refs=1633989",
+            "R1=fp0 R10=fp0 refs=1634063",
+            "R1=fp0 R10=fp0 refs=1634195",
+            "R1=fp0 R10=fp0 refs=1634287"
+          ]
+        },
+        {
+          "B": 62168,
+          "visits": 1588,
+          "instruction": "62168: (07) r1 += -104",
+          "states": [
+            "R1=fp-104 refs=1633178",
+            "R1=fp-104 refs=1633252",
+            "R1=fp-104 refs=1633383",
+            "R1=fp-104 refs=1633475",
+            "R1=fp-104 refs=1633604",
+            "R1=fp-104 refs=1633699",
+            "R1=fp-104 refs=1633815",
+            "R1=fp-104 refs=1633888",
+            "R1=fp-104 refs=1633989",
+            "R1=fp-104 refs=1634063",
+            "R1=fp-104 refs=1634195",
+            "R1=fp-104 refs=1634287"
+          ]
+        },
+        {
+          "B": 62169,
+          "visits": 1588,
+          "instruction": "62169: (b7) r2 = 8",
+          "states": [
+            "R2=8 refs=1633178",
+            "R2=8 refs=1633252",
+            "R2=8 refs=1633383",
+            "R2=8 refs=1633475",
+            "R2=8 refs=1633604",
+            "R2=8 refs=1633699",
+            "R2=8 refs=1633815",
+            "R2=8 refs=1633888",
+            "R2=8 refs=1633989",
+            "R2=8 refs=1634063",
+            "R2=8 refs=1634195",
+            "R2=8 refs=1634287"
+          ]
+        },
+        {
+          "B": 62170,
+          "visits": 1588,
+          "instruction": "62170: (85) call bpf_probe_read_kernel#113",
+          "states": []
+        },
+        {
+          "B": 62171,
+          "visits": 1588,
+          "instruction": "62171: (79) r1 = *(u64 *)(r10 -104)",
+          "states": [
+            "R1=scalar() R10=fp0 fp-104=mmmmmmmm refs=1633178",
+            "R1=scalar() R10=fp0 fp-104=mmmmmmmm refs=1633252",
+            "R1=scalar() R10=fp0 fp-104=mmmmmmmm refs=1633383",
+            "R1=scalar() R10=fp0 fp-104=mmmmmmmm refs=1633475",
+            "R1=scalar() R10=fp0 fp-104=mmmmmmmm refs=1633604",
+            "R1=scalar() R10=fp0 fp-104=mmmmmmmm refs=1633699",
+            "R1=scalar() R10=fp0 fp-104=mmmmmmmm refs=1633815",
+            "R1=scalar() R10=fp0 fp-104=mmmmmmmm refs=1633888",
+            "R1=scalar() R10=fp0 fp-104=mmmmmmmm refs=1633989",
+            "R1=scalar() R10=fp0 fp-104=mmmmmmmm refs=1634063",
+            "R1=scalar() R10=fp0 fp-104=mmmmmmmm refs=1634195",
+            "R1=scalar() R10=fp0 fp-104=mmmmmmmm refs=1634287"
+          ]
+        },
+        {
+          "B": 62172,
+          "visits": 1588,
+          "instruction": "62172: (79) r0 = *(u64 *)(r10 -456)",
+          "states": [
+            "R0=6 R10=fp0 fp-456=6 refs=1633178",
+            "R0=6 R10=fp0 fp-456=6 refs=1633252",
+            "R0=6 R10=fp0 fp-456=6 refs=1633383",
+            "R0=6 R10=fp0 fp-456=6 refs=1633475",
+            "R0=6 R10=fp0 fp-456=6 refs=1633604",
+            "R0=6 R10=fp0 fp-456=6 refs=1633699",
+            "R0=6 R10=fp0 fp-456=6 refs=1633815",
+            "R0=6 R10=fp0 fp-456=6 refs=1633888",
+            "R0=6 R10=fp0 fp-456=6 refs=1633989",
+            "R0=6 R10=fp0 fp-456=6 refs=1634063",
+            "R0=6 R10=fp0 fp-456=6 refs=1634195",
+            "R0=6 R10=fp0 fp-456=6 refs=1634287"
+          ]
+        },
+        {
+          "B": 62173,
+          "visits": 1588,
+          "instruction": "62173: (67) r0 <<= 32",
+          "states": [
+            "R0=0x600000000 refs=1633178",
+            "R0=0x600000000 refs=1633252",
+            "R0=0x600000000 refs=1633383",
+            "R0=0x600000000 refs=1633475",
+            "R0=0x600000000 refs=1633604",
+            "R0=0x600000000 refs=1633699",
+            "R0=0x600000000 refs=1633815",
+            "R0=0x600000000 refs=1633888",
+            "R0=0x600000000 refs=1633989",
+            "R0=0x600000000 refs=1634063",
+            "R0=0x600000000 refs=1634195",
+            "R0=0x600000000 refs=1634287"
+          ]
+        },
+        {
+          "B": 62174,
+          "visits": 1588,
+          "instruction": "62174: (77) r0 >>= 32",
+          "states": [
+            "R0=6 refs=1633178",
+            "R0=6 refs=1633252",
+            "R0=6 refs=1633383",
+            "R0=6 refs=1633475",
+            "R0=6 refs=1633604",
+            "R0=6 refs=1633699",
+            "R0=6 refs=1633815",
+            "R0=6 refs=1633888",
+            "R0=6 refs=1633989",
+            "R0=6 refs=1634063",
+            "R0=6 refs=1634195",
+            "R0=6 refs=1634287"
+          ]
+        },
+        {
+          "B": 62175,
+          "visits": 1588,
+          "instruction": "62175: (bc) w3 = w0",
+          "states": [
+            "R0=6 R3=6 refs=1633178",
+            "R0=6 R3=6 refs=1633252",
+            "R0=6 R3=6 refs=1633383",
+            "R0=6 R3=6 refs=1633475",
+            "R0=6 R3=6 refs=1633604",
+            "R0=6 R3=6 refs=1633699",
+            "R0=6 R3=6 refs=1633815",
+            "R0=6 R3=6 refs=1633888",
+            "R0=6 R3=6 refs=1633989",
+            "R0=6 R3=6 refs=1634063",
+            "R0=6 R3=6 refs=1634195",
+            "R0=6 R3=6 refs=1634287"
+          ]
+        },
+        {
+          "B": 62176,
+          "visits": 1588,
+          "instruction": "62176: (54) w3 &= 255",
+          "states": [
+            "R3=6 refs=1633178",
+            "R3=6 refs=1633252",
+            "R3=6 refs=1633383",
+            "R3=6 refs=1633475",
+            "R3=6 refs=1633604",
+            "R3=6 refs=1633699",
+            "R3=6 refs=1633815",
+            "R3=6 refs=1633888",
+            "R3=6 refs=1633989",
+            "R3=6 refs=1634063",
+            "R3=6 refs=1634195",
+            "R3=6 refs=1634287"
+          ]
+        },
+        {
+          "B": 62177,
+          "visits": 1588,
+          "instruction": "62177: (79) r4 = *(u64 *)(r10 -24)",
+          "states": [
+            "R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-24=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633178",
+            "R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-24=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633252",
+            "R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-24=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633383",
+            "R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-24=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633475",
+            "R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-24=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633604",
+            "R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-24=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633699",
+            "R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-24=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633815",
+            "R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-24=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633888",
+            "R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-24=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633989",
+            "R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-24=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1634063",
+            "R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-24=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1634195",
+            "R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-24=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1634287"
+          ]
+        },
+        {
+          "B": 62178,
+          "visits": 1588,
+          "instruction": "62178: (bf) r2 = r4",
+          "states": [
+            "R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633178",
+            "R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633252",
+            "R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633383",
+            "R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633475",
+            "R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633604",
+            "R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633699",
+            "R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633815",
+            "R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633888",
+            "R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1633989",
+            "R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1634063",
+            "R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1634195",
+            "R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R4=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) refs=1634287"
+          ]
+        },
+        {
+          "B": 62179,
+          "visits": 1588,
+          "instruction": "62179: (56) if w3 != 0x4 goto pc+4",
+          "states": []
+        },
+        {
+          "B": 62184,
+          "visits": 1588,
+          "instruction": "62184: (56) if w3 != 0x4 goto pc+179",
+          "states": []
+        },
+        {
+          "B": 62364,
+          "visits": 1588,
+          "instruction": "62364: (bc) w3 = w0",
+          "states": [
+            "R0=6 R3=6 refs=1633178",
+            "R0=6 R3=6 refs=1633252",
+            "R0=6 R3=6 refs=1633383",
+            "R0=6 R3=6 refs=1633475",
+            "R0=6 R3=6 refs=1633604",
+            "R0=6 R3=6 refs=1633699",
+            "R0=6 R3=6 refs=1633815",
+            "R0=6 R3=6 refs=1633888",
+            "R0=6 R3=6 refs=1633989",
+            "R0=6 R3=6 refs=1634063",
+            "R0=6 R3=6 refs=1634195",
+            "R0=6 R3=6 refs=1634287"
+          ]
+        },
+        {
+          "B": 62365,
+          "visits": 1588,
+          "instruction": "62365: (54) w3 &= 255",
+          "states": [
+            "R3=6 refs=1633178",
+            "R3=6 refs=1633252",
+            "R3=6 refs=1633383",
+            "R3=6 refs=1633475",
+            "R3=6 refs=1633604",
+            "R3=6 refs=1633699",
+            "R3=6 refs=1633815",
+            "R3=6 refs=1633888",
+            "R3=6 refs=1633989",
+            "R3=6 refs=1634063",
+            "R3=6 refs=1634195",
+            "R3=6 refs=1634287"
+          ]
+        },
+        {
+          "B": 62366,
+          "visits": 1588,
+          "instruction": "62366: (56) if w3 != 0x0 goto pc+6",
+          "states": []
+        },
+        {
+          "B": 62373,
+          "visits": 1588,
+          "instruction": "62373: (0f) r2 += r7",
+          "states": []
+        },
+        {
+          "B": 62374,
+          "visits": 1588,
+          "instruction": "62374: (7b) *(u64 *)(r2 +0) = r1",
+          "states": [
+            "R1=scalar() R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) refs=1633178",
+            "R1=scalar() R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) refs=1633252",
+            "R1=scalar() R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) refs=1633383",
+            "R1=scalar() R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) refs=1633475",
+            "R1=scalar() R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) refs=1633604",
+            "R1=scalar() R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) refs=1633699",
+            "R1=scalar() R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) refs=1633815",
+            "R1=scalar() R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) refs=1633888",
+            "R1=scalar() R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) refs=1633989",
+            "R1=scalar() R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) refs=1634063",
+            "R1=scalar() R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) refs=1634195",
+            "R1=scalar() R2=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) refs=1634287"
+          ]
+        },
+        {
+          "B": 62375,
+          "visits": 1588,
+          "instruction": "62375: (bc) w3 = w0",
+          "states": [
+            "R0=6 R3=6 refs=1633178",
+            "R0=6 R3=6 refs=1633252",
+            "R0=6 R3=6 refs=1633383",
+            "R0=6 R3=6 refs=1633475",
+            "R0=6 R3=6 refs=1633604",
+            "R0=6 R3=6 refs=1633699",
+            "R0=6 R3=6 refs=1633815",
+            "R0=6 R3=6 refs=1633888",
+            "R0=6 R3=6 refs=1633989",
+            "R0=6 R3=6 refs=1634063",
+            "R0=6 R3=6 refs=1634195",
+            "R0=6 R3=6 refs=1634287"
+          ]
+        },
+        {
+          "B": 62376,
+          "visits": 1588,
+          "instruction": "62376: (54) w3 &= 255",
+          "states": [
+            "R3=6 refs=1633178",
+            "R3=6 refs=1633252",
+            "R3=6 refs=1633383",
+            "R3=6 refs=1633475",
+            "R3=6 refs=1633604",
+            "R3=6 refs=1633699",
+            "R3=6 refs=1633815",
+            "R3=6 refs=1633888",
+            "R3=6 refs=1633989",
+            "R3=6 refs=1634063",
+            "R3=6 refs=1634195",
+            "R3=6 refs=1634287"
+          ]
+        },
+        {
+          "B": 62377,
+          "visits": 1588,
+          "instruction": "62377: (56) if w3 != 0x4 goto pc-236",
+          "states": []
+        }
+      ]
+    },
+    {
+      "P": "0x427d",
+      "visits": 82576,
+      "B_min": 63561,
+      "B_max": 63574,
+      "instructions": [
+        {
+          "B": 63561,
+          "visits": 6352,
+          "instruction": "63561: (0f) r3 += r9",
+          "states": [
+            "R3=scalar(smax=4087) R9=scalar(id=1633183,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R3=scalar(smin=0x8000000000000002,smax=4089) R9=scalar(id=1633189,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4090,var_off=(0x2; 0xff8))",
+            "R3=scalar(smin=0x8000000000000006,smax=4093) R9=scalar(id=1633202,smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=4094,var_off=(0x6; 0xff8))",
+            "R3=scalar(smin=0x8000000000000004,smax=4091) R9=scalar(id=1633206,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=4092,var_off=(0x4; 0xff8))",
+            "R3=scalar(id=1633219+0,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R9=0",
+            "R3=scalar(id=1633225+2,smin=0x8000000000000002,smax=1) R9=2",
+            "R3=scalar(id=1633232+6,smin=0x8000000000000006,smax=5) R9=6",
+            "R3=scalar(id=1633235+4,smin=0x8000000000000004,smax=3) R9=4",
+            "R3=scalar(smax=4087) R9=scalar(id=1633257,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R3=scalar(smin=0x8000000000000002,smax=4089) R9=scalar(id=1633263,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4090,var_off=(0x2; 0xff8))",
+            "R3=scalar(smin=0x8000000000000006,smax=4093) R9=scalar(id=1633276,smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=4094,var_off=(0x6; 0xff8))",
+            "R3=scalar(smin=0x8000000000000004,smax=4091) R9=scalar(id=1633280,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=4092,var_off=(0x4; 0xff8))"
+          ]
+        },
+        {
+          "B": 63562,
+          "visits": 6352,
+          "instruction": "63562: (7a) *(u64 *)(r10 -56) = 0",
+          "states": [
+            "R10=fp0 fp-56=0"
+          ]
+        },
+        {
+          "B": 63563,
+          "visits": 6352,
+          "instruction": "63563: (bf) r1 = r10",
+          "states": [
+            "R1=fp0 R10=fp0"
+          ]
+        },
+        {
+          "B": 63565,
+          "visits": 6352,
+          "instruction": "63565: (b7) r2 = 1",
+          "states": [
+            "R2=1"
+          ]
+        },
+        {
+          "B": 63566,
+          "visits": 6352,
+          "instruction": "63566: (85) call bpf_probe_read_kernel#113",
+          "states": []
+        },
+        {
+          "B": 63567,
+          "visits": 6352,
+          "instruction": "63567: (79) r2 = *(u64 *)(r10 -56)",
+          "states": [
+            "R2=scalar() R10=fp0 fp-56=mmmmmmmm"
+          ]
+        },
+        {
+          "B": 63568,
+          "visits": 6352,
+          "instruction": "63568: (bc) w2 = w2",
+          "states": [
+            "R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+          ]
+        },
+        {
+          "B": 63569,
+          "visits": 6352,
+          "instruction": "63569: (79) r3 = *(u64 *)(r10 -456)",
+          "states": [
+            "R3=6 R10=fp0 fp-456=6"
+          ]
+        },
+        {
+          "B": 63570,
+          "visits": 6352,
+          "instruction": "63570: (67) r3 <<= 32",
+          "states": [
+            "R3=0x600000000"
+          ]
+        },
+        {
+          "B": 63571,
+          "visits": 6352,
+          "instruction": "63571: (77) r3 >>= 32",
+          "states": [
+            "R3=6"
+          ]
+        },
+        {
+          "B": 63572,
+          "visits": 6352,
+          "instruction": "63572: (54) w3 &= 255",
+          "states": [
+            "R3=6"
+          ]
+        },
+        {
+          "B": 63573,
+          "visits": 6352,
+          "instruction": "63573: (56) if w3 != 0x6 goto pc+402",
+          "states": []
+        },
+        {
+          "B": 63574,
+          "visits": 6352,
+          "instruction": "63574: (79) r1 = *(u64 *)(r10 -24)",
+          "states": [
+            "R1=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R10=fp0 fp-24=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))"
+          ]
+        }
+      ]
+    },
+    {
+      "P": "0x4281",
+      "visits": 50817,
+      "B_min": 63575,
+      "B_max": 63582,
+      "instructions": [
+        {
+          "B": 63575,
+          "visits": 6352,
+          "instruction": "63575: (0f) r1 += r9",
+          "states": []
+        },
+        {
+          "B": 63576,
+          "visits": 6353,
+          "instruction": "63576: (73) *(u8 *)(r1 +0) = r2",
+          "states": [
+            "R1=map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "R1=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=20471,var_off=(0x0; 0x7fff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "R1=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=20473,var_off=(0x0; 0x7fff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "R1=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=20477,var_off=(0x0; 0x7fff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "R1=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=20475,var_off=(0x0; 0x7fff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "R1=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "R1=map_value(map=process_call_he,ks=4,vs=25632,off=146,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+            "R1=map_value(map=process_call_he,ks=4,vs=25632,off=150,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+          ]
+        },
+        {
+          "B": 63577,
+          "visits": 6352,
+          "instruction": "63577: (79) r7 = *(u64 *)(r10 -312)",
+          "states": [
+            "R7=scalar(id=1633133) R10=fp0 fp-312=scalar(id=1633133)",
+            "R7=scalar(id=1633182) R10=fp0 fp-312=scalar(id=1633182)",
+            "R7=scalar(id=1633191) R10=fp0 fp-312=scalar(id=1633191)",
+            "R7=scalar(id=1633201) R10=fp0 fp-312=scalar(id=1633201)",
+            "R7=scalar(id=1633205) R10=fp0 fp-312=scalar(id=1633205)",
+            "R7=scalar(id=1633218) R10=fp0 fp-312=scalar(id=1633218)",
+            "R7=scalar(id=1633224) R10=fp0 fp-312=scalar(id=1633224)",
+            "R7=scalar(id=1633231) R10=fp0 fp-312=scalar(id=1633231)",
+            "R7=scalar(id=1633234) R10=fp0 fp-312=scalar(id=1633234)",
+            "R7=scalar(id=1633256) R10=fp0 fp-312=scalar(id=1633256)",
+            "R7=scalar(id=1633265) R10=fp0 fp-312=scalar(id=1633265)",
+            "R7=scalar(id=1633275) R10=fp0 fp-312=scalar(id=1633275)"
+          ]
+        },
+        {
+          "B": 63578,
+          "visits": 6352,
+          "instruction": "63578: (79) r1 = *(u64 *)(r10 -368)",
+          "states": [
+            "R1=6 R10=fp0 fp-368=6",
+            "R1=0x400000006 R10=fp0 fp-368=0x400000006",
+            "R1=scalar(id=1633391,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633391,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R1=scalar(id=1633400,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633400,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R1=scalar(id=1633413,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633413,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R1=scalar(id=1633419,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633419,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R1=scalar(id=1633433,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633433,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R1=scalar(id=1633442,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633442,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R1=scalar(id=1633451,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633451,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R1=scalar(id=1633456,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633456,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R1=scalar(id=1633483,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633483,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R1=scalar(id=1633495,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633495,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))"
+          ]
+        },
+        {
+          "B": 63579,
+          "visits": 6352,
+          "instruction": "63579: (67) r1 <<= 32",
+          "states": [
+            "R1=0x600000000"
+          ]
+        },
+        {
+          "B": 63580,
+          "visits": 6352,
+          "instruction": "63580: (77) r1 >>= 32",
+          "states": [
+            "R1=6"
+          ]
+        },
+        {
+          "B": 63581,
+          "visits": 6352,
+          "instruction": "63581: (79) r5 = *(u64 *)(r10 -176)",
+          "states": [
+            "R5=scalar(id=1633132,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R10=fp0 fp-176=scalar(id=1633132,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R5=scalar(id=1633185,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633185,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R5=scalar(id=1633193,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633193,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R5=scalar(id=1633200,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633200,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R5=scalar(id=1633204,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633204,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R5=scalar(id=1633176,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R10=fp0 fp-176=scalar(id=1633176,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R5=scalar(id=1633226,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R10=fp0 fp-176=scalar(id=1633226,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R5=scalar(id=1633230,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R10=fp0 fp-176=scalar(id=1633230,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R5=scalar(id=1633233,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R10=fp0 fp-176=scalar(id=1633233,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R5=scalar(id=1633259,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633259,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R5=scalar(id=1633267,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633267,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R5=scalar(id=1633274,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-176=scalar(id=1633274,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+          ]
+        },
+        {
+          "B": 63582,
+          "visits": 6352,
+          "instruction": "63582: (05) goto pc+678",
+          "states": []
+        }
+      ]
+    },
+    {
+      "P": "0x426a",
+      "visits": 41288,
+      "B_min": 63532,
+      "B_max": 63545,
+      "instructions": [
+        {
+          "B": 63532,
+          "visits": 3176,
+          "instruction": "63532: (79) r3 = *(u64 *)(r10 -56)",
+          "states": [
+            "R3=scalar(id=1633188,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633188,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "R3=scalar(id=1633198,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633198,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "R3=scalar(id=1633222,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633222,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "R3=scalar(id=1633229,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633229,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "R3=scalar(id=1633262,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633262,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "R3=scalar(id=1633272,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633272,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "R3=scalar(id=1633296,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633296,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "R3=scalar(id=1633303,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633303,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "R3=scalar(id=1633394,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633394,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "R3=scalar(id=1633406,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633406,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "R3=scalar(id=1633437,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633437,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+            "R3=scalar(id=1633446,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-56=scalar(id=1633446,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+          ]
+        },
+        {
+          "B": 63533,
+          "visits": 3176,
+          "instruction": "63533: (0f) r3 += r7",
+          "states": [
+            "R3=scalar(smax=4087) R7=scalar(id=1633180,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R3=scalar(smin=0x8000000000000004,smax=4091) R7=scalar(id=1633196,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=4092,var_off=(0x4; 0xff8))",
+            "R3=scalar(id=1633222+0,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R7=0",
+            "R3=scalar(id=1633229+4,smin=0x8000000000000004,smax=3) R7=4",
+            "R3=scalar(smax=4087) R7=scalar(id=1633254,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R3=scalar(smin=0x8000000000000004,smax=4091) R7=scalar(id=1633270,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=4092,var_off=(0x4; 0xff8))",
+            "R3=scalar(id=1633296+0,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R7=0",
+            "R3=scalar(id=1633303+4,smin=0x8000000000000004,smax=3) R7=4",
+            "R3=scalar(smax=4087) R7=scalar(id=1633393,smin=smin32=0,smax=umax=smax32=umax32=4088,var_off=(0x0; 0xff8))",
+            "R3=scalar(smin=0x8000000000000004,smax=4091) R7=scalar(id=1633404,smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=4092,var_off=(0x4; 0xff8))",
+            "R3=scalar(id=1633437+0,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R7=0",
+            "R3=scalar(id=1633446+4,smin=0x8000000000000004,smax=3) R7=4"
+          ]
+        },
+        {
+          "B": 63534,
+          "visits": 3176,
+          "instruction": "63534: (7a) *(u64 *)(r10 -448) = 0",
+          "states": [
+            "R10=fp0 fp-448=0"
+          ]
+        },
+        {
+          "B": 63535,
+          "visits": 3176,
+          "instruction": "63535: (bf) r1 = r10",
+          "states": [
+            "R1=fp0 R10=fp0"
+          ]
+        },
+        {
+          "B": 63537,
+          "visits": 3176,
+          "instruction": "63537: (b7) r2 = 2",
+          "states": [
+            "R2=2"
+          ]
+        },
+        {
+          "B": 63538,
+          "visits": 3176,
+          "instruction": "63538: (85) call bpf_probe_read_kernel#113",
+          "states": []
+        },
+        {
+          "B": 63539,
+          "visits": 3176,
+          "instruction": "63539: (79) r2 = *(u64 *)(r10 -448)",
+          "states": [
+            "R2=scalar() R10=fp0 fp-448=mmmmmmmm"
+          ]
+        },
+        {
+          "B": 63540,
+          "visits": 3176,
+          "instruction": "63540: (bc) w2 = w2",
+          "states": [
+            "R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+          ]
+        },
+        {
+          "B": 63541,
+          "visits": 3176,
+          "instruction": "63541: (79) r3 = *(u64 *)(r10 -456)",
+          "states": [
+            "R3=6 R10=fp0 fp-456=6"
+          ]
+        },
+        {
+          "B": 63542,
+          "visits": 3176,
+          "instruction": "63542: (67) r3 <<= 32",
+          "states": [
+            "R3=0x600000000"
+          ]
+        },
+        {
+          "B": 63543,
+          "visits": 3176,
+          "instruction": "63543: (77) r3 >>= 32",
+          "states": [
+            "R3=6"
+          ]
+        },
+        {
+          "B": 63544,
+          "visits": 3176,
+          "instruction": "63544: (54) w3 &= 255",
+          "states": [
+            "R3=6"
+          ]
+        },
+        {
+          "B": 63545,
+          "visits": 3176,
+          "instruction": "63545: (56) if w3 != 0x6 goto pc+232",
+          "states": []
+        }
+      ]
+    },
+    {
+      "P": "0x22bd",
+      "visits": 40494,
+      "B_min": 61706,
+      "B_max": 61750,
+      "instructions": [
+        {
+          "B": 61706,
+          "visits": 1588,
+          "instruction": "61706: (18) r1 = 0xffff8ae9c7875d30",
+          "states": [
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296)"
+          ]
+        },
+        {
+          "B": 61708,
+          "visits": 1588,
+          "instruction": "61708: (07) r1 += 296",
+          "states": [
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=296)"
+          ]
+        },
+        {
+          "B": 61709,
+          "visits": 1588,
+          "instruction": "61709: (b7) r2 = -264",
+          "states": [
+            "R2=-264"
+          ]
+        },
+        {
+          "B": 61710,
+          "visits": 1588,
+          "instruction": "61710: (0f) r1 += r2",
+          "states": []
+        },
+        {
+          "B": 61711,
+          "visits": 1588,
+          "instruction": "61711: (b7) r2 = 0",
+          "states": [
+            "R2=0"
+          ]
+        },
+        {
+          "B": 61712,
+          "visits": 1588,
+          "instruction": "61712: (b4) w3 = 0",
+          "states": [
+            "R3=0"
+          ]
+        },
+        {
+          "B": 61713,
+          "visits": 1588,
+          "instruction": "61713: (79) r6 = *(u64 *)(r1 +0)",
+          "states": [
+            "R1=map_value(map=.bss.kprog_stac,ks=4,vs=296,off=32) R6=scalar()"
+          ]
+        },
+        {
+          "B": 61714,
+          "visits": 1588,
+          "instruction": "61714: (79) r4 = *(u64 *)(r10 -136)",
+          "states": [
+            "R4=0x99990000 R10=fp0 fp-136=0x99990000",
+            "R4=0x990000 R10=fp0 fp-136=0x990000"
+          ]
+        },
+        {
+          "B": 61715,
+          "visits": 1588,
+          "instruction": "61715: (bc) w1 = w4",
+          "states": [
+            "R1=0x99990000 R4=0x99990000",
+            "R1=0x990000 R4=0x990000"
+          ]
+        },
+        {
+          "B": 61716,
+          "visits": 1588,
+          "instruction": "61716: (74) w1 >>= 16",
+          "states": [
+            "R1=0x9999",
+            "R1=153"
+          ]
+        },
+        {
+          "B": 61717,
+          "visits": 1588,
+          "instruction": "61717: (54) w1 &= 15",
+          "states": [
+            "R1=9"
+          ]
+        },
+        {
+          "B": 61718,
+          "visits": 1588,
+          "instruction": "61718: (04) w1 += -1",
+          "states": [
+            "R1=8"
+          ]
+        },
+        {
+          "B": 61719,
+          "visits": 794,
+          "instruction": "61719: (26) if w1 > 0x8 goto pc+4",
+          "states": []
+        },
+        {
+          "B": 61720,
+          "visits": 794,
+          "instruction": "61720: (79) r2 = *(u64 *)(r10 -56)",
+          "states": [
+            "R2=scalar(id=1633169) R10=fp0 fp-56=scalar(id=1633169)",
+            "R2=scalar(id=1633243) R10=fp0 fp-56=scalar(id=1633243)",
+            "R2=scalar(id=1633373) R10=fp0 fp-56=scalar(id=1633373)",
+            "R2=scalar(id=1633465) R10=fp0 fp-56=scalar(id=1633465)",
+            "R2=scalar(id=1633594) R10=fp0 fp-56=scalar(id=1633594)",
+            "R2=scalar(id=1633689) R10=fp0 fp-56=scalar(id=1633689)",
+            "R2=scalar(id=1633806) R10=fp0 fp-56=scalar(id=1633806)",
+            "R2=scalar(id=1633879) R10=fp0 fp-56=scalar(id=1633879)",
+            "R2=scalar(id=1633980) R10=fp0 fp-56=scalar(id=1633980)",
+            "R2=scalar(id=1634054) R10=fp0 fp-56=scalar(id=1634054)",
+            "R2=scalar(id=1634185) R10=fp0 fp-56=scalar(id=1634185)",
+            "R2=scalar(id=1634277) R10=fp0 fp-56=scalar(id=1634277)"
+          ]
+        },
+        {
+          "B": 61721,
+          "visits": 794,
+          "instruction": "61721: (bc) w3 = w4",
+          "states": [
+            "R3=0x990000 R4=0x990000",
+            "R3=0x99990000 R4=0x99990000"
+          ]
+        },
+        {
+          "B": 61722,
+          "visits": 794,
+          "instruction": "61722: (74) w3 >>= 16",
+          "states": [
+            "R3=153",
+            "R3=0x9999"
+          ]
+        },
+        {
+          "B": 61723,
+          "visits": 794,
+          "instruction": "61723: (54) w3 &= 15",
+          "states": [
+            "R3=9"
+          ]
+        },
+        {
+          "B": 61724,
+          "visits": 794,
+          "instruction": "61724: (61) r5 = *(u32 *)(r10 -416)",
+          "states": [
+            "R5=1 R10=fp0 fp-416=mmmm1"
+          ]
+        },
+        {
+          "B": 61725,
+          "visits": 794,
+          "instruction": "61725: (16) if w3 == 0x0 goto pc+5",
+          "states": []
+        },
+        {
+          "B": 61726,
+          "visits": 794,
+          "instruction": "61726: (bf) r6 = r2",
+          "states": [
+            "R2=scalar(id=1633169) R6=scalar(id=1633169)",
+            "R2=scalar(id=1633243) R6=scalar(id=1633243)",
+            "R2=scalar(id=1633373) R6=scalar(id=1633373)",
+            "R2=scalar(id=1633465) R6=scalar(id=1633465)",
+            "R2=scalar(id=1633594) R6=scalar(id=1633594)",
+            "R2=scalar(id=1633689) R6=scalar(id=1633689)",
+            "R2=scalar(id=1633806) R6=scalar(id=1633806)",
+            "R2=scalar(id=1633879) R6=scalar(id=1633879)",
+            "R2=scalar(id=1633980) R6=scalar(id=1633980)",
+            "R2=scalar(id=1634054) R6=scalar(id=1634054)",
+            "R2=scalar(id=1634185) R6=scalar(id=1634185)",
+            "R2=scalar(id=1634277) R6=scalar(id=1634277)"
+          ]
+        },
+        {
+          "B": 61727,
+          "visits": 794,
+          "instruction": "61727: (56) if w3 != 0x4 goto pc+3",
+          "states": []
+        },
+        {
+          "B": 61731,
+          "visits": 794,
+          "instruction": "61731: (b7) r2 = 0",
+          "states": [
+            "R2=0"
+          ]
+        },
+        {
+          "B": 61732,
+          "visits": 794,
+          "instruction": "61732: (b4) w7 = 0",
+          "states": [
+            "R7=0"
+          ]
+        },
+        {
+          "B": 61733,
+          "visits": 794,
+          "instruction": "61733: (b4) w3 = 0",
+          "states": [
+            "R3=0"
+          ]
+        },
+        {
+          "B": 61734,
+          "visits": 794,
+          "instruction": "61734: (26) if w1 > 0x8 goto pc+5",
+          "states": []
+        },
+        {
+          "B": 61735,
+          "visits": 794,
+          "instruction": "61735: (79) r2 = *(u64 *)(r10 -56)",
+          "states": [
+            "R2=scalar(id=1633169) R10=fp0 fp-56=scalar(id=1633169)",
+            "R2=scalar(id=1633243) R10=fp0 fp-56=scalar(id=1633243)",
+            "R2=scalar(id=1633373) R10=fp0 fp-56=scalar(id=1633373)",
+            "R2=scalar(id=1633465) R10=fp0 fp-56=scalar(id=1633465)",
+            "R2=scalar(id=1633594) R10=fp0 fp-56=scalar(id=1633594)",
+            "R2=scalar(id=1633689) R10=fp0 fp-56=scalar(id=1633689)",
+            "R2=scalar(id=1633806) R10=fp0 fp-56=scalar(id=1633806)",
+            "R2=scalar(id=1633879) R10=fp0 fp-56=scalar(id=1633879)",
+            "R2=scalar(id=1633980) R10=fp0 fp-56=scalar(id=1633980)",
+            "R2=scalar(id=1634054) R10=fp0 fp-56=scalar(id=1634054)",
+            "R2=scalar(id=1634185) R10=fp0 fp-56=scalar(id=1634185)",
+            "R2=scalar(id=1634277) R10=fp0 fp-56=scalar(id=1634277)"
+          ]
+        },
+        {
+          "B": 61736,
+          "visits": 794,
+          "instruction": "61736: (79) r1 = *(u64 *)(r10 -136)",
+          "states": [
+            "R1=0x990000 R10=fp0 fp-136=0x990000",
+            "R1=0x99990000 R10=fp0 fp-136=0x99990000"
+          ]
+        },
+        {
+          "B": 61737,
+          "visits": 794,
+          "instruction": "61737: (bc) w3 = w1",
+          "states": [
+            "R1=0x990000 R3=0x990000",
+            "R1=0x99990000 R3=0x99990000"
+          ]
+        },
+        {
+          "B": 61738,
+          "visits": 794,
+          "instruction": "61738: (74) w3 >>= 16",
+          "states": [
+            "R3=153",
+            "R3=0x9999"
+          ]
+        },
+        {
+          "B": 61739,
+          "visits": 794,
+          "instruction": "61739: (54) w3 &= 15",
+          "states": [
+            "R3=9"
+          ]
+        },
+        {
+          "B": 61740,
+          "visits": 794,
+          "instruction": "61740: (bc) w1 = w3",
+          "states": [
+            "R1=9 R3=9"
+          ]
+        },
+        {
+          "B": 61741,
+          "visits": 794,
+          "instruction": "61741: (04) w1 += -1",
+          "states": [
+            "R1=8"
+          ]
+        },
+        {
+          "B": 61742,
+          "visits": 794,
+          "instruction": "61742: (79) r4 = *(u64 *)(r10 -32)",
+          "states": [
+            "R4=map_value(map=process_call_he,ks=4,vs=25632,off=144) R10=fp0 fp-32=map_value(map=process_call_he,ks=4,vs=25632,off=144)"
+          ]
+        },
+        {
+          "B": 61743,
+          "visits": 794,
+          "instruction": "61743: (79) r0 = *(u64 *)(r10 -112)",
+          "states": [
+            "R0=scalar(id=1633170,smin=umin=smin32=umin32=3280,smax=umax=smax32=umax32=3294,var_off=(0xcd0; 0xf)) R10=fp0 fp-112=scalar(id=1633170,smin=umin=smin32=umin32=3280,smax=umax=smax32=umax32=3294,var_off=(0xcd0; 0xf))",
+            "R0=scalar(id=1633244,smin=umin=smin32=umin32=3280,smax=umax=smax32=umax32=3294,var_off=(0xcd0; 0xf)) R10=fp0 fp-112=scalar(id=1633244,smin=umin=smin32=umin32=3280,smax=umax=smax32=umax32=3294,var_off=(0xcd0; 0xf))",
+            "R0=scalar(id=1633374,smin=umin=smin32=umin32=3296,smax=umax=smax32=umax32=7389,var_off=(0x0; 0x1fff)) R10=fp0 fp-112=scalar(id=1633374,smin=umin=smin32=umin32=3296,smax=umax=smax32=umax32=7389,var_off=(0x0; 0x1fff))",
+            "R0=scalar(id=1633466,smin=umin=smin32=umin32=3296,smax=umax=smax32=umax32=7389,var_off=(0x0; 0x1fff)) R10=fp0 fp-112=scalar(id=1633466,smin=umin=smin32=umin32=3296,smax=umax=smax32=umax32=7389,var_off=(0x0; 0x1fff))",
+            "R0=scalar(id=1633595,smin=umin=smin32=umin32=3296,smax=umax=smax32=umax32=7389,var_off=(0x0; 0x1fff)) R10=fp0 fp-112=scalar(id=1633595,smin=umin=smin32=umin32=3296,smax=umax=smax32=umax32=7389,var_off=(0x0; 0x1fff))",
+            "R0=scalar(id=1633690,smin=umin=smin32=umin32=3296,smax=umax=smax32=umax32=7389,var_off=(0x0; 0x1fff)) R10=fp0 fp-112=scalar(id=1633690,smin=umin=smin32=umin32=3296,smax=umax=smax32=umax32=7389,var_off=(0x0; 0x1fff))",
+            "R0=scalar(id=1633807,smin=umin=smin32=umin32=3288,smax=umax=smax32=umax32=3302,var_off=(0xcc0; 0x3f)) R10=fp0 fp-112=scalar(id=1633807,smin=umin=smin32=umin32=3288,smax=umax=smax32=umax32=3302,var_off=(0xcc0; 0x3f))",
+            "R0=scalar(id=1633880,smin=umin=smin32=umin32=3288,smax=umax=smax32=umax32=3302,var_off=(0xcc0; 0x3f)) R10=fp0 fp-112=scalar(id=1633880,smin=umin=smin32=umin32=3288,smax=umax=smax32=umax32=3302,var_off=(0xcc0; 0x3f))",
+            "R0=scalar(id=1633981,smin=umin=smin32=umin32=3288,smax=umax=smax32=umax32=3302,var_off=(0xcc0; 0x3f)) R10=fp0 fp-112=scalar(id=1633981,smin=umin=smin32=umin32=3288,smax=umax=smax32=umax32=3302,var_off=(0xcc0; 0x3f))",
+            "R0=scalar(id=1634055,smin=umin=smin32=umin32=3288,smax=umax=smax32=umax32=3302,var_off=(0xcc0; 0x3f)) R10=fp0 fp-112=scalar(id=1634055,smin=umin=smin32=umin32=3288,smax=umax=smax32=umax32=3302,var_off=(0xcc0; 0x3f))",
+            "R0=scalar(id=1634186,smin=umin=smin32=umin32=3304,smax=umax=smax32=umax32=7397,var_off=(0x0; 0x1fff)) R10=fp0 fp-112=scalar(id=1634186,smin=umin=smin32=umin32=3304,smax=umax=smax32=umax32=7397,var_off=(0x0; 0x1fff))",
+            "R0=scalar(id=1634278,smin=umin=smin32=umin32=3304,smax=umax=smax32=umax32=7397,var_off=(0x0; 0x1fff)) R10=fp0 fp-112=scalar(id=1634278,smin=umin=smin32=umin32=3304,smax=umax=smax32=umax32=7397,var_off=(0x0; 0x1fff))"
+          ]
+        },
+        {
+          "B": 61744,
+          "visits": 794,
+          "instruction": "61744: (a6) if w1 < 0x4 goto pc+1",
+          "states": []
+        },
+        {
+          "B": 61745,
+          "visits": 794,
+          "instruction": "61745: (56) if w3 != 0x6 goto pc+2",
+          "states": []
+        },
+        {
+          "B": 61748,
+          "visits": 794,
+          "instruction": "61748: (79) r1 = *(u64 *)(r10 -24)",
+          "states": [
+            "R1=scalar(id=1633171,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R10=fp0 fp-24=scalar(id=1633171,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R1=scalar(id=1633245,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R10=fp0 fp-24=scalar(id=1633245,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R1=scalar(id=1633375,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-24=scalar(id=1633375,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R1=scalar(id=1633467,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-24=scalar(id=1633467,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R1=scalar(id=1633596,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-24=scalar(id=1633596,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R1=scalar(id=1633691,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-24=scalar(id=1633691,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R1=scalar(id=1633808,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R10=fp0 fp-24=scalar(id=1633808,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R1=scalar(id=1633881,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R10=fp0 fp-24=scalar(id=1633881,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R1=scalar(id=1633982,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R10=fp0 fp-24=scalar(id=1633982,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R1=scalar(id=1634056,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R10=fp0 fp-24=scalar(id=1634056,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R1=scalar(id=1634187,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-24=scalar(id=1634187,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R1=scalar(id=1634279,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R10=fp0 fp-24=scalar(id=1634279,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))"
+          ]
+        },
+        {
+          "B": 61749,
+          "visits": 794,
+          "instruction": "61749: (0f) r6 += r1",
+          "states": [
+            "R1=scalar(id=1633171,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R6=scalar()",
+            "R1=scalar(id=1633245,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R6=scalar()",
+            "R1=scalar(id=1633375,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R6=scalar()",
+            "R1=scalar(id=1633467,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R6=scalar()",
+            "R1=scalar(id=1633596,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R6=scalar()",
+            "R1=scalar(id=1633691,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R6=scalar()",
+            "R1=scalar(id=1633808,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R6=scalar()",
+            "R1=scalar(id=1633881,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R6=scalar()",
+            "R1=scalar(id=1633982,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R6=scalar()",
+            "R1=scalar(id=1634056,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R6=scalar()",
+            "R1=scalar(id=1634187,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R6=scalar()",
+            "R1=scalar(id=1634279,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R6=scalar()"
+          ]
+        },
+        {
+          "B": 61750,
+          "visits": 794,
+          "instruction": "61750: (bf) r1 = r6",
+          "states": [
+            "R1=scalar(id=1633172) R6=scalar(id=1633172)",
+            "R1=scalar(id=1633246) R6=scalar(id=1633246)",
+            "R1=scalar(id=1633376) R6=scalar(id=1633376)",
+            "R1=scalar(id=1633468) R6=scalar(id=1633468)",
+            "R1=scalar(id=1633597) R6=scalar(id=1633597)",
+            "R1=scalar(id=1633692) R6=scalar(id=1633692)",
+            "R1=scalar(id=1633809) R6=scalar(id=1633809)",
+            "R1=scalar(id=1633882) R6=scalar(id=1633882)",
+            "R1=scalar(id=1633983) R6=scalar(id=1633983)",
+            "R1=scalar(id=1634057) R6=scalar(id=1634057)",
+            "R1=scalar(id=1634188) R6=scalar(id=1634188)",
+            "R1=scalar(id=1634280) R6=scalar(id=1634280)"
+          ]
+        }
+      ]
+    },
+    {
+      "P": "0x2321",
+      "visits": 25408,
+      "B_min": 63497,
+      "B_max": 63504,
+      "instructions": [
+        {
+          "B": 63497,
+          "visits": 3176,
+          "instruction": "63497: (bf) r1 = r5",
+          "states": [
+            "R1=scalar(id=1633176,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R5=scalar(id=1633176,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R1=scalar(id=1633204,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R5=scalar(id=1633204,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R1=scalar(id=1633176,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R5=scalar(id=1633176,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R1=scalar(id=1633233,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R5=scalar(id=1633233,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R1=scalar(id=1633250,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R5=scalar(id=1633250,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R1=scalar(id=1633278,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R5=scalar(id=1633278,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R1=scalar(id=1633250,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R5=scalar(id=1633250,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R1=scalar(id=1633307,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R5=scalar(id=1633307,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R1=scalar(id=1633381,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R5=scalar(id=1633381,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R1=scalar(id=1633414,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff)) R5=scalar(id=1633414,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+            "R1=scalar(id=1633381,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R5=scalar(id=1633381,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+            "R1=scalar(id=1633452,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R5=scalar(id=1633452,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))"
+          ]
+        },
+        {
+          "B": 63498,
+          "visits": 3176,
+          "instruction": "63498: (57) r1 &= 1",
+          "states": [
+            "R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+          ]
+        },
+        {
+          "B": 63499,
+          "visits": 3176,
+          "instruction": "63499: (79) r7 = *(u64 *)(r10 -312)",
+          "states": [
+            "R7=scalar(id=1633182) R10=fp0 fp-312=scalar(id=1633182)",
+            "R7=scalar(id=1633205) R10=fp0 fp-312=scalar(id=1633205)",
+            "R7=scalar(id=1633218) R10=fp0 fp-312=scalar(id=1633218)",
+            "R7=scalar(id=1633234) R10=fp0 fp-312=scalar(id=1633234)",
+            "R7=scalar(id=1633256) R10=fp0 fp-312=scalar(id=1633256)",
+            "R7=scalar(id=1633279) R10=fp0 fp-312=scalar(id=1633279)",
+            "R7=scalar(id=1633292) R10=fp0 fp-312=scalar(id=1633292)",
+            "R7=scalar(id=1633308) R10=fp0 fp-312=scalar(id=1633308)",
+            "R7=scalar(id=1633387) R10=fp0 fp-312=scalar(id=1633387)",
+            "R7=scalar(id=1633415) R10=fp0 fp-312=scalar(id=1633415)",
+            "R7=scalar(id=1633430) R10=fp0 fp-312=scalar(id=1633430)",
+            "R7=scalar(id=1633453) R10=fp0 fp-312=scalar(id=1633453)"
+          ]
+        },
+        {
+          "B": 63500,
+          "visits": 3176,
+          "instruction": "63500: (79) r2 = *(u64 *)(r10 -368)",
+          "states": [
+            "R2=0x400000006 R10=fp0 fp-368=0x400000006",
+            "R2=scalar(id=1633388,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633388,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R2=scalar(id=1633416,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633416,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R2=scalar(id=1633431,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633431,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R2=scalar(id=1633454,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633454,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R2=scalar(id=1633480,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633480,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R2=scalar(id=1633511,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633511,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R2=scalar(id=1633526,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633526,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R2=scalar(id=1633549,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633549,smin=umin=smin32=umin32=6,smax=umax=0xff800000006,smax32=umax32=6,var_off=(0x6; 0xff800000000))",
+            "R2=scalar(id=1633609,smin=umin=0x400000006,smax=umax=0xffc00000006,smin32=umin32=6,smax32=umax32=6,var_off=(0x400000006; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633609,smin=umin=0x400000006,smax=umax=0xffc00000006,smin32=umin32=6,smax32=umax32=6,var_off=(0x400000006; 0xff800000000))",
+            "R2=scalar(id=1633640,smin=umin=0x400000006,smax=umax=0xffc00000006,smin32=umin32=6,smax32=umax32=6,var_off=(0x400000006; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633640,smin=umin=0x400000006,smax=umax=0xffc00000006,smin32=umin32=6,smax32=umax32=6,var_off=(0x400000006; 0xff800000000))",
+            "R2=scalar(id=1633655,smin=umin=0x400000006,smax=umax=0xffc00000006,smin32=umin32=6,smax32=umax32=6,var_off=(0x400000006; 0xff800000000)) R10=fp0 fp-368=scalar(id=1633655,smin=umin=0x400000006,smax=umax=0xffc00000006,smin32=umin32=6,smax32=umax32=6,var_off=(0x400000006; 0xff800000000))"
+          ]
+        },
+        {
+          "B": 63501,
+          "visits": 3176,
+          "instruction": "63501: (67) r2 <<= 32",
+          "states": [
+            "R2=0x600000000"
+          ]
+        },
+        {
+          "B": 63502,
+          "visits": 3176,
+          "instruction": "63502: (77) r2 >>= 32",
+          "states": [
+            "R2=6"
+          ]
+        },
+        {
+          "B": 63503,
+          "visits": 3176,
+          "instruction": "63503: (15) if r1 == 0x0 goto pc+757",
+          "states": [
+            "R1=1"
+          ]
+        },
+        {
+          "B": 63504,
+          "visits": 3176,
+          "instruction": "63504: (05) goto pc+54",
+          "states": []
+        }
+      ]
+    }
+  ]
+}
