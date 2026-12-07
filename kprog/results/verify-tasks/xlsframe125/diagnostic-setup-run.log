@@ -1,0 +1,13 @@
+mount: /sys/kernel/debug: none already mounted on /usr/lib/modules.
+       dmesg(1) may have more information after failed mount system call.
+Traceback (most recent call last):
+  File "/workspaces/repository/kprog/verify/verify_guest.py", line 119, in <module>
+    rows = [l.rstrip('\n').split('\t') for l in Path(req).read_text().splitlines()]
+                                                ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/kprog-raw/xlsframe122/requests.tsv'
