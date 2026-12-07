@@ -1,0 +1,167 @@
+FILE /var/tmp/kprog-tmp/formal260/final261.ll
+2940:   %1500 = phi i64 [ %1158, %1495 ], [ %1636, %1737 ]
+2941:   %1501 = phi i64 [ %1157, %1495 ], [ %1591, %1737 ]
+2942:   %1502 = shl i64 %1498, 3, !dbg !4049
+2943:   %1503 = add i64 %1493, %1502, !dbg !4049
+2944:   %1504 = inttoptr i64 %1503 to ptr, !dbg !4049
+2945:   %1505 = add i64 %1502, %1496, !dbg !4049
+2946:   %1506 = inttoptr i64 %1505 to ptr, !dbg !4049
+2947:   %1507 = call i64 asm sideeffect "$0 = *(u64 *)($1 + 0)", "=r,r,~{memory}"(ptr %1504) #5, !dbg !4051, !srcloc !3764
+2948:   %1508 = add i64 %1502, 216, !dbg !4049
+2949:   %1509 = ashr i64 %1508, 3, !dbg !4049
+2950:   %1510 = add i64 224, %1502, !dbg !4049
+2951:   %1511 = icmp eq i64 %1509, 1, !dbg !4049
+2952:   br i1 %1511, label %1516, label %1512, !dbg !4049
+2953: 
+3109: 1599:                                             ; preds = %1597, %1593
+3110:   %1600 = phi i64 [ %1598, %1597 ], [ %1500, %1593 ], !dbg !3386
+3111:   %1601 = icmp eq i64 %1509, 24, !dbg !4049
+3112:   br i1 %1601, label %1606, label %1602, !dbg !4049
+3113: 
+3114: 1602:                                             ; preds = %1599
+3115:   %1603 = icmp slt i64 %1509, 24, !dbg !4049
+3116:   %1604 = icmp sgt i64 %1510, 192, !dbg !4049
+3117:   %1605 = and i1 %1604, %1603, !dbg !4049
+3118:   br i1 %1605, label %1606, label %1608, !dbg !4049
+3119: 
+3120: 1606:                                             ; preds = %1602, %1599
+3121:   %1607 = and i64 %1600, -64424509441, !dbg !4049
+3122:   store volatile ptr null, ptr %104, align 8, !dbg !4049, !tbaa !3244
+3123:   br label %1608, !dbg !4049
+9494: 
+9495: 5080:                                             ; preds = %5078, %5074
+9496:   %5081 = phi i64 [ %5079, %5078 ], [ %4985, %5074 ], !dbg !3386
+9497:   %5082 = icmp eq i64 %5008, 24, !dbg !4476
+9498:   br i1 %5082, label %5087, label %5083, !dbg !4476
+9499: 
+9500: 5083:                                             ; preds = %5080
+9501:   %5084 = icmp slt i64 %5008, 24, !dbg !4476
+9502:   %5085 = icmp sgt i64 %5009, 192, !dbg !4476
+9503:   %5086 = select i1 %5084, i1 %5085, i1 false, !dbg !4476
+9504:   br i1 %5086, label %5087, label %5088, !dbg !4476
+9505: 
+9506: 5087:                                             ; preds = %5083, %5080
+9507:   store volatile ptr null, ptr %104, align 8, !dbg !4476, !tbaa !3244
+9508:   br label %5088, !dbg !4476
+9509: 
+9510: 5088:                                             ; preds = %5087, %5083
+9511:   %5089 = phi i64 [ 0, %5087 ], [ %5081, %5083 ], !dbg !4476
+10164: 5480:                                             ; preds = %5478, %5476
+10165:   %5481 = phi i64 [ %5479, %5478 ], [ %5477, %5476 ], !dbg !4524
+10166:   %5482 = lshr i64 %5409, 32, !dbg !4524
+10167:   %5483 = trunc i64 %5482 to i32, !dbg !4524
+10168:   %5484 = and i32 %5483, 15, !dbg !4524
+10169:   %5485 = add nsw i32 %5484, -1, !dbg !4524
+10170:   %5486 = icmp ult i32 %5485, 9, !dbg !4524
+10171:   br i1 %5486, label %5487, label %5491, !dbg !4524
+10172: 
+10173: 5487:                                             ; preds = %5480
+10174:   %5488 = trunc i64 %5482 to i8, !dbg !4524
+10175:   %5489 = and i8 %5488, 15, !dbg !4524
+10176:   %5490 = load volatile ptr, ptr %104, align 8, !dbg !4524, !tbaa !3244
+10177:   br label %5491, !dbg !4524
+10178: 
+10179: 5491:                                             ; preds = %5487, %5480
+10180:   %5492 = phi i8 [ %5489, %5487 ], [ 0, %5480 ], !dbg !4524
+10181:   %5493 = phi ptr [ %5490, %5487 ], [ null, %5480 ], !dbg !4524
+10182:   %5494 = icmp eq i8 %5492, 0, !dbg !4524
+10183:   br i1 %5494, label %5498, label %5495, !dbg !4524
+10184: 
+10185: 5495:                                             ; preds = %5491
+10186:   %5496 = icmp eq i8 %5492, 9, !dbg !4524
+10187:   %5497 = select i1 %5496, i8 0, i8 %5492, !dbg !4524
+10188:   br label %5500, !dbg !4524
+10189: 
+10190: 5498:                                             ; preds = %5491
+10191:   %5499 = inttoptr i64 %5481 to ptr, !dbg !4524
+FILE /var/tmp/kprog-tmp/formal260/gen/x86_kvm_corpus_20261201_143829_608812-post-l8qdMM/generated/trusted_x86.bpf.c
+1239: 	/* 0x6eb: jb     7cb <cgroup_bpf_run_filter_skb+0x7cb> */
+1240: 	{
+1241: 		__u32 __x86_masked_6eb = X86_SIM_L_READ_REG(X86_RCX);
+1242: 		asm volatile("%0 = %0" : "+r"(__x86_masked_6eb));
+1243: 		__x86_masked_6eb &= 15U;
+1244: 		if (__x86_masked_6eb < 6U) goto x86_l_7cb;
+1245: x86_l_6f1:
+1246: 	/* 0x6f1: shl    cl,0x2 */
+1247: 		X86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RCX, ((X86_SIM_L_READ_REG(X86_RCX) << 2) & 195U) | (__x86_masked_6eb << 2), X86_WIDTH_8, 0);
+1248: 	}
+1249: x86_l_6f4:
+1250: 	/* 0x6f4: movzx  ecx,cl */
+1251: 	X86_SIM_RUN_OP(X86_OP_MOVZX_REG, X86_RCX, X86_RCX, X86_WIDTH_32, X86_WIDTH_8, 0);
+1252: x86_l_6f7:
+1253: 	/* 0x6f7: add    ecx,r14d */
+1254: 	X86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_R14, X86_WIDTH_32, X86_ALU_ADD, 0);
+1255: x86_l_6fa:
+1256: 	/* 0x6fa: add    ecx,0xffffffec */
+1257: 	X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, X86_ALU_ADD, 4294967276ULL);
+1404: x86_l_7c4:
+1405: 	/* 0x7c4: mov    ecx,DWORD PTR [rbx+rdx*1] */
+1406: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RDX, 0), x86_simm(0ULL))) {
+1407: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_RDX, 0), 0ULL);
+1408: 	}
+1409: x86_l_7c7:
+1410: 	/* 0x7c7: mov    DWORD PTR [rsp+rdx*1+0x38],ecx */
+1411: 	X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RCX, X86_WIDTH_32, X86_MEM_AUX(X86_RDX, 0), 56ULL);
+1412: x86_l_7cb:
+1467: 	X86_SIM_RUN_OP(X86_OP_MOV_IMM, X86_RCX, X86_REG_NONE, X86_WIDTH_32, 0, 1ULL);
+1468: x86_l_822:
+1469: 	/* 0x822: mov    rdi,QWORD PTR [rsp+0xc0] */
+1470: 	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDI, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(192ULL))) {
+1471: 		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 192ULL);
+1472: 	}
+1473: x86_l_82a:
+1474: 	/* 0x82a: call   82f <cgroup_bpf_run_filter_skb+0x82f> */
+1475: 	X86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_map_update_elem);
+1476: x86_l_82f:
+FILE /workspaces/kprog-raw/formal259/verdicts/x86_kvm_corpus_20261201_143829_608812-post-l8qdMM.log.gz
+974: 3062: (54) w2 &= 15                   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))
+975: 3063: (79) r9 = *(u64 *)(r10 -176)    ; R9=0x999999000 R10=fp0 fp-176=0x999999000
+976: 3064: (bf) r3 = r2                    ; R2=scalar(id=101,smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf)) R3=scalar(id=101,smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))
+977: 3065: (a6) if w2 < 0x6 goto pc+751    ; R2=scalar(id=101,smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf)) R3=scalar(id=101,smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf))
+978: 3066: (54) w1 &= 48                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=48,var_off=(0x0; 0x30))
+979: 3067: (4c) w3 |= w1                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=48,var_off=(0x0; 0x30)) R3=scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=63,var_off=(0x0; 0x3f))
+980: 3068: (64) w3 <<= 2                   ; R3=scalar(smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=252,var_off=(0x0; 0xfc))
+981: 3069: (bc) w3 = w3                    ; R3=scalar(id=102,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=252,var_off=(0x0; 0xfc))
+982: 3070: (61) r1 = *(u32 *)(r10 -232)    ; R1=20 R10=fp0 fp-232=mmmm20
+983: 3071: (0c) w3 += w1                   ; R1=20 R3=scalar(id=102+20,smin=umin=smin32=umin32=44,smax=umax=smax32=umax32=272,var_off=(0x0; 0x1fc))
+984: 3072: (bc) w3 = w3                    ; R3=scalar(id=103,smin=umin=smin32=umin32=44,smax=umax=smax32=umax32=272,var_off=(0x0; 0x1fc))
+985: 3073: (04) w3 += -20                  ; R3=scalar(id=103-20,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=252,var_off=(0x0; 0xfc))
+986: 3074: (bc) w3 = w3                    ; R3=scalar(id=104,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=252,var_off=(0x0; 0xfc))
+987: 3075: (79) r1 = *(u64 *)(r10 -208)    ; R1=scalar(id=105,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) R10=fp0 fp-208=scalar(id=105,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+988: 3076: (65) if r1 s> 0xffffffff goto pc+65     ; R1=scalar(id=105,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))
+989: 3077: (b7) r8 = 0                     ; R8=0
+990: 3078: (7b) *(u64 *)(r10 -200) = r3    ; R3=scalar(id=104,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=252,var_off=(0x0; 0xfc)) R10=fp0 fp-200=scalar(id=104,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=252,var_off=(0x0; 0xfc))
+991: 3079: (a6) if w3 < 0x8 goto pc+362    ; R3=scalar(id=104,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=252,var_off=(0x0; 0xfc))
+992: 3080: (79) r1 = *(u64 *)(r10 -200)    ; R1=scalar(id=104,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=252,var_off=(0x0; 0xfc)) R10=fp0 fp-200=scalar(id=104,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=252,var_off=(0x0; 0xfc))
+993: 3081: (bc) w1 = w1                    ; R1=scalar(id=104,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=252,var_off=(0x0; 0xfc))
+994: 3082: (7b) *(u64 *)(r10 -192) = r1    ; R1=scalar(id=104,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=252,var_off=(0x0; 0xfc)) R10=fp0 fp-192=scalar(id=104,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=252,var_off=(0x0; 0xfc))
+1746: 3435: (7b) *(u64 *)(r10 -184) = r4    ; R4=0x99590000000 R10=fp0 fp-184=0x99590000000
+1747: 3436: (bf) r2 = r1                    ; R1=128 R2=128
+1748: 3437: (07) r2 += 8                    ; R2=136
+1749: 3438: (07) r8 += 8                    ; R8=136
+1750: 3439: (07) r1 += 16                   ; R1=144
+1751: 3440: (79) r3 = *(u64 *)(r10 -192)    ; R3=scalar(id=104,smin=umin=smin32=umin32=136,smax=umax=smax32=umax32=252,var_off=(0x80; 0x7c)) R10=fp0 fp-192=scalar(id=104,smin=umin=smin32=umin32=136,smax=umax=smax32=umax32=252,var_off=(0x80; 0x7c))
+1752: 3441: (bd) if r1 <= r3 goto pc+27     ; R1=144 R3=scalar(id=104,smin=umin=smin32=umin32=136,smax=umax=smax32=umax32=140,var_off=(0x88; 0x4)) fp-192=scalar(id=104,smin=umin=smin32=umin32=136,smax=umax=smax32=umax32=140,var_off=(0x88; 0x4)) fp-200=scalar(id=104,smin=umin=smin32=umin32=136,smax=umax=smax32=umax32=140,var_off=(0x88; 0x4))
+1753: 3442: (7b) *(u64 *)(r10 -176) = r8    ; R8=136 R10=fp0 fp-176=136
+1754: 3443: (79) r1 = *(u64 *)(r10 -200)    ; R1=scalar(id=104,smin=umin=smin32=umin32=136,smax=umax=smax32=umax32=140,var_off=(0x88; 0x4)) R10=fp0 fp-200=scalar(id=104,smin=umin=smin32=umin32=136,smax=umax=smax32=umax32=140,var_off=(0x88; 0x4))
+1755: 3444: (54) w1 &= 4                    ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4,var_off=(0x0; 0x4))
+1756: 3445: (16) if w1 == 0x0 goto pc+371   ; R1=4
+1799: 3680: (15) if r3 == 0xb goto pc+2     ; R3=24
+1800: 3681: (c5) if r4 s< 0x59 goto pc+2    ; R4=196
+1801: 3682: (65) if r3 s> 0xa goto pc+1     ; R3=24
+1802: 3684: (15) if r3 == 0x17 goto pc+2    ; R3=24
+1803: 3685: (c5) if r4 s< 0xb9 goto pc+7    ; R4=196
+1804: 3686: (65) if r3 s> 0x16 goto pc+6    ; R3=24
+1805: 3693: (15) if r3 == 0x18 goto pc+2    ; R3=24
+1806: 3696: (b7) r5 = 0                     ; R5=0
+1807: 3697: (7b) *(u64 *)(r10 -184) = r5    ; R5=0 R10=fp0 fp-184=0
+1808: 3698: (7a) *(u64 *)(r10 -96) = 0      ; R10=fp0 fp-96=0
+1878: 3864: (b4) w3 = 0                     ; R3=0
+1879: 3865: (79) r1 = *(u64 *)(r1 +0)       ; R1=scalar()
+1880: 3866: (77) r5 >>= 32                  ; R5=0
+1881: 3867: (bc) w4 = w5                    ; R4=0 R5=0
+1882: 3868: (54) w4 &= 15                   ; R4=0
+1883: 3869: (04) w4 += -1                   ; R4=0xffffffff
+1884: 3870: (26) if w4 > 0x8 goto pc+3      ; R4=0xffffffff
+1885: 3874: (16) if w3 == 0x0 goto pc+1     ; R3=0
+1886: 3876: (56) if w3 != 0x4 goto pc+5     ; R3=0
