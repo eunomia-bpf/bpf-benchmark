@@ -1,0 +1,97 @@
+{
+  "source_commit": "c97390d3c7aa394be56c2f8b65ebd9275559236f",
+  "candidate_commit": "ad4842d55f41f66f04d36380806336b9316dd699",
+  "heads": [
+    {
+      "B": 107951,
+      "instruction_visits": 1702,
+      "full_entry_states": 851,
+      "native_P": "0x1375 (add r13, r10)",
+      "differing_registers": [
+        "R2",
+        "R4",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "differing_slots": [
+        "fp-16",
+        "fp-64",
+        "fp-80",
+        "fp-88",
+        "fp-96",
+        "fp-136",
+        "fp-288",
+        "fp-344",
+        "fp-360"
+      ],
+      "instruction_local_differing_printed_fields": [
+        "R1",
+        "R2"
+      ],
+      "note": "Full printed entry fields; checker liveness is not independently inferred."
+    },
+    {
+      "B": 103426,
+      "instruction_visits": 1277,
+      "full_entry_states": 0,
+      "native_P": "0x1340..0x1355 qword-copy iterator latch",
+      "differing_registers": [],
+      "differing_slots": [],
+      "instruction_local_differing_printed_fields": [
+        "R10"
+      ],
+      "note": "No full entry-state line at this instruction; instruction-local R1/R10 are fp0 and the appended refs annotations differ."
+    },
+    {
+      "B": 107948,
+      "instruction_visits": 1276,
+      "full_entry_states": 425,
+      "native_P": "0x136b TEST / 0x136f JNE",
+      "differing_registers": [
+        "R2",
+        "R4",
+        "R7",
+        "R9"
+      ],
+      "differing_slots": [
+        "fp-16",
+        "fp-64",
+        "fp-80",
+        "fp-88",
+        "fp-96",
+        "fp-136",
+        "fp-288",
+        "fp-344",
+        "fp-360"
+      ],
+      "instruction_local_differing_printed_fields": [
+        "R1",
+        "R2"
+      ],
+      "note": "Full printed entry fields; checker liveness is not independently inferred."
+    }
+  ],
+  "fp_minus_16_values": [
+    "2592",
+    "2600",
+    "2608",
+    "2616",
+    "2624",
+    "2632",
+    "2640",
+    "2648",
+    "2656",
+    "2664",
+    "2672",
+    "2680",
+    "2688",
+    "2696",
+    "2704",
+    "2712"
+  ],
+  "observation": "B11592 writes fp-16 from native P0x1135 induction exit. Its emitted source reconstructs RSI as __x86_native_copy_1135 + 8ULL. The source-interval arm previously used an explicit +8 do-loop. Counts are carried onward to the frequently visited tail rejoin. The candidate extends existing exact numeric-iterator lowering to that arm.",
+  "capture_reused": true,
+  "new_capture": false,
+  "new_ordinary_load_at_report_time": false
+}

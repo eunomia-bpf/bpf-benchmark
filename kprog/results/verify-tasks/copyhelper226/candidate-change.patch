@@ -1,0 +1,48 @@
+--- c97390d3c7 native-counter lowering
++++ ad4842d55f native-counter lowering
+@@ -6,20 +6,15 @@
+     name = f'__x86_native_copy_{w[0].addr:x}'
+     # The cursor/count proof bounds this scalar induction below 2**23.
+     # Its u32 representation retains every native value, including the exit.
+-    counter_type = '__u32' if source_interval is not None else '__u64'
++    # The guarded zero-based induction visits exactly floor(count/8) qwords.
++    # Use that same iterator for the reconstructed source interval as for
++    # the ordinary source; keep its address expression and memory order.
+     lines.extend(['#if defined(__bpf__) || defined(__BPF__)', '\t{',
+-        f'\t\t{counter_type} {name} = X86_SIM_L_READ_REG({counter});'])
+-    if source_interval is None:
+-        # The entry guard proves a zero counter and an invariant count in
+-        # [8, mask]. One scalar position describes each of the original
+-        # floor(count / 8) ordered qword operations, including overlaps.
+-        lines.extend([
+-            f'\t\t__u32 {name}_count = X86_SIM_L_READ_REG({bound}) & {mask}U;',
+-            f'\t\tint {name}_position;',
+-            f'\t\tbpf_for({name}_position, 0, {name}_count >> 3) {{',
+-            f'\t\t\t{name} = (__u32){name}_position << 3;'])
+-    else:
+-        lines.append('\t\tdo {')
++        f'\t\t__u64 {name} = X86_SIM_L_READ_REG({counter});',
++        f'\t\t__u32 {name}_count = X86_SIM_L_READ_REG({bound}) & {mask}U;',
++        f'\t\tint {name}_position;',
++        f'\t\tbpf_for({name}_position, 0, {name}_count >> 3) {{',
++        f'\t\t\t{name} = (__u32){name}_position << 3;'])
+     lines.extend([
+         f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({index}, {name}, X86_WIDTH_64);',
+         f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({counter}, {name}, X86_WIDTH_64);',
+@@ -35,15 +30,7 @@
+                    f'((__u64)__x86_pair_remaining_{root:x} + {name}_offset) & {mask}ULL)')
+     append_x86_qword_copy_pair(lines, w[1], w[2], index, isa=isa,
+         offset=f'{name}_offset', source_address=address)
+-    if source_interval is None:
+-        lines.extend(['\t\t}', f'\t\t{name} = {name}_count & ~7U;'])
+-    else:
+-        # The same entry proof bounds the comparison and its +8 operand.
+-        # Keep both operands in the induction's exact 32-bit representation.
+-        lines.extend([f'\t\t\t{name} += 8U;',
+-        f'\t\t\t__u32 {name}_bound = X86_SIM_L_READ_REG({bound});',
+-        f'\t\t\tif ({name} + 8U > {name}_bound) break;',
+-        '\t\t} while (1);'])
++    lines.extend(['\t\t}', f'\t\t{name} = {name}_count & ~7U;'])
+     lines.extend([
+         f'\t\tX86_SIM_L_WRITE_REG_WIDTH({counter}, {name}, X86_WIDTH_64);',
+         f'\t\tX86_SIM_L_WRITE_REG_WIDTH({index}, {name} + 8ULL, X86_WIDTH_64);'])

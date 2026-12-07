@@ -1,0 +1,2564 @@
+{
+  "source_commit": "c97390d3c7aa394be56c2f8b65ebd9275559236f",
+  "input_log": "/workspaces/kprog-raw/copyhelper225/diagnostic/full-state.log.gz",
+  "method": "Full entry-state lines before instruction execution; scalar identity and appended refs annotation normalized separately. Printed fields are retained; liveness beyond printed state is not inferred.",
+  "heads": [
+    {
+      "B": 107951,
+      "instruction_visits": 1702,
+      "full_entry_states": 851,
+      "location": {
+        "B": 107951,
+        "file": "/var/tmp/kprog-worktrees/kprog-copyhelper224/kprog/x86/x86_sim.h",
+        "C_line": 269,
+        "source_line": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);"
+      },
+      "native_context": [
+        {
+          "B": 107931,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 15557,
+          "source_line": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);"
+        },
+        {
+          "B": 107935,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 15593,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_S, 0x162b, 0x6a9, x86_l_6a9);"
+        },
+        {
+          "B": 107937,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 15605,
+          "source_line": "\t\t__u64 value = X86_SIM_L_STACK_READ(-240, X86_WIDTH_64);"
+        },
+        {
+          "B": 107938,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 15605,
+          "source_line": "\t\t__u64 value = X86_SIM_L_STACK_READ(-240, X86_WIDTH_64);"
+        },
+        {
+          "B": 107940,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13373,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x135b, 0x1d9e, x86_l_1d9e);"
+        },
+        {
+          "B": 107942,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13373,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x135b, 0x1d9e, x86_l_1d9e);"
+        },
+        {
+          "B": 107943,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13385,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x1365, 0x1db3, x86_l_1db3);"
+        },
+        {
+          "B": 107947,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13385,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x1365, 0x1db3, x86_l_1db3);"
+        },
+        {
+          "B": 107948,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13397,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x136f, 0x1dca, x86_l_1dca);"
+        },
+        {
+          "B": 107950,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13397,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x136f, 0x1dca, x86_l_1dca);"
+        },
+        {
+          "B": 107951,
+          "file": "/var/tmp/kprog-worktrees/kprog-copyhelper224/kprog/x86/x86_sim.h",
+          "C_line": 269,
+          "source_line": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);"
+        },
+        {
+          "B": 107958,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13415,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_E, 0x137b, 0x15e9, x86_l_15e9);"
+        },
+        {
+          "B": 107959,
+          "file": "/var/tmp/kprog-worktrees/kprog-copyhelper224/kprog/x86/x86_sim.h",
+          "C_line": 269,
+          "source_line": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);"
+        }
+      ],
+      "P_candidates": [
+        "0x162b",
+        "0x6a9",
+        "0x135b",
+        "0x1d9e",
+        "0x1365",
+        "0x1db3",
+        "0x136f",
+        "0x1dca",
+        "0x137b",
+        "0x15e9"
+      ],
+      "fields": {
+        "R0": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632,off=144)": 851
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632,off=144)",
+              851
+            ]
+          ]
+        },
+        "R1": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 851
+          },
+          "printed_examples": [
+            [
+              "0",
+              851
+            ]
+          ]
+        },
+        "R2": {
+          "distinct_normalized": 6,
+          "distinct_printed": 851,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 366,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 275,
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4086,var_off=(0x0; 0xfff))": 30,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 120,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))": 30,
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))": 30
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1631094,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(id=1631094,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ],
+            [
+              "scalar(id=1633882,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ]
+          ]
+        },
+        "R3": {
+          "distinct_normalized": 1,
+          "distinct_printed": 851,
+          "normalized": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 851
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1632666,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=1633312,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=1633907,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1
+            ]
+          ]
+        },
+        "R4": {
+          "distinct_normalized": 5,
+          "distinct_printed": 851,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 274,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 184,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 183,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 90,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 120
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1632665,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(id=1633311,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(id=1633906,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ]
+          ]
+        },
+        "R5": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "6": 851
+          },
+          "printed_examples": [
+            [
+              "6",
+              851
+            ]
+          ]
+        },
+        "R6": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "6": 851
+          },
+          "printed_examples": [
+            [
+              "6",
+              851
+            ]
+          ]
+        },
+        "R7": {
+          "distinct_normalized": 10,
+          "distinct_printed": 305,
+          "normalized": {
+            "0": 191,
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4086,var_off=(0x0; 0xfff))": 30,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 120,
+            "scalar(smin=smin32=-4086,smax=smax32=4086,umin=1)": 60,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))": 30,
+            "scalar(smin=smin32=-6,smax=smax32=6,umin=1)": 60,
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))": 30,
+            "scalar(smin=smin32=-4093,smax=smax32=4093,umin=1)": 60,
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 90,
+            "scalar(umin=1)": 180
+          },
+          "printed_examples": [
+            [
+              "0",
+              191
+            ],
+            [
+              "scalar(umin=1)",
+              180
+            ],
+            [
+              "scalar(smin=smin32=-4086,smax=smax32=4086,umin=1)",
+              60
+            ]
+          ]
+        },
+        "R8": {
+          "distinct_normalized": 3,
+          "distinct_printed": 51,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4090,var_off=(0x2; 0xff8))": 396,
+            "2": 425,
+            "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4088,var_off=(0x2; 0xff8))": 30
+          },
+          "printed_examples": [
+            [
+              "2",
+              425
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4090,var_off=(0x2; 0xff8))",
+              348
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4088,var_off=(0x2; 0xff8))",
+              30
+            ]
+          ]
+        },
+        "R9": {
+          "distinct_normalized": 16,
+          "distinct_printed": 851,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2621,var_off=(0xa20; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2629,var_off=(0xa00; 0x7f))": 56,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2637,var_off=(0xa00; 0x7f))": 56,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2645,var_off=(0xa40; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2653,var_off=(0xa40; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2661,var_off=(0xa40; 0x3f))": 56,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2669,var_off=(0xa40; 0x3f))": 56,
+            "scalar(smin=umin=smin32=umin32=2656,smax=umax=smax32=umax32=2677,var_off=(0xa60; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2656,smax=umax=smax32=umax32=2685,var_off=(0xa60; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2693,var_off=(0xa00; 0xff))": 56,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2701,var_off=(0xa00; 0xff))": 56,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2709,var_off=(0xa80; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2717,var_off=(0xa80; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2725,var_off=(0xa80; 0x3f))": 56,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2733,var_off=(0xa80; 0x3f))": 11
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1632664,smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))",
+              1
+            ],
+            [
+              "scalar(id=1633310,smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))",
+              1
+            ],
+            [
+              "scalar(id=1633905,smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))",
+              1
+            ]
+          ]
+        },
+        "R10": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "fp0": 851
+          },
+          "printed_examples": [
+            [
+              "fp0",
+              851
+            ]
+          ]
+        },
+        "fp-16": {
+          "distinct_normalized": 16,
+          "distinct_printed": 16,
+          "normalized": {
+            "2592": 56,
+            "2600": 56,
+            "2608": 56,
+            "2616": 56,
+            "2624": 56,
+            "2632": 56,
+            "2640": 56,
+            "2648": 56,
+            "2656": 56,
+            "2664": 56,
+            "2672": 56,
+            "2680": 56,
+            "2688": 56,
+            "2696": 56,
+            "2704": 56,
+            "2712": 11
+          },
+          "printed_examples": [
+            [
+              "2592",
+              56
+            ],
+            [
+              "2600",
+              56
+            ],
+            [
+              "2608",
+              56
+            ]
+          ]
+        },
+        "fp-40": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))": 851
+          },
+          "printed_examples": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))",
+              851
+            ]
+          ]
+        },
+        "fp-48": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))": 851
+          },
+          "printed_examples": [
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))",
+              851
+            ]
+          ]
+        },
+        "fp-56": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-64": {
+          "distinct_normalized": 6,
+          "distinct_printed": 851,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 366,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 275,
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4086,var_off=(0x0; 0xfff))": 30,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 120,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))": 30,
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))": 30
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1631094,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(id=1631094,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ],
+            [
+              "scalar(id=1633882,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ]
+          ]
+        },
+        "fp-72": {
+          "distinct_normalized": 1,
+          "distinct_printed": 851,
+          "normalized": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 851
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1632666,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=1633312,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=1633907,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1
+            ]
+          ]
+        },
+        "fp-80": {
+          "distinct_normalized": 6,
+          "distinct_printed": 851,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 366,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 275,
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4086,var_off=(0x0; 0xfff))": 30,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 120,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))": 30,
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))": 30
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1631094,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(id=1631094,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ],
+            [
+              "scalar(id=1633882,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ]
+          ]
+        },
+        "fp-88": {
+          "distinct_normalized": 7,
+          "distinct_printed": 661,
+          "normalized": {
+            "0": 191,
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4086,var_off=(0x0; 0xfff))": 30,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 120,
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 270,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 180,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))": 30,
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4093,var_off=(0x0; 0xfff))": 30
+          },
+          "printed_examples": [
+            [
+              "0",
+              191
+            ],
+            [
+              "scalar(id=1634282,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4086,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(id=1634282,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ]
+          ]
+        },
+        "fp-96": {
+          "distinct_normalized": 5,
+          "distinct_printed": 851,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 274,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 184,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 183,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 90,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 120
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1632665,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(id=1633311,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(id=1633906,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ]
+          ]
+        },
+        "fp-104": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-112": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 851
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+              851
+            ]
+          ]
+        },
+        "fp-120": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-128": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-136": {
+          "distinct_normalized": 16,
+          "distinct_printed": 851,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2621,var_off=(0xa20; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2629,var_off=(0xa00; 0x7f))": 56,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2637,var_off=(0xa00; 0x7f))": 56,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2645,var_off=(0xa40; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2653,var_off=(0xa40; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2661,var_off=(0xa40; 0x3f))": 56,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2669,var_off=(0xa40; 0x3f))": 56,
+            "scalar(smin=umin=smin32=umin32=2656,smax=umax=smax32=umax32=2677,var_off=(0xa60; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2656,smax=umax=smax32=umax32=2685,var_off=(0xa60; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2693,var_off=(0xa00; 0xff))": 56,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2701,var_off=(0xa00; 0xff))": 56,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2709,var_off=(0xa80; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2717,var_off=(0xa80; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2725,var_off=(0xa80; 0x3f))": 56,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2733,var_off=(0xa80; 0x3f))": 11
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1632664,smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))",
+              1
+            ],
+            [
+              "scalar(id=1633310,smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))",
+              1
+            ],
+            [
+              "scalar(id=1633905,smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))",
+              1
+            ]
+          ]
+        },
+        "fp-144": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "6": 851
+          },
+          "printed_examples": [
+            [
+              "6",
+              851
+            ]
+          ]
+        },
+        "fp-152": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-160": {
+          "distinct_normalized": 1,
+          "distinct_printed": 16,
+          "normalized": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 851
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1631081,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              56
+            ],
+            [
+              "scalar(id=1636132,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              56
+            ],
+            [
+              "scalar(id=1641183,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              56
+            ]
+          ]
+        },
+        "fp-168": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-176": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-184": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "ctx()": 851
+          },
+          "printed_examples": [
+            [
+              "ctx()",
+              851
+            ]
+          ]
+        },
+        "fp-192": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 851
+          },
+          "printed_examples": [
+            [
+              "0",
+              851
+            ]
+          ]
+        },
+        "fp-200": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar(umin=0x7fffffffffffffe8,umax=0xffffffffffffffdf)": 851
+          },
+          "printed_examples": [
+            [
+              "scalar(umin=0x7fffffffffffffe8,umax=0xffffffffffffffdf)",
+              851
+            ]
+          ]
+        },
+        "fp-208": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=config_map,ks=4,vs=736)": 851
+          },
+          "printed_examples": [
+            [
+              "map_value(map=config_map,ks=4,vs=736)",
+              851
+            ]
+          ]
+        },
+        "fp-216": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 851
+          },
+          "printed_examples": [
+            [
+              "0",
+              851
+            ]
+          ]
+        },
+        "fp-224": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-232": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)": 851
+          },
+          "printed_examples": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              851
+            ]
+          ]
+        },
+        "fp-240": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-248": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-256": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 851
+          },
+          "printed_examples": [
+            [
+              "0",
+              851
+            ]
+          ]
+        },
+        "fp-264": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 851
+          },
+          "printed_examples": [
+            [
+              "0",
+              851
+            ]
+          ]
+        },
+        "fp-272": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 851
+          },
+          "printed_examples": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              851
+            ]
+          ]
+        },
+        "fp-280": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 851
+          },
+          "printed_examples": [
+            [
+              "0",
+              851
+            ]
+          ]
+        },
+        "fp-288": {
+          "distinct_normalized": 16,
+          "distinct_printed": 16,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=2596,smax=umax=smax32=umax32=2617,var_off=(0xa20; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2596,smax=umax=smax32=umax32=2625,var_off=(0xa00; 0x7f))": 56,
+            "scalar(smin=umin=smin32=umin32=2564,smax=umax=smax32=umax32=2633,var_off=(0xa00; 0x7f))": 56,
+            "scalar(smin=umin=smin32=umin32=2564,smax=umax=smax32=umax32=2641,var_off=(0xa00; 0x7f))": 56,
+            "scalar(smin=umin=smin32=umin32=2628,smax=umax=smax32=umax32=2649,var_off=(0xa40; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2628,smax=umax=smax32=umax32=2657,var_off=(0xa40; 0x3f))": 56,
+            "scalar(smin=umin=smin32=umin32=2628,smax=umax=smax32=umax32=2665,var_off=(0xa40; 0x3f))": 56,
+            "scalar(smin=umin=smin32=umin32=2628,smax=umax=smax32=umax32=2673,var_off=(0xa40; 0x3f))": 56,
+            "scalar(smin=umin=smin32=umin32=2660,smax=umax=smax32=umax32=2681,var_off=(0xa60; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2660,smax=umax=smax32=umax32=2689,var_off=(0xa00; 0xff))": 56,
+            "scalar(smin=umin=smin32=umin32=2564,smax=umax=smax32=umax32=2697,var_off=(0xa00; 0xff))": 56,
+            "scalar(smin=umin=smin32=umin32=2564,smax=umax=smax32=umax32=2705,var_off=(0xa00; 0xff))": 56,
+            "scalar(smin=umin=smin32=umin32=2692,smax=umax=smax32=umax32=2713,var_off=(0xa80; 0x1f))": 56,
+            "scalar(smin=umin=smin32=umin32=2692,smax=umax=smax32=umax32=2721,var_off=(0xa80; 0x3f))": 56,
+            "scalar(smin=umin=smin32=umin32=2692,smax=umax=smax32=umax32=2729,var_off=(0xa80; 0x3f))": 56,
+            "scalar(smin=umin=smin32=umin32=2692,smax=umax=smax32=umax32=2737,var_off=(0xa80; 0x3f))": 11
+          },
+          "printed_examples": [
+            [
+              "scalar(smin=umin=smin32=umin32=2596,smax=umax=smax32=umax32=2617,var_off=(0xa20; 0x1f))",
+              56
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=2596,smax=umax=smax32=umax32=2625,var_off=(0xa00; 0x7f))",
+              56
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=2564,smax=umax=smax32=umax32=2633,var_off=(0xa00; 0x7f))",
+              56
+            ]
+          ]
+        },
+        "fp-296": {
+          "distinct_normalized": 1,
+          "distinct_printed": 16,
+          "normalized": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 851
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1631081,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              56
+            ],
+            [
+              "scalar(id=1636132,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              56
+            ],
+            [
+              "scalar(id=1641183,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              56
+            ]
+          ]
+        },
+        "fp-304": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 851
+          },
+          "printed_examples": [
+            [
+              "0",
+              851
+            ]
+          ]
+        },
+        "fp-312": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 851
+          },
+          "printed_examples": [
+            [
+              "0",
+              851
+            ]
+          ]
+        },
+        "fp-320": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)": 851
+          },
+          "printed_examples": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              851
+            ]
+          ]
+        },
+        "fp-328": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-336": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-344": {
+          "distinct_normalized": 2,
+          "distinct_printed": 2,
+          "normalized": {
+            "0x690666": 426,
+            "0x99690666": 425
+          },
+          "printed_examples": [
+            [
+              "0x690666",
+              426
+            ],
+            [
+              "0x99690666",
+              425
+            ]
+          ]
+        },
+        "fp-352": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-360": {
+          "distinct_normalized": 4,
+          "distinct_printed": 277,
+          "normalized": {
+            "0": 426,
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 138,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 137,
+            "scalar()": 150
+          },
+          "printed_examples": [
+            [
+              "0",
+              426
+            ],
+            [
+              "scalar()",
+              150
+            ],
+            [
+              "scalar(id=1633882,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ]
+          ]
+        },
+        "fp-368": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0x69900909": 851
+          },
+          "printed_examples": [
+            [
+              "0x69900909",
+              851
+            ]
+          ]
+        },
+        "fp-376": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=buffer_heap_map,ks=4,vs=4352)": 851
+          },
+          "printed_examples": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              851
+            ]
+          ]
+        },
+        "fp-384": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0x69996": 851
+          },
+          "printed_examples": [
+            [
+              "0x69996",
+              851
+            ]
+          ]
+        },
+        "fp-392": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0x91009609": 851
+          },
+          "printed_examples": [
+            [
+              "0x91009609",
+              851
+            ]
+          ]
+        },
+        "fp-400": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632)": 851
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632)",
+              851
+            ]
+          ]
+        },
+        "fp-408": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-416": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0x99999": 851
+          },
+          "printed_examples": [
+            [
+              "0x99999",
+              851
+            ]
+          ]
+        },
+        "fp-424": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 851
+          },
+          "printed_examples": [
+            [
+              "0",
+              851
+            ]
+          ]
+        },
+        "fp-432": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632,off=156)": 851
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632,off=156)",
+              851
+            ]
+          ]
+        },
+        "fp-440": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 851
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              851
+            ]
+          ]
+        },
+        "fp-448": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632)": 851
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632)",
+              851
+            ]
+          ]
+        },
+        "fp-456": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632)": 851
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632)",
+              851
+            ]
+          ]
+        },
+        "fp-464": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632,off=96)": 851
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632,off=96)",
+              851
+            ]
+          ]
+        },
+        "fp-472": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632)": 851
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632)",
+              851
+            ]
+          ]
+        },
+        "fp-480": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "ctx()": 851
+          },
+          "printed_examples": [
+            [
+              "ctx()",
+              851
+            ]
+          ]
+        },
+        "fp-488": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "mmmmmmmm": 851
+          },
+          "printed_examples": [
+            [
+              "mmmmmmmm",
+              851
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "B": 103426,
+      "instruction_visits": 1277,
+      "full_entry_states": 0,
+      "location": {
+        "B": 103425,
+        "file": "/var/tmp/kprog-worktrees/kprog-copyhelper224/kprog/x86/../formal/generated/x86_mem_access.h",
+        "C_line": 120,
+        "source_line": "        asm volatile(\"*(u64 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");"
+      },
+      "native_context": [
+        {
+          "B": 103403,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 3859,
+          "source_line": "\t\t\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDX, X86_RBP, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+        },
+        {
+          "B": 103405,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 3863,
+          "source_line": "\t\tif (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE) {"
+        },
+        {
+          "B": 103407,
+          "file": "/var/tmp/kprog-worktrees/kprog-copyhelper224/kprog/x86/../formal/generated/x86_mem_access.h",
+          "C_line": 111,
+          "source_line": "        asm volatile(\"*(u32 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");"
+        },
+        {
+          "B": 103409,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13289,
+          "source_line": "\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RAX, ((__u64)__x86_copy_position & 511ULL) << 3, X86_WIDTH_64);"
+        },
+        {
+          "B": 103412,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13295,
+          "source_line": "\t\t\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RSI, X86_RDX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {"
+        },
+        {
+          "B": 103417,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13289,
+          "source_line": "\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RAX, ((__u64)__x86_copy_position & 511ULL) << 3, X86_WIDTH_64);"
+        },
+        {
+          "B": 103418,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13295,
+          "source_line": "\t\t\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RSI, X86_RDX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {"
+        },
+        {
+          "B": 103420,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 0,
+          "source_line": ""
+        },
+        {
+          "B": 103422,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13295,
+          "source_line": "\t\t\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RSI, X86_RDX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {"
+        },
+        {
+          "B": 103423,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13299,
+          "source_line": "\t\tif (X86_SIM_L_REG_TAG(X86_RDI) == X86_SIM_TAG_MAP_VALUE) {"
+        },
+        {
+          "B": 103425,
+          "file": "/var/tmp/kprog-worktrees/kprog-copyhelper224/kprog/x86/../formal/generated/x86_mem_access.h",
+          "C_line": 120,
+          "source_line": "        asm volatile(\"*(u64 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");"
+        },
+        {
+          "B": 103427,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13288,
+          "source_line": "\t\tfor (struct bpf_iter_num __x86_copy_it __attribute__((aligned(8), cleanup(bpf_iter_num_destroy))), *__x86_copy_init __attribute__((unused)) = (bpf_iter_num_new(&__x86_copy_it, 0, __x86_qword_1340_length >> 3), (void)bpf_iter_num_destroy, (void *)0); ({ int *__x86_copy_next = bpf_iter_num_next(&__x86_copy_it); __x86_copy_next && ((__x86_copy_position = *__x86_copy_next), 1); }); ) {"
+        },
+        {
+          "B": 103429,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13288,
+          "source_line": "\t\tfor (struct bpf_iter_num __x86_copy_it __attribute__((aligned(8), cleanup(bpf_iter_num_destroy))), *__x86_copy_init __attribute__((unused)) = (bpf_iter_num_new(&__x86_copy_it, 0, __x86_qword_1340_length >> 3), (void)bpf_iter_num_destroy, (void *)0); ({ int *__x86_copy_next = bpf_iter_num_next(&__x86_copy_it); __x86_copy_next && ((__x86_copy_position = *__x86_copy_next), 1); }); ) {"
+        }
+      ],
+      "P_candidates": [],
+      "fields": {}
+    },
+    {
+      "B": 107948,
+      "instruction_visits": 1276,
+      "full_entry_states": 425,
+      "location": {
+        "B": 107948,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "C_line": 13397,
+        "source_line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x136f, 0x1dca, x86_l_1dca);"
+      },
+      "native_context": [
+        {
+          "B": 107909,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 15557,
+          "source_line": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);"
+        },
+        {
+          "B": 107928,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 15593,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_S, 0x162b, 0x6a9, x86_l_6a9);"
+        },
+        {
+          "B": 107931,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 15557,
+          "source_line": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);"
+        },
+        {
+          "B": 107935,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 15593,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_S, 0x162b, 0x6a9, x86_l_6a9);"
+        },
+        {
+          "B": 107937,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 15605,
+          "source_line": "\t\t__u64 value = X86_SIM_L_STACK_READ(-240, X86_WIDTH_64);"
+        },
+        {
+          "B": 107938,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 15605,
+          "source_line": "\t\t__u64 value = X86_SIM_L_STACK_READ(-240, X86_WIDTH_64);"
+        },
+        {
+          "B": 107940,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13373,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x135b, 0x1d9e, x86_l_1d9e);"
+        },
+        {
+          "B": 107942,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13373,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x135b, 0x1d9e, x86_l_1d9e);"
+        },
+        {
+          "B": 107943,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13385,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x1365, 0x1db3, x86_l_1db3);"
+        },
+        {
+          "B": 107947,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13385,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x1365, 0x1db3, x86_l_1db3);"
+        },
+        {
+          "B": 107948,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13397,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x136f, 0x1dca, x86_l_1dca);"
+        },
+        {
+          "B": 107950,
+          "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+          "C_line": 13397,
+          "source_line": "\tX86_SIM_X86_JCC(X86_CC_NE, 0x136f, 0x1dca, x86_l_1dca);"
+        },
+        {
+          "B": 107951,
+          "file": "/var/tmp/kprog-worktrees/kprog-copyhelper224/kprog/x86/x86_sim.h",
+          "C_line": 269,
+          "source_line": "\tKPROG_X86_ALU_RESULT_INTO(result, lhs, rhs, alu, width, (void)0);"
+        }
+      ],
+      "P_candidates": [
+        "0x162b",
+        "0x6a9",
+        "0x135b",
+        "0x1d9e",
+        "0x1365",
+        "0x1db3",
+        "0x136f",
+        "0x1dca"
+      ],
+      "fields": {
+        "R0": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632,off=144)": 425
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632,off=144)",
+              425
+            ]
+          ]
+        },
+        "R1": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 425
+          },
+          "printed_examples": [
+            [
+              "0",
+              425
+            ]
+          ]
+        },
+        "R2": {
+          "distinct_normalized": 3,
+          "distinct_printed": 425,
+          "normalized": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 275,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 120,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))": 30
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1631094,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ],
+            [
+              "scalar(id=1633882,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ],
+            [
+              "scalar(id=1633992,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ]
+          ]
+        },
+        "R3": {
+          "distinct_normalized": 1,
+          "distinct_printed": 425,
+          "normalized": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 425
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1633318,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=1633950,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=1634050,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1
+            ]
+          ]
+        },
+        "R4": {
+          "distinct_normalized": 5,
+          "distinct_printed": 425,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 122,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 92,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 91,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 60,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 60
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1633317,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(id=1633949,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(id=1634049,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ]
+          ]
+        },
+        "R5": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "6": 425
+          },
+          "printed_examples": [
+            [
+              "6",
+              425
+            ]
+          ]
+        },
+        "R6": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "6": 425
+          },
+          "printed_examples": [
+            [
+              "6",
+              425
+            ]
+          ]
+        },
+        "R7": {
+          "distinct_normalized": 7,
+          "distinct_printed": 155,
+          "normalized": {
+            "0": 95,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 120,
+            "scalar(smin=smin32=-4086,smax=smax32=4086,umin=1)": 30,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))": 30,
+            "scalar(smin=smin32=-6,smax=smax32=6,umin=1)": 30,
+            "scalar(smin=smin32=-4093,smax=smax32=4093,umin=1)": 30,
+            "scalar(umin=1)": 90
+          },
+          "printed_examples": [
+            [
+              "0",
+              95
+            ],
+            [
+              "scalar(umin=1)",
+              90
+            ],
+            [
+              "scalar(smin=smin32=-4086,smax=smax32=4086,umin=1)",
+              30
+            ]
+          ]
+        },
+        "R8": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "4": 425
+          },
+          "printed_examples": [
+            [
+              "4",
+              425
+            ]
+          ]
+        },
+        "R9": {
+          "distinct_normalized": 16,
+          "distinct_printed": 425,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2621,var_off=(0xa20; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2629,var_off=(0xa00; 0x7f))": 28,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2637,var_off=(0xa00; 0x7f))": 28,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2645,var_off=(0xa40; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2653,var_off=(0xa40; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2661,var_off=(0xa40; 0x3f))": 28,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2669,var_off=(0xa40; 0x3f))": 28,
+            "scalar(smin=umin=smin32=umin32=2656,smax=umax=smax32=umax32=2677,var_off=(0xa60; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2656,smax=umax=smax32=umax32=2685,var_off=(0xa60; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2693,var_off=(0xa00; 0xff))": 28,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2701,var_off=(0xa00; 0xff))": 28,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2709,var_off=(0xa80; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2717,var_off=(0xa80; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2725,var_off=(0xa80; 0x3f))": 28,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2733,var_off=(0xa80; 0x3f))": 5
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1633316,smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))",
+              1
+            ],
+            [
+              "scalar(id=1633948,smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))",
+              1
+            ],
+            [
+              "scalar(id=1634048,smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))",
+              1
+            ]
+          ]
+        },
+        "R10": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "fp0": 425
+          },
+          "printed_examples": [
+            [
+              "fp0",
+              425
+            ]
+          ]
+        },
+        "fp-16": {
+          "distinct_normalized": 16,
+          "distinct_printed": 16,
+          "normalized": {
+            "2592": 28,
+            "2600": 28,
+            "2608": 28,
+            "2616": 28,
+            "2624": 28,
+            "2632": 28,
+            "2640": 28,
+            "2648": 28,
+            "2656": 28,
+            "2664": 28,
+            "2672": 28,
+            "2680": 28,
+            "2688": 28,
+            "2696": 28,
+            "2704": 28,
+            "2712": 5
+          },
+          "printed_examples": [
+            [
+              "2592",
+              28
+            ],
+            [
+              "2600",
+              28
+            ],
+            [
+              "2608",
+              28
+            ]
+          ]
+        },
+        "fp-40": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))": 425
+          },
+          "printed_examples": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))",
+              425
+            ]
+          ]
+        },
+        "fp-48": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))": 425
+          },
+          "printed_examples": [
+            [
+              "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))",
+              425
+            ]
+          ]
+        },
+        "fp-56": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-64": {
+          "distinct_normalized": 3,
+          "distinct_printed": 425,
+          "normalized": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 275,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 120,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))": 30
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1631094,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ],
+            [
+              "scalar(id=1633882,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ],
+            [
+              "scalar(id=1633992,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ]
+          ]
+        },
+        "fp-72": {
+          "distinct_normalized": 1,
+          "distinct_printed": 425,
+          "normalized": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 425
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1633318,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=1633950,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1
+            ],
+            [
+              "scalar(id=1634050,smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              1
+            ]
+          ]
+        },
+        "fp-80": {
+          "distinct_normalized": 3,
+          "distinct_printed": 425,
+          "normalized": {
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 275,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 120,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))": 30
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1631094,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ],
+            [
+              "scalar(id=1633882,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ],
+            [
+              "scalar(id=1633992,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ]
+          ]
+        },
+        "fp-88": {
+          "distinct_normalized": 4,
+          "distinct_printed": 331,
+          "normalized": {
+            "0": 95,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 120,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 180,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))": 30
+          },
+          "printed_examples": [
+            [
+              "0",
+              95
+            ],
+            [
+              "scalar(id=1634282,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ],
+            [
+              "scalar(id=1634281,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ]
+          ]
+        },
+        "fp-96": {
+          "distinct_normalized": 5,
+          "distinct_printed": 425,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 122,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 92,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 91,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 60,
+            "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))": 60
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1633317,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(id=1633949,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4094,var_off=(0x0; 0xfff))",
+              1
+            ],
+            [
+              "scalar(id=1634049,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ]
+          ]
+        },
+        "fp-104": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-112": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))": 425
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff))",
+              425
+            ]
+          ]
+        },
+        "fp-120": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-128": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-136": {
+          "distinct_normalized": 16,
+          "distinct_printed": 425,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2621,var_off=(0xa20; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2629,var_off=(0xa00; 0x7f))": 28,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2637,var_off=(0xa00; 0x7f))": 28,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2645,var_off=(0xa40; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2653,var_off=(0xa40; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2661,var_off=(0xa40; 0x3f))": 28,
+            "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2669,var_off=(0xa40; 0x3f))": 28,
+            "scalar(smin=umin=smin32=umin32=2656,smax=umax=smax32=umax32=2677,var_off=(0xa60; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2656,smax=umax=smax32=umax32=2685,var_off=(0xa60; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2693,var_off=(0xa00; 0xff))": 28,
+            "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2701,var_off=(0xa00; 0xff))": 28,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2709,var_off=(0xa80; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2717,var_off=(0xa80; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2725,var_off=(0xa80; 0x3f))": 28,
+            "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2733,var_off=(0xa80; 0x3f))": 5
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1633316,smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))",
+              1
+            ],
+            [
+              "scalar(id=1633948,smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))",
+              1
+            ],
+            [
+              "scalar(id=1634048,smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2613,var_off=(0xa20; 0x1f))",
+              1
+            ]
+          ]
+        },
+        "fp-144": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "6": 425
+          },
+          "printed_examples": [
+            [
+              "6",
+              425
+            ]
+          ]
+        },
+        "fp-152": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-160": {
+          "distinct_normalized": 1,
+          "distinct_printed": 16,
+          "normalized": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 425
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1631081,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              28
+            ],
+            [
+              "scalar(id=1636132,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              28
+            ],
+            [
+              "scalar(id=1641183,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              28
+            ]
+          ]
+        },
+        "fp-168": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-176": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-184": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "ctx()": 425
+          },
+          "printed_examples": [
+            [
+              "ctx()",
+              425
+            ]
+          ]
+        },
+        "fp-192": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 425
+          },
+          "printed_examples": [
+            [
+              "0",
+              425
+            ]
+          ]
+        },
+        "fp-200": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar(umin=0x7fffffffffffffe8,umax=0xffffffffffffffdf)": 425
+          },
+          "printed_examples": [
+            [
+              "scalar(umin=0x7fffffffffffffe8,umax=0xffffffffffffffdf)",
+              425
+            ]
+          ]
+        },
+        "fp-208": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=config_map,ks=4,vs=736)": 425
+          },
+          "printed_examples": [
+            [
+              "map_value(map=config_map,ks=4,vs=736)",
+              425
+            ]
+          ]
+        },
+        "fp-216": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 425
+          },
+          "printed_examples": [
+            [
+              "0",
+              425
+            ]
+          ]
+        },
+        "fp-224": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-232": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)": 425
+          },
+          "printed_examples": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              425
+            ]
+          ]
+        },
+        "fp-240": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-248": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-256": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 425
+          },
+          "printed_examples": [
+            [
+              "0",
+              425
+            ]
+          ]
+        },
+        "fp-264": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 425
+          },
+          "printed_examples": [
+            [
+              "0",
+              425
+            ]
+          ]
+        },
+        "fp-272": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))": 425
+          },
+          "printed_examples": [
+            [
+              "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+              425
+            ]
+          ]
+        },
+        "fp-280": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 425
+          },
+          "printed_examples": [
+            [
+              "0",
+              425
+            ]
+          ]
+        },
+        "fp-288": {
+          "distinct_normalized": 16,
+          "distinct_printed": 16,
+          "normalized": {
+            "scalar(smin=umin=smin32=umin32=2596,smax=umax=smax32=umax32=2617,var_off=(0xa20; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2596,smax=umax=smax32=umax32=2625,var_off=(0xa00; 0x7f))": 28,
+            "scalar(smin=umin=smin32=umin32=2564,smax=umax=smax32=umax32=2633,var_off=(0xa00; 0x7f))": 28,
+            "scalar(smin=umin=smin32=umin32=2564,smax=umax=smax32=umax32=2641,var_off=(0xa00; 0x7f))": 28,
+            "scalar(smin=umin=smin32=umin32=2628,smax=umax=smax32=umax32=2649,var_off=(0xa40; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2628,smax=umax=smax32=umax32=2657,var_off=(0xa40; 0x3f))": 28,
+            "scalar(smin=umin=smin32=umin32=2628,smax=umax=smax32=umax32=2665,var_off=(0xa40; 0x3f))": 28,
+            "scalar(smin=umin=smin32=umin32=2628,smax=umax=smax32=umax32=2673,var_off=(0xa40; 0x3f))": 28,
+            "scalar(smin=umin=smin32=umin32=2660,smax=umax=smax32=umax32=2681,var_off=(0xa60; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2660,smax=umax=smax32=umax32=2689,var_off=(0xa00; 0xff))": 28,
+            "scalar(smin=umin=smin32=umin32=2564,smax=umax=smax32=umax32=2697,var_off=(0xa00; 0xff))": 28,
+            "scalar(smin=umin=smin32=umin32=2564,smax=umax=smax32=umax32=2705,var_off=(0xa00; 0xff))": 28,
+            "scalar(smin=umin=smin32=umin32=2692,smax=umax=smax32=umax32=2713,var_off=(0xa80; 0x1f))": 28,
+            "scalar(smin=umin=smin32=umin32=2692,smax=umax=smax32=umax32=2721,var_off=(0xa80; 0x3f))": 28,
+            "scalar(smin=umin=smin32=umin32=2692,smax=umax=smax32=umax32=2729,var_off=(0xa80; 0x3f))": 28,
+            "scalar(smin=umin=smin32=umin32=2692,smax=umax=smax32=umax32=2737,var_off=(0xa80; 0x3f))": 5
+          },
+          "printed_examples": [
+            [
+              "scalar(smin=umin=smin32=umin32=2596,smax=umax=smax32=umax32=2617,var_off=(0xa20; 0x1f))",
+              28
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=2596,smax=umax=smax32=umax32=2625,var_off=(0xa00; 0x7f))",
+              28
+            ],
+            [
+              "scalar(smin=umin=smin32=umin32=2564,smax=umax=smax32=umax32=2633,var_off=(0xa00; 0x7f))",
+              28
+            ]
+          ]
+        },
+        "fp-296": {
+          "distinct_normalized": 1,
+          "distinct_printed": 16,
+          "normalized": {
+            "scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))": 425
+          },
+          "printed_examples": [
+            [
+              "scalar(id=1631081,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              28
+            ],
+            [
+              "scalar(id=1636132,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              28
+            ],
+            [
+              "scalar(id=1641183,smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))",
+              28
+            ]
+          ]
+        },
+        "fp-304": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 425
+          },
+          "printed_examples": [
+            [
+              "0",
+              425
+            ]
+          ]
+        },
+        "fp-312": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 425
+          },
+          "printed_examples": [
+            [
+              "0",
+              425
+            ]
+          ]
+        },
+        "fp-320": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)": 425
+          },
+          "printed_examples": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352,off=4086)",
+              425
+            ]
+          ]
+        },
+        "fp-328": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-336": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-344": {
+          "distinct_normalized": 2,
+          "distinct_printed": 2,
+          "normalized": {
+            "0x690666": 213,
+            "0x99690666": 212
+          },
+          "printed_examples": [
+            [
+              "0x690666",
+              213
+            ],
+            [
+              "0x99690666",
+              212
+            ]
+          ]
+        },
+        "fp-352": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-360": {
+          "distinct_normalized": 3,
+          "distinct_printed": 139,
+          "normalized": {
+            "0": 213,
+            "scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))": 137,
+            "scalar()": 75
+          },
+          "printed_examples": [
+            [
+              "0",
+              213
+            ],
+            [
+              "scalar()",
+              75
+            ],
+            [
+              "scalar(id=1633882,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))",
+              1
+            ]
+          ]
+        },
+        "fp-368": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0x69900909": 425
+          },
+          "printed_examples": [
+            [
+              "0x69900909",
+              425
+            ]
+          ]
+        },
+        "fp-376": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=buffer_heap_map,ks=4,vs=4352)": 425
+          },
+          "printed_examples": [
+            [
+              "map_value(map=buffer_heap_map,ks=4,vs=4352)",
+              425
+            ]
+          ]
+        },
+        "fp-384": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0x69996": 425
+          },
+          "printed_examples": [
+            [
+              "0x69996",
+              425
+            ]
+          ]
+        },
+        "fp-392": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0x91009609": 425
+          },
+          "printed_examples": [
+            [
+              "0x91009609",
+              425
+            ]
+          ]
+        },
+        "fp-400": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632)": 425
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632)",
+              425
+            ]
+          ]
+        },
+        "fp-408": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-416": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0x99999": 425
+          },
+          "printed_examples": [
+            [
+              "0x99999",
+              425
+            ]
+          ]
+        },
+        "fp-424": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "0": 425
+          },
+          "printed_examples": [
+            [
+              "0",
+              425
+            ]
+          ]
+        },
+        "fp-432": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632,off=156)": 425
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632,off=156)",
+              425
+            ]
+          ]
+        },
+        "fp-440": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "scalar()": 425
+          },
+          "printed_examples": [
+            [
+              "scalar()",
+              425
+            ]
+          ]
+        },
+        "fp-448": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632)": 425
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632)",
+              425
+            ]
+          ]
+        },
+        "fp-456": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632)": 425
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632)",
+              425
+            ]
+          ]
+        },
+        "fp-464": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632,off=96)": 425
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632,off=96)",
+              425
+            ]
+          ]
+        },
+        "fp-472": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "map_value(map=process_call_he,ks=4,vs=25632)": 425
+          },
+          "printed_examples": [
+            [
+              "map_value(map=process_call_he,ks=4,vs=25632)",
+              425
+            ]
+          ]
+        },
+        "fp-480": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "ctx()": 425
+          },
+          "printed_examples": [
+            [
+              "ctx()",
+              425
+            ]
+          ]
+        },
+        "fp-488": {
+          "distinct_normalized": 1,
+          "distinct_printed": 1,
+          "normalized": {
+            "mmmmmmmm": 425
+          },
+          "printed_examples": [
+            [
+              "mmmmmmmm",
+              425
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

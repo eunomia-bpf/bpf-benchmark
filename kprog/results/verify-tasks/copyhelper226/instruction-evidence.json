@@ -1,0 +1,245 @@
+{
+  "object": "/workspaces/kprog-raw/copyhelper224/gen-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+  "full_count_add": {
+    "B": 107951,
+    "P": "0x1375",
+    "instructions": [
+      "r1 = r2",
+      "r1 += r4",
+      "*(u64 *)(r10 - 112) = r1"
+    ],
+    "native": "add r13, r10"
+  },
+  "incoming_branches": [
+    {
+      "target_B": 107951,
+      "source_B": 108669,
+      "opcode": "0x15",
+      "offset": -719,
+      "location": {
+        "B": 108669,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 22811,
+        "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x1dc4, 0x1375, x86_l_1375);"
+      }
+    },
+    {
+      "target_B": 103426,
+      "source_B": 103388,
+      "opcode": "0x5",
+      "offset": 37,
+      "location": {
+        "B": 103384,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 13288,
+        "source": "\t\tfor (struct bpf_iter_num __x86_copy_it __attribute__((aligned(8), cleanup(bpf_iter_num_destroy))), *__x86_copy_init __attribute__((unused)) = (bpf_iter_num_new(&__x86_copy_it, 0, __x86_qword_1340_length >> 3), (void)bpf_iter_num_destroy, (void *)0); ({ int *__x86_copy_next = bpf_iter_num_next(&__x86_copy_it); __x86_copy_next && ((__x86_copy_position = *__x86_copy_next), 1); }); ) {"
+      }
+    },
+    {
+      "target_B": 103426,
+      "source_B": 103594,
+      "opcode": "0x5",
+      "offset": -169,
+      "location": {
+        "B": 103593,
+        "file": "/var/tmp/kprog-worktrees/kprog-copyhelper224/kprog/x86/../formal/generated/x86_mem_access.h",
+        "line": 120,
+        "source": "        asm volatile(\"*(u64 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");"
+      }
+    },
+    {
+      "target_B": 107948,
+      "source_B": 108496,
+      "opcode": "0x15",
+      "offset": -549,
+      "location": {
+        "B": 108496,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 22742,
+        "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0x1dad, 0x136b, x86_l_136b);"
+      }
+    }
+  ],
+  "fp_minus_16_stores": [
+    {
+      "B": 3119,
+      "opcode": "0x7b",
+      "source_reg": 0,
+      "imm": 0,
+      "location": {
+        "B": 3116,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 9591,
+        "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0xd2e, 0x1076, x86_l_1076);"
+      }
+    },
+    {
+      "B": 3379,
+      "opcode": "0x7b",
+      "source_reg": 1,
+      "imm": 0,
+      "location": {
+        "B": 3364,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 9849,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);"
+      }
+    },
+    {
+      "B": 3477,
+      "opcode": "0x7b",
+      "source_reg": 1,
+      "imm": 0,
+      "location": {
+        "B": 3455,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 10183,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);"
+      }
+    },
+    {
+      "B": 3603,
+      "opcode": "0x7b",
+      "source_reg": 1,
+      "imm": 0,
+      "location": {
+        "B": 3580,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 9999,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);"
+      }
+    },
+    {
+      "B": 4634,
+      "opcode": "0x7b",
+      "source_reg": 1,
+      "imm": 0,
+      "location": {
+        "B": 4612,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 9649,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_probe_read_user);"
+      }
+    },
+    {
+      "B": 7020,
+      "opcode": "0x7b",
+      "source_reg": 3,
+      "imm": 0,
+      "location": {
+        "B": 7019,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 10576,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RDI, X86_R13, X86_WIDTH_32, 0, 0);"
+      }
+    },
+    {
+      "B": 8399,
+      "opcode": "0x7b",
+      "source_reg": 0,
+      "imm": 0,
+      "location": {
+        "B": 8392,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 11028,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R12, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 96ULL);"
+      }
+    },
+    {
+      "B": 8691,
+      "opcode": "0x7b",
+      "source_reg": 0,
+      "imm": 0,
+      "location": {
+        "B": 8684,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 11116,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R12, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 96ULL);"
+      }
+    },
+    {
+      "B": 8752,
+      "opcode": "0x7b",
+      "source_reg": 0,
+      "imm": 0,
+      "location": {
+        "B": 8745,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 10959,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R12, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 96ULL);"
+      }
+    },
+    {
+      "B": 9661,
+      "opcode": "0x7b",
+      "source_reg": 0,
+      "imm": 0,
+      "location": {
+        "B": 9661,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 11324,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_RCX, X86_WIDTH_32, 0, 0);"
+      }
+    },
+    {
+      "B": 10459,
+      "opcode": "0x7b",
+      "source_reg": 1,
+      "imm": 0,
+      "location": {
+        "B": 10459,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 11544,
+        "source": "\tX86_SIM_X86_JMP(0x108e, 0x10b0, x86_l_10b0);"
+      }
+    },
+    {
+      "B": 10564,
+      "opcode": "0x7b",
+      "source_reg": 2,
+      "imm": 0,
+      "location": {
+        "B": 10563,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 11687,
+        "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RSI, X86_RAX, X86_WIDTH_32, X86_ALU_SUB, 0);"
+      }
+    },
+    {
+      "B": 11592,
+      "opcode": "0x7b",
+      "source_reg": 1,
+      "imm": 0,
+      "location": {
+        "B": 11590,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 11944,
+        "source": "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RSI, __x86_native_copy_1135 + 8ULL, X86_WIDTH_64);"
+      }
+    },
+    {
+      "B": 12636,
+      "opcode": "0x7b",
+      "source_reg": 1,
+      "imm": 0,
+      "location": {
+        "B": 12625,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 12537,
+        "source": "\t\t\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RSI, X86_R15, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_RDX, 0), x86_simm(0ULL))) {"
+      }
+    },
+    {
+      "B": 12938,
+      "opcode": "0x7b",
+      "source_reg": 1,
+      "imm": 0,
+      "location": {
+        "B": 12651,
+        "file": "/var/tmp/kprog-tmp/copyhelper224/generation-v2/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-9a262b02bb5163b14a576d3a3c0bfbd2c12d84d7dee4bf501e385298eed535cb-2sf9dd9_/generated/trusted_x86.bpf.c",
+        "line": 12538,
+        "source": "\t\t\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RSI, X86_R15, X86_WIDTH_32, X86_MEM_AUX(X86_RDX, 0), 0ULL);"
+      }
+    }
+  ]
+}
