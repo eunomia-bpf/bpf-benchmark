@@ -1,0 +1,46 @@
+{
+  "source": "/var/tmp/kprog-tmp/xframe186/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-e1252ff15427d49f90fd07488088c347900a256529e543603897a10dacab6ee5-4fi_3u40/generated/trusted_x86.bpf.c",
+  "P": "0x154e",
+  "lines": [
+    {
+      "line": 7096,
+      "text": "x86_l_154e:"
+    },
+    {
+      "line": 7097,
+      "text": "\tX86_SIM_L_WRITE_REG_PTR(X86_RSI, (void *)0);"
+    },
+    {
+      "line": 7098,
+      "text": "\t/* 0x154e: lea    rsi,[rsp+0x4]; proved native SP bits */"
+    },
+    {
+      "line": 7099,
+      "text": "\t{"
+    },
+    {
+      "line": 7100,
+      "text": "\t__u64 __x86_stack_lea_154e = (__u64)X86_SIM_L_STACK_SP() & 16ULL;"
+    },
+    {
+      "line": 7101,
+      "text": "#if defined(__bpf__) || defined(__BPF__)"
+    },
+    {
+      "line": 7102,
+      "text": "\tasm volatile(\"%0 &= 16\" : \"+r\"(__x86_stack_lea_154e));"
+    },
+    {
+      "line": 7103,
+      "text": "#endif"
+    },
+    {
+      "line": 7104,
+      "text": "\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_RSI, (void *)(long)(__x86_stack_lea_154e + -180LL), X86_SIM_TAG_STACK);"
+    },
+    {
+      "line": 7105,
+      "text": "\t}"
+    }
+  ]
+}
