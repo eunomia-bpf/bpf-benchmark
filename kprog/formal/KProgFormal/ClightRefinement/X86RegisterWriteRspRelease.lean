@@ -39,10 +39,10 @@ private theorem choice_source : choice = .Sifthenelse test growing .Sskip := rfl
 
 noncomputable def temps (le : CC.TempEnv) (cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs)
     (old next : BitVec 64) : CC.TempEnv :=
-  (((le.set X86_program_profile_bpf.___x86_release_old__5 (.Vlong old)).set
+  (((le.set X86_program_profile_bpf.___x86_release_from__5 (.Vlong old)).set
     X86_program_profile_bpf._t'141 (.Vptr cellsBlock cellsOffset)).set
     X86_program_profile_bpf._t'142 (.Vlong next)).set
-    X86_program_profile_bpf.___x86_release_new__5 (.Vlong next)
+    X86_program_profile_bpf.___x86_release_to__5 (.Vlong next)
 
 /-- Original increasing-SP branch and its unchanged enclosing release loop. -/
 noncomputable def increasing : CC.Stmt := growing
