@@ -1,0 +1,66 @@
+{
+  "request": "post-8wjan3",
+  "retained_candidate": "4dc9aadfd5",
+  "native_object": "/workspaces/kprog-raw/xpair13/candidate-gen/x86_kvm_corpus_20261201_143829_608812-post-8wjan3/trusted_x86.proof.o",
+  "map_value_bytes": 200,
+  "native_source_offset": 152,
+  "remaining_bytes": 48,
+  "direct_type": 14,
+  "direct_type_name": "CRED_T",
+  "type_table_size": 88,
+  "pointer_mask": "0xa880",
+  "value_mask": "0x177e",
+  "native_site": "0x2190",
+  "copy_offsets": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64,
+    72,
+    80
+  ],
+  "first_outside_copy_offset": 48,
+  "first_outside_map_offset": 200,
+  "byte_site": "0x2204",
+  "byte_site_relation": "CRED_T length 88 is even, so this native path skips the final byte read. The retained checker byte-read refusal does not prove native byte-site reachability for CRED_T. The native word-copy loop itself exceeds the map extent for this direct-copy case.",
+  "decision": "Keep ordinary semantic refusal; do not impose a new length cap or enlarge the map.",
+  "native_sha256": "17b5927aa7bbef636d133e894d335ceae57694f8f339bb492c050ef722624fcc",
+  "predecessor_analysis": [
+    {
+      "rbx_definition": "P0x1fd7: RBX=R8+152",
+      "origin": "P0x1fd3 loads [RSP]. P0x419 saves the task_info_map lookup result from P0x22e/P0x233; P0x10eb saves its refreshed lookup result from P0x10e6.",
+      "type_condition": "pointer-mask bit is clear; direct sized cases use table lengths 1,2,4,8 or CRED_T=88.",
+      "ebp_definition": "P0x1fed loads table_10[type]; P0x1ffe preserves 1..110 on the taken edge."
+    },
+    {
+      "rbx_definition": "P0x1fea: RBX=[RBX]",
+      "type_condition": "pointer-mask bits 7,11,13,15 select the argument word as a pointer; this edge no longer carries the direct map-value base.",
+      "ebp_definition": "table length or P0x2139 assigns R15D; reaching R15D constants are 16 at P0x200e, 28 at P0x2102, 110 at P0x2133."
+    },
+    {
+      "rbx_definition": "P0x20ca: RBX=RSP+64",
+      "type_condition": "sockaddr fallback temporary; source is the native stack rather than the task_info_map base.",
+      "ebp_definition": "native table/type handling; this predecessor does not justify narrowing the direct map-value source."
+    }
+  ],
+  "direct_CRED_path": [
+    "P0x1fa9..1fb7: type=14 is in 1..15",
+    "P0x1fd3..1fd7: map base+152",
+    "P0x1fe4..1fe8: bit 14 of 0xa880 is 0, so no pointer dereference",
+    "P0x1fed: table_10[14]=88",
+    "P0x1ff0..1ff6: bit 14 of 0x177e is 0",
+    "P0x2009..2020: type differs from 11,15,13; jump to P0x1ff8",
+    "P0x1ff8..1ffe: affine interval 1..110 holds for 88",
+    "P0x213c..216a: destination buffer checks do not bound the source map extent",
+    "P0x217b..2183: native negative map pointer takes the direct copy path",
+    "P0x2185..21a2: word copy offsets 0,8,16,24,32,40,48,56,64,72,80",
+    "P0x2190 at copy offset48: map bytes200..207 exceed the 200-byte value",
+    "P0x21b0..21b4: length88 has low bit0; P0x2204 final byte is skipped"
+  ],
+  "limits": "The native CRED_T path is a conditional static path allowed by the decoded type handling. No runtime instance is executed here. This evidence does not establish that an application configuration supplies CRED_T at this argument. The stock checker must validate the paths exposed by B."
+}
