@@ -1,0 +1,16 @@
+{
+  "stage": "generation",
+  "pids": {
+    "generation": 1507105,
+    "collector": 1508115,
+    "transfer_server": 1507699
+  },
+  "source_commit": "6915659a00",
+  "worktree": "/var/tmp/kprog-worktrees/kprog-agenerr165",
+  "port": 39021,
+  "address": "10.42.1.20",
+  "expected_generation_finish": "2026-12-07T12:15:10Z (estimate from prior generation)",
+  "expected_first_load_finish": "2026-12-07T12:22:00Z (estimate)",
+  "outputs": "/workspaces/kprog-raw/agenerr165",
+  "next": "The background pipeline dispatches only after generation, records the frame chain, compares using bsame.py, claims and loads a changed B once, indexes it, then lands or saves/drops and commits completion. Read completion-summary.json and result.md; on error read pipeline-error.txt and resume from its stage without reloading an indexed B."
+}

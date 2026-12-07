@@ -1,0 +1,15 @@
+Tracee post-xKDiTz: materialize the native masked copy bound
+
+Candidate 057274f534 restores the bounded-copy, iterator-exhaustion and stack-coordinate prerequisites from 45659c9865 and b5b0e03984. Candidate 6915659a00 materializes the masked native copy bound once and writes that same value to the bound register. Both are task candidates until a named acceptance lands.
+
+The agenerr164 capture at b5b0e03984 contains 583386 instruction records and 15853 distinct instructions. The most-visited site B54255 / native P0x4934 is iterator cleanup, with 292 visits; B52312 / P0x46fc has 280. Direct cleanup samples differ in reference IDs. At B54261 / P0x4994 the live bound has distinct scalar IDs and intervals 0..4094 or 1..4094. At B54260 the destination pointer has offsets including 0..16382, 0..16383, 8192..16382 and 12288..16383. instruction-evidence.json keeps the observed strings, sample limits and source mapping. These observations describe the retained rotating prefix. The indexed first refusal for b5b0e03984 remains B51793 / P0x46d8, processed 16777217, total states 1452003, peak 33820, stack 392+0, rounded chain 416 bytes.
+
+The new materialization repeats the existing native mask as an explicit AND; the proven native bound is already inside that mask, so its numeric value is unchanged. The copy loop and the trailing native address calculation use this same value. The native count, first-zero exit, normal exhaustion, forward overlap order and NZCV are preserved. The copy differential test, including 4094/4095, and three stack-coordinate tests pass. No runtime check or refusal was added. This follows the faithful interpreter and ordinary stock analysis described in kprog/docs/design.md.
+
+Scope: arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz only; the verdict index has 85 records for this request and zero accepted records at preparation. Earlier accepted requests receive zero generation and zero load. Candidate source and verification commit: 6915659a00. Generation alone has the 6 GiB limit. A changed B is compared using the first word from bsame.py, then claimed once; retained and busy claims stop before any load. A rounded frame chain over 512 bytes stays unloaded. The first-load guest uses 16 GiB outside the generation limit. The pipeline collects and indexes its verdict, then lands on the named acceptance or saves and drops the task worktree. No timing or paper changes were made.
+
+Counts before -> current recorded: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. The new candidate has no verdict yet.
+
+Background PIDs: generation 1507105, collector 1508115, transfer_server 1507699. Transfer address 10.42.1.20:39021. Estimated generation finish 12:15Z, first-load completion 12:22Z on 2026-12-07. Task worktree created about 12:00Z; its TTL ends about 15:00Z.
+
+NEXT: The background pipeline dispatches only after generation, records the frame chain, compares using bsame.py, claims and loads a changed B once, indexes it, then lands or saves/drops and commits completion. Read completion-summary.json and result.md; on error read pipeline-error.txt and resume from its stage without reloading an indexed B.
