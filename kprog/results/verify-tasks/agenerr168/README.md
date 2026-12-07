@@ -1,0 +1,15 @@
+Tracee post-xKDiTz: predecessor verdict and state-capture handoff
+
+Read agenerr167 pipeline-state.json and completion-summary.json after its resume driver exited. B at 6fd8a9f7e9b23ccbd38a60a59ccacaf47fde516b was refused at the processing limit: B52010 / P0x4684 (mov x12, xzr), processed 16777217 instructions, max_states_per_insn 85, total_states 1455649, peak_states 31294, stack depth 392+0. Static rounded call chain: 416 bytes. The unchanged earlier B at bc65207e95 was refused at B42632 / P0x3b6c after 16777217 instructions, total_states 1458355, peak_states 31294. These are retained verdicts; this task made zero claims and zero ordinary loads. The predecessor transfer server 1552730 has exited.
+
+Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. No other application was generated or loaded.
+
+A single diagnostic capture of the exact 6fd8a9f7e9b23ccbd38a60a59ccacaf47fde516b object is requested on spark1 through spark-relay/req/agenerr168-1.sh. It uses the existing agenerr167 Spark workspace and the existing agenerr21 rotating log instrumentation, with a fresh agenerr168 output directory. The diagnostic leaves the indexed refusal unchanged. Relay request agenerr168-2.sh collects short status only. Both requests were pending when this receipt was written. Once dispatched, capture and transfer are expected within approximately five minutes; relay dispatch time is unknown.
+
+The restored candidate commit 05c03cb002 was saved and dropped with the task worktree. No new production lowering was made or landed. This step follows the design's faithful-interpreter requirement: preserve native address bits and flags, and use the unchanged standard checker. Timing, paper, kernel and native P remain outside this verification step.
+
+Background processes on the Workspace: transfer server PID 1572740; collector PID 1574140. Spark capture PID will appear in spark-relay/res/agenerr168-1.out. Server base: http://10.42.1.20:43299/. The collector saves diagnostic output under /workspaces/kprog-raw/agenerr168/diagnostic/, histogram.json, instruction-evidence.json and collection.done, then stops the transfer server. Raw logs remain compressed. It does not claim or add verdicts, generate another B, change source, or land a candidate.
+
+NEXT: after collection.done exists, read instruction-evidence.json and histogram.json once. Identify the varying value at the busiest measured instruction and its native P location; restore 6fd8a9f7e9 in a fresh task worktree, change only that lowering with native semantics and flags preserved, generate only post-xKDiTz, compare with the retained object using bsame.py's printed word, record frames above 512 bytes without loading, otherwise claim and load each different B once. Land only when the named request gains. If collection.done is absent, inspect agenerr168-1/2 relay results and the Spark driver.log and finish only the missing diagnostic step; do not start a second diagnostic load.
+
+Blocker: diagnostic state evidence is pending Spark relay dispatch. No session waits for it.

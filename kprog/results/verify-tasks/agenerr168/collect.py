@@ -1,0 +1,15 @@
+from pathlib import Path
+import json,time,subprocess,sys,os,signal
+R=Path('/workspaces/kprog-raw/agenerr168')
+while not (R/'agenerr168-diagnostic-result.tar.gz').exists():time.sleep(5)
+with (R/'analysis.log').open('w') as f:
+ subprocess.run([sys.executable,str(R/'analyze.py')],stdout=f,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,check=True)
+sys.path.insert(0,str(R))
+import map_candidate
+h=json.loads((R/'histogram.json').read_text())
+evidence={'source_commit':'6fd8a9f7e9b23ccbd38a60a59ccacaf47fde516b','request':'arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz','indexed_verdict_unchanged':True,'captured_instruction_visits':h['captured_instruction_visits'],'top':[]}
+for v in h['top']:
+ v['location']=map_candidate.location(v['B']);evidence['top'].append(v)
+(R/'instruction-evidence.json').write_text(json.dumps(evidence,indent=2)+'\n')
+(R/'collection.done').write_text('analysis complete\n')
+pid=int((R/'server.pid').read_text());os.kill(pid,signal.SIGTERM)

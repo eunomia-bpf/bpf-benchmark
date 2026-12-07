@@ -1,0 +1,20 @@
+{
+  "B": 52010,
+  "section": "kprobe/trusted",
+  "line": 59011,
+  "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X12, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);",
+  "P": "/* 0x4684: mov x12, xzr */",
+  "context": [
+    "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+    "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+    "arm64_l_4684:",
+    "\t/* 0x4684: mov x12, xzr */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X12, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);",
+    "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+    "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+  ],
+  "source_commit": "6fd8a9f7e9b23ccbd38a60a59ccacaf47fde516b",
+  "processing": "processed 16777217 insns (limit 16777216) max_states_per_insn 85 total_states 1455649 peak_states 31294 mark_read 0",
+  "stack": "stack depth 392+0",
+  "previous_evidence": "/workspaces/kprog-raw/agenerr167/prior-evidence.json"
+}
