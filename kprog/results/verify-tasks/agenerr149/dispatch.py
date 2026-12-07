@@ -1,11 +1,11 @@
 from pathlib import Path
 import json,subprocess,sys
 r=Path('/workspaces/kprog-raw/agenerr149');c=Path('/workspaces/.agent-state/kprog-lanes/coordinator')
-assert (r/'generate2.done').read_text().strip()=='0'
+assert (r/'generate3.done').read_text().strip()=='0'
 from elftools.elf.elffile import ELFFile
 import struct
 frames={}
-for obj in (r/'candidate2').glob('*/trusted_arm64.bpf.o'):
+for obj in (r/'candidate3').glob('*/trusted_arm64.bpf.o'):
  with obj.open('rb') as handle:
   elf=ELFFile(handle)
   for section in elf.iter_sections():

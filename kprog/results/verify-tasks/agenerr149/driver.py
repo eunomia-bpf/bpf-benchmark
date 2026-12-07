@@ -34,7 +34,7 @@ def compare():
  for x in idx:prior[x['request']].append(x)
  for key in before['selected']:
   if key in rec and rec[key]['status']!='claim-busy':continue
-  d=R/'candidate2'/key;gfile=d/'gen.json'
+  d=R/'candidate3'/key;gfile=d/'gen.json'
   if not gfile.exists():continue
   g=json.loads(gfile.read_text());x=dict(request=key,post=rows[key][2],app=rows[key][1],source_commit=g['source_commit'],verify_commit=(R/'verify-commit.txt').read_text().strip(),generation=str(gfile))
   if g['status']!='generated':x.update(status='generation-error',error=g.get('error_head',''));rec[key]=x;save();continue
@@ -64,7 +64,7 @@ def package():
   def add(p,name=None):
    p=Path(p);files[name or str(p.relative_to('/workspaces'))]=(p.read_bytes(),0o755 if p.name=='verify-b' else 0o644)
   for key in keys:
-   d=R/'candidate2'/key
+   d=R/'candidate3'/key
    for n in ('gen.json','artifacts.json','trusted_arm64.bpf.o','trusted_arm64.proof.o'):add(d/n)
    for n in rows[key][4:6]:add(n)
    add(R/'inner'/(key+'.json'),'kprog-raw/verify-arm64-20261202/inner/'+key+'.json')
