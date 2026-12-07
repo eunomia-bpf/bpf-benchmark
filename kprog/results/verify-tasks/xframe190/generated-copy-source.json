@@ -1,0 +1,130 @@
+{
+  "source": "/var/tmp/kprog-tmp/xframe190/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-062905c61f653f4e851eccd65b5d2c9efd45b5893e0eb13711683739c419ec0f-u0evdu6j/generated/trusted_x86.bpf.c",
+  "P": "0x13f9",
+  "lines": [
+    {
+      "line": 6690,
+      "text": "x86_l_13cb:"
+    },
+    {
+      "line": 6691,
+      "text": "\t/* 0x13cb: and    esi,0xfff */"
+    },
+    {
+      "line": 6692,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RSI, X86_REG_NONE, X86_WIDTH_32, X86_ALU_AND, 4095ULL);"
+    },
+    {
+      "line": 6714,
+      "text": "x86_l_13eb:"
+    },
+    {
+      "line": 6715,
+      "text": "\t;"
+    },
+    {
+      "line": 6716,
+      "text": "\t__u32 __x86_copy_count_13eb = (__u32)X86_SIM_L_READ_REG(X86_RSI);"
+    },
+    {
+      "line": 6717,
+      "text": "\t__u32 __x86_copy_tail_13eb = (__x86_copy_count_13eb & 4294967288U) | ((__u32)X86_SIM_L_READ_REG(X86_R15) & 6U);"
+    },
+    {
+      "line": 6718,
+      "text": "\t/* 0x13eb: xor    ecx,ecx */"
+    },
+    {
+      "line": 6719,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RCX, X86_RCX, X86_WIDTH_32, X86_ALU_XOR, 0);"
+    },
+    {
+      "line": 6732,
+      "text": "x86_l_13f6:"
+    },
+    {
+      "line": 6733,
+      "text": "#if defined(__bpf__) || defined(__BPF__)"
+    },
+    {
+      "line": 6734,
+      "text": "{"
+    },
+    {
+      "line": 6735,
+      "text": "\tint __x86_copy_position_13eb;"
+    },
+    {
+      "line": 6736,
+      "text": "\tbpf_for(__x86_copy_position_13eb, 0, __x86_copy_count_13eb >> 3) {"
+    },
+    {
+      "line": 6737,
+      "text": "\t__u64 __x86_copy_position_13eb_bounded = (__u32)__x86_copy_position_13eb << 3;"
+    },
+    {
+      "line": 6738,
+      "text": "#if defined(__bpf__) || defined(__BPF__)"
+    },
+    {
+      "line": 6739,
+      "text": "\tasm volatile(\"%0 &= 4088\" : \"+r\"(__x86_copy_position_13eb_bounded));"
+    },
+    {
+      "line": 6740,
+      "text": "#endif"
+    },
+    {
+      "line": 6741,
+      "text": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RCX, __x86_copy_position_13eb_bounded, X86_WIDTH_32, 0);"
+    },
+    {
+      "line": 6742,
+      "text": "#endif"
+    },
+    {
+      "line": 6743,
+      "text": "\tX86_SIM_L_WRITE_REG_PTR(X86_RSI, (void *)0);"
+    },
+    {
+      "line": 6744,
+      "text": "\t/* 0x13f6: mov    rsi,rcx */"
+    },
+    {
+      "line": 6745,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RSI, X86_RCX, X86_WIDTH_64, 0, 0);"
+    },
+    {
+      "line": 6746,
+      "text": "x86_l_13f9:"
+    },
+    {
+      "line": 6747,
+      "text": "\t/* 0x13f9: mov    rcx,QWORD PTR [rax+rcx*1] */"
+    },
+    {
+      "line": 6748,
+      "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {"
+    },
+    {
+      "line": 6749,
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_RCX, 0), 0ULL);"
+    },
+    {
+      "line": 6750,
+      "text": "\t}"
+    },
+    {
+      "line": 6751,
+      "text": "x86_l_13fd:"
+    },
+    {
+      "line": 6752,
+      "text": "\t/* 0x13fd: mov    QWORD PTR [rdi+rsi*1],rcx */"
+    },
+    {
+      "line": 6753,
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RCX, X86_WIDTH_64, X86_MEM_AUX(X86_RSI, 0), 0ULL);"
+    }
+  ]
+}
