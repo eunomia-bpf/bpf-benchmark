@@ -10,13 +10,18 @@ Earlier capture at 8b30b64c18: leading loop B19608/P0x2d44, 769154 visits, 66 in
 
 Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. Application totals remain with the coordinator census.
 
-State: generation running. Current generation: running. Candidate verdict: pending.
+State: continuation required. Current generation: error. Candidate verdict: pending.
 Comparison: pending; claim: pending; log: pending.
 
 First generation at fee7fc0cbb reached the 6 GiB LLVM frontend memory limit in 65.9 seconds; its error and source identity remain under candidate-attempt1. A subsequent invocation retained that error because the request input digest did not change with the shared-header edit. Generation for 3345efdbf2 uses a fresh output directory and scratch. No process limit was increased.
 
 Services: generate.pid=1104596, loadserver.pid=1101342, pipeline.pid=1105090. Raw outputs: /workspaces/kprog-raw/agenerr143. Pipeline deadline: 2026-12-07T04:45:00Z.
 
-NEXT: Read pipeline.done once. The detached pipeline finishes generation, compares against retained B, claims only a changed B, loads it once, collects, and lands or saves the candidate. If generation ends in error, inspect its retained generation.log and continue only the missing step.
-Blockers: none recorded
-Recorded: 2026-12-07T04:15:41.317930+00:00
+NEXT: Inspect pipeline.error, records.json and relay outputs; finish only the missing generation/comparison/first-load/collection step. Keep reservations and do not repeat a completed load. Task worktree expires within 3 hours of creation.
+Blockers: Traceback (most recent call last):
+  File "/workspaces/kprog-raw/agenerr143/pipeline.py", line 10, in <module>
+    waitfile(R/'generate.done');assert (R/'generate.done').read_text().strip()=='0', 'Generation ended before B; inspect candidate generation.log'
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Generation ended before B; inspect candidate generation.log
+
+Recorded: 2026-12-07T04:16:02.516006+00:00
