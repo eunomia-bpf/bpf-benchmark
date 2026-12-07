@@ -1,0 +1,16 @@
+atetframe324: recorded 65c63892c3 refusal; exact-length byte-comparison candidate generation running.
+
+Production candidate (unlanded): d4f4135cc6 Keep native byte comparisons in one exact-length loop.
+The worktree restores the predecessor chain onto 1037d740b9; production-commits.txt lists its new hashes. Original chain: dca48eeeae, f9a339505f, 8891ee2604, 8fc1b4934a, c47980bce9, f0c639737a, 65c63892c3. No production landing.
+
+The completed first load of B at 65c63892c3 refused after 16,777,217 processed instructions at B63563 / P0x1b44. B changed versus retained atetframe321. Direct frame 424 B, rounded call chain 448 B. Its indexed refusal remains recorded. Earlier refusals: 053a0abc93 at B17039 / P0x19f0 after 16,777,217; 0d8d861ec2 at B22412 / P0x1a30 after 16,777,217; d9c4a1e4dd at B55115 / P0x1b78, jump sequence 65,537 after 3,403,351. The log contains zero resumption records. Its instruction trace contains 120,461 instruction records; the most frequent backward transition is B63679 -> B63524, 779 logged transitions, returning to the P0x1b30 comparison header. B63569..B63573 each appear 779 times. The transition source carries the P0x1b44 source mapping. These are logged trace counts.
+
+The new lowering uses the existing min(native length, source cap + 2) as the loop domain and disables partial unrolling for stable-length byte comparisons. Native reads, exits, register updates and NZCV stay in order. Fifteen focused tests pass, including read traces, final flags, zero/mismatch exits and 64-bit unsigned length boundaries. Production delta: 4 added / 8 removed lowering lines; test delta 7 / 7; two freeze-evidence rows. The predecessor worktree was saved and removed.
+
+Counts before -> after (named cohort): BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tetragon 0/1 -> 0/1; Tracee 0/0 -> 0/0. Candidate pending.
+
+Generation PID 1547989; completion PID 1547990, started 2026-12-07T12:46Z. Expected generation about 12:54Z, dependent verdict about 12:58Z. Raw outputs /workspaces/kprog-raw/atetframe324/. Worktree /var/tmp/kprog-worktrees/kprog-atetframe324 expires before 15:42Z. Transfer address 10.42.1.20, port 47244. Only generation has the 6 GiB limit; the guest has 16 GiB.
+
+Exact next step: after completion exits, read finish-status.json, candidate-bsame.txt, candidate-frame.json, load-results.json, vlog.txt and instruction-evidence.json. The pipeline compares against atetframe323 B using bsame.py's printed word, records frames, claims a changed B once, and loads a reserved key once on Spark1. Same, retained and busy stop without loading; rounded call chain above 512 B stays unloaded. Do not repeat completed claims or loads. On acceptance, land with wt.sh land atetframe324, then commit the completed receipt and counts. On refusal, record its first B/P instruction and processed count, histogram the existing first-load trace, save/drop the candidate, and commit the receipt. Finish only a missing phase after a failure; indexed verdicts stay recorded. Loads use unchanged kprog/verify commit 6f5979a76ee584e25d5208d04cb6db9d696d782e.
+
+Blocker: generation and its dependent first verdict are running. Receipt kprog/results/verify-tasks/atetframe324/README.md.
