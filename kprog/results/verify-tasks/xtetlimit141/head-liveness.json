@@ -1,0 +1,392 @@
+{
+  "rounds": 4,
+  "call_policy": "all registers observed at calls",
+  "heads": [
+    {
+      "P": "0x1cf5",
+      "predecessors": [
+        "0x1e9d",
+        "0x1ea9",
+        "0x1ed5",
+        "0x1ee1",
+        "0x1f0d",
+        "0x2066",
+        "0x208f"
+      ],
+      "dead": [
+        "X86_RAX",
+        "X86_RCX",
+        "X86_RDX",
+        "X86_RSI",
+        "X86_RDI",
+        "X86_R8",
+        "X86_R9",
+        "X86_R10",
+        "X86_R11",
+        "X86_R15"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1cfa",
+      "predecessors": [
+        "0x1cf5",
+        "0x1d9e",
+        "0x1daa",
+        "0x1dd1",
+        "0x1ddd",
+        "0x1e04",
+        "0x1e10",
+        "0x1e37",
+        "0x1e43",
+        "0x1e6a",
+        "0x1e76",
+        "0x1f9e",
+        "0x1fc6",
+        "0x1fee",
+        "0x2016",
+        "0x203e"
+      ],
+      "dead": [
+        "X86_RAX",
+        "X86_RCX",
+        "X86_RDX",
+        "X86_RSI",
+        "X86_RDI",
+        "X86_R8",
+        "X86_R9",
+        "X86_R10",
+        "X86_R11"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1cff",
+      "predecessors": [
+        "0x1cfa"
+      ],
+      "dead": [
+        "X86_RAX",
+        "X86_RCX",
+        "X86_RDX",
+        "X86_RSI",
+        "X86_RDI",
+        "X86_R8",
+        "X86_R10",
+        "X86_R11"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d04",
+      "predecessors": [
+        "0x1cff"
+      ],
+      "dead": [
+        "X86_RAX",
+        "X86_RCX",
+        "X86_RDX",
+        "X86_RSI",
+        "X86_RDI",
+        "X86_R8",
+        "X86_R11"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d08",
+      "predecessors": [
+        "0x1d04"
+      ],
+      "dead": [
+        "X86_RAX",
+        "X86_RCX",
+        "X86_RDX",
+        "X86_RSI",
+        "X86_R8",
+        "X86_R11"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d0d",
+      "predecessors": [
+        "0x1d08"
+      ],
+      "dead": [
+        "X86_RAX",
+        "X86_RCX",
+        "X86_RDX",
+        "X86_RSI",
+        "X86_R11"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d12",
+      "predecessors": [
+        "0x1d0d"
+      ],
+      "dead": [
+        "X86_RAX",
+        "X86_RCX",
+        "X86_RSI",
+        "X86_R11"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d17",
+      "predecessors": [
+        "0x1d12"
+      ],
+      "dead": [
+        "X86_RAX",
+        "X86_RCX",
+        "X86_R11"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d1c",
+      "predecessors": [
+        "0x1d17"
+      ],
+      "dead": [
+        "X86_RAX",
+        "X86_RCX"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d1f",
+      "predecessors": [
+        "0x1d1c",
+        "0x1d71",
+        "0x1d7a",
+        "0x1f6c",
+        "0x1f75",
+        "0x20dd",
+        "0x2125"
+      ],
+      "dead": [
+        "X86_RAX"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d22",
+      "predecessors": [
+        "0x1d1f"
+      ],
+      "dead": [
+        "X86_RAX"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d25",
+      "predecessors": [
+        "0x1d22"
+      ],
+      "dead": [],
+      "partial": {
+        "X86_RAX": "0xff"
+      }
+    },
+    {
+      "P": "0x1d29",
+      "predecessors": [
+        "0x1d25",
+        "0x1f4e"
+      ],
+      "dead": [],
+      "partial": {
+        "X86_RAX": "0xff"
+      }
+    },
+    {
+      "P": "0x1d2c",
+      "predecessors": [
+        "0x1d29",
+        "0x212b",
+        "0x2132"
+      ],
+      "dead": [
+        "X86_RAX"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d30",
+      "predecessors": [
+        "0x1d2c"
+      ],
+      "dead": [],
+      "partial": {
+        "X86_RAX": "0xffffffff"
+      }
+    },
+    {
+      "P": "0x1d34",
+      "predecessors": [
+        "0x1d30"
+      ],
+      "dead": [
+        "X86_RAX"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d38",
+      "predecessors": [
+        "0x1d34"
+      ],
+      "dead": [
+        "X86_RAX"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d3b",
+      "predecessors": [
+        "0x1d38"
+      ],
+      "dead": [
+        "X86_RAX"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x1d41",
+      "predecessors": [
+        "0x16ff",
+        "0x1d3b"
+      ],
+      "dead": [
+        "X86_RAX",
+        "X86_R12"
+      ],
+      "partial": {
+        "X86_RBP": "0xffffffffffffff00"
+      }
+    },
+    {
+      "P": "0x20b8",
+      "predecessors": [
+        "0x1f1e",
+        "0x20b5"
+      ],
+      "dead": [
+        "X86_RCX",
+        "X86_RDX",
+        "X86_RSI",
+        "X86_RDI",
+        "X86_R8",
+        "X86_R9",
+        "X86_R10",
+        "X86_R11"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x20bd",
+      "predecessors": [
+        "0x20b8"
+      ],
+      "dead": [
+        "X86_RCX",
+        "X86_RDX",
+        "X86_RSI",
+        "X86_RDI",
+        "X86_R8",
+        "X86_R10",
+        "X86_R11"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x20c2",
+      "predecessors": [
+        "0x20bd"
+      ],
+      "dead": [
+        "X86_RCX",
+        "X86_RDX",
+        "X86_RSI",
+        "X86_RDI",
+        "X86_R8",
+        "X86_R11"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x20c6",
+      "predecessors": [
+        "0x20c2"
+      ],
+      "dead": [
+        "X86_RCX",
+        "X86_RDX",
+        "X86_RSI",
+        "X86_R8",
+        "X86_R11"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x20cb",
+      "predecessors": [
+        "0x20c6"
+      ],
+      "dead": [
+        "X86_RCX",
+        "X86_RDX",
+        "X86_RSI",
+        "X86_R11"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x20d0",
+      "predecessors": [
+        "0x20cb"
+      ],
+      "dead": [
+        "X86_RCX",
+        "X86_RSI",
+        "X86_R11"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x20d5",
+      "predecessors": [
+        "0x20d0"
+      ],
+      "dead": [
+        "X86_RCX",
+        "X86_R11"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x20da",
+      "predecessors": [
+        "0x20d5"
+      ],
+      "dead": [
+        "X86_RCX"
+      ],
+      "partial": {}
+    },
+    {
+      "P": "0x20dd",
+      "predecessors": [
+        "0x20da"
+      ],
+      "dead": [],
+      "partial": {}
+    }
+  ]
+}
