@@ -1,0 +1,46 @@
+{
+  "mir": "/var/tmp/kprog-tmp/aframe281/capture-fixture/capture/before-prologepilog.mir",
+  "stage": "after register rewriting; before prologepilog",
+  "access_span_method": "conservative first-to-last lexical references; not CFG liveness or allocated offsets",
+  "functions": [
+    {
+      "name": "fixture",
+      "stack": [
+        {
+          "id": 0,
+          "name": "",
+          "type": "default",
+          "offset": 0,
+          "size": 64,
+          "alignment": 8,
+          "stack-id": "default",
+          "callee-saved-register": "",
+          "callee-saved-restored": true,
+          "debug-info-variable": "!28",
+          "debug-info-expression": "!DIExpression()",
+          "debug-info-location": "!35"
+        }
+      ],
+      "fixed_stack": [],
+      "access_spans": {
+        "0": {
+          "first_instruction": 2,
+          "first_block": 0,
+          "first_mir_line": 168,
+          "references": 3,
+          "stores": 1,
+          "loads": 0,
+          "last_instruction": 8,
+          "last_block": 0,
+          "last_mir_line": 175
+        }
+      },
+      "stack_object_bytes": 64,
+      "spill_object_bytes": 0,
+      "instruction_count": 10
+    }
+  ],
+  "native_boundary": "arm64_l_27f8",
+  "generated_source_line": 35606,
+  "boundary_instructions": []
+}
