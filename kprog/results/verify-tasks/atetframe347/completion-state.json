@@ -1,9 +1,8 @@
 {
-  "state": "endpoint candidate committed; generation running",
-  "next": "Read next-completion.done and completion-state.json. The existing pipeline completes generation, frame recording, comparison and the reserved first load; it lands an accepted candidate or saves and drops a refused candidate. Do not issue another claim or load for either B.",
+  "state": "new candidate refused; first verdict indexed; candidate saved and worktree removed",
+  "next": "Read next-instruction-evidence.json and next-decision.json. Continue from the newly measured instruction with native semantics and NZCV kept, and a rounded chain at most 512 B. The new candidate commits are saved under worktrees-saved; issue no repeat load.",
   "jobs": {
-    "generate": "1750126",
     "next-completion": "1753620"
   },
-  "updated": "2026-12-07T16:17:17.270487+00:00"
+  "updated": "2026-12-07T16:26:39.072256+00:00"
 }
