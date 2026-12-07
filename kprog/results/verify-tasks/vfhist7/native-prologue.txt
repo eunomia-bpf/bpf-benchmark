@@ -1,0 +1,17 @@
+
+/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-lhWYB9/generated/request.native.o:	file format elf64-x86-64
+
+Disassembly of section kprobe:
+
+0000000000000200 <generic_kprobe_process_event>:
+     200: 55                           	pushq	%rbp
+     201: 41 57                        	pushq	%r15
+     203: 41 56                        	pushq	%r14
+     205: 41 55                        	pushq	%r13
+     207: 41 54                        	pushq	%r12
+     209: 53                           	pushq	%rbx
+     20a: 48 81 ec 08 01 00 00         	subq	$0x108, %rsp            # imm = 0x108
+     211: 49 89 fd                     	movq	%rdi, %r13
+     214: c7 84 24 e8 00 00 00 00 00 00 00     	movl	$0x0, 0xe8(%rsp)
+     21f: 48 8b 3d 00 00 00 00         	movq	(%rip), %rdi            # 0x226 <generic_kprobe_process_event+0x26>
+     226: 48 8d b4 24 e8 00 00 00      	leaq	0xe8(%rsp), %rsi
