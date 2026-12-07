@@ -1,0 +1,136 @@
+{
+  "request": "post-0s9h2j",
+  "retained_B_commit": "30582e4bc4",
+  "selected_location": "fp-264",
+  "identity_independent_forms": 21,
+  "source_channel": "native RDI value",
+  "native_join": "0x1574",
+  "native_branch_sequence": [
+    "0x1577",
+    "0x157b",
+    "0x1585"
+  ],
+  "reaching_definitions": [
+    {
+      "P": "0x142",
+      "native": "add    rdi,r15",
+      "helper": null,
+      "kind": "full native write"
+    },
+    {
+      "P": "0x4ab",
+      "native": "mov    rdi,rbx",
+      "helper": null,
+      "kind": "full native write"
+    },
+    {
+      "P": "0xa28",
+      "native": "mov    rdi,rbx",
+      "helper": null,
+      "kind": "full native write"
+    },
+    {
+      "P": "0x12c4",
+      "native": "call   2ea9 <filter_file_type+0x92b>",
+      "helper": "bpf_map_lookup_elem",
+      "kind": "helper ABI clobber"
+    },
+    {
+      "P": "0x12e8",
+      "native": "lea    rdi,[r14+0x1]",
+      "helper": null,
+      "kind": "full native write"
+    },
+    {
+      "P": "0x1346",
+      "native": "lea    rdi,[r14+0x2]",
+      "helper": null,
+      "kind": "full native write"
+    },
+    {
+      "P": "0x139e",
+      "native": "call   2f96 <filter_file_type+0xa18>",
+      "helper": "bpf_probe_read_user",
+      "kind": "helper ABI clobber"
+    },
+    {
+      "P": "0x13ac",
+      "native": "call   2fa4 <filter_file_type+0xa26>",
+      "helper": "memset",
+      "kind": "helper ABI clobber"
+    },
+    {
+      "P": "0x13d6",
+      "native": "inc    rdi",
+      "helper": null,
+      "kind": "full native write"
+    },
+    {
+      "P": "0x142d",
+      "native": "add    rdi,0x2",
+      "helper": null,
+      "kind": "full native write"
+    },
+    {
+      "P": "0x1480",
+      "native": "call   3078 <filter_file_type+0xafa>",
+      "helper": "bpf_probe_read_user",
+      "kind": "helper ABI clobber"
+    },
+    {
+      "P": "0x148b",
+      "native": "call   3083 <filter_file_type+0xb05>",
+      "helper": "memset",
+      "kind": "helper ABI clobber"
+    },
+    {
+      "P": "0x1553",
+      "native": "call   3147 <filter_file_type+0xbc9>",
+      "helper": "bpf_map_lookup_elem",
+      "kind": "helper ABI clobber"
+    },
+    {
+      "P": "0x1563",
+      "native": "call   3157 <filter_file_type+0xbd9>",
+      "helper": "bpf_map_lookup_elem",
+      "kind": "helper ABI clobber"
+    }
+  ],
+  "partial_writes_without_full_definition": [],
+  "first_use_analysis": {
+    "register": "X86_RDI",
+    "first_reads": [],
+    "first_full_writes": [
+      {
+        "P": "0x11b",
+        "native": "mov    edi,DWORD PTR [rax+rbp*4]"
+      },
+      {
+        "P": "0x368",
+        "native": "mov    rdi,rbx"
+      },
+      {
+        "P": "0x3f5",
+        "native": "mov    rdi,rbx"
+      },
+      {
+        "P": "0x354",
+        "native": "mov    rdi,rbx"
+      },
+      {
+        "P": "0x406",
+        "native": "call   40b <generic_retkprobe_filter_arg+0x40b>"
+      }
+    ],
+    "visited": 106,
+    "dead": true
+  },
+  "zero_argument_helper_contract": {
+    "P": "0x406",
+    "symbol": "bpf_get_current_pid_tgid",
+    "arguments": 0,
+    "clobbers": "RDI under existing X86_SIM_L_HELPER_REGISTER_CLOBBERS"
+  },
+  "lowering": "At a native join clear incoming RDI only when every path reaches a full native overwrite before a read; preserve unknown call inputs and outer outputs.",
+  "new_checker_loads": "see rdi/load.json"
+}
