@@ -1,0 +1,36 @@
+{
+  "source_commit": "670b84d8647d3a37e79a80c611746eca4cb96818",
+  "verify_commit": "670b84d8647d3a37e79a80c611746eca4cb96818",
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "B": "/workspaces/kprog-raw/agenerr145/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "B_sha256": "787850f93254f2a1ca1ade13ee9b99a300e427943dd0cf29a9118784ffad929b",
+  "verdict": "refused",
+  "processed": 6742500,
+  "first_instruction": 2416,
+  "native_P": "0x5048",
+  "native_instruction": "ret",
+  "native_restore": {
+    "P": "0x5040",
+    "instruction": "ldp x30, x28, [sp, #208]",
+    "logical_stack_slot": 26
+  },
+  "source_line": 66263,
+  "generated_macro": "ARM64_SIM_A64_RET_TO(ARM64_X30, ARM64_SIM_RET_CASES_5048)",
+  "static_frame_bytes": 376,
+  "checker_stack": "344+0",
+  "evidence": [
+    "2409: (57) r1 &= -3841                ; R1=0xb000",
+    "2410: (7b) *(u64 *)(r10 -136) = r1    ; R1=0xb000 R10=fp0 fp-136=0xb000",
+    "2411: (79) r1 = *(u64 *)(r10 -136)    ; R1=0xb000 R10=fp0 fp-136=0xb000",
+    "2412: (57) r1 &= -61441               ; R1=0",
+    "2413: (7b) *(u64 *)(r10 -136) = r1    ; R1=0 R10=fp0 fp-136=0",
+    "2414: (55) if r6 != 0x0 goto pc+1     ; R6=0",
+    "2415: (16) if w7 == 0xa goto pc+1     ; R7=0",
+    "2416: (85) call unknown#-1",
+    "invalid func unknown#-1",
+    "verification time 11237138 usec",
+    "stack depth 344+0"
+  ],
+  "next_change": "Store logical slot 26 tag in its own exact word; preserve all original tag operations",
+  "claim": "reserved by agenerr145; collected first load and indexed refusal without a new claim"
+}
