@@ -1,0 +1,78 @@
+{
+  "baseline_commit": "eaee1da0e60ba6bd0f791c55b6ac730b8cd04168",
+  "proof_source_commit": "74d4e829fd81bfd026c30945771914885771d01a",
+  "module": "kprog/formal/KProgFormal/ClightRefinement/X86ShiftFlagPF.lean",
+  "declarations_before": 30,
+  "declarations_after": 30,
+  "declaration_names_unchanged": true,
+  "changes": [
+    {
+      "declaration": "writer_source",
+      "old_statement": "private theorem writer_source : writer =\n    .Ssequence (.Sset X86_program_profile_bpf._t'207 pointerExpr)\n      (.Sassign targetExpr valueExpr)",
+      "new_statement": "private theorem writer_source : writer =\n    .Ssequence (.Sset X86_program_profile_bpf._t'199 pointerExpr)\n      (.Sassign targetExpr valueExpr)"
+    },
+    {
+      "declaration": "source",
+      "old_statement": "theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 =\n    .Ssequence choice (.Sifthenelse gate writer .Sskip)",
+      "new_statement": "theorem source : X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_94 =\n    .Ssequence choice (.Sifthenelse gate writer .Sskip)"
+    },
+    {
+      "declaration": "select",
+      "old_statement": "theorem select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)\n    (k : CC.Cont) (m : CC.Mem) (code : BitVec 32) (nonzero : code \u2260 0)\n    (count : le.get X86_program_profile_bpf.___x86_sh_count = some (.Vint code))\n    (alu : le.get X86_program_profile_bpf.___x86_sh_alu = some (.Vint (5#32))) :\n    InternalRun ge 10\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 k e le m)\n      (.State function writer k e (selectedTemps le) m)",
+      "new_statement": "theorem select (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)\n    (k : CC.Cont) (m : CC.Mem) (code : BitVec 32) (nonzero : code \u2260 0)\n    (count : le.get X86_program_profile_bpf.___x86_sh_count = some (.Vint code))\n    (alu : le.get X86_program_profile_bpf.___x86_sh_alu = some (.Vint (5#32))) :\n    InternalRun ge 10\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_94 k e le m)\n      (.State function writer k e (selectedTemps le) m)"
+    },
+    {
+      "declaration": "temps",
+      "old_statement": "theorem temps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs) :\n    (afterTemps (selectedTemps le) block offset).get X86_program_profile_bpf._t'71 = some (.Vint (1#32)) \u2227\n    (afterTemps (selectedTemps le) block offset).get X86_program_profile_bpf._t'70 = some (.Vint (1#32)) \u2227\n    (afterTemps (selectedTemps le) block offset).get X86_program_profile_bpf._t'207 = some (.Vptr block offset) \u2227\n    \u2200 id, id \u2260 X86_program_profile_bpf._t'71 \u2192 id \u2260 X86_program_profile_bpf._t'70 \u2192\n      id \u2260 X86_program_profile_bpf._t'207 \u2192\n      (afterTemps (selectedTemps le) block offset).get id = le.get id",
+      "new_statement": "theorem temps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs) :\n    (afterTemps (selectedTemps le) block offset).get X86_program_profile_bpf._t'71 = some (.Vint (1#32)) \u2227\n    (afterTemps (selectedTemps le) block offset).get X86_program_profile_bpf._t'70 = some (.Vint (1#32)) \u2227\n    (afterTemps (selectedTemps le) block offset).get X86_program_profile_bpf._t'199 = some (.Vptr block offset) \u2227\n    \u2200 id, id \u2260 X86_program_profile_bpf._t'71 \u2192 id \u2260 X86_program_profile_bpf._t'70 \u2192\n      id \u2260 X86_program_profile_bpf._t'199 \u2192\n      (afterTemps (selectedTemps le) block offset).get id = le.get id"
+    },
+    {
+      "declaration": "positive_internal",
+      "old_statement": "theorem positive_internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (bindingBlock pfBlock : CC.Block) (offset : CC.Integers.Ptrofs)\n    (value : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (result : le.get X86_program_profile_bpf.___x86_sh_r = some (.Vlong value))\n    (pointer : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr pfBlock offset))\n    (stored : CC.Mem.store .Mint8unsigned m pfBlock (CC.Integers.Ptrofs.unsigned offset)\n      (bit value) = some after)\n    (code : BitVec 32) (nonzero : code \u2260 0)\n    (count : le.get X86_program_profile_bpf.___x86_sh_count = some (.Vint code))\n    (alu : le.get X86_program_profile_bpf.___x86_sh_alu = some (.Vint (5#32))) :\n    InternalRun ge 14\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 k e le m)\n      (.State function .Sskip k e (afterTemps (selectedTemps le) pfBlock offset) after)",
+      "new_statement": "theorem positive_internal (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (bindingBlock pfBlock : CC.Block) (offset : CC.Integers.Ptrofs)\n    (value : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (result : le.get X86_program_profile_bpf.___x86_sh_r = some (.Vlong value))\n    (pointer : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr pfBlock offset))\n    (stored : CC.Mem.store .Mint8unsigned m pfBlock (CC.Integers.Ptrofs.unsigned offset)\n      (bit value) = some after)\n    (code : BitVec 32) (nonzero : code \u2260 0)\n    (count : le.get X86_program_profile_bpf.___x86_sh_count = some (.Vint code))\n    (alu : le.get X86_program_profile_bpf.___x86_sh_alu = some (.Vint (5#32))) :\n    InternalRun ge 14\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_94 k e le m)\n      (.State function .Sskip k e (afterTemps (selectedTemps le) pfBlock offset) after)"
+    },
+    {
+      "declaration": "positive_returns",
+      "old_statement": "theorem positive_returns (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (bindingBlock pfBlock : CC.Block) (offset : CC.Integers.Ptrofs)\n    (value : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (result : le.get X86_program_profile_bpf.___x86_sh_r = some (.Vlong value))\n    (pointer : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr pfBlock offset))\n    (stored : CC.Mem.store .Mint8unsigned m pfBlock (CC.Integers.Ptrofs.unsigned offset)\n      (bit value) = some after)\n    (code : BitVec 32) (nonzero : code \u2260 0)\n    (count : le.get X86_program_profile_bpf.___x86_sh_count = some (.Vint code))\n    (alu : le.get X86_program_profile_bpf.___x86_sh_alu = some (.Vint (5#32))) :\n    CC.Star (CC.Step2 ge)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 k e le m) CC.E0\n      (.State function .Sskip k e (afterTemps (selectedTemps le) pfBlock offset) after)",
+      "new_statement": "theorem positive_returns (ge : CC.CGenv)\n    (bindingsLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings =\n      some X86ShiftLeftCarry.bindingsRecord)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value =\n      some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (m after : CC.Mem) (bindingBlock pfBlock : CC.Block) (offset : CC.Integers.Ptrofs)\n    (value : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (result : le.get X86_program_profile_bpf.___x86_sh_r = some (.Vlong value))\n    (pointer : CC.Mem.load CC.Mptr m bindingBlock 112 = some (.Vptr pfBlock offset))\n    (stored : CC.Mem.store .Mint8unsigned m pfBlock (CC.Integers.Ptrofs.unsigned offset)\n      (bit value) = some after)\n    (code : BitVec 32) (nonzero : code \u2260 0)\n    (count : le.get X86_program_profile_bpf.___x86_sh_count = some (.Vint code))\n    (alu : le.get X86_program_profile_bpf.___x86_sh_alu = some (.Vint (5#32))) :\n    CC.Star (CC.Step2 ge)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_94 k e le m) CC.E0\n      (.State function .Sskip k e (afterTemps (selectedTemps le) pfBlock offset) after)"
+    },
+    {
+      "declaration": "resume_parity",
+      "old_statement": "theorem resume_parity (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) :\n    InternalRun ge 3 (.State function .Sskip (X86ShiftFlagZF.continuation k) e le m)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 k e le m)",
+      "new_statement": "theorem resume_parity (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (m : CC.Mem) :\n    InternalRun ge 3 (.State function .Sskip (X86ShiftFlagZF.continuation k) e le m)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_94 k e le m)"
+    }
+  ],
+  "temporary_exclusions": {
+    "old": [
+      "_t'71",
+      "_t'70",
+      "_t'207"
+    ],
+    "new": [
+      "_t'71",
+      "_t'70",
+      "_t'199"
+    ]
+  },
+  "source_fragment": {
+    "old": "s_x86_sim_inline_arm_ALU_REG_91",
+    "new": "s_x86_sim_inline_arm_ALU_REG_94"
+  },
+  "overflow_frame_exclusions_retained": [
+    "_t'204",
+    "_t'205",
+    "_t'206",
+    "_t'207",
+    "_t'208"
+  ],
+  "source_sha256_before": "4aca43a0b092430d7aa4520ce0df02bd200457dda7921f4b5c9aab0f049b3077",
+  "source_sha256_after": "9149a2f82b8a0d433bbdaec3c09e13db1a1d3fd81d715e9d28d7f2081a47623b",
+  "new_axioms": 0,
+  "new_unfinished_proofs": 0,
+  "proof_commits": [
+    "006421d92302f47d3055e171c0385aa965ab7d94",
+    "74d4e829fd81bfd026c30945771914885771d01a"
+  ],
+  "other_hypotheses_conclusions_and_step_counts_unchanged": true,
+  "alignment_scope": "Current parity source fragment and its pointer temporary; selector temporaries unchanged; overflow exclusions unchanged."
+}
