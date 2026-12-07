@@ -5214,10 +5214,20 @@ class Arm64RangeProvenance:
             if len(insn.operands) > 2:
                 shift = re.fullmatch(r'lsl #([0-9]+)', insn.operands[2])
                 capacity = capacity << int(shift[1]) if shift else 0
+            signed_ops = {'b.lt': '<', 'b.ge': '>=', 'b.le': '<=', 'b.gt': '>'}
+            signed_branch = (
+                self.insns[index + 1]
+                if (index + 1 < len(self.insns) and len(insn.operands) == 2
+                    and self.insns[index + 1].mnemonic in signed_ops
+                    and self.insns[index + 1].addr not in self.incoming
+                    and self.insns[index + 1].addr not in self.branches
+                    and 0 <= self.isa.parse_imm(insn.operands[1]) < (1 << 31))
+                else None
+            )
             recurrent = any(i.mnemonic == 'sub' and len(i.operands) == 3
                             and i.operands[:2] == (insn.operands[0], insn.operands[0])
                             and i.operands[2].startswith('w') for i in self.insns)
-            numeric = recurrent and 0 < capacity <= 65536
+            numeric = recurrent and 0 < capacity <= 65536 and signed_branch is None
             lines.extend([
                 f'	/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */',
                 '	{',
@@ -5262,6 +5272,21 @@ class Arm64RangeProvenance:
                 '			ARM64_SIM_L_UNSUPPORTED_OPCODE());',
                 '	}',
             ])
+            if index + 1 < len(self.insns) and len(insn.operands) == 2:
+                branch = self.insns[index + 1]
+                signed_ops = {'b.lt': '<', 'b.ge': '>=', 'b.le': '<=', 'b.gt': '>'}
+                if (branch.mnemonic in signed_ops
+                        and branch.addr not in self.incoming
+                        and branch.addr not in self.branches):
+                    imm = self.isa.parse_imm(insn.operands[1])
+                    if 0 <= imm < (1 << 31):
+                        target_lbl = self.isa.label(self.isa.branch_target(branch.operands[0]))
+                        op = signed_ops[branch.mnemonic]
+                        lines.extend([
+                            f'{self.isa.label(branch.addr)}:',
+                            f'\tif ((__s32)(__u32)ARM64_SIM_L_READ_REG({enc.dst}) {op} {imm}) goto {target_lbl};',
+                        ])
+                        fused.add(branch.addr)
             return True
         # Express a non-wrapping unsigned affine interval (sub wD, wS, #K;
         # cmn wD, #M; b.lo/b.cc target) directly on the source W register while
@@ -5301,6 +5326,31 @@ class Arm64RangeProvenance:
                         '	}',
                     ])
                     fused.update((cmn.addr, branch.addr))
+                    return True
+        # Express a 32-bit signed immediate compare-and-branch (cmp wS, #imm;
+        # b.lt/b.ge/b.le/b.gt target) directly on (__s32)wS so the verifier
+        # retains signed 32-bit bounds while cmp executes verbatim for NZCV.
+        if (insn.mnemonic == 'cmp' and len(insn.operands) == 2
+                and insn.operands[0].startswith('w')
+                and insn.operands[1].startswith('#')
+                and index + 1 < len(self.insns)):
+            branch = self.insns[index + 1]
+            signed_ops = {'b.lt': '<', 'b.ge': '>=', 'b.le': '<=', 'b.gt': '>'}
+            if (branch.mnemonic in signed_ops
+                    and branch.addr not in self.incoming
+                    and branch.addr not in self.branches):
+                imm = self.isa.parse_imm(insn.operands[1])
+                if 0 <= imm < (1 << 31):
+                    src_reg = self.isa.reg_const(insn.operands[0])
+                    target_lbl = self.isa.label(self.isa.branch_target(branch.operands[0]))
+                    op = signed_ops[branch.mnemonic]
+                    self.isa.calls.append_insn(lines, insn, self.all_addrs, self.next_by_addr.get(insn.addr),
+                        self.targets_by_addr.get(insn.addr), self.rodata_idents, self.reloc_idents)
+                    lines.extend([
+                        f'{self.isa.label(branch.addr)}:',
+                        f'\tif ((__s32)(__u32)ARM64_SIM_L_READ_REG({src_reg}) {op} {imm}) goto {target_lbl};',
+                    ])
+                    fused.add(branch.addr)
                     return True
         # SUBS writes the same NZCV as CMP and also retains the difference.
         # Expose the carry test on its captured operands before writeback,
