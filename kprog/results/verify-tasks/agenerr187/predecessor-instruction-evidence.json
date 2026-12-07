@@ -1,0 +1,36 @@
+{
+  "source_commit": "195408164f2340b77fa40740aaf9a236944ee819",
+  "verify_commit": "195408164f2340b77fa40740aaf9a236944ee819",
+  "pipeline": {
+    "state": "complete",
+    "time": 1796670170.642169,
+    "accepted": false,
+    "worktree_returncode": 0
+  },
+  "frames": {
+    "section_frame_bytes": {
+      ".text": 0,
+      "kprobe/trusted": 424
+    },
+    "rounded_chain_bytes": 448,
+    "method": "Conservative sum of rounded executable-section frames"
+  },
+  "vlog": "/workspaces/kprog-raw/agenerr186/results/agenerr186-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz\trefused\tB51637\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=392+0\n",
+  "first_refusal": {
+    "B": 51637,
+    "section": "kprobe/trusted",
+    "line": 62599,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "P": "/* 0x48d8: ldr x8, [x13] */",
+    "native_label": "arm64_l_48d8",
+    "context": [
+      "arm64_l_48d8:",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X13",
+      "\t/* 0x48d8: ldr x8, [x13] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "\tgoto arm64_l_48dc;",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE"
+    ]
+  }
+}
