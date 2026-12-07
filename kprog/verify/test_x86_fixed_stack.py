@@ -30,6 +30,14 @@ class FixedStack(unittest.TestCase):
    self.assertEqual(render([state(-264)],mem,dst),(False,''))
  def test_allocated_cell_selection(self):
   self.assertIn('X86_SIM_L_SV_TAG_GET(1)',render([state(-264)])[1])
+ def test_undeclared_sv_cell_omits_sv_ptr(self):
+  i=G.NativeInsn(0x74da,'mov r13,[rsp+8]','mov',('r13','QWORD PTR [rsp+0x8]'))
+  lines=[]
+  ok=append_x86_fixed_stack_load(lines,i,[state(-264)],isa=G,stack_bytes=264,stack_value_words={0,2})
+  text='\n'.join(lines)
+  self.assertTrue(ok)
+  self.assertNotIn('X86_SIM_L_SV_PTR(1)',text)
+  self.assertNotIn('X86_SIM_L_SV_TAG_GET(1)',text)
   for sp,operand in [(-248,'QWORD PTR [rsp-8]'),(-263,'QWORD PTR [rsp+8]')]:
    ok,text=render([state(sp)],operand)
    self.assertTrue(ok)

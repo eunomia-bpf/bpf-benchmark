@@ -434,7 +434,7 @@ def x86_dead_reload_upper_bits(insns, *, isa):
 
 
 def append_x86_fixed_stack_load(lines, insn, states, *, isa, stack_bytes,
-                                scalar_low_word=False):
+                                scalar_low_word=False, stack_value_words=None):
     """Use an agreed native RSP coordinate; retain the cell value and tag."""
     if (insn.mnemonic != 'mov' or len(insn.operands) != 2 or
             insn.reloc_symbol or not states or not isa.is_mem(insn.operands[1])):
@@ -462,22 +462,29 @@ def append_x86_fixed_stack_load(lines, insn, states, *, isa, stack_bytes,
     allocated = disp >= 0 and offset % 8 == 0 and stack_bytes % 8 == 0
     saved_read = [
         f'\t\tstruct x86_sim_stack_value __x86_fixed_saved = X86_SIM_L_STACK_VALUES_READ(X86_SIM_L_STACK_INDEX({offset}), X86_WIDTH_64);']
+    sv_declared = False
     if allocated:
         cell = (offset + stack_bytes) // 8
-        # Tag bits are simulator bookkeeping. No store separates these reads;
-        # sample the one cell once and retain the original full-width filter.
-        saved_read = [
-            '\t\tstruct x86_sim_stack_value __x86_fixed_saved = {0};',
-            f'\t\t__u8 __x86_fixed_tag = X86_SIM_L_SV_TAG_GET({cell});',
-            '\t\tif ((__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) || __x86_fixed_tag == X86_SIM_TAG_RODATA) {',
-            '\t\t\t__x86_fixed_saved.tag = __x86_fixed_tag;',
-            f'\t\t\t__x86_fixed_saved.pointer = X86_SIM_L_SV_PTR({cell});',
-            '\t\t}']
+        sv_declared = stack_value_words is None or cell in stack_value_words
+        if sv_declared:
+            # Tag bits are simulator bookkeeping. No store separates these reads;
+            # sample the one cell once and retain the original full-width filter.
+            saved_read = [
+                '\t\tstruct x86_sim_stack_value __x86_fixed_saved = {0};',
+                f'\t\t__u8 __x86_fixed_tag = X86_SIM_L_SV_TAG_GET({cell});',
+                '\t\tif ((__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) || __x86_fixed_tag == X86_SIM_TAG_RODATA) {',
+                '\t\t\t__x86_fixed_saved.tag = __x86_fixed_tag;',
+                f'\t\t\t__x86_fixed_saved.pointer = X86_SIM_L_SV_PTR({cell});',
+                '\t\t}']
+        else:
+            # Cell is omitted from X86_SIM_STACK_VALUE_WORDS (no saved pointer/narrow
+            # tag can inhabit it), so X86_SIM_L_STACK_VALUES_READ yields {0}.
+            saved_read = ['\t\tstruct x86_sim_stack_value __x86_fixed_saved = {0};']
     # Exact reaching full-width native stores can prove a pointer cell.
     # Select its existing saved-pointer arm without introducing a scalar join.
     cell_tags = [dict(getattr(state, 'cell_tags', ())).get(offset) for state in states]
     pointer_tags = {2: 1, 4: 2, 8: 3, 16: 4, 32: 5, 64: 6}
-    if allocated and cell_tags[0] in pointer_tags and all(tag == cell_tags[0] for tag in cell_tags):
+    if sv_declared and cell_tags[0] in pointer_tags and all(tag == cell_tags[0] for tag in cell_tags):
         tag = pointer_tags[cell_tags[0]]
         lines.extend([f'x86_l_{insn.addr:x}:',
             f'\t/* 0x{insn.addr:x}: {isa.c_comment(insn.raw)} */',

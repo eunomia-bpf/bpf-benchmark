@@ -1962,7 +1962,8 @@ def render_program(name: str, insns: list[NativeInsn],
             lines.extend([f'\t/* 0x{insn.addr:x}: {c_comment(insn.raw)} */', scalar_load])
         elif append_x86_fixed_stack_load(fixed_stack, insn, context_states.get(insn.addr, []),
                 isa=sys.modules[__name__], stack_bytes=stack_bytes,
-                scalar_low_word=insn.addr in scalar_low_word):
+                scalar_low_word=insn.addr in scalar_low_word,
+                stack_value_words=stack_value_words):
             # The native label and any existing capture precede this operation.
             lines.extend(fixed_stack[1:])
         else:
