@@ -1313,6 +1313,20 @@ def render_x86_subroutine(symbol: str, insns: list[NativeInsn],
     return "\n".join(lines)
 
 
+def singleton_register_tags(states, regs):
+    """Return tags proved equal on every incoming native context."""
+    if not states:
+        return []
+    result = []
+    for n, reg in enumerate(regs):
+        if reg == 'X86_XMM0':
+            continue
+        tags = states[0].tags[n]
+        if tags and tags & (tags - 1) == 0 and all(s.tags[n] == tags for s in states):
+            result.append((reg, tags.bit_length() - 1))
+    return result
+
+
 def render_program(name: str, insns: list[NativeInsn],
                    subfunctions: dict[str, list[NativeInsn]] | None = None,
                    kind: str = "xdp",
@@ -1595,6 +1609,11 @@ def render_program(name: str, insns: list[NativeInsn],
         label = f"x86_l_{insn.addr:x}"
         if insn.addr not in captures or 'capture' not in captures[insn.addr]:
             lines.append(f"{label}:")
+        # These stores are identities on every incoming path. Keep each
+        # constant at the instruction entry so all handler tag reads can use
+        # it, including address reads, without altering later tag writes.
+        for reg, tag in singleton_register_tags(context_states.get(insn.addr, []), regs):
+            lines.append(f"\tX86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL({reg}), {tag}U);")
         if insn.addr in caps:
             append_x86_unsigned_cap(lines, insn, caps[insn.addr], isa=sys.modules[__name__],
                                     rodata_idents=rodata_idents)
@@ -1604,25 +1623,6 @@ def render_program(name: str, insns: list[NativeInsn],
             continue
         if insn.addr in countdown_branches:
             lines.append(countdown_branches[insn.addr])
-            continue
-        # Rematerialize the incoming tag only when every native call context
-        # proves the same map-value tag. Keep the existing handler's value,
-        # flag and stack effects; mixed tag sets use the ordinary entry.
-        known_register = None
-        operands = insn.operands
-        if not insn.reloc_symbol and len(operands) == 2:
-            dst = reg_info(operands[0])
-            src = reg_info(operands[1])
-            if dst and dst[1:] == (64, 0) and dst[0] != 'X86_RSP':
-                if insn.mnemonic == 'mov' and src and src[1:] == (64, 0) and src[0] != 'X86_RSP':
-                    known_register, entry = src[0], 'mov'
-                elif insn.mnemonic in {'add', 'sub'} and is_int(operands[1]):
-                    known_register, entry = dst[0], 'alu_imm'
-        states = context_states.get(insn.addr, [])
-        if known_register and states and all(s.tags[regs.index(known_register)] == (1 << 6) for s in states):
-            encoded = encode(insn, rodata_idents)
-            lines.extend([f"\t/* 0x{insn.addr:x}: {c_comment(insn.raw)}; singleton incoming map-value tag */",
-                f"\tx86_sim_inline_known_tag_{entry}(&__x86_inline_bindings, {encoded.dst}, {encoded.src}, {encoded.flags}, {encoded.aux}, {encoded.imm}, {known_register}, X86_SIM_TAG_MAP_VALUE);"])
             continue
         calls.append_branch_or_ret(lines, insn, addrs,
                              next_addr=next_addrs.get(insn.addr),

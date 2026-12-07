@@ -523,29 +523,6 @@ X86_SIM_L_FAMILIES(X86_SIM_INLINE_FAMILY)
     { X86_SIM_L_EXEC_DISPATCH(X86_SIM_INLINE_CALL_ARM, __x86_bind, \
                              OPCODE, dst, src, flags, aux, imm); }
 
-/* A singleton incoming source tag is an argument to the same handler.
- * Only MOV64 and ADD/SUB64-immediate use this entry: they read the incoming
- * register tag before writing its result. */
-#pragma push_macro("X86_SIM_L_REG_TAG_INTO")
-#undef X86_SIM_L_REG_TAG_INTO
-#define X86_SIM_L_REG_TAG_INTO(OUTPUT, REG) \
-    do { const __u64 __x86_known_read_reg = (REG); \
-         (OUTPUT) = __x86_known_read_reg == known_reg ? known_tag : \
-             __x86_known_read_reg < KPROG_X86_GPR_COUNT ? \
-             X86_SIM_L_REG_TAG_GET(KPROG_X86_GPR_CELL(__x86_known_read_reg)) : X86_SIM_TAG_SCALAR; \
-    } while (0)
-static __always_inline __attribute__((nodebug)) void
-x86_sim_inline_known_tag_mov(const struct x86_sim_inline_bindings *__x86_bind,
-    __u8 dst, __u8 src, __u8 flags, __u32 aux, __u64 imm,
-    __u8 known_reg, __u8 known_tag)
-{ X86_SIM_L_EXEC_MOV_REG_AUX(dst, src, flags, aux); }
-static __always_inline __attribute__((nodebug)) void
-x86_sim_inline_known_tag_alu_imm(const struct x86_sim_inline_bindings *__x86_bind,
-    __u8 dst, __u8 src, __u8 flags, __u32 aux, __u64 imm,
-    __u8 known_reg, __u8 known_tag)
-{ X86_SIM_L_EXEC_ALU_IMM(dst, flags, aux, imm); }
-#pragma pop_macro("X86_SIM_L_REG_TAG_INTO")
-
 static __always_inline __attribute__((nodebug)) void
 x86_sim_inline_execute(const struct x86_sim_inline_bindings *__x86_bind,
     __u8 op, __u8 dst, __u8 src, __u8 flags, __u32 aux, __u64 imm)
