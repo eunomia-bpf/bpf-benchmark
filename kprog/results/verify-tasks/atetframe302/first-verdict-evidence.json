@@ -1,0 +1,24 @@
+{
+  "source_commit": "4a96fb14c5f3dcf14a8592031a52cd507b42d255",
+  "verdict": "refused",
+  "loads": 1,
+  "B": 54697,
+  "processed": 2942453,
+  "frame": 416,
+  "reason": "sequence of 65537 jumps",
+  "location": {
+    "B": 54693,
+    "line": 20603,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X0, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "P": "0x1b3c",
+    "source_line_matches": true
+  },
+  "nearest_native": {
+    "B": 54693,
+    "line": 20603,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X12, ARM64_X0, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "P": "0x1b3c",
+    "source_line_matches": true
+  },
+  "verify_commit": "f55068655d978551b0ed876817f976d2fa2e3992"
+}
