@@ -1,0 +1,284 @@
+{
+  "baseline_commit": "3cfbabe7bc24c0f8d24bbe75dd0c5cbc05ca7447",
+  "changes": [
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "word_run",
+      "before": "theorem word_run (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)\n    (binding block : CC.Block) (offset : BitVec 64) (word : BitVec 64) (n : Fin 7)\n    (bindings : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)\n    (values : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding (0#64)))\n    (observedCells : le.get X86_program_profile_bpf.___x86_sv_cells = some (.Vlong (CC.Integers.Int64.repr n.val)))\n    (header : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr block offset))\n    (wordRead : CC.Mem.load .Mint64 memory block (CC.Integers.Ptrofs.unsigned offset) = some (.Vlong word))\n    (writable : CC.Mem.validAccess memory .Mint64 block (CC.Integers.Ptrofs.unsigned offset) .Writable = true) :\n    \u2203 after finalTemps, CC.Star (CC.Step2 ge) (.State function wordPrefix k e le memory) CC.E0\n      (.State function .Sskip k e finalTemps after) \u2227\n    after.access = memory.access \u2227 after.nextblock = memory.nextblock \u2227\n    (\u2200 chunk other loc, other \u2260 block \u2192 CC.Mem.load chunk after other loc = CC.Mem.load chunk memory other loc) \u2227\n    finalTemps.get X86_program_profile_bpf.___x86_bind = le.get X86_program_profile_bpf.___x86_bind \u2227\n    finalTemps.get X86_program_profile_bpf.___x86_sv_sp = le.get X86_program_profile_bpf.___x86_sv_sp",
+      "after": "theorem word_run (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)\n    (binding block : CC.Block) (offset : BitVec 64) (word : BitVec 64) (n : Fin 7)\n    (bindings : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)\n    (values : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding (0#64)))\n    (observedCells : le.get X86_program_profile_bpf.___x86_sv_cells = some (.Vlong (CC.Integers.Int64.repr n.val)))\n    (header : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr block offset))\n    (wordRead : CC.Mem.load .Mint64 memory block (CC.Integers.Ptrofs.unsigned offset) = some (.Vlong word))\n    (writable : CC.Mem.validAccess memory .Mint64 block (CC.Integers.Ptrofs.unsigned offset) .Writable = true) :\n    \u2203 after finalTemps, CC.Star (CC.Step2 ge) (.State function wordPrefix k e le memory) CC.E0\n      (.State function .Sskip k e finalTemps after) \u2227\n    after.access = memory.access \u2227 after.nextblock = memory.nextblock \u2227\n    (\u2200 chunk other loc, other \u2260 block \u2192 CC.Mem.load chunk after other loc = CC.Mem.load chunk memory other loc) \u2227\n    finalTemps.get X86_program_profile_bpf.___x86_bind = le.get X86_program_profile_bpf.___x86_bind \u2227\n    finalTemps.get X86_program_profile_bpf.___x86_sv_sp = le.get X86_program_profile_bpf.___x86_sv_sp \u2227\n    (\u2203 value : BitVec 64, CC.Mem.load .Mint64 after block (CC.Integers.Ptrofs.unsigned offset) = some (.Vlong value))"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "primitives",
+      "before": "private def primitives : CC.Stmt \u2192 List CC.Stmt\n  | .Ssequence first rest => primitives first ++ primitives rest\n  | .Sloop body _ => primitives body\n  | .Sbreak => []\n  | other => [other]\nprivate def commands (slot : Fin 6) : List CC.Stmt",
+      "after": "private def primitives : CC.Stmt \u2192 List CC.Stmt\n  | .Ssequence first rest => primitives first ++ primitives rest\n  | .Sloop body _ => primitives body\n  | .Sbreak => []\n  | other => [other]\ndef commands (slot : Fin 6) : List CC.Stmt"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "commands",
+      "before": "private def commands (slot : Fin 6) : List CC.Stmt",
+      "after": "def commands (slot : Fin 6) : List CC.Stmt"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "eight",
+      "before": "private theorem eight (slot : Fin 6) : (commands slot).length = 8",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "command",
+      "before": "private def command (slot : Fin 6) (i : Fin 8) : CC.Stmt",
+      "after": "private def command (slot : Fin 6) (i : Fin 2) : CC.Stmt"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "setIdent",
+      "before": "private def setIdent : CC.Stmt \u2192 Option CC.Ident\n  | .Sset id _ => some id\n  | .Sbuiltin (some id) _ _ _ => some id\n  | _ => none\nprivate def ident (slot : Fin 6) (index : Fin 8)\n    (present : (setIdent (command slot index)).isSome) : CC.Ident",
+      "after": "private def setIdent : CC.Stmt \u2192 Option CC.Ident\n  | .Sset id _ => some id\n  | .Sbuiltin (some id) _ _ _ => some id\n  | _ => none\nprivate def ident (slot : Fin 6) (index : Fin 2)\n    (present : (setIdent (command slot index)).isSome) : CC.Ident"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "ident",
+      "before": "private def ident (slot : Fin 6) (index : Fin 8)\n    (present : (setIdent (command slot index)).isSome) : CC.Ident",
+      "after": "private def ident (slot : Fin 6) (index : Fin 2)\n    (present : (setIdent (command slot index)).isSome) : CC.Ident"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "readIdent",
+      "before": "def readIdent (slot : Fin 6) : CC.Ident",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "wordIdent",
+      "before": "def wordIdent (slot : Fin 6) : CC.Ident",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "valueIdent",
+      "before": "def valueIdent (slot : Fin 6) : CC.Ident",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "writeIdent",
+      "before": "def writeIdent (slot : Fin 6) : CC.Ident",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "load",
+      "before": "def load (slot : Fin 6) : CC.Stmt",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "store",
+      "before": "def store (slot : Fin 6) : CC.Stmt",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "wordTy",
+      "before": "private def wordTy : CC.Ty",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "wordPointer",
+      "before": "private def wordPointer (slot : Fin 6) (id : CC.Ident) : CC.Expr",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "source",
+      "before": "theorem source (slot : Fin 6) : X86CallFrameStages.clear slot =\n    .Sloop (.Ssequence\n      (.Sloop (.Ssequence (.Ssequence (command slot 0) (command slot 1))\n        (.Ssequence (command slot 2) (.Ssequence (command slot 3)\n          (.Ssequence (command slot 4) (command slot 5))))) .Sbreak)\n      (.Ssequence (command slot 6) (command slot 7))) .Sbreak",
+      "after": "theorem source (slot : Fin 6) : X86CallFrameStages.clear slot =\n    .Ssequence (readPointer slot) (clearPointer slot)"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "load_source",
+      "before": "theorem load_source (slot : Fin 6) : load slot =\n    .Sset (wordIdent slot) (.Ederef (wordPointer slot (readIdent slot)) CC.tulong)",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "store_source",
+      "before": "theorem store_source (slot : Fin 6) : store slot =\n    .Sassign (.Ederef (wordPointer slot (writeIdent slot)) CC.tulong)\n      (.Etempvar (valueIdent slot) CC.tulong)",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "word_pointer",
+      "before": "private theorem word_pointer (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (m : CC.Mem)\n    (slot : Fin 6) (id : CC.Ident) (block : CC.Block) (offset : CC.Integers.Ptrofs)\n    (ptr : le.get id = some (.Vptr block offset)) :\n    CC.doEvalExpr ge e le m (wordPointer slot id) = some (.Vptr block offset)",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "load_step",
+      "before": "theorem load_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)\n    (m : CC.Mem) (k : CC.Cont) (slot : Fin 6) (block : CC.Block) (offset : CC.Integers.Ptrofs)\n    (word : BitVec 64) (ptr : le.get (readIdent slot) = some (.Vptr block offset))\n    (read : CC.Mem.load .Mint64 m block (CC.Integers.Ptrofs.unsigned offset) = some (.Vlong word)) :\n    CC.Step2 ge (.State function (load slot) k e le m) CC.E0\n      (.State function .Sskip k e (le.set (wordIdent slot) (.Vlong word)) m)",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "store_step",
+      "before": "theorem store_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)\n    (before after : CC.Mem) (k : CC.Cont) (slot : Fin 6) (block : CC.Block) (offset : CC.Integers.Ptrofs)\n    (word : BitVec 64) (ptr : le.get (writeIdent slot) = some (.Vptr block offset))\n    (value : le.get (valueIdent slot) = some (.Vlong word))\n    (written : CC.Mem.store .Mint64 before block (CC.Integers.Ptrofs.unsigned offset) (.Vlong word) = some after) :\n    CC.Step2 ge (.State function (store slot) k e le before) CC.E0\n      (.State function .Sskip k e le after)",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "maskWord",
+      "before": "def maskWord (slot : Fin 6) : CC.Stmt",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "insertZero",
+      "before": "def insertZero (slot : Fin 6) : CC.Stmt",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "shiftExpr",
+      "before": "private def shiftExpr (slot : Fin 6) : CC.Expr",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "numeric_source",
+      "before": "private theorem numeric_source (slot : Fin 6) :\n    maskWord slot = .Sset (valueIdent slot)\n      (.Ebinop .Oand (.Etempvar (valueIdent slot) CC.tulong)\n        (.Eunop .Onotint (.Ebinop .Oshl (.Econst_long (CC.Integers.Int64.repr 15) CC.tulong)\n          (shiftExpr slot) CC.tulong) CC.tulong) CC.tulong) \u2227\n    insertZero slot = .Sset (valueIdent slot)\n      (.Ebinop .Oor (.Etempvar (valueIdent slot) CC.tulong)\n        (.Ebinop .Oshl (.Ecast\n          (.Ebinop .Oand (.Econst_int 0 CC.tuint)\n            (.Econst_int (CC.Integers.Int.repr 15) CC.tuint) CC.tuint) CC.tulong)\n          (shiftExpr slot) CC.tulong) CC.tulong)",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "maskWord_step",
+      "before": "theorem maskWord_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)\n    (memory : CC.Mem) (k : CC.Cont) (slot : Fin 6) (word : BitVec 64)\n    (read : le.get (valueIdent slot) = some (.Vlong word)) :\n    InternalRun ge 1 (.State function (maskWord slot) k e le memory)\n      (.State function .Sskip k e (le.set (valueIdent slot) (.Vlong (clearedWord slot word))) memory)",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "insertZero_step",
+      "before": "theorem insertZero_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)\n    (memory : CC.Mem) (k : CC.Cont) (slot : Fin 6) (word : BitVec 64)\n    (read : le.get (valueIdent slot) = some (.Vlong word)) :\n    InternalRun ge 1 (.State function (insertZero slot) k e le memory)\n      (.State function .Sskip k e (le.set (valueIdent slot) (.Vlong word)) memory)",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "readWordPointer",
+      "before": "def readWordPointer (slot : Fin 6) : CC.Stmt",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "writeWordPointer",
+      "before": "def writeWordPointer (slot : Fin 6) : CC.Stmt",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "tagwordExpr",
+      "before": "private def tagwordExpr : CC.Expr",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "pointer_source",
+      "before": "private theorem pointer_source (slot : Fin 6) :\n    readWordPointer slot = .Sset (readIdent slot) tagwordExpr \u2227\n    writeWordPointer slot = .Sset (writeIdent slot) tagwordExpr \u2227\n    readPointer slot = .Sset (pointerIdent slot) (pointerExpr slot)",
+      "after": "private theorem pointer_source (slot : Fin 6) :\n    readPointer slot = .Sset (pointerIdent slot) (pointerExpr slot)"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "tagword_eval",
+      "before": "private theorem tagword_eval (ge : CC.CGenv) (e : CC.Env) (le : CC.TempEnv) (memory : CC.Mem)\n    (binding block : CC.Block) (offset : CC.Integers.Ptrofs)\n    (bindings : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)\n    (values : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))\n    (read : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr block offset)) :\n    CC.doEvalExpr ge e le memory tagwordExpr = some (.Vptr block offset)",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "readWordPointer_step",
+      "before": "theorem readWordPointer_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)\n    (memory : CC.Mem) (k : CC.Cont) (slot : Fin 6) (binding block : CC.Block) (offset : CC.Integers.Ptrofs)\n    (bindings : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)\n    (values : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))\n    (read : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr block offset)) :\n    InternalRun ge 1 (.State function (readWordPointer slot) k e le memory)\n      (.State function .Sskip k e (le.set (readIdent slot) (.Vptr block offset)) memory)",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "writeWordPointer_step",
+      "before": "theorem writeWordPointer_step (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)\n    (memory : CC.Mem) (k : CC.Cont) (slot : Fin 6) (binding block : CC.Block) (offset : CC.Integers.Ptrofs)\n    (bindings : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)\n    (values : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))\n    (read : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr block offset)) :\n    InternalRun ge 1 (.State function (writeWordPointer slot) k e le memory)\n      (.State function .Sskip k e (le.set (writeIdent slot) (.Vptr block offset)) memory)",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "wordTemps",
+      "before": "def wordTemps (le : CC.TempEnv) (slot : Fin 6) (block : CC.Block)\n    (offset : CC.Integers.Ptrofs) (word : BitVec 64) : CC.TempEnv",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "temps",
+      "before": "def temps (le : CC.TempEnv) (slot : Fin 6) (tagBlock pointerBlock : CC.Block)\n    (tagOffset pointerOffset : CC.Integers.Ptrofs) (word : BitVec 64) : CC.TempEnv",
+      "after": "def temps (le : CC.TempEnv) (slot : Fin 6) (block : CC.Block)\n    (offset : CC.Integers.Ptrofs) : CC.TempEnv"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "safe_names",
+      "before": "private theorem safe_names : \u2200 slot : Fin 6,\n    X86_program_profile_bpf.___x86_bind \u2260 readIdent slot \u2227\n    X86_program_profile_bpf.___x86_bind \u2260 wordIdent slot \u2227\n    X86_program_profile_bpf.___x86_bind \u2260 valueIdent slot \u2227\n    X86_program_profile_bpf.___x86_bind \u2260 writeIdent slot \u2227\n    X86_program_profile_bpf.___x86_bind \u2260 pointerIdent slot \u2227\n    valueIdent slot \u2260 writeIdent slot \u2227\n    X86_program_profile_bpf.___x86_sv_sp \u2260 readIdent slot \u2227\n    X86_program_profile_bpf.___x86_sv_sp \u2260 wordIdent slot \u2227\n    X86_program_profile_bpf.___x86_sv_sp \u2260 valueIdent slot \u2227\n    X86_program_profile_bpf.___x86_sv_sp \u2260 writeIdent slot \u2227\n    X86_program_profile_bpf.___x86_sv_sp \u2260 pointerIdent slot",
+      "after": "private theorem safe_names : \u2200 slot : Fin 6,\n    X86_program_profile_bpf.___x86_bind \u2260 pointerIdent slot \u2227\n    X86_program_profile_bpf.___x86_sv_sp \u2260 pointerIdent slot"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "stable_temps",
+      "before": "theorem stable_temps (le : CC.TempEnv) (slot : Fin 6) (tagBlock pointerBlock : CC.Block)\n    (tagOffset pointerOffset : CC.Integers.Ptrofs) (word : BitVec 64) :\n    (temps le slot tagBlock pointerBlock tagOffset pointerOffset word).get X86_program_profile_bpf.___x86_bind =\n      le.get X86_program_profile_bpf.___x86_bind \u2227\n    (temps le slot tagBlock pointerBlock tagOffset pointerOffset word).get X86_program_profile_bpf.___x86_sv_sp =\n      le.get X86_program_profile_bpf.___x86_sv_sp",
+      "after": "theorem stable_temps (le : CC.TempEnv) (slot : Fin 6) (block : CC.Block)\n    (offset : CC.Integers.Ptrofs) :\n    (temps le slot block offset).get X86_program_profile_bpf.___x86_bind =\n      le.get X86_program_profile_bpf.___x86_bind \u2227\n    (temps le slot block offset).get X86_program_profile_bpf.___x86_sv_sp =\n      le.get X86_program_profile_bpf.___x86_sv_sp"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "loop_run",
+      "before": "private theorem loop_run {ge : CC.CGenv} {function : CC.Function} {e : CC.Env}\n    {body : CC.Stmt} {le last : CC.TempEnv} {before after : CC.Mem}\n    (run : Runs ge function e body le before last after) :\n    Runs ge function e (.Sloop body .Sbreak) le before last after",
+      "after": null
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "execute_stores",
+      "before": "theorem execute_stores (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)\n    (before middle after : CC.Mem) (k : CC.Cont) (slot : Fin 6)\n    (binding tagBlock pointerBlock : CC.Block) (tagOffset pointerOffset : CC.Integers.Ptrofs)\n    (word : BitVec 64)\n    (bindings : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)\n    (values : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))\n    (tagRead : CC.Mem.load CC.Mptr before binding 64 = some (.Vptr tagBlock tagOffset))\n    (pointerRead : CC.Mem.load CC.Mptr before binding (CC.Integers.Ptrofs.unsigned (X86CallFrameClearWord.pointerOffset slot)) =\n      some (.Vptr pointerBlock pointerOffset))\n    (wordRead : CC.Mem.load .Mint64 before tagBlock (CC.Integers.Ptrofs.unsigned tagOffset) = some (.Vlong word))\n    (notHeader : tagBlock \u2260 binding)\n    (tagNonvolatile : ge.genv_genv.toSenv.block_is_volatile tagBlock = false)\n    (pointerNonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false)\n    (tagStored : CC.Mem.store .Mint64 before tagBlock (CC.Integers.Ptrofs.unsigned tagOffset)\n      (.Vlong (clearedWord slot word)) = some middle)\n    (pointerStored : CC.Mem.store .Mint64 middle pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset)\n      (.Vlong (0#64)) = some after) :\n    CC.Star (CC.Step2 ge) (.State function (X86CallFrameStages.clear slot) k e le before) CC.E0\n      (.State function .Sskip k e (temps le slot tagBlock pointerBlock tagOffset pointerOffset word) after)",
+      "after": "theorem execute_stores (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)\n    (before after : CC.Mem) (k : CC.Cont) (slot : Fin 6)\n    (binding pointerBlock : CC.Block) (pointerOffset : CC.Integers.Ptrofs)\n    (bindings : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)\n    (values : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))\n    (pointerRead : CC.Mem.load CC.Mptr before binding (CC.Integers.Ptrofs.unsigned (X86CallFrameClearWord.pointerOffset slot)) =\n      some (.Vptr pointerBlock pointerOffset))\n    (pointerNonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false)\n    (pointerStored : CC.Mem.store .Mint64 before pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset)\n      (.Vlong (0#64)) = some after) :\n    CC.Star (CC.Step2 ge) (.State function (X86CallFrameStages.clear slot) k e le before) CC.E0\n      (.State function .Sskip k e (temps le slot pointerBlock pointerOffset) after)"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClearWord.lean",
+      "name": "two",
+      "before": null,
+      "after": "theorem two (slot : Fin 6) : (commands slot).length = 2"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClear.lean",
+      "name": "execute",
+      "before": "theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)\n    (slot : Fin 6) (binding tagBlock pointerBlock : CC.Block) (tagOffset pointerOffset : CC.Integers.Ptrofs)\n    (word : BitVec 64)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))\n    (tagRead : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr tagBlock tagOffset))\n    (pointerRead : CC.Mem.load CC.Mptr memory binding\n      (CC.Integers.Ptrofs.unsigned (X86CallFrameClearWord.pointerOffset slot)) = some (.Vptr pointerBlock pointerOffset))\n    (wordRead : CC.Mem.load .Mint64 memory tagBlock (CC.Integers.Ptrofs.unsigned tagOffset) = some (.Vlong word))\n    (notHeader : tagBlock \u2260 binding) (different : tagBlock \u2260 pointerBlock)\n    (tagNonvolatile : ge.genv_genv.toSenv.block_is_volatile tagBlock = false)\n    (pointerNonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false)\n    (tagWritable : CC.Mem.validAccess memory .Mint64 tagBlock (CC.Integers.Ptrofs.unsigned tagOffset) .Writable = true)\n    (pointerWritable : CC.Mem.validAccess memory .Mint64 pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) .Writable = true) :\n    \u2203 middle after,\n    CC.Mem.store .Mint64 memory tagBlock (CC.Integers.Ptrofs.unsigned tagOffset)\n      (.Vlong (X86CallFrameClearWord.clearedWord slot word)) = some middle \u2227\n    CC.Mem.store .Mint64 middle pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) (.Vlong (0#64)) = some after \u2227\n    CC.Star (CC.Step2 ge) (.State function (X86CallFrameStages.clear slot) k e le memory) CC.E0\n      (.State function .Sskip k e (temps le slot tagBlock pointerBlock tagOffset pointerOffset word) after) \u2227\n    CC.Mem.load .Mint64 after tagBlock (CC.Integers.Ptrofs.unsigned tagOffset) =\n      some (.Vlong (X86CallFrameClearWord.clearedWord slot word)) \u2227\n    CC.Mem.load .Mint64 after pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) = some (.Vlong (0#64)) \u2227\n    after.access = memory.access \u2227 after.nextblock = memory.nextblock \u2227\n    (\u2200 chunk other offset, other \u2260 tagBlock \u2192 other \u2260 pointerBlock \u2192\n      CC.Mem.load chunk after other offset = CC.Mem.load chunk memory other offset)",
+      "after": "theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)\n    (slot : Fin 6) (binding pointerBlock : CC.Block) (pointerOffset : CC.Integers.Ptrofs)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))\n    (pointerRead : CC.Mem.load CC.Mptr memory binding\n      (CC.Integers.Ptrofs.unsigned (X86CallFrameClearWord.pointerOffset slot)) = some (.Vptr pointerBlock pointerOffset))\n    (pointerNonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false)\n    (pointerWritable : CC.Mem.validAccess memory .Mint64 pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) .Writable = true) :\n    \u2203 after,\n    CC.Mem.store .Mint64 memory pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) (.Vlong (0#64)) = some after \u2227\n    CC.Star (CC.Step2 ge) (.State function (X86CallFrameStages.clear slot) k e le memory) CC.E0\n      (.State function .Sskip k e (temps le slot pointerBlock pointerOffset) after) \u2227\n    CC.Mem.load .Mint64 after pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) = some (.Vlong (0#64)) \u2227\n    after.access = memory.access \u2227 after.nextblock = memory.nextblock \u2227\n    (\u2200 chunk other offset, other \u2260 pointerBlock \u2192\n      CC.Mem.load chunk after other offset = CC.Mem.load chunk memory other offset)"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameClear.lean",
+      "name": "selected",
+      "before": "theorem selected (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)\n    (slot : Fin 6) (binding tagBlock pointerBlock : CC.Block) (tagOffset pointerOffset : CC.Integers.Ptrofs)\n    (word sp : BitVec 64)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))\n    (observedSp : le.get X86_program_profile_bpf.___x86_sv_sp = some (.Vlong sp))\n    (decision : X86CallFrameStages.selected slot sp = true)\n    (tagRead : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr tagBlock tagOffset))\n    (pointerRead : CC.Mem.load CC.Mptr memory binding\n      (CC.Integers.Ptrofs.unsigned (X86CallFrameClearWord.pointerOffset slot)) = some (.Vptr pointerBlock pointerOffset))\n    (wordRead : CC.Mem.load .Mint64 memory tagBlock (CC.Integers.Ptrofs.unsigned tagOffset) = some (.Vlong word))\n    (notHeader : tagBlock \u2260 binding) (different : tagBlock \u2260 pointerBlock)\n    (tagNonvolatile : ge.genv_genv.toSenv.block_is_volatile tagBlock = false)\n    (pointerNonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false)\n    (tagWritable : CC.Mem.validAccess memory .Mint64 tagBlock (CC.Integers.Ptrofs.unsigned tagOffset) .Writable = true)\n    (pointerWritable : CC.Mem.validAccess memory .Mint64 pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) .Writable = true) :\n    \u2203 middle after,\n    CC.Mem.store .Mint64 memory tagBlock (CC.Integers.Ptrofs.unsigned tagOffset)\n      (.Vlong (X86CallFrameClearWord.clearedWord slot word)) = some middle \u2227\n    CC.Mem.store .Mint64 middle pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) (.Vlong (0#64)) = some after \u2227\n    CC.Star (CC.Step2 ge) (.State function (X86CallFrameStages.stage slot) k e le memory) CC.E0\n      (.State function .Sskip k e (temps le slot tagBlock pointerBlock tagOffset pointerOffset word) after) \u2227\n    CC.Mem.load .Mint64 after tagBlock (CC.Integers.Ptrofs.unsigned tagOffset) =\n      some (.Vlong (X86CallFrameClearWord.clearedWord slot word)) \u2227\n    CC.Mem.load .Mint64 after pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) = some (.Vlong (0#64)) \u2227\n    after.access = memory.access \u2227 after.nextblock = memory.nextblock \u2227\n    (\u2200 chunk other offset, other \u2260 tagBlock \u2192 other \u2260 pointerBlock \u2192\n      CC.Mem.load chunk after other offset = CC.Mem.load chunk memory other offset)",
+      "after": "theorem selected (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)\n    (slot : Fin 6) (binding pointerBlock : CC.Block) (pointerOffset : CC.Integers.Ptrofs) (sp : BitVec 64)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))\n    (observedSp : le.get X86_program_profile_bpf.___x86_sv_sp = some (.Vlong sp))\n    (decision : X86CallFrameStages.selected slot sp = true)\n    (pointerRead : CC.Mem.load CC.Mptr memory binding\n      (CC.Integers.Ptrofs.unsigned (X86CallFrameClearWord.pointerOffset slot)) = some (.Vptr pointerBlock pointerOffset))\n    (pointerNonvolatile : ge.genv_genv.toSenv.block_is_volatile pointerBlock = false)\n    (pointerWritable : CC.Mem.validAccess memory .Mint64 pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) .Writable = true) :\n    \u2203 after,\n    CC.Mem.store .Mint64 memory pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) (.Vlong (0#64)) = some after \u2227\n    CC.Star (CC.Step2 ge) (.State function (X86CallFrameStages.stage slot) k e le memory) CC.E0\n      (.State function .Sskip k e (temps le slot pointerBlock pointerOffset) after) \u2227\n    CC.Mem.load .Mint64 after pointerBlock (CC.Integers.Ptrofs.unsigned pointerOffset) = some (.Vlong (0#64)) \u2227\n    after.access = memory.access \u2227 after.nextblock = memory.nextblock \u2227\n    (\u2200 chunk other offset, other \u2260 pointerBlock \u2192\n      CC.Mem.load chunk after other offset = CC.Mem.load chunk memory other offset)"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameComplete.lean",
+      "name": "chain",
+      "before": "private def chain : List (Fin 6) \u2192 CC.Stmt\n  | [] => .Sskip\n  | [slot] => X86CallFrameStages.stage slot\n  | slot :: rest => .Ssequence (X86CallFrameStages.stage slot) (chain rest)\n\nprivate theorem original_chain : X86CallFrameEntry.afterSp = chain [0, 1, 2, 3, 4, 5]",
+      "after": "private def chain : List (Fin 6) \u2192 CC.Stmt\n  | [] => .Sskip\n  | [slot] => X86CallFrameStages.stage slot\n  | slot :: rest => .Ssequence (X86CallFrameStages.stage slot) (chain rest)\n\nprivate theorem original_chain : X86CallFramePrefixes.slots = chain [0, 1, 2, 3, 4, 5]"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameComplete.lean",
+      "name": "original_chain",
+      "before": "private theorem original_chain : X86CallFrameEntry.afterSp = chain [0, 1, 2, 3, 4, 5]",
+      "after": "private theorem original_chain : X86CallFramePrefixes.slots = chain [0, 1, 2, 3, 4, 5]"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameComplete.lean",
+      "name": "prefixes_run",
+      "before": null,
+      "after": "private theorem prefixes_run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (valueLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)\n    (binding : CC.Block) (places : Places) (sp : BitVec 64)\n    (separate : Separated binding places) (view : View memory binding places) (ready : Ready le binding sp) :\n    \u2203 after finalTemps, CC.Star (CC.Step2 ge)\n      (.State function X86CallFrameEntry.afterSp k e le memory) CC.E0\n      (.State function X86CallFramePrefixes.slots k e finalTemps after) \u2227\n    View after binding places \u2227 Ready finalTemps binding sp \u2227\n    after.access = memory.access \u2227 after.nextblock = memory.nextblock \u2227 Frame places memory after"
+    }
+  ],
+  "higher_level_refinement_statements": "unchanged",
+  "native_state_assumptions": "unchanged",
+  "production_changes": 0
+}

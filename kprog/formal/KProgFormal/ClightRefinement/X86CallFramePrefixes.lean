@@ -346,17 +346,18 @@ theorem word_run (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     after.access = memory.access ∧ after.nextblock = memory.nextblock ∧
     (∀ chunk other loc, other ≠ block → CC.Mem.load chunk after other loc = CC.Mem.load chunk memory other loc) ∧
     finalTemps.get X86_program_profile_bpf.___x86_bind = le.get X86_program_profile_bpf.___x86_bind ∧
-    finalTemps.get X86_program_profile_bpf.___x86_sv_sp = le.get X86_program_profile_bpf.___x86_sv_sp := by
+    finalTemps.get X86_program_profile_bpf.___x86_sv_sp = le.get X86_program_profile_bpf.___x86_sv_sp ∧
+    (∃ value : BitVec 64, CC.Mem.load .Mint64 after block (CC.Integers.Ptrofs.unsigned offset) = some (.Vlong value)) := by
   by_cases zero : n.val = 0
   · have valueZero : CC.Integers.Int64.repr n.val = 0 := by rw [zero]; rfl
     rw [valueZero] at observedCells
     refine ⟨memory, le.set X86_program_profile_bpf.___x86_sv_word (.Vint 1),
-      (word_run_zero ge function e le k memory observedCells).sound, rfl, rfl, ?_, ?_, ?_⟩
+      (word_run_zero ge function e le k memory observedCells).sound, rfl, rfl, ?_, ?_, ?_, word, wordRead⟩
     · intro chunk other loc different; rfl
     all_goals simp +decide [CC.PTree.gso]
   · obtain ⟨after, stored, run, access, frontier, frame⟩ := word_run_positive ge function e le k memory
       binding block offset word n zero bindings values bindingRead observedCells header wordRead writable
     have kept := stable_word_temps le block offset word
-    exact ⟨after, _, run.sound, access, frontier, frame, kept.1, kept.2.1⟩
+    exact ⟨after, _, run.sound, access, frontier, frame, kept.1, kept.2.1, _, CC.Mem.load_store_same stored⟩
 
 end KProgFormal.ClightRefinement.X86CallFramePrefixes
