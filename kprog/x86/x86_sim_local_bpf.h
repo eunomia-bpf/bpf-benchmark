@@ -1022,8 +1022,22 @@ x86_sim_bpf_release_stack_bytes(__s64 old_sp, __s64 new_sp)
     ((TAG)!=X86_SIM_TAG_STACK && (TAG)!=X86_SIM_TAG_ABI && \
      (TAG)!=X86_SIM_TAG_PACKET && (TAG)!=X86_SIM_TAG_PACKET_END && \
      (TAG)!=X86_SIM_TAG_MAP_PTR && (TAG)!=X86_SIM_TAG_MAP_VALUE)
+static __always_inline __u64
+x86_sim_bpf_probe_read_indexed(const void *base, __s64 off, __u8 width)
+{
+    __u64 observed = 0;
+    const void *addr = KPROG_PTR_ADD64_BITS((void *)base, off);
+    __u32 sz = width == X86_WIDTH_8 ? 1U : width == X86_WIDTH_16 ? 2U :
+               width == X86_WIDTH_32 ? 4U : 8U;
+    bpf_probe_read_kernel(&observed, sz, addr);
+    return observed;
+}
+#define X86_SIM_L_INDEXED_MAP_PROBE(BASE, OFF, WIDTH, TAG) \
+    ((TAG)==X86_SIM_TAG_MAP_VALUE && \
+     __x86_sim_abi_kind != KPROG_ABI_KIND_SKB && !X86_SIM_L_LIVE_XDP())
 #else
 #define X86_SIM_L_TAG_KERNEL_MEMORY(TAG) 0
+#define X86_SIM_L_INDEXED_MAP_PROBE(BASE, OFF, WIDTH, TAG) 0
 #endif
 
 #ifndef X86_SIM_L_NATIVE_DATA_LOAD
@@ -1067,6 +1081,8 @@ do { \
     do { __u64 __x86_data_observed; \
          if (X86_SIM_L_TAG_KERNEL_MEMORY(TAG)) \
              __x86_data_observed=KPROG_X86_MEM_LOAD_FIXED((BASE),(OFF),(WIDTH)); \
+         else if (X86_SIM_L_INDEXED_MAP_PROBE((BASE),(OFF),(WIDTH),(TAG))) \
+             __x86_data_observed=x86_sim_bpf_probe_read_indexed((BASE),(OFF),(WIDTH)); \
          else __x86_data_observed=X86_SIM_L_NATIVE_DATA_LOAD((BASE),(OFF),(WIDTH)); \
          X86_SIM_L_OBSERVE_STACK_LOAD(__x86_data_observed,KPROG_PTR_ADD64_BITS((BASE),(OFF)),WIDTH,TAG); \
          (OUTPUT)=__x86_data_observed; } while(0)
