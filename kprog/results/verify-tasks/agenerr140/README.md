@@ -8,11 +8,13 @@ Validation: 94,080 differential store cases preserve architectural bytes, tags, 
 
 Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. Application totals come from the coordinator census.
 
-Generation or first-load pipeline running.
+Pipeline error: subprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/agenerr140/dispatch.py']' returned non-zero exit status 1.
 
+
+Frame: {   "section_frame_bytes": {     ".text": 0,     "kprobe/trusted": 392   },   "method": "Direct R10-relative BPF memory offsets" }
 
 Raw output: /workspaces/kprog-raw/agenerr140. PIDs {"generate": "1034703", "loadserver": "1035248", "pipeline": "1035730"}. Expected output: generate.done, dispatch.done, records.json, agenerr140-000-result.tar.gz and pipeline.done or pipeline.error. Remote directory: /home/yunwei37/kprog-verify/agenerr140. Deadline: 2026-12-07T03:56:05.189148+00:00. Only generation has a 6 GiB limit; the guest has 16 GiB. Workspace pod address 10.42.1.20. Previous server PID1003674 was already absent when checked; this pipeline stops its own transfer server after collection.
 
 NEXT: Read generate.done, run dispatch.py once, collect a reserved changed B once, then land on acceptance or save and drop on refusal.
-Blockers: none recorded.
-Recorded 2026-12-07T03:32:54.356107+00:00.
+Blockers: inspect pipeline.error before continuing.
+Recorded 2026-12-07T03:33:30.332903+00:00.
