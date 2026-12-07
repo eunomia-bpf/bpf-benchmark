@@ -1,0 +1,8 @@
+No production commit or landing. Candidate f1be1054c4 remains saved; existing post-Z9ztjU claim retained.
+Relay sweeprest1-1 failed before dispatch (exit 2, missing or unknown host line). Replacement sweeprest2-1 is queued; no remote PID or archive yet. No new claim/load.
+Counts in the named cohort: Tracee 8/11 -> 11/11 (existing acopygap1, acmpfix1-twins, arodata1d acceptances); Tetragon 0/4 -> 0/4. This session adds zero acceptances.
+A post-zxouP5 generation started before refreshing the index was stopped before completion; no comparison or load. All its processes ended. No task worktree remains.
+post-vSeBHs latest retained B (amemset1d at f2ededd7cf) refused at B54479, processed 16777217, stack 464 B. Native mapping uniquely event_execve+0x1590 (0x3550), ldr x24,[sp,#168]. No lowering defect is established at this stack reload.
+Exact next step: read spark-relay/res/sweeprest2-1.out/.rc; process uploaded /workspaces/kprog-raw/sweeprest1/sweeprest1-20261207T1716Z-result.tar.gz once, fresh verdict directory, vlog, then vindex add under existing sweeprest1 claim (no new claim/load). On acceptance restore f1be1054c4, refresh freeze evidence, commit and land. On refusal map its new first instruction. Stop transfer server PID 1817165 only after upload.
+Remote runner /home/yunwei37/kprog-verify/sweeprest1-20261207T1716Z/load.py; expected finish within five minutes of dispatch, dispatch time/PID unknown. Server PID 1817165 remains active. For post-vSeBHs consult current amemset records; if still refused, capture its processing-limit states once before selecting a native lowering change.
+Blocker: relay request remains undispatched. Session ends under the no-wait rule.
