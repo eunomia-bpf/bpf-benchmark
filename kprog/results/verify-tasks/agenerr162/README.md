@@ -1,0 +1,13 @@
+Tracee post-xKDiTz: retained verdict and current instruction mapping
+
+B at d4a1604848 was refused at B50144, native P0x4314 (ldr x8, [x8]), after 16,777,217 processed instructions: max_states_per_insn=84, total_states=1,453,014, peak_states=31,606, stack=392+0 bytes. The verdict was read once from agenerr161 completion-summary.json and summarized with vlog.py; no claim or ordinary load was repeated. B at b34d05a420 retains its refusal at B48869 / P0x4508, after 16,777,217 processed instructions, total_states=1,463,566, peak_states=33,473 and stack=392+0 bytes. The agenerr161 transfer server was already stopped after collection.
+
+Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. Earlier accepted requests had zero generation and zero load.
+
+Saved candidate de1676222a: Retain bounded arm64 copy and stack-coordinate prerequisites. This carries 0294b898cb, f9a41f3f08 and d4a1604848 onto task base 28c8da451a. The bounded map-copy differential check and three stack-coordinate checks pass. It contains 161 production additions, 149 test additions and seven evidence rows, with 50 production deletions. No new lowering change or new B was produced in this session. The task worktree was saved and dropped at /workspaces/kprog-raw/worktrees-saved/kprog-agenerr162-20261207T111943Z; no production candidate was landed.
+
+One current-B rotating capture was dispatched on spark1, PID 2197565, directory /home/yunwei37/kprog-verify/agenerr162. It uses the agenerr21 capture path with a 16 GiB guest and the d4a1604848 B already transferred by agenerr161. This is a diagnostic capture beside the indexed verdict. It generates no B and does not claim or add a new verdict. The transfer server uses the pod address read by hostname -I. diagnostic-job.json records server and collection details.
+
+NEXT: after /workspaces/kprog-raw/agenerr162/instruction-evidence.json and histogram.json exist, restore de1676222a in a fresh task worktree, change the next live value at the most-visited captured instruction while keeping native semantics and NZCV, run the focused checks, generate the named request under its own 6 GiB generation limit, inspect the rounded frame chain, compare with bsame.py, claim and load each changed B once, then land on a named gain or record its measured refusal. When the archive arrives the collector analyzes it, stops its transfer server, updates this receipt and commits the instruction evidence.
+
+Pending dependency: the current-B state capture and relay collection. Expected finish around 11:30Z, subject to relay delivery. No timing or paper work was run.

@@ -1,0 +1,46 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "status": "refused",
+  "source_commit": "d4a1604848accaf778d5307508ec48ec766d2f48",
+  "verify_commit": "d4a1604848accaf778d5307508ec48ec766d2f48",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_rc": 1,
+  "mode": "one-changed-B-load",
+  "log": "/workspaces/kprog-raw/agenerr161/results/agenerr161-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "stack": "stack depth 392+0",
+  "processing": "processed 16777217 insns (limit 16777216) max_states_per_insn 84 total_states 1453014 peak_states 31606 mark_read 0",
+  "first_refusal": {
+    "B": 50144,
+    "section": "kprobe/trusted",
+    "line": 55886,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "P": "/* 0x4314: ldr x8, [x8] */",
+    "context": [
+      "arm64_l_4314:",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X8",
+      "\t/* 0x4314: ldr x8, [x8] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "\tgoto arm64_l_4318;",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE"
+    ]
+  },
+  "previous": {
+    "source_commit": "b34d05a420",
+    "B": 48869,
+    "P": "0x4508",
+    "processed": 16777217,
+    "max_states_per_insn": 85,
+    "total_states": 1463566,
+    "peak_states": 33473,
+    "stack": "392+0"
+  },
+  "counts_before": {
+    "tracee_named": "2/3",
+    "post-xKDiTz": "0/1"
+  },
+  "counts_after": {
+    "tracee_named": "2/3",
+    "post-xKDiTz": "0/1"
+  }
+}
