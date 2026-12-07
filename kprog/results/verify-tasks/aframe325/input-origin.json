@@ -1,0 +1,262 @@
+{
+  "candidate": "3fce29ab4b22db7ce4ab6edacb67a877dc8218e5",
+  "definition": {
+    "ir_line": 292,
+    "text": "%34 = load volatile i64, ptr @kprog_unspecified_input, align 8, !dbg !649759, !tbaa !649662",
+    "locations": [
+      {
+        "line": 177,
+        "file": "kprog-tmp/aframe324/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-b325d17a4188c4c9480618bb6fea41d76c8376022846a431507075301fa9ddf6-2e09tq5_/generated/trusted_arm64.bpf.c",
+        "pc": "0x0"
+      }
+    ]
+  },
+  "native_entry_source_line": 177,
+  "native_entry_pc": "0x0",
+  "source_entry_statement": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_SP, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_SUB, ARM64_MOD_NONE, 0), 288ULL);",
+  "ssa_uses": 636,
+  "ssa_uses_by_native_pc": [
+    {
+      "pc": "0xcdc",
+      "count": 309
+    },
+    {
+      "pc": "0x18a8",
+      "count": 176
+    },
+    {
+      "pc": "0x428",
+      "count": 55
+    },
+    {
+      "pc": "0x8c",
+      "count": 25
+    },
+    {
+      "pc": "0x4c64",
+      "count": 23
+    },
+    {
+      "pc": "0xc",
+      "count": 2
+    },
+    {
+      "pc": "0x10",
+      "count": 2
+    },
+    {
+      "pc": "0x3ec",
+      "count": 2
+    },
+    {
+      "pc": "0x3fc",
+      "count": 2
+    },
+    {
+      "pc": "0x6170",
+      "count": 2
+    },
+    {
+      "pc": "0x0",
+      "count": 1
+    },
+    {
+      "pc": "0x4",
+      "count": 1
+    },
+    {
+      "pc": "0x8",
+      "count": 1
+    },
+    {
+      "pc": "0x28",
+      "count": 1
+    },
+    {
+      "pc": "0x40",
+      "count": 1
+    },
+    {
+      "pc": "0x388",
+      "count": 1
+    },
+    {
+      "pc": "0x398",
+      "count": 1
+    },
+    {
+      "pc": "0x3a0",
+      "count": 1
+    },
+    {
+      "pc": "0x3a4",
+      "count": 1
+    },
+    {
+      "pc": "0x3b8",
+      "count": 1
+    },
+    {
+      "pc": "0x3c0",
+      "count": 1
+    },
+    {
+      "pc": "0x3c4",
+      "count": 1
+    },
+    {
+      "pc": "0x3d0",
+      "count": 1
+    },
+    {
+      "pc": "0x3d4",
+      "count": 1
+    },
+    {
+      "pc": "0xc30",
+      "count": 1
+    },
+    {
+      "pc": "0xc48",
+      "count": 1
+    },
+    {
+      "pc": "0xc78",
+      "count": 1
+    },
+    {
+      "pc": "0xcac",
+      "count": 1
+    },
+    {
+      "pc": "0x155c",
+      "count": 1
+    },
+    {
+      "pc": "0x1580",
+      "count": 1
+    },
+    {
+      "pc": "0x15ac",
+      "count": 1
+    },
+    {
+      "pc": "0x15b8",
+      "count": 1
+    },
+    {
+      "pc": "0x15cc",
+      "count": 1
+    },
+    {
+      "pc": "0x15ec",
+      "count": 1
+    },
+    {
+      "pc": "0x15f0",
+      "count": 1
+    },
+    {
+      "pc": "0x1798",
+      "count": 1
+    },
+    {
+      "pc": "0x17b0",
+      "count": 1
+    },
+    {
+      "pc": "0x18b8",
+      "count": 1
+    },
+    {
+      "pc": "0x4a74",
+      "count": 1
+    },
+    {
+      "pc": "0x4a94",
+      "count": 1
+    },
+    {
+      "pc": "0x4b9c",
+      "count": 1
+    },
+    {
+      "pc": "0x4c10",
+      "count": 1
+    },
+    {
+      "pc": "0x4c18",
+      "count": 1
+    },
+    {
+      "pc": "0x4c1c",
+      "count": 1
+    },
+    {
+      "pc": "0x4c30",
+      "count": 1
+    },
+    {
+      "pc": "0x5d3c",
+      "count": 1
+    },
+    {
+      "pc": "0x5d40",
+      "count": 1
+    },
+    {
+      "pc": "0x6178",
+      "count": 1
+    }
+  ],
+  "use_examples": {
+    "0xcdc": {
+      "ir_line": 29687,
+      "text": "%6383 = call i64 asm sideeffect \"$0 += $1\", \"=r,r,0\"(i64 %34, i64 %.local5946) #6, !dbg !682707, !srcloc !682710",
+      "locations": [
+        {
+          "line": 28850,
+          "file": "kprog-tmp/aframe324/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-b325d17a4188c4c9480618bb6fea41d76c8376022846a431507075301fa9ddf6-2e09tq5_/generated/trusted_arm64.bpf.c",
+          "pc": "0x1518"
+        },
+        {
+          "line": 28846,
+          "file": "kprog-tmp/aframe324/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-b325d17a4188c4c9480618bb6fea41d76c8376022846a431507075301fa9ddf6-2e09tq5_/generated/trusted_arm64.bpf.c",
+          "pc": "0x1518"
+        },
+        {
+          "line": 17888,
+          "file": "kprog-tmp/aframe324/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-b325d17a4188c4c9480618bb6fea41d76c8376022846a431507075301fa9ddf6-2e09tq5_/generated/trusted_arm64.bpf.c",
+          "pc": "0xcdc"
+        }
+      ]
+    },
+    "0x18a8": {
+      "ir_line": 85683,
+      "text": "%15856 = call i64 asm sideeffect \"$0 += $1\", \"=r,r,0\"(i64 %34, i64 %.local2639) #6, !dbg !748715, !srcloc !748719",
+      "locations": [
+        {
+          "line": 33950,
+          "file": "kprog-tmp/aframe324/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-b325d17a4188c4c9480618bb6fea41d76c8376022846a431507075301fa9ddf6-2e09tq5_/generated/trusted_arm64.bpf.c",
+          "pc": "0x1930"
+        },
+        {
+          "line": 33241,
+          "file": "kprog-tmp/aframe324/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-b325d17a4188c4c9480618bb6fea41d76c8376022846a431507075301fa9ddf6-2e09tq5_/generated/trusted_arm64.bpf.c",
+          "pc": "0x18a8"
+        }
+      ]
+    }
+  },
+  "frame_bytes": 528,
+  "rounded_chain_bytes": 544,
+  "allocation_bytes": 240,
+  "spill_bytes": 280,
+  "prior_mir_spill": {
+    "task": "aframe323",
+    "offset": -248,
+    "loads": 600,
+    "stores": 1
+  },
+  "semantic_observation": "The single entry read supplies numeric SP, not the payload of the native load at 0xcdc. No equality to a later volatile read or that native load is established."
+}
