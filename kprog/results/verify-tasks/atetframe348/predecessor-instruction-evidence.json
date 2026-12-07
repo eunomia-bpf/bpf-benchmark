@@ -1,0 +1,29 @@
+{
+  "request": "post-JJoagQ",
+  "source_commit": "c69067191d760668e1847c21902937bbf5f471e5",
+  "verify_commit": "a8a175f07dfddceb184ddb70209e77c37ac75ac2",
+  "verdict": "refused",
+  "processed": 37333,
+  "jumps": null,
+  "first_endpoint": {
+    "B": 62584,
+    "P": null,
+    "source_line_matches": false,
+    "line": 1520,
+    "native_caller": "0x150c",
+    "attribution": "preceding generated instruction at B62580; B62584 is the inlined probe-read address addition"
+  },
+  "message": "math between map_value pointer and register with unbounded min value is not allowed",
+  "logged_resumptions": 0,
+  "top_resumed": [],
+  "scope": "Existing first-load log; resumption counts are logged events, not peak pending depth.",
+  "scalar_cell": {
+    "B_store": 62579,
+    "B_reload": 62583,
+    "storage_offset": 160,
+    "native_index": "W9",
+    "modifier": "UXTW"
+  },
+  "frame_bytes": 360,
+  "rounded_chain_bytes": 384
+}
