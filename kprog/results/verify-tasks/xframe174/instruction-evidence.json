@@ -1,0 +1,73 @@
+{
+  "request": "post-0s9h2j",
+  "commit": "d1b4716e225e62b19ab30405cf6feef4ba80c7a1",
+  "verdict": "refused",
+  "first_refusal_B": 49073,
+  "processed": 16777217,
+  "frame": 448,
+  "P": "0x1490",
+  "native_operation": "mov DWORD PTR [rsp+0x4],r12d",
+  "source_line": 5695,
+  "cutoff_private_spill": {
+    "offset": -376,
+    "slot": 259,
+    "operation": "full-width zero store"
+  },
+  "stores_at_dispatch": [
+    {
+      "B": 49065,
+      "opcode": 122,
+      "frame_offset": -272,
+      "immediate": 0
+    },
+    {
+      "B": 49066,
+      "opcode": 122,
+      "frame_offset": -288,
+      "immediate": 0
+    },
+    {
+      "B": 49067,
+      "opcode": 122,
+      "frame_offset": -304,
+      "immediate": 0
+    },
+    {
+      "B": 49068,
+      "opcode": 122,
+      "frame_offset": -320,
+      "immediate": 0
+    },
+    {
+      "B": 49069,
+      "opcode": 122,
+      "frame_offset": -336,
+      "immediate": 0
+    },
+    {
+      "B": 49070,
+      "opcode": 122,
+      "frame_offset": -352,
+      "immediate": 0
+    },
+    {
+      "B": 49071,
+      "opcode": 122,
+      "frame_offset": -360,
+      "immediate": 0
+    },
+    {
+      "B": 49072,
+      "opcode": 122,
+      "frame_offset": -368,
+      "immediate": 0
+    },
+    {
+      "B": 49073,
+      "opcode": 122,
+      "frame_offset": -376,
+      "immediate": 0
+    }
+  ],
+  "next_change": "Eliminate a full-width private clear only when every incoming path establishes all eight bytes zero and no intervening write changes them."
+}
