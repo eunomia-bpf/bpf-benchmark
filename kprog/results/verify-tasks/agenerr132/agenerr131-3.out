@@ -1,0 +1,20 @@
+    PID STAT     ELAPSED COMMAND
+run.log bytes=959
+Traceback (most recent call last):
+  File "/home/yunwei37/kprog-verify/agenerr130/load.py", line 45, in <module>
+    if not (D/(job['phase']+'-result.tar.gz')).exists():execute(job)
+                                                        ^^^^^^^^^^^^
+  File "/home/yunwei37/kprog-verify/agenerr130/load.py", line 31, in execute
+    if (D/name).exists():(results/name).write_bytes((D/name).read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1038, in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/yunwei37/kprog-verify/agenerr130/ws/kprog-raw/agenerr130/agenerr130-000-verdicts/counters.json'
+
+agenerr130-000-guest.log bytes=940
+worker2.done missing
+archives [('agenerr130-diagnostic-result.tar.gz', 101134)]
