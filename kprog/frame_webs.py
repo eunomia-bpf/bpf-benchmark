@@ -533,7 +533,8 @@ def private_word_sources_zero_extended(blocks, parents, group):
             # Real BPF ALU32 and load32 definitions clear the high 32 bits.
             # COPY is a machine pseudo and does not by itself establish this.
             op = lhs[2].split(', debug-location', 1)[0] if lhs else ''
-            if lhs and lhs[1].startswith('$w') and not op.startswith(('COPY ', 'IMPLICIT_DEF', 'INLINEASM', 'PHI ')):
+            if (lhs and lhs[1].startswith('$w') and
+                    re.match(r'(?:MOV_ri_32|MOV_rr_32|LDW32|LDH32|LDB32) ', op)):
                 break
             move = re.fullmatch(
                 r'(?:MOV_rr|COPY) (?:killed )?(\$[rw]\d+)'
