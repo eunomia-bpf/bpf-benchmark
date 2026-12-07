@@ -1605,6 +1605,25 @@ def render_program(name: str, insns: list[NativeInsn],
         if insn.addr in countdown_branches:
             lines.append(countdown_branches[insn.addr])
             continue
+        # Rematerialize the incoming tag only when every native call context
+        # proves the same map-value tag. Keep the existing handler's value,
+        # flag and stack effects; mixed tag sets use the ordinary entry.
+        known_register = None
+        operands = insn.operands
+        if not insn.reloc_symbol and len(operands) == 2:
+            dst = reg_info(operands[0])
+            src = reg_info(operands[1])
+            if dst and dst[1:] == (64, 0) and dst[0] != 'X86_RSP':
+                if insn.mnemonic == 'mov' and src and src[1:] == (64, 0) and src[0] != 'X86_RSP':
+                    known_register, entry = src[0], 'mov'
+                elif insn.mnemonic in {'add', 'sub'} and is_int(operands[1]):
+                    known_register, entry = dst[0], 'alu_imm'
+        states = context_states.get(insn.addr, [])
+        if known_register and states and all(s.tags[regs.index(known_register)] == (1 << 6) for s in states):
+            encoded = encode(insn, rodata_idents)
+            lines.extend([f"\t/* 0x{insn.addr:x}: {c_comment(insn.raw)}; singleton incoming map-value tag */",
+                f"\tx86_sim_inline_known_tag_{entry}(&__x86_inline_bindings, {encoded.dst}, {encoded.src}, {encoded.flags}, {encoded.aux}, {encoded.imm}, {known_register}, X86_SIM_TAG_MAP_VALUE);"])
+            continue
         calls.append_branch_or_ret(lines, insn, addrs,
                              next_addr=next_addrs.get(insn.addr),
                              call_functions=subroutine_label_by_addr,

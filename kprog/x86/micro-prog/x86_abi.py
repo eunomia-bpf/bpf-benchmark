@@ -258,7 +258,11 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
             result = TAG_SCALAR
             if base_tags & TAG_STACK:
                 location = mem_location.get(operand)
-                result |= incoming.cell_tags.get(location, stored_tags.read(location)) if type(location) is int else stored_tags.read(location)
+                # An exact reaching full-width stack store supplies the tag,
+                # including a pointer tag, without an extra scalar alternative.
+                if type(location) is int and location in incoming.cell_tags:
+                    return incoming.cell_tags[location]
+                result |= stored_tags.read(location)
             # Only XDP and skb contexts hand out packet pointers; a raw context loads scalars.
             if base_tags & TAG_ABI and packet_abi:
                 result |= TAG_PACKET | TAG_PACKET_END
@@ -895,7 +899,8 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                 # (X86_SIM_L_HELPER_REGISTER_CLOBBERS); memcpy/memset keep any tag.
                 helper_call = all(name not in {'memcpy', 'memset'} for name in names)
                 tg = [(TAG_SCALAR if helper_call else TAG_ALL) if n in caller_saved_regs else t for n, t in enumerate(tg)]
-                tg[rax] = TAG_SCALAR | TAG_MAP_VALUE if helper_call else TAG_ALL
+                tg[rax] = (TAG_MAP_VALUE if set(names) == {'bpf_map_lookup_elem'} else
+                           TAG_SCALAR | TAG_MAP_VALUE if helper_call else TAG_ALL)
                 after_helper = State(tuple(bits), tuple(alias), 0, opaque, pointers, tuple(constants), tuple(tg), cell_tags)
                 if op == 'jmp':
                     return_from(after_helper)
