@@ -1,0 +1,31 @@
+    376c:      	cmp	x8, x24
+    3770:      	b.eq	0x37b0 <filter_char_substring+0x190>
+    3774:      	mov	x11, xzr
+    3778:      	nop
+    377c:      	nop
+    3780:      	cmp	x10, x11
+    3784:      	b.eq	0x3760 <filter_char_substring+0x140>
+    3788:      	ldrb	w12, [x0, x11]
+    378c:      	cbz	w12, 0x37ac <filter_char_substring+0x18c>
+    3790:      	cmp	x11, #0x62
+    3794:      	b.hi	0x3760 <filter_char_substring+0x140>
+    3798:      	ldrb	w13, [x9, x11]
+    379c:      	add	x11, x11, #0x1
+    37a0:      	cmp	w13, w12
+    37a4:      	b.eq	0x3780 <filter_char_substring+0x160>
+    37a8:      	b	0x3760 <filter_char_substring+0x140>
+    37ac:      	tbz	w8, #0x1f, 0x385c <filter_char_substring+0x23c>
+    37b0:      	ldr	w9, [x19, #0x8]
+    37b4:      	add	w8, w27, #0xc
+    37b8:      	cmp	w8, w9
+    37bc:      	b.hs	0x3858 <filter_char_substring+0x238>
+    37c0:      	add	x25, x25, #0x1
+    37c4:      	add	w27, w27, #0x4
+    37c8:      	cmp	x25, #0x64
+    37cc:      	b.ne	0x372c <filter_char_substring+0x10c>
+    37d0:      	b	0x3858 <filter_char_substring+0x238>
+    37d4:      	adrp	x20, 0x3000 <filter_char_buf_equal+0x270>
+    37d8:      	mov	w21, #0x10              // =16
+    37dc:      	ldr	x20, [x20]
+    37e0:      	ldr	w8, [x19, x21]
+    37e4:      	add	x1, sp, #0xc
