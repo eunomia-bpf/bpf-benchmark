@@ -1,0 +1,30 @@
+{
+  "candidate": "cb7c51db88",
+  "driver_pid": 1861502,
+  "processes": [
+    {
+      "pid": 1861502,
+      "command": "bash /workspaces/kprog-raw/aframe323/driver.sh "
+    },
+    {
+      "pid": 1861529,
+      "command": "bash /workspaces/kprog-raw/aframe323/generate.sh "
+    },
+    {
+      "pid": 1861598,
+      "command": "python3 kprog/verify/gen.py /workspaces/kprog-raw/aframe323/requests.tsv /workspaces/kprog-raw/aframe323/generated /var/tmp/kprog-tmp/aframe323/build 1 "
+    }
+  ],
+  "recorded": "2026-12-07T18:04:45.465980+00:00",
+  "expected_finish": "2026-12-07T18:25:00Z",
+  "outputs": [
+    "generation.rc",
+    "pipeline.done",
+    "new-frames.log",
+    "generated-checks.json",
+    "comparison.txt",
+    "completion.json",
+    "followthrough.done"
+  ],
+  "raw_directory": "/workspaces/kprog-raw/aframe323"
+}

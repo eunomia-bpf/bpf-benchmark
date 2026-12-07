@@ -1,0 +1,27 @@
+LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: /usr/bin/opt-18 /var/tmp/kprog-tmp/aframe322/generated-final.bc -passes=function(instcombine,simplifycfg,dce) -o /var/tmp/kprog-tmp/aframe323/combined.bc
+Stack dump without symbol names (ensure you have llvm-symbolizer in your PATH or set the environment var `LLVM_SYMBOLIZER_PATH` to point to it):
+0  libLLVM.so.18.1 0x0000775bdd5663bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) + 63
+1  libLLVM.so.18.1 0x0000775bdd5644f9 llvm::sys::RunSignalHandlers() + 89
+2  libLLVM.so.18.1 0x0000775bdd566b00
+3  libc.so.6       0x0000775bdc36f330
+4  libc.so.6       0x0000775bdc3c8bec pthread_kill + 284
+5  libc.so.6       0x0000775bdc36f27e gsignal + 30
+6  libc.so.6       0x0000775bdc3528ff abort + 223
+7  libLLVM.so.18.1 0x0000775bdd4be0c2 llvm::report_fatal_error(llvm::Twine const&, bool) + 450
+8  libLLVM.so.18.1 0x0000775bde32923f
+9  libLLVM.so.18.1 0x0000775bde328c0b llvm::InstCombinePass::run(llvm::Function&, llvm::AnalysisManager<llvm::Function>&) + 539
+10 libLLVM.so.18.1 0x0000775be0706686
+11 libLLVM.so.18.1 0x0000775bdd6ef551 llvm::PassManager<llvm::Function, llvm::AnalysisManager<llvm::Function>>::run(llvm::Function&, llvm::AnalysisManager<llvm::Function>&) + 305
+12 libLLVM.so.18.1 0x0000775bdf653db6
+13 libLLVM.so.18.1 0x0000775bdd6f2d30 llvm::ModuleToFunctionPassAdaptor::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) + 336
+14 libLLVM.so.18.1 0x0000775bdf653ba6
+15 libLLVM.so.18.1 0x0000775bdd6ee261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) + 401
+16 opt-18          0x0000562c0df02a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) + 13196
+17 opt-18          0x0000562c0df0f411 main + 6257
+18 libc.so.6       0x0000775bdc3541ca
+19 libc.so.6       0x0000775bdc35428b __libc_start_main + 139
+20 opt-18          0x0000562c0defc705 _start + 37
+/workspaces/kprog-raw/aframe323/experiment.sh: line 4: 1859987 Aborted                 (core dumped) /usr/bin/opt-18 /var/tmp/kprog-tmp/aframe322/generated-final.bc -passes='function(instcombine,simplifycfg,dce)' -o /var/tmp/kprog-tmp/aframe323/combined.bc

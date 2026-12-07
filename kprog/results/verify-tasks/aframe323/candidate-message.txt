@@ -1,0 +1,5 @@
+Combine expressions exposed by final arm64 capture promotion
+
+Design basis: kprog/docs/design.md step 2 specializes the faithful ISA interpreter into the program analyzed by the standard checker. Recover the prerequisite capture lowering with concurrent source changes preserved and apply standard LLVM instruction combining after final scalar promotion. Native operations, flags, helper effects and architectural bytes remain unchanged.
+
+The retained 552-byte frame has 300 spill bytes. Instruction combining with ten allowed fixed-point iterations measures 544 bytes on the retained final IR; generation records its own frame and executable comparison.
