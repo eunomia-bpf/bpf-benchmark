@@ -8,7 +8,7 @@ open X86ProducerGprLayout
 open X86ProducerLayout (ge)
 
 def registersType : CC.Ty := .Tunion X86_program_profile_bpf._x86_sim_register_cells CC.noattr
-def namedType : CC.Ty := .Tstruct X86_program_profile_bpf.__3130 CC.noattr
+def namedType : CC.Ty := .Tstruct X86_program_profile_bpf.__3131 CC.noattr
 def gprType : CC.Ty := .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr
 
 def namedBase : CC.Expr := .Efield

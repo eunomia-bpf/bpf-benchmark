@@ -10,5 +10,28 @@
   ],
   "higher_level_refinement_statements": "unchanged",
   "native_state_assumptions": "unchanged",
-  "production_changes": 0
+  "production_changes": 0,
+  "definition_changes": [
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprLayout.lean",
+      "name": "namedRecord",
+      "before_lookup": "ge.genv_cenv.get X86_program_profile_bpf.__3130",
+      "after_lookup": "ge.genv_cenv.get X86_program_profile_bpf.__3131"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerGprAddress.lean",
+      "name": "namedType",
+      "before_value": ".Tstruct X86_program_profile_bpf.__3130 CC.noattr",
+      "after_value": ".Tstruct X86_program_profile_bpf.__3131 CC.noattr"
+    }
+  ],
+  "unchanged_theorem_statements": [
+    "X86ProducerGprLayout.field_offsets",
+    "X86ProducerGprLayout.nested_offsets",
+    "X86ProducerGprAddress.pointer_address",
+    "X86ProducerGprAddress.tag_address",
+    "X86ProducerGprAddress.array_tag_address",
+    "X86ProducerGprAddress.source_destination",
+    "X86ProducerGprAddress.source_tag"
+  ]
 }
