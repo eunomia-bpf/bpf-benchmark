@@ -22,7 +22,7 @@ The measured cause is the placement of the saved return selector in a map:
   The bound representative read B46615 reads map offset 0 as `scalar()`.
   B46616 transfers to B45983; B46060 stores the unknown selector to fp-192.
 - B46626 reloads fp-192 without a finite value set. B46711..46713 compare
-  against 0x948, 0xaac and 0xb2c. The checker reaches the unsupported-return
+  against 0x948, 0xaac and 0xb2c. The checker reaches the other-target return
   instruction B47011. Its refusal remains recorded.
 - In the generating source, `externalize_scalar_spill_components` selects
   scalar components except context-tag components and rewrites their storage
@@ -44,6 +44,6 @@ worktree was saved and dropped. No jobs remain running.
 Next step: retain the return-selector dependency component in local frame
 storage before scalar spill externalization. Derive that dependency from return
 dispatch dataflow rather than a request or storage-index special case. Preserve
-the native values and unsupported-return arm; check frame depth at most 512 B.
+the native values and other-target return arm; check frame depth at most 512 B.
 Then generate only this request, compare with the retained B using `bsame.py`,
 and claim/load a different B once, recording its own verdict.

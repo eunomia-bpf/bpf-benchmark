@@ -16,6 +16,6 @@ Running jobs:
 - Pipeline PID 1098387: /workspaces/kprog-raw/atetframe260/continue.py; outputs pipeline-state.json, pipeline.done or pipeline.error, comparison.txt, load-results.json, full-vlog.txt, candidate-checkpoint-states.json and worktree-land/drop.log; expected collection about 04:16Z, deadline about 04:33Z.
 - Worktree /var/tmp/kprog-worktrees/kprog-atetframe260; pipeline owns land/drop. Three-hour TTL ends about 07:03Z. Fresh address 10.42.1.20, port 47260; Spark request atetframe260-001.sh will be submitted only for a newly claimed changed B.
 
-Exact next step: read pipeline outcome once without rerunning a completed claim or load; record the new processed count/checkpoint states and confirm land/drop. On refusal at P0x2980, trace the native X30 selector and its saved-stack representation from this indexed load, retaining the unsupported-return behavior. Complete only missing generation/collection steps if an error occurred.
+Exact next step: read pipeline outcome once without rerunning a completed claim or load; record the new processed count/checkpoint states and confirm land/drop. On refusal at P0x2980, trace the native X30 selector and its saved-stack representation from this indexed load, retaining the other-target return behavior. Complete only missing generation/collection steps if an error occurred.
 
 Blockers: new candidate verdict pending in detached jobs. Receipt kprog/results/verify-tasks/atetframe260/README.md; raw /workspaces/kprog-raw/atetframe260/. No timing or paper changes.

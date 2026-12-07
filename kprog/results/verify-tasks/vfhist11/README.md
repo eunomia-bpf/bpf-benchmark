@@ -8,9 +8,9 @@ Historical retained counts: Tracee 75/95 -> 75/95; Tetragon 18/38 -> 18/38; OTel
 B at a576f90f5c refused B368: eight-byte immediate zero store at fp-520, processed 342, reported stack 504+0. Its prior claim exit 1 reserved, add exit 0, and single load are preserved. This session only summarized its existing log with vlog.py.
 Source mapping: generated source line 689, P PC 0x1fb, mov ecx,DWORD PTR [rax]. The write initializes the address-taken helper cell for that lowering.
 Measured prior frames: 520 B main, 16 B helper. Direct-web live peak 488 B, packed extent 500 B, allocation 504 B. Remaining objects: one byte at fp-505, eight bytes at fp-520.
-Candidate puts the one-byte object at aggregate offset 500 in unused padding. Every direct access and frame-address materialization uses the same coordinate change. Objects remain disjoint; fixed object sizes, volatile operations and P semantics are preserved. Unsupported forms retain their original object.
+Candidate puts the one-byte object at aggregate offset 500 in unused padding. Every direct access and frame-address materialization uses the same coordinate change. Objects remain disjoint; fixed object sizes, volatile operations and P semantics are preserved. Forms outside the handled set retain their original object.
 Expected main frame 512 B is a layout calculation; candidate measurement is pending.
-Twenty-seven focused checks pass: 22 retained value-web/rematerialization checks and five tail-padding cases, covering coordinate consistency, non-overlap, alignment, unsupported references, access width, volatile operations, and debug locations.
+Twenty-seven focused checks pass: 22 retained value-web/rematerialization checks and five tail-padding cases, covering coordinate consistency, non-overlap, alignment, references outside the handled set, access width, volatile operations, and debug locations.
 Design sentence: kprog/docs/design.md requires a faithful 1:1 translation with no inserted checks. The change only relocates disjoint storage and preserves observable operations.
 Previous vfhist10 worktree saved/dropped at /workspaces/kprog-raw/worktrees-saved/kprog-vfhist10-20261207T031609Z.
 
