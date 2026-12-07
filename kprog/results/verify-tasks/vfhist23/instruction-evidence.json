@@ -1,0 +1,32 @@
+{
+  "request": "post-x5cCW4",
+  "prior_commit": "dd71712c729647b8e7da32c359ea25bd68adb2bb",
+  "native": [
+    "      bb:\t49 89 c7             \tmov    r15,rax",
+    "     26b:\t4c 89 7c 24 20       \tmov    QWORD PTR [rsp+0x20],r15",
+    "    2eb7:\t4c 8b 7c 24 20       \tmov    r15,QWORD PTR [rsp+0x20]",
+    "    3002:\t0f b7 85 8a 7d 00 00 \tmovzx  eax,WORD PTR [rbp+0x7d8a]",
+    "    3009:\t66 89 85 90 7d 00 00 \tmov    WORD PTR [rbp+0x7d90],ax",
+    "    3010:\t48 3d fb 6c 00 00    \tcmp    rax,0x6cfb",
+    "    3016:\t0f 87 a2 00 00 00    \tja     30be <trace_ret_do_splice+0x30be>",
+    "    301c:\t4a 8d 3c 38          \tlea    rdi,[rax+r15*1]",
+    "    3020:\t48 81 c7 8e 00 00 00 \tadd    rdi,0x8e"
+  ],
+  "checker": [
+    "42: (7b) *(u64 *)(r10 -400) = r6      ; R6=scalar(id=1) R10=fp0 fp-400=scalar(id=1)",
+    "9844: (69) r8 = *(u16 *)(r1 +0)       ; R1=map_value(map=event_data_map,ks=4,vs=32536,off=32138) R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))",
+    "9850: (26) if w8 > 0x6cfb goto pc+1373        ; R8=scalar(id=750,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+    "9851: (61) r3 = *(u32 *)(r10 -64)     ; R3=6 R10=fp0 fp-64=mmmm6",
+    "9863: (61) r5 = *(u32 *)(r10 -64)     ; R5=6 R10=fp0 fp-64=mmmm6",
+    "9870: (63) *(u32 *)(r10 -60) = r5     ; R5=6 R10=fp0 fp-64=mmmmmmmm",
+    "9877: (0f) r4 += r8                   ; R4=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+    "9878: (61) r1 = *(u32 *)(r10 -60)     ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-64=mmmmmmmm",
+    "9881: (56) if w1 != 0x4 goto pc+3     ; R1=4",
+    "9883: (79) r3 = *(u64 *)(r10 -400)    ; R3=scalar(id=751) R10=fp0 fp-400=scalar(id=751)",
+    "9884: (0f) r2 += r3"
+  ],
+  "native_offset_definition": "P0x3002 zero extends the 16-bit field at event_data_map+0x7d8a. P0x3010/P0x3016 keep 0..0x6cfb (27899) on the path to P0x301c.",
+  "fp400_definition": "B42 initializes fp-400 from the unspecified entry scalar. No executed full-width store replaces it before B9884; it is separate from the bounded RAX offset.",
+  "tag_definition": "P0xbb copies the event_data_map lookup result to R15; P0x26b stores it at native stack offset -264; P0x2eb7 reloads it. Static tag analysis at P0x301c has possible tags 0,1,6, with no tag 4. Actual checker B9863 reads tag 6; B9870 stores that singleton through the separate word at fp-60, then B9878 loses the interval.",
+  "lowering": "Use zero-extended full-width private word spill webs. Preserve low-word values and the existing bounded native offset; do not assert a bound for the entry scalar."
+}
