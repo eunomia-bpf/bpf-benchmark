@@ -44,10 +44,10 @@ static __attribute__((noinline,noclone)) void simulate(struct observation *out,u
  X86_SIM_L_DECLARE_STATE();X86_SIM_L_DECLARE_STACK();__u8 __x86_sim_abi_kind=0;
  __x86_native_stack_base=(__u64)(long)&native_stack[512];
  for(unsigned reg=0;reg<16;reg++)X86_SIM_L_WRITE_REG_WIDTH(reg,seed(reg),8);
- __x86_rsp.ptr=(void *)(long)-512;X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDX,(void *)&__x86_stack_mem.b[160],X86_SIM_TAG_STACK);
+ __x86_rsp.ptr=(void *)(long)-512;X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDX,(void *)(long)(160-512),X86_SIM_TAG_STACK);
  unsigned base=profile==3?X86_REG_NONE:base_reg,index_reg=base==X86_R8?X86_R9:X86_R8;
  X86_SIM_L_WRITE_REG_WIDTH(index_reg,16,8);
- if(base!=X86_REG_NONE&&base!=X86_RSP){if(profile==1)X86_SIM_L_WRITE_REG_PTR_TAG(base,(void *)&__x86_stack_mem.b[160],X86_SIM_TAG_STACK);else X86_SIM_L_WRITE_REG_PTR_TAG(base,&heap[256],profile==2?X86_SIM_TAG_ABI:X86_SIM_TAG_SCALAR);}
+ if(base!=X86_REG_NONE&&base!=X86_RSP){if(profile==1)X86_SIM_L_WRITE_REG_PTR_TAG(base,(void *)(long)(160-512),X86_SIM_TAG_STACK);else X86_SIM_L_WRITE_REG_PTR_TAG(base,&heap[256],profile==2?X86_SIM_TAG_ABI:X86_SIM_TAG_SCALAR);}
  unsigned scale=index_mode?index_mode-1:0,index=index_mode?index_reg:X86_REG_NONE;
  unsigned origin=profile==3?128:base==X86_RSP?0:profile==1?160:256;
  unsigned offset=origin+displacement+misalignment+(index_mode?(16U<<scale):0);
