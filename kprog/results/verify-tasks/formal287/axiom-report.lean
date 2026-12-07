@@ -1,0 +1,14 @@
+import KProgFormal.ClightRefinement.X86CallFrameEntry
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseAdvance.source
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseAdvance.advance
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseAdvance.prepare
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseAdvance.next_iteration
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseAdvance.exit
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseAdvance.frame_source
+#print axioms KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseAdvance.after_last
+#print axioms KProgFormal.ClightRefinement.X86CallFrameEntry.source
+#print axioms KProgFormal.ClightRefinement.X86CallFrameEntry.entry
+#print axioms KProgFormal.ClightRefinement.X86CallFrameEntry.prefix_run
+#print axioms KProgFormal.ClightRefinement.X86CallFrameEntry.call
+#print axioms KProgFormal.ClightRefinement.X86CallFrameEntry.from_site
+#print axioms KProgFormal.ClightRefinement.X86CallFrameEntry.from_last

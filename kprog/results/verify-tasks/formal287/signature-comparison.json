@@ -1,0 +1,66 @@
+{
+  "baseline_commit": "b1fac334808877fa3d0f3b84fb6c6fbbd17467a9",
+  "proof_commits": [
+    "3dffb30c846c7439970f9199994e993b1838d9be",
+    "e5a07e2f3d2d434ed1b14156330886ff3c000b1c"
+  ],
+  "changes": [
+    {
+      "module": "X86RegisterWriteRspReleaseAdvance",
+      "declarations": [
+        "parts",
+        "source",
+        "exit",
+        "after_last"
+      ],
+      "change": "Extract the counted inner loop from arm_ALU_REG_122 and frameCall from increasing independently. source uses the generic inner continuation; exit and after_last include wrapperContinuation and take 7 and 11 transitions."
+    },
+    {
+      "module": "X86CallFrameEntry",
+      "declarations": [
+        "temps",
+        "from_last"
+      ],
+      "change": "Use exported t12/t13 read temporaries; from_last carries the actual wrapper continuation and composes in 23 transitions."
+    }
+  ],
+  "extracted_signature_changes": [
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseAdvance.lean",
+      "name": "Parts",
+      "before": "private structure Parts where\n  body : CC.Stmt\n  increment : CC.Stmt\n  frame : CC.Stmt",
+      "after": "private structure Parts where\n  body : CC.Stmt\n  increment : CC.Stmt"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseAdvance.lean",
+      "name": "after_last",
+      "before": "theorem after_last (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)\n    (k : CC.Cont) (memory : CC.Mem)\n    (observedIndex : le.get X86_program_profile_bpf.___x86_release_i__5 =\n      some (.Vint (X86RegisterWriteRspReleaseSelect.index (5 : Fin 6)))) :\n    InternalRun ge 9\n      (.State function .Sskip (X86RegisterWriteRspReleaseLoop.loopContinuation k) e le memory)\n      (.State function frameCall k e\n        (le.set X86_program_profile_bpf.___x86_release_i__5 (.Vint (48#32))) memory)",
+      "after": "theorem after_last (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)\n    (k : CC.Cont) (memory : CC.Mem)\n    (observedIndex : le.get X86_program_profile_bpf.___x86_release_i__5 =\n      some (.Vint (X86RegisterWriteRspReleaseSelect.index (5 : Fin 6)))) :\n    InternalRun ge 11\n      (.State function .Sskip (X86RegisterWriteRspReleaseLoop.loopContinuation\n        (X86RegisterWriteRspReleaseLoop.wrapperContinuation k)) e le memory)\n      (.State function frameCall k e\n        (le.set X86_program_profile_bpf.___x86_release_i__5 (.Vint (48#32))) memory)"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseAdvance.lean",
+      "name": "exit",
+      "before": "theorem exit (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)\n    (k : CC.Cont) (memory : CC.Mem)\n    (observedIndex : le.get X86_program_profile_bpf.___x86_release_i__5 = some (.Vint (48#32))) :\n    InternalRun ge 5\n      (.State function body (X86RegisterWriteRspReleaseLoop.loopContinuation k) e le memory)\n      (.State function frameCall k e le memory)",
+      "after": "theorem exit (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.TempEnv)\n    (k : CC.Cont) (memory : CC.Mem)\n    (observedIndex : le.get X86_program_profile_bpf.___x86_release_i__5 = some (.Vint (48#32))) :\n    InternalRun ge 7\n      (.State function body (X86RegisterWriteRspReleaseLoop.loopContinuation\n        (X86RegisterWriteRspReleaseLoop.wrapperContinuation k)) e le memory)\n      (.State function frameCall k e le memory)"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseAdvance.lean",
+      "name": "source",
+      "before": "theorem source (k : CC.Cont) :\n    X86RegisterWriteRspReleaseLoop.loopContinuation k = .Kloop1 body increment (.Kseq frameCall k) \u2227\n    body = .Ssequence guard (.Ssequence offset X86RegisterWriteRspReleaseLoop.iteration)",
+      "after": "theorem source (k : CC.Cont) :\n    X86RegisterWriteRspReleaseLoop.loopContinuation k = .Kloop1 body increment k \u2227\n    body = .Ssequence guard (.Ssequence offset X86RegisterWriteRspReleaseLoop.iteration)"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameEntry.lean",
+      "name": "from_last",
+      "before": "theorem from_last (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (caller : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)\n    (binding cells helper : CC.Block) (base : CC.Integers.Ptrofs) (sp : BitVec 64)\n    (symbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_call_frame_values = some helper)\n    (global : CC.Genv.findFunctPtr ge.genv_genv helper = some (.Internal handler))\n    (notLocal : e.get X86_program_profile_bpf._x86_sim_inline_call_frame_values = none)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))\n    (observedIndex : le.get X86_program_profile_bpf.___x86_release_i__5 =\n      some (.Vint (X86RegisterWriteRspReleaseSelect.index (5 : Fin 6))))\n    (header : CC.Mem.load CC.Mptr memory binding 0 = some (.Vptr cells base))\n    (stackPointer : CC.Mem.load CC.Mptr memory cells\n      (CC.Integers.Ptrofs.unsigned (CC.Integers.Ptrofs.add base (64#64))) = some (.Vlong sp)) :\n    InternalRun ge 21\n      (.State caller .Sskip (X86RegisterWriteRspReleaseLoop.loopContinuation k) e le memory)\n      (.State handler afterSp\n        (continuation (.Kcall none caller e\n          (le.set X86_program_profile_bpf.___x86_release_i__5 (.Vint (48#32))) k)) CC.emptyEnv\n        (temps (initialTemps (.Vptr binding 0)) cells base sp) memory)",
+      "after": "theorem from_last (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (caller : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)\n    (binding cells helper : CC.Block) (base : CC.Integers.Ptrofs) (sp : BitVec 64)\n    (symbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_call_frame_values = some helper)\n    (global : CC.Genv.findFunctPtr ge.genv_genv helper = some (.Internal handler))\n    (notLocal : e.get X86_program_profile_bpf._x86_sim_inline_call_frame_values = none)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))\n    (observedIndex : le.get X86_program_profile_bpf.___x86_release_i__5 =\n      some (.Vint (X86RegisterWriteRspReleaseSelect.index (5 : Fin 6))))\n    (header : CC.Mem.load CC.Mptr memory binding 0 = some (.Vptr cells base))\n    (stackPointer : CC.Mem.load CC.Mptr memory cells\n      (CC.Integers.Ptrofs.unsigned (CC.Integers.Ptrofs.add base (64#64))) = some (.Vlong sp)) :\n    InternalRun ge 23\n      (.State caller .Sskip (X86RegisterWriteRspReleaseLoop.loopContinuation\n        (X86RegisterWriteRspReleaseLoop.wrapperContinuation k)) e le memory)\n      (.State handler afterSp\n        (continuation (.Kcall none caller e\n          (le.set X86_program_profile_bpf.___x86_release_i__5 (.Vint (48#32))) k)) CC.emptyEnv\n        (temps (initialTemps (.Vptr binding 0)) cells base sp) memory)"
+    }
+  ],
+  "higher_level_refinement_statements": "unchanged",
+  "native_state_assumptions": "unchanged",
+  "uncommitted_caller_drafts": [
+    "X86CallFrameComplete-caller-draft.patch",
+    "X86ReleaseOuterComplete-caller-draft.patch",
+    "X86ReleaseOuterCacheFrame-caller-draft.patch"
+  ]
+}

@@ -1,0 +1,1 @@
+Formal287 records the exported RSP advance and frame-entry proof migration. See result.md for proof commits, the first failing full check, inventories, and the next source-prefix proof. Compressed build logs and checks.json retain all local checks.

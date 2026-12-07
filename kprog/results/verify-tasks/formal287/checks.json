@@ -1,0 +1,53 @@
+{
+  "proof_commits": [
+    "3dffb30c846c7439970f9199994e993b1838d9be",
+    "e5a07e2f3d2d434ed1b14156330886ff3c000b1c"
+  ],
+  "production_changes": 0,
+  "proof_lines_added": 25,
+  "proof_lines_removed": 18,
+  "new_axiom_declarations": 0,
+  "unfinished_proof_tokens": 0,
+  "axiom_report_status": {
+    "stage": "axioms",
+    "pid": 1945104,
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/workspaces/kprog-raw/formal287/axiom-report.lean"
+    ],
+    "source_commit": "e5a07e2f3d2d434ed1b14156330886ff3c000b1c",
+    "started": "2026-12-07T19:38:27.407453+00:00",
+    "exit_code": 0,
+    "finished": "2026-12-07T19:38:28.679047+00:00"
+  },
+  "allowed_existing_dependencies": [
+    "propext",
+    "CC.externalFunctionsSem",
+    "CC.inlineAssemblySem",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "check": {
+    "stage": "check",
+    "pid": 1944831,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "e5a07e2f3d2d434ed1b14156330886ff3c000b1c",
+    "started": "2026-12-07T19:37:54.962656+00:00",
+    "exit_code": 2,
+    "finished": "2026-12-07T19:37:58.004304+00:00"
+  },
+  "first_failure": "error: KProgFormal/ClightRefinement/X86CallFrameStages.lean:9:2: expected original frame slot loop",
+  "first_failure_file": "KProgFormal/ClightRefinement/X86CallFrameStages.lean",
+  "first_failure_line": 9,
+  "first_failure_column": 2,
+  "error_count": 18,
+  "background_jobs": [],
+  "generations": 0,
+  "bytecode_comparisons": 0,
+  "checker_loads": 0
+}
