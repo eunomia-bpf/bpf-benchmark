@@ -9,7 +9,7 @@ Retained log analysis: 10711 instruction records. B176246–B176260 is a backwar
 Change: paired tag cells retain constant stack offsets and their four selection shifts are explicit target immediates (32, 16, 8, 4). Architectural values, stack bytes, pointer tags and flags retain their semantics.
 Validation: 41 focused tests pass, including every packed tag slot at six capacities, all 256 scalar-tag normalizations, and target bytecode inspection for variable tag-selection shifts. Earlier failed test logs remain in the raw directory.
 
-State: generation-in-progress; error: None.
+State: saved-and-dropped-pending-step; error: generation failed.
 Frame measurements: {}.
 Comparisons: [].
 New candidate verdicts: [].
@@ -19,9 +19,9 @@ Named counts before -> after:
 BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tetragon 0/1 -> 0/1; Tracee 0/0 -> 0/0.
 Application totals remain with the coordinator census.
 
-Exact next step: Detached completion.py performs the remaining steps after generate.rc exists: frame.py and prepare-candidate.py; compare with the retained B and honor the claim result. Collect the one permitted changed-B load, record its verdict with collect.py, map it with map-verdict.py, and land if accepted; otherwise save and drop the task worktree.
-Background PIDs: {"completion": "1336669", "generate": "1331733"}.
+Exact next step: Read the generation or completion error and finish the named request from the saved candidate commit, without repeating an indexed load.
+Background PIDs: {}.
 Raw output: /workspaces/kprog-raw/atetframe290.
 Worktree: /var/tmp/kprog-worktrees/kprog-atetframe290; task worktree TTL is three hours.
 Generation is limited to 6 GiB; any guest load uses 16 GiB outside that limit. Expected generation time is within ten minutes of launch; a reserved Spark load normally follows within 5–15 minutes.
-Blockers: no landed acceptance for the named request.
+Blockers: generation failed.
