@@ -1,0 +1,138 @@
+{
+  "request": "post-5VMIVk",
+  "candidate_commit": "c96183ea7abe6b8e50d0ff35a8541e09b33c5839",
+  "base_master": "9d3c89bfaa",
+  "source_boundary": "arm64_l_27f8",
+  "source_line": 35606,
+  "retained_input": "/var/tmp/kprog-tmp/aframe281/codegen-capture/codegen-input.bc",
+  "retained_input_sha256": "c23d86398502714cc9630b12b3b3a7d621f38d761b23c36f3b94b80a0c8b178e",
+  "generation": "Apply candidate typed passes to retained pre-storage module; no new frontend run.",
+  "previous_backend": {
+    "source_commit": "359f85e7f9",
+    "returncode": 1,
+    "machine_objects": 409,
+    "machine_object_bytes": 4536,
+    "first_source_line": 35606,
+    "object_exists": false
+  },
+  "capture_fields": [
+    {
+      "capture_offset": 0,
+      "table_offset": 576,
+      "table_bytes": 760,
+      "helper_effect": "read only; no writes or escapes"
+    },
+    {
+      "capture_offset": 8,
+      "table_offset": 584,
+      "table_bytes": 760,
+      "helper_effect": "read only; no writes or escapes"
+    },
+    {
+      "capture_offset": 16,
+      "table_offset": 40,
+      "table_bytes": 760,
+      "helper_effect": "read only; no writes or escapes"
+    },
+    {
+      "capture_offset": 24,
+      "table_offset": 48,
+      "table_bytes": 760,
+      "helper_effect": "read only; no writes or escapes"
+    },
+    {
+      "capture_offset": 32,
+      "table_offset": 600,
+      "table_bytes": 760,
+      "helper_effect": "read only; no writes or escapes"
+    },
+    {
+      "capture_offset": 40,
+      "table_offset": 592,
+      "table_bytes": 760,
+      "helper_effect": "read only; no writes or escapes"
+    },
+    {
+      "capture_offset": 48,
+      "table_offset": 608,
+      "table_bytes": 760,
+      "helper_effect": "read only; no writes or escapes"
+    },
+    {
+      "capture_offset": 56,
+      "table_offset": 616,
+      "table_bytes": 760,
+      "helper_effect": "read only; no writes or escapes"
+    },
+    {
+      "capture_offset": 64,
+      "table_offset": 24,
+      "table_bytes": 760,
+      "helper_effect": "read only; no writes or escapes"
+    },
+    {
+      "capture_offset": 72,
+      "table_offset": 32,
+      "table_bytes": 760,
+      "helper_effect": "read only; no writes or escapes"
+    },
+    {
+      "capture_offset": 80,
+      "table_offset": 56,
+      "table_bytes": 760,
+      "helper_effect": "read only; no writes or escapes"
+    },
+    {
+      "capture_offset": 88,
+      "table_offset": 16,
+      "table_bytes": 760,
+      "helper_effect": "read only; no writes or escapes"
+    },
+    {
+      "capture_offset": 96,
+      "table_offset": 64,
+      "table_bytes": 760,
+      "helper_effect": "read only; no writes or escapes"
+    },
+    {
+      "capture_offset": 104,
+      "table_offset": 72,
+      "table_bytes": 760,
+      "helper_effect": "read only; no writes or escapes"
+    }
+  ],
+  "entry_before": {
+    "objects": 1372,
+    "bytes": 12030
+  },
+  "after": [
+    {
+      "function": "trusted_arm64_arm64_sim_xdp",
+      "objects": 1369,
+      "bytes": 10750,
+      "instructions": 1822044
+    },
+    {
+      "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+      "objects": 3,
+      "bytes": 24,
+      "instructions": 700
+    }
+  ],
+  "entry_bytes_reduction": 1280,
+  "table_bytes_after": 0,
+  "fixture": "capture snapshots: 65536 executions agree; mutable/escaping aliases retained; BTF bytes agree",
+  "backend_driver_pid": 1282841,
+  "backend_child_pid": 1282842,
+  "backend_started_utc": "2026-12-07T07:14Z",
+  "backend_expected_finish_utc": "2026-12-07T07:43Z",
+  "backend_expected_outputs": [
+    "/workspaces/kprog-raw/aframe291/codegen-finished.json",
+    "/workspaces/kprog-raw/aframe291/codegen.log.gz",
+    "/var/tmp/kprog-tmp/aframe291/post-5VMIVk.bpf.o"
+  ],
+  "bsame": "pending object emission",
+  "vindex": "no claim or load",
+  "verdict": "no new verdict",
+  "landed": false
+}
