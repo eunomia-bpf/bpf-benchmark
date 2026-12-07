@@ -1,0 +1,33 @@
+x86_l_38bd:
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RBX), 0U);
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RBP), 6U);
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R14), 0U);
+	/* 0x38bd: mov    rax,QWORD PTR [rsp+0x18] */
+	{
+		__u64 __x86_fixed_value = X86_SIM_L_STACK_READ(-240, X86_WIDTH_64);
+		struct x86_sim_stack_value __x86_fixed_saved = {0};
+		__u8 __x86_fixed_tag = X86_SIM_L_SV_TAG_GET(3);
+		if (__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) {
+			__x86_fixed_saved.tag = __x86_fixed_tag;
+			__x86_fixed_saved.pointer = X86_SIM_L_SV_PTR(3);
+		}
+		X86_SIM_L_SAVED_NARROW_INTO(__x86_fixed_value, __x86_fixed_saved, X86_OP_MOV_LOAD, X86_WIDTH_64);
+		if (__x86_fixed_saved.tag != X86_SIM_TAG_SCALAR)
+			X86_SIM_L_WRITE_REG_PTR_TAG(X86_RAX, __x86_fixed_saved.pointer, __x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_fixed_saved.tag);
+		else
+			X86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_fixed_value, X86_WIDTH_64);
+	}
+x86_l_38c2:
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RAX), 6U);
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RBX), 0U);
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RBP), 6U);
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R14), 0U);
+	/* 0x38c2: lea    rdi,[rbx+rax*1] */
+	X86_SIM_RUN_OP(X86_OP_LEA, X86_RDI, X86_RBX, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);
+x86_l_38c6:
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RAX), 6U);
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RBX), 0U);
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_RBP), 6U);
+	X86_SIM_L_REG_TAG_SET(KPROG_X86_GPR_CELL(X86_R14), 0U);
+	/* 0x38c6: add    rdi,0x8a */
+	X86_SIM_RUN_OP(X86_OP_ALU_IMM, X86_RDI, X86_REG_NONE, X86_WIDTH_64, X86_ALU_ADD, 138ULL);
