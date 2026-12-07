@@ -37,7 +37,7 @@ State: {STATE['state']}
 Named accepted/total before -> after: BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tetragon 0/1 -> {STATE['tetragon']}; Tracee 0/0 -> 0/0. Application totals come from the coordinator census.
 Source and verification-tool commit: {source}
 Exact next step: {STATE['next']}
-Jobs: {jobs}. Generation began near 2026-12-07T13:14Z and is expected near 13:25Z; the completion deadline is near 13:42Z. The completion checks frames, compares with the most recent retained B using bsame.py, claims a changed B once, collects and indexes its first verdict, maps the refusal and most-resumed branches, and lands on acceptance or saves and removes the worktree on refusal.
+Jobs: {jobs}. Generation began near 2026-12-07T13:11Z and is expected near 13:22Z; the completion deadline is near 13:38Z. The completion checks frames, compares with the most recent retained B using bsame.py, claims a changed B once, collects and indexes its first verdict, maps the refusal and most-resumed branches, and lands on acceptance or saves and removes the worktree on refusal.
 Raw output: {R}/. Spark work directory: /home/yunwei37/kprog-verify/atetframe327. Relay request: spark-relay/req/atetframe327-1.sh. Transfer address: 10.42.1.20:57327.
 '''
  for p in (D/'README.md',D/'result.md',C/'cx/atetframe327/result.md',C/'cxc/atetframe327/result.md'):
