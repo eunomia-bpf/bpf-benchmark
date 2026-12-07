@@ -1,0 +1,161 @@
+{
+  "candidate-load-results-post-13aOPX.json": [
+    {
+      "request": "post-13aOPX",
+      "status": "refused",
+      "action": "first-load",
+      "guest_exit": 0,
+      "log": "/workspaces/kprog-raw/xtetlimit138/candidate-load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz"
+    }
+  ],
+  "candidate-load-results-post-1O5BCt.json": [
+    {
+      "request": "post-1O5BCt",
+      "status": "refused",
+      "action": "retained"
+    }
+  ],
+  "candidate-frames.json": [
+    {
+      "request": "post-13aOPX",
+      "sections": {
+        ".text": {
+          "frame_bytes": 0,
+          "instruction_slots": 0
+        },
+        "kprobe/trusted": {
+          "frame_bytes": 496,
+          "instruction_slots": 55203
+        }
+      }
+    },
+    {
+      "request": "post-1O5BCt",
+      "sections": {
+        ".text": {
+          "frame_bytes": 0,
+          "instruction_slots": 0
+        },
+        "kprobe/trusted": {
+          "frame_bytes": 496,
+          "instruction_slots": 55203
+        }
+      }
+    }
+  ],
+  "measured-cause.json": {
+    "source_commit": "48fdbf2649",
+    "processed": 16777217,
+    "leading_native_region": "0x1d00..0x1d3f",
+    "visits": 1981236,
+    "sites": [
+      {
+        "P": "0x1d30",
+        "visits": 852960,
+        "categories": {
+          "arithmetic_or_move": 767664,
+          "frame_load": 85296
+        }
+      },
+      {
+        "P": "0x1d2c",
+        "visits": 255888,
+        "categories": {
+          "arithmetic_or_move": 255888
+        }
+      },
+      {
+        "P": "0x1d38",
+        "visits": 170592,
+        "categories": {
+          "frame_load": 85296,
+          "control": 85296
+        }
+      },
+      {
+        "P": "0x1d12",
+        "visits": 160310,
+        "categories": {
+          "arithmetic_or_move": 84870,
+          "frame_store": 28290,
+          "control": 28290,
+          "frame_load": 18860
+        }
+      },
+      {
+        "P": "0x1d22",
+        "visits": 144711,
+        "categories": {
+          "arithmetic_or_move": 144711
+        }
+      },
+      {
+        "P": "0x1d1f",
+        "visits": 123304,
+        "categories": {
+          "frame_load": 75067,
+          "arithmetic_or_move": 48237
+        }
+      },
+      {
+        "P": "0x1d08",
+        "visits": 103730,
+        "categories": {
+          "frame_load": 18860,
+          "arithmetic_or_move": 37720,
+          "control": 28290,
+          "frame_store": 18860
+        }
+      },
+      {
+        "P": "0x1d04",
+        "visits": 75441,
+        "categories": {
+          "immediate_load": 9431,
+          "arithmetic_or_move": 47150,
+          "other_load": 9430,
+          "frame_store": 9430
+        }
+      },
+      {
+        "P": "0x1d17",
+        "visits": 66010,
+        "categories": {
+          "frame_load": 18860,
+          "frame_store": 18860,
+          "arithmetic_or_move": 18860,
+          "control": 9430
+        }
+      },
+      {
+        "P": "0x1d0d",
+        "visits": 28290,
+        "categories": {
+          "frame_load": 18860,
+          "arithmetic_or_move": 9430
+        }
+      }
+    ],
+    "unmapped_visits": 4091129,
+    "read_failures": 0,
+    "out_of_range_indices": 0,
+    "counter_sum": 16777217,
+    "auxiliary_entry_visits": {
+      "0": 2,
+      "1": 2
+    },
+    "diagnostic_verdict": "refused",
+    "terminal": {
+      "processed": 16777217,
+      "limit": 16777216,
+      "max_states_per_insn": 52,
+      "total_states": 697478,
+      "peak_states": 4425,
+      "mark_read": 0,
+      "frame_bytes": 496,
+      "last_logged_B": 22589
+    }
+  },
+  "vlog": "/workspaces/kprog-raw/xtetlimit138/candidate-load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz\trefused\tB21951\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=496",
+  "previous_candidate": "43db813b1657ecb54448bfcf411717d8960f8e04"
+}
