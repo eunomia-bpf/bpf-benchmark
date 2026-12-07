@@ -1,0 +1,5 @@
+1241: 		__u32 __x86_masked_6eb = X86_SIM_L_READ_REG(X86_RCX);
+1242: 		asm volatile("%0 = %0" : "+r"(__x86_masked_6eb));
+1243: 		__x86_masked_6eb &= 15U;
+1244: 		if (__x86_masked_6eb < 6U) goto x86_l_7cb;
+1247: 		X86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RCX, 0U | (__x86_masked_6eb << 2), X86_WIDTH_8, 0);
