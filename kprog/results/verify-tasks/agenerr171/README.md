@@ -17,7 +17,7 @@ Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. No othe
 
 Retained e26e213a21 B remains refused: processed 16777217, total_states 1444590, peak_states 44618, first final instruction B53595/P0x4850, checker stack 384+0, rounded static section-frame sum 416 bytes. That verdict stays with that B.
 
-Background jobs: generator PID 1623404, collector PID 1625327, loadserver PID 1623593.
+Background jobs: generator PID 1623404, collector PID 1625327, loadserver PID 1623593, postprocess PID 1625979.
 Expected finish: generation and one Spark first-load result usually within ten minutes; the relay starts within about 30 seconds of dispatch. Outputs: generate.done, static-frame.json, records.json, jobs.json, dispatch.log, results/agenerr171-000/, completion-summary.json, collection.done and worktree-land.log or worktree-drop.log under /workspaces/kprog-raw/agenerr171/.
 
 NEXT: the detached collector finishes generation, compares B, records a rounded frame chain above 512 bytes without loading, otherwise claims and dispatches a different B once via agenerr171-2.sh on spark1. It collects and indexes the result, lands on acceptance or saves and drops the worktree on refusal, then updates this receipt. The coordinator reads completion-summary.json, summarizes the checker log with vlog.py (verdict, processed count and final instruction only), and uses candidate.c.gz plus BTF mapping to name the next native instruction if refused. No second diagnostic capture is scheduled.
