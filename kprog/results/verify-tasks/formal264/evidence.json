@@ -1,0 +1,43 @@
+{
+  "task": "formal264",
+  "source_commit": "e21b92f7726cc167fc58b2acc5b0878d8be5cb23",
+  "log": "/workspaces/kprog-raw/formal263/check-build.log",
+  "log_sha256": "fe26684142fbf956a76768d3f85b83e0a3050bb05f225551caee5439f01f5cbc",
+  "log_lines": 114807,
+  "preserved_log": "check-build.log.gz",
+  "make_check_exit_code": 2,
+  "lean_build": {
+    "result": "passed",
+    "jobs": 2433,
+    "log_line": 27533
+  },
+  "first_failing_check": {
+    "name": "arm64 real helper ABI",
+    "cases": 164,
+    "failures": 2,
+    "locations": [
+      {
+        "file": "kprog/formal/Makefile",
+        "line": 269,
+        "role": "first failing check recipe"
+      },
+      {
+        "file": "kprog/formal/oracles/test_arm64_helper_call_host.c",
+        "line": 1263,
+        "role": "nonzero exit from accumulated failures"
+      },
+      {
+        "file": "kprog/formal/oracles/test_arm64_helper_call_host.c",
+        "line": 1261,
+        "role": "run(0), run(1), run_output_effects invocation order"
+      }
+    ],
+    "summary_log_line": 114806,
+    "individual_failing_assertion": "The retained output reports only the aggregate; a specific helper or assertion is not identified."
+  },
+  "production_lines_changed": 0,
+  "proof_lines_changed": 0,
+  "new_generations": 0,
+  "new_loads": 0,
+  "new_check_runs": 0
+}
