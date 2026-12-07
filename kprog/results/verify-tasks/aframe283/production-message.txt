@@ -1,0 +1,12 @@
+Bound capture lifetimes after complete field definitions
+
+Join constant direct store and memset byte ranges within each basic block.
+A complete definition kills old contents at its first write; reads reset
+coverage and ambiguous addresses contribute no bytes. Preserve every memory
+operation and remain conservative across control-flow edges.
+
+Design conformance: kprog/docs/design.md pipeline step 2,
+"compile-time specialization of trusted interpreter I to P".
+
+Seven coverage fixtures and twelve existing lifetime fixtures agree for
+65536 inputs each at O0/O2.

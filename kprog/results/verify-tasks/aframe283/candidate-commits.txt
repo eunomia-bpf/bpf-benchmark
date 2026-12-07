@@ -1,0 +1,24 @@
+e89691c019f45f6e7b3337a69b10fe7a46c5ab9f Preserve typed register pairs across arm64 copy lowering
+bbe5c95745dc10729794300eeea217b33b9749dd Materialize arm64 register pairs before reconstruction
+a980628b3813870ae2204cafc27307796cb41667 Avoid expanding inert SP release bodies in direct arm64 instructions
+e9124613b46e0162be6a56a8845c298962543181 Specialize direct arm64 register writes with no SP operands
+da3264048e0c2e58564ef16dcd9498b432fe5c28 Point arm64 frontend evidence at its retained phase records
+fe7ba20d94a0d18d66b88743f5b33cae4d854c10 Specialize SP-based direct accesses without native writeback
+987c51922134a179c7e82129c97494982498a1bb Emit arm64 frontend IR without optimized-codegen expansion
+534e188810e9d6c61edab30d26f05745cd4693ba Integrate typed arm64 region storage sequence
+953cb26b4f676713a1fc86598f6bba8c28f2eebf Preserve optional region layout and compiler source identity
+e942dcce528e4d565d339d23269e2b28139cff81 Match the two measured capture repacking stages
+ce7d54a075066ac07a10e8dcb014d51523400e2f Record typed-region frame reduction evidence
+a58eda4c8c66b66f2a93b636faa7fb42d628064f Accept bounded optional region partition arguments
+230618cb7ab4a3b99c4f7ea0ac07d44f658d7bbd Compare unchanged optional regions by complete decoded IR
+7a2127f19cdf91a24a09c5f830fc2dc118500d49 Retain arm64 writer implementation entry points during region lowering
+fb6544dfc1f75925fec6163359a60bfe7b0d4042 Preserve helper scratch lifetimes in arm64 frontend IR
+26f58302f5e0cb144d64ccb47fa84211af006d30 Fold closed arm64 pointer tables before region selection
+0b8a064f27e5ef1c26c32ef56951bf647b5afdb5 Group arm64 frame storage after the measured handler partition
+c49af4c4f271acbede323b7ba7f845b00e0d093a Localize closed arm64 stack object lifetimes before checking
+f0f4873f37a0700f43fdc5699cf521d6c9250554 Bound closed arm64 object lifetimes across pointer joins and local captures
+d733f11c9b591851592672528091380037ee51ff Bound closed local helper argument lifetimes in arm64 IR
+b26d187b2b11bdccc943750b22144fee704a99c6 Prioritize overlapping arm64 object lifetimes for stack coloring
+4a80508ac9775fab75c3f0a53e76cd004e259d16 Sink closed arm64 capture stores before frame lifetime analysis
+312aac9f58bd6394c81d2ed8bbf44fc5c63dd0f6 Pack arm64 stack tag groups into 32-bit words
+f55ecc7eb300332778872807d04e30a9bb4d4107 Bound capture lifetimes after complete field definitions
