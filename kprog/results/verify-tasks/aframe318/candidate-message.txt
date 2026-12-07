@@ -1,0 +1,5 @@
+Lower independent packed scalar tags with branch-free arithmetic
+
+Design basis: kprog/docs/design.md step 2 specializes the faithful interpreter while preserving native operations and static types. Recover prerequisite arm64 lowering from 30c834c278 and express its independent tag clearing with four-bit arithmetic, retaining architectural bytes, pointer tags and native flags.
+
+Evidence: aframe317 frames 952/48 bytes exceed the rounded 512-byte call-chain limit. All 4096 adjacent-tag cases match the preceding arithmetic expression; four helper provenance cases pass.
