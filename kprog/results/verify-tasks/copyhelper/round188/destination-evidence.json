@@ -1,0 +1,141 @@
+{
+  "0x14f": {
+    "operation": "call",
+    "operands": [
+      "154 <generic_retkprobe_event+0x154>"
+    ],
+    "symbol": "bpf_map_lookup_elem",
+    "memory": []
+  },
+  "0x154": {
+    "operation": "test",
+    "operands": [
+      "rax",
+      "rax"
+    ],
+    "symbol": null,
+    "memory": []
+  },
+  "0x30a": {
+    "operation": "mov",
+    "operands": [
+      "rcx",
+      "rax"
+    ],
+    "symbol": null,
+    "memory": []
+  },
+  "0x32f": {
+    "operation": "mov",
+    "operands": [
+      "QWORD PTR [rsp+0x8]",
+      "rax"
+    ],
+    "symbol": null,
+    "memory": [
+      [
+        "QWORD PTR [rsp+0x8]",
+        -288
+      ]
+    ]
+  },
+  "0x1100": {
+    "operation": "mov",
+    "operands": [
+      "rdi",
+      "QWORD PTR [rsp+0x8]"
+    ],
+    "symbol": null,
+    "memory": [
+      [
+        "QWORD PTR [rsp+0x8]",
+        -288
+      ]
+    ]
+  },
+  "0x1105": {
+    "operation": "add",
+    "operands": [
+      "rdi",
+      "0xa0"
+    ],
+    "symbol": null,
+    "memory": []
+  },
+  "0x1138": {
+    "operation": "mov",
+    "operands": [
+      "rcx",
+      "QWORD PTR [r15+rcx*1]"
+    ],
+    "symbol": null,
+    "memory": [
+      [
+        "QWORD PTR [r15+rcx*1]",
+        null
+      ]
+    ]
+  },
+  "0x113c": {
+    "operation": "mov",
+    "operands": [
+      "QWORD PTR [rdi+rsi*1]",
+      "rcx"
+    ],
+    "symbol": null,
+    "memory": [
+      [
+        "QWORD PTR [rdi+rsi*1]",
+        false
+      ]
+    ]
+  },
+  "candidate_commit": "e51132bdc86c72f1b29c67fca368f441ad7d550c",
+  "initializer_slot": -288,
+  "proof_instructions": 474,
+  "classified_writes": 82,
+  "callback": "P0x1089",
+  "proof_checks": {
+    "partial-overlap": true,
+    "unknown-alias": true,
+    "unknown-callback": true,
+    "initializer-bypass": true,
+    "partial-initializer": true,
+    "native-unchanged": true
+  },
+  "rendered_source_sha256": "5c6eaa49dffb7e1dd6de26d4f30cc97541066e0f56992022469799b1a9395d17",
+  "tag_loss_edges": [
+    {
+      "P": "0xd3f",
+      "operation": "jmp",
+      "operands": [
+        "d7c <generic_retkprobe_event+0xd7c>"
+      ],
+      "symbol": null,
+      "next": "0xd7c",
+      "before": [
+        65
+      ],
+      "after": [
+        null
+      ]
+    },
+    {
+      "P": "0x1089",
+      "operation": "call",
+      "operands": [
+        "108e <generic_retkprobe_event+0x108e>"
+      ],
+      "symbol": "bpf_loop",
+      "next": "0x108e",
+      "before": [
+        65
+      ],
+      "after": [
+        null
+      ]
+    }
+  ],
+  "native_source_type": "map-value-or-null lookup result at P0x14f; TAG_SCALAR|TAG_MAP_VALUE=65 at P0x32f",
+  "retained_B": "5945a0e3ef; B10009 scalar copy, B10051 scalar spill, B12138 scalar reload, B12416/P0x113c scalar destination store refused"
+}

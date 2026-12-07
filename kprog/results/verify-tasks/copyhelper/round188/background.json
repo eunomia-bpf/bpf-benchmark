@@ -1,0 +1,33 @@
+{
+  "recorded": "2026-12-07T02:48:19.078752+00:00",
+  "processes": [
+    {
+      "pid": 960488,
+      "ppid": 1,
+      "state": "Ss",
+      "elapsed": "03:29",
+      "command": "bash /workspaces/kprog-raw/copyhelper188/run.sh"
+    },
+    {
+      "pid": 960490,
+      "ppid": 960488,
+      "state": "Sl",
+      "elapsed": "03:29",
+      "command": "python3 kprog/verify/gen.py /workspaces/kprog-raw/copyhelper188/requests.tsv /workspaces/kprog-raw/copyhelper188/gen /var/tmp/kprog-tmp/copyhelper188/generation 1"
+    },
+    {
+      "pid": 964035,
+      "ppid": 960490,
+      "state": "S",
+      "elapsed": "01:25",
+      "command": "python3 /var/tmp/kprog-worktrees/kprog-copyhelper188/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-vGBOlO/generated/request.native.o generic_retkprobe_event /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-vGBOlO/metadata.json /var/tmp/kprog-tmp/copyhelper188/generation/x86_kvm_corpus_20261201_164031_677736-post-vGBOlO/generated /var/tmp/kprog-worktrees/kprog-copyhelper188/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/copyhelper188/generation/x86_kvm_corpus_20261201_164031_677736-post-vGBOlO/cache"
+    },
+    {
+      "pid": 965668,
+      "ppid": 964035,
+      "state": "R",
+      "elapsed": "00:21",
+      "command": "/usr/bin/python3 /var/tmp/kprog-worktrees/kprog-copyhelper188/kprog/verifier_shaping.py /var/tmp/kprog-tmp/copyhelper188/generation/x86_kvm_corpus_20261201_164031_677736-post-vGBOlO/cache/.build-f1612bff1e8d167db32f655bd57ffb49ec196c8ce72651d4dda11f4fc7e442fc-kcvebbxg/generated/trusted_x86.bpf.before.mir /var/tmp/kprog-tmp/copyhelper188/generation/x86_kvm_corpus_20261201_164031_677736-post-vGBOlO/cache/.build-f1612bff1e8d167db32f655bd57ffb49ec196c8ce72651d4dda11f4fc7e442fc-kcvebbxg/generated/trusted_x86.bpf.packed.mir"
+    }
+  ]
+}

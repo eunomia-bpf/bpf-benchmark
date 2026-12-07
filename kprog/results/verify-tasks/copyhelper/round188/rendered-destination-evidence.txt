@@ -1,0 +1,19 @@
+x86_l_32f:
+	/* 0x32f: mov    QWORD PTR [rsp+0x8],rax */
+	X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_RAX, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);
+#if defined(__bpf__) || defined(__BPF__)
+	__x86_destination_32f.pointer = X86_SIM_L_REG_VALUE(X86_RAX);
+	__x86_destination_32f.tag = X86_SIM_L_REG_TAG(X86_RAX);
+#endif
+x86_l_334:
+	/* 0x334: mov    QWORD PTR [rsp+0x28],r12 */
+
+x86_l_1100:
+	/* 0x1100: mov    rdi,QWORD PTR [rsp+0x8] */
+	if (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RDI, X86_RSP, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(8ULL))) {
+		X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RSP, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 8ULL);
+	}
+#if defined(__bpf__) || defined(__BPF__)
+	X86_SIM_L_STORE_REG_CELL(X86_RDI, __x86_destination_32f.pointer, __x86_destination_32f.tag);
+#endif
+x86_l_1105:
