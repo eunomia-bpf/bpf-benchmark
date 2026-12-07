@@ -1,0 +1,65 @@
+{
+  "input": "/var/tmp/kprog-tmp/aframe277/generated-final.bc",
+  "method": "Forward may-active machine lifetime overlap followed by stable size-first greedy merging; diagnostic model, not checker verdict",
+  "functions": [
+    "function=trusted_arm64_arm64_sim_xdp objects=961 iterations=14 model_groups=44"
+  ],
+  "target_groups": [
+    {
+      "group": "group=0 bytes=32",
+      "members": 462,
+      "first_members": [
+        "0:",
+        "9:__a64_memory_value3599938.i",
+        "10:__a64_memory_value3598049.i"
+      ]
+    },
+    {
+      "group": "group=12 bytes=8",
+      "members": 54,
+      "first_members": [
+        "12:___it3591115.i",
+        "21:___it2553131.i",
+        "30:___it2502187.i"
+      ]
+    },
+    {
+      "group": "group=795 bytes=8",
+      "members": 1,
+      "first_members": [
+        "795:__a64_stack_pointer_1"
+      ]
+    },
+    {
+      "group": "group=796 bytes=8",
+      "members": 1,
+      "first_members": [
+        "796:__a64_stack_pointer_2"
+      ]
+    },
+    {
+      "group": "group=804 bytes=8",
+      "members": 1,
+      "first_members": [
+        "804:__a64_stack_pointer_10"
+      ]
+    },
+    {
+      "group": "group=806 bytes=8",
+      "members": 1,
+      "first_members": [
+        "806:__a64_stack_pointer_12"
+      ]
+    }
+  ],
+  "group_overlap_witnesses": [
+    "disjoint=__a64_stack_pointer_1,__a64_memory_value3591907.i groups=795,0 blocker=__a64_stack_pointer_1, machine_block=0 ir_block=entry local_instruction=91 opcode=21",
+    "disjoint=__a64_stack_pointer_1,___it3591115.i groups=795,12 blocker=__a64_stack_pointer_1,__a64_memory_value2916566.i.i machine_block=22966 ir_block=if.end2916541.i.i local_instruction=1 opcode=21",
+    "disjoint=__a64_stack_pointer_2,__a64_memory_value3591907.i groups=796,0 blocker=__a64_stack_pointer_2, machine_block=0 ir_block=entry local_instruction=93 opcode=21",
+    "disjoint=__a64_stack_pointer_2,___it3591115.i groups=796,12 blocker=__a64_stack_pointer_2,__a64_memory_value2916566.i.i machine_block=22966 ir_block=if.end2916541.i.i local_instruction=1 opcode=21",
+    "disjoint=__a64_stack_pointer_10,__a64_memory_value3591907.i groups=804,0 blocker=__a64_stack_pointer_10, machine_block=0 ir_block=entry local_instruction=109 opcode=21",
+    "disjoint=__a64_stack_pointer_10,___it3591115.i groups=804,12 blocker=__a64_stack_pointer_10,__a64_memory_value2916566.i.i machine_block=22966 ir_block=if.end2916541.i.i local_instruction=1 opcode=21",
+    "disjoint=__a64_stack_pointer_12,__a64_memory_value3591907.i groups=806,0 blocker=__a64_stack_pointer_12, machine_block=0 ir_block=entry local_instruction=113 opcode=21",
+    "disjoint=__a64_stack_pointer_12,___it3591115.i groups=806,12 blocker=__a64_stack_pointer_12,__a64_memory_value2916566.i.i machine_block=22966 ir_block=if.end2916541.i.i local_instruction=1 opcode=21"
+  ]
+}

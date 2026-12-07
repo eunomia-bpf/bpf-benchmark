@@ -1,0 +1,19 @@
+{
+  "input": "3ffdc4710ce940b3b19e8c155e4fb6b9e3407389249e253cd87cbd49c8d72003",
+  "capture_record_size": 32,
+  "capture_field_stores": [
+    "function=trusted_arm64_arm64_sim_xdp object=%0 instruction=965 block=entry operation=store direct=0 constant_offset=1 offset=16 bytes=8 value_name=__a64_stack_tag volatile=0 atomic=0 dominates_helper=1",
+    "function=trusted_arm64_arm64_sim_xdp object=%0 instruction=146836 block=if.end2918338.i.i operation=store direct=0 constant_offset=1 offset=24 bytes=8 value_name=lane_bits9425 volatile=0 atomic=0 dominates_helper=1",
+    "function=trusted_arm64_arm64_sim_xdp object=%0 instruction=146945 block=if.end2918690.i.i operation=store direct=0 constant_offset=1 offset=8 bytes=8 value_name=__a64_mat_value2918583.0.i.i volatile=0 atomic=0 dominates_helper=1",
+    "function=trusted_arm64_arm64_sim_xdp object=%0 instruction=146950 block=if.end2918690.i.i operation=store direct=1 constant_offset=1 offset=0 bytes=8 value_name=.sroa.13.0..sroa.13.0..sroa.13.0..sroa.13.0..sroa.13.0..sroa.13.0..sroa.13.16.__a64_x8.sroa.0.0.__a64_x8.sroa.0.0.35411 volatile=0 atomic=0 dominates_helper=1"
+  ],
+  "capture_helper_call": [
+    "function=trusted_arm64_arm64_sim_xdp object=%0 instruction=146952 block=codeRepl585 operation=trusted_arm64_arm64_sim_xdp.native_region.capture.capture direct=1"
+  ],
+  "overlap_member_accesses": [
+    "function=trusted_arm64_arm64_sim_xdp object=%__a64_memory_value2916566.i.i instruction=146882 block=if.end2916541.i.i operation=llvm.lifetime.start.p0 direct=1",
+    "function=trusted_arm64_arm64_sim_xdp object=%__a64_memory_value2916566.i.i instruction=146894 block=do.body2917310.i.i operation=indirect-call direct=1",
+    "function=trusted_arm64_arm64_sim_xdp object=%__a64_memory_value2916566.i.i instruction=146895 block=do.body2917310.i.i operation=load direct=1",
+    "function=trusted_arm64_arm64_sim_xdp object=%__a64_memory_value2916566.i.i instruction=146899 block=if.end2917786.i.i operation=llvm.lifetime.end.p0 direct=1"
+  ]
+}
