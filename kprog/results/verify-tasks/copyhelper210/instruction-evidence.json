@@ -1,0 +1,186 @@
+{
+  "source_commit": "7e9c731a605dd46d1504156911f7ff8058604e3c",
+  "object": "/workspaces/kprog-raw/copyhelper209/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+  "request": "post-fg2gAp",
+  "verdict": "refused",
+  "processed": 16777217,
+  "processing_limit": 16777216,
+  "reported_stack": "488+0",
+  "entry_frame": 480,
+  "terminal_B": 102612,
+  "terminal_source_line": 0,
+  "following_B": 102613,
+  "following_C_line": 6548,
+  "following_P": "0x93c",
+  "following_native_instruction": "mov rdx,QWORD PTR [rsp+0x80]",
+  "following_generated_line": "__u64 value = X86_SIM_L_STACK_READ(-168, X86_WIDTH_64);",
+  "line_table": [
+    {
+      "B": 102610,
+      "C_line": 269,
+      "file": "x86_sim.h"
+    },
+    {
+      "B": 102611,
+      "C_line": 0,
+      "file": "x86_sim.h"
+    },
+    {
+      "B": 102613,
+      "C_line": 6548,
+      "file": "kprog-tmp/copyhelper209/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-a3bbcc6d6e148f8ce6725226508f0adbb208c5b8b12b739f5f05a83fe7959ae4-1x474g41/generated/trusted_x86.bpf.c"
+    },
+    {
+      "B": 102614,
+      "C_line": 6548,
+      "file": "kprog-tmp/copyhelper209/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-a3bbcc6d6e148f8ce6725226508f0adbb208c5b8b12b739f5f05a83fe7959ae4-1x474g41/generated/trusted_x86.bpf.c"
+    },
+    {
+      "B": 102615,
+      "C_line": 269,
+      "file": "x86_sim.h"
+    },
+    {
+      "B": 102617,
+      "C_line": 6560,
+      "file": "kprog-tmp/copyhelper209/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-a3bbcc6d6e148f8ce6725226508f0adbb208c5b8b12b739f5f05a83fe7959ae4-1x474g41/generated/trusted_x86.bpf.c"
+    },
+    {
+      "B": 102618,
+      "C_line": 6582,
+      "file": "kprog-tmp/copyhelper209/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-a3bbcc6d6e148f8ce6725226508f0adbb208c5b8b12b739f5f05a83fe7959ae4-1x474g41/generated/trusted_x86.bpf.c"
+    }
+  ],
+  "instructions": [
+    {
+      "B": 102610,
+      "opcode": "0x7",
+      "destination": 9,
+      "source": 0,
+      "offset": 0,
+      "immediate": 8
+    },
+    {
+      "B": 102611,
+      "opcode": "0x5",
+      "destination": 0,
+      "source": 0,
+      "offset": 13280,
+      "immediate": 0
+    },
+    {
+      "B": 102612,
+      "opcode": "0xb7",
+      "destination": 2,
+      "source": 0,
+      "offset": 0,
+      "immediate": -168
+    },
+    {
+      "B": 102613,
+      "opcode": "0xf",
+      "destination": 1,
+      "source": 2,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 102614,
+      "opcode": "0x79",
+      "destination": 6,
+      "source": 1,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 102615,
+      "opcode": "0xbf",
+      "destination": 3,
+      "source": 6,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 102616,
+      "opcode": "0x7",
+      "destination": 3,
+      "source": 0,
+      "offset": 0,
+      "immediate": 16
+    },
+    {
+      "B": 102617,
+      "opcode": "0xc5",
+      "destination": 3,
+      "source": 0,
+      "offset": 889,
+      "immediate": 0
+    }
+  ],
+  "log_tail": [
+    "102127: (b7) r2 = -128                ; R2=-128\n",
+    "102128: (bf) r3 = r1                  ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=392,off=392) R3=map_value(map=.bss.kprog_stac,ks=4,vs=392,off=392)\n",
+    "102129: (0f) r3 += r2                 ; R2=-128 R3=map_value(map=.bss.kprog_stac,ks=4,vs=392,off=264)\n",
+    "102130: (79) r2 = *(u64 *)(r3 +0)     ; R2=scalar() R3=map_value(map=.bss.kprog_stac,ks=4,vs=392,off=264)\n",
+    "102131: (7b) *(u64 *)(r10 -112) = r8          ; R8=scalar(id=1175206,smin=umin=smin32=umin32=880,smax=umax=smax32=umax32=887,var_off=(0x370; 0x7)) R10=fp0 fp-112=scalar(id=1175206,smin=umin=smin32=umin32=880,smax=umax=smax32=umax32=887,var_off=(0x370; 0x7))\n",
+    "102132: (15) if r2 == 0x1 goto pc+1   ; R2=scalar()\n",
+    "102133: (05) goto pc+478\n",
+    "102612: (b7) r2 = -168\n",
+    "BPF program is too large. Processed 16777217 insn\n",
+    "verification time 35272107 usec\n",
+    "stack depth 488+0\n",
+    "processed 16777217 insns (limit 16777216) max_states_per_insn 22 total_states 1018100 peak_states 2209 mark_read 0\n",
+    "\n"
+  ],
+  "previous": {
+    "commit": "b57d316b38",
+    "B": 10100,
+    "C_line": 11495,
+    "line": "if (saved.tag != X86_SIM_TAG_SCALAR && saved.tag == tag) {",
+    "native": "/* 0x10b0: mov    rcx,QWORD PTR [rsp+0x60] */",
+    "nearby": [
+      {
+        "line": 11493,
+        "text": "\t\t__u8 tag = X86_SIM_L_REG_TAG(X86_RCX);"
+      },
+      {
+        "line": 11494,
+        "text": "\t\tvoid *pointer = X86_SIM_L_REG_VALUE(X86_RCX);"
+      },
+      {
+        "line": 11495,
+        "text": "\t\tif (saved.tag != X86_SIM_TAG_SCALAR && saved.tag == tag) {"
+      },
+      {
+        "line": 11496,
+        "text": "\t\t\tpointer = saved.pointer;"
+      },
+      {
+        "line": 11497,
+        "text": "\t\t\tX86_SIM_L_STORE_REG_CELL(X86_RCX, KPROG_PTR_ADD64_BITS(pointer, (__u64)__x86_pair_remaining_10b0), tag);"
+      },
+      {
+        "line": 11498,
+        "text": "\t\t} else {"
+      }
+    ],
+    "object": "/workspaces/kprog-raw/copyhelper208/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+    "refusal": "math between map_value pointer and register with unbounded min value is not allowed",
+    "processed": 3447757,
+    "reported_stack": "488+0",
+    "previous": {
+      "commit": "d49ffc61fe",
+      "B": 10100,
+      "P": "0x10b0",
+      "processed": 3447924
+    },
+    "earlier": {
+      "commit": "4dafebaa2e",
+      "B": 41594,
+      "P": "0x853",
+      "processed": 4925200
+    },
+    "cause": "The remaining count is reduced modulo 4097 before it is spilled to .bss.kprog_stac+8; the scalar reload at B10099 loses that interval before the typed add at B10100. The native all-path proof bounds remaining by 4096."
+  },
+  "cause": "The stock checker reached its instruction-processing limit. B102612 has line zero; B102613 maps to the generated stack reload at native P0x93c. This stopping location alone does not identify the source of repeated state exploration."
+}
