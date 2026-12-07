@@ -1,0 +1,56 @@
+{
+  "request": "post-xKDiTz",
+  "previous": {
+    "source_commit": "e99672d36bddf259aaa6a73835140a9b1b4d74c8",
+    "B": 38506,
+    "P": "0x3478",
+    "processed": 16777217,
+    "stack_bytes": 424,
+    "total_states": 574262,
+    "peak_states": 17961
+  },
+  "current": {
+    "source_commit": "1eb50eaeebbb298b97dc93231668c96875cd3a7e",
+    "verify_commit": "1eb50eaeebbb298b97dc93231668c96875cd3a7e",
+    "B_object": "/workspaces/kprog-raw/agenerr156/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+    "B_sha256": "8e851f65957df26bf686196a6d08c054e3be1979d41cec1e02cae4250a09b6e7",
+    "log": "/workspaces/kprog-raw/agenerr156/results/agenerr156-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+    "verdict": "refused",
+    "B": 47092,
+    "P": "0x4214",
+    "processed": 16777217,
+    "limit": 16777216,
+    "max_states_per_insn": 112,
+    "total_states": 1498501,
+    "peak_states": 30980,
+    "stack_bytes": 392,
+    "index_key": "5b4adbdeb76ba4e0fe9900b1c94da2d4f5cc412db1dac48a68d3d3b5e177d3e9",
+    "BTF_location": {
+      "B": 47092,
+      "file": "/var/tmp/kprog-tmp/agenerr156/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-6e4c110653590a3ff2880dad10a7032219c886e55da05a76cc00928c57d5ad02-4zeg657t/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X12, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);",
+      "line": 54771,
+      "column": 2,
+      "native_comment": "/* 0x4214: mov x12, xzr */"
+    }
+  },
+  "interpretation": "The stopping instruction is the zero-result branch after the native sign-bit test at P0x4208. The processed-instruction limit does not establish a semantic error at this move. A one-time state capture is selected to locate repeated states before choosing the next lowering change.",
+  "counts": {
+    "tracee_named_before": [
+      2,
+      3
+    ],
+    "tracee_named_after": [
+      2,
+      3
+    ],
+    "post-xKDiTz_before": [
+      0,
+      1
+    ],
+    "post-xKDiTz_after": [
+      0,
+      1
+    ]
+  }
+}
