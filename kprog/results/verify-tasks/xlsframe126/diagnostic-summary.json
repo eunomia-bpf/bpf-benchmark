@@ -1,0 +1,51 @@
+{
+  "request": "post-LSEu4v",
+  "diagnostic_source": "939827e048755e57a8f76f1e5d02c48a43173931",
+  "captured_visits": 518404,
+  "distinct_instructions": 38143,
+  "largest_regions": [
+    {
+      "source": "kprog/x86/verifier_shaping.h",
+      "visits": 26191
+    },
+    {
+      "source": "kprog/formal/c/VerifierLoopShaping.h",
+      "visits": 15955
+    },
+    {
+      "source": "kprog/formal/generated/x86_mem_access.h",
+      "visits": 9568
+    }
+  ],
+  "largest_native_loop_regions": [
+    {
+      "head": "0x1b37",
+      "backedge": "0x724a",
+      "visits": 405841
+    },
+    {
+      "head": "0x32d9",
+      "backedge": "0x7220",
+      "visits": 392119
+    },
+    {
+      "head": "0x349a",
+      "backedge": "0x7252",
+      "visits": 390283
+    }
+  ],
+  "leading_loop_head": 329399,
+  "instruction": "w1 &= 1",
+  "old_reported_R1_forms": 72,
+  "scalar_R1_values": [
+    0,
+    1
+  ],
+  "iterator_reference_sets": 36,
+  "representation_equivalence": "For 0 <= limit <= 4095 and signed 32-bit position, position >= 0 && (uint32_t)position < limit iff (uint32_t)position < limit.",
+  "candidate": "afb28a73408214ff5de122451a04645b2a7a6c96",
+  "tests": 15,
+  "ordered_copy_comparisons": 735,
+  "logs_preserved": true,
+  "diagnostics_reloaded": 0
+}
