@@ -1,0 +1,80 @@
+
+/workspaces/kprog-raw/atetframe276/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.proof.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000001518 <filter_char_buf_equal>:
+    1858:      	b.eq	0x18f4 <filter_char_buf_equal+0x3dc>
+    185c:      	cmp	w21, #0x9
+    1860:      	b.eq	0x18d0 <filter_char_buf_equal+0x3b8>
+    1864:      	cmp	w21, #0xa
+    1868:      	b.ne	0x1890 <filter_char_buf_equal+0x378>
+    186c:      	adrp	x0, 0x1000 <filter_64ty_selector_val+0x2ec>
+		000000000000186c:  R_AARCH64_ADR_GOT_PAGE	string_maps_10
+    1870:      	ldr	x0, [x0]
+		0000000000001870:  R_AARCH64_LD64_GOT_LO12_NC	string_maps_10
+    1874:      	b	0x18fc <filter_char_buf_equal+0x3e4>
+    1878:      	cbz	w21, 0x18ac <filter_char_buf_equal+0x394>
+    187c:      	cmp	w21, #0x1
+    1880:      	b.ne	0x1890 <filter_char_buf_equal+0x378>
+    1884:      	adrp	x0, 0x1000 <filter_64ty_selector_val+0x2ec>
+		0000000000001884:  R_AARCH64_ADR_GOT_PAGE	string_maps_1
+    1888:      	ldr	x0, [x0]
+		0000000000001888:  R_AARCH64_LD64_GOT_LO12_NC	string_maps_1
+    188c:      	b	0x18fc <filter_char_buf_equal+0x3e4>
+    1890:      	mov	x0, xzr
+    1894:      	ldp	x20, x19, [sp, #0x40]
+    1898:      	ldp	x22, x21, [sp, #0x30]
+    189c:      	ldp	x24, x23, [sp, #0x20]
+    18a0:      	ldp	x30, x25, [sp, #0x10]
+    18a4:      	add	sp, sp, #0x50
+    18a8:      	ret
+    18ac:      	adrp	x0, 0x1000 <filter_64ty_selector_val+0x2ec>
+		00000000000018ac:  R_AARCH64_ADR_GOT_PAGE	string_maps_0
+    18b0:      	ldr	x0, [x0]
+		00000000000018b0:  R_AARCH64_LD64_GOT_LO12_NC	string_maps_0
+    18b4:      	b	0x18fc <filter_char_buf_equal+0x3e4>
+    18b8:      	adrp	x0, 0x1000 <filter_64ty_selector_val+0x2ec>
+		00000000000018b8:  R_AARCH64_ADR_GOT_PAGE	string_maps_3
+    18bc:      	ldr	x0, [x0]
+		00000000000018bc:  R_AARCH64_LD64_GOT_LO12_NC	string_maps_3
+    18c0:      	b	0x18fc <filter_char_buf_equal+0x3e4>
+    18c4:      	adrp	x0, 0x1000 <filter_64ty_selector_val+0x2ec>
+		00000000000018c4:  R_AARCH64_ADR_GOT_PAGE	string_maps_6
+    18c8:      	ldr	x0, [x0]
+		00000000000018c8:  R_AARCH64_LD64_GOT_LO12_NC	string_maps_6
+    18cc:      	b	0x18fc <filter_char_buf_equal+0x3e4>
+    18d0:      	adrp	x0, 0x1000 <filter_64ty_selector_val+0x2ec>
+		00000000000018d0:  R_AARCH64_ADR_GOT_PAGE	string_maps_9
+    18d4:      	ldr	x0, [x0]
+		00000000000018d4:  R_AARCH64_LD64_GOT_LO12_NC	string_maps_9
+    18d8:      	b	0x18fc <filter_char_buf_equal+0x3e4>
+    18dc:      	adrp	x0, 0x1000 <filter_64ty_selector_val+0x2ec>
+		00000000000018dc:  R_AARCH64_ADR_GOT_PAGE	string_maps_2
+    18e0:      	ldr	x0, [x0]
+		00000000000018e0:  R_AARCH64_LD64_GOT_LO12_NC	string_maps_2
+    18e4:      	b	0x18fc <filter_char_buf_equal+0x3e4>
+    18e8:      	adrp	x0, 0x1000 <filter_64ty_selector_val+0x2ec>
+		00000000000018e8:  R_AARCH64_ADR_GOT_PAGE	string_maps_5
+    18ec:      	ldr	x0, [x0]
+		00000000000018ec:  R_AARCH64_LD64_GOT_LO12_NC	string_maps_5
+    18f0:      	b	0x18fc <filter_char_buf_equal+0x3e4>
+    18f4:      	adrp	x0, 0x1000 <filter_64ty_selector_val+0x2ec>
+		00000000000018f4:  R_AARCH64_ADR_GOT_PAGE	string_maps_8
+    18f8:      	ldr	x0, [x0]
+		00000000000018f8:  R_AARCH64_LD64_GOT_LO12_NC	string_maps_8
+    18fc:      	add	x1, sp, #0xc
+    1900:      	bl	0x1900 <filter_char_buf_equal+0x3e8>
+		0000000000001900:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    1904:      	cbz	x0, 0x153c <filter_char_buf_equal+0x24>
+    1908:      	mov	x1, x19
+    190c:      	bl	0x190c <filter_char_buf_equal+0x3f4>
+		000000000000190c:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    1910:      	cmp	x0, #0x0
+    1914:      	cset	w0, ne
+    1918:      	ldp	x20, x19, [sp, #0x40]
+    191c:      	ldp	x22, x21, [sp, #0x30]
+    1920:      	ldp	x24, x23, [sp, #0x20]
+    1924:      	ldp	x30, x25, [sp, #0x10]
+    1928:      	add	sp, sp, #0x50
+    192c:      	ret

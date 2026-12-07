@@ -1,0 +1,95 @@
+{
+  "request": "post-JJoagQ",
+  "application": "tetragon",
+  "source_commit": "afe8051b814c3c89a57cf8d0b8e1ced37b1d074f",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "verdict": "refused",
+  "reason": "instruction-processing limit",
+  "processed": 16777217,
+  "limit": 16777216,
+  "stack_bytes": 416,
+  "stopping_instruction": 7821,
+  "stopping_operation": "*(u8 *)(r2 + 11) = r1",
+  "btf_location": {
+    "B": 7789,
+    "file": "/var/tmp/kprog-tmp/atetframe276/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a1dd74c6c68f619da2eb0054f4362774b16a02d9e0fdfcfb6947125b251f9894-6hobfwuf/generated/trusted_arm64.bpf.c",
+    "line": 18703,
+    "text": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+  },
+  "native_location": {
+    "P": "0x1900",
+    "symbol": "filter_char_buf_equal",
+    "operation": "bl bpf_map_lookup_elem",
+    "proof_object": "/workspaces/kprog-raw/atetframe276/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.proof.o",
+    "basis": "Ordered native sequence: P0x1858 conditional branch, P0x18fc add x1, sp, #12; P0x1900 first map lookup; P0x190c second map lookup; P0x1910 cmp x0, #0; P0x1914 cset w0, ne. BTF source lines 18218, 18689, 18703, 18740, 18751, 18765 match this sequence."
+  },
+  "btf_sequence": [
+    {
+      "B": 7763,
+      "file": "/var/tmp/kprog-tmp/atetframe276/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a1dd74c6c68f619da2eb0054f4362774b16a02d9e0fdfcfb6947125b251f9894-6hobfwuf/generated/trusted_arm64.bpf.c",
+      "line": 18689,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X1, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 12ULL);"
+    },
+    {
+      "B": 7772,
+      "file": "/var/tmp/kprog-tmp/atetframe276/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a1dd74c6c68f619da2eb0054f4362774b16a02d9e0fdfcfb6947125b251f9894-6hobfwuf/generated/trusted_arm64.bpf.c",
+      "line": 18218,
+      "text": "\tARM64_SIM_A64_JCC(ARM64_COND_EQ, 0x1858, 0x18f4, arm64_l_18f4);"
+    },
+    {
+      "B": 7783,
+      "file": "/var/tmp/kprog-tmp/atetframe276/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a1dd74c6c68f619da2eb0054f4362774b16a02d9e0fdfcfb6947125b251f9894-6hobfwuf/generated/trusted_arm64.bpf.c",
+      "line": 18689,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X1, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 12ULL);"
+    },
+    {
+      "B": 7789,
+      "file": "/var/tmp/kprog-tmp/atetframe276/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a1dd74c6c68f619da2eb0054f4362774b16a02d9e0fdfcfb6947125b251f9894-6hobfwuf/generated/trusted_arm64.bpf.c",
+      "line": 18703,
+      "text": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+    },
+    {
+      "B": 8002,
+      "file": "/var/tmp/kprog-tmp/atetframe276/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a1dd74c6c68f619da2eb0054f4362774b16a02d9e0fdfcfb6947125b251f9894-6hobfwuf/generated/trusted_arm64.bpf.c",
+      "line": 18740,
+      "text": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();"
+    },
+    {
+      "B": 8215,
+      "file": "/var/tmp/kprog-tmp/atetframe276/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a1dd74c6c68f619da2eb0054f4362774b16a02d9e0fdfcfb6947125b251f9894-6hobfwuf/generated/trusted_arm64.bpf.c",
+      "line": 18751,
+      "text": "\t{ __u64 __a64_lookup_cmp = ARM64_SIM_L_READ_REG_RAW(ARM64_X0); __a64_n = (__u8)(__a64_lookup_cmp >> 63); __a64_z = (__a64_lookup_cmp == 0); __a64_c = 1; __a64_v = 0; }"
+    },
+    {
+      "B": 8218,
+      "file": "/var/tmp/kprog-tmp/atetframe276/gen/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/cache/.build-a1dd74c6c68f619da2eb0054f4362774b16a02d9e0fdfcfb6947125b251f9894-6hobfwuf/generated/trusted_arm64.bpf.c",
+      "line": 18765,
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CSET, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_COND_NE, 0);"
+    }
+  ],
+  "previous": [
+    {
+      "source_commit": "30345d3cfa",
+      "B": 60069,
+      "P": "0x1b34",
+      "processed": 8321052,
+      "stack_bytes": 416,
+      "jump_sequence": 65537
+    },
+    {
+      "source_commit": "e23b04b3c54",
+      "B": 60181,
+      "P": "0x1b34",
+      "processed": 8992334,
+      "stack_bytes": 416,
+      "jump_sequence": 65537
+    }
+  ],
+  "current_session": {
+    "generations": 0,
+    "claims": 0,
+    "loads": 0
+  },
+  "object_sha256": "70dc05074a6b9374b82c93f944f690b42ba8ea1de658b437bf46d05a60c6316c",
+  "proof_sha256": "e32c7e96a80c4e19eaa0d91d4e869a70cfec2d629060b6e36ca767c2ec274734"
+}
