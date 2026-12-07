@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-12-07T17:59:06.497991+00:00",
+  "status": {
+    "stage": "check",
+    "pid": 1857864,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "961d0e5f8f152ff363b33700403b7613b2a5d48c",
+    "started": "2026-12-07T17:57:27.296371+00:00",
+    "exit_code": 2,
+    "finished": "2026-12-07T17:58:39.544692+00:00"
+  },
+  "error_count_at_observation": 12,
+  "first_error": "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:34:0: Not a definitional equality: the left-hand side",
+  "errors_at_observation": [
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:34:0: Not a definitional equality: the left-hand side",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:36:67: Type mismatch",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:38:0: Not a definitional equality: the left-hand side",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:38:87: Type mismatch",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:69:12: Tactic `rfl` failed: The left-hand side",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:69:12: Tactic `rfl` failed: The left-hand side",
+    "error: KProgFormal/ClightRefinement/X86WordWriteback.lean:64:24: Application type mismatch: The argument",
+    "error: KProgFormal/ClightRefinement/X86WordWriteback.lean:145:17: Application type mismatch: The argument",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspWord.lean:46:67: unsolved goals",
+    "error: KProgFormal/ClightRefinement/X86FullWidthRspWriteback.lean:84:20: Application type mismatch: The argument",
+    "error: KProgFormal/ClightRefinement/X86FullWidthRspWriteback.lean:48:89: unsolved goals",
+    "error: build failed"
+  ],
+  "targeted_build_source_note": "The alignment and word builds used the edited proof files subsequently committed as 961d0e5f8f152ff363b33700403b7613b2a5d48c. The status source_commit fields record HEAD at launch.",
+  "next_step": "Migrate X86RegisterWriteRspReleaseLoop.lean:34 to the current increasing-release wrapper and its inner ALU_REG_122 loop without adding assumptions; then align the next failed modules in dependency order."
+}
