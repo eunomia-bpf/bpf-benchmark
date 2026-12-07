@@ -1,0 +1,63 @@
+{
+  "candidate_commit": "322e8d3ce1d1f9f5ab6cac5bd6554f7fd9317927",
+  "restored_commits": [
+    "322e8d3ce1 Preserve proven storage types when restoring immutable frame words",
+    "2645c12987 Specialize external word reads to their source storage types",
+    "c6a373cbef Check field aliases across distinct and repeated map lookups",
+    "7bb01c482e Keep offset map handles outside field provenance",
+    "9654e4f278 Initialize native decoder imports before field forwarding tests",
+    "8705c5cd57 Forward per-CPU map fields across disjoint native effects",
+    "9d6701a1e7 Preserve narrow stack values across disjoint writes",
+    "c7307f9e04 Retain register-written scalar subwords in stack value cells",
+    "93d5a56a5f Retain capped cursor candidate for count interval continuation"
+  ],
+  "pipeline_pid": 1234435,
+  "source_worktree": "/var/tmp/kprog-worktrees/kprog-xtetlimit160",
+  "counts": {
+    "tetragon": {
+      "before": [
+        0,
+        14
+      ],
+      "after": [
+        0,
+        14
+      ]
+    },
+    "representatives": {
+      "before": [
+        0,
+        2
+      ],
+      "after": [
+        0,
+        2
+      ]
+    }
+  },
+  "predecessor_commit": "61def45fbb8d3f1d80e9d15041962b562f79ff83",
+  "predecessor_verdicts": [
+    {
+      "request": "post-13aOPX",
+      "status": "refused",
+      "action": "first-load",
+      "guest_exit": 0,
+      "log": "/workspaces/kprog-raw/xtetlimit159/candidate2-load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+      "summary": "/workspaces/kprog-raw/xtetlimit159/candidate2-load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz\trefused\tB25634\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=488",
+      "first_refusal_B": 25634,
+      "first_refusal_P": "0x211d",
+      "source_line": 17960
+    },
+    {
+      "request": "post-1O5BCt",
+      "status": "refused",
+      "action": "retained",
+      "log": "/workspaces/kprog-raw/xtetlimit159/candidate2-load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz",
+      "summary": "/workspaces/kprog-raw/xtetlimit159/candidate2-load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz\trefused\tB25634\tBPF program is too large. Processed 16777217 insn\tprocessed=16777217\tstack=488",
+      "first_refusal_B": 25634,
+      "first_refusal_P": "0x211d",
+      "source_line": 17960
+    }
+  ],
+  "tests": 17
+}
