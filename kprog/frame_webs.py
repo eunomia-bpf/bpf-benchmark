@@ -1,0 +1,376 @@
+"""Place direct private machine-frame value webs by byte interference."""
+from collections import deque
+import re
+
+from verifier_shaping import machine_blocks
+
+
+def pack_frame_webs(document):
+    head, body = document.split('body:             |', 1)
+    declarations = {int(m[1]): m[0] for m in re.finditer(
+        r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: [1248], alignment: [1248],[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n', head, re.M)}
+    sizes = {s: int(re.search(r'size: (\d+)', d)[1]) for s, d in declarations.items()}
+    blocks = machine_blocks(body)
+    parents = {n: set() for n in blocks}
+    events = {s: {} for s in declarations}
+    eligible = set(declarations)
+    # Frame addresses and aliases remain in their original cells.
+    load = re.compile(r'= (LDD|LDW32|LDH32|LDB32) %stack\.(\d+), (\d+)(?:,|$)')
+    store = re.compile(r'\b(STD|STW32|STH32|STB32|STD_imm|STW_imm|STH_imm|STB_imm) (?:killed )?(?:\$[rw]\d+|-?\d+), %stack\.(\d+), (\d+)(?:,|$)')
+    widths = dict(LDD=8, LDW32=4, LDH32=2, LDB32=1,
+                  STD=8, STW32=4, STH32=2, STB32=1,
+                  STD_imm=8, STW_imm=4, STH_imm=2, STB_imm=1)
+    for n, block in blocks.items():
+        for target in block['successors']:
+            parents[target].add(n)
+        for i, line in enumerate(block['lines']):
+            code = line.split(' :: ', 1)[0]
+            refs = set(map(int, re.findall(r'%stack\.(\d+)', code)))
+            if not refs:
+                continue
+            match = load.search(code) or store.search(code)
+            if not match:
+                eligible -= refs
+                continue
+            op, slot, off = match.groups()
+            slot, off = int(slot), int(off)
+            if refs != {slot} or slot not in sizes or off + widths[op] > sizes[slot]:
+                eligible -= refs
+                continue
+            events[slot].setdefault(n, []).append((i, op.startswith('ST'), off, widths[op]))
+    recipes = frame_address_recipes(blocks)
+    rematerialized = 0
+    removed_slots = set()
+    entry = next(iter(blocks))
+    rewritten = {}
+    webs = []
+    reports = []
+    for slot in sorted(eligible):
+        ops = events[slot]
+        if not ops:
+            continue
+        definitions = {(n, i): k + 1 for k, (n, i) in enumerate(
+            (n, i) for n, seq in ops.items() for i, st, _, _ in seq if st)}
+        roots = list(range(len(definitions) + 1))
+        def root(k):
+            while roots[k] != k:
+                roots[k] = roots[roots[k]]
+                k = roots[k]
+            return k
+        def merge(mask):
+            first = None
+            while mask:
+                bit = mask & -mask
+                mask -= bit
+                k = root(bit.bit_length() - 1)
+                if first is None:
+                    first = k
+                else:
+                    roots[k] = root(first)
+            return first
+        zero = (0,) * sizes[slot]
+        unknown = (1,) * sizes[slot]
+        outgoing = dict.fromkeys(blocks, zero)
+        queue = deque(blocks)
+        queued = set(queue)
+        def incoming(n):
+            value = list(unknown if n == entry or not parents[n] else zero)
+            for p in parents[n]:
+                value = [a | b for a, b in zip(value, outgoing[p])]
+            return value
+        while queue:
+            n = queue.popleft()
+            queued.remove(n)
+            state = incoming(n)
+            for i, st, off, width in ops.get(n, []):
+                if st:
+                    state[off:off + width] = [1 << definitions[n, i]] * width
+            value = tuple(state)
+            if value != outgoing[n]:
+                outgoing[n] = value
+                for target in set(blocks[n]['successors']) - queued:
+                    queue.append(target)
+                    queued.add(target)
+        reads = {}
+        valid = True
+        for n, seq in ops.items():
+            state = incoming(n)
+            for i, st, off, width in seq:
+                if st:
+                    state[off:off + width] = [1 << definitions[n, i]] * width
+                else:
+                    mask = 0
+                    for value in state[off:off + width]:
+                        mask |= value
+                    if not mask or mask & 1:
+                        valid = False
+                        break
+                    reads[n, i] = merge(mask)
+        if not valid:
+            continue
+        groups = {}
+        for n, seq in ops.items():
+            for i, st, off, width in seq:
+                k = root(definitions[n, i] if st else reads[n, i])
+                groups.setdefault(k, []).append((n, i, st, off, width))
+        kept_groups = 0
+        for group in groups.values():
+            stores = [recipes.get((n, i)) for n, i, st, _, _ in group if st]
+            if (stores and stores[0] is not None and all(r == stores[0] for r in stores)
+                    and all(off == 0 and width == 8 and
+                            'volatile' not in blocks[n]['lines'][i] for n, i, st, off, width in group)):
+                for n, i, st, _, _ in group:
+                    line = blocks[n]['lines'][i]
+                    if st:
+                        blocks[n]['lines'][i] = ''
+                    else:
+                        dest = re.search(r'\$(r\d+) = LDD', line)[1]
+                        blocks[n]['lines'][i] = '\n'.join('    $' + dest + ' = ' +
+                            op.format(reg='$' + dest) for op in stores[0])
+                rematerialized += 1
+                continue
+            kept_groups += 1
+            low = min(v[3] for v in group)
+            high = max(v[3] + v[4] for v in group)
+            alignment = max(v[4] for v in group)
+            # Retain the original byte coordinate inside any multiwidth web.
+            low = low // alignment * alignment
+            web = len(webs)
+            webs.append(dict(slot=slot, size=high - low, alignment=alignment, low=low))
+            for n, i, st, off, width in group:
+                rewritten[n, i] = (web, st, off - low, width)
+        if not kept_groups:
+            removed_slots.add(slot)
+        reports.append(dict(slot=slot, webs=kept_groups))
+    for slot in removed_slots:
+        head = head.replace(declarations[slot], '', 1)
+    if rematerialized:
+        body = '\n'.join(b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values())
+        document = head + 'body:             |\n' + body + '\n' 
+    if not webs:
+        return document, dict(rematerialized=rematerialized)
+    byte_masks = []
+    count = 0
+    for w in webs:
+        byte_masks.append(((1 << w['size']) - 1) << count)
+        w['byte_start'] = count
+        count += w['size']
+    effects, uses, kills = {}, {}, {}
+    for n, block in blocks.items():
+        seq, used, written = [], 0, 0
+        for i in range(len(block['lines'])):
+            if (n, i) not in rewritten:
+                continue
+            w, st, off, width = rewritten[n, i]
+            mask = ((1 << width) - 1) << (webs[w]['byte_start'] + off)
+            seq.append((w, st, mask))
+            if st:
+                written |= mask
+            else:
+                used |= mask & ~written
+        effects[n], uses[n], kills[n] = seq, used, written
+    before = dict.fromkeys(blocks, 0)
+    after = dict(before)
+    queue = deque(blocks)
+    queued = set(queue)
+    while queue:
+        n = queue.popleft()
+        queued.remove(n)
+        live = 0
+        for target in blocks[n]['successors']:
+            live |= before[target]
+        after[n] = live
+        value = uses[n] | (live & ~kills[n])
+        if value != before[n]:
+            before[n] = value
+            for p in parents[n] - queued:
+                queue.append(p)
+                queued.add(p)
+    # Project byte liveness to the placement web. Every write interferes with
+    # all live webs, including a dead store that still writes its destination.
+    neighbors = [0] * len(webs)
+    owners = []
+    for w, data in enumerate(webs):
+        owners.extend([w] * data['size'])
+    peak = 0
+    for n, seq in effects.items():
+        live = after[n]
+        for w, st, mask in reversed(seq):
+            peak = max(peak, live.bit_count(), (live | mask).bit_count())
+            relevant = live | (0 if st else mask)
+            others = 0
+            while relevant:
+                bit = relevant & -relevant
+                relevant -= bit
+                others |= 1 << owners[bit.bit_length() - 1]
+            others &= ~(1 << w)
+            neighbors[w] |= others
+            while others:
+                bit = others & -others
+                others -= bit
+                neighbors[bit.bit_length() - 1] |= 1 << w
+            live = (live & ~mask) if st else (live | mask)
+            peak = max(peak, live.bit_count())
+    extent, positions = place_frame_webs(webs, neighbors)
+    selected = {w['slot'] for w in webs}
+    if (extent + 7) // 8 * 8 >= sum(sizes[s] for s in selected):
+        return document, dict(web_count=len(webs), extent=extent, live_bytes=peak, rematerialized=rematerialized, unchanged=True)
+    # One aggregate frame preserves each typed access's required alignment.
+    first = max(map(int, re.findall(r'^  - \{ id: (\d+),', head, re.M))) + 1
+    template = declarations[webs[0]['slot']]
+    aggregate = re.sub(r'id: \d+,', f'id: {first},', template, count=1)
+    aggregate = re.sub(r'type: (?:default|spill-slot)', 'type: default', aggregate)
+    aggregate = re.sub(r'size: \d+, alignment: \d+,', f'size: {(extent+7)//8*8}, alignment: 8,', aggregate)
+    selected = {w['slot'] for w in webs}
+    for s in selected:
+        head = head.replace(declarations[s], '', 1)
+    # Keep address-taken objects disjoint while using otherwise unused tail
+    # padding. Their addresses and every direct access move by the same offset.
+    padding_end = (extent + 7) // 8 * 8
+    embedded = []
+    for slot in sorted(set(declarations) - selected - removed_slots):
+        alignment = int(re.search(r'alignment: (\d+)', declarations[slot])[1])
+        offset = (extent + alignment - 1) // alignment * alignment
+        if offset + sizes[slot] > padding_end:
+            continue
+        changes = {}
+        valid = True
+        for n, block in blocks.items():
+            for i, line in enumerate(block['lines']):
+                code = line.split(' :: ', 1)[0]
+                if not re.search(r'%stack\.' + str(slot) + r'\b', code):
+                    continue
+                access = load.search(code) or store.search(code)
+                address = re.fullmatch(
+                    r'(\s*)(\$r\d+) = MOV_rr %stack\.' + str(slot) +
+                    r'(, debug-location !\d+)?', code)
+                if (access and int(access[2]) == slot and
+                        int(access[3]) + widths[access[1]] <= sizes[slot]):
+                    changes[n, i] = re.sub(
+                        r'%stack\.' + str(slot) + r', (\d+)',
+                        lambda m: f'%stack.{first}, {offset + int(m[1])}', line)
+                elif address:
+                    indent, reg, debug = address.groups()
+                    changes[n, i] = (
+                        f'{indent}{reg} = MOV_rr %stack.{first}{debug or ""}\n'
+                        f'{indent}{reg} = ADD_ri {reg}, {offset}{debug or ""}')
+                else:
+                    valid = False
+                    break
+            if not valid:
+                break
+        if not valid or not changes:
+            continue
+        for (n, i), line in changes.items():
+            blocks[n]['lines'][i] = line
+        head = head.replace(declarations[slot], '', 1)
+        embedded.append(dict(slot=slot, offset=offset, size=sizes[slot]))
+        extent = offset + sizes[slot]
+    head = head.replace('stack:\n', 'stack:\n' + aggregate, 1)
+    for (n, i), (w, st, off, width) in rewritten.items():
+        blocks[n]['lines'][i] = re.sub(r'%stack\.\d+, \d+',
+            f'%stack.{first}, {positions[w] + off}', blocks[n]['lines'][i])
+    body = '\n'.join(b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values())
+    return head + 'body:             |\n' + body + '\n', dict(
+        slots=reports, web_count=len(webs), extent=extent, live_bytes=peak, rematerialized=rematerialized, embedded=embedded,
+        placement=[dict(**w, offset=positions[i]) for i, w in enumerate(webs)])
+
+
+def place_frame_webs(webs, neighbors):
+    """Color byte intervals using deterministic placement orders."""
+    best = None
+    for order_kind in range(6):
+        order = sorted(range(len(webs)), key=lambda w: (
+            (-webs[w]['alignment'], -neighbors[w].bit_count(), w) if order_kind == 0 else
+            (-neighbors[w].bit_count(), -webs[w]['size'], w) if order_kind == 1 else
+            (-neighbors[w].bit_count() * webs[w]['size'], -webs[w]['alignment'], w) if order_kind == 2 else
+            (-webs[w]['size'], -neighbors[w].bit_count(), -w) if order_kind == 3 else
+            (-neighbors[w].bit_count(), -webs[w]['size'], -w) if order_kind == 4 else
+            (-webs[w]['alignment'], -neighbors[w].bit_count(), -w)))
+        positions, masks, locations = {}, {}, {}
+        for w in order:
+            forbidden = 0
+            for (pos, width), members in locations.items():
+                if neighbors[w] & members:
+                    forbidden |= ((1 << width) - 1) << pos
+            pos = 0
+            mask = (1 << webs[w]['size']) - 1
+            while forbidden & (mask << pos):
+                pos += webs[w]['alignment']
+            positions[w], masks[w] = pos, mask << pos
+            key = pos, webs[w]['size']
+            locations[key] = locations.get(key, 0) | (1 << w)
+        extent = max(positions[w] + webs[w]['size'] for w in positions)
+        if best is None or extent < best[0]:
+            best = extent, positions
+    word_starts = sum(1 << i for i in range(0, 8192, 8))
+    for weighted in (False, True):
+        forbidden = [0] * len(webs)
+        remaining = set(range(len(webs)))
+        positions = {}
+        while remaining:
+            def priority(w):
+                mask = forbidden[w]
+                width = webs[w]['size']
+                if width == 8:
+                    # Saturation counts unavailable aligned words, rather than
+                    # separately counting every byte of a narrow neighbor.
+                    for shift in (1, 2, 4):
+                        mask |= mask >> shift
+                    mask &= word_starts
+                return (mask.bit_count() + (width if weighted else 0),
+                        neighbors[w].bit_count(), width, -w)
+            w = max(remaining, key=priority)
+            remaining.remove(w)
+            pos = 0
+            mask = (1 << webs[w]['size']) - 1
+            while forbidden[w] & (mask << pos):
+                pos += webs[w]['alignment']
+            positions[w] = pos
+            mask <<= pos
+            others = neighbors[w]
+            while others:
+                bit = others & -others
+                others -= bit
+                other = bit.bit_length() - 1
+                if other in remaining:
+                    forbidden[other] |= mask
+        extent = max(positions[w] + webs[w]['size'] for w in positions)
+        if extent < best[0]:
+            best = extent, positions
+    return best
+
+
+def frame_address_recipes(blocks):
+    """Track pure constant and global-address expressions within a block."""
+    stores = {}
+    for n, block in blocks.items():
+        values = {}
+        for i, line in enumerate(block['lines']):
+            code = line.split(' :: ', 1)[0]
+            store = re.search(r'\bSTD (?:killed )?(\$r\d+), %stack\.\d+, 0(?:,|$)', code)
+            if store and store[1] in values:
+                stores[n, i] = values[store[1]]
+            assign = re.search(r'(\$r\d+) = (.*)', code)
+            recipe = None
+            if assign:
+                op = assign[2].split(', debug-location', 1)[0]
+                if (re.fullmatch(r'LD_imm64 @[A-Za-z_.$][A-Za-z_0-9.$]*', op)
+                        or re.fullmatch(r'(?:LD_imm64|MOV_ri) -?\d+', op)):
+                    recipe = (op,)
+                elif (add := re.fullmatch(r'ADD_ri (?:killed )?(\$r\d+), (-?\d+)', op)):
+                    if add[1] in values:
+                        recipe = values[add[1]] + ('ADD_ri {reg}, ' + add[2],)
+                elif (move := re.fullmatch(r'MOV_rr (?:killed )?(\$r\d+)', op)):
+                    recipe = values.get(move[1])
+            # Every explicit, tied or implicit physical definition invalidates
+            # both views of the register, including call-clobbered registers.
+            defs = re.findall(r'(?:implicit-def (?:dead )?|def )(\$[rw]\d+)', code)
+            lhs = re.search(r'(\$[rw]\d+) =', code)
+            if lhs:
+                defs.append(lhs[1])
+            for reg in defs:
+                values.pop('$r' + reg[2:], None)
+            if assign and recipe is not None:
+                values[assign[1]] = recipe
+    return stores

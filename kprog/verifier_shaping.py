@@ -1134,6 +1134,10 @@ def automatic(path, normalizations=None):
             document, changes = lower_text(document, low, high, require_final=False,
                                           reuse_dead_source=True, save_live_scratch=True)
             records.append(dict(document=index, low=low, high=high, changes=changes))
+        from frame_webs import pack_frame_webs
+        document, web_layout = pack_frame_webs(document)
+        if normalizations is not None and web_layout:
+            normalizations.append(dict(document=index, frame_value_webs=web_layout))
         documents[index] = document
     return '\n---\n'.join(documents), records
 
