@@ -1,0 +1,24 @@
+{
+  "request": "post-x5cCW4",
+  "commit": "a576f90f5cf2d44d6b719f298979a72aa352a016",
+  "B": 368,
+  "operation": "eight-byte immediate zero store to address-taken helper cell",
+  "offset": -520,
+  "generated_source": "/var/tmp/kprog-tmp/vfhist9/generated/x86_kvm_corpus_20261201_143829_608812-post-x5cCW4/generated/trusted_x86.bpf.c",
+  "source_line": 689,
+  "nearby": [
+    "x86_l_1f9:",
+    "\t/* 0x1f9: jns    20a <trace_ret_do_splice+0x20a> */",
+    "\tX86_SIM_X86_JCC(X86_CC_NS, 0x1f9, 0x20a, x86_l_20a);",
+    "x86_l_1fb:",
+    "\t/* 0x1fb: mov    ecx,DWORD PTR [rax] */",
+    "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RAX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(0ULL))) {",
+    "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+    "\t}"
+  ],
+  "recent_labels": [],
+  "native_PC": "0x1fb",
+  "native_instruction": "mov ecx,DWORD PTR [rax]",
+  "instruction": "*(u64 *)(r10 -520) = 0",
+  "processed": 342
+}
