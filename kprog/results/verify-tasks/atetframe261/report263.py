@@ -4,7 +4,7 @@ R=Path('/workspaces/kprog-raw/atetframe261');M=Path('/workspaces/repository');C=
 lock=(R/'receipt.lock').open('w');fcntl.flock(lock,fcntl.LOCK_EX)
 def read(n,default=None):
  p=R/n;return json.loads(p.read_text()) if p.exists() else default
-state=read('complete.json',dict(state='first-load-dispatched',accepted=False,error=None))
+state=read('complete.json',dict(state='relay-request-queued',accepted=False,error=None))
 source=(R/'source-commit.txt').read_text().strip();frame=read('frame-evidence.json',{});loads=read('load-results.json',[]);counts=read('exact-object-counts.json',{})
 pids={p.stem:p.read_text().strip() for p in R.glob('*.pid')}
 accepted=state.get('accepted',False) and state['state']=='landed'
@@ -20,7 +20,7 @@ Retained B at 5a8871ff1c remains refused: processed 16,777,217; first refusal B1
 | --- | ---: | ---: |
 {rows}
 
-At the leading P0x1978 site B78818, retained tail states show ten R5 cursor forms (80 through 152 by 8) and ten corresponding R6 arena offsets (224 through 296 by 8). Incoming state records cover the retained rotating log; the instruction counts cover the complete diagnostic run. The diagnostic was collected once; the ordinary indexed refusal is unchanged.
+At the leading P0x1978 site B78818, retained tail states show ten R5 cursor forms (recorded examples 80 through 136 by 8) and ten corresponding R6 arena offsets (recorded examples 224 through 280 by 8). Incoming state records cover the retained rotating log; the instruction counts cover the complete diagnostic run. The diagnostic was collected once; the ordinary indexed refusal is unchanged.
 
 The c649b70351 candidate measured 584 B and was saved and dropped after frame preparation. The 5ae22834ce candidate generated successfully in 432.4 seconds, with {abs(frame.get('deepest_direct_access',0))} B frame and {frame.get('instructions','pending')} instruction slots. bsame reports a different B. vindex claim exit 1 reserved its single first load. Loads use verification commit c65d03ba6587a59916d4e33853e8757c12664b10, a 16 GiB guest and the retained kernel. Generation alone had the 6 GiB process limit.
 
@@ -28,7 +28,7 @@ State: {state['state']}. Indexed new verdicts: {[v.get('status') for v in loads]
 Named application counts before -> after: Tetragon 0/1 -> {int(accepted)}/1; BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tracee 0/0 -> 0/0. Full application counts remain with the coordinator census.
 
 Exact next step: {nextstep}
-Background jobs: {pids}. Generation PID 1105220 has exited successfully. The completion driver collects the existing Spark result, indexes its verdict, lands atetframe261 on acceptance or saves and drops it on refusal, then commits this receipt. The load result is expected within 5-15 minutes of Spark dispatch. Raw outputs: {R}/atetframe261-001-result.tar.gz, load-results.json, complete.json and completion.log. Relay request: spark-relay/req/atetframe263-1.sh; it is never resubmitted. Worktree: /var/tmp/kprog-worktrees/kprog-atetframe261, created at 04:14Z, TTL at most 3 hours. The completion driver has a 15-minute collection deadline and drops the worktree on a collection error. If collection times out, preserve the claim and collect the existing archive when available.
+Background jobs: {pids}. Generation PID 1105220 has exited successfully. The completion driver collects the existing Spark result, indexes its verdict, lands atetframe261 on acceptance or saves and drops it on refusal, then commits this receipt. The load result is expected within 5-15 minutes of Spark dispatch. Raw outputs: {R}/atetframe261-001-result.tar.gz, load-results.json, complete.json and completion.log. Relay request: spark-relay/req/atetframe263-1.sh; it is never resubmitted. The request was still queued with no relay response when this session ended. Worktree: /var/tmp/kprog-worktrees/kprog-atetframe261, created at 04:14Z, TTL at most 3 hours. The completion driver has a 15-minute collection deadline and drops the worktree on a collection error. If collection times out, preserve the claim and collect the existing archive when available.
 Blockers: {state.get('error') or ('none' if accepted else 'first-load result pending' if not loads else 'named request remains refused')}.
 '''
 dest=M/'kprog/results/verify-tasks/atetframe261';dest.mkdir(parents=True,exist_ok=True)
