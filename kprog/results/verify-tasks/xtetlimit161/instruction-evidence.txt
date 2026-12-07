@@ -1,0 +1,9 @@
+B at 322e8d3ce1: B23822, P0x1f0d caller line 35473, first helper instruction in the fallthrough P0x1f13 word read. Processed 16777217; frame 480 bytes.
+	/* 0x1f0a: cmp    r12,rcx; scalar operands in every context. */
+	{ __u64 __lhs = (__u64)(long)X86_SIM_L_REG_VALUE(X86_R12);
+	  __u64 __rhs = (__u64)(long)X86_SIM_L_REG_VALUE(X86_RCX);
+	  X86_SIM_L_SET_SUB_FLAGS(__lhs, __rhs, __lhs - __rhs, X86_WIDTH_64);
+	  __x86_zf = x86_sim_bpf_zero_flag(__lhs ^ __rhs);
+	  __x86_of = __x86_sf ^ ((__s64)__lhs < (__s64)__rhs); }
+x86_l_1f0d:
+/workspaces/kprog-raw/xtetlimit160/candidate2-load-post-13aOPX/x86_kvm_corpus_20261201_164031_677736-post-13aOPX.log.gz	refused	B23822	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=480
