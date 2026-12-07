@@ -1,0 +1,38 @@
+{
+  "candidate": "4a34948578",
+  "request": "post-fg2gAp",
+  "paired_request": "post-vGBOlO",
+  "paired_status": "retained-index",
+  "verdict": "refused",
+  "B": 11723,
+  "P": "0x1138",
+  "processed": 153654,
+  "entry_frame_bytes": 488,
+  "rounded_chain_bytes": 512,
+  "checker_stack": "496+0",
+  "log": "/workspaces/kprog-raw/copyhelper231/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "instructions": [
+    "11712: (64) w7 <<= 3                  ; R7=scalar(smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=9707",
+    "11713: (bc) w2 = w9                   ; R2=6 R9=6 refs=9707",
+    "11714: (54) w2 &= 255                 ; R2=6 refs=9707",
+    "11715: (56) if w2 != 0x6 goto pc+16   ; R2=6 refs=9707",
+    "11716: (bc) w1 = w7                   ; R1=scalar(id=14808,smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) R7=scalar(id=14808,smin=0,smax=umax=umax32=0xfffffff8,smax32=0x7ffffff8,var_off=(0x0; 0xfffffff8)) refs=9707",
+    "11717: (79) r2 = *(u64 *)(r10 -56)    ; R2=scalar(id=14809,smin=smin32=0,smax=umax=smax32=umax32=8191,var_off=(0x0; 0x1fff)) R10=fp0 fp-56=scalar(id=14809,smin=smin32=0,smax=umax=smax32=umax32=8191,var_off=(0x0; 0x1fff)) refs=9707",
+    "11718: (67) r2 <<= 32                 ; R2=scalar(smin=smin32=0,smax=umax=0x1fff00000000,smax32=umax32=0,var_off=(0x0; 0x1fff00000000)) refs=9707",
+    "11719: (77) r2 >>= 32                 ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=8191,var_off=(0x0; 0x1fff)) refs=9707",
+    "11720: (0c) w1 += w2                  ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=8191,var_off=(0x0; 0x1fff)) refs=9707",
+    "11721: (57) r1 &= 4095                ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) refs=9707",
+    "11722: (0f) r1 += r6                  ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=-8191,smax=smax32=8190) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=-8191,smax=smax32=4095) refs=9707",
+    "11723: (79) r1 = *(u64 *)(r1 +0)",
+    "R1 min value is negative, either use unsigned index or do a if (index >=0) check."
+  ],
+  "prior": {
+    "candidate": "1d9b1fa0a0",
+    "B": 11637,
+    "P": "0x1138",
+    "processed": 153730
+  },
+  "cause": "The captured live cursor minus remaining has interval [-8191,4095]. Adding the bounded [0,4095] displacement gives [-8191,8190].",
+  "next_candidate": "eacb3d6044",
+  "transformation": "Retain the native typed cursor and add the original counter directly."
+}
