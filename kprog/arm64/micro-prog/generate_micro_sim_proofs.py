@@ -813,7 +813,7 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
             sys.modules[__name__], insns, incoming, headlen_incoming, targets_by_addr,
             all_addrs, next_by_addr, rodata_idents, reloc_idents,
             packet=kind in {"tc", "cgroup_skb"} and insns is entry_insns,
-            bindings=trusted_map_bindings, source_states=source_states)
+            bindings=trusted_map_bindings, source_states=source_states, rodata_blobs=rodata16)
         for addr in sorted(ranges.loads):
             lines.append(f"\t__u64 __a64_guard_data_{addr:x};")
         fused = set()

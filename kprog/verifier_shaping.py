@@ -4246,13 +4246,19 @@ class Arm64RangeProvenance:
     """Pass 2 source facts and their existing arm64 representation, in order."""
 
     def __init__(self, isa, insns, incoming, headlen_incoming, targets_by_addr,
-                 all_addrs, next_by_addr, rodata_idents, reloc_idents, *, packet, bindings, source_states=None):
+                 all_addrs, next_by_addr, rodata_idents, reloc_idents, *, packet, bindings, source_states=None,
+                 rodata_blobs=None):
         self.isa = isa
         self.insns, self.incoming = insns, incoming
         self.headlen_incoming = headlen_incoming
         self.all_addrs, self.next_by_addr = all_addrs, next_by_addr
         self.targets_by_addr = targets_by_addr
         self.rodata_idents, self.reloc_idents = rodata_idents, reloc_idents
+        self.rodata_blobs = {
+            sym: (val if isinstance(val, bytes) else val[0].to_bytes(8, 'little') + val[1].to_bytes(8, 'little'))
+            for sym, val in (rodata_blobs or {}).items()
+        }
+        self.rodata_u32_tables = self._build_rodata_u32_tables()
         self.skb_ends = {}
         headlen = self.entry_skb_headlen_branch(insns, headlen_incoming) if packet else None
         guards = self.skb_headlen_guards(insns, headlen_incoming, targets_by_addr) if packet else []
@@ -4278,6 +4284,157 @@ class Arm64RangeProvenance:
                       if addr == pc]
             if bounds and all(bound is not None and bound <= (1 << 23) for bound in bounds):
                 self.nonstack_fill_bounds[pc] = max(bounds)
+
+    def _build_rodata_u32_tables(self):
+        if not self.rodata_blobs or not self.insns:
+            return {}
+        # Build basic blocks and CFG successors for forward must-equal dataflow
+        # tracking registers proven equal to (rodata_symbol, byte_addend).
+        TOP = object()
+        BOT = None
+        addr_to_idx = {insn.addr: i for i, insn in enumerate(self.insns)}
+        starts = {0}
+        for i, insn in enumerate(self.insns):
+            if insn.addr in self.incoming:
+                starts.add(i)
+            if (insn.mnemonic in {'b', 'cbz', 'cbnz', 'tbz', 'tbnz', 'ret', 'br'}
+                    or insn.mnemonic.startswith('b.')):
+                if i + 1 < len(self.insns):
+                    starts.add(i + 1)
+        block_starts = sorted(starts)
+        block_id = {s: bi for bi, s in enumerate(block_starts)}
+        blocks = []
+        succs = []
+        for bi, s in enumerate(block_starts):
+            e = block_starts[bi + 1] if bi + 1 < len(block_starts) else len(self.insns)
+            blocks.append(self.insns[s:e])
+            last = self.insns[e - 1]
+            out = set()
+            if last.mnemonic in {'b', 'cbz', 'cbnz', 'tbz', 'tbnz'} or last.mnemonic.startswith('b.'):
+                if not last.reloc_symbol and last.operands:
+                    t = self.isa.branch_target(last.operands[-1])
+                    if t in addr_to_idx and addr_to_idx[t] in block_id:
+                        out.add(block_id[addr_to_idx[t]])
+            if last.mnemonic not in {'b', 'ret', 'br'} and e < len(self.insns):
+                out.add(bi + 1)
+            succs.append(out)
+        non_writers = {'str', 'strb', 'strh', 'stp', 'cmp', 'cmn', 'tst',
+                       'cbz', 'cbnz', 'tbz', 'tbnz', 'b', 'ret', 'nop', 'br'}
+
+        def step_block(bi, st_in):
+            st = dict(st_in)
+            for insn in blocks[bi]:
+                if insn.mnemonic == 'adrp' and insn.operands and insn.reloc_symbol in self.rodata_blobs:
+                    st[insn.operands[0]] = (insn.reloc_symbol, insn.reloc_addend or 0)
+                elif insn.mnemonic == 'add' and len(insn.operands) == 3:
+                    dst, src_op, op2 = insn.operands
+                    if insn.reloc_symbol in self.rodata_blobs:
+                        st[dst] = (insn.reloc_symbol, insn.reloc_addend or 0)
+                    elif isinstance(st.get(src_op), tuple) and op2.startswith('#'):
+                        sym, off = st[src_op]
+                        st[dst] = (sym, off + self.isa.parse_imm(op2))
+                    else:
+                        st[dst] = BOT
+                elif insn.mnemonic == 'mov' and len(insn.operands) == 2 and insn.operands[0].startswith('x'):
+                    st[insn.operands[0]] = st.get(insn.operands[1], BOT)
+                elif insn.mnemonic in {'bl', 'blr'}:
+                    for r in range(19):
+                        st[f'x{r}'] = BOT
+                elif insn.operands and insn.mnemonic not in non_writers and not insn.mnemonic.startswith('b.'):
+                    op0 = insn.operands[0]
+                    if len(op0) >= 2 and op0[0] in ('w', 'x') and op0[1:].isdigit():
+                        st['x' + op0[1:]] = BOT
+                    if insn.mnemonic == 'ldp' and len(insn.operands) >= 2:
+                        op1 = insn.operands[1]
+                        if len(op1) >= 2 and op1[0] in ('w', 'x') and op1[1:].isdigit():
+                            st['x' + op1[1:]] = BOT
+            return st
+
+        in_states = [None] * len(blocks)
+        in_states[0] = {f'x{r}': BOT for r in range(31)}
+        work = [0]
+        in_work = {0}
+        while work:
+            bi = work.pop()
+            in_work.remove(bi)
+            out_st = step_block(bi, in_states[bi])
+            for si in succs[bi]:
+                cur = in_states[si]
+                if cur is None:
+                    in_states[si] = dict(out_st)
+                    if si not in in_work:
+                        work.append(si); in_work.add(si)
+                else:
+                    changed = False
+                    for r, v in out_st.items():
+                        cv = cur.get(r, BOT)
+                        nv = cv if cv == v else BOT
+                        if nv != cv:
+                            cur[r] = nv
+                            changed = True
+                    if changed and si not in in_work:
+                        work.append(si); in_work.add(si)
+
+        tables = {}
+        for bi, blk in enumerate(blocks):
+            if in_states[bi] is None:
+                continue
+            st = dict(in_states[bi])
+            for insn in blk:
+                if (insn.mnemonic == 'ldr' and len(insn.operands) == 2
+                        and insn.operands[0].startswith('w')
+                        and insn.operands[1].endswith(']')):
+                    mem = self.isa.parse_mem(insn.operands, 1)
+                    if (mem.flags == 0 and mem.offset == 0
+                            and mem.index != 'ARM64_REG_NONE'
+                            and mem.mod == 'ARM64_MOD_LSL' and mem.shift == 2
+                            and mem.base.startswith('ARM64_X')):
+                        base_x = 'x' + mem.base.removeprefix('ARM64_X')
+                        fact = st.get(base_x)
+                        if isinstance(fact, tuple):
+                            sym, addend = fact
+                            raw = self.rodata_blobs[sym]
+                            if 0 <= addend < len(raw):
+                                tail = raw[addend:]
+                                count = len(tail) // 4
+                                if 1 <= count <= 64:
+                                    vals = [int.from_bytes(tail[4*k:4*k+4], 'little') for k in range(count)]
+                                    by_val = {}
+                                    for k, v in enumerate(vals):
+                                        if v != 0:
+                                            by_val[v] = by_val.get(v, 0) | (1 << k)
+                                    if len(by_val) <= 8:
+                                        tables[insn.addr] = (
+                                            self.rodata_idents[sym], addend,
+                                            self.isa.reg_const(insn.operands[0]),
+                                            mem.base, mem.index, count, sorted(by_val.items()),
+                                        )
+                # Update state for this insn
+                if insn.mnemonic == 'adrp' and insn.operands and insn.reloc_symbol in self.rodata_blobs:
+                    st[insn.operands[0]] = (insn.reloc_symbol, insn.reloc_addend or 0)
+                elif insn.mnemonic == 'add' and len(insn.operands) == 3:
+                    dst, src_op, op2 = insn.operands
+                    if insn.reloc_symbol in self.rodata_blobs:
+                        st[dst] = (insn.reloc_symbol, insn.reloc_addend or 0)
+                    elif isinstance(st.get(src_op), tuple) and op2.startswith('#'):
+                        sym, off = st[src_op]
+                        st[dst] = (sym, off + self.isa.parse_imm(op2))
+                    else:
+                        st[dst] = BOT
+                elif insn.mnemonic == 'mov' and len(insn.operands) == 2 and insn.operands[0].startswith('x'):
+                    st[insn.operands[0]] = st.get(insn.operands[1], BOT)
+                elif insn.mnemonic in {'bl', 'blr'}:
+                    for r in range(19):
+                        st[f'x{r}'] = BOT
+                elif insn.operands and insn.mnemonic not in non_writers and not insn.mnemonic.startswith('b.'):
+                    op0 = insn.operands[0]
+                    if len(op0) >= 2 and op0[0] in ('w', 'x') and op0[1:].isdigit():
+                        st['x' + op0[1:]] = BOT
+                    if insn.mnemonic == 'ldp' and len(insn.operands) >= 2:
+                        op1 = insn.operands[1]
+                        if len(op1) >= 2 and op1[0] in ('w', 'x') and op1[1:].isdigit():
+                            st['x' + op1[1:]] = BOT
+        return tables
 
     def stack_string_zero_tails(self, source_states):
         """Pass 2: propagate native terminating-zero facts into byte-copy values.
@@ -4855,6 +5012,35 @@ class Arm64RangeProvenance:
 
     def append_access_range(self, lines, index, fused):
         insn = self.insns[index]
+        # Materialize small immutable .rodata u32 lookup tables directly from
+        # their compile-time bytes so the verifier keeps exact scalar ranges
+        # instead of erasing them through bpf_probe_read_kernel.
+        if insn.addr in self.rodata_u32_tables:
+            ident, addend, dst_reg, base_reg, idx_reg, count, by_val = self.rodata_u32_tables[insn.addr]
+            base_ptr = (f'(__u64)(unsigned long)((const __u8 *){ident} + {addend})'
+                        if addend else f'(__u64)(unsigned long){ident}')
+            lines.extend([
+                f'	/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */',
+                '	{',
+                f'		__u64 __a64_rt_idx = ARM64_SIM_L_READ_REG({idx_reg});',
+                f'		if (__a64_rt_idx < {count}ULL) {{',
+                '			__u64 __a64_rt_m = 1ULL << (__u32)__a64_rt_idx;',
+                '			__u32 __a64_rt_v = 0U;',
+            ])
+            for idx_i, (val, mask) in enumerate(by_val):
+                kw = 'if' if idx_i == 0 else 'else if'
+                lines.append(f'			{kw} (__a64_rt_m & 0x{mask:x}ULL) __a64_rt_v = {val}U;')
+            lines.extend([
+                f'			ARM64_SIM_L_WRITE_REG_WIDTH({dst_reg}, __a64_rt_v, ARM64_WIDTH_32);',
+                '		} else {',
+            ])
+            self.isa.calls.append_insn(lines, insn, self.all_addrs, self.next_by_addr.get(insn.addr),
+                        self.targets_by_addr.get(insn.addr), self.rodata_idents, self.reloc_idents)
+            lines.extend([
+                '		}',
+                '	}',
+            ])
+            return True
         if insn.addr in self.skb_ends:
             lines.extend([
                 "\t/* Native skb data + (len - data_len) is linear data_end. */",
