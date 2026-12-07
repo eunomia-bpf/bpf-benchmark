@@ -8,8 +8,9 @@ The new materialization repeats the existing native mask as an explicit AND; the
 
 Scope: arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz only; the verdict index has 85 records for this request and zero accepted records at preparation. Earlier accepted requests receive zero generation and zero load. Candidate source and verification commit: 6915659a00. Generation alone has the 6 GiB limit. A changed B is compared using the first word from bsame.py, then claimed once; retained and busy claims stop before any load. A rounded frame chain over 512 bytes stays unloaded. The first-load guest uses 16 GiB outside the generation limit. The pipeline collects and indexes its verdict, then lands on the named acceptance or saves and drops the task worktree. No timing or paper changes were made.
 
-Counts before -> current recorded: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. The new candidate has no verdict yet.
+Completed stage: saved-and-dropped.
+/workspaces/kprog-raw/agenerr165/results/agenerr165-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz	refused	B53312	BPF program is too large. Processed 16777217 insn	processed=16777217	stack=392+0
 
-Background PIDs: generation 1507105, collector 1508115, transfer_server 1507699. Transfer address 10.42.1.20:39021. Estimated generation finish 12:15Z, first-load completion 12:22Z on 2026-12-07. Task worktree created about 12:00Z; its TTL ends about 15:00Z.
-
-NEXT: The background pipeline dispatches only after generation, records the frame chain, compares using bsame.py, claims and loads a changed B once, indexes it, then lands or saves/drops and commits completion. Read completion-summary.json and result.md; on error read pipeline-error.txt and resume from its stage without reloading an indexed B.
+Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
+Transfer server stopped after collection.
+NEXT: read completion-summary.json and the retained first-load log; map the first refusal through BTF and candidate.c. If processing remains the cause, capture the current B once using agenerr21 diagnostics, compare the most-visited instruction with agenerr165/instruction-evidence.json, and change its next live value. No B with an indexed verdict is loaded again. Candidate commits were saved and the task worktree dropped.
