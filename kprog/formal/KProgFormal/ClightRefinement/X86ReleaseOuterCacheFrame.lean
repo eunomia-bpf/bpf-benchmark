@@ -40,17 +40,17 @@ private theorem slot_run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout g
     (global : CC.Genv.findFunctPtr ge.genv_genv input = some X86RegisterWriteRspReleaseWord.inputFunction)
     (notLocal : e.get X86_program_profile_bpf._native_lab_entry_input = none)
     (separate : binding ≠ stack) (available : PreservingInputs ge binding stack base next)
-    (view : X86ReleaseProvider.View memory binding stack base) (core : Core le binding slot old next) :
+    (view : X86ReleaseProvider.View memory binding stack base) (core : Core le binding stack base slot old next) :
     ∃ trace after finalTemps, CC.Star (CC.Step2 ge)
       (.State function X86RegisterWriteRspReleaseLoop.iteration k e le memory) trace
       (.State function .Sskip k e finalTemps after) ∧
-    X86ReleaseProvider.View after binding stack base ∧ Core finalTemps binding slot old next ∧
+    X86ReleaseProvider.View after binding stack base ∧ Core finalTemps binding stack base slot old next ∧
     after.access = memory.access ∧ after.nextblock = memory.nextblock ∧ X86ReleaseProvider.Frame stack memory after ∧ AboveFrame stack base next memory after := by
   cases decision : X86RegisterWriteRspReleaseSelect.whole slot old next
   · let ready := X86RegisterWriteRspReleaseSelect.temps le slot old next
-    have readyCore : Core ready binding slot old next := by
+    have readyCore : Core ready binding stack base slot old next := by
       constructor <;> simp +decide [ready, X86RegisterWriteRspReleaseSelect.temps, CC.PTree.gso,
-        core.binding, core.index, core.offset, core.old, core.next]
+        core.releaseMem, core.binding, core.index, core.offset, core.old, core.next]
     have chosen := X86RegisterWriteRspReleaseSelect.choose ge function e le k memory slot old next
       core.index core.offset core.old core.next
     simp only [X86RegisterWriteRspReleaseSelect.arm, decision, Bool.false_eq_true, ite_false] at chosen
@@ -64,7 +64,7 @@ private theorem slot_run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout g
     obtain ⟨after, run, stored, readback, access, frontier, frame, aboveFrame⟩ :=
       X86ReleaseWordCacheFrame.selected ge layout stackLayout function e le k memory outcome.supplied
         binding stack input base slot old next outcome.value outcome.trace symbol global notLocal core.binding
-        core.index core.offset core.old core.next decision outcome.call suppliedView.header (suppliedView.words slot) outcomeFrame
+        core.index core.offset core.old core.next decision outcome.call core.releaseMem suppliedView.header (suppliedView.words slot) outcomeFrame
     have same := access.trans outcome.access
     have entireFrame : X86ReleaseProvider.Frame stack memory after := by
       intro chunk block offset different
@@ -74,13 +74,13 @@ private theorem slot_run (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout g
       X86ReleaseProvider.core_word le binding stack base slot old next outcome.value core,
       same, frontier.trans outcome.frontier, entireFrame, aboveFrame⟩
 
-private theorem next_core (le : CC.TempEnv) (binding : CC.Block) (slot : Fin 5) (old next : BitVec 64)
-    (core : Core le binding slot.castSucc old next) :
+private theorem next_core (le : CC.TempEnv) (binding stack : CC.Block) (base : CC.Integers.Ptrofs) (slot : Fin 5) (old next : BitVec 64)
+    (core : Core le binding stack base slot.castSucc old next) :
     Core (X86RegisterWriteRspReleaseAdvance.temps
       (le.set X86_program_profile_bpf.___x86_release_i__5
-        (.Vint (X86RegisterWriteRspReleaseSelect.index slot.succ))) slot.succ) binding slot.succ old next := by
+        (.Vint (X86RegisterWriteRspReleaseSelect.index slot.succ))) slot.succ) binding stack base slot.succ old next := by
   constructor <;> simp +decide [X86RegisterWriteRspReleaseAdvance.temps, CC.PTree.gss, CC.PTree.gso,
-    core.binding, core.old, core.next]
+    core.releaseMem, core.binding, core.old, core.next]
 
 private theorem slots (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (stackLayout : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_stack_mem = some X86RegisterWriteRspReleaseWord.stackRecord)
@@ -98,10 +98,11 @@ private theorem slots (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (metadataSeparate : X86CallFrameComplete.Separated binding places)
     (quiet : X86CallFrameComplete.Nonvolatile ge places) (available : PreservingInputs ge binding stack base next)
     (fuel : Nat) (slot : Fin 6) (le : CC.TempEnv) (memory : CC.Mem) (remaining : slot.val + fuel = 5)
-    (view : View memory binding stack cells base cellOffset places sp) (core : Core le binding slot old next) :
+    (view : View memory binding stack cells base cellOffset places sp) (core : Core le binding stack base slot old next) :
     ∃ trace after finalTemps, CC.Star (CC.Step2 ge)
       (.State function X86RegisterWriteRspReleaseLoop.iteration
-        (X86RegisterWriteRspReleaseLoop.loopContinuation k) e le memory) trace
+        (X86RegisterWriteRspReleaseLoop.loopContinuation
+          (X86RegisterWriteRspReleaseLoop.wrapperContinuation k)) e le memory) trace
       (.State function .Sskip k e finalTemps after) ∧ X86CallFrameComplete.View after binding places ∧
     after.access = memory.access ∧ after.nextblock = memory.nextblock ∧ Frame stack places memory after ∧ AboveFrame stack base next memory after := by
   induction fuel generalizing slot le memory with
@@ -109,7 +110,8 @@ private theorem slots (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     have lastSlot : slot = (5 : Fin 6) := Fin.ext (by omega)
     subst slot
     obtain ⟨trace, middle, middleTemps, firstRun, cacheView, middleCore, firstAccess, firstNext, firstFrame, firstAbove⟩ :=
-      slot_run ge layout stackLayout function e le (X86RegisterWriteRspReleaseLoop.loopContinuation k) memory
+      slot_run ge layout stackLayout function e le (X86RegisterWriteRspReleaseLoop.loopContinuation
+          (X86RegisterWriteRspReleaseLoop.wrapperContinuation k)) memory
         binding stack input base (5 : Fin 6) old next symbol global notLocal bindingSeparate available view.cache core
     have middleView := transport memory middle binding stack cells base cellOffset places sp view
       bindingSeparate cellsSeparate (fun slot => Ne.symm (cacheOutside slot).1) firstAccess firstFrame
@@ -128,15 +130,17 @@ private theorem slots (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     have bound : slot.val < 5 := by omega
     let position : Fin 5 := ⟨slot.val, bound⟩
     obtain ⟨trace, middle, middleTemps, firstRun, cacheView, middleCore, firstAccess, firstNext, firstFrame, firstAbove⟩ :=
-      slot_run ge layout stackLayout function e le (X86RegisterWriteRspReleaseLoop.loopContinuation k) memory
+      slot_run ge layout stackLayout function e le (X86RegisterWriteRspReleaseLoop.loopContinuation
+          (X86RegisterWriteRspReleaseLoop.wrapperContinuation k)) memory
         binding stack input base slot old next symbol global notLocal bindingSeparate available view.cache core
     have middleView := transport memory middle binding stack cells base cellOffset places sp view
       bindingSeparate cellsSeparate (fun slot => Ne.symm (cacheOutside slot).1) firstAccess firstFrame
     let ready := X86RegisterWriteRspReleaseAdvance.temps
       (middleTemps.set X86_program_profile_bpf.___x86_release_i__5
         (.Vint (X86RegisterWriteRspReleaseSelect.index position.succ))) position.succ
-    have readyCore := next_core middleTemps binding position old next middleCore
-    have advance := X86RegisterWriteRspReleaseAdvance.next_iteration ge function e middleTemps k middle position middleCore.index
+    have readyCore := next_core middleTemps binding stack base position old next middleCore
+    have advance := X86RegisterWriteRspReleaseAdvance.next_iteration ge function e middleTemps
+      (X86RegisterWriteRspReleaseLoop.wrapperContinuation k) middle position middleCore.index
     have residual : position.succ.val + fuel = 5 := by dsimp [position]; omega
     obtain ⟨lastTrace, after, finalTemps, lastRun, finalView, lastAccess, lastNext, lastFrame, lastAbove⟩ :=
       ih position.succ ready middle residual middleView readyCore
@@ -167,24 +171,16 @@ theorem from_first (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (cacheOutside : X86CallFrameComplete.Outside places stack)
     (metadataSeparate : X86CallFrameComplete.Separated binding places)
     (quiet : X86CallFrameComplete.Nonvolatile ge places) (available : PreservingInputs ge binding stack base next)
-    (view : View memory binding stack cells base cellOffset places sp) (core : Core le binding 0 old next) :
+    (view : View memory binding stack cells base cellOffset places sp) (core : Core le binding stack base 0 old next) :
     ∃ trace after finalTemps, CC.Star (CC.Step2 ge)
       (.State function X86RegisterWriteRspReleaseLoop.iteration
-        (X86RegisterWriteRspReleaseLoop.loopContinuation k) e le memory) trace
+        (X86RegisterWriteRspReleaseLoop.loopContinuation
+          (X86RegisterWriteRspReleaseLoop.wrapperContinuation k)) e le memory) trace
       (.State function .Sskip k e finalTemps after) ∧ X86CallFrameComplete.View after binding places ∧
     after.access = memory.access ∧ after.nextblock = memory.nextblock ∧ Frame stack places memory after ∧ AboveFrame stack base next memory after :=
   slots ge layout stackLayout valueLayout function e k binding stack cells input helper base cellOffset places sp old next
     symbol global notLocal helperSymbol helperGlobal helperNotLocal bindingSeparate cellsSeparate cacheOutside metadataSeparate quiet available
     5 0 le memory rfl view core
-
-private theorem initialized_core (le : CC.TempEnv) (binding : CC.Block) (old next : BitVec 64)
-    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
-    (oldRead : le.get X86_program_profile_bpf.___x86_release_old__5 = some (.Vlong old))
-    (nextRead : le.get X86_program_profile_bpf.___x86_release_new__5 = some (.Vlong next)) :
-    Core (X86RegisterWriteRspReleaseLoop.temps le) binding 0 old next := by
-  constructor <;> simp +decide [X86RegisterWriteRspReleaseLoop.temps,
-    X86RegisterWriteRspReleaseSelect.index, X86RegisterWriteRspReleaseSelect.offset,
-    CC.PTree.gss, CC.PTree.gso, bindingRead, oldRead, nextRead]
 
 /-- Original counter initialization, all6 actual release slots and complete
 frame helper run from the genuine increasing-SP source branch. -/
@@ -206,20 +202,24 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (quiet : X86CallFrameComplete.Nonvolatile ge places) (available : PreservingInputs ge binding stack base next)
     (view : View memory binding stack cells base cellOffset places sp)
     (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
-    (oldRead : le.get X86_program_profile_bpf.___x86_release_old__5 = some (.Vlong old))
-    (nextRead : le.get X86_program_profile_bpf.___x86_release_new__5 = some (.Vlong next)) :
+    (oldRead : le.get X86_program_profile_bpf.___x86_release_from__5 = some (.Vlong old))
+    (nextRead : le.get X86_program_profile_bpf.___x86_release_to__5 = some (.Vlong next))
+    (increasing : CC.Integers.Int64.cmp .Cgt next old = true) :
     ∃ trace after finalTemps, CC.Star (CC.Step2 ge)
       (.State function X86RegisterWriteRspRelease.increasing k e le memory) trace
       (.State function .Sskip k e finalTemps after) ∧ X86CallFrameComplete.View after binding places ∧
     after.access = memory.access ∧ after.nextblock = memory.nextblock ∧ Frame stack places memory after ∧ AboveFrame stack base next memory after := by
-  have readyCore := initialized_core le binding old next bindingRead oldRead nextRead
+  have readyCore := X86ReleaseProvider.core_initialized le binding stack base old next bindingRead
   obtain ⟨trace, after, finalTemps, run, finalView, access, frontier, frame, aboveFrame⟩ :=
-    from_first ge layout stackLayout valueLayout function e (X86RegisterWriteRspReleaseLoop.temps le) k memory
+    from_first ge layout stackLayout valueLayout function e (X86RegisterWriteRspReleaseLoop.temps
+      (X86RegisterWriteRspReleaseLoop.wrapperTemps le stack old next base))
+      k memory
       binding stack cells input helper base cellOffset places sp old next symbol global notLocal helperSymbol helperGlobal
       helperNotLocal bindingSeparate cellsSeparate cacheOutside metadataSeparate quiet available view readyCore
   refine ⟨trace, after, finalTemps, ?_, finalView, access, frontier, frame, aboveFrame⟩
   simpa only [CC.E0, CC.Eapp, List.nil_append] using
-    star_trans (X86RegisterWriteRspReleaseLoop.enter ge function e le k memory).sound run
+    star_trans (X86RegisterWriteRspReleaseLoop.enter ge layout function e le k memory
+      binding stack old next base bindingRead view.cache.header oldRead nextRead increasing).sound run
 
 private theorem finish_release (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) :
@@ -260,15 +260,15 @@ theorem from_table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   let ready := X86RegisterWriteRspRelease.temps le cells cellOffset old next
   have readyBinding : ready.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0) := by
     simp +decide [ready, X86RegisterWriteRspRelease.temps, CC.PTree.gso, bindingRead]
-  have readyOld : ready.get X86_program_profile_bpf.___x86_release_old__5 = some (.Vlong old) := by
+  have readyOld : ready.get X86_program_profile_bpf.___x86_release_from__5 = some (.Vlong old) := by
     simp +decide [ready, X86RegisterWriteRspRelease.temps, CC.PTree.gso, CC.PTree.gss]
-  have readyNext : ready.get X86_program_profile_bpf.___x86_release_new__5 = some (.Vlong next) := CC.PTree.gss _ _ _
+  have readyNext : ready.get X86_program_profile_bpf.___x86_release_to__5 = some (.Vlong next) := CC.PTree.gss _ _ _
   have initialRun := X86RegisterWriteRspRelease.increasing_enter ge layout function e le k memory binding cells cellOffset
     old next bindingRead destination oldSp view.table view.rawSp increasing
   obtain ⟨trace, after, finalTemps, run, finalView, access, frontier, frame, aboveFrame⟩ :=
     execute ge layout stackLayout valueLayout function e ready (X86RegisterWriteRspRelease.releaseContinuation k) memory
       binding stack cells input helper base cellOffset places next old next symbol global notLocal helperSymbol helperGlobal
-      helperNotLocal bindingSeparate cellsSeparate cacheOutside metadataSeparate quiet available view readyBinding readyOld readyNext
+      helperNotLocal bindingSeparate cellsSeparate cacheOutside metadataSeparate quiet available view readyBinding readyOld readyNext increasing
   refine ⟨trace, after, finalTemps, ?_, finalView, access, frontier, frame, aboveFrame⟩
   simpa only [CC.E0, CC.Eapp, List.nil_append, List.append_nil] using
     star_trans (star_trans initialRun.sound run) (finish_release ge function e finalTemps k after).sound
