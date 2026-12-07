@@ -1,0 +1,9 @@
+    PID STAT     ELAPSED COMMAND
+Traceback (most recent call last):
+  File "/home/yunwei37/kprog-verify/atetframe351-diagnostic/diagnose.py", line 22, in <module>
+    with (R/'full-state.log').open('rb') as f,gzip.open(R/'full-state.log.gz','wb',compresslevel=3) as g:shutil.copyfileobj(f,g)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/yunwei37/kprog-verify/atetframe351-diagnostic/full-state.log'
