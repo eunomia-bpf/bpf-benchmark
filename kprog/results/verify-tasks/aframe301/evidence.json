@@ -1,0 +1,49 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+  "source_commit": "7049ffee62b78ecd1bf0349d1e6a823851b4031c",
+  "verify_commit": "7049ffee62b78ecd1bf0349d1e6a823851b4031c",
+  "object": "/workspaces/kprog-raw/aframe300/generated/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.bpf.o",
+  "object_sha256": "ef9ea3d8f7903258fe831f7e3f2d5068b0878c3a0f774b5f826eebf47d2cf879",
+  "checks": {
+    "helper": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture.scalar",
+    "llvm_parameters": [
+      "ptr",
+      "i64",
+      "ptr",
+      "i64"
+    ],
+    "btf_parameter_names": [
+      "arg1",
+      "arg2",
+      "arg3",
+      "arg4"
+    ],
+    "metadata_matches": true,
+    "frames": [
+      {
+        "function": "trusted_arm64_arm64_sim_xdp",
+        "bytes": 480
+      },
+      {
+        "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture.scalar",
+        "bytes": 16
+      }
+    ],
+    "rounded_chain": 512
+  },
+  "source_stable": true,
+  "source_diff": "",
+  "comparison_750f89385f": "different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted",
+  "comparison_indexed": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim": {
+    "rc": 1,
+    "stdout": "{\"claimed\":true,\"key\":\"11a4751fe425ac1bd6dccd0a8af4d4f9f725fbf8d28f123c81c019b35a37cfea\",\"match\":false,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r\",\"task\":\"aframe300\",\"time\":\"2026-12-07T10:05:22.251652+00:00\"}\n",
+    "stderr": ""
+  },
+  "diagnostic_replay_frames": [
+    512,
+    16
+  ],
+  "diagnostic_replay_rounded_chain": 544,
+  "server_pid": "1404247"
+}
