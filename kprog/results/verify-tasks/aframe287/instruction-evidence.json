@@ -1,0 +1,42 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+  "source_commit": "29c9868d7edc0fc95520304028e5998b517db7c3",
+  "comparison": "different",
+  "index_key": "417af0d640d65d99d9403e342c83a4208ca37ea353ffdeb7d82f45f5fdccb785",
+  "observation": "load-error",
+  "checker_reached": false,
+  "processed": null,
+  "first_checker_instruction": null,
+  "p_mapping": null,
+  "btf": {
+    "type_count": 67,
+    "type_id": 18,
+    "kind": "FUNC",
+    "name": "trusted_arm64_arm64_sim_xdp.native_region",
+    "prototype_reference": 32764
+  },
+  "retained_ir_metadata": {
+    "660103": "!DISubroutineType(types: !660104)",
+    "660104": "!{}",
+    "911807": "distinct !DISubprogram(name: \"trusted_arm64_arm64_sim_xdp.native_region\", linkageName: \"trusted_arm64_arm64_sim_xdp.native_region\", scope: null, file: !147, type: !660103, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !2)"
+  },
+  "retained_ir_sha256": "4d7b40af2893be7a2293f08f505f8067e8c5ea462b80ddd25b1becfa29459498",
+  "final_function_signatures": [
+    "define dso_local i32 @trusted_arm64_arm64_sim_xdp(ptr noundef %ctx) #0 section \"kprobe/trusted\"",
+    "define internal void @trusted_arm64_arm64_sim_xdp.native_region.capture.capture(ptr %0) #6 section \".text\""
+  ],
+  "frames": {
+    "allocator": "greedy",
+    "entry_bytes": 496,
+    "helper_bytes": 16,
+    "rounded_chain_bytes": 544,
+    "bound_bytes": 512
+  },
+  "earlier_retained_ir_diagnostic": {
+    "entry_bytes": 472,
+    "helper_bytes": 16,
+    "rounded_chain_bytes": 512,
+    "source": "aframe286/result.md"
+  },
+  "diagnostic": "The freshly generated final helper still takes one capture pointer. Scalar argument forwarding is absent from its final signature; its eligibility requires inspection before changing lowering."
+}
