@@ -1,0 +1,19 @@
+xsweeprest3: private tag-storage combination, generation pending
+
+Tracee named cohort: 0/3 -> 0/3 recorded accepted. Remaining requests: post-MtIuQx, post-NJvQpp, post-cFmuAG. The eight-request inventory remains 3/8. No other application was generated or loaded.
+
+Predecessor B at 4c05dcf5f7: private-pointer promotion produced frames [1128, 0], rounded chain 1152 bytes. The bytecode comparison with the retained post-MtIuQx B reported different. Its chain exceeds 512 bytes, so no claim or load was made. Individual layouts measured [840, 0] (default), [560, 0] (copy-tag storage), [568, 0] (tag-word storage), and [1128, 0] (pointer promotion).
+
+Frame objects: the pre-promotion initial MIR has 46 eight-byte default objects, three one-byte default objects and 526 eight-byte spill objects. The pointer-promoted final MIR has one eight-byte default object, one one-byte default object and 139 eight-byte spill objects; its helper has no frame objects. The accepted sibling's retained frame is 8 bytes (rounded 32), read only. The 45 saved-pointer declarations versus zero and six saved-tag words versus one remain in xsweeprest2's declaration inventory. The retained B's deepest access is B39662 at fp-568. Per-object references are in evidence.json.gz. No checker processed count exists for this candidate because it was left unloaded.
+
+Candidate commits in the task worktree:
+4b9545e109 Allow promotion of private saved-pointer cells after fixed layouts exceed the frame (restored 4c05dcf5f7 onto current master; 24 added, 5 removed).
+8c2b7274cc Combine private tag storage choices before pointer promotion (one production line changed plus one freeze-evidence row).
+
+The new fallback combines existing copy-tag and saved-tag-word storage after their individual layouts exceed the frame, before promoting pointer representatives. Native accesses, flags and access order are preserved. It follows design.md State Model: observable operations on each proof-side state bit correspond individually to native operations. The existing pointer/tag transfer input compiled and ran with both storage defines, exits 0/0; Python syntax compilation passed. A candidate has not landed.
+
+Generation runs detached as PID 1863796, taskset CPUs 8-11, 6 GiB virtual-memory limit for generation only. Log: /workspaces/kprog-raw/xsweeprest3/generate.log. Completion: /workspaces/kprog-raw/xsweeprest3/generation-complete.json. Expected finish approximately 18:45-19:10 UTC on 2026-12-07. Source: /var/tmp/kprog-worktrees/kprog-xsweeprest3 at 8c2b7274cc, created approximately 18:06 UTC, TTL ends 21:06 UTC. The previous xsweeprest2 worktree was saved and removed; its raw data remain.
+
+Exact next step: after generation-complete.json appears, start python3 /workspaces/kprog-raw/xsweeprest3/finish.py once with setsid nohup, stdin /dev/null, and a PVC log, outside the generation memory limit. Read candidate-result.json. The driver records frames, compares with bsame's printed first word, skips same B, skips chains above 512 bytes, and uses vindex lookup/claim/add before at most one load. Summarize any load with coordinator/tools/vlog.py. The load uses the verification sources at 8c2b7274cc. If post-MtIuQx gains, generate only post-NJvQpp and post-cFmuAG, compare and claim/load changed B once, then wt.sh land xsweeprest3. If the chain still exceeds 512 bytes, use the new final MIR object inventory to select the next private-storage change. If refused, record the first instruction, native P mapping and processed count and address that value. Keep every verdict with its generating B and commit. Record pending PIDs if only a running job remains. Land or save/drop before the worktree TTL.
+
+Blocker: candidate generation has not completed. No index claim or guest load is active. No performance or paper work was performed.
