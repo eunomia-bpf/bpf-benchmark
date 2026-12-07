@@ -1,0 +1,84 @@
+{
+  "generation": {
+    "run": "x86_kvm_corpus_20261201_143829_608812",
+    "app": "tracee",
+    "post": "post-MtIuQx",
+    "entry": "kernel_write_magic_return",
+    "status": "generated",
+    "seconds": 1921.9,
+    "source_commit": "8c2b7274cc0958e940e61da8564d4b659a9901dd",
+    "source_diff": "",
+    "source_content": "b6e2a8d2772ae9c17f852f8395f46bd7675d7081a7092a93c780b129ee7403fe",
+    "tool_sha256": {
+      "native-link": "49c80d1f35d466fe03bda200b5acca982bc70ce2f32c9b8146afd223a01b2ecc",
+      "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+    },
+    "error": "",
+    "error_head": "",
+    "source_identity_history": [
+      {
+        "source_commit": "8c2b7274cc0958e940e61da8564d4b659a9901dd",
+        "source_diff": "",
+        "source_content": "b6e2a8d2772ae9c17f852f8395f46bd7675d7081a7092a93c780b129ee7403fe",
+        "source_commit_end": "8c2b7274cc0958e940e61da8564d4b659a9901dd",
+        "source_diff_end": "",
+        "source_content_end": "b6e2a8d2772ae9c17f852f8395f46bd7675d7081a7092a93c780b129ee7403fe",
+        "reused": false
+      }
+    ],
+    "source_commit_end": "8c2b7274cc0958e940e61da8564d4b659a9901dd",
+    "source_diff_end": "",
+    "source_content_end": "b6e2a8d2772ae9c17f852f8395f46bd7675d7081a7092a93c780b129ee7403fe",
+    "attempt": 1
+  },
+  "frame_choices": [
+    {
+      "copy_tag_storage": false,
+      "tag_word_storage": false,
+      "pointer_register_storage": false,
+      "frames": [
+        840,
+        0
+      ]
+    },
+    {
+      "copy_tag_storage": true,
+      "tag_word_storage": false,
+      "pointer_register_storage": false,
+      "frames": [
+        560,
+        0
+      ]
+    },
+    {
+      "copy_tag_storage": false,
+      "tag_word_storage": true,
+      "pointer_register_storage": false,
+      "frames": [
+        568,
+        0
+      ]
+    },
+    {
+      "copy_tag_storage": true,
+      "tag_word_storage": true,
+      "pointer_register_storage": false,
+      "frames": [
+        568,
+        0
+      ]
+    },
+    {
+      "copy_tag_storage": false,
+      "tag_word_storage": false,
+      "pointer_register_storage": true,
+      "frames": [
+        1128,
+        0
+      ]
+    }
+  ],
+  "rounded_chain_bytes": 1152,
+  "comparison": "different: btf rel .relkprobe/trusted sec .text sec kprobe/trusted",
+  "state": "layout-exceeded"
+}

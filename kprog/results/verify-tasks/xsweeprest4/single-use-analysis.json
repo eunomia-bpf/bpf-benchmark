@@ -1,0 +1,50 @@
+[
+  {
+    "function": "trusted_x86_x86_sim_xdp",
+    "single_use": [
+      {
+        "slot": 1676,
+        "store": [
+          11459,
+          112500,
+          "STD $r9, %stack.1676, 0"
+        ],
+        "load": [
+          11495,
+          112813,
+          "$r1 = LDD %stack.1676, 0"
+        ]
+      },
+      {
+        "slot": 1682,
+        "store": [
+          11471,
+          112599,
+          "STD $r1, %stack.1682, 0"
+        ],
+        "load": [
+          11489,
+          112757,
+          "$r3 = LDD %stack.1682, 0"
+        ]
+      },
+      {
+        "slot": 1690,
+        "store": [
+          11477,
+          112661,
+          "STD $r1, %stack.1690, 0"
+        ],
+        "load": [
+          11503,
+          112911,
+          "$r6 = LDD %stack.1690, 0"
+        ]
+      }
+    ]
+  },
+  {
+    "function": "x86_sim_bpf_release_stack_bytes",
+    "single_use": []
+  }
+]
