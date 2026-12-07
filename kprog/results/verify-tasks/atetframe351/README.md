@@ -1,0 +1,15 @@
+atetframe351: post-BZEDvA scalar packed-tag candidate diagnostic.
+
+Candidate 0a6b92a808781935cac4ca749f3f079494408a46 remains refused at B83381 / P0x196c (LDP X22, X21, [SP,#48]) after 16,777,217 processed instructions. B83380 computes R3 ^= R2; B83381 computes R3 &= R4. Direct frame 488 B; rounded call chain 512 B. The earlier bf1bb7de70 B remains refused at B68513 / P0x1974 after 16,777,217 processed instructions. Both verdicts remain indexed with their respective B. The prior completion outputs were read, and the new load was summarized with vlog.py. This task issued no verdict load or index claim.
+
+Named counts before -> after: Tetragon 0/1 -> 0/1; BCC, Cilium, Katran, OTel and Tracee each 0/0 -> 0/0. Application totals belong to the coordinator census.
+
+The saved candidate chain was restored on master b914bc6d4e while preserving current master source changes. One conflict-resolution mistake was found before generation; that unlanded restoration was saved and dropped. The corrected restoration ends at 3d62fd0ad2e7b52631c9192f47fe529be515ec71. Restored packed-tag semantic tests pass. No new candidate B was generated. The corrected task worktree was saved and dropped at 2026-12-07T16:54:56Z. No production change landed. The complete restored commit list is retained in restored-commits.txt.
+
+The one permitted diagnostic capture of the refused 0a6b92a808 B was launched by relay request atetframe351-1.sh on spark1. Spark driver PID 2264836; directory /home/yunwei37/kprog-verify/atetframe351-diagnostic; worker.log records its status. Workspace transfer server PID 1795324, port 49551, current pod address 10.42.1.20. Collector PID 1798769 runs collect-capture.py. Expected archive: /workspaces/kprog-raw/atetframe351/atetframe351-diagnostic-result.tar.gz, followed by capture-analysis.json, histogram.json and measured-loop-evidence.json. Expected completion: approximately 16:58Z, depending on capture and transfer. Raw full-state.log is compressed on Spark and the compressed log is retained in the result archive. The diagnostic leaves the indexed verdict unchanged.
+
+State: diagnostic running; further source work depends on its measured instruction evidence. The session ends because only the running diagnostic remains.
+
+Exact next step: read capture-analysis.json and measured-loop-evidence.json once. If the archive is still pending, inspect Spark worker.log and the capture PID; complete only the missing transfer or analysis, without another diagnostic or verdict load. Restore the corrected saved candidate chain in a fresh task worktree. Use the heaviest measured loop head and its P mapping to change the next value lowering while preserving native semantics and NZCV; keep the rounded call chain at most 512 B. Generate only post-BZEDvA under the generation-only 6 GiB limit, compare against the retained 0a6b92a808 B with bsame.py, claim only a different eligible B, load that B once, and land only when the named request gains. Record the resulting verdict beside the retained refusals.
+
+Blocker: the measured capture is in progress; no source decision is made before that evidence exists.
