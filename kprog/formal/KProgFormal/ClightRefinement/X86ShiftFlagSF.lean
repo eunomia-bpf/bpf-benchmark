@@ -45,7 +45,7 @@ def bit (value signValue : BitVec 64) : CC.Val :=
   .Vint (if value &&& signValue = 0 then 0 else 1)
 
 def afterTemps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs) : CC.TempEnv :=
-  le.set X86_program_profile_bpf._t'218 (.Vptr block offset)
+  le.set X86_program_profile_bpf._t'210 (.Vptr block offset)
 
 private theorem mask_zero (value : BitVec 64) (i : Nat) (bound : i < 64) :
     value &&& ((1#64) <<< i) = 0 ↔ value.getLsbD i = false := by
@@ -104,7 +104,7 @@ private def valueExpr : CC.Expr := by
     | _ => .Econst_int (0#32) CC.tint))
 
 private theorem sf_source : sf =
-    .Ssequence (.Sset X86_program_profile_bpf._t'218 pointerExpr)
+    .Ssequence (.Sset X86_program_profile_bpf._t'210 pointerExpr)
       (.Sassign targetExpr valueExpr) := rfl
 
 /-- The actual SF pointer read and byte store execute with the original current-heap operations. -/
@@ -232,8 +232,8 @@ theorem returns (ge : CC.CGenv)
 
 /-- The sole pointer temporary reads back exactly; all other temporaries retain their input values. -/
 theorem temps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs) :
-    (afterTemps le block offset).get X86_program_profile_bpf._t'218 = some (.Vptr block offset) ∧
-    ∀ id, id ≠ X86_program_profile_bpf._t'218 →
+    (afterTemps le block offset).get X86_program_profile_bpf._t'210 = some (.Vptr block offset) ∧
+    ∀ id, id ≠ X86_program_profile_bpf._t'210 →
       (afterTemps le block offset).get id = le.get id := by
   refine ⟨by simp [afterTemps], ?_⟩
   intro id different
