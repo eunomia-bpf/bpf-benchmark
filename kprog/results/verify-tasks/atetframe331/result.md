@@ -1,0 +1,17 @@
+atetframe331: recorded the first refusal of countdown candidate 2ed32b23be; one diagnostic state capture queued.
+
+Production candidate, unlanded: 2ed32b23be54289aeceb37e9c553a0a4dfec6d22 Count down the exact native byte-comparison domain. No production change in this continuation.
+
+Named request post-JJoagQ: bsame different; B has 70,213 instructions, direct frame 424 B, rounded call chain 448 B. First stock-checker load refused after 16,777,217 processed instructions at B63529 / P0x1b64, generated from 2ed32b23be with verification commit 6f5979a76ee584e25d5208d04cb6db9d696d782e. The earlier d4f4135cc6 refusal remains B63545 / P0x1b3c. Existing vindex result f263ab17942a3011872e67a76c9af84e4ffdd458f29b959933993beae9f0fab4 is durably recorded refused. No claim or completed first load was repeated.
+
+Counts before -> after, named cohort: BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tetragon 0/1 -> 0/1; Tracee 0/0 -> 0/0. Full-application counts remain the coordinator census's responsibility.
+
+The one permitted diagnostic capture is queued as Spark relay atetframe331-1, host spark1. It uses the existing retained B, its exact archived map shapes, and a 16 GiB KVM guest, with the existing agenerr21 state-log capture implementation. It leaves the indexed verdict unchanged. The capture uploads atetframe331-diagnostic-result.tar.gz to /workspaces/kprog-raw/atetframe331/; the server then starts analyze.py, which saves instruction-histogram.json and loop-head-evidence.json with every captured instruction frequency and the three heaviest captured backward-jump targets, their P mapping, and differing printed register/stack values. Counts describe captured records in the state-log buffer. Capture, server and analysis scripts passed Python syntax compilation.
+
+Transfer server PID 1595328 serves http://10.42.1.20:55741/. The relay output will record the Spark worker PID in spark-relay/res/atetframe331-1.out. Remote files: /home/yunwei37/kprog-verify/atetframe331/{worker.pid,guest.pid,diagnose.log,full-state.log.gz,atetframe331-diagnostic-result.tar.gz}. Local analysis PID will be /workspaces/kprog-raw/atetframe331/analysis.pid. Expected result: a few minutes after relay execution; relay was still queued at 13:42Z. No active local generation or guest process.
+
+Saved and dropped atetframe326 before its TTL: /workspaces/kprog-raw/worktrees-saved/kprog-atetframe326-20261207T134059Z. Its candidate commit remains available in the shared object store. No task worktree remains for this continuation.
+
+Exact next step: inspect relay atetframe331-1 output and /workspaces/kprog-raw/atetframe331/finish-status.json. Collect only a missing transfer or analysis phase; do not repeat the first load or diagnostic capture. Read instruction-histogram.json and loop-head-evidence.json, record the heaviest head's differing live values, then create the next task worktree with wt.sh. Restore the unlanded candidate changes from saved commits as appropriate, change the measured differing value while preserving native semantics and flags, keep the rounded call chain at most 512 B, generate only post-JJoagQ, compare the printed bsame word, and claim/load a changed B once. Land on the named gain, otherwise preserve the refusal and measured instruction evidence.
+
+Blocker: relay execution and diagnostic transfer are pending. Only the dependent background phase remains; this session ends under COMMON.md's no-waiting rule.
