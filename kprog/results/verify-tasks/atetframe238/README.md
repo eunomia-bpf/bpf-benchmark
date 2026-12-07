@@ -11,11 +11,11 @@ The new candidate reconstructs a shifted private spill from a stable stored oper
 
 Backward direct-frame liveness reports a 536 B live set across 67 packable objects at machine block 4453 (.loopexit962060); excluded objects account for another 56 B. This is the existing packer's conservative CFG estimate, not a proof of minimum frame size. live-frame-evidence.json retains the block instructions and debug locations. The estimate motivates reducing the live interface rather than another coloring-only change.
 
-Source: 6561d7ce955c8b10fda95ec120e2d1004d4554a4. State: generation. Completion: {}.
-Candidate frame: pending B. Instructions: pending.
+Source: 6561d7ce955c8b10fda95ec120e2d1004d4554a4. State: complete. Completion: {"accepted": false, "landed_commit": null, "source_commit": "6561d7ce955c8b10fda95ec120e2d1004d4554a4", "state": "complete", "worktree": "drop"}.
+Candidate frame: 584 B. Instructions: 257897.
 Generation uses this worktree's kprog/verify/gen.py under a 6 GiB process limit. Guest loads, if eligible, use 16 GiB outside that limit. B is compared with both retained e15887d196 and the latest 51f7849219 object before an indexed first load. A frame above 512 B gets no claim or load.
 
 Named counts before -> after: Tetragon 0/1 -> 0/1; BCC, Cilium, Katran, OTel and Tracee 0/0 -> 0/0 each. Full application totals belong to the coordinator census.
 Background PIDs: {"driver": "784423", "pipeline": "788161"}. Raw output: /workspaces/kprog-raw/atetframe238. Generation expected 2-10 minutes after launch; eligible Spark result 5-15 minutes after transfer. The driver finalizes the receipt and removes its worktree on completion.
-Exact next step: Inspect complete.json, frame-evidence.json, latest-bsame.txt and load-results.json. The completion driver measures B, compares retained objects, reserves and loads only eligible changed B once, then lands a named gain or saves and drops the worktree. If it reports frame-exceeds-512, continue with a region cut or shorter saved-stack-value lifetimes at machine block 4453 (.loopexit962060), using live-frame-evidence.json; another coordinate change or a coloring-only change has no measured gain here.
-Blockers: predecessor frame exceeds 512 B; candidate measurement pending.
+Exact next step: Restore 6561d7ce95 in a fresh wt.sh worktree. Read frame-evidence.json and latest-bsame.txt once. Partition the live SSA interface at machine block 4453 (.loopexit962060), or shorten saved-stack-value lifetimes before allocation; keep one helper in .text and a rounded call chain of at most 512 B. Generate post-BZEDvA only, compare with retained B, claim and load an eligible changed B once. The shifted-expression pass alone has no measured packing gain on the predecessor MIR.
+Blockers: candidate frame exceeds 512 B.
