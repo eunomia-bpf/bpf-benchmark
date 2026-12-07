@@ -1,4 +1,4 @@
-import KProgFormal.ClightRefinement.X86CallFrameEntry
+import KProgFormal.ClightRefinement.X86CallFramePrefixes
 
 namespace KProgFormal.ClightRefinement.X86CallFrameStages
 
@@ -8,7 +8,7 @@ private structure Part where
 private noncomputable def parts : List Part := by
   run_tac do
     let norm (e : Lean.Expr) := Lean.Meta.withTransparency .all (Lean.Meta.whnf e)
-    let mut rest ← Lean.Elab.Term.elabTerm (← `(X86CallFrameEntry.afterSp)) none
+    let mut rest ← Lean.Elab.Term.elabTerm (← `(X86CallFramePrefixes.slots)) none
     let mut rows : Array Lean.Expr := #[]
     for i in [0:6] do
       let node ← norm rest
@@ -37,10 +37,17 @@ def selected (slot : Fin 6) (sp : BitVec 64) : Bool :=
 
 noncomputable def arm (slot : Fin 6) (sp : BitVec 64) : CC.Stmt := if selected slot sp then clear slot else .Sskip
 
-/-- The six original guarded slot loops, in exactly their exported order. -/
-theorem source : X86CallFrameEntry.afterSp =
+/-- The six pointer-clearing loops follow both exported prefixes. -/
+theorem slots_source : X86CallFramePrefixes.slots =
     .Ssequence (stage 0) (.Ssequence (stage 1) (.Ssequence (stage 2)
       (.Ssequence (stage 3) (.Ssequence (stage 4) (stage 5))))) := rfl
+
+/-- The complete post-SP body retains both prefixes and the six real slot loops. -/
+theorem source : X86CallFrameEntry.afterSp =
+    .Ssequence X86CallFramePrefixes.cellsPrefix
+      (.Ssequence X86CallFramePrefixes.wordPrefix
+        (.Ssequence (stage 0) (.Ssequence (stage 1) (.Ssequence (stage 2)
+          (.Ssequence (stage 3) (.Ssequence (stage 4) (stage 5))))))) := rfl
 
 private theorem cases6 : ∀ i : Fin 6, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by decide +kernel
 

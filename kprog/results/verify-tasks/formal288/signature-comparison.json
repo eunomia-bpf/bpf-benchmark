@@ -1,0 +1,170 @@
+{
+  "baseline_commit": "0ecf91e6af3e7e8ead3f7c81d6ef505d61d4fa61",
+  "changes": [
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "cachePart",
+      "before": null,
+      "after": "private def cachePart (source : Lean.Syntax) : Lean.Elab.Tactic.TacticM Unit"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "cellsPrefix",
+      "before": null,
+      "after": "noncomputable def cellsPrefix : CC.Stmt"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "rest",
+      "before": null,
+      "after": "private noncomputable def rest : CC.Stmt"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "wordPrefix",
+      "before": null,
+      "after": "noncomputable def wordPrefix : CC.Stmt"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "slots",
+      "before": null,
+      "after": "noncomputable def slots : CC.Stmt"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "wordLoop",
+      "before": null,
+      "after": "private noncomputable def wordLoop : CC.Stmt"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "wordBody",
+      "before": null,
+      "after": "private noncomputable def wordBody : CC.Stmt"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "wordIncrement",
+      "before": null,
+      "after": "private noncomputable def wordIncrement : CC.Stmt"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "wordWrite",
+      "before": null,
+      "after": "private noncomputable def wordWrite : CC.Stmt"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "source",
+      "before": null,
+      "after": "theorem source : X86CallFrameEntry.afterSp =\n    .Ssequence cellsPrefix (.Ssequence wordPrefix slots)"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "cells",
+      "before": null,
+      "after": "def cells (sp : BitVec 64) : BitVec 64"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "cells_bounded",
+      "before": null,
+      "after": "theorem cells_bounded (sp : BitVec 64) : (cells sp).ult (7#64) = true"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "set_twice",
+      "before": null,
+      "after": "private theorem set_twice {\u03b1 : Type} (i : CC.Ident) (a b : \u03b1) (t : CC.PTree \u03b1) :\n    (t.set i a).set i b = t.set i b"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "temps",
+      "before": null,
+      "after": "noncomputable def temps (le : CC.TempEnv) (sp : BitVec 64) : CC.TempEnv"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "count",
+      "before": null,
+      "after": "def count (sp : BitVec 64) : Nat"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "cells_run",
+      "before": null,
+      "after": "theorem cells_run (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) (sp : BitVec 64)\n    (observedSp : le.get X86_program_profile_bpf.___x86_sv_sp = some (.Vlong sp)) :\n    InternalRun ge (count sp) (.State function cellsPrefix k e le memory)\n      (.State function .Sskip k e (temps le sp) memory)"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "stable_temps",
+      "before": null,
+      "after": "theorem stable_temps (le : CC.TempEnv) (sp : BitVec 64) :\n    (temps le sp).get X86_program_profile_bpf.___x86_bind = le.get X86_program_profile_bpf.___x86_bind \u2227\n    (temps le sp).get X86_program_profile_bpf.___x86_sv_sp = le.get X86_program_profile_bpf.___x86_sv_sp"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "word_run_zero",
+      "before": null,
+      "after": "theorem word_run_zero (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)\n    (observedCells : le.get X86_program_profile_bpf.___x86_sv_cells = some (.Vlong 0)) :\n    InternalRun ge 17 (.State function wordPrefix k e le memory)\n      (.State function .Sskip k e\n        (le.set X86_program_profile_bpf.___x86_sv_word (.Vint 1)) memory)"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "bindingMembers",
+      "before": null,
+      "after": "private noncomputable def bindingMembers : List CC.Member"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "tagword_offset",
+      "before": null,
+      "after": "private theorem tagword_offset (ce : CC.CompositeEnv)\n    (layout : ce.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord) :\n    CC.fieldOffset ce X86_program_profile_bpf._tagw X86ShiftLeftCarry.bindingsRecord.co_members = .OK (64,.Full)"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "clearedWord",
+      "before": null,
+      "after": "def clearedWord (n : Fin 7) (word : BitVec 64) : BitVec 64"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "wordTemps",
+      "before": null,
+      "after": "noncomputable def wordTemps (le : CC.TempEnv) (block : CC.Block)\n    (offset : BitVec 64) (word : BitVec 64) : CC.TempEnv"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "word_run_positive",
+      "before": null,
+      "after": "theorem word_run_positive (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)\n    (binding block : CC.Block) (offset : BitVec 64) (word : BitVec 64) (n : Fin 7)\n    (positive : n.val \u2260 0)\n    (bindings : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)\n    (values : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding (0#64)))\n    (observedCells : le.get X86_program_profile_bpf.___x86_sv_cells = some (.Vlong (CC.Integers.Int64.repr n.val)))\n    (header : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr block offset))\n    (wordRead : CC.Mem.load .Mint64 memory block (CC.Integers.Ptrofs.unsigned offset) = some (.Vlong word))\n    (writable : CC.Mem.validAccess memory .Mint64 block (CC.Integers.Ptrofs.unsigned offset) .Writable = true) :\n    \u2203 after, CC.Mem.store .Mint64 memory block (CC.Integers.Ptrofs.unsigned offset)\n      (.Vlong (clearedWord n word)) = some after \u2227\n    InternalRun ge 27 (.State function wordPrefix k e le memory)\n      (.State function .Sskip k e (wordTemps le block offset word) after) \u2227\n    after.access = memory.access \u2227 after.nextblock = memory.nextblock \u2227\n    (\u2200 chunk other loc, other \u2260 block \u2192\n      CC.Mem.load chunk after other loc = CC.Mem.load chunk memory other loc)"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "stable_word_temps",
+      "before": null,
+      "after": "theorem stable_word_temps (le : CC.TempEnv) (block : CC.Block)\n    (offset : BitVec 64) (word : BitVec 64) :\n    (wordTemps le block offset word).get X86_program_profile_bpf.___x86_bind = le.get X86_program_profile_bpf.___x86_bind \u2227\n    (wordTemps le block offset word).get X86_program_profile_bpf.___x86_sv_sp = le.get X86_program_profile_bpf.___x86_sv_sp \u2227\n    (wordTemps le block offset word).get X86_program_profile_bpf.___x86_sv_cells = le.get X86_program_profile_bpf.___x86_sv_cells"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFramePrefixes.lean",
+      "name": "word_run",
+      "before": null,
+      "after": "theorem word_run (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem)\n    (binding block : CC.Block) (offset : BitVec 64) (word : BitVec 64) (n : Fin 7)\n    (bindings : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_bindings = some X86ShiftLeftCarry.bindingsRecord)\n    (values : ge.genv_cenv.get X86_program_profile_bpf._x86_sim_inline_value = some X86ShiftLeftCarry.valueRecord)\n    (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding (0#64)))\n    (observedCells : le.get X86_program_profile_bpf.___x86_sv_cells = some (.Vlong (CC.Integers.Int64.repr n.val)))\n    (header : CC.Mem.load CC.Mptr memory binding 64 = some (.Vptr block offset))\n    (wordRead : CC.Mem.load .Mint64 memory block (CC.Integers.Ptrofs.unsigned offset) = some (.Vlong word))\n    (writable : CC.Mem.validAccess memory .Mint64 block (CC.Integers.Ptrofs.unsigned offset) .Writable = true) :\n    \u2203 after finalTemps, CC.Star (CC.Step2 ge) (.State function wordPrefix k e le memory) CC.E0\n      (.State function .Sskip k e finalTemps after) \u2227\n    after.access = memory.access \u2227 after.nextblock = memory.nextblock \u2227\n    (\u2200 chunk other loc, other \u2260 block \u2192 CC.Mem.load chunk after other loc = CC.Mem.load chunk memory other loc) \u2227\n    finalTemps.get X86_program_profile_bpf.___x86_bind = le.get X86_program_profile_bpf.___x86_bind \u2227\n    finalTemps.get X86_program_profile_bpf.___x86_sv_sp = le.get X86_program_profile_bpf.___x86_sv_sp"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameStages.lean",
+      "name": "slots_source",
+      "before": null,
+      "after": "theorem slots_source : X86CallFramePrefixes.slots =\n    .Ssequence (stage 0) (.Ssequence (stage 1) (.Ssequence (stage 2)\n      (.Ssequence (stage 3) (.Ssequence (stage 4) (stage 5)))))"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86CallFrameStages.lean",
+      "name": "source",
+      "before": "theorem source : X86CallFrameEntry.afterSp =\n    .Ssequence (stage 0) (.Ssequence (stage 1) (.Ssequence (stage 2)\n      (.Ssequence (stage 3) (.Ssequence (stage 4) (stage 5)))))",
+      "after": "theorem source : X86CallFrameEntry.afterSp =\n    .Ssequence X86CallFramePrefixes.cellsPrefix\n      (.Ssequence X86CallFramePrefixes.wordPrefix\n        (.Ssequence (stage 0) (.Ssequence (stage 1) (.Ssequence (stage 2)\n          (.Ssequence (stage 3) (.Ssequence (stage 4) (stage 5)))))))"
+    }
+  ],
+  "higher_level_refinement_statements": "unchanged",
+  "native_state_assumptions": "unchanged",
+  "production_changes": 0
+}
