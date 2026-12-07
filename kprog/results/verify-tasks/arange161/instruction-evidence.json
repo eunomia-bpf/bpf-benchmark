@@ -1,0 +1,103 @@
+{
+  "source_commit": "2fe955e751b71ddd62a19422681d032366822491",
+  "B": "/workspaces/kprog-raw/arange160/final/gen/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/trusted_arm64.bpf.o",
+  "B_sha256": "83610910b60933bbefdc795d3342937bf40479a6205d8a84e0ad40299c9a85e8",
+  "sections": [
+    {
+      "section": ".text",
+      "instructions": 0,
+      "frame": 0,
+      "first_frame_over_512": null,
+      "deepest_frame_access": null
+    },
+    {
+      "section": "kprobe/trusted",
+      "instructions": 2918299,
+      "frame": 3344,
+      "first_frame_over_512": {
+        "B": 80,
+        "opcode": 114,
+        "registers": 10,
+        "offset": -513,
+        "immediate": 0,
+        "source_mapping": {
+          "B": 1,
+          "file": "/var/tmp/kprog-tmp/arange160/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-4eb8a48b8b760bb59b9df1c05e70f49e561536d962a1a41dba978a1c8dbeeac4-xhq3w8ez/generated/trusted_arm64.bpf.c",
+          "source": "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+          "line": 234
+        }
+      },
+      "deepest_frame_access": {
+        "B": 369,
+        "opcode": 123,
+        "registers": 42,
+        "offset": -3344,
+        "immediate": 0,
+        "source_mapping": {
+          "B": 1,
+          "file": "/var/tmp/kprog-tmp/arange160/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-4eb8a48b8b760bb59b9df1c05e70f49e561536d962a1a41dba978a1c8dbeeac4-xhq3w8ez/generated/trusted_arm64.bpf.c",
+          "source": "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+          "line": 234
+        }
+      }
+    }
+  ],
+  "generation_errors": [
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+      "source_commit": "2fe955e751b71ddd62a19422681d032366822491",
+      "stage": "Live Interval Analysis",
+      "function": "trusted_arm64_arm64_sim_xdp",
+      "message": "LLVM ERROR: out of memory",
+      "generation_virtual_memory_limit_kib": 6291456,
+      "log": "/workspaces/kprog-raw/arange160/final/gen/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR/generation.log"
+    },
+    {
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+      "source_commit": "2fe955e751b71ddd62a19422681d032366822491",
+      "stage": "Live Interval Analysis",
+      "function": "trusted_arm64_arm64_sim_xdp",
+      "message": "LLVM ERROR: out of memory",
+      "generation_virtual_memory_limit_kib": 6291456,
+      "log": "/workspaces/kprog-raw/arange160/final/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/generation.log"
+    }
+  ],
+  "retained_region_evidence": [
+    {
+      "section": "kprobe/trusted",
+      "file": "/var/tmp/kprog-tmp/arange159/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-ef5222c36dc31609b9d4f0b2c65817ac53bf68a978d103d1b0e19ae210ce4823-8pnkrel5/generated/trusted_arm64.bpf.c",
+      "line": 18330,
+      "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X2, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "visits": 3519418,
+      "instructions": 33,
+      "first_B": 42116,
+      "last_B": 42194,
+      "native_label": "arm64_l_1674:",
+      "native_instruction": "/* 0x1680: ldrb w9, [x2, w8, uxtw] */"
+    },
+    {
+      "section": "kprobe/trusted",
+      "file": "/var/tmp/kprog-tmp/arange159/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-ef5222c36dc31609b9d4f0b2c65817ac53bf68a978d103d1b0e19ae210ce4823-8pnkrel5/generated/trusted_arm64.bpf.c",
+      "line": 18318,
+      "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X9, ARM64_X2, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_16, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "visits": 1812097,
+      "instructions": 35,
+      "first_B": 42012,
+      "last_B": 42109,
+      "native_label": "arm64_l_1674:",
+      "native_instruction": "/* 0x16d4: ldrh w9, [x2, w8, uxtw] */"
+    },
+    {
+      "section": "kprobe/trusted",
+      "file": "/var/tmp/kprog-tmp/arange159/post-fSeJSO/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/cache/.build-ef5222c36dc31609b9d4f0b2c65817ac53bf68a978d103d1b0e19ae210ce4823-8pnkrel5/generated/trusted_arm64.bpf.c",
+      "line": 18334,
+      "text": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X0, ARM64_X9, ARM64_X8, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X8, ARM64_MOD_UXTW, 0, 0), 0ULL);",
+      "visits": 1656291,
+      "instructions": 7,
+      "first_B": 42175,
+      "last_B": 42196,
+      "native_label": "arm64_l_1674:",
+      "native_instruction": "/* 0x1684: strb w9, [x0, w8, uxtw] */"
+    }
+  ]
+}
