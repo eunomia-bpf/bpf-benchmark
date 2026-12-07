@@ -1,0 +1,1959 @@
+{
+  "0x1900": {
+    "first_B": 40040,
+    "last_B": 40290,
+    "instruction_slots": 251,
+    "state_sites": 5,
+    "records": 1941,
+    "sites": {
+      "40044": {
+        "instruction": "40044: (85) call bpf_map_lookup_elem#1        ; R0=map_value_or_null(id=95486,map=string_maps_10,ks=4,vs=4)",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40178": {
+        "instruction": "40178: (16) if w1 == 0x0 goto pc+64",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40212": {
+        "instruction": "40212: (16) if w1 == 0x50 goto pc+30",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40270": {
+        "instruction": "40270: (16) if w1 == 0x0 goto pc+3",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40281": {
+        "instruction": "40281: (b4) w1 = 6                    ; R1=6",
+        "records": 177,
+        "unique": 177,
+        "differences": {
+          "R0": {
+            "distinct": 177,
+            "values": [
+              [
+                "map_value_or_null(id=95477,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95492,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95529,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95544,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95589,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95604,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95641,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95656,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95701,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95716,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95753,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95768,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95813,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95828,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95865,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95880,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95925,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95940,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95977,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=95992,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96037,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96052,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96089,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96104,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96149,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96164,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96201,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96216,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96261,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96276,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96313,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96328,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96373,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96388,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96425,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96440,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96485,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96500,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96537,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96552,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96597,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96612,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96649,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96664,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96709,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96724,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96761,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96776,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96821,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96836,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96873,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96888,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96933,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96948,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=96985,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97000,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97045,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97060,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97097,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97112,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97157,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97172,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97209,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97224,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97269,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97284,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97321,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97336,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97381,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97396,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97433,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97448,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97493,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97508,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97545,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97560,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97605,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97620,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97657,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97672,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97717,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97732,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97769,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97784,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97829,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97844,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97881,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97896,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97941,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97956,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=97993,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98008,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98053,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98068,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98105,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98120,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98165,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98180,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98217,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98232,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98277,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98292,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98329,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98344,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98389,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98404,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98441,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98456,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98501,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98516,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98553,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98568,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98613,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98628,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98665,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98680,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98725,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98740,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98777,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98792,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98837,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98852,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98889,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98904,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98949,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=98964,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99001,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99016,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99061,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99076,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99113,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99128,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99173,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99188,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99225,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99240,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99285,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99300,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99337,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99352,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99397,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99412,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99449,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99464,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99509,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99524,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99561,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99576,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99621,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99636,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99673,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99688,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99733,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99748,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99785,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99800,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99845,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99860,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99897,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99912,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99957,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=99972,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100009,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100024,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100069,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100084,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100121,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100136,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100181,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100196,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100233,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100248,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100293,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100308,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100345,map=string_maps_6,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100360,map=string_maps_9,ks=4,vs=4)",
+                1
+              ],
+              [
+                "map_value_or_null(id=100405,map=string_maps_6,ks=4,vs=4)",
+                1
+              ]
+            ]
+          },
+          "R6": {
+            "distinct": 2,
+            "values": [
+              [
+                "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=144,var_off=(0x0; 0xff))",
+                89
+              ],
+              [
+                "0",
+                88
+              ]
+            ]
+          },
+          "fp-192": {
+            "distinct": 2,
+            "values": [
+              [
+                "6",
+                89
+              ],
+              [
+                "9",
+                88
+              ]
+            ]
+          },
+          "fp-200": {
+            "distinct": 45,
+            "values": [
+              [
+                "scalar(smin=umin=smin32=umin32=2456,smax=umax=smax32=umax32=2463,var_off=(0x998; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2464,smax=umax=smax32=umax32=2471,var_off=(0x9a0; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2472,smax=umax=smax32=umax32=2479,var_off=(0x9a8; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2480,smax=umax=smax32=umax32=2487,var_off=(0x9b0; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2488,smax=umax=smax32=umax32=2495,var_off=(0x9b8; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2496,smax=umax=smax32=umax32=2503,var_off=(0x9c0; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2504,smax=umax=smax32=umax32=2511,var_off=(0x9c8; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2512,smax=umax=smax32=umax32=2519,var_off=(0x9d0; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2520,smax=umax=smax32=umax32=2527,var_off=(0x9d8; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2528,smax=umax=smax32=umax32=2535,var_off=(0x9e0; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2536,smax=umax=smax32=umax32=2543,var_off=(0x9e8; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2544,smax=umax=smax32=umax32=2551,var_off=(0x9f0; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2552,smax=umax=smax32=umax32=2559,var_off=(0x9f8; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2567,var_off=(0xa00; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2568,smax=umax=smax32=umax32=2575,var_off=(0xa08; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2576,smax=umax=smax32=umax32=2583,var_off=(0xa10; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2584,smax=umax=smax32=umax32=2591,var_off=(0xa18; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2599,var_off=(0xa20; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2600,smax=umax=smax32=umax32=2607,var_off=(0xa28; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2608,smax=umax=smax32=umax32=2615,var_off=(0xa30; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2616,smax=umax=smax32=umax32=2623,var_off=(0xa38; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2631,var_off=(0xa40; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2632,smax=umax=smax32=umax32=2639,var_off=(0xa48; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2640,smax=umax=smax32=umax32=2647,var_off=(0xa50; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2648,smax=umax=smax32=umax32=2655,var_off=(0xa58; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2656,smax=umax=smax32=umax32=2663,var_off=(0xa60; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2664,smax=umax=smax32=umax32=2671,var_off=(0xa68; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2672,smax=umax=smax32=umax32=2679,var_off=(0xa70; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2680,smax=umax=smax32=umax32=2687,var_off=(0xa78; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2695,var_off=(0xa80; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2696,smax=umax=smax32=umax32=2703,var_off=(0xa88; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2704,smax=umax=smax32=umax32=2711,var_off=(0xa90; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2712,smax=umax=smax32=umax32=2719,var_off=(0xa98; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2720,smax=umax=smax32=umax32=2727,var_off=(0xaa0; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2728,smax=umax=smax32=umax32=2735,var_off=(0xaa8; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2736,smax=umax=smax32=umax32=2743,var_off=(0xab0; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2744,smax=umax=smax32=umax32=2751,var_off=(0xab8; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2752,smax=umax=smax32=umax32=2759,var_off=(0xac0; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2760,smax=umax=smax32=umax32=2767,var_off=(0xac8; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2768,smax=umax=smax32=umax32=2775,var_off=(0xad0; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2776,smax=umax=smax32=umax32=2783,var_off=(0xad8; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2784,smax=umax=smax32=umax32=2791,var_off=(0xae0; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2792,smax=umax=smax32=umax32=2799,var_off=(0xae8; 0x7))",
+                4
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2800,smax=umax=smax32=umax32=2807,var_off=(0xaf0; 0x7))",
+                3
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2448,smax=umax=smax32=umax32=2455,var_off=(0x990; 0x7))",
+                2
+              ]
+            ]
+          },
+          "fp-240": {
+            "distinct": 45,
+            "values": [
+              [
+                "map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))",
+                89
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2456,smax=umax=smax32=umax32=2463,var_off=(0x998; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2464,smax=umax=smax32=umax32=2471,var_off=(0x9a0; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2472,smax=umax=smax32=umax32=2479,var_off=(0x9a8; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2480,smax=umax=smax32=umax32=2487,var_off=(0x9b0; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2488,smax=umax=smax32=umax32=2495,var_off=(0x9b8; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2496,smax=umax=smax32=umax32=2503,var_off=(0x9c0; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2504,smax=umax=smax32=umax32=2511,var_off=(0x9c8; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2512,smax=umax=smax32=umax32=2519,var_off=(0x9d0; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2520,smax=umax=smax32=umax32=2527,var_off=(0x9d8; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2528,smax=umax=smax32=umax32=2535,var_off=(0x9e0; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2536,smax=umax=smax32=umax32=2543,var_off=(0x9e8; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2544,smax=umax=smax32=umax32=2551,var_off=(0x9f0; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2552,smax=umax=smax32=umax32=2559,var_off=(0x9f8; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2567,var_off=(0xa00; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2568,smax=umax=smax32=umax32=2575,var_off=(0xa08; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2576,smax=umax=smax32=umax32=2583,var_off=(0xa10; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2584,smax=umax=smax32=umax32=2591,var_off=(0xa18; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2599,var_off=(0xa20; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2600,smax=umax=smax32=umax32=2607,var_off=(0xa28; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2608,smax=umax=smax32=umax32=2615,var_off=(0xa30; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2616,smax=umax=smax32=umax32=2623,var_off=(0xa38; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2631,var_off=(0xa40; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2632,smax=umax=smax32=umax32=2639,var_off=(0xa48; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2640,smax=umax=smax32=umax32=2647,var_off=(0xa50; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2648,smax=umax=smax32=umax32=2655,var_off=(0xa58; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2656,smax=umax=smax32=umax32=2663,var_off=(0xa60; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2664,smax=umax=smax32=umax32=2671,var_off=(0xa68; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2672,smax=umax=smax32=umax32=2679,var_off=(0xa70; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2680,smax=umax=smax32=umax32=2687,var_off=(0xa78; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2695,var_off=(0xa80; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2696,smax=umax=smax32=umax32=2703,var_off=(0xa88; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2704,smax=umax=smax32=umax32=2711,var_off=(0xa90; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2712,smax=umax=smax32=umax32=2719,var_off=(0xa98; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2720,smax=umax=smax32=umax32=2727,var_off=(0xaa0; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2728,smax=umax=smax32=umax32=2735,var_off=(0xaa8; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2736,smax=umax=smax32=umax32=2743,var_off=(0xab0; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2744,smax=umax=smax32=umax32=2751,var_off=(0xab8; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2752,smax=umax=smax32=umax32=2759,var_off=(0xac0; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2760,smax=umax=smax32=umax32=2767,var_off=(0xac8; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2768,smax=umax=smax32=umax32=2775,var_off=(0xad0; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2776,smax=umax=smax32=umax32=2783,var_off=(0xad8; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2784,smax=umax=smax32=umax32=2791,var_off=(0xae0; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2792,smax=umax=smax32=umax32=2799,var_off=(0xae8; 0x7))",
+                2
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2800,smax=umax=smax32=umax32=2807,var_off=(0xaf0; 0x7))",
+                2
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "0x1918": {
+    "first_B": 40538,
+    "last_B": 42887,
+    "instruction_slots": 279,
+    "state_sites": 28,
+    "records": 12348,
+    "sites": {
+      "40584": {
+        "instruction": "40584: (0f) r4 += r0",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40585": {
+        "instruction": "40585: (4f) r1 |= r3                  ; R1=0 R3=0",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40594": {
+        "instruction": "40594: (16) if w4 == 0xb goto pc+6",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40595": {
+        "instruction": "40595: (26) if w4 > 0x9 goto pc+2260",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40599": {
+        "instruction": "40599: (56) if w3 != 0x0 goto pc+1",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40602": {
+        "instruction": "40602: (55) if r3 != 0x0 goto pc+70",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40605": {
+        "instruction": "40605: (79) r6 = *(u64 *)(r10 -224)   ; R6=2 R10=fp0 fp-224=2",
+        "records": 441,
+        "unique": 441,
+        "differences": {
+          "R0": {
+            "distinct": 5,
+            "values": [
+              [
+                "map_value(ks=4098,vs=1)",
+                89
+              ],
+              [
+                "map_value(ks=2050,vs=1)",
+                88
+              ],
+              [
+                "map_value(ks=1026,vs=1)",
+                88
+              ],
+              [
+                "map_value(ks=514,vs=1)",
+                88
+              ],
+              [
+                "map_value(ks=258,vs=1)",
+                88
+              ]
+            ]
+          },
+          "R1": {
+            "distinct": 5,
+            "values": [
+              [
+                "map_value(ks=4098,vs=1)",
+                89
+              ],
+              [
+                "map_value(ks=2050,vs=1)",
+                88
+              ],
+              [
+                "map_value(ks=1026,vs=1)",
+                88
+              ],
+              [
+                "map_value(ks=514,vs=1)",
+                88
+              ],
+              [
+                "map_value(ks=258,vs=1)",
+                88
+              ]
+            ]
+          },
+          "R6": {
+            "distinct": 2,
+            "values": [
+              [
+                "scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=144,var_off=(0x0; 0xff))",
+                221
+              ],
+              [
+                "0",
+                220
+              ]
+            ]
+          },
+          "fp-192": {
+            "distinct": 5,
+            "values": [
+              [
+                "10",
+                89
+              ],
+              [
+                "9",
+                88
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=8,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))",
+                88
+              ],
+              [
+                "7",
+                88
+              ],
+              [
+                "6",
+                88
+              ]
+            ]
+          },
+          "fp-200": {
+            "distinct": 45,
+            "values": [
+              [
+                "scalar(smin=umin=smin32=umin32=2456,smax=umax=smax32=umax32=2463,var_off=(0x998; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2464,smax=umax=smax32=umax32=2471,var_off=(0x9a0; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2472,smax=umax=smax32=umax32=2479,var_off=(0x9a8; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2480,smax=umax=smax32=umax32=2487,var_off=(0x9b0; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2488,smax=umax=smax32=umax32=2495,var_off=(0x9b8; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2496,smax=umax=smax32=umax32=2503,var_off=(0x9c0; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2504,smax=umax=smax32=umax32=2511,var_off=(0x9c8; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2512,smax=umax=smax32=umax32=2519,var_off=(0x9d0; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2520,smax=umax=smax32=umax32=2527,var_off=(0x9d8; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2528,smax=umax=smax32=umax32=2535,var_off=(0x9e0; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2536,smax=umax=smax32=umax32=2543,var_off=(0x9e8; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2544,smax=umax=smax32=umax32=2551,var_off=(0x9f0; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2552,smax=umax=smax32=umax32=2559,var_off=(0x9f8; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2567,var_off=(0xa00; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2568,smax=umax=smax32=umax32=2575,var_off=(0xa08; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2576,smax=umax=smax32=umax32=2583,var_off=(0xa10; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2584,smax=umax=smax32=umax32=2591,var_off=(0xa18; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2599,var_off=(0xa20; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2600,smax=umax=smax32=umax32=2607,var_off=(0xa28; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2608,smax=umax=smax32=umax32=2615,var_off=(0xa30; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2616,smax=umax=smax32=umax32=2623,var_off=(0xa38; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2631,var_off=(0xa40; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2632,smax=umax=smax32=umax32=2639,var_off=(0xa48; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2640,smax=umax=smax32=umax32=2647,var_off=(0xa50; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2648,smax=umax=smax32=umax32=2655,var_off=(0xa58; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2656,smax=umax=smax32=umax32=2663,var_off=(0xa60; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2664,smax=umax=smax32=umax32=2671,var_off=(0xa68; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2672,smax=umax=smax32=umax32=2679,var_off=(0xa70; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2680,smax=umax=smax32=umax32=2687,var_off=(0xa78; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2695,var_off=(0xa80; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2696,smax=umax=smax32=umax32=2703,var_off=(0xa88; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2704,smax=umax=smax32=umax32=2711,var_off=(0xa90; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2712,smax=umax=smax32=umax32=2719,var_off=(0xa98; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2720,smax=umax=smax32=umax32=2727,var_off=(0xaa0; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2728,smax=umax=smax32=umax32=2735,var_off=(0xaa8; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2736,smax=umax=smax32=umax32=2743,var_off=(0xab0; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2744,smax=umax=smax32=umax32=2751,var_off=(0xab8; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2752,smax=umax=smax32=umax32=2759,var_off=(0xac0; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2760,smax=umax=smax32=umax32=2767,var_off=(0xac8; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2768,smax=umax=smax32=umax32=2775,var_off=(0xad0; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2776,smax=umax=smax32=umax32=2783,var_off=(0xad8; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2784,smax=umax=smax32=umax32=2791,var_off=(0xae0; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2792,smax=umax=smax32=umax32=2799,var_off=(0xae8; 0x7))",
+                10
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2800,smax=umax=smax32=umax32=2807,var_off=(0xaf0; 0x7))",
+                8
+              ],
+              [
+                "scalar(smin=umin=smin32=umin32=2448,smax=umax=smax32=umax32=2455,var_off=(0x990; 0x7))",
+                3
+              ]
+            ]
+          },
+          "fp-240": {
+            "distinct": 45,
+            "values": [
+              [
+                "map_value(map=process_call_he,ks=4,vs=25632,off=148,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff))",
+                221
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2456,smax=umax=smax32=umax32=2463,var_off=(0x998; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2464,smax=umax=smax32=umax32=2471,var_off=(0x9a0; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2472,smax=umax=smax32=umax32=2479,var_off=(0x9a8; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2480,smax=umax=smax32=umax32=2487,var_off=(0x9b0; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2488,smax=umax=smax32=umax32=2495,var_off=(0x9b8; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2496,smax=umax=smax32=umax32=2503,var_off=(0x9c0; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2504,smax=umax=smax32=umax32=2511,var_off=(0x9c8; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2512,smax=umax=smax32=umax32=2519,var_off=(0x9d0; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2520,smax=umax=smax32=umax32=2527,var_off=(0x9d8; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2528,smax=umax=smax32=umax32=2535,var_off=(0x9e0; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2536,smax=umax=smax32=umax32=2543,var_off=(0x9e8; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2544,smax=umax=smax32=umax32=2551,var_off=(0x9f0; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2552,smax=umax=smax32=umax32=2559,var_off=(0x9f8; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2560,smax=umax=smax32=umax32=2567,var_off=(0xa00; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2568,smax=umax=smax32=umax32=2575,var_off=(0xa08; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2576,smax=umax=smax32=umax32=2583,var_off=(0xa10; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2584,smax=umax=smax32=umax32=2591,var_off=(0xa18; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2592,smax=umax=smax32=umax32=2599,var_off=(0xa20; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2600,smax=umax=smax32=umax32=2607,var_off=(0xa28; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2608,smax=umax=smax32=umax32=2615,var_off=(0xa30; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2616,smax=umax=smax32=umax32=2623,var_off=(0xa38; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2624,smax=umax=smax32=umax32=2631,var_off=(0xa40; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2632,smax=umax=smax32=umax32=2639,var_off=(0xa48; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2640,smax=umax=smax32=umax32=2647,var_off=(0xa50; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2648,smax=umax=smax32=umax32=2655,var_off=(0xa58; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2656,smax=umax=smax32=umax32=2663,var_off=(0xa60; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2664,smax=umax=smax32=umax32=2671,var_off=(0xa68; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2672,smax=umax=smax32=umax32=2679,var_off=(0xa70; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2680,smax=umax=smax32=umax32=2687,var_off=(0xa78; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2688,smax=umax=smax32=umax32=2695,var_off=(0xa80; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2696,smax=umax=smax32=umax32=2703,var_off=(0xa88; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2704,smax=umax=smax32=umax32=2711,var_off=(0xa90; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2712,smax=umax=smax32=umax32=2719,var_off=(0xa98; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2720,smax=umax=smax32=umax32=2727,var_off=(0xaa0; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2728,smax=umax=smax32=umax32=2735,var_off=(0xaa8; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2736,smax=umax=smax32=umax32=2743,var_off=(0xab0; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2744,smax=umax=smax32=umax32=2751,var_off=(0xab8; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2752,smax=umax=smax32=umax32=2759,var_off=(0xac0; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2760,smax=umax=smax32=umax32=2767,var_off=(0xac8; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2768,smax=umax=smax32=umax32=2775,var_off=(0xad0; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2776,smax=umax=smax32=umax32=2783,var_off=(0xad8; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2784,smax=umax=smax32=umax32=2791,var_off=(0xae0; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2792,smax=umax=smax32=umax32=2799,var_off=(0xae8; 0x7))",
+                5
+              ],
+              [
+                "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2800,smax=umax=smax32=umax32=2807,var_off=(0xaf0; 0x7))",
+                5
+              ]
+            ]
+          },
+          "fp-352": {
+            "distinct": 5,
+            "values": [
+              [
+                "map_value(ks=4098,vs=1)",
+                89
+              ],
+              [
+                "map_value(ks=2050,vs=1)",
+                88
+              ],
+              [
+                "map_value(ks=1026,vs=1)",
+                88
+              ],
+              [
+                "map_value(ks=514,vs=1)",
+                88
+              ],
+              [
+                "map_value(ks=258,vs=1)",
+                88
+              ]
+            ]
+          }
+        }
+      },
+      "40652": {
+        "instruction": "40652: (0f) r4 += r0",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40653": {
+        "instruction": "40653: (4f) r1 |= r3                  ; R1=0 R3=0",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40662": {
+        "instruction": "40662: (16) if w4 == 0xb goto pc+6",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40663": {
+        "instruction": "40663: (26) if w4 > 0x9 goto pc+2200",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40667": {
+        "instruction": "40667: (56) if w3 != 0x0 goto pc+1",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40670": {
+        "instruction": "40670: (55) if r3 != 0x0 goto pc+37",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40683": {
+        "instruction": "40683: (16) if w0 == 0xa goto pc+1",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40685": {
+        "instruction": "40685: (16) if w0 == 0x4 goto pc+1",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40697": {
+        "instruction": "40697: (16) if w1 == 0xb goto pc+6",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40698": {
+        "instruction": "40698: (26) if w1 > 0x9 goto pc+2173",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40702": {
+        "instruction": "40702: (56) if w0 != 0x0 goto pc+1",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40705": {
+        "instruction": "40705: (55) if r2 != 0x0 goto pc+37",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40718": {
+        "instruction": "40718: (16) if w0 == 0xa goto pc+1",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40720": {
+        "instruction": "40720: (16) if w0 == 0x4 goto pc+1",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40732": {
+        "instruction": "40732: (16) if w1 == 0xb goto pc+6",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40733": {
+        "instruction": "40733: (26) if w1 > 0x9 goto pc+2144",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40737": {
+        "instruction": "40737: (56) if w0 != 0x0 goto pc+1",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40740": {
+        "instruction": "40740: (55) if r2 != 0x0 goto pc+132",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40879": {
+        "instruction": "40879: (56) if w4 != 0x0 goto pc+1",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40889": {
+        "instruction": "40889: (16) if w3 == 0xa goto pc+1",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      },
+      "40891": {
+        "instruction": "40891: (16) if w3 == 0x4 goto pc+1",
+        "records": 441,
+        "unique": 1,
+        "differences": {}
+      }
+    }
+  },
+  "0x1928": {
+    "first_B": 41795,
+    "last_B": 42811,
+    "instruction_slots": 962,
+    "state_sites": 23,
+    "records": 10120,
+    "sites": {
+      "42332": {
+        "instruction": "42332: (18) r0 = 0xffff0000c2d37f30   ; R0=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42467": {
+        "instruction": "42467: (56) if w5 != 0x60 goto pc+70",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42547": {
+        "instruction": "42547: (1e) if w1 == w5 goto pc+219",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42551": {
+        "instruction": "42551: (18) r6 = 0xffff0000c2d37f30   ; R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42560": {
+        "instruction": "42560: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42567": {
+        "instruction": "42567: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42574": {
+        "instruction": "42574: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42581": {
+        "instruction": "42581: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42588": {
+        "instruction": "42588: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42595": {
+        "instruction": "42595: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42602": {
+        "instruction": "42602: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42609": {
+        "instruction": "42609: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42616": {
+        "instruction": "42616: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42623": {
+        "instruction": "42623: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42630": {
+        "instruction": "42630: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42637": {
+        "instruction": "42637: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42644": {
+        "instruction": "42644: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42651": {
+        "instruction": "42651: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42658": {
+        "instruction": "42658: (79) r4 = *(u64 *)(r6 +0)      ; R4=scalar() R6=map_value(map=kprog_unspec,ks=4,vs=8)",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42662": {
+        "instruction": "42662: (1e) if w1 == w4 goto pc+104",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42768": {
+        "instruction": "42768: (26) if w1 > 0x47 goto pc+4",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42774": {
+        "instruction": "42774: (16) if w1 == 0x50 goto pc+3",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      },
+      "42805": {
+        "instruction": "42805: (16) if w1 == 0x0 goto pc+6",
+        "records": 440,
+        "unique": 1,
+        "differences": {}
+      }
+    }
+  }
+}
