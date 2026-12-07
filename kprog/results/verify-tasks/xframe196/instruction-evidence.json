@@ -1,0 +1,117 @@
+{
+  "request": "post-0s9h2j",
+  "source_commit": "ccfbedf2283d167a010643bbe2d4f2ebd562a93b",
+  "verdict": "refused",
+  "first_refusal_B": 594,
+  "P": "0x125",
+  "processed": 64848,
+  "frames": [
+    488,
+    0
+  ],
+  "rounded_chain": 512,
+  "source_line": 924,
+  "source": "X86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RDI, X86_RAX, X86_WIDTH_32, X86_MEM_AUX(X86_RBP, 2), 0ULL)",
+  "native": "mov edi,DWORD PTR [rax+rbp*4]",
+  "reason": "math between map_value pointer and register with unbounded min value is not allowed",
+  "offset_evidence": {
+    "B581": "R1 from fp-272 is scalar without interval bounds",
+    "B582": "R6 += R1",
+    "B592": "R6 <<= 2",
+    "B594": "R7 += map-value R2"
+  },
+  "logged_backward_targets": [
+    [
+      604,
+      5
+    ],
+    [
+      855,
+      5
+    ],
+    [
+      381,
+      5
+    ],
+    [
+      1383,
+      5
+    ],
+    [
+      1516,
+      5
+    ],
+    [
+      2079,
+      1
+    ],
+    [
+      12120,
+      1
+    ],
+    [
+      12169,
+      1
+    ]
+  ],
+  "heaviest_logged_instruction_visits": [
+    [
+      529,
+      6
+    ],
+    [
+      531,
+      6
+    ],
+    [
+      532,
+      6
+    ],
+    [
+      533,
+      6
+    ],
+    [
+      534,
+      6
+    ],
+    [
+      535,
+      6
+    ],
+    [
+      536,
+      6
+    ],
+    [
+      537,
+      6
+    ]
+  ],
+  "previous": [
+    {
+      "commit": "dc078f6782",
+      "B": 38921,
+      "P": "0x1582",
+      "processed": 16777217
+    },
+    {
+      "commit": "f93ad58511",
+      "B": 30690,
+      "P": "0x13ac",
+      "processed": 1472673
+    },
+    {
+      "commit": "d3bceab95d",
+      "B": 39097,
+      "P": "0x8b4",
+      "processed": 16777217
+    }
+  ],
+  "object_sha256": "44872c777dab82306ac21f5c1b9dac764ad726fed18adbb7a293b39899d3d008",
+  "log": "/workspaces/kprog-raw/xframe195/verdicts/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "new_claims": 0,
+  "new_loads": 0,
+  "native_mapping_basis": "Unique mov edi,DWORD PTR [rax+rbp*4] at 0x125 in the recorded request native object; BTF line 924 has matching operand tuple."
+}
