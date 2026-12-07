@@ -1,0 +1,33 @@
+{
+  "application": "tetragon",
+  "before_accepted": 0,
+  "after_accepted": 0,
+  "total": 14,
+  "representatives_before": 0,
+  "representatives_after": 0,
+  "representatives_total": 2,
+  "candidates": [
+    {
+      "commit": "8f4c0461a7",
+      "processed": 8034479,
+      "B": 12296,
+      "P": "0xce4",
+      "frame_bytes": 488
+    },
+    {
+      "commit": "095a690e0d",
+      "processed": 1788,
+      "B": 12336,
+      "P": "0xce4",
+      "frame_bytes": 488
+    },
+    {
+      "commit": "ee04bcff35",
+      "processed": 7462611,
+      "B": 12339,
+      "P": "0xce4",
+      "frame_bytes": 488
+    }
+  ],
+  "cause": "The AND at B12264 keeps smin=0 but retains umax=0xffffff80; the P0xccb cursor addition yields buffer_heap_map off=4096 plus that interval; the load at P0xce4/B12339 is refused. The remaining cause is an upper-bound/cursor-count relation, not the former negative advance interval."
+}
