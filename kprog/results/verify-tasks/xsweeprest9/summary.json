@@ -1,0 +1,36 @@
+{
+  "request": "post-MtIuQx",
+  "source_commit": "906ebb3f08c99031cfd87e6079ad42990fd9b5b6",
+  "state": "layout-exceeded",
+  "selected_frame_bytes": 544,
+  "rounded_chain_bytes": 544,
+  "excess_bytes": 32,
+  "comparison": "same 7077097ed71d6e776a245ef9d0520442362d5c8c0b36662ae5e6c5ac42a6f322",
+  "claims": 0,
+  "loads": 0,
+  "checker_log": null,
+  "counts": {
+    "tracee": {
+      "before": 0,
+      "after": 0,
+      "total": 3
+    }
+  },
+  "slots": [
+    {
+      "slot": 662,
+      "stores": 121,
+      "reloads": 97,
+      "native_register_relation": "The helper-result lifetime stored at bb.15:76 is copied from native RAX into native RBX at 0x278 after the call at 0x273. It reaches five generated reloads; two map directly to native RBX-based accesses at 0x315 and 0x33c. Other lifetimes reuse the same physical cell.",
+      "conclusion": "The cell is not one immutable scalar. Preserve each value and its full-width pointer identity."
+    },
+    {
+      "slot": 682,
+      "stores": 2,
+      "reloads": 42,
+      "native_register_relation": "The entry lifetime starts at bb.0:64 from the single original entry-stack-address input and reaches 41 reloads. Native RSP after six pushes and sub 0x138 is entry RSP minus 360; there is no separate native register for the entry base. The second lifetime at bb.21730:3 reaches one reload at bb.37421:12.",
+      "conclusion": "Repeated entry input reads would change the captured identity. Native numeric stack values need their original affine base."
+    }
+  ],
+  "next_step": "Inspect slot 683 (206 reloads at 64fe9a129d) by reaching lifetime and native register identity. Reconstruct only a value with a proven retained unchanged root; generate post-MtIuQx, compare with the B at 906ebb3f08 using bsame printed word, and load once only if changed with rounded chain <=512 and a newly reserved claim."
+}
