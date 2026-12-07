@@ -55,14 +55,14 @@ def inputEF : CC.ExtFun := .EF_external "native_lab_entry_input"
 def inputFunction : CC.FunDef := .External inputEF [CC.tuint] CC.tulong CC.cc_default
 
 private noncomputable def afterProvider : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 with
+  run_tac cachePart (← `(match X86RegisterWriteRspReleaseSelect.wordArm with
     | .Ssequence _ rest => rest | _ => .Sskip))
 
 noncomputable def continuation (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont) : CC.Cont :=
   .Kcall (some X86_program_profile_bpf._t'113) function e le (.Kseq afterProvider k)
 
 noncomputable def temps (le : CC.TempEnv) (value : BitVec 64) (stack : CC.Block) (base : CC.Integers.Ptrofs) : CC.TempEnv :=
-  (le.set X86_program_profile_bpf._t'113 (.Vlong value)).set X86_program_profile_bpf._t'142 (.Vptr stack base)
+  le.set X86_program_profile_bpf._t'113 (.Vlong value)
 
 def address (base : CC.Integers.Ptrofs) (slot : Fin 6) : CC.Integers.Ptrofs :=
   base + CC.Integers.Ptrofs.repr (8 * (slot.val : Int))
@@ -73,11 +73,11 @@ theorem enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env) (le : CC.Tem
     (symbol : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._native_lab_entry_input = some input)
     (global : CC.Genv.findFunctPtr ge.genv_genv input = some inputFunction)
     (notLocal : e.get X86_program_profile_bpf._native_lab_entry_input = none) :
-    InternalRun ge 2 (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 k e le memory)
+    InternalRun ge 2 (.State function X86RegisterWriteRspReleaseSelect.wordArm k e le memory)
       (.Callstate inputFunction [.Vint (6#32)] (continuation function e le k) memory) := by
   apply internalRun_of_steps
-  all_goals simp +decide [steps, InternalPath, InternalState, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114,
-    afterProvider, continuation, inputFunction, inputEF, CC.doStep, CC.doEvalExpr, CC.doEvalExprlist,
+  all_goals simp +decide [steps, InternalPath, InternalState, X86RegisterWriteRspReleaseSelect.wordArm,
+    X86RegisterWriteRspReleaseSelect.wordArm, afterProvider, continuation, inputFunction, inputEF, CC.doStep, CC.doEvalExpr, CC.doEvalExprlist,
     CC.doEvalLvalue, CC.lvalOfVar, CC.typeof, CC.doDerefLoc, CC.accessMode,
     CC.Genv.findFunct, symbol, global, notLocal, CC.Cop.classifyFun,
     CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
@@ -97,12 +97,13 @@ theorem returned (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (bindingRead : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr binding 0))
     (indexRead : le.get X86_program_profile_bpf.___x86_release_i__5 =
       some (.Vint (X86RegisterWriteRspReleaseSelect.index slot)))
+    (releaseMem : le.get X86_program_profile_bpf.___x86_release_mem__5 = some (.Vptr stack base))
     (header : CC.Mem.load CC.Mptr supplied binding 8 = some (.Vptr stack base))
     (writable : CC.Mem.validAccess supplied .Mint64 stack
       (CC.Integers.Ptrofs.unsigned (address base slot)) .Writable = true) :
     ∃ after, CC.Mem.store .Mint64 supplied stack (CC.Integers.Ptrofs.unsigned (address base slot))
       (.Vlong value) = some after ∧
-    InternalRun ge 6 (.Returnstate (.Vlong value) (continuation function e le k) supplied)
+    InternalRun ge 3 (.Returnstate (.Vlong value) (continuation function e le k) supplied)
       (.State function .Sskip k e (temps le value stack base) after) ∧
     CC.Mem.load .Mint64 after stack (CC.Integers.Ptrofs.unsigned (address base slot)) = some (.Vlong value) ∧
     after.access = supplied.access ∧ after.nextblock = supplied.nextblock ∧
@@ -113,10 +114,6 @@ theorem returned (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     simp only [CC.Mem.store, writable, ite_true]
     exact ⟨_, rfl⟩
   obtain ⟨after, stored⟩ := existsStore
-  have field : CC.lvalOfField ge (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
-      X86_program_profile_bpf._stack (.Vptr binding (0#64)) = some (binding, (8#64), .Full) := by
-    simp only [CC.lvalOfField, layout.bindings, stack_offset]
-    rfl
   have qfield : CC.lvalOfField ge (.Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr)
       X86_program_profile_bpf._q (.Vptr stack base) = some (stack, base, .Full) := by
     simp only [CC.lvalOfField, stackLayout, word_offset]
@@ -132,7 +129,7 @@ theorem returned (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   · apply internalRun_of_steps
     all_goals simp +decide [steps, InternalPath, InternalState, continuation, afterProvider, temps,
       CC.doStep, CC.doEvalExpr, CC.doEvalLvalue, CC.doDerefLoc, CC.doAssignLoc, CC.typeof,
-      CC.setOpttemp, CC.PTree.gss, CC.PTree.gso, bindingRead, indexRead, field, qfield,
+      CC.setOpttemp, CC.PTree.gss, CC.PTree.gso, bindingRead, indexRead, releaseMem, qfield,
       CC.accessMode, CC.Mem.loadv, CC.Mem.storev, header, stored, unsigned8,
       CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt,
       CC.Cop.semBinaryOperation, CC.Cop.semDiv, CC.Cop.semBinarith,
@@ -164,11 +161,12 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       some (.Vint (X86RegisterWriteRspReleaseSelect.index slot)))
     (provider : CC.externalCall inputEF (CC.Genv.toSenv ge.genv_genv)
       [.Vint (6#32)] before trace (.Vlong value) supplied)
+    (releaseMem : le.get X86_program_profile_bpf.___x86_release_mem__5 = some (.Vptr stack base))
     (header : CC.Mem.load CC.Mptr supplied binding 8 = some (.Vptr stack base))
     (writable : CC.Mem.validAccess supplied .Mint64 stack
       (CC.Integers.Ptrofs.unsigned (address base slot)) .Writable = true) :
     ∃ after, CC.Star (CC.Step2 ge)
-      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114 k e le before)
+      (.State function X86RegisterWriteRspReleaseSelect.wordArm k e le before)
       trace (.State function .Sskip k e (temps le value stack base) after) ∧
     CC.Mem.store .Mint64 supplied stack (CC.Integers.Ptrofs.unsigned (address base slot))
       (.Vlong value) = some after ∧
@@ -179,7 +177,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   have entered := enter ge function e le k before input symbol global notLocal
   obtain ⟨after, stored, suffix, readback, access, next, frame⟩ :=
     returned ge layout stackLayout function e le k supplied binding stack base slot value
-      bindingRead indexRead header writable
+      bindingRead indexRead releaseMem header writable
   have call : CC.Star (CC.Step2 ge)
       (.Callstate inputFunction [.Vint (6#32)] (continuation function e le k) before)
       trace (.Returnstate (.Vlong value) (continuation function e le k) supplied) :=
@@ -210,6 +208,7 @@ theorem selected (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (whole : X86RegisterWriteRspReleaseSelect.whole slot old next = true)
     (provider : CC.externalCall inputEF (CC.Genv.toSenv ge.genv_genv)
       [.Vint (6#32)] before trace (.Vlong value) supplied)
+    (releaseMem : le.get X86_program_profile_bpf.___x86_release_mem__5 = some (.Vptr stack base))
     (header : CC.Mem.load CC.Mptr supplied binding 8 = some (.Vptr stack base))
     (writable : CC.Mem.validAccess supplied .Mint64 stack
       (CC.Integers.Ptrofs.unsigned (address base slot)) .Writable = true) :
@@ -232,9 +231,11 @@ theorem selected (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   have indexReady : ready.get X86_program_profile_bpf.___x86_release_i__5 =
       some (.Vint (X86RegisterWriteRspReleaseSelect.index slot)) := by
     simp +decide [ready, X86RegisterWriteRspReleaseSelect.temps, CC.PTree.gso, indexRead]
+  have releaseReady : ready.get X86_program_profile_bpf.___x86_release_mem__5 = some (.Vptr stack base) := by
+    simp +decide [ready, X86RegisterWriteRspReleaseSelect.temps, CC.PTree.gso, releaseMem]
   obtain ⟨after, suffix, stored, readback, access, frontier, frame⟩ :=
     execute ge layout stackLayout function e ready k before supplied binding stack input base slot value trace
-      symbol global notLocal bindingReady indexReady provider header writable
+      symbol global notLocal bindingReady indexReady provider releaseReady header writable
   refine ⟨after, ?_, stored, readback, access, frontier, frame⟩
   simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans entered.sound suffix
 
