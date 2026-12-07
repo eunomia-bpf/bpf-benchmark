@@ -1,0 +1,39 @@
+{
+  "request": "post-xKDiTz",
+  "source_commit": "b3393e6e3c44a7f5412fffd1a143564f5d47b17d",
+  "verify_commit": "b3393e6e3c44a7f5412fffd1a143564f5d47b17d",
+  "status": "refused",
+  "processed": 16777217,
+  "rounded_frame_bytes": 416,
+  "first_refusal": {
+    "B": 45538,
+    "section": "kprobe/trusted",
+    "line": 55423,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 8ULL);",
+    "P": "/* 0x40a0: ldr x14, [x13, #8] */",
+    "native_label": "arm64_l_40a0",
+    "context": [
+      "arm64_l_40a0:",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+      "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X13",
+      "\t/* 0x40a0: ldr x14, [x13, #8] */",
+      "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X14, ARM64_X13, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 8ULL);",
+      "\tgoto arm64_l_40a4;",
+      "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE"
+    ]
+  },
+  "previous": {
+    "source_commit": "15d6b6141f6f618226dffa2a41737f695b6903dd",
+    "B": 52235,
+    "P": "45e0",
+    "processed": 16777217,
+    "rounded_frame_bytes": 416
+  },
+  "new_ordinary_loads": 0,
+  "new_claims": 0,
+  "B": "/workspaces/kprog-raw/agenerr177/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "B_sha256": "6f97ecb5ae041b352252814a424e4f1d0488b0ff98563379847f3ff7f9865ecb",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "prior_task": "agenerr177",
+  "log": "/workspaces/kprog-raw/agenerr177/results/agenerr177-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz"
+}
