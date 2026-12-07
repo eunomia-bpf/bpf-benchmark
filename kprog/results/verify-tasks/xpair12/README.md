@@ -1,0 +1,17 @@
+# xpair12: invariant tag dispatch in the x86 word-copy loop
+
+Candidate 2032f57fbf moves scalar/map source and destination tag classification before each recognized word-copy loop. The decoder proves that the bases remain unchanged, the counter starts at zero, the count has a finite unsigned bound, and no external edge enters the loop body. The original path remains available for the other tag classes. Scalar reads retain one zero-on-error probe per iteration. Each word read precedes its word store, and the native LEA, ADD, CMP and MOV preserve exit registers and flags. Scalar stores retain stack metadata clearing. The transformation adds no runtime refusal.
+
+The retained predecessor diagnostic attributes 14,080,385 of 16,777,217 visits (83.9256%) to P0x218e-P0x21a2. Its terminal instruction is P0x2190. The predecessor B keeps its recorded processing-limit verdict.
+
+Focused comparison compiles the emitted dispatch and the original decoded native loop against the same interpreter. All 187,872 comparisons across six recognized loops pass (31,312 per loop) over counts 8 through 110, source/destination separations -9 through 9, all four scalar/map combinations, and four scalar-read outcome sequences. Each comparison checks memory, registers, all six arithmetic flags, probe count and stack-value metadata. The 715 induction identities and seven negative recognizer cases also pass.
+
+Design sentence: kprog/docs/design.md section 2 specializes the faithful interpreter to P, compiles B and submits it to the stock verifier. The generator and its freeze-evidence rows are committed in the task worktree. Restored source candidates are 781f74eb4f, c4a3496344 and 82fde93490. Generation and loading cover post-8wjan3 only. post-jFjsww keeps its earlier record. No census is run.
+
+Raw records: /workspaces/kprog-raw/xpair12/. The focused fixture is dispatch_cases.c; compile with clang-18 -O1 -I<worktree> -I<worktree>/vendor/libbpf/src. Its probe fixture supplies the same successful reads and zero-on-error outcomes to both paths.
+
+Generation took 98.9 seconds. bsame reports different against xpair10. The verdict index claim returned 1 (reserved). Its one first load refused with “The sequence of 65537 jumps is too complex.” after 1,901,688 processed instructions at B47589, frame 384 bytes. Index add succeeded. The terminal B instruction is the unsigned loop-exit comparison in the scalar-source/map-destination specialization of P0xf65-P0xf7b. The final generated statement is the do-while count test after native MOV P0xf79. The preceding ordinary label is P0xf63; that coarse label does not identify the fused branch, which is P0xf7b. This load did not reach native record P0x2190. The earlier B at fd7d0f28d3 retains its processing-limit verdict.
+
+Tracee named 0/2 before and 0/2 after. The recorded x86 census remains 299/385; no census was run. No production change is landed because the named request gained no acceptance. Candidate 2032f57fbf and its restored chain are saved at /workspaces/kprog-raw/worktrees-saved/kprog-xpair12-20261207T003843Z/. The task worktree is removed. No background job or pending claim remains.
+
+Next: Restore saved candidate chain on current master. Replace or restructure the fused ordinary loop at P0xf65-P0xf7b so it preserves the proven count bound through its backedge and avoids jump-sequence expansion. Preserve each recovered read, ordered store, final registers and flags; check its focused inputs before generating post-8wjan3, compare latest retained B and load only changed B once.
