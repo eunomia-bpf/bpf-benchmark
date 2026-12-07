@@ -1,0 +1,13 @@
+Production commits (unlanded):
+- b7c6307d66 Retain capped cursor candidate for count interval continuation (restores ee04bcff35 on master 68b4efb427).
+- a1e1e6c7a2 Retain register-written scalar subwords in stack value cells (2 additions, 3 deletions).
+
+Tetragon retained counts: 0/14 before; 0/14 recorded so far. Representatives: 0/2 before; 0/2 recorded so far. New checker verdicts are pending. Other applications are outside scope.
+
+The candidate extends scalar subword destination enumeration and permits the existing narrow exact-value cache for register MOV stores without requiring a previously full-width scalar word. Native raw stores remain; width matching, overlap erasure, helper output intervals and call-frame invalidation remain in place. Existing flags and cursor reassociation are kept. The cache fixture passed 4,097 dynamic uint32 values, native truncation, mismatched widths, disjoint output intervals, zero output length, and overlapping output invalidation.
+
+Background pipeline PID 1134109, generation PID 1134111, started about 2026-12-07T04:40:58Z. Expected completion about 04:55Z (estimate). Worktree /var/tmp/kprog-worktrees/kprog-xtetlimit154 remains in active use by this pipeline; created about 04:33Z, TTL ends about 07:33Z. Do not drop it while generation or loads use it. No landing has occurred.
+
+Exact next step: read /workspaces/kprog-raw/xtetlimit154/generation.exit, candidate2-frames.json, load2-post-13aOPX.exit, load2-post-1O5BCt.exit and pipeline.exit. The running driver generates both named requests under the 6 GiB generation-only limit, checks frame <=512 B, compares each with retained ee04bcff35 bytecode through bsame.py, then claim/lookup/add with vindex and loads only reserved changed B once. The retained reference is xtetlimit151/candidate2-gen. Output roots are candidate2-gen and candidate2-load-REQUEST; summaries are REQUEST-vlog2.txt and candidate2-load-results-REQUEST.json. Loads run outside the generation memory limit.
+
+If a frame assertion stops the load, record the generated frame and narrow cell count and reduce cache selection for exact scalar subwords before another candidate. If refused, record the first refusal index and processed count using vlog.py and inspect the count reload against the prior B10517 origin. If a representative gains, generate only the other twelve still-refused named Tetragon requests, compare/claim/load each changed B once, and land with wt.sh land xtetlimit154 when the named requests gain. If neither gains, save/drop through wt.sh and commit the completed verdict receipt. Preserve every earlier verdict. Remove only compiler intermediates after their use ends. No external blocker.
