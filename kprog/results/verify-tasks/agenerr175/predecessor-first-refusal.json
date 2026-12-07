@@ -1,0 +1,40 @@
+{
+  "request": "post-xKDiTz",
+  "source_commit": "15d6b6141f6f618226dffa2a41737f695b6903dd",
+  "verification_commit": "15d6b6141f6f618226dffa2a41737f695b6903dd",
+  "status": "refused",
+  "reason": "processing limit",
+  "processed": 16777217,
+  "max_states_per_insn": 78,
+  "total_states": 1466063,
+  "peak_states": 37418,
+  "checker_stack": "384+0",
+  "rounded_chain_bytes": 416,
+  "location": {
+    "B": 52235,
+    "section": "kprobe/trusted",
+    "line": 59123,
+    "text": "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X18, ARM64_X16, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "P": "/* 0x45e0: sub w15, w13, #0x1 */",
+    "context": [
+      "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CMP_REG, ARM64_X15, ARM64_X16, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);",
+      "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X17, ARM64_X16, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 1ULL);",
+      "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X18, ARM64_X14, ARM64_X16, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_TST_IMM, ARM64_X18, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 255ULL);",
+      "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_X8, ARM64_X18, ARM64_X16, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "            ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X16, ARM64_X17, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);",
+      "            if (ARM64_SIM_L_EVAL_COND(ARM64_COND_EQ)) goto arm64_l_4604;"
+    ]
+  },
+  "previous": {
+    "source_commit": "336c922b4a51276414231471f12fd42623cdf549",
+    "status": "refused",
+    "processed": 16777217,
+    "max_states_per_insn": 88,
+    "total_states": 1449016,
+    "peak_states": 40490,
+    "B": 66634,
+    "P": "caller B35249 / P0x39d8 str x0, [sp, #88]",
+    "helper_line": 302
+  }
+}

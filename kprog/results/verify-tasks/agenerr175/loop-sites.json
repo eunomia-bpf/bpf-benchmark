@@ -1,0 +1,362 @@
+[
+  {
+    "P": "0x44c8",
+    "start_line": 58154,
+    "end_line": 58243,
+    "loop_sites": [
+      {
+        "line": 58168,
+        "text": "__u64 __a64_copy_byte = 0;",
+        "B": []
+      },
+      {
+        "line": 58170,
+        "text": "int __a64_copy_iter;",
+        "B": [
+          50680,
+          51012,
+          51035
+        ]
+      },
+      {
+        "line": 58171,
+        "text": "bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "B": [
+          50680,
+          51012,
+          51022,
+          51035
+        ]
+      },
+      {
+        "line": 58172,
+        "text": "__a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "B": [
+          50680,
+          51012,
+          51022,
+          51035
+        ]
+      },
+      {
+        "line": 58176,
+        "text": "__a64_copy_byte = 0;",
+        "B": [
+          51023
+        ]
+      },
+      {
+        "line": 58178,
+        "text": "KPROG_ARM64_LOAD_BYTES_OFFSET_INTO(__a64_copy_byte, __a64_copy_src, __a64_copy_count, ARM64_WIDTH_8);",
+        "B": [
+          51023,
+          51025,
+          51028
+        ]
+      },
+      {
+        "line": 58179,
+        "text": "ARM64_SIM_L_STORE_ADDR((__u8 *)__a64_copy_dst + __a64_copy_count, ARM64_WIDTH_8, __a64_copy_byte);",
+        "B": [
+          51023,
+          51025,
+          51028
+        ]
+      },
+      {
+        "line": 58181,
+        "text": "if (!__a64_copy_byte) break;",
+        "B": [
+          51028,
+          51033
+        ]
+      },
+      {
+        "line": 58183,
+        "text": "if (__a64_copy_count && !__a64_copy_byte) {",
+        "B": [
+          51033
+        ]
+      },
+      {
+        "line": 58186,
+        "text": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X18, __a64_copy_byte, ARM64_WIDTH_32);",
+        "B": []
+      },
+      {
+        "line": 58193,
+        "text": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X18, __a64_copy_byte, ARM64_WIDTH_32);",
+        "B": []
+      },
+      {
+        "line": 58208,
+        "text": "int __a64_copy_iter;",
+        "B": [
+          51141,
+          51158,
+          51277
+        ]
+      },
+      {
+        "line": 58209,
+        "text": "bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "B": [
+          51141,
+          51158,
+          51172,
+          51277
+        ]
+      },
+      {
+        "line": 58210,
+        "text": "__u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "B": [
+          51141,
+          51158,
+          51172,
+          51277
+        ]
+      }
+    ]
+  },
+  {
+    "P": "0x4700",
+    "start_line": 59952,
+    "end_line": 60041,
+    "loop_sites": [
+      {
+        "line": 59966,
+        "text": "__u64 __a64_copy_byte = 0;",
+        "B": []
+      },
+      {
+        "line": 59968,
+        "text": "int __a64_copy_iter;",
+        "B": [
+          52665,
+          52997,
+          53020
+        ]
+      },
+      {
+        "line": 59969,
+        "text": "bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "B": [
+          52665,
+          52997,
+          53007,
+          53020
+        ]
+      },
+      {
+        "line": 59970,
+        "text": "__a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "B": [
+          52665,
+          52997,
+          53007,
+          53020
+        ]
+      },
+      {
+        "line": 59974,
+        "text": "__a64_copy_byte = 0;",
+        "B": [
+          53008
+        ]
+      },
+      {
+        "line": 59976,
+        "text": "KPROG_ARM64_LOAD_BYTES_OFFSET_INTO(__a64_copy_byte, __a64_copy_src, __a64_copy_count, ARM64_WIDTH_8);",
+        "B": [
+          53008,
+          53010,
+          53013
+        ]
+      },
+      {
+        "line": 59977,
+        "text": "ARM64_SIM_L_STORE_ADDR((__u8 *)__a64_copy_dst + __a64_copy_count, ARM64_WIDTH_8, __a64_copy_byte);",
+        "B": [
+          53008,
+          53010,
+          53013
+        ]
+      },
+      {
+        "line": 59979,
+        "text": "if (!__a64_copy_byte) break;",
+        "B": [
+          53013,
+          53018
+        ]
+      },
+      {
+        "line": 59981,
+        "text": "if (__a64_copy_count && !__a64_copy_byte) {",
+        "B": [
+          53018
+        ]
+      },
+      {
+        "line": 59984,
+        "text": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X18, __a64_copy_byte, ARM64_WIDTH_32);",
+        "B": []
+      },
+      {
+        "line": 59991,
+        "text": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X18, __a64_copy_byte, ARM64_WIDTH_32);",
+        "B": []
+      },
+      {
+        "line": 60006,
+        "text": "int __a64_copy_iter;",
+        "B": [
+          53126,
+          53143,
+          53262
+        ]
+      },
+      {
+        "line": 60007,
+        "text": "bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "B": [
+          53126,
+          53143,
+          53157,
+          53262
+        ]
+      },
+      {
+        "line": 60008,
+        "text": "__u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "B": [
+          53126,
+          53143,
+          53157,
+          53262
+        ]
+      }
+    ]
+  },
+  {
+    "P": "0x4938",
+    "start_line": 61750,
+    "end_line": 61839,
+    "loop_sites": [
+      {
+        "line": 61764,
+        "text": "__u64 __a64_copy_byte = 0;",
+        "B": []
+      },
+      {
+        "line": 61766,
+        "text": "int __a64_copy_iter;",
+        "B": [
+          54650,
+          54982,
+          55005
+        ]
+      },
+      {
+        "line": 61767,
+        "text": "bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "B": [
+          54650,
+          54982,
+          54992,
+          55005
+        ]
+      },
+      {
+        "line": 61768,
+        "text": "__a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+        "B": [
+          54650,
+          54982,
+          54992,
+          55005
+        ]
+      },
+      {
+        "line": 61772,
+        "text": "__a64_copy_byte = 0;",
+        "B": [
+          54993
+        ]
+      },
+      {
+        "line": 61774,
+        "text": "KPROG_ARM64_LOAD_BYTES_OFFSET_INTO(__a64_copy_byte, __a64_copy_src, __a64_copy_count, ARM64_WIDTH_8);",
+        "B": [
+          54993,
+          54995,
+          54998
+        ]
+      },
+      {
+        "line": 61775,
+        "text": "ARM64_SIM_L_STORE_ADDR((__u8 *)__a64_copy_dst + __a64_copy_count, ARM64_WIDTH_8, __a64_copy_byte);",
+        "B": [
+          54993,
+          54995,
+          54998
+        ]
+      },
+      {
+        "line": 61777,
+        "text": "if (!__a64_copy_byte) break;",
+        "B": [
+          54998,
+          55003
+        ]
+      },
+      {
+        "line": 61779,
+        "text": "if (__a64_copy_count && !__a64_copy_byte) {",
+        "B": [
+          55003
+        ]
+      },
+      {
+        "line": 61782,
+        "text": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X18, __a64_copy_byte, ARM64_WIDTH_32);",
+        "B": []
+      },
+      {
+        "line": 61789,
+        "text": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X18, __a64_copy_byte, ARM64_WIDTH_32);",
+        "B": []
+      },
+      {
+        "line": 61804,
+        "text": "int __a64_copy_iter;",
+        "B": [
+          55111,
+          55128,
+          55247
+        ]
+      },
+      {
+        "line": 61805,
+        "text": "bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+        "B": [
+          55111,
+          55128,
+          55142,
+          55247
+        ]
+      },
+      {
+        "line": 61806,
+        "text": "__u32 __a64_copy_index = (__u32)__a64_copy_iter & 4095U;",
+        "B": [
+          55111,
+          55128,
+          55142,
+          55247
+        ]
+      }
+    ]
+  }
+]
