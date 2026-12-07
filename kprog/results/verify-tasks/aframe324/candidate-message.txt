@@ -1,0 +1,5 @@
+Localize final arm64 projections to reduce spill live ranges
+
+Design basis: kprog/docs/design.md step 2 specializes the faithful ISA interpreter into the program analyzed by the standard checker. Recover the prerequisite capture lowering with current source changes preserved. After final capture inlining, clone cheap casts, constant-index addresses and constant arithmetic at their consuming blocks, including PHI predecessor edges. Clones retain flags and source locations; native memory reads, flags and helper effects keep their semantics and order.
+
+Saved final IR measures 528 bytes against 544 bytes before localization. The 32-input fixture compares outputs and observable memory effects. The named request receives generation, executable comparison and a first standard-checker load when its rounded chain fits 512 bytes.

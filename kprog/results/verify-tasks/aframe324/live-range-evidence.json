@@ -1,0 +1,47 @@
+{
+  "sunk-frames.log": {
+    "frame": 544,
+    "groups": {
+      "allocation": 240,
+      "spill": 304
+    },
+    "objects": 64
+  },
+  "first-localized-frames.log": {
+    "frame": 528,
+    "groups": {
+      "allocation": 240,
+      "spill": 280
+    },
+    "objects": 62
+  },
+  "localized-frames.log": {
+    "frame": 528,
+    "groups": {
+      "allocation": 240,
+      "spill": 284
+    },
+    "objects": 62
+  },
+  "native_operations": [
+    {
+      "pc": "0xcdc",
+      "operation": "ldp x11, x12, [x0, #48]",
+      "source_line": 17889
+    },
+    {
+      "pc": "0x18a8",
+      "operation": "mov x8, x10",
+      "source_line": 33245
+    }
+  ],
+  "long_lived_input": {
+    "offset": -248,
+    "initial_definition": "volatile load from kprog_unspecified_input at entry",
+    "stores": 1,
+    "loads": 600,
+    "accesses_at_P_cdc": 283,
+    "accesses_at_P_18a8": 176,
+    "semantics": "input load remains at entry; projection clones do not duplicate reads"
+  }
+}
