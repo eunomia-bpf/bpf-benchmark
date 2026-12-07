@@ -1,0 +1,370 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "548e2a8fd93eacbe96d7e2f1572cd1366ff97998",
+  "verdict": "refused",
+  "first_refusal": 101647,
+  "processed": 70240,
+  "frame_bytes": 472,
+  "rounded_chain_bytes": 480,
+  "return_dispatch_native_P": [
+    "0x45f",
+    "0x507"
+  ],
+  "observed_path_return_P": "0x507",
+  "outer_saved_coordinate": 758,
+  "outer_native_slot": -96,
+  "outer_arena_index": 152,
+  "outer_frame_cell": -176,
+  "native_inner_context": [
+    {
+      "P": "0x1577",
+      "context": [
+        "0x2f1",
+        "0x8af"
+      ],
+      "sp": -184,
+      "saved": "None",
+      "slots": {
+        "-128": "frozenset({ReturnAddress(context=(753,), target=2228)})",
+        "-112": "None",
+        "-96": "frozenset({ReturnAddress(context=(), target=758)})"
+      }
+    },
+    {
+      "P": "0x1585",
+      "context": [
+        "0x2f1",
+        "0x8af"
+      ],
+      "sp": -128,
+      "saved": "frozenset({ReturnAddress(context=(753,), target=2228)})",
+      "slots": {
+        "-128": "frozenset({ReturnAddress(context=(753,), target=2228)})",
+        "-112": "None",
+        "-96": "frozenset({ReturnAddress(context=(), target=758)})"
+      }
+    }
+  ],
+  "instructions": [
+    {
+      "B": 2531,
+      "instruction": [
+        122,
+        1,
+        152,
+        758
+      ],
+      "source": {
+        "B": 2526,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_X86_CALL(x86_l_887, 0x2f6ULL);",
+        "line": 1555
+      },
+      "checker": "2531: (7a) *(u64 *)(r1 +152) = 758    ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=472,off=224)"
+    },
+    {
+      "B": 2533,
+      "instruction": [
+        122,
+        10,
+        -176,
+        758
+      ],
+      "source": {
+        "B": 2526,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_X86_CALL(x86_l_887, 0x2f6ULL);",
+        "line": 1555
+      },
+      "checker": "2533: (7a) *(u64 *)(r10 -176) = 758   ; R10=fp0 fp-176=758"
+    },
+    {
+      "B": 106793,
+      "instruction": [
+        123,
+        16,
+        72,
+        0
+      ],
+      "source": {
+        "B": 106787,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\tif (X86_SIM_L_STACK_SP() == -184LL) {",
+        "line": 7138
+      },
+      "checker": "106793: (7b) *(u64 *)(r0 +72) = r1    ; R0=map_value(map=.bss.kprog_stac,ks=4,vs=472) R1=-184"
+    },
+    {
+      "B": 106904,
+      "instruction": [
+        121,
+        119,
+        72,
+        0
+      ],
+      "source": {
+        "B": 106894,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "",
+        "line": 0
+      },
+      "checker": "106904: (79) r7 = *(u64 *)(r7 +72)    ; R7=scalar()"
+    },
+    {
+      "B": 106907,
+      "instruction": [
+        85,
+        7,
+        186,
+        -184
+      ],
+      "source": {
+        "B": 106906,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\tif (X86_SIM_L_STACK_SP() == -184LL) {",
+        "line": 7177
+      },
+      "checker": "106907: (55) if r7 != 0xffffff48 goto pc+186 107094: R0=map_value(map=.bss.kprog_stac,ks=4,vs=472,off=280) R1=0x89669960 R2=0 R3=scalar(id=3786) R4=scalar() R5=scalar() R6=scalar() R7=scalar() R8=map_value(map=.bss.kprog_stac,ks=4,vs=472,off=232) R9=scalar() R10=fp0 fp-16=0 fp-24=0x89669960 fp-32=0x9608100 fp-40=0x9999990 fp-48=0 fp-56=0 fp-64=0 fp-72=0 fp-80=0 fp-88=0 fp-96=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-104=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-112=scalar(smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-120=map_value(map=process_call_he,ks=4,vs=25632) fp-128=map_value(map=filter_map,ks=4,vs=4096) fp-136=5 fp-144=2228 fp-152=0 fp-160=0 fp-168=ctx() fp-176=758 fp-184=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) fp-192=scalar(smin=umin=8,smax=umax=0x100000023,var_off=(0x0; 0x1ffffffff)) fp-200=0 fp-208=0 fp-216=scalar() fp-224=scalar() fp-232=scalar() fp-240=scalar() fp-248=scalar() fp-256=scalar() fp-264=ctx() fp-272=scalar(smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-280=scalar(id=3786) fp-288=scalar(id=3732,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=15,var_off=(0x8; 0x7)) fp-296=scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) fp-304=map_value(map=heap_ro_zero,ks=4,vs=16384) fp-312=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) fp-320=0 fp-328=ctx() fp-336=-184 fp-344=5 fp-352=0 fp-360=scalar() fp-368=0 fp-376=map_value(map=string_maps_hea,ks=4,vs=16384) fp-384=0 fp-392=scalar() fp-400=0000mmmm fp-408=scalar(id=3732,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=15,var_off=(0x8; 0x7)) fp-416=8 fp-424=scalar(smin=0,smax=umax=0xffffffff,smin32=-15,smax32=0xfff7,var_off=(0x0; 0xffffffff)) fp-432=0 fp-440=scalar(id=3732,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=15,var_off=(0x8; 0x7)) fp-448=map_value(map=process_call_he,ks=4,vs=25632,off=144,smin=smin32=0,smax=umax=smax32=umax32=2047,var_off=(0x0; 0x7ff)) fp-472=scalar()"
+    },
+    {
+      "B": 107194,
+      "instruction": [
+        121,
+        167,
+        -144,
+        0
+      ],
+      "source": {
+        "B": 107194,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R15);",
+        "line": 7258
+      },
+      "checker": "107194: (79) r7 = *(u64 *)(r10 -144)          ; R7=2228 R10=fp0 fp-144=2228"
+    },
+    {
+      "B": 107222,
+      "instruction": [
+        24,
+        1,
+        0,
+        224
+      ],
+      "source": {
+        "B": 107222,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\t\t__x86_sim_ret_addr = X86_SIM_L_STACK_READ(-112LL, X86_WIDTH_64);",
+        "line": 7282
+      },
+      "checker": "107222: (18) r1 = 0xffff8a66841efa10          ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=472,off=224)"
+    },
+    {
+      "B": 107228,
+      "instruction": [
+        121,
+        18,
+        0,
+        0
+      ],
+      "source": {
+        "B": 107228,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\t\t__x86_sim_ret_addr = X86_SIM_L_STACK_READ(-112LL, X86_WIDTH_64);",
+        "line": 7282
+      },
+      "checker": "107228: (79) r2 = *(u64 *)(r1 +0)     ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=472,off=360) R2=scalar()"
+    },
+    {
+      "B": 107229,
+      "instruction": [
+        121,
+        161,
+        -32,
+        0
+      ],
+      "source": {
+        "B": 107229,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\t\tstruct x86_sim_stack_value __x86_ret_value = X86_SIM_L_STACK_VALUES_READ(136ULL, X86_WIDTH_64);",
+        "line": 7287
+      },
+      "checker": "107229: (79) r1 = *(u64 *)(r10 -32)   ; R1=0x9608100 R10=fp0 fp-32=0x9608100"
+    },
+    {
+      "B": 107235,
+      "instruction": [
+        38,
+        5,
+        2,
+        8
+      ],
+      "source": {
+        "B": 107235,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\t\tstruct x86_sim_stack_value __x86_ret_value = X86_SIM_L_STACK_VALUES_READ(136ULL, X86_WIDTH_64);",
+        "line": 7287
+      },
+      "checker": "107235: (26) if w5 > 0x8 goto pc+2    ; R5=0xffffffff"
+    },
+    {
+      "B": 107242,
+      "instruction": [
+        22,
+        3,
+        1,
+        8
+      ],
+      "source": {
+        "B": 107242,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\t\tif (__x86_ret_value.tag == X86_SIM_TAG_CODE)",
+        "line": 7284
+      },
+      "checker": "107242: (16) if w3 == 0x8 goto pc+1   ; R3=0"
+    },
+    {
+      "B": 107243,
+      "instruction": [
+        191,
+        36,
+        0,
+        0
+      ],
+      "source": {
+        "B": 107242,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\t\tif (__x86_ret_value.tag == X86_SIM_TAG_CODE)",
+        "line": 7284
+      },
+      "checker": "107243: (bf) r4 = r2                  ; R2=scalar(id=3795) R4=scalar(id=3795)"
+    },
+    {
+      "B": 107294,
+      "instruction": [
+        21,
+        4,
+        -4819,
+        2608
+      ],
+      "source": {
+        "B": 107293,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\tswitch (__x86_sim_ret_addr) {",
+        "line": 12324
+      },
+      "checker": "107294: (15) if r4 == 0xa30 goto pc-4819      ; R4=scalar(id=3795)"
+    },
+    {
+      "B": 107295,
+      "instruction": [
+        21,
+        4,
+        27,
+        2228
+      ],
+      "source": {
+        "B": 107293,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\tswitch (__x86_sim_ret_addr) {",
+        "line": 12324
+      },
+      "checker": "107295: (15) if r4 == 0x8b4 goto pc+27        ; R4=scalar(id=3795)"
+    },
+    {
+      "B": 107296,
+      "instruction": [
+        85,
+        4,
+        997,
+        1203
+      ],
+      "source": {
+        "B": 107293,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\tswitch (__x86_sim_ret_addr) {",
+        "line": 12324
+      },
+      "checker": "107296: (55) if r4 != 0x4b3 goto pc+997       ; R4=1203"
+    },
+    {
+      "B": 101948,
+      "instruction": [
+        121,
+        168,
+        -176,
+        0
+      ],
+      "source": {
+        "B": 101948,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\t\tstruct x86_sim_stack_value __x86_ret_value = X86_SIM_L_STACK_VALUES_READ(152ULL, X86_WIDTH_64);",
+        "line": 2350
+      },
+      "checker": "101948: (79) r8 = *(u64 *)(r10 -176)          ; R8=758 R10=fp0 fp-176=758"
+    },
+    {
+      "B": 101955,
+      "instruction": [
+        191,
+        132,
+        0,
+        0
+      ],
+      "source": {
+        "B": 101948,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\t\tstruct x86_sim_stack_value __x86_ret_value = X86_SIM_L_STACK_VALUES_READ(152ULL, X86_WIDTH_64);",
+        "line": 2350
+      },
+      "checker": "101955: (bf) r4 = r8                  ; R4=758 R8=758"
+    },
+    {
+      "B": 101644,
+      "instruction": [
+        21,
+        4,
+        -53,
+        458
+      ],
+      "source": {
+        "B": 101644,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\tswitch (__x86_sim_ret_addr) {",
+        "line": 12242
+      },
+      "checker": "101644: (15) if r4 == 0x1ca goto pc-53        ; R4=758"
+    },
+    {
+      "B": 101645,
+      "instruction": [
+        21,
+        4,
+        -54,
+        765
+      ],
+      "source": {
+        "B": 101644,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\tswitch (__x86_sim_ret_addr) {",
+        "line": 12242
+      },
+      "checker": "101645: (15) if r4 == 0x2fd goto pc-54        ; R4=758"
+    },
+    {
+      "B": 101647,
+      "instruction": [
+        133,
+        0,
+        0,
+        -1
+      ],
+      "source": {
+        "B": 101647,
+        "file": "/var/tmp/kprog-tmp/xframe187/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-dc9c6f2daa4f29cb62c7f3151324966f24330b3b657921b26f292ee4e99b5e5d-0q26gmao/generated/trusted_x86.bpf.c",
+        "text": "\tasm volatile(\"call -1\" ::: \"r0\", \"r1\", \"r2\", \"r3\", \"r4\", \"r5\", \"memory\");",
+        "line": 9
+      },
+      "checker": "101647: (85) call unknown#-1"
+    }
+  ]
+}
