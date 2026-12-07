@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T02:08:08.631218+00:00",
+  "updated_utc": "2026-12-07T02:10:13.920762+00:00",
   "pod_address": "10.42.1.20",
   "port": 20244,
   "request": "post-JJoagQ",
@@ -14,14 +14,14 @@
   "collector_pid": 904630,
   "relay": {
     "1": {
-      "rc": "pending",
-      "out": "pending"
+      "rc": "0\n",
+      "out": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\n100  6865  100  6865    0     0  2300k      0 --:--:-- --:--:-- --:--:-- 3352k\ndiagnostic_pid=2094146\n"
     },
     "2": {
-      "rc": "pending",
-      "out": "pending"
+      "rc": "0\n",
+      "out": "    PID     ELAPSED STAT COMMAND\n2094146       00:26 Ss   python3 /home/yunwei37/kprog-verify/atetframe244/diagnose.py\nrog-raw/verify-arm64-20261202/inner\nunset LD_PRELOAD\nkill -TERM \"$reader\"\nwait \"$reader\"\ncat /sys/kernel/tracing/per_cpu/cpu*/stats > /tmp/diag/trace-stats.txt\necho 0 > /sys/kernel/tracing/tracing_on\nif printf '%s\\n' '-:kprobes/atetframe244_insn' > /sys/kernel/tracing/kprobe_events; then echo EVENT_REMOVED; else echo EVENT_CLEANUP_STATUS:$?; fi\nexit 0\n# # # # # # # # # # # # # # # # # # # "
     }
   },
-  "archive_received": false,
-  "full_run_coverage_validated": null
+  "archive_received": true,
+  "full_run_coverage_validated": true
 }
