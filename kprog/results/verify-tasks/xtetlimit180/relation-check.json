@@ -1,0 +1,26 @@
+{
+  "model": "count/cursor arithmetic only; native CFG applicability needs compiler representation",
+  "buffer_size": 4096,
+  "map_value_size": 4352,
+  "cap": 127,
+  "transitions_checked": 8407044,
+  "large_name_representatives": 16388,
+  "remaining_states_checked": 4097,
+  "invariant": "cursor_offset == remaining before output length publication",
+  "positive_remaining_output": "used=4096-remaining; cursor_offset+used=4096",
+  "capped_output": "cursor_after+kept=4096 when used>0; otherwise <=4096",
+  "refused_path_used_interval": [
+    255,
+    4095
+  ],
+  "refused_path_mathematical_cursor_after": 3969,
+  "generator_change": false,
+  "new_verifier_loads": 0,
+  "independent_domain_witness": {
+    "cursor": 4095,
+    "used": 4095,
+    "kept": 127,
+    "result": 8063
+  },
+  "witness_check": "4095 + (4095 - min(4095,127)) = 8063; 1 + (4095-min(4095,127)) = 3969"
+}

@@ -1,0 +1,235 @@
+{
+  "candidate_commit": "2a382ec0a8",
+  "prior_generated_commit": "f6687ceabd0568705f4ccec49a22733044058215",
+  "native_object": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-13aOPX/generated/request.native.o",
+  "native_sha256": "e0a31a30dfc9949ea729222ee34267ba1b98a74ad7c79fab3a01379040768d0d",
+  "generated_identity": {
+    "post-13aOPX": {
+      "path": "/workspaces/kprog-raw/xtetlimit176/gen/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/trusted_x86.bpf.o",
+      "sha256": "189996f838542ed76a6448cdf163a6b0218f27d4f402324a861f380e195d245a",
+      "gen": {
+        "run": "x86_kvm_corpus_20261201_164031_677736",
+        "app": "tetragon",
+        "post": "post-13aOPX",
+        "entry": "generic_kprobe_process_filter",
+        "status": "generated",
+        "seconds": 255.8,
+        "source_commit": "f6687ceabd0568705f4ccec49a22733044058215",
+        "source_diff": "",
+        "source_content": "23d76144e08c7e1734ee8229bb9c745e1a78f0f05951d4fa4f4e6f822668062c",
+        "tool_sha256": {
+          "native-link": "49c80d1f35d466fe03bda200b5acca982bc70ce2f32c9b8146afd223a01b2ecc",
+          "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+        },
+        "error": "",
+        "error_head": "",
+        "source_identity_history": [
+          {
+            "source_commit": "f6687ceabd0568705f4ccec49a22733044058215",
+            "source_diff": "",
+            "source_content": "23d76144e08c7e1734ee8229bb9c745e1a78f0f05951d4fa4f4e6f822668062c",
+            "source_commit_end": "f6687ceabd0568705f4ccec49a22733044058215",
+            "source_diff_end": "",
+            "source_content_end": "23d76144e08c7e1734ee8229bb9c745e1a78f0f05951d4fa4f4e6f822668062c",
+            "reused": false
+          }
+        ],
+        "source_commit_end": "f6687ceabd0568705f4ccec49a22733044058215",
+        "source_diff_end": "",
+        "source_content_end": "23d76144e08c7e1734ee8229bb9c745e1a78f0f05951d4fa4f4e6f822668062c",
+        "attempt": 1
+      }
+    },
+    "post-1O5BCt": {
+      "path": "/workspaces/kprog-raw/xtetlimit176/gen/x86_kvm_corpus_20261201_164031_677736-post-1O5BCt/trusted_x86.bpf.o",
+      "sha256": "2538bc75b399df7570ed1978c41774515f297fa718915a08550cdafc3eb2d17d",
+      "gen": {
+        "run": "x86_kvm_corpus_20261201_164031_677736",
+        "app": "tetragon",
+        "post": "post-1O5BCt",
+        "entry": "generic_kprobe_process_filter",
+        "status": "generated",
+        "seconds": 246.7,
+        "source_commit": "f6687ceabd0568705f4ccec49a22733044058215",
+        "source_diff": "",
+        "source_content": "23d76144e08c7e1734ee8229bb9c745e1a78f0f05951d4fa4f4e6f822668062c",
+        "tool_sha256": {
+          "native-link": "49c80d1f35d466fe03bda200b5acca982bc70ce2f32c9b8146afd223a01b2ecc",
+          "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+        },
+        "error": "",
+        "error_head": "",
+        "source_identity_history": [
+          {
+            "source_commit": "f6687ceabd0568705f4ccec49a22733044058215",
+            "source_diff": "",
+            "source_content": "23d76144e08c7e1734ee8229bb9c745e1a78f0f05951d4fa4f4e6f822668062c",
+            "source_commit_end": "f6687ceabd0568705f4ccec49a22733044058215",
+            "source_diff_end": "",
+            "source_content_end": "23d76144e08c7e1734ee8229bb9c745e1a78f0f05951d4fa4f4e6f822668062c",
+            "reused": false
+          }
+        ],
+        "source_commit_end": "f6687ceabd0568705f4ccec49a22733044058215",
+        "source_diff_end": "",
+        "source_content_end": "23d76144e08c7e1734ee8229bb9c745e1a78f0f05951d4fa4f4e6f822668062c",
+        "attempt": 1
+      }
+    }
+  },
+  "ranges": {
+    "initial_cursor": [
+      "     50f:\t49 8d 85 00 10 00 00 \tlea    rax,[r13+0x1000]",
+      "     516:\t48 89 44 24 08       \tmov    QWORD PTR [rsp+0x8],rax"
+    ],
+    "initial_count": [
+      "     624:\t41 8b 86 10 64 00 00 \tmov    eax,DWORD PTR [r14+0x6410]",
+      "     62b:\t89 44 24 78          \tmov    DWORD PTR [rsp+0x78],eax",
+      "     62f:\tc6 44 24 7c 00       \tmov    BYTE PTR [rsp+0x7c],0x0"
+    ],
+    "paired_decrement": [
+      "     9a3:\t44 8b 6c 24 78       \tmov    r13d,DWORD PTR [rsp+0x78]",
+      "     9a8:\t31 f6                \txor    esi,esi",
+      "     9aa:\t44 89 e1             \tmov    ecx,r12d",
+      "     9ad:\t44 89 e8             \tmov    eax,r13d",
+      "     9b0:\t44 29 e9             \tsub    ecx,r13d",
+      "     9b3:\tbf 00 00 00 00       \tmov    edi,0x0",
+      "     9b8:\t0f 42 cf             \tcmovb  ecx,edi",
+      "     9bb:\t40 0f 92 c7          \tsetb   dil",
+      "     9bf:\t77 03                \tja     9c4 <generic_kprobe_process_filter+0x9c4>",
+      "     9c1:\t44 89 e0             \tmov    eax,r12d",
+      "     9c4:\t4c 29 fd             \tsub    rbp,r15",
+      "     9c7:\t40 88 fe             \tmov    sil,dil",
+      "     9ca:\t01 c6                \tadd    esi,eax",
+      "     9cc:\t44 89 ef             \tmov    edi,r13d",
+      "     9cf:\t29 f7                \tsub    edi,esi",
+      "     9d1:\t89 7c 24 78          \tmov    DWORD PTR [rsp+0x78],edi",
+      "     9d5:\t48 29 f5             \tsub    rbp,rsi",
+      "     9d8:\t0f 82 44 01 00 00    \tjb     b22 <generic_kprobe_process_filter+0xb22>",
+      "     9de:\t48 81 fd ff 0f 00 00 \tcmp    rbp,0xfff",
+      "     9e5:\t0f 87 37 01 00 00    \tja     b22 <generic_kprobe_process_filter+0xb22>"
+    ],
+    "pointer_publish": [
+      "     aae:\t49 01 ef             \tadd    r15,rbp",
+      "     ab1:\t4c 89 7c 24 70       \tmov    QWORD PTR [rsp+0x70],r15",
+      "     ab6:\t45 39 e5             \tcmp    r13d,r12d",
+      "     ab9:\t76 67                \tjbe    b22 <generic_kprobe_process_filter+0xb22>"
+    ],
+    "output_count": [
+      "     aff:\t41 c7 86 10 64 00 00 00 00 00 00 \tmov    DWORD PTR [r14+0x6410],0x0",
+      "     b0a:\t41 c7 86 14 64 00 00 00 00 00 00 \tmov    DWORD PTR [r14+0x6414],0x0",
+      "     b15:\t45 31 ff             \txor    r15d,r15d",
+      "     b18:\t48 89 eb             \tmov    rbx,rbp",
+      "     b1b:\teb 53                \tjmp    b70 <generic_kprobe_process_filter+0xb70>",
+      "     b1d:\tc6 44 24 7c 01       \tmov    BYTE PTR [rsp+0x7c],0x1",
+      "     b22:\t48 8b 6c 24 08       \tmov    rbp,QWORD PTR [rsp+0x8]",
+      "     b27:\t48 8b 5c 24 70       \tmov    rbx,QWORD PTR [rsp+0x70]",
+      "     b2c:\t48 39 eb             \tcmp    rbx,rbp",
+      "     b2f:\t74 ce                \tje     aff <generic_kprobe_process_filter+0xaff>",
+      "     b31:\t31 c0                \txor    eax,eax",
+      "     b33:\t80 7c 24 7c 00       \tcmp    BYTE PTR [rsp+0x7c],0x0",
+      "     b38:\t0f 94 c0             \tsete   al",
+      "     b3b:\t01 c0                \tadd    eax,eax",
+      "     b3d:\t44 8b 7c 24 78       \tmov    r15d,DWORD PTR [rsp+0x78]",
+      "     b42:\t45 89 be 10 64 00 00 \tmov    DWORD PTR [r14+0x6410],r15d",
+      "     b49:\t41 89 86 14 64 00 00 \tmov    DWORD PTR [r14+0x6414],eax",
+      "     b50:\t45 85 ff             \ttest   r15d,r15d",
+      "     b53:\t7e 12                \tjle    b67 <generic_kprobe_process_filter+0xb67>",
+      "     b55:\tb8 00 10 00 00       \tmov    eax,0x1000",
+      "     b5a:\t44 29 f8             \tsub    eax,r15d",
+      "     b5d:\t41 89 86 10 64 00 00 \tmov    DWORD PTR [r14+0x6410],eax",
+      "     b64:\t41 89 c7             \tmov    r15d,eax",
+      "     b67:\t48 85 db             \ttest   rbx,rbx",
+      "     b6a:\t0f 84 60 02 00 00    \tje     dd0 <generic_kprobe_process_filter+0xdd0>",
+      "     b70:\t31 c0                \txor    eax,eax",
+      "     b72:\t45 89 fc             \tmov    r12d,r15d",
+      "     b75:\t41 83 ec 7f          \tsub    r12d,0x7f",
+      "     b79:\tbd 7f 00 00 00       \tmov    ebp,0x7f",
+      "     b7e:\t41 0f 42 ef          \tcmovb  ebp,r15d",
+      "     b82:\t44 0f 42 e0          \tcmovb  r12d,eax"
+    ],
+    "capped_advance": [
+      "     cc4:\t49 8d be 90 63 00 00 \tlea    rdi,[r14+0x6390]",
+      "     ccb:\t4c 01 e3             \tadd    rbx,r12",
+      "     cce:\t79 4c                \tjns    d1c <generic_kprobe_process_filter+0xd1c>"
+    ],
+    "callback_pair": [
+      "    2b22:\t44 89 fe             \tmov    esi,r15d",
+      "    2b25:\t89 e9                \tmov    ecx,ebp",
+      "    2b27:\t29 ee                \tsub    esi,ebp",
+      "    2b29:\t0f 42 f0             \tcmovb  esi,eax",
+      "    2b2c:\t0f 92 c0             \tsetb   al",
+      "    2b2f:\t77 03                \tja     2b34 <cwd_read_v61+0x20c>",
+      "    2b31:\t44 89 f9             \tmov    ecx,r15d",
+      "    2b34:\t41 88 c1             \tmov    r9b,al",
+      "    2b37:\t41 01 c9             \tadd    r9d,ecx",
+      "    2b3a:\t89 e8                \tmov    eax,ebp",
+      "    2b3c:\t44 29 c8             \tsub    eax,r9d",
+      "    2b3f:\t89 43 38             \tmov    DWORD PTR [rbx+0x38],eax",
+      "    2b42:\tb8 01 00 00 00       \tmov    eax,0x1",
+      "    2b47:\t4d 29 c8             \tsub    r8,r9",
+      "    2b4a:\t0f 82 8e 00 00 00    \tjb     2bde <cwd_read_v61+0x2b6>",
+      "    2b50:\t49 81 f8 ff 0f 00 00 \tcmp    r8,0xfff",
+      "    2b57:\t0f 87 81 00 00 00    \tja     2bde <cwd_read_v61+0x2b6>",
+      "    2b5d:\t48 01 f2             \tadd    rdx,rsi",
+      "    2b60:\t44 39 fd             \tcmp    ebp,r15d",
+      "    2b63:\t76 05                \tjbe    2b6a <cwd_read_v61+0x242>",
+      "    2b65:\t42 c6 04 07 2f       \tmov    BYTE PTR [rdi+r8*1],0x2f",
+      "    2b6a:\t4e 8d 24 07          \tlea    r12,[rdi+r8*1]"
+    ],
+    "initial_count_constant": [
+      "     45b:\t41 c7 86 10 64 00 00 00 10 00 00 \tmov    DWORD PTR [r14+0x6410],0x1000"
+    ],
+    "deleted_suffix": [
+      "     58e:\t41 8b 86 10 64 00 00 \tmov    eax,DWORD PTR [r14+0x6410]",
+      "     595:\t44 8d 78 f6          \tlea    r15d,[rax-0xa]",
+      "     599:\t45 89 be 10 64 00 00 \tmov    DWORD PTR [r14+0x6410],r15d",
+      "     5a0:\t83 f8 09             \tcmp    eax,0x9",
+      "     5a3:\t7f 15                \tjg     5ba <generic_kprobe_process_filter+0x5ba>",
+      "     5b0:\t48 8b 5c 24 08       \tmov    rbx,QWORD PTR [rsp+0x8]",
+      "     5b5:\te9 b6 05 00 00       \tjmp    b70 <generic_kprobe_process_filter+0xb70>",
+      "     5ba:\t4c 89 e8             \tmov    rax,r13",
+      "     5bd:\t48 05 f6 0f 00 00    \tadd    rax,0xff6",
+      "     5c3:\t48 89 44 24 08       \tmov    QWORD PTR [rsp+0x8],rax"
+    ]
+  },
+  "existing_state_fields": [
+    "defined",
+    "aliases",
+    "flags",
+    "opaque",
+    "pointers",
+    "constants",
+    "tags",
+    "cell_tags"
+  ],
+  "existing_capped_cursor_result_fields": [
+    "dst",
+    "skip",
+    "used",
+    "kept"
+  ],
+  "source_references": {
+    "path_builder": "vendor/bpf/tetragon/bpf/lib/bpf_d_path.h:113-152",
+    "loop_publication": "vendor/bpf/tetragon/bpf/lib/bpf_d_path.h:212-255",
+    "output_length": "vendor/bpf/tetragon/bpf/lib/bpf_d_path.h:336-350",
+    "state": "kprog/x86/micro-prog/x86_abi.py:30-39",
+    "cap_selector": "kprog/x86/micro-prog/x86_boolean_reduction.py:885-968",
+    "cap_lowering": "kprog/x86/micro-prog/generate_micro_sim_proofs.py:2753-2771"
+  },
+  "prior_verdict": {
+    "B": 17563,
+    "P": "0xce4",
+    "operation": "MOV_LOAD, RAX <- [RBX+RAX], width 64",
+    "map": "buffer_heap_map",
+    "value_size": 4352,
+    "offset_max": 8063,
+    "access_size": 8
+  },
+  "analyzed_source_sha256": {
+    "kprog/x86/micro-prog/x86_abi.py": "5a7e6b58053cba620b159da99cf9507f38e3e1d4008909fad033048a76f6edda",
+    "kprog/x86/micro-prog/x86_boolean_reduction.py": "d7e8d125444014a181cb43422eb69ea1ecfa1e759b31853fb593894295048f32",
+    "kprog/x86/micro-prog/generate_micro_sim_proofs.py": "c4dea032f79d468852331624ca9b8edfdfea4d853dca42b282fc9a6ec0b39eca"
+  },
+  "analyzed_worktree_head": "2a382ec0a84a0d29c1f84dd301f7152779ae68c2"
+}
