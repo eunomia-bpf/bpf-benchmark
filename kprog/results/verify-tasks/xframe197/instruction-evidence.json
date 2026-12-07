@@ -1,0 +1,69 @@
+{
+  "request": "post-0s9h2j",
+  "source_commit": "e36255f5b7f99f5ab8de73ba8ad7dd23a36bda8c",
+  "verdict": "refused",
+  "first_refusal_B": 39121,
+  "processed": 16777217,
+  "frames": [
+    488,
+    0
+  ],
+  "rounded_chain": 512,
+  "P": "0x1585",
+  "P_region": "epilogue 0x1577..0x1585 after saved register POPs",
+  "native_return": "ret",
+  "instruction": {
+    "opcode": "0x7b",
+    "destination": 2,
+    "source": 1,
+    "offset": 136
+  },
+  "arena": {
+    "name": "__x86_sim_stack_arena",
+    "offset": 136,
+    "size": 248
+  },
+  "arena_word": 17,
+  "released_interval": [
+    -168,
+    -104
+  ],
+  "reason": "instruction-processing limit",
+  "mapping_basis": "B39121 stores R1 into arena q[17]; nearest BTF epilogue record is STACK_VALUES_CALL_FRAME line7301. Reconstructed source retires q[10]..q[17] before dispatch_1585. Linked native proof has POP R15 at0x1582 and RET at0x1585.",
+  "source_excerpt": [
+    "\t\t__x86_sim_ret_addr = X86_SIM_L_STACK_READ(-112LL, X86_WIDTH_64);",
+    "\t\tstruct x86_sim_stack_value __x86_ret_value = X86_SIM_L_STACK_VALUES_READ(136ULL, X86_WIDTH_64);",
+    "\t\tif (__x86_ret_value.tag == X86_SIM_TAG_CODE)",
+    "\t\t\t__x86_sim_ret_addr = (__u64)(long)__x86_ret_value.pointer;",
+    "\t\t__x86_rsp.ptr = KPROG_PTR_ADD64_BITS((void *)(long)-112LL, +8);",
+    "\t\tX86_SIM_L_STACK_RELEASE(-112LL);",
+    "\tX86_SIM_L_STACK_VALUES_CALL_FRAME();",
+    "\t__x86_stack_mem.q[10U] = X86_SIM_L_UNSPECIFIED();",
+    "\t__x86_stack_mem.q[11U] = X86_SIM_L_UNSPECIFIED();",
+    "\t__x86_stack_mem.q[12U] = X86_SIM_L_UNSPECIFIED();",
+    "\t__x86_stack_mem.q[13U] = X86_SIM_L_UNSPECIFIED();",
+    "\t__x86_stack_mem.q[14U] = X86_SIM_L_UNSPECIFIED();",
+    "\t__x86_stack_mem.q[15U] = X86_SIM_L_UNSPECIFIED();",
+    "\t__x86_stack_mem.q[16U] = X86_SIM_L_UNSPECIFIED();",
+    "\t__x86_stack_mem.q[17U] = X86_SIM_L_UNSPECIFIED();",
+    "\t\tgoto x86_sim_ret_dispatch_1585;"
+  ],
+  "object_sha256": "aa6330077c321deb11f8f670e04644f3337346d847a3e7f0e397f93bf7742a5e",
+  "log": "/workspaces/kprog-raw/xframe196/verdicts/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz",
+  "previous": [
+    {
+      "commit": "ccfbedf228",
+      "B": 594,
+      "P": "0x125",
+      "processed": 64848
+    },
+    {
+      "commit": "dc078f6782",
+      "B": 38921,
+      "P": "0x1582",
+      "processed": 16777217
+    }
+  ],
+  "new_claims": 0,
+  "new_loads": 0
+}
