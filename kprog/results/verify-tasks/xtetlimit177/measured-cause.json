@@ -1,0 +1,217 @@
+{
+  "source_commit": "f6687ceabd0568705f4ccec49a22733044058215",
+  "request": "post-13aOPX",
+  "verdict": "refused",
+  "processed": 1805502,
+  "first_refusal": {
+    "B": 17563,
+    "P": "0xce4",
+    "operation": "MOV_LOAD, RAX <- [RBX+RAX], width 64",
+    "map": "buffer_heap_map",
+    "value_size": 4352,
+    "offset_max": 8063,
+    "access_size": 8
+  },
+  "frames": {
+    "main": 472,
+    "helper": 0,
+    "combined_rounded": 480
+  },
+  "count_cursor_widening": {
+    "P": "0xccb",
+    "B": [
+      10759,
+      10769,
+      10774,
+      10776,
+      10777
+    ],
+    "used_interval": [
+      255,
+      4095
+    ],
+    "kept": 127,
+    "advance_after_subtract": [
+      128,
+      3968
+    ],
+    "advance_after_intersection": [
+      0,
+      3968
+    ],
+    "cursor_before": [
+      0,
+      4095
+    ],
+    "cursor_after": [
+      0,
+      8063
+    ]
+  },
+  "ADC_pointer": [
+    {
+      "B": 3242,
+      "P": "0xa01",
+      "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_RBP, X86_WIDTH_64, X86_ALU_ADC, 0);",
+      "text": "3242: (79) r6 = *(u64 *)(r10 -416)    ; R6=map_value(map=buffer_heap_map,ks=4,vs=4352) R10=fp0 fp-416=map_value(map=buffer_heap_map,ks=4,vs=4352)"
+    },
+    {
+      "B": 3243,
+      "P": "0xa01",
+      "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_RBP, X86_WIDTH_64, X86_ALU_ADC, 0);",
+      "text": "3243: (0f) r8 += r6                   ; R6=map_value(map=buffer_heap_map,ks=4,vs=4352) R8=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))"
+    },
+    {
+      "B": 3244,
+      "P": "0xa01",
+      "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_RBP, X86_WIDTH_64, X86_ALU_ADC, 0);",
+      "text": "3244: (7b) *(u64 *)(r10 -456) = r8    ; R8=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff)) R10=fp0 fp-456=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4096,var_off=(0x0; 0x1fff))"
+    },
+    {
+      "B": 3252,
+      "P": "0xa01",
+      "source": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_RBP, X86_WIDTH_64, X86_ALU_ADC, 0);",
+      "text": "3252: (bc) w8 = w8                    ; R8=6"
+    }
+  ],
+  "saved_tags_and_count": [
+    {
+      "B": 9583,
+      "P": "0xb3d",
+      "source": "\t\tstruct x86_sim_stack_value __x86_fixed_saved = X86_SIM_L_STACK_VALUES_READ(X86_SIM_L_STACK_INDEX(-160), X86_WIDTH_32);",
+      "text": "9583: (79) r4 = *(u64 *)(r10 -24)     ; R4=0xc6909699 R10=fp0 fp-24=0xc6909699"
+    },
+    {
+      "B": 9584,
+      "P": "0xb3d",
+      "source": "\t\tstruct x86_sim_stack_value __x86_fixed_saved = X86_SIM_L_STACK_VALUES_READ(X86_SIM_L_STACK_INDEX(-160), X86_WIDTH_32);",
+      "text": "9584: (5f) r4 &= r5                   ; R4=0xc0000000 R5=0xf0000000"
+    },
+    {
+      "B": 9598,
+      "P": "0xb3d",
+      "source": "\t\tstruct x86_sim_stack_value __x86_fixed_saved = X86_SIM_L_STACK_VALUES_READ(X86_SIM_L_STACK_INDEX(-160), X86_WIDTH_32);",
+      "text": "9598: (79) r7 = *(u64 *)(r10 -168)    ; R7=scalar(id=118288,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-168=scalar(id=118288,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+    }
+  ],
+  "restored_pointer": [
+    {
+      "B": 9693,
+      "P": "0xbb7",
+      "source": "\t\t__u8 __x86_fixed_tag = X86_SIM_L_SV_TAG_GET(2);",
+      "text": "9693: (79) r3 = *(u64 *)(r10 -16)     ; R3=1632 R10=fp0 fp-16=1632"
+    },
+    {
+      "B": 9694,
+      "P": "0xbb7",
+      "source": "\t\t__u8 __x86_fixed_tag = X86_SIM_L_SV_TAG_GET(2);",
+      "text": "9694: (74) w3 >>= 8                   ; R3=6"
+    },
+    {
+      "B": 9695,
+      "P": "0xbb7",
+      "source": "\t\t__u8 __x86_fixed_tag = X86_SIM_L_SV_TAG_GET(2);",
+      "text": "9695: (54) w3 &= 15                   ; R3=6"
+    },
+    {
+      "B": 9696,
+      "P": "0xbb7",
+      "source": "\t\tif (__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) {",
+      "text": "9696: (bc) w4 = w3                    ; R3=6 R4=6"
+    },
+    {
+      "B": 9697,
+      "P": "0xbb7",
+      "source": "\t\tif (__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) {",
+      "text": "9697: (04) w4 += -1                   ; R4=5"
+    },
+    {
+      "B": 9698,
+      "P": "0xbb7",
+      "source": "\t\tif (__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) {",
+      "text": "9698: (26) if w4 > 0x8 goto pc+2      ; R4=5"
+    },
+    {
+      "B": 9699,
+      "P": "0xbb7",
+      "source": "\t\t\t__x86_fixed_saved.pointer = X86_SIM_L_SV_PTR(2);",
+      "text": "9699: (79) r9 = *(u64 *)(r10 -64)     ; R9=map_value(map=process_call_he,ks=4,vs=25632,off=25232) R10=fp0 fp-64=map_value(map=process_call_he,ks=4,vs=25632,off=25232)"
+    },
+    {
+      "B": 9700,
+      "P": "0xbb7",
+      "source": "\t\t\t__x86_fixed_saved.pointer = X86_SIM_L_SV_PTR(2);",
+      "text": "9700: (bc) w1 = w3                    ; R1=6 R3=6"
+    },
+    {
+      "B": 9701,
+      "P": "0xbb7",
+      "source": "\t\tif (__x86_fixed_saved.tag != X86_SIM_TAG_SCALAR)",
+      "text": "9701: (16) if w1 == 0x0 goto pc+1481          ; R1=6"
+    },
+    {
+      "B": 9702,
+      "P": "0xbb7",
+      "source": "\t\tif (__x86_fixed_saved.tag != X86_SIM_TAG_SCALAR)",
+      "text": "9702: (b4) w2 = 0                     ; R2=0"
+    },
+    {
+      "B": 9703,
+      "P": "0xbb7",
+      "source": "\t\tif (__x86_fixed_saved.tag != X86_SIM_TAG_SCALAR)",
+      "text": "9703: (7b) *(u64 *)(r10 -440) = r2    ; R2=0 R10=fp0 fp-440=0"
+    },
+    {
+      "B": 9704,
+      "P": "0xbb7",
+      "source": "\t\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_R8, __x86_fixed_saved.pointer, __x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_fixed_saved.tag);",
+      "text": "9704: (16) if w1 == 0x9 goto pc+1481          ; R1=6"
+    },
+    {
+      "B": 9705,
+      "P": "0xbb7",
+      "source": "\t\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_R8, __x86_fixed_saved.pointer, __x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_fixed_saved.tag);",
+      "text": "9705: (7b) *(u64 *)(r10 -440) = r1    ; R1=6 R10=fp0 fp-440=6"
+    }
+  ],
+  "widening_trace": [
+    {
+      "B": 10759,
+      "P": "0xccb",
+      "source": "\t{ __u64 __lhs = X86_SIM_L_READ_REG(X86_RBX);",
+      "text": "10759: (79) r6 = *(u64 *)(r10 -328)   ; R6=scalar(id=172671,smin=umin=smin32=umin32=255,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R10=fp0 fp-328=scalar(id=172671,smin=umin=smin32=umin32=255,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+    },
+    {
+      "B": 10769,
+      "P": "0x2c56",
+      "source": "",
+      "text": "10769: (1f) r6 -= r3                  ; R3=127 R6=scalar(id=172671-127,smin=umin=smin32=umin32=128,smax=umax=smax32=umax32=3968,var_off=(0x0; 0xfff))"
+    },
+    {
+      "B": 10774,
+      "P": "0xccb",
+      "source": "\t  __advance &= __rhs;",
+      "text": "10774: (5f) r6 &= r2                  ; R2=scalar(id=172672,smin=0,smax=umax=0xffffffff,smin32=-126,smax32=3968,var_off=(0x0; 0xffffffff)) R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=3968,var_off=(0x0; 0xfff))"
+    },
+    {
+      "B": 10776,
+      "P": "0xccb",
+      "source": "\t  __u64 __result = __lhs + __advance;",
+      "text": "10776: (0f) r2 += r5                  ; R2=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=8063,var_off=(0x0; 0x1fff)) R5=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff))"
+    },
+    {
+      "B": 10777,
+      "P": "0xccb",
+      "source": "\t  if (X86_SIM_L_MEMORY_TAG(X86_SIM_L_REG_TAG(X86_RBX)))",
+      "text": "10777: (0f) r6 += r4                  ; R4=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=0,smax=umax=smax32=umax32=8063,var_off=(0x0; 0x1fff))"
+    }
+  ],
+  "prior_verdict": {
+    "source_commit": "826437aa1609cadefd7f5379586544ea247cdc5a",
+    "verdict": "refused",
+    "B": 8824,
+    "P": "0xbc3",
+    "processed": 1218931
+  },
+  "comparison_driver_correction": "bsame.py prints same/different and exits zero in both cases; decisions now inspect stdout after successful execution; predecessor same-retained records had no index claim or load"
+}
