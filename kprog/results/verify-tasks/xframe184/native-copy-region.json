@@ -1,0 +1,261 @@
+{
+  "instructions": [
+    {
+      "P": "0x13eb",
+      "mnemonic": "xor",
+      "operands": [
+        "ecx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x13ed",
+      "mnemonic": "cmp",
+      "operands": [
+        "esi",
+        "0x8"
+      ]
+    },
+    {
+      "P": "0x13f0",
+      "mnemonic": "jb",
+      "operands": [
+        "140e <filter_char_buf_equal+0x27d>"
+      ]
+    },
+    {
+      "P": "0x13f2",
+      "mnemonic": "mov",
+      "operands": [
+        "edx",
+        "esi"
+      ]
+    },
+    {
+      "P": "0x13f4",
+      "mnemonic": "xor",
+      "operands": [
+        "ecx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x13f6",
+      "mnemonic": "mov",
+      "operands": [
+        "rsi",
+        "rcx"
+      ]
+    },
+    {
+      "P": "0x13f9",
+      "mnemonic": "mov",
+      "operands": [
+        "rcx",
+        "QWORD PTR [rax+rcx*1]"
+      ]
+    },
+    {
+      "P": "0x13fd",
+      "mnemonic": "mov",
+      "operands": [
+        "QWORD PTR [rdi+rsi*1]",
+        "rcx"
+      ]
+    },
+    {
+      "P": "0x1401",
+      "mnemonic": "lea",
+      "operands": [
+        "rcx",
+        "[rsi+0x8]"
+      ]
+    },
+    {
+      "P": "0x1405",
+      "mnemonic": "add",
+      "operands": [
+        "rsi",
+        "0x10"
+      ]
+    },
+    {
+      "P": "0x1409",
+      "mnemonic": "cmp",
+      "operands": [
+        "rsi",
+        "rdx"
+      ]
+    },
+    {
+      "P": "0x140c",
+      "mnemonic": "jbe",
+      "operands": [
+        "13f6 <filter_char_buf_equal+0x265>"
+      ]
+    },
+    {
+      "P": "0x140e",
+      "mnemonic": "test",
+      "operands": [
+        "r15b",
+        "0x4"
+      ]
+    },
+    {
+      "P": "0x1412",
+      "mnemonic": "jne",
+      "operands": [
+        "1606 <filter_char_buf_equal+0x475>"
+      ]
+    },
+    {
+      "P": "0x1418",
+      "mnemonic": "test",
+      "operands": [
+        "r15b",
+        "0x2"
+      ]
+    },
+    {
+      "P": "0x141c",
+      "mnemonic": "jne",
+      "operands": [
+        "161b <filter_char_buf_equal+0x48a>"
+      ]
+    },
+    {
+      "P": "0x1422",
+      "mnemonic": "test",
+      "operands": [
+        "r15b",
+        "0x1"
+      ]
+    },
+    {
+      "P": "0x1640",
+      "mnemonic": "mov",
+      "operands": [
+        "edx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x1642",
+      "mnemonic": "mov",
+      "operands": [
+        "esi",
+        "DWORD PTR [rax+rdx*1]"
+      ]
+    },
+    {
+      "P": "0x1645",
+      "mnemonic": "mov",
+      "operands": [
+        "DWORD PTR [rdi+rdx*1]",
+        "esi"
+      ]
+    },
+    {
+      "P": "0x1648",
+      "mnemonic": "or",
+      "operands": [
+        "ecx",
+        "0x4"
+      ]
+    },
+    {
+      "P": "0x164b",
+      "mnemonic": "test",
+      "operands": [
+        "r15b",
+        "0x2"
+      ]
+    },
+    {
+      "P": "0x164f",
+      "mnemonic": "je",
+      "operands": [
+        "1472 <filter_char_buf_equal+0x2e1>"
+      ]
+    },
+    {
+      "P": "0x1655",
+      "mnemonic": "mov",
+      "operands": [
+        "edx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x1657",
+      "mnemonic": "movzx",
+      "operands": [
+        "esi",
+        "WORD PTR [rax+rdx*1]"
+      ]
+    },
+    {
+      "P": "0x165b",
+      "mnemonic": "mov",
+      "operands": [
+        "WORD PTR [rdi+rdx*1]",
+        "si"
+      ]
+    },
+    {
+      "P": "0x165f",
+      "mnemonic": "add",
+      "operands": [
+        "ecx",
+        "0x2"
+      ]
+    },
+    {
+      "P": "0x1662",
+      "mnemonic": "test",
+      "operands": [
+        "r15b",
+        "0x1"
+      ]
+    },
+    {
+      "P": "0x1666",
+      "mnemonic": "je",
+      "operands": [
+        "1490 <filter_char_buf_equal+0x2ff>"
+      ]
+    },
+    {
+      "P": "0x166c",
+      "mnemonic": "mov",
+      "operands": [
+        "ecx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x166e",
+      "mnemonic": "movzx",
+      "operands": [
+        "eax",
+        "BYTE PTR [rax+rcx*1]"
+      ]
+    },
+    {
+      "P": "0x1672",
+      "mnemonic": "mov",
+      "operands": [
+        "BYTE PTR [rdi+rcx*1]",
+        "al"
+      ]
+    },
+    {
+      "P": "0x1675",
+      "mnemonic": "jmp",
+      "operands": [
+        "1490 <filter_char_buf_equal+0x2ff>"
+      ]
+    }
+  ]
+}
