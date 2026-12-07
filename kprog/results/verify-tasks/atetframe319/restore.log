@@ -1,0 +1,42 @@
+warning: unable to rmdir 'vendor/libbpf': Device or resource busy
+[detached HEAD 7af3e059ba] Derive native remaining length from its count and unchanged bound
+ Date: Mon Dec 7 11:14:50 2026 +0000
+ 33 files changed, 4840 insertions(+), 336 deletions(-)
+ create mode 100644 kprog/arm64/test_ascii_case_select.py
+ create mode 100644 kprog/arm64/test_bounded_compare_induction.py
+ create mode 100644 kprog/arm64/test_constant_spill_intervals.py
+ create mode 100644 kprog/arm64/test_dead_spill_lifetimes.py
+ create mode 100644 kprog/arm64/test_difference_induction.py
+ create mode 100644 kprog/arm64/test_frame_index_spills.py
+ create mode 100644 kprog/arm64/test_helper_stack_release.py
+ create mode 100644 kprog/arm64/test_lookup_zero_comparison.py
+ create mode 100644 kprog/arm64/test_map_value_provenance.py
+ create mode 100644 kprog/arm64/test_map_value_tags.py
+ create mode 100644 kprog/arm64/test_pair_root_rematerialization.py
+ create mode 100644 kprog/arm64/test_return_spill_dependency.py
+ create mode 100644 kprog/arm64/test_sp_writeback_ranges.py
+ create mode 100644 kprog/arm64/test_spill_half_storage.py
+ create mode 100644 kprog/arm64/test_spill_register_aliases.py
+ create mode 100644 kprog/arm64/test_spill_tag_identity.py
+ create mode 100644 kprog/arm64/test_stack_index_provenance.py
+ create mode 100644 kprog/arm64/test_stack_release_lifetimes.py
+ create mode 100644 kprog/arm64/test_stack_restore_decode.py
+ create mode 100644 kprog/arm64/test_subs_signed_branch.py
+ create mode 100644 kprog/arm64/test_typed_restore_selector.py
+ create mode 100644 kprog/arm64/test_word_copy_induction.py
+ create mode 100644 kprog/arm64/test_zero_spill_paths.py
+ create mode 100644 kprog/arm64_map_value_provenance.py
+ create mode 100644 kprog/arm64_target_configuration.py
+ create mode 100644 kprog/arm64_target_contract.py
+warning: unable to rmdir 'vendor/libbpf': Device or resource busy
+[detached HEAD 815945fb88] Require scalar reaching definitions for difference induction
+ Date: Mon Dec 7 11:19:34 2026 +0000
+ 2 files changed, 49 insertions(+), 10 deletions(-)
+warning: unable to rmdir 'vendor/libbpf': Device or resource busy
+[detached HEAD e1b18937d1] Preserve scalar induction definitions across known helper returns
+ Date: Mon Dec 7 11:33:23 2026 +0000
+ 3 files changed, 32 insertions(+), 5 deletions(-)
+warning: unable to rmdir 'vendor/libbpf': Device or resource busy
+[detached HEAD 223df82aca] Keep native bounded byte comparisons compact
+ Date: Mon Dec 7 11:47:31 2026 +0000
+ 3 files changed, 7 insertions(+), 8 deletions(-)

@@ -1,0 +1,5 @@
+Use exact native word-copy iteration domains
+
+Follow kprog/docs/design.md: 特化忠实解释器; lowering 忠实, 当且仅当目标程序在 packet、ctx、map_value 和 stack 指针上的语义, 一对一地映射到 verifier 已经在检查的 eBPF 指针类型操作上.
+
+Candidate 0d8d861ec2 was refused at B22412 / P0x1a30 after 16777217 processed instructions with a 424-byte frame. Express the source word-copy domain as max(1, bound >> 3), preserving ordered loads and stores, final native registers and NZCV. The exact iterator supplies the existing LS backedge. Exhaustive tests cover all 4096 source-mask results.

@@ -1,0 +1,76 @@
+commit 053a0abc93d7cba7621ace0c0355852e9c2af6ad
+Author:     Yunwei 123 <yunwei356@gmail.com>
+AuthorDate: Mon Dec 7 12:03:37 2026 +0000
+Commit:     Yunwei 123 <yunwei356@gmail.com>
+CommitDate: Mon Dec 7 12:03:37 2026 +0000
+
+    Use exact native word-copy iteration domains
+    
+    Follow kprog/docs/design.md: 特化忠实解释器; lowering 忠实, 当且仅当目标程序在 packet、ctx、map_value 和 stack 指针上的语义, 一对一地映射到 verifier 已经在检查的 eBPF 指针类型操作上.
+    
+    Candidate 0d8d861ec2 was refused at B22412 / P0x1a30 after 16777217 processed instructions with a 424-byte frame. Express the source word-copy domain as max(1, bound >> 3), preserving ordered loads and stores, final native registers and NZCV. The exact iterator supplies the existing LS backedge. Exhaustive tests cover all 4096 source-mask results.
+
+diff --git a/kprog/arm64/test_word_copy_induction.py b/kprog/arm64/test_word_copy_induction.py
+index aaaa075e53..656f6ac29e 100644
+--- a/kprog/arm64/test_word_copy_induction.py
++++ b/kprog/arm64/test_word_copy_induction.py
+@@ -18,7 +18,9 @@ class WordCopyInduction(unittest.TestCase):
+     def test_bounded_word_induction_retains_native_body_and_fallback(self):
+         plan = self.plan(self.code())
+         self.assertIsNotNone(plan)
+-        self.assertIn('bpf_for(__a64_path_iter, 0, 511) {', plan)
++        self.assertIn('__u32 __a64_word_iterations = (__u32)ARM64_SIM_L_READ_REG(ARM64_X2) >> 3;', plan)
++        self.assertIn('__a64_word_iterations += !__a64_word_iterations;', plan)
++        self.assertIn('bpf_for(__a64_path_iter, 0, __a64_word_iterations) {', plan)
+         self.assertIn(('header', 3, 'ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X10, (__u64)__a64_path_iter * 8ULL, ARM64_WIDTH_64);'), plan)
+         self.assertEqual(plan[plan.index('#else') + 1:plan.index('#endif')], list(range(3, 9)))
+         self.assertTrue(all(n in plan for n in (4, 5, 6, 9)))
+@@ -42,9 +44,8 @@ class WordCopyInduction(unittest.TestCase):
+                 native.append(counter);temp=counter+16;counter+=8
+                 if temp > bound:break
+             actual=[]
+-            for index in range(511):
++            for index in range(max(1, bound >> 3)):
+                 actual.append(index*8);other_temp=index*8+16;other_counter=index*8+8
+-                if other_temp > bound:break
+             self.assertEqual((actual, other_temp, other_counter, other_temp <= bound),
+                              (native, temp, counter, temp <= bound))
+ 
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index a382bbb922..f972a634d1 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -410,3 +410,5 @@ kprog/verifier_shaping.py	2026-12-08	/workspaces/kprog-raw/atetframe311/instruct
+ kprog/arm64/test_difference_induction.py	2026-12-08	/workspaces/kprog-raw/atetframe311/instruction-evidence.json	atetframe313
+ kprog/verifier_shaping.py	2026-12-08	/workspaces/kprog-raw/atetframe313/candidate-bsame.txt: unchanged B; known map-helper return marker hides reaching w24 definition at P0x1ad4. Preserve callee-saved scalar value through helper return; faithful interpreter specialization.	atetframe315
+ kprog/verifier_shaping.py	2026-12-08	atetframe315 d9c4a1e4dd B55115/P0x1b78: 65537 jumps after 3403351 instructions; compact native bounded comparison without changing reads, flags or exits	atetframe317
++kprog/verifier_shaping.py	2026-12-08	atetframe317 0d8d861ec2 B22412/P0x1a30: 16777217 processed, frame 424 B; exact native word-copy iteration count and unchanged final flags	atetframe319
++kprog/arm64/test_word_copy_induction.py	2026-12-08	Exact word-copy domain: exhaust all 4096 mask results and compare ordered accesses, final registers and flags	atetframe319
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 67ece76abf..9baa30b99a 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -8322,9 +8322,13 @@ def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reve
+             continue
+         order.extend(range(cursor, n + 2))
+         patch_start = len(order)
++        # The native do-while executes max(1, floor(bound / 8)) words.
++        # Carry that exact domain into the iterator, retaining CMP for NZCV.
+         order.extend(['#if defined(__bpf__) || defined(__BPF__)',
+                       '{ int __a64_path_iter;',
+-                      f'bpf_for(__a64_path_iter, 0, {max(1, upper // 8)}) {{'])
++                      f'__u32 __a64_word_iterations = (__u32)ARM64_SIM_L_READ_REG({bound}) >> 3;',
++                      '__a64_word_iterations += !__a64_word_iterations;',
++                      'bpf_for(__a64_path_iter, 0, __a64_word_iterations) {'])
+         order.append(('header', n + 2,
+                       f'ARM64_SIM_L_WRITE_REG_WIDTH({reg}, (__u64)__a64_path_iter * 8ULL, ARM64_WIDTH_64);'))
+         order.extend(range(n + 3, n + 6))
+@@ -8332,7 +8336,7 @@ def _arm64_counted_region_plan(insns, *, isa, incoming, predecessors, _skip_reve
+         order.append(('branch', n + 6,
+                       f'ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});'))
+         order.append(('branch', n + 7,
+-                      f'if (!ARM64_SIM_L_EVAL_COND(ARM64_COND_LS)) goto {isa.label(back.addr + 4)};'))
++                      '/* The exact word domain supplies the native LS backedge. */'))
+         order.extend(['}', f'goto {isa.label(back.addr + 4)};', '}', '#else'])
+         order.extend(range(n + 2, n + 8))
+         order.append('#endif')
