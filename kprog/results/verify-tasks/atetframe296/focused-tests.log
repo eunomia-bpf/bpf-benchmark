@@ -1,0 +1,31 @@
+...............E..E........
+======================================================================
+ERROR: test_frame_initializer_sinking (unittest.loader._FailedTest.test_frame_initializer_sinking)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_frame_initializer_sinking
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-atetframe296/kprog/arm64/test_frame_initializer_sinking.py", line 3, in <module>
+    from test_byte_frame_storage import document
+ModuleNotFoundError: No module named 'test_byte_frame_storage'
+
+
+======================================================================
+ERROR: test_shifted_frame_values (unittest.loader._FailedTest.test_shifted_frame_values)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_shifted_frame_values
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-atetframe296/kprog/arm64/test_shifted_frame_values.py", line 4, in <module>
+    from test_byte_frame_storage import document
+ModuleNotFoundError: No module named 'test_byte_frame_storage'
+
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.798s
+
+FAILED (errors=2)
