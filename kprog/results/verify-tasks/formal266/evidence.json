@@ -1,0 +1,57 @@
+{
+  "task": "formal266",
+  "prior_task": "formal265",
+  "recorded_at": "2026-12-07T03:49:11.564085+00:00",
+  "inventory_commit": "679ec175903d42a83d3809790e908d5e2b39ce7d",
+  "production_lines_changed": 0,
+  "proof_lines_changed": 0,
+  "new_generations": 0,
+  "new_loads": 0,
+  "check_run": {
+    "source_commit": "67abd1464210fefd759af108adcf2d5d211aa7db",
+    "pid": 1040176,
+    "started": "2026-12-07T03:35:39.699543+00:00",
+    "finished": "2026-12-07T03:46:01.836464+00:00",
+    "exit_code": 0,
+    "command": [
+      "make",
+      "check"
+    ],
+    "working_directory": "kprog/formal",
+    "cpus": "16-19",
+    "LEAN_NUM_THREADS": 2,
+    "RUSTUP_HOME": "/usr/local/rustup",
+    "CARGO_HOME": "/usr/local/cargo",
+    "PATH_prefix": "/usr/local/cargo/bin",
+    "raw_log": "/workspaces/kprog-raw/formal265/check-build.log",
+    "log_sha256": "df186d450f3a4689ab92becad191237d535fc80ccac04719c8e26185911edd33",
+    "log_bytes": 8818121,
+    "log_lines": 112019,
+    "selected_success_markers": [
+      {
+        "line": 21307,
+        "text": "Build completed successfully (2433 jobs)."
+      },
+      {
+        "line": 108817,
+        "text": "arm64 real helper ABI: 164 cases, 0 failures"
+      },
+      {
+        "line": 112019,
+        "text": "arm64 decode host cross-check: OK (1410 cases)"
+      }
+    ]
+  },
+  "application_sources_compared": 571,
+  "scoped_witnesses_compared": 6,
+  "application_source_hash_differences": [],
+  "declaration_count_differences": [],
+  "scoped_witness_hash_differences": [],
+  "paths_changed_since_check_launch": [
+    "kprog/formal/results/m5-cilium-caller-export/packaging.json"
+  ],
+  "proof_oracle_check_entry_paths_changed_since_launch": [],
+  "running_jobs": [],
+  "blockers": [],
+  "next_step": "Assigned check step complete. No continuation or repeat check is required; a new formal task needs a separately named obligation."
+}
