@@ -1,0 +1,89 @@
+{
+  "source_commit": "512e08a755c274df24eebee7dd7e4e3a01328c4c",
+  "request": "post-5VMIVk",
+  "input_provenance": "aframe297 retained-closed.bc; typed retained-input emission",
+  "records": [
+    {
+      "command": [
+        "opt-18",
+        "-passes=function(sroa,simplifycfg),globaldce",
+        "/var/tmp/kprog-tmp/aframe316/projected-final.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/aframe316/scalar-00.bc"
+      ],
+      "returncode": 0,
+      "seconds": 10.514850995998131
+    },
+    {
+      "command": [
+        "/var/tmp/kprog-worktrees/kprog-aframe316/kprog/arm64/.build/optimizer-region",
+        "/var/tmp/kprog-tmp/aframe316/scalar-00.bc",
+        "/var/tmp/kprog-tmp/aframe316/scalar-01.bc",
+        "--snapshot-captures",
+        "0"
+      ],
+      "returncode": 0,
+      "seconds": 7.138106632992276
+    },
+    {
+      "command": [
+        "/var/tmp/kprog-worktrees/kprog-aframe316/kprog/arm64/.build/optimizer-region",
+        "/var/tmp/kprog-tmp/aframe316/scalar-01.bc",
+        "/var/tmp/kprog-tmp/aframe316/scalar-02.bc",
+        "--resolve-offsets",
+        "0"
+      ],
+      "returncode": 0,
+      "seconds": 7.001360480993753
+    },
+    {
+      "command": [
+        "opt-18",
+        "-passes=function(sroa,simplifycfg),globaldce",
+        "/var/tmp/kprog-tmp/aframe316/scalar-02.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/aframe316/scalar-03.bc"
+      ],
+      "returncode": 0,
+      "seconds": 10.713577490998432
+    },
+    {
+      "command": [
+        "opt-18",
+        "-passes=function(dse,dce),globaldce",
+        "/var/tmp/kprog-tmp/aframe316/scalar-03.bc",
+        "-o",
+        "/var/tmp/kprog-tmp/aframe316/scalar-04.bc"
+      ],
+      "returncode": 0,
+      "seconds": 11.354485753006884
+    },
+    {
+      "command": [
+        "/var/tmp/kprog-worktrees/kprog-aframe316/kprog/arm64/.build/optimizer-region",
+        "/var/tmp/kprog-tmp/aframe316/scalar-04.bc",
+        "/var/tmp/kprog-tmp/aframe316/scalar-05.bc",
+        "--compact-align",
+        "0"
+      ],
+      "returncode": 0,
+      "seconds": 7.531793244997971
+    },
+    {
+      "command": [
+        "/var/tmp/kprog-worktrees/kprog-aframe316/kprog/arm64/.build/region-codegen",
+        "/var/tmp/kprog-tmp/aframe316/scalar-05.bc",
+        "-o",
+        "/workspaces/kprog-raw/aframe316/retained-projected.bpf.o",
+        "-regalloc=basic",
+        "-bpf-stack-size=4096"
+      ],
+      "returncode": 0,
+      "seconds": 309.6579013099981
+    }
+  ],
+  "returncode": 0,
+  "seconds": 367.50205916998675,
+  "maxrss_kib": 5931736,
+  "comparison": "different: rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted"
+}
