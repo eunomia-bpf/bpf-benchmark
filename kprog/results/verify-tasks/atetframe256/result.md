@@ -8,8 +8,13 @@ Local checks: both observer C files compiled; diagnostic and analysis Python com
 
 Named counts before -> after: Tetragon 0/1 -> 0/1. BCC, Cilium, Katran, OTel and Tracee each 0/0 -> 0/0. Full application totals remain with the coordinator census.
 
-Diagnostic capture requested; acknowledgment and output paths are recorded in handoff-state.json. Transfer server PID 1037340 on 10.42.1.20:38471; finite collector PID 1039700. Remote worker PID 2109579 is recorded in spark-relay/res/atetframe256-2.out and /home/yunwei37/kprog-verify/atetframe256/worker.pid. Remote guest.pid and worker.log are in that directory. Expected archive /workspaces/kprog-raw/atetframe256/atetframe256-diagnostic-result.tar.gz, about 5-15 minutes after launch. The collector analyzes one completed archive, commits the terminal receipt and stops its own server.
+Diagnostic collected. Visits: 16777217; sequence coverage validated: True; incoming state records in the rotating log: 90552.
+P0x1978: 3157672 visits; B102538=39920 visits, 0 distinct tail states; B102539=39920 visits, 10 distinct tail states; B102540=39920 visits, 10 distinct tail states.
+P0x1968: 2206545 visits; B89419=6842 visits, 82 distinct tail states; B89420=6842 visits, 0 distinct tail states; B89421=6842 visits, 1 distinct tail states.
+P0x196c: 1864560 visits; B101015=6842 visits, 0 distinct tail states; B101016=6842 visits, 0 distinct tail states; B101017=6842 visits, 1 distinct tail states.
+P0x1974: 1409176 visits; B102000=3992 visits, 0 distinct tail states; B102001=3992 visits, 0 distinct tail states; B102002=3992 visits, 1 distinct tail states.
+P0x1970: 1261472 visits; B101503=3992 visits, 0 distinct tail states; B101504=3992 visits, 0 distinct tail states; B101505=3992 visits, 1 distinct tail states.
 
-Exact next step: Read collector.done and instruction-evidence.json once the diagnostic archive exists. Recover that archive only if upload failed. Analyze top_regions and terminal_sites to select the next differing live value; preserve the indexed refusal and do not repeat either ordinary load or diagnostic. When outputs remain incomplete, continue only the missing collection/analysis step.
+Exact next step: Read instruction-evidence.json top_regions and terminal_sites, including tail_state_differences. Select the next differing live value from this B only. Restore candidate 4778e5856e dependencies in a fresh wt.sh task worktree, implement the measured source-faithful lowering change with the frame at most 512 bytes, record freeze evidence, generate only post-BZEDvA under the 6 GiB generation limit, compare against this retained B using bsame.py, claim/load/add a changed reserved B once in a 16 GiB guest, and land a named gain. This diagnostic and ordinary retained B need no repeated load.
 
 Blocker: named request remains refused at the processing limit; no landed acceptance. No timing or paper work.
