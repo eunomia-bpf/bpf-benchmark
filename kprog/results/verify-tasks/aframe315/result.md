@@ -1,16 +1,41 @@
-aframe315: generation and automatic follow-through running at 2026-12-07 15:08:32Z.
+aframe315: one stock-checker verdict recorded: refused. Candidate ba172398b56eb466619a357cbde3b6f01a2ee939; cleanup saved and dropped.
 
-Measured cause: after helper inlining, SROA and EarlyCSE, only one matching native source origin remains in do.body2887972.i.i, behind the first instruction. The entry-only selector therefore finds no focus. The repaired selector examines surviving instructions throughout each block and retains the final matching block. The repeated-origin fixture passes with an unannotated prefix, renamed blocks, shallow chains and absent origins. Native semantics, flags and helper layout are preserved.
+Match surviving native source operations throughout a block after scalar promotion. Direct inspection records one surviving source match behind the first instruction, explaining the absent reshape and retained 128-byte capture. The prefix, renamed-block, repeated-origin, shallow-chain and absent-origin fixture passes. Preserve native semantics, flags and helper prototypes.
 
-Candidate commits (unlanded):
-ba172398b56eb466619a357cbde3b6f01a2ee939 Match surviving native source origins within region blocks
-b8ac1eab97ec09ba90d589464a210525edc73f8c Select the residual projection for repeated native source origins
-e98b89cf0a34d933b80ac8bd76e2c89391bd25c5 Compact immutable fields in final native helper captures
+Retained verdict: B at 44205744ae refused at B21960 / P+0xcb0 after 5,057 processed, frames 472/16 B and rounded chain 512 B. B at ed7bcfe68b has frames 696/48 B and rounded chain 768 B; it stayed unloaded. Main allocation/spill delta against 44205744ae: +97/+124 B; helper delta +8/+20 B.
 
-Retained verdict: B at 44205744ae refused at B21960 / P+0xcb0 after 5,057 processed, frames 472/16 B, rounded chain 512 B. Candidate 3e946a7aa3 has frames 696/48 B, rounded chain 768 B, and stayed unloaded. Its main allocation/spill totals are 423/268 B versus 326/144 B; the added capture.compact allocation occupies 128 B. allocation-difference.json records individual allocation identities, sizes and accesses.
+New frames [480, 16] B; rounded chain 512 B; metadata agreement True.
 
-Counts before -> after at this handoff: Tracee 140/169 -> 140/169; post-HZ4h1r 0/1 -> 0/1; arm64 275/349 -> 275/349. Pending B has no verdict yet.
+comparison.txt: different: rel .relkprobe/trusted sec kprobe/trusted
 
-Driver PID 1686699; child process snapshot in running-processes.json. Expected finish by 2026-12-07 15:28:32Z. Raw output: /workspaces/kprog-raw/aframe315/driver.log, generated/, new-frames.log, comparison.txt, completion.json and followthrough.log. Transport uses the observed pod address in transport.json.
+vlog.txt: /workspaces/kprog-raw/aframe315/results/aframe315-000/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r.log.gz	refused	B98937	R2 type=scalar expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted_ptr_	processed=9229	stack=432+0
 
-Exact next step: read completion.json after the driver exits. The driver measures frames, records differing objects and source mappings, compares B with bsame.py, then claims only changed B whose rounded chain fits 512 B. It loads a reserved B once on spark1, summarizes the load with vlog.py, indexes it, lands an acceptance or saves/drops other candidates, and commits the final receipt. If interrupted, finish only the missing step without repeating a claim or load; preserve indexed verdicts. For a refusal, compare its instruction/native mapping and processed count with B21960 / P+0xcb0 / 5,057. For a chain above 512 B, use the new frame-object-comparison.json before another candidate.
+refusal-mapping.json: {
+  "previous": {
+    "commit": "44205744ae",
+    "instruction": 21960,
+    "native_offset": "0xcb0",
+    "processed": 5057
+  },
+  "earlier": {
+    "commit": "7049ffee62",
+    "instruction": 144708,
+    "native_offset": "0x5d40",
+    "processed": 5120
+  },
+  "processed": 9229,
+  "instruction": 98937,
+  "section": "kprobe/trusted",
+  "section_instruction": 98937,
+  "source_location": {
+    "offset": 791496,
+    "file": "/var/tmp/kprog-tmp/aframe315/build/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/cache/.build-4b7dac5407e498cb453f702df0dda65ad1e2b226c23f3b5c59da8d12d2c7118f-wztt887c/generated/trusted_arm64.bpf.c",
+    "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+    "line": 27716
+  },
+  "native_offset": "0x1430"
+}
+
+Named application counts before -> after: Tracee 140/169 -> 140/169; post-HZ4h1r 0/1 -> 0/1; arm64 275/349 -> 275/349. Other applications keep their receipts.
+
+Exact next step: Read refusal-mapping.json and the indexed log for this candidate; change the next measured native value without changing P, flags, BTF or frame limits. Retain this verdict without a second load.
