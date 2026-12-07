@@ -1,0 +1,94 @@
+{
+  "source_commit": "315a94df8b889b0fd40c1b716d046d99430148b6",
+  "request": "post-fg2gAp",
+  "verdict": "refused",
+  "B": 286806,
+  "processed": 16777217,
+  "static_frames": {
+    ".text": 0,
+    "kprobe/trusted": 480
+  },
+  "observed_stack": 472,
+  "checker_log": "/workspaces/kprog-raw/copyhelper199/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "other_request": {
+    "request": "post-vGBOlO",
+    "verdict": "refused",
+    "status": "retained-index",
+    "new_loads": 0
+  },
+  "previous_candidate": {
+    "source_commit": "0e3eb3b6f1",
+    "B": 287419,
+    "processed": 16777217
+  },
+  "comparisons": {
+    "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.bsame.txt": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "x86_kvm_corpus_20261201_164031_677736-post-vGBOlO.bsame.txt": "different: rel .relkprobe/trusted sec kprobe/trusted"
+  },
+  "generation": [
+    {
+      "run": "x86_kvm_corpus_20261201_164031_677736",
+      "app": "tetragon",
+      "post": "post-fg2gAp",
+      "entry": "generic_retkprobe_event",
+      "status": "generated",
+      "seconds": 473.0,
+      "source_commit": "315a94df8b889b0fd40c1b716d046d99430148b6",
+      "source_diff": "",
+      "source_content": "fa8b8f2faec40ca400a9eda4ee2109ccb1bce458ebb6887aff079e12d9a5eee8",
+      "tool_sha256": {
+        "native-link": "49c80d1f35d466fe03bda200b5acca982bc70ce2f32c9b8146afd223a01b2ecc",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_identity_history": [
+        {
+          "source_commit": "315a94df8b889b0fd40c1b716d046d99430148b6",
+          "source_diff": "",
+          "source_content": "fa8b8f2faec40ca400a9eda4ee2109ccb1bce458ebb6887aff079e12d9a5eee8",
+          "source_commit_end": "315a94df8b889b0fd40c1b716d046d99430148b6",
+          "source_diff_end": "",
+          "source_content_end": "fa8b8f2faec40ca400a9eda4ee2109ccb1bce458ebb6887aff079e12d9a5eee8",
+          "reused": false
+        }
+      ],
+      "source_commit_end": "315a94df8b889b0fd40c1b716d046d99430148b6",
+      "source_diff_end": "",
+      "source_content_end": "fa8b8f2faec40ca400a9eda4ee2109ccb1bce458ebb6887aff079e12d9a5eee8",
+      "attempt": 1
+    },
+    {
+      "run": "x86_kvm_corpus_20261201_164031_677736",
+      "app": "tetragon",
+      "post": "post-vGBOlO",
+      "entry": "generic_retkprobe_event",
+      "status": "generated",
+      "seconds": 529.4,
+      "source_commit": "315a94df8b889b0fd40c1b716d046d99430148b6",
+      "source_diff": "",
+      "source_content": "fa8b8f2faec40ca400a9eda4ee2109ccb1bce458ebb6887aff079e12d9a5eee8",
+      "tool_sha256": {
+        "native-link": "49c80d1f35d466fe03bda200b5acca982bc70ce2f32c9b8146afd223a01b2ecc",
+        "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+      },
+      "error": "",
+      "error_head": "",
+      "source_identity_history": [
+        {
+          "source_commit": "315a94df8b889b0fd40c1b716d046d99430148b6",
+          "source_diff": "",
+          "source_content": "fa8b8f2faec40ca400a9eda4ee2109ccb1bce458ebb6887aff079e12d9a5eee8",
+          "source_commit_end": "315a94df8b889b0fd40c1b716d046d99430148b6",
+          "source_diff_end": "",
+          "source_content_end": "fa8b8f2faec40ca400a9eda4ee2109ccb1bce458ebb6887aff079e12d9a5eee8",
+          "reused": false
+        }
+      ],
+      "source_commit_end": "315a94df8b889b0fd40c1b716d046d99430148b6",
+      "source_diff_end": "",
+      "source_content_end": "fa8b8f2faec40ca400a9eda4ee2109ccb1bce458ebb6887aff079e12d9a5eee8",
+      "attempt": 1
+    }
+  ]
+}

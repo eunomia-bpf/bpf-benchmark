@@ -1,0 +1,72 @@
+{
+  "B": 286806,
+  "btf": {
+    "B": 286803,
+    "file": "/var/tmp/kprog-tmp/copyhelper199/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-edd7e65c0a46356632b8e4e5d1bc58a3ab0973f62edd81e1ccfedbec1c612855-jc24t4vp/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_R15, X86_WIDTH_64, X86_ALU_ADD, 0);",
+    "line": 4163
+  },
+  "preceding_main_source": {
+    "B": 286803,
+    "file": "/var/tmp/kprog-tmp/copyhelper199/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-edd7e65c0a46356632b8e4e5d1bc58a3ab0973f62edd81e1ccfedbec1c612855-jc24t4vp/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_R15, X86_WIDTH_64, X86_ALU_ADD, 0);",
+    "line": 4163
+  },
+  "nearby": [
+    {
+      "B": 286796,
+      "file": "/var/tmp/kprog-tmp/copyhelper199/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-edd7e65c0a46356632b8e4e5d1bc58a3ab0973f62edd81e1ccfedbec1c612855-jc24t4vp/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_R15, X86_WIDTH_64, X86_ALU_ADD, 0);",
+      "line": 4163
+    },
+    {
+      "B": 286800,
+      "file": "/var/tmp/kprog-tmp/copyhelper199/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-edd7e65c0a46356632b8e4e5d1bc58a3ab0973f62edd81e1ccfedbec1c612855-jc24t4vp/generated/trusted_x86.bpf.c",
+      "text": "\t\t__u64 value = X86_SIM_L_STACK_READ(-248, X86_WIDTH_64);",
+      "line": 4166
+    },
+    {
+      "B": 286803,
+      "file": "/var/tmp/kprog-tmp/copyhelper199/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-edd7e65c0a46356632b8e4e5d1bc58a3ab0973f62edd81e1ccfedbec1c612855-jc24t4vp/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_R15, X86_WIDTH_64, X86_ALU_ADD, 0);",
+      "line": 4163
+    },
+    {
+      "B": 286825,
+      "file": "/var/tmp/kprog-tmp/copyhelper199/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-edd7e65c0a46356632b8e4e5d1bc58a3ab0973f62edd81e1ccfedbec1c612855-jc24t4vp/generated/trusted_x86.bpf.c",
+      "text": "\t\t__u64 value = X86_SIM_L_STACK_READ(-248, X86_WIDTH_64);",
+      "line": 4166
+    },
+    {
+      "B": 286826,
+      "file": "/var/tmp/kprog-tmp/copyhelper199/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-edd7e65c0a46356632b8e4e5d1bc58a3ab0973f62edd81e1ccfedbec1c612855-jc24t4vp/generated/trusted_x86.bpf.c",
+      "text": "",
+      "line": 0
+    }
+  ],
+  "native_P": "0x131c",
+  "native_instruction": "add rdi,r15",
+  "preceding_native_instruction": "P0x1316: and edi,0x3fff",
+  "following_native_instruction": "P0x131f: mov rdx,QWORD PTR [rsp+0x30]",
+  "following_private_stack_offset": -248,
+  "regenerated_source_line": 4149,
+  "recorded_source_line": 4163,
+  "source_line_difference": 14,
+  "regenerated_source_excerpt": [
+    "x86_l_131c:",
+    "\t/* 0x131c: add    rdi,r15 */",
+    "\tX86_SIM_RUN_OP(X86_OP_ALU_REG, X86_RDI, X86_R15, X86_WIDTH_64, X86_ALU_ADD, 0);",
+    "x86_l_131f:",
+    "\tdo {",
+    "\t\t__u64 value = X86_SIM_L_STACK_READ(-248, X86_WIDTH_64);",
+    "\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RDX, value, X86_WIDTH_64);",
+    "\t} while (0);"
+  ],
+  "last_checker_instruction": "286806: (04) w4 += -1",
+  "measured_component": "memory-tag selector in the full-width address addition",
+  "previous_stop": {
+    "B": 287419,
+    "P": "0x1340..0x1355",
+    "component": "captured-count exit index"
+  }
+}
