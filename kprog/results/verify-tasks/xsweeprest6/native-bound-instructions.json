@@ -1,0 +1,32 @@
+{
+  "object": "/var/tmp/kprog-tmp/xsweeprest6/generation/x86_kvm_corpus_20261201_143829_608812-post-MtIuQx/cache/.build-64b04a34b4f4a744392c0eec523e348e90d2642d8073af72f247d48d5295854e-gfbsxplg/generated/trusted_x86.proof.o",
+  "instructions": [
+    "31c2:\t8d 51 05             \tlea    edx,[rcx+0x5]",
+    "31c5:\t48 8b 74 24 18       \tmov    rsi,QWORD PTR [rsp+0x18]",
+    "31ca:\t8b b4 31 8a 00 00 00 \tmov    esi,DWORD PTR [rcx+rsi*1+0x8a]",
+    "31d1:\t89 f1                \tmov    ecx,esi",
+    "31d3:\t81 fe 00 01 00 00    \tcmp    esi,0x100",
+    "31d9:\t72 05                \tjb     31e0 <kernel_write_magic_return+0x31e0>",
+    "31db:\tb9 00 01 00 00       \tmov    ecx,0x100",
+    "31e0:\t0f b7 d2             \tmovzx  edx,dx",
+    "31e3:\t8d 3c 11             \tlea    edi,[rcx+rdx*1]",
+    "31e6:\t81 ff 00 7d 00 00    \tcmp    edi,0x7d00",
+    "31ec:\t0f 87 42 02 00 00    \tja     3434 <kernel_write_magic_return+0x3434>",
+    "31f2:\t48 8b 7c 24 08       \tmov    rdi,QWORD PTR [rsp+0x8]",
+    "31f7:\t48 01 fa             \tadd    rdx,rdi",
+    "31fa:\t48 81 c2 89 00 00 00 \tadd    rdx,0x89",
+    "3201:\t85 f6                \ttest   esi,esi",
+    "3203:\t0f 84 2b 02 00 00    \tje     3434 <kernel_write_magic_return+0x3434>",
+    "3209:\t48 8d 78 04          \tlea    rdi,[rax+0x4]",
+    "320d:\t48 85 d2             \ttest   rdx,rdx",
+    "3210:\t48 89 44 24 10       \tmov    QWORD PTR [rsp+0x10],rax",
+    "3215:\t79 44                \tjns    325b <kernel_write_magic_return+0x325b>",
+    "3217:\t8d 71 ff             \tlea    esi,[rcx-0x1]",
+    "321a:\t45 31 c0             \txor    r8d,r8d",
+    "321d:\t4c 39 c6             \tcmp    rsi,r8",
+    "3220:\t0f 84 06 01 00 00    \tje     332c <kernel_write_magic_return+0x332c>",
+    "3226:\t4d 8d 48 01          \tlea    r9,[r8+0x1]",
+    "322a:\t46 0f b6 14 02       \tmovzx  r10d,BYTE PTR [rdx+r8*1]",
+    "322f:\t46 88 14 07          \tmov    BYTE PTR [rdi+r8*1],r10b"
+  ]
+}
