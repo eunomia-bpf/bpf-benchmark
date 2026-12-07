@@ -1,0 +1,91 @@
+[
+  {
+    "name": "trusted_arm64_arm64_sim_xdp",
+    "blocks": 262918,
+    "instructions": 2302994,
+    "alloca_bytes": 12030,
+    "alloca_count": 1372,
+    "sizes": {
+      "128": 1,
+      "8": 1205,
+      "1": 122,
+      "2": 38,
+      "216": 1,
+      "248": 2,
+      "512": 1,
+      "80": 1,
+      "760": 1
+    },
+    "large_allocas": [
+      {
+        "bytes": 128,
+        "users": 17,
+        "opcodes": {
+          "call": 1,
+          "getelementptr": 16
+        },
+        "dynamic_geps": 0
+      },
+      {
+        "bytes": 216,
+        "users": 4,
+        "opcodes": {
+          "call": 3,
+          "store": 1
+        },
+        "dynamic_geps": 0
+      },
+      {
+        "bytes": 248,
+        "users": 34,
+        "opcodes": {
+          "call": 2,
+          "store": 2,
+          "getelementptr": 30
+        },
+        "dynamic_geps": 0
+      },
+      {
+        "bytes": 248,
+        "users": 34,
+        "opcodes": {
+          "call": 2,
+          "store": 2,
+          "getelementptr": 30
+        },
+        "dynamic_geps": 0
+      },
+      {
+        "bytes": 512,
+        "users": 67,
+        "opcodes": {
+          "call": 2,
+          "store": 2,
+          "getelementptr": 63
+        },
+        "dynamic_geps": 0
+      },
+      {
+        "bytes": 760,
+        "users": 236294,
+        "opcodes": {
+          "call": 2,
+          "getelementptr": 236291,
+          "store": 1
+        },
+        "dynamic_geps": 9396
+      }
+    ]
+  },
+  {
+    "name": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+    "blocks": 98,
+    "instructions": 829,
+    "alloca_bytes": 8,
+    "alloca_count": 1,
+    "sizes": {
+      "8": 1
+    },
+    "large_allocas": []
+  }
+]

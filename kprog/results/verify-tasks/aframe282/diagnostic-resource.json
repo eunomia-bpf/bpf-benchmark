@@ -1,0 +1,31 @@
+[
+  {
+    "command": [
+      "llvm-extract-18",
+      "--func=trusted_arm64_arm64_sim_xdp",
+      "/var/tmp/kprog-tmp/aframe281/codegen-capture/codegen-input.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe282/entry.bc"
+    ],
+    "returncode": 0,
+    "seconds": 9.9,
+    "max_rss_kib": 1275612
+  },
+  {
+    "command": [
+      "llc-18",
+      "-O2",
+      "-march=bpf",
+      "-mcpu=v4",
+      "-regalloc=basic",
+      "-bpf-stack-size=4096",
+      "-stop-before=prologepilog",
+      "/var/tmp/kprog-tmp/aframe282/entry.bc",
+      "-o",
+      "/var/tmp/kprog-tmp/aframe282/before-prologepilog.mir"
+    ],
+    "returncode": -6,
+    "seconds": 214.702,
+    "max_rss_kib": 5758884
+  }
+]
