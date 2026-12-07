@@ -1,0 +1,206 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "30582e4bc42bdf565c7f7102ebd3d0ad265189cc",
+  "verification_source_commit": "42fcceacadeccb063f960d8a1beeaca6b036c403",
+  "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+  "claim_state": "reserved",
+  "claim_exit": 1,
+  "new_ordinary_checker_loads": 1,
+  "verdict": "refused",
+  "processed": 16777217,
+  "terminal_B": 329015,
+  "frame_bytes": 472,
+  "rounded_chain_bytes": 480,
+  "instruction_slots": 336547,
+  "production_landed": false,
+  "worktree_removed": true,
+  "diagnostic_analysis_complete": true,
+  "counts_source": "Supplied task snapshot; no new census",
+  "counts": {
+    "Tetragon": {
+      "named_before": "0/33",
+      "named_after": "0/33",
+      "application_before": "68/116",
+      "application_after": "68/116"
+    },
+    "Tracee": {
+      "named_before": "0/19",
+      "named_after": "0/19",
+      "application_before": "132/165",
+      "application_after": "132/165"
+    }
+  },
+  "first_refusal_mapping": {
+    "exact_BTF": {
+      "B": 328999,
+      "section": "kprobe/trusted",
+      "file": "/var/tmp/kprog-tmp/xframe160/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-1e983b6bff3f21cd3dd91cca41bbcddfb79a3e1c66e5b4a1e82f2584c570d554-yidspc8p/generated/trusted_x86.bpf.c",
+      "text": "",
+      "line": 0
+    },
+    "preceding_nonzero_BTF": {
+      "B": 328972,
+      "section": "kprobe/trusted",
+      "file": "/var/tmp/kprog-tmp/xframe160/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-1e983b6bff3f21cd3dd91cca41bbcddfb79a3e1c66e5b4a1e82f2584c570d554-yidspc8p/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_BPF_CALL_bpf_map_lookup_elem();",
+      "line": 5747
+    },
+    "native_context": [
+      {
+        "line": 5731,
+        "text": "/* 0x1553: call   3147 <filter_file_type+0xbc9> */"
+      },
+      {
+        "line": 5728,
+        "text": "/* 0x154e: lea    rsi,[rsp+0x4] */"
+      }
+    ],
+    "scope": "Closest preceding BTF line; line zero has no exact source attribution."
+  },
+  "incoming_states": [
+    {
+      "B": 543,
+      "observations": 0,
+      "excluded_observations": 0,
+      "distinct_alpha_states": null,
+      "distinct_shape_states": null,
+      "coverage": "No reconstructed incoming observations; distinct states unavailable."
+    },
+    {
+      "B": 52933,
+      "observations": 0,
+      "excluded_observations": 0,
+      "distinct_alpha_states": null,
+      "distinct_shape_states": null,
+      "coverage": "No reconstructed incoming observations; distinct states unavailable."
+    },
+    {
+      "B": 52752,
+      "observations": 76,
+      "excluded_observations": 37,
+      "distinct_alpha_states": 76,
+      "distinct_shape_states": 76
+    },
+    {
+      "B": 51637,
+      "observations": 18,
+      "excluded_observations": 0,
+      "distinct_alpha_states": 18,
+      "distinct_shape_states": 18
+    },
+    {
+      "B": 52447,
+      "observations": 0,
+      "excluded_observations": 0,
+      "distinct_alpha_states": null,
+      "distinct_shape_states": null,
+      "coverage": "No reconstructed incoming observations; distinct states unavailable."
+    },
+    {
+      "B": 47024,
+      "observations": 0,
+      "excluded_observations": 0,
+      "distinct_alpha_states": null,
+      "distinct_shape_states": null,
+      "coverage": "No reconstructed incoming observations; distinct states unavailable."
+    },
+    {
+      "B": 329209,
+      "observations": 0,
+      "excluded_observations": 0,
+      "distinct_alpha_states": null,
+      "distinct_shape_states": null,
+      "coverage": "No reconstructed incoming observations; distinct states unavailable."
+    },
+    {
+      "B": 329225,
+      "observations": 0,
+      "excluded_observations": 0,
+      "distinct_alpha_states": null,
+      "distinct_shape_states": null,
+      "coverage": "No reconstructed incoming observations; distinct states unavailable."
+    },
+    {
+      "B": 329260,
+      "observations": 0,
+      "excluded_observations": 0,
+      "distinct_alpha_states": null,
+      "distinct_shape_states": null,
+      "coverage": "No reconstructed incoming observations; distinct states unavailable."
+    },
+    {
+      "B": 329274,
+      "observations": 0,
+      "excluded_observations": 0,
+      "distinct_alpha_states": null,
+      "distinct_shape_states": null,
+      "coverage": "No reconstructed incoming observations; distinct states unavailable."
+    }
+  ],
+  "leading_loop_heads": [
+    {
+      "head_B": 543,
+      "header_visits": 5,
+      "body_visits": 16687008,
+      "block_count": 219189
+    },
+    {
+      "head_B": 52933,
+      "header_visits": 2046,
+      "body_visits": 59646,
+      "block_count": 10
+    },
+    {
+      "head_B": 52752,
+      "header_visits": 1553,
+      "body_visits": 59054,
+      "block_count": 10
+    },
+    {
+      "head_B": 51637,
+      "header_visits": 97,
+      "body_visits": 4559,
+      "block_count": 107
+    },
+    {
+      "head_B": 52447,
+      "header_visits": 765,
+      "body_visits": 3825,
+      "block_count": 1
+    },
+    {
+      "head_B": 47024,
+      "header_visits": 509,
+      "body_visits": 3054,
+      "block_count": 3
+    }
+  ],
+  "POP_visits": [
+    {
+      "old_B": 328545,
+      "old_visits": 88681,
+      "new_B": 329225,
+      "new_visits": 5962
+    },
+    {
+      "old_B": 328580,
+      "old_visits": 88679,
+      "new_B": 329274,
+      "new_visits": 3454
+    }
+  ],
+  "POP_state_coverage": "No retained instruction annotations at either new POP entry. Distinct incoming-state counts there are unavailable, not zero.",
+  "diagnostic_exit": 0,
+  "diagnostic_terminal": {
+    "processed": 16777217,
+    "limit": 16777216,
+    "max_states_per_insn": 22,
+    "total_states": 515363,
+    "peak_states": 698096,
+    "mark_read": 0,
+    "frame_bytes": "472+0",
+    "last_logged_B": 329015
+  },
+  "jobs_running": [],
+  "compiler_intermediates_cleanup": "/var/tmp/kprog-tmp/xframe160 removed after completed instruction and source mapping; retained B and all raw logs remain."
+}
