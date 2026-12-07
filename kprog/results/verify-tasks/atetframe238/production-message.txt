@@ -1,0 +1,5 @@
+Reconstruct shifted private spills from stable stored operands
+
+Design: kprog/docs/design.md compilation step 2 specializes the faithful ISA interpreter to P, compiles B and submits B to ordinary static checking. Reconstruct a private value with its original ordered operations only when every incoming path supplies an identical expression at its reload and retains the root. Partition independent stored lifetimes; retain observable accesses and unknown expressions.
+
+Check arithmetic wrap, joins, missing stores, root clobbers and volatile roots with deterministic interpreter fixtures.
