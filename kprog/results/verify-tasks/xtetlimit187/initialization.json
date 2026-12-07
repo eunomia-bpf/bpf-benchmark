@@ -1,0 +1,74 @@
+{
+  "entry_assumptions": {
+    "r13": "buffer_heap_map value",
+    "r14": "data map value",
+    "rsp": "native stack"
+  },
+  "explored_states": 585,
+  "initialization_states": [
+    {
+      "base": [
+        "buffer",
+        0
+      ],
+      "count": [
+        null,
+        4086
+      ],
+      "pointer": [
+        "buffer",
+        4086
+      ]
+    },
+    {
+      "base": [
+        "buffer",
+        0
+      ],
+      "count": [
+        null,
+        4096
+      ],
+      "pointer": [
+        "buffer",
+        4096
+      ]
+    }
+  ],
+  "exits": [],
+  "helper_output_ranges": [
+    [
+      "0x49e",
+      [
+        "stack",
+        184
+      ],
+      8
+    ],
+    [
+      "0x4f1",
+      [
+        "stack",
+        192
+      ],
+      8
+    ],
+    [
+      "0x541",
+      [
+        "stack",
+        64
+      ],
+      8
+    ],
+    [
+      "0x576",
+      [
+        "stack",
+        64
+      ],
+      8
+    ]
+  ],
+  "scope": "Local initialization analysis only; no fact exported to State or lowering."
+}

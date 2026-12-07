@@ -1,0 +1,20 @@
+{
+  "instruction": 12839,
+  "contexts": [
+    [
+      "12345: (56) if w1 != 0x0 goto pc+450          ; R1=0",
+      "12346: (b4) w2 = 0                    ; R2=0",
+      "12347: (79) r1 = *(u64 *)(r10 -352)   ; R1=scalar(id=242725,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=15,var_off=(0x8; 0x7)) R10=fp0 fp-352=scalar(id=242725,smin=umin=smin32=umin32=8,smax=umax=smax32=umax32=15,var_off=(0x8; 0x7))",
+      "12348: (54) w1 &= 1                   ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+      "12349: (16) if w1 == 0x0 goto pc+497          ; R1=1",
+      "12350: (05) goto pc+474",
+      "12825: (bc) w7 = w7                   ; R7=8",
+      "12826: (54) w9 &= 255                 ; R9=6",
+      "12827: (56) if w9 != 0x0 goto pc+9    ; R9=6",
+      "12837: (bf) r1 = r7                   ; R1=8 R7=8",
+      "12838: (0f) r1 += r8                  ; R1=map_value(map=buffer_heap_map,ks=4,vs=4352,off=8,smin=smin32=-7,smax=smax32=4102) R8=map_value(map=buffer_heap_map,ks=4,vs=4352,smin=smin32=-7,smax=smax32=4102)",
+      "12839: (71) r1 = *(u8 *)(r1 +0)"
+    ]
+  ],
+  "processed": "processed 2368975 insns (limit 16777216) max_states_per_insn 44 total_states 131922 peak_states 4447 mark_read 0"
+}

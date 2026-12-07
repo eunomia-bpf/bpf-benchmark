@@ -1,0 +1,451 @@
+{
+  "source_candidate": "5e05f2732a",
+  "native_instructions": [
+    {
+      "pc": "0x45b",
+      "op": "mov",
+      "args": [
+        "DWORD PTR [r14+0x6410]",
+        "0x1000"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x50f",
+      "op": "lea",
+      "args": [
+        "rax",
+        "[r13+0x1000]"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x516",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x8]",
+        "rax"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x58e",
+      "op": "mov",
+      "args": [
+        "eax",
+        "DWORD PTR [r14+0x6410]"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x595",
+      "op": "lea",
+      "args": [
+        "r15d",
+        "[rax-0xa]"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x599",
+      "op": "mov",
+      "args": [
+        "DWORD PTR [r14+0x6410]",
+        "r15d"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x5a0",
+      "op": "cmp",
+      "args": [
+        "eax",
+        "0x9"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x5a3",
+      "op": "jg",
+      "args": [
+        "5ba <generic_kprobe_process_filter+0x5ba>"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x5ba",
+      "op": "mov",
+      "args": [
+        "rax",
+        "r13"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x5bd",
+      "op": "add",
+      "args": [
+        "rax",
+        "0xff6"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x5c3",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x8]",
+        "rax"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x5fa",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x50]",
+        "r13"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x61a",
+      "op": "mov",
+      "args": [
+        "rax",
+        "QWORD PTR [rsp+0x8]"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x61f",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x70]",
+        "rax"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x624",
+      "op": "mov",
+      "args": [
+        "eax",
+        "DWORD PTR [r14+0x6410]"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x62b",
+      "op": "mov",
+      "args": [
+        "DWORD PTR [rsp+0x78]",
+        "eax"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x9cf",
+      "op": "sub",
+      "args": [
+        "edi",
+        "esi"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x9d1",
+      "op": "mov",
+      "args": [
+        "DWORD PTR [rsp+0x78]",
+        "edi"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x9d5",
+      "op": "sub",
+      "args": [
+        "rbp",
+        "rsi"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x9d8",
+      "op": "jb",
+      "args": [
+        "b22 <generic_kprobe_process_filter+0xb22>"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x9de",
+      "op": "cmp",
+      "args": [
+        "rbp",
+        "0xfff"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x9e5",
+      "op": "ja",
+      "args": [
+        "b22 <generic_kprobe_process_filter+0xb22>"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0xa3d",
+      "op": "add",
+      "args": [
+        "r15",
+        "rbp"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0xa40",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rsp+0x70]",
+        "r15"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x2b3c",
+      "op": "sub",
+      "args": [
+        "eax",
+        "r9d"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x2b3f",
+      "op": "mov",
+      "args": [
+        "DWORD PTR [rbx+0x38]",
+        "eax"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x2b47",
+      "op": "sub",
+      "args": [
+        "r8",
+        "r9"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x2b4a",
+      "op": "jb",
+      "args": [
+        "2bde <cwd_read_v61+0x2b6>"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x2b50",
+      "op": "cmp",
+      "args": [
+        "r8",
+        "0xfff"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x2b57",
+      "op": "ja",
+      "args": [
+        "2bde <cwd_read_v61+0x2b6>"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x2b6a",
+      "op": "lea",
+      "args": [
+        "r12",
+        "[rdi+r8*1]"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    },
+    {
+      "pc": "0x2bb9",
+      "op": "mov",
+      "args": [
+        "QWORD PTR [rbx+0x30]",
+        "r12"
+      ],
+      "helper": null,
+      "target": null,
+      "source_pointer": null,
+      "symbol_offset": 0
+    }
+  ],
+  "initialization_paths": [
+    {
+      "path": "unchanged",
+      "count": 4096,
+      "pointer_offset": 4096
+    },
+    {
+      "path": "ten-byte suffix",
+      "count": 4086,
+      "pointer_offset": 4086
+    }
+  ],
+  "initialization_meet": {
+    "independent_count_constant": null,
+    "independent_pointer_offset": null,
+    "common_relation": "position = base + zext32(count)",
+    "common_interval": [
+      0,
+      4096
+    ]
+  },
+  "split_publication": [
+    {
+      "point": "before count store",
+      "position": "base + C",
+      "count": "C",
+      "residual": "0"
+    },
+    {
+      "point": "after P0x9d1 / P0x2b3f",
+      "position": "base + C",
+      "count": "C - A",
+      "residual": "A"
+    },
+    {
+      "point": "after P0xa40 / P0x2bb9",
+      "position": "base + C - A",
+      "count": "C - A",
+      "residual": "0"
+    }
+  ],
+  "guard_obligation": {
+    "premise": "0 <= C <= 4096; A=min(length,C)+int(length<C)",
+    "implication": "0 <= A <= C; 0 <= C-A <= 4095",
+    "exceptional_case": "C=0,length=0 gives C-A=0",
+    "branch_result": "neither borrow nor above-4095 guard is taken"
+  },
+  "equality_only_unit_input": {
+    "reachable_source_input": "not established",
+    "entry_count": 4097,
+    "entry_position_offset": 4097,
+    "length": 0,
+    "amount": 1,
+    "count_after_store": 4096,
+    "candidate_position_offset": 4096,
+    "upper_guard_taken": true,
+    "published_position_offset": 4097,
+    "exit_relation_holds": false
+  },
+  "required_state": {
+    "stable_relation": "position-base-zext32(count)=0 with count interval",
+    "pending_witness": "position-base-zext32(count)=A between count and position stores",
+    "join": "intersection of relations from every predecessor",
+    "invalidation": "any unaccounted overlapping write",
+    "callback": "project caller cells and pending witness; remove callback-local cells"
+  },
+  "scope": "Instruction and abstract-domain evidence; no whole-program relational proof or endpoint rewrite."
+}

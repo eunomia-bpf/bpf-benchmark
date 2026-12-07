@@ -1,0 +1,29 @@
+{
+  "source_line": 16059,
+  "preceding_native_comments": [
+    [
+      16015,
+      "\t/* 0xde5: mov    rax,QWORD PTR [rsp+0xb0] */"
+    ],
+    [
+      16038,
+      "\t/* 0xded: mov    DWORD PTR [rax],0xffffffff */"
+    ],
+    [
+      16048,
+      "\t/* 0xdf3: mov    r15,QWORD PTR [rsp+0xa8] */"
+    ]
+  ],
+  "source_excerpt": [
+    "\t\t}",
+    "\t\tX86_SIM_L_SAVED_NARROW_INTO(__x86_fixed_value, __x86_fixed_saved, X86_OP_MOV_LOAD, X86_WIDTH_64);",
+    "\t\tif (__x86_fixed_saved.tag != X86_SIM_TAG_SCALAR)",
+    "\t\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_R15, __x86_fixed_saved.pointer, __x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_fixed_saved.tag);",
+    "\t\telse",
+    "\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_R15, __x86_fixed_value, X86_WIDTH_64);"
+  ],
+  "render_stage": "render_program output before trusted_specializer shaping",
+  "btf_stage": "trusted_x86.bpf.c after trusted_specializer shaping",
+  "native_instruction_matching_btf": "0xdc9: movzx ecx,BYTE PTR [rbx+rax*1]",
+  "match_basis": "unique native byte load using RBX and writing ECX; BTF shows byte load from RBX and WRITE_REG_WIDTH(RCX,...,32)"
+}

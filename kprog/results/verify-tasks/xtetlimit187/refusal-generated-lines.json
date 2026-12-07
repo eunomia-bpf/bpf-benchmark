@@ -1,0 +1,9 @@
+{
+  "16053": "\t  if (X86_SIM_L_REG_TAG(X86_RBX) == X86_SIM_TAG_SCALAR) {",
+  "16055": "\t    __u64 __address = (__u64)(long)__base + (__u64)__offset;",
+  "16054": "\t    __u64 __recovered = 0;",
+  "16056": "\t    bpf_probe_read_kernel(&__recovered, 1U, (const void *)__address);",
+  "16057": "\t    __word = (__u32)__recovered;",
+  "16059": "\t    __word = X86_SIM_L_NATIVE_DATA_LOAD(__base, __offset, X86_WIDTH_8);",
+  "16063": "\t  X86_SIM_L_WRITE_REG_WIDTH(X86_RCX, __word, X86_WIDTH_32);"
+}
