@@ -1,0 +1,160 @@
+{
+  "request": "post-0s9h2j",
+  "baseline_commit": "e29f6e9d57",
+  "candidate_commit": "b6e8daf711",
+  "capture_visits": 771010,
+  "top_three_cyclic_entries": [
+    {
+      "B": 31409,
+      "file": "/var/tmp/kprog-tmp/xframe197/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8ed000523887962d30af0a8837709553dcc69c764f2310caa300883d1d2b4340-acffgt0u/generated/trusted_x86.bpf.c",
+      "text": "\tbpf_for(__x86_copy_position_13eb, 0, __x86_copy_count_13eb >> 3) {",
+      "line": 6664,
+      "section": "kprobe/trusted",
+      "reconstructed_line": 6664,
+      "P": "0x13f6",
+      "instruction": {
+        "opcode": "0x54",
+        "dst": 1,
+        "src": 0,
+        "offset": 0,
+        "immediate": 1
+      },
+      "visits": 218,
+      "backedges": [
+        31560,
+        31585
+      ],
+      "differing": {
+        "R1": {
+          "0": 156,
+          "1": 62
+        }
+      },
+      "observed": {
+        "R1": {
+          "0": 156,
+          "1": 62
+        }
+      },
+      "samples": [
+        "R1=0 refs=638893",
+        "R1=1 refs=638893",
+        "R1=0 refs=639839",
+        "R1=1 refs=639839",
+        "R1=0 refs=640790",
+        "R1=1 refs=640790",
+        "R1=0 refs=641736",
+        "R1=1 refs=641736"
+      ],
+      "cyclic_backedges": [
+        31560,
+        31585
+      ],
+      "mapping_basis": "iterator header introduced at x86_l_13f6; BTF cites preceding P0x13f4",
+      "state_coverage": "Register/stack observations printed at the head; no complete frame snapshot at each visit."
+    },
+    {
+      "B": 30386,
+      "file": "/var/tmp/kprog-worktrees/kprog-xframe197/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"%0 = *(u64 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+      "line": 59,
+      "section": "kprobe/trusted",
+      "instruction": {
+        "opcode": "0x79",
+        "dst": 4,
+        "src": 10,
+        "offset": -304,
+        "immediate": 0
+      },
+      "visits": 16,
+      "backedges": [
+        30707,
+        30709
+      ],
+      "differing": {},
+      "observed": {
+        "R4": {
+          "6": 16
+        },
+        "R10": {
+          "fp0": 16
+        },
+        "fp-304": {
+          "6": 16
+        }
+      },
+      "samples": [
+        "R4=6 R10=fp0 fp-304=6"
+      ],
+      "cyclic_backedges": [
+        30707,
+        30709
+      ],
+      "P": "0x130b",
+      "mapping_basis": "load arm joins at B30390, corresponding native QWORD load",
+      "state_coverage": "Register/stack observations printed at the head; no complete frame snapshot at each visit."
+    },
+    {
+      "B": 30329,
+      "file": "/var/tmp/kprog-tmp/xframe197/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8ed000523887962d30af0a8837709553dcc69c764f2310caa300883d1d2b4340-acffgt0u/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_R9, X86_WIDTH_64, X86_MEM_AUX(X86_RCX, 0), 0ULL);",
+      "line": 6453,
+      "section": "kprobe/trusted",
+      "reconstructed_line": 6453,
+      "P": "/* 0x130f: mov    QWORD PTR [rdi+rcx*1],r9 */",
+      "instruction": {
+        "opcode": "0x79",
+        "dst": 2,
+        "src": 10,
+        "offset": -440,
+        "immediate": 0
+      },
+      "visits": 16,
+      "backedges": [
+        30695,
+        30699
+      ],
+      "differing": {},
+      "observed": {
+        "R2": {
+          "map_value(map=string_maps_hea,ks=4,vs=16384,off=1)": 16
+        },
+        "R10": {
+          "fp0": 16
+        },
+        "fp-440": {
+          "map_value(map=string_maps_hea,ks=4,vs=16384,off=1)": 16
+        }
+      },
+      "samples": [
+        "R2=map_value(map=string_maps_hea,ks=4,vs=16384,off=1) R10=fp0 fp-440=map_value(map=string_maps_hea,ks=4,vs=16384,off=1)"
+      ],
+      "cyclic_backedges": [
+        30695,
+        30699
+      ],
+      "state_coverage": "Register/stack observations printed at the head; no complete frame snapshot at each visit."
+    }
+  ],
+  "acyclic_high_frequency_entries": [
+    {
+      "B": 31827,
+      "P": "0x1490",
+      "visits": 251
+    },
+    {
+      "B": 31801,
+      "P": "/* 0x1422: test   r15b,0x1 */",
+      "visits": 250
+    },
+    {
+      "B": 31360,
+      "P": "/* 0x13b1: mov    esi,r13d */",
+      "visits": 62
+    }
+  ],
+  "measured_cause": "B31409 carries the bpf_for range-comparison boolean R1=0/1 at 218 visits. Direct numeric iterator positions use the same standard iterator contract and the existing proved native count mask.",
+  "change": "For proved count masks use bpf_for_each(num) and load its exact position; preserve native memory operations, latch, flags, and offset envelope. Unproved count masks keep bpf_for.",
+  "scope": "One generation of post-0s9h2j; no retained acceptance regenerated or reloaded.",
+  "stack_observation_limit": "No differing stack slot is present in the printed observations at the three cyclic entries; unprinted slots are unknown."
+}
