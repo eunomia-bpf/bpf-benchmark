@@ -1,0 +1,49 @@
+{
+  "task": "formal272",
+  "prior_check": {
+    "stage": "check",
+    "pid": 1698148,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "694457be3dc665876301647a3b6078451f89fd67",
+    "started": "2026-12-07T15:19:45.776055+00:00",
+    "exit_code": 2,
+    "finished": "2026-12-07T15:29:01.543375+00:00"
+  },
+  "first_failure": {
+    "file": "kprog/formal/KProgFormal/ClightRefinement/X86ShiftLeftSite.lean",
+    "line": 42,
+    "column": 4,
+    "log_line": 6911,
+    "message": "error: KProgFormal/ClightRefinement/X86ShiftLeftSite.lean:42:4: unsolved goals"
+  },
+  "failed_module": "KProgFormal.ClightRefinement.X86ShiftLeftSite",
+  "all_error_locations": [
+    "error: KProgFormal/ClightRefinement/X86ShiftLeftSite.lean:42:4: unsolved goals",
+    "error: KProgFormal/ClightRefinement/X86ShiftLeftSite.lean:55:6: Tactic `rfl` failed: The left-hand side",
+    "error: KProgFormal/ClightRefinement/X86ShiftLeftSite.lean:59:4: unsolved goals",
+    "error: KProgFormal/ClightRefinement/X86ShiftLeftSite.lean:60:4: unsolved goals",
+    "error: KProgFormal/ClightRefinement/X86ShiftLeftSite.lean:35:64: unsolved goals"
+  ],
+  "correction": {
+    "old_statement": "s_x86_sim_inline_arm_ALU_REG_61",
+    "arithmetic_statement": "s_x86_sim_inline_arm_ALU_REG_64",
+    "generated_file": "kprog/formal/KProgFormal/Clight/X86ProgramProfileParts/Part018.lean",
+    "generated_line": 12938,
+    "call_temporary": "_t'42",
+    "references_changed": 3,
+    "theorem_names": [
+      "signature",
+      "call_and_resume",
+      "internal",
+      "returns",
+      "temps"
+    ],
+    "theorem_names_preserved": true
+  },
+  "production_lines_changed": 0,
+  "new_bytecode_generations": 0,
+  "new_stock_checker_loads": 0
+}

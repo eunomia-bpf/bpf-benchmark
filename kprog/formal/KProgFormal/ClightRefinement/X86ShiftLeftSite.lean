@@ -2,7 +2,7 @@ import KProgFormal.ClightRefinement.X86ShiftLeftAlu
 
 namespace KProgFormal.ClightRefinement.X86ShiftLeftSite
 
-noncomputable def statement : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_61
+noncomputable def statement : CC.Stmt := X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_64
 
 noncomputable def afterTemps (le : CC.TempEnv) (value : CC.Val) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'42 value).set X86_program_profile_bpf.___x86_l_result value
@@ -39,14 +39,14 @@ theorem call_and_resume (ge : CC.CGenv) (aluBlock : CC.Block)
   refine ⟨?callK, ?beforeCall, ?afterCall⟩
   case beforeCall =>
     apply internalRun_of_steps
-    · simp +decide [InternalPath, InternalState, statement, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_61,
+    · simp +decide [InternalPath, InternalState, statement, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_64,
       CC.typeof, CC.tulong, CC.tuint, CC.tuchar, CC.cc_default, CC.doStep, CC.doEvalExpr,
       CC.doEvalExprlist, CC.lvalOfVar, CC.doDerefLoc, CC.accessMode, CC.Cop.classifyFun,
       CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.Genv.findFunct,
       CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext, CC.Integers.Ptrofs.zero, CC.Integers.MI.zero,
       unshadowed, left, right, operation, width, width_arg, symbol, callee, X86ShiftLeft.argument,
       CC.E0]
-    · simp +decide [steps, statement, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_61, CC.typeof, CC.tulong,
+    · simp +decide [steps, statement, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_64, CC.typeof, CC.tulong,
       CC.tuint, CC.tuchar, CC.cc_default, CC.doStep, CC.doEvalExpr, CC.doEvalExprlist, CC.lvalOfVar,
       CC.doDerefLoc, CC.accessMode, CC.Cop.classifyFun, CC.Cop.semCast, CC.Cop.classifyCast,
       CC.Cop.castIntInt, CC.Genv.findFunct, CC.Integers.Int.zero_ext, CC.Integers.MI.zero_ext,
