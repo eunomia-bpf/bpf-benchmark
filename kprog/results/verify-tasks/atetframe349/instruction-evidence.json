@@ -1,0 +1,91 @@
+{
+  "request": "post-BZEDvA",
+  "production_commit": "bf1bb7de70371314df66b6c52eb3010c0ae9d074",
+  "source_commit": "bf1bb7de70371314df66b6c52eb3010c0ae9d074",
+  "status": "refused",
+  "processed": 16777217,
+  "first_refusal": {
+    "B": 68513,
+    "opcode": 21,
+    "registers": 2,
+    "offset": 1,
+    "immediate": 0,
+    "source": {
+      "B": 68057,
+      "file": "/var/tmp/kprog-tmp/atetframe347/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-61d76ace20eb6c5ba2fd0e0a509e6c37058a2eb7451ba7d4d9ffa0ed70d84011-uosc_xn0/generated/trusted_arm64.bpf.c",
+      "source": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X30, ARM64_X25, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 16ULL);",
+      "line": 19213,
+      "column": 2
+    },
+    "P": "0x1974"
+  },
+  "jumps": null,
+  "jump_log_lines": [],
+  "predecessor": {
+    "request": "post-BZEDvA",
+    "production_commit": "f48d41c66138d41a9b0cce3381d911d6aa47b288",
+    "source_commit": "38d9aa56e153c2cefb166d5474210499176a434e",
+    "status": "refused",
+    "processed": 4584887,
+    "first_refusal": {
+      "B": 94770,
+      "opcode": 165,
+      "registers": 8,
+      "offset": 1,
+      "immediate": 100,
+      "source": {
+        "B": 94770,
+        "file": "/var/tmp/kprog-tmp/atetframe340/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-ab923147066bc826a09e4744d073bf07a726fedd503832b82e97cbec2fee185a-ig5hzgqw/generated/trusted_arm64.bpf.c",
+        "source": "        int __a64_byte_compare_end = __a64_byte_compare_bound < 100ULL ? (int)__a64_byte_compare_bound : 100;",
+        "line": 20640,
+        "column": 38
+      },
+      "P": "0x1b70",
+      "mapping_evidence": "Regenerated same recognized byte-comparison site in atetframe347 source: endpoint bound line 20639 is enclosed by arm64_l_1b70; the first candidate endpoint expression was line 20640."
+    },
+    "jumps": 65537,
+    "jump_log_lines": [
+      "The sequence of 65537 jumps is too complex."
+    ],
+    "predecessor": {
+      "source_commit": "f18d24b0deefe09106ac2662c5b4f3f30a7049f8",
+      "B": 94715,
+      "P": "0x1b64",
+      "processed": 3700962
+    },
+    "direct_frame": 472,
+    "rounded_call_chain": 480,
+    "log": "/workspaces/kprog-raw/atetframe347/results/atetframe344-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz",
+    "index": {
+      "B_digest": "d4d5ff48dbefbedcf3e010ba00af454a7990e38d2e8e814be80a0cb72ad2e05d",
+      "added": true,
+      "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{\"addr4lpm_maps\":{\"key_size\":8,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"addr6lpm_maps\":{\"key_size\":20,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"argfilter_maps\":{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_0\":{\"key_size\":25,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_1\":{\"key_size\":49,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_10\":{\"key_size\":4098,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_2\":{\"key_size\":73,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_3\":{\"key_size\":97,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_4\":{\"key_size\":121,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_5\":{\"key_size\":145,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_6\":{\"key_size\":258,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_7\":{\"key_size\":514,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_8\":{\"key_size\":1026,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_9\":{\"key_size\":2050,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_postfix_maps\":{\"key_size\":132,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"string_prefix_maps\":{\"key_size\":260,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1}},\"maps\":[{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr4lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr6lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"argfilter_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"filter_map\",\"value_offset\":null,\"value_size\":4096},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"heap_ro_zero\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":13,\"name\":\"kprobe_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"process_call_heap\",\"value_offset\":null,\"value_size\":25632},{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"retprobe_map\",\"value_offset\":null,\"value_size\":24},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_0\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_1\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_10\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_2\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_3\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_4\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_5\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_6\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_7\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_8\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_9\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_maps_heap\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_postfix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_postfix_maps_heap\",\"value_offset\":null,\"value_size\":132},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_prefix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_prefix_maps_heap\",\"value_offset\":null,\"value_size\":260},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"substring_map\",\"value_offset\":null,\"value_size\":100}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+      "context_digest": "4ff3805a406cdcedd1ab7a31881586c829a04ae2055325f49612f9fb433e6a4a",
+      "key": "7f88b262bbc2c8c91bf7328b2341be58f415aeb73c33abd3033bef476a6e39a6",
+      "log": "/workspaces/kprog-raw/atetframe347/results/atetframe344-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz",
+      "object": "/workspaces/kprog-raw/atetframe344/trusted_arm64.bpf.o",
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+      "task": "atetframe347",
+      "time": "2026-12-07T16:11:00.114169+00:00",
+      "verdict": "refused"
+    },
+    "checker_processed_line": "processed 4584887 insns (limit 16777216) max_states_per_insn 65 total_states 309530 peak_states 347198 mark_read 0"
+  },
+  "direct_frame": 488,
+  "rounded_call_chain": 512,
+  "log": "/workspaces/kprog-raw/atetframe347/results/atetframe347-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz",
+  "index": {
+    "B_digest": "fadb341eb1f3d2a31bde135c67de14245ea3f5322e633495d3aee0cda26b0cf6",
+    "added": true,
+    "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{\"addr4lpm_maps\":{\"key_size\":8,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"addr6lpm_maps\":{\"key_size\":20,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"argfilter_maps\":{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_0\":{\"key_size\":25,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_1\":{\"key_size\":49,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_10\":{\"key_size\":4098,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_2\":{\"key_size\":73,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_3\":{\"key_size\":97,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_4\":{\"key_size\":121,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_5\":{\"key_size\":145,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_6\":{\"key_size\":258,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_7\":{\"key_size\":514,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_8\":{\"key_size\":1026,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_maps_9\":{\"key_size\":2050,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1},\"string_postfix_maps\":{\"key_size\":132,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"string_prefix_maps\":{\"key_size\":260,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1}},\"maps\":[{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr4lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"addr6lpm_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"argfilter_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"filter_map\",\"value_offset\":null,\"value_size\":4096},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"heap_ro_zero\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":13,\"name\":\"kprobe_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"process_call_heap\",\"value_offset\":null,\"value_size\":25632},{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"retprobe_map\",\"value_offset\":null,\"value_size\":24},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_0\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_1\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_10\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_2\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_3\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_4\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_5\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_6\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_7\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_8\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_maps_9\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_maps_heap\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_postfix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_postfix_maps_heap\",\"value_offset\":null,\"value_size\":132},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_prefix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_prefix_maps_heap\",\"value_offset\":null,\"value_size\":260},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"substring_map\",\"value_offset\":null,\"value_size\":100}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}",
+    "context_digest": "4ff3805a406cdcedd1ab7a31881586c829a04ae2055325f49612f9fb433e6a4a",
+    "key": "31e02b9f204ceec8cc3d8b9c87a270a403036f8bd439055e271089942eb5bfa0",
+    "log": "/workspaces/kprog-raw/atetframe347/results/atetframe347-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz",
+    "object": "/workspaces/kprog-raw/atetframe347/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/trusted_arm64.bpf.o",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+    "task": "atetframe347",
+    "time": "2026-12-07T16:26:38.135500+00:00",
+    "verdict": "refused"
+  },
+  "checker_processed_line": "processed 16777217 insns (limit 16777216) max_states_per_insn 22 total_states 1331189 peak_states 1349802 mark_read 0"
+}
