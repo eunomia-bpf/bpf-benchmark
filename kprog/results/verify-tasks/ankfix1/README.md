@@ -9,3 +9,4 @@ Extend the arm64 bounded byte-copy helper path (`kprog/verifier_shaping.py`, non
 | `arm64_qemu_corpus_19700101_000002_713901-post-HV0meE` | `tracepoint__cgroup__cgroup_attach_task` | target | **accepted** | `240` | `24,676` | `/workspaces/kprog-raw/ankfix1-hv/verdicts-20261207T154658Z` |
 | `arm64_qemu_corpus_19700101_000002_713901-post-5FEYzJ` | tracee control | control | `retained-index` (byte-identical) | `200` | — | `/workspaces/kprog-raw/ankfix1/verdicts-20261207T151505Z` |
 | `arm64_qemu_corpus_19700101_000003_297251-post-L40QZp` | cilium control | control | `retained-index` (byte-identical) | `272` | — | `/workspaces/kprog-raw/ankfix1-ctrl` |
+| `arm64_qemu_corpus_19700101_000002_713901-post-NKrkzP` | `trace_security_file_open` | target | **accepted** | `400` | `6,409,720` | `/workspaces/kprog-raw/ankfix1/verdicts-20261207T161902Z` (`spark1` KVM) |
