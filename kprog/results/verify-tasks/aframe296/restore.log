@@ -1,0 +1,303 @@
+Applied patch to 'kprog/docs/freeze-open.tsv' with conflicts.
+U kprog/docs/freeze-open.tsv
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/aframe296/restore.py", line 11, in <module>
+    run(['git','apply','--index','--3way',str(patch)])
+  File "/workspaces/kprog-raw/aframe296/restore.py", line 6, in run
+    return subprocess.run(args,cwd=w,stdin=subprocess.DEVNULL,check=True,**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'apply', '--index', '--3way', '/workspaces/kprog-raw/aframe296/restore.patch']' returned non-zero exit status 1.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+Applied patch to 'kprog/verifier_shaping.py' cleanly.
+ kprog/docs/freeze-open.tsv |  1 +
+ kprog/verifier_shaping.py  | 80 +++++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 80 insertions(+), 1 deletion(-)
+[detached HEAD aa9a44d4a4] Preserve typed register pairs across arm64 copy lowering
+ Date: Sun Dec 6 23:03:29 2026 +0000
+ 2 files changed, 80 insertions(+), 1 deletion(-)
+Applied patch to 'kprog/verifier_shaping.py' cleanly.
+ kprog/verifier_shaping.py | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+[detached HEAD 0419e4ceeb] Materialize arm64 register pairs before reconstruction
+ Date: Sun Dec 6 23:13:25 2026 +0000
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+Applied patch to 'kprog/arm64/arm64_sim_local_bpf.h' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+Applied patch to 'kprog/verifier_shaping.py' cleanly.
+ kprog/arm64/arm64_sim_local_bpf.h |  3 ++-
+ kprog/docs/freeze-open.tsv        |  1 +
+ kprog/verifier_shaping.py         | 19 +++++++++++++++++++
+ 3 files changed, 22 insertions(+), 1 deletion(-)
+[detached HEAD fef0ed7ad5] Avoid expanding inert SP release bodies in direct arm64 instructions
+ Date: Sun Dec 6 23:26:49 2026 +0000
+ 3 files changed, 22 insertions(+), 1 deletion(-)
+Applied patch to 'kprog/arm64/arm64_sim_local_bpf.h' cleanly.
+Applied patch to 'kprog/verifier_shaping.py' cleanly.
+ kprog/arm64/arm64_sim_local_bpf.h | 30 ++++++++++++++++++++++++++++--
+ kprog/verifier_shaping.py         |  8 ++++++++
+ 2 files changed, 36 insertions(+), 2 deletions(-)
+[detached HEAD 9d55c1e647] Specialize direct arm64 register writes with no SP operands
+ Date: Sun Dec 6 23:29:52 2026 +0000
+ 2 files changed, 36 insertions(+), 2 deletions(-)
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/docs/freeze-open.tsv | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[detached HEAD d252d943b5] Point arm64 frontend evidence at its retained phase records
+ Date: Sun Dec 6 23:31:23 2026 +0000
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Applied patch to 'kprog/verifier_shaping.py' cleanly.
+ kprog/verifier_shaping.py | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+[detached HEAD 844813c212] Specialize SP-based direct accesses without native writeback
+ Date: Sun Dec 6 23:33:50 2026 +0000
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+Applied patch to 'kprog/arm64/trusted_specializer.py' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/arm64/trusted_specializer.py | 5 ++++-
+ kprog/docs/freeze-open.tsv         | 1 +
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+[detached HEAD 925a5679f4] Emit arm64 frontend IR without optimized-codegen expansion
+ Date: Sun Dec 6 23:34:31 2026 +0000
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+Applied patch to 'kprog/arm64/arm64_sim_local_bpf.h' cleanly.
+Falling back to direct application...
+Falling back to direct application...
+Applied patch to 'kprog/arm64/trusted_specializer.py' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/arm64/arm64_sim_local_bpf.h    |  134 ++--
+ kprog/arm64/optimizer_region.cpp     | 1187 ++++++++++++++++++++++++++++++++++
+ kprog/arm64/test_optimizer_region.py | 1068 ++++++++++++++++++++++++++++++
+ kprog/arm64/trusted_specializer.py   |  107 ++-
+ kprog/docs/freeze-open.tsv           |    4 +
+ 5 files changed, 2443 insertions(+), 57 deletions(-)
+[detached HEAD a658348b9b] Integrate typed arm64 region storage sequence
+ Date: Sun Dec 6 23:59:07 2026 +0000
+ 5 files changed, 2443 insertions(+), 57 deletions(-)
+ create mode 100644 kprog/arm64/optimizer_region.cpp
+ create mode 100644 kprog/arm64/test_optimizer_region.py
+Applied patch to 'kprog/arm64/optimizer_region.cpp' cleanly.
+Falling back to direct application...
+Applied patch to 'kprog/arm64/test_optimizer_region.py' cleanly.
+Applied patch to 'kprog/arm64/trusted_specializer.py' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/arm64/optimizer_region.cpp     | 1188 +--------------------------------
+ kprog/arm64/optimizer_region_impl.h  | 1189 ++++++++++++++++++++++++++++++++++
+ kprog/arm64/test_optimizer_region.py |    5 +
+ kprog/arm64/trusted_specializer.py   |    3 +-
+ kprog/docs/freeze-open.tsv           |    1 +
+ 5 files changed, 1198 insertions(+), 1188 deletions(-)
+[detached HEAD 490919bb7b] Preserve optional region layout and compiler source identity
+ Date: Mon Dec 7 00:01:39 2026 +0000
+ 5 files changed, 1198 insertions(+), 1188 deletions(-)
+ create mode 100644 kprog/arm64/optimizer_region_impl.h
+Applied patch to 'kprog/arm64/trusted_specializer.py' cleanly.
+ kprog/arm64/trusted_specializer.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[detached HEAD 736c0b16da] Match the two measured capture repacking stages
+ Date: Sun Dec 6 23:59:51 2026 +0000
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/docs/freeze-open.tsv | 5 +++++
+ 1 file changed, 5 insertions(+)
+[detached HEAD ef3dceea81] Record typed-region frame reduction evidence
+ Date: Mon Dec 7 00:01:39 2026 +0000
+ 1 file changed, 5 insertions(+)
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+ kprog/arm64/optimizer_region_impl.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+[detached HEAD 01291a50b9] Accept bounded optional region partition arguments
+ Date: Mon Dec 7 00:12:16 2026 +0000
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+Applied patch to 'kprog/arm64/test_optimizer_region.py' cleanly.
+ kprog/arm64/test_optimizer_region.py | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+[detached HEAD 248907a255] Compare unchanged optional regions by complete decoded IR
+ Date: Mon Dec 7 00:14:13 2026 +0000
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+Applied patch to 'kprog/arm64/arm64_sim_local_bpf.h' cleanly.
+ kprog/arm64/arm64_sim_local_bpf.h | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+[detached HEAD 5db7a6fe22] Retain arm64 writer implementation entry points during region lowering
+ Date: Mon Dec 7 00:14:44 2026 +0000
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+Applied patch to 'kprog/arm64/trusted_specializer.py' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/arm64/trusted_specializer.py | 4 +++-
+ kprog/docs/freeze-open.tsv         | 1 +
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+[detached HEAD 8a09d8158f] Preserve helper scratch lifetimes in arm64 frontend IR
+ Date: Mon Dec 7 00:33:13 2026 +0000
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+Applied patch to 'kprog/arm64/test_optimizer_region.py' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/arm64/optimizer_region_impl.h  | 171 +++++++++++++++++++++++++++++++++++
+ kprog/arm64/test_optimizer_region.py |  68 +++++++++++++-
+ kprog/docs/freeze-open.tsv           |   2 +
+ 3 files changed, 240 insertions(+), 1 deletion(-)
+[detached HEAD 402b18108c] Fold closed arm64 pointer tables before region selection
+ Date: Mon Dec 7 01:00:34 2026 +0000
+ 3 files changed, 240 insertions(+), 1 deletion(-)
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+Applied patch to 'kprog/arm64/test_optimizer_region.py' cleanly.
+Applied patch to 'kprog/arm64/trusted_specializer.py' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/arm64/optimizer_region_impl.h  | 30 ++++++++++++++++++++
+ kprog/arm64/test_optimizer_region.py | 55 +++++++++++++++++++++++++++++++++++-
+ kprog/arm64/trusted_specializer.py   | 10 +++++++
+ kprog/docs/freeze-open.tsv           |  3 ++
+ 4 files changed, 97 insertions(+), 1 deletion(-)
+[detached HEAD 32747cbfca] Group arm64 frame storage after the measured handler partition
+ Date: Mon Dec 7 01:26:48 2026 +0000
+ 4 files changed, 97 insertions(+), 1 deletion(-)
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+Applied patch to 'kprog/arm64/test_optimizer_region.py' cleanly.
+Applied patch to 'kprog/arm64/trusted_specializer.py' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/arm64/optimizer_region_impl.h  | 178 +++++++++++++++++++++++++++++++++++
+ kprog/arm64/test_optimizer_region.py | 115 +++++++++++++++++++++-
+ kprog/arm64/trusted_specializer.py   |   1 +
+ kprog/docs/freeze-open.tsv           |   3 +
+ 4 files changed, 296 insertions(+), 1 deletion(-)
+[detached HEAD ce92551344] Localize closed arm64 stack object lifetimes before checking
+ Date: Mon Dec 7 01:55:02 2026 +0000
+ 4 files changed, 296 insertions(+), 1 deletion(-)
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+Applied patch to 'kprog/arm64/test_optimizer_region.py' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/arm64/optimizer_region_impl.h  | 208 ++++++++++++++++++++++++-----------
+ kprog/arm64/test_optimizer_region.py | 150 ++++++++++++++++++++++++-
+ kprog/docs/freeze-open.tsv           |   3 +
+ 3 files changed, 296 insertions(+), 65 deletions(-)
+[detached HEAD 4c4b6fabe4] Bound closed arm64 object lifetimes across pointer joins and local captures
+ Date: Mon Dec 7 02:27:31 2026 +0000
+ 3 files changed, 296 insertions(+), 65 deletions(-)
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+Applied patch to 'kprog/arm64/test_optimizer_region.py' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/arm64/optimizer_region_impl.h  | 15 +++++++++++++
+ kprog/arm64/test_optimizer_region.py | 43 ++++++++++++++++++++++++++++++++++--
+ kprog/docs/freeze-open.tsv           |  2 ++
+ 3 files changed, 58 insertions(+), 2 deletions(-)
+[detached HEAD 65f0044363] Bound closed local helper argument lifetimes in arm64 IR
+ Date: Mon Dec 7 02:55:13 2026 +0000
+ 3 files changed, 58 insertions(+), 2 deletions(-)
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+Applied patch to 'kprog/arm64/test_optimizer_region.py' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/arm64/optimizer_region_impl.h  | 18 ++++++++++++++--
+ kprog/arm64/test_optimizer_region.py | 41 +++++++++++++++++++++++++++++++++++-
+ kprog/docs/freeze-open.tsv           |  2 ++
+ 3 files changed, 58 insertions(+), 3 deletions(-)
+[detached HEAD 50b6059966] Prioritize overlapping arm64 object lifetimes for stack coloring
+ Date: Mon Dec 7 03:19:02 2026 +0000
+ 3 files changed, 58 insertions(+), 3 deletions(-)
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+Applied patch to 'kprog/arm64/test_optimizer_region.py' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/arm64/optimizer_region_impl.h  | 82 ++++++++++++++++++++++++++++++++++++
+ kprog/arm64/test_optimizer_region.py | 78 +++++++++++++++++++++++++++++++++-
+ kprog/docs/freeze-open.tsv           |  2 +
+ 3 files changed, 161 insertions(+), 1 deletion(-)
+[detached HEAD a531310f06] Sink closed arm64 capture stores before frame lifetime analysis
+ Date: Mon Dec 7 03:41:28 2026 +0000
+ 3 files changed, 161 insertions(+), 1 deletion(-)
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+Falling back to direct application...
+Applied patch to 'kprog/verifier_range_shaping.h' cleanly.
+ kprog/docs/freeze-open.tsv                         |  1 +
+ kprog/results/verify-tasks/aframe280/check_tags.py | 52 ++++++++++++++++++++++
+ kprog/verifier_range_shaping.h                     | 21 +++++----
+ 3 files changed, 65 insertions(+), 9 deletions(-)
+[detached HEAD b7624b54bf] Pack arm64 stack tag groups into 32-bit words
+ Date: Mon Dec 7 04:02:51 2026 +0000
+ 3 files changed, 65 insertions(+), 9 deletions(-)
+ create mode 100644 kprog/results/verify-tasks/aframe280/check_tags.py
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+Falling back to direct application...
+ kprog/arm64/optimizer_region_impl.h                | 42 ++++++++++++++-
+ kprog/docs/freeze-open.tsv                         |  1 +
+ .../aframe283/check_field_definitions.py           | 62 ++++++++++++++++++++++
+ 3 files changed, 103 insertions(+), 2 deletions(-)
+[detached HEAD 25a6218163] Bound capture lifetimes after complete field definitions
+ Date: Mon Dec 7 04:24:17 2026 +0000
+ 3 files changed, 103 insertions(+), 2 deletions(-)
+ create mode 100644 kprog/results/verify-tasks/aframe283/check_field_definitions.py
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+Applied patch to 'kprog/arm64/trusted_specializer.py' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+Falling back to direct application...
+Applied patch to 'kprog/verifier_range_shaping.h' cleanly.
+ kprog/arm64/optimizer_region_impl.h                | 234 +++++++++++++++++++++
+ kprog/arm64/trusted_specializer.py                 |   2 +
+ kprog/docs/freeze-open.tsv                         |   3 +
+ .../aframe285/check_joined_accesses.py             |  69 ++++++
+ kprog/verifier_range_shaping.h                     |  21 +-
+ 5 files changed, 317 insertions(+), 12 deletions(-)
+[detached HEAD 8686e70e51] Specialize joined capture accesses along their original edges
+ Date: Mon Dec 7 05:23:38 2026 +0000
+ 5 files changed, 317 insertions(+), 12 deletions(-)
+ create mode 100644 kprog/results/verify-tasks/aframe285/check_joined_accesses.py
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+Applied patch to 'kprog/arm64/trusted_specializer.py' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+Falling back to direct application...
+ kprog/arm64/optimizer_region_impl.h                | 113 ++++++++++++++++++++-
+ kprog/arm64/trusted_specializer.py                 |   4 +-
+ kprog/docs/freeze-open.tsv                         |   2 +
+ .../verify-tasks/aframe286/check_scalar_capture.py |  60 +++++++++++
+ 4 files changed, 175 insertions(+), 4 deletions(-)
+[detached HEAD f494e75998] Forward final arm64 capture fields through scalar helper arguments
+ Date: Mon Dec 7 05:46:22 2026 +0000
+ 4 files changed, 175 insertions(+), 4 deletions(-)
+ create mode 100644 kprog/results/verify-tasks/aframe286/check_scalar_capture.py
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+Applied patch to 'kprog/arm64/trusted_specializer.py' cleanly.
+ kprog/arm64/optimizer_region_impl.h | 1 -
+ kprog/arm64/trusted_specializer.py  | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+[detached HEAD fbf8aed7f1] Select scalar capture forwarding as a separate final lowering phase
+ Date: Mon Dec 7 05:47:12 2026 +0000
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+Falling back to direct application...
+Falling back to direct application...
+ kprog/arm64/optimizer_region_impl.h                | 77 +++++++++++++++++-----
+ .../aframe288/check_debug_prototype.py             | 35 ++++++++++
+ .../verify-tasks/aframe288/check_scalar_capture.py | 64 ++++++++++++++++++
+ 3 files changed, 160 insertions(+), 16 deletions(-)
+[detached HEAD 5044d03c11] Preserve outlined helper types and forward closed caller capture reads
+ Date: Mon Dec 7 06:25:41 2026 +0000
+ 3 files changed, 160 insertions(+), 16 deletions(-)
+ create mode 100644 kprog/results/verify-tasks/aframe288/check_debug_prototype.py
+ create mode 100644 kprog/results/verify-tasks/aframe288/check_scalar_capture.py
+Applied patch to 'kprog/results/verify-tasks/aframe288/check_debug_prototype.py' cleanly.
+ .../verify-tasks/aframe288/check_debug_prototype.py      | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+[detached HEAD a421178abc] Read fixture BTF records without importing a command-line comparison driver
+ Date: Mon Dec 7 06:26:16 2026 +0000
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+Falling back to direct application...
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/arm64/optimizer_region_impl.h         | 19 ++++++++++++
+ kprog/arm64/test_helper_debug_parameters.py | 47 +++++++++++++++++++++++++++++
+ kprog/docs/freeze-open.tsv                  |  2 ++
+ 3 files changed, 68 insertions(+)
+[detached HEAD 2e97de2cf8] Name outlined helper parameters in emitted BTF
+ Date: Mon Dec 7 07:15:52 2026 +0000
+ 3 files changed, 68 insertions(+)
+ create mode 100644 kprog/arm64/test_helper_debug_parameters.py
+Applied patch to 'kprog/arm64/optimizer_region_impl.h' cleanly.
+Applied patch to 'kprog/arm64/test_helper_debug_parameters.py' cleanly.
+Applied patch to 'kprog/docs/freeze-open.tsv' cleanly.
+ kprog/arm64/optimizer_region_impl.h         |  5 +++++
+ kprog/arm64/test_helper_debug_parameters.py | 10 +++++++++-
+ kprog/docs/freeze-open.tsv                  |  2 ++
+ 3 files changed, 16 insertions(+), 1 deletion(-)
+[detached HEAD d49ef1b2f8] Preserve outlined helper symbol names in BTF
+ Date: Mon Dec 7 07:43:10 2026 +0000
+ 3 files changed, 16 insertions(+), 1 deletion(-)

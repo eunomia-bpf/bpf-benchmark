@@ -1,0 +1,5 @@
+Preserve nonstack provenance for preindexed arm64 memory operations
+
+Design: kprog/docs/design.md pipeline step 2 uses ordinary eBPF operations with appropriate static type tracking for target register slots. Extend the existing must-nonstack access selection to immediate preindexed memory operands. A constant native base update preserves this provenance, while the ordinary instruction handler retains the original store, effective address, and writeback. Unknown, stack-coordinate and return-coordinate states retain their existing lowering.
+
+The B at 2f5cb4d2f9 was refused at B1977 after 1029 instructions, mapped through DWARF line 903 to native P+0x8c str xzr, [x8, #8]!. The native x8 must-nonstack fact was omitted solely because the operand ended in ]!. Twenty fixtures cover preindexed loads, stores and pairs, ordinary stores, unknown states and coordinate states; the preindexed-store fixture fails before this change.

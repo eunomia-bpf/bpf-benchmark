@@ -1,0 +1,8 @@
+#!/usr/bin/python3
+import os,sys,shutil,json,hashlib
+from pathlib import Path
+for arg in sys.argv[1:]:
+ if arg.endswith('.bc') and Path(arg).is_file():
+  dest=Path('/var/tmp/kprog-tmp/aframe296/generated-final.bc');shutil.copyfile(arg,dest)
+  Path('/workspaces/kprog-raw/aframe296/final-identity.json').write_text(json.dumps(dict(input=arg,copy=str(dest),bytes=dest.stat().st_size,sha256=hashlib.sha256(dest.read_bytes()).hexdigest()),indent=2)+'\n')
+os.execv('/usr/bin/llc-18',['/usr/bin/llc-18',*sys.argv[1:]])
