@@ -1,0 +1,51 @@
+{
+  "request": "post-0s9h2j",
+  "prior": [
+    {
+      "commit": "57f9e77e53",
+      "B": 31014,
+      "P": "0x13f9",
+      "processed": 65763
+    },
+    {
+      "commit": "8a09452554",
+      "B": 31203,
+      "P": "0x1449",
+      "processed": 6552401
+    }
+  ],
+  "current": {
+    "commit": "d3bceab95db8630ca84b76fe29e8aba517752c5d",
+    "status": "refused",
+    "B": 39097,
+    "P": "0x8b4",
+    "processed": 16777217,
+    "limit": 16777216,
+    "frames": [
+      0,
+      480
+    ],
+    "rounded_chain": 480,
+    "instruction_slots": 113910
+  },
+  "native_mapping": {
+    "operation": "mov ecx,DWORD PTR [rbx+0x4]",
+    "previous_call": "P0x8af -> P0x1191, return P0x8b4",
+    "source_line": 3381,
+    "bytecode_load": 39095,
+    "bytecode_zero_extension": [
+      39096,
+      39097
+    ]
+  },
+  "comparison": "different: btf rel .relkprobe/trusted sec .text sec kprobe/trusted",
+  "checker_loads": 1,
+  "claim_exit": 1,
+  "add_exit": 0,
+  "cause": "processing limit reached; current stop instruction alone does not identify repeated-state origin",
+  "diagnostic": {
+    "pid": 1565510,
+    "raw": "/workspaces/kprog-raw/xframe192/diagnostic",
+    "indexed_verdict_unchanged": true
+  }
+}

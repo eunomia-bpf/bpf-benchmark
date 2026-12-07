@@ -1,0 +1,178 @@
+[
+  {
+    "B": 39080,
+    "op": [
+      22,
+      6,
+      238,
+      0
+    ],
+    "source": {
+      "B": 39080,
+      "file": "/var/tmp/kprog-tmp/xframe191/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-23b0908a0615ea084488a6c266c1ad48c5afb6c1a136bb32ff24503279023dc1-mgkdknuv/generated/trusted_x86.bpf.c",
+      "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RCX, X86_RBX, X86_WIDTH_32, X86_WIDTH_32, 0, 0, X86_MEM_AUX(X86_REG_NONE, 0), x86_simm(4ULL))) {",
+      "line": 3380
+    },
+    "checker": "39080: (16) if w6 == 0x0 goto pc+238          ; R6=6"
+  },
+  {
+    "B": 39081,
+    "op": [
+      188,
+      145,
+      0,
+      0
+    ],
+    "source": {
+      "B": 39081,
+      "file": "/var/tmp/kprog-tmp/xframe191/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-23b0908a0615ea084488a6c266c1ad48c5afb6c1a136bb32ff24503279023dc1-mgkdknuv/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+      "line": 3381
+    },
+    "checker": "39081: (bc) w1 = w9                   ; R1=6 R9=6"
+  },
+  {
+    "B": 39082,
+    "op": [
+      84,
+      1,
+      0,
+      255
+    ],
+    "source": {
+      "B": 39081,
+      "file": "/var/tmp/kprog-tmp/xframe191/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-23b0908a0615ea084488a6c266c1ad48c5afb6c1a136bb32ff24503279023dc1-mgkdknuv/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+      "line": 3381
+    },
+    "checker": "39082: (54) w1 &= 255                 ; R1=6"
+  },
+  {
+    "B": 39083,
+    "op": [
+      191,
+      82,
+      0,
+      0
+    ],
+    "source": {
+      "B": 39081,
+      "file": "/var/tmp/kprog-tmp/xframe191/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-23b0908a0615ea084488a6c266c1ad48c5afb6c1a136bb32ff24503279023dc1-mgkdknuv/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+      "line": 3381
+    },
+    "checker": "39083: (bf) r2 = r5                   ; R2=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) R5=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))"
+  },
+  {
+    "B": 39084,
+    "op": [
+      86,
+      1,
+      5,
+      4
+    ],
+    "source": {
+      "B": 39081,
+      "file": "/var/tmp/kprog-tmp/xframe191/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-23b0908a0615ea084488a6c266c1ad48c5afb6c1a136bb32ff24503279023dc1-mgkdknuv/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+      "line": 3381
+    },
+    "checker": "39084: (56) if w1 != 0x4 goto pc+5    ; R1=6"
+  },
+  {
+    "B": 39090,
+    "op": [
+      86,
+      1,
+      2,
+      1
+    ],
+    "source": {
+      "B": 39081,
+      "file": "/var/tmp/kprog-tmp/xframe191/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-23b0908a0615ea084488a6c266c1ad48c5afb6c1a136bb32ff24503279023dc1-mgkdknuv/generated/trusted_x86.bpf.c",
+      "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RCX, X86_RBX, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 4ULL);",
+      "line": 3381
+    },
+    "checker": "39090: (56) if w1 != 0x1 goto pc+2    ; R1=6"
+  },
+  {
+    "B": 39093,
+    "op": [
+      191,
+      33,
+      0,
+      0
+    ],
+    "source": {
+      "B": 39093,
+      "file": "/var/tmp/kprog-worktrees/kprog-xframe191/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "    return kprog_x86_mem_load((const void *)((unsigned long)base +",
+      "line": 82
+    },
+    "checker": "39093: (bf) r1 = r2                   ; R1=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff)) R2=map_value(map=filter_map,ks=4,vs=4096,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))"
+  },
+  {
+    "B": 39094,
+    "op": [
+      7,
+      1,
+      0,
+      4
+    ],
+    "source": {
+      "B": 39093,
+      "file": "/var/tmp/kprog-worktrees/kprog-xframe191/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "    return kprog_x86_mem_load((const void *)((unsigned long)base +",
+      "line": 82
+    },
+    "checker": "39094: (07) r1 += 4                   ; R1=map_value(map=filter_map,ks=4,vs=4096,off=4,smin=smin32=0,smax=umax=smax32=umax32=1023,var_off=(0x0; 0x3ff))"
+  },
+  {
+    "B": 39095,
+    "op": [
+      97,
+      17,
+      0,
+      0
+    ],
+    "source": {
+      "B": 39095,
+      "file": "/var/tmp/kprog-worktrees/kprog-xframe191/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"%0 = *(u32 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+      "line": 50
+    },
+    "checker": "39095: (61) r1 = *(u32 *)(r1 +0)      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+  },
+  {
+    "B": 39096,
+    "op": [
+      103,
+      1,
+      0,
+      32
+    ],
+    "source": {
+      "B": 39096,
+      "file": "/var/tmp/kprog-worktrees/kprog-xframe191/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        return (__u32)value;",
+      "line": 51
+    },
+    "checker": "39096: (67) r1 <<= 32                 ; R1=scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))"
+  },
+  {
+    "B": 39097,
+    "op": [
+      119,
+      1,
+      0,
+      32
+    ],
+    "source": {
+      "B": 39096,
+      "file": "/var/tmp/kprog-worktrees/kprog-xframe191/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        return (__u32)value;",
+      "line": 51
+    },
+    "checker": "39097: (77) r1 >>= 32"
+  }
+]
