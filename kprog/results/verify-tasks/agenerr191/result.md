@@ -1,0 +1,12 @@
+Tracee post-xKDiTz: remaining-capacity candidate refusal and diagnostic handoff
+
+Production candidate 281fa1f8f487a4c6b657a365f06febad5b544228 remains refused. First refusal B41275 / P0x3bf4 (native LDR X8, [X8]), processed 16,777,217 instructions. Prior 4c801024f73d13bba858cb15d35c0c9f1cc07d65: B39424 / P0x37b4, processed 16,777,217. Candidate rounded call chain is 448 B (main section 424 B, helper 0 B). The agenerr190 executable comparison reported different B. The indexed ordinary verdict is retained; no repeated claim or ordinary load was made. Generation and verification source both remain 281fa1f8f4. No production change or task worktree was created before the diagnostic evidence is available.
+
+Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. Other applications retain their recorded counts; none generated or loaded.
+
+One permitted diagnostic is queued on spark1 through spark-relay/req/agenerr191-1.sh. Workspace transfer server PID 1976941; collector PID 1977149. Spark PID is written to spark-relay/res/agenerr191-1.out on dispatch. Expected finish: within about 10 minutes after relay dispatch. Predecessor server 1964887 and pipeline 1964888 have exited. Capture source is /home/yunwei37/kprog-verify/agenerr190/ws. Transfer address was read from hostname -I: 10.42.1.20.
+
+NEXT: Read /workspaces/kprog-raw/agenerr191/diagnostic.done or diagnostic.error and loop-head-evidence.json. Collector analyzes the single capture and stops transfer server 1976941. Count every iterator-next head record in the rotating capture and append the total to 1,244 / 1,230 / 1,202. Compare fp-352 (W22 remaining capacity) and fp-64 forms at the heaviest head with agenerr189/loop-head-evidence.json. Restore candidate 281fa1f8f4 into a fresh wt.sh task worktree and change the next measured value with native semantics and flags kept. Generate only post-xKDiTz; record frames, compare using bsame.py's printed first word, claim each changed B and load it once only when rounded chain <=512 B; land on a named gain or record the refusal. No ordinary reload or second diagnostic of 281fa1f8f4.
+
+Expected outputs: /workspaces/kprog-raw/agenerr191/agenerr191-diagnostic-result.tar.gz, diagnostic/full-state.log.gz, diagnostic/identity.json, histogram.json, loop-head-evidence.json, head-comparison.json, diagnostic.done. Scripts and raw logs remain in /workspaces/kprog-raw/agenerr191/.
+Blockers: diagnostic capture pending relay dispatch; named request remains without acceptance.

@@ -1,0 +1,17 @@
+{
+  "B": 41275,
+  "section": "kprobe/trusted",
+  "line": 51942,
+  "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+  "P": "/* 0x3bf4: ldr x8, [x8] */",
+  "native_label": "arm64_l_3bf4",
+  "context": [
+    "arm64_l_3bf4:",
+    "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+    "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X8",
+    "\t/* 0x3bf4: ldr x8, [x8] */",
+    "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "\tgoto arm64_l_3bf8;",
+    "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE"
+  ]
+}
