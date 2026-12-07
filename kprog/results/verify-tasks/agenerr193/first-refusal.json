@@ -1,0 +1,17 @@
+{
+  "B": 41166,
+  "section": "kprobe/trusted",
+  "line": 51949,
+  "text": "\tARM64_SIM_A64_TBZ(ARM64_X8, 63, 0x3bf0, 0x3bfc, arm64_l_3bfc);",
+  "P": "/* 0x3bf0: tbz x8, #63, 3bfc <trace_ret_vfs_writev_tail+0x3bfc> */",
+  "native_label": "arm64_l_3bf0",
+  "context": [
+    "arm64_l_3bf0:",
+    "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+    "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE ARM64_X8",
+    "\t/* 0x3bf0: tbz x8, #63, 3bfc <trace_ret_vfs_writev_tail+0x3bfc> */",
+    "\tARM64_SIM_A64_TBZ(ARM64_X8, 63, 0x3bf0, 0x3bfc, arm64_l_3bfc);",
+    "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE",
+    "#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)"
+  ]
+}
