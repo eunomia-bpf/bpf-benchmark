@@ -1,0 +1,225 @@
+{
+  "candidate": "d26e741f5b",
+  "request": "post-13aOPX",
+  "verdict": "refused",
+  "processed": 624617,
+  "frame_bytes": 440,
+  "mapping": [
+    {
+      "B": 12731,
+      "line": 15089,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RBX, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);",
+      "P": "0xce4"
+    }
+  ],
+  "retained_before": {
+    "candidate": "9e66a4cac6",
+    "B": 12757,
+    "P": "0xce4",
+    "processed": 624615
+  },
+  "mapping_method": "BTF line source matched to render_program plus x86_affine_ranges and range identity declarations",
+  "callback": {
+    "call_P": "0xaf0",
+    "target_P": "0x2928",
+    "context_alias": -216,
+    "count_offset": 56,
+    "count_alias": -160,
+    "caller_reload_P": "0xb3d",
+    "callback_load_P": "0x2b1a",
+    "callback_store_P": "0x2b3f",
+    "input_interval_source": "native remaining count",
+    "native_update": "uint32(count - min(count, value) - (value < count))",
+    "effect": "writes the caller count word; unchanged mirror is not valid"
+  },
+  "relevant_line_mappings": [
+    {
+      "B": 4316,
+      "line": 13080,
+      "source": "\tX86_SIM_RUN_OP(X86_OP_CALL_HELPER, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, X86_SIM_HELPER_bpf_loop);",
+      "P": "0xaf0"
+    },
+    {
+      "B": 4750,
+      "line": 13354,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_R15, X86_RSP, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 120ULL);",
+      "P": "0xb3d"
+    },
+    {
+      "B": 12705,
+      "line": 15088,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RBX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {",
+      "P": "0xce4"
+    },
+    {
+      "B": 12716,
+      "line": 15088,
+      "source": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_RAX, X86_RBX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RAX, 0), x86_simm(0ULL))) {",
+      "P": "0xce4"
+    },
+    {
+      "B": 12720,
+      "line": 15089,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RBX, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);",
+      "P": "0xce4"
+    },
+    {
+      "B": 12734,
+      "line": 15089,
+      "source": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RBX, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);",
+      "P": "0xce4"
+    }
+  ],
+  "observations": [
+    {
+      "B": 4750,
+      "P": "0xb3d",
+      "text": "4750: (18) r3 = 0xffff8c42c78bb5b8    ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=416,off=136)"
+    },
+    {
+      "B": 4752,
+      "P": "0xb3d",
+      "text": "4752: (07) r3 += 280                  ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=416,off=416)"
+    },
+    {
+      "B": 4753,
+      "P": "0xb3d",
+      "text": "4753: (b7) r4 = -160                  ; R4=-160"
+    },
+    {
+      "B": 4754,
+      "P": "0xb3d",
+      "text": "4754: (0f) r3 += r4                   ; R3=map_value(map=.bss.kprog_stac,ks=4,vs=416,off=256) R4=-160"
+    },
+    {
+      "B": 4755,
+      "P": "0xb3d",
+      "text": "4755: (61) r3 = *(u32 *)(r3 +0)       ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 4756,
+      "P": "0xb3d",
+      "text": "4756: (18) r4 = 0xf0000000            ; R4=0xf0000000"
+    },
+    {
+      "B": 4758,
+      "P": "0xb3d",
+      "text": "4758: (79) r5 = *(u64 *)(r10 -24)     ; R5=0x6900699 R10=fp0 fp-24=0x6900699"
+    },
+    {
+      "B": 4759,
+      "P": "0xb3d",
+      "text": "4759: (5f) r5 &= r4                   ; R4=0xf0000000 R5=0"
+    },
+    {
+      "B": 4760,
+      "P": "0xb3d",
+      "text": "4760: (b7) r7 = 0                     ; R7=0"
+    },
+    {
+      "B": 4761,
+      "P": "0xb3d",
+      "text": "4761: (18) r0 = 0x90000000            ; R0=0x90000000"
+    },
+    {
+      "B": 4763,
+      "P": "0xb3d",
+      "text": "4763: (5d) if r5 != r0 goto pc+4      ; R0=0x90000000 R5=0"
+    },
+    {
+      "B": 4768,
+      "P": "0xb3d",
+      "text": "4768: (79) r5 = *(u64 *)(r10 -24)     ; R5=0x6900699 R10=fp0 fp-24=0x6900699"
+    },
+    {
+      "B": 4769,
+      "P": "0xb3d",
+      "text": "4769: (5f) r5 &= r4                   ; R4=0xf0000000 R5=0"
+    },
+    {
+      "B": 4770,
+      "P": "0xb3d",
+      "text": "4770: (18) r4 = 0xc0000000            ; R4=0xc0000000"
+    },
+    {
+      "B": 4772,
+      "P": "0xb3d",
+      "text": "4772: (5d) if r5 != r4 goto pc+2      ; R4=0xc0000000 R5=0"
+    },
+    {
+      "B": 4775,
+      "P": "0xb3d",
+      "text": "4775: (bc) w0 = w6                    ; R0=6 R6=6"
+    },
+    {
+      "B": 4776,
+      "P": "0xb3d",
+      "text": "4776: (26) if w2 > 0x9 goto pc+1      ; R2=0"
+    },
+    {
+      "B": 4777,
+      "P": "0xb3d",
+      "text": "4777: (bc) w7 = w3                    ; R3=scalar(id=64,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(id=64,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 4778,
+      "P": "0xb3d",
+      "text": "4778: (bc) w7 = w7                    ; R7=scalar(id=64,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 4779,
+      "P": "0xb3d",
+      "text": "4779: (79) r3 = *(u64 *)(r10 -352)    ; R3=map_value(map=process_call_he,ks=4,vs=25632) R10=fp0 fp-352=map_value(map=process_call_he,ks=4,vs=25632)"
+    },
+    {
+      "B": 4780,
+      "P": "0xb3d",
+      "text": "4780: (07) r3 += 25616                ; R3=map_value(map=process_call_he,ks=4,vs=25632,off=25616)"
+    },
+    {
+      "B": 12705,
+      "P": "0xce4",
+      "text": "12705: (56) if w8 != 0x0 goto pc+10   ; R8=6"
+    },
+    {
+      "B": 12716,
+      "P": "0xce4",
+      "text": "12716: (16) if w8 == 0x0 goto pc-40   ; R8=6"
+    },
+    {
+      "B": 12717,
+      "P": "0xce4",
+      "text": "12717: (bc) w1 = w0                   ; R0=6 R1=6"
+    },
+    {
+      "B": 12718,
+      "P": "0xce4",
+      "text": "12718: (54) w1 &= 255                 ; R1=6"
+    },
+    {
+      "B": 12719,
+      "P": "0xce4",
+      "text": "12719: (bf) r3 = r6                   ; R3=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=0,smax=umax=umax32=0xffffff80,var_off=(0x0; 0xffffffff)) R6=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=0,smax=umax=umax32=0xffffff80,var_off=(0x0; 0xffffffff))"
+    },
+    {
+      "B": 12720,
+      "P": "0xce4",
+      "text": "12720: (56) if w1 != 0x4 goto pc+4    ; R1=6"
+    },
+    {
+      "B": 12725,
+      "P": "0xce4",
+      "text": "12725: (0f) r3 += r5                  ; R3=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=0,smax=umax=umax32=0xffffff80,var_off=(0x0; 0xffffffff)) R5=0"
+    },
+    {
+      "B": 12726,
+      "P": "0xce4",
+      "text": "12726: (56) if w1 != 0x1 goto pc+4    ; R1=6"
+    },
+    {
+      "B": 12731,
+      "P": "0xce4",
+      "text": "12731: (79) r1 = *(u64 *)(r3 +0)"
+    }
+  ]
+}

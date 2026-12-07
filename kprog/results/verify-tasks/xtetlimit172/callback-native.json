@@ -1,0 +1,1370 @@
+[
+  {
+    "pc": "0x2928",
+    "raw": "push   rbp",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2929",
+    "raw": "push   r15",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x292b",
+    "raw": "push   r14",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x292d",
+    "raw": "push   r13",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x292f",
+    "raw": "push   r12",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2931",
+    "raw": "push   rbx",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2932",
+    "raw": "sub    rsp,0x28",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2936",
+    "raw": "mov    rbx,rsi",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2939",
+    "raw": "mov    r12,QWORD PTR [rsi+0x18]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x293d",
+    "raw": "mov    rdx,QWORD PTR [rsi+0x20]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2941",
+    "raw": "mov    r15,QWORD PTR [rsi+0x28]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2945",
+    "raw": "cmp    r12,QWORD PTR [rsi]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2948",
+    "raw": "jne    2954 <cwd_read_v61+0x2c>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x294a",
+    "raw": "cmp    rdx,QWORD PTR [rbx+0x8]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x294e",
+    "raw": "je     2ab9 <cwd_read_v61+0x191>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2954",
+    "raw": "test   rdx,rdx",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2957",
+    "raw": "jns    2974 <cwd_read_v61+0x4c>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2959",
+    "raw": "test   rdx,rdx",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x295c",
+    "raw": "jns    2996 <cwd_read_v61+0x6e>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x295e",
+    "raw": "mov    rax,QWORD PTR [rdx]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2961",
+    "raw": "mov    QWORD PTR [rsp+0x18],rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2966",
+    "raw": "lea    r14,[rbx+0x18]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x296a",
+    "raw": "cmp    r12,rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x296d",
+    "raw": "jne    29ae <cwd_read_v61+0x86>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x296f",
+    "raw": "jmp    2a41 <cwd_read_v61+0x119>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2974",
+    "raw": "lea    rdi,[rsp+0x18]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2979",
+    "raw": "mov    esi,0x8",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x297e",
+    "raw": "call   2b43 <cwd_read_v61+0x21b>",
+    "symbol": "bpf_probe_read_user",
+    "target": null
+  },
+  {
+    "pc": "0x2983",
+    "raw": "mov    rax,QWORD PTR [rsp+0x18]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2988",
+    "raw": "lea    r14,[rbx+0x18]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x298c",
+    "raw": "cmp    r12,rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x298f",
+    "raw": "jne    29ae <cwd_read_v61+0x86>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2991",
+    "raw": "jmp    2a41 <cwd_read_v61+0x119>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2996",
+    "raw": "mov    QWORD PTR [rsp+0x18],0x0",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x299f",
+    "raw": "xor    eax,eax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29a1",
+    "raw": "lea    r14,[rbx+0x18]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29a5",
+    "raw": "cmp    r12,rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29a8",
+    "raw": "je     2a41 <cwd_read_v61+0x119>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29ae",
+    "raw": "mov    r13,r12",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29b1",
+    "raw": "add    r13,0x18",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29b5",
+    "raw": "jns    29c9 <cwd_read_v61+0xa1>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29b7",
+    "raw": "mov    rax,r13",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29ba",
+    "raw": "test   rax,rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29bd",
+    "raw": "jns    29ff <cwd_read_v61+0xd7>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29bf",
+    "raw": "mov    rax,QWORD PTR [rax]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29c2",
+    "raw": "cmp    r12,rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29c5",
+    "raw": "jne    2a04 <cwd_read_v61+0xdc>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29c7",
+    "raw": "jmp    2a41 <cwd_read_v61+0x119>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29c9",
+    "raw": "lea    rdi,[rsp+0x8]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29ce",
+    "raw": "mov    esi,0x8",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29d3",
+    "raw": "mov    rdx,r13",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29d6",
+    "raw": "call   2b91 <cwd_read_v61+0x269>",
+    "symbol": "bpf_probe_read_user",
+    "target": null
+  },
+  {
+    "pc": "0x29db",
+    "raw": "cmp    QWORD PTR [rsp+0x8],r12",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29e0",
+    "raw": "je     2a41 <cwd_read_v61+0x119>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29e2",
+    "raw": "lea    rdi,[rsp+0x20]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29e7",
+    "raw": "mov    esi,0x8",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29ec",
+    "raw": "mov    rdx,r13",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29ef",
+    "raw": "call   2bb4 <cwd_read_v61+0x28c>",
+    "symbol": "bpf_probe_read_user",
+    "target": null
+  },
+  {
+    "pc": "0x29f4",
+    "raw": "add    r12,0x20",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29f8",
+    "raw": "jns    2a20 <cwd_read_v61+0xf8>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29fa",
+    "raw": "jmp    2ada <cwd_read_v61+0x1b2>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x29ff",
+    "raw": "test   r12,r12",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a02",
+    "raw": "je     2a41 <cwd_read_v61+0x119>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a04",
+    "raw": "test   r13,r13",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a07",
+    "raw": "jns    2ac7 <cwd_read_v61+0x19f>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a0d",
+    "raw": "mov    rax,QWORD PTR [r13+0x0]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a11",
+    "raw": "mov    QWORD PTR [rsp+0x20],rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a16",
+    "raw": "add    r12,0x20",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a1a",
+    "raw": "js     2ada <cwd_read_v61+0x1b2>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a20",
+    "raw": "lea    rdi,[rsp+0x8]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a25",
+    "raw": "mov    esi,0x10",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a2a",
+    "raw": "mov    rdx,r12",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a2d",
+    "raw": "call   2bf2 <cwd_read_v61+0x2ca>",
+    "symbol": "bpf_probe_read_user",
+    "target": null
+  },
+  {
+    "pc": "0x2a32",
+    "raw": "mov    rdx,QWORD PTR [rsp+0x10]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a37",
+    "raw": "mov    r15d,DWORD PTR [rsp+0xc]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a3c",
+    "raw": "jmp    2b0f <cwd_read_v61+0x1e7>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a41",
+    "raw": "mov    rdx,r15",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a44",
+    "raw": "add    rdx,0x10",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a48",
+    "raw": "jns    2a5f <cwd_read_v61+0x137>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a4a",
+    "raw": "test   rdx,rdx",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a4d",
+    "raw": "jns    2aa8 <cwd_read_v61+0x180>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a4f",
+    "raw": "mov    rax,QWORD PTR [rdx]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a52",
+    "raw": "mov    QWORD PTR [rsp+0x8],rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a57",
+    "raw": "cmp    QWORD PTR [rbx+0x28],rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a5b",
+    "raw": "jne    2a79 <cwd_read_v61+0x151>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a5d",
+    "raw": "jmp    2ab9 <cwd_read_v61+0x191>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a5f",
+    "raw": "lea    rdi,[rsp+0x8]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a64",
+    "raw": "mov    esi,0x8",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a69",
+    "raw": "call   2c24 <cwd_read_v61+0x2fc>",
+    "symbol": "bpf_probe_read_user",
+    "target": null
+  },
+  {
+    "pc": "0x2a6e",
+    "raw": "mov    rax,QWORD PTR [rsp+0x8]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a73",
+    "raw": "cmp    QWORD PTR [rbx+0x28],rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a77",
+    "raw": "je     2ab9 <cwd_read_v61+0x191>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a79",
+    "raw": "add    r15,0x18",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a7d",
+    "raw": "jns    2a93 <cwd_read_v61+0x16b>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a7f",
+    "raw": "test   r15,r15",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a82",
+    "raw": "jns    2bc4 <cwd_read_v61+0x29c>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a88",
+    "raw": "mov    rax,QWORD PTR [r15]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a8b",
+    "raw": "mov    QWORD PTR [r14],rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a8e",
+    "raw": "jmp    2bcb <cwd_read_v61+0x2a3>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a93",
+    "raw": "mov    rdi,r14",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a96",
+    "raw": "mov    esi,0x8",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a9b",
+    "raw": "mov    rdx,r15",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2a9e",
+    "raw": "call   2c63 <cwd_read_v61+0x33b>",
+    "symbol": "bpf_probe_read_user",
+    "target": null
+  },
+  {
+    "pc": "0x2aa3",
+    "raw": "jmp    2bcb <cwd_read_v61+0x2a3>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2aa8",
+    "raw": "mov    QWORD PTR [rsp+0x8],0x0",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ab1",
+    "raw": "xor    eax,eax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ab3",
+    "raw": "cmp    QWORD PTR [rbx+0x28],rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ab7",
+    "raw": "jne    2a79 <cwd_read_v61+0x151>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ab9",
+    "raw": "mov    BYTE PTR [rbx+0x3c],0x1",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2abd",
+    "raw": "mov    eax,0x1",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ac2",
+    "raw": "jmp    2bde <cwd_read_v61+0x2b6>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ac7",
+    "raw": "mov    QWORD PTR [rsp+0x20],0x0",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ad0",
+    "raw": "add    r12,0x20",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ad4",
+    "raw": "jns    2a20 <cwd_read_v61+0xf8>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ada",
+    "raw": "test   r12,r12",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2add",
+    "raw": "jns    2af8 <cwd_read_v61+0x1d0>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2adf",
+    "raw": "mov    r15,QWORD PTR [r12]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ae3",
+    "raw": "mov    QWORD PTR [rsp+0x8],r15",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ae8",
+    "raw": "mov    rdx,QWORD PTR [r12+0x8]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2aed",
+    "raw": "mov    QWORD PTR [rsp+0x10],rdx",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2af2",
+    "raw": "shr    r15,0x20",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2af6",
+    "raw": "jmp    2b0f <cwd_read_v61+0x1e7>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2af8",
+    "raw": "mov    QWORD PTR [rsp+0x10],0x0",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b01",
+    "raw": "mov    QWORD PTR [rsp+0x8],0x0",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b0a",
+    "raw": "xor    r15d,r15d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b0d",
+    "raw": "xor    edx,edx",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b0f",
+    "raw": "mov    rdi,QWORD PTR [rbx+0x10]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b13",
+    "raw": "mov    r8,QWORD PTR [rbx+0x30]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b17",
+    "raw": "sub    r8,rdi",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b1a",
+    "raw": "mov    ebp,DWORD PTR [rbx+0x38]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b1d",
+    "raw": "xor    eax,eax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b1f",
+    "raw": "xor    r9d,r9d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b22",
+    "raw": "mov    esi,r15d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b25",
+    "raw": "mov    ecx,ebp",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b27",
+    "raw": "sub    esi,ebp",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b29",
+    "raw": "cmovb  esi,eax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b2c",
+    "raw": "setb   al",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b2f",
+    "raw": "ja     2b34 <cwd_read_v61+0x20c>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b31",
+    "raw": "mov    ecx,r15d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b34",
+    "raw": "mov    r9b,al",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b37",
+    "raw": "add    r9d,ecx",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b3a",
+    "raw": "mov    eax,ebp",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b3c",
+    "raw": "sub    eax,r9d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b3f",
+    "raw": "mov    DWORD PTR [rbx+0x38],eax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b42",
+    "raw": "mov    eax,0x1",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b47",
+    "raw": "sub    r8,r9",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b4a",
+    "raw": "jb     2bde <cwd_read_v61+0x2b6>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b50",
+    "raw": "cmp    r8,0xfff",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b57",
+    "raw": "ja     2bde <cwd_read_v61+0x2b6>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b5d",
+    "raw": "add    rdx,rsi",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b60",
+    "raw": "cmp    ebp,r15d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b63",
+    "raw": "jbe    2b6a <cwd_read_v61+0x242>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b65",
+    "raw": "mov    BYTE PTR [rdi+r8*1],0x2f",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b6a",
+    "raw": "lea    r12,[rdi+r8*1]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b6e",
+    "raw": "cmp    r15d,ebp",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b71",
+    "raw": "movzx  esi,cl",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b74",
+    "raw": "adc    rdi,r8",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b77",
+    "raw": "test   rdx,rdx",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b7a",
+    "raw": "jns    2bed <cwd_read_v61+0x2c5>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b7c",
+    "raw": "test   rdx,rdx",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b7f",
+    "raw": "jns    2bf4 <cwd_read_v61+0x2cc>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b81",
+    "raw": "xor    r8d,r8d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b84",
+    "raw": "cmp    esi,0x8",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b87",
+    "raw": "jb     2ba6 <cwd_read_v61+0x27e>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b89",
+    "raw": "mov    esi,esi",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b8b",
+    "raw": "xor    r8d,r8d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b8e",
+    "raw": "mov    r9,r8",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b91",
+    "raw": "mov    r8,QWORD PTR [rdx+r8*1]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b95",
+    "raw": "mov    QWORD PTR [rdi+r9*1],r8",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b99",
+    "raw": "lea    r8,[r9+0x8]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2b9d",
+    "raw": "add    r9,0x10",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ba1",
+    "raw": "cmp    r9,rsi",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ba4",
+    "raw": "jbe    2b8e <cwd_read_v61+0x266>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ba6",
+    "raw": "test   cl,0x4",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2ba9",
+    "raw": "jne    2c15 <cwd_read_v61+0x2ed>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bab",
+    "raw": "test   cl,0x2",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bae",
+    "raw": "jne    2c29 <cwd_read_v61+0x301>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bb0",
+    "raw": "test   cl,0x1",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bb3",
+    "raw": "jne    2c43 <cwd_read_v61+0x31b>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bb9",
+    "raw": "mov    QWORD PTR [rbx+0x30],r12",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bbd",
+    "raw": "cmp    ebp,r15d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bc0",
+    "raw": "jbe    2bde <cwd_read_v61+0x2b6>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bc2",
+    "raw": "jmp    2c0b <cwd_read_v61+0x2e3>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bc4",
+    "raw": "mov    QWORD PTR [r14],0x0",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bcb",
+    "raw": "mov    rax,QWORD PTR [rsp+0x8]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bd0",
+    "raw": "mov    QWORD PTR [rbx+0x28],rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bd4",
+    "raw": "add    rax,0x20",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bd8",
+    "raw": "mov    QWORD PTR [rbx+0x20],rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bdc",
+    "raw": "xor    eax,eax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bde",
+    "raw": "add    rsp,0x28",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2be2",
+    "raw": "pop    rbx",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2be3",
+    "raw": "pop    r12",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2be5",
+    "raw": "pop    r13",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2be7",
+    "raw": "pop    r14",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2be9",
+    "raw": "pop    r15",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2beb",
+    "raw": "pop    rbp",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bec",
+    "raw": "ret",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bed",
+    "raw": "call   2dbc <cwd_read_v61+0x494>",
+    "symbol": "bpf_probe_read_user",
+    "target": null
+  },
+  {
+    "pc": "0x2bf2",
+    "raw": "jmp    2bfd <cwd_read_v61+0x2d5>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bf4",
+    "raw": "mov    edx,esi",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bf6",
+    "raw": "xor    esi,esi",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2bf8",
+    "raw": "call   2dc7 <cwd_read_v61+0x49f>",
+    "symbol": "memset",
+    "target": null
+  },
+  {
+    "pc": "0x2bfd",
+    "raw": "mov    eax,0x1",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c02",
+    "raw": "mov    QWORD PTR [rbx+0x30],r12",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c06",
+    "raw": "cmp    ebp,r15d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c09",
+    "raw": "jbe    2bde <cwd_read_v61+0x2b6>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c0b",
+    "raw": "mov    rax,QWORD PTR [rsp+0x20]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c10",
+    "raw": "mov    QWORD PTR [r14],rax",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c13",
+    "raw": "jmp    2bdc <cwd_read_v61+0x2b4>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c15",
+    "raw": "mov    esi,r8d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c18",
+    "raw": "mov    r9d,DWORD PTR [rdx+rsi*1]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c1c",
+    "raw": "mov    DWORD PTR [rdi+rsi*1],r9d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c20",
+    "raw": "or     r8d,0x4",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c24",
+    "raw": "test   cl,0x2",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c27",
+    "raw": "je     2bb0 <cwd_read_v61+0x288>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c29",
+    "raw": "mov    esi,r8d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c2c",
+    "raw": "movzx  r9d,WORD PTR [rdx+rsi*1]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c31",
+    "raw": "mov    WORD PTR [rdi+rsi*1],r9w",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c36",
+    "raw": "add    r8d,0x2",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c3a",
+    "raw": "test   cl,0x1",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c3d",
+    "raw": "je     2bb9 <cwd_read_v61+0x291>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c43",
+    "raw": "mov    ecx,r8d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c46",
+    "raw": "movzx  edx,BYTE PTR [rdx+rcx*1]",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c4a",
+    "raw": "mov    BYTE PTR [rdi+rcx*1],dl",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c4d",
+    "raw": "mov    QWORD PTR [rbx+0x30],r12",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c51",
+    "raw": "cmp    ebp,r15d",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c54",
+    "raw": "jbe    2bde <cwd_read_v61+0x2b6>",
+    "symbol": null,
+    "target": null
+  },
+  {
+    "pc": "0x2c56",
+    "raw": "jmp    2c0b <cwd_read_v61+0x2e3>",
+    "symbol": null,
+    "target": null
+  }
+]
