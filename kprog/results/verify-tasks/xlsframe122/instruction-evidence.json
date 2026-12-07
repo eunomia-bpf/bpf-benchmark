@@ -1,0 +1,126 @@
+{
+  "request": "post-LSEu4v",
+  "candidate": "939827e048",
+  "B_sha256": "f08e49c59b71b13c9e7e0b46a6f65a3cb21ea1a9007c67bb133a6a278ada0ef9",
+  "retained_verdict": "refused",
+  "existing_load_count": 1,
+  "new_generation_count": 0,
+  "new_load_count": 0,
+  "log": "/workspaces/kprog-raw/xlsframe119/diagnostic/full-state.log.gz",
+  "first_refusal_B": 486613,
+  "instruction": "r3 >>= 8",
+  "message": "R3 pointer arithmetic with >>= operator prohibited",
+  "processed": 1057677,
+  "stack_bytes": 512,
+  "rounded_chain_bytes": 512,
+  "source_mapping": {
+    "B": 486612,
+    "file": "/var/tmp/kprog-tmp/xlsframe119/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-18a6065630bc6e6f8a2ea950ad9002d26e714f0653518496629f948f11b2c253-aw_zapns/generated/trusted_x86.bpf.c",
+    "text": "\t\t\t__u64 __x86_count = (__x86_copy_result >> 8) & 4095ULL;",
+    "line": 33268,
+    "source_line_matches": true,
+    "P": "0x76b2",
+    "native": "xor    edx,edx"
+  },
+  "mapping_scope": "Nearest preceding native annotation; the emitted operation decodes a packed copy result.",
+  "state_before_refusal": "486612: (bf) r3 = r8                  ; R3=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R8=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+  "intended_count_interval": [
+    0,
+    4095
+  ],
+  "prior": {
+    "source": "0a0ee1c601c60eab8473a87a2455279bfa38a7cd",
+    "first_refusal_B": 444593,
+    "source_rows": [
+      {
+        "B": 444590,
+        "file": "/var/tmp/kprog-worktrees/kprog-xlsframe118/kprog/x86/verifier_shaping.h",
+        "text": "        *(volatile __u8 *)((__u8 *)destination + index) = value;",
+        "line": 88
+      },
+      {
+        "B": 444592,
+        "file": "/var/tmp/kprog-worktrees/kprog-xlsframe118/kprog/x86/verifier_shaping.h",
+        "text": "        *(volatile __u8 *)((__u8 *)destination + index) = value;",
+        "line": 88
+      },
+      {
+        "B": 444593,
+        "file": "/var/tmp/kprog-worktrees/kprog-xlsframe118/kprog/x86/verifier_shaping.h",
+        "text": "        *(volatile __u8 *)((__u8 *)destination + index) = value;",
+        "line": 88
+      },
+      {
+        "B": 444595,
+        "file": "/var/tmp/kprog-worktrees/kprog-xlsframe118/kprog/x86/verifier_shaping.h",
+        "text": "        if (!value) {",
+        "line": 89
+      }
+    ],
+    "state_window": [
+      "mark_precise: frame0: regs=r3 stack= before 444560: (bc) w3 = w3",
+      "mark_precise: frame0: regs=r3 stack= before 444559: (79) r3 = *(u64 *)(r10 -416)",
+      "mark_precise: frame0: regs= stack=-416 before 444557: (16) if w3 == 0x0 goto pc+1",
+      "mark_precise: frame0: parent state regs= stack=:  R0=scalar() R1=0 R2=P1 R3=P0 R4=0 R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=0 R7=0 R8=scalar(id=1103,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) R9=P1 R10=fp0 fp-8=mmmmmmmscalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-16=P9 fp-24=P0x9999991699000000 fp-32=P0x94009606906969 fp-40=0 fp-48=map_value(map=event_data_map,ks=4,vs=32536,off=136) fp-56=Pscalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-64=map_value(map=event_data_map,ks=4,vs=32536) fp-72=scalar() fp-80=map_value(map=event_data_map,ks=4,vs=32536) fp-88=map_value(map=config_map,ks=4,vs=272) fp-96=P0 fp-104=0 fp-112=0 fp-120=scalar() fp-128=0 fp-136=scalar(smin=umin=1,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) fp-144=scalar() fp-152=map_value(map=task_info_map,ks=4,vs=200) fp-160=ctx() fp-168=scalar() fp-176=scalar() fp-184=scalar() fp-192=scalar() fp-200=scalar() fp-208=scalar() fp-216=scalar() fp-224=???????scalar(smin=smin32=0,smax=umax=smax32=umax32=15,var_off=(0x0; 0xf)) fp-232=mm?????? fp-240=scalar(smin=0,smax=umax=0xffffffff,smin32=-1,smax32=4094,var_off=(0x0; 0xffffffff)) fp-248=Pscalar(smin=smin32=0,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-264=ctx() fp-272=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) fp-280=0 fp-288=Pscalar() fp-296=map_value(map=bufs,ks=4,vs=32768) fp-304=P0 fp-312=scalar() fp-320=map_value(map=event_data_map,ks=4,vs=32536) fp-328=P6 fp-336=Pscalar(id=1103,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-344=0 fp-352=0 fp-360=P0 fp-368=scalar(id=1089,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-376=0 fp-384=0 fp-392=scalar(id=1089,smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=4095,var_off=(0x0; 0xfff)) fp-400=scalar(id=1096,umin=1) fp-408=0 fp-416=Pscalar(smin=0,smax=umax=0xffffffff,smin32=-1,smax32=4094,var_off=(0x0; 0xffffffff)) fp-424=scalar(id=1096,umin=1) fp-432=P0 fp-440=6 fp-448=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff)) fp-456=map_value(map=bufs,ks=4,vs=32768,smin=smin32=0,smax=umax=smax32=umax32=16383,var_off=(0x0; 0x3fff)) fp-464=0 fp-472=scalar(id=1096,umin=1) fp-480=0 fp-488=scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "444592: R1=map_value(map=bufs,ks=4,vs=32768,smin=0,smax=umax=0x100003ffd,var_off=(0x0; 0x1ffffffff)) R8=scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff)) refs=1233",
+      "444592: (71) r2 = *(u8 *)(r10 -224)   ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R10=fp0 fp-224=???????m refs=1233",
+      "444593: (73) *(u8 *)(r1 +0) = r2",
+      "R1 unbounded memory access, make sure to bounds check any such access",
+      "verification time 1482656 usec"
+    ]
+  },
+  "visit_summary": {
+    "request": "post-LSEu4v",
+    "candidate": "b936e3aadfc0fa77b3603485512552673d38bd26",
+    "B_sha256": "f08e49c59b71b13c9e7e0b46a6f65a3cb21ea1a9007c67bb133a6a278ada0ef9",
+    "processed": 1057677,
+    "unmapped_visits": 127735,
+    "P1654_region_visits": 348835,
+    "P1654_region_percent": 32.98124096486924,
+    "sites": {
+      "0x1654": {
+        "first_B": 146128,
+        "first_B_visits": 5,
+        "all_lowered_instruction_visits": 78
+      },
+      "0x349a": {
+        "first_B": 195801,
+        "first_B_visits": 1276,
+        "all_lowered_instruction_visits": 1839
+      },
+      "0x349f": {
+        "first_B": 195827,
+        "first_B_visits": 16,
+        "all_lowered_instruction_visits": 861
+      },
+      "0x1b3a": {
+        "first_B": 195880,
+        "first_B_visits": 49,
+        "all_lowered_instruction_visits": 314
+      },
+      "0x350b": {
+        "first_B": 240074,
+        "first_B_visits": 11,
+        "all_lowered_instruction_visits": 34
+      },
+      "0x3522": {
+        "first_B": 240098,
+        "first_B_visits": 10,
+        "all_lowered_instruction_visits": 40
+      }
+    },
+    "load_count": 1
+  },
+  "diagnosis": "The caller leaves __x86_copy_result undefined when the tag contract is false. The retained path stores handled=0 at B486174, skips copying at B486175, reloads private storage at B486609, and takes the result decoder with handled=1 at B486611. The copy helper itself returns only packed scalars or zero.",
+  "correction": "Initialize the caller result to zero and keep that value live with an empty register barrier before testing handled. All source paths reaching that barrier now define a scalar.",
+  "retained_merge_path": [
+    "486174: (63) *(u32 *)(r0 +56) = r3    ; R0=map_value(map=.bss.kprog_stac,ks=4,vs=1096) R3=0",
+    "486175: (56) if w3 != 0x1 goto pc+429",
+    "486175: R3=0",
+    "486609: (61) r3 = *(u32 *)(r3 +56)    ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "486610: (54) w3 &= 1                  ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))",
+    "486611: (16) if w3 == 0x0 goto pc+16          ; R3=1",
+    "486612: (bf) r3 = r8                  ; R3=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff)) R8=map_value(map=event_data_map,ks=4,vs=32536,smin=smin32=0,smax=umax=smax32=umax32=27899,var_off=(0x0; 0x7fff))",
+    "486613: (77) r3 >>= 8"
+  ]
+}
