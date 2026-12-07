@@ -6,10 +6,10 @@ The collector.done and instruction-evidence.json were read once. The captured B 
 
 Correctness argument: when signed new SP is greater than old SP, monotone clipping gives first <= end and end-first <= COUNT. Eight-byte groups followed by the short tail enumerate exactly first..end-1 once, in ascending order. Both versions read a fresh environment byte for each position and clear exactly the tags of intersecting eight-byte words. Signed wrap keeps the original no-release path. No native memory access or result is removed.
 
-State: generation-running. Error: none. Candidate frame: pending B; instruction slots: pending; actual new verdicts: []. Verification source is recorded in candidate-comparisons.json. Same, retained and busy comparisons end before a load. The old transfer service PID 1037340 had already exited at collection; new service ends after load collection.
+State: saved-and-dropped. Error: none. Candidate frame: 480 B; instruction slots: 167246; actual new verdicts: ['refused']. Verification source is recorded in candidate-comparisons.json. Same, retained and busy comparisons end before a load. The old transfer service PID 1037340 had already exited at collection; new service ends after load collection.
 
 Named application counts before -> after: Tetragon 0/1 -> 0/1; BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tracee 0/0 -> 0/0. Full application totals belong to the coordinator census.
 
-Exact next step: Read complete.json after the pipeline exits; it compares the generated B with the retained atetframe254 B, claims a changed B, loads a reserved B once on Spark in a 16 GiB guest, indexes its verdict, and lands a named gain or saves and drops the candidate.
-Blocker: first changed-B verdict pending.
+Exact next step: Read the candidate comparison, frame evidence and indexed load result together. If refused at the processing limit, map the first refusal to this candidate source and select the next differing live value. Do not repeat the ordinary load or the predecessor diagnostic. Restore candidate 5a8871ff1c0772e130746c819a5c2bdd319bf1d6 dependencies in a fresh task worktree for the next source change.
+Blocker: named request has no landed acceptance.
 Generation PID 1064020; pipeline PID 1076748. Generation expected 2-10 minutes; a reserved first load expected 5-15 minutes after transfer. Outputs: /workspaces/kprog-raw/atetframe258/generate.rc, frame-evidence.json, candidate-comparisons.json, load-results.json, complete.json. Generation alone has a 6 GiB limit; guest loads use 16 GiB outside that limit.
