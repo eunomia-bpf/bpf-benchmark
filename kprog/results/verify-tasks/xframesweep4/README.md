@@ -14,8 +14,11 @@
 
 ## Notes on remaining rows in this sweep
 
-- `post-JnbpzZ` (`tracepoint__sched__sched_process_exec`): subsequently accepted in `xcopytag1` (`1e4842874c`, receipt `86d8fb8d32`).
+- `post-JnbpzZ` (`tracepoint__sched__sched_process_exec`): subsequently accepted in `xcopytag1` (`32ce72cb86`, receipt `86d8fb8d32`).
 - `post-GZE1UT` (`trace_ret_process_vm_writev`), `post-ei9IjK` (`trace_ret_ptrace`): refused at `B11057` (`task_info_map` 48-byte vs 110-byte `.rodata` type-size table copy loop).
 - `post-BGAWas`: refused at `B4319` (`R2 unbounded memory access`, 376 B).
 - `post-ymB6y0` (`trace_security_socket_setsockopt`): refused at `B4541` (`R5 min value is outside of the allowed memory range`, 392 B, 32,534 insns).
 - `post-MtIuQx`, `post-NJvQpp`, `post-cFmuAG`: layout exceeded (`chain=568..576`).
+
+## Correction (coordinator, 2026-12-07T14:5xZ, review 20261207T1355Z Part A)
+- The xcopytag1 production commit is 32ce72cb86; 1e4842874c is the xframe190 result commit.
