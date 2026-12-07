@@ -1,0 +1,108 @@
+{
+  "request": "post-LSEu4v",
+  "application": "tracee",
+  "source_commit": "afb28a73408214ff5de122451a04645b2a7a6c96",
+  "verdict": "refused",
+  "processed": 16777217,
+  "first_refusal_B": 205435,
+  "instruction": "r1 = -248",
+  "encoding": [
+    183,
+    1,
+    0,
+    -248
+  ],
+  "nearest_BTF": {
+    "B": 205432,
+    "file": "/var/tmp/kprog-tmp/xlsframe126/generation/x86_kvm_corpus_20261201_143829_608812-post-LSEu4v/cache/.build-72a7010f2b8b40658e702539cbe149cf10f207c5951ac836434463770cfc57f6-a5pubc6x/generated/trusted_x86.bpf.c",
+    "line": 10626,
+    "text": "\t\t__u64 __x86_fixed_value = X86_SIM_L_STACK_READ(-248, X86_WIDTH_64);"
+  },
+  "native_P": "0x293f",
+  "native_instruction": "mov    rdi,QWORD PTR [rsp+0x10]",
+  "upper_word_unobserved": true,
+  "raw_interval_before": [
+    0,
+    18446744073709551615
+  ],
+  "live_low_word_interval": [
+    0,
+    4294967295
+  ],
+  "stack_bytes": 504,
+  "rounded_chain": 512,
+  "existing_load_count": 1,
+  "new_load_count": 0,
+  "mapping_scope": "B205435 is within B205432 source range; native label from reconstructed source matches the BTF source line.",
+  "source_excerpt": [
+    {
+      "line": 10623,
+      "text": "x86_l_293f:"
+    },
+    {
+      "line": 10624,
+      "text": "\t/* 0x293f: mov    rdi,QWORD PTR [rsp+0x10] */"
+    },
+    {
+      "line": 10625,
+      "text": "\t{"
+    },
+    {
+      "line": 10626,
+      "text": "\t\t__u64 __x86_fixed_value = X86_SIM_L_STACK_READ(-248, X86_WIDTH_64);"
+    },
+    {
+      "line": 10627,
+      "text": "\t\tstruct x86_sim_stack_value __x86_fixed_saved = {0};"
+    },
+    {
+      "line": 10628,
+      "text": "\t\t__u8 __x86_fixed_tag = X86_SIM_L_SV_TAG_GET(2);"
+    },
+    {
+      "line": 10629,
+      "text": "\t\tif (__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) {"
+    },
+    {
+      "line": 10630,
+      "text": "\t\t\t__x86_fixed_saved.tag = __x86_fixed_tag;"
+    },
+    {
+      "line": 10631,
+      "text": "\t\t\t__x86_fixed_saved.pointer = X86_SIM_L_SV_PTR(2);"
+    },
+    {
+      "line": 10632,
+      "text": "\t\t}"
+    },
+    {
+      "line": 10633,
+      "text": "\t\tX86_SIM_L_SAVED_NARROW_INTO(__x86_fixed_value, __x86_fixed_saved, X86_OP_MOV_LOAD, X86_WIDTH_64);"
+    },
+    {
+      "line": 10634,
+      "text": "\t\tif (__x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR)"
+    },
+    {
+      "line": 10635,
+      "text": "\t\t\tX86_SIM_L_WRITE_REG_WIDTH(X86_RDI, (__u64)(long)__x86_fixed_saved.pointer, X86_WIDTH_32);"
+    },
+    {
+      "line": 10636,
+      "text": "\t\telse"
+    },
+    {
+      "line": 10637,
+      "text": "\t\tif (__x86_fixed_saved.tag != X86_SIM_TAG_SCALAR)"
+    },
+    {
+      "line": 10638,
+      "text": "\t\t\tX86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI, __x86_fixed_saved.pointer, __x86_fixed_saved.tag == X86_SIM_TAG_SPILLED_SCALAR ? X86_SIM_TAG_SCALAR : __x86_fixed_saved.tag);"
+    },
+    {
+      "line": 10639,
+      "text": "\t\telse"
+    }
+  ],
+  "diagnosis": "The checker reports its global processing limit, with no type or value-interval error at this instruction. The next lowering preserves observed scalar bits after proving the upper word dead, and retains pointer tags and read order."
+}
