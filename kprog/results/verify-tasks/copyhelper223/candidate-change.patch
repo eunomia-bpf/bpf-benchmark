@@ -1,0 +1,17 @@
+diff --git a/kprog/x86/micro-prog/generate_micro_sim_proofs.py b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+index a588b64a87..33b6c3b537 100644
+--- a/kprog/x86/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/x86/micro-prog/generate_micro_sim_proofs.py
+@@ -1912,9 +1912,9 @@ def render_program(name: str, insns: list[NativeInsn],
+     native_counter_copies = x86_strided_copy_loops(insns, reload_bounds,
+         isa=sys.modules[__name__], incoming=loop_incoming, native_counter=True)
+     if strided_copies:
+-        # Keep the iterator's position object live across the function, separate
+-        # from cursor temporaries introduced by native arithmetic lowering.
+-        lines.append('\tvolatile int __x86_copy_position;')
++        # Iterator position is a private scalar whose address never escapes.
++        # Preserve its lifetime without forcing a spill and reload at each use.
++        lines.append('\tint __x86_copy_position;')
+     # In the native-counter form, the counter register holds the completed
+     # qword prefix. Prove each residual move from that same scalar count.
+     residual_copies = {**strided_copies, **{

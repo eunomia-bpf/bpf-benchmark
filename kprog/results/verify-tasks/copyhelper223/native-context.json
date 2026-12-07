@@ -1,0 +1,114 @@
+{
+  "loop": "('X86_RAX', 'X86_RCX', 4095)",
+  "instructions": [
+    {
+      "P": "0x1330",
+      "mnemonic": "jns",
+      "operands": [
+        "1b10 <generic_retkprobe_event+0x1b10>"
+      ]
+    },
+    {
+      "P": "0x1336",
+      "mnemonic": "xor",
+      "operands": [
+        "eax",
+        "eax"
+      ]
+    },
+    {
+      "P": "0x1338",
+      "mnemonic": "cmp",
+      "operands": [
+        "r10d",
+        "0x8"
+      ]
+    },
+    {
+      "P": "0x133c",
+      "mnemonic": "jb",
+      "operands": [
+        "1357 <generic_retkprobe_event+0x1357>"
+      ]
+    },
+    {
+      "P": "0x133e",
+      "mnemonic": "xor",
+      "operands": [
+        "ecx",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x1340",
+      "mnemonic": "mov",
+      "operands": [
+        "eax",
+        "ecx"
+      ]
+    },
+    {
+      "P": "0x1342",
+      "mnemonic": "mov",
+      "operands": [
+        "rsi",
+        "QWORD PTR [rdx+rax*1]"
+      ]
+    },
+    {
+      "P": "0x1346",
+      "mnemonic": "mov",
+      "operands": [
+        "QWORD PTR [rdi+rax*1]",
+        "rsi"
+      ]
+    },
+    {
+      "P": "0x134a",
+      "mnemonic": "lea",
+      "operands": [
+        "eax",
+        "[rcx+0x8]"
+      ]
+    },
+    {
+      "P": "0x134d",
+      "mnemonic": "add",
+      "operands": [
+        "ecx",
+        "0x10"
+      ]
+    },
+    {
+      "P": "0x1350",
+      "mnemonic": "cmp",
+      "operands": [
+        "ecx",
+        "r10d"
+      ]
+    },
+    {
+      "P": "0x1353",
+      "mnemonic": "mov",
+      "operands": [
+        "ecx",
+        "eax"
+      ]
+    },
+    {
+      "P": "0x1355",
+      "mnemonic": "jbe",
+      "operands": [
+        "1340 <generic_retkprobe_event+0x1340>"
+      ]
+    },
+    {
+      "P": "0x1357",
+      "mnemonic": "test",
+      "operands": [
+        "r10b",
+        "0x4"
+      ]
+    }
+  ]
+}
