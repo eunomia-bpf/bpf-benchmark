@@ -1,0 +1,45 @@
+{
+  "snapshot": "2026-12-07T03:00:13.454632+00:00",
+  "pipeline_pid": 983879,
+  "processes": [
+    {
+      "pid": 983879,
+      "ppid": 1,
+      "state": "Ss",
+      "elapsed": "02:22",
+      "command": "bash /workspaces/kprog-raw/copyhelper189/diagnostic/run.sh"
+    },
+    {
+      "pid": 983881,
+      "ppid": 983879,
+      "state": "S",
+      "elapsed": "02:22",
+      "command": "/opt/virtme-ng/bin/python3 /usr/local/bin/vng --run /workspaces/.agent-state/kprog-ck/build-x86/arch/x86/boot/bzImage --cpus 3 --memory 16G --user root --rwdir /workspaces/kprog-raw/copyhelper189/diagnostic --exec insmod /workspaces/.agent-state/kprog-ck/verified-module/bpf_x86_native_lab.ko; export LD_PRELOAD=/workspaces/kprog-raw/copyhelper189/di"
+    },
+    {
+      "pid": 983882,
+      "ppid": 983881,
+      "state": "S",
+      "elapsed": "02:21",
+      "command": "/bin/sh -c virtme-run --name virtme-ng --script-sh 'insmod /workspaces/.agent-state/kprog-ck/verified-module/bpf_x86_native_lab.ko; export LD_PRELOAD=/workspaces/kprog-raw/copyhelper189/diagnostic/state_log.so STATE_LOG_FILE=/workspaces/kprog-raw/copyhelper189/diagnostic/full-state.log; python3 -I /workspaces/repository/kprog/verify/verify_guest.py"
+    },
+    {
+      "pid": 983883,
+      "ppid": 983882,
+      "state": "S",
+      "elapsed": "02:21",
+      "command": "/opt/virtme-ng/bin/python3 /usr/local/bin/virtme-run --name virtme-ng --script-sh insmod /workspaces/.agent-state/kprog-ck/verified-module/bpf_x86_native_lab.ko; export LD_PRELOAD=/workspaces/kprog-raw/copyhelper189/diagnostic/state_log.so STATE_LOG_FILE=/workspaces/kprog-raw/copyhelper189/diagnostic/full-state.log; python3 -I /workspaces/repositor"
+    },
+    {
+      "pid": 983910,
+      "ppid": 983883,
+      "state": "Sl",
+      "elapsed": "02:21",
+      "command": "/usr/bin/qemu-system-x86_64 -name virtme-ng -m 16G -fsdev local,id=virtfs5,path=/,security_model=none,readonly=on,multidevs=remap -device virtio-9p-pci,fsdev=virtfs5,mount_tag=/dev/root -fsdev local,id=virtfs9,path=/workspaces/kprog-raw/copyhelper189/diagnostic,security_model=none,multidevs=remap -device virtio-9p-pci,fsdev=virtfs9,mount_tag=virtme"
+    }
+  ],
+  "output": "/workspaces/kprog-raw/copyhelper189/diagnostic",
+  "exit_file": "/workspaces/kprog-raw/copyhelper189/diagnostic/exit",
+  "analysis_exit_file": "/workspaces/kprog-raw/copyhelper189/diagnostic/analyze.exit",
+  "expected_finish": "approximately 2026-12-07T03:03Z\u201303:08Z; full-state capture and compression may extend this"
+}

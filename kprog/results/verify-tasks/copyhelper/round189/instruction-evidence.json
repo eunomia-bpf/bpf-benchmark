@@ -1,0 +1,53 @@
+{
+  "source_commit": "e51132bdc86c72f1b29c67fca368f441ad7d550c",
+  "verify_guest_sha256": {
+    "/var/tmp/kprog-worktrees/kprog-copyhelper188/kprog/verify/verify_guest.py": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+    "/workspaces/repository/kprog/verify/verify_guest.py": "5f2243a444c04d8624817d02b8d9ebf654d03d5c41fafe189857874c2f9601e7",
+    "initial_launch": "guest could not read /var/tmp path; checker did not start"
+  },
+  "requests": [
+    "post-fg2gAp",
+    "post-vGBOlO"
+  ],
+  "status": "refused",
+  "processed_before": 8990705,
+  "processed_after": 16777217,
+  "processed_delta": 7786512,
+  "stack_bytes": 496,
+  "refusal": "processing limit",
+  "first_refusal_B": 63576,
+  "first_refusal_P": "0x4281",
+  "mapping": {
+    "B": 63576,
+    "file": "/var/tmp/kprog-worktrees/kprog-copyhelper188/kprog/x86/../formal/generated/x86_mem_access.h",
+    "text": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+    "line": 93,
+    "source_line": 13722,
+    "rendered_line": 13718,
+    "P_group": "0x427d",
+    "P": "0x4281",
+    "native": {
+      "P": "0x4281",
+      "mnemonic": "mov",
+      "operands": [
+        "BYTE PTR [rdi+rax*1]",
+        "cl"
+      ]
+    }
+  },
+  "index_reuse": {
+    "B_digest": "c21c7691fd7b1fc251c3e882729ac44b45b80098a5d6442aad0795b666f02192",
+    "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{},\"maps\":[{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"CONFIG_ITER_NUM\",\"value_offset\":0,\"value_size\":2},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"buffer_heap_map\",\"value_offset\":null,\"value_size\":4352},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":736},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":32768,\"name\":\"execve_map\",\"value_offset\":null,\"value_size\":896},{\"key_size\":16,\"map_flags\":0,\"map_type\":9,\"max_entries\":1,\"name\":\"fdinstall_map\",\"value_offset\":null,\"value_size\":4104},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"process_call_heap\",\"value_offset\":null,\"value_size\":25632},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":13,\"name\":\"retkprobe_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"retprobe_map\",\"value_offset\":null,\"value_size\":24},{\"key_size\":8,\"map_flags\":0,\"map_type\":9,\"max_entries\":32000,\"name\":\"socktrack_map\",\"value_offset\":null,\"value_size\":16},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"tg_ipv6_ext_heap\",\"value_offset\":null,\"value_size\":8}],\"prog_type\":2,\"request\":\"x86_kvm_corpus_20261201_164031_677736-post-fg2gAp\",\"simulator_program\":\"trusted_x86_x86_sim_xdp\",\"verify_b_sha256\":\"8451b86df974ec724cf3c7ebcf1d354b4b90aa89002c191351c9dfd218929a96\"}",
+    "context_digest": "251e3fa6321e7bce8daa4f4a0ed3c82e7c32fade3d50b5a05515aa027a5441ce",
+    "key": "d841fb2492837a3dbee66a77c978ad59be0dc19c1afb1cd591339add411d234b",
+    "log": "/workspaces/kprog-raw/copyhelper188/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+    "match": true,
+    "matching_loads": 1,
+    "object": "/workspaces/kprog-raw/copyhelper188/gen/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/trusted_x86.bpf.o",
+    "request": "x86_kvm_corpus_20261201_164031_677736-post-fg2gAp",
+    "task": "copyhelper188",
+    "time": "2026-12-07T02:49:41.543216+00:00",
+    "verdict": "refused"
+  },
+  "diagnostic_only": true
+}
