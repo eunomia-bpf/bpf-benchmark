@@ -21,13 +21,26 @@ private noncomputable def nextTest : CC.Expr := by
     | .Ssequence _ (.Sifthenelse test _ _) => test
     | _ => .Econst_int 0 CC.tint))
 
+private noncomputable def firstDecision : CC.Stmt := by
+  run_tac cachePart (← `(match X86RegisterWriteRspReleaseLoop.iteration with
+    | .Ssequence (.Ssequence first _) _ => first | _ => .Sskip))
+private noncomputable def oldThen : CC.Stmt := by
+  run_tac cachePart (← `(match X86RegisterWriteRspReleaseLoop.iteration with
+    | .Ssequence (.Ssequence _ (.Sifthenelse _ yes _)) _ => yes | _ => .Sskip))
+noncomputable def wordArm : CC.Stmt := by
+  run_tac cachePart (← `(match X86RegisterWriteRspReleaseLoop.iteration with
+    | .Ssequence _ (.Sifthenelse _ yes _) => yes | _ => .Sskip))
+noncomputable def byteArm : CC.Stmt := by
+  run_tac cachePart (← `(match X86RegisterWriteRspReleaseLoop.iteration with
+    | .Ssequence _ (.Sifthenelse _ _ no) => no | _ => .Sskip))
+
 /-- The original short-circuit decisions retain the whole-word and byte arms. -/
 theorem source : X86RegisterWriteRspReleaseLoop.iteration =
     .Ssequence
-      (.Ssequence X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_112
-        (.Sifthenelse oldTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113 zero))
-      (.Sifthenelse nextTest X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114
-        X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115) := rfl
+      (.Ssequence firstDecision
+        (.Sifthenelse oldTest oldThen zero))
+      (.Sifthenelse nextTest wordArm
+        byteArm) := rfl
 
 def index (slot : Fin 6) : BitVec 32 := BitVec.ofNat 32 (8 * slot.val)
 def offset (slot : Fin 6) : BitVec 64 := (index slot).setWidth 64 - 48#64
@@ -37,8 +50,8 @@ def whole (slot : Fin 6) (old next : BitVec 64) : Bool :=
     CC.Integers.Int64.cmp .Cle (offset slot + 8#64) next
 
 noncomputable def arm (slot : Fin 6) (old next : BitVec 64) : CC.Stmt :=
-  if whole slot old next then X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_114
-  else X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_115
+  if whole slot old next then wordArm
+  else byteArm
 
 noncomputable def temps (le : CC.TempEnv) (slot : Fin 6) (old next : BitVec 64) : CC.TempEnv :=
   (le.set X86_program_profile_bpf._t'117
@@ -68,8 +81,8 @@ theorem choose (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
     cases last : CC.Integers.Int64.cmp .Cle (offset slot + 8#64) next <;>
     apply internalRun_of_steps
   all_goals simp +decide only [steps, InternalPath, InternalState,
-    X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_112,
-    X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_113,
+    firstDecision,
+    oldThen,
     oldTest, nextTest, zero, arm, whole, temps, CC.doStep, CC.doEvalExpr, CC.typeof,
     observedIndex, observedOffset, observedOld, observedNext,
     CC.PTree.gss, CC.PTree.gso,
@@ -88,42 +101,47 @@ theorem choose (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)
   all_goals rfl
 
 /-- Genuine table-write release reads, loop entry and both source comparisons
-compose to the actual first word/byte arm in38 transitions. Every selector
+compose to the actual first word/byte arm in49 transitions. Every selector
 input is derived from the same original execution, not assumed afterward. -/
 theorem from_table (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)
-    (memory : CC.Mem) (bindingBlock cellsBlock : CC.Block) (cellsOffset : CC.Integers.Ptrofs)
+    (memory : CC.Mem) (bindingBlock cellsBlock stack : CC.Block) (cellsOffset : CC.Integers.Ptrofs)
     (old next : BitVec 64)
     (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))
     (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))
     (oldSp : le.get X86_program_profile_bpf.___x86_write_old_sp__5 = some (.Vlong old))
     (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))
+    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack 0))
     (newSp : CC.Mem.load CC.Mptr memory cellsBlock
       (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong next))
     (increasingOffset : CC.Integers.Int64.cmp .Cgt next old = true) :
-    InternalRun ge 38
+    InternalRun ge 49
       (.State function .Sskip (X86ShiftWriteback.tableCont k) e le memory)
       (.State function (arm (0 : Fin 6) old next)
-        (X86RegisterWriteRspReleaseLoop.loopContinuation (X86RegisterWriteRspRelease.releaseContinuation k)) e
+        (X86RegisterWriteRspReleaseLoop.loopContinuation
+          (X86RegisterWriteRspReleaseLoop.wrapperContinuation (X86RegisterWriteRspRelease.releaseContinuation k))) e
         (temps (X86RegisterWriteRspReleaseLoop.temps
-          (X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next)) (0 : Fin 6) old next) memory) := by
+          (X86RegisterWriteRspReleaseLoop.wrapperTemps
+            (X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next) stack old next)) (0 : Fin 6) old next) memory) := by
   let ready := X86RegisterWriteRspReleaseLoop.temps
-    (X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next)
+    (X86RegisterWriteRspReleaseLoop.wrapperTemps
+      (X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next) stack old next)
   have readyIndex : ready.get X86_program_profile_bpf.___x86_release_i__5 = some (.Vint (index (0 : Fin 6))) := by
     simp +decide [ready, X86RegisterWriteRspReleaseLoop.temps, index, CC.PTree.gss, CC.PTree.gso]
   have readyOffset : ready.get X86_program_profile_bpf.___x86_release_off__5 = some (.Vlong (offset (0 : Fin 6))) := by
     simp only [ready, X86RegisterWriteRspReleaseLoop.temps, CC.PTree.gss]
     rfl
   have readyOld : ready.get X86_program_profile_bpf.___x86_release_old__5 = some (.Vlong old) := by
-    simp +decide [ready, X86RegisterWriteRspReleaseLoop.temps, X86RegisterWriteRspRelease.temps,
+    simp +decide [ready, X86RegisterWriteRspReleaseLoop.temps, X86RegisterWriteRspRelease.temps, X86RegisterWriteRspReleaseLoop.wrapperTemps,
       CC.PTree.gss, CC.PTree.gso]
   have readyNext : ready.get X86_program_profile_bpf.___x86_release_new__5 = some (.Vlong next) := by
-    simp +decide [ready, X86RegisterWriteRspReleaseLoop.temps, X86RegisterWriteRspRelease.temps,
+    simp +decide [ready, X86RegisterWriteRspReleaseLoop.temps, X86RegisterWriteRspRelease.temps, X86RegisterWriteRspReleaseLoop.wrapperTemps,
       CC.PTree.gss, CC.PTree.gso]
-  exact (X86RegisterWriteRspReleaseLoop.from_table ge layout function e le k memory bindingBlock cellsBlock
-    cellsOffset old next binding destination oldSp cells newSp increasingOffset).trans
+  exact (X86RegisterWriteRspReleaseLoop.from_table ge layout function e le k memory bindingBlock cellsBlock stack
+    cellsOffset old next binding destination oldSp cells header newSp increasingOffset).trans
     (choose ge function e ready
-      (X86RegisterWriteRspReleaseLoop.loopContinuation (X86RegisterWriteRspRelease.releaseContinuation k))
+      (X86RegisterWriteRspReleaseLoop.loopContinuation
+          (X86RegisterWriteRspReleaseLoop.wrapperContinuation (X86RegisterWriteRspRelease.releaseContinuation k)))
       memory (0 : Fin 6) old next readyIndex readyOffset readyOld readyNext)
 
 end KProgFormal.ClightRefinement.X86RegisterWriteRspReleaseSelect
