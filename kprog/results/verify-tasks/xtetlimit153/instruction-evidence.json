@@ -1,0 +1,37 @@
+{
+  "B_commit": "ee04bcff357233f396dab8ebcb0ef1bc785db1bf",
+  "status": "refused",
+  "processed": 7462611,
+  "first_refusal_B": 12339,
+  "native_P": "0xce4",
+  "frame_bytes": 488,
+  "origin": {
+    "B": 10517,
+    "cell": "map .bss.kprog_stack offset 120",
+    "native_cell": "[rsp+0x78]",
+    "interval": "uint32 [0,0xffffffff]"
+  },
+  "positive_branch": {
+    "B": 10524,
+    "native_P": "0xb50/0xb53",
+    "remaining": "[1,0x7fffffff]"
+  },
+  "upper_interval_loss": {
+    "B": 10526,
+    "native_P": "0xb5a",
+    "operation": "uint32 4096 - remaining",
+    "signed_interval": "[0x80001001,4095]",
+    "unsigned_upper": "0xffffffff"
+  },
+  "downstream": {
+    "B": 12264,
+    "advance_unsigned_upper": "0xffffff80",
+    "B_pointer_add": [
+      12267,
+      12268
+    ],
+    "cursor_fixed_offset": 4096
+  },
+  "conditional_result": "cursor_offset=remaining in [0,4096] implies capped tail cursor_offset <=4096",
+  "scope": "No assertion that the failing abstract state or local fixtures are concretely reachable."
+}

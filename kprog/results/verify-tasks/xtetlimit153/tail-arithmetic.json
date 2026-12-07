@@ -1,0 +1,35 @@
+{
+  "conditional_pair_cases": 4097,
+  "premise": "cursor_offset = remaining and 0 <= remaining <= 4096",
+  "conclusion": "tail cursor_offset <= 4096, including the zero-count bypass",
+  "local_fixtures": [
+    {
+      "cursor": 4096,
+      "remaining": 4097,
+      "used": 4294967295,
+      "kept": 127,
+      "result": 4294971264,
+      "capped_result": 4096,
+      "same_result": false
+    },
+    {
+      "cursor": 4096,
+      "remaining": 2147483647,
+      "used": 2147487745,
+      "kept": 127,
+      "result": 2147491714,
+      "capped_result": 4096,
+      "same_result": false
+    },
+    {
+      "cursor": 4096,
+      "remaining": 4294967295,
+      "used": 4294967295,
+      "kept": 127,
+      "result": 4294971264,
+      "capped_result": 4096,
+      "same_result": false
+    }
+  ],
+  "scope": "The local unsigned cap alone does not establish the premise. The fixtures make no claim of native reachability."
+}

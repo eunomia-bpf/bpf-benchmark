@@ -1,0 +1,9 @@
+# Tetragon remaining-count interval origin
+
+The retained B at ee04bcff35 is refused at B12339 / P0xce4 after 7,462,611 processed instructions, with a 488-byte frame. Tetragon remains 0/14 and the named representatives remain 0/2. This task made no new production change and performed no generation, claim or load. Both index lookups reused the retained refusal.
+
+The earlier loss occurs at B10517: native [rsp+0x78] reloads from the generated stack map at offset 120, producing an unconstrained uint32. B10524 establishes only remaining in [1,INT_MAX], so B10526 / P0xb5a computes 4096-remaining with unsigned upper 0xffffffff. The unsigned cap and nonnegative advance later preserve upper 0xffffff80 at B12264. Adding it to buffer_heap_map offset 4096 leaves the cursor without the required upper interval.
+
+The local source cap establishes skip=max(used-127,0), kept=min(used,127). It supplies no constant cursor bound independently of the paired source invariant. check-tail.py passed 4,097 conditional cases: cursor_offset=remaining in [0,4096] implies final cursor_offset<=4096, including the zero-count bypass. Its other fixtures concern local algebra only and make no native-reachability claim. A constant cursor clamp therefore requires the global premise before it preserves semantics. This follows design.md's faithful-interpreter requirement; no range assumption was added.
+
+The restored predecessor source was saved and dropped through wt.sh within TTL. identity.json names the inspected native object and the prior load's verification identity; instruction-evidence.json and retained-origin-window.txt locate the earliest measured loss. result.md records the exact continuation: retain the exact 32-bit count interval across its stack-map reload, accounting for native writes and helper invalidation, then measure both still-refused representatives with the existing one-load protocol.

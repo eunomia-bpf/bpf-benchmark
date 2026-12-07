@@ -1,0 +1,50 @@
+     9cf:	29 f7                	sub    edi,esi
+     9d1:	89 7c 24 78          	mov    DWORD PTR [rsp+0x78],edi
+     9d5:	48 29 f5             	sub    rbp,rsi
+     9d8:	0f 82 44 01 00 00    	jb     b22 <generic_kprobe_process_filter+0xb22>
+     9de:	48 81 fd ff 0f 00 00 	cmp    rbp,0xfff
+     9e5:	0f 87 37 01 00 00    	ja     b22 <generic_kprobe_process_filter+0xb22>
+     b22:	48 8b 6c 24 08       	mov    rbp,QWORD PTR [rsp+0x8]
+     b27:	48 8b 5c 24 70       	mov    rbx,QWORD PTR [rsp+0x70]
+     b2c:	48 39 eb             	cmp    rbx,rbp
+     b2f:	74 ce                	je     aff <generic_kprobe_process_filter+0xaff>
+     b31:	31 c0                	xor    eax,eax
+     b33:	80 7c 24 7c 00       	cmp    BYTE PTR [rsp+0x7c],0x0
+     b38:	0f 94 c0             	sete   al
+     b3b:	01 c0                	add    eax,eax
+     b3d:	44 8b 7c 24 78       	mov    r15d,DWORD PTR [rsp+0x78]
+     b42:	45 89 be 10 64 00 00 	mov    DWORD PTR [r14+0x6410],r15d
+     b49:	41 89 86 14 64 00 00 	mov    DWORD PTR [r14+0x6414],eax
+     b50:	45 85 ff             	test   r15d,r15d
+     b53:	7e 12                	jle    b67 <generic_kprobe_process_filter+0xb67>
+     b55:	b8 00 10 00 00       	mov    eax,0x1000
+     b5a:	44 29 f8             	sub    eax,r15d
+     b5d:	41 89 86 10 64 00 00 	mov    DWORD PTR [r14+0x6410],eax
+     b64:	41 89 c7             	mov    r15d,eax
+     b67:	48 85 db             	test   rbx,rbx
+     b6a:	0f 84 60 02 00 00    	je     dd0 <generic_kprobe_process_filter+0xdd0>
+     b70:	31 c0                	xor    eax,eax
+     b72:	45 89 fc             	mov    r12d,r15d
+     b75:	41 83 ec 7f          	sub    r12d,0x7f
+     b79:	bd 7f 00 00 00       	mov    ebp,0x7f
+     b7e:	41 0f 42 ef          	cmovb  ebp,r15d
+     b82:	44 0f 42 e0          	cmovb  r12d,eax
+     b86:	44 89 fe             	mov    esi,r15d
+     ccb:	4c 01 e3             	add    rbx,r12
+     cce:	79 4c                	jns    d1c <generic_kprobe_process_filter+0xd1c>
+     cd0:	48 85 db             	test   rbx,rbx
+     cd3:	79 5b                	jns    d30 <generic_kprobe_process_filter+0xd30>
+     cd5:	31 c0                	xor    eax,eax
+     cd7:	41 83 ff 08          	cmp    r15d,0x8
+     cdb:	72 1c                	jb     cf9 <generic_kprobe_process_filter+0xcf9>
+     cdd:	89 e9                	mov    ecx,ebp
+     cdf:	31 c0                	xor    eax,eax
+     ce1:	48 89 c2             	mov    rdx,rax
+     ce4:	48 8b 04 03          	mov    rax,QWORD PTR [rbx+rax*1]
+    2b3c:	44 29 c8             	sub    eax,r9d
+    2b3f:	89 43 38             	mov    DWORD PTR [rbx+0x38],eax
+    2b42:	b8 01 00 00 00       	mov    eax,0x1
+    2b47:	4d 29 c8             	sub    r8,r9
+    2b4a:	0f 82 8e 00 00 00    	jb     2bde <cwd_read_v61+0x2b6>
+    2b50:	49 81 f8 ff 0f 00 00 	cmp    r8,0xfff
+    2b57:	0f 87 81 00 00 00    	ja     2bde <cwd_read_v61+0x2b6>
