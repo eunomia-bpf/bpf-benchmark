@@ -1,0 +1,153 @@
+{
+  "source_commit": "8b30b64c18d4754e0f2ff8287c00473418bc64e9",
+  "B": "/workspaces/kprog-raw/agenerr138/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "B_sha256": "3b4da6b7ce769d718b86a633155c81e3a31b55ab3bd2ce923e3e9806c5e381ab",
+  "loop_head": 19608,
+  "P_region": "0x2d44",
+  "exclusive_visits": 769154,
+  "incoming_states": 66,
+  "most_forms": {
+    "fp-32": [
+      "0",
+      "scalar(smin=umin=0x7fffffffffffffe0,smax=umax=0x7fffffffffffffe7,smin32=-32,smax32=-25,umin32=0xffffffe0,umax32=0xffffffe7,var_off=(0x7fffffffffffffe0; 0x7))",
+      "scalar(smin=umin=0x7fffffffffffffe8,smax=umax=0x7ffffffffffffff7,smin32=-24,smax32=-9,umin32=0xffffffe8,umax32=0xfffffff7,var_off=(0x7fffffffffffffe0; 0x1f))",
+      "scalar(umin=0x7ffffffffffffff8,umax=0xffffffffffffffdf)"
+    ],
+    "fp-248": [
+      "32",
+      "scalar(smax=-1,umin=0x8000000000000000,var_off=(0x8000000000000000; 0x7fffffffffffffff))",
+      "scalar(smax=0x8000000000000007,umin=0x8000000000000000,umax=0x8000000000000007,smin32=0,smax32=umax32=7,var_off=(0x8000000000000000; 0x7))",
+      "scalar(smin=0x8000000000000008,smax=-1,umin=0x8000000000000008,var_off=(0x8000000000000000; 0x7fffffffffffffff))"
+    ]
+  },
+  "selected": "fp-32",
+  "native_origin": "P0x2c4 str x20,[sp,#40]; P0x1138 str x20,[sp,#40]",
+  "later_read": "B19816 / P0x2dd8 ldr x20,[sp,#40]",
+  "auxiliary_cell": 3,
+  "logical_slot": 5,
+  "layout": "stack bias 288, current SP -288, native SP40 maps to slot5",
+  "proof": "The read macro uses cell3 only when STACK_POINTER_TAG(tag) is true. Full-word stores for other tags retain architectural bytes and stack/return payloads, and assign zero to the unobservable auxiliary cell. Live saved scalar and typed pointer values are preserved.",
+  "scope": "66 branch incoming states from rotating state capture; whole-run loop count from complete counters",
+  "instruction_records": [
+    {
+      "B": 679,
+      "opcode": "0x7b",
+      "dst": 10,
+      "src": 2,
+      "offset": -32,
+      "immediate": 0,
+      "source": {
+        "B": 679,
+        "file": "/var/tmp/kprog-tmp/agenerr138/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8b02e426ad45cc2124c0cfdc79330c754504ba305894afd433d411d8d028de53-5iz9_r_z/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X20, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 40ULL);",
+        "line": 15374,
+        "P": "0x1138",
+        "section": "kprobe/trusted"
+      }
+    },
+    {
+      "B": 2459,
+      "opcode": "0x7b",
+      "dst": 10,
+      "src": 5,
+      "offset": -32,
+      "immediate": 0,
+      "source": {
+        "B": 2459,
+        "file": "/var/tmp/kprog-tmp/agenerr138/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8b02e426ad45cc2124c0cfdc79330c754504ba305894afd433d411d8d028de53-5iz9_r_z/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X20, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 40ULL);",
+        "line": 2607,
+        "P": "0x2c4",
+        "section": "kprobe/trusted"
+      }
+    },
+    {
+      "B": 19522,
+      "opcode": "0x7b",
+      "dst": 10,
+      "src": 5,
+      "offset": -248,
+      "immediate": 0,
+      "source": {
+        "B": 19522,
+        "file": "/var/tmp/kprog-tmp/agenerr138/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8b02e426ad45cc2124c0cfdc79330c754504ba305894afd433d411d8d028de53-5iz9_r_z/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_A64_JCC(ARM64_COND_PL, 0x2d34, 0x2d68, arm64_l_2d68);",
+        "line": 38605,
+        "P": "0x2d34",
+        "section": "kprobe/trusted"
+      }
+    },
+    {
+      "B": 19608,
+      "opcode": "0xbf",
+      "dst": 1,
+      "src": 10,
+      "offset": 0,
+      "immediate": 0,
+      "source": {
+        "B": 19608,
+        "file": "/var/tmp/kprog-tmp/agenerr138/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8b02e426ad45cc2124c0cfdc79330c754504ba305894afd433d411d8d028de53-5iz9_r_z/generated/trusted_arm64.bpf.c",
+        "text": "            if (ARM64_SIM_L_EVAL_COND(ARM64_COND_EQ)) goto arm64_l_2d64;",
+        "line": 38725,
+        "P": "0x2d44",
+        "section": "kprobe/trusted"
+      }
+    },
+    {
+      "B": 19755,
+      "opcode": "0x79",
+      "dst": 5,
+      "src": 10,
+      "offset": -248,
+      "immediate": 0,
+      "source": {
+        "B": 19755,
+        "file": "/var/tmp/kprog-tmp/agenerr138/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8b02e426ad45cc2124c0cfdc79330c754504ba305894afd433d411d8d028de53-5iz9_r_z/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "line": 38949,
+        "P": "0x2da8",
+        "section": "kprobe/trusted"
+      }
+    },
+    {
+      "B": 19816,
+      "opcode": "0x79",
+      "dst": 5,
+      "src": 10,
+      "offset": -32,
+      "immediate": 0,
+      "source": {
+        "B": 19816,
+        "file": "/var/tmp/kprog-tmp/agenerr138/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-8b02e426ad45cc2124c0cfdc79330c754504ba305894afd433d411d8d028de53-5iz9_r_z/generated/trusted_arm64.bpf.c",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X20, ARM64_SP, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 40ULL);",
+        "line": 39134,
+        "P": "0x2dd8",
+        "section": "kprobe/trusted"
+      }
+    }
+  ],
+  "tag_correlation": [
+    {
+      "tagword": "11",
+      "cell3": "0",
+      "count": 3
+    },
+    {
+      "tagword": "11",
+      "cell3": "scalar(umin=0x7ffffffffffffff8,umax=0xffffffffffffffdf)",
+      "count": 36
+    },
+    {
+      "tagword": "11",
+      "cell3": "scalar(smin=umin=0x7fffffffffffffe8,smax=umax=0x7ffffffffffffff7,smin32=-24,smax32=-9,umin32=0xffffffe8,umax32=0xfffffff7,var_off=(0x7fffffffffffffe0; 0x1f))",
+      "count": 18
+    },
+    {
+      "tagword": "11",
+      "cell3": "scalar(smin=umin=0x7fffffffffffffe0,smax=umax=0x7fffffffffffffe7,smin32=-32,smax32=-25,umin32=0xffffffe0,umax32=0xffffffe7,var_off=(0x7fffffffffffffe0; 0x7))",
+      "count": 9
+    }
+  ],
+  "measured_limit": "All 66 observed incoming states have fp-104 tagword 11 (saved scalar). The fp-32 four forms are live scalar intervals, not inactive representatives. This candidate preserves those intervals and canonicalizes only inactive full-word representatives elsewhere.",
+  "earlier_native_origin": "P0x40 bpf_map_lookup_elem(args_map); P0x48 ldp x20,x22,[x0] loads x20 from args_map value offset0; P0x2c4 saves x20 to native SP40. The scalar intervals derive from map input data, so no equality of distinct values is established."
+}
