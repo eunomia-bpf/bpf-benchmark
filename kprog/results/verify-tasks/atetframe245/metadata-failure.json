@@ -1,0 +1,10 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "9350e1a7d20b42d63ab5953dcb390a06847733c5",
+  "stage": "llc-18 final MIR parsing",
+  "line": 199805,
+  "error": "expected a metadata node after 'debug-location'",
+  "cause": "Non-greedy re.search accepted an empty metadata operand.",
+  "repair": "Retain the complete debug location, excluding the memory annotation.",
+  "tests": 26
+}
