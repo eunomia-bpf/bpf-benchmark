@@ -1,0 +1,11 @@
+# post-JJoagQ first candidate load submission
+
+Candidate 93fe750aa9 generated successfully (generate.rc=0). bsame.py reports different from the retained post-JJoagQ B; vindex claim exit 1 (reserved), key fa685f21463dabd4ab5c065f1e289a19f90228acbf5274806ebfd2e4043b957b, owner atetframe295. Executable instructions: 66,758; direct frame: 416 B. No candidate load has returned a verdict. Verification source commit: f55068655d978551b0ed876817f976d2fa2e3992.
+
+Tetragon post-JJoagQ: 0/1 -> 0/1 recorded accepted; candidate verdict pending. Retained B at 56c2a54082 remains refused, processed 16,777,217 at B8204 / P0x190c, frame 416 B; retained capture counts are fp-264=53, fp-280=52, fp-344=51. Those counts belong to the retained B; the new B has no capture yet.
+
+Started transfer server PID 1364911, http://10.42.1.20:38495/, log /workspaces/kprog-raw/atetframe295/load-server.log. hostname -I confirmed 10.42.1.20. Submitted /workspaces/.agent-state/kprog-lanes/coordinator/spark-relay/req/atetframe295-1.sh; it remains queued at receipt time, so the Spark worker PID and finish time are not available. Expected output: /workspaces/kprog-raw/atetframe295/atetframe295-001-result.tar.gz after relay launch and one guest load. The relay launch itself is limited to 300 seconds. Input archive and jobs.json are ready. No generation process remains running.
+
+Next: inspect spark-relay/res/atetframe295-1.out and .rc; when the result archive exists, run python3 /workspaces/kprog-raw/atetframe295/collect.py once. It verifies identities and records the first verdict under the existing claim; do not run preflight.py or claim again. Summarize the recorded log with coordinator/tools/vlog.py. On acceptance, ensure freeze-open.tsv has current evidence and land atetframe295. On refusal, record the new B instruction and P mapping, processed count and fp-264/fp-280/fp-344 state forms; use one permitted processing-limit diagnostic if the stock log lacks those forms, then save/drop atetframe295. Keep all logs. Stop server PID 1364911 after collection; schedule.done ends the Spark worker after upload. The worktree /var/tmp/kprog-worktrees/kprog-atetframe295 must be landed or saved/dropped before 11:55 UTC. Candidate production commits remain unlanded.
+
+The pending relay launch is the only remaining prerequisite for collection; this session ends without waiting for it.
