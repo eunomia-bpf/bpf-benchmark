@@ -1,0 +1,54 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index f53c768eb7..491068d1bb 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -329,3 +329,4 @@ kprog/verifier_shaping.py	2026-12-07	/workspaces/kprog-raw/copyhelper176/instruc
+ kprog/x86/micro-prog/generate_micro_sim_proofs.py	2026-12-07	/workspaces/kprog-raw/copyhelper176/instruction-evidence.json: B14007/P0x1224; four-byte source tail exact starts 4089..4092; preserve scalar endpoint relative to captured typed base	copyhelper176
+ kprog/verifier_shaping.py	2026-12-07	/workspaces/repository/kprog/results/verify-tasks/copyhelper/round177/bulk-loop-evidence.json: B12095/P0x1138; 1046528 bounded native reads; share captured base/remaining relation across bulk and tails	copyhelper179
+ kprog/x86/micro-prog/generate_micro_sim_proofs.py	2026-12-07	/workspaces/repository/kprog/results/verify-tasks/copyhelper/round177/bulk-loop-evidence.json: B12095/P0x1138; 1046528 bounded native reads; share captured base/remaining relation across bulk and tails	copyhelper179
++kprog/verifier_shaping.py	2026-12-07	/workspaces/kprog-raw/copyhelper182/P-region-evidence.json: P0x1340 1535838/16777217 visits; B22002-B22014 repeat iterator range tests although every native address uses a bounded scalar mask	copyhelper182
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index dc7f170fc5..6d4ba82f29 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -5246,6 +5246,24 @@ def append_x86_residual_index(lines, fact, *, isa, scalar_offset=None, promoted=
+         '#else'])
+ 
+ 
++def x86_masked_copy_iterator(position, end):
++    """Iterate the numeric range when the body already bounds its index.
++
++    Numeric iterators return exactly [0, end). The copy body masks every
++    exposed index, so it needs no second range test for each returned value.
++    Keep the ordinary iterator cleanup on all exits, including fault paths.
++    """
++    return (
++        'for (struct bpf_iter_num __x86_copy_it '
++        '__attribute__((aligned(8), cleanup(bpf_iter_num_destroy))), '
++        '*__x86_copy_init __attribute__((unused)) = '
++        f'(bpf_iter_num_new(&__x86_copy_it, 0, {end}), '
++        '(void)bpf_iter_num_destroy, (void *)0); '
++        '({ int *__x86_copy_next = bpf_iter_num_next(&__x86_copy_it); '
++        f'__x86_copy_next && (({position} = *__x86_copy_next), 1); }}); ) {{'
++    )
++
++
+ def append_x86_strided_copy(lines, copy, *, isa):
+     """Use a numeric iterator for the same ordered qword memory operations."""
+     w, index, counter, mask = copy
+@@ -5269,13 +5287,13 @@ def append_x86_strided_copy(lines, copy, *, isa):
+     if direct:
+         lines.extend([
+             f'\t\tif (X86_SIM_L_REG_TAG({source}) == X86_SIM_TAG_MAP_VALUE && X86_SIM_L_REG_TAG({dest}) == X86_SIM_TAG_MAP_VALUE) {{',
+-            f'\t\t\tbpf_for({name}_position, 0, {name}_length >> 3) {{',
++            '\t\t\t' + x86_masked_copy_iterator(f'{name}_position', f'{name}_length >> 3'),
+             f'\t\t\t\t__u64 __x86_qword_offset = ((__u32){name}_position & {mask >> 3}U) << 3;',
+             f'\t\t\t\t__u64 __x86_qword_value = KPROG_X86_MEM_LOAD(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR({source}), __x86_qword_offset), X86_WIDTH_64);',
+             f'\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH({value}, __x86_qword_value, X86_WIDTH_64);',
+             f'\t\t\t\tKPROG_X86_MEM_STORE(KPROG_PTR_ADD64_BITS(X86_SIM_L_READ_REG_PTR({dest}), __x86_qword_offset), X86_WIDTH_64, __x86_qword_value);',
+             '\t\t\t}', '\t\t} else {'])
+-    lines.append(f'\t\tbpf_for({name}_position, 0, {name}_length >> 3) {{')
++    lines.append('\t\t' + x86_masked_copy_iterator(f'{name}_position', f'{name}_length >> 3'))
+     # Reconstruct the decoded index for the general memory-domain path.
+     if 'X86_RSP' not in {counter, index}:
+         lines.append(f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({index}, ((__u32){name}_position & {mask >> 3}U) << 3, X86_WIDTH_32);')

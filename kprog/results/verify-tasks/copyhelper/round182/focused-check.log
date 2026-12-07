@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/copyhelper182/check_iterator.py", line 4, in <module>
+    spec=importlib.util.spec_from_file_location('shaping',W/'kprog/verifier_shaping.py');g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
+                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/var/tmp/kprog-worktrees/kprog-copyhelper181/kprog/verifier_shaping.py", line 17, in <module>
+    from trusted_generation import packet_bounds_compiler
+ModuleNotFoundError: No module named 'trusted_generation'
