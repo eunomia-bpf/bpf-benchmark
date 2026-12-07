@@ -1,0 +1,176 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "9505c338f5d4d4599f890655b1a8068b34b999d5",
+  "verdict": "refused",
+  "processed": 16777217,
+  "processing_limit": 16777216,
+  "frame_bytes": 488,
+  "first_refusal_B": 21395,
+  "native_P": "0x195c",
+  "native_instruction": "bl bpf_map_lookup_elem",
+  "mapping_basis": "BTF call at source line 19144 follows call at line 19109; native proof calls at P0x1950 and P0x195c, then compare at P0x1960 and LDP at P0x1968",
+  "lowering_region": "ARM64_SIM_L_HELPER_CLOBBERS / ARM64_SIM_L_STACK_RELEASE",
+  "byte_store": "*(u8 *)(r3 +0) = r2",
+  "incoming_values": {
+    "R1": 64,
+    "R2": "scalar fresh environment input",
+    "R3": "arena+203"
+  },
+  "instructions": [
+    {
+      "B": 21390,
+      "ins": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mapping": {
+        "B": 21276,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "line": 19144
+      }
+    },
+    {
+      "B": 21391,
+      "ins": [
+        15,
+        35,
+        0,
+        0
+      ],
+      "mapping": {
+        "B": 21276,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "line": 19144
+      }
+    },
+    {
+      "B": 21392,
+      "ins": [
+        24,
+        2,
+        0,
+        0
+      ],
+      "mapping": {
+        "B": 21276,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "line": 19144
+      }
+    },
+    {
+      "B": 21393,
+      "ins": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mapping": {
+        "B": 21276,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "line": 19144
+      }
+    },
+    {
+      "B": 21394,
+      "ins": [
+        121,
+        34,
+        0,
+        0
+      ],
+      "mapping": {
+        "B": 21276,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "line": 19144
+      }
+    },
+    {
+      "B": 21395,
+      "ins": [
+        115,
+        35,
+        0,
+        0
+      ],
+      "mapping": {
+        "B": 21276,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "line": 19144
+      }
+    },
+    {
+      "B": 21396,
+      "ins": [
+        166,
+        8,
+        268,
+        5
+      ],
+      "mapping": {
+        "B": 21276,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "line": 19144
+      }
+    },
+    {
+      "B": 21397,
+      "ins": [
+        188,
+        18,
+        0,
+        0
+      ],
+      "mapping": {
+        "B": 21276,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "line": 19144
+      }
+    },
+    {
+      "B": 21398,
+      "ins": [
+        68,
+        2,
+        0,
+        4
+      ],
+      "mapping": {
+        "B": 21276,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "line": 19144
+      }
+    },
+    {
+      "B": 21399,
+      "ins": [
+        24,
+        3,
+        0,
+        136
+      ],
+      "mapping": {
+        "B": 21276,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "line": 19144
+      }
+    },
+    {
+      "B": 21400,
+      "ins": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mapping": {
+        "B": 21276,
+        "source": "\tARM64_SIM_BPF_CALL_bpf_map_lookup_elem();",
+        "line": 19144
+      }
+    }
+  ],
+  "log": "/workspaces/kprog-raw/atetframe265/results/atetframe265-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz"
+}
