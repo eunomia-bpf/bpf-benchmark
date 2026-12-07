@@ -42,7 +42,7 @@ private theorem route_steps (ge : CC.CGenv) (function : CC.Function) (e : CC.Env
   all_goals apply internalRun_of_steps
   all_goals
     simp +decide [steps, InternalPath, InternalState, CC.doStep,
-      X86ShiftLeftClassify.dispatch, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_69,
+      X86ShiftLeftClassify.dispatch, X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_72,
       choice, CC.doEvalExpr, CC.typeof, CC.typeconv, CC.removeAttributes, CC.tattr,
       CC.tuchar, CC.tuint, CC.tint, CC.Cop.semBinaryOperation, CC.Cop.semCmp,
       CC.Cop.classifyCmp, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
@@ -59,7 +59,7 @@ private theorem write_steps (ge : CC.CGenv) (function : CC.Function) (e : CC.Env
   apply internalRun_of_steps
   all_goals
     simp +decide [steps, InternalPath, InternalState, choice,
-      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_68,
+      X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_71,
       temps, List.replicate, List.foldl, CC.doStep, CC.doEvalExpr, CC.typeof,
       CC.Cop.semCast, CC.Cop.classifyCast, CC.Cop.castIntInt, CC.tuint,
       CC.Integers.Int.repr, CC.Integers.MI.repr, CC.Eapp, CC.E0]
