@@ -175,12 +175,23 @@ static unsigned failures, calls, seen_id, cases, helper_id;
 static __u64 expected[5];
 static long output_result = (long)RETURN_BITS;
 static int output_memory;
-static __u64 value_for(unsigned i) { return 0x98765432fedcba00ULL + i; }
-static void check_arg(unsigned index, __u64 got) {
-    if (got != expected[index]) {
-        printf("helper%u arg%u got%llx expected%llx\n", seen_id, index, got, expected[index]);
+static const char *helper_name;
+static unsigned helper_stack_mode;
+static long helper_result;
+static void check_value(const char *condition, unsigned index, __u64 got,
+                        __u64 want, unsigned line) {
+    if (got != want) {
+        printf("%s:%u helper=%s id=%u stack=%u result=%ld %s[%u] got=%llx expected=%llx\n",
+               __FILE__, line, helper_name, helper_id, helper_stack_mode,
+               helper_result, condition, index, got, want);
         failures++;
     }
+}
+#define EXPECT_VALUE(CONDITION, INDEX, GOT, WANT) \
+    check_value(CONDITION, INDEX, (__u64)(GOT), (__u64)(WANT), __LINE__)
+static __u64 value_for(unsigned i) { return 0x98765432fedcba00ULL + i; }
+static void check_arg(unsigned index, __u64 got) {
+    EXPECT_VALUE("argument", index, got, expected[index]);
 }
 struct __sk_buff;
 struct bpf_fib_lookup;
@@ -889,6 +900,7 @@ static void * bpf_map_lookup_percpu_elem(void * arg0, const void * arg1, __u32 a
 void arm64_sim_unsupported_opcode(void) { abort(); }
 #define CHECK_HELPER(NAME, RESULT, MASK, TAG, SIZE_ARG, ...) \
     do { \
+        helper_name=#NAME; helper_stack_mode=stack_mode; helper_result=(long)RETURN_BITS; \
         ARM64_SIM_ENTRY_XDP(&ctx); \
         __a64_sp = -16; /* Own helper arguments, including output bytes. */ \
         for (unsigned i=0; i<31; i++) { \
@@ -900,16 +912,26 @@ void arm64_sim_unsupported_opcode(void) { abort(); }
         calls=0; seen_id=0; \
         __a64_n=0; __a64_z=1; __a64_c=1; __a64_v=0; \
         ARM64_SIM_BPF_CALL_##NAME(); \
-        if (calls!=1 || seen_id!=helper_id || __a64_x0.x!=(__u64)(unsigned long)(RESULT)RETURN_BITS \
-            || __a64_x0_tag!=(TAG) || __a64_n!=0 || __a64_z!=0 || __a64_c!=0 || __a64_v!=0) failures++; \
+        EXPECT_VALUE("calls", 0, calls, 1); \
+        EXPECT_VALUE("identity", 0, seen_id, helper_id); \
+        EXPECT_VALUE("return value", 0, __a64_x0.x, (unsigned long)(RESULT)RETURN_BITS); \
+        EXPECT_VALUE("return tag", 0, __a64_x0_tag, TAG); \
+        EXPECT_VALUE("N flag", 0, __a64_n, 0); \
+        EXPECT_VALUE("Z flag", 0, __a64_z, 0); \
+        EXPECT_VALUE("C flag", 0, __a64_c, 0); \
+        EXPECT_VALUE("V flag", 0, __a64_v, 0); \
         for (unsigned i=1; i<31; i++) { \
             __u64 want = stack_mode && ((MASK) & (1ULL<<i)) ? (__u64)-8LL : value_for(i); \
             if (stack_mode && (int)i==(SIZE_ARG)) want=8; \
             __u8 tag = stack_mode && ((MASK) & (1ULL<<i)) ? ARM64_SIM_TAG_STACK : ARM64_SIM_TAG_SCALAR; \
             if (i < 19) { want=0; tag=ARM64_SIM_TAG_SCALAR; } \
-            if (ARM64_SIM_L_READ_REG(i)!=want || ARM64_SIM_L_REG_TAG(i)!=tag) failures++; \
+            EXPECT_VALUE("register value", i, ARM64_SIM_L_READ_REG(i), want); \
+            EXPECT_VALUE("register tag", i, ARM64_SIM_L_REG_TAG(i), tag); \
         } \
-        if (__a64_sp != -16 || __a64_lr != 0 || __a64_v0 != 0 || __a64_v0_hi != 0) failures++; \
+        EXPECT_VALUE("SP", 0, __a64_sp, -16); \
+        EXPECT_VALUE("LR", 0, __a64_lr, 0); \
+        EXPECT_VALUE("V0 low", 0, __a64_v0, 0); \
+        EXPECT_VALUE("V0 high", 0, __a64_v0_hi, 0); \
         (void)__a64_sim_skb_ctx; (void)__a64_sim_abi_kind; \
         (void)&__a64_stack; (void)__a64_stack_tag[0]; \
         cases++; \
@@ -1229,6 +1251,8 @@ static void run_output_effects(void) {
     output_memory=1;
     for (unsigned id=105; id<=163; id+=58) {
         for (unsigned r=0; r<3; r++) {
+            helper_name=id==105?"bpf_strtol":"bpf_check_mtu";
+            helper_id=id; helper_stack_mode=1; helper_result=returns[r];
             ARM64_SIM_ENTRY_XDP(&ctx);
             __a64_sp = -16;
             const unsigned slot=(ARM64_SIM_STACK_BIAS-16)/8;
@@ -1249,10 +1273,15 @@ static void run_output_effects(void) {
             const unsigned written=id==105?8:(output_result>=0?4:0);
             const __u64 value=id==105?(output_result<0?0:42):1500;
             for (unsigned i=0;i<16;i++)
-                if (__a64_stack.b[slot*8+i]!=(i<written?(__u8)(value>>(i*8)):0xa5)) failures++;
-            if (calls!=1 || seen_id!=id || ARM64_SIM_L_READ_REG(ARM64_X0)!=(__u64)output_result ||
-                ARM64_SIM_L_TAG_GET(slot)!=(written?ARM64_SIM_TAG_SCALAR:ARM64_SIM_TAG_STACK) ||
-                ARM64_SIM_L_TAG_GET(slot+1)!=ARM64_SIM_TAG_RETURN) failures++;
+                EXPECT_VALUE("output byte", i, __a64_stack.b[slot*8+i],
+                             i<written?(__u8)(value>>(i*8)):0xa5);
+            EXPECT_VALUE("calls", 0, calls, 1);
+            EXPECT_VALUE("identity", 0, seen_id, id);
+            EXPECT_VALUE("return value", 0, ARM64_SIM_L_READ_REG(ARM64_X0), output_result);
+            EXPECT_VALUE("output tag", slot, ARM64_SIM_L_TAG_GET(slot),
+                         written?ARM64_SIM_TAG_SCALAR:ARM64_SIM_TAG_STACK);
+            EXPECT_VALUE("adjacent output tag", slot+1, ARM64_SIM_L_TAG_GET(slot+1),
+                         ARM64_SIM_TAG_RETURN);
             cases++;
         }
     }
