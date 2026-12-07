@@ -1,0 +1,9 @@
+aframe298 completed the inherited generation diagnosis. Production changes: none. Candidate 750f89385f remains unlanded.
+
+The four-parameter assertion was stale: final LLVM, BTF and ELF agree on a helper with one pointer input, with BTF parameter name arg1. No metadata rewrite is needed. Measured frames are 664/56 B, rounded chain 736 B, exceeding the task's 512 B requirement. Actual B instruction 2146 stores r4 at r10-520; deepest direct frame offset is -664. The prior B at 2f5cb4d2f9 stays refused at B1977 / 1,029 processed, native P+0x8c str xzr, [x8, #8]!. The generated 750f89385f B differs by bsame and has no indexed verdict. It was not claimed, dispatched or loaded. No generation was repeated.
+
+Before -> after (carried counts, no census): bcc 23/23 -> 23/23; cilium 28/28 -> 28/28; katran 1/1 -> 1/1; otel 6/13 -> 6/13; tetragon 66/115 -> 66/115; Tracee 140/169 -> 140/169; arm64 264/349 -> 264/349; post-HZ4h1r 0/1 -> 0/1.
+
+Saved/dropped aframe296 worktree at 09:34:24Z: /workspaces/kprog-raw/worktrees-saved/kprog-aframe296-20261207T093424Z. All 33 candidate commits remain saved. No services were started; no background jobs remain from this session. Pipeline 1332915 has exited. Final BC remains /var/tmp/kprog-tmp/aframe296/generated-final.bc; B remains /workspaces/kprog-raw/aframe296/generated/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.bpf.o.
+
+Exact next step: restore the saved candidate chain in a fresh task worktree. Inspect scalarizeFinalCapture and the final aggregate capture to identify why four scalar inputs became one aggregate pointer. Fix the capture/liveness cause with native semantics kept; generate the named request only; check actual LLVM/BTF ABI correspondence and a rounded chain <=512 B; compare with the retained B, claim and load a different B once. Landing remains blocked by measured frames. See kprog/results/verify-tasks/aframe298/README.md and generated-evidence.json.

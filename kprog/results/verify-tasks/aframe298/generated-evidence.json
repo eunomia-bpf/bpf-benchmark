@@ -1,0 +1,61 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r",
+  "source_commit": "750f89385fe3fd9cc374fb48bd9efe30192f5964",
+  "object": "/workspaces/kprog-raw/aframe296/generated/arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r/trusted_arm64.bpf.o",
+  "sha256": "bb7c780bc4fe28a636f66e501f8989680d60ba8801168990e903de9d1312803a",
+  "helper": {
+    "name": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+    "llvm_parameter": "ptr %0",
+    "btf_parameter_name": "arg1",
+    "btf_parameter_kind": "pointer",
+    "metadata_matches": true
+  },
+  "frames": [
+    {
+      "function": "trusted_arm64_arm64_sim_xdp",
+      "bytes": 664
+    },
+    {
+      "function": "trusted_arm64_arm64_sim_xdp.native_region.capture.capture",
+      "bytes": 56
+    }
+  ],
+  "rounded_chain": 736,
+  "frame_requirement_met": false,
+  "stack_accesses_beyond_512_count": 9386,
+  "deepest_direct_frame_offset": -664,
+  "first_stack_accesses_beyond_512": [
+    {
+      "section": "kprobe/trusted",
+      "instruction": 2146,
+      "code": 123,
+      "offset": -520,
+      "function": "trusted_arm64_arm64_sim_xdp"
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 13979,
+      "code": 121,
+      "offset": -520,
+      "function": "trusted_arm64_arm64_sim_xdp"
+    },
+    {
+      "section": "kprobe/trusted",
+      "instruction": 14212,
+      "code": 121,
+      "offset": -520,
+      "function": "trusted_arm64_arm64_sim_xdp"
+    }
+  ],
+  "first_stack_access_assembly": "*(u64 *)(r10 -520) = r4",
+  "prior_verdict": {
+    "source_commit": "2f5cb4d2f981fafbb2f731b7e842db5296b1622d",
+    "verdict": "refused",
+    "instruction": 1977,
+    "processed": 1029,
+    "native_offset": "0x8c",
+    "native_instruction": "str xzr, [x8, #8]!"
+  },
+  "load_state": "not dispatched: rounded frame chain exceeds task requirement",
+  "new_checker_verdict": null
+}

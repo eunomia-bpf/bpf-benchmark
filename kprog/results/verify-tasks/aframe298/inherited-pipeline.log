@@ -1,0 +1,13 @@
+1 1 arm64_qemu_corpus_19700101_000002_713901-post-HZ4h1r generated
+status counts: {"error": 0, "generated": 1}
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/aframe296/check_generated.py", line 26, in <module>
+    assert len(helpers)==1 and helpers[0]['parameters']==4,helpers
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [{'name': 'trusted_arm64_arm64_sim_xdp.native_region.capture.capture', 'prototype': 18, 'parameters': 1, 'parameter_names': ['arg1']}]
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/aframe296/package.py", line 8, in <module>
+    subprocess.run(['python3',str(R/'check_generated.py')],stdin=subprocess.DEVNULL,check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '/workspaces/kprog-raw/aframe296/check_generated.py']' returned non-zero exit status 1.
