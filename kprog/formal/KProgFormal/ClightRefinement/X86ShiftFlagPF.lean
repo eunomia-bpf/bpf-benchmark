@@ -55,11 +55,11 @@ theorem parity (value : BitVec 64) :
 
 
 def writer : CC.Stmt := by
-  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_91 with
+  run_tac cachePart (← `(match X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_94 with
     | .Ssequence _ (.Sifthenelse _ active _) => active | _ => .Sskip))
 
 def afterTemps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs) : CC.TempEnv :=
-  le.set X86_program_profile_bpf._t'207 (.Vptr block offset)
+  le.set X86_program_profile_bpf._t'199 (.Vptr block offset)
 
 private theorem index_bound (value : BitVec 64) : (index value).toNat < 16 := by
   rw [index_eq]
@@ -97,7 +97,7 @@ private def valueExpr : CC.Expr := by
     | _ => .Econst_int (0#32) CC.tint))
 
 private theorem writer_source : writer =
-    .Ssequence (.Sset X86_program_profile_bpf._t'207 pointerExpr)
+    .Ssequence (.Sset X86_program_profile_bpf._t'199 pointerExpr)
       (.Sassign targetExpr valueExpr) := rfl
 
 /-- The actual PF pointer read and byte store execute with the original current-heap operations. -/
@@ -219,16 +219,16 @@ while every other temporary retains its incoming value. -/
 theorem temps (le : CC.TempEnv) (block : CC.Block) (offset : CC.Integers.Ptrofs) :
     (afterTemps (selectedTemps le) block offset).get X86_program_profile_bpf._t'71 = some (.Vint (1#32)) ∧
     (afterTemps (selectedTemps le) block offset).get X86_program_profile_bpf._t'70 = some (.Vint (1#32)) ∧
-    (afterTemps (selectedTemps le) block offset).get X86_program_profile_bpf._t'207 = some (.Vptr block offset) ∧
+    (afterTemps (selectedTemps le) block offset).get X86_program_profile_bpf._t'199 = some (.Vptr block offset) ∧
     ∀ id, id ≠ X86_program_profile_bpf._t'71 → id ≠ X86_program_profile_bpf._t'70 →
-      id ≠ X86_program_profile_bpf._t'207 →
+      id ≠ X86_program_profile_bpf._t'199 →
       (afterTemps (selectedTemps le) block offset).get id = le.get id := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · simp +decide [afterTemps, selectedTemps, CC.PTree.gso]
   · simp +decide [afterTemps, selectedTemps, CC.PTree.gso]
   · simp [afterTemps]
-  · intro id ne71 ne70 ne209
-    simp [afterTemps, selectedTemps, CC.PTree.gso, Ne.symm ne71, Ne.symm ne70, Ne.symm ne209]
+  · intro id ne71 ne70 ne199
+    simp [afterTemps, selectedTemps, CC.PTree.gso, Ne.symm ne71, Ne.symm ne70, Ne.symm ne199]
 
 /-- The source byte equals the mature SHL parity flag for every oracle choice. -/
 theorem native_value (size : X86.Size) (lhs value : BitVec 64) (n : Nat)
