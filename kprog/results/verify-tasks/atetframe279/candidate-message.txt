@@ -1,0 +1,5 @@
+Preserve the native word-copy index at iterator exit
+
+Design: kprog/docs/design.md specializes a faithful ISA interpreter to the target native program. Reconstruct both final W registers from the native length rounded down to eight, with a minimum of eight. The retained source bound proves removed high bits are zero. Keep the ordered accesses and original compare flags.
+
+Evidence: post-BZEDvA at 1f185643f8 was refused at B56853 / P0x1a04 after 759302 instructions, frame 472 B. Ten focused tests pass, including 32776 ordered overlap, register and flag cases and exit-index boundary tests.

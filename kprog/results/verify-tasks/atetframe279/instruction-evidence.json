@@ -1,0 +1,249 @@
+{
+  "request": "post-BZEDvA",
+  "previous_source_commit": "1f185643f83f5b74c5d4bff7347fc7ee49e8405e",
+  "previous_processing_limit": {
+    "B": 21395,
+    "P": "0x195c",
+    "processed": 16777217
+  },
+  "recorded_verdict": {
+    "B": 56853,
+    "P": "0x1a04",
+    "processed": 759302,
+    "frame": 472,
+    "status": "refused"
+  },
+  "instructions": [
+    {
+      "P": "0x1980",
+      "raw": "mov w9, wzr"
+    },
+    {
+      "P": "0x1984",
+      "raw": "ldr x8, [x2, w9, uxtw]"
+    },
+    {
+      "P": "0x1988",
+      "raw": "str x8, [x0, w9, uxtw]"
+    },
+    {
+      "P": "0x198c",
+      "raw": "add w8, w9, #0x8"
+    },
+    {
+      "P": "0x1990",
+      "raw": "add w9, w9, #0x10"
+    },
+    {
+      "P": "0x1994",
+      "raw": "cmp w9, w1"
+    },
+    {
+      "P": "0x1998",
+      "raw": "mov w9, w8"
+    },
+    {
+      "P": "0x199c",
+      "raw": "b.ls 1984 <filter_char_buf_equal+0x41c>"
+    },
+    {
+      "P": "0x19a0",
+      "raw": "tbnz w1, #2, 19e4 <filter_char_buf_equal+0x47c>"
+    },
+    {
+      "P": "0x19a4",
+      "raw": "tbnz w1, #1, 19f4 <filter_char_buf_equal+0x48c>"
+    },
+    {
+      "P": "0x19a8",
+      "raw": "tbz w1, #0, 17b0 <filter_char_buf_equal+0x248>"
+    },
+    {
+      "P": "0x19ac",
+      "raw": "b 1a04 <filter_char_buf_equal+0x49c>"
+    },
+    {
+      "P": "0x19b0",
+      "raw": "mov w9, wzr"
+    },
+    {
+      "P": "0x19b4",
+      "raw": "nop"
+    },
+    {
+      "P": "0x19b8",
+      "raw": "ldr x8, [x2, w9, uxtw]"
+    },
+    {
+      "P": "0x19bc",
+      "raw": "str x8, [x0, w9, uxtw]"
+    },
+    {
+      "P": "0x19c0",
+      "raw": "add w8, w9, #0x8"
+    },
+    {
+      "P": "0x19c4",
+      "raw": "add w9, w9, #0x10"
+    },
+    {
+      "P": "0x19c8",
+      "raw": "cmp w9, w1"
+    },
+    {
+      "P": "0x19cc",
+      "raw": "mov w9, w8"
+    },
+    {
+      "P": "0x19d0",
+      "raw": "b.ls 19b8 <filter_char_buf_equal+0x450>"
+    },
+    {
+      "P": "0x19d4",
+      "raw": "tbnz w1, #2, 1a10 <filter_char_buf_equal+0x4a8>"
+    },
+    {
+      "P": "0x19d8",
+      "raw": "tbnz w1, #1, 1a20 <filter_char_buf_equal+0x4b8>"
+    },
+    {
+      "P": "0x19dc",
+      "raw": "tbz w1, #0, 17b0 <filter_char_buf_equal+0x248>"
+    },
+    {
+      "P": "0x19e0",
+      "raw": "b 1a30 <filter_char_buf_equal+0x4c8>"
+    },
+    {
+      "P": "0x19e4",
+      "raw": "ldr w9, [x2, w8, uxtw]"
+    },
+    {
+      "P": "0x19e8",
+      "raw": "str w9, [x0, w8, uxtw]"
+    },
+    {
+      "P": "0x19ec",
+      "raw": "orr w8, w8, #0x4"
+    },
+    {
+      "P": "0x19f0",
+      "raw": "tbz w1, #1, 19a8 <filter_char_buf_equal+0x440>"
+    },
+    {
+      "P": "0x19f4",
+      "raw": "ldrh w9, [x2, w8, uxtw]"
+    },
+    {
+      "P": "0x19f8",
+      "raw": "strh w9, [x0, w8, uxtw]"
+    },
+    {
+      "P": "0x19fc",
+      "raw": "add w8, w8, #0x2"
+    },
+    {
+      "P": "0x1a00",
+      "raw": "tbz w1, #0, 17b0 <filter_char_buf_equal+0x248>"
+    },
+    {
+      "P": "0x1a04",
+      "raw": "ldrb w9, [x2, w8, uxtw]"
+    },
+    {
+      "P": "0x1a08",
+      "raw": "strb w9, [x0, w8, uxtw]"
+    },
+    {
+      "P": "0x1a0c",
+      "raw": "b 17b0 <filter_char_buf_equal+0x248>"
+    },
+    {
+      "P": "0x1a10",
+      "raw": "ldr w9, [x2, w8, uxtw]"
+    }
+  ],
+  "states": [
+    {
+      "context": [
+        808,
+        1308
+      ],
+      "P": "0x1980",
+      "max1": 4096,
+      "max8": null,
+      "max9": null
+    },
+    {
+      "context": [
+        800,
+        2636
+      ],
+      "P": "0x1980",
+      "max1": 4096,
+      "max8": null,
+      "max9": null
+    },
+    {
+      "context": [
+        848,
+        3224
+      ],
+      "P": "0x1980",
+      "max1": 4096,
+      "max8": null,
+      "max9": null
+    },
+    {
+      "context": [
+        504,
+        1308
+      ],
+      "P": "0x1980",
+      "max1": 4096,
+      "max8": null,
+      "max9": null
+    },
+    {
+      "context": [
+        808,
+        1308
+      ],
+      "P": "0x1a04",
+      "max1": 4096,
+      "max8": 4294967295,
+      "max9": null
+    },
+    {
+      "context": [
+        800,
+        2636
+      ],
+      "P": "0x1a04",
+      "max1": 4096,
+      "max8": 4294967295,
+      "max9": null
+    },
+    {
+      "context": [
+        848,
+        3224
+      ],
+      "P": "0x1a04",
+      "max1": 4096,
+      "max8": 4294967295,
+      "max9": null
+    },
+    {
+      "context": [
+        504,
+        1308
+      ],
+      "P": "0x1a04",
+      "max1": 4096,
+      "max8": 4294967295,
+      "max9": null
+    }
+  ],
+  "cause": "Numeric iterator exit forgets the final native word-copy index; rematerialize the exact index max(8, length rounded down to eight) using the statically established length interval. No memory operation, source condition or flag change."
+}

@@ -1,0 +1,17 @@
+ kprog/arm64/arm64_sim_local_bpf.h                  |   68 +-
+ kprog/arm64/micro-prog/arm64_abi.py                |   21 +-
+ .../arm64/micro-prog/generate_micro_sim_proofs.py  |    4 +-
+ kprog/arm64/test_byte_frame_storage.py             |  151 ++
+ kprog/arm64/test_compare_interval.py               |   46 +
+ kprog/arm64/test_frame_initializer_sinking.py      |   81 +
+ kprog/arm64/test_shifted_frame_values.py           |  191 ++
+ kprog/arm64/test_stack_release_cursor.py           |  104 +
+ kprog/arm64/test_word_copy_iterator.py             |  120 +
+ kprog/arm64/trusted_specializer.py                 |    6 +-
+ kprog/arm64_map_value_provenance.py                |  208 ++
+ kprog/arm64_target_configuration.py                |    7 +
+ kprog/arm64_target_contract.py                     |   48 +
+ kprog/docs/freeze-open.tsv                         |   15 +
+ kprog/verifier_range_shaping.h                     |  105 +-
+ kprog/verifier_shaping.py                          | 2284 +++++++++++++++++---
+ 16 files changed, 3120 insertions(+), 339 deletions(-)
