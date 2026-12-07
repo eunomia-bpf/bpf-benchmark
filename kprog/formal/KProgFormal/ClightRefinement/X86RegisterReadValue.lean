@@ -56,6 +56,22 @@ theorem table_address (ge : CC.CGenv) (layout : Layout ge)
       X86_program_profile_bpf._cells (.Vptr block offset) = some (block, offset, .Full) := by
   simp only [CC.lvalOfField, layout.bindings, X86RegisterLayout.cells_offset, add_zero]
 
+private noncomputable def bindingMembers : List CC.Member := by
+  run_tac cachePart (← `(X86ShiftLeftCarry.bindingsRecord.co_members))
+
+/-- The native binding layout places the stack pointer in its second header word. -/
+theorem stack_address (ge : CC.CGenv) (layout : Layout ge) (block : CC.Block) :
+    CC.lvalOfField ge (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
+      X86_program_profile_bpf._stack (.Vptr block (0#64)) = some (block, (8#64), .Full) := by
+  have field : CC.fieldOffset ge.genv_cenv X86_program_profile_bpf._stack
+      X86ShiftLeftCarry.bindingsRecord.co_members = .OK (8, .Full) := by
+    change CC.fieldOffset ge.genv_cenv X86_program_profile_bpf._stack bindingMembers = _
+    simp +decide [bindingMembers, CC.fieldOffset, CC.fieldOffsetRec, CC.layoutField,
+      CC.nextField, CC.bitalignof, CC.bitsizeof, CC.alignof, CC.sizeof, CC.alignAttr,
+      CC.Ty.attr, CC.align, CC.zdiv, CC.tptr, CC.noattr]
+  simp only [CC.lvalOfField, layout.bindings, field]
+  rfl
+
 theorem value_address (ge : CC.CGenv) (layout : Layout ge)
     (block : CC.Block) (offset : CC.Integers.Ptrofs) :
     CC.lvalOfField ge (.Tstruct X86_program_profile_bpf._x86_sim_gpr_cell CC.noattr)
