@@ -1,0 +1,37 @@
+{
+  "candidate_before": "36cb6fe769c0bafc25582c4c8384dac4a2e6d1cb",
+  "request": "post-13aOPX",
+  "instructions": [
+    "22391: (7b) *(u64 *)(r10 -72) = r2    ; R2=scalar(id=3573,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1435,var_off=(0x0; 0x7ff)) R10=fp0 fp-72=scalar(id=3573,smin=umin=smin32=umin32=24,smax=umax=smax32=umax32=1435,var_off=(0x0; 0x7ff))",
+    "22392: (b4) w1 = 0                    ; R1=0",
+    "22393: (18) r2 = 0xffff8aedc74a5930   ; R2=map_value(map=.bss.kprog_stac,ks=4,vs=440)",
+    "22395: (61) r2 = *(u32 *)(r2 +8)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "22396: (79) r0 = *(u64 *)(r10 -64)    ; R0=6 R10=fp0 fp-64=6",
+    "22397: (26) if w2 > 0x3e8 goto pc+80          ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1000,var_off=(0x0; 0x3ff))",
+    "22398: (18) r1 = 0xffff8aedc74a5930   ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=440)",
+    "22400: (61) r1 = *(u32 *)(r1 +8)      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "22401: (bc) w3 = w1                   ; R1=scalar(id=3574,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar(id=3574,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "22402: (bc) w3 = w3                   ; R3=scalar(id=3574,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+    "22403: (77) r3 >>= 2                  ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x3fffffff,var_off=(0x0; 0x3fffffff))",
+    "22404: (67) r3 <<= 2                  ; R3=scalar(smin=0,smax=umax=umax32=0xfffffffc,smax32=0x7ffffffc,var_off=(0x0; 0xfffffffc))"
+  ],
+  "recent_32bit_offset8_stores": [
+    "21897: (63) *(u32 *)(r3 +8) = r1      ; R1=scalar(id=2688,smin=umin=smin32=umin32=36,smax=umax=smax32=umax32=1367,var_off=(0x0; 0x7ff)) R3=map_value(map=.bss.kprog_stac,ks=4,vs=440)",
+    "21897: (63) *(u32 *)(r3 +8) = r1      ; R1=scalar(id=2985,smin=umin=smin32=umin32=36,smax=umax=smax32=umax32=1407,var_off=(0x0; 0x7ff)) R3=map_value(map=.bss.kprog_stac,ks=4,vs=440)",
+    "21897: (63) *(u32 *)(r3 +8) = r1      ; R1=scalar(id=3283,smin=umin=smin32=umin32=36,smax=umax=smax32=umax32=1447,var_off=(0x0; 0x7ff)) R3=map_value(map=.bss.kprog_stac,ks=4,vs=440)"
+  ],
+  "comparison_register": "R2",
+  "comparison_interval": "0..1000",
+  "reload_register": "R1",
+  "reload_width_bytes": 4,
+  "storage": ".bss.kprog_stack map offset 8",
+  "store_in_B22397_B22404": false,
+  "observation": "The requested instruction window contains no private-slot store of compared R2. B22400 independently reloads u32 into R1. The cached scalar component is allocated in private map storage, not a full-width stack spill.",
+  "prior_store": {
+    "B": 21897,
+    "source_register": "R1",
+    "width_bytes": 4,
+    "offset_bytes": 8
+  },
+  "candidate_fix": "Keep immediate-interval components in full-width frame slots and store the compared register on both explicit outgoing edges."
+}
