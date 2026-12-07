@@ -1,0 +1,5 @@
+Carry one clipped coordinate through fixed stack releases
+
+Design: kprog/docs/design.md step 2 specializes the faithful ISA interpreter to P, compiles B and submits it to the stock checker. Restore the saved interpreter route and use one clipped 32-bit cursor for ascending independent byte inputs. Clipped endpoints and tag resets keep their existing semantics.
+
+Measured cause: 21e1f66613 adds eleven 8-byte spill objects over e15887d196 (592 versus 504 B). The fixed-release cursor ends the signed coordinate live range before byte input expansion.
