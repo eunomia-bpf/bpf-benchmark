@@ -378,4 +378,57 @@ def frame_address_recipes(blocks):
                 values.pop('$w' + reg[2:], None)
             if assign and recipe is not None:
                 values[assign[1]] = recipe
+    # A physical register can carry the same constant across several blocks
+    # before its private spill. Follow its reaching definitions, including
+    # copies, rather than requiring the immediate and spill in one block.
+    parents = {n: [] for n in blocks}
+    for n, block in blocks.items():
+        for target in block['successors']:
+            parents[target].append(n)
+    cache = {}
+    def word_recipe(n, end, reg):
+        key = n, end, reg
+        if key in cache:
+            return cache[key]
+        pending, seen, constants = [key], set(), set()
+        valid = True
+        while pending and valid:
+            block, stop, register = pending.pop()
+            state = block, stop, register
+            if state in seen:
+                continue
+            seen.add(state)
+            for i in range(stop - 1, -1, -1):
+                code = blocks[block]['lines'][i].split(' :: ', 1)[0]
+                defs = re.findall(r'(?:implicit-def (?:dead )?|def )(\$[rw]\d+)', code)
+                lhs = re.search(r'(\$[rw]\d+) = (.*)', code)
+                if lhs:
+                    defs.append(lhs[1])
+                if not any(d[2:] == register[2:] for d in defs):
+                    continue
+                op = lhs[2].split(', debug-location', 1)[0] if lhs else ''
+                if lhs and lhs[1] == register and re.fullmatch(r'MOV_ri_32 -?\d+', op):
+                    constants.add(op)
+                elif (lhs and lhs[1] == register and
+                      (move := re.fullmatch(r'(?:MOV_rr_32|COPY) (?:killed )?(\$w\d+)', op))):
+                    pending.append((block, i, move[1]))
+                else:
+                    valid = False
+                break
+            else:
+                if parents[block] and block != next(iter(blocks)):
+                    pending.extend((p, len(blocks[p]['lines']), register) for p in parents[block])
+                else:
+                    valid = False
+        recipe = (next(iter(constants)),) if valid and len(constants) == 1 else None
+        cache[key] = recipe
+        return recipe
+    for n, block in blocks.items():
+        for i, line in enumerate(block['lines']):
+            store = re.search(r'\bSTW32 (?:killed )?(\$w\d+), %stack\.\d+, 0(?:,|$)',
+                              line.split(' :: ', 1)[0])
+            if store and (n, i) not in stores:
+                recipe = word_recipe(n, i, store[1])
+                if recipe is not None:
+                    stores[n, i] = recipe
     return stores
