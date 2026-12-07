@@ -1,13 +1,13 @@
-aframe312: candidate c13c0c6ac03b502944aa0bea4b7a6a00afa82431; generation and detached follow-through running.
+aframe312: above frame limit; unloaded. Candidate c13c0c6ac03b502944aa0bea4b7a6a00afa82431; cleanup saved and dropped.
 
-Previous candidate 44205744ae refused at B21960 / P+0xcb0 after 5057 processed instructions; frames 472/16 B, rounded chain 512 B. Its existing result was read once, with zero regeneration and zero reload. The refusing instruction adds the 288-byte arena bias to a map pointer inside helper-argument stack-coordinate dispatch.
+Select the measured residual native operation using the source-origin chain P+0x5364 / P+0x3588 / P+0x18a8 and its expanded operation location. Block names are absent from this selector. Preserve the 047d21e4fb non-coordinate store lowering. At the previous first refusal B21960 / P+0xcb0, use native layout must facts to preserve the non-stack helper argument representation; unknown and stack values keep the existing tag dispatch. Four helper-provenance cases, production-origin matching with renamed blocks and distinct or truncated chains, optimizer compilation and Python syntax passed.
 
-The candidate preserves 047d21e4fb non-coordinate stores, selects the residual region by the three-level native source origin P+0x5364 / P+0x3588 / P+0x18a8 and expanded operation column, and uses native layout must facts for non-stack arguments of map lookup. Unknown and stack arguments retain existing dispatch. P, helper effects and BTF requirements are preserved. Four source-fact cases, production-origin matching across block renaming and distinct or truncated origins, optimizer build and Python syntax passed. The helper metadata fixture was not run because its closed.ll prerequisite is absent; generated LLVM/BTF agreement is checked by the follow-through.
+Retained verdicts: B at 7049ffee62 refused at B144708 / P+0x5d40 after 5120 processed; B at 65d9090bd8 refused at B1993 / P+0x90 after 1031 processed, frames 480/16 B, rounded chain 512 B.
 
-Only post-HZ4h1r is generated. The follow-through records frame measurements and bsame comparison, loads only a changed B with rounded chain at most 512 B and claim status reserved, and records each actual first load with vindex add. It lands on acceptance or saves and drops otherwise. No new verdict yet.
+New frames [648, 56] B; rounded chain 736 B; metadata agreement True.
+
+comparison.txt: different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted
 
 Counts before -> after: BCC 23/23 -> 23/23; Cilium 28/28 -> 28/28; Katran 1/1 -> 1/1; OTel 6/13 -> 6/13; Tetragon 66/115 -> 66/115; Tracee 140/169 -> 140/169; arm64 264/349 -> 264/349; post-HZ4h1r 0/1 -> 0/1.
 
-Generation PID 1594059; follow-through PID 1594713. Expected completion about 14:10Z. Output: /workspaces/kprog-raw/aframe312/completion.json, generated-checks.json, comparison.txt, indexed-verdict.json, vlog.txt and refusal-mapping.json. Worktree /var/tmp/kprog-worktrees/kprog-aframe312 has the normal three-hour TTL; follow-through performs cleanup.
-
-Exact next step: Read /workspaces/kprog-raw/aframe312/completion.json once it exists. If absent, inspect generation.rc, pipeline.done, followthrough-driver.log and active PIDs, and finish only the missing comparison, claim, first load, collection or cleanup step; never reload an indexed B.
+Exact next step: Measure remaining allocation and spill slots of this candidate, then reduce the measured frame cost before any load.
