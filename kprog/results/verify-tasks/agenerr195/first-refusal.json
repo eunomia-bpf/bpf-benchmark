@@ -1,0 +1,17 @@
+{
+  "B": 45576,
+  "section": "kprobe/trusted",
+  "line": 56283,
+  "text": "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+  "P": "/* 0x40f8: sub w15, w13, #0x1 */",
+  "native_label": "arm64_l_40fc",
+  "context": [
+    "        while (ARM64_SIM_L_READ_REG(ARM64_X16) < __a64_copy_bound) {",
+    "#endif",
+    "#ifdef ARM64_SIM_L_DEFAULT_READ_FAULT",
+    "            __u32 __a64_copy_byte;",
+    "            ARM64_SIM_L_COPY_BYTE_INTO(__a64_copy_byte, ARM64_X14, ARM64_X8, ARM64_X16, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL, ARM64_AUX_MEM(ARM64_X16, ARM64_MOD_NONE, 0, 0), 0ULL);",
+    "            __u64 __a64_copy_next = ARM64_SIM_L_READ_REG(ARM64_X16) + 1ULL;",
+    "            if (!__a64_copy_byte) {"
+  ]
+}

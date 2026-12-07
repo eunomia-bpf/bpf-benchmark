@@ -1,0 +1,29 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "application": "tracee",
+  "source_commit": "ce148f32982bddb5c75a55a8a38d68a0d3321f4d",
+  "verify_commit": "ce148f32982bddb5c75a55a8a38d68a0d3321f4d",
+  "B": "/workspaces/kprog-raw/agenerr194/candidate/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+  "retained_log": "/workspaces/kprog-raw/agenerr194/results/agenerr194-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "verdict": "refused",
+  "processed_instructions": 16777217,
+  "first_refusal_B": 45576,
+  "first_refusal_native_label": "0x40fc",
+  "preceding_native_instruction": "0x40f8: sub w15, w13, #0x1",
+  "previous_first_refusal": {
+    "B": 41166,
+    "P": "0x3bf0",
+    "processed_instructions": 16777217
+  },
+  "frames": {
+    "section_frame_bytes": {
+      ".text": 0,
+      "kprobe/trusted": 424
+    },
+    "rounded_chain_bytes": 448,
+    "method": "Conservative sum of rounded executable-section frames"
+  },
+  "ordinary_load_repeated": false,
+  "diagnostic_request": "agenerr195-1",
+  "diagnostic_state": "relay-pending"
+}
