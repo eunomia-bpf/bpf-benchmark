@@ -23,7 +23,7 @@ Named application counts before -> after: Tetragon 0/1 -> {int(accepted)}/1; BCC
 
 Exact next step: {nextstep}
 Background PIDs: {pids}. Raw outputs: {R}. Generation expected within 5-15 minutes; a reserved first load is expected within 5-15 minutes of relay dispatch. Generation alone has the 6 GiB limit; Spark load uses a 16 GiB guest and the retained kernel. Current Workspace pod address is 10.42.1.20.
-The completion driver runs frame measurement, bsame comparison against 5ae22834ce, one claim and one reserved first load, collects and indexes it, lands on acceptance or saves and drops on refusal, then commits this updated receipt. It stops after a 35-minute total deadline and saves/drops the task worktree on an error. Worktree created around 04:4xZ, TTL at most 3 hours. Relay request: spark-relay/req/atetframe265-1.sh, submitted once only.
+The completion driver runs frame measurement, bsame comparison against 5ae22834ce, one claim and one reserved first load, collects and indexes it, lands on acceptance or saves and drops on refusal, then commits this updated receipt. It stops after a 35-minute total deadline and saves/drops the task worktree on an error. Worktree created around 04:30Z, TTL at most 3 hours. Relay request: spark-relay/req/atetframe265-1.sh, submitted once only.
 Blockers: {state.get('error') or ('none' if accepted else 'named request has no landed acceptance')}.
 '''
  dest=M/'kprog/results/verify-tasks/atetframe265';dest.mkdir(parents=True,exist_ok=True)
