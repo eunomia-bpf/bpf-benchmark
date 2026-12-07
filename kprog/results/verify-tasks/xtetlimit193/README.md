@@ -1,0 +1,22 @@
+# xtetlimit193: completed representative comparison and publication-loss diagnosis
+
+Both representatives generated at unlanded candidate 2de417e67df294a535a93b06c95e6bd8a1161e22. post-13aOPX took 417.7 seconds and post-1O5BCt took 373.0 seconds. Each comparison against xtetlimit188 printed `same 2b4af0243892286f801a89941dd5b7701fb8a4894be55c2c5984613d06a3067d`. Both keep the retained refusal; zero new loads and zero new claims. Each physical/rounded frame is 480 + 0 bytes. The generation-only memory limit was 6 GiB. Verification source identity is recorded in the evidence archive (verify_guest.py 42fcceacadeccb063f960d8a1beeaca6b036c403).
+
+The retained B at 5e05f2732a was refused at B12839 / P0xdc9 after 2,368,975 processed instructions, with cursor interval -7..4102 against the 4,352-byte map value. Both requests share this retained indexed verdict. B at 2de417e67d is executable-identical to the retained B; its comparison adds no checker run.
+
+Tests already completed by xtetlimit192: 17 domain tests and 6 publication tests passed. The final ordinary and callback-summary relation dumps agree: 16 stable relations at P0x75a; zero stable or pending relations at P0x78c, P0x792, P0xb53, P0xb55 and P0xccb. Analysis stack extents are respectively 280 and 376 bytes. The endpoint rendering still uses RBX + zext32(R15), with no relation-derived endpoint specialization.
+
+The focused publication diagnostic measures why the backedge loses the relation. P0x9d1 (`mov DWORD PTR [rsp+0x78],edi`), following SUB32 at P0x9cf, initially creates two pending publications, including pointer[-168] = base[-200] + zext32(count[-160]) with updated count 0..4095. The first pending loss is P0x9f0 (`mov BYTE PTR [r15+rbp*1],0x2f`): x86_exact_cells.transfer cannot resolve the indexed destination to an exact cell and calls forget_memory(), clearing both pending publications. The following join at P0x9f5 then intersects a state with no pending publication. P0x792 eventually joins the initial edge carrying 16 stable facts with relation-free loop edges; this is the first loop-header loss. The ordinary bpf_loop handling separately calls forget_memory() at P0xaf0; the callback-summary result is also relation-free. Instruction evidence includes all 66 pending-loss events and the 14 observed count-store states; only P0x9d1 and callback P0x2b3f reach the count-store dispatch in this diagnostic. Later P0x9d1 visits lose the old-count expression as the loop states join.
+
+Retained counts: Tetragon 0/14 -> 0/14; representatives 0/2 -> 0/2. Other applications were not evaluated. The other twelve requests were not generated or loaded. No production change was landed in this task; no frozen source was edited.
+
+Saved candidate commits:
+- b76035c10b Reapply saved native cell relation prerequisites.
+- b180147230 Dispatch native split publications with affine value snapshots.
+- 2de417e67d Use the instruction width when normalizing immediate snapshots.
+
+The completed xtetlimit192 worktree was saved and dropped through wt.sh. Its patches and commits are retained in /workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit192-20261207T163534Z/. Completed compiler intermediates under /var/tmp/kprog-tmp/xtetlimit192 were removed; raw B objects, verdicts, logs and evidence remain on /workspaces. Both diagnostics finished with exit 0. No background jobs remain for this task.
+
+Exact next step: restore the saved candidates in one fresh task worktree and implement native store-effect transfer at P0x9f0 in x86_exact_cells.py. Use the effective-address/root and preceding native bounds to retain a pending relation only for cells disjoint from the write, and invalidate cells the write can touch. Carry the same native store semantics through the remaining indexed copy stores, helper/callback effects and joins; inspect where pending relations next disappear, then complete the pointer publications and positive-count endpoint relation. Generate only post-13aOPX and post-1O5BCt while they remain refused, compare with bsame.py by its printed word, and claim/load/add each different B once when its rounded chain is at most 512 bytes. After a representative gains, generate the other twelve still-refused requests and land through wt.sh on named gains.
+
+Blocker to acceptance: indexed-store invalidation and the remaining publication/loop transfer are unfinished. The measured cause and instruction evidence complete this session's bounded diagnosis. No external blocker.
