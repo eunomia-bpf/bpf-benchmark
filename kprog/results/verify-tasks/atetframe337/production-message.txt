@@ -1,0 +1,8 @@
+Preserve native comparison exits across iterator cleanup
+
+Use C conditional branches for native exits from the numeric comparison
+iterator so Clang emits iterator cleanup. Conditions, targets and NZCV
+remain native. Candidate 403c72487a failed generation at P0x1b38 because
+asm goto could not leave the cleanup scope. Fourteen focused tests pass,
+including compilation across a cleanup scope and finite native traces.
+Design: "因为 `I` 是一个不插任何检查的纯忠实翻译器。"
