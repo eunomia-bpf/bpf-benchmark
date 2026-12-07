@@ -1,0 +1,40 @@
+463: (bc) w5 = w9                     ; R5=9 R9=9
+464: (5c) w5 &= w4                    ; R4=0xffffffff R5=9
+465: (66) if w5 s> 0xffffffff goto pc+1       ; R5=9
+467: (04) w9 += -10                   ; R9=0xffffffff
+468: (79) r4 = *(u64 *)(r10 -232)     ; R4=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6208) R10=fp0 fp-232=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6208)
+469: (63) *(u32 *)(r4 +0) = r9        ; R4=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6208) R9=0xffffffff
+470: (ac) w3 ^= w2                    ; R2=1 R3=1
+471: (5c) w1 &= w3                    ; R1=0 R3=1
+472: (15) if r1 == 0x0 goto pc+1      ; R1=0
+474: (79) r6 = *(u64 *)(r10 -176)     ; R6=map_value(map=execve_msg_heap,ks=4,vs=6224) R10=fp0 fp-176=map_value(map=execve_msg_heap,ks=4,vs=6224)
+475: (bf) r1 = r6                     ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224) R6=map_value(map=execve_msg_heap,ks=4,vs=6224)
+476: (07) r1 += 6212                  ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6212)
+477: (18) r2 = 0xffffffdc             ; R2=0xffffffdc
+479: (63) *(u32 *)(r1 +0) = r2        ; R1=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6212) R2=0xffffffdc
+480: (b4) w8 = 6                      ; R8=6
+481: (79) r5 = *(u64 *)(r10 -216)     ; R5=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096) R10=fp0 fp-216=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)
+482: (05) goto pc+2626
+3109: (bf) r2 = r9                    ; R2=0xffffffff R9=0xffffffff
+3110: (a5) if r9 < 0xff goto pc+1     ; R9=0xffffffff
+3111: (b7) r2 = 255                   ; R2=255
+3112: (63) *(u32 *)(r4 +0) = r2       ; R2=255 R4=map_value(map=execve_msg_heap,ks=4,vs=6224,off=6208)
+3113: (b7) r3 = 0                     ; R3=0
+3114: (a5) if r9 < 0x7f goto pc+2     ; R9=0xffffffff
+3115: (bc) w3 = w9                    ; R3=0xffffffff R9=0xffffffff
+3116: (04) w3 += -127                 ; R3=0xffffff80
+3117: (7b) *(u64 *)(r10 -184) = r9    ; R9=0xffffffff R10=fp0 fp-184=0xffffffff
+3118: (a5) if r9 < 0x7f goto pc+2     ; R9=0xffffffff
+3119: (b7) r1 = 127                   ; R1=127
+3120: (7b) *(u64 *)(r10 -184) = r1    ; R1=127 R10=fp0 fp-184=127
+3121: (bc) w0 = w8                    ; R0=6 R8=6
+3122: (7b) *(u64 *)(r10 -216) = r3    ; R3=0xffffff80 R10=fp0 fp-216=0xffffff80
+3123: (63) *(u32 *)(r10 -224) = r0    ; R0=6 R10=fp0 fp-224=mmmm6
+3124: (65) if r5 s> 0xffffffff goto pc+26     ; R5=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096)
+3458: (bc) w1 = w8                    ; R1=6 R8=6
+3459: (04) w1 += -10                  ; R1=0xfffffffc
+3460: (04) w8 += -4                   ; R8=2
+3461: (2c) w8 *= w1                   ; R1=0xfffffffc R8=0xfffffff8
+3462: (79) r2 = *(u64 *)(r10 -216)    ; R2=0xffffff80 R10=fp0 fp-216=0xffffff80
+3463: (56) if w8 != 0x0 goto pc+1     ; R8=0xfffffff8
+3465: (0f) r5 += r2

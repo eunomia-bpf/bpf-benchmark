@@ -1,0 +1,58 @@
+{
+  "request": "post-Z9ztjU",
+  "source_commit": "f1be1054c4bb54c0484c721a1488d668dca11614",
+  "restored_commit": "b9110f3d12",
+  "B_sha256": "1e655766e9719fa4423c8d92f7a7640136367189834b0cc8b21bbee5828052c9",
+  "log": "/workspaces/kprog-raw/sweeprest2/verdicts-sweeprest1-first/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU.log.gz",
+  "log_sha256": "91df90301adc735bf522caa0e626cab750b1a9dfec58df323bce61b3a87de6b4",
+  "retained_verdict": {
+    "verdict": "refused",
+    "instruction": 3465,
+    "processed": 1688,
+    "stack": 248,
+    "verification_source": "a8a175f07dfddceb184ddb70209e77c37ac75ac2"
+  },
+  "native_trace": {
+    "initial_w8": 9,
+    "ff0_w24": 4294967295,
+    "ffc_signed_gt_9": false,
+    "100c_target": "0x14f8",
+    "14f8_subs_w8": 4294967168,
+    "14f8_nzcv": {
+      "N": 1,
+      "Z": 0,
+      "C": 1,
+      "V": 0
+    },
+    "1504_csel_lo_taken": false,
+    "1504_x25": 4294967168,
+    "1510_w2": 255,
+    "15f8_map_value_offset_before": 4096,
+    "15f8_map_value_offset_after": 4294971264,
+    "map_value_size": 4352
+  },
+  "intervals": {
+    "native_x25_for_all_u32_inputs": [
+      0,
+      4294967168
+    ],
+    "native_x25_for_refused_state": [
+      4294967168,
+      4294967168
+    ],
+    "B_r2_at_3465": [
+      4294967168,
+      4294967168
+    ]
+  },
+  "conclusion": "The requested SUBS/CSEL sequence agrees with native 32-bit arithmetic and zero extension for the refused state. No interval mismatch is established here. The retained ordinary pointer-typing refusal stays recorded.",
+  "new_generation": 0,
+  "new_comparisons": 0,
+  "new_loads": 0,
+  "local_fixture": {
+    "conditions": 4,
+    "inputs_per_condition": 10,
+    "register_comparisons": 80,
+    "mismatches": 0
+  }
+}

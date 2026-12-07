@@ -1,0 +1,6 @@
+Production restoration b9110f3d12 (Preserve unsigned SUBS carry in arm64 conditional selects) is saved and unlanded; original candidate f1be1054c4 retains its refusal.
+Measured cause: native input 9 at 0xff0 becomes W24=0xffffffff; SUBS/CSEL at 0x14f8/0x1504 yields X25=0xffffff80 with NZCV=1/0/1/0. Native X25 and B R2 at B3465 both have singleton interval [4294967168,4294967168]. No interval mismatch was established at the named site. Retained verdict: refused B3465, processed 1688, stack 248 B. No new generation, comparison, claim, or load.
+Local validation: 4 carry conditions x 10 boundary inputs, 80 selected-register comparisons, zero mismatches.
+Counts: Tracee 11/11 -> 11/11; Tetragon 0/4 -> 0/4; zero new acceptances.
+Exact next step: retain this ordinary pointer-typing refusal. Any continuation on post-Z9ztjU first needs evidence of an upstream invariant or translation discrepancy excluding the native size-9 subtraction path; no further SUBS/CSEL correction is established. Continue other remaining requests under their existing owners from their latest receipts.
+Worktree saved at /workspaces/kprog-raw/worktrees-saved/kprog-sweeprest3-20261207T195723Z/ and removed. No jobs, PIDs, relay requests, or external blockers remain. Receipt is kprog/results/verify-tasks/sweeprest3/README.md.

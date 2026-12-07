@@ -1,0 +1,21 @@
+     fec:      	ldr	w8, [x20, #0x1840]
+     ff0:      	sub	w24, w8, #0xa
+     ff4:      	cmp	w8, #0x9
+     ff8:      	str	w24, [x20, #0x1840]
+     ffc:      	b.gt	0x1010 <execve_send+0x1e0>
+    1000:      	mov	w8, #-0x24              // =-36
+    1004:      	mov	x23, x25
+    1008:      	str	w8, [x20, #0x1844]
+    100c:      	b	0x14f8 <execve_send+0x6c8>
+    14f8:      	subs	w8, w24, #0x7f
+    14fc:      	mov	w9, #0x7f               // =127
+    1500:      	csel	w22, w24, w9, lo
+    1504:      	csel	w25, wzr, w8, lo
+    1508:      	cmp	w24, #0xff
+    150c:      	mov	w8, #0xff               // =255
+    1510:      	csel	w2, w24, w8, lo
+    1514:      	str	w2, [x20, #0x1840]
+    15f4:      	mov	w8, #0x17c0             // =6080
+    15f8:      	adds	x2, x23, x25
+    15fc:      	add	x0, x20, x8
+    1600:      	b.pl	0x1618 <execve_send+0x7e8>
