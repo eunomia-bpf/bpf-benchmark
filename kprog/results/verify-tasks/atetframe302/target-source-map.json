@@ -1,0 +1,121 @@
+[
+  {
+    "B": 8553,
+    "line": 18822,
+    "text": "\t{ void *__a64_cmp_lookup = bpf_map_lookup_elem((void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X0), (const void *)ARM64_SIM_L_HELPER_ARG_PTR(ARM64_X1));",
+    "P": "0x190c",
+    "source_line_matches": true
+  },
+  {
+    "B": 8558,
+    "line": 18825,
+    "text": "\t  __u64 __a64_cmp_z = (__a64_cmp_lookup == 0);",
+    "P": "0x190c",
+    "source_line_matches": true
+  },
+  {
+    "B": 8560,
+    "line": 18827,
+    "text": "\t  asm volatile(\"%0 |= 0\" : \"+r\"(__a64_cmp_z));",
+    "P": "0x190c",
+    "source_line_matches": true
+  },
+  {
+    "B": 8563,
+    "line": 18829,
+    "text": "\t  ARM64_SIM_L_HELPER_CLOBBERS();",
+    "P": "0x190c",
+    "source_line_matches": true
+  },
+  {
+    "B": 8765,
+    "line": 18852,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CSET, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_COND_NE, 0);",
+    "P": "0x1914",
+    "source_line_matches": true
+  },
+  {
+    "B": 16652,
+    "line": 18453,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+    "P": "0x1898",
+    "source_line_matches": true
+  },
+  {
+    "B": 16740,
+    "line": 18450,
+    "text": "arm64_l_1898:",
+    "P": "0x1898",
+    "source_line_matches": true
+  },
+  {
+    "B": 16741,
+    "line": 18453,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+    "P": "0x1898",
+    "source_line_matches": true
+  },
+  {
+    "B": 16833,
+    "line": 18453,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+    "P": "0x1898",
+    "source_line_matches": true
+  },
+  {
+    "B": 16841,
+    "line": 18453,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+    "P": "0x1898",
+    "source_line_matches": true
+  },
+  {
+    "B": 18054,
+    "line": 18453,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+    "P": "0x1898",
+    "source_line_matches": true
+  },
+  {
+    "B": 18142,
+    "line": 18450,
+    "text": "arm64_l_1898:",
+    "P": "0x1898",
+    "source_line_matches": true
+  },
+  {
+    "B": 18143,
+    "line": 18453,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+    "P": "0x1898",
+    "source_line_matches": true
+  },
+  {
+    "B": 18179,
+    "line": 18453,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+    "P": "0x1898",
+    "source_line_matches": true
+  },
+  {
+    "B": 18247,
+    "line": 18453,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+    "P": "0x1898",
+    "source_line_matches": true
+  },
+  {
+    "B": 18255,
+    "line": 18453,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LDP, ARM64_X22, ARM64_X21, ARM64_SP, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 48ULL);",
+    "P": "0x1898",
+    "source_line_matches": true
+  },
+  {
+    "B": 71643,
+    "line": 18852,
+    "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CSET, ARM64_X0, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_COND_NE, 0);",
+    "P": "0x1914",
+    "source_line_matches": true
+  }
+]
