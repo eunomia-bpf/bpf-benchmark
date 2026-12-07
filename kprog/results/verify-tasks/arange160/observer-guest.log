@@ -1,0 +1,58 @@
+/bin/sh: 0: can't access tty; job control turned off
+# 
+set -e
+trap 's=$?;#  printf "DIAGNOSTIC# _STATUS:%s\n" "$s"; echo 1 > /proc/sys/kernel/sysrq; echo o > /proc/sysrq-trigger' EXIT
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t tmpfs tmpfs /run
+mount -t tmpfs tmpfs /tmp
+mount -t tmpfs tmpfs /var/tmp
+mount -t 9p -o trans=virtio,version=9p2000.L,access=any ws /workspaces
+mkdir /tmp/diag
+mount -t 9p -o trans=virtio,version=9p2000.L,access=any diag /tmp/diag
+if test ! -f /sys/kernel/tracing/kprobe_events; then mount -t tracefs tracefs /sys/kernel/tracing; fi
+printf 'p:kprobes/arange159_003_insn do_check+0xa4 idx=+0(%%x28):u32 n=+25756(%%x28):u32\n' > /sys/kernel/tracing/kprobe_events
+cat /sys/kernel/tracing/events/kprobes/arange159_003_insn/format > /tmp/diag/event-format.txt
+echo 262144 > /sys/kernel/tracing/buffer_size_kb
+echo 1 > /sys/kernel/tracing/tracing_on
+/tmp/diag/count-trace /sys/kernel/tracing/trace_pipe /tmp/diag/counters.json > /tmp/diag/counter.log 2>&1 &
+reader=$!
+ulimit -l unlimited
+insmod /artifacts/kinsn/bpf_arm64_native_lab.ko
+export KPROG_COUNTER_EVENT=arange159_003_insn HOME=/root PYTHONDONTWRITEBYTECODE=1 ARCH=arm64 VERIFY_B=/workspaces/kprog-raw/verify-arm64-20261202/bin/verify-b LD_PRELOAD=/tmp/diag/count-load.so
+python3 -I /workspaces/repository/kprog/verify/verify_guest.py /tmp/diag/one.tsv /workspaces/kprog-raw/arange159/gen /tmp/diag/diagnostic 1 /workspaces/kprog-raw/verify-arm64-20261202/inner
+unset LD_PRELOAD
+kill -TERM "$reader"
+wait "$reader"
+cat /sys/kernel/tracing/per_cpu/cpu*/stats > /tmp/diag/trace-stats.txt
+echo 0 > /sys/kernel/tracing/tracing_on
+printf '%s\n' '-:kprobes/arange159_003_insn' > /sys/kernel/tracing/kprobe_events
+exit 0
+# # # # # # # # # # # # # # # # # # # 1 1
+# # # # # # /bin/sh: 28: printf: printf: I/O error
+DIAGNOSTIC_STATUS:1
+[   51.162766] sysrq: Power Off
+[   51.162783] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+[   51.163488] CPU: 0 UID: 0 PID: 1 Comm: sh Tainted: G           OE       7.0.0-rc2+ #5 PREEMPTLAZY 
+[   51.164063] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+[   51.164399] Hardware name: linux,dummy-virt (DT)
+[   51.164680] Call trace:
+[   51.164831]  show_stack+0x20/0x38 (C)
+[   51.165090]  dump_stack_lvl+0xc8/0xf8
+[   51.165360]  dump_stack+0x18/0x28
+[   51.165603]  vpanic+0x48c/0x4f8
+[   51.165830]  panic+0x68/0x70
+[   51.166033]  do_exit+0x41c/0x428
+[   51.166262]  do_group_exit+0x3c/0xa0
+[   51.166516]  __arm64_sys_exit_group+0x20/0x28
+[   51.166819]  invoke_syscall+0x50/0x120
+[   51.167084]  el0_svc_common.constprop.0+0x48/0xf0
+[   51.167419]  do_el0_svc+0x24/0x38
+[   51.167655]  el0_svc+0x3c/0x188
+[   51.167885]  el0t_64_sync_handler+0xa0/0xe8
+[   51.168180]  el0t_64_sync+0x1b0/0x1b8
+[   51.168443] SMP: stopping secondary CPUs
+[   51.168865] Kernel Offset: disabled
+[   51.169112] CPU features: 0x2000000,001e0005,93630581,357e7667
+[   51.169519] Memory Limit: none
+[   51.169738] Rebooting in 30 seconds..
