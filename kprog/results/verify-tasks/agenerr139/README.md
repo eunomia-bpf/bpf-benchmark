@@ -11,12 +11,16 @@ B SHA256: 3b4da6b7ce769d718b86a633155c81e3a31b55ab3bd2ce923e3e9806c5e381ab.
 Checker SHA256: 3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c.
 Image SHA256: 0977c4b227eaacd85b5a1b58f7eb586d2858670210a1485831e374e806887265.
 
-Diagnostic queued through spark1 relay agenerr139-1; archive pending.
+Diagnostic collected and source-bound natural-loop evidence recorded.
+Loop B19608 / P-region 0x2d44: 769154 exclusive visits; 66 observed incoming states.
+Loop B8281 / P-region 0xe64: 20088 exclusive visits; 12 observed incoming states.
+Loop B7677 / P-region 0xc1c: 20071 exclusive visits; 12 observed incoming states.
+
 
 Raw output: /workspaces/kprog-raw/agenerr139; expected archive agenerr139-diagnostic-result.tar.gz. Remote directory /home/yunwei37/kprog-verify/agenerr139; worker.pid, guest.pid and worker.log record remote progress. Workspace address 10.42.1.20. Local PIDs: {"server": "1003674", "collector": "1008480"}. Finite collector deadline: 2026-12-07T03:39:25.474269+00:00; guest bound 600 seconds after boot. Relay pickup is pending when its response file is absent. The collector analyzes an arriving archive, commits the diagnostic receipt, and stops this task's transfer server. Its timeout retains the queued request and exact next step.
 
 Local checks: both diagnostic C inputs pass gcc -fsyntax-only; Python diagnostic and analysis sources compile. This task created no production candidate. Its empty task worktree was dropped.
 
-NEXT: Read /workspaces/kprog-raw/agenerr139/collection.done, collection.error or collection.timeout and the Spark relay response. On complete coverage, read instruction-evidence.json and loop-evidence.json; select the next faithful lowering for the measured leading loop live interval. Restore candidate 8b30b64c18d4754e0f2ff8287c00473418bc64e9 in a fresh task worktree before production edits. Generate only post-xKDiTz, compare with bsame.py and load a changed reserved B once.
-Blockers: current live interval evidence depends on the queued Spark diagnostic.
-Recorded 2026-12-07T03:15:12.378563+00:00.
+NEXT: Read instruction-evidence.json and loop-evidence.json and select the next faithful lowering for the leading loop live interval. Restore candidate 8b30b64c18d4754e0f2ff8287c00473418bc64e9 in a fresh task worktree. Generate only post-xKDiTz, compare with bsame.py and load a changed reserved B once.
+Blockers: none; measured instruction evidence is ready for the compiler continuation.
+Recorded 2026-12-07T03:19:05.551600+00:00.
