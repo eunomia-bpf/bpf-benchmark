@@ -1,0 +1,43 @@
+{
+  "render_sha256": "18b1767c15cb68be3eaade49782b2f3fd9b61e9eb9c8a65e8c3d0d407f85288c",
+  "blocks": {
+    "0x45b": [
+      "__x86_inline_bindings.scalar_first=1U;",
+      "\t__x86_inline_bindings.scalar_last=0U;",
+      "\t__x86_inline_bindings.fixed_stack_sp_known=1U;",
+      "\t__x86_inline_bindings.fixed_stack_sp=-280LL;",
+      "\t__x86_inline_bindings.scalar_word_known=0U;",
+      "\t__x86_field_0 = (__u32)(4096);",
+      "\t/* 0x45b: mov    DWORD PTR [r14+0x6410],0x1000 */",
+      "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_IMM, X86_R14, X86_REG_NONE, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 110019882258432ULL);"
+    ],
+    "0x58e": [
+      "__x86_inline_bindings.scalar_first=1U;",
+      "\t__x86_inline_bindings.scalar_last=0U;",
+      "\t__x86_inline_bindings.fixed_stack_sp_known=1U;",
+      "\t__x86_inline_bindings.fixed_stack_sp=-280LL;",
+      "\t__x86_inline_bindings.scalar_word_known=0U;",
+      "\t/* Exact field forwarded across disjoint native effects. */",
+      "\tX86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_field_0, X86_WIDTH_32);"
+    ],
+    "0x599": [
+      "__x86_inline_bindings.scalar_first=1U;",
+      "\t__x86_inline_bindings.scalar_last=0U;",
+      "\t__x86_inline_bindings.fixed_stack_sp_known=1U;",
+      "\t__x86_inline_bindings.fixed_stack_sp=-280LL;",
+      "\t__x86_inline_bindings.scalar_word_known=0U;",
+      "\t__x86_field_0 = (__u32)(X86_SIM_L_READ_REG(X86_R15));",
+      "\t/* 0x599: mov    DWORD PTR [r14+0x6410],r15d */",
+      "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_R14, X86_R15, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 25616ULL);"
+    ],
+    "0x624": [
+      "__x86_inline_bindings.scalar_first=1U;",
+      "\t__x86_inline_bindings.scalar_last=0U;",
+      "\t__x86_inline_bindings.fixed_stack_sp_known=1U;",
+      "\t__x86_inline_bindings.fixed_stack_sp=-280LL;",
+      "\t__x86_inline_bindings.scalar_word_known=0U;",
+      "\t/* Exact field forwarded across disjoint native effects. */",
+      "\tX86_SIM_L_WRITE_REG_WIDTH(X86_RAX, __x86_field_0, X86_WIDTH_32);"
+    ]
+  }
+}
