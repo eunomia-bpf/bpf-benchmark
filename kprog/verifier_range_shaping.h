@@ -161,6 +161,30 @@ typedef __u64 x86_sim_saved_tag_word;
          X86_SIM_L_SV_EACH(X86_SIM_L_SV_BELOW_SP_ONE) } while(0)
 #endif
 
+/* POP selects the final destination cell while reading the saved cell.
+ * Read raw bytes only when no valid representative supplies the value. */
+#define X86_SIM_L_SV_POP_ONE(I) \
+    do { if (__x86_sv_at==(__u64)(I)*8U) { \
+         __u8 __x86_sv_pop_tag=X86_SIM_L_SV_TAG_GET(I); \
+         /* Valid saved tags occupy 1..9. Unsigned subtraction makes \
+          * an all-ones low byte for pointer tags 1..8 and zero for 9. */ \
+         if ((__u32)__x86_sv_pop_tag-1U<X86_SIM_TAG_SPILLED_SCALAR) { \
+             __x86_sv_result.pointer=X86_SIM_L_SV_PTR(I); \
+             __x86_sv_result.tag=__x86_sv_pop_tag & \
+                 (((__u32)__x86_sv_pop_tag-X86_SIM_TAG_SPILLED_SCALAR)>>8); \
+             goto __x86_sv_pop_done; } \
+         goto __x86_sv_pop_raw; } } while(0);
+#define X86_SIM_L_STACK_VALUES_POP_READ(INDEX, RAW) \
+    ({ __label__ __x86_sv_pop_raw, __x86_sv_pop_done; \
+       struct x86_sim_stack_value __x86_sv_result={.pointer=0,.tag=X86_SIM_TAG_SCALAR}; \
+       __u64 __x86_sv_at=(INDEX); \
+       if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP()) { \
+           X86_SIM_L_SV_EACH(X86_SIM_L_SV_POP_ONE) } \
+       __x86_sv_pop_raw: __x86_sv_result.pointer=(void *)(long)(RAW); \
+       __x86_sv_pop_done: \
+       __x86_sv_result; })
+
+
 #endif
 
 #if defined(ARM64_SIM_LOCAL_BPF_H) && !defined(KPROG_ARM64_RANGE_SHAPING_H)
@@ -517,27 +541,5 @@ static volatile union {
 
 
 
-/* POP selects the final destination cell while reading the saved cell.
- * Read raw bytes only when no valid representative supplies the value. */
-#define X86_SIM_L_SV_POP_ONE(I) \
-    do { if (__x86_sv_at==(__u64)(I)*8U) { \
-         __u8 __x86_sv_pop_tag=X86_SIM_L_SV_TAG_GET(I); \
-         /* Valid saved tags occupy 1..9. Unsigned subtraction makes \
-          * an all-ones low byte for pointer tags 1..8 and zero for 9. */ \
-         if ((__u32)__x86_sv_pop_tag-1U<X86_SIM_TAG_SPILLED_SCALAR) { \
-             __x86_sv_result.pointer=X86_SIM_L_SV_PTR(I); \
-             __x86_sv_result.tag=__x86_sv_pop_tag & \
-                 (((__u32)__x86_sv_pop_tag-X86_SIM_TAG_SPILLED_SCALAR)>>8); \
-             goto __x86_sv_pop_done; } \
-         goto __x86_sv_pop_raw; } } while(0);
-#define X86_SIM_L_STACK_VALUES_POP_READ(INDEX, RAW) \
-    ({ __label__ __x86_sv_pop_raw, __x86_sv_pop_done; \
-       struct x86_sim_stack_value __x86_sv_result={.pointer=0,.tag=X86_SIM_TAG_SCALAR}; \
-       __u64 __x86_sv_at=(INDEX); \
-       if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP()) { \
-           X86_SIM_L_SV_EACH(X86_SIM_L_SV_POP_ONE) } \
-       __x86_sv_pop_raw: __x86_sv_result.pointer=(void *)(long)(RAW); \
-       __x86_sv_pop_done: \
-       __x86_sv_result; })
 
 #endif
