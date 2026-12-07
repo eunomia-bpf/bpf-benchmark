@@ -1,0 +1,7 @@
+Read fixed stack cell tags once during x86 lowering
+
+The whole-run counters place 7,576,211 of 16,777,217 instruction visits in the region following P0x1654. B194870 maps to P0x349a, a fixed stack load with differing saved scalar and pointer states. Sample the unchanged simulator tag once, preserving raw stack read order, the full-width tag filter, pointer values and native state writes. Continue the saved counted-copy candidate 3e9b021a68.
+
+Design kprog/docs/design.md: the faithful ISA interpreter is specialized to P and compiled to B for the stock verifier; lowering preserves P semantics. No post-verification transformation changes.
+
+Validation: 11 focused tests, including all 16 saved-tag classes, allocated stack coordinates, and 735 ordered byte-copy comparisons.

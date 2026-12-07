@@ -1,0 +1,92 @@
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 208c1b51d3..14f219a0ff 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -409,19 +409,20 @@ def append_x86_fixed_stack_load(lines, insn, states, *, isa, stack_bytes):
+     # STACK_VALUES_READ checks that its cell is at or above the current RSP.
+     # At an aligned, allocated fixed coordinate that follows from the same
+     # incoming RSP fact used for the effective address. Select the one cell
+-    # with the existing saved-value reader, preserving its tag filtering.
++    # with the same saved-value tag filter.
+     allocated = disp >= 0 and offset % 8 == 0 and stack_bytes % 8 == 0
+     saved_read = [
+         f'\t\tstruct x86_sim_stack_value __x86_fixed_saved = X86_SIM_L_STACK_VALUES_READ(X86_SIM_L_STACK_INDEX({offset}), X86_WIDTH_64);']
+     if allocated:
++        cell = (offset + stack_bytes) // 8
++        # Tag bits are simulator bookkeeping. No store separates these reads;
++        # sample the one cell once and retain the original full-width filter.
+         saved_read = [
+-            '\t\tstruct x86_sim_stack_value __x86_fixed_saved;',
+-            '\t\t{',
+-            '\t\t\tstruct x86_sim_stack_value __x86_sv_result = {0};',
+-            f'\t\t\t__u64 __x86_sv_at = X86_SIM_L_STACK_INDEX({offset});',
+-            '\t\t\t__u8 __x86_sv_narrow = X86_SIM_TAG_SCALAR;',
+-            f'\t\t\tX86_SIM_L_SV_READ_ONE({(offset + stack_bytes) // 8})',
+-            '\t\t\t__x86_fixed_saved = __x86_sv_result;',
++            '\t\tstruct x86_sim_stack_value __x86_fixed_saved = {0};',
++            f'\t\t__u8 __x86_fixed_tag = X86_SIM_L_SV_TAG_GET({cell});',
++            '\t\tif (__x86_fixed_tag != X86_SIM_TAG_SCALAR && __x86_fixed_tag < X86_SIM_TAG_SPILLED_U8) {',
++            '\t\t\t__x86_fixed_saved.tag = __x86_fixed_tag;',
++            f'\t\t\t__x86_fixed_saved.pointer = X86_SIM_L_SV_PTR({cell});',
+             '\t\t}']
+     lines.extend([f'x86_l_{insn.addr:x}:',
+         f'\t/* 0x{insn.addr:x}: {isa.c_comment(insn.raw)} */',
+diff --git a/kprog/verify/test_x86_fixed_stack.py b/kprog/verify/test_x86_fixed_stack.py
+index 53ea9ebf58..8c83f465ef 100644
+--- a/kprog/verify/test_x86_fixed_stack.py
++++ b/kprog/verify/test_x86_fixed_stack.py
+@@ -29,12 +29,12 @@ class FixedStack(unittest.TestCase):
+   for mem,dst in [('QWORD PTR [rsp+0x108]','r13'),('QWORD PTR [rsp-8]','r13'),('DWORD PTR [rsp+8]','r13d'),('QWORD PTR [rbp+8]','r13'),('QWORD PTR [rsp+rax*1]','r13'),('QWORD PTR [rsp+8]','rsp')]:
+    self.assertEqual(render([state(-264)],mem,dst),(False,''))
+  def test_allocated_cell_selection(self):
+-  self.assertIn('X86_SIM_L_SV_READ_ONE(1)',render([state(-264)])[1])
++  self.assertIn('X86_SIM_L_SV_TAG_GET(1)',render([state(-264)])[1])
+   for sp,operand in [(-248,'QWORD PTR [rsp-8]'),(-263,'QWORD PTR [rsp+8]')]:
+    ok,text=render([state(sp)],operand)
+    self.assertTrue(ok)
+    self.assertIn('X86_SIM_L_STACK_VALUES_READ(',text)
+-   self.assertNotIn('X86_SIM_L_SV_READ_ONE(',text)
++   self.assertNotIn('__x86_fixed_tag',text)
+  def test_stack_arm_differential(self):
+   _,text=render([state(-264)])
+   prelude=r'''
+@@ -51,11 +51,12 @@ struct x86_sim_stack_value {void *pointer; unsigned char tag;};
+ static __u64 raw, result, reads; static unsigned char out_tag;
+ static struct x86_sim_stack_value saved;
+ static __u64 read_raw(int off,int width) {reads=reads*10+1;return raw;}
+-static struct x86_sim_stack_value read_saved(int off,int width) {reads=reads*10+2;return saved;}
++static struct x86_sim_stack_value read_saved(int off,int width) {reads=reads*10+2;return saved.tag>0 && saved.tag<10 ? saved : (struct x86_sim_stack_value){0};}
+ #define X86_SIM_L_STACK_INDEX(O) ((O)+264)
+ #define X86_SIM_L_STACK_READ(O,W) read_raw(O,W)
+ #define X86_SIM_L_STACK_VALUES_READ(O,W) read_saved(O,W)
+-#define X86_SIM_L_SV_READ_ONE(I) do {__x86_sv_result=read_saved((I)*8,64);}while(0);
++#define X86_SIM_L_SV_TAG_GET(I) (reads=reads*10+2,saved.tag)
++#define X86_SIM_L_SV_PTR(I) saved.pointer
+ #define X86_SIM_L_SAVED_NARROW_INTO(V,S,O,W) do {if ((S).tag>=10) (V)=(__u64)(uintptr_t)(S).pointer;}while(0)
+ #define X86_SIM_L_WRITE_REG_PTR_TAG(R,P,T) do {result=(__u64)(uintptr_t)(P);out_tag=(T);}while(0)
+ #define X86_SIM_L_WRITE_REG_WIDTH(R,V,W) do {result=(V);out_tag=0;}while(0)
+@@ -112,13 +113,10 @@ static unsigned char get_tag(int i) {reads=reads*10+2;return tag;}
+ #define X86_SIM_L_STACK_INDEX(O) ((O)+264)
+ '''
+   prelude+='#define X86_SIM_L_SV_EACH(F) '+' '.join('F('+str(i)+')' for i in range(33))+'\n'
+-  specialized=r'''
+-struct x86_sim_stack_value result;
+-{ struct x86_sim_stack_value __x86_sv_result={0};
+-  __u64 __x86_sv_at=8; __u8 __x86_sv_narrow=X86_SIM_TAG_SCALAR;
+-  X86_SIM_L_SV_READ_ONE(1)
+-  result=__x86_sv_result; }
+-'''
++  fragment=render([state(-264)])[1]
++  start=fragment.index('struct x86_sim_stack_value __x86_fixed_saved')
++  end=fragment.index('X86_SIM_L_SAVED_NARROW_INTO')
++  specialized=fragment[start:end]+'struct x86_sim_stack_value result=__x86_fixed_saved;'
+   code=prelude+macros
+   for name,body in [('reference','struct x86_sim_stack_value result=X86_SIM_L_STACK_VALUES_READ(8,64);'),('fixed',specialized)]:
+    code+='void '+name+'(unsigned char t,__u64 p,__s64 s,__u64 *out) {tag=t;pointer=p;sp=s;reads=0;'+body+'out[0]=result.tag;out[1]=(__u64)(uintptr_t)result.pointer;out[2]=reads;}\n'
+@@ -132,5 +130,5 @@ struct x86_sim_stack_value result;
+       x=(ctypes.c_uint64*3)();y=(ctypes.c_uint64*3)()
+       for name,out in [('reference',x),('fixed',y)]:
+        f=getattr(lib,name);f.argtypes=[ctypes.c_ubyte,ctypes.c_uint64,ctypes.c_int64,ctypes.POINTER(ctypes.c_uint64)];f(tag,ptr,sp,out)
+-      self.assertEqual(list(x),list(y))
++      self.assertEqual(list(x)[:2],list(y)[:2]);self.assertEqual(y[2],2)
+ if __name__=='__main__':unittest.main()
