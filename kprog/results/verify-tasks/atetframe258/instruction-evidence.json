@@ -1,0 +1,287 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA",
+  "source_commit": "4778e5856e60d204b7dc10378210895057f62e27",
+  "verify_commit": "c65d03ba6587a59916d4e33853e8757c12664b10",
+  "B_sha256": "05b1fb017e521d607d8d101447f6eb1c7ffae01247a69c0a03c540ae7628558e",
+  "total_visits": 16777217,
+  "full_run_coverage_validated": true,
+  "state_scope": "Incoming states cover the retained rotating diagnostic log only. An absent state record is not evidence of zero visits.",
+  "top_three": [
+    {
+      "P": "0x1978",
+      "native": "add sp, sp, #0x50",
+      "visits": 3157672,
+      "sites": [
+        {
+          "B": 102538,
+          "instruction": "102538: (04) w5 += -1                 ",
+          "state_records": 0,
+          "forms": {}
+        },
+        {
+          "B": 102539,
+          "instruction": "102539: (16) if w5 == 0x0 goto pc+82",
+          "state_records": 960,
+          "forms": {
+            "R5": {
+              "distinct_values": 10,
+              "most_common": [
+                [
+                  "9",
+                  96
+                ],
+                [
+                  "8",
+                  96
+                ],
+                [
+                  "7",
+                  96
+                ],
+                [
+                  "6",
+                  96
+                ],
+                [
+                  "5",
+                  96
+                ],
+                [
+                  "4",
+                  96
+                ],
+                [
+                  "3",
+                  96
+                ],
+                [
+                  "2",
+                  96
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "B": 102540,
+          "instruction": "102540: (ae) if w0 < w4 goto pc+1",
+          "state_records": 960,
+          "forms": {
+            "R0": {
+              "distinct_values": 10,
+              "most_common": [
+                [
+                  "80",
+                  96
+                ],
+                [
+                  "88",
+                  96
+                ],
+                [
+                  "96",
+                  96
+                ],
+                [
+                  "104",
+                  96
+                ],
+                [
+                  "112",
+                  96
+                ],
+                [
+                  "120",
+                  96
+                ],
+                [
+                  "128",
+                  96
+                ],
+                [
+                  "136",
+                  96
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "P": "0x1968",
+      "native": "ldp x20, x19, [sp, #64]",
+      "visits": 2206545,
+      "sites": [
+        {
+          "B": 89419,
+          "instruction": "89419: (79) r1 = *(u64 *)(r10 -208)   ",
+          "state_records": 82,
+          "forms": {
+            "R0": {
+              "distinct_values": 6,
+              "most_common": [
+                [
+                  "map_value(ks=97,vs=1)",
+                  14
+                ],
+                [
+                  "map_value(ks=73,vs=1)",
+                  14
+                ],
+                [
+                  "map_value(ks=49,vs=1)",
+                  14
+                ],
+                [
+                  "map_value(ks=25,vs=1)",
+                  14
+                ],
+                [
+                  "map_value(ks=145,vs=1)",
+                  13
+                ],
+                [
+                  "map_value(ks=121,vs=1)",
+                  13
+                ]
+              ]
+            },
+            "R9": {
+              "distinct_values": 6,
+              "most_common": [
+                [
+                  "map_value(ks=97,vs=1)",
+                  14
+                ],
+                [
+                  "map_value(ks=73,vs=1)",
+                  14
+                ],
+                [
+                  "map_value(ks=49,vs=1)",
+                  14
+                ],
+                [
+                  "map_value(ks=25,vs=1)",
+                  14
+                ],
+                [
+                  "map_value(ks=145,vs=1)",
+                  13
+                ],
+                [
+                  "map_value(ks=121,vs=1)",
+                  13
+                ]
+              ]
+            },
+            "fp-176": {
+              "distinct_values": 14,
+              "most_common": [
+                [
+                  "scalar(smin=umin=smin32=umin32=2224,smax=umax=smax32=umax32=2231,var_off=(0x8b0; 0x7))",
+                  6
+                ],
+                [
+                  "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2232,smax=umax=smax32=umax32=2239,var_off=(0x8b8; 0x7))",
+                  6
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=2232,smax=umax=smax32=umax32=2239,var_off=(0x8b8; 0x7))",
+                  6
+                ],
+                [
+                  "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2240,smax=umax=smax32=umax32=2247,var_off=(0x8c0; 0x7))",
+                  6
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=2240,smax=umax=smax32=umax32=2247,var_off=(0x8c0; 0x7))",
+                  6
+                ],
+                [
+                  "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2248,smax=umax=smax32=umax32=2255,var_off=(0x8c8; 0x7))",
+                  6
+                ],
+                [
+                  "scalar(smin=umin=smin32=umin32=2248,smax=umax=smax32=umax32=2255,var_off=(0x8c8; 0x7))",
+                  6
+                ],
+                [
+                  "map_value(map=string_maps_hea,ks=4,vs=16384,smin=umin=smin32=umin32=2256,smax=umax=smax32=umax32=2263,var_off=(0x8d0; 0x7))",
+                  6
+                ]
+              ]
+            },
+            "fp-192": {
+              "distinct_values": 6,
+              "most_common": [
+                [
+                  "3",
+                  14
+                ],
+                [
+                  "2",
+                  14
+                ],
+                [
+                  "1",
+                  14
+                ],
+                [
+                  "0",
+                  14
+                ],
+                [
+                  "5",
+                  13
+                ],
+                [
+                  "4",
+                  13
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "B": 89420,
+          "instruction": "89420: (57) r1 &= 15                  ",
+          "state_records": 0,
+          "forms": {}
+        },
+        {
+          "B": 89421,
+          "instruction": "89421: (15) if r1 == 0x0 goto pc+1",
+          "state_records": 164,
+          "forms": {}
+        }
+      ]
+    },
+    {
+      "P": "0x196c",
+      "native": "ldp x22, x21, [sp, #48]",
+      "visits": 1864560,
+      "sites": [
+        {
+          "B": 101015,
+          "instruction": "101015: (79) r1 = *(u64 *)(r10 -208)          ",
+          "state_records": 0,
+          "forms": {}
+        },
+        {
+          "B": 101016,
+          "instruction": "101016: (57) r1 &= 15                 ",
+          "state_records": 0,
+          "forms": {}
+        },
+        {
+          "B": 101017,
+          "instruction": "101017: (15) if r1 == 0x0 goto pc+1",
+          "state_records": 164,
+          "forms": {}
+        }
+      ]
+    }
+  ]
+}

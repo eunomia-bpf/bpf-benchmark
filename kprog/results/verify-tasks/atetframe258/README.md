@@ -1,0 +1,15 @@
+atetframe258: one cursor for fixed native stack release.
+
+Candidate 5a8871ff1c0772e130746c819a5c2bdd319bf1d6: restore the retained 4778e5856e frame-root dependencies and lower a fixed positive SP release with one clipped byte cursor. Design basis: kprog/docs/design.md, a once-verified faithful ISA interpreter specialized to the target native code. All 28 focused tests pass; the executable release comparison covers 27,204 cases, including partial intersections, empty intersections and signed wrap, preserving byte values, ordered independent reads and tags.
+
+The collector.done and instruction-evidence.json were read once. The captured B at 4778e5856e remains refused at the processing limit after 16,777,217 visits, frame 472 B. The three largest native regions are P0x1978 (add sp, sp, #0x50), 3,157,672 visits; P0x1968 (ldp x20, x19, [sp, #64]), 2,206,545 visits; P0x196c (ldp x22, x21, [sp, #48]), 1,864,560 visits. At the leading release loop B102539 R5 has 10 forms (group count), and B102540 R0 has 10 forms (byte cursor). They represent related induction progress, rather than ten equal native values. The cursor change removes the redundant group representation. In the paired restore region, fp-176 has 14 forms, including scalar and map-value intervals; those forms retain their measured distinctions.
+
+Correctness argument: when signed new SP is greater than old SP, monotone clipping gives first <= end and end-first <= COUNT. Eight-byte groups followed by the short tail enumerate exactly first..end-1 once, in ascending order. Both versions read a fresh environment byte for each position and clear exactly the tags of intersecting eight-byte words. Signed wrap keeps the original no-release path. No native memory access or result is removed.
+
+State: generation-running. Error: none. Candidate frame: pending B; instruction slots: pending; actual new verdicts: []. Verification source is recorded in candidate-comparisons.json. Same, retained and busy comparisons end before a load. The old transfer service PID 1037340 had already exited at collection; new service ends after load collection.
+
+Named application counts before -> after: Tetragon 0/1 -> 0/1; BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tracee 0/0 -> 0/0. Full application totals belong to the coordinator census.
+
+Exact next step: Read complete.json after the pipeline exits; it compares the generated B with the retained atetframe254 B, claims a changed B, loads a reserved B once on Spark in a 16 GiB guest, indexes its verdict, and lands a named gain or saves and drops the candidate.
+Blocker: first changed-B verdict pending.
+Generation PID 1064020; pipeline PID 1076748. Generation expected 2-10 minutes; a reserved first load expected 5-15 minutes after transfer. Outputs: /workspaces/kprog-raw/atetframe258/generate.rc, frame-evidence.json, candidate-comparisons.json, load-results.json, complete.json. Generation alone has a 6 GiB limit; guest loads use 16 GiB outside that limit.
