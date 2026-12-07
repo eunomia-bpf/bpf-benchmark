@@ -1,0 +1,57 @@
+[
+  {
+    "section": "kprobe/trusted",
+    "before": [
+      {
+        "B": 4305,
+        "file": "/var/tmp/kprog-tmp/xframesweep4/x86_kvm_corpus_20261201_143829_608812-post-BGAWas/cache/.build-73d0b2b8e70d30591defcd16bfa154e782288edaf3e9e72fb280e9c7997e057b-5uzlhguj/generated/trusted_x86.bpf.c",
+        "line_text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+        "line": 16697,
+        "column": 2
+      },
+      {
+        "B": 4319,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "line_text": "        asm volatile(\"*(u8 *)(%0 + 0) = %1\" : : \"r\"(address), \"r\"(value) : \"memory\");",
+        "line": 93,
+        "column": 9
+      }
+    ],
+    "after": [
+      {
+        "B": 4320,
+        "file": "/var/tmp/kprog-tmp/xframesweep4/x86_kvm_corpus_20261201_143829_608812-post-BGAWas/cache/.build-73d0b2b8e70d30591defcd16bfa154e782288edaf3e9e72fb280e9c7997e057b-5uzlhguj/generated/trusted_x86.bpf.c",
+        "line_text": "\tX86_SIM_RUN_OP(X86_OP_CALL_MEMSET_REG, X86_REG_NONE, X86_REG_NONE, X86_WIDTH_64, 0, 0ULL);",
+        "line": 16697,
+        "column": 2
+      },
+      {
+        "B": 4323,
+        "file": "/workspaces/repository/kprog/x86/../formal/generated/x86_mem_access.h",
+        "line_text": "        asm volatile(\"%0 = *(u16 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 41,
+        "column": 9
+      }
+    ]
+  },
+  {
+    "section": ".text",
+    "before": [
+      {
+        "B": 1712,
+        "file": "/workspaces/repository/kprog/x86/x86_sim_local_bpf.h",
+        "line_text": "            __x86_sim_stack_arena.q[i / 8U] =",
+        "line": 903,
+        "column": 45
+      },
+      {
+        "B": 1713,
+        "file": "/workspaces/repository/kprog/x86/x86_sim_local_bpf.h",
+        "line_text": "}",
+        "line": 909,
+        "column": 1
+      }
+    ],
+    "after": []
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "object": "/workspaces/kprog-raw/xframesweep4/ready4/gen/x86_kvm_corpus_20261201_143829_608812-post-BGAWas/trusted_x86.bpf.o",
+  "object_sha256": "f1f3e0521f5d52be66cb78e5d76b25d5bbcb5a739ca44fb10c9037f340755ff1",
+  "proof": "/workspaces/kprog-raw/xframesweep4/ready4/gen/x86_kvm_corpus_20261201_143829_608812-post-BGAWas/trusted_x86.proof.o",
+  "proof_sha256": "a1d04c76afb5f6e95341a01f79a77bb1f8d5f3b2fae5c23154237549c0dddaa2",
+  "prior_proof_sha256": "a1d04c76afb5f6e95341a01f79a77bb1f8d5f3b2fae5c23154237549c0dddaa2",
+  "prior_native_instructions": {
+    "0xf18": "add    ecx,0xfffffffe",
+    "0xf1b": "cmp    ecx,0x6c",
+    "0xf1e": "jl     f25 <trace_security_socket_listen+0xf25>",
+    "0xf88": "mov    edx,ecx",
+    "0xf8c": "call   f91 <trace_security_socket_listen+0xf91>"
+  },
+  "source_commit": "a2ac9428b75a48fd4d602988900a3b32b7c61149",
+  "retained_log": "/workspaces/kprog-raw/xframesweep4/ready4/verdicts-20261207T120422Z/x86_kvm_corpus_20261201_143829_608812-post-BGAWas.log.gz",
+  "final_checker_window": [
+    "4466: (55) if r5 != 0x20 goto pc-150          ; R5=33",
+    "4317: (bf) r5 = r1                    ; R1=map_value(map=.bss.kprog_stac,ks=4,vs=264,off=50) R5=map_value(map=.bss.kprog_stac,ks=4,vs=264,off=50)",
+    "4318: (0f) r5 += r4                   ; R4=214 R5=map_value(map=.bss.kprog_stac,ks=4,vs=264,off=264)",
+    "4319: (73) *(u8 *)(r5 +0) = r2",
+    "invalid access to map value, value_size=264 off=264 size=1",
+    "R5 min value is outside of the allowed memory range",
+    "verification time 237991 usec"
+  ],
+  "vlog": "/workspaces/kprog-raw/xframesweep4/ready4/verdicts-20261207T120422Z/x86_kvm_corpus_20261201_143829_608812-post-BGAWas.log.gz\trefused\tB4319\tR5 min value is outside of the allowed memory range\tprocessed=33851\tstack=360+0\n"
+}
