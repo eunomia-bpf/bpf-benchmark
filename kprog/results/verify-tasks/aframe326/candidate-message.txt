@@ -1,0 +1,16 @@
+Narrow arm64 packed tag words while retaining native values
+
+Restore the capture and final projection lowering from a9f19c6664 and
+3fce29ab4b on current master. Each tag word carries at most eight four-bit
+tags, so use 32-bit aliasing accesses and four-byte strides. Keep dedicated
+saved-address, context and link cells independent. Scalar invalidation
+visits all eight nibbles of each narrowed word. The entry numeric SP value
+and all native memory operations remain unchanged.
+
+Design conformance: kprog/docs/design.md calls for a faithful interpreter
+("忠实解释器 I") translated for the stock checker's ordinary analysis.
+This changes only the storage representation of simulator metadata.
+
+Validation: 576 writes and 20736 reads over all 36 tags; 4096 scalar
+invalidation combinations. The 288-byte stack's tag storage is 44 rather
+than 88 bytes. Per-request generation and frame measurement follow.
