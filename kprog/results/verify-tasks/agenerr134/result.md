@@ -8,10 +8,14 @@ The measured earlier leading loop maps to native copy compare P0x2d48 (bound 63)
 
 One diagnostic capture of current B was dispatched to spark1 through relay agenerr134-1. It preserves the indexed verdict; it uses the existing 16 GiB guest and stock checker, log level 6. Native P, benchmark settings, image and checker are unchanged. The analysis validates source, object and image identity, maps instructions, and ranks natural loops using retained rotating-capture records. Those counts describe the retained capture, not whole-run frequency.
 
+Diagnostic analysis complete: 895578 retained instruction records, 57 natural loops.
+Loop B27150 / P0x2d74: 48618 exclusive captured visits, 0 incoming states.
+Loop B32862 / P0x3540: 39221 exclusive captured visits, 123 incoming states.
+Loop B19608 / P0x2d44: 13556 exclusive captured visits, 63 incoming states.
 
 Production: no new change landed. Restored prerequisite commits fd3ef3a3a1 and ef1ef1879e were saved with the task worktree, then the worktree was removed. Saved objects remain available; restoration repeats no generation or load.
-Workspace address: 10.42.1.20. Local PIDs: {"server": "908447", "postprocess": "911028"}. Relay output: dispatch pending.
+Workspace address: 10.42.1.20. Local PIDs: {"server": "908447", "postprocess": "911028"}. Relay output: DIAGNOSTIC_DRIVER_PID:2095341.
 Expected files: /workspaces/kprog-raw/agenerr134/agenerr134-diagnostic-result.tar.gz, analysis.done or analysis.error, loop-evidence.json, instruction-evidence.json. Spark directory: /home/yunwei37/kprog-verify/agenerr134; run.log and guest.pid retain remote progress. Capture and analysis deadline is about 25 minutes after dispatch at 2026-12-07T02:11Z, plus relay availability.
 
-NEXT: Read relay agenerr134-1 and analysis.done or analysis.error once. Collect the existing diagnostic archive and run analyze.py then loop_analysis.py only if postprocessing did not finish; never dispatch another diagnostic or repeat a claim/load. Use current-B incoming loop states to select the next faithful lowering change.
-Blockers: diagnostic capture or relay output pending; only background work remains.
+NEXT: Read loop-evidence.json for current e1b2dbe61b and choose the next faithful lowering change at its leading measured loop; restore prerequisites 746c182063 and e1b2dbe61b in a fresh task worktree, regenerate only post-xKDiTz, compare against its latest retained B, then claim and first-load only a different unindexed B.
+Blockers: none; current-candidate evidence recorded.
