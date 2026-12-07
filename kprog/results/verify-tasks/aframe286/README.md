@@ -1,0 +1,15 @@
+aframe286: final capture scalar forwarding reaches the rounded frame bound in retained-IR diagnostics.
+
+Production candidates (unlanded): 0d22066bac — Forward final arm64 capture fields through scalar helper arguments; 29c9868d7e — Select scalar capture forwarding as a separate final lowering phase. Twenty-five prerequisites plus these two commits are in candidate-commits.txt. Worktree /var/tmp/kprog-worktrees/kprog-aframe286 remains active for fresh generation; created around 2026-12-07T05:30Z, remove before 08:20Z.
+
+Retained-IR comparison: original basic 512/24 B, original greedy 496/16 B, scalar basic 488/16 B, scalar greedy 472/16 B. Rounded chains are 544, 544, 544 and 512 B respectively. The final private capture has four scalar fields (ptr/i64/ptr/i64) occupying 32 B. The new phase forwards each uniquely stored field through the ordinary helper argument ABI, with at most five fields, one helper in .text, and original memory effects. Source commit 29c9868d7e. Validation: all 114 optimizer groups and six focused eligibility cases pass; semantic outputs agree over 65536 inputs at O0/O2.
+
+The earlier tag-word diagnostic retained the 88-byte arena at store ptr %__a64_stack_tag, ptr %41272, align 1: capture field offset 16 supplies the helper, where full-width volatile accesses use offsets 64/72 and joined addresses. No tag-word split is in the production candidate. The scalar capture is the selected transformation.
+
+Counts before -> after, carried forward without census: bcc 23/23 -> 23/23; cilium 28/28 -> 28/28; katran 1/1 -> 1/1; otel 6/13 -> 6/13; tetragon 66/115 -> 66/115; Tracee 140/169 -> 140/169; arm64 264/349 -> 264/349; named 0/1 -> 0/1. Fresh candidate-source generation remains active. No new checker verdict is recorded yet.
+
+Jobs: generation2 PID 1202543, follow PID 1207690, transfer server PID 1202545 on port 19686. Generation started about 05:48Z; expected generation/output within 10 minutes. follow.sh compares B with bsame.py, claims its actual context, packages only a different newly reserved B, and collects its first 16-GiB Spark guest verdict. The relay request is spark-relay/req/aframe286-1.sh; current pod address 10.42.1.20. Raw logs /workspaces/kprog-raw/aframe286/. Expected outputs generation2.rc, generated2/*/gen.json, package.log, claim.json, aframe286-000-result.tar.gz, indexed-verdict.json, follow.done.
+
+Exact next step: read follow.rc/package.log, fresh generation source identities and new-frames2.log (the production allocator is greedy); finish the active first load only if its claim is reserved, reusing any retained verdict or same B. Read collect.log and vlog.txt. When post-HZ4h1r gains, land all 27 candidates with wt.sh land aframe286, commit the completed receipt and remove the worktree. For a refusal, record its instruction evidence and save/drop the candidates. A claimed B is never claimed or loaded again to reconfirm it. If the relay request is still pending, the coordinator resumes its relay; no claim has been taken before package.py runs.
+
+Blocker: the fresh generation/guest verdict remains outstanding. No production landing or new acceptance is claimed.
