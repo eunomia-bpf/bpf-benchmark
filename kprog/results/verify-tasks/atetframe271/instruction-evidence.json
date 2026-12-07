@@ -1,0 +1,58 @@
+{
+  "previous": "b6a711aa02aaacb365fa50eca742294a8c417bfa",
+  "B": 60089,
+  "processed": 8909355,
+  "stack_bytes": 416,
+  "reason": "jump sequence limit 65537",
+  "regions": [
+    {
+      "line": 20487,
+      "code": [
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_MOV_REG, ARM64_X11, ARM64_XZR, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, 0, 0);",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "{",
+        "__u64 __a64_compare_length = ARM64_SIM_L_READ_REG(ARM64_X10);",
+        "__u64 __a64_compare_borrow = (~__a64_compare_length & (__a64_compare_length - 100ULL)) >> 63;",
+        "__u64 __a64_compare_mask = 0ULL - __a64_compare_borrow;",
+        "__u32 __a64_compare_limit = ((__a64_compare_length & __a64_compare_mask) | (100ULL & ~__a64_compare_mask)) & 127U;",
+        "int __a64_compare_iter;",
+        "bpf_for(__a64_compare_iter, 0, __a64_compare_limit) {",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_1b34:"
+      ]
+    },
+    {
+      "line": 20694,
+      "code": [
+        "#else",
+        "#if defined(__bpf__) || defined(__BPF__)",
+        "{",
+        "__u64 __a64_compare_length = ARM64_SIM_L_READ_REG(ARM64_X10);",
+        "__u64 __a64_compare_borrow = (~__a64_compare_length & (__a64_compare_length - 100ULL)) >> 63;",
+        "__u64 __a64_compare_mask = 0ULL - __a64_compare_borrow;",
+        "__u32 __a64_compare_limit = ((__a64_compare_length & __a64_compare_mask) | (100ULL & ~__a64_compare_mask)) & 127U;",
+        "int __a64_compare_iter;",
+        "bpf_for(__a64_compare_iter, 0, __a64_compare_limit) {",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0",
+        "#undef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT",
+        "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+        "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+        "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+        "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+        "arm64_l_1b34:"
+      ]
+    }
+  ],
+  "native_location": "/* 0x1b30: mov x11, xzr */",
+  "following_label": "arm64_l_1b34:",
+  "change": "Select the unsigned minimum of full-width native length and 100 before narrowing to u32; expose cap 100 instead of the equivalent masked cap 127."
+}
