@@ -1,0 +1,22 @@
+{
+  "request": "post-xKDiTz",
+  "source_commit": "2f0e5a30ad2fb83aa537c8c01efcf5187c21189e",
+  "B_instruction": 28404,
+  "native_P": "0x4f08",
+  "native_instruction": "ldr x9, [x9]",
+  "generated_C_line": 65251,
+  "processed": 5051255,
+  "refusal": "R7 invalid mem access 'scalar'",
+  "stack": "304+0",
+  "registers": {
+    "R7": "scalar negative",
+    "R8": "tag 4"
+  },
+  "previous": {
+    "source_commit": "e9faa9d649",
+    "B_instruction": 2414,
+    "native_P": "0x5048",
+    "processed": 3284035
+  },
+  "next_change": "Retain tag/address correlation at must-nonstack memory reads by omitting the empty inline-assembly identity barrier there; retain the ordinary load and dispatch."
+}
