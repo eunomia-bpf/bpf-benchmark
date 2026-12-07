@@ -33,5 +33,31 @@
   ],
   "entry_frame_bytes": 528,
   "helper_frame_bytes": 64,
-  "rounded_chain_bytes": 608
+  "rounded_chain_bytes": 608,
+  "selected_full_width": {
+    "source_base": "af05059dff2b1b878bcf1eed6c58006999807874",
+    "source_content": "256bb003815b0693626a7bff6ee80ae783ea010074d4cd634989a8e2cef8306f",
+    "generated_final_bitcode_sha256": "3088341502d959cbefea5e39b17c793ce0acd77803c5a724537447c9b3b81954",
+    "candidate_source": "33394e2f5bb8c589038604c3cba86e0c903e6173",
+    "candidate_diagnostic_bitcode_sha256": "e0620fb2f2d8be70035989ee3c127ae43f1b8e5a43f4d216429d990a5179a349",
+    "entry_frame_bytes": 512,
+    "helper_frame_bytes": 24,
+    "rounded_chain_bytes": 544,
+    "excess_chain_bytes": 32,
+    "entry_resident_bytes": 350,
+    "entry_spill_bytes": 160,
+    "stack_tag_arena_bytes": 88,
+    "capture_bytes": 32,
+    "specialized_memory_accesses": 0,
+    "split_capture_objects": 1,
+    "machine_witness": {
+      "block": 31482,
+      "ir_block": "cond.false2279031.i.i",
+      "slot_index": "3666592r",
+      "opcode": "MOV_ri",
+      "nonrematerializable_peak_bytes": 208,
+      "nonrematerializable_spill_lower_bound_bytes": 128
+    },
+    "provenance": "fresh full-width generation followed by the saved candidate optimizer on retained final IR; no fresh candidate-source B emission or guest load"
+  }
 }
