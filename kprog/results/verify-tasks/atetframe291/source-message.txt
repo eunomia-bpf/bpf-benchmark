@@ -1,0 +1,10 @@
+Restore arm64 paired-tag lowering and import spill component counter
+
+Restore candidate 62a911480b on current master. Import Counter for
+split_physical_spill_components; its missing import stopped post-BZEDvA
+generation before bytecode emission. Cover two reaching spill definitions.
+
+Design basis: kprog/docs/design.md specifies a faithful ISA interpreter
+specialized to P and checked by the stock static verifier. These changes
+preserve native values, pointer tags, stack bytes and flags while selecting
+private frame storage and constant tag offsets.
