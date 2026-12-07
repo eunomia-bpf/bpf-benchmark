@@ -9,6 +9,16 @@
         "enter"
       ],
       "change": "Extract the loop from Select.byteArm; source equality and entry start at that exported arm. Body, guard decisions, advance, exit and fallback keep their transition counts and statements."
+    },
+    {
+      "module": "X86RegisterWriteRspReleaseByteCall",
+      "declarations": [
+        "temps",
+        "returned",
+        "execute",
+        "selected"
+      ],
+      "change": "Keep only t114 in the returned temporary update. The direct release_mem byte store returns in 3 transitions; returned/execute/selected take the established release_mem temporary observation. Provider, memory and frame premises are preserved."
     }
   ],
   "production_changes": 0,

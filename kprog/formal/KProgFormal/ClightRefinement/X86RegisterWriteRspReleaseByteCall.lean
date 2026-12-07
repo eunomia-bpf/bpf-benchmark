@@ -57,7 +57,7 @@ noncomputable def continuation (function : CC.Function) (e : CC.Env) (le : CC.Te
   .Kcall (some X86_program_profile_bpf._t'114) function e le (.Kseq afterProvider k)
 
 noncomputable def temps (le : CC.TempEnv) (value : BitVec 64) (stack : CC.Block) (base : CC.Integers.Ptrofs) : CC.TempEnv :=
-  (le.set X86_program_profile_bpf._t'114 (.Vlong value)).set X86_program_profile_bpf._t'141 (.Vptr stack base)
+  le.set X86_program_profile_bpf._t'114 (.Vlong value)
 
 def address (base : CC.Integers.Ptrofs) (slot : Fin 6) (lane : Fin 8) : CC.Integers.Ptrofs :=
   base + CC.Integers.Ptrofs.repr (8 * (slot.val : Int) + lane.val)
@@ -93,12 +93,13 @@ theorem returned (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       some (.Vint (X86RegisterWriteRspReleaseSelect.index slot)))
     (laneRead : le.get X86_program_profile_bpf.___x86_release_lane__5 =
       some (.Vint (X86RegisterWriteRspReleaseByteLoop.laneArg lane)))
+    (releaseMem : le.get X86_program_profile_bpf.___x86_release_mem__5 = some (.Vptr stack base))
     (header : CC.Mem.load CC.Mptr supplied binding 8 = some (.Vptr stack base))
     (writable : CC.Mem.validAccess supplied .Mint8unsigned stack
       (CC.Integers.Ptrofs.unsigned (address base slot lane)) .Writable = true) :
     ∃ after, CC.Mem.store .Mint8unsigned supplied stack (CC.Integers.Ptrofs.unsigned (address base slot lane))
       (.Vint ((value.setWidth 8).setWidth 32)) = some after ∧
-    InternalRun ge 6 (.Returnstate (.Vlong value) (continuation function e le k) supplied)
+    InternalRun ge 3 (.Returnstate (.Vlong value) (continuation function e le k) supplied)
       (.State function .Sskip k e (temps le value stack base) after) ∧
     CC.Mem.load .Mint8unsigned after stack (CC.Integers.Ptrofs.unsigned (address base slot lane)) =
       some (.Vint ((value.setWidth 8).setWidth 32)) ∧
@@ -112,10 +113,6 @@ theorem returned (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     simp only [CC.Mem.store, writable, ite_true]
     exact ⟨_, rfl⟩
   obtain ⟨after, stored⟩ := existsStore
-  have field : CC.lvalOfField ge (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)
-      X86_program_profile_bpf._stack (.Vptr binding (0#64)) = some (binding, (8#64), .Full) := by
-    simp only [CC.lvalOfField, layout.bindings, stack_offset]
-    rfl
   have bfield : CC.lvalOfField ge (.Tunion X86_program_profile_bpf._x86_sim_stack_mem CC.noattr)
       X86_program_profile_bpf._b (.Vptr stack base) = some (stack, base, .Full) := by
     simp only [CC.lvalOfField, stackLayout, byte_offset]
@@ -133,7 +130,7 @@ theorem returned (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     apply internalRun_of_steps
     all_goals simp +decide [steps, InternalPath, InternalState, continuation, afterProvider, temps,
       CC.doStep, CC.doEvalExpr, CC.doEvalLvalue, CC.doDerefLoc, CC.doAssignLoc, CC.typeof,
-      CC.setOpttemp, CC.PTree.gss, CC.PTree.gso, bindingRead, indexRead, laneRead, field, bfield,
+      CC.setOpttemp, CC.PTree.gss, CC.PTree.gso, bindingRead, indexRead, laneRead, releaseMem, bfield,
       CC.accessMode, CC.Mem.loadv, CC.Mem.storev, header, byte_cast, byte_again,
       CC.Cop.semCast, CC.Cop.classifyCast,
       CC.Cop.semBinaryOperation, CC.Cop.semBinarith, CC.Cop.classifyBinarith, CC.Cop.binarithType,
@@ -171,6 +168,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
       some (.Vint (X86RegisterWriteRspReleaseByteLoop.laneArg lane)))
     (provider : CC.externalCall inputEF (CC.Genv.toSenv ge.genv_genv)
       [.Vint (6#32)] before trace (.Vlong value) supplied)
+    (releaseMem : le.get X86_program_profile_bpf.___x86_release_mem__5 = some (.Vptr stack base))
     (header : CC.Mem.load CC.Mptr supplied binding 8 = some (.Vptr stack base))
     (writable : CC.Mem.validAccess supplied .Mint8unsigned stack
       (CC.Integers.Ptrofs.unsigned (address base slot lane)) .Writable = true) :
@@ -189,7 +187,7 @@ theorem execute (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   have entered := enter ge function e le k before input symbol global notLocal
   obtain ⟨after, stored, suffix, readback, access, frontier, frame, bytes⟩ :=
     returned ge layout stackLayout function e le k supplied binding stack base slot lane value
-      bindingRead indexRead laneRead header writable
+      bindingRead indexRead laneRead releaseMem header writable
   have call : CC.Star (CC.Step2 ge)
       (.Callstate inputFunction [.Vint (6#32)] (continuation function e le k) before)
       trace (.Returnstate (.Vlong value) (continuation function e le k) supplied) :=
@@ -221,6 +219,7 @@ theorem selected (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
     (released : X86RegisterWriteRspReleaseByteLoop.released slot lane old next = true)
     (provider : CC.externalCall inputEF (CC.Genv.toSenv ge.genv_genv)
       [.Vint (6#32)] before trace (.Vlong value) supplied)
+    (releaseMem : le.get X86_program_profile_bpf.___x86_release_mem__5 = some (.Vptr stack base))
     (header : CC.Mem.load CC.Mptr supplied binding 8 = some (.Vptr stack base))
     (writable : CC.Mem.validAccess supplied .Mint8unsigned stack
       (CC.Integers.Ptrofs.unsigned (address base slot lane)) .Writable = true) :
@@ -250,10 +249,12 @@ theorem selected (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)
   have laneReady : ready.get X86_program_profile_bpf.___x86_release_lane__5 =
       some (.Vint (X86RegisterWriteRspReleaseByteLoop.laneArg lane)) := by
     simp +decide [ready, X86RegisterWriteRspReleaseByteLoop.temps, CC.PTree.gso, laneRead]
+  have releaseReady : ready.get X86_program_profile_bpf.___x86_release_mem__5 = some (.Vptr stack base) := by
+    simp +decide [ready, X86RegisterWriteRspReleaseByteLoop.temps, CC.PTree.gso, releaseMem]
   obtain ⟨after, suffix, stored, readback, access, frontier, frame, bytes⟩ :=
     execute ge layout stackLayout function e ready (X86RegisterWriteRspReleaseByteLoop.loopContinuation k)
       before supplied binding stack input base slot lane value trace symbol global notLocal
-      bindingReady indexReady laneReady provider header writable
+      bindingReady indexReady laneReady provider releaseReady header writable
   refine ⟨after, ?_, stored, readback, access, frontier, frame, bytes⟩
   simpa only [CC.E0, CC.Eapp, List.nil_append] using star_trans chosen.sound suffix
 
