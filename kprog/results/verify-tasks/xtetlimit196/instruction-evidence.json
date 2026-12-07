@@ -1,0 +1,308 @@
+{
+  "observed_utc": "2026-12-07T19:42:45.201542+00:00",
+  "candidate_commit": "64ad1cdbcba8b594a545719522e7b7a62e8a9205",
+  "generation": {
+    "run": "x86_kvm_corpus_20261201_164031_677736",
+    "app": "tetragon",
+    "post": "post-13aOPX",
+    "entry": "generic_kprobe_process_filter",
+    "status": "error",
+    "seconds": 7200.7,
+    "source_commit": "64ad1cdbcba8b594a545719522e7b7a62e8a9205",
+    "source_diff": "",
+    "source_content": "ab16b73d7216dd94ffd8e442a1ee29bc3514c96bfdc84b5486290075f62c2bf3",
+    "tool_sha256": {
+      "native-link": "49c80d1f35d466fe03bda200b5acca982bc70ce2f32c9b8146afd223a01b2ecc",
+      "packet-bounds": "b854f32bb0ef6e253a3f1c2c0c02056641de00049b6df7336ffbacbc0ed36d8f"
+    },
+    "error": "timeout 7200 s",
+    "error_head": "timeout 7200 s",
+    "source_identity_history": [
+      {
+        "source_commit": "64ad1cdbcba8b594a545719522e7b7a62e8a9205",
+        "source_diff": "",
+        "source_content": "ab16b73d7216dd94ffd8e442a1ee29bc3514c96bfdc84b5486290075f62c2bf3",
+        "source_commit_end": "64ad1cdbcba8b594a545719522e7b7a62e8a9205",
+        "source_diff_end": "",
+        "source_content_end": "ab16b73d7216dd94ffd8e442a1ee29bc3514c96bfdc84b5486290075f62c2bf3",
+        "reused": false
+      }
+    ],
+    "source_commit_end": "64ad1cdbcba8b594a545719522e7b7a62e8a9205",
+    "source_diff_end": "",
+    "source_content_end": "ab16b73d7216dd94ffd8e442a1ee29bc3514c96bfdc84b5486290075f62c2bf3",
+    "attempt": 1
+  },
+  "relation_counts": {
+    "status": "not-written",
+    "sites": [
+      "0xb22",
+      "0x792",
+      "0xccb"
+    ],
+    "output": "/workspaces/kprog-raw/xtetlimit195/relation-counts-before-load.json"
+  },
+  "missing_pipeline_outputs": [
+    "diagnostic.exit",
+    "generation.exit",
+    "pipeline.exit",
+    "load-results-post-13aOPX.json",
+    "load-results-post-1O5BCt.json"
+  ],
+  "refusals": [
+    {
+      "commit": "5e05f2732a",
+      "B": 12839,
+      "P": "0xdc9",
+      "processed": 2368975,
+      "rounded_call_chain": 480,
+      "action": "earlier-retained"
+    },
+    {
+      "commit": "f9334f66d683b96f4888d1fb7a95dd1ea2ac1083",
+      "B": 6183,
+      "P": "0xdc9",
+      "processed": 1925887,
+      "stack_bytes": [
+        464,
+        0
+      ],
+      "rounded_call_chain": 480,
+      "action": "earlier-retained",
+      "mapping_basis": "BTF line information and DWARF inline call at generated C line 16121, bracketed by native mov eax,eax and byte store; native instruction list identifies the intervening byte load",
+      "line_records": [
+        {
+          "B": 6168,
+          "line": 16086,
+          "source": "\tX86_SIM_X86_JCC(X86_CC_E, 0xdc5, 0xdd0, x86_l_dd0);"
+        },
+        {
+          "B": 6169,
+          "line": 16102,
+          "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RAX, X86_RAX, X86_WIDTH_32, 0, 0);"
+        },
+        {
+          "B": 6170,
+          "line": 16115,
+          "source": "\t  if (X86_SIM_L_REG_TAG(X86_RBX) == X86_SIM_TAG_SCALAR) {"
+        },
+        {
+          "B": 6171,
+          "line": 16115,
+          "source": "\t  if (X86_SIM_L_REG_TAG(X86_RBX) == X86_SIM_TAG_SCALAR) {"
+        },
+        {
+          "B": 6172,
+          "line": 16117,
+          "source": "\t    __u64 __address = (__u64)(long)__base + (__u64)__offset;"
+        },
+        {
+          "B": 6174,
+          "line": 16116,
+          "source": "\t    __u64 __recovered = 0;"
+        },
+        {
+          "B": 6176,
+          "line": 16117,
+          "source": "\t    __u64 __address = (__u64)(long)__base + (__u64)__offset;"
+        },
+        {
+          "B": 6177,
+          "line": 16118,
+          "source": "\t    bpf_probe_read_kernel(&__recovered, 1U, (const void *)__address);"
+        },
+        {
+          "B": 6179,
+          "line": 16119,
+          "source": "\t    __word = (__u32)__recovered;"
+        },
+        {
+          "B": 6181,
+          "line": 16121,
+          "source": "\t    __word = X86_SIM_L_NATIVE_DATA_LOAD(__base, __offset, X86_WIDTH_8);"
+        },
+        {
+          "B": 6183,
+          "line": 32,
+          "source": "        asm volatile(\"%0 = *(u8 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");"
+        },
+        {
+          "B": 6184,
+          "line": 33,
+          "source": "        return (__u8)value;"
+        },
+        {
+          "B": 6186,
+          "line": 16139,
+          "source": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RDI, X86_RCX, X86_WIDTH_8, X86_MEM_AUX(X86_RAX, 0), 0ULL);"
+        },
+        {
+          "B": 6187,
+          "line": 16123,
+          "source": "\t  X86_SIM_L_WRITE_REG_WIDTH(X86_RCX, __word, X86_WIDTH_32);"
+        }
+      ],
+      "inline_calls": [
+        {
+          "byte_offset": 49464,
+          "bytes": 16,
+          "call_file": "kprog-tmp/xtetlimit194/gen/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-d52efbcb3fc9c71eb2ee86e2a0fcc91d351ff57a02c2ed7bd788521c140f9d5b-oww6wf2s/generated/trusted_x86.bpf.c",
+          "call_line": 16121
+        }
+      ],
+      "native_sequence": [
+        {
+          "pc": "0xdc1",
+          "op": "test",
+          "args": [
+            "bpl",
+            "0x1"
+          ],
+          "target": null,
+          "symbol": null
+        },
+        {
+          "pc": "0xdc5",
+          "op": "je",
+          "args": [
+            "dd0 <generic_kprobe_process_filter+0xdd0>"
+          ],
+          "target": null,
+          "symbol": null
+        },
+        {
+          "pc": "0xdc7",
+          "op": "mov",
+          "args": [
+            "eax",
+            "eax"
+          ],
+          "target": null,
+          "symbol": null
+        },
+        {
+          "pc": "0xdc9",
+          "op": "movzx",
+          "args": [
+            "ecx",
+            "BYTE PTR [rbx+rax*1]"
+          ],
+          "target": null,
+          "symbol": null
+        },
+        {
+          "pc": "0xdcd",
+          "op": "mov",
+          "args": [
+            "BYTE PTR [rdi+rax*1]",
+            "cl"
+          ],
+          "target": null,
+          "symbol": null
+        }
+      ]
+    }
+  ],
+  "partition_growth": {
+    "source_commit": "64ad1cdbcba8b594a545719522e7b7a62e8a9205",
+    "input": "identical pending fact on both outcomes of twelve distinct native branches",
+    "rows": [
+      {
+        "branches": 1,
+        "paths": 2,
+        "distinct_leaf_domains": 1,
+        "seconds": 3.7e-05
+      },
+      {
+        "branches": 2,
+        "paths": 4,
+        "distinct_leaf_domains": 1,
+        "seconds": 3.2e-05
+      },
+      {
+        "branches": 3,
+        "paths": 8,
+        "distinct_leaf_domains": 1,
+        "seconds": 4.6e-05
+      },
+      {
+        "branches": 4,
+        "paths": 16,
+        "distinct_leaf_domains": 1,
+        "seconds": 8.2e-05
+      },
+      {
+        "branches": 5,
+        "paths": 32,
+        "distinct_leaf_domains": 1,
+        "seconds": 0.000226
+      },
+      {
+        "branches": 6,
+        "paths": 64,
+        "distinct_leaf_domains": 1,
+        "seconds": 0.000355
+      },
+      {
+        "branches": 7,
+        "paths": 128,
+        "distinct_leaf_domains": 1,
+        "seconds": 0.000808
+      },
+      {
+        "branches": 8,
+        "paths": 256,
+        "distinct_leaf_domains": 1,
+        "seconds": 0.002185
+      },
+      {
+        "branches": 9,
+        "paths": 512,
+        "distinct_leaf_domains": 1,
+        "seconds": 0.003698
+      },
+      {
+        "branches": 10,
+        "paths": 1024,
+        "distinct_leaf_domains": 1,
+        "seconds": 0.008203
+      },
+      {
+        "branches": 11,
+        "paths": 2048,
+        "distinct_leaf_domains": 1,
+        "seconds": 0.017617
+      },
+      {
+        "branches": 12,
+        "paths": 4096,
+        "distinct_leaf_domains": 1,
+        "seconds": 0.041547
+      }
+    ],
+    "after_forget_memory": {
+      "paths": 4096,
+      "distinct_leaf_domains": 1,
+      "stable": 0,
+      "pending": 0
+    }
+  },
+  "counts": {
+    "application": "tetragon",
+    "accepted_before": 0,
+    "accepted_after": 0,
+    "total": 14,
+    "representatives_accepted_before": 0,
+    "representatives_accepted_after": 0,
+    "representatives_total": 2,
+    "new_loads": 0,
+    "new_claims": 0,
+    "new_generated_B": 0
+  },
+  "background_ps": [
+    "1813823 1813822 R       9013 02:16:57 5709072 python3 /workspaces/kprog-raw/xtetlimit195/diagnose.py",
+    "1814867       1 Ss      8956 00:00:00  3732 bash /workspaces/kprog-raw/xtetlimit195/generate-and-compare.sh",
+    "1814869 1814868 Sl      8956 00:00:00 21436 python3 kprog/verify/gen.py /workspaces/kprog-raw/xtetlimit195/pair-requests.tsv /workspaces/kprog-raw/xtetlimit195/gen /var/tmp/kprog-tmp/xtetlimit195/gen 1",
+    "1926734 1814869 R       1754 00:28:23 2513888 python3 /var/tmp/kprog-worktrees/kprog-xtetlimit195/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-1O5BCt/generated/request.native.o generic_kprobe_process_filter /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-1O5BCt/metadata.json /var/tmp/kprog-tmp/xtetlimit195/gen/x86_kvm_corpus_20261201_164031_677736-post-1O5BCt/generated /var/tmp/kprog-worktrees/kprog-xtetlimit195/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xtetlimit195/gen/x86_kvm_corpus_20261201_164031_677736-post-1O5BCt/cache"
+  ]
+}
