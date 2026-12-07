@@ -1,0 +1,150 @@
+{
+  "scope": "retained first-load log",
+  "records": 21286,
+  "hotspots": [
+    {
+      "B": 30344,
+      "file": "/var/tmp/kprog-tmp/xframe197/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8ed000523887962d30af0a8837709553dcc69c764f2310caa300883d1d2b4340-acffgt0u/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_X86_SUB_JCC(X86_CC_BE, 0x1321, 0x1308, x86_l_1308);",
+      "line": 6468,
+      "section": "kprobe/trusted",
+      "reconstructed_line": 6468,
+      "P": "/* 0x1321: jbe    1308 <filter_char_buf_equal+0x177> */",
+      "instruction": {
+        "opcode": "0xbf",
+        "dst": 7,
+        "src": 9,
+        "offset": 0,
+        "immediate": 0
+      },
+      "visits": 289,
+      "sample": "30344: (bf) r7 = r9                   ; R7=0 R9=0"
+    },
+    {
+      "B": 30345,
+      "file": "/var/tmp/kprog-tmp/xframe197/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8ed000523887962d30af0a8837709553dcc69c764f2310caa300883d1d2b4340-acffgt0u/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_R8, X86_WIDTH_32, 0, 0);",
+      "line": 6445,
+      "section": "kprobe/trusted",
+      "reconstructed_line": 6445,
+      "P": "/* 0x1308: mov    ecx,r8d */",
+      "instruction": {
+        "opcode": "0xbc",
+        "dst": 9,
+        "src": 9,
+        "offset": 0,
+        "immediate": 0
+      },
+      "visits": 289,
+      "sample": "30345: (bc) w9 = w9                   ; R9=0"
+    },
+    {
+      "B": 30346,
+      "file": "/var/tmp/kprog-tmp/xframe197/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8ed000523887962d30af0a8837709553dcc69c764f2310caa300883d1d2b4340-acffgt0u/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_R8, X86_WIDTH_32, 0, 0);",
+      "line": 6445,
+      "section": "kprobe/trusted",
+      "reconstructed_line": 6445,
+      "P": "/* 0x1308: mov    ecx,r8d */",
+      "instruction": {
+        "opcode": "0x79",
+        "dst": 6,
+        "src": 10,
+        "offset": -304,
+        "immediate": 0
+      },
+      "visits": 289,
+      "sample": "30346: (79) r6 = *(u64 *)(r10 -304)   ; R6=6 R10=fp0 fp-304=6"
+    },
+    {
+      "B": 30347,
+      "file": "/var/tmp/kprog-tmp/xframe197/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8ed000523887962d30af0a8837709553dcc69c764f2310caa300883d1d2b4340-acffgt0u/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_R8, X86_WIDTH_32, 0, 0);",
+      "line": 6445,
+      "section": "kprobe/trusted",
+      "reconstructed_line": 6445,
+      "P": "/* 0x1308: mov    ecx,r8d */",
+      "instruction": {
+        "opcode": "0xbc",
+        "dst": 6,
+        "src": 6,
+        "offset": 0,
+        "immediate": 0
+      },
+      "visits": 289,
+      "sample": "30347: (bc) w6 = w6                   ; R6=6"
+    },
+    {
+      "B": 30348,
+      "file": "/var/tmp/kprog-tmp/xframe197/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8ed000523887962d30af0a8837709553dcc69c764f2310caa300883d1d2b4340-acffgt0u/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_R8, X86_WIDTH_32, 0, 0);",
+      "line": 6445,
+      "section": "kprobe/trusted",
+      "reconstructed_line": 6445,
+      "P": "/* 0x1308: mov    ecx,r8d */",
+      "instruction": {
+        "opcode": "0x54",
+        "dst": 6,
+        "src": 0,
+        "offset": 0,
+        "immediate": 255
+      },
+      "visits": 289,
+      "sample": "30348: (54) w6 &= 255                 ; R6=6"
+    },
+    {
+      "B": 30349,
+      "file": "/var/tmp/kprog-tmp/xframe197/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8ed000523887962d30af0a8837709553dcc69c764f2310caa300883d1d2b4340-acffgt0u/generated/trusted_x86.bpf.c",
+      "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_R8, X86_WIDTH_32, 0, 0);",
+      "line": 6445,
+      "section": "kprobe/trusted",
+      "reconstructed_line": 6445,
+      "P": "/* 0x1308: mov    ecx,r8d */",
+      "instruction": {
+        "opcode": "0x79",
+        "dst": 1,
+        "src": 10,
+        "offset": -392,
+        "immediate": 0
+      },
+      "visits": 289,
+      "sample": "30349: (79) r1 = *(u64 *)(r10 -392)   ; R1=scalar(id=121929) R10=fp0 fp-392=scalar(id=121929)"
+    },
+    {
+      "B": 30350,
+      "file": "/var/tmp/kprog-tmp/xframe197/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8ed000523887962d30af0a8837709553dcc69c764f2310caa300883d1d2b4340-acffgt0u/generated/trusted_x86.bpf.c",
+      "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_R9, X86_RBX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {",
+      "line": 6448,
+      "section": "kprobe/trusted",
+      "reconstructed_line": 6448,
+      "P": "/* 0x130b: mov    r9,QWORD PTR [rbx+rcx*1] */",
+      "instruction": {
+        "opcode": "0x56",
+        "dst": 6,
+        "src": 0,
+        "offset": 10,
+        "immediate": 0
+      },
+      "visits": 289,
+      "sample": "30350: (56) if w6 != 0x0 goto pc+10   ; R6=6"
+    },
+    {
+      "B": 30361,
+      "file": "/var/tmp/kprog-tmp/xframe197/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8ed000523887962d30af0a8837709553dcc69c764f2310caa300883d1d2b4340-acffgt0u/generated/trusted_x86.bpf.c",
+      "text": "\tif (!x86_sim_inline_fault_load(&__x86_inline_bindings, X86_R9, X86_RBX, X86_WIDTH_64, X86_WIDTH_64, 0, 0, X86_MEM_AUX(X86_RCX, 0), x86_simm(0ULL))) {",
+      "line": 6448,
+      "section": "kprobe/trusted",
+      "reconstructed_line": 6448,
+      "P": "/* 0x130b: mov    r9,QWORD PTR [rbx+rcx*1] */",
+      "instruction": {
+        "opcode": "0x16",
+        "dst": 6,
+        "src": 0,
+        "offset": 330,
+        "immediate": 0
+      },
+      "visits": 289,
+      "sample": "30361: (16) if w6 == 0x0 goto pc+330          ; R6=6"
+    }
+  ]
+}

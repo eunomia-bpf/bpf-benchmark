@@ -1,0 +1,35 @@
+{
+  "request": "post-0s9h2j",
+  "source_commit": "e29f6e9d57c4fa37b4930e0a46dfaec9d6894dae",
+  "verdict": "refused",
+  "processed": 16777217,
+  "frames": [
+    488,
+    0
+  ],
+  "rounded_chain": 512,
+  "mapping": {
+    "B": 39132,
+    "file": "/var/tmp/kprog-tmp/xframe197/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8ed000523887962d30af0a8837709553dcc69c764f2310caa300883d1d2b4340-acffgt0u/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBP);",
+    "line": 7191,
+    "section": "kprobe/trusted",
+    "reconstructed_line": 7186,
+    "P": "/* 0x1584: pop    rbp */",
+    "instruction": {
+      "opcode": "0xb4",
+      "dst": 9,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    }
+  },
+  "previous": [
+    {
+      "commit": "e36255f5b7",
+      "B": 39121,
+      "P": "0x1585",
+      "processed": 16777217
+    }
+  ]
+}
