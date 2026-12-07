@@ -1,0 +1,78 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "status": "error",
+    "source_commit": "c605af121e44d3b6be5c946a09f3e78f7845dd36",
+    "error": "timeout 7200 s"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "status": "error",
+    "source_commit": "c605af121e44d3b6be5c946a09f3e78f7845dd36",
+    "error": "timeout 7200 s"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+    "status": "generated",
+    "source_commit": "c605af121e44d3b6be5c946a09f3e78f7845dd36",
+    "previous": {
+      "B": "/workspaces/kprog-raw/arange161/gen/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/trusted_arm64.bpf.o",
+      "verdict": "refused",
+      "task": "arange161",
+      "retained_comparison_object": "/workspaces/kprog-raw/arange161/gen/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/trusted_arm64.bpf.o",
+      "retained_lookup": "{\"B_digest\":\"b39b787203cd3b3058eba2852c742d2b5f946d1a44be4905626489e4f62e6e5d\",\"context\":\"{\\\"app\\\":\\\"tetragon\\\",\\\"attach_btf_id\\\":0,\\\"expected_attach_type\\\":0,\\\"globals\\\":{\\\"CONFIG_ITER_NUM\\\":\\\"01\\\",\\\"PARENTS_MAP_ENABLED\\\":\\\"00\\\"},\\\"inner_shapes\\\":{},\\\"maps\\\":[{\\\"key_size\\\":4,\\\"map_flags\\\":1152,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"CONFIG_ITER_NUM\\\",\\\"value_offset\\\":0,\\\"value_size\\\":2},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"buffer_heap_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4352},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":2,\\\"max_entries\\\":1,\\\"name\\\":\\\"config_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":736},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":32768,\\\"name\\\":\\\"execve_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":896},{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":1,\\\"name\\\":\\\"fdinstall_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4104},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"process_call_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":25632},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":3,\\\"max_entries\\\":13,\\\"name\\\":\\\"retkprobe_calls\\\",\\\"value_offset\\\":null,\\\"value_size\\\":4},{\\\"key_size\\\":16,\\\"map_flags\\\":0,\\\"map_type\\\":1,\\\"max_entries\\\":1024,\\\"name\\\":\\\"retprobe_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":24},{\\\"key_size\\\":8,\\\"map_flags\\\":0,\\\"map_type\\\":9,\\\"max_entries\\\":32000,\\\"name\\\":\\\"socktrack_map\\\",\\\"value_offset\\\":null,\\\"value_size\\\":16},{\\\"key_size\\\":4,\\\"map_flags\\\":0,\\\"map_type\\\":6,\\\"max_entries\\\":1,\\\"name\\\":\\\"tg_ipv6_ext_heap\\\",\\\"value_offset\\\":null,\\\"value_size\\\":8}],\\\"prog_type\\\":2,\\\"request\\\":\\\"arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO\\\",\\\"simulator_program\\\":\\\"trusted_arm64_arm64_sim_xdp\\\",\\\"verify_b_sha256\\\":\\\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\\\"}\",\"context_digest\":\"5ca77134076e2ad9e4167f3b3dfc156ef4f87095ccca39e4d419fbc85d400e47\",\"key\":\"b8bb1e63d946459a2d4e279e577d997e0fd71a4bfbce00488dc9576b7a2e2125\",\"log\":\"/workspaces/kprog-raw/arange161/results/arange161-004/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO.log.gz\",\"match\":true,\"matching_loads\":1,\"object\":\"/workspaces/kprog-raw/arange161/gen/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO/trusted_arm64.bpf.o\",\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO\",\"task\":\"arange161\",\"time\":\"2026-12-07T02:47:51.194977+00:00\",\"verdict\":\"refused\"}"
+    },
+    "sections": [
+      {
+        "section": ".text",
+        "frame": 0,
+        "instructions": 0
+      },
+      {
+        "section": "kprobe/trusted",
+        "frame": 2104,
+        "instructions": 2753372
+      }
+    ],
+    "rounded_chain": 2112,
+    "frame_fits": false,
+    "context": "/workspaces/kprog-raw/arange164/typed/contexts/arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO.json",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "lookup_rc": 1,
+    "lookup": "{\"key\":\"74c10b9dc54dd35b717e7bc6678bedb504f95549ebb9f9af5ed9f0bf4fe9c293\",\"match\":false}",
+    "claim_rc": 1,
+    "claim": "{\"claimed\":true,\"key\":\"74c10b9dc54dd35b717e7bc6678bedb504f95549ebb9f9af5ed9f0bf4fe9c293\",\"match\":false,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO\",\"task\":\"arange164\",\"time\":\"2026-12-07T07:09:04.409387+00:00\"}"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM",
+    "status": "generated",
+    "source_commit": "c605af121e44d3b6be5c946a09f3e78f7845dd36",
+    "previous": {
+      "B": "/workspaces/kprog-raw/acensus2/gen/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/trusted_arm64.bpf.o",
+      "verdict": "refused",
+      "task": "acensus2",
+      "retained_comparison_object": "/workspaces/kprog-raw/acensus2/gen/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM/trusted_arm64.bpf.o",
+      "retained_lookup": "{\"key\":\"9941ba008f7d79832342bbb5c11c7e6d80197c1a590b84f76fa129769b36de3f\",\"match\":false}"
+    },
+    "sections": [
+      {
+        "section": ".text",
+        "frame": 0,
+        "instructions": 0
+      },
+      {
+        "section": "kprobe/trusted",
+        "frame": 2104,
+        "instructions": 2753372
+      }
+    ],
+    "rounded_chain": 2112,
+    "frame_fits": false,
+    "context": "/workspaces/kprog-raw/arange164/typed/contexts/arm64_qemu_corpus_19700101_000003_665543-post-pzCbRM.json",
+    "comparison": "different: btf rel .relkprobe/trusted sec kprobe/trusted",
+    "lookup_rc": 1,
+    "lookup": "{\"key\":\"74c10b9dc54dd35b717e7bc6678bedb504f95549ebb9f9af5ed9f0bf4fe9c293\",\"match\":false}",
+    "claim_rc": 3,
+    "claim": "{\"claimed\":false,\"key\":\"74c10b9dc54dd35b717e7bc6678bedb504f95549ebb9f9af5ed9f0bf4fe9c293\",\"match\":false,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO\",\"task\":\"arange164\",\"time\":\"2026-12-07T07:09:04.409387+00:00\"}"
+  }
+]
