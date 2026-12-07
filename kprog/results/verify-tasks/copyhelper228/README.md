@@ -1,0 +1,15 @@
+# Immutable copy source base
+
+Candidate `0ff2fff3018f94d073451da7d6b1a64f79acdbc4` restores the ad4842d55f delta onto current master and captures the immutable source base field at the paired relation initializer. The source copy address uses that retained pointer plus the masked remaining-length and iterator displacement. The cursor reload keeps its existing tag handling. Native memory order, full count, exit registers and comparison flags are preserved.
+
+The existing all-path proof identifies root P0x10b0, base field -232, cursor field -200, remaining field -192, bound 4096 and initializer P0xc35. It proves initialization dominance and excludes writes to the base through the reload, including callbacks. Source emission records the retained-base initializer in `base-capture-evidence.json`. Python syntax checks passed. The existing differential harness passed 522,752 ordered-memory and exit-state cases. This harness checks the copy loop; the initializer capture relies on the existing relation and alias proofs.
+
+At 2026-12-07T16:34:44Z, the generation/comparison/load pipeline PID is 1766240. Expected output by about 2026-12-07T16:44:44Z; actual completion is recorded in `/workspaces/kprog-raw/copyhelper228/pipeline-v2.exit`. Generation runs sequentially on CPUs 8-19 under a per-process 6 GB limit. Guest loads run outside that limit. Only post-fg2gAp and post-vGBOlO are named. Each new B is compared with its ad4842d55f object; the printed comparison word decides equality. Indexed retained and busy keys stop without a load, reserved keys permit one load, and combined rounded frames above 512 B stay unloaded.
+
+Recorded counts before -> currently recorded: named x86 Tetragon 0/2 -> 0/2 (new verdicts pending); copy/fill cohort 33/43 -> 33/43; x86 Tracee 7/8 -> 7/8. No census was run. The earlier ad4842d55f B retains its B11633/P0x1138 refusal after 153,721 processed instructions.
+
+Exact next step: read generation-v2.exit and pipeline-v2.exit, summarize each load with coordinator/tools/vlog.py, and read `loads/load-decisions-*.json`, frame scans and bsame records. If either named request gains, land with `bash /workspaces/.agent-state/kprog-lanes/coordinator/wt.sh land copyhelper228`; otherwise save and drop with wt.sh and record the first instruction, native source location and pointer interval. Keep all old verdicts. Remove consumed compiler intermediates after generation and evidence extraction, then commit the completed receipt. The worktree `/var/tmp/kprog-worktrees/kprog-copyhelper228` remains the running pipeline's source, with TTL at most 3 hours. No dependency blocker is recorded; the pipeline is running.
+
+Candidate commit: `0ff2fff3018f94d073451da7d6b1a64f79acdbc4` — Retain immutable source base for bounded copy intervals (3 files, 3,609 additions and 2 deletions including the restored candidate; unlanded).
+
+Persistent outputs: `/workspaces/kprog-raw/copyhelper228/`; generated B under `gen-v2/`; load logs and indexed verdict decisions under `loads/`; generation scratch `/var/tmp/kprog-tmp/copyhelper228/`. Consumed merge inputs were removed; the complete candidate and session delta remain as patches.
