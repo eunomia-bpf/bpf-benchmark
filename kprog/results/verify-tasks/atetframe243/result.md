@@ -1,0 +1,16 @@
+atetframe243: reconstruct independent private expressions across matching joins.
+
+Candidate source: 9350e1a7d20b42d63ab5953dcb390a06847733c5. Production commits: f969aeab0e (independent private reconstruction and e55806ecc6 dependencies), 1c093b64da (unchanged configured-target import dependencies), 4c5ceeae32 (matching-join reconstruction), a4cf15a108 (unchanged map-provenance import dependency), 9350e1a7d2 (explicit entry API and 12 provenance tests). Design basis: kprog/docs/design.md validation step 2 specializes the faithful ISA interpreter to P and compiles B before ordinary static checking.
+
+Measured input: e55806ecc6, post-BZEDvA, direct peak 544 B / 68 eight-byte cells at block 4263, plus separate address-taken objects 17 (32 B) and 18 (8 B). origins.json and peak-origins.json record instruction coordinates, definitions, and constant, arithmetic, private-reload, state-read and unresolved-join origins for all 68 cells. Observable reads stay in place.
+
+Reconstruction steps: parsing named cells, inline locations, exact shifts and constant initializations alone retained the 544 B peak. Keeping independent leaves instead of cancelling every candidate on a shared root produced 22 reconstruction records and a 536 B peak. Matching root expressions across every predecessor with a memoized bounded trace produced 39 records across 20 cells, a 472 B direct peak and 472 B packed direct storage. The 40 B address-taken storage remains separate. All live sets are recorded in reconstructed-live.json and join-live.json. Thirteen focused value and storage tests pass, including equal and unequal predecessor expressions, constant overwrites, root overwrites and volatile cells.
+
+Generated B: frame pending B, instructions pending. New verdicts: none yet; inspect comparisons. State: generation-running. Error: none.
+
+Retained e15887d196 remains refused at the processing limit (16777217 processed, first refusal B231568/P0x598). Retained e55806ecc6 remains refused. Every new verdict stays with its B and generating commit. Candidate comparisons and shared vindex claims control all loads: retained and busy are skipped, reserved is loaded once. Verification source is named by candidate-comparisons.json; guest memory is 16 GiB and the 6 GiB limit applies only to generation.
+
+Named counts before -> after: Tetragon 0/1 -> 0/1. BCC, Cilium, Katran, OTel and Tracee each 0/0 -> 0/0. Application totals remain the coordinator census.
+Exact next step: Read complete.json and completion-state.json. Completion pipeline measures the frame, compares B against retained e15887d196 and e55806ecc6 using bsame.py, claims a changed B, loads only reserved B once in a 16 GiB Spark guest, indexes the verdict, then lands a named acceptance or saves and drops the candidate.
+Blockers: generation or first indexed verdict pending
+Raw output: /workspaces/kprog-raw/atetframe243. Completion PID 897325; generation PID 897080. Expected outputs: generate.rc, frame-evidence.json, candidate-comparisons.json, load-results.json, complete.json. Expected generation 2–10 minutes and Spark verdict 5–15 minutes after transfer. Generation attempts that reported missing transitive imports stay in gen-attempt1/ and gen-attempt3/ and gen-attempt4/; gen-attempt2/ records a generation stopped before verdict to apply the measured join reconstruction.
