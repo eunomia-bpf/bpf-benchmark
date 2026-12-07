@@ -1,15 +1,13 @@
-aframe319: scoped probe scratch implemented; generation and follow-through running.
+aframe319: above frame limit; unloaded. Candidate fa0f4c7f92838a87be884a94c82b3a3eeb9542af; cleanup saved and dropped.
 
-Candidate fa0f4c7f92838a87be884a94c82b3a3eeb9542af: Keep arm64 probe results in values with scoped scratch storage. The candidate recovers prerequisite lowering from 8d3ac69962 and replaces address-taken output variables with scoped probe scratch. Widths, returned values, pointer tags and native flags are preserved. Candidate is committed in /var/tmp/kprog-worktrees/kprog-aframe319 and has not landed.
+Scoped probe scratch preserves result values across 48 width/tag loads; branch-free per-nibble scalar-tag invalidation preserves the prior packed arithmetic semantics on 4,096 adjacent-tag combinations. Four helper provenance fixtures pass. Native source, flags, helper effects and architectural bytes are preserved.
 
-Checks: 48 probe loads across four widths and six tag paths passed; 4,096 packed-tag cases passed; four helper-provenance cases passed. A BPF fixture has two scratch allocas and two matched lifetime pairs; the first lifetime ends before the second begins.
+Retained verdict: B at 44205744ae refused at B21960 / P+0xcb0 after 5,057 processed, frames 472/16 B and rounded chain 512 B. B at ba172398b5 refused at B98937 / P+0x1430 after 9,229 processed, frames 480/16 B and rounded chain 512 B. The latter key becomes scalar during the slot-32 reload at P+0xf9c: B29056 reads .bss.kprog_stack+32; B27884 spills that scalar. Packed tag bits are widened before the reload. The candidate changes that bookkeeping expression without a new refusal or safety condition.
 
-Predecessor B at 8d3ac69962: frames 952/48 bytes, rounded chain 1,024 bytes, unloaded. Main-function memory-result allocations grew from 8 to 280 bytes against ba172398b5; a 128-byte capture object appeared; spills grew from 152 to 300 bytes. See frame-object-comparison.json.
+New frames [944, 48] B; rounded chain 1024 B; metadata agreement True.
 
-Retained B at ba172398b5: refused at B98937 / P+0x1430 after 9,229 processed; frames 480/16 bytes, rounded chain 512 bytes. That verdict remains recorded with its B. No new checker load has been recorded yet.
+comparison.txt: different: btf rel .rel.text rel .relkprobe/trusted sec .text sec kprobe/trusted
 
-Named application counts before -> current: Tracee 140/169 -> 140/169; post-HZ4h1r 0/1 -> 0/1; arm64 275/349 -> 275/349. Other applications retain their receipts.
+Named application counts before -> after: Tracee 140/169 -> 140/169; post-HZ4h1r 0/1 -> 0/1; arm64 275/349 -> 275/349. Other applications keep their receipts.
 
-Detached driver PID 1761232; generation PID 1761235. Logs /workspaces/kprog-raw/aframe319/generation.log and driver.log. Expected completion within 20 minutes of launch, including Spark relay when eligible. Driver records generated-checks.json, comparison.txt, completion.json, and a refusal mapping when loaded and refused. It compares retained B with bsame.py, skips an unchanged B, records and leaves a rounded call chain above 512 bytes unloaded, and otherwise uses the shared claim protocol before one stock-checker load. A named acceptance is landed with wt.sh; otherwise the candidate is saved and dropped. The driver commits its completed receipt and updates this result file.
-
-Exact next step: Read /workspaces/kprog-raw/aframe319/completion.json once after PID 1761232 exits; summarize any new load using vlog.py and finish only an incomplete step. If above the frame limit, compare scoped scratch allocations and capture.compact with frame-object-comparison.json before the next source-preserving lowering change. If refused, use refusal-mapping.json and the processed count next to the retained B98937 / P+0x1430 / 9,229 record. Keep every recorded verdict with its B; do not repeat a claim or load.
+Exact next step: Compare aframe319 frame allocations with ba172398b5 (480/16 bytes); reduce the measured frame objects while preserving the independent tag arithmetic, then generate and compare. Retain the over-limit B without loading.
