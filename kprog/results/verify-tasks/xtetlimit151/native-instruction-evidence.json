@@ -1,0 +1,753 @@
+[
+  {
+    "P": "0xb70",
+    "op": "xor",
+    "operands": [
+      "eax",
+      "eax"
+    ]
+  },
+  {
+    "P": "0xb72",
+    "op": "mov",
+    "operands": [
+      "r12d",
+      "r15d"
+    ]
+  },
+  {
+    "P": "0xb75",
+    "op": "sub",
+    "operands": [
+      "r12d",
+      "0x7f"
+    ]
+  },
+  {
+    "P": "0xb79",
+    "op": "mov",
+    "operands": [
+      "ebp",
+      "0x7f"
+    ]
+  },
+  {
+    "P": "0xb7e",
+    "op": "cmovb",
+    "operands": [
+      "ebp",
+      "r15d"
+    ]
+  },
+  {
+    "P": "0xb82",
+    "op": "cmovb",
+    "operands": [
+      "r12d",
+      "eax"
+    ]
+  },
+  {
+    "P": "0xb86",
+    "op": "mov",
+    "operands": [
+      "esi",
+      "r15d"
+    ]
+  },
+  {
+    "P": "0xb89",
+    "op": "cmp",
+    "operands": [
+      "r15d",
+      "0xff"
+    ]
+  },
+  {
+    "P": "0xb90",
+    "op": "jb",
+    "operands": [
+      "b97 <generic_kprobe_process_filter+0xb97>"
+    ]
+  },
+  {
+    "P": "0xb92",
+    "op": "mov",
+    "operands": [
+      "esi",
+      "0xff"
+    ]
+  },
+  {
+    "P": "0xb97",
+    "op": "mov",
+    "operands": [
+      "DWORD PTR [r14+0x6410]",
+      "esi"
+    ]
+  },
+  {
+    "P": "0xb9e",
+    "op": "test",
+    "operands": [
+      "rbx",
+      "rbx"
+    ]
+  },
+  {
+    "P": "0xba1",
+    "op": "jns",
+    "operands": [
+      "bf7 <generic_kprobe_process_filter+0xbf7>"
+    ]
+  },
+  {
+    "P": "0xba3",
+    "op": "mov",
+    "operands": [
+      "rax",
+      "rbx"
+    ]
+  },
+  {
+    "P": "0xba6",
+    "op": "test",
+    "operands": [
+      "rax",
+      "rax"
+    ]
+  },
+  {
+    "P": "0xba9",
+    "op": "jns",
+    "operands": [
+      "c0e <generic_kprobe_process_filter+0xc0e>"
+    ]
+  },
+  {
+    "P": "0xbab",
+    "op": "xor",
+    "operands": [
+      "ecx",
+      "ecx"
+    ]
+  },
+  {
+    "P": "0xbad",
+    "op": "cmp",
+    "operands": [
+      "r15d",
+      "0x8"
+    ]
+  },
+  {
+    "P": "0xbb1",
+    "op": "jb",
+    "operands": [
+      "bd4 <generic_kprobe_process_filter+0xbd4>"
+    ]
+  },
+  {
+    "P": "0xbb3",
+    "op": "mov",
+    "operands": [
+      "edx",
+      "esi"
+    ]
+  },
+  {
+    "P": "0xbb5",
+    "op": "xor",
+    "operands": [
+      "ecx",
+      "ecx"
+    ]
+  },
+  {
+    "P": "0xbb7",
+    "op": "mov",
+    "operands": [
+      "r8",
+      "QWORD PTR [rsp+0x10]"
+    ]
+  },
+  {
+    "P": "0xbbc",
+    "op": "mov",
+    "operands": [
+      "rdi",
+      "rcx"
+    ]
+  },
+  {
+    "P": "0xbbf",
+    "op": "mov",
+    "operands": [
+      "rcx",
+      "QWORD PTR [rax+rcx*1]"
+    ]
+  },
+  {
+    "P": "0xbc3",
+    "op": "mov",
+    "operands": [
+      "QWORD PTR [r8+rdi*1]",
+      "rcx"
+    ]
+  },
+  {
+    "P": "0xbc7",
+    "op": "lea",
+    "operands": [
+      "rcx",
+      "[rdi+0x8]"
+    ]
+  },
+  {
+    "P": "0xbcb",
+    "op": "add",
+    "operands": [
+      "rdi",
+      "0x10"
+    ]
+  },
+  {
+    "P": "0xbcf",
+    "op": "cmp",
+    "operands": [
+      "rdi",
+      "rdx"
+    ]
+  },
+  {
+    "P": "0xbd2",
+    "op": "jbe",
+    "operands": [
+      "bbc <generic_kprobe_process_filter+0xbbc>"
+    ]
+  },
+  {
+    "P": "0xbd4",
+    "op": "test",
+    "operands": [
+      "sil",
+      "0x4"
+    ]
+  },
+  {
+    "P": "0xbd8",
+    "op": "jne",
+    "operands": [
+      "c82 <generic_kprobe_process_filter+0xc82>"
+    ]
+  },
+  {
+    "P": "0xbde",
+    "op": "test",
+    "operands": [
+      "sil",
+      "0x2"
+    ]
+  },
+  {
+    "P": "0xbe2",
+    "op": "jne",
+    "operands": [
+      "c9d <generic_kprobe_process_filter+0xc9d>"
+    ]
+  },
+  {
+    "P": "0xbe8",
+    "op": "test",
+    "operands": [
+      "sil",
+      "0x1"
+    ]
+  },
+  {
+    "P": "0xbec",
+    "op": "jne",
+    "operands": [
+      "cb6 <generic_kprobe_process_filter+0xcb6>"
+    ]
+  },
+  {
+    "P": "0xbf2",
+    "op": "jmp",
+    "operands": [
+      "cc4 <generic_kprobe_process_filter+0xcc4>"
+    ]
+  },
+  {
+    "P": "0xbf7",
+    "op": "mov",
+    "operands": [
+      "rdi",
+      "QWORD PTR [rsp+0x10]"
+    ]
+  },
+  {
+    "P": "0xbfc",
+    "op": "mov",
+    "operands": [
+      "rdx",
+      "rbx"
+    ]
+  },
+  {
+    "P": "0xbff",
+    "op": "call",
+    "operands": [
+      "59a8 <cwd_read_v61+0x3080>"
+    ]
+  },
+  {
+    "P": "0xc04",
+    "op": "test",
+    "operands": [
+      "rax",
+      "rax"
+    ]
+  },
+  {
+    "P": "0xc07",
+    "op": "jne",
+    "operands": [
+      "c23 <generic_kprobe_process_filter+0xc23>"
+    ]
+  },
+  {
+    "P": "0xc09",
+    "op": "jmp",
+    "operands": [
+      "cc4 <generic_kprobe_process_filter+0xcc4>"
+    ]
+  },
+  {
+    "P": "0xc0e",
+    "op": "mov",
+    "operands": [
+      "edx",
+      "esi"
+    ]
+  },
+  {
+    "P": "0xc10",
+    "op": "mov",
+    "operands": [
+      "rdi",
+      "QWORD PTR [rsp+0x10]"
+    ]
+  },
+  {
+    "P": "0xc15",
+    "op": "xor",
+    "operands": [
+      "esi",
+      "esi"
+    ]
+  },
+  {
+    "P": "0xc17",
+    "op": "call",
+    "operands": [
+      "59c0 <cwd_read_v61+0x3098>"
+    ]
+  },
+  {
+    "P": "0xc1c",
+    "op": "mov",
+    "operands": [
+      "rax",
+      "0xffffffffffffffde"
+    ]
+  },
+  {
+    "P": "0xc23",
+    "op": "neg",
+    "operands": [
+      "eax"
+    ]
+  },
+  {
+    "P": "0xc25",
+    "op": "mov",
+    "operands": [
+      "WORD PTR [rsp+0x40]",
+      "ax"
+    ]
+  },
+  {
+    "P": "0xc2a",
+    "op": "mov",
+    "operands": [
+      "WORD PTR [rsp+0x42]",
+      "0x8"
+    ]
+  },
+  {
+    "P": "0xc31",
+    "op": "movabs",
+    "operands": [
+      "rax",
+      "0x4000002da"
+    ]
+  },
+  {
+    "P": "0xc3b",
+    "op": "mov",
+    "operands": [
+      "QWORD PTR [rsp+0x44]",
+      "rax"
+    ]
+  },
+  {
+    "P": "0xc40",
+    "op": "mov",
+    "operands": [
+      "rdi",
+      "QWORD PTR [rip+0x4da4]"
+    ]
+  },
+  {
+    "P": "0xc47",
+    "op": "lea",
+    "operands": [
+      "rsi",
+      "[rsp+0x40]"
+    ]
+  },
+  {
+    "P": "0xc4c",
+    "op": "call",
+    "operands": [
+      "59f5 <cwd_read_v61+0x30cd>"
+    ]
+  },
+  {
+    "P": "0xc51",
+    "op": "test",
+    "operands": [
+      "rax",
+      "rax"
+    ]
+  },
+  {
+    "P": "0xc54",
+    "op": "je",
+    "operands": [
+      "c5a <generic_kprobe_process_filter+0xc5a>"
+    ]
+  },
+  {
+    "P": "0xc56",
+    "op": "inc",
+    "operands": [
+      "DWORD PTR [rax]"
+    ]
+  },
+  {
+    "P": "0xc58",
+    "op": "jmp",
+    "operands": [
+      "cc4 <generic_kprobe_process_filter+0xcc4>"
+    ]
+  },
+  {
+    "P": "0xc5a",
+    "op": "mov",
+    "operands": [
+      "DWORD PTR [rsp+0x98]",
+      "0x1"
+    ]
+  },
+  {
+    "P": "0xc65",
+    "op": "mov",
+    "operands": [
+      "rdi",
+      "QWORD PTR [rip+0x4da4]"
+    ]
+  },
+  {
+    "P": "0xc6c",
+    "op": "lea",
+    "operands": [
+      "rsi",
+      "[rsp+0x40]"
+    ]
+  },
+  {
+    "P": "0xc71",
+    "op": "lea",
+    "operands": [
+      "rdx",
+      "[rsp+0x98]"
+    ]
+  },
+  {
+    "P": "0xc79",
+    "op": "xor",
+    "operands": [
+      "ecx",
+      "ecx"
+    ]
+  },
+  {
+    "P": "0xc7b",
+    "op": "call",
+    "operands": [
+      "5a24 <cwd_read_v61+0x30fc>"
+    ]
+  },
+  {
+    "P": "0xc80",
+    "op": "jmp",
+    "operands": [
+      "cc4 <generic_kprobe_process_filter+0xcc4>"
+    ]
+  },
+  {
+    "P": "0xc82",
+    "op": "mov",
+    "operands": [
+      "edx",
+      "ecx"
+    ]
+  },
+  {
+    "P": "0xc84",
+    "op": "mov",
+    "operands": [
+      "edi",
+      "DWORD PTR [rax+rdx*1]"
+    ]
+  },
+  {
+    "P": "0xc87",
+    "op": "mov",
+    "operands": [
+      "r8",
+      "QWORD PTR [rsp+0x10]"
+    ]
+  },
+  {
+    "P": "0xc8c",
+    "op": "mov",
+    "operands": [
+      "DWORD PTR [r8+rdx*1]",
+      "edi"
+    ]
+  },
+  {
+    "P": "0xc90",
+    "op": "or",
+    "operands": [
+      "ecx",
+      "0x4"
+    ]
+  },
+  {
+    "P": "0xc93",
+    "op": "test",
+    "operands": [
+      "sil",
+      "0x2"
+    ]
+  },
+  {
+    "P": "0xc97",
+    "op": "je",
+    "operands": [
+      "be8 <generic_kprobe_process_filter+0xbe8>"
+    ]
+  },
+  {
+    "P": "0xc9d",
+    "op": "mov",
+    "operands": [
+      "edx",
+      "ecx"
+    ]
+  },
+  {
+    "P": "0xc9f",
+    "op": "movzx",
+    "operands": [
+      "edi",
+      "WORD PTR [rax+rdx*1]"
+    ]
+  },
+  {
+    "P": "0xca3",
+    "op": "mov",
+    "operands": [
+      "r8",
+      "QWORD PTR [rsp+0x10]"
+    ]
+  },
+  {
+    "P": "0xca8",
+    "op": "mov",
+    "operands": [
+      "WORD PTR [r8+rdx*1]",
+      "di"
+    ]
+  },
+  {
+    "P": "0xcad",
+    "op": "add",
+    "operands": [
+      "ecx",
+      "0x2"
+    ]
+  },
+  {
+    "P": "0xcb0",
+    "op": "test",
+    "operands": [
+      "sil",
+      "0x1"
+    ]
+  },
+  {
+    "P": "0xcb4",
+    "op": "je",
+    "operands": [
+      "cc4 <generic_kprobe_process_filter+0xcc4>"
+    ]
+  },
+  {
+    "P": "0xcb6",
+    "op": "mov",
+    "operands": [
+      "ecx",
+      "ecx"
+    ]
+  },
+  {
+    "P": "0xcb8",
+    "op": "movzx",
+    "operands": [
+      "eax",
+      "BYTE PTR [rax+rcx*1]"
+    ]
+  },
+  {
+    "P": "0xcbc",
+    "op": "mov",
+    "operands": [
+      "rdx",
+      "QWORD PTR [rsp+0x10]"
+    ]
+  },
+  {
+    "P": "0xcc1",
+    "op": "mov",
+    "operands": [
+      "BYTE PTR [rdx+rcx*1]",
+      "al"
+    ]
+  },
+  {
+    "P": "0xcc4",
+    "op": "lea",
+    "operands": [
+      "rdi",
+      "[r14+0x6390]"
+    ]
+  },
+  {
+    "P": "0xccb",
+    "op": "add",
+    "operands": [
+      "rbx",
+      "r12"
+    ]
+  },
+  {
+    "P": "0xcce",
+    "op": "jns",
+    "operands": [
+      "d1c <generic_kprobe_process_filter+0xd1c>"
+    ]
+  },
+  {
+    "P": "0xcd0",
+    "op": "test",
+    "operands": [
+      "rbx",
+      "rbx"
+    ]
+  },
+  {
+    "P": "0xcd3",
+    "op": "jns",
+    "operands": [
+      "d30 <generic_kprobe_process_filter+0xd30>"
+    ]
+  },
+  {
+    "P": "0xcd5",
+    "op": "xor",
+    "operands": [
+      "eax",
+      "eax"
+    ]
+  },
+  {
+    "P": "0xcd7",
+    "op": "cmp",
+    "operands": [
+      "r15d",
+      "0x8"
+    ]
+  },
+  {
+    "P": "0xcdb",
+    "op": "jb",
+    "operands": [
+      "cf9 <generic_kprobe_process_filter+0xcf9>"
+    ]
+  },
+  {
+    "P": "0xcdd",
+    "op": "mov",
+    "operands": [
+      "ecx",
+      "ebp"
+    ]
+  },
+  {
+    "P": "0xcdf",
+    "op": "xor",
+    "operands": [
+      "eax",
+      "eax"
+    ]
+  },
+  {
+    "P": "0xce1",
+    "op": "mov",
+    "operands": [
+      "rdx",
+      "rax"
+    ]
+  },
+  {
+    "P": "0xce4",
+    "op": "mov",
+    "operands": [
+      "rax",
+      "QWORD PTR [rbx+rax*1]"
+    ]
+  },
+  {
+    "P": "0xce8",
+    "op": "mov",
+    "operands": [
+      "QWORD PTR [rdi+rdx*1]",
+      "rax"
+    ]
+  }
+]

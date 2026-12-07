@@ -1,0 +1,23 @@
+{
+  "candidate": "095a690e0de84670bd2fce4345b01eaec5d1d994",
+  "requests": [
+    "post-13aOPX",
+    "post-1O5BCt"
+  ],
+  "before": {
+    "processed": 8034479,
+    "B": 12296,
+    "P": "0xce4",
+    "frame_bytes": 488
+  },
+  "after": {
+    "verdict": "refused",
+    "processed": 1788,
+    "B": 12336,
+    "P": "0xce4",
+    "frame_bytes": 488,
+    "state": "R4 = used - kept, each in [8,15]; checker displacement [-7,7]",
+    "log": "/workspaces/kprog-raw/xtetlimit150/candidate2-load-post-1O5BCt/x86_kvm_corpus_20261201_164031_677736-post-1O5BCt.log.gz"
+  },
+  "identity": "advance = used - kept = skip, so advance & skip = advance for every matched cap; retain the original skip interval without a runtime guard"
+}
