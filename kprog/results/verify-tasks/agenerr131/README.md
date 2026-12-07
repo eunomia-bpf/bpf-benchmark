@@ -1,0 +1,18 @@
+# Tracee loop-head evidence and first-verdict recovery
+
+Request: arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.
+Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1. Application-wide totals remain with the coordinator census.
+
+Candidate c240dd01bda73ce93f8fc2fde1678d30228bfc74 remains unlanded. Its predecessor recorded a different B, a 376-byte frame and one reserved first load. This task made zero claims, generations or loads. Read-only lookup found no indexed verdict. The predecessor pipeline ended at its 30-minute collection deadline without the result archive. Its transfer server remains PID 802847, port 37489. The Spark driver launch recorded PID 2082626; its current state requires the queued status response.
+
+Relay agenerr131-1.sh requests only remote process/log/archive status. Relay agenerr131-2.sh uploads only an existing result archive to the predecessor transfer server; it starts no guest or checker. Both were pending when this receipt was prepared. Workspace address was read as 10.42.1.20.
+
+Existing B at 8223ea2e2ddcc20b39c2e8b45f7303258dae3da3 keeps its refusal: B32955, 16,777,217 processed instructions, frame 376 bytes. The recorded source mapping puts B32955 in the tag update beneath P0x3540. `retained-vlog.txt` summarizes that existing log; it is not a candidate verdict.
+
+Offline grouping uses the predecessor's complete instruction counters and the existing 823,469-visit rotating state capture. Natural-loop heads dominate their latches in B's CFG. Each instruction's visits belong to its smallest containing natural loop, with inclusive loop counts also retained. Identity checks bind both diagnostic sources to 8223ea2e2d and the counter B digest. Exclusive loop counts plus outside-loop counts sum to all 16,777,217 visits.
+
+The CFG has 57 natural loops. B19602 (P0x2d44) accounts for 856,153 exclusive visits (5.103%); B32838 (P0x3540) accounts for 633,913 (3.778%); B27152 (P0x2d74) accounts for 311,542 (1.857%). Another 14,638,277 visits (87.251%) occur outside natural loops. B19602 incoming states differ in R4 (1, 2, or 8..15), R9 (0 or 8), and stack intervals. B32838 incoming states differ in R9 and fp-256 intervals (8..31, 9..31, or 17..31), with additional stack differences recorded in loop-evidence.json. The retained tail capture has no incoming-state entry for B27152. State comparisons normalize identity/reference numbers and retain at most 512 snapshots per head and 16 displayed alternatives per differing value. These are observed differences, not a proof of the processing-limit cause. No further transformation was selected before the candidate's first verdict is available.
+
+Exact next step: read relay responses agenerr131-1 and agenerr131-2. If the expected archive exists, run `python3 /workspaces/kprog-raw/agenerr130/driver.py --collect < /dev/null`, summarize the resulting candidate log with coordinator/tools/vlog.py, and preserve its indexed verdict. On acceptance land agenerr130 through wt.sh and record the census line. On refusal map the new first instruction to P, use loop-head evidence when selecting the next semantic-preserving change in a fresh agenerr131 continuation worktree, and save/drop the predecessor candidate. If only a remote archive exists, finish upload only; if the remote worker is active, record its PID and end. No repeated claim, generation or load is needed for candidate c240dd01bd. The predecessor worktree's TTL ends around 03:55 UTC; save/drop it by then if it cannot land.
+
+Blocker: the first-load outcome has not arrived and the relay has not returned status. Remote completion time is unknown; normal relay pickup is about 30 seconds. No local job started by this task remains active.
