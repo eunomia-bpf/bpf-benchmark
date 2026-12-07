@@ -1,0 +1,147 @@
+{
+  "production_candidate": "9b157b9b08",
+  "exact_count_identity": "For n,r in uint32, r - (min(n,r)+(n<r)) modulo 2^32 equals n<r ? r-n-1 : 0. READ_REG64 cast to uint32 equals READ_REG32, including reconstruction of native stack-address bits. Original SUB32 operands and equal result preserve all six arithmetic flags.",
+  "callback_discovery": "Original source_states includes P0x9cf but no P0x2b3c; a scalar-tag gate prevented recognizing the callback. The closed arithmetic identity does not require a tag premise.",
+  "pair_transition": "Given cursor=base+r with 0<=r<=4096, amount=min(n,r)+(n<r) is at most r; subtracting it preserves the pair.",
+  "initialization": {
+    "count_literal": "P0x45b stores 4096 to [r14+0x6410]",
+    "count_copy": "P0x624 loads count and P0x62b stores it in [rsp+0x78]",
+    "cursor_seed": "P0x5ba adds 4086 to buffer base; P0x61a/0x61f seed [rsp+0x70]",
+    "short_count_path": "P0x58e..0x5b5 decrements count by 10 and can jump to final copy before callback-context initialization"
+  },
+  "existing_store_path_evidence": {
+    "regions": [
+      {
+        "region": "inline",
+        "start_P": "0x9d1",
+        "reached_cursor_stores": [
+          "0xa40",
+          "0xa57",
+          "0xa72",
+          "0xab1"
+        ],
+        "source_instructions": 62,
+        "edges": 68,
+        "non_store_terminals": [],
+        "excluded_edges": [
+          [
+            "0x9d8",
+            "0xb22"
+          ],
+          [
+            "0x9e5",
+            "0xb22"
+          ]
+        ],
+        "helper_calls": [
+          {
+            "P": "0xa6a",
+            "helper": "memset"
+          },
+          {
+            "P": "0xa4f",
+            "helper": "bpf_probe_read_user"
+          }
+        ],
+        "memory_stores": [
+          {
+            "P": "0x9d1",
+            "instruction": "mov    DWORD PTR [rsp+0x78],edi"
+          },
+          {
+            "P": "0x9f0",
+            "instruction": "mov    BYTE PTR [r15+rbp*1],0x2f"
+          },
+          {
+            "P": "0xa20",
+            "instruction": "mov    QWORD PTR [rdi+r8*1],rcx"
+          },
+          {
+            "P": "0xaab",
+            "instruction": "mov    BYTE PTR [rdi+rax*1],cl"
+          },
+          {
+            "P": "0xa99",
+            "instruction": "mov    WORD PTR [rdi+rsi*1],r8w"
+          },
+          {
+            "P": "0xa87",
+            "instruction": "mov    DWORD PTR [rdi+rsi*1],r8d"
+          }
+        ]
+      },
+      {
+        "region": "callback",
+        "start_P": "0x2b3f",
+        "reached_cursor_stores": [
+          "0x2bb9",
+          "0x2c02",
+          "0x2c4d"
+        ],
+        "source_instructions": 60,
+        "edges": 67,
+        "non_store_terminals": [],
+        "excluded_edges": [
+          [
+            "0x2b4a",
+            "0x2bde"
+          ],
+          [
+            "0x2b57",
+            "0x2bde"
+          ]
+        ],
+        "helper_calls": [
+          {
+            "P": "0x2bf8",
+            "helper": "memset"
+          },
+          {
+            "P": "0x2bed",
+            "helper": "bpf_probe_read_user"
+          }
+        ],
+        "memory_stores": [
+          {
+            "P": "0x2b3f",
+            "instruction": "mov    DWORD PTR [rbx+0x38],eax"
+          },
+          {
+            "P": "0x2b65",
+            "instruction": "mov    BYTE PTR [rdi+r8*1],0x2f"
+          },
+          {
+            "P": "0x2b95",
+            "instruction": "mov    QWORD PTR [rdi+r9*1],r8"
+          },
+          {
+            "P": "0x2c4a",
+            "instruction": "mov    BYTE PTR [rdi+rcx*1],dl"
+          },
+          {
+            "P": "0x2c31",
+            "instruction": "mov    WORD PTR [rdi+rsi*1],r9w"
+          },
+          {
+            "P": "0x2c1c",
+            "instruction": "mov    DWORD PTR [rdi+rsi*1],r9d"
+          }
+        ]
+      }
+    ],
+    "meaning": "With the two existing bound-failure edges excluded under the incoming paired invariant, every finite path after a count store reaches a matching cursor store before returning.",
+    "qualification": "This graph check proves neither the initial paired invariant nor nonaliasing of opaque helper writes nor loop termination. It supplies no production bound assumption.",
+    "remaining_obligations": [
+      "prove initial pair through P0x45b..P0x62b, including helper effects on the map count",
+      "prove buffer and callback-context writes cannot alias the paired cells",
+      "summarize callback effects at bpf_loop P0xaf0",
+      "prove pair relation at final-copy ingress including early exits"
+    ]
+  },
+  "final_cursor_dependency": {
+    "skip": "P0xb72..0xb82 computes skip=max(used_count-127,0) and retained length=min(used_count,127)",
+    "source": "P0xccb adds skip to source cursor; P0xce4 reads the next 8-byte source word",
+    "needed": "At every ingress, establish cursor=buffer_base+remaining; prove count initialization and nonaliasing through helper writes, all callback returns, early count stores, and bpf_loop P0xaf0."
+  },
+  "production_final_cursor_rewrite": "Deferred: the conditional transition lemma alone does not establish the premise on every native path. No range assumption or runtime refusal was inserted."
+}

@@ -1,0 +1,339 @@
+[
+  {
+    "call": {
+      "P": "0x466",
+      "mnemonic": "call",
+      "operands": [
+        "51ab <cwd_read_v61+0x2883>"
+      ],
+      "raw": "call   51ab <cwd_read_v61+0x2883>",
+      "reloc_symbol": "bpf_get_current_task",
+      "reloc_target": null
+    },
+    "setup": [
+      {
+        "P": "0x44a",
+        "mnemonic": "test",
+        "operands": [
+          "rax",
+          "rax"
+        ],
+        "raw": "test   rax,rax",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x44d",
+        "mnemonic": "mov",
+        "operands": [
+          "QWORD PTR [rsp+0x10]",
+          "r15"
+        ],
+        "raw": "mov    QWORD PTR [rsp+0x10],r15",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x452",
+        "mnemonic": "je",
+        "operands": [
+          "dd0 <generic_kprobe_process_filter+0xdd0>"
+        ],
+        "raw": "je     dd0 <generic_kprobe_process_filter+0xdd0>",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x458",
+        "mnemonic": "mov",
+        "operands": [
+          "r13",
+          "rax"
+        ],
+        "raw": "mov    r13,rax",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x45b",
+        "mnemonic": "mov",
+        "operands": [
+          "DWORD PTR [r14+0x6410]",
+          "0x1000"
+        ],
+        "raw": "mov    DWORD PTR [r14+0x6410],0x1000",
+        "reloc_symbol": null,
+        "reloc_target": null
+      }
+    ]
+  },
+  {
+    "call": {
+      "P": "0x49e",
+      "mnemonic": "call",
+      "operands": [
+        "51e3 <cwd_read_v61+0x28bb>"
+      ],
+      "raw": "call   51e3 <cwd_read_v61+0x28bb>",
+      "reloc_symbol": "bpf_probe_read_user",
+      "reloc_target": null
+    },
+    "setup": [
+      {
+        "P": "0x48a",
+        "mnemonic": "js",
+        "operands": [
+          "4b4 <generic_kprobe_process_filter+0x4b4>"
+        ],
+        "raw": "js     4b4 <generic_kprobe_process_filter+0x4b4>",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x48c",
+        "mnemonic": "jmp",
+        "operands": [
+          "4e1 <generic_kprobe_process_filter+0x4e1>"
+        ],
+        "raw": "jmp    4e1 <generic_kprobe_process_filter+0x4e1>",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x48e",
+        "mnemonic": "lea",
+        "operands": [
+          "rdi",
+          "[rsp+0xb8]"
+        ],
+        "raw": "lea    rdi,[rsp+0xb8]",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x496",
+        "mnemonic": "mov",
+        "operands": [
+          "esi",
+          "0x8"
+        ],
+        "raw": "mov    esi,0x8",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x49b",
+        "mnemonic": "mov",
+        "operands": [
+          "rdx",
+          "rax"
+        ],
+        "raw": "mov    rdx,rax",
+        "reloc_symbol": null,
+        "reloc_target": null
+      }
+    ]
+  },
+  {
+    "call": {
+      "P": "0x4f1",
+      "mnemonic": "call",
+      "operands": [
+        "5236 <cwd_read_v61+0x290e>"
+      ],
+      "raw": "call   5236 <cwd_read_v61+0x290e>",
+      "reloc_symbol": "bpf_probe_read_user",
+      "reloc_target": null
+    },
+    "setup": [
+      {
+        "P": "0x4db",
+        "mnemonic": "add",
+        "operands": [
+          "rbp",
+          "0x48"
+        ],
+        "raw": "add    rbp,0x48",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x4df",
+        "mnemonic": "js",
+        "operands": [
+          "4b4 <generic_kprobe_process_filter+0x4b4>"
+        ],
+        "raw": "js     4b4 <generic_kprobe_process_filter+0x4b4>",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x4e1",
+        "mnemonic": "lea",
+        "operands": [
+          "rdi",
+          "[rsp+0xc0]"
+        ],
+        "raw": "lea    rdi,[rsp+0xc0]",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x4e9",
+        "mnemonic": "mov",
+        "operands": [
+          "esi",
+          "0x8"
+        ],
+        "raw": "mov    esi,0x8",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x4ee",
+        "mnemonic": "mov",
+        "operands": [
+          "rdx",
+          "rbp"
+        ],
+        "raw": "mov    rdx,rbp",
+        "reloc_symbol": null,
+        "reloc_target": null
+      }
+    ]
+  },
+  {
+    "call": {
+      "P": "0x541",
+      "mnemonic": "call",
+      "operands": [
+        "5286 <cwd_read_v61+0x295e>"
+      ],
+      "raw": "call   5286 <cwd_read_v61+0x295e>",
+      "reloc_symbol": "bpf_probe_read_user",
+      "reloc_target": null
+    },
+    "setup": [
+      {
+        "P": "0x52c",
+        "mnemonic": "test",
+        "operands": [
+          "rax",
+          "rax"
+        ],
+        "raw": "test   rax,rax",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x52f",
+        "mnemonic": "jne",
+        "operands": [
+          "5e3 <generic_kprobe_process_filter+0x5e3>"
+        ],
+        "raw": "jne    5e3 <generic_kprobe_process_filter+0x5e3>",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x535",
+        "mnemonic": "jmp",
+        "operands": [
+          "554 <generic_kprobe_process_filter+0x554>"
+        ],
+        "raw": "jmp    554 <generic_kprobe_process_filter+0x554>",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x537",
+        "mnemonic": "lea",
+        "operands": [
+          "rdi",
+          "[rsp+0x40]"
+        ],
+        "raw": "lea    rdi,[rsp+0x40]",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x53c",
+        "mnemonic": "mov",
+        "operands": [
+          "esi",
+          "0x8"
+        ],
+        "raw": "mov    esi,0x8",
+        "reloc_symbol": null,
+        "reloc_target": null
+      }
+    ]
+  },
+  {
+    "call": {
+      "P": "0x576",
+      "mnemonic": "call",
+      "operands": [
+        "52bb <cwd_read_v61+0x2993>"
+      ],
+      "raw": "call   52bb <cwd_read_v61+0x2993>",
+      "reloc_symbol": "bpf_probe_read_user",
+      "reloc_target": null
+    },
+    "setup": [
+      {
+        "P": "0x565",
+        "mnemonic": "cmp",
+        "operands": [
+          "rax",
+          "r15"
+        ],
+        "raw": "cmp    rax,r15",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x568",
+        "mnemonic": "jne",
+        "operands": [
+          "58e <generic_kprobe_process_filter+0x58e>"
+        ],
+        "raw": "jne    58e <generic_kprobe_process_filter+0x58e>",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x56a",
+        "mnemonic": "jmp",
+        "operands": [
+          "5e3 <generic_kprobe_process_filter+0x5e3>"
+        ],
+        "raw": "jmp    5e3 <generic_kprobe_process_filter+0x5e3>",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x56c",
+        "mnemonic": "lea",
+        "operands": [
+          "rdi",
+          "[rsp+0x40]"
+        ],
+        "raw": "lea    rdi,[rsp+0x40]",
+        "reloc_symbol": null,
+        "reloc_target": null
+      },
+      {
+        "P": "0x571",
+        "mnemonic": "mov",
+        "operands": [
+          "esi",
+          "0x8"
+        ],
+        "raw": "mov    esi,0x8",
+        "reloc_symbol": null,
+        "reloc_target": null
+      }
+    ]
+  }
+]
