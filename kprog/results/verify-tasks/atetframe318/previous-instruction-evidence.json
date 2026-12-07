@@ -1,0 +1,22 @@
+{
+  "request": "post-BZEDvA",
+  "source_commit": "853c26a543578bb80b109b2cf10a241cfaa1b97b",
+  "summary": "/workspaces/kprog-raw/atetframe316/results/atetframe316-001/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA.log.gz\trefused\tB94682\tThe sequence of 65537 jumps is too complex.\tprocessed=4405273\tstack=464",
+  "first_refusal": {
+    "B": 94682,
+    "opcode": 29,
+    "registers": 67,
+    "offset": -40,
+    "immediate": 0,
+    "source": {
+      "B": 94681,
+      "file": "/var/tmp/kprog-tmp/atetframe316/gen/arm64_qemu_corpus_19700101_000003_665543-post-BZEDvA/cache/.build-b9af38944001ca9bab207b5251a4245920800a3cde11d0a2ed1e28eda594f288-39g2ykf4/generated/trusted_arm64.bpf.c",
+      "source": "            if (ARM64_SIM_L_EVAL_COND(ARM64_COND_HI)) goto arm64_l_1b5c;",
+      "line": 20746,
+      "column": 17
+    },
+    "P": "0x1bb8",
+    "native_comparison_P": "0x1bb4"
+  },
+  "mapping_evidence": "/workspaces/kprog-raw/atetframe318/proof-loop-mapping.json"
+}
