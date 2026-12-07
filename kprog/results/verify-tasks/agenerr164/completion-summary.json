@@ -1,0 +1,28 @@
+{
+  "stage": "capture-analyzed",
+  "source_commit": "b5b0e0398469b1f2720885a27645f6d81eb1835e",
+  "top": {
+    "B": 54255,
+    "visits": 292,
+    "instruction": "54255: (bf) r1 = r10",
+    "section": "kprobe/trusted",
+    "line": 60791,
+    "text": "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+    "P": "/* 0x4934: sub w15, w13, #0x1 */",
+    "context": [
+      "        __u32 __a64_copy_count = 0;",
+      "        __u64 __a64_copy_byte = 0;",
+      "#if defined(__bpf__) || defined(__BPF__)",
+      "        int __a64_copy_iter;",
+      "        bpf_for(__a64_copy_iter, 0, __a64_copy_bound) {",
+      "            __a64_copy_count = (__u32)__a64_copy_iter & 4095U;",
+      "#else"
+    ]
+  },
+  "captured_instruction_records": 583386,
+  "distinct_instructions": 15853,
+  "counts": {
+    "Tracee": "2/3",
+    "post-xKDiTz": "0/1"
+  }
+}

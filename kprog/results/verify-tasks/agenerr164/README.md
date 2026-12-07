@@ -19,4 +19,6 @@ Capture server PID 1495399, port 35961, address 10.42.1.20. Relay launch agenerr
 
 Collector PID 1496395; analysis.log, collector-state.json and completion-commit.log record collection and receipt completion.
 
+Capture complete: 583386 instruction records, 15853 distinct instructions. Most visited B54255 / /* 0x4934: sub w15, w13, #0x1 */ has 292 visits in the retained rotating prefix. The indexed b5b0e03984 refusal is unchanged. Server stopped.
+
 NEXT: read diagnostic-job.json and completion-summary.json; if the capture is still running, continue only after its archive arrives. Analyze with python3 /workspaces/kprog-raw/agenerr164/analyze.py. Compare histogram.json with agenerr163/instruction-evidence.json, including the current first refusal B51793 / P0x46d8 and previous B50144 / P0x4314. Restore 45659c9865 and b5b0e03984 in a fresh coordinator/wt.sh task worktree, change the next measured live value with native semantics and flags retained, run the copy/stack-coordinate unit checks, generate only post-xKDiTz under the 6 GiB generation limit, check the rounded chain <=512 bytes, compare using bsame.py first word, claim/load a changed B once, and land on a named gain or record its first refusal. No ordinary reload of an indexed B.
