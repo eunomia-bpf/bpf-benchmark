@@ -1,0 +1,52 @@
+[
+  {
+    "pid": 1958414,
+    "ppid": 1,
+    "command": "bash /workspaces/.agent-state/kprog-lanes/coordinator/cxc/runc.sh xtetlimit197 x86 "
+  },
+  {
+    "pid": 1958418,
+    "ppid": 1958414,
+    "command": "/bin/sh /usr/local/bin/codex exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check -C /workspaces/.agent-state/kprog-lanes/coordinator/cxc/xtetlimit197 -o /workspaces/.agent-state/kprog-lanes/coordinator/cxc/xtetlimit197/result.md Context: kprog (the bpf-benchmark academic compiler repository) studies IR translation and static type-preservation. A source program P is lowered through LLVM into a target bytecode program B; the standard static abstract-interpretation type checker validates B's type and value-interval invariants before acceptance, just like any ordinary compiled program. The tasks are compiler-correctness work: preserve P's static type, stack-frame, and value-interval invariants during IR lowering so the unmodified standard static checker accepts B on ordinary typing grounds. Any program declined for a genuine semantic reason stays declined and is recorded as such.\nYou are a one-shot Codex task subagent of the kprog coordinator (operator 2026-12-02: \"\u90fd\u4e0d\u80fd claude, \u7528 codex. \u672c\u673a\u6216\u8005\u96c6\u7fa4\u90fd\u884c\"). You run inside the Coder Workspace bpf-benchmark-dev (Linux, 24 CPUs) on the cluster Codex login; run commands directly with bash, repository /workspaces/repository. Give < /dev/null to anything that reads stdin. Start long jobs with setsid nohup ... > log 2>&1 < /dev/null & and poll them with short commands.\nFirst read your rules and your task:\n  /workspaces/.agent-state/kprog-lanes/coordinator/csub/COMMON.md (the rules)\n  /workspaces/.agent-state/kprog-lanes/coordinator/cx/xtetlimit197/prompt.md (your task)\nThen do the task to its end. Commit production changes with plain git commit inside your task worktree and land them with wt.sh land; commit receipts in the shared tree with /workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh (COMMON.md). No AI or tool attribution anywhere. Task worktrees through coordinator/wt.sh (3 hours at most) follow the operator's 2026-11-30 and 2026-12-02 words recorded in COMMON.md and in the Workspace rules file; make the production change your task names in such a worktree.\nYour final message is the only thing the coordinator reads: the commits (hashes and one line each), counts before and after per application, what is next, and blockers; under 40 lines.\nKeep each command's stdout under ~25 lines with small Python/awk summaries; never dump raw preprocessed C, full LLVM IR or long checker logs. Summarize logs with python3 /workspaces/.agent-state/kprog-lanes/coordinator/tools/vlog.py LOG; refer to programs by request id; use neutral compiler terminology.\nWork through the step your task prompt names to its end: implement, generate, compare with bsame.py, load each changed B once, then land it or record the verdicts. End when the step is done, or after about 30 minutes of work, with the receipt committed and result.md (write it also to /workspaces/.agent-state/kprog-lanes/coordinator/cx/xtetlimit197/result.md) naming the exact next step; when background jobs still run, write their PIDs and expected finish there. "
+  },
+  {
+    "pid": 1958421,
+    "ppid": 1958418,
+    "command": "/root/.local/bin/codex exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check -C /workspaces/.agent-state/kprog-lanes/coordinator/cxc/xtetlimit197 -o /workspaces/.agent-state/kprog-lanes/coordinator/cxc/xtetlimit197/result.md Context: kprog (the bpf-benchmark academic compiler repository) studies IR translation and static type-preservation. A source program P is lowered through LLVM into a target bytecode program B; the standard static abstract-interpretation type checker validates B's type and value-interval invariants before acceptance, just like any ordinary compiled program. The tasks are compiler-correctness work: preserve P's static type, stack-frame, and value-interval invariants during IR lowering so the unmodified standard static checker accepts B on ordinary typing grounds. Any program declined for a genuine semantic reason stays declined and is recorded as such.\nYou are a one-shot Codex task subagent of the kprog coordinator (operator 2026-12-02: \"\u90fd\u4e0d\u80fd claude, \u7528 codex. \u672c\u673a\u6216\u8005\u96c6\u7fa4\u90fd\u884c\"). You run inside the Coder Workspace bpf-benchmark-dev (Linux, 24 CPUs) on the cluster Codex login; run commands directly with bash, repository /workspaces/repository. Give < /dev/null to anything that reads stdin. Start long jobs with setsid nohup ... > log 2>&1 < /dev/null & and poll them with short commands.\nFirst read your rules and your task:\n  /workspaces/.agent-state/kprog-lanes/coordinator/csub/COMMON.md (the rules)\n  /workspaces/.agent-state/kprog-lanes/coordinator/cx/xtetlimit197/prompt.md (your task)\nThen do the task to its end. Commit production changes with plain git commit inside your task worktree and land them with wt.sh land; commit receipts in the shared tree with /workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh (COMMON.md). No AI or tool attribution anywhere. Task worktrees through coordinator/wt.sh (3 hours at most) follow the operator's 2026-11-30 and 2026-12-02 words recorded in COMMON.md and in the Workspace rules file; make the production change your task names in such a worktree.\nYour final message is the only thing the coordinator reads: the commits (hashes and one line each), counts before and after per application, what is next, and blockers; under 40 lines.\nKeep each command's stdout under ~25 lines with small Python/awk summaries; never dump raw preprocessed C, full LLVM IR or long checker logs. Summarize logs with python3 /workspaces/.agent-state/kprog-lanes/coordinator/tools/vlog.py LOG; refer to programs by request id; use neutral compiler terminology.\nWork through the step your task prompt names to its end: implement, generate, compare with bsame.py, load each changed B once, then land it or record the verdicts. End when the step is done, or after about 30 minutes of work, with the receipt committed and result.md (write it also to /workspaces/.agent-state/kprog-lanes/coordinator/cx/xtetlimit197/result.md) naming the exact next step; when background jobs still run, write their PIDs and expected finish there. "
+  },
+  {
+    "pid": 1962951,
+    "ppid": 1,
+    "command": "bash /workspaces/kprog-raw/xtetlimit197/generate-and-compare.sh "
+  },
+  {
+    "pid": 1962952,
+    "ppid": 1,
+    "command": "bash /workspaces/kprog-raw/xtetlimit197/diagnostic.sh "
+  },
+  {
+    "pid": 1962954,
+    "ppid": 1962952,
+    "command": "bash /workspaces/kprog-raw/xtetlimit197/diagnostic.sh "
+  },
+  {
+    "pid": 1962955,
+    "ppid": 1962951,
+    "command": "bash /workspaces/kprog-raw/xtetlimit197/generate-and-compare.sh "
+  },
+  {
+    "pid": 1962956,
+    "ppid": 1962954,
+    "command": "python3 /workspaces/kprog-raw/xtetlimit197/diagnose.py "
+  },
+  {
+    "pid": 1962957,
+    "ppid": 1962955,
+    "command": "python3 kprog/verify/gen.py /workspaces/kprog-raw/xtetlimit197/pair-requests.tsv /workspaces/kprog-raw/xtetlimit197/gen /var/tmp/kprog-tmp/xtetlimit197/gen 1 "
+  },
+  {
+    "pid": 1963013,
+    "ppid": 1962957,
+    "command": "python3 /var/tmp/kprog-worktrees/kprog-xtetlimit197/kprog/trusted_service.py generate-post 1 /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-13aOPX/generated/request.native.o generic_kprobe_process_filter /workspaces/repository/corpus/results/x86_kvm_corpus_20261201_164031_677736/details/shim-logs/kprog-verdicts/post-13aOPX/metadata.json /var/tmp/kprog-tmp/xtetlimit197/gen/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/generated /var/tmp/kprog-worktrees/kprog-xtetlimit197/kprog/x86/native_lab/native_link/target/release/native-link /var/tmp/kprog-tmp/xtetlimit197/gen/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache "
+  }
+]
