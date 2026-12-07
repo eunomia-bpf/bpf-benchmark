@@ -1,0 +1,5 @@
+Reuse invocation-local arm64 probe scratch across sequential loads
+
+Design basis: kprog/docs/design.md step 2 specializes the faithful interpreter while preserving native operations and static types. Recover prerequisite lowering from fa0f4c7f92 and give sequential probe operations one invocation-local scratch cell. Each result becomes a value before the next operation. Native input bytes, widths, flags and helper effects remain unchanged.
+
+Evidence: aframe319 has 35 separately allocated eight-byte probe objects and a 944/48-byte frame pair. The scratch fixture checks 48 sequential width/tag results; packed tag and helper provenance fixtures pass.
