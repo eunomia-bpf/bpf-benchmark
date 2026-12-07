@@ -1,0 +1,66 @@
+{
+  "source_commit": "00348ccb7afea302aa8614dda3ff5da24c9e8594",
+  "verify_source_commit": "00348ccb7afea302aa8614dda3ff5da24c9e8594",
+  "requests": [
+    "post-fg2gAp",
+    "post-vGBOlO"
+  ],
+  "verdict": "refused",
+  "first_refusal_B": 286940,
+  "P": "0x15be",
+  "processed": 16777217,
+  "processing_limit": 16777216,
+  "compiled_frames": {
+    ".text": 0,
+    "kprobe/trusted": 464
+  },
+  "checker_stack_depth": 456,
+  "checker_reason": "BPF program is too large. Processed 16777217 insn",
+  "native_instruction": "mov QWORD PTR [rsp+0x28],r10",
+  "B_instruction": "r1 &= -15728641",
+  "btf_line": {
+    "B": 286939,
+    "file": "/var/tmp/kprog-tmp/copyhelper193/generation/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp/cache/.build-bea72dd80a021cc2227d880e3d64b833ddc31cfc5499e7979e9a58b3398b24cf-lamyhsxp/generated/trusted_x86.bpf.c",
+    "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_RSP, X86_R10, X86_WIDTH_64, X86_MEM_AUX(X86_REG_NONE, 0), 40ULL);",
+    "line": 4636
+  },
+  "mapping_evidence": "native disassembly at P0x15be; unique matching stack-store operands; native_sha256 matches copyhelper188",
+  "native_sha256": "d90409d5dcaff6d620735f731aa678997d57880dd5c5e332424c0c1f30e8a97b",
+  "checked_value": "R1=0x6999600690666 before the tag-word mask; no interval or pointer-type error is reported at this instruction",
+  "preserved_state": "At B286880 the checker retains the process_call_heap map pointer in R6/fp-320, offset 144 plus interval 0..16383; native R10 is saved full-width before the helper call and restored at P0x15c8",
+  "total_states": 1052414,
+  "peak_states": 2315,
+  "max_states_per_insn": 20,
+  "actual_loads": 1,
+  "index_reuses": 1,
+  "index_key": "6c34847422d7ecaa23c0e9735e40d570085abab4fb209695ed44047520c6fd28",
+  "B_digest": "656094d0d2c8d645f4dff68763e54b79813502342c64bb3be39c66732e00f761",
+  "log": "/workspaces/kprog-raw/copyhelper193/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz",
+  "previous": {
+    "previous_source": "e57235bf0db5974363eb68d8cdf0161eb37523fd",
+    "requests": [
+      "post-fg2gAp",
+      "post-vGBOlO"
+    ],
+    "verdict": "refused",
+    "first_refusal_B": 14074,
+    "P": "0x1169",
+    "processed": 11320874,
+    "main_frame": 496,
+    "helper_frame": 0,
+    "native_instruction": "mov DWORD PTR [r14],r12d",
+    "checker_reason": "R1 invalid mem access 'scalar'",
+    "btf_line": "X86_SIM_RUN_OP(X86_OP_MOV_STORE_REG, X86_R14, X86_R12, X86_WIDTH_32, X86_MEM_AUX(X86_REG_NONE, 0), 0ULL);",
+    "earlier": {
+      "source": "232e0fdcce",
+      "B": 14572,
+      "P": "0x1257",
+      "processed": 11304183,
+      "interval": [
+        -1,
+        4094
+      ]
+    },
+    "log": "/workspaces/kprog-raw/copyhelper192/loads/loads-post-fg2gAp/x86_kvm_corpus_20261201_164031_677736-post-fg2gAp.log.gz"
+  }
+}
