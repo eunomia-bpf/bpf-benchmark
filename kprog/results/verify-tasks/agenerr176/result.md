@@ -11,3 +11,5 @@ Counts before -> after: Tracee named 2/3 -> 2/3; post-xKDiTz 0/1 -> 0/1.
 NEXT: restore 15d6b6141f in a continuation worktree and implement scoped generic-copy byte output in append_bounded_copy. Establish backedge liveness for x18/x17/NZCV, preserve all exit values and ordered accesses, run semantic tests, generate only post-xKDiTz, bsame compare, frame accounting, claim/load a changed B once, and land on gain or record verdict/save/drop.
 
 Blockers: none external. Diagnostic completion condition reached; production lowering and its first verdict remain next. Background jobs: none.
+
+Receipt commit: bce2a4b56fb36fa90a3edef87ffd26a3f56507b7 Record Tracee iterator-head value and stack differences.
