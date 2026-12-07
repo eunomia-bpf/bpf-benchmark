@@ -4141,6 +4141,37 @@ def x86_affine_ranges(text, bodies, *, isa):
             replacement = (f'\tif ((__u32)X86_SIM_L_READ_REG({dst[0]}) {op} {imm}U) '
                            f'goto x86_l_{target:x};')
             text = re.sub(pattern, lambda match: replacement, text, count=1)
+    # Prevent LLVM from constant-folding a PTR_TO_CTX (X86_SIM_TAG_ABI)
+    # register to literal 0 on the taken/fallthrough edge of testq %r, %r;
+    # je/jne target, which would drop the ctx pointer type before bpf_tail_call.
+    for body in bodies:
+        for test, branch in zip(body, body[1:]):
+            if (test.mnemonic != 'test' or len(test.operands) != 2 or
+                    test.operands[0] != test.operands[1] or
+                    branch.mnemonic not in {'je', 'jne'} or
+                    branch.addr in incoming):
+                continue
+            reg = isa.reg_info(test.operands[0])
+            if reg is None or reg[1:] != (64, 0):
+                continue
+            cc = 'X86_CC_E' if branch.mnemonic == 'je' else 'X86_CC_NE'
+            op = '==' if branch.mnemonic == 'je' else '!='
+            target = (branch.reloc_target if branch.reloc_target is not None
+                      else isa.branch_target(branch.operands[0]))
+            pattern = (rf'\tX86_SIM_X86_(?:SUB_)?JCC\({cc}, '
+                       rf'0x{branch.addr:x}, 0x{target:x}, x86_l_{target:x}\);')
+            def _abi_jcc(match, r=reg[0], o=op, t=target):
+                orig = match.group(0)
+                return '\n'.join([
+                    f'\tif (X86_SIM_L_REG_TAG({r}) == X86_SIM_TAG_ABI) {{',
+                    f'\t\t__u64 __x86_abi_z = X86_SIM_L_READ_REG({r});',
+                    '\t\tKPROG_C_VALUE_BARRIER_VAR(__x86_abi_z);',
+                    f'\t\tif (__x86_abi_z {o} 0ULL) goto x86_l_{t:x};',
+                    '\t} else {',
+                    f'\t{orig}',
+                    '\t}',
+                ])
+            text = re.sub(pattern, _abi_jcc, text, count=1)
     # (a | b) >> 32 == 0 is exactly a <= UINT32_MAX && b <= UINT32_MAX.
     # Keep the two facts on their original registers across a low-word read.
     for body in bodies:
