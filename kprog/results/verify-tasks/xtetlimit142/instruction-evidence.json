@@ -1,0 +1,127 @@
+{
+  "candidate_commit": "0b281a7ac0",
+  "predecessor_commit": "caee535dbe",
+  "named_requests": [
+    "post-13aOPX",
+    "post-1O5BCt"
+  ],
+  "predecessor_terminal": {
+    "processed": 16777217,
+    "limit": 16777216,
+    "max_states_per_insn": 48,
+    "total_states": 698654,
+    "peak_states": 4351,
+    "mark_read": 0,
+    "frame_bytes": 488,
+    "last_logged_B": 21798
+  },
+  "new_scalar_restores": [
+    {
+      "P": "0x20bd",
+      "native_register": "X86_R10",
+      "native_frame_offset": -256,
+      "source_tag_set": 1
+    },
+    {
+      "P": "0x20c6",
+      "native_register": "X86_R8",
+      "native_frame_offset": -224,
+      "source_tag_set": 1
+    },
+    {
+      "P": "0x20d0",
+      "native_register": "X86_RSI",
+      "native_frame_offset": -240,
+      "source_tag_set": 1
+    },
+    {
+      "P": "0x1cff",
+      "native_register": "X86_R10",
+      "native_frame_offset": -256,
+      "source_tag_set": 1
+    },
+    {
+      "P": "0x1d08",
+      "native_register": "X86_R8",
+      "native_frame_offset": -224,
+      "source_tag_set": 1
+    },
+    {
+      "P": "0x2109",
+      "native_register": "X86_R10",
+      "native_frame_offset": -256,
+      "source_tag_set": 1
+    },
+    {
+      "P": "0x210e",
+      "native_register": "X86_R8",
+      "native_frame_offset": -224,
+      "source_tag_set": 1
+    },
+    {
+      "P": "0x1d12",
+      "native_register": "X86_RSI",
+      "native_frame_offset": -240,
+      "source_tag_set": 1
+    },
+    {
+      "P": "0x2118",
+      "native_register": "X86_RSI",
+      "native_frame_offset": -240,
+      "source_tag_set": 1
+    }
+  ],
+  "scalar_writers": [
+    {
+      "P": "0x16df",
+      "operands": [
+        "QWORD PTR [rsp+0x18]",
+        "r10"
+      ],
+      "incoming_contexts": 1,
+      "source_tags": [
+        1
+      ]
+    },
+    {
+      "P": "0x16e8",
+      "operands": [
+        "QWORD PTR [rsp+0x38]",
+        "r8"
+      ],
+      "incoming_contexts": 1,
+      "source_tags": [
+        1
+      ]
+    },
+    {
+      "P": "0x16f2",
+      "operands": [
+        "QWORD PTR [rsp+0x28]",
+        "rsi"
+      ],
+      "incoming_contexts": 1,
+      "source_tags": [
+        1
+      ]
+    }
+  ],
+  "measured_binding": {
+    "B_head": 22709,
+    "spill": "fp-400",
+    "native_register": "X86_R10",
+    "native_frame_offset": -256,
+    "restore_P": [
+      "0x1cff",
+      "0x20bd",
+      "0x2109"
+    ]
+  },
+  "preserved_values": [
+    "packed Boolean lanes",
+    "mode",
+    "induction variable and bound",
+    "map-value offsets"
+  ],
+  "proof": "Closed lifetime proves allocated aligned cells, full-word dominating saves, no intervening writes and no frame alias observation by helpers. Source tag sets use nonempty subsets of scalar/map-value; unrelated tags retain the general restore."
+}
