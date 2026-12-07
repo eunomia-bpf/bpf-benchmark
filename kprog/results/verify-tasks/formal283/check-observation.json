@@ -1,0 +1,26 @@
+{
+  "observed": "2026-12-07T18:39:05.752734+00:00",
+  "status": {
+    "stage": "check",
+    "pid": 1883887,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "80ea87837c8feffb0fed065068c8ede4e73f2781",
+    "started": "2026-12-07T18:36:44.331129+00:00"
+  },
+  "first_failure": "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:34:0: Not a definitional equality: the left-hand side",
+  "error_diagnostics_so_far": [
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:34:0: Not a definitional equality: the left-hand side",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:36:67: Type mismatch",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:38:0: Not a definitional equality: the left-hand side",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:38:87: Type mismatch",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:69:12: Tactic `rfl` failed: The left-hand side",
+    "error: KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean:69:12: Tactic `rfl` failed: The left-hand side"
+  ],
+  "snapshot_complete": false,
+  "snapshot_log_bytes": 1735941,
+  "next_step": "Migrate the release-loop/select composition from the checked shape theorem, obtaining the header read from the callers existing cache_view.header. Preserve native semantic postconditions and reconcile legacy operational counts, temporaries and continuations.",
+  "expected_finish_utc": "2026-12-07T18:45:00Z (estimate; exact finish is written by the running stage)"
+}

@@ -1,0 +1,156 @@
+{
+  "baseline_commit": "f2ededd7cfbbb8ef96664905f96da35873d06afa",
+  "proof_source_commit": "80ea87837c8feffb0fed065068c8ede4e73f2781",
+  "modules": [
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterReadValue.lean",
+      "declarations_before": 22,
+      "declarations_after": 24,
+      "declaration_names_unchanged": false,
+      "changes": [
+        {
+          "declaration": "bindingMembers",
+          "old_statement": null,
+          "new_statement": "private noncomputable def bindingMembers : List CC.Member",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "stack_address",
+          "old_statement": null,
+          "new_statement": "theorem stack_address (ge : CC.CGenv) (layout : Layout ge) (block : CC.Block) :\n    CC.lvalOfField ge (.Tstruct X86_program_profile_bpf._x86_sim_inline_bindings CC.noattr)\n      X86_program_profile_bpf._stack (.Vptr block (0#64)) = some (block, (8#64), .Full)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        }
+      ],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "dd27ebffbaec12327c65f317958a7b356bfd846c9521944d6c574da901368af7",
+      "source_sha256_after": "25f113153a05047da7ab097d5210207ba38968cd480300ec6b47ab5648f2e063"
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseShape.lean",
+      "declarations_before": 23,
+      "declarations_after": 28,
+      "declaration_names_unchanged": false,
+      "changes": [
+        {
+          "declaration": "wrapperContinuation",
+          "old_statement": null,
+          "new_statement": "noncomputable def wrapperContinuation (k : CC.Cont) : CC.Cont",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "from_table_with_header",
+          "old_statement": null,
+          "new_statement": "theorem from_table_with_header (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (bindingBlock cellsBlock stack : CC.Block) (cellsOffset : CC.Integers.Ptrofs)\n    (old next : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (destination : le.get X86_program_profile_bpf._dst = some (.Vint (4#32)))\n    (oldSp : le.get X86_program_profile_bpf.___x86_write_old_sp__5 = some (.Vlong old))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock cellsOffset))\n    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack 0))\n    (newSp : CC.Mem.load CC.Mptr memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned (cellsOffset + 64)) = some (.Vlong next))\n    (increasing : CC.Integers.Int64.cmp .Cgt next old = true) :\n    InternalRun ge 40\n      (.State function .Sskip (X86ShiftWriteback.tableCont k) e le memory)\n      (.State function iteration\n        (loopContinuation (wrapperContinuation (X86RegisterWriteRspRelease.releaseContinuation k))) e\n        (temps (wrapperTemps (X86RegisterWriteRspRelease.temps le cellsBlock cellsOffset old next)\n          stack old next)) memory)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "wrapperTemps",
+          "old_statement": null,
+          "new_statement": "noncomputable def wrapperTemps (le : CC.TempEnv) (stack : CC.Block) (old next : BitVec 64) : CC.TempEnv",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "select_inner",
+          "old_statement": null,
+          "new_statement": "theorem select_inner (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (bindingBlock stack : CC.Block) (old next : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack 0))\n    (fromRead : le.get X86_program_profile_bpf.___x86_release_from__5 = some (.Vlong old))\n    (toRead : le.get X86_program_profile_bpf.___x86_release_to__5 = some (.Vlong next))\n    (increasing : CC.Integers.Int64.cmp .Cgt next old = true) :\n    InternalRun ge 12\n      (.State function X86RegisterWriteRspRelease.increasing k e le memory)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_122\n        (wrapperContinuation k) e (wrapperTemps le stack old next) memory)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "from_header",
+          "old_statement": null,
+          "new_statement": "theorem from_header (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (bindingBlock stack : CC.Block) (old next : BitVec 64)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (header : CC.Mem.load CC.Mptr memory bindingBlock 8 = some (.Vptr stack 0))\n    (fromRead : le.get X86_program_profile_bpf.___x86_release_from__5 = some (.Vlong old))\n    (toRead : le.get X86_program_profile_bpf.___x86_release_to__5 = some (.Vlong next))\n    (increasing : CC.Integers.Int64.cmp .Cgt next old = true) :\n    InternalRun ge 22\n      (.State function X86RegisterWriteRspRelease.increasing k e le memory)\n      (.State function iteration (loopContinuation (wrapperContinuation k)) e\n        (temps (wrapperTemps le stack old next)) memory)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        },
+        {
+          "declaration": "enter",
+          "old_statement": "theorem enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) :\n    InternalRun ge 10\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_122 k e le memory)\n      (.State function iteration (loopContinuation k) e (temps le) memory)",
+          "new_statement": "theorem enter (ge : CC.CGenv) (function : CC.Function) (e : CC.Env)\n    (le : CC.TempEnv) (k : CC.Cont) (memory : CC.Mem) :\n    InternalRun ge 10\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_122 k e le memory)\n      (.State function iteration (loopContinuation k) e (temps le) memory)",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        }
+      ],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "32dc6ead53d577c405845cec64ff17a1dcd32d072db1a2aedeb68056732f2be2",
+      "source_sha256_after": "2f0517101fae3053e3cc5548f21447a3802c4548bdc69356011da653bef848ac"
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspPartial.lean",
+      "declarations_before": 4,
+      "declarations_after": 4,
+      "declaration_names_unchanged": true,
+      "changes": [
+        {
+          "declaration": "leaf",
+          "old_statement": "noncomputable def leaf (isWord : Bool) : CC.Stmt",
+          "new_statement": "noncomputable def leaf (isWord : Bool) : CC.Stmt",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": [],
+          "old_definition": "noncomputable def leaf (isWord : Bool) : CC.Stmt :=\n  if isWord then X86WordStorage.word else X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_109",
+          "new_definition": "noncomputable def leaf (isWord : Bool) : CC.Stmt :=\n  if isWord then X86WordStorage.word else X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_119"
+        }
+      ],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "d872980a145eb11fe3257e560dc469c27571c023e93db01d89b96168d950abbc",
+      "source_sha256_after": "23c167b2c648b6bcb0dbb5444e8be8cd4513be5d0f5fab65b5f2abb91abc65b8"
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86DwordRspSetup.lean",
+      "declarations_before": 1,
+      "declarations_after": 1,
+      "declaration_names_unchanged": true,
+      "changes": [
+        {
+          "declaration": "to_storage",
+          "old_statement": "theorem to_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (localBlock bindingBlock cellsBlock : CC.Block)\n    (base : CC.Integers.Ptrofs) (value old : BitVec 64) (shift : BitVec 8)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((X86RegisterReadValue.registerByte 4).setWidth 32)))\n    (width : le.get X86_program_profile_bpf.___x86_l_width__1 = some (X86ShiftLeft.argument .d))\n    (code : BitVec 32)\n    (alu : le.get X86_program_profile_bpf.___x86_l_alu = some (.Vint code))\n    (scalarCode : code \u2260 (0#32) \u2227 code \u2260 (1#32))\n    (observedShift : le.get X86_program_profile_bpf.___x86_l_dst_shift = some (.Vint (shift.setWidth 32)))\n    (observedValue : le.get X86_program_profile_bpf.___x86_l_result = some (.Vlong value))\n    (widthBlock : CC.Block)\n    (widthBinding : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_width_effective = some widthBlock \u2227\n      CC.Genv.findFunctPtr ge.genv_genv widthBlock =\n        some (.Internal X86_program_profile_bpf.f_x86_width_effective))\n    (unshadowed : e.get X86_program_profile_bpf._x86_width_effective = none)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock base))\n    (localSeparate : bindingBlock \u2260 localBlock \u2227 cellsBlock \u2260 localBlock)\n    (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Provenance.X86.Origins)\n    (cpu : X86.Cpu) (represented : RegistersRepresent addresses origins memory cellsBlock base cpu)\n    (rspRead : CC.Mem.load CC.Mptr memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned (base + 64)) = some (.Vlong old))\n    (localPermission : CC.Mem.validAccess memory CC.Mptr localBlock 0 .Writable = true) :\n    \u2203 copied reached, InternalRun ge 129\n      (.State function X86ShiftWriteback.writer k e le memory)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110\n        (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont k)) e reached copied) \u2227\n    CC.Mem.store CC.Mptr memory localBlock 0 (.Vlong old) = some copied \u2227\n    RegistersRepresent addresses origins copied cellsBlock base cpu \u2227 Ready reached bindingBlock value old",
+          "new_statement": "theorem to_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (localBlock bindingBlock cellsBlock : CC.Block)\n    (base : CC.Integers.Ptrofs) (value old : BitVec 64) (shift : BitVec 8)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((X86RegisterReadValue.registerByte 4).setWidth 32)))\n    (width : le.get X86_program_profile_bpf.___x86_l_width__1 = some (X86ShiftLeft.argument .d))\n    (code : BitVec 32)\n    (alu : le.get X86_program_profile_bpf.___x86_l_alu = some (.Vint code))\n    (scalarCode : code \u2260 (0#32) \u2227 code \u2260 (1#32))\n    (observedShift : le.get X86_program_profile_bpf.___x86_l_dst_shift = some (.Vint (shift.setWidth 32)))\n    (observedValue : le.get X86_program_profile_bpf.___x86_l_result = some (.Vlong value))\n    (widthBlock : CC.Block)\n    (widthBinding : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_width_effective = some widthBlock \u2227\n      CC.Genv.findFunctPtr ge.genv_genv widthBlock =\n        some (.Internal X86_program_profile_bpf.f_x86_width_effective))\n    (unshadowed : e.get X86_program_profile_bpf._x86_width_effective = none)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock base))\n    (localSeparate : bindingBlock \u2260 localBlock \u2227 cellsBlock \u2260 localBlock)\n    (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Provenance.X86.Origins)\n    (cpu : X86.Cpu) (represented : RegistersRepresent addresses origins memory cellsBlock base cpu)\n    (rspRead : CC.Mem.load CC.Mptr memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned (base + 64)) = some (.Vlong old))\n    (localPermission : CC.Mem.validAccess memory CC.Mptr localBlock 0 .Writable = true) :\n    \u2203 copied reached, InternalRun ge 129\n      (.State function X86ShiftWriteback.writer k e le memory)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_120\n        (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont k)) e reached copied) \u2227\n    CC.Mem.store CC.Mptr memory localBlock 0 (.Vlong old) = some copied \u2227\n    RegistersRepresent addresses origins copied cellsBlock base cpu \u2227 Ready reached bindingBlock value old",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        }
+      ],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "3d5caae0adbf6cbe0d0673b390994b222caffe3d258a39a8f05e138c0ef21739",
+      "source_sha256_after": "2ca2603699661a6131a0ce7e1eda0437a781185209c5204a23e79ec4fb4e5d56"
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86QwordRspSetup.lean",
+      "declarations_before": 1,
+      "declarations_after": 1,
+      "declaration_names_unchanged": true,
+      "changes": [
+        {
+          "declaration": "to_storage",
+          "old_statement": "theorem to_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (localBlock bindingBlock cellsBlock : CC.Block)\n    (base : CC.Integers.Ptrofs) (value old : BitVec 64)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((X86RegisterReadValue.registerByte 4).setWidth 32)))\n    (width : le.get X86_program_profile_bpf.___x86_l_width__1 = some (X86ShiftLeft.argument .q))\n    (code : BitVec 32)\n    (alu : le.get X86_program_profile_bpf.___x86_l_alu = some (.Vint code))\n    (scalarCode : code \u2260 (0#32) \u2227 code \u2260 (1#32))\n    (observedShift : le.get X86_program_profile_bpf.___x86_l_dst_shift = some (.Vint (0#32)))\n    (sourceShift : le.get X86_program_profile_bpf.___x86_l_src_shift = some (.Vint (0#32)))\n    (observedValue : le.get X86_program_profile_bpf.___x86_l_result = some (.Vlong value))\n    (widthBlock : CC.Block)\n    (widthBinding : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_width_effective = some widthBlock \u2227\n      CC.Genv.findFunctPtr ge.genv_genv widthBlock =\n        some (.Internal X86_program_profile_bpf.f_x86_width_effective))\n    (unshadowed : e.get X86_program_profile_bpf._x86_width_effective = none)\n    (tagHelper : CC.Block)\n    (tagBinding : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_reg_tag = some tagHelper \u2227\n      CC.Genv.findFunctPtr ge.genv_genv tagHelper =\n        some (.Internal X86_program_profile_bpf.f_x86_sim_inline_reg_tag))\n    (tagUnshadowed : e.get X86_program_profile_bpf._x86_sim_inline_reg_tag = none)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock base))\n    (scalarTag : CC.Mem.load .Mint8unsigned memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int))) + 8)) =\n        some (X86Width.argument (0#8)))\n    (localSeparate : bindingBlock \u2260 localBlock \u2227 cellsBlock \u2260 localBlock)\n    (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Provenance.X86.Origins)\n    (cpu : X86.Cpu) (represented : RegistersRepresent addresses origins memory cellsBlock base cpu)\n    (rspRead : CC.Mem.load CC.Mptr memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned (base + 64)) = some (.Vlong old))\n    (localPermission : CC.Mem.validAccess memory CC.Mptr localBlock 0 .Writable = true) :\n    \u2203 copied reached, InternalRun ge 191\n      (.State function X86ShiftWriteback.writer k e le memory)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_110\n        (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont k)) e reached copied) \u2227\n    CC.Mem.store CC.Mptr memory localBlock 0 (.Vlong old) = some copied \u2227\n    RegistersRepresent addresses origins copied cellsBlock base cpu \u2227 Ready reached bindingBlock value old",
+          "new_statement": "theorem to_storage (ge : CC.CGenv) (layout : X86RegisterReadValue.Layout ge)\n    (function : CC.Function) (e : CC.Env) (le : CC.TempEnv) (k : CC.Cont)\n    (memory : CC.Mem) (localBlock bindingBlock cellsBlock : CC.Block)\n    (base : CC.Integers.Ptrofs) (value old : BitVec 64)\n    (declared : e.get X86_program_profile_bpf.___x86_wr_cell__2 =\n      some (localBlock, .Tunion X86_program_profile_bpf._x86_sim_gpr CC.noattr))\n    (destination : le.get X86_program_profile_bpf._dst =\n      some (.Vint ((X86RegisterReadValue.registerByte 4).setWidth 32)))\n    (width : le.get X86_program_profile_bpf.___x86_l_width__1 = some (X86ShiftLeft.argument .q))\n    (code : BitVec 32)\n    (alu : le.get X86_program_profile_bpf.___x86_l_alu = some (.Vint code))\n    (scalarCode : code \u2260 (0#32) \u2227 code \u2260 (1#32))\n    (observedShift : le.get X86_program_profile_bpf.___x86_l_dst_shift = some (.Vint (0#32)))\n    (sourceShift : le.get X86_program_profile_bpf.___x86_l_src_shift = some (.Vint (0#32)))\n    (observedValue : le.get X86_program_profile_bpf.___x86_l_result = some (.Vlong value))\n    (widthBlock : CC.Block)\n    (widthBinding : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_width_effective = some widthBlock \u2227\n      CC.Genv.findFunctPtr ge.genv_genv widthBlock =\n        some (.Internal X86_program_profile_bpf.f_x86_width_effective))\n    (unshadowed : e.get X86_program_profile_bpf._x86_width_effective = none)\n    (tagHelper : CC.Block)\n    (tagBinding : CC.Genv.findSymbol ge.genv_genv X86_program_profile_bpf._x86_sim_inline_reg_tag = some tagHelper \u2227\n      CC.Genv.findFunctPtr ge.genv_genv tagHelper =\n        some (.Internal X86_program_profile_bpf.f_x86_sim_inline_reg_tag))\n    (tagUnshadowed : e.get X86_program_profile_bpf._x86_sim_inline_reg_tag = none)\n    (binding : le.get X86_program_profile_bpf.___x86_bind = some (.Vptr bindingBlock 0))\n    (cells : CC.Mem.load CC.Mptr memory bindingBlock 0 = some (.Vptr cellsBlock base))\n    (scalarTag : CC.Mem.load .Mint8unsigned memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned ((base + CC.Integers.Ptrofs.repr (16 * ((4 : Fin 16).val : Int))) + 8)) =\n        some (X86Width.argument (0#8)))\n    (localSeparate : bindingBlock \u2260 localBlock \u2227 cellsBlock \u2260 localBlock)\n    (addresses : Arm64Registers.PointerOrigins) (origins : Reference.Provenance.X86.Origins)\n    (cpu : X86.Cpu) (represented : RegistersRepresent addresses origins memory cellsBlock base cpu)\n    (rspRead : CC.Mem.load CC.Mptr memory cellsBlock\n      (CC.Integers.Ptrofs.unsigned (base + 64)) = some (.Vlong old))\n    (localPermission : CC.Mem.validAccess memory CC.Mptr localBlock 0 .Writable = true) :\n    \u2203 copied reached, InternalRun ge 191\n      (.State function X86ShiftWriteback.writer k e le memory)\n      (.State function X86_program_profile_bpf.s_x86_sim_inline_arm_ALU_REG_120\n        (.Kseq X86ShiftWriteback.storageTail (X86ShiftWriteback.loadCont k)) e reached copied) \u2227\n    CC.Mem.store CC.Mptr memory localBlock 0 (.Vlong old) = some copied \u2227\n    RegistersRepresent addresses origins copied cellsBlock base cpu \u2227 Ready reached bindingBlock value old",
+          "old_temporary_exclusions": [],
+          "new_temporary_exclusions": []
+        }
+      ],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "34dc587fed1b711058a3d48b1fdfb422ff3b94b96a41f39a2891491907399cb1",
+      "source_sha256_after": "90dac957aa6515f4370a9ea9a6a8bf4f9f7fcf6b346f5b3838f5351077062821"
+    },
+    {
+      "module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean",
+      "declarations_before": 15,
+      "declarations_after": 15,
+      "declaration_names_unchanged": true,
+      "changes": [],
+      "new_axioms": 0,
+      "new_unfinished_proofs": 0,
+      "source_sha256_before": "1aed265a9382f57d55875590b8fe232e546ea0a9ecdf59ca5b35418cf3f45aee",
+      "source_sha256_after": "1aed265a9382f57d55875590b8fe232e546ea0a9ecdf59ca5b35418cf3f45aee"
+    }
+  ]
+}

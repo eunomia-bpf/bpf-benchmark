@@ -1,0 +1,22 @@
+{
+  "legacy_module": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseLoop.lean",
+  "first_failing_line": 34,
+  "legacy_contract": {
+    "enter_steps": 11,
+    "from_table_steps": 29,
+    "temps": "only i/off initialization after release from/to saves",
+    "continuation": "inner loop directly followed by frame"
+  },
+  "checked_current_contract": {
+    "wrapper_selection_steps": 12,
+    "wrapper_to_first_iteration_steps": 22,
+    "from_table_steps": 40,
+    "temps": "wrapper mem/old/new assignments, then inner i/off",
+    "continuation": "inner loop nested inside wrapper loop, followed by frame"
+  },
+  "missing_local_premise": "Mem.load Mptr memory bindingBlock 8 = some (Vptr stack 0)",
+  "existing_native_source": "X86ReleaseProvider.View.header (ready.cache_view / complete.cache_view)",
+  "unchanged_legacy_contract": "Not derived; existing source, enter and from_table remain unchanged. Generic enter has no layout, binding or header premise, and the old operational conclusion omits actual wrapper execution.",
+  "next_step": "Migrate release-loop/select caller composition using Shape.from_table_with_header and existing View.header; carry native semantic postconditions while reconciling the old 11/29 operational counts, temporary environment and continuation with the proved 22/40 contract. Then rebuild dependents in order.",
+  "draft": "header-projection-draft.patch contains optional projections only; it is evidence, not a committed Lean source change. Their build attempt stops at the legacy Loop dependency."
+}

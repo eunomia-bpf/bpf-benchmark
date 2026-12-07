@@ -1,0 +1,39 @@
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerEntryReady.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerEntryReady.lean
+index e8654ec96f..5b8d316ccd 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerEntryReady.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerEntryReady.lean
+@@ -66,6 +66,15 @@ def HeaderReads {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers
+     (ready : Result before ctxBlock ctxOffset k) : Prop := ∀ i : Fin 19,
+   CC.Mem.load CC.Mptr ready.after ready.entry.block (8 * (i.val : Int)) = some (.Vptr (ready.sources i).block 0)
+ 
++/-- The constructed header invariant includes the stack pointer at offset eight. -/
++theorem stack_header {before : CC.Mem} {ctxBlock : CC.Block} {ctxOffset : CC.Integers.Ptrofs}
++    {k : CC.Cont} (ready : Result before ctxBlock ctxOffset k) (header : HeaderReads ready) :
++    CC.Mem.load CC.Mptr ready.after ready.entry.block 8 = some (.Vptr ready.cache.block 0) := by
++  have blocks : (ready.sources 1).block = ready.cache.block := by
++    have bound := (ready.sources 1).binding.symm.trans ready.cache.binding
++    exact congrArg Prod.fst (Option.some.inj bound)
++  simpa only [blocks] using header 1
++
+ private theorem rows : ∀ i : Fin 16,
+     X86ProducerGprStore.chunk (X86ProducerGprSites.valueRow i) = CC.Mptr ∧
+     X86ProducerGprStore.offset (X86ProducerGprSites.valueRow i) = 16 * (i.val : Int) ∧
+diff --git a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderReady.lean b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderReady.lean
+index d0a8659d0e..dfd97152c6 100644
+--- a/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderReady.lean
++++ b/kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderReady.lean
+@@ -30,6 +30,14 @@ theorem preserve (complete : X86ProducerPushComplete.Result cache) (header : X86
+   intro i
+   exact (X86ProducerPushLocalFrame.loads complete ready.entry names _ _).trans (header i)
+ 
++/-- The stack-header read survives PUSH with the allocated cache block. -/
++theorem stack_header (complete : X86ProducerPushComplete.Result cache)
++    (header : X86ProducerEntryReady.HeaderReads ready) :
++    CC.Mem.load CC.Mptr complete.after ready.entry.block 8 = some (.Vptr ready.cache.block 0) := by
++  have stack := preserve complete header 1
++  rw [source_block ready 1 ready.cache] at stack
++  exact stack
++
+ /-- Current header/cell/native-base observations needed by the real RSP
+ reader all derive the same source initializer and genuine PUSH/free frames. -/
+ theorem current (complete : X86ProducerPushComplete.Result cache) (header : X86ProducerEntryReady.HeaderReads ready) :

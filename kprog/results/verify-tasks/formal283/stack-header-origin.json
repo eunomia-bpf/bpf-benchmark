@@ -1,0 +1,65 @@
+{
+  "proof_commit": "80ea87837c8feffb0fed065068c8ede4e73f2781",
+  "field": "binding._stack",
+  "chunk": "Mptr",
+  "binding_offset": 8,
+  "existing_observation": "X86ReleaseProvider.View.header; supplied directly by ready.cache_view.header and complete.cache_view.header",
+  "construction": [
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderSource.lean",
+      "declarations": [
+        "localName 1 = ___x86_stack_mem",
+        "fieldName 1 = _stack",
+        "assignment 1",
+        "source_header"
+      ]
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderStore.lean",
+      "lines": [
+        59,
+        85
+      ],
+      "fact": "actual typed pointer store and load_store_same readback"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderInitialize.lean",
+      "declaration": "header_initialized",
+      "fact": "row 1 readback survives all 19 initialized rows"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderViews.lean",
+      "lines": [
+        107,
+        108
+      ],
+      "fact": "cacheView constructed as <reads 1, writable bytes, writable words>"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerHeaderComplete.lean",
+      "declaration": "to_first_call_with_reads",
+      "fact": "constructed View and header observations reach first call"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerEntryReady.lean",
+      "lines": [
+        48,
+        158
+      ],
+      "fact": "Result.cache_view is carried with raw-SP/register observations"
+    },
+    {
+      "file": "kprog/formal/KProgFormal/ClightRefinement/X86ProducerPushComplete.lean",
+      "lines": [
+        31,
+        36
+      ],
+      "fact": "Result.rsp_read and Result.cache_view survive actual PUSH"
+    }
+  ],
+  "layout_lemma": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterReadValue.lean:stack_address",
+  "proved_composition": "kprog/formal/KProgFormal/ClightRefinement/X86RegisterWriteRspReleaseShape.lean:from_table_with_header",
+  "native_state_assumptions_added_to_existing_theorems": 0,
+  "construction_invariant_changes": 0,
+  "explanation": "The existing constructed cache view already includes the required load. Layout alone and raw-SP observations do not imply a successful Mptr load at binding offset eight. Legacy from_table does not take that existing view or its header projection."
+}
