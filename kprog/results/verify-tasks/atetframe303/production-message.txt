@@ -1,0 +1,5 @@
+Preserve the invariant native word-copy bound at comparisons
+
+Design: 用一个目标 ISA 的忠实解释器 I（不插任何检查的纯翻译器）. Restore the saved 03644a7b37, 435fc49ad5 and e818752031 chain on current master. Compare the W lookahead with an equal-valued ALU temporary so the original W1 bound and its frame spill keep their invariant interval. Preserve modulo-W arithmetic, ordered accesses, native registers and flags.
+
+Validation: three focused tests pass, including 32,776 ordered overlap memory/register/flag cases. Evidence: atetframe301 loop-liveness.json records bound refinement at B81313.
