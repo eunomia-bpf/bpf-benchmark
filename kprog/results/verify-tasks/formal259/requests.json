@@ -1,0 +1,108 @@
+[
+  {
+    "request": "x86_kvm_corpus_20261201_143228_292165-post-xJn0TD",
+    "app": "otel",
+    "entry": "perf_unwind_dotnet",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143228_292165/details/shim-logs/kprog-verdicts/post-xJn0TD/generated/request.native.o",
+    "native_sha256": "e2a2e2dccd2357e34bc9d24ae858abf1ffa17939ad72029c7624f4ac3e22042c",
+    "linked_proof": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143228_292165/details/shim-logs/kprog-verdicts/post-xJn0TD/generated/trusted_x86.proof.o",
+    "linked_proof_sha256": "302f34bf9c8cc6eeae8bf235bdab63b9d73b450ed49a8620f80ded983c44752b",
+    "rep_instructions": [
+      "990:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)",
+      "abb:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)",
+      "1ffd:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)",
+      "227b:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)",
+      "353b:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)",
+      "388d:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)",
+      "4980:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)",
+      "4cd2:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)",
+      "59b3:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)",
+      "5d05:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)",
+      "7533:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)",
+      "828a:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)"
+    ],
+    "prior_accepted_B": "/workspaces/kprog-raw/xcensus18/gen/x86_kvm_corpus_20261201_143228_292165-post-xJn0TD/trusted_x86.bpf.o",
+    "prior_accepted_log": "/workspaces/kprog-raw/xcensus18/verdicts-20261204T044334Z/x86_kvm_corpus_20261201_143228_292165-post-xJn0TD.log.gz",
+    "candidate_B": "/workspaces/kprog-raw/formal259/gen/x86_kvm_corpus_20261201_143228_292165-post-xJn0TD/trusted_x86.bpf.o",
+    "source_commit": "7a24a1849e0029009383a0443044fbdbb9d9e2a5",
+    "source_diff": "",
+    "comparison": "different: btf rel .relperf_event sec perf_event",
+    "candidate_verdict": "accepted"
+  },
+  {
+    "request": "x86_kvm_corpus_20261201_143829_608812-post-BmIydG",
+    "app": "tracee",
+    "entry": "trace_ret_sock_alloc_file",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-BmIydG/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "linked_proof": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-BmIydG/generated/trusted_x86.proof.o",
+    "linked_proof_sha256": "73471711f42bfdb31a184ff687818f939d897ad65b3d7bf130a240ff6caed55f",
+    "rep_instructions": [
+      "102a:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)"
+    ],
+    "prior_accepted_B": "/workspaces/kprog-raw/xscalarmem/controls/x86_kvm_corpus_20261201_143829_608812-post-BmIydG/trusted_x86.bpf.o",
+    "prior_accepted_log": "/workspaces/kprog-raw/xscalarmem/controls-verdicts/x86_kvm_corpus_20261201_143829_608812-post-BmIydG.log.gz",
+    "candidate_B": "/workspaces/kprog-raw/formal259/gen/x86_kvm_corpus_20261201_143829_608812-post-BmIydG/trusted_x86.bpf.o",
+    "source_commit": "7a24a1849e0029009383a0443044fbdbb9d9e2a5",
+    "source_diff": "",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "candidate_verdict": "accepted"
+  },
+  {
+    "request": "x86_kvm_corpus_20261201_143829_608812-post-IJen2h",
+    "app": "tracee",
+    "entry": "trace_security_socket_sendmsg",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-IJen2h/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "linked_proof": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-IJen2h/generated/trusted_x86.proof.o",
+    "linked_proof_sha256": "83142030cca5b0492898286a88edb5c9c3af0d37de363609ca1a0a5fe6b238f4",
+    "rep_instructions": [
+      "152c:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)"
+    ],
+    "prior_accepted_B": "/workspaces/kprog-raw/xscalarmem/controls/x86_kvm_corpus_20261201_143829_608812-post-IJen2h/trusted_x86.bpf.o",
+    "prior_accepted_log": "/workspaces/kprog-raw/xscalarmem/controls-verdicts/x86_kvm_corpus_20261201_143829_608812-post-IJen2h.log.gz",
+    "candidate_B": "/workspaces/kprog-raw/formal259/gen/x86_kvm_corpus_20261201_143829_608812-post-IJen2h/trusted_x86.bpf.o",
+    "source_commit": "7a24a1849e0029009383a0443044fbdbb9d9e2a5",
+    "source_diff": "",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "candidate_verdict": "accepted"
+  },
+  {
+    "request": "x86_kvm_corpus_20261201_143829_608812-post-UL37I6",
+    "app": "tracee",
+    "entry": "trace_security_socket_recvmsg",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-UL37I6/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "linked_proof": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-UL37I6/generated/trusted_x86.proof.o",
+    "linked_proof_sha256": "f5ca2384109015755b841e53b3d1128facdf992b83ff1fae5c6c1553f99593ec",
+    "rep_instructions": [
+      "152c:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)"
+    ],
+    "prior_accepted_B": "/workspaces/kprog-raw/xhelparg14/round9/gen/x86_kvm_corpus_20261201_143829_608812-post-UL37I6/trusted_x86.bpf.o",
+    "prior_accepted_log": "/workspaces/kprog-raw/xhelparg14/round9/verdicts/x86_kvm_corpus_20261201_143829_608812-post-UL37I6.log.gz",
+    "candidate_B": "/workspaces/kprog-raw/formal259/gen/x86_kvm_corpus_20261201_143829_608812-post-UL37I6/trusted_x86.bpf.o",
+    "source_commit": "7a24a1849e0029009383a0443044fbdbb9d9e2a5",
+    "source_diff": "",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "candidate_verdict": "accepted"
+  },
+  {
+    "request": "x86_kvm_corpus_20261201_143829_608812-post-l8qdMM",
+    "app": "tracee",
+    "entry": "cgroup_bpf_run_filter_skb",
+    "native": "/workspaces/repository/corpus/results/x86_kvm_corpus_20261201_143829_608812/details/shim-logs/kprog-verdicts/post-l8qdMM/generated/request.native.o",
+    "native_sha256": "5ceec559630627a7cac8cb51cf84f10762af566ac467610d635ade9c90416594",
+    "linked_proof": "/workspaces/kprog-raw/xscalarmem/controls/x86_kvm_corpus_20261201_143829_608812-post-l8qdMM/trusted_x86.proof.o",
+    "linked_proof_sha256": "d989f86340f993c085278d3dfc01ca9fe034feaa080aa8cc7429fc2a3282701c",
+    "rep_instructions": [
+      "4b8:\tf3 48 a5             \trep movsq %ds:(%rsi),%es:(%rdi)"
+    ],
+    "prior_accepted_B": "/workspaces/kprog-raw/xscalarmem/controls/x86_kvm_corpus_20261201_143829_608812-post-l8qdMM/trusted_x86.bpf.o",
+    "prior_accepted_log": "/workspaces/kprog-raw/xscalarmem/controls-verdicts/x86_kvm_corpus_20261201_143829_608812-post-l8qdMM.log.gz",
+    "candidate_B": "/workspaces/kprog-raw/formal259/gen/x86_kvm_corpus_20261201_143829_608812-post-l8qdMM/trusted_x86.bpf.o",
+    "source_commit": "7a24a1849e0029009383a0443044fbdbb9d9e2a5",
+    "source_diff": "",
+    "comparison": "different: rel .relkprobe/trusted sec kprobe/trusted",
+    "candidate_verdict": "refused"
+  }
+]

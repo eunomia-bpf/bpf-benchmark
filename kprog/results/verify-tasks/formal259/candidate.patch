@@ -1,0 +1,165 @@
+From bd1d13ede31ca3acf9a337f2cf18e5307a18af09 Mon Sep 17 00:00:00 2001
+From: Yunwei 123 <yunwei356@gmail.com>
+Date: Mon, 7 Dec 2026 01:33:54 +0000
+Subject: [PATCH 1/3] Record REP stack-cell representation and open writeback
+ repair
+
+---
+ kprog/docs/freeze-open.tsv                    |  1 +
+ .../verify-tasks/formal259/representation.md  | 21 +++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 kprog/results/verify-tasks/formal259/representation.md
+
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 648964f8fc..1b59897c18 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -325,3 +325,4 @@ kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/aframe191/instruction
+ kprog/verifier_shaping.py	2026-12-06	/workspaces/kprog-raw/aframe191/aframe194/packed-range-evidence.json: B5027 narrows the extracted header; B5028 reloads packed scalar before B5030/P0x608 address and B5034/P0x60c load	aframe194
+ kprog/verifier_range_shaping.h	2026-12-07	/workspaces/kprog-raw/aframe227/results/aframe227-000/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP.log.gz: B at 16f2749ea8 accepted, processed 220453, stack 376 B; restore c521873e07 independent saved tag storage.	aframe239 2026-12-06
+ kprog/verifier_range_shaping.h	2026-12-07	/workspaces/kprog-raw/aframe227/results/aframe227-000/arm64_qemu_corpus_19700101_000002_713901-post-32eXpP.log.gz: B at 16f2749ea8 accepted, processed 220453, stack 376 B; restore 16f2749ea8 independent saved tag storage.	aframe239 2026-12-06
++kprog/formal/c/VerifierLoopShaping.h	2026-12-07	formal259: formal258 focused REP frame oracle fails at oracles/test_x86_rep_memory_frame_host.c:72 for width 8 count 0 profile 4; raw RSI expected entry-relative -1408, observed arena pointer with tag 4. Readers x86_sim_local_bpf.h:542-549 and :583-600 consume entry-relative stack cells. Preserve raw-cell progression in REP MOVS/STOS writeback.	formal259 2026-12-07
+diff --git a/kprog/results/verify-tasks/formal259/representation.md b/kprog/results/verify-tasks/formal259/representation.md
+new file mode 100644
+index 0000000000..d7e1ba8955
+--- /dev/null
++++ b/kprog/results/verify-tasks/formal259/representation.md
+@@ -0,0 +1,21 @@
++REP register-cell representation evidence
++
++Parent source: 41d764e840. All lines below refer to that source.
++
++VerifierLoopShaping.h x86 consumers:
++- Lines 144-150: scalar-copy source requires scalar tag, destination requires map-value tag. READ_REG_PTR materializes destination; READ_REG supplies native numeric source bits. Stack tags do not enter this branch.
++- Lines 164-167: STOS reads RCX/RAX as native numeric bits; RDI through READ_REG_PTR supplies a materialized arena address.
++- Lines 198-202: MOVS reads numeric RCX and materialized RSI/RDI. Tagged loads/stores at 180-191 receive materialized addresses, preserving memory behavior.
++- Lines 227-238: CALL_MEM reads materialized RSI/RDI and numeric RSI/RDX. Lines 248-254 pass materialized addresses to tagged accesses. Its RAX return at 256-257 is a separate writeback consumer, unchanged by this REP obligation.
++- Lines 129-136 only touch stack-value metadata tags, not GPR cells. ARM64 consumers at 23-95 use ARM64 register accessors and are unchanged.
++
++Accessor contract, x86_sim_local_bpf.h:
++- 542-549: READ_REG_PTR_INTO interprets a non-RSP stack-tagged raw cell as an entry-relative signed offset and materializes it with STACK_MATERIALIZE.
++- 583-600: READ_REG_WIDTH_SHIFT_INTO adds the native entry base to a stack-tagged offset before exposing numeric register bits.
++- 621-638: STORE_REG_CELL and WRITE_REG_PTR_TAG store the supplied representation directly, without conversion.
++- 1462-1468: generic effective-address formation consumes the materialized pointer.
++- 1688-1690: stack-value lookup consumes REG_VALUE as an entry-relative offset.
++
++REP must retain the raw cell and add completed_count * width to it for writeback. Materialized addresses remain local to memory accesses. Zero-count REP preserves the raw value and tag. The existing oracle covers direct and dispatch forms, widths, stack origins and counts including zero.
++
++Design sentence, kprog/docs/design.md:106-108: a once-verified, faithful ISA interpreter — specialized to the target program — turns “is P safe?” into an eBPF program that the verifier accepts or rejects via its ordinary abstract-interpretation analysis.
+-- 
+2.51.1
+
+From c84f378ca913f0df456ffc34bd3041777a95b8cf Mon Sep 17 00:00:00 2001
+From: Yunwei 123 <yunwei356@gmail.com>
+Date: Mon, 7 Dec 2026 01:35:40 +0000
+Subject: [PATCH 2/3] Preserve entry-relative stack cells during REP writeback
+
+Follow kprog/docs/design.md: a once-verified, faithful ISA interpreter specialized to the target program retains native semantics before ordinary abstract-interpretation analysis. Advance original RSI/RDI cells by the completed byte count for MOVS and STOS while materializing addresses only for memory accesses; zero-count operations preserve stack offsets.
+---
+ kprog/formal/c/VerifierLoopShaping.h | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/kprog/formal/c/VerifierLoopShaping.h b/kprog/formal/c/VerifierLoopShaping.h
+index a5baef202b..6722581b57 100644
+--- a/kprog/formal/c/VerifierLoopShaping.h
++++ b/kprog/formal/c/VerifierLoopShaping.h
+@@ -157,12 +157,14 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+     do { (HANDLED) = 0; } while (0)
+ #endif
+ 
++/* REP advances raw register cells: stack tags retain entry-relative offsets. */
+ /* REP STOS in the native ABI's clear-DF profile uses the full RCX count. */
+ #define X86_SIM_L_EXEC_REP_STOS(WIDTH)                                    \
+     do {                                                                 \
+         __u8 __x86_stos_width = X86_SIM_L_EFFECTIVE_WIDTH(WIDTH);           \
+         __u64 __x86_stos_count = X86_SIM_L_READ_REG(X86_RCX);              \
+         __u64 __x86_stos_value = X86_SIM_L_READ_REG(X86_RAX);              \
++        void *__x86_stos_cell = X86_SIM_L_REG_VALUE(X86_RDI);              \
+         void *__x86_stos_dst = X86_SIM_L_READ_REG_PTR(X86_RDI);            \
+         __u8 __x86_stos_tag = X86_SIM_L_REG_TAG(X86_RDI);                  \
+         for (__u64 __x86_stos_i = 0; __x86_stos_i < __x86_stos_count;       \
+@@ -172,7 +174,7 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+                     __x86_stos_i * __x86_stos_width),                     \
+                 __x86_stos_width, __x86_stos_value, __x86_stos_tag);        \
+         X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI,                              \
+-            KPROG_PTR_ADD64_BITS(__x86_stos_dst,                           \
++            KPROG_PTR_ADD64_BITS(__x86_stos_cell,                          \
+                 __x86_stos_count * __x86_stos_width), __x86_stos_tag);      \
+         X86_SIM_L_WRITE_REG_WIDTH(X86_RCX, 0, X86_WIDTH_64);               \
+     } while (0)
+@@ -196,6 +198,8 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+ 	do {                                                               \
+ 		const __u8 __x86_l_width = KPROG_X86_REP_MOVS_WIDTH(FLAGS);    \
+ 		__u64 __x86_l_count = X86_SIM_L_READ_REG(X86_RCX);                             \
++		void *__x86_l_src_cell = X86_SIM_L_REG_VALUE(X86_RSI); \
++		void *__x86_l_dst_cell = X86_SIM_L_REG_VALUE(X86_RDI); \
+ 		void *__x86_l_src_ptr = X86_SIM_L_READ_REG_PTR(X86_RSI); \
+ 		void *__x86_l_dst_ptr = X86_SIM_L_READ_REG_PTR(X86_RDI); \
+ 		__u8 __x86_l_src_tag = X86_SIM_L_REG_TAG(X86_RSI);       \
+@@ -212,10 +216,10 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
+ 			X86_SIM_L_REP_MOVS_ONE(__x86_l_width, __x86_l_i); \
+         } \
+ 		X86_SIM_L_WRITE_REG_PTR_TAG(X86_RSI,                     \
+-			KPROG_PTR_ADD64_BITS(__x86_l_src_ptr, __x86_l_count * __x86_l_width),\
++			KPROG_PTR_ADD64_BITS(__x86_l_src_cell, __x86_l_count * __x86_l_width),\
+ 			__x86_l_src_tag);                                \
+ 		X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI,                     \
+-			KPROG_PTR_ADD64_BITS(__x86_l_dst_ptr, __x86_l_count * __x86_l_width),\
++			KPROG_PTR_ADD64_BITS(__x86_l_dst_cell, __x86_l_count * __x86_l_width),\
+ 			__x86_l_dst_tag);                                \
+ 		X86_SIM_L_WRITE_REG_WIDTH(X86_RCX, 0,                     \
+ 			KPROG_X86_REP_MOVS_COUNT_WIDTH);                         \
+-- 
+2.51.1
+
+From 7a24a1849e0029009383a0443044fbdbb9d9e2a5 Mon Sep 17 00:00:00 2001
+From: Yunwei 123 <yunwei356@gmail.com>
+Date: Mon, 7 Dec 2026 01:38:39 +0000
+Subject: [PATCH 3/3] Cover REP STOS stack-cell progression and zero counts
+
+---
+ .../oracles/test_x86_rep_memory_frame_host.c  | 28 ++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
+
+diff --git a/kprog/formal/oracles/test_x86_rep_memory_frame_host.c b/kprog/formal/oracles/test_x86_rep_memory_frame_host.c
+index 4985a18bdd..17f06418ed 100644
+--- a/kprog/formal/oracles/test_x86_rep_memory_frame_host.c
++++ b/kprog/formal/oracles/test_x86_rep_memory_frame_host.c
+@@ -59,7 +59,33 @@ struct cpu_result{__u8 *source,*destination;__u64 count,flags;};
+ static struct cpu_result cpu(unsigned width,unsigned count,__u8 *src,__u8 *dst,__u64 old){struct cpu_result out;out.source=src;out.destination=dst;out.count=count;
+ #define CPU(OP) asm volatile("pushq %[old]; popfq; rep " OP "; pushfq; popq %[flags]" : "+S"(out.source),"+D"(out.destination),"+c"(out.count),[flags]"=&r"(out.flags):[old]"r"(old|2):"memory","cc")
+  switch(width){case 1:CPU("movsb");break;case 2:CPU("movsw");break;case 4:CPU("movsl");break;default:CPU("movsq");}return out;}
+-int main(void){unsigned long cases=0,overlap=0;const unsigned flags[]={0,1,2,4,8};
++/* STOS must also advance stack-tagged cells without storing arena pointers. */
++static int check_stos(void){
++ const unsigned widths[]={0,1,2,4,8};unsigned cases=0;
++ for(unsigned w=0;w<5;w++)for(unsigned count=0;count<=64;count++)for(unsigned stack=0;stack<2;stack++){
++  X86_SIM_L_DECLARE_STATE();X86_SIM_L_DECLARE_STACK();__u8 __x86_sim_abi_kind=0;
++  __x86_native_stack_base=(__u64)(long)&native_stack[BYTES];
++  __x86_rsp.ptr=(void *)(long)-(__s64)BYTES;
++  unsigned width=widths[w]?widths[w]:8;__u64 value=0x8877665544332211ULL;
++  __u8 *dest=stack?(__u8 *)(void *)__x86_stack_mem.b:destination;
++  for(unsigned i=0;i<BYTES;i++)dest[i]=native_destination[i]=byte(i,1,0);
++  void *raw=stack?(void *)(long)(640-(__s64)BYTES):dest+640;
++  unsigned tag=stack?X86_SIM_TAG_STACK:X86_SIM_TAG_SCALAR;
++  X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI,raw,tag);
++  X86_SIM_L_WRITE_REG_WIDTH(X86_RAX,value,8);X86_SIM_L_WRITE_REG_WIDTH(X86_RCX,count,8);
++  __u64 numeric=X86_SIM_L_READ_REG(X86_RDI);
++  X86_SIM_L_EXEC_REP_STOS(widths[w]);
++  for(unsigned i=0;i<count;i++)for(unsigned b=0;b<width;b++)native_destination[640+i*width+b]=value>>(8*b);
++  if((__u64)(long)X86_SIM_L_REG_VALUE(X86_RDI)!=(__u64)(long)raw+count*width ||
++     X86_SIM_L_READ_REG(X86_RDI)!=numeric+count*width || X86_SIM_L_REG_TAG(X86_RDI)!=tag ||
++     X86_SIM_L_READ_REG(X86_RCX)!=0 || memcmp(dest,native_destination,BYTES)){
++   fprintf(stderr,"REP STOS frame width=%u count=%u stack=%u\n",width,count,stack);return 1;
++  }
++  cases++;
++ }
++ printf("x86 REP STOS stack-cell and memory frame: OK (%u cases)\n",cases);return 0;
++}
++int main(void){if(check_stos())return 1;unsigned long cases=0,overlap=0;const unsigned flags[]={0,1,2,4,8};
+  for(unsigned w=0;w<5;w++)for(unsigned count=0;count<=64;count++)for(unsigned profile=0;profile<8;profile++)for(unsigned seed=0;seed<4;seed++)for(unsigned fs=0;fs<64;fs++){
+   unsigned width=flags[w]?flags[w]:8,si,di,so,dof;locations(profile,seed,&si,&di,&so,&dof);struct observation a,b;
+   simulate(&a,1,flags[w],count,profile,seed,fs);simulate(&b,0,flags[w],count,profile,seed,fs);
+-- 
+2.51.1
+
