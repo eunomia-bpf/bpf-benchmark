@@ -1,0 +1,3 @@
+Retain helper snapshots through unused callee-saved registers
+
+Follow design.md State Model: native registers map to BPF registers or stack-slot registers, and observable proof-side operations correspond to native operations. Split private storage webs after packing and retain helper-result snapshots in dead callee-saved registers while preserving backing storage, all native memory accesses, flags and control flow. Restore the measured predecessor word-identity and pointer-storage candidate for this experiment.

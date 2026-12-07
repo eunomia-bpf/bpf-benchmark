@@ -1,0 +1,45 @@
+[
+  {
+    "register": 6,
+    "kind": "no-old-value-use"
+  },
+  {
+    "register": 7,
+    "kind": "read-before-definition",
+    "block": 514,
+    "index": 6,
+    "instruction": "INLINEASM &\"$0 += $1\", 1 /* sideeffect attdialect */, 131082 /* regdef:GPR */, def $r2, 131081 /* reguse:GPR */, killed $r7, 2147483657 /* reguse tiedto:$0 */, killed $r2(tied-def 3), !37771, debug-location !41258",
+    "path": [
+      15,
+      514
+    ]
+  },
+  {
+    "register": 8,
+    "kind": "read-before-definition",
+    "block": 787,
+    "index": 4,
+    "instruction": "$r8 = ADD_ri killed $r8, 32280, debug-location !42318",
+    "path": [
+      15,
+      16,
+      17,
+      25,
+      28,
+      533,
+      787
+    ]
+  },
+  {
+    "register": 9,
+    "kind": "read-before-definition",
+    "block": 18,
+    "index": 5,
+    "instruction": "$r1 = COPY $r9, debug-location !37855",
+    "path": [
+      15,
+      16,
+      18
+    ]
+  }
+]

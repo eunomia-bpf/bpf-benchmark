@@ -1,0 +1,72 @@
+[
+  {
+    "slot": 662,
+    "reads": 13,
+    "positions": 267,
+    "boundaries": [
+      [
+        15,
+        76
+      ],
+      [
+        531,
+        5
+      ]
+    ],
+    "conflicts": {
+      "6": [
+        868,
+        176,
+        "$r3 = COPY killed $r6, debug-location !42881"
+      ],
+      "7": [
+        868,
+        163,
+        "STD $r1, killed $r7, 136, debug-location !42879 :: (store (s64) into `ptr getelementptr inbounds (%union.x86_sim_stack_mem, ptr @__x86_sim_stack_arena, i64 0, i32 0, i64 17)`, !tbaa !37421)"
+      ],
+      "9": [
+        865,
+        8,
+        "$r9 = LDD %stack.458, 0, debug-location !42826 :: (volatile dereferenceable load (s64) from %ir.460, !tbaa !37303)"
+      ],
+      "8": [
+        860,
+        10,
+        "$r8 = LDD %stack.456, 0, debug-location !42771 :: (volatile dereferenceable load (s64) from %ir.458, !tbaa !37303)"
+      ]
+    }
+  },
+  {
+    "slot": 682,
+    "reads": 41,
+    "positions": 23797,
+    "boundaries": [
+      [
+        0,
+        64
+      ]
+    ],
+    "conflicts": {
+      "6": [
+        42925,
+        13,
+        "$r1 = OR_rr killed $r1, killed $r6, debug-location !52679"
+      ],
+      "7": [
+        42924,
+        4,
+        "$r7 = COPY killed $r3"
+      ],
+      "8": [
+        42708,
+        3,
+        "JEQ_ri_32 killed $w8, 0, %bb.42906, debug-location !52557"
+      ],
+      "9": [
+        42523,
+        15,
+        "JEQ_ri_32 $w9, 0, %bb.42698, implicit killed $r9, debug-location !52426"
+      ]
+    }
+  }
+]
