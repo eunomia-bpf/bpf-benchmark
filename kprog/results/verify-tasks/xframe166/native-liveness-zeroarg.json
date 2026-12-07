@@ -1,0 +1,34 @@
+{
+  "scope": "Native read/write masks, context-insensitive calls and returns; unknown calls observe every register; outer return observes all register outputs.",
+  "start": "0x1574",
+  "results": [
+    {
+      "register": "X86_RSI",
+      "first_reads": [],
+      "first_full_writes": [
+        {
+          "P": "0x361",
+          "native": "mov    rsi,QWORD PTR [rip+0x0]"
+        },
+        {
+          "P": "0x3ee",
+          "native": "mov    rsi,QWORD PTR [rip+0x0]"
+        },
+        {
+          "P": "0x34d",
+          "native": "mov    rsi,QWORD PTR [rip+0x0]"
+        },
+        {
+          "P": "0x406",
+          "native": "call   40b <generic_retkprobe_filter_arg+0x40b>"
+        },
+        {
+          "P": "0x16d",
+          "native": "lea    rsi,[r14+rax*1]"
+        }
+      ],
+      "visited": 120,
+      "dead": true
+    }
+  ]
+}
