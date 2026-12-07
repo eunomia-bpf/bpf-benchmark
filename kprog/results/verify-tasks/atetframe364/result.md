@@ -1,0 +1,8 @@
+Production candidate: 658867b16cc643a24a64336fc8b9bb9108e12f77 — Represent the native outer scan position with numeric iterators (unlanded; 10 source/freeze files, 2795 additions and 704 deletions including restored prerequisites).
+Application counts: arm64 Tetragon post-JJoagQ 0/1 before -> 0/1 after; generation and first verdict pending. Other applications: no named requests.
+Seven focused entry/domain/instruction-order checks pass. Earlier 37b05d66ce and 403c72487a structured the inner index; 44484bf59f exposed outer equality; this candidate structures the outer counter with two numeric digits.
+Retained B at 7c84d8522c: refusal B56803/P0x1b30, 9,760,705 processed, 65,537 jumps; 368 B frame, 384 B rounded chain. Its verdict is unchanged.
+Generation PID 2025133; follow-up PID 2025134. Raw output /workspaces/kprog-raw/atetframe364/. Expected finish by 2026-12-07T21:40Z; follow-up creates candidate comparison, frame evidence, index claim and one first Spark load only for a different in-range B, then records its verdict.
+Exact next step: read /workspaces/kprog-raw/atetframe364/finish-status.json; land with wt.sh land atetframe364 on acceptance, otherwise record the measured first instruction/count and save/drop. Retained or busy claims and same B cause no load; inspect any error and complete only its missing step. Worktree /var/tmp/kprog-worktrees/kprog-atetframe364 must be landed or saved/dropped before 00:00Z.
+The inner comparison's numeric iterator remains within the outer body to restart its native index; whether outer convergence resolves per-value repetition awaits this B's first result.
+Blockers: none. No timing or paper changes.
