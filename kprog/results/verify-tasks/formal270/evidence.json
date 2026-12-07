@@ -1,0 +1,50 @@
+{
+  "task": "formal270",
+  "recorded_at": "2026-12-07T13:13:40.058355+00:00",
+  "change_commit": "1c349ab1b568136ece86741ac2229aec79209e73",
+  "production_lines_changed": 0,
+  "formal_lines_added": 3,
+  "formal_lines_removed": 3,
+  "new_bytecode_generations": 0,
+  "new_stock_checker_loads": 0,
+  "prior_failure": "prior-failure.json",
+  "corrected_export": {
+    "stage": "export",
+    "pid": 1571424,
+    "command": [
+      "make",
+      "KProgFormal/Clight/Arm64Program.lean"
+    ],
+    "source_commit": "bd2fd0dddfcd29c21432aa470373f5071bb1bf51",
+    "started": "2026-12-07T13:12:00.815705+00:00",
+    "exit_code": 0,
+    "finished": "2026-12-07T13:12:11.937002+00:00"
+  },
+  "correction": "Use original module basenames for preprocessed Clight inputs, preserving the namespaces referenced by all existing proofs. Arm64Program packages 17 parts with byte-exact reconstruction.",
+  "check_run": {
+    "stage": "check",
+    "pid": 1572310,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "1c349ab1b568136ece86741ac2229aec79209e73",
+    "started": "2026-12-07T13:13:00.902786+00:00"
+  },
+  "application_sources_compared": 571,
+  "application_source_hash_differences": [],
+  "scoped_witnesses_compared": 6,
+  "scoped_witness_hash_differences": [],
+  "running_jobs": [
+    {
+      "pid": 1572310,
+      "stage": "make check",
+      "cpus": "16-19",
+      "LEAN_NUM_THREADS": 2,
+      "expected_finish": "2026-12-07T13:30:00Z to 13:45:00Z (estimate)",
+      "status": "/workspaces/kprog-raw/formal270/check-status.json",
+      "log": "/workspaces/kprog-raw/formal270/check-build.log"
+    }
+  ],
+  "next_step": "Read /workspaces/kprog-raw/formal270/check-status.json once after PID 1572310 exits and summarize check-build.log with coordinator/tools/vlog.py. Preserve and commit the completed log and status. If make check passes, record success with Cilium 571/4798 and O1/O2/O4 4/1/1. Otherwise record the first failed file/line, then continue formal dependencies while preserving every theorem name."
+}

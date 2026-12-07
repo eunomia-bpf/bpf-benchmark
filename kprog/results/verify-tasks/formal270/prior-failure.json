@@ -1,0 +1,42 @@
+{
+  "check": {
+    "stage": "check",
+    "pid": 1556631,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "5a7f064d1360a3fc53f920dbfb70527a115d39e4",
+    "started": "2026-12-07T12:56:19.794174+00:00",
+    "exit_code": 2,
+    "finished": "2026-12-07T13:09:32.172472+00:00"
+  },
+  "first_failure": {
+    "file": "kprog/formal/KProgFormal/ClightRefinement/Arm64NopDeclarations.lean",
+    "line": 12,
+    "column": 22,
+    "message": "error: KProgFormal/ClightRefinement/Arm64NopDeclarations.lean:12:22: Unknown identifier `Arm64Program.f_kprog_arm64_program_execute.fn_params`",
+    "log_line": 5829
+  },
+  "error_count": 267,
+  "errors_by_file": {
+    "KProgFormal/ClightRefinement/Arm64NopDeclarations.lean": 101,
+    "KProgFormal/ClightRefinement/Arm64MemcpyTransferAdvance.lean": 25,
+    "KProgFormal/ClightRefinement/X86WidthSign64.lean": 2,
+    "KProgFormal/ClightRefinement/X86StoreImmediate32.lean": 2,
+    "KProgFormal/ClightRefinement/X86Width.lean": 11,
+    "KProgFormal/ClightRefinement/Arm64ReadNone.lean": 1,
+    "KProgFormal/ClightRefinement/Arm64Width.lean": 8,
+    "KProgFormal/ClightRefinement/Arm64EntryMemory.lean": 32,
+    "KProgFormal/ClightRefinement/Arm64ProducerInitial0.lean": 2,
+    "KProgFormal/ClightRefinement/X86ShiftCount.lean": 11,
+    "KProgFormal/ClightRefinement/X86ShiftLeft.lean": 10,
+    "KProgFormal/ClightRefinement/X86WidthShape.lean": 22,
+    "KProgFormal/ClightRefinement/Arm64ProgramFixtureMerge0.lean": 2,
+    "KProgFormal/ClightRefinement/Arm64MemcpyLinkProgram.lean": 10,
+    "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfScalarStore.lean": 25,
+    "KProgFormal/ClightRefinement/Arm64CiliumCallerConfigHalfWrite.lean": 2
+  },
+  "cause": "Preprocessed input clight-Arm64Program.i yields namespace Clight_Arm64Program instead of Arm64Program. The same basename change affects all packaged exports.",
+  "introducing_commit": "5a7f064d1360a3fc53f920dbfb70527a115d39e4"
+}
