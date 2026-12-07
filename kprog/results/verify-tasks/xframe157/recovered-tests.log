@@ -1,0 +1,18 @@
+..E
+======================================================================
+ERROR: test_fixed_helper_stack_release (unittest.loader._FailedTest.test_fixed_helper_stack_release)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_fixed_helper_stack_release
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-xframe157/kprog/verify/test_fixed_helper_stack_release.py", line 2, in <module>
+    from test_fixed_stack_return import gen, root, state
+ModuleNotFoundError: No module named 'test_fixed_stack_return'
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.147s
+
+FAILED (errors=1)

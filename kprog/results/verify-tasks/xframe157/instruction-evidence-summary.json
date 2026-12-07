@@ -1,0 +1,956 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "58d780902183306d644454d808dbd4f8a2d875de",
+  "B_sha256": "9663058b1d379a225046e01f8c10f8377af06a50dc8353d608d6b610eca610e7",
+  "terminal": {
+    "processed": 16777217,
+    "limit": 16777216,
+    "max_states_per_insn": 14,
+    "total_states": 1002272,
+    "peak_states": 1129351,
+    "mark_read": 0,
+    "frame_bytes": "472+0",
+    "last_logged_B": 77870
+  },
+  "total_counter_visits": 16777217,
+  "kernel_read_failures": 0,
+  "out_of_range_indices": 0,
+  "auxiliary_entry_visits": {
+    "0": 2,
+    "1": 2
+  },
+  "diagnostic_only": true,
+  "indexed_verdict_unchanged": true,
+  "attribution": "Closest preceding BTF line in the same executable section; line-zero and absent text stay unattributed.",
+  "source_groups": [
+    {
+      "file": "/var/tmp/kprog-tmp/xframe156/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-6tx727yr/generated/trusted_x86.bpf.c",
+      "line": 0,
+      "text": "",
+      "visits": 3825128,
+      "top_B": [
+        {
+          "B": 54643,
+          "visits": 102763,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -24,
+          "immediate": 0
+        },
+        {
+          "B": 54918,
+          "visits": 102751,
+          "opcode": "0xb4",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 1
+        },
+        {
+          "B": 54919,
+          "visits": 102751,
+          "opcode": "0xb7",
+          "dst": 0,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54920,
+          "visits": 102751,
+          "opcode": "0xb4",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54625,
+          "visits": 66297,
+          "opcode": "0x79",
+          "dst": 5,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54626,
+          "visits": 66297,
+          "opcode": "0x79",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54627,
+          "visits": 66297,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 2,
+          "offset": -264,
+          "immediate": 0
+        },
+        {
+          "B": 54628,
+          "visits": 66297,
+          "opcode": "0x79",
+          "dst": 2,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54629,
+          "visits": 66297,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 2,
+          "offset": -392,
+          "immediate": 0
+        },
+        {
+          "B": 54630,
+          "visits": 66297,
+          "opcode": "0x79",
+          "dst": 4,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54631,
+          "visits": 66297,
+          "opcode": "0xb4",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54632,
+          "visits": 66297,
+          "opcode": "0xb7",
+          "dst": 0,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe156/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-6tx727yr/generated/trusted_x86.bpf.c",
+      "line": 5811,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R13);",
+      "visits": 1816372,
+      "top_B": [
+        {
+          "B": 54976,
+          "visits": 102751,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -24,
+          "immediate": 0
+        },
+        {
+          "B": 54977,
+          "visits": 102751,
+          "opcode": "0x74",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 12
+        },
+        {
+          "B": 54978,
+          "visits": 102751,
+          "opcode": "0x54",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 15
+        },
+        {
+          "B": 54979,
+          "visits": 102751,
+          "opcode": "0x56",
+          "dst": 1,
+          "src": 0,
+          "offset": 12,
+          "immediate": 9
+        },
+        {
+          "B": 54980,
+          "visits": 102751,
+          "opcode": "0xb4",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54981,
+          "visits": 102751,
+          "opcode": "0x79",
+          "dst": 2,
+          "src": 10,
+          "offset": -16,
+          "immediate": 0
+        },
+        {
+          "B": 54982,
+          "visits": 102751,
+          "opcode": "0x67",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 32
+        },
+        {
+          "B": 54983,
+          "visits": 102751,
+          "opcode": "0x77",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 32
+        },
+        {
+          "B": 54984,
+          "visits": 102751,
+          "opcode": "0xbc",
+          "dst": 3,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54985,
+          "visits": 102751,
+          "opcode": "0x67",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 32
+        },
+        {
+          "B": 54986,
+          "visits": 102751,
+          "opcode": "0x4f",
+          "dst": 2,
+          "src": 3,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54987,
+          "visits": 102751,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 2,
+          "offset": -408,
+          "immediate": 0
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe156/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-6tx727yr/generated/trusted_x86.bpf.c",
+      "line": 5809,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R12);",
+      "visits": 1541265,
+      "top_B": [
+        {
+          "B": 54935,
+          "visits": 102751,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -24,
+          "immediate": 0
+        },
+        {
+          "B": 54936,
+          "visits": 102751,
+          "opcode": "0x74",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 8
+        },
+        {
+          "B": 54937,
+          "visits": 102751,
+          "opcode": "0x54",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 15
+        },
+        {
+          "B": 54938,
+          "visits": 102751,
+          "opcode": "0x56",
+          "dst": 1,
+          "src": 0,
+          "offset": 10,
+          "immediate": 9
+        },
+        {
+          "B": 54939,
+          "visits": 102751,
+          "opcode": "0xb4",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54940,
+          "visits": 102751,
+          "opcode": "0xb7",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54941,
+          "visits": 102751,
+          "opcode": "0x77",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 32
+        },
+        {
+          "B": 54942,
+          "visits": 102751,
+          "opcode": "0x67",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 32
+        },
+        {
+          "B": 54943,
+          "visits": 102751,
+          "opcode": "0xbc",
+          "dst": 3,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54944,
+          "visits": 102751,
+          "opcode": "0x4f",
+          "dst": 2,
+          "src": 3,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54945,
+          "visits": 102751,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 2,
+          "offset": -16,
+          "immediate": 0
+        },
+        {
+          "B": 54946,
+          "visits": 102751,
+          "opcode": "0x79",
+          "dst": 4,
+          "src": 10,
+          "offset": -104,
+          "immediate": 0
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe156/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-6tx727yr/generated/trusted_x86.bpf.c",
+      "line": 5823,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBX);",
+      "visits": 1233016,
+      "top_B": [
+        {
+          "B": 54647,
+          "visits": 102752,
+          "opcode": "0x54",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 240
+        },
+        {
+          "B": 54648,
+          "visits": 102752,
+          "opcode": "0x74",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 4
+        },
+        {
+          "B": 54649,
+          "visits": 102752,
+          "opcode": "0x61",
+          "dst": 5,
+          "src": 10,
+          "offset": -296,
+          "immediate": 0
+        },
+        {
+          "B": 54650,
+          "visits": 102752,
+          "opcode": "0x56",
+          "dst": 1,
+          "src": 0,
+          "offset": 267,
+          "immediate": 9
+        },
+        {
+          "B": 54921,
+          "visits": 102751,
+          "opcode": "0x63",
+          "dst": 10,
+          "src": 3,
+          "offset": -368,
+          "immediate": 0
+        },
+        {
+          "B": 54922,
+          "visits": 102751,
+          "opcode": "0xbc",
+          "dst": 3,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54923,
+          "visits": 102751,
+          "opcode": "0x4",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": -1
+        },
+        {
+          "B": 54924,
+          "visits": 102751,
+          "opcode": "0x26",
+          "dst": 3,
+          "src": 0,
+          "offset": 3,
+          "immediate": 7
+        },
+        {
+          "B": 54925,
+          "visits": 102751,
+          "opcode": "0xb4",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54926,
+          "visits": 102751,
+          "opcode": "0x79",
+          "dst": 0,
+          "src": 10,
+          "offset": -96,
+          "immediate": 0
+        },
+        {
+          "B": 54927,
+          "visits": 102751,
+          "opcode": "0x63",
+          "dst": 10,
+          "src": 1,
+          "offset": -368,
+          "immediate": 0
+        },
+        {
+          "B": 54928,
+          "visits": 102751,
+          "opcode": "0x16",
+          "dst": 2,
+          "src": 0,
+          "offset": 6,
+          "immediate": 0
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe156/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-6tx727yr/generated/trusted_x86.bpf.c",
+      "line": 5815,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R15);",
+      "visits": 1113680,
+      "top_B": [
+        {
+          "B": 55049,
+          "visits": 69605,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -24,
+          "immediate": 0
+        },
+        {
+          "B": 55050,
+          "visits": 69605,
+          "opcode": "0x74",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 20
+        },
+        {
+          "B": 55051,
+          "visits": 69605,
+          "opcode": "0x54",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 15
+        },
+        {
+          "B": 55052,
+          "visits": 69605,
+          "opcode": "0x56",
+          "dst": 1,
+          "src": 0,
+          "offset": 5,
+          "immediate": 9
+        },
+        {
+          "B": 55058,
+          "visits": 69605,
+          "opcode": "0xb4",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 1
+        },
+        {
+          "B": 55059,
+          "visits": 69605,
+          "opcode": "0xb7",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 55060,
+          "visits": 69605,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 3,
+          "offset": -312,
+          "immediate": 0
+        },
+        {
+          "B": 55061,
+          "visits": 69605,
+          "opcode": "0xb4",
+          "dst": 0,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 55062,
+          "visits": 69605,
+          "opcode": "0xbc",
+          "dst": 3,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 55063,
+          "visits": 69605,
+          "opcode": "0x4",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": -1
+        },
+        {
+          "B": 55064,
+          "visits": 69605,
+          "opcode": "0x26",
+          "dst": 3,
+          "src": 0,
+          "offset": 4,
+          "immediate": 7
+        },
+        {
+          "B": 55065,
+          "visits": 69605,
+          "opcode": "0xb4",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe156/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-6tx727yr/generated/trusted_x86.bpf.c",
+      "line": 5813,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_R14);",
+      "visits": 974470,
+      "top_B": [
+        {
+          "B": 55025,
+          "visits": 69605,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -24,
+          "immediate": 0
+        },
+        {
+          "B": 55026,
+          "visits": 69605,
+          "opcode": "0x74",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 16
+        },
+        {
+          "B": 55027,
+          "visits": 69605,
+          "opcode": "0x54",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 15
+        },
+        {
+          "B": 55028,
+          "visits": 69605,
+          "opcode": "0x56",
+          "dst": 1,
+          "src": 0,
+          "offset": 4,
+          "immediate": 9
+        },
+        {
+          "B": 55033,
+          "visits": 69605,
+          "opcode": "0xb4",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 1
+        },
+        {
+          "B": 55034,
+          "visits": 69605,
+          "opcode": "0xb7",
+          "dst": 8,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 55035,
+          "visits": 69605,
+          "opcode": "0xb4",
+          "dst": 9,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 55036,
+          "visits": 69605,
+          "opcode": "0xbc",
+          "dst": 3,
+          "src": 1,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 55037,
+          "visits": 69605,
+          "opcode": "0x4",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": -1
+        },
+        {
+          "B": 55038,
+          "visits": 69605,
+          "opcode": "0x26",
+          "dst": 3,
+          "src": 0,
+          "offset": 3,
+          "immediate": 7
+        },
+        {
+          "B": 55039,
+          "visits": 69605,
+          "opcode": "0xb4",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 55040,
+          "visits": 69605,
+          "opcode": "0x79",
+          "dst": 8,
+          "src": 10,
+          "offset": -120,
+          "immediate": 0
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe156/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-6tx727yr/generated/trusted_x86.bpf.c",
+      "line": 5819,
+      "text": "\tX86_SIM_L_EXEC_POP_DEFER_STACK(X86_RBP);",
+      "visits": 821615,
+      "top_B": [
+        {
+          "B": 55077,
+          "visits": 69605,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -24,
+          "immediate": 0
+        },
+        {
+          "B": 55078,
+          "visits": 69605,
+          "opcode": "0x74",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 24
+        },
+        {
+          "B": 55079,
+          "visits": 69605,
+          "opcode": "0x54",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 15
+        },
+        {
+          "B": 55080,
+          "visits": 69605,
+          "opcode": "0x56",
+          "dst": 1,
+          "src": 0,
+          "offset": 6,
+          "immediate": 9
+        },
+        {
+          "B": 55081,
+          "visits": 69605,
+          "opcode": "0xb4",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 55082,
+          "visits": 69605,
+          "opcode": "0x63",
+          "dst": 10,
+          "src": 1,
+          "offset": -384,
+          "immediate": 0
+        },
+        {
+          "B": 55083,
+          "visits": 69605,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -136,
+          "immediate": 0
+        },
+        {
+          "B": 55084,
+          "visits": 69605,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 1,
+          "offset": -336,
+          "immediate": 0
+        },
+        {
+          "B": 55085,
+          "visits": 69605,
+          "opcode": "0xb4",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 55086,
+          "visits": 69605,
+          "opcode": "0x5",
+          "dst": 0,
+          "src": 0,
+          "offset": 12,
+          "immediate": 0
+        },
+        {
+          "B": 55099,
+          "visits": 69605,
+          "opcode": "0x16",
+          "dst": 2,
+          "src": 0,
+          "offset": 7,
+          "immediate": 0
+        },
+        {
+          "B": 55107,
+          "visits": 13990,
+          "opcode": "0x63",
+          "dst": 10,
+          "src": 9,
+          "offset": -328,
+          "immediate": 0
+        }
+      ]
+    },
+    {
+      "file": "/var/tmp/kprog-tmp/xframe156/generation/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-8886a4561f89646f4f8b18581e8662e43ea13758a236fe624da0d7ca168bb376-6tx727yr/generated/trusted_x86.bpf.c",
+      "line": 5732,
+      "text": "\tif (X86_SIM_L_STACK_SP() == -184LL) {",
+      "visits": 629831,
+      "top_B": [
+        {
+          "B": 54406,
+          "visits": 33149,
+          "opcode": "0x79",
+          "dst": 1,
+          "src": 10,
+          "offset": -440,
+          "immediate": 0
+        },
+        {
+          "B": 54407,
+          "visits": 33149,
+          "opcode": "0x55",
+          "dst": 1,
+          "src": 0,
+          "offset": 33,
+          "immediate": -184
+        },
+        {
+          "B": 54408,
+          "visits": 33149,
+          "opcode": "0xb7",
+          "dst": 1,
+          "src": 0,
+          "offset": 0,
+          "immediate": -184
+        },
+        {
+          "B": 54409,
+          "visits": 33149,
+          "opcode": "0x7b",
+          "dst": 10,
+          "src": 1,
+          "offset": -408,
+          "immediate": 0
+        },
+        {
+          "B": 54410,
+          "visits": 33149,
+          "opcode": "0x18",
+          "dst": 6,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54412,
+          "visits": 33149,
+          "opcode": "0x18",
+          "dst": 0,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54414,
+          "visits": 33149,
+          "opcode": "0x7",
+          "dst": 0,
+          "src": 0,
+          "offset": 0,
+          "immediate": 56
+        },
+        {
+          "B": 54415,
+          "visits": 33149,
+          "opcode": "0x18",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54417,
+          "visits": 33149,
+          "opcode": "0x7",
+          "dst": 2,
+          "src": 0,
+          "offset": 0,
+          "immediate": 48
+        },
+        {
+          "B": 54418,
+          "visits": 33149,
+          "opcode": "0x18",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        },
+        {
+          "B": 54420,
+          "visits": 33149,
+          "opcode": "0x7",
+          "dst": 3,
+          "src": 0,
+          "offset": 0,
+          "immediate": 40
+        },
+        {
+          "B": 54421,
+          "visits": 33149,
+          "opcode": "0x18",
+          "dst": 4,
+          "src": 0,
+          "offset": 0,
+          "immediate": 0
+        }
+      ]
+    }
+  ],
+  "full_evidence": "/workspaces/kprog-raw/xframe157/instruction-evidence.json"
+}
