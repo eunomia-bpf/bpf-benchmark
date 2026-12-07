@@ -13,3 +13,7 @@ Exact next step: restore saved dependencies; implement native-equivalent inducti
 Blocker for interval narrowing: the native substring argument has no proven upper bound smaller than 0xffffffff. Existing full-width scalar transport preserves that interval. The measured endpoint is instruction evidence, not a new accepted candidate.
 
 Worktree saved/dropped: /workspaces/kprog-raw/worktrees-saved/kprog-atetframe311-20261207T105533Z. No background jobs. Receipt kprog/results/verify-tasks/atetframe311/README.md; raw evidence /workspaces/kprog-raw/atetframe311/.
+
+Upstream provenance: process_call_heap lookup P0x30 -> X20; address offset mask P0x148; header u32 at X20+masked_offset+0x94. The address mask supplies no numeric bound on that header.
+
+Receipt commit: 046cc328b4444a9321fd9135834600197bc6aeb9 Record native substring-length interval and full-width scalar transport (7 receipt/evidence files, 313 inserted lines; zero production lines).

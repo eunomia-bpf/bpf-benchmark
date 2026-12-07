@@ -76,7 +76,9 @@ for read, store in [(31847, 31850), (60924, 60927)]:
     assert ins[read] == 'r4 = *(u32 *)(r9 - 0x4)'
     assert ins[store] == '*(u64 *)(r10 - 0x158) = r4'
 
-native_pcs = [0xbbc, 0xbc0, 0xc24, 0xc2c, 0xc30, 0xc34, 0xc50, 0xc54,
+native_pcs = [0x24, 0x2c, 0x30, 0x34, 0x3c, 0x140, 0x144, 0x148,
+              0x14c, 0x150, 0x1e8, 0x1ec, 0x300, 0x304,
+              0xbbc, 0xbc0, 0xc24, 0xc2c, 0xc30, 0xc34, 0xc50, 0xc54,
               0xc58, 0x152c, 0x1534, 0x175c, 0x1760, 0x1764, 0x176c,
               0x1ad4, 0x1ad8, 0x1adc, 0x1b0c, 0x1b10, 0x1b14, 0x1b18,
               0x1b1c, 0x1b20, 0x1b24, 0x1b28, 0x1b2c, 0x1b30, 0x1b34,
@@ -98,6 +100,17 @@ evidence = {
     'reaching_stack_reads': sorted(loads),
     'backward_CFG_instructions': len(seen),
     'entry_length_interval': [0, 0xffffffff],
+    'header_provenance': {
+        'map': 'process_call_heap',
+        'map_relocation_P': ['0x24', '0x2c'],
+        'base': 'X20 = nonnull map lookup result at P0x30..P0x3c',
+        'index': 'map-derived offset masked with 0x7ff at P0x148',
+        'argument_X1': 'X20 + masked_offset + 0x90 at P0x14c..P0x150',
+        'argument_W2': '8 at P0x300',
+        'header_address': 'X20 + masked_offset + 0x94',
+        'guard_scope':
+            'The mask bounds the address offset, not the u32 contents read at P0xbc0.',
+    },
     'nonzero_substring_length_interval': [1, 0xffffffff],
     'interval_loss_instruction': None,
     'interval_conclusion':

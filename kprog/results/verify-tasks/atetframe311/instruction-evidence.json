@@ -7,6 +7,20 @@
   "native_proof_sha256": "e32c7e96a80c4e19eaa0d91d4e869a70cfec2d629060b6e36ca767c2ec274734",
   "native_proof_matches_restored_candidate": true,
   "native_instructions": {
+    "0x24": "adrp\tx0, 0x0 <generic_retkprobe_filter_arg>",
+    "0x2c": "ldr\tx0, [x0]",
+    "0x30": "bl\t0x30 <generic_retkprobe_filter_arg+0x30>",
+    "0x34": "cbz\tx0, 0x360 <generic_retkprobe_filter_arg+0x360>",
+    "0x3c": "mov\tx20, x0",
+    "0x140": "add\tx8, x20, x8, lsl #3",
+    "0x144": "ldr\tx8, [x8, #0x5e78]",
+    "0x148": "and\tx8, x8, #0x7ff",
+    "0x14c": "add\tx8, x20, x8",
+    "0x150": "add\tx1, x8, #0x90",
+    "0x1e8": "cmp\tw8, #0x2",
+    "0x1ec": "b.eq\t0x300 <generic_retkprobe_filter_arg+0x300>",
+    "0x300": "mov\tw2, #0x8                // =8",
+    "0x304": "bl\t0xbb0 <filter_char_buf>",
     "0xbbc": "add\tx9, x1, w2, sxtw",
     "0xbc0": "ldur\tw2, [x9, #-0x4]",
     "0xc24": "cmp\tw8, #0x22",
@@ -85,6 +99,19 @@
     0,
     4294967295
   ],
+  "header_provenance": {
+    "map": "process_call_heap",
+    "map_relocation_P": [
+      "0x24",
+      "0x2c"
+    ],
+    "base": "X20 = nonnull map lookup result at P0x30..P0x3c",
+    "index": "map-derived offset masked with 0x7ff at P0x148",
+    "argument_X1": "X20 + masked_offset + 0x90 at P0x14c..P0x150",
+    "argument_W2": "8 at P0x300",
+    "header_address": "X20 + masked_offset + 0x94",
+    "guard_scope": "The mask bounds the address offset, not the u32 contents read at P0xbc0."
+  },
   "nonzero_substring_length_interval": [
     1,
     4294967295
