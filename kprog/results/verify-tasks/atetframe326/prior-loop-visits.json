@@ -1,0 +1,69 @@
+{
+  "instructions": 119987,
+  "top": [
+    {
+      "B": 63553,
+      "P": "0x1b44",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X13, ARM64_X9, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "visits": 3252
+    },
+    {
+      "B": 63554,
+      "P": "0x1b44",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X13, ARM64_X9, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "visits": 3252
+    },
+    {
+      "B": 63555,
+      "P": "0x1b44",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X13, ARM64_X9, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "visits": 3252
+    },
+    {
+      "B": 63556,
+      "P": "0x1b44",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X13, ARM64_X9, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "visits": 3252
+    },
+    {
+      "B": 63557,
+      "P": "0x1b44",
+      "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X13, ARM64_X9, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);",
+      "visits": 3252
+    },
+    {
+      "B": 63520,
+      "P": "0x1b30",
+      "text": "for (__u32 __a64_compare_iter = 0; __a64_compare_iter < __a64_compare_limit; ++__a64_compare_iter) {",
+      "visits": 3252
+    }
+  ],
+  "backward_transitions": [
+    {
+      "source": {
+        "B": 63557,
+        "P": "0x1b44",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X13, ARM64_X9, ARM64_X11, ARM64_REG_NONE, ARM64_WIDTH_8, ARM64_AUX_MEM(ARM64_X11, ARM64_MOD_NONE, 0, 0), 0ULL);"
+      },
+      "target": {
+        "B": 63520,
+        "P": "0x1b30",
+        "text": "for (__u32 __a64_compare_iter = 0; __a64_compare_iter < __a64_compare_limit; ++__a64_compare_iter) {"
+      },
+      "count": 3252
+    },
+    {
+      "source": {
+        "B": 63520,
+        "P": "0x1b30",
+        "text": "for (__u32 __a64_compare_iter = 0; __a64_compare_iter < __a64_compare_limit; ++__a64_compare_iter) {"
+      },
+      "target": {
+        "B": 63508,
+        "P": "0x1b24",
+        "text": "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_IMM, ARM64_X9, ARM64_X9, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), "
+      },
+      "count": 33
+    }
+  ]
+}
