@@ -1,0 +1,91 @@
+{
+  "candidate_commit": "48db5d7fa7e13355bd01a4bbaadf5f0d121c33e9",
+  "earlier": [
+    {
+      "commit": "ee04bcff35",
+      "processed": 7462611,
+      "first_refusal_B": 12339,
+      "P": "0xce4",
+      "frame_bytes": 488
+    },
+    {
+      "commit": "a1e1e6c7a2",
+      "processed": 11508992,
+      "first_refusal_B": 12528,
+      "P": "0xce4",
+      "frame_bytes": 496
+    }
+  ],
+  "candidate": {
+    "processed": 7241861,
+    "first_refusal_B": 16896,
+    "P": "0xce4",
+    "frame_bytes": 496,
+    "verdict": "refused",
+    "log": "/workspaces/kprog-raw/xtetlimit155/candidate2-load-post-1O5BCt/x86_kvm_corpus_20261201_164031_677736-post-1O5BCt.log.gz"
+  },
+  "representatives": [
+    {
+      "request": "post-13aOPX",
+      "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "verdict": "refused",
+      "action": "read-only-retained-lookup"
+    },
+    {
+      "request": "post-1O5BCt",
+      "bsame": "different: rel .relkprobe/trusted sec kprobe/trusted",
+      "verdict": "refused",
+      "action": "predecessor-first-load"
+    }
+  ],
+  "external_count_reload": {
+    "B": 2282,
+    "debug_P": "0x61f",
+    "consuming_P": "0x624",
+    "map": "process_call_heap",
+    "offset": 25616,
+    "interval": "uint32 [0,0xffffffff]",
+    "source_initialization_P": "0x45b",
+    "initialization_B": 970,
+    "initialization_value": 4096
+  },
+  "cache": {
+    "store_P": "0x62b",
+    "store_B": 2290,
+    "saved_frame_offset": -152,
+    "flag_P": "0x62f",
+    "flag_B": 2336,
+    "flag_stack_map_offset": 124,
+    "reload_P": "0xb3d",
+    "reload_B": 11250,
+    "reload_interval": "uint32 [0,0xffffffff]",
+    "tag": "U32 (12)",
+    "conclusion": "The saved count survives the disjoint flag write; its input interval is already the full uint32 interval."
+  },
+  "counts": {
+    "tetragon_before": {
+      "accepted": 0,
+      "total": 14
+    },
+    "tetragon_after": {
+      "accepted": 0,
+      "total": 14
+    },
+    "representatives_before": {
+      "accepted": 0,
+      "total": 2
+    },
+    "representatives_after": {
+      "accepted": 0,
+      "total": 2
+    }
+  },
+  "this_session": {
+    "generations": 0,
+    "claims": 0,
+    "loads": 0,
+    "production_changes": 0,
+    "background_jobs": []
+  },
+  "saved_worktree": "/workspaces/kprog-raw/worktrees-saved/kprog-xtetlimit155-20261207T050355Z"
+}
