@@ -1,0 +1,284 @@
+{
+  "request": "post-LSEu4v",
+  "baseline_source": "66f6bfbcb9b9c0e2952abde7be6fd03b232280ed",
+  "candidate_source": "e006bfb48db4c63c38a8ff28618195e61d31791e",
+  "proof_sha256": "0a8225bf6661b6e1f878d33dd79c30ba20fa35da83b0b160c8192163d67ef95c",
+  "native_instructions": 9012,
+  "missing_effects": 0,
+  "subfunctions": 0,
+  "indirect_branches": 0,
+  "joins": 953,
+  "joins_with_dead_values": 926,
+  "cleared_register_values": 3020,
+  "sites": [
+    {
+      "P": "0x349a",
+      "retained_B": 194865,
+      "instruction": "mov    r13,QWORD PTR [rsp+0x8]",
+      "retained_visits": 16245,
+      "explicit_arrivals": 62,
+      "distinct_samples": 19,
+      "varying_machine_fields": [
+        "R2",
+        "R3",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "fp-56",
+        "fp-224",
+        "fp-232",
+        "fp-256",
+        "fp-264",
+        "fp-288",
+        "fp-304",
+        "fp-312",
+        "fp-320",
+        "fp-368",
+        "fp-376",
+        "fp-392",
+        "fp-416",
+        "fp-424",
+        "fp-448",
+        "fp-464",
+        "fp-472",
+        "fp-480",
+        "fp-488"
+      ],
+      "dead_GPRs": [
+        "X86_RAX",
+        "X86_RDX",
+        "X86_R12",
+        "X86_R13",
+        "X86_R14"
+      ],
+      "overwrite_witnesses": [
+        {
+          "register": "X86_RAX",
+          "visited_instructions": 13,
+          "first_overwrites": [
+            {
+              "P": "0x1b50",
+              "instruction": "mov    rax,QWORD PTR [r12]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x1b75",
+              "instruction": "xor    eax,eax",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x350e",
+              "instruction": "mov    eax,r14d",
+              "written_bits": "0xffffffffffffffff"
+            }
+          ]
+        },
+        {
+          "register": "X86_RDX",
+          "visited_instructions": 79,
+          "first_overwrites": [
+            {
+              "P": "0x1b61",
+              "instruction": "mov    edx,0x1000",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x1b8a",
+              "instruction": "movzx  edx,BYTE PTR [rax+rcx*1]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x35b5",
+              "instruction": "lea    rdx,[rax+0x68]",
+              "written_bits": "0xffffffffffffffff"
+            }
+          ]
+        },
+        {
+          "register": "X86_R12",
+          "visited_instructions": 4,
+          "first_overwrites": [
+            {
+              "P": "0x1b37",
+              "instruction": "mov    r12,rsi",
+              "written_bits": "0xffffffffffffffff"
+            }
+          ]
+        },
+        {
+          "register": "X86_R13",
+          "visited_instructions": 1,
+          "first_overwrites": [
+            {
+              "P": "0x349a",
+              "instruction": "mov    r13,QWORD PTR [rsp+0x8]",
+              "written_bits": "0xffffffffffffffff"
+            }
+          ]
+        },
+        {
+          "register": "X86_R14",
+          "visited_instructions": 2,
+          "first_overwrites": [
+            {
+              "P": "0x349f",
+              "instruction": "mov    r14,QWORD PTR [rsp+0x10]",
+              "written_bits": "0xffffffffffffffff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "P": "0x3920",
+      "retained_B": 256423,
+      "instruction": "mov    rax,QWORD PTR [rsp+0x48]",
+      "retained_visits": 11047,
+      "explicit_arrivals": 352,
+      "distinct_samples": 32,
+      "varying_machine_fields": [
+        "R0",
+        "R1",
+        "R2",
+        "R6",
+        "R7",
+        "R8",
+        "fp-32",
+        "fp-40",
+        "fp-56",
+        "fp-112",
+        "fp-224",
+        "fp-264",
+        "fp-272",
+        "fp-280",
+        "fp-288",
+        "fp-304",
+        "fp-312",
+        "fp-320",
+        "fp-400",
+        "fp-416",
+        "fp-424",
+        "fp-440",
+        "fp-448",
+        "fp-464",
+        "fp-472",
+        "fp-480",
+        "fp-488"
+      ],
+      "dead_GPRs": [
+        "X86_RAX",
+        "X86_RBX"
+      ],
+      "overwrite_witnesses": [
+        {
+          "register": "X86_RAX",
+          "visited_instructions": 1,
+          "first_overwrites": [
+            {
+              "P": "0x3920",
+              "instruction": "mov    rax,QWORD PTR [rsp+0x48]",
+              "written_bits": "0xffffffffffffffff"
+            }
+          ]
+        },
+        {
+          "register": "X86_RBX",
+          "visited_instructions": 86,
+          "first_overwrites": [
+            {
+              "P": "0x3957",
+              "instruction": "movzx  ebx,WORD PTR [r15]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x39f7",
+              "instruction": "mov    rbx,QWORD PTR [rsp+0x28]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x3a68",
+              "instruction": "movzx  ebx,WORD PTR [r15]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x3ae0",
+              "instruction": "movzx  ebx,WORD PTR [r15]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x3b4e",
+              "instruction": "movzx  ebx,WORD PTR [r15]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x3bb8",
+              "instruction": "mov    rbx,QWORD PTR [rsp+0x28]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x3c1f",
+              "instruction": "movzx  ebx,WORD PTR [r15]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x3c79",
+              "instruction": "movzx  ebx,WORD PTR [r15]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x3cd3",
+              "instruction": "movzx  ebx,WORD PTR [r15]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x3d2d",
+              "instruction": "mov    rbx,QWORD PTR [rsp+0x28]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x3d5c",
+              "instruction": "movzx  ebx,WORD PTR [r15]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x3db6",
+              "instruction": "movzx  ebx,WORD PTR [r15]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x3e10",
+              "instruction": "movzx  ebx,WORD PTR [r15]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x3e66",
+              "instruction": "movzx  ebx,WORD PTR [r15]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x7dad",
+              "instruction": "movzx  ebx,WORD PTR [r15]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x7e11",
+              "instruction": "mov    rbx,QWORD PTR [rbp+0x7dd0]",
+              "written_bits": "0xffffffffffffffff"
+            },
+            {
+              "P": "0x83aa",
+              "instruction": "pop    rbx",
+              "written_bits": "0xffffffffffffffff"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Incoming samples distinguish machine registers and saved cells; they do not identify a unique source register for each machine field.",
+    "The source witnesses prove dead native values, not a reduction of checker states. The changed B requires its own indexed verdict.",
+    "Calls, returns and unknown CFG edges observe all GPRs; bit masks preserve partial-register uses."
+  ]
+}

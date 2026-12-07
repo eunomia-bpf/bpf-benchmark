@@ -1,0 +1,7 @@
+Discard native-dead x86 register values at lowering joins
+
+Incoming states at B194865/P0x349a and B256423/P0x3920 vary in saved simulator values. Image-bound bit liveness proves RAX, RDX, R12, R13, R14 dead at P0x349a and RAX, RBX dead at P0x3920. Canonicalize wholly dead GPR payloads and tags at native joins. Partial writes retain all unmodified bits; calls, returns and external edges observe every register. Indirect flow and missing effects retain the original lowering.
+
+Design kprog/docs/design.md: a faithful ISA interpreter specialized to P becomes B for ordinary abstract interpretation. Only unobserved architectural values change; native memory operations and live values retain their meaning.
+
+Validation: seven focused liveness tests and eleven retained fixed-stack and ordered-copy tests pass.
