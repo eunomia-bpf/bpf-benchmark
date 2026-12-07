@@ -1,0 +1,177 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "c03109b5e370e12afc7da5b7f94e0ab02dfb7d3b",
+  "first_refusal": {
+    "B": 32906,
+    "processed": 63397,
+    "frame": 472,
+    "rounded_chain": 480,
+    "source": {
+      "B": 32906,
+      "file": "/var/tmp/kprog-worktrees/kprog-xframe183/kprog/x86/../formal/generated/x86_mem_access.h",
+      "text": "        asm volatile(\"%0 = *(u8 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+      "line": 32
+    },
+    "P": "0x166e",
+    "P_mapping": "Native MOVZX EAX, BYTE PTR [RAX+RCX*1], immediately after MOV ECX, ECX at P0x166c; generated source restores __x86_copy_tail_13eb before that MOV."
+  },
+  "instructions": [
+    {
+      "B": 32901,
+      "opcode": [
+        188,
+        17,
+        0,
+        0
+      ],
+      "source": {
+        "B": 32901,
+        "file": "/var/tmp/kprog-tmp/xframe183/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-939070b8291c5a4ac09118752066c002b0a85c3d7aa0ae7797359db4ec3fd188-u538smoz/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT(X86_RCX, __x86_copy_tail_13eb, X86_WIDTH_32, 0);",
+        "line": 7363
+      }
+    },
+    {
+      "B": 32902,
+      "opcode": [
+        188,
+        17,
+        0,
+        0
+      ],
+      "source": {
+        "B": 32902,
+        "file": "/var/tmp/kprog-tmp/xframe183/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-939070b8291c5a4ac09118752066c002b0a85c3d7aa0ae7797359db4ec3fd188-u538smoz/generated/trusted_x86.bpf.c",
+        "text": "\tX86_SIM_RUN_OP(X86_OP_MOV_REG, X86_RCX, X86_RCX, X86_WIDTH_32, 0, 0);",
+        "line": 7363
+      }
+    },
+    {
+      "B": 32903,
+      "opcode": [
+        191,
+        18,
+        0,
+        0
+      ],
+      "source": {
+        "B": 32903,
+        "file": "/var/tmp/kprog-tmp/xframe183/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-939070b8291c5a4ac09118752066c002b0a85c3d7aa0ae7797359db4ec3fd188-u538smoz/generated/trusted_x86.bpf.c",
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RCX, 0, X86_WIDTH_8), 0ULL);",
+        "line": 7367
+      }
+    },
+    {
+      "B": 32904,
+      "opcode": [
+        121,
+        163,
+        -288,
+        0
+      ],
+      "source": {
+        "B": 32903,
+        "file": "/var/tmp/kprog-tmp/xframe183/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-939070b8291c5a4ac09118752066c002b0a85c3d7aa0ae7797359db4ec3fd188-u538smoz/generated/trusted_x86.bpf.c",
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RCX, 0, X86_WIDTH_8), 0ULL);",
+        "line": 7367
+      }
+    },
+    {
+      "B": 32905,
+      "opcode": [
+        15,
+        50,
+        0,
+        0
+      ],
+      "source": {
+        "B": 32903,
+        "file": "/var/tmp/kprog-tmp/xframe183/selected/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/cache/.build-939070b8291c5a4ac09118752066c002b0a85c3d7aa0ae7797359db4ec3fd188-u538smoz/generated/trusted_x86.bpf.c",
+        "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RAX, X86_WIDTH_32, X86_MEM_AUX_FULL(X86_RCX, 0, X86_WIDTH_8), 0ULL);",
+        "line": 7367
+      }
+    },
+    {
+      "B": 32906,
+      "opcode": [
+        113,
+        34,
+        0,
+        0
+      ],
+      "source": {
+        "B": 32906,
+        "file": "/var/tmp/kprog-worktrees/kprog-xframe183/kprog/x86/../formal/generated/x86_mem_access.h",
+        "text": "        asm volatile(\"%0 = *(u8 *)(%1 + 0)\" : \"=r\"(value) : \"r\"(address) : \"memory\");",
+        "line": 32
+      }
+    }
+  ],
+  "measured_cause": {
+    "base_map": "heap_ro_zero",
+    "map_value_bytes": 16384,
+    "checker_offset_interval": [
+      0,
+      4294967294
+    ],
+    "read_width": 1,
+    "source_offset_value": "__x86_copy_tail_13eb",
+    "native_entry": "0x13eb",
+    "semantic_bound_status": "Native AND at P0x13cb establishes 0..4095, dominates P0x13eb, and the count is unchanged. Private map reload at B32311 loses the bound.",
+    "native_count_mask": {
+      "P": "0x13cb",
+      "mask": 4095
+    },
+    "last_bounded_store": {
+      "B": 32153,
+      "width": 4,
+      "map_offset": 136,
+      "interval": [
+        8,
+        4095
+      ]
+    },
+    "first_unbounded_reload": {
+      "B": 32311,
+      "width": 4,
+      "map_offset": 136,
+      "interval": [
+        0,
+        4294967295
+      ]
+    },
+    "copy_tail_combine": {
+      "B": [
+        32520,
+        32521,
+        32522,
+        32523,
+        32524
+      ],
+      "interval": [
+        0,
+        4294967294
+      ]
+    }
+  },
+  "prior_refusals": [
+    {
+      "commit": "40253dc30837ee200dee43b745f01025e3b784ac",
+      "B": 336894,
+      "P": "0x3e7",
+      "processed": 416,
+      "frame": 440
+    },
+    {
+      "B": 61083,
+      "P": "0x2d8",
+      "processed": 74539
+    },
+    {
+      "commit": "4fac9fcf36103c67eb974ce9b5b3802fafacb574",
+      "B": 1,
+      "processed": 2,
+      "frame": 840
+    }
+  ]
+}
