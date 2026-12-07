@@ -385,3 +385,4 @@ kprog/scalar_payload_layout.py	2026-12-08	/workspaces/kprog-raw/amapidx1g/verdic
 kprog/verifier_shaping.py	2026-12-08	/workspaces/kprog-raw/amapidx1g/verdicts-20261207T144152Z/: accepted post-7Qnv2s (384 B, 3639800 insns) and improved controls post-5FEYzJ (200 B, 49638 insns), post-L40QZp (272 B, 272562 insns), and x86 post-mUHv5U (retained-index)	amapidx1
 kprog/verifier_shaping.py	2026-12-08	acilfix1: support non-preloaded b.hi and flipped cmp wThreshold,wHeadlen in Arm64RangeProvenance.entry_skb_headlen_branch (+2 arm64 Cilium, 100% arm64 Cilium)	acilfix1
 kprog/verifier_shaping.py	2026-12-08	ankfix1: route ARM64_SIM_TAG_STACK bounded scalar copy (limit<=4095) through ARM64_SIM_L_STACK_PTR_INTO + arm64_sim_bpf_copy_scalar8 (+1 arm64 Tracee post-HV0meE)	ankfix1
+kprog/verifier_shaping.py	2026-12-08	agotolfix1: add __builtin_unreachable() after arm64 BPF asm goto("gotol") to prevent dead fallthrough blocks (+2 arm64 Tracee post-LZV15h, post-r9Lp3W)	agotolfix1
