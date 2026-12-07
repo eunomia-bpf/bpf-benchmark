@@ -1,0 +1,8 @@
+Production candidate (not landed): 61def45fbb Specialize external word reads to their source storage types.
+Restored source commits: a662a8aaf0, 9b31fb37a2, 2711217017, 56fb84cedc, f2e3f65ab4, 4d486a6784, 95369af5f2.
+Predecessor result: refused at B25427/P0x1d68 after 16,777,217 processed, frame 496 B; previous retained B16896/P0xce4 after 7,241,861 remains recorded. Second representative uses the same indexed refusal, with no new load.
+Source proof at P0x1d68 establishes scalar/map tags (bitset 65). Candidate keeps native recovered scalar reads and physical map reads while removing unused stack/context dispatch at 102 proven MOV32 sites. Fifteen focused tests pass.
+Retained Tetragon 0/14 -> 0/14; representatives 0/2 -> 0/2. Candidate verdicts pending; other applications outside scope.
+Pipeline PID 1217269; generator subshell PID 1217270. Expected finish about 2026-12-07T06:08Z. Outputs /workspaces/kprog-raw/xtetlimit159/generation.exit, pipeline.exit, candidate2-load-results-post-*.json. Worktree /var/tmp/kprog-worktrees/kprog-xtetlimit159 retained while jobs run; deadline 08:58Z.
+Exact next step: read pipeline outputs, run /workspaces/kprog-raw/xtetlimit159/analyze.py and frames2.py. They summarize/map without loading. If a representative gains, generate other twelve still-refused named requests, compare/claim/load changed B once, and wt.sh land xtetlimit159. Otherwise retain new P/count evidence and wt.sh drop xtetlimit159 before the next measured source-value change. No repeated load for retained B. Remove scratch after analysis.
+Previous worktree xtetlimit158 saved/dropped and scratch removed; raw evidence retained. No external blocker.
