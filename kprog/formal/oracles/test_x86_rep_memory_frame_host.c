@@ -40,12 +40,13 @@ static __attribute__((noinline,noclone)) void simulate(struct observation *out,u
  X86_SIM_L_DECLARE_STATE();X86_SIM_L_DECLARE_STACK();__u8 __x86_sim_abi_kind=0;
  __x86_native_stack_base=(__u64)(long)&native_stack[BYTES];
  for(unsigned r=0;r<16;r++)X86_SIM_L_WRITE_REG_WIDTH(r,cell(r),8);
- __x86_rsp.ptr=(void *)(long)-(__s64)BYTES;X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDX,(void *)&__x86_stack_mem.b[128],X86_SIM_TAG_STACK);
+ /* Stack-tagged cells hold signed offsets from the entry stack base. */
+ __x86_rsp.ptr=(void *)(long)-(__s64)BYTES;X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDX,(void *)(long)(128-(__s64)BYTES),X86_SIM_TAG_STACK);
  unsigned si,di,so,dof;locations(profile,seed,&si,&di,&so,&dof);
  __u8 *images[]={source,destination,(__u8 *)(void *)__x86_stack_mem.b};
  for(unsigned i=0;i<BYTES;i++)for(unsigned n=0;n<3;n++)images[n][i]=byte(i,n,seed);
- X86_SIM_L_WRITE_REG_PTR_TAG(X86_RSI,images[si]+so,si==2?X86_SIM_TAG_STACK:profile==7?X86_SIM_TAG_ABI:X86_SIM_TAG_SCALAR);
- X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI,images[di]+dof,di==2?X86_SIM_TAG_STACK:profile==7?X86_SIM_TAG_ABI:X86_SIM_TAG_SCALAR);
+ X86_SIM_L_WRITE_REG_PTR_TAG(X86_RSI,si==2?(void *)(long)(so-(__s64)BYTES):images[si]+so,si==2?X86_SIM_TAG_STACK:profile==7?X86_SIM_TAG_ABI:X86_SIM_TAG_SCALAR);
+ X86_SIM_L_WRITE_REG_PTR_TAG(X86_RDI,di==2?(void *)(long)(dof-(__s64)BYTES):images[di]+dof,di==2?X86_SIM_TAG_STACK:profile==7?X86_SIM_TAG_ABI:X86_SIM_TAG_SCALAR);
  X86_SIM_L_WRITE_REG_WIDTH(X86_RCX,count,8);__x86_xmm0_lo=0x8877665544332211ULL+seed;__x86_xmm0_hi=~__x86_xmm0_lo;
  __u64 old=flagword(fs);__x86_cf=!!(old&1);__x86_pf=!!(old&4);__x86_af=!!(old&16);__x86_zf=!!(old&64);__x86_sf=!!(old&128);__x86_of=!!(old&2048);
  memset(out,0,sizeof(*out));for(unsigned r=0;r<16;r++){out->before[r]=X86_SIM_L_READ_REG(r);out->raw_before[r]=(__u64)(long)X86_SIM_L_REG_VALUE(r);out->tags_before[r]=X86_SIM_L_REG_TAG(r);}
@@ -68,7 +69,7 @@ int main(void){unsigned long cases=0,overlap=0;const unsigned flags[]={0,1,2,4,8
   if(result.count||result.source!=images[si]+so+count*width||result.destination!=images[di]+dof+count*width||((result.flags^flagword(fs))&0x8d5)||a.flags!=flagword(fs)||a.lo!=0x8877665544332211ULL+seed||a.hi!=~a.lo||memcmp(a.source,native_source,BYTES)||memcmp(a.destination,native_destination,BYTES)||memcmp(a.stack,native_stack,BYTES)){fprintf(stderr,"REP CPU/memory frame width=%u count=%u profile=%u seed=%u flags=%u\n",width,count,profile,seed,fs);return 1;}
   for(unsigned r=0;r<16;r++){
    __u64 delta=r==6||r==7?count*width:0,expected=r==1?0:a.before[r]+delta,raw=r==1?0:a.raw_before[r]+delta;unsigned tag=r==1?X86_SIM_TAG_SCALAR:a.tags_before[r];
-   if(a.after[r]!=expected||a.raw_after[r]!=raw||a.tags_after[r]!=tag){fprintf(stderr,"REP register frame r=%u width=%u count=%u profile=%u\n",r,width,count,profile);return 1;}
+   if(a.after[r]!=expected||a.raw_after[r]!=raw||a.tags_after[r]!=tag){fprintf(stderr,"REP register frame r=%u width=%u count=%u profile=%u seed=%u flags=%u expected=%#llx actual=%#llx raw_expected=%#llx raw_actual=%#llx tag_expected=%u tag_actual=%u\n",r,width,count,profile,seed,fs,(unsigned long long)expected,(unsigned long long)a.after[r],(unsigned long long)raw,(unsigned long long)a.raw_after[r],tag,a.tags_after[r]);return 1;}
   }
   cases++;overlap+=si==di;
  }
