@@ -1,0 +1,153 @@
+{
+  "head": 81298,
+  "latch": 81313,
+  "differing_latch_fields_live_on_backedge": [
+    "R3",
+    "R4"
+  ],
+  "differing_latch_temporaries_overwritten_before_read": [
+    "R2",
+    "R5"
+  ],
+  "loop_read_stack_slots": [
+    -144
+  ],
+  "loop_written_stack_slots": [],
+  "invariant_bound_spill": {
+    "slot": -136,
+    "written_inside_loop": false,
+    "relation": "same scalar id as live R3 in retained states"
+  },
+  "frame_depth_bytes": 472,
+  "next_direct_bound_read_after_exit": 109654,
+  "instruction_sequence": [
+    {
+      "B": 81298,
+      "opcode": 121,
+      "dst": 0,
+      "src": 10,
+      "offset": -144,
+      "immediate": 0
+    },
+    {
+      "B": 81299,
+      "opcode": 183,
+      "dst": 5,
+      "src": 0,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 81300,
+      "opcode": 188,
+      "dst": 2,
+      "src": 4,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 81301,
+      "opcode": 21,
+      "dst": 0,
+      "src": 0,
+      "offset": 3,
+      "immediate": 0
+    },
+    {
+      "B": 81302,
+      "opcode": 121,
+      "dst": 4,
+      "src": 10,
+      "offset": -144,
+      "immediate": 0
+    },
+    {
+      "B": 81303,
+      "opcode": 15,
+      "dst": 4,
+      "src": 2,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 81304,
+      "opcode": 121,
+      "dst": 5,
+      "src": 4,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 81305,
+      "opcode": 191,
+      "dst": 4,
+      "src": 1,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 81306,
+      "opcode": 15,
+      "dst": 4,
+      "src": 2,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 81307,
+      "opcode": 123,
+      "dst": 4,
+      "src": 5,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 81308,
+      "opcode": 188,
+      "dst": 3,
+      "src": 3,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 81309,
+      "opcode": 188,
+      "dst": 5,
+      "src": 2,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 81310,
+      "opcode": 4,
+      "dst": 5,
+      "src": 0,
+      "offset": 0,
+      "immediate": 16
+    },
+    {
+      "B": 81311,
+      "opcode": 188,
+      "dst": 4,
+      "src": 5,
+      "offset": 0,
+      "immediate": 0
+    },
+    {
+      "B": 81312,
+      "opcode": 4,
+      "dst": 4,
+      "src": 0,
+      "offset": 0,
+      "immediate": -8
+    },
+    {
+      "B": 81313,
+      "opcode": 190,
+      "dst": 5,
+      "src": 3,
+      "offset": -16,
+      "immediate": 0
+    }
+  ]
+}
