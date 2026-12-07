@@ -1,0 +1,75 @@
+{
+  "task": "formal269",
+  "recorded_at": "2026-12-07T12:57:20.692237+00:00",
+  "change_commit": "5a7f064d1360a3fc53f920dbfb70527a115d39e4",
+  "production_paths_changed": [],
+  "production_lines_changed": 0,
+  "formal_lines_added": 48,
+  "formal_lines_removed": 2,
+  "new_bytecode_generations": 0,
+  "new_stock_checker_loads": 0,
+  "first_export_regression_commit": "7f0523802e02c62b6c693a72ba369da2e9a4875b",
+  "first_export_regression_construct": "POP invokes X86_SIM_L_STACK_VALUES_POP_READ where its definition is inactive; implicit int cannot be assigned to the saved-value struct.",
+  "reported_parser_failure_introducing_commit": "a2f0a8633888fb209eec8632a8db089373d2118f",
+  "reported_parser_failure_file": "kprog/x86/x86_sim_inline.h",
+  "reported_parser_failure_line": 512,
+  "reported_parser_failure_column": 5488,
+  "definition_file": "kprog/verifier_range_shaping.h",
+  "definition_line": 186,
+  "reported_parser_construct": "GNU statement expression ({ __label__ __x86_sv_pop_raw, __x86_sv_pop_done; ... __x86_sv_result; })",
+  "adaptation": "Preprocess packaged Clight exports, give this POP assignment its standard-C do/while statement form, and assign unique function-scoped labels. Preserve the original statement body and lazy RAW expression.",
+  "historical_export_input": "One generated translation unit per revision, expanded in memory from 80 tracked local header blobs; current retained context source and unchanged external headers. No historical source tree was copied.",
+  "normalized_export": {
+    "stage": "export",
+    "pid": 1555894,
+    "command": [
+      "make",
+      "KProgFormal/Clight/X86ContextSkb.lean"
+    ],
+    "source_commit": "9dc430f47882647dc4ec4559db05f7c14e75c494",
+    "started": "2026-12-07T12:55:20.451324+00:00",
+    "exit_code": 0,
+    "finished": "2026-12-07T12:55:26.888517+00:00"
+  },
+  "normalization_validation": [
+    {
+      "form": "gnu",
+      "build_exit": 0,
+      "build_stderr": "",
+      "output": "37 4 0\n1 0 1\n",
+      "run_exit": 0
+    },
+    {
+      "form": "statement",
+      "build_exit": 0,
+      "build_stderr": "",
+      "output": "37 4 0\n1 0 1\n",
+      "run_exit": 0
+    }
+  ],
+  "check_run": {
+    "stage": "check",
+    "pid": 1556631,
+    "command": [
+      "make",
+      "check"
+    ],
+    "source_commit": "5a7f064d1360a3fc53f920dbfb70527a115d39e4",
+    "started": "2026-12-07T12:56:19.794174+00:00"
+  },
+  "application_sources_compared": 571,
+  "application_source_hash_differences": [],
+  "scoped_witnesses_compared": 6,
+  "scoped_witness_hash_differences": [],
+  "raw_directory": "/workspaces/kprog-raw/formal269",
+  "next_step": "Read /workspaces/kprog-raw/formal269/check-status.json and summarize check-build.log with coordinator/tools/vlog.py. Commit the completed status and compressed log, refresh the inventory, and record either make check success or its first failing file/line and the commit introducing that failure. Continue from that first failure; keep the formal preprocessing adapter and every retained verdict.",
+  "running_jobs": [
+    {
+      "pid": 1556631,
+      "stage": "make check",
+      "expected_finish": "2026-12-07T13:10:00Z to 13:20:00Z (estimate)",
+      "status": "/workspaces/kprog-raw/formal269/check-status.json",
+      "log": "/workspaces/kprog-raw/formal269/check-build.log"
+    }
+  ]
+}

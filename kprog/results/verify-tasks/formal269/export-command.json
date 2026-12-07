@@ -1,0 +1,14 @@
+[
+  "external/clean/clightgen",
+  "-lean",
+  "-normalize",
+  "-fstruct-passing",
+  "-DKPROG_X86_PROGRAM_EXPORT=1",
+  "-include",
+  "c/ProgramSections.h",
+  "-I../../vendor/libbpf/include/uapi",
+  "-I../../vendor/libbpf/src",
+  "-o",
+  "/var/tmp/kprog-tmp/formal269/X86ContextSkb.lean",
+  "build/x86_context_skb.bpf.c"
+]
