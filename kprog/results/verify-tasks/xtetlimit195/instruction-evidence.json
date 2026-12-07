@@ -1,0 +1,43 @@
+{
+  "predecessor_commit": "f9334f66d683b96f4888d1fb7a95dd1ea2ac1083",
+  "candidate_commit": "64ad1cdbcba8b594a545719522e7b7a62e8a9205",
+  "predecessor_verdicts": [
+    {
+      "request": "post-13aOPX",
+      "verdict": "refused",
+      "action": "first-load",
+      "instruction": "B6183",
+      "processed": 1925887,
+      "rounded_call_chain": 480
+    },
+    {
+      "request": "post-1O5BCt",
+      "verdict": "refused",
+      "action": "retained",
+      "indexed_same_bytecode_as": "post-13aOPX"
+    }
+  ],
+  "native_order": [
+    "P0x9d1 count store",
+    "P0x9d8 jb P0xb22",
+    "P0x9e5 ja P0xb22",
+    "later pointer publication"
+  ],
+  "relation_sites": [
+    "P0xb22",
+    "P0x792",
+    "P0xccb"
+  ],
+  "tests": {
+    "cell_domain": 17,
+    "publication_including_guarded": 10,
+    "guarded_native_load_transfer": 1
+  },
+  "background": {
+    "pipeline": 1814867,
+    "generation": 1814869,
+    "generation_child": 1814898,
+    "diagnostic": 1813823
+  },
+  "expected_finish": "2026-12-07T17:45Z"
+}
