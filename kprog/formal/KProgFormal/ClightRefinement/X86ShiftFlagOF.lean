@@ -257,9 +257,9 @@ theorem temps (le : CC.TempEnv) (ofPtr sfPtr cfPtr : CC.Val) (sf cf : Bool) :
 
 /-- The original five writes preserve every other incoming temporary. -/
 theorem frame (le : CC.TempEnv) (ofPtr sfPtr cfPtr : CC.Val) (sf cf : Bool) (id : CC.Ident)
-    (ofNe : id ≠ X86_program_profile_bpf._t'204) (sfPtrNe : id ≠ X86_program_profile_bpf._t'205)
-    (sfNe : id ≠ X86_program_profile_bpf._t'206) (cfPtrNe : id ≠ X86_program_profile_bpf._t'207)
-    (cfNe : id ≠ X86_program_profile_bpf._t'208) :
+    (ofNe : id ≠ X86_program_profile_bpf._t'212) (sfPtrNe : id ≠ X86_program_profile_bpf._t'213)
+    (sfNe : id ≠ X86_program_profile_bpf._t'214) (cfPtrNe : id ≠ X86_program_profile_bpf._t'215)
+    (cfNe : id ≠ X86_program_profile_bpf._t'216) :
     (afterTemps le ofPtr sfPtr cfPtr sf cf).get id = le.get id := by
   simp [afterTemps, CC.PTree.gso, Ne.symm ofNe, Ne.symm sfPtrNe, Ne.symm sfNe,
     Ne.symm cfPtrNe, Ne.symm cfNe]
