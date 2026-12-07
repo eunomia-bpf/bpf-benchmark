@@ -1,0 +1,32 @@
+418acdfef9df7462229707e5bf56d716451c0c54 Record helper prototype and scalar forwarding repair evidence
+0d17df4ece3b4ec970e0dff9bbc92e1d8b2a8378 Preserve typed register pairs across arm64 copy lowering
+36add2ffff0322b60443f656f47a388c0cdab6f2 Materialize arm64 register pairs before reconstruction
+3e249da5ea3dbb2addd1b980d5ce45f60486149b Avoid expanding inert SP release bodies in direct arm64 instructions
+89fc2d82ea5926eaab4893d328cf31c456d9cdc7 Specialize direct arm64 register writes with no SP operands
+818a330e5626c05b65609519652a449c6ce3f448 Point arm64 frontend evidence at its retained phase records
+351d4a6b54c7a3f85d8f2f446295efa532e747bf Specialize SP-based direct accesses without native writeback
+7e24063d1f7edf06b734269b6da9e3c8d21d563d Emit arm64 frontend IR without optimized-codegen expansion
+6e890472209a0b4c0f91af3e6e218b6b6f7cfe87 Integrate typed arm64 region storage sequence
+beb7d367059ab899307fbe0f110f402ab2af2cd9 Preserve optional region layout and compiler source identity
+209e17b6649106980d54b5d7ff4fff0fdd6a760e Match the two measured capture repacking stages
+9aaddb7b0335d81613571e044978b8457d348b99 Record typed-region frame reduction evidence
+7fdd2130df6816ecec3f1b8a1782c6b1327fa14e Accept bounded optional region partition arguments
+15e69b2fdb00bae3078e4e7ee3ac2ceb7d02c502 Compare unchanged optional regions by complete decoded IR
+0be4fb23846b610bedbc82ac49640d819cb09b5e Retain arm64 writer implementation entry points during region lowering
+1ca30b5c13bca4e8171b224537b190e3d135675a Preserve helper scratch lifetimes in arm64 frontend IR
+912bf216f48b8c2c7e8592fcce84f55f193d0a70 Fold closed arm64 pointer tables before region selection
+476cf5e99b3bee3c0cd84fe75699b29065a8a222 Group arm64 frame storage after the measured handler partition
+b3dccf98f5b43d1639dca5c23164b9795477b2e1 Localize closed arm64 stack object lifetimes before checking
+01c0c1d61d7ee49c250b051b209936297a27155b Bound closed arm64 object lifetimes across pointer joins and local captures
+3a7afeb5ef2cfda23887e3530ecc001ea5d2cbe2 Bound closed local helper argument lifetimes in arm64 IR
+3f39fbee1d0e8cbadcf844d43cc1c746000d733e Prioritize overlapping arm64 object lifetimes for stack coloring
+81f2c819c0d8dfb6f6d113fa59d75227c4cae2bb Sink closed arm64 capture stores before frame lifetime analysis
+7727ffaaabf40ee668b4fbf7f0f0b55b31428a3b Pack arm64 stack tag groups into 32-bit words
+45bb5ae857d03a80a419c501d83637604f18be49 Bound capture lifetimes after complete field definitions
+105b11d14b3a1e70ccc97857be48f6f636065c9d Specialize joined capture accesses along their original edges
+a33b5cd6ad7b4a16e797ea5c926b53a80ddb62f3 Forward final arm64 capture fields through scalar helper arguments
+15c175661a026d13bf5fd6b0cc334588f372338c Select scalar capture forwarding as a separate final lowering phase
+bdece2bca6e2db2d342348b0381d33eea3da9736 Preserve outlined helper types and forward closed caller capture reads
+045204ed6da2e2d1cf5e2ce09ee4e89bb298254b Read fixture BTF records without importing a command-line comparison driver
+5cd12c204f7c6b3f6f117dcff7913af768035d33 Name outlined helper parameters in emitted BTF
+2f5cb4d2f981fafbb2f731b7e842db5296b1622d Preserve outlined helper symbol names in BTF

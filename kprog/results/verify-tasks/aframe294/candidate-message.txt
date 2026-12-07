@@ -1,0 +1,3 @@
+Preserve outlined helper symbol names in BTF
+
+Design: kprog/docs/design.md pipeline step 2 uses ordinary eBPF operations with appropriate static type tracking for target register slots. Set each generated helper debug name and linkage name to its final emitted symbol after capture ABI lowering. The B at 476217429c stopped before instruction checking because the source proof helper symbol had no matching BTF function. The focused pointer and scalar fixtures compare BTF names with defined ELF function symbols. Executable operations and the helper ABI are unchanged.
