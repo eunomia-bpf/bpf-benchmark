@@ -1,0 +1,129 @@
+{
+  "regions": [
+    {
+      "region": "inline",
+      "start_P": "0x9d1",
+      "reached_cursor_stores": [
+        "0xa40",
+        "0xa57",
+        "0xa72",
+        "0xab1"
+      ],
+      "source_instructions": 62,
+      "edges": 68,
+      "non_store_terminals": [],
+      "excluded_edges": [
+        [
+          "0x9d8",
+          "0xb22"
+        ],
+        [
+          "0x9e5",
+          "0xb22"
+        ]
+      ],
+      "helper_calls": [
+        {
+          "P": "0xa6a",
+          "helper": "memset"
+        },
+        {
+          "P": "0xa4f",
+          "helper": "bpf_probe_read_user"
+        }
+      ],
+      "memory_stores": [
+        {
+          "P": "0x9d1",
+          "instruction": "mov    DWORD PTR [rsp+0x78],edi"
+        },
+        {
+          "P": "0x9f0",
+          "instruction": "mov    BYTE PTR [r15+rbp*1],0x2f"
+        },
+        {
+          "P": "0xa20",
+          "instruction": "mov    QWORD PTR [rdi+r8*1],rcx"
+        },
+        {
+          "P": "0xaab",
+          "instruction": "mov    BYTE PTR [rdi+rax*1],cl"
+        },
+        {
+          "P": "0xa99",
+          "instruction": "mov    WORD PTR [rdi+rsi*1],r8w"
+        },
+        {
+          "P": "0xa87",
+          "instruction": "mov    DWORD PTR [rdi+rsi*1],r8d"
+        }
+      ]
+    },
+    {
+      "region": "callback",
+      "start_P": "0x2b3f",
+      "reached_cursor_stores": [
+        "0x2bb9",
+        "0x2c02",
+        "0x2c4d"
+      ],
+      "source_instructions": 60,
+      "edges": 67,
+      "non_store_terminals": [],
+      "excluded_edges": [
+        [
+          "0x2b4a",
+          "0x2bde"
+        ],
+        [
+          "0x2b57",
+          "0x2bde"
+        ]
+      ],
+      "helper_calls": [
+        {
+          "P": "0x2bf8",
+          "helper": "memset"
+        },
+        {
+          "P": "0x2bed",
+          "helper": "bpf_probe_read_user"
+        }
+      ],
+      "memory_stores": [
+        {
+          "P": "0x2b3f",
+          "instruction": "mov    DWORD PTR [rbx+0x38],eax"
+        },
+        {
+          "P": "0x2b65",
+          "instruction": "mov    BYTE PTR [rdi+r8*1],0x2f"
+        },
+        {
+          "P": "0x2b95",
+          "instruction": "mov    QWORD PTR [rdi+r9*1],r8"
+        },
+        {
+          "P": "0x2c4a",
+          "instruction": "mov    BYTE PTR [rdi+rcx*1],dl"
+        },
+        {
+          "P": "0x2c31",
+          "instruction": "mov    WORD PTR [rdi+rsi*1],r9w"
+        },
+        {
+          "P": "0x2c1c",
+          "instruction": "mov    DWORD PTR [rdi+rsi*1],r9d"
+        }
+      ]
+    }
+  ],
+  "meaning": "With the two existing bound-failure edges excluded under the incoming paired invariant, every finite path after a count store reaches a matching cursor store before returning.",
+  "qualification": "This graph check proves neither the initial paired invariant nor nonaliasing of opaque helper writes nor loop termination. It supplies no production bound assumption.",
+  "remaining_obligations": [
+    "prove initial pair through P0x45b..P0x62b, including helper effects on the map count",
+    "prove buffer and callback-context writes cannot alias the paired cells",
+    "summarize callback effects at bpf_loop P0xaf0",
+    "prove pair relation at final-copy ingress including early exits"
+  ]
+}

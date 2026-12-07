@@ -1,0 +1,46 @@
+{
+  "candidate_commit": "8f4c0461a7fb1e283b35b98ec55eefbcdee94ab0",
+  "first_refusal_B": 12296,
+  "native_P": "0xce4",
+  "instruction": {
+    "opcode": 121,
+    "dst": 2,
+    "src": 5,
+    "offset": 0,
+    "immediate": 0
+  },
+  "selected_instruction_context": [
+    [
+      "12281: (16) if w7 == 0x0 goto pc+346          ; R7=6",
+      "12282: (bc) w2 = w9                   ; R2=6 R9=6",
+      "12283: (54) w2 &= 255                 ; R2=6",
+      "12284: (79) r5 = *(u64 *)(r10 -320)   ; R5=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-320=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "12285: (56) if w2 != 0x4 goto pc+3    ; R2=6",
+      "12289: (0f) r5 += r0                  ; R0=0 R5=map_value(map=buffer_heap_map,ks=4,vs=4352,off=4096,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))",
+      "12290: (56) if w2 != 0x1 goto pc+5    ; R2=6",
+      "12296: (79) r2 = *(u64 *)(r5 +0)"
+    ]
+  ],
+  "processed_summary": [
+    "processed 8034479 insns (limit 16777216) max_states_per_insn 50 total_states 273734 peak_states 5580 mark_read 0"
+  ],
+  "ordinary_log_bytes": 258930,
+  "instruction_record_count": 3621,
+  "distinct_instruction_records": 1911,
+  "old_processed": 8034479,
+  "new_processed": 8034479,
+  "old_instruction_slots": 54627,
+  "new_instruction_slots": 54633,
+  "old_stack": 488,
+  "new_stack": 488,
+  "scope": "one ordinary load; cross-request retained verdict for post-1O5BCt",
+  "BTF_origin": {
+    "B": 12285,
+    "file": "/var/tmp/kprog-tmp/xtetlimit147/x86_kvm_corpus_20261201_164031_677736-post-13aOPX/cache/.build-728bb6ab5f935d05dd52cfffb043991d104eaf4338b009dedc8e858d3af1dcd4-hhgtrptr/generated/trusted_x86.bpf.c",
+    "line": 6734,
+    "text": "\t\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, X86_RAX, X86_RBX, X86_WIDTH_64, X86_MEM_AUX(X86_RAX, 0), 0ULL);",
+    "exact_line_text_match": true,
+    "P": "0xce4"
+  },
+  "captured_R5_states": []
+}
