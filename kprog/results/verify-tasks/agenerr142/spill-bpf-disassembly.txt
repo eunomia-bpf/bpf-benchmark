@@ -1,0 +1,14 @@
+
+/var/tmp/kprog-tmp/agenerr142/spill-bpf.o:	file format elf64-bpf
+
+Disassembly of section .text:
+
+0000000000000000 <spill>:
+       0:	*(u32 *)(r10 - 0x8) = r1
+       1:	r1 >>= 0x20
+       2:	*(u32 *)(r10 - 0xc) = r1
+       3:	r1 = *(u32 *)(r10 - 0x8)
+       4:	r0 = *(u32 *)(r10 - 0xc)
+       5:	r0 <<= 0x20
+       6:	r0 |= r1
+       7:	exit
