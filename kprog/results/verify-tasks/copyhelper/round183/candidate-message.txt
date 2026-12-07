@@ -1,0 +1,15 @@
+Preserve cursor provenance across saved-domain changes
+
+Retain the loaded cursor cell when the saved base has another domain; derive
+its equal captured base from that existing representative. Same-domain
+rematerialization still uses the saved pointer. Native bits, tags, memory
+operations and flags are preserved. Scalar inputs retain their scalar type.
+
+Includes the unlanded four-byte endpoint, captured interval and numeric
+iterator changes from 36d855fa8e, d570e9263a and 7211a383f0.
+
+Design: a once-verified, faithful ISA interpreter specialized to the target
+program turns P into B for ordinary abstract-interpretation analysis.
+After verification the only transformation is semantics-preserving LTO.
+Evidence: copyhelper183 B12054 at P0x1138; frame 480 bytes. The cursor
+representative check passes 147492 domain and modular-endpoint cases.
