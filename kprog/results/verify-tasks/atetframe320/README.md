@@ -17,5 +17,5 @@ State: generation running
 Named counts (accepted/total): BCC 0/0 -> 0/0; Cilium 0/0 -> 0/0; Katran 0/0 -> 0/0; OTel 0/0 -> 0/0; Tetragon 0/1 -> 0/1; Tracee 0/0 -> 0/0. Application counts come from the coordinator census.
 Source and verification-tool commit: b3dc2b98dfaeb51fff65718a828498f3de52e061
 Exact next step: Read generate.rc, measure frame, compare with retained B, claim and load only changed B once.
-Jobs: generate PID 1521888. Generation expected near 2026-12-07T12:35Z; completion deadline near 2026-12-07T12:50Z. Check completion.done before resuming any missing step. Detached jobs use the first free result path and never repeat a claim or completed load.
+Jobs: generate PID 1521888; completion PID 1523540. Generation expected near 2026-12-07T12:35Z; completion deadline near 2026-12-07T12:50Z. Check completion.done before resuming any missing step. Detached jobs use the first free result path and never repeat a claim or completed load.
 Raw output: /workspaces/kprog-raw/atetframe320/.
