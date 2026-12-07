@@ -1,0 +1,59 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+  "source_commit": "8223ea2e2ddcc20b39c2e8b45f7303258dae3da3",
+  "verify_commit": "8223ea2e2ddcc20b39c2e8b45f7303258dae3da3",
+  "verdict": "refused",
+  "first_instruction": 32955,
+  "processed": 16777217,
+  "stack_frame_bytes": 376,
+  "max_states_per_insn": 90,
+  "total_states": 1023902,
+  "peak_states": 32087,
+  "instruction": {
+    "B": 32955,
+    "operation": "r9 = r6",
+    "source_mapping": {
+      "B": 32955,
+      "file": "/var/tmp/kprog-worktrees/kprog-agenerr126/kprog/arm64/../verifier_range_shaping.h",
+      "text": "    ARM64_SIM_L_TAG_SET(index, tag);",
+      "line": 230,
+      "section": "kprobe/trusted"
+    }
+  },
+  "enclosing_native_call": {
+    "P": "0x3540",
+    "instruction": "bl 0 <bpf_probe_read_user>",
+    "preceding_generated_mapping": {
+      "B": 32902,
+      "file": "/var/tmp/kprog-tmp/agenerr126/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-1125bc5f3e4f25f031c666c0eeb26b6da83a367df96caa7e9cec5c5e3b0eb580-oturb9xa/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();",
+      "line": 45397,
+      "P": "0x3540",
+      "section": "kprobe/trusted"
+    },
+    "following_generated_mapping": {
+      "B": 33031,
+      "file": "/var/tmp/kprog-tmp/agenerr126/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/cache/.build-1125bc5f3e4f25f031c666c0eeb26b6da83a367df96caa7e9cec5c5e3b0eb580-oturb9xa/generated/trusted_arm64.bpf.c",
+      "text": "\tARM64_SIM_BPF_CALL_bpf_probe_read_user();",
+      "line": 45397,
+      "P": "0x3540",
+      "section": "kprobe/trusted"
+    }
+  },
+  "observed_intervals": [
+    {
+      "B": 32839,
+      "register": "R9",
+      "unsigned_min": 9,
+      "unsigned_max": 31
+    },
+    {
+      "B": 32848,
+      "register": "R5",
+      "unsigned_min": 8,
+      "unsigned_max": 23
+    }
+  ],
+  "log": "/workspaces/kprog-raw/agenerr126/results/agenerr126-000/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+  "interpretation": "The processing limit was reached during the helper-write tag transfer. The enclosing native call is bounded by matching generated BTF records on both sides of the tag update. The termination instruction alone does not establish a state-growth hotspot; one diagnostic capture has been queued."
+}
