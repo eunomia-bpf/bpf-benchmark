@@ -1,0 +1,35 @@
+{
+  "request": "post-0s9h2j",
+  "generating_commit": "6d789e5e7a89e5345215ad48be257488d00e51e7",
+  "verify_source_commit": "42fcceacadeccb063f960d8a1beeaca6b036c403",
+  "object": "/workspaces/kprog-raw/xframe166/gen/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j/trusted_x86.bpf.o",
+  "object_sha256": "e1f9f62cedfea48be1ac7532ca23eec525539708109e1bcf7b31343b4ec2127b",
+  "log": "/workspaces/kprog-raw/xframe166/verdicts/x86_kvm_corpus_20261201_164031_677736-post-0s9h2j.log.gz",
+  "verdict": "refused",
+  "processed": 87992,
+  "first_refusal_B": 48683,
+  "reason": "R2 unbounded memory access, make sure to bounds check any such access",
+  "frame_bytes": 448,
+  "rounded_chain_bytes": 448,
+  "instruction_slots": 338530,
+  "terminal": "processed 87992 insns (limit 16777216) max_states_per_insn 11 total_states 5853 peak_states 4222 mark_read 0",
+  "new_checker_loads_this_session": 0,
+  "new_generation_this_session": 0,
+  "production_landed": false,
+  "jobs_running": [],
+  "counts": {
+    "Tetragon": {
+      "named_before": "0/33",
+      "named_after": "0/33",
+      "application_before": "68/116",
+      "application_after": "68/116"
+    },
+    "Tracee": {
+      "named_before": "0/19",
+      "named_after": "0/19",
+      "application_before": "132/165",
+      "application_after": "132/165"
+    }
+  },
+  "counts_source": "Supplied task snapshot; no new census."
+}
