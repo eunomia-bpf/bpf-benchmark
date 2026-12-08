@@ -2128,8 +2128,14 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 						__x86_l_borrow,          \
 						__x86_l_result,          \
 						__x86_l_width);          \
-			X86_SIM_L_WRITE_REG_WIDTH_SHIFT((DST), __x86_l_result,\
-				__x86_l_width, __x86_l_dst_shift);           \
+			if (__x86_l_width==X86_WIDTH_64 && __x86_l_dst_shift==0 && \
+			    X86_SIM_L_MEMORY_TAG(X86_SIM_L_REG_TAG(DST))) \
+				X86_SIM_L_WRITE_REG_PTR_TAG((DST), KPROG_PTR_ADD64_BITS(X86_SIM_L_REG_VALUE(DST), \
+				    -(__x86_l_rhs + (__u64)__x86_l_borrow)), \
+				    KPROG_PTR_ADD64_TAG(X86_SIM_L_REG_TAG(DST))); \
+			else \
+				X86_SIM_L_WRITE_REG_WIDTH_SHIFT((DST), __x86_l_result,\
+					__x86_l_width, __x86_l_dst_shift);           \
 		} else if (KPROG_X86_ALU_USES_ADC_HANDLER(__x86_l_alu)) {  \
 			__u8 __x86_l_carry = __x86_cf;                    \
 			__x86_l_result = KPROG_X86_ADC_RESULT(             \
@@ -2138,8 +2144,14 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 						__x86_l_carry,        \
 						__x86_l_result,       \
 						__x86_l_width);       \
-			X86_SIM_L_WRITE_REG_WIDTH_SHIFT((DST), __x86_l_result,\
-				__x86_l_width, __x86_l_dst_shift);           \
+			if (__x86_l_width==X86_WIDTH_64 && __x86_l_dst_shift==0 && \
+			    X86_SIM_L_MEMORY_TAG(X86_SIM_L_REG_TAG(DST))) \
+				X86_SIM_L_WRITE_REG_PTR_TAG((DST), KPROG_PTR_ADD64_BITS(X86_SIM_L_REG_VALUE(DST), \
+				    __x86_l_rhs + (__u64)__x86_l_carry), \
+				    KPROG_PTR_ADD64_TAG(X86_SIM_L_REG_TAG(DST))); \
+			else \
+				X86_SIM_L_WRITE_REG_WIDTH_SHIFT((DST), __x86_l_result,\
+					__x86_l_width, __x86_l_dst_shift);           \
 		} else {                                                   \
 			__x86_l_result = x86_alu_result(__x86_l_lhs,       \
 							__x86_l_rhs,       \
@@ -2198,8 +2210,14 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 						__x86_l_borrow,          \
 						__x86_l_result,          \
 						__x86_l_width);          \
-			X86_SIM_L_WRITE_REG_WIDTH_SHIFT((DST), __x86_l_result,\
-				__x86_l_width, __x86_l_dst_shift);           \
+			if (__x86_l_width==X86_WIDTH_64 && __x86_l_dst_shift==0 && __x86_l_src_shift==0 && \
+			    X86_SIM_L_MEMORY_TAG(X86_SIM_L_REG_TAG(DST)) && X86_SIM_L_REG_TAG(SRC)==X86_SIM_TAG_SCALAR) \
+				X86_SIM_L_WRITE_REG_PTR_TAG((DST), KPROG_PTR_ADD64_BITS(X86_SIM_L_REG_VALUE(DST), \
+				    -(__x86_l_rhs + (__u64)__x86_l_borrow)), \
+				    KPROG_PTR_ADD64_TAG(X86_SIM_L_REG_TAG(DST))); \
+			else \
+				X86_SIM_L_WRITE_REG_WIDTH_SHIFT((DST), __x86_l_result,\
+					__x86_l_width, __x86_l_dst_shift);           \
 		} else if (KPROG_X86_ALU_USES_ADC_HANDLER(__x86_l_alu)) {  \
 			__u8 __x86_l_carry = __x86_cf;                    \
 			__x86_l_result = KPROG_X86_ADC_RESULT(             \
@@ -2208,8 +2226,19 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 						__x86_l_carry,        \
 						__x86_l_result,       \
 						__x86_l_width);       \
-			X86_SIM_L_WRITE_REG_WIDTH_SHIFT((DST), __x86_l_result,\
-				__x86_l_width, __x86_l_dst_shift);           \
+			if (__x86_l_width==X86_WIDTH_64 && __x86_l_dst_shift==0 && __x86_l_src_shift==0 && \
+			    X86_SIM_L_MEMORY_TAG(X86_SIM_L_REG_TAG(DST)) && X86_SIM_L_REG_TAG(SRC)==X86_SIM_TAG_SCALAR) \
+				X86_SIM_L_WRITE_REG_PTR_TAG((DST), KPROG_PTR_ADD64_BITS(X86_SIM_L_REG_VALUE(DST), \
+				    __x86_l_rhs + (__u64)__x86_l_carry), \
+				    KPROG_PTR_ADD64_TAG(X86_SIM_L_REG_TAG(DST))); \
+			else if (__x86_l_width==X86_WIDTH_64 && __x86_l_dst_shift==0 && __x86_l_src_shift==0 && \
+			    X86_SIM_L_REG_TAG(DST)==X86_SIM_TAG_SCALAR && X86_SIM_L_MEMORY_TAG(X86_SIM_L_REG_TAG(SRC))) \
+				X86_SIM_L_WRITE_REG_PTR_TAG((DST), KPROG_PTR_ADD64_BITS(X86_SIM_L_REG_VALUE(SRC), \
+				    __x86_l_lhs + (__u64)__x86_l_carry), \
+				    KPROG_PTR_ADD64_TAG(X86_SIM_L_REG_TAG(SRC))); \
+			else \
+				X86_SIM_L_WRITE_REG_WIDTH_SHIFT((DST), __x86_l_result,\
+					__x86_l_width, __x86_l_dst_shift);           \
 		} else {                                                   \
 			__x86_l_result = x86_alu_result(__x86_l_lhs,       \
 							__x86_l_rhs,       \

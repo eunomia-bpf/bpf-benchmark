@@ -85,7 +85,8 @@ class CellTags:
         return self.everything()
 
 def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stack_value_offsets=None,
-                      return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True, stack_value_reads=None):
+                      return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True, stack_value_reads=None,
+                      pure_scalar_probe_offsets=None):
     # The tags a stack cell may hold are a property of the whole program; rerun
     # the dataflow until the tags stored anywhere stop growing.
     stored = CellTags()
@@ -94,6 +95,46 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
         extent = _check_definedness(insns, targets, exit_addr, decode, stored, grown, return_sites,
                                     stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads)
         if grown.key() == stored.key():
+            if pure_scalar_probe_offsets is not None and incoming_states is not None:
+                regs_all = (*dict.fromkeys((r[0] for r in decode.REGS.values())), 'X86_XMM0')
+                rdi_i = regs_all.index('X86_RDI')
+                by_pc = {}
+                for k_st, v_st in incoming_states.items():
+                    pc_st = k_st[1] if isinstance(k_st, tuple) else k_st
+                    by_pc.setdefault(pc_st, []).extend(v_st if isinstance(v_st, (list, set, tuple)) else [v_st])
+                narrow_imm = set()
+                probe_dsts = set()
+                for ins in insns:
+                    op_l = ins.mnemonic.lower()
+                    if op_l == 'call' and ins.reloc_symbol and 'probe_read' in ins.reloc_symbol:
+                        for st in by_pc.get(ins.addr, ()):
+                            a = st.aliases[rdi_i]
+                            if type(a) is int and a % 8 == 0:
+                                probe_dsts.add(a)
+                    elif op_l in {'mov', 'movabs'} and len(ins.operands) == 2 and decode.is_mem(ins.operands[0]) and decode.is_int(ins.operands[1]):
+                        w_op = decode.operand_width(ins.operands[0])
+                        if w_op < 64:
+                            base, ix, _, disp = decode.parse_mem_terms(ins.operands[0])
+                            if base == 'X86_RSP' and ix == 'X86_REG_NONE':
+                                rsp_i = regs_all.index('X86_RSP')
+                                for st in by_pc.get(ins.addr, ()):
+                                    a = st.aliases[rsp_i]
+                                    if type(a) is int:
+                                        narrow_imm.add((a + disp) & ~7)
+                                    else:
+                                        narrow_imm.add(None)
+                            else:
+                                base_i = regs_all.index(base) if base in regs_all else None
+                                ix_i = regs_all.index(ix) if ix in regs_all else None
+                                for st in by_pc.get(ins.addr, ()):
+                                    b_stk = (base_i is not None and (st.aliases[base_i] is not False or (st.tags[base_i] & TAG_STACK)))
+                                    i_stk = (ix_i is not None and (st.aliases[ix_i] is not False or (st.tags[ix_i] & TAG_STACK)))
+                                    if b_stk or i_stk:
+                                        narrow_imm.add(None)
+                if None not in narrow_imm:
+                    for off in probe_dsts:
+                        if off not in narrow_imm and stored.read(off) in (0, TAG_SCALAR):
+                            pure_scalar_probe_offsets.add(off)
             return extent
         stored = grown
 
@@ -637,9 +678,11 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                         delta -= 1 << 64
                     if op in {'add', 'sub'}:
                         alias[ri(args[0])[0]] = offset_pointer(old, delta if op == 'add' else -delta)
-                elif width == 64 and ri(args[0]) and op in {'add', 'sub'} and not zero:
+                    elif op in {'adc', 'sbb'}:
+                        alias[ri(args[0])[0]] = None
+                elif width == 64 and ri(args[0]) and op in {'add', 'sub', 'adc', 'sbb'} and not zero:
                     source = incoming.aliases[ri(args[1])[0]] if ri(args[1]) else False
-                    if old is not False or (op == 'add' and source is not False):
+                    if old is not False or (op in {'add', 'adc'} and source is not False):
                         alias[ri(args[0])[0]] = None
         elif op not in {'call', 'ret', 'jmp', 'nop', 'data16', 'cs'} and (not op.startswith('j')):
             zero = op in {'pxor', 'xorps'} and len(args) == 2 and (args[0] == args[1]) and ri(args[0])
@@ -745,7 +788,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                 tg[dst[0]] = TAG_ALL if dst[1] == 128 else new if dst[1] >= 32 else old | new
             elif op == 'xor' and len(args) == 2 and args[0] == args[1]:
                 tg[dst[0]] = TAG_SCALAR
-            elif op in {'and', 'or', 'xor', 'add', 'sub', 'shl', 'shr', 'sar', 'inc', 'dec', 'neg', 'not'}:
+            elif op in {'and', 'or', 'xor', 'add', 'sub', 'adc', 'sbb', 'shl', 'shr', 'sar', 'inc', 'dec', 'neg', 'not'}:
                 new = old
                 for arg in args[1:]:
                     new |= loaded_tags(arg) if decode.is_mem(arg) else tag_of(arg) if ri(arg) else TAG_SCALAR

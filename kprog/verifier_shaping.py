@@ -3076,6 +3076,187 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
     return head + 'body:             |\n' + body + '\n', changes
 
 
+def split_strided_eq_branches(document):
+    """Split strided-induction JEQ_rr/JNE_rr by stride-aligned step bounds.
+
+    For any 64-bit pair (bound, ind) and stride K in {2, 4, 8, 16}, testing
+    (bound != ind) is bit-for-bit identical to:
+      1. if bound < ind -> ne_target
+      2. if ind + K >= ind (no wrap) and bound >= ind + K -> ne_target
+      3. if bound != ind -> ne_target
+      4. else -> eq_target
+    When `bound` has aligned var_off (e.g. {4, 8, 12}) and `ind` steps by +K,
+    branch (2) tightens `bound.umin` directly to `ind + K` (e.g. 8, then 12)
+    instead of `ind + 1` (5), preventing the verifier from mis-intersecting
+    [5..7] with var_off=(0x0; 0xc) and looping past the bound.
+    """
+    if 'body:             |' not in document:
+        return document, []
+    head, body = document.split('body:             |', 1)
+    lines = body.splitlines()
+    bb_re = re.compile(r'^  bb\.(\d+)([^:]*):(.*)$')
+    add_re = re.compile(
+        r'^\s*(?:renamable )?\$r(\d+) = (?:(?:nuw|nsw|exact|disjoint|nneg) )*ADD_ri '
+        r'(?:(?:killed|undef|renamable) )*\$r(\d+), (\d+)(?:,| ::|$)')
+    ldd_re = re.compile(
+        r'^\s*(?:(?:dead|renamable) )*\$r(\d+) = LDD %stack\.\d+, 0(?:,| ::|$)')
+    br_re = re.compile(
+        r'^(\s*)J(EQ|NE)_rr '
+        r'(?:(?:killed|undef|renamable) )*\$r(\d+), '
+        r'(?:(?:killed|undef|renamable) )*\$r(\d+), %bb\.(\d+)(.*)$')
+    jmp_re = re.compile(r'^(\s*)JMP %bb\.(\d+)(.*)$')
+    livein_re = re.compile(r'^\s*liveins:\s*(.*)$')
+
+    prefix = []
+    blocks = []
+    cur_num = None
+    cur_lines = []
+    for line in lines:
+        m = bb_re.match(line)
+        if m:
+            if cur_num is None:
+                prefix = cur_lines
+            else:
+                blocks.append((cur_num, cur_lines))
+            cur_num = int(m[1])
+            cur_lines = [line]
+        else:
+            cur_lines.append(line)
+    if cur_num is None:
+        return document, []
+    blocks.append((cur_num, cur_lines))
+
+    bb_liveins = {}
+    max_bb = max(num for num, _ in blocks)
+    for num, blines in blocks:
+        regs = set()
+        for l in blines[1:4]:
+            ml = livein_re.match(l)
+            if ml:
+                for rm in re.finditer(r'\$[rw](\d+)', ml[1]):
+                    regs.add(int(rm.group(1)))
+        bb_liveins[num] = regs
+
+    new_blocks = []
+    changes = []
+    for idx, (num, blines) in enumerate(blocks):
+        end = len(blines) - 1
+        while end > 0 and not blines[end].strip():
+            end -= 1
+        trailing_jmp = jmp_re.match(blines[end]) if end > 0 else None
+        br_pos = end - 1 if trailing_jmp else end
+        bm = br_re.match(blines[br_pos]) if br_pos > 0 else None
+        if not bm:
+            new_blocks.append((num, blines))
+            continue
+        indent, kind, r1, r2, target_s, rest = bm.groups()
+        r1, r2, target = int(r1), int(r2), int(target_s)
+        if r1 == r2:
+            new_blocks.append((num, blines))
+            continue
+        if trailing_jmp:
+            fall = int(trailing_jmp[2])
+        elif idx + 1 < len(blocks):
+            fall = blocks[idx + 1][0]
+        else:
+            new_blocks.append((num, blines))
+            continue
+
+        strided = {}
+        reloaded = set()
+        for l in blines[1:br_pos]:
+            if re.search(r'\b(?:JALX?|CALL)\b', l):
+                strided.clear()
+                reloaded.clear()
+                continue
+            am = add_re.match(l)
+            if am and int(am[1]) == int(am[2]) and int(am[3]) in (2, 4, 8, 16):
+                strided[int(am[1])] = int(am[3])
+            lm = ldd_re.match(l)
+            if lm:
+                reloaded.add(int(lm[1]))
+
+        if r1 in strided and r2 in reloaded:
+            ind_reg, bnd_reg, stride = r1, r2, strided[r1]
+        elif r2 in strided and r1 in reloaded:
+            ind_reg, bnd_reg, stride = r2, r1, strided[r2]
+        else:
+            new_blocks.append((num, blines))
+            continue
+
+        if kind == 'NE':
+            ne_target, eq_target = target, fall
+        else:
+            eq_target, ne_target = target, fall
+
+        live_out = set(bb_liveins.get(ne_target, set())) | set(bb_liveins.get(eq_target, set()))
+        live_out.add(ind_reg)
+        live_out.add(bnd_reg)
+        dead_regs = [r for r in range(10) if r not in live_out]
+        if not dead_regs:
+            new_blocks.append((num, blines))
+            continue
+        tmp = dead_regs[0]
+
+        b_nowrap = max_bb + 1
+        b_ge = max_bb + 2
+        b_ne = max_bb + 3
+        max_bb += 3
+
+        live_base_str = ', '.join(f'$r{rn}' for rn in sorted(live_out))
+        live_tmp_str = ', '.join(f'$r{rn}' for rn in sorted(live_out | {tmp}))
+
+        updated = list(blines[:br_pos])
+        succ_updated = False
+        for li in range(1, min(len(updated), 5)):
+            if updated[li].lstrip().startswith('successors:'):
+                updated[li] = f'    successors: %bb.{ne_target}(0x40000000), %bb.{b_nowrap}(0x40000000)'
+                succ_updated = True
+                break
+        if not succ_updated:
+            updated.insert(1, f'    successors: %bb.{ne_target}(0x40000000), %bb.{b_nowrap}(0x40000000)')
+        updated.append(f'{indent}JULT_rr $r{bnd_reg}, $r{ind_reg}, %bb.{ne_target}{rest}')
+        updated.append(f'{indent}JMP %bb.{b_nowrap}')
+
+        l_nowrap = [
+            f'  bb.{b_nowrap}:',
+            f'    successors: %bb.{b_ne}(0x40000000), %bb.{b_ge}(0x40000000)',
+            f'    liveins: {live_base_str}',
+            f'{indent}$r{tmp} = MOV_rr $r{ind_reg}',
+            f'{indent}$r{tmp} = ADD_ri $r{tmp}, {stride}',
+            f'{indent}JULT_rr $r{tmp}, $r{ind_reg}, %bb.{b_ne}',
+            f'{indent}JMP %bb.{b_ge}',
+        ]
+        l_ge = [
+            f'  bb.{b_ge}:',
+            f'    successors: %bb.{ne_target}(0x40000000), %bb.{b_ne}(0x40000000)',
+            f'    liveins: {live_tmp_str}',
+            f'{indent}JUGE_rr $r{bnd_reg}, killed $r{tmp}, %bb.{ne_target}{rest}',
+            f'{indent}JMP %bb.{b_ne}',
+        ]
+        l_ne = [
+            f'  bb.{b_ne}:',
+            f'    successors: %bb.{ne_target}(0x40000000), %bb.{eq_target}(0x40000000)',
+            f'    liveins: {live_base_str}',
+            f'{indent}JNE_rr $r{bnd_reg}, $r{ind_reg}, %bb.{ne_target}{rest}',
+            f'{indent}JMP %bb.{eq_target}',
+        ]
+        if end < len(blines) - 1:
+            l_ne.extend(blines[end + 1:])
+        new_blocks.append((num, updated))
+        new_blocks.append((b_nowrap, l_nowrap))
+        new_blocks.append((b_ge, l_ge))
+        new_blocks.append((b_ne, l_ne))
+        changes.append(dict(block=num, ind=ind_reg, bnd=bnd_reg, stride=stride, tmp=tmp, ne=ne_target, eq=eq_target))
+
+    if not changes:
+        return document, []
+    out_lines = list(prefix)
+    for _, blines in new_blocks:
+        out_lines.extend(blines)
+    return head + 'body:             |' + '\n'.join(out_lines) + ('\n' if body.endswith('\n') else ''), changes
+
+
 def clear_dead_iter_next_state(document):
     """Zero dead BPF registers and dead 8-byte spill cells right before bpf_iter_num_next."""
     if 'body:             |' not in document or 'JAL @bpf_iter_num_next' not in document:
@@ -3306,6 +3487,9 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
             documents[index], reused = reuse_frame_storage(documents[index])
             if reused:
                 changes.append(dict(document=index, reused_frame_cells=reused))
+            documents[index], strided_splits = split_strided_eq_branches(documents[index])
+            if strided_splits:
+                changes.append(dict(document=index, strided_eq_splits=strided_splits))
             documents[index], iter_cleared = clear_dead_iter_next_state(documents[index])
             if iter_cleared:
                 changes.append(dict(document=index, iter_next_cleared=iter_cleared))
@@ -5597,7 +5781,7 @@ def _x86_fixed_outer_loops(text, bodies, *, isa, branch_sources):
                 f'{hdr_lbl}\n'
                 '#if defined(__bpf__) || defined(__BPF__)\n'
                 '{\n'
-                f'\tint {iter_var};\n'
+                f'\tint {iter_var} = 0;\n'
                 f'\tbpf_for({iter_var}, 0, {N}) {{\n'
                 f'\tif ((__u32){iter_var} >= {N}U) break;\n'
                 f'\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({ctr_reg}, (__u32){iter_var}, X86_WIDTH_32, 0);\n'
@@ -5710,7 +5894,7 @@ def _x86_fixed_outer_loops(text, bodies, *, isa, branch_sources):
                 f'{hdr_lbl}\n'
                 '#if defined(__bpf__) || defined(__BPF__)\n'
                 '{\n'
-                f'\tint {iter_var};\n'
+                f'\tint {iter_var} = 0;\n'
                 f'\tbpf_for({iter_var}, 0, {N}) {{\n'
                 f'\tif ((__u32){iter_var} >= {N}U) break;\n'
                 f'\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({ctr_reg}, {init_val}U + (__u32){iter_var} * {step}U, X86_WIDTH_32, 0);\n'
@@ -5792,12 +5976,586 @@ def _x86_aligned_step_cmp_refinement(text, bodies, *, isa, branch_sources):
     return text
 
 
+
+def _x86_mentions_reg(ins, reg, *, isa):
+    for op in getattr(ins, 'operands', ()):
+        ri = isa.reg_info(op)
+        if ri is not None and ri[0] == reg:
+            return True
+        for m in re.finditer(r'\b([a-z][a-z0-9]{1,3})\b', op):
+            ri2 = isa.reg_info(m.group(1))
+            if ri2 is not None and ri2[0] == reg:
+                return True
+    return False
+
+
+def _x86_countdown_setb_loops(text, bodies, *, isa, branch_sources):
+    """Lower dead-counter fixed countdown loops to bpf_for:
+       mov $INIT, ctr32; ... hdr: ... sub $1, ctr32; setb flag8; ... test flag8, flag8; je hdr
+    """
+    for body in bodies:
+        addr_to_idx = {ins.addr: idx for idx, ins in enumerate(body)}
+        non_nop = [idx for idx, ins in enumerate(body) if ins.mnemonic != 'nop']
+        for pos in range(len(non_nop) - 4):
+            hdr_idx = non_nop[pos]
+            hdr = body[hdr_idx]
+            hdr_srcs = branch_sources.get(hdr.addr, [])
+            if len(hdr_srcs) != 1 or hdr_srcs[0][0] is not body:
+                continue
+            je = hdr_srcs[0][1]
+            if je.mnemonic != 'je' or je.reloc_symbol is not None:
+                continue
+            je_idx = addr_to_idx[je.addr]
+            if je_idx <= hdr_idx + 3:
+                continue
+            nn_je = non_nop.index(je_idx)
+            test_idx = non_nop[nn_je - 1]
+            test_ins = body[test_idx]
+            if (test_ins.mnemonic != 'test' or len(test_ins.operands) != 2 or
+                    test_ins.operands[0] != test_ins.operands[1] or
+                    branch_sources.get(je.addr) or branch_sources.get(test_ins.addr)):
+                continue
+            flag_ri = isa.reg_info(test_ins.operands[0])
+            if flag_ri is None or flag_ri[1:] != (8, 0):
+                continue
+            flag_reg = flag_ri[0]
+            sub_idx = setb_idx = None
+            ctr_reg = None
+            for back in range(1, min(7, nn_je)):
+                k = non_nop[nn_je - 1 - back]
+                if k <= hdr_idx:
+                    break
+                ins_k = body[k]
+                if (ins_k.mnemonic == 'setb' and len(ins_k.operands) == 1 and
+                        isa.reg_info(ins_k.operands[0]) == (flag_reg, 8, 0) and
+                        not branch_sources.get(ins_k.addr)):
+                    prev_k = non_nop[nn_je - 2 - back] if (nn_je - 2 - back) >= 0 else -1
+                    if prev_k > hdr_idx:
+                        ins_p = body[prev_k]
+                        if (ins_p.mnemonic == 'sub' and len(ins_p.operands) == 2 and
+                                isa.is_int(ins_p.operands[1]) and isa.parse_int(ins_p.operands[1]) == 1):
+                            cri = isa.reg_info(ins_p.operands[0])
+                            if cri is not None and cri[1:] == (32, 0):
+                                sub_idx, setb_idx, ctr_reg = prev_k, k, cri[0]
+                    break
+                if _x86_writes_reg(ins_k, flag_reg, isa=isa):
+                    break
+            if sub_idx is None or ctr_reg == flag_reg:
+                continue
+            if any(_x86_writes_reg(body[k], ctr_reg, isa=isa) or _x86_mentions_reg(body[k], ctr_reg, isa=isa)
+                   for k in range(hdr_idx, sub_idx)):
+                continue
+            if any(_x86_writes_reg(body[k], ctr_reg, isa=isa) or _x86_mentions_reg(body[k], ctr_reg, isa=isa)
+                   or _x86_mentions_reg(body[k], flag_reg, isa=isa) or _x86_writes_reg(body[k], flag_reg, isa=isa)
+                   for k in range(setb_idx + 1, test_idx)):
+                continue
+            init_val = None
+            for bk in range(hdr_idx - 1, max(-1, hdr_idx - 8), -1):
+                bi = body[bk]
+                if bi.mnemonic == 'nop':
+                    continue
+                if bi.mnemonic == 'mov' and len(bi.operands) == 2 and isa.is_int(bi.operands[1]):
+                    ri = isa.reg_info(bi.operands[0])
+                    if ri in {(ctr_reg, 32, 0), (ctr_reg, 64, 0)}:
+                        init_val = isa.parse_int(bi.operands[1])
+                        break
+                if _x86_writes_reg(bi, ctr_reg, isa=isa) or bi.mnemonic.startswith('j') or bi.mnemonic == 'call':
+                    break
+                if branch_sources.get(bi.addr):
+                    break
+            if init_val is None or not (64 <= init_val <= 1048575):
+                continue
+            ext_in = False
+            for k in range(hdr_idx + 1, je_idx + 1):
+                for sb, sins in branch_sources.get(body[k].addr, []):
+                    if sb is not body or not (hdr_idx <= addr_to_idx[sins.addr] <= je_idx):
+                        ext_in = True
+                        break
+                if ext_in:
+                    break
+            if ext_in:
+                continue
+            N = init_val + 1
+            je_stmt = _x86_find_jcc_stmt(text, 'X86_CC_E', je.addr, hdr.addr)
+            hdr_lbl = f'x86_l_{hdr.addr:x}:'
+            sub_lbl = f'x86_l_{body[sub_idx].addr:x}:'
+            after_setb_idx = setb_idx + 1
+            while after_setb_idx < test_idx and body[after_setb_idx].mnemonic == 'nop':
+                after_setb_idx += 1
+            after_setb_lbl = f'x86_l_{body[after_setb_idx].addr:x}:'
+            test_lbl = f'x86_l_{test_ins.addr:x}:'
+            if (je_stmt is None or text.count(hdr_lbl) != 1 or text.count(sub_lbl) != 1 or
+                    text.count(after_setb_lbl) != 1 or text.count(test_lbl) != 1):
+                continue
+            p_hdr = text.find(hdr_lbl)
+            p_sub = text.find(sub_lbl, p_hdr)
+            p_as = text.find(after_setb_lbl, p_sub)
+            p_test = text.find(test_lbl, p_as)
+            p_je = text.find(je_stmt, p_test)
+            if not (0 <= p_hdr < p_sub < p_as <= p_test < p_je) or 'bpf_for(' in text[p_hdr:p_je]:
+                continue
+            iter_var = f'__x86_cd_iter_{hdr.addr:x}'
+            open_block = (
+                f'{hdr_lbl}\n'
+                '#if defined(__bpf__) || defined(__BPF__)\n'
+                '{\n'
+                f'\tint {iter_var} = 0;\n'
+                f'\tbpf_for({iter_var}, 0, {N}) {{\n'
+                f'\tif ((__u32){iter_var} >= {N}U) break;\n'
+                '#endif'
+            )
+            orig_sub_setb = text[p_sub + len(sub_lbl):p_as]
+            repl_sub_setb = (
+                '\n#if !defined(__bpf__) && !defined(__BPF__)\n'
+                + orig_sub_setb +
+                '\n#endif\n'
+            )
+            orig_test_je = text[p_test + len(test_lbl):p_je + len(je_stmt)]
+            close_block = (
+                '\n#if defined(__bpf__) || defined(__BPF__)\n'
+                '\tcontinue;\n'
+                '\t}\n'
+                f'\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({ctr_reg}, 0xffffffffU, X86_WIDTH_32, 0);\n'
+                f'\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({flag_reg}, 1U, X86_WIDTH_8, 0);\n'
+                f'\tX86_SIM_RUN_OP(X86_OP_TEST_REG, {flag_reg}, {flag_reg}, X86_WIDTH_8, 0, 0);\n'
+                '}\n'
+                '#else\n'
+                + orig_test_je +
+                '\n#endif'
+            )
+            text = text[:p_test + len(test_lbl)] + close_block + text[p_je + len(je_stmt):]
+            text = text[:p_sub + len(sub_lbl)] + repl_sub_setb + text[p_as:]
+            text = text[:p_hdr] + open_block + text[p_hdr + len(hdr_lbl):]
+    return text
+
+
+def _x86_two_latch_counted_loops(text, bodies, *, isa, branch_sources):
+    """Lower single-entry two-latch fixed counted loops (e.g. Tetragon d_path) to bpf_for:
+       xor ctr32, ctr32; ...; jmp hdr;
+       pre_latch: ... inc ctr32; cmp $N, ctr32; je exit;
+       hdr: ...
+       tail_latch: inc ctr32; cmp $N, ctr32; jne hdr; jmp exit
+    """
+    target = lambda i: (i.reloc_target if i.reloc_target is not None
+                        else isa.branch_target(i.operands[0]))
+
+    def is_inc1(ins):
+        if ins.mnemonic == 'inc' and len(ins.operands) == 1:
+            ri = isa.reg_info(ins.operands[0])
+            return ri[0] if ri is not None and ri[1:] == (32, 0) else None
+        if (ins.mnemonic == 'add' and len(ins.operands) == 2 and
+                isa.is_int(ins.operands[1]) and isa.parse_int(ins.operands[1]) == 1):
+            ri = isa.reg_info(ins.operands[0])
+            return ri[0] if ri is not None and ri[1:] == (32, 0) else None
+        return None
+
+    def is_cmp_imm32(ins, reg):
+        if (ins.mnemonic == 'cmp' and len(ins.operands) == 2 and
+                isa.is_int(ins.operands[1])):
+            ri = isa.reg_info(ins.operands[0])
+            if ri == (reg, 32, 0):
+                return isa.parse_int(ins.operands[1])
+        return None
+
+    for body in bodies:
+        addr_to_idx = {ins.addr: idx for idx, ins in enumerate(body)}
+        non_nop = [idx for idx, ins in enumerate(body) if ins.mnemonic != 'nop']
+        for nn_pos in range(len(non_nop) - 8):
+            l2_inc_idx = non_nop[nn_pos]
+            ctr_reg = is_inc1(body[l2_inc_idx])
+            if ctr_reg is None:
+                continue
+            if nn_pos + 3 >= len(non_nop):
+                continue
+            l2_cmp_idx = non_nop[nn_pos + 1]
+            l2_jne_idx = non_nop[nn_pos + 2]
+            l2_jmp_idx = non_nop[nn_pos + 3]
+            l2_cmp, l2_jne, l2_jmp = body[l2_cmp_idx], body[l2_jne_idx], body[l2_jmp_idx]
+            N = is_cmp_imm32(l2_cmp, ctr_reg)
+            if N is None or not (64 <= N <= 1048576):
+                continue
+            if (l2_jne.mnemonic != 'jne' or l2_jne.reloc_symbol is not None or
+                    not l2_jne.operands or not isa.has_direct_branch_target(l2_jne.operands[0])):
+                continue
+            if (l2_jmp.mnemonic != 'jmp' or l2_jmp.reloc_symbol is not None or
+                    not l2_jmp.operands or not isa.has_direct_branch_target(l2_jmp.operands[0])):
+                continue
+            if branch_sources.get(l2_cmp.addr) or branch_sources.get(l2_jne.addr) or branch_sources.get(l2_jmp.addr):
+                continue
+            hdr_addr = target(l2_jne)
+            exit_addr = target(l2_jmp)
+            if hdr_addr not in addr_to_idx:
+                continue
+            hdr_idx = addr_to_idx[hdr_addr]
+            if not (hdr_idx < l2_inc_idx):
+                continue
+            nn_hdr = non_nop.index(hdr_idx)
+            if nn_hdr < 5:
+                continue
+            l1_je_idx = non_nop[nn_hdr - 1]
+            l1_cmp_idx = non_nop[nn_hdr - 2]
+            l1_inc_idx = non_nop[nn_hdr - 3]
+            l1_inc, l1_cmp, l1_je = body[l1_inc_idx], body[l1_cmp_idx], body[l1_je_idx]
+            if is_inc1(l1_inc) != ctr_reg or is_cmp_imm32(l1_cmp, ctr_reg) != N:
+                continue
+            if (l1_je.mnemonic != 'je' or l1_je.reloc_symbol is not None or
+                    not l1_je.operands or not isa.has_direct_branch_target(l1_je.operands[0]) or
+                    target(l1_je) != exit_addr):
+                continue
+            if branch_sources.get(l1_cmp.addr) or branch_sources.get(l1_je.addr):
+                continue
+            entry_jmp_idx = None
+            for back in range(1, min(32, nn_hdr - 3)):
+                k = non_nop[nn_hdr - 3 - back]
+                ins_k = body[k]
+                if (ins_k.mnemonic == 'jmp' and ins_k.reloc_symbol is None and
+                        ins_k.operands and isa.has_direct_branch_target(ins_k.operands[0]) and
+                        target(ins_k) == hdr_addr):
+                    entry_jmp_idx = k
+                    break
+            if entry_jmp_idx is None:
+                continue
+            nn_ej = non_nop.index(entry_jmp_idx)
+            zero_ok = False
+            for back in range(1, min(6, nn_ej + 1)):
+                bi = body[non_nop[nn_ej - back]]
+                if (bi.mnemonic == 'xor' and len(bi.operands) == 2 and
+                        bi.operands[0] == bi.operands[1] and isa.reg_info(bi.operands[0]) == (ctr_reg, 32, 0)):
+                    zero_ok = True
+                    break
+                if (bi.mnemonic == 'mov' and len(bi.operands) == 2 and
+                        isa.is_int(bi.operands[1]) and isa.parse_int(bi.operands[1]) == 0 and
+                        isa.reg_info(bi.operands[0]) in {(ctr_reg, 32, 0), (ctr_reg, 64, 0)}):
+                    zero_ok = True
+                    break
+                if _x86_writes_reg(bi, ctr_reg, isa=isa) or bi.mnemonic.startswith('j') or bi.mnemonic == 'call':
+                    break
+                if branch_sources.get(bi.addr):
+                    break
+            if not zero_ok:
+                continue
+            region_start = entry_jmp_idx + 1
+            region_end = l2_jmp_idx
+            ext_bad = False
+            for k in range(region_start, region_end + 1):
+                for sb, sins in branch_sources.get(body[k].addr, []):
+                    if sb is not body:
+                        ext_bad = True; break
+                    s_idx = addr_to_idx[sins.addr]
+                    if not (region_start <= s_idx <= region_end):
+                        if not (s_idx == entry_jmp_idx and k == hdr_idx):
+                            ext_bad = True; break
+                if ext_bad:
+                    break
+            if ext_bad:
+                continue
+            allowed_ctr = {l1_inc_idx, l1_cmp_idx, l2_inc_idx, l2_cmp_idx}
+            if any((_x86_writes_reg(body[k], ctr_reg, isa=isa) or _x86_mentions_reg(body[k], ctr_reg, isa=isa))
+                   for k in range(region_start, region_end + 1) if k not in allowed_ctr):
+                continue
+            after_ej_idx = entry_jmp_idx + 1
+            while after_ej_idx < l1_inc_idx and body[after_ej_idx].mnemonic == 'nop':
+                after_ej_idx += 1
+            after_l2_idx = l2_jmp_idx + 1
+            while after_l2_idx < len(body) and body[after_l2_idx].mnemonic == 'nop':
+                after_l2_idx += 1
+            if after_l2_idx >= len(body):
+                continue
+            ej_lbl = f'x86_l_{body[entry_jmp_idx].addr:x}:'
+            after_ej_lbl = f'x86_l_{body[after_ej_idx].addr:x}:'
+            l1_inc_lbl = f'x86_l_{l1_inc.addr:x}:'
+            l1_je_stmt = _x86_find_jcc_stmt(text, 'X86_CC_E', l1_je.addr, exit_addr)
+            l2_inc_lbl = f'x86_l_{body[l2_inc_idx].addr:x}:'
+            after_l2_lbl = f'x86_l_{body[after_l2_idx].addr:x}:'
+            if (l1_je_stmt is None or text.count(ej_lbl) != 1 or text.count(after_ej_lbl) != 1 or
+                    text.count(l1_inc_lbl) != 1 or text.count(l2_inc_lbl) != 1 or
+                    text.count(after_l2_lbl) != 1):
+                continue
+            p_ej = text.find(ej_lbl)
+            p_after_ej = text.find(after_ej_lbl, p_ej)
+            p_l1_inc = text.find(l1_inc_lbl, p_after_ej)
+            p_l1_je = text.find(l1_je_stmt, p_l1_inc)
+            p_l2_inc = text.find(l2_inc_lbl, p_l1_je)
+            p_after_l2 = text.find(after_l2_lbl, p_l2_inc)
+            if not (0 <= p_ej < p_after_ej < p_l1_inc < p_l1_je < p_l2_inc < p_after_l2):
+                continue
+            if 'bpf_for(' in text[p_ej:p_after_l2]:
+                continue
+            iter_var = f'__x86_tl_iter_{hdr_addr:x}'
+            ej_end = p_after_ej
+            l1_end = p_l1_je + len(l1_je_stmt)
+            l2_end = p_after_l2
+            orig_ej = text[p_ej + len(ej_lbl):ej_end]
+            orig_l1 = text[p_l1_inc + len(l1_inc_lbl):l1_end]
+            orig_l2 = text[p_l2_inc + len(l2_inc_lbl):l2_end]
+            repl_ej = (
+                '\n#if defined(__bpf__) || defined(__BPF__)\n'
+                '{\n'
+                f'\tint {iter_var} = 0;\n'
+                f'\tbpf_for({iter_var}, 0, {N}) {{\n'
+                f'\tif ((__u32){iter_var} >= {N}U) break;\n'
+                f'\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({ctr_reg}, (__u32){iter_var}, X86_WIDTH_32, 0);\n'
+                f'\tgoto x86_l_{hdr_addr:x};\n'
+                '#else\n'
+                + orig_ej +
+                '\n#endif\n'
+            )
+            repl_l1 = (
+                '\n#if defined(__bpf__) || defined(__BPF__)\n'
+                '\tcontinue;\n'
+                '#else\n'
+                + orig_l1 +
+                '\n#endif'
+            )
+            repl_l2 = (
+                '\n#if defined(__bpf__) || defined(__BPF__)\n'
+                '\tcontinue;\n'
+                '\t}\n'
+                f'\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({ctr_reg}, {N}U, X86_WIDTH_32, 0);\n'
+                f'\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, {ctr_reg}, X86_REG_NONE, X86_WIDTH_32, 0, {N}ULL);\n'
+                f'\tgoto x86_l_{exit_addr:x};\n'
+                '}\n'
+                '#else\n'
+                + orig_l2 +
+                '\n#endif\n'
+            )
+            text = text[:p_l2_inc + len(l2_inc_lbl)] + repl_l2 + text[l2_end:]
+            text = text[:p_l1_inc + len(l1_inc_lbl)] + repl_l1 + text[l1_end:]
+            text = text[:p_ej + len(ej_lbl)] + repl_ej + text[ej_end:]
+    return text
+
+
+
+def _x86_qword_copy_loops(text, bodies, *, isa, branch_sources):
+    """Lower 8-byte indexed word-copy loops (64-bit and 32-bit index variants) to bpf_for.
+
+    Pattern A (7 insns):
+      hdr: mov idx64, ctr64
+           mov tmp64, QWORD PTR [src+ctr64*1(+0x0)]
+           mov QWORD PTR [dst+idx64*1(+0x0)], tmp64
+           lea ctr64, [idx64+0x8]
+           add idx64, 0x10
+           cmp idx64, lim64
+           jbe hdr
+
+    Pattern B (8 insns):
+      hdr: mov idx32, ctr32
+           mov tmp64, QWORD PTR [src+idx64*1(+0x0)]
+           mov QWORD PTR [dst+idx64*1(+0x0)], tmp64
+           lea idx32, [ctr64+0x8]
+           add ctr32, 0x10
+           cmp ctr32, lim32
+           mov ctr32, idx32
+           jbe hdr
+    """
+    target = lambda i: (i.reloc_target if i.reloc_target is not None
+                        else isa.branch_target(i.operands[0]))
+
+    def is_qword_indexed_mem(op, expected_idx_reg):
+        if not isa.is_mem(op) or isa.operand_width(op) != 64:
+            return None
+        base, ix, scale, disp = isa.parse_mem_terms(op)
+        if disp != 0 or scale != 0 or base == 'X86_REG_NONE':
+            return None
+        if ix == expected_idx_reg:
+            return base
+        if base == expected_idx_reg and ix != 'X86_REG_NONE':
+            return ix
+        return None
+
+    for body in bodies:
+        addr_to_idx = {ins.addr: idx for idx, ins in enumerate(body)}
+        non_nop = [idx for idx, ins in enumerate(body) if ins.mnemonic != 'nop']
+        for nn_pos in range(len(non_nop) - 7):
+            hdr_idx = non_nop[nn_pos]
+            hdr = body[hdr_idx]
+            hdr_srcs = branch_sources.get(hdr.addr, [])
+            if len(hdr_srcs) != 1 or hdr_srcs[0][0] is not body:
+                continue
+            jbe = hdr_srcs[0][1]
+            if jbe.mnemonic != 'jbe' or jbe.reloc_symbol is not None:
+                continue
+            jbe_idx = addr_to_idx[jbe.addr]
+            nn_jbe = non_nop.index(jbe_idx)
+            span = nn_jbe - nn_pos + 1
+            if span not in (7, 8):
+                continue
+            seq = [body[non_nop[nn_pos + k]] for k in range(span)]
+            if any(ins.reloc_symbol is not None for ins in seq):
+                continue
+            if any(branch_sources.get(ins.addr) for ins in seq[1:]):
+                continue
+            # Require entry zeroing of ctr immediately before hdr (skipping nops)
+            if nn_pos < 1:
+                continue
+            prev_ins = body[non_nop[nn_pos - 1]]
+            variant = None
+            ctr_reg = idx_reg = lim_reg = None
+            width_macro = None
+            if span == 7 and [i.mnemonic for i in seq] == ['mov', 'mov', 'mov', 'lea', 'add', 'cmp', 'jbe']:
+                i_copy, i_ld, i_st, i_lea, i_add, i_cmp, i_jbe = seq
+                idx_ri = isa.reg_info(i_copy.operands[0])
+                ctr_ri = isa.reg_info(i_copy.operands[1])
+                ld_dst = isa.reg_info(i_ld.operands[0])
+                st_src = isa.reg_info(i_st.operands[1])
+                lea_dst = isa.reg_info(i_lea.operands[0])
+                add_dst = isa.reg_info(i_add.operands[0])
+                cmp0 = isa.reg_info(i_cmp.operands[0])
+                cmp1 = isa.reg_info(i_cmp.operands[1])
+                if not (idx_ri and ctr_ri and ld_dst and st_src and lea_dst and add_dst and cmp0 and cmp1):
+                    continue
+                if (idx_ri[1:] != (64, 0) or ctr_ri[1:] != (64, 0) or idx_ri[0] == ctr_ri[0] or
+                        ld_dst[1:] != (64, 0) or st_src != ld_dst or
+                        lea_dst != ctr_ri or add_dst != idx_ri or cmp0 != idx_ri or cmp1[1:] != (64, 0) or
+                        not isa.is_int(i_add.operands[1]) or isa.parse_int(i_add.operands[1]) != 16):
+                    continue
+                src_base = is_qword_indexed_mem(i_ld.operands[1], ctr_ri[0])
+                dst_base = is_qword_indexed_mem(i_st.operands[0], idx_ri[0])
+                lb, lix, lsc, ldisp = isa.parse_mem_terms(i_lea.operands[1])
+                if not (src_base and dst_base and lb == idx_ri[0] and lix == 'X86_REG_NONE' and ldisp == 8):
+                    continue
+                if cmp1[0] in {ctr_ri[0], idx_ri[0]}:
+                    continue
+                if (prev_ins.mnemonic == 'xor' and len(prev_ins.operands) == 2 and
+                        prev_ins.operands[0] == prev_ins.operands[1]):
+                    zri = isa.reg_info(prev_ins.operands[0])
+                    if not (zri and zri[0] == ctr_ri[0] and zri[1] in (32, 64)):
+                        continue
+                else:
+                    # Also allow 1 intervening non-ctr load (e.g. mov r8, [rsp+0x10] at 0xbb7)
+                    ok_zero = False
+                    for back in range(1, min(4, nn_pos + 1)):
+                        bi = body[non_nop[nn_pos - back]]
+                        if bi.mnemonic == 'xor' and len(bi.operands) == 2 and bi.operands[0] == bi.operands[1]:
+                            zri = isa.reg_info(bi.operands[0])
+                            if zri and zri[0] == ctr_ri[0] and zri[1] in (32, 64):
+                                ok_zero = True; break
+                        if _x86_writes_reg(bi, ctr_ri[0], isa=isa) or bi.mnemonic.startswith('j') or bi.mnemonic == 'call':
+                            break
+                        if branch_sources.get(bi.addr):
+                            break
+                    if not ok_zero:
+                        continue
+                variant = 'A'
+                ctr_reg, idx_reg, lim_reg, width_macro = ctr_ri[0], idx_ri[0], cmp1[0], 'X86_WIDTH_64'
+            elif span == 8 and [i.mnemonic for i in seq] == ['mov', 'mov', 'mov', 'lea', 'add', 'cmp', 'mov', 'jbe']:
+                i_copy, i_ld, i_st, i_lea, i_add, i_cmp, i_movback, i_jbe = seq
+                idx_ri = isa.reg_info(i_copy.operands[0])
+                ctr_ri = isa.reg_info(i_copy.operands[1])
+                ld_dst = isa.reg_info(i_ld.operands[0])
+                st_src = isa.reg_info(i_st.operands[1])
+                lea_dst = isa.reg_info(i_lea.operands[0])
+                add_dst = isa.reg_info(i_add.operands[0])
+                cmp0 = isa.reg_info(i_cmp.operands[0])
+                cmp1 = isa.reg_info(i_cmp.operands[1])
+                mb0 = isa.reg_info(i_movback.operands[0])
+                mb1 = isa.reg_info(i_movback.operands[1])
+                if not (idx_ri and ctr_ri and ld_dst and st_src and lea_dst and add_dst and cmp0 and cmp1 and mb0 and mb1):
+                    continue
+                if (idx_ri[1:] != (32, 0) or ctr_ri[1:] != (32, 0) or idx_ri[0] == ctr_ri[0] or
+                        ld_dst[1:] != (64, 0) or st_src != ld_dst or
+                        lea_dst != idx_ri or add_dst != ctr_ri or cmp0 != ctr_ri or cmp1[1:] != (32, 0) or
+                        mb0 != ctr_ri or mb1 != idx_ri or
+                        not isa.is_int(i_add.operands[1]) or isa.parse_int(i_add.operands[1]) != 16):
+                    continue
+                src_base = is_qword_indexed_mem(i_ld.operands[1], idx_ri[0])
+                dst_base = is_qword_indexed_mem(i_st.operands[0], idx_ri[0])
+                lb, lix, lsc, ldisp = isa.parse_mem_terms(i_lea.operands[1])
+                if not (src_base and dst_base and lb == ctr_ri[0] and lix == 'X86_REG_NONE' and ldisp == 8):
+                    continue
+                if cmp1[0] in {ctr_ri[0], idx_ri[0]}:
+                    continue
+                ok_zero = False
+                for back in range(1, min(4, nn_pos + 1)):
+                    bi = body[non_nop[nn_pos - back]]
+                    if bi.mnemonic == 'xor' and len(bi.operands) == 2 and bi.operands[0] == bi.operands[1]:
+                        zri = isa.reg_info(bi.operands[0])
+                        if zri and zri[0] == ctr_ri[0] and zri[1] in (32, 64):
+                            ok_zero = True; break
+                    if _x86_writes_reg(bi, ctr_ri[0], isa=isa) or bi.mnemonic.startswith('j') or bi.mnemonic == 'call':
+                        break
+                    if branch_sources.get(bi.addr):
+                        break
+                if not ok_zero:
+                    continue
+                variant = 'B'
+                ctr_reg, idx_reg, lim_reg, width_macro = ctr_ri[0], idx_ri[0], cmp1[0], 'X86_WIDTH_32'
+            else:
+                continue
+
+            after_idx = jbe_idx + 1
+            while after_idx < len(body) and body[after_idx].mnemonic == 'nop':
+                after_idx += 1
+            if after_idx >= len(body):
+                continue
+            hdr_lbl = f'x86_l_{hdr.addr:x}:'
+            after_lbl = f'x86_l_{body[after_idx].addr:x}:'
+            jbe_stmt = _x86_find_jcc_stmt(text, 'X86_CC_BE', jbe.addr, hdr.addr)
+            if jbe_stmt is None or text.count(hdr_lbl) != 1 or text.count(after_lbl) != 1:
+                continue
+            p_hdr = text.find(hdr_lbl)
+            p_jbe = text.find(jbe_stmt, p_hdr)
+            p_after = text.find(after_lbl, p_jbe)
+            if not (0 <= p_hdr < p_jbe < p_after) or 'bpf_for(' in text[p_hdr:p_after] or 'bpf_probe_read_kernel(' in text[p_hdr:p_after]:
+                continue
+            orig_body = text[p_hdr + len(hdr_lbl):p_after]
+            if orig_body.count(jbe_stmt) != 1:
+                continue
+            # Strip labels inside the duplicated fast-path body so no duplicate C labels exist!
+            fast_body = orig_body.replace(jbe_stmt, '')
+            fast_body = re.sub(r'^x86_l_[0-9a-f]+:\n', '', fast_body, flags=re.MULTILINE)
+            tag = f'{hdr.addr:x}'
+            lim_read = f'(__u32)X86_SIM_L_READ_REG({lim_reg})' if variant == 'B' else f'X86_SIM_L_READ_REG({lim_reg})'
+            if variant == 'A':
+                post_state = (
+                    f'\t\t__u64 __wc_end_{tag} = (__wc_lim_{tag} >= 8ULL) ? __wc_lim_{tag} : 8ULL;\n'
+                    f'\t\tasm volatile("%0 >>= 3\\n\\t%0 <<= 3" : "+r"(__wc_end_{tag}));\n'
+                    f'\t\tX86_SIM_L_WRITE_REG_WIDTH({ctr_reg}, __wc_end_{tag}, X86_WIDTH_64);\n'
+                    f'\t\tX86_SIM_L_WRITE_REG_WIDTH({idx_reg}, __wc_end_{tag} + 8ULL, X86_WIDTH_64);\n'
+                    f'\t\tX86_SIM_RUN_OP(X86_OP_CMP_REG, {idx_reg}, {lim_reg}, X86_WIDTH_64, 0, 0);\n'
+                )
+            else:
+                post_state = (
+                    f'\t\t__u32 __wc_end_{tag} = __wc_n_{tag} * 8U;\n'
+                    f'\t\tX86_SIM_L_WRITE_REG_WIDTH({ctr_reg}, (__u64)(__wc_end_{tag} + 8U), X86_WIDTH_32);\n'
+                    f'\t\tX86_SIM_RUN_OP(X86_OP_CMP_REG, {ctr_reg}, {lim_reg}, X86_WIDTH_32, 0, 0);\n'
+                    f'\t\tX86_SIM_L_WRITE_REG_WIDTH({idx_reg}, (__u64)__wc_end_{tag}, X86_WIDTH_32);\n'
+                    f'\t\tX86_SIM_L_WRITE_REG_WIDTH({ctr_reg}, (__u64)__wc_end_{tag}, X86_WIDTH_32);\n'
+                )
+            fb_body = orig_body.replace(f'x86_l_{hdr.addr:x})', f'__wc_fb_{tag})')
+            replacement = (
+                '\n#if defined(__bpf__) || defined(__BPF__)\n'
+                '{\n'
+                f'\t__u64 __wc_lim_{tag} = (__u64)({lim_read});\n'
+                f'\tif ((__wc_lim_{tag} >> 16) == 0ULL) {{\n'
+                f'\t\t__u32 __wc_n_{tag} = (__wc_lim_{tag} >= 8ULL) ? (__u32)(__wc_lim_{tag} >> 3) : 1U;\n'
+                f'\t\tint __wc_it_{tag} = 0;\n'
+                f'\t\tbpf_for(__wc_it_{tag}, 0, __wc_n_{tag}) {{\n'
+                f'\t\t\tif ((__u32)__wc_it_{tag} >= __wc_n_{tag}) break;\n'
+                f'\t\t\tX86_SIM_L_WRITE_REG_WIDTH({ctr_reg}, (__u64)(__u32)__wc_it_{tag} * 8ULL, {width_macro});\n'
+                + fast_body +
+                '\t\t}\n'
+                + post_state +
+                f'\t\tgoto x86_l_{body[after_idx].addr:x};\n'
+                '\t}\n'
+                '}\n'
+                '#endif\n'
+                f'__wc_fb_{tag}: ;\n'
+                + fb_body
+            )
+            text = text[:p_hdr + len(hdr_lbl)] + replacement + text[p_after:]
+    return text
+
+
 def x86_counted_iterator_loops(text, bodies, *, isa):
     """Lower non-nested counted native loops (pointer-stride, bounded-guard inner, fixed outer) to bpf_for."""
     branch_sources = _x86_collect_branch_sources(bodies, isa=isa)
     lowered_ranges = []
     text = _x86_ptr_stride_loops(text, bodies, isa=isa, branch_sources=branch_sources, lowered_ranges=lowered_ranges)
     text = _x86_bounded_guard_inner_loops(text, bodies, isa=isa, branch_sources=branch_sources, skip_ranges=lowered_ranges)
+    text = _x86_countdown_setb_loops(text, bodies, isa=isa, branch_sources=branch_sources)
+    text = _x86_two_latch_counted_loops(text, bodies, isa=isa, branch_sources=branch_sources)
+    text = _x86_qword_copy_loops(text, bodies, isa=isa, branch_sources=branch_sources)
     return text
 
 
