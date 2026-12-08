@@ -5,11 +5,11 @@ from collections import deque
 
 _RE_BB = re.compile(r'  bb\.(\d+)[^:]*:')
 _RE_MASK_FWD = re.compile(r'\s*\$[rw](\d+) = AND_ri(?:_32)? (?:killed )?\$[rw]\d+, (-?\d+)(?:,| ::|$)')
-_RE_COPY = re.compile(r'\s*\$[rw](\d+) = (?:COPY|KILL|MOV_rr(?:_32)?|MOV_32_64) (?:killed )?\$[rw](\d+)(?:,| ::|$)')
-_RE_STORE0 = re.compile(r'\s*(?:STD|STW32) (?:killed )?\$[rw](\d+), %stack\.(\d+), 0(?:,| ::|$)')
+_RE_COPY = re.compile(r'\s*(?:renamable )?\$[rw](\d+) = (?:COPY|KILL|MOV_rr(?:_32)?|MOV_32_64) (?:(?:killed|undef|renamable) )*\$[rw](\d+)(?:,| ::|$)')
+_RE_STORE0 = re.compile(r'\s*(?:STD|STW32) (?:(?:killed|undef|renamable) )*\$[rw](\d+), %stack\.(\d+), 0(?:,| ::|$)')
 _RE_CALL = re.compile(r'\b(?:JALX?|CALL)\b')
 _RE_BRANCH = re.compile(
-    r'\s*J(?:(?:EQ|NE)_ri(?:_32)? (?:killed )?\$[rw](\d+), (?:4|7|9|10)|'
+    r'\s*J(?:(?:EQ|NE)_ri(?:_32)? (?:(?:killed|undef|renamable) )*\$[rw](\d+), (?:4|7|9|10|13)|'
     r'(?:UGT|ULE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 8|'
     r'(?:ULT|UGE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 10),')
 _RE_SCALAR_BRANCH = re.compile(r'\s*J(?:EQ|NE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 0,')
@@ -27,10 +27,14 @@ _RE_LOAD_ANY = re.compile(r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32) %stack\.(\d
 _RE_STORE_ANY = re.compile(r'\s*(?:STD|STW32) (?:killed )?\$[rw](\d+), %stack\.(\d+), (\d+)(?:,| ::|$)')
 _RE_SUBREG = re.compile(r'\s*\$r(\d+) = SUBREG_TO_REG 0, (?:killed )?\$w(\d+),')
 _RE_UNARY = re.compile(
-    r'\s*\$[rw](\d+) = (?:(?:nuw|nsw|exact|disjoint|nneg) )*'
+    r'\s*(?:renamable )?\$[rw](\d+) = (?:(?:nuw|nsw|exact|disjoint|nneg) )*'
     r'(?:ADD|SUB|AND|OR|XOR|SLL|SRL|SRA|LSH|RSH|ARSH)_ri(?:_32)? '
-    r'(?:killed )?\$[rw](\d+), -?\d+(?:,| ::|$)')
-_RE_LOAD0 = re.compile(r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32) %stack\.(\d+), 0(?:,| ::|$)')
+    r'(?:(?:killed|undef|renamable) )*\$[rw](\d+), -?\d+(?:,| ::|$)')
+_RE_LOAD0 = re.compile(r'\s*(?:(?:dead|renamable) )*\$[rw](\d+) = (?:LDD|LDW32) %stack\.(\d+), 0(?:,| ::|$)')
+_RE_EQ_RR = re.compile(
+    r'\s*J(?:EQ|NE)_rr(?:_32)? '
+    r'(?:(?:killed|undef|renamable) )*\$[rw](\d+), '
+    r'(?:(?:killed|undef|renamable) )*\$[rw](\d+),')
 _RE_CMP_RR = re.compile(
     r'\s*JU(?:GT|GE|LT|LE)_rr(?:_32)? '
     r'(?:(?:killed|undef|renamable) )*\$[rw](\d+), '
@@ -258,6 +262,11 @@ def pointer_offset_loads(body, machine_blocks, register_effects, seeds):
                 if copy:
                     kind = 3
                     a, b = int(copy[1]), int(copy[2])
+                else:
+                    eq_rr = _RE_EQ_RR.match(line)
+                    if eq_rr:
+                        kind = 4
+                        a, b = int(eq_rr[1]), int(eq_rr[2])
             if seed_mask or kill_mask or kind:
                 ops.append((position, seed_mask, ~kill_mask, kind, a, b))
         ops.reverse()
@@ -290,6 +299,11 @@ def pointer_offset_loads(body, machine_blocks, register_effects, seeds):
             elif kind == 3:
                 if old_live & (1 << a):
                     live |= 1 << b
+            elif kind == 4:
+                if old_live & (1 << a):
+                    live |= 1 << b
+                if old_live & (1 << b):
+                    live |= 1 << a
         if live != incoming[n]:
             incoming[n] = live
             for parent in parents[n]:
@@ -489,8 +503,8 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
             if store and store[1] == 'STD':
                 stores[position] = proofs.get(int(store[2]))
             add_rr = re.match(
-                r'\s*(?:dead )?\$r\d+ = (?:(?:nuw|nsw|exact|disjoint|nneg) )*ADD_rr '
-                r'(?:killed )?\$r(\d+), (?:killed )?\$r(\d+)(?:,| ::|$)', line)
+                r'\s*(?:(?:dead|renamable) )*\$r\d+ = (?:(?:nuw|nsw|exact|disjoint|nneg) )*ADD_rr '
+                r'(?:(?:killed|undef|renamable) )*\$r(\d+), (?:(?:killed|undef|renamable) )*\$r(\d+)(?:,| ::|$)', line)
             if add_rr:
                 a_reg, b_reg = int(add_rr[1]), int(add_rr[2])
                 add_rr_sites.append((current, position, a_reg, proofs.get(a_reg), b_reg, proofs.get(b_reg)))
@@ -502,7 +516,7 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
                 if inline_add:
                     a_reg, b_reg = int(inline_add[1]), int(inline_add[2])
                     add_rr_sites.append((current, position, a_reg, proofs.get(a_reg), b_reg, proofs.get(b_reg)))
-            definition = re.match(r'\s*(?:dead )?\$([rw])(\d+) = (?:(?:nuw|nsw|exact|disjoint|nneg) )*(\w+) (.*)', line)
+            definition = re.match(r'\s*(?:(?:dead|renamable) )*\$([rw])(\d+) = (?:(?:nuw|nsw|exact|disjoint|nneg) )*(\w+) (.*)', line)
             requirement = None
             input_root = None
             if definition:
@@ -512,7 +526,7 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
                 word = opcode in ('MOV_32_64', 'SUBREG_TO_REG') or (kind == 'w' and (
                     opcode in ('LDB32', 'LDH32', 'LDW32') or
                     re.fullmatch(r'[A-Z]+_r[ri]_32', opcode)))
-                copy = re.match(r'(?:killed )?\$[rw](\d+)(?:,|$)', operands)
+                copy = re.match(r'(?:(?:killed|undef|renamable) )*\$[rw](\d+)(?:,|$)', operands)
                 used, _ = register_effects(line)
                 input_load = re.fullmatch(
                     r'(?:killed )?\$r(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?',
@@ -615,11 +629,18 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
         offset_seeds = {}
         for position, line in enumerate(lines):
             sp_branch = re.match(
-                r'\s*J(?:EQ|NE)_ri (?:killed )?\$r(\d+), (-\d+),', line)
+                r'\s*J(?:EQ|NE)_ri(?:_32)? (?:(?:killed|undef|renamable) )*\$[rw](\d+), (-?\d+),', line)
             if sp_branch:
                 imm = int(sp_branch[2])
-                if -2048 <= imm <= -8 and imm % 8 == 0:
+                if (-2048 <= imm <= -8 and imm % 8 == 0) or (1 <= imm <= 16):
                     offset_seeds[position] = offset_seeds.get(position, 0) | (1 << int(sp_branch[1]))
+            ord_rr = re.match(
+                r'\s*J[US](?:LT|LE|GT|GE)_rr(?:_32)? '
+                r'(?:(?:killed|undef|renamable) )*\$[rw](\d+), '
+                r'(?:(?:killed|undef|renamable) )*\$[rw](\d+),', line)
+            if ord_rr:
+                offset_seeds[position] = (offset_seeds.get(position, 0) |
+                                          (1 << int(ord_rr[1])) | (1 << int(ord_rr[2])))
         for blk, pos, a_reg, req_a, b_reg, req_b in add_rr_sites:
             known = numeric_in[blk] | numeric_components
             a_num = req_a is not None and (req_a & ~known) == 0
