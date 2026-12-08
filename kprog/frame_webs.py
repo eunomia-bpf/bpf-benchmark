@@ -70,44 +70,113 @@ def pack_frame_webs(document):
                 else:
                     roots[k] = root(first)
             return first
-        zero = (0,) * sizes[slot]
-        unknown = (1,) * sizes[slot]
-        outgoing = dict.fromkeys(blocks, zero)
-        queue = deque(blocks)
-        queued = set(queue)
-        def incoming(n):
-            value = list(unknown if n == entry or not parents[n] else zero)
-            for p in parents[n]:
-                value = [a | b for a, b in zip(value, outgoing[p])]
-            return value
-        while queue:
-            n = queue.popleft()
-            queued.remove(n)
-            state = incoming(n)
-            for i, st, off, width in ops.get(n, []):
-                if st:
-                    state[off:off + width] = [1 << definitions[n, i]] * width
-            value = tuple(state)
-            if value != outgoing[n]:
-                outgoing[n] = value
-                for target in set(blocks[n]['successors']) - queued:
-                    queue.append(target)
-                    queued.add(target)
         reads = {}
         valid = True
-        for n, seq in ops.items():
-            state = incoming(n)
-            for i, st, off, width in seq:
+        local_only = False
+        if len(ops) == 1:
+            n0, seq0 = next(iter(ops.items()))
+            state = [1] * sizes[slot]
+            all_killed = True
+            for i, st, off, width in seq0:
                 if st:
-                    state[off:off + width] = [1 << definitions[n, i]] * width
+                    state[off:off + width] = [1 << definitions[n0, i]] * width
                 else:
                     mask = 0
                     for value in state[off:off + width]:
                         mask |= value
                     if not mask or mask & 1:
-                        valid = False
+                        all_killed = False
                         break
-                    reads[n, i] = merge(mask)
+                    reads[n0, i] = merge(mask)
+            if all_killed:
+                local_only = True
+            else:
+                reads.clear()
+                roots = list(range(len(definitions) + 1))
+        if not local_only:
+            sz = sizes[slot]
+            full_width = all(off == 0 and width == sz for seq in ops.values() for _, _, off, width in seq)
+            if full_width:
+                # Single-int reaching definitions: 10-20x faster than per-byte tuple zip.
+                outgoing = dict.fromkeys(blocks, 0)
+                last_def = {}
+                for n, seq in ops.items():
+                    ld = 0
+                    for i, st, _off, _width in seq:
+                        if st:
+                            ld = 1 << definitions[n, i]
+                    if ld:
+                        last_def[n] = ld
+                roots_set = {n for n in blocks if n == entry or not parents[n]}
+                queue = deque(n for n in blocks if n in roots_set or n in last_def)
+                queued = set(queue)
+                while queue:
+                    n = queue.popleft()
+                    queued.remove(n)
+                    ld = last_def.get(n)
+                    if ld:
+                        val = ld
+                    else:
+                        val = 1 if n in roots_set else 0
+                        for p in parents[n]:
+                            val |= outgoing[p]
+                    if val != outgoing[n]:
+                        outgoing[n] = val
+                        for target in blocks[n]['successors']:
+                            if target not in queued:
+                                queue.append(target)
+                                queued.add(target)
+                for n, seq in ops.items():
+                    val = 1 if n in roots_set else 0
+                    for p in parents[n]:
+                        val |= outgoing[p]
+                    for i, st, _off, _width in seq:
+                        if st:
+                            val = 1 << definitions[n, i]
+                        else:
+                            if not val or val & 1:
+                                valid = False
+                                break
+                            reads[n, i] = merge(val)
+            else:
+                zero = (0,) * sz
+                unknown = (1,) * sz
+                outgoing = dict.fromkeys(blocks, zero)
+                roots_set = {n for n in blocks if n == entry or not parents[n]}
+                queue = deque(n for n in blocks if n in roots_set or n in ops)
+                queued = set(queue)
+                def incoming(n):
+                    value = list(unknown if n in roots_set else zero)
+                    for p in parents[n]:
+                        value = [a | b for a, b in zip(value, outgoing[p])]
+                    return value
+                while queue:
+                    n = queue.popleft()
+                    queued.remove(n)
+                    state = incoming(n)
+                    for i, st, off, width in ops.get(n, []):
+                        if st:
+                            state[off:off + width] = [1 << definitions[n, i]] * width
+                    value = tuple(state)
+                    if value != outgoing[n]:
+                        outgoing[n] = value
+                        for target in blocks[n]['successors']:
+                            if target not in queued:
+                                queue.append(target)
+                                queued.add(target)
+                for n, seq in ops.items():
+                    state = incoming(n)
+                    for i, st, off, width in seq:
+                        if st:
+                            state[off:off + width] = [1 << definitions[n, i]] * width
+                        else:
+                            mask = 0
+                            for value in state[off:off + width]:
+                                mask |= value
+                            if not mask or mask & 1:
+                                valid = False
+                                break
+                            reads[n, i] = merge(mask)
         if not valid:
             continue
         groups = {}
@@ -162,68 +231,112 @@ def pack_frame_webs(document):
         document = head + 'body:             |\n' + body + '\n' 
     if not webs:
         return document, dict(rematerialized=rematerialized, widened=widened)
-    byte_masks = []
     count = 0
     for w in webs:
-        byte_masks.append(((1 << w['size']) - 1) << count)
         w['byte_start'] = count
         count += w['size']
+    partial = [False] * len(webs)
+    for w, _st, off, width in rewritten.values():
+        if off != 0 or width != webs[w]['size']:
+            partial[w] = True
+    unit_start = []
+    unit_owner = []
+    unit_weight = []
+    for w, data in enumerate(webs):
+        unit_start.append(len(unit_owner))
+        if partial[w]:
+            unit_owner.extend([w] * data['size'])
+            unit_weight.extend([1] * data['size'])
+        else:
+            unit_owner.append(w)
+            unit_weight.append(data['size'])
     effects, uses, kills = {}, {}, {}
     for n, block in blocks.items():
-        seq, used, written = [], 0, 0
+        seq = []
+        used = set()
+        written = set()
         for i in range(len(block['lines'])):
-            if (n, i) not in rewritten:
+            entry_rw = rewritten.get((n, i))
+            if entry_rw is None:
                 continue
-            w, st, off, width = rewritten[n, i]
-            mask = ((1 << width) - 1) << (webs[w]['byte_start'] + off)
-            seq.append((w, st, mask))
-            if st:
-                written |= mask
+            w, st, off, width = entry_rw
+            if partial[w]:
+                u0 = unit_start[w] + off
+                units = tuple(range(u0, u0 + width))
             else:
-                used |= mask & ~written
-        effects[n], uses[n], kills[n] = seq, used, written
-    before = dict.fromkeys(blocks, 0)
-    after = dict(before)
-    queue = deque(blocks)
+                units = (unit_start[w],)
+            seq.append((w, st, units))
+            if st:
+                written.update(units)
+            else:
+                for u in units:
+                    if u not in written:
+                        used.add(u)
+        if seq:
+            effects[n] = seq
+        if used:
+            uses[n] = used
+        if written:
+            kills[n] = written
+    empty_set = frozenset()
+    before = dict.fromkeys(blocks, empty_set)
+    queue = deque(reversed(list(blocks)))
     queued = set(queue)
     while queue:
         n = queue.popleft()
         queued.remove(n)
-        live = 0
+        live = set()
         for target in blocks[n]['successors']:
-            live |= before[target]
-        after[n] = live
-        value = uses[n] | (live & ~kills[n])
-        if value != before[n]:
-            before[n] = value
+            b = before[target]
+            if b:
+                live.update(b)
+        k = kills.get(n)
+        if k and live:
+            live.difference_update(k)
+        u = uses.get(n)
+        if u:
+            live.update(u)
+        if live != before[n]:
+            before[n] = frozenset(live) if live else empty_set
             for p in parents[n] - queued:
                 queue.append(p)
                 queued.add(p)
     # Project byte liveness to the placement web. Every write interferes with
     # all live webs, including a dead store that still writes its destination.
-    neighbors = [0] * len(webs)
-    owners = []
-    for w, data in enumerate(webs):
-        owners.extend([w] * data['size'])
+    neighbors = [set() for _ in range(len(webs))]
     peak = 0
     for n, seq in effects.items():
-        live = after[n]
-        for w, st, mask in reversed(seq):
-            peak = max(peak, live.bit_count(), (live | mask).bit_count())
-            relevant = live | (0 if st else mask)
-            others = 0
-            while relevant:
-                bit = relevant & -relevant
-                relevant -= bit
-                others |= 1 << owners[bit.bit_length() - 1]
-            others &= ~(1 << w)
-            neighbors[w] |= others
-            while others:
-                bit = others & -others
-                others -= bit
-                neighbors[bit.bit_length() - 1] |= 1 << w
-            live = (live & ~mask) if st else (live | mask)
-            peak = max(peak, live.bit_count())
+        live = set()
+        for target in blocks[n]['successors']:
+            b = before[target]
+            if b:
+                live.update(b)
+        cur_bytes = sum(unit_weight[u] for u in live)
+        for w, st, units in reversed(seq):
+            added = 0
+            for u in units:
+                if u not in live:
+                    added += unit_weight[u]
+            if cur_bytes + added > peak:
+                peak = cur_bytes + added
+            others = {unit_owner[u] for u in live}
+            others.discard(w)
+            if others:
+                neighbors[w].update(others)
+                for other in others:
+                    neighbors[other].add(w)
+            if st:
+                for u in units:
+                    if u in live:
+                        live.remove(u)
+                        cur_bytes -= unit_weight[u]
+            else:
+                for u in units:
+                    if u not in live:
+                        live.add(u)
+                        cur_bytes += unit_weight[u]
+            if cur_bytes > peak:
+                peak = cur_bytes
     from verifier_shaping import register_effects
     from scalar_payload_layout import low_byte_discriminator_loads
     disc_lines = low_byte_discriminator_loads(body, machine_blocks, register_effects)
@@ -316,25 +429,31 @@ def place_frame_webs(webs, neighbors):
     best = None
     for order_kind in range(6):
         order = sorted(range(len(webs)), key=lambda w: (
-            (-webs[w]['alignment'], -neighbors[w].bit_count(), w) if order_kind == 0 else
-            (-neighbors[w].bit_count(), -webs[w]['size'], w) if order_kind == 1 else
-            (-neighbors[w].bit_count() * webs[w]['size'], -webs[w]['alignment'], w) if order_kind == 2 else
-            (-webs[w]['size'], -neighbors[w].bit_count(), -w) if order_kind == 3 else
-            (-neighbors[w].bit_count(), -webs[w]['size'], -w) if order_kind == 4 else
-            (-webs[w]['alignment'], -neighbors[w].bit_count(), -w)))
-        positions, masks, locations = {}, {}, {}
+            (-webs[w]['alignment'], -len(neighbors[w]), w) if order_kind == 0 else
+            (-len(neighbors[w]), -webs[w]['size'], w) if order_kind == 1 else
+            (-len(neighbors[w]) * webs[w]['size'], -webs[w]['alignment'], w) if order_kind == 2 else
+            (-webs[w]['size'], -len(neighbors[w]), -w) if order_kind == 3 else
+            (-len(neighbors[w]), -webs[w]['size'], -w) if order_kind == 4 else
+            (-webs[w]['alignment'], -len(neighbors[w]), -w)))
+        positions, locations = {}, {}
         for w in order:
+            nbrs = neighbors[w]
             forbidden = 0
-            for (pos, width), members in locations.items():
-                if neighbors[w] & members:
-                    forbidden |= ((1 << width) - 1) << pos
+            if nbrs:
+                for (pos, width), members in locations.items():
+                    if not nbrs.isdisjoint(members):
+                        forbidden |= ((1 << width) - 1) << pos
             pos = 0
             mask = (1 << webs[w]['size']) - 1
             while forbidden & (mask << pos):
                 pos += webs[w]['alignment']
-            positions[w], masks[w] = pos, mask << pos
+            positions[w] = pos
             key = pos, webs[w]['size']
-            locations[key] = locations.get(key, 0) | (1 << w)
+            s = locations.get(key)
+            if s is None:
+                locations[key] = {w}
+            else:
+                s.add(w)
         extent = max(positions[w] + webs[w]['size'] for w in positions)
         if best is None or extent < best[0]:
             best = extent, positions
@@ -354,7 +473,7 @@ def place_frame_webs(webs, neighbors):
                         mask |= mask >> shift
                     mask &= word_starts
                 return (mask.bit_count() + (width if weighted else 0),
-                        neighbors[w].bit_count(), width, -w)
+                        len(neighbors[w]), width, -w)
             w = max(remaining, key=priority)
             remaining.remove(w)
             pos = 0
@@ -363,11 +482,7 @@ def place_frame_webs(webs, neighbors):
                 pos += webs[w]['alignment']
             positions[w] = pos
             mask <<= pos
-            others = neighbors[w]
-            while others:
-                bit = others & -others
-                others -= bit
-                other = bit.bit_length() - 1
+            for other in neighbors[w]:
                 if other in remaining:
                     forbidden[other] |= mask
         extent = max(positions[w] + webs[w]['size'] for w in positions)

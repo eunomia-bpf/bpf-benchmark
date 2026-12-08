@@ -3,13 +3,48 @@ import re
 from collections import deque
 
 
+_RE_BB = re.compile(r'  bb\.(\d+)[^:]*:')
+_RE_MASK_FWD = re.compile(r'\s*\$[rw](\d+) = AND_ri(?:_32)? (?:killed )?\$[rw]\d+, (-?\d+)(?:,| ::|$)')
+_RE_COPY = re.compile(r'\s*\$[rw](\d+) = (?:COPY|KILL|MOV_rr(?:_32)?|MOV_32_64) (?:killed )?\$[rw](\d+)(?:,| ::|$)')
+_RE_STORE0 = re.compile(r'\s*(?:STD|STW32) (?:killed )?\$[rw](\d+), %stack\.(\d+), 0(?:,| ::|$)')
+_RE_CALL = re.compile(r'\b(?:JALX?|CALL)\b')
+_RE_BRANCH = re.compile(
+    r'\s*J(?:(?:EQ|NE)_ri(?:_32)? (?:killed )?\$[rw](\d+), (?:4|7|9|10)|'
+    r'(?:UGT|ULE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 8|'
+    r'(?:ULT|UGE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 10),')
+_RE_SCALAR_BRANCH = re.compile(r'\s*J(?:EQ|NE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 0,')
+_RE_INLINEASM_COPY = re.compile(
+    r'INLINEASM &"(?:\$0 = \$0|)",[^\n]*'
+    r'/\* regdef:GPR(?:32)? \*/, def (?:dead )?\$[rw](\d+),[^\n]*'
+    r'/\* reguse tiedto:\$0 \*/, (?:killed )?\$[rw](\d+)\(tied-def \d+\)')
+_RE_SHIFT_BIAS = re.compile(
+    r'\s*\$[rw](\d+) = (?:SRL_ri(?:_32)? (?:killed )?\$[rw](\d+), (?:4|8|12|16|20|24|28|32|36|40|44|48|52|56|60)|'
+    r'ADD_ri_32 (?:killed )?\$w(\d+), -1)(?:,| ::|$)')
+_RE_MASK = re.compile(r'\s*\$[rw](\d+) = AND_ri(?:_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:,| ::|$)')
+_RE_BIT_UPDATE = re.compile(
+    r'\s*\$[rw](\d+) = (?:AND|OR)_(?:ri|rr)(?:_32)? (?:killed )?\$[rw](\d+), (?:(?:killed )?\$[rw](\d+)|-?\d+)(?:,| ::|$)')
+_RE_LOAD_ANY = re.compile(r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32) %stack\.(\d+), (\d+)(?:,| ::|$)')
+_RE_STORE_ANY = re.compile(r'\s*(?:STD|STW32) (?:killed )?\$[rw](\d+), %stack\.(\d+), (\d+)(?:,| ::|$)')
+_RE_SUBREG = re.compile(r'\s*\$r(\d+) = SUBREG_TO_REG 0, (?:killed )?\$w(\d+),')
+_RE_UNARY = re.compile(
+    r'\s*\$[rw](\d+) = (?:(?:nuw|nsw|exact|disjoint|nneg) )*'
+    r'(?:ADD|SUB|AND|OR|XOR|SLL|SRL|SRA|LSH|RSH|ARSH)_ri(?:_32)? '
+    r'(?:killed )?\$[rw](\d+), -?\d+(?:,| ::|$)')
+_RE_LOAD0 = re.compile(r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32) %stack\.(\d+), 0(?:,| ::|$)')
+_RE_CMP_RR = re.compile(
+    r'\s*JU(?:GT|GE|LT|LE)_rr(?:_32)? '
+    r'(?:(?:killed|undef|renamable) )*\$[rw](\d+), '
+    r'(?:(?:killed|undef|renamable) )*\$[rw](\d+),')
+_LOW_MASKS = frozenset((1, 15, 255, 0xf0, 0xf00, 0xf000, 0xf0000, 0xf00000, 0xf000000, 0xf0000000))
+
+
 def low_byte_discriminator_loads(body, machine_blocks, register_effects):
     """Find reloads selecting STACK or scalar-alias arms through private spills."""
     blocks = machine_blocks(body)
     positions = {}
     current = None
     for index, line in enumerate(body.splitlines()):
-        label = re.match(r'  bb\.(\d+)[^:]*:', line)
+        label = _RE_BB.match(line)
         if label:
             current = int(label[1])
         elif current is not None:
@@ -22,133 +57,146 @@ def low_byte_discriminator_loads(body, machine_blocks, register_effects):
     result = set()
     plain_loads_by_slot = {}
     masked_stores_by_slot = set()
-    # Forward block-local scan for values proven masked before spilling.
+    # Pre-parse each block once (forward scan for masked_stores_by_slot + reversed ops for dataflow).
+    parsed = {}
     for n, items in positions.items():
         masked_regs = 0
+        ops = []
         for position, line in items:
-            m_mask = re.match(
-                r'\s*\$[rw](\d+) = AND_ri(?:_32)? (?:killed )?\$[rw]\d+, (-?\d+)(?:,| ::|$)', line)
-            m_copy = re.match(
-                r'\s*\$[rw](\d+) = (?:COPY|MOV_rr(?:_32)?) (?:killed )?\$[rw](\d+)(?:,| ::|$)', line)
-            m_store = re.match(
-                r'\s*(?:STD|STW32) (?:killed )?\$[rw](\d+), %stack\.(\d+), 0(?:,| ::|$)', line)
+            _, defined = register_effects(line)
+            if _RE_CALL.search(line):
+                defined = defined | {0, 1, 2, 3, 4, 5}
+            kill_mask = 0
+            for reg in defined:
+                kill_mask |= 1 << reg
+            # Forward block-local scan for values proven masked before spilling.
+            m_mask = _RE_MASK_FWD.match(line)
+            m_copy = _RE_COPY.match(line)
+            m_store = _RE_STORE0.match(line)
             if m_store and (masked_regs & (1 << int(m_store[1]))):
                 masked_stores_by_slot.add(int(m_store[2]))
-            _, defined = register_effects(line)
-            if re.search(r'\b(?:JALX?|CALL)\b', line):
-                defined = defined | set(range(6))
             old_mr = masked_regs
-            for reg in defined:
-                masked_regs &= ~(1 << reg)
-            if m_mask and (int(m_mask[2]) & 0xffffffff) in (
-                    1, 15, 255, 0xf0, 0xf00, 0xf000, 0xf0000, 0xf00000, 0xf000000, 0xf0000000):
+            masked_regs &= ~kill_mask
+            if m_mask and (int(m_mask[2]) & 0xffffffff) in _LOW_MASKS:
                 masked_regs |= 1 << int(m_mask[1])
             elif m_copy and (old_mr & (1 << int(m_copy[2]))):
                 masked_regs |= 1 << int(m_copy[1])
-    queue = deque(blocks)
+            # Backward op classification.
+            br_bit = 0
+            branch = _RE_BRANCH.match(line)
+            if branch:
+                br_bit = 1 << int(next(g for g in branch.groups() if g is not None))
+            z_bit = 0
+            scalar_branch = _RE_SCALAR_BRANCH.match(line)
+            if scalar_branch:
+                z_bit = 1 << int(scalar_branch[1])
+            copy = m_copy
+            if not copy and 'INLINEASM' in line:
+                copy = _RE_INLINEASM_COPY.search(line)
+            load = _RE_LOAD_ANY.match(line)
+            store = _RE_STORE_ANY.match(line)
+            kind = 0
+            a = b = c = 0
+            if load:
+                kind = 1
+                a, b = int(load[1]), int(load[2])
+            elif store:
+                kind = 2
+                a, b = int(store[1]), int(store[2])
+            elif copy:
+                kind = 3
+                a, b = int(copy[1]), int(copy[2])
+            else:
+                shift_or_bias = _RE_SHIFT_BIAS.match(line)
+                if shift_or_bias:
+                    kind = 3
+                    a = int(shift_or_bias[1])
+                    b = int(shift_or_bias[2] if shift_or_bias[2] is not None else shift_or_bias[3])
+                else:
+                    mask = _RE_MASK.match(line)
+                    if mask and (int(mask[3]) & 0xffffffff) in _LOW_MASKS:
+                        kind = 4
+                        a, b = int(mask[1]), int(mask[2])
+                    else:
+                        bit_update = _RE_BIT_UPDATE.match(line)
+                        if bit_update:
+                            kind = 5
+                            a = int(bit_update[1])
+                            b = int(bit_update[2])
+                            c = int(bit_update[3]) if bit_update[3] is not None else -1
+            if br_bit or z_bit or kill_mask or kind:
+                ops.append((position, br_bit, z_bit, ~kill_mask, kind, a, b, c))
+        ops.reverse()
+        parsed[n] = ops
+    queue = deque(reversed(list(blocks)))
     queued = set(queue)
     while queue:
         n = queue.popleft()
         queued.remove(n)
         plain = masked = zero = 0
         for target in blocks[n]['successors']:
-            plain |= incoming[target][0]
-            masked |= incoming[target][1]
-            zero |= incoming[target][2]
-        for position, line in reversed(positions.get(n, [])):
-            branch = re.match(
-                r'\s*J(?:(?:EQ|NE)_ri(?:_32)? (?:killed )?\$[rw](\d+), (?:4|7|9|10)|'
-                r'(?:UGT|ULE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 8|'
-                r'(?:ULT|UGE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 10),', line)
-            if branch:
-                plain |= 1 << int(next(g for g in branch.groups() if g is not None))
-            scalar_branch = re.match(
-                r'\s*J(?:EQ|NE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 0,', line)
-            if scalar_branch:
-                zero |= 1 << int(scalar_branch[1])
-            copy = re.match(
-                r'\s*\$[rw](\d+) = (?:COPY|MOV_rr(?:_32)?) '
-                r'(?:killed )?\$[rw](\d+)(?:,| ::|$)', line)
-            shift_or_bias = re.match(
-                r'\s*\$[rw](\d+) = (?:SRL_ri(?:_32)? (?:killed )?\$[rw](\d+), (?:4|8|12|16|20|24|28|32|36|40|44|48|52|56|60)|'
-                r'ADD_ri_32 (?:killed )?\$w(\d+), -1)(?:,| ::|$)', line)
-            mask = re.match(
-                r'\s*\$[rw](\d+) = AND_ri(?:_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:,| ::|$)', line)
-            bit_update = re.match(
-                r'\s*\$[rw](\d+) = (?:AND|OR)_(?:ri|rr)(?:_32)? (?:killed )?\$[rw](\d+), (?:(?:killed )?\$[rw](\d+)|-?\d+)(?:,| ::|$)', line)
-            if mask and (int(mask[3]) & 0xffffffff) not in (
-                    1, 15, 255, 0xf0, 0xf00, 0xf000, 0xf0000, 0xf00000, 0xf000000, 0xf0000000):
-                mask = None
-            load = re.match(
-                r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32) %stack\.(\d+), (\d+)(?:,| ::|$)', line)
-            store = re.match(
-                r'\s*(?:STD|STW32) (?:killed )?\$[rw](\d+), '
-                r'%stack\.(\d+), (\d+)(?:,| ::|$)', line)
-            if load and (masked | zero) & (1 << int(load[1])):
-                result.add(position)
-            elif load and (plain & (1 << int(load[1]))):
-                plain_loads_by_slot.setdefault(int(load[2]), set()).add(position)
+            ip, im, iz = incoming[target]
+            plain |= ip
+            masked |= im
+            zero |= iz
+        for position, br_bit, z_bit, keep_mask, kind, a, b, c in parsed.get(n, ()):
+            if br_bit:
+                plain |= br_bit
+            if z_bit:
+                zero |= z_bit
+            if kind == 1:
+                dst_bit = 1 << a
+                if (masked | zero) & dst_bit:
+                    result.add(position)
+                elif plain & dst_bit:
+                    s = plain_loads_by_slot.get(b)
+                    if s is None:
+                        plain_loads_by_slot[b] = {position}
+                    else:
+                        s.add(position)
             old_plain, old_masked, old_zero = plain, masked, zero
-            _, defined = register_effects(line)
-            # Calls clobber caller-saved registers even if a MIR fixture omits
-            # the explicit implicit-def operands.
-            if re.search(r'\b(?:JALX?|CALL)\b', line):
-                defined = defined | set(range(6))
-            for reg in defined:
-                plain &= ~(1 << reg)
-                masked &= ~(1 << reg)
-                zero &= ~(1 << reg)
-            # Bits above the eleven physical registers represent private
-            # frame cells. Carry each demand through a spill/reload pair;
-            # a direct store kills the preceding value of that cell.
-            if load:
-                dst, slot, _off = map(int, load.groups())
-                cell = 1 << (11 + slot)
-                if old_plain & (1 << dst):
+            plain &= keep_mask
+            masked &= keep_mask
+            zero &= keep_mask
+            if kind == 1:
+                dst_bit = 1 << a
+                cell = 1 << (11 + b)
+                if old_plain & dst_bit:
                     plain |= cell
-                if old_masked & (1 << dst):
+                if old_masked & dst_bit:
                     masked |= cell
-                if old_zero & (1 << dst):
+                if old_zero & dst_bit:
                     zero |= cell
-            if store:
-                src, slot, _off = map(int, store.groups())
-                cell = 1 << (11 + slot)
-                plain &= ~cell
-                masked &= ~cell
-                zero &= ~cell
+            elif kind == 2:
+                cell = 1 << (11 + b)
+                not_cell = ~cell
+                plain &= not_cell
+                masked &= not_cell
+                zero &= not_cell
+                src_bit = 1 << a
                 if old_plain & cell:
-                    plain |= 1 << src
+                    plain |= src_bit
                 if old_masked & cell:
-                    masked |= 1 << src
+                    masked |= src_bit
                 if old_zero & cell:
-                    zero |= 1 << src
-            if copy:
-                dst, src = map(int, copy.groups())
-                if old_plain & (1 << dst):
-                    plain |= 1 << src
-                if old_masked & (1 << dst):
-                    masked |= 1 << src
-                if old_zero & (1 << dst):
-                    zero |= 1 << src
-            elif shift_or_bias:
-                dst = int(shift_or_bias[1])
-                src = int(shift_or_bias[2] if shift_or_bias[2] is not None else shift_or_bias[3])
-                if old_plain & (1 << dst):
-                    plain |= 1 << src
-                if old_masked & (1 << dst):
-                    masked |= 1 << src
-                if old_zero & (1 << dst):
-                    zero |= 1 << src
-            elif mask:
-                dst, src = int(mask[1]), int(mask[2])
-                if (old_plain | old_masked | old_zero) & (1 << dst):
-                    masked |= 1 << src
-            elif bit_update:
-                dst, src1 = int(bit_update[1]), int(bit_update[2])
-                if old_masked & (1 << dst):
-                    masked |= 1 << src1
-                    if bit_update[3] is not None:
-                        masked |= 1 << int(bit_update[3])
+                    zero |= src_bit
+            elif kind == 3:
+                dst_bit = 1 << a
+                src_bit = 1 << b
+                if old_plain & dst_bit:
+                    plain |= src_bit
+                if old_masked & dst_bit:
+                    masked |= src_bit
+                if old_zero & dst_bit:
+                    zero |= src_bit
+            elif kind == 4:
+                if (old_plain | old_masked | old_zero) & (1 << a):
+                    masked |= 1 << b
+            elif kind == 5:
+                if old_masked & (1 << a):
+                    masked |= 1 << b
+                    if c >= 0:
+                        masked |= 1 << c
         state = plain, masked, zero
         if state != incoming[n]:
             incoming[n] = state
@@ -169,7 +217,7 @@ def pointer_offset_loads(body, machine_blocks, register_effects, seeds):
     positions = {}
     current = None
     for index, line in enumerate(body.splitlines()):
-        label = re.match(r'  bb\.(\d+)[^:]*:', line)
+        label = _RE_BB.match(line)
         if label:
             current = int(label[1])
         elif current is not None:
@@ -178,9 +226,45 @@ def pointer_offset_loads(body, machine_blocks, register_effects, seeds):
     for n, block in blocks.items():
         for target in block['successors']:
             parents[target].add(n)
+    parsed = {}
+    for n, items in positions.items():
+        ops = []
+        for position, line in items:
+            seed_mask = seeds.get(position, 0)
+            _, defined = register_effects(line)
+            if _RE_CALL.search(line):
+                defined = defined | {0, 1, 2, 3, 4, 5}
+            kill_mask = 0
+            for reg in defined:
+                kill_mask |= 1 << reg
+            load = _RE_LOAD0.match(line)
+            store = _RE_STORE0.match(line)
+            kind = 0
+            a = b = 0
+            if load:
+                kind = 1
+                a, b = int(load[1]), int(load[2])
+            elif store:
+                kind = 2
+                a, b = int(store[1]), int(store[2])
+            else:
+                copy = _RE_COPY.match(line)
+                if not copy and 'INLINEASM' in line:
+                    copy = _RE_INLINEASM_COPY.search(line)
+                if not copy:
+                    copy = _RE_SUBREG.match(line)
+                if not copy:
+                    copy = _RE_UNARY.match(line)
+                if copy:
+                    kind = 3
+                    a, b = int(copy[1]), int(copy[2])
+            if seed_mask or kill_mask or kind:
+                ops.append((position, seed_mask, ~kill_mask, kind, a, b))
+        ops.reverse()
+        parsed[n] = ops
     incoming = dict.fromkeys(blocks, 0)
     result = set()
-    queue = deque(blocks)
+    queue = deque(reversed(list(blocks)))
     queued = set(queue)
     while queue:
         n = queue.popleft()
@@ -188,48 +272,24 @@ def pointer_offset_loads(body, machine_blocks, register_effects, seeds):
         live = 0
         for target in blocks[n]['successors']:
             live |= incoming[target]
-        for position, line in reversed(positions.get(n, [])):
-            seed_mask = seeds.get(position, 0)
-            copy = re.match(
-                r'\s*\$[rw](\d+) = (?:COPY|MOV_rr(?:_32)?) '
-                r'(?:killed )?\$[rw](\d+)(?:,| ::|$)', line)
-            unary = re.match(
-                r'\s*\$[rw](\d+) = (?:(?:nuw|nsw|exact|disjoint|nneg) )*'
-                r'(?:ADD|SUB|AND|OR|XOR|SLL|SRL|SRA|LSH|RSH|ARSH)_ri(?:_32)? '
-                r'(?:killed )?\$[rw](\d+), -?\d+(?:,| ::|$)', line)
-            load = re.match(
-                r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32) %stack\.(\d+), 0(?:,| ::|$)', line)
-            store = re.match(
-                r'\s*(?:STD|STW32) (?:killed )?\$[rw](\d+), '
-                r'%stack\.(\d+), 0(?:,| ::|$)', line)
-            if load and live & (1 << int(load[1])):
+        for position, seed_mask, keep_mask, kind, a, b in parsed.get(n, ()):
+            if kind == 1 and (live & (1 << a)):
                 result.add(position)
             old_live = live
-            _, defined = register_effects(line)
-            if re.search(r'\b(?:JALX?|CALL)\b', line):
-                defined = defined | set(range(6))
-            for reg in defined:
-                live &= ~(1 << reg)
+            live &= keep_mask
             if seed_mask:
                 live |= seed_mask
-            if load:
-                dst, slot = map(int, load.groups())
-                if old_live & (1 << dst):
-                    live |= 1 << (11 + slot)
-            if store:
-                src, slot = map(int, store.groups())
-                cell = 1 << (11 + slot)
+            if kind == 1:
+                if old_live & (1 << a):
+                    live |= 1 << (11 + b)
+            elif kind == 2:
+                cell = 1 << (11 + b)
                 live &= ~cell
                 if old_live & cell:
-                    live |= 1 << src
-            if copy:
-                dst, src = map(int, copy.groups())
-                if old_live & (1 << dst):
-                    live |= 1 << src
-            elif unary:
-                dst, src = map(int, unary.groups())
-                if old_live & (1 << dst):
-                    live |= 1 << src
+                    live |= 1 << a
+            elif kind == 3:
+                if old_live & (1 << a):
+                    live |= 1 << b
         if live != incoming[n]:
             incoming[n] = live
             for parent in parents[n]:
@@ -237,7 +297,6 @@ def pointer_offset_loads(body, machine_blocks, register_effects, seeds):
                     queue.append(parent)
                     queued.add(parent)
     return result
-
 
 def layout_scalar_payloads(documents, machine_blocks, register_effects):
     """Keep address-observed cells and unproved full-width values on the frame.
@@ -423,8 +482,9 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
             if current is None:
                 continue
             if re.search(r'\b(?:JALX?|CALL)\b', line):
-                proofs.clear()
-                input_roots.clear()
+                for reg in range(6):
+                    proofs.pop(reg, None)
+                    input_roots.discard(reg)
             store = access.fullmatch(line)
             if store and store[1] == 'STD':
                 stores[position] = proofs.get(int(store[2]))
@@ -449,8 +509,9 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
                 kind, destination, opcode, operands = definition.groups()
                 integer = opcode in ('MOV_ri', 'MOV_ri_32', 'LD_imm64') and re.match(
                     r'-?\d+(?:,|$)', operands)
-                word = kind == 'w' and (opcode in ('LDB32', 'LDH32', 'LDW32') or
-                    re.fullmatch(r'[A-Z]+_r[ri]_32', opcode))
+                word = opcode in ('MOV_32_64', 'SUBREG_TO_REG') or (kind == 'w' and (
+                    opcode in ('LDB32', 'LDH32', 'LDW32') or
+                    re.fullmatch(r'[A-Z]+_r[ri]_32', opcode)))
                 copy = re.match(r'(?:killed )?\$[rw](\d+)(?:,|$)', operands)
                 used, _ = register_effects(line)
                 input_load = re.fullmatch(
@@ -468,13 +529,22 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
                     requirement = load_requirements[position]
                 elif integer or word:
                     requirement = 0
-                elif opcode in ('COPY', 'MOV_rr', 'MOV_rr_32') and copy:
+                elif opcode in ('COPY', 'KILL', 'MOV_rr', 'MOV_rr_32') and copy:
                     requirement = proofs.get(int(copy[1]))
                 elif (kind == 'r' and used and used <= proofs.keys() and
-                      re.fullmatch(r'(?:ADD|SUB|MUL|DIV|SDIV|MOD|SMOD|AND|OR|XOR|LSH|RSH|ARSH)_r[ri]', opcode)):
+                      re.fullmatch(r'(?:ADD|SUB|MUL|DIV|SDIV|MOD|SMOD|AND|OR|XOR|SLL|SRL|SRA|LSH|RSH|ARSH)_r[ri]', opcode)):
                     requirement = 0
                     for r in used:
                         requirement |= proofs[r]
+            inline_id_dst, inline_id_req = None, None
+            if not definition and 'INLINEASM' in line:
+                m_id = re.search(
+                    r'INLINEASM &"(\$0 = \$0|)",[^\n]*'
+                    r'/\* regdef:(GPR32|GPR) \*/, def (?:dead )?\$[rw](\d+),[^\n]*'
+                    r'/\* reguse tiedto:\$0 \*/, (?:killed )?\$[rw](\d+)\(tied-def \d+\)', line)
+                if m_id:
+                    inline_id_dst = int(m_id[3])
+                    inline_id_req = 0 if m_id[2] == 'GPR32' else proofs.get(int(m_id[4]))
             _, defined = register_effects(line)
             for r in defined:
                 proofs.pop(r, None)
@@ -483,6 +553,8 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
                 input_roots.add(int(definition[2]))
             if definition and requirement is not None:
                 proofs[int(definition[2])] = requirement
+            elif inline_id_dst is not None and inline_id_req is not None:
+                proofs[inline_id_dst] = inline_id_req
         if current is not None:
             summaries[current] = (proofs, stores)
         reachable, pending = set(), [entry]

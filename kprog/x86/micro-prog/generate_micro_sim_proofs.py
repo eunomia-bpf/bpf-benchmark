@@ -1474,7 +1474,8 @@ def render_x86_subroutine(symbol: str, insns: list[NativeInsn],
                           rodata_idents: dict[str, str] | None = None,
                           targets: dict[int, frozenset[tuple[str, int]]] | None = None,
                           all_addrs: set[int] | None = None,
-                          source_states=None, stack_storage=0, release_incoming=()) -> str:
+                          source_states=None, stack_storage=0, release_incoming=(),
+                          countdown_branches=None) -> str:
     insns = annotated_fixed_count_ops(insns, isa=sys.modules[__name__])
     addrs = all_addrs or {insn.addr for insn in insns}
     next_addrs = {
@@ -1516,6 +1517,9 @@ def render_x86_subroutine(symbol: str, insns: list[NativeInsn],
                                           stack_storage, return_dispatches.get(insn.addr))
         if fixed_return is not None:
             lines.extend(fixed_return)
+            continue
+        if countdown_branches and insn.addr in countdown_branches:
+            lines.append(countdown_branches[insn.addr])
             continue
         calls.append_branch_or_ret(lines, insn, addrs, subroutine=True,
                              next_addr=next_addrs.get(insn.addr),
@@ -1563,16 +1567,17 @@ def fixed_stack_return(insn, states, stack_storage, dispatch):
         else:
             prefix = 'if' if i == 0 else 'else if'
             lines.append(f'\t{prefix} (X86_SIM_L_STACK_SP() == {origin}LL) {{')
-        lines.extend([
-            f'\t\t__x86_sim_ret_addr = X86_SIM_L_STACK_READ({origin}LL, X86_WIDTH_64);',
-            f'\t\tstruct x86_sim_stack_value __x86_ret_value = X86_SIM_L_STACK_VALUES_READ({origin + stack_storage}ULL, X86_WIDTH_64);',
-            '\t\tif (__x86_ret_value.tag == X86_SIM_TAG_CODE)',
-            '\t\t\t__x86_sim_ret_addr = (__u64)(long)__x86_ret_value.pointer;',
-        ])
         proved = targets[origin]
         if len(proved) == 1 and None not in proved:
             target = next(iter(proved))
             lines.append(f'\t\t__x86_sim_ret_addr = 0x{target:x}ULL; /* native saved return */')
+        else:
+            lines.extend([
+                f'\t\t__x86_sim_ret_addr = X86_SIM_L_STACK_READ({origin}LL, X86_WIDTH_64);',
+                f'\t\tstruct x86_sim_stack_value __x86_ret_value = X86_SIM_L_STACK_VALUES_READ({origin + stack_storage}ULL, X86_WIDTH_64);',
+                '\t\tif (__x86_ret_value.tag == X86_SIM_TAG_CODE)',
+                '\t\t\t__x86_sim_ret_addr = X86_SIM_L_CODE_RET_VALUE(__x86_ret_value.pointer);',
+            ])
         lines.extend([
             f'\t\t__x86_rsp.ptr = KPROG_PTR_ADD64_BITS((void *)(long){origin}LL, +8);',
             f'\t\tX86_SIM_L_STACK_RELEASE({origin}LL);',
@@ -1860,6 +1865,74 @@ def render_program(name: str, insns: list[NativeInsn],
         lines.append("")
     lines.extend(readonly_load_declarations(readonly_values))
     lines.extend(x86_address_provenance_declarations())
+    if subfunctions and not has_indirect:
+        _ctx_by_pc = {}
+        for (_, _pc), _st in source_states.items():
+            _ctx_by_pc.setdefault(_pc, []).append(_st)
+        _need_ret_ptr = {
+            addr for cases in dispatch_cases if len(cases) > 1 for addr in cases
+        }
+        for body in subfunctions.values():
+            for insn in body:
+                if insn.addr in return_dispatches:
+                    if fixed_stack_return(insn, _ctx_by_pc.get(insn.addr, []), stack_storage, return_dispatches[insn.addr]) is None:
+                        _need_ret_ptr.update(return_sites_by_pc.get(insn.addr) or native_return_sites)
+        ret_site_addrs = sorted(_need_ret_ptr)
+    else:
+        ret_site_addrs = []
+    if ret_site_addrs:
+        # Keep pushed native return addresses as read-only .rodata pointers so
+        # Linux's widen_imprecise_scalars() at shared bpf_iter_num_next
+        # checkpoints cannot widen a saved return address across call sites.
+        init_vals = ", ".join(f"0x{addr:x}ULL" for addr in ret_site_addrs)
+        cases_c = "\n".join(
+            f"\tcase 0x{addr:x}ULL: return &__x86_sim_ret_sites[{idx}];"
+            for idx, addr in enumerate(ret_site_addrs)
+        )
+        lines.extend([
+            '#if defined(__bpf__) || defined(__BPF__)',
+            f'const __u64 __x86_sim_ret_sites[{len(ret_site_addrs)}] SEC(".rodata.kprog_ret") __attribute__((used, aligned(8))) = {{{init_vals}}};',
+            'static __always_inline const __u64 *__x86_sim_ret_site_ptr(__u64 addr)',
+            '{',
+            '\tswitch (addr) {',
+            cases_c,
+            '\tdefault: return (const __u64 *)0;',
+            '\t}',
+            '}',
+            '#define X86_SIM_L_CODE_RET_VALUE(PTR) (*(const __u64 *)(PTR))',
+            '#undef X86_SIM_L_CALL_PUSH',
+            '#define X86_SIM_L_CALL_PUSH(RETURN_ADDR) \\',
+            '\tdo { \\',
+            '\t\t__u64 __x86_call_return = (__u64)(RETURN_ADDR); \\',
+            '\t\tconst __u64 *__x86_ret_slot = __x86_sim_ret_site_ptr(__x86_call_return); \\',
+            '\t\t__x86_rsp.ptr = KPROG_PTR_ADD64_BITS(__x86_rsp.ptr, -8); \\',
+            '\t\tX86_SIM_L_STACK_WRITE((__s64)(long)__x86_rsp.ptr, X86_WIDTH_64, __x86_call_return); \\',
+            '\t\tif (__x86_ret_slot) \\',
+            '\t\t\tX86_SIM_L_STACK_VALUES_SAVE( \\',
+            '\t\t\t\tX86_SIM_L_STACK_INDEX((__s64)(long)__x86_rsp.ptr), \\',
+            '\t\t\t\tX86_WIDTH_64, (void *)__x86_ret_slot, X86_SIM_TAG_CODE); \\',
+            '\t} while (0)',
+            '#undef X86_SIM_L_RET_POP',
+            '#define X86_SIM_L_RET_POP() \\',
+            '\tdo { \\',
+            '\t\t__x86_sim_ret_addr = X86_SIM_L_STACK_READ( \\',
+            '\t\t\t(__s64)(long)__x86_rsp.ptr, X86_WIDTH_64); \\',
+            '\t\tstruct x86_sim_stack_value __x86_ret_value = \\',
+            '\t\t\tX86_SIM_L_STACK_VALUES_READ( \\',
+            '\t\t\t\tX86_SIM_L_STACK_INDEX((__s64)(long)__x86_rsp.ptr), \\',
+            '\t\t\t\tX86_WIDTH_64); \\',
+            '\t\tif (__x86_ret_value.tag == X86_SIM_TAG_CODE) \\',
+            '\t\t\t__x86_sim_ret_addr = X86_SIM_L_CODE_RET_VALUE(__x86_ret_value.pointer); \\',
+            '\t\t__x86_rsp.ptr = KPROG_PTR_ADD64_BITS(__x86_rsp.ptr, +8); \\',
+            '\t\tX86_SIM_L_STACK_RELEASE((__s64)(long)__x86_rsp.ptr - 8); \\',
+            '\t} while (0)',
+            '#else',
+            '#define X86_SIM_L_CODE_RET_VALUE(PTR) ((__u64)(long)(PTR))',
+            '#endif',
+            '',
+        ])
+    else:
+        lines.append('#define X86_SIM_L_CODE_RET_VALUE(PTR) ((__u64)(long)(PTR))')
     lines.extend(['#include ' + json.dumps(str(REPO_ROOT / "kprog/x86/x86_sim_inline.h")), ''])
     instruction_declarations = len(lines)
     lines.extend([
@@ -1878,8 +1951,17 @@ def render_program(name: str, insns: list[NativeInsn],
                 pop_incoming.add(branch_target(item.operands[0]))
     countdown_branches = x86_countdown_branches(all_insns, isa=sys.modules[__name__],
         incoming=loop_incoming)
-    countdown_branches.update(x86_bounded_fill_calls(all_insns,
-        isa=sys.modules[__name__], incoming=loop_incoming))
+    fill_calls = x86_bounded_fill_calls(
+        all_insns, isa=sys.modules[__name__], incoming=loop_incoming,
+        use_probe=('X86_SIM_L_DECLARE_SKB(' not in declare and 'X86_SIM_L_DECLARE_XDP(' not in declare))
+    countdown_branches.update(fill_calls)
+    if any('__x86_sim_zero_4096' in v for v in fill_calls.values()):
+        lines[instruction_declarations:instruction_declarations] = [
+            '#if defined(__bpf__) || defined(__BPF__)',
+            'const __u8 __x86_sim_zero_4096[4097] SEC(".rodata.kprog_zero") __attribute__((used, aligned(8))) = { [4096] = 1 };',
+            '#endif',
+            '',
+        ]
     copies = x86_scalar_copy_loops(insns, isa=sys.modules[__name__]) if not subfunctions else {}
     zero_tails = x86_stack_string_zero_tails(insns, copies, source_states, isa=sys.modules[__name__])
     dead_copy_flags = x86_dead_copy_flags(insns, copies, isa=sys.modules[__name__])
@@ -1992,7 +2074,8 @@ def render_program(name: str, insns: list[NativeInsn],
         for symbol, fn_insns in subfunctions.items():
             lines.append(render_x86_subroutine(
                 symbol, fn_insns, subroutine_label_by_addr, return_dispatches,
-                rodata_idents, targets, addrs, context_states, stack_storage, pop_incoming))
+                rodata_idents, targets, addrs, context_states, stack_storage, pop_incoming,
+                countdown_branches=countdown_branches))
         for cases, label in dispatch_cases.items():
             lines.extend([f"{label}:", "\tswitch (__x86_sim_ret_addr) {"])
             for addr in cases:
