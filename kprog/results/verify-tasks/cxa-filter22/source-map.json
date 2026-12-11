@@ -1,0 +1,30 @@
+{
+  "source_commit": "83380f40242880294b8549603012a6ba51d83bb4",
+  "retained_B_commit": "e4c7e798775616d9c0f7219ffb7ef91da899ecec",
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+  "locations": [
+    {
+      "line": 6533,
+      "native_label": "arm64_l_774",
+      "source_lines": [
+        "\t/* 0x774: ldr x8, [x21] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_LOAD, ARM64_X8, ARM64_X21, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 0ULL);",
+        "\tgoto arm64_l_778;",
+        "#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE"
+      ]
+    },
+    {
+      "line": 8060,
+      "native_label": "arm64_l_954",
+      "source_lines": [
+        "\t/* 0x954: str x28, [sp, #144] */",
+        "\tARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_STORE, ARM64_SP, ARM64_X28, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_MEM(ARM64_REG_NONE, ARM64_MOD_NONE, 0, 0), 144ULL);",
+        "#undef ARM64_SIM_STACK_SCALAR32_READ_ACTIVE",
+        "#define ARM64_SIM_STACK_SCALAR32_READ_ACTIVE 0"
+      ]
+    }
+  ],
+  "scope": "source-only reconstruction; no bytecode generation or checker load",
+  "source_md5": "53150c82e5f2743dd048e80cc2d58e8e",
+  "retained_dwarf_source_md5_match": true
+}

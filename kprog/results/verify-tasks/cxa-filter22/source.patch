@@ -1,0 +1,267 @@
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index dce0bd0418..3f30a02b92 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -435,3 +435,5 @@ kprog/verify/test_arm64_tag_word.py	2026-12-12	/workspaces/kprog-raw/cxa-recover
+ kprog/verify/arm64_tag_word_contract.c	2026-12-12	/workspaces/kprog-raw/cxa-recover8/verdicts-filter/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz: 16777217 instructions, stack328; preserve bounded metadata words for counted-loop translation	verify-arm64
+ kprog/verifier_range_shaping.h	2026-12-12	/workspaces/kprog-raw/cxa-loop14/verdicts-tag32/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz: R1 map_value expected ctx; align independent metadata words to eight-byte scalar spill slots	verify-arm64
+ kprog/verify/arm64_tag_word_contract.c	2026-12-12	/workspaces/kprog-raw/cxa-loop14/verdicts-tag32/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz: R1 map_value expected ctx; align independent metadata words to eight-byte scalar spill slots	verify-arm64
++kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/cxa-filter22/source-map.json: retained budget log reaches native P0x954 after split 4/2/1 tail; preserve exact selected access order and continuations	verify-arm64
++kprog/verify/test_arm64_split_tail.py	2026-12-12	/workspaces/kprog-raw/cxa-filter22/source-map.json: retained budget log reaches native P0x954 after split 4/2/1 tail; preserve exact selected access order and continuations	verify-arm64
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 1277e6168e..170751a4c3 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -11097,6 +11097,101 @@ def arm64_copy_tail_entries(insns, *, isa, incoming, predecessors):
+     return rewrites
+ 
+ 
++def arm64_split_copy_tail_entries(insns, *, isa, incoming, predecessors,
++                                  source_states=None):
++    """Select disjoint 4/2/1-byte tails with their original continuation."""
++    rewrites = {}
++    by_addr = {i.addr: n for n, i in enumerate(insns)}
++    for n in range(len(insns) - 3):
++        header = insns[n:n + 3]
++        count = header[0].operands[0] if header[0].operands else ''
++        if (not re.fullmatch(r'w(?:[12]?\d|30)', count) or
++                any(i.mnemonic != 'tbnz' or len(i.operands) != 3 or
++                    i.operands[0] != count or isa.parse_imm(i.operands[1]) != bit
++                    for i, bit in zip(header, (2, 1, 0))) or
++                any(b.addr != a.addr + 4 for a, b in zip(header, header[1:]))):
++            continue
++        starts = [by_addr.get(isa.branch_target(i.operands[2])) for i in header]
++        if any(k is None for k in starts):
++            continue
++        q, h, b = starts
++        if h != q + 4 or b != h + 4 or b + 2 >= len(insns):
++            continue
++        quad, half, byte = insns[q:q + 4], insns[h:h + 4], insns[b:b + 2]
++        if ([i.mnemonic for i in quad] != ['ldr', 'str', 'orr', 'tbz'] or
++                [i.mnemonic for i in half] != ['ldrh', 'strh', 'add', 'tbz'] or
++                [i.mnemonic for i in byte] != ['ldrb', 'strb']):
++            continue
++        memory = [quad[0], quad[1], half[0], half[1], byte[0], byte[1]]
++        if any(len(i.operands) != 2 or not re.fullmatch(r'w(?:[12]?\d|30)', i.operands[0])
++               for i in memory):
++            continue
++        parsed = [re.fullmatch(r'\[(x\d+), (w\d+), uxtw\]', i.operands[1]) for i in memory]
++        if any(m is None for m in parsed):
++            continue
++        src, index = parsed[0].groups()
++        dst = parsed[1][1]
++        if (any(m[2] != index or m[1] != (src if k % 2 == 0 else dst)
++                for k, m in enumerate(parsed)) or
++                any(memory[k].operands[0] != memory[k + 1].operands[0] for k in (0, 2, 4)) or
++                any(i.operands[0][1:] in {count[1:], index[1:], src[1:], dst[1:]}
++                    for i in memory) or count == index):
++            continue
++        if (len(quad[2].operands) != 3 or quad[2].operands[:2] != (index, index) or
++                isa.parse_imm(quad[2].operands[2]) != 4 or
++                len(half[2].operands) != 3 or half[2].operands[:2] != (index, index) or
++                isa.parse_imm(half[2].operands[2]) != 2 or
++                len(quad[3].operands) != 3 or quad[3].operands[0] != count or
++                isa.parse_imm(quad[3].operands[1]) != 1 or
++                len(half[3].operands) != 3 or half[3].operands[0] != count or
++                isa.parse_imm(half[3].operands[1]) != 0 or
++                isa.branch_target(quad[3].operands[2]) != header[2].addr or
++                isa.branch_target(half[3].operands[2]) != header[-1].addr + 4 or
++                any(y.addr != x.addr + 4 for x, y in zip(insns[q:b + 2], insns[q + 1:b + 2]))):
++            continue
++        nodes = {i.addr for i in (*header, *quad, *half, *byte)}
++        if (any(i.reloc_symbol or i.source_pointer for i in (*header, *quad, *half, *byte)) or
++                any(predecessors.get(pc, set()) - nodes for pc in nodes - {header[0].addr})):
++            continue
++        zero_exit, byte_exit = header[-1].addr + 4, byte[-1].addr + 4
++        if zero_exit in nodes or byte_exit in nodes:
++            continue
++        lines = ['{', f'switch ((__u32)ARM64_SIM_L_READ_REG({isa.reg_const(count)}) & 7U) {{']
++
++        def emit(i):
++            enc = isa.encode(i, {}, {})
++            base = None
++            if i in memory:
++                base = isa.parse_mem(i.operands, 1).base
++                states = [state for (_, pc), state in (source_states or {}).items() if pc == i.addr]
++                register = int(base.removeprefix('ARM64_X'))
++                if not states or not all(state.aliases[register] is False and not state.ghost[register]
++                                         for state in states):
++                    base = None
++            if base:
++                lines.extend(['#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE',
++                              f'#define ARM64_SIM_L_KNOWN_NONSTACK_BASE {base}'])
++            lines.extend([f'/* 0x{i.addr:x}: {isa.c_comment(i.raw)} */',
++                          f'ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, '
++                          f'{enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});'])
++            if base:
++                lines.extend(['#undef ARM64_SIM_L_KNOWN_NONSTACK_BASE',
++                              '#define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)'])
++
++        for bits in range(8):
++            lines.append(f'case {bits}U: {{')
++            for mask, group in ((4, quad[:3]), (2, half[:3]), (1, byte)):
++                if bits & mask:
++                    for i in group:
++                        emit(i)
++            lines.extend([f'goto {isa.label(byte_exit if bits & 1 else zero_exit)};', '}'])
++        lines.extend(['}', '}'])
++        isa.calls.append_insn(lines, header[0], nodes | {zero_exit, byte_exit},
++                              header[1].addr, None, {}, {})
++        rewrites[n] = ('branch', n, '\n'.join(lines), nodes)
++    return rewrites
++
++
+ def _arm64_replace_native_region(plan, begin, end, replacement):
+     original = list(range(begin, end))
+     for k in range(len(plan) - len(original) + 1):
+@@ -11466,6 +11561,9 @@ def arm64_counted_region_plan(insns, *, isa, incoming, predecessors,
+         _skip_reverse=_skip_reverse, _skip_byte=_skip_byte)
+     entries = arm64_copy_tail_entries(insns, isa=isa, incoming=incoming,
+                                      predecessors=predecessors)
++    entries.update(arm64_split_copy_tail_entries(
++        insns, isa=isa, incoming=incoming, predecessors=predecessors,
++        source_states=source_states))
+     plan = arm64_fixed_countdown_regions(insns, plan, isa=isa, incoming=incoming,
+                                          predecessors=predecessors)
+     plan = arm64_qword_copy_regions(insns, plan, isa=isa, incoming=incoming,
+diff --git a/kprog/verify/test_arm64_split_tail.py b/kprog/verify/test_arm64_split_tail.py
+new file mode 100644
+index 0000000000..1d9c5d53e0
+--- /dev/null
++++ b/kprog/verify/test_arm64_split_tail.py
+@@ -0,0 +1,135 @@
++"""Detect changed memory ordering, W-register updates and residual continuations."""
++from dataclasses import replace
++import subprocess
++from test_arm64_counted_loops import G, fixture
++from verifier_shaping import arm64_split_copy_tail_entries
++
++
++def tail_fixture():
++    return fixture([
++        ('nop', ()), ('tbnz', ('w9', '#2', '0x1c')),
++        ('tbnz', ('w9', '#1', '0x2c')), ('tbnz', ('w9', '#0', '0x3c')),
++        ('ret', ()), ('nop', ()), ('nop', ()),
++        ('ldr', ('w8', '[x2, w10, uxtw]')), ('str', ('w8', '[x0, w10, uxtw]')),
++        ('orr', ('w10', 'w10', '#0x4')), ('tbz', ('w9', '#1', '0xc')),
++        ('ldrh', ('w8', '[x2, w10, uxtw]')), ('strh', ('w8', '[x0, w10, uxtw]')),
++        ('add', ('w10', 'w10', '#0x2')), ('tbz', ('w9', '#0', '0x10')),
++        ('ldrb', ('w8', '[x2, w10, uxtw]')), ('strb', ('w8', '[x0, w10, uxtw]')),
++        ('ret', ())])
++
++
++def lower(insns, **kwargs):
++    pred = {}
++    for i in insns:
++        if i.mnemonic in {'b', 'bl', 'tbnz', 'tbz', 'cbz', 'cbnz'} or i.mnemonic.startswith('b.'):
++            pred.setdefault(G.branch_target(i.operands[-1]), set()).add(i.addr)
++    return arm64_split_copy_tail_entries(insns, isa=G, incoming=set(pred),
++                                         predecessors=pred, **kwargs)
++
++
++def test_split_tail_preserves_aliases_w_wrap_flags_and_continuation(tmp_path):
++    insns = tail_fixture()
++    changes = lower(insns)
++    assert set(changes) == {1}
++    reference, lowered = [], []
++    for index, i in enumerate(insns):
++        ref = [G.label(i.addr) + ':;']
++        op, args = i.mnemonic, i.operands
++        if op in {'tbnz', 'tbz'}:
++            sense = '!=' if op == 'tbnz' else '=='
++            ref.append(f'if ((r[9] & (1ULL << {G.parse_imm(args[1])})) {sense} 0) goto {G.label(G.branch_target(args[2]))};')
++        elif op == 'ret':
++            ref.append(f'exit_pc={i.addr};return;')
++        elif op in {'orr', 'add'}:
++            symbol = '|' if op == 'orr' else '+'
++            ref.append(f'r[10]=(uint32_t)((uint32_t)r[10] {symbol} {G.parse_imm(args[2])}U);')
++        elif op in {'ldr', 'ldrh', 'ldrb', 'str', 'strh', 'strb'}:
++            width = {'ldr': 4, 'str': 4, 'ldrh': 2, 'strh': 2, 'ldrb': 1, 'strb': 1}[op]
++            if op.startswith('ld'):
++                ref.append(f'r[8]=load(r[2]+(uint32_t)r[10],{width});')
++            else:
++                ref.append(f'store(r[0]+(uint32_t)r[10],{width},r[8]);')
++        reference.extend(ref)
++        lowered.extend([ref[0], changes[index][2]] if index in changes else ref)
++    prelude = r'''
++#include <stdint.h>
++#include <string.h>
++#include <assert.h>
++typedef uint64_t __u64; typedef uint32_t __u32;
++static uint64_t r[32]; static unsigned flags,exit_pc;
++struct byte {uint64_t address;unsigned char value;};
++struct access {uint64_t address,value;unsigned width,write;};
++static struct byte memory[32]; static unsigned bytes;
++static struct access trace[16]; static unsigned accesses;
++static uint64_t load(uint64_t address,unsigned width) {
++ uint64_t value=0;
++ for(unsigned i=0;i<width;++i){uint64_t a=address+i;unsigned char b=(a^(a>>17)^0x5a)&255;
++  for(unsigned j=bytes;j>0;--j)if(memory[j-1].address==a){b=memory[j-1].value;break;}
++  value|=(uint64_t)b<<(8*i);
++ }
++ trace[accesses++]=(struct access){address,value,width,0};return value;
++}
++static void store(uint64_t address,unsigned width,uint64_t value) {
++ value&=(1ULL<<(8*width))-1;
++ trace[accesses++]=(struct access){address,value,width,1};
++ for(unsigned i=0;i<width;++i)memory[bytes++]=(struct byte){address+i,value>>(8*i)};
++}
++#define ARM64_SIM_L_READ_REG(R) r[R]
++#define ARM64_SIM_A64_TBNZ(R,B,PC,T,L) do { if (r[R] & (1ULL<<(B))) goto L; } while (0)
++#define ARM64_WIDTH_32 32
++#define ARM64_WIDTH_16 16
++#define ARM64_WIDTH_8 8
++#define ARM64_MOD_UXTW 1
++#define ARM64_REG_NONE 31
++#define ARM64_AUX_MEM(I,M,S,O) (I)
++#define ARM64_AUX_ALU(A,M,S) (A)
++#define ARM64_ALU_ORR 1
++#define ARM64_ALU_ADD 2
++enum {ARM64_OP_LOAD,ARM64_OP_STORE,ARM64_OP_ALU_IMM};
++static void run(int op,int d,int s,int s2,int s3,int width,int aux,uint64_t imm){
++ if(op==ARM64_OP_LOAD)r[d]=load(r[s]+(uint32_t)r[aux],width/8);
++ else if(op==ARM64_OP_STORE)store(r[d]+(uint32_t)r[aux],width/8,r[s]);
++ else r[d]=(uint32_t)(aux==ARM64_ALU_ORR?(uint32_t)r[s]|imm:(uint32_t)r[s]+imm);
++}
++#define ARM64_SIM_RUN_KNOWN_OP3(...) run(__VA_ARGS__)
++'''
++    prelude += '\n' + '\n'.join(f'#define ARM64_X{i} {i}' for i in range(31))
++    code = prelude + '\nstatic void native(void){' + '\n'.join(reference) + '}\n'
++    code += 'static void selected(void){' + '\n'.join(lowered) + '}\n'
++    code += r'''
++int main(void){
++ uint64_t initial[32],expected[32];struct access expected_trace[16];
++ const uint64_t indexes[]={0,1,3,4,7,0xfffffffdULL,0xffffffffULL,0x12345678ffffffffULL};
++ for(unsigned length=0;length<256;++length)for(unsigned k=0;k<8;++k)for(int delta=-7;delta<=7;++delta){
++  for(unsigned j=0;j<32;++j)initial[j]=0xdeadbeef00000000ULL+j*12345;
++  initial[0]=0x100000000ULL+delta;initial[2]=0x100000000ULL;
++  initial[9]=0xabcdef1200000000ULL+length;initial[10]=indexes[k];
++  memcpy(r,initial,sizeof(r));bytes=accesses=0;flags=13;native();
++  memcpy(expected,r,sizeof(r));unsigned ec=exit_pc,ea=accesses;memcpy(expected_trace,trace,ea*sizeof(trace[0]));
++  memcpy(r,initial,sizeof(r));bytes=accesses=0;flags=13;selected();
++  assert(flags==13 && exit_pc==ec && accesses==ea && !memcmp(r,expected,sizeof(r)));
++  for(unsigned j=0;j<ea;++j)assert(trace[j].address==expected_trace[j].address && trace[j].value==expected_trace[j].value && trace[j].width==expected_trace[j].width && trace[j].write==expected_trace[j].write);
++ }
++ return 0;
++}
++'''
++    source = tmp_path / 'tail.c'
++    source.write_text(code)
++    binary = tmp_path / 'tail'
++    subprocess.run(['cc', '-O2', str(source), '-o', str(binary)], check=True, capture_output=True)
++    subprocess.run([str(binary)], check=True, capture_output=True)
++
++
++def test_split_tail_keeps_external_entries_and_changed_index_operations():
++    original = tail_fixture()
++    for position, replacement in [
++            (9, replace(original[9], mnemonic='add')),
++            (10, replace(original[10], operands=('w9', '#0', '0xc'))),
++            (7, replace(original[7], operands=('w9', '[x2, w10, uxtw]'))),
++            (11, replace(original[11], operands=('w8', '[x2, w11, uxtw]')))]:
++        before = list(original)
++        before[position] = replacement
++        assert not lower(before)
++    for extra in [G.NativeInsn(72, 'b', ('0x2c',), ''),
++                  G.NativeInsn(72, 'tbnz', ('w20', '#0', '0x2c'), '')]:
++        assert not lower(original + [extra])
