@@ -1,0 +1,80 @@
+{
+  "recorded_at": "2026-12-11T17:13:53.022400+00:00",
+  "baseline_master": "111d3954a7d3f5a4d1c80faa7fa3fe2af59a7cbf",
+  "accepted": 277,
+  "total": 349,
+  "verifiable": 326,
+  "candidate": "2b8a5c4dc4",
+  "first_generation": {
+    "request": "post-7Jk1zZ",
+    "source_commit": "2b8a5c4dc4",
+    "maximum_direct_frame_access": 579
+  },
+  "initial_u32_cells": 48,
+  "final_packing_live_bytes": 472,
+  "first_program_load": "unperformed: direct frame access exceeds 512 bytes",
+  "unit_tests": {
+    "passed": 63,
+    "log": "unit-all-20261211T1713-with-dependencies.log"
+  },
+  "cross_block_analysis": {
+    "blocks": 87205,
+    "reachable": 87205,
+    "visits": 105621,
+    "local_cells": 1,
+    "cross_block_cells": 2,
+    "new_cells": [
+      0
+    ]
+  },
+  "cross_block_payload_analysis": {
+    "blocks": 87190,
+    "reachable": 87190,
+    "visits": 107121,
+    "local_cells": 0,
+    "cross_block_cells": 0,
+    "new_cells": [],
+    "input_stage": "intermediate scalar-payload MIR"
+  },
+  "production_change": "none",
+  "filter_candidate": "1af9f39f0d",
+  "filter_state": {
+    "status": "loading",
+    "source_commit": "f79ed8cff9",
+    "workers": 1
+  },
+  "continuations": [
+    {
+      "pid": 20443,
+      "script": "/workspaces/kprog-raw/cxa-recover8/load-filter.py"
+    },
+    {
+      "pid": 21651,
+      "script": "/workspaces/kprog-raw/cxa-recover8/generate-frame.py"
+    },
+    {
+      "pid": 24285,
+      "script": "/workspaces/kprog-raw/cxa-recover8/ttl-cleanup.py"
+    },
+    {
+      "pid": 25443,
+      "script": "/workspaces/kprog-raw/cxa-recover8/finish-filter.py"
+    },
+    {
+      "pid": 25747,
+      "script": "/workspaces/kprog-raw/cxa-recover8/filter-ttl.py"
+    },
+    {
+      "pid": 29083,
+      "script": "/workspaces/kprog-raw/cxa-recover8/capture-ordered.py"
+    },
+    {
+      "pid": 30513,
+      "script": "/workspaces/kprog-raw/cxa-recover8/measure-frame.py"
+    }
+  ],
+  "next_step": "Read measurement-state.json and measured-pressure.json after serial generation and frame measurement. Reduce the observed live storage or packing extent. Keep both frame requests unloaded until their combined frames fit.",
+  "raw": "/workspaces/kprog-raw/cxa-recover8",
+  "kernel_release": "7.0.0-rc2+",
+  "requested_kernel_check": "Linux 6.19.6 unperformed"
+}
