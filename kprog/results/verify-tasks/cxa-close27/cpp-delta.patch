@@ -1,0 +1,88 @@
+diff --git a/kprog/arm64/trusted_specializer.py b/kprog/arm64/trusted_specializer.py
+index e3e7c2b674..9a18c0c829 100644
+--- a/kprog/arm64/trusted_specializer.py
++++ b/kprog/arm64/trusted_specializer.py
+@@ -45,6 +45,18 @@ def b_flags(*, sysroot=None) -> list:
+ 
+ 
+ 
++def frontend_pipeline(clang, source: Path, frontend: Path) -> list:
++    """Expand the complete source before allocating its frontend AST."""
++    preprocessed = source.with_suffix('.i')
++    unoptimized = source.with_suffix('.unoptimized.bc')
++    return [
++        [clang, *b_flags(), '-E', source, '-o', preprocessed],
++        [clang, *b_flags(), '-Xclang', '-disable-llvm-passes', '-emit-llvm',
++         '-c', preprocessed, '-o', unoptimized],
++        ['opt-18', '-passes=function(simplifycfg),default<O2>', unoptimized, '-o', frontend],
++    ]
++
++
+ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
+                output_dir: Path, native_link: Path, *, bounds_compiler=None) -> dict:
+     """Generate fresh simulator source and objects in the worker job directory."""
+@@ -85,12 +97,7 @@ def specialize(native_bytes: bytes, entry_symbol: str, metadata: dict,
+     compiler_state = os.environ.get("KPROG_TRUSTED_COMPILE_STATE")
+     # Simplify the generated CFG before SROA promotes simulator state. This
+     # avoids constructing PHIs for the frontend's redundant label blocks.
+-    unoptimized = source.with_suffix(".unoptimized.bc")
+-    frontend_commands = [
+-        [clang, *b_flags(), "-Xclang", "-disable-llvm-passes", "-emit-llvm", "-c", source, "-o", unoptimized],
+-        ["opt-18", "-passes=function(simplifycfg),default<O2>", unoptimized, "-o", frontend],
+-    ]
+-    for frontend_command in frontend_commands:
++    for frontend_command in frontend_pipeline(clang, source, frontend):
+         if compiler_state is None:
+             run(frontend_command)
+         else:
+diff --git a/kprog/verify/test_arm64_preprocessed_frontend.py b/kprog/verify/test_arm64_preprocessed_frontend.py
+new file mode 100644
+index 0000000000..8cff4a69f3
+--- /dev/null
++++ b/kprog/verify/test_arm64_preprocessed_frontend.py
+@@ -0,0 +1,45 @@
++"""Detect changed target flags, repeated forced includes and token-state loss."""
++import importlib.util
++import pathlib
++import subprocess
++import sys
++
++ROOT = pathlib.Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++spec = importlib.util.spec_from_file_location('arm64_cpp_contract', ROOT / 'arm64/trusted_specializer.py')
++ARM = importlib.util.module_from_spec(spec)
++sys.modules[spec.name] = ARM
++spec.loader.exec_module(ARM)
++
++
++def test_separate_preprocessing_keeps_bpf_code_and_context_btf(tmp_path):
++    source = tmp_path / 'context.c'
++    source.write_text('''#ifndef __TARGET_ARCH_arm64
++#error missing target architecture
++#endif
++struct context_fields { unsigned flags; unsigned long long value; };
++enum { first_counter=__COUNTER__, second_counter=__COUNTER__ };
++__attribute__((section("kprobe/trusted"),used))
++int program(struct context_fields *ctx) {
++ unsigned value=ctx->flags;
++ return (value ^ second_counter) + (ctx->value >> 32 ? __LINE__ : first_counter);
++}
++char _license[] __attribute__((section("license"),used))="GPL";
++''')
++    clang = ROOT / 'stock-path/bin/clang'
++    direct = tmp_path / 'direct.bc'
++    initial = tmp_path / 'direct-initial.bc'
++    def run(command):
++        subprocess.run(list(map(str, command)), check=True, capture_output=True)
++    run([clang, *ARM.b_flags(), '-Xclang', '-disable-llvm-passes', '-emit-llvm',
++         '-c', source, '-o', initial])
++    run(['opt-18', '-passes=function(simplifycfg),default<O2>', initial, '-o', direct])
++    expanded = tmp_path / 'expanded.bc'
++    for command in ARM.frontend_pipeline(clang, source, expanded):
++        run(command)
++    for frontend, obj in [(direct, tmp_path / 'direct.o'), (expanded, tmp_path / 'expanded.o')]:
++        run(['llc-18', '-O2', '-march=bpf', '-mcpu=v4', '-filetype=obj', frontend, '-o', obj])
++    comparison = subprocess.run(['python3', '/workspaces/.agent-state/kprog-lanes/coordinator/tools/bsame.py',
++                                 str(tmp_path / 'direct.o'), str(tmp_path / 'expanded.o')],
++                                check=True, capture_output=True, text=True)
++    assert comparison.stdout.startswith('same '), comparison.stdout

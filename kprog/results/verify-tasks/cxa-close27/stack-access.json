@@ -1,0 +1,26 @@
+{
+  "candidate": "cf548d771af4ac93c59656f99f092de78e771daa",
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ",
+  "largest_direct_fp_offset": 528,
+  "accesses": [
+    {
+      "offset": 528,
+      "section": "kprobe/trusted",
+      "function": "LBB_END0_27",
+      "instruction": "1067:\tr1 = *(u32 *)(r10 - 0x210)"
+    },
+    {
+      "offset": 528,
+      "section": "kprobe/trusted",
+      "function": "LBB_END0_30",
+      "instruction": "1084:\tr7 = *(u32 *)(r10 - 0x210)"
+    },
+    {
+      "offset": 528,
+      "section": "kprobe/trusted",
+      "function": "LBB_END0_33",
+      "instruction": "1102:\tr8 = *(u32 *)(r10 - 0x210)"
+    }
+  ],
+  "scope": "read-only bytecode stack-access lower bound; full PEI/call-chain measurement follows generation"
+}

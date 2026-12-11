@@ -1,0 +1,62 @@
+{
+  "time": "2026-12-11T22:39:20.597252+00:00",
+  "accepted": 277,
+  "total": 349,
+  "verifiable": 326,
+  "new_acceptances": 0,
+  "copy_verification": {
+    "workers": 1,
+    "kernel_release": "7.0.0-rc2+",
+    "requested_kernel_check": "Linux 6.19.6 unperformed",
+    "status": "loading",
+    "candidate": "eabbbd789d7761fbc3cc506521090acfee886f02",
+    "verify_source_commit": "0c9c06704b0b90489197d9f4f514b12cae5bbe57",
+    "frames": [
+      {
+        "request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+        "status": "measured",
+        "stack_sizes": [
+          328
+        ],
+        "combined_call_chain_bytes": 352,
+        "source_commit": "eabbbd789d7761fbc3cc506521090acfee886f02"
+      },
+      {
+        "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+        "status": "generation-error"
+      }
+    ],
+    "requests": [
+      "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2"
+    ]
+  },
+  "packed_generation": {
+    "candidate": "2568f124256110faf1b05521d313dea2f20952aa",
+    "workers": 1,
+    "time": "2026-12-11T22:22:01.875721+00:00",
+    "status": "generating",
+    "requests": [
+      "arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ",
+      "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ"
+    ]
+  },
+  "cpp_generation": {
+    "candidate": "8e82f9d8fa9b12d6f6fd64fdb0c3f303a2f3a62e",
+    "workers": 1,
+    "time": "2026-12-11T22:38:26.879490+00:00",
+    "status": "queued",
+    "after": [
+      "/workspaces/kprog-raw/cxa-tagpack24/tag32-frames.json",
+      "/workspaces/kprog-raw/cxa-frame17/tag-live-once/tag32-frames.json",
+      "/workspaces/kprog-raw/cxa-copy23/tag32-frames.json"
+    ]
+  },
+  "cpp_ttl": {
+    "status": "scheduled",
+    "worktree": "/var/tmp/kprog-worktrees/kprog-cxa-cpp26",
+    "cleanup_at": "2026-12-12T01:23:00.768694+00:00"
+  },
+  "workers": 1,
+  "kernel_release": "7.0.0-rc2+",
+  "linux_6_19_6": "unperformed"
+}
