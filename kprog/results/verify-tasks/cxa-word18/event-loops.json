@@ -1,0 +1,39 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+  "source_commit": "e4c7e798775616d9c0f7219ffb7ef91da899ecec",
+  "source_states": "not supplied; syntactic predecessor proof only",
+  "instruction_count": 4569,
+  "numeric_iterator_headers": [
+    "bpf_for(__a64_qword_iter_b9c, 0, __a64_qword_count_b9c) {",
+    "bpf_for(__a64_qword_iter_d48, 0, __a64_qword_count_d48) {",
+    "bpf_for(__a64_qword_iter_2f2c, 0, __a64_qword_count_2f2c) {"
+  ],
+  "replaced_branches": [
+    {
+      "pc": "0xbac",
+      "code": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CMP_REG, ARM64_X12, ARM64_X8, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);"
+    },
+    {
+      "pc": "0xbb0",
+      "code": "(void)0;"
+    },
+    {
+      "pc": "0xd58",
+      "code": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CMP_REG, ARM64_X11, ARM64_X24, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);"
+    },
+    {
+      "pc": "0xd5c",
+      "code": "(void)0;"
+    },
+    {
+      "pc": "0x2f3c",
+      "code": "ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CMP_REG, ARM64_X10, ARM64_X24, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);"
+    },
+    {
+      "pc": "0x2f40",
+      "code": "(void)0;"
+    }
+  ],
+  "back_edge_count": 125,
+  "native_disassembly_log": "/workspaces/kprog-raw/cxa-event18/native-disassembly.log"
+}

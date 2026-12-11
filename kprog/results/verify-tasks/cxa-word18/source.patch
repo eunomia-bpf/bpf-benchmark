@@ -1,0 +1,259 @@
+diff --git a/kprog/arm64/micro-prog/arm64_frame_layout.py b/kprog/arm64/micro-prog/arm64_frame_layout.py
+index 2182063a16..04a47782db 100644
+--- a/kprog/arm64/micro-prog/arm64_frame_layout.py
++++ b/kprog/arm64/micro-prog/arm64_frame_layout.py
+@@ -295,17 +295,17 @@ def compact_large_frame(source, before, shaped, command, tool, changes):
+                 document, fixed = shaping.rematerialize_fixed_frame_values(document)
+                 if fixed:
+                     changes.append(dict(document=index, fixed_frame_values=fixed))
+-                document, rematerialized = shaping.rematerialize_frame_values(document, sparse_root_walk=True, byte_roots=True)
++                document, rematerialized = shaping.rematerialize_frame_values(document, sparse_root_walk=True, byte_roots=True, word_roots=True)
+                 document, constants = shaping.rematerialize_frame_constants(document)
+                 if constants:
+                     changes.append(dict(document=index, rematerialized_frame_constants=constants))
+                 document, u32_cells = narrow_u32_frame_cells(document)
+                 if u32_cells:
+                     changes.append(dict(document=index, arm64_prepack_u32_cells=u32_cells))
+-                document, early_lifetimes = shaping.rematerialize_frame_values(document, lifetimes=True, byte_roots=True)
++                document, early_lifetimes = shaping.rematerialize_frame_values(document, lifetimes=True, byte_roots=True, word_roots=True)
+                 if early_lifetimes:
+                     changes.append(dict(document=index, arm64_early_lifetimes=early_lifetimes))
+-                document, early_addresses = shaping.rematerialize_frame_values(document, lifetimes=True, global_addresses=True, byte_roots=True)
++                document, early_addresses = shaping.rematerialize_frame_values(document, lifetimes=True, global_addresses=True, byte_roots=True, word_roots=True)
+                 if early_addresses:
+                     changes.append(dict(document=index, arm64_early_addresses=early_addresses))
+                 document, reused = shaping.reuse_frame_storage(document, full_width_bytes=True)
+@@ -313,7 +313,7 @@ def compact_large_frame(source, before, shaped, command, tool, changes):
+             shaped.write_text(shaping.compact_mir_debug('\n---\n'.join(before_docs)))
+             packed2, packing2 = shaping.automatic(
+                 shaped, changes, comparison_spills=True, preserve_access_widths=True,
+-                live_byte_ranges=True, byte_roots=True)
++                live_byte_ranges=True, byte_roots=True, word_roots=True)
+             changes.extend(packing2)
+             docs2 = packed2.split('\n---\n')
+             for index, document in enumerate(docs2):
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index c4f1d2ef2a..d9ba28927b 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -461,3 +461,6 @@ kprog/verify/test_arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-rec
+ kprog/verify/test_arm64_frame_web_liveness.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/byte-root-frame.json:584 B; reconstruct comparisons and byte-root lifetimes before storage coalescing	verify-arm64
+ kprog/verify/test_arm64_tag_word.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/byte-root-frame.json:584 B; reconstruct comparisons and byte-root lifetimes before storage coalescing	verify-arm64
+ kprog/verify/arm64_tag_word_contract.c	2026-12-12	/workspaces/kprog-raw/cxa-recover8/byte-root-frame.json:584 B; reconstruct comparisons and byte-root lifetimes before storage coalescing	verify-arm64
++kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/cxa-frame17/byte-root-frame.json: stack_sizes=[544]; reconstruct private four-byte roots without widening accesses	verify-arm64
++kprog/arm64/micro-prog/arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-frame17/byte-root-frame.json: stack_sizes=[544]; reconstruct private four-byte roots without widening accesses	verify-arm64
++kprog/verify/test_arm64_byte_roots.py	2026-12-12	/workspaces/kprog-raw/cxa-frame17/byte-root-frame.json: stack_sizes=[544]; reconstruct private four-byte roots without widening accesses	verify-arm64
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index e744baca4c..33f65a7d7e 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1919,7 +1919,8 @@ def narrow_byte_frame_lifetimes(document, *, full_width=False):
+ 
+ 
+ def automatic(path, normalizations=None, *, comparison_spills=False,
+-              preserve_access_widths=False, live_byte_ranges=False, byte_roots=False):
++              preserve_access_widths=False, live_byte_ranges=False, byte_roots=False,
++              word_roots=False):
+     documents = path.read_text().split('\n---\n')
+     records = []
+     for index, document in enumerate(documents):
+@@ -1938,10 +1939,10 @@ def automatic(path, normalizations=None, *, comparison_spills=False,
+             document, comparisons = rematerialize_comparison_spills(document)
+             if normalizations is not None and comparisons:
+                 normalizations.append(dict(document=index, comparison_spills=comparisons))
+-            document, lifetimes = rematerialize_frame_values(document, lifetimes=True, byte_roots=byte_roots)
++            document, lifetimes = rematerialize_frame_values(document, lifetimes=True, byte_roots=byte_roots, word_roots=word_roots)
+             if normalizations is not None and lifetimes:
+                 normalizations.append(dict(document=index, frame_lifetimes=lifetimes))
+-            document, addresses = rematerialize_frame_values(document, lifetimes=True, global_addresses=True, byte_roots=byte_roots)
++            document, addresses = rematerialize_frame_values(document, lifetimes=True, global_addresses=True, byte_roots=byte_roots, word_roots=word_roots)
+             if normalizations is not None and addresses:
+                 normalizations.append(dict(document=index, frame_addresses=addresses))
+             if lifetimes or addresses:
+@@ -2703,7 +2704,7 @@ def rematerialize_comparison_spills(document):
+ 
+ 
+ 
+-def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, store, *, symbols_only=False, byte_root_slots=()):
++def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, store, *, symbols_only=False, byte_root_slots=(), word_root_slots=()):
+     """Reconstruct full-width lifetimes without changing other cell contents."""
+     parents = {n: set() for n in blocks}
+     for n, block in blocks.items():
+@@ -2886,6 +2887,8 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+                 lane, opcode = ('w', 'LDW32') if bits == 32 else ('r', 'LDD')
+                 if root in byte_root_slots:
+                     opcode = 'LDB32' if bits == 32 else 'LDB'
++                elif root in word_root_slots:
++                    opcode = 'LDW32' if bits == 32 else 'LDW'
+                 operand = reg
+                 if symbol:
+                     live = set().union(*(blocks[t]['liveins'] for t in blocks[a]['successors']))
+@@ -2916,6 +2919,7 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+                                         store=dict(block=n, index=i), reloads=len(pending),
+                                         **({'symbol': symbol} if symbol else {}),
+                                         **({'root_bytes': 1} if root in byte_root_slots else {}),
++                                        **({'root_bytes': 4} if root in word_root_slots else {}),
+                                         **({"mask": expression_mask} if expression_mask is not None else {}))
+                     plans.append((change, pending))
+     # Retain the original contents of every reconstruction root. A dependent
+@@ -2937,13 +2941,14 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+ 
+ 
+ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=False,
+-                               sparse_root_walk=False, byte_roots=False):
++                               sparse_root_walk=False, byte_roots=False, word_roots=False):
+     """Rebuild a private spill from an unchanged root, offset and optional symbol.
+ 
+     Symbol recipes run after scalar lifetimes so their roots already use the
+     retained snapshots. They keep a full-width scalar and a constant address.
+     byte_roots additionally permits complete zero-extended values from private
+     byte cells while retaining the arithmetic width and root write checks.
++    word_roots extends the same access contract to complete four-byte cells.
+     """
+     head, body = document.split('body:             |', 1)
+     blocks = machine_blocks(body)
+@@ -2977,6 +2982,24 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
+                            if all(byte_access(text, slot) for _, _, text in refs[slot])}
+         private |= byte_root_slots
+ 
++    word_load = re.compile(r'\s*(?:dead )?\$([rw])(\d+) = (LDW32|LDW) %stack\.(\d+), 0(?:, implicit-def \$r(\d+))?(?:, debug-location !\d+)?')
++    word_store = re.compile(r'\s*(?:STW32 (?:killed )?\$w\d+|STW_imm -?\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?')
++    word_root_slots = set()
++    if word_roots:
++        declared_words = set(map(int, re.findall(
++            r'^  - \{ id: (\d+),[^\n]*type: spill-slot, offset: 0, size: 4, alignment: 4,', head, re.M)))
++        def word_access(text, slot):
++            written = word_store.fullmatch(text)
++            if written:
++                return int(written[1]) == slot
++            read = word_load.fullmatch(text)
++            return (read is not None and int(read[4]) == slot and
++                    (read[1], read[3]) in {('r', 'LDW'), ('w', 'LDW32')} and
++                    (read[5] is None or read[5] == read[2]))
++        word_root_slots = {slot for slot in declared_words & refs.keys()
++                           if all(word_access(text, slot) for _, _, text in refs[slot])}
++        private |= word_root_slots
++
+     def global_operand(n, end, reg):
+         # Restrict symbol recovery to a local, full-width definition. The
+         # address itself is constant; no memory contents are replayed.
+@@ -3003,6 +3026,7 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
+                 continue
+             match = load.fullmatch(line)
+             byte_match = byte_load.fullmatch(line) if byte_root_slots else None
++            word_match = word_load.fullmatch(line) if word_root_slots else None
+             copy = re.match(r'\s*\$([rw])(\d+) = (?:COPY|MOV_rr) (?:killed )?\$([rw])(\d+)\b', line)
+             add = re.fullmatch(r'\s*\$([rw])(\d+) = ADD_ri(_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:, debug-location !\d+)?', line)
+             joined = re.fullmatch(r'\s*\$r\d+ = ADD_rr (?:killed )?\$r(\d+), (?:killed )?\$r(\d+)(?:, debug-location !\d+)?', line)
+@@ -3014,6 +3038,9 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
+                 # A complete private byte load zero-extends to the full value.
+                 # Keep arithmetic width separate from the root's storage width.
+                 result = int(byte_match[4]), 0, 64
++            elif (word_match and int(word_match[2]) == reg and
++                  int(word_match[4]) in word_root_slots):
++                result = int(word_match[4]), 0, 64
+             elif copy:
+                 result = yield n, i, int(copy[4])
+                 if result and (copy[1] == 'w' or copy[3] == 'w'):
+@@ -3103,7 +3130,8 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
+ 
+     if lifetimes:
+         return rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, store,
+-                                            symbols_only=global_addresses, byte_root_slots=byte_root_slots)
++                                            symbols_only=global_addresses, byte_root_slots=byte_root_slots,
++                                            word_root_slots=word_root_slots)
+ 
+     changes, replacements, removed = [], {}, set()
+     for slot in sorted(private):
+@@ -3154,13 +3182,16 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
+             opcode = 'LDW32' if bits == 32 else 'LDD'
+             if root in byte_root_slots:
+                 opcode = 'LDB32' if bits == 32 else 'LDB'
++            elif root in word_root_slots:
++                opcode = 'LDW32' if bits == 32 else 'LDW'
+             replacement = [f'    ${width}{reg} = {opcode} %stack.{root}, 0{suffix}']
+             if offset:
+                 opcode = 'ADD_ri_32' if bits == 32 else 'ADD_ri'
+                 replacement.append(f'    ${width}{reg} = {opcode} killed ${width}{reg}, {offset}{suffix}')
+             replacements[block, j] = '\n'.join(replacement)
+         changes.append(dict(slot=slot, root=root, offset=offset, bits=bits,
+-                            **({'root_bytes': 1} if root in byte_root_slots else {})))
++                            **({'root_bytes': 1} if root in byte_root_slots else {}),
++                            **({'root_bytes': 4} if root in word_root_slots else {})))
+     # Keep declarations until after rewriting: other reconstructed values may
+     # use a retained cell as their root.
+     roots = {c['root'] for c in changes}
+diff --git a/kprog/verify/test_arm64_byte_roots.py b/kprog/verify/test_arm64_byte_roots.py
+index 57cdc36da3..fc9db0cd32 100644
+--- a/kprog/verify/test_arm64_byte_roots.py
++++ b/kprog/verify/test_arm64_byte_roots.py
+@@ -39,18 +39,18 @@ def execute(document):
+         if not line or line.startswith(('bb.', 'successors:', 'liveins:')) or line == 'RET':
+             continue
+         immediate = re.fullmatch(r'\$r(\d+) = MOV_ri (-?\d+)', line)
+-        store = re.fullmatch(r'(STB32|STD) \$[rw](\d+), %stack\.(\d+), 0', line)
+-        load = re.fullmatch(r'\$[rw](\d+) = (LDB32|LDB|LDD) %stack\.(\d+), 0', line)
++        store = re.fullmatch(r'(STB32|STW32|STD) \$[rw](\d+), %stack\.(\d+), 0', line)
++        load = re.fullmatch(r'\$[rw](\d+) = (LDB32|LDB|LDW32|LDW|LDD) %stack\.(\d+), 0', line)
+         add = re.fullmatch(r'\$[rw](\d+) = (ADD_ri_32|ADD_ri) (?:killed )?\$[rw](\d+), (-?\d+)', line)
+         if immediate:
+             registers[int(immediate[1])] = int(immediate[2]) & ((1 << 64) - 1)
+         elif store:
+-            width = 1 if store[1] == 'STB32' else 8
++            width = {'STB32': 1, 'STW32': 4, 'STD': 8}[store[1]]
+             cell = cells[int(store[3])]
+             assert len(cell) >= width
+             cell[:width] = list((registers[int(store[2])] & ((1 << (8 * width)) - 1)).to_bytes(width, 'little'))
+         elif load:
+-            width = 8 if load[2] == 'LDD' else 1
++            width = {'LDD': 8, 'LDW32': 4, 'LDW': 4, 'LDB32': 1, 'LDB': 1}[load[2]]
+             value = cells[int(load[3])][:width]
+             assert len(value) == width and None not in value
+             registers[int(load[1])] = int.from_bytes(value, 'little')
+@@ -127,3 +127,46 @@ def test_symbol_recipe_reads_only_the_byte_root():
+     assert '= LDD %stack.0, 0' not in after
+     assert after.count('= LDB %stack.0, 0') == 1
+     assert '$r7 = LD_imm64 @lookup_base' in after
++
++
++def word_source(bits=64):
++    return (source(bits).replace('size: 1, alignment: 1', 'size: 4, alignment: 4')
++            .replace('STB32', 'STW32').replace('LDB32', 'LDW32').replace('LDB', 'LDW')
++            .replace('MOV_ri 255', 'MOV_ri 4294967295').replace(', -256', ', 1'))
++
++
++@pytest.mark.parametrize('bits', [32, 64])
++@pytest.mark.parametrize('lifetimes', [False, True])
++def test_replayed_word_retains_zero_extension_and_arithmetic_wrap(bits, lifetimes):
++    before = word_source(bits)
++    after, changes = shaping.rematerialize_frame_values(
++        before, lifetimes=lifetimes, word_roots=True)
++    assert changes and all(c['root_bytes'] == 4 for c in changes)
++    assert 'STD $r2, %stack.1' not in after
++    assert '= LDD %stack.0, 0' not in after
++    expected = 0 if bits == 32 else 1 << 32
++    assert execute(before)[7] == execute(after)[7] == expected
++    assert shaping.rematerialize_frame_values(before, lifetimes=lifetimes)[1] == []
++
++
++@pytest.mark.parametrize('lifetimes', [False, True])
++def test_changed_observed_partial_and_volatile_words_keep_snapshot(lifetimes):
++    original = word_source()
++    for before in [original.replace('    $r7 = LDD', '    STW_imm 7, %stack.0, 0\n    $r7 = LDD'),
++                   original.replace('    RET', '    $r3 = FI_ri %stack.0, 0\n    RET'),
++                   original.replace('STW32 $w1, %stack.0, 0', 'STH32 $w1, %stack.0, 0'),
++                   original.replace('STW32 $w1, %stack.0, 0', 'STW32 $w1, %stack.0, 0 :: (volatile store (s32))'),
++                   original.replace('implicit-def $r2', 'implicit-def $r3'),
++                   original.replace('    $r7 = LDD', '    STW32 $w3, %stack.1, 4\n    $r7 = LDD')]:
++        after, changes = shaping.rematerialize_frame_values(
++            before, lifetimes=lifetimes, word_roots=True)
++        assert changes == []
++        assert 'STD $r2, %stack.1, 0' in after
++
++
++def test_wide_read_of_word_storage_keeps_its_original_access_width():
++    before = word_source().replace('$w2 = LDW32 %stack.0, 0, implicit-def $r2',
++                                   '$r2 = LDD %stack.0, 0')
++    after, changes = shaping.rematerialize_frame_values(before, word_roots=True)
++    assert '$r7 = LDD %stack.0, 0' in after
++    assert all('root_bytes' not in change for change in changes)
