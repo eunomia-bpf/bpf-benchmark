@@ -1,0 +1,59 @@
+{
+  "time": "2026-12-11T18:15:54.039664+00:00",
+  "accepted": 277,
+  "total": 349,
+  "verifiable": 326,
+  "filter_source": "f79ed8cff9",
+  "filter_verdict": "refused",
+  "filter_reason": "BPF program is too large",
+  "filter_processed_instructions": 16777217,
+  "filter_stack_depth": 328,
+  "frame_candidate": "d059c53c7d",
+  "frame_observation": {
+    "source_commit": "d059c53c7d",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ",
+    "maximum_direct_frame_access": 584
+  },
+  "first_frame_artifact": {
+    "initial_frame_sizes": [
+      744
+    ],
+    "initial_byte_lifetimes": 793,
+    "initial_u32_cells": 15,
+    "packed_live_bytes": 520
+  },
+  "frame_generation": {
+    "status": "generating",
+    "candidate": "d059c53c7d3a30cb59fc9d5c72c8371bea387613",
+    "parent": "0da57987aac4bf8a99e5d2ec356d6773034cc955",
+    "workers": 1
+  },
+  "next_filter": {
+    "candidate": "d155a80a343dcd34e47c457f58a1e1494a0fdb27",
+    "unit_tests": 41
+  },
+  "next_filter_generation": {
+    "workers": 1,
+    "status": "queued",
+    "candidate": "d155a80a343dcd34e47c457f58a1e1494a0fdb27",
+    "after": "AArch64 frame generation and measurement"
+  },
+  "next_filter_ttl": {
+    "status": "scheduled",
+    "worktree": "/var/tmp/kprog-worktrees/kprog-cxa-loop14",
+    "cleanup_at": "2026-12-11T21:00:07.142231+00:00"
+  },
+  "reference_index_draft": {
+    "status": "draft, unapplied and untested",
+    "source_commit": "d059c53c7d",
+    "time": "2026-12-11T17:53:28.060438+00:00",
+    "purpose": "Index private frame references once for the large AArch64 scalar lifetime set; preserve the default scan for every other caller.",
+    "equivalence_reason": "Only a direct full-match single-slot instruction is rewritten. Such a rewrite cannot change the references or operands of another slot. Preserve per-slot line order and duplicate-declaration checks.",
+    "evidence": "/workspaces/kprog-raw/cxa-recover8/generation-stack-20261211T1750.log",
+    "validation_next": "After fixed-source generation completes, test indexed and default outputs on mixed slots, decimal-prefix slot IDs, explicit memory annotations and unknown high halves before applying to a frame iteration."
+  },
+  "workers": 1,
+  "kernel_release": "7.0.0-rc2+",
+  "requested_kernel_check": "Linux 6.19.6 unperformed",
+  "next_step": "Let the second frame generation complete on fixed source. Read exact frame measurements. The 41-test counted-loop/32-bit-metadata candidate then generates and loads serially. If the frame family remains above 512 bytes, apply and validate the reference-index draft before the next compaction iteration."
+}

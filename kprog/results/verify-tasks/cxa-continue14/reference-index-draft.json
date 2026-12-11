@@ -1,0 +1,9 @@
+{
+  "status": "draft, unapplied and untested",
+  "source_commit": "d059c53c7d",
+  "time": "2026-12-11T17:53:28.060438+00:00",
+  "purpose": "Index private frame references once for the large AArch64 scalar lifetime set; preserve the default scan for every other caller.",
+  "equivalence_reason": "Only a direct full-match single-slot instruction is rewritten. Such a rewrite cannot change the references or operands of another slot. Preserve per-slot line order and duplicate-declaration checks.",
+  "evidence": "/workspaces/kprog-raw/cxa-recover8/generation-stack-20261211T1750.log",
+  "validation_next": "After fixed-source generation completes, test indexed and default outputs on mixed slots, decimal-prefix slot IDs, explicit memory annotations and unknown high halves before applying to a frame iteration."
+}
