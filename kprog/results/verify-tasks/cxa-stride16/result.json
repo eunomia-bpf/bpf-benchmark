@@ -1,0 +1,37 @@
+{
+  "time": "2026-12-11T19:32:55.024843+00:00",
+  "frame_trial": {
+    "source_commit": "d77e9c589581a459fff19f65229ab4c77af11ce5",
+    "input_sha256": "50f0b82589093b1d9f8f06ce0000a17915dc4f39a7cab04c48536919db682352",
+    "stack_sizes": [
+      584
+    ],
+    "exit": 0,
+    "seconds": 607.1274135709991,
+    "workers": 1
+  },
+  "frame_load": "unperformed: measured frame584 exceeds512",
+  "frame_worktree": {
+    "worktree": "/var/tmp/kprog-worktrees/kprog-cxa-u32copy8",
+    "status": "saved and dropped",
+    "exit": 0
+  },
+  "filter_candidate": {
+    "candidate": "e4c7e798775616d9c0f7219ffb7ef91da899ecec",
+    "unit_tests": 41
+  },
+  "filter_generation": {
+    "status": "generated",
+    "candidate": "e4c7e798775616d9c0f7219ffb7ef91da899ecec",
+    "exit": 0,
+    "workers": 1
+  },
+  "accepted": 277,
+  "total": 349,
+  "verifiable": 326,
+  "workers": 1,
+  "kernel_release": "7.0.0-rc2+",
+  "requested_kernel_check": "Linux6.19.6 unperformed",
+  "kernel_stack_evidence": "vendor/linux-framework/kernel/bpf/verifier.c:5285-5325: aligned scalar writes save register state; other writes clear spill state",
+  "next_step": "Read stride generation/verification state and its first verdict. Keep declined paths. Resume the frame problem from retained source and MIR in a fresh short-lived worktree; the completed byte-root trial stayed584 B."
+}
