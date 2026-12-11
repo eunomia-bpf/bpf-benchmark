@@ -1,0 +1,11 @@
+AArch64 remains at 277/349 accepted, or 277/326 verifiable. No new acceptance completed.
+
+Filter B at e4c7e79877 was refused after 16777217 processed instructions, with stack depth 328, verification time 5202598324 us, 927521 total states and 1236662 peak states. Its exact native-byte/entry/context refusal was associated with all 14 twins in vindex. The B, context and complete checker log remain under /workspaces/kprog-raw/cxa-loop14/stride/. The finished cxa-loop14 worktree was saved and dropped; source is also recovered in prepared cxa-event18 at 83380f4024.
+
+The private-word MIR trial at b9ae5ce8d8 completed at 544 bytes, unchanged from the preceding 46c3df1fa1 result. It stayed unloaded. Final MIR and PEI outputs were compressed under /workspaces/kprog-raw/cxa-frame17/word-captures/. The conditional full-generation controller stopped with compaction-needed.
+
+New candidate 2a348ca850 densely places tag groups observed by the finite native stack-read analysis; unknown reads retain the full layout. Both native representatives read 17 of 36 stack words with no unknown read. The tag-storage contract shrinks their array from 44 to 32 bytes while preserving every retained sibling nibble, dedicated saved tag, and scalar invalidation. All 90 unit tests passed. This is an auxiliary storage transformation with unchanged native memory accesses, helper calls and control flow.
+
+Fresh whole-program generation is running serially for post-7Jk1zZ and post-JJoagQ: controller PID 88465, generation PID 88468, workers=1, ARCH=arm64, current ARM64 KERNEL_BTF, generation-only 6 GB limit. Read /workspaces/kprog-raw/cxa-frame17/tag-live/generation-state.json and then verification.json. The controller measures actual rounded call chains, keeps oversized B unloaded, reuses indexed verdicts, and loads eligible unseen B once. A named gain triggers landing and exact-twin harvesting. The worktree's save/drop deadline remains 23:13:05Z; it has not been extended.
+
+Completed filter scratch, word-trial products and superseded input/test dependencies were removed after preserving evidence. Active tag-live scratch remains. No native P, kernel, paper, x86-only source, or verify-b edit was made. The current kernel is 7.0.0-rc2+; Linux 6.19.6 verification remains unperformed.
