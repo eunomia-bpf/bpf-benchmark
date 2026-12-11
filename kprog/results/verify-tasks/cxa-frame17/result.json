@@ -1,0 +1,44 @@
+{
+  "time": "2026-12-11T20:28:26.664307+00:00",
+  "candidate": {
+    "candidate": "46c3df1fa1a1e875077dd3864a0610754dc1e1e6",
+    "unit_tests": 76
+  },
+  "accepted": 277,
+  "total": 349,
+  "verifiable": 326,
+  "workers": 1,
+  "trial": "/workspaces/kprog-raw/cxa-frame17/trial.log",
+  "ttl": {
+    "status": "scheduled",
+    "worktree": "/var/tmp/kprog-worktrees/kprog-cxa-frame17",
+    "cleanup_at": "2026-12-11T23:13:05.818876+00:00"
+  },
+  "filter": {
+    "workers": 1,
+    "kernel_release": "7.0.0-rc2+",
+    "requested_kernel_check": "Linux 6.19.6 unperformed",
+    "status": "loading",
+    "candidate": "e4c7e798775616d9c0f7219ffb7ef91da899ecec",
+    "verify_source_commit": "3e1f6d49e3c0ce53ab85f9cab28d5fb61228bd59",
+    "frames": [
+      {
+        "request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+        "status": "measured",
+        "stack_sizes": [
+          328
+        ],
+        "combined_call_chain_bytes": 352,
+        "source_commit": "e4c7e798775616d9c0f7219ffb7ef91da899ecec"
+      }
+    ],
+    "requests": [
+      "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2"
+    ]
+  },
+  "input_mir_source": "d059c53c7d",
+  "input_metadata_stride": 4,
+  "next_step": "Read byte-root-frame.json and byte-root-records.json after the trial. This measures the retained stride4 MIR with earlier reconstruction ordering. Keep the isolated stride8 metadata fix for full-source verification when combining changes; measure the resulting B before claiming any gain.",
+  "kernel_release": "7.0.0-rc2+",
+  "requested_kernel_check": "Linux6.19.6 unperformed"
+}

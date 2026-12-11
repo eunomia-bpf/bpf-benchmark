@@ -1,0 +1,2224 @@
+diff --git a/kprog/arm64/micro-prog/arm64_frame_layout.py b/kprog/arm64/micro-prog/arm64_frame_layout.py
+new file mode 100644
+index 0000000000..2182063a16
+--- /dev/null
++++ b/kprog/arm64/micro-prog/arm64_frame_layout.py
+@@ -0,0 +1,333 @@
++"""Preserve AArch64 scalar spill values within the combined frame bound."""
++import re
++from collections import deque
++import verifier_shaping as shaping
++
++
++def initialized_full_frame_cells(body, cells):
++    """Keep cells whose complete initialization reaches every load."""
++    if not cells:
++        return set()
++    blocks = shaping.machine_blocks(body)
++    entry = next(iter(blocks))
++    reachable, pending = set(), [entry]
++    while pending:
++        block = pending.pop()
++        if block in reachable:
++            continue
++        reachable.add(block)
++        pending.extend(blocks[block]['successors'])
++    bits = {slot: 1 << n for n, slot in enumerate(sorted(cells))}
++    all_bits = sum(bits.values())
++    parents = {n: set() for n in reachable}
++    generated, used = {}, {}
++    access = re.compile(r'\s*(?:STD (?:killed )?\$r\d+, %stack\.(\d+), 0|'
++                        r'(?:dead )?\$r\d+ = LDD %stack\.(\d+), 0)(?:, debug-location !\d+)?')
++    for n in reachable:
++        reads = writes = 0
++        for line in blocks[n]['lines']:
++            match = access.fullmatch(line)
++            if not match:
++                continue
++            bit = bits.get(int(match[1] or match[2]), 0)
++            if match[1] is not None:
++                writes |= bit
++            else:
++                reads |= bit & ~writes
++        generated[n], used[n] = writes, reads
++        for target in blocks[n]['successors']:
++            parents[target].add(n)
++    outgoing = dict.fromkeys(reachable, all_bits)
++    incoming = dict.fromkeys(reachable, 0)
++    pending, scheduled = deque(reachable), set(reachable)
++    while pending:
++        n = pending.popleft()
++        scheduled.remove(n)
++        value = 0 if n == entry or not parents[n] else all_bits
++        if n != entry:
++            for parent in parents[n]:
++                value &= outgoing[parent]
++        incoming[n] = value
++        value |= generated[n]
++        if value != outgoing[n]:
++            outgoing[n] = value
++            for target in set(blocks[n]['successors']) - scheduled:
++                pending.append(target)
++                scheduled.add(target)
++    uninitialized = 0
++    for n in reachable:
++        uninitialized |= used[n] & ~incoming[n]
++    return {slot for slot, bit in bits.items() if not bit & uninitialized}
++
++
++def narrow_u32_frame_cells(document):
++    """Keep complete scalar lifetimes whose upper halves are always zero in u32 cells."""
++    head, body = document.split('body:             |', 1)
++    declarations = {}
++    for match in re.finditer(
++            r'^  - \{ id: (\d+),[^\n]*type: spill-slot, offset: 0, size: 8, alignment: 8,',
++            head, re.M):
++        declarations.setdefault(int(match[1]), []).append(match)
++    candidates = {slot for slot, matches in declarations.items() if len(matches) == 1}
++    if not candidates:
++        return document, []
++    access = re.compile(
++        r'\s*(?:STD (?:killed )?\$r\d+, %stack\.(\d+), 0|'
++        r'(?:dead )?\$r\d+ = LDD %stack\.(\d+), 0)(?:, debug-location !\d+)?')
++    seen, observed = set(), set()
++    for line in body.splitlines():
++        code = line.split(' :: ', 1)[0]
++        slots = set(map(int, re.findall(r'%stack\.(\d+)', code)))
++        matching = slots & candidates
++        if not matching:
++            continue
++        match = access.fullmatch(line)
++        if not match or re.search(r'\b(?:volatile|atomic|undef)\b', line):
++            candidates -= matching
++            continue
++        seen |= matching
++        if match[2] is not None:
++            observed |= matching
++    eligible = initialized_full_frame_cells(body, candidates & seen & observed)
++    selected = set()
++    while True:
++        # Context field loads can carry pointer types despite their access
++        # width. Only scalar arithmetic, constants and already proved private
++        # cells seed this least fixed point; unknown copy cycles prove nothing.
++        proved = shaping.local_u32_stores(
++            body, scalar_loads=False, known_u32_cells=selected)
++        updated = selected | (eligible & proved)
++        if updated == selected:
++            break
++        selected = updated
++    if not selected:
++        return document, []
++    memory = re.compile(
++        r'\bSTD ((?:killed )?)\$r(\d+)(, %stack\.(\d+), 0)(?!\d)|'
++        r'\$r(\d+) = LDD (%stack\.(\d+), 0)(?!\d)')
++    def replace_access(match):
++        if match[4] is not None and int(match[4]) in selected:
++            return f'STW32 {match[1]}$w{match[2]}{match[3]}'
++        if match[7] is not None and int(match[7]) in selected:
++            return f'$w{match[5]} = LDW32 {match[6]}'
++        return match[0]
++    body = memory.sub(replace_access, body)
++    declaration = re.compile(
++        r'(^  - \{ id: (\d+),[^\n]*type: spill-slot, offset: 0, size:) 8, alignment: 8,', re.M)
++    head = declaration.sub(
++        lambda m: f'{m[1]} 4, alignment: 4,' if int(m[2]) in selected else m[0], head)
++    return head + 'body:             |' + body, sorted(selected)
++
++
++def redirect_zext32_compare(document):
++    """Redirect 32-bit compares on $wS to $rD/$wD when $rD = zext32($rS).
++
++    LLVM lowers `zext i32 %x to i64` + `icmp ugt i32 %x, K` into:
++      $rD = COPY/MOV_rr $rS
++      $rD = SLL_ri $rD, 32
++      $rD = SRL_ri $rD, 32
++      JUGT_ri_32 $wS, K, %bb.T
++    The shifts break the verifier's register-id link between $rD and $rS, so
++    narrowing $wS at the branch does not narrow the 64-bit index $rD. Since
++    $rD's low 32 bits equal $wS and its upper 32 bits are zero, branching on
++    $rD (for non-negative unsigned/equality immediates) or $wD preserves exact
++    semantics while narrowing $rD directly.
++    """
++    if 'body:             |' not in document:
++        return document, []
++    head, body = document.split('body:             |', 1)
++    blocks = shaping.machine_blocks(body)
++    copy_re = re.compile(
++        r'^\s*\$r(\d+) = (?:COPY|MOV_rr) (?:killed )?\$r(\d+)\b'
++    )
++    sll_re = re.compile(
++        r'^\s*\$r(\d+) = SLL_ri (?:killed )?\$r(\d+), 32\b'
++    )
++    srl_re = re.compile(
++        r'^\s*\$r(\d+) = SRL_ri (?:killed )?\$r(\d+), 32\b'
++    )
++    j32_re = re.compile(
++        r'^(\s*)(J(?:EQ|NE|UGT|UGE|ULT|ULE|SGT|SGE|SLT|SLE))_ri_32 '
++        r'(?:killed )?\$w(\d+),\s*(-?\d+),\s*(%bb\.\d+)(.*)$'
++    )
++    killed_re = re.compile(r'\bkilled \$[rw](\d+)\b')
++    unsigned_ops = {'JEQ', 'JNE', 'JUGT', 'JUGE', 'JULT', 'JULE'}
++    changes = []
++    for blk_id, data in blocks.items():
++        lines = data['lines']
++        copied_from = {}
++        pending_sll = {}
++        zext_of = {}
++        new_lines = list(lines)
++        for i, line in enumerate(lines):
++            stripped = line.lstrip()
++            if not stripped or stripped.startswith(('DBG_', 'liveins:', 'successors:')):
++                continue
++            m_j = j32_re.match(line)
++            if m_j:
++                indent, op, src_s, imm_s, target, tail = m_j.groups()
++                src = int(src_s)
++                imm = int(imm_s)
++                dst = next((d for d, s in zext_of.items() if s == src), None)
++                if dst is not None:
++                    clean_tail = re.sub(rf',\s*implicit (?:killed )?\$r{src}\b', '', tail)
++                    if op in unsigned_ops and 0 <= imm <= 0x7fffffff:
++                        new_line = f'{indent}{op}_ri $r{dst}, {imm}, {target}{clean_tail}'
++                    else:
++                        new_line = f'{indent}{op}_ri_32 $w{dst}, {imm}, {target}{clean_tail}'
++                    new_lines[i] = new_line
++                    changes.append(dict(block=blk_id, src=src, dst=dst,
++                                        old=stripped, new=new_line.lstrip()))
++            m_copy = copy_re.match(line)
++            m_sll = sll_re.match(line)
++            m_srl = srl_re.match(line)
++            _, defs = shaping.register_effects(line)
++            if re.search(r"\b(?:CALL|JALX?)\b", line):
++                defs |= set(range(6))
++            killed_regs = {int(x) for x in killed_re.findall(line)}
++            if m_sll and int(m_sll[1]) == int(m_sll[2]):
++                d = int(m_sll[1])
++                s = copied_from.get(d)
++                kill_set = (defs | killed_regs) - {d}
++                copied_from = {k: v for k, v in copied_from.items() if k != d and v != d and k not in kill_set and v not in kill_set}
++                zext_of = {k: v for k, v in zext_of.items() if k != d and v != d and k not in kill_set and v not in kill_set}
++                pending_sll = {k: v for k, v in pending_sll.items() if k != d and v != d and k not in kill_set and v not in kill_set}
++                if s is not None and s not in kill_set:
++                    pending_sll[d] = s
++                continue
++            if m_srl and int(m_srl[1]) == int(m_srl[2]):
++                d = int(m_srl[1])
++                s = pending_sll.pop(d, None)
++                kill_set = (defs | killed_regs) - {d}
++                copied_from = {k: v for k, v in copied_from.items() if k != d and v != d and k not in kill_set and v not in kill_set}
++                zext_of = {k: v for k, v in zext_of.items() if k != d and v != d and k not in kill_set and v not in kill_set}
++                pending_sll = {k: v for k, v in pending_sll.items() if k != d and v != d and k not in kill_set and v not in kill_set}
++                if s is not None and s not in kill_set:
++                    zext_of[d] = s
++                continue
++            if m_copy:
++                d, s = int(m_copy[1]), int(m_copy[2])
++                kill_set = defs | killed_regs
++                copied_from = {k: v for k, v in copied_from.items() if k != d and v != d and k not in kill_set and v not in kill_set}
++                zext_of = {k: v for k, v in zext_of.items() if k != d and v != d and k not in kill_set and v not in kill_set}
++                pending_sll = {k: v for k, v in pending_sll.items() if k != d and v != d and k not in kill_set and v not in kill_set}
++                if d != s and s not in killed_regs:
++                    copied_from[d] = s
++                continue
++            inval = defs | killed_regs
++            if inval:
++                copied_from = {k: v for k, v in copied_from.items() if k not in inval and v not in inval}
++                zext_of = {k: v for k, v in zext_of.items() if k not in inval and v not in inval}
++                pending_sll = {k: v for k, v in pending_sll.items() if k not in inval and v not in inval}
++        data['lines'] = new_lines
++    if not changes:
++        return document, []
++    rendered = '\n'.join(
++        line for data in blocks.values() for line in [data['label'], *data['lines']]
++    )
++    return head + 'body:             |\n' + rendered + '\n', changes
++
++
++
++def frame_root_lifetime_valid(blocks, spill, root, root_uses, reloads):
++    """Check each reachable spill/root/reload event in instruction order.
++
++    Unrelated instructions cannot change the three states: before the spill,
++    after the spill, or after a later write to its source cell.
++    """
++    events = {}
++    root_ref = re.compile(r'%stack\.' + str(root) + r'(?!\d)')
++    for block, index, line in root_uses:
++        if line.lstrip().startswith('ST') and root_ref.search(line):
++            events.setdefault(block, {})[index] = 2
++    for block, index in reloads:
++        positions = events.setdefault(block, {})
++        positions[index] = positions.get(index, 0) | 4
++    positions = events.setdefault(spill[0], {})
++    positions[spill[1]] = positions.get(spill[1], 0) | 1
++    ordered = {block: sorted(positions.items())
++               for block, positions in events.items()}
++    queue, seen = deque([(next(iter(blocks)), 0)]), set()
++    while queue:
++        block, state = queue.popleft()
++        if (block, state) in seen:
++            continue
++        seen.add((block, state))
++        for _, event in ordered.get(block, ()):
++            if event & 1:
++                state = 1
++            elif event & 2 and state:
++                state = 2
++            if event & 4 and state != 1:
++                return False
++        queue.extend((target, state) for target in blocks[block]['successors'])
++    return True
++
++
++def compact_large_frame(source, before, shaped, command, tool, changes):
++    frame = source.with_suffix('.arm64-frame.mir')
++    tool([*command, '-start-before=prologepilog', '-stop-after=prologepilog',
++          shaped, '-o', frame], frame)
++    frame_sizes = list(map(int, re.findall(r'^  stackSize: +(\d+)$', frame.read_text(), re.M)))
++    frame.unlink()
++    if frame_sizes and max(frame_sizes) > 512:
++        from scalar_payload_layout import layout_scalar_payloads
++        before_docs, payloads = layout_scalar_payloads(
++            before.read_text().split('\n---\n'), shaping.machine_blocks, shaping.register_effects,
++            preserve_ordered_comparisons=False, include_private_cells=True,
++            preserve_discriminator_widths=True)
++        if payloads:
++            changes.append(dict(arm64_initial_frame_sizes=frame_sizes, scalar_payload_layout=payloads))
++            for index, document in enumerate(before_docs):
++                if 'body:             |' not in document:
++                    continue
++                document, early_comparisons = shaping.rematerialize_comparison_spills(document)
++                if early_comparisons:
++                    changes.append(dict(document=index, arm64_early_comparisons=early_comparisons))
++                document, initial_byte_lifetimes = shaping.narrow_byte_frame_lifetimes(document, full_width=True)
++                if initial_byte_lifetimes:
++                    changes.append(dict(document=index, arm64_initial_byte_lifetimes=initial_byte_lifetimes))
++                document, initial_u32_cells = narrow_u32_frame_cells(document)
++                if initial_u32_cells:
++                    changes.append(dict(document=index, arm64_initial_u32_cells=initial_u32_cells))
++                document, zeros = shaping.fold_zero_frame_storage(document)
++                document, narrowed = shaping.narrow_scalar_storage(document, indexed_uses=True)
++                document, fixed = shaping.rematerialize_fixed_frame_values(document)
++                if fixed:
++                    changes.append(dict(document=index, fixed_frame_values=fixed))
++                document, rematerialized = shaping.rematerialize_frame_values(document, sparse_root_walk=True, byte_roots=True)
++                document, constants = shaping.rematerialize_frame_constants(document)
++                if constants:
++                    changes.append(dict(document=index, rematerialized_frame_constants=constants))
++                document, u32_cells = narrow_u32_frame_cells(document)
++                if u32_cells:
++                    changes.append(dict(document=index, arm64_prepack_u32_cells=u32_cells))
++                document, early_lifetimes = shaping.rematerialize_frame_values(document, lifetimes=True, byte_roots=True)
++                if early_lifetimes:
++                    changes.append(dict(document=index, arm64_early_lifetimes=early_lifetimes))
++                document, early_addresses = shaping.rematerialize_frame_values(document, lifetimes=True, global_addresses=True, byte_roots=True)
++                if early_addresses:
++                    changes.append(dict(document=index, arm64_early_addresses=early_addresses))
++                document, reused = shaping.reuse_frame_storage(document, full_width_bytes=True)
++                before_docs[index], _ = shaping.prefer_loop_exit_fallthrough(document)
++            shaped.write_text(shaping.compact_mir_debug('\n---\n'.join(before_docs)))
++            packed2, packing2 = shaping.automatic(
++                shaped, changes, comparison_spills=True, preserve_access_widths=True,
++                live_byte_ranges=True, byte_roots=True)
++            changes.extend(packing2)
++            docs2 = packed2.split('\n---\n')
++            for index, document in enumerate(docs2):
++                if 'body:             |' not in document:
++                    continue
++                document, byte_lifetimes = shaping.narrow_byte_frame_lifetimes(document, full_width=True)
++                if byte_lifetimes:
++                    changes.append(dict(document=index, arm64_byte_frame_lifetimes=byte_lifetimes))
++                document, _ = shaping.pack_byte_frame_storage(document)
++                document, byte_storage = shaping.reuse_frame_storage(document, full_width_bytes=True)
++                if byte_storage:
++                    changes.append(dict(document=index, arm64_byte_storage=byte_storage))
++                document, zext_cmp = redirect_zext32_compare(document)
++                if zext_cmp:
++                    changes.append(dict(document=index, redirect_zext32_compare=zext_cmp))
++                docs2[index] = document
++            shaped.write_text('\n---\n'.join(docs2))
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index fe92d835f2..c4f1d2ef2a 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -403,3 +403,61 @@ kprog/verifier_shaping.py	2026-12-08	/workspaces/kprog-raw/xpf16/verdicts-202612
+ kprog/x86/micro-prog/generate_micro_sim_proofs.py	2026-12-08	/workspaces/kprog-raw/xpf16/verdicts-20261208T112844Z: accepted post-13aOPX (generic_kprobe_process_filter, 14x, 416+0 B), post-L1KxCk (1.59M insns), post-S4DLHb (1.59M insns), plus controls post-5K7kE9 and byte-identical post-mUHv5U	xpf16
+ kprog/x86/micro-prog/x86_abi.py	2026-12-08	/workspaces/kprog-raw/xpf16/verdicts-20261208T112844Z: accepted post-13aOPX (generic_kprobe_process_filter, 14x, 416+0 B), post-L1KxCk (1.59M insns), post-S4DLHb (1.59M insns), plus controls post-5K7kE9 and byte-identical post-mUHv5U	xpf16
+ kprog/x86/x86_sim_local_bpf.h	2026-12-08	/workspaces/kprog-raw/xpf16/verdicts-20261208T112844Z: accepted post-13aOPX (generic_kprobe_process_filter, 14x, 416+0 B), post-L1KxCk (1.59M insns), post-S4DLHb (1.59M insns), plus controls post-5K7kE9 and byte-identical post-mUHv5U	xpf16
++kprog/arm64/micro-prog/arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-armspill-analysis/ordered-frame.json: 624 B; preserve AArch64 scalar lifetime values and comparison intervals	verify-arm64
++kprog/scalar_payload_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-armspill-analysis/ordered-frame.json: 624 B; preserve AArch64 scalar lifetime values and comparison intervals	verify-arm64
++kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/cxa-armspill-analysis/ordered-frame.json: 624 B; preserve AArch64 scalar lifetime values and comparison intervals	verify-arm64
++kprog/verify/test_arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-armspill-analysis/ordered-frame.json: 624 B; preserve AArch64 scalar lifetime values and comparison intervals	verify-arm64
++kprog/frame_webs.py	2026-12-12	/workspaces/kprog-raw/cxa-armspill-analysis/frame-pressure.json: preserve AArch64 scalar access widths when placing live intervals	verify-arm64
++kprog/arm64/micro-prog/arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/frame-profile.txt: reconstruction validation scans unrelated instructions; unit-events.log: 40 passed	verify-arm64
++kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/frame-profile.txt: reconstruction validation scans unrelated instructions; unit-events.log: 40 passed	verify-arm64
++kprog/verify/test_arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/frame-profile.txt: reconstruction validation scans unrelated instructions; unit-events.log: 40 passed	verify-arm64
++kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/event-frame.json: 624 B; event-profile-automatic.txt: reaching-definition propagation; unit-live-bytes.log: 41 passed	verify-arm64
++kprog/arm64/micro-prog/arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/event-frame.json: 624 B; event-profile-automatic.txt: reaching-definition propagation; unit-live-bytes.log: 41 passed	verify-arm64
++kprog/verify/test_arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/event-frame.json: 624 B; event-profile-automatic.txt: reaching-definition propagation; unit-live-bytes.log: 41 passed	verify-arm64
++kprog/scalar_payload_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/event-frame.json and mask-fast-frame.json: 624 B; unit-widths.log: 43 passed; retain original four-byte discriminator lifetimes	verify-arm64
++kprog/arm64/micro-prog/arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/event-frame.json and mask-fast-frame.json: 624 B; unit-widths.log: 43 passed; retain original four-byte discriminator lifetimes	verify-arm64
++kprog/verify/test_arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/event-frame.json and mask-fast-frame.json: 624 B; unit-widths.log: 43 passed; retain original four-byte discriminator lifetimes	verify-arm64
++kprog/arm64/micro-prog/arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/width-frame.json: 584 B; prebyte-unit.log: 43 passed; prebyte-trial.log: preserve byte-valued lifetimes before packing	verify-arm64
++kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/width-trial.log: 584 B; byte-load-unit.log: 45 passed; unsigned byte loads retain their zero-extended 0..255 values	verify-arm64
++kprog/verify/test_arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/width-trial.log: 584 B; byte-load-unit.log: 45 passed; unsigned byte loads retain their zero-extended 0..255 values	verify-arm64
++kprog/frame_webs.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/prebyte-profile.txt: pack_frame_webs incoming propagation; web-live-unit.log: 47 passed, exact output comparisons across mixed-width CFGs	verify-arm64
++kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/prebyte-profile.txt: pack_frame_webs incoming propagation; web-live-unit.log: 47 passed, exact output comparisons across mixed-width CFGs	verify-arm64
++kprog/verify/test_arm64_frame_web_liveness.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/prebyte-profile.txt: pack_frame_webs incoming propagation; web-live-unit.log: 47 passed, exact output comparisons across mixed-width CFGs	verify-arm64
++kprog/frame_webs.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/byte-load-frame.json: 640 B; byte-web-unit.log: 50 passed; full-register byte reads retain separate spill cells before packing	verify-arm64
++kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/byte-load-frame.json: 640 B; byte-web-unit.log: 50 passed; full-register byte reads retain separate spill cells before packing	verify-arm64
++kprog/verify/test_arm64_frame_web_liveness.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/byte-load-frame.json: 640 B; byte-web-unit.log: 50 passed; full-register byte reads retain separate spill cells before packing	verify-arm64
++kprog/frame_webs.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/byte-web-profile-latest.txt: full-cell reaching propagation; full-web-unit.log: 51 passed with exact layout comparisons	verify-arm64
++kprog/verify/test_arm64_frame_web_liveness.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/byte-web-profile-latest.txt: full-cell reaching propagation; full-web-unit.log: 51 passed with exact layout comparisons	verify-arm64
++kprog/arm64/micro-prog/arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/byte-web-frame.json: 632 B; u32-unit-scalar-20261211T1558.log: 56 passed; retain complete proven scalar u32 lifetimes in four-byte cells	verify-arm64
++kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/byte-web-frame.json: 632 B; u32-unit-scalar-20261211T1558.log: 56 passed; retain complete proven scalar u32 lifetimes in four-byte cells	verify-arm64
++kprog/verify/test_arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/byte-web-frame.json: 632 B; u32-unit-scalar-20261211T1558.log: 56 passed; retain complete proven scalar u32 lifetimes in four-byte cells	verify-arm64
++kprog/verify/test_arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/u32-join-unit-20261211T1602.log: 57 passed; retain wider or unknown stores on any incoming branch	verify-arm64
++kprog/arm64/micro-prog/arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/u32-cell-frame.json: 584 B; u32-initialization-unit-20261211T1610.log: 63 passed; initialized scalar u32 facts across private copies	verify-arm64
++kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/u32-cell-frame.json: 584 B; u32-initialization-unit-20261211T1610.log: 63 passed; initialized scalar u32 facts across private copies	verify-arm64
++kprog/verify/test_arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/u32-cell-frame.json: 584 B; u32-initialization-unit-20261211T1610.log: 63 passed; initialized scalar u32 facts across private copies	verify-arm64
++kprog/arm64/micro-prog/arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/unit-20261211T1629.log: 63 passed; recovered production source matches 23b86d5b07 after host restart	verify-arm64
++kprog/frame_webs.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/unit-20261211T1629.log: 63 passed; recovered production source matches 23b86d5b07 after host restart	verify-arm64
++kprog/scalar_payload_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/unit-20261211T1629.log: 63 passed; recovered production source matches 23b86d5b07 after host restart	verify-arm64
++kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/unit-20261211T1629.log: 63 passed; recovered production source matches 23b86d5b07 after host restart	verify-arm64
++kprog/verify/test_arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/unit-20261211T1629.log: 63 passed; recovered production source matches 23b86d5b07 after host restart	verify-arm64
++kprog/verify/test_arm64_frame_web_liveness.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/unit-20261211T1629.log: 63 passed; recovered production source matches 23b86d5b07 after host restart	verify-arm64
++kprog/arm64/micro-prog/arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-spill5/u32-cell-frame.json: 584 B; /workspaces/kprog-raw/cxa-recover8/early-unit-20261211T1632.log: 63 passed; retain proved u32 storage before rematerialization	verify-arm64
++kprog/arm64/micro-prog/arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/frame-7J-offsets.json: 579 B direct frame access; retain proved byte lifetimes before rematerialization	verify-arm64
++kprog/verifier_range_shaping.h	2026-12-12	/workspaces/kprog-raw/cxa-recover8/tagword-baseline-check.log: constant/dynamic nibble updates and scalar invalidation; metadata words contain eight four-bit lanes	verify-arm64
++kprog/verify/test_arm64_tag_word.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/tagword-baseline-check.log: constant/dynamic nibble updates and scalar invalidation; metadata words contain eight four-bit lanes	verify-arm64
++kprog/verify/arm64_tag_word_contract.c	2026-12-12	/workspaces/kprog-raw/cxa-recover8/tagword-baseline-check.log: constant/dynamic nibble updates and scalar invalidation; metadata words contain eight four-bit lanes	verify-arm64
++kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/frame-7J-tag32-offsets.json: direct584 B; byte-root reloads prevent existing scalar rematerialization; preserve zero-extension and indexed reference membership	verify-arm64
++kprog/arm64/micro-prog/arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/frame-7J-tag32-offsets.json: direct584 B; byte-root reloads prevent existing scalar rematerialization; preserve zero-extension and indexed reference membership	verify-arm64
++kprog/verify/test_arm64_byte_roots.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/frame-7J-tag32-offsets.json: direct584 B; byte-root reloads prevent existing scalar rematerialization; preserve zero-extension and indexed reference membership	verify-arm64
++kprog/verify/fixtures/arm64_scalar_index.json	2026-12-12	/workspaces/kprog-raw/cxa-recover8/frame-7J-tag32-offsets.json: direct584 B; byte-root reloads prevent existing scalar rematerialization; preserve zero-extension and indexed reference membership	verify-arm64
++kprog/frame_webs.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/byte-root-frame.json:584 B; reconstruct comparisons and byte-root lifetimes before storage coalescing	verify-arm64
++kprog/scalar_payload_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/byte-root-frame.json:584 B; reconstruct comparisons and byte-root lifetimes before storage coalescing	verify-arm64
++kprog/verifier_range_shaping.h	2026-12-12	/workspaces/kprog-raw/cxa-recover8/byte-root-frame.json:584 B; reconstruct comparisons and byte-root lifetimes before storage coalescing	verify-arm64
++kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/byte-root-frame.json:584 B; reconstruct comparisons and byte-root lifetimes before storage coalescing	verify-arm64
++kprog/arm64/micro-prog/arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/byte-root-frame.json:584 B; reconstruct comparisons and byte-root lifetimes before storage coalescing	verify-arm64
++kprog/verify/test_arm64_byte_roots.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/byte-root-frame.json:584 B; reconstruct comparisons and byte-root lifetimes before storage coalescing	verify-arm64
++kprog/verify/fixtures/arm64_scalar_index.json	2026-12-12	/workspaces/kprog-raw/cxa-recover8/byte-root-frame.json:584 B; reconstruct comparisons and byte-root lifetimes before storage coalescing	verify-arm64
++kprog/verify/test_arm64_frame_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/byte-root-frame.json:584 B; reconstruct comparisons and byte-root lifetimes before storage coalescing	verify-arm64
++kprog/verify/test_arm64_frame_web_liveness.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/byte-root-frame.json:584 B; reconstruct comparisons and byte-root lifetimes before storage coalescing	verify-arm64
++kprog/verify/test_arm64_tag_word.py	2026-12-12	/workspaces/kprog-raw/cxa-recover8/byte-root-frame.json:584 B; reconstruct comparisons and byte-root lifetimes before storage coalescing	verify-arm64
++kprog/verify/arm64_tag_word_contract.c	2026-12-12	/workspaces/kprog-raw/cxa-recover8/byte-root-frame.json:584 B; reconstruct comparisons and byte-root lifetimes before storage coalescing	verify-arm64
+diff --git a/kprog/frame_webs.py b/kprog/frame_webs.py
+index 815b654fff..ddbe119d88 100644
+--- a/kprog/frame_webs.py
++++ b/kprog/frame_webs.py
+@@ -5,7 +5,76 @@ import re
+ from verifier_shaping import machine_blocks
+ 
+ 
+-def pack_frame_webs(document):
++def _live_byte_definition_states(blocks, parents, ops, definitions, roots, live_after, size):
++    """Solve each byte's union graph after its last local write kills input."""
++    result = {n: [0] * size for n in blocks}
++    for lane in range(size):
++        fixed = {n: 0 for n in blocks if not live_after[n] & (1 << lane)}
++        for n, seq in ops.items():
++            if n in fixed:
++                continue
++            for i, store, offset, width in seq:
++                if store and offset <= lane < offset + width:
++                    fixed[n] = 1 << definitions[n, i]
++        variable = blocks.keys() - fixed.keys()
++        # Only blocks without a local write depend on their predecessors.
++        # Condense their cycles once, rather than revisiting a loop for each
++        # newly arriving definition bit.
++        seen, order = set(), []
++        for start in variable:
++            if start in seen:
++                continue
++            pending = [(start, False)]
++            while pending:
++                n, finished = pending.pop()
++                if finished:
++                    order.append(n)
++                elif n not in seen:
++                    seen.add(n)
++                    pending.append((n, True))
++                    pending.extend((target, False) for target in blocks[n]['successors']
++                                   if target in variable and target not in seen)
++        component = {}
++        for start in reversed(order):
++            if start in component:
++                continue
++            pending = [start]
++            while pending:
++                n = pending.pop()
++                if n in component:
++                    continue
++                component[n] = start
++                pending.extend(parent for parent in parents[n]
++                               if parent in variable and parent not in component)
++        values = dict.fromkeys(component.values(), 0)
++        incoming = {c: set() for c in values}
++        outgoing = {c: set() for c in values}
++        for n in variable:
++            c = component[n]
++            if n in roots:
++                values[c] |= 1
++            for parent in parents[n]:
++                if parent in fixed:
++                    values[c] |= fixed[parent]
++                elif component[parent] != c:
++                    incoming[c].add(component[parent])
++                    outgoing[component[parent]].add(c)
++        pending = deque(c for c in values if not incoming[c])
++        while pending:
++            c = pending.popleft()
++            for target in outgoing[c]:
++                values[target] |= values[c]
++                incoming[target].remove(c)
++                if not incoming[target]:
++                    pending.append(target)
++        for n in blocks:
++            result[n][lane] = fixed[n] if n in fixed else values[component[n]]
++    return {n: tuple(value) for n, value in result.items()}
++
++
++def pack_frame_webs(document, *, preserve_access_widths=False, live_byte_ranges=False):
++    # ARM64 may retain the native-width scalar spills when frame pressure
++    # requires compact cells. Accesses and interference stay unchanged.
+     original_document = document
+     widened = []
+     head, body = document.split('body:             |', 1)
+@@ -17,9 +86,10 @@ def pack_frame_webs(document):
+     events = {s: {} for s in declarations}
+     eligible = set(declarations)
+     # Frame addresses and aliases remain in their original cells.
+-    load = re.compile(r'= (LDD|LDW32|LDH32|LDB32) %stack\.(\d+), (\d+)(?:,|$)')
++    byte_load = '|LDB' if preserve_access_widths else ''
++    load = re.compile(r'= (LDD|LDW32|LDH32|LDB32' + byte_load + r') %stack\.(\d+), (\d+)(?:,|$)')
+     store = re.compile(r'\b(STD|STW32|STH32|STB32|STD_imm|STW_imm|STH_imm|STB_imm) (?:killed )?(?:\$[rw]\d+|-?\d+), %stack\.(\d+), (\d+)(?:,|$)')
+-    widths = dict(LDD=8, LDW32=4, LDH32=2, LDB32=1,
++    widths = dict(LDD=8, LDW32=4, LDH32=2, LDB32=1, LDB=1,
+                   STD=8, STW32=4, STH32=2, STB32=1,
+                   STD_imm=8, STW_imm=4, STH_imm=2, STB_imm=1)
+     for n, block in blocks.items():
+@@ -110,6 +180,16 @@ def pack_frame_webs(document):
+                 roots_set = {n for n in blocks if n == entry or not parents[n]}
+                 queue = deque(n for n in blocks if n in roots_set or n in last_def)
+                 queued = set(queue)
++                if live_byte_ranges:
++                    # Complete cell accesses form the same union graph with
++                    # one atomic lane; a local store replaces that whole lane.
++                    word_ops = {n: [(i, st, 0, 1) for i, st, _, _ in seq]
++                                for n, seq in ops.items()}
++                    states = _live_byte_definition_states(
++                        blocks, parents, word_ops, definitions, roots_set,
++                        dict.fromkeys(blocks, 1), 1)
++                    outgoing = {n: value[0] for n, value in states.items()}
++                    queue.clear()
+                 while queue:
+                     n = queue.popleft()
+                     queued.remove(n)
+@@ -143,6 +223,39 @@ def pack_frame_webs(document):
+                 unknown = (1,) * sz
+                 outgoing = dict.fromkeys(blocks, zero)
+                 roots_set = {n for n in blocks if n == entry or not parents[n]}
++                live_after = None
++                if live_byte_ranges:
++                    used, written = {}, {}
++                    for n, seq in ops.items():
++                        read = write = 0
++                        for _, st, off, width in seq:
++                            lanes = ((1 << width) - 1) << off
++                            if st:
++                                write |= lanes
++                            else:
++                                read |= lanes & ~write
++                        used[n], written[n] = read, write
++                    live_before = dict.fromkeys(blocks, 0)
++                    pending = deque(n for n, mask in used.items() if mask)
++                    scheduled = set(pending)
++                    while pending:
++                        n = pending.popleft()
++                        scheduled.remove(n)
++                        after = 0
++                        for target in blocks[n]['successors']:
++                            after |= live_before[target]
++                        value = used.get(n, 0) | (after & ~written.get(n, 0))
++                        if value != live_before[n]:
++                            live_before[n] = value
++                            for parent in parents[n] - scheduled:
++                                pending.append(parent)
++                                scheduled.add(parent)
++                    live_after = {}
++                    for n in blocks:
++                        lanes = 0
++                        for target in blocks[n]['successors']:
++                            lanes |= live_before[target]
++                        live_after[n] = lanes
+                 queue = deque(n for n in blocks if n in roots_set or n in ops)
+                 queued = set(queue)
+                 def incoming(n):
+@@ -150,6 +263,10 @@ def pack_frame_webs(document):
+                     for p in parents[n]:
+                         value = [a | b for a, b in zip(value, outgoing[p])]
+                     return value
++                if live_after is not None:
++                    outgoing = _live_byte_definition_states(
++                        blocks, parents, ops, definitions, roots_set, live_after, sz)
++                    queue.clear()
+                 while queue:
+                     n = queue.popleft()
+                     queued.remove(n)
+@@ -200,8 +317,9 @@ def pack_frame_webs(document):
+                             op.format(reg='$' + dest) for op in stores[0])
+                 rematerialized += 1
+                 continue
+-            values = private_tag_values(blocks, parents, slot, group)
+-            if (values and len(values) > 1) or private_word_sources_zero_extended(blocks, parents, group):
++            values = None if preserve_access_widths else private_tag_values(blocks, parents, slot, group)
++            if not preserve_access_widths and ((values and len(values) > 1) or
++                    private_word_sources_zero_extended(blocks, parents, group)):
+                 for n, i, st, off, width in group:
+                     line = blocks[n]['lines'][i].split(' :: ', 1)[0]
+                     line = re.sub(r'\$w(\d+)', r'$r\1', line)
+@@ -339,7 +457,8 @@ def pack_frame_webs(document):
+                 peak = cur_bytes
+     from verifier_shaping import register_effects
+     from scalar_payload_layout import low_byte_discriminator_loads
+-    disc_lines = low_byte_discriminator_loads(body, machine_blocks, register_effects)
++    disc_lines = set() if preserve_access_widths else low_byte_discriminator_loads(
++        body, machine_blocks, register_effects)
+     if disc_lines:
+         line_to_ni = {}
+         cur_b, pos_b = None, 0
+diff --git a/kprog/scalar_payload_layout.py b/kprog/scalar_payload_layout.py
+index b362cb753f..dd7625cb26 100644
+--- a/kprog/scalar_payload_layout.py
++++ b/kprog/scalar_payload_layout.py
+@@ -312,7 +312,8 @@ def pointer_offset_loads(body, machine_blocks, register_effects, seeds):
+                     queued.add(parent)
+     return result
+ 
+-def layout_scalar_payloads(documents, machine_blocks, register_effects):
++def layout_scalar_payloads(documents, machine_blocks, register_effects, *, preserve_ordered_comparisons=True,
++                           include_private_cells=False, preserve_discriminator_widths=False):
+     """Keep address-observed cells and unproved full-width values on the frame.
+ 
+     Each direct spill has two four-byte lanes. A load joins all reaching lane
+@@ -320,16 +321,20 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
+     definitions. Only components consisting entirely of initialized four-byte
+     accesses can move. Full-width components also need scalar definitions at
+     every store. Pointer-bearing components remain on the frame.
++    include_private_cells applies the same proof to direct non-spill cells;
++    any address observation removes the cell from the eligible set.
+     """
+     documents = list(documents)
+     symbol = '@__kprog_scalar_spills'
+     if any(symbol in d for d in documents):
+         return documents, []
++    cell_types = '(?:spill-slot|default)' if include_private_cells else 'spill-slot'
+     declaration = re.compile(
+-        r'^  - \{ id: (\d+),[^\n]*type: spill-slot, offset: 0, '
++        r'^  - \{ id: (\d+),[^\n]*type: ' + cell_types + r', offset: 0, '
+         r'size: ([48]), alignment: [48],[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n', re.M)
+     access = re.compile(
+-        r'\s*(?:(STD|STW32) (?:killed )?\$[rw](\d+), %stack\.(\d+), 0'
++        r'\s*(?:(' + ('STD|STW32|STD_imm|STW_imm' if include_private_cells else 'STD|STW32') +
++        r') (?:killed )?(?:\$[rw])?(-?\d+), %stack\.(\d+), 0'
+         r'|(?:dead )?\$[rw](\d+) = (LDD|LDW32) %stack\.(\d+), 0)'
+         r'(?:, debug-location !\d+)?(?: :: .*)?')
+     reports = []
+@@ -349,7 +354,7 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
+             m = access.fullmatch(line)
+             if m and not re.search(r'\b(?:volatile|atomic|undef)\b', line):
+                 observed |= refs
+-                width = 8 if (m[1] or m[5]) in ('STD', 'LDD') else 4
++                width = 8 if (m[1] or m[5]) in ('STD', 'STD_imm', 'LDD') else 4
+                 eligible -= {s for s in refs if s not in declarations or
+                              int(declarations[s][2]) < width}
+             else:
+@@ -393,7 +398,7 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
+             slot = int(m[3] or m[6])
+             if slot not in indices:
+                 continue
+-            width = 8 if (m[1] or m[5]) in ('STD', 'LDD') else 4
++            width = 8 if (m[1] or m[5]) in ('STD', 'STD_imm', 'LDD') else 4
+             lanes = tuple(range(2*indices[slot], 2*indices[slot] + width//4))
+             mask = sum(1 << lane for lane in lanes)
+             store = m[1] is not None
+@@ -500,8 +505,8 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
+                     proofs.pop(reg, None)
+                     input_roots.discard(reg)
+             store = access.fullmatch(line)
+-            if store and store[1] == 'STD':
+-                stores[position] = proofs.get(int(store[2]))
++            if store and store[1] in {'STD', 'STD_imm'}:
++                stores[position] = 0 if store[1] == 'STD_imm' else proofs.get(int(store[2]))
+             add_rr = re.match(
+                 r'\s*(?:(?:dead|renamable) )*\$r\d+ = (?:(?:nuw|nsw|exact|disjoint|nneg) )*ADD_rr '
+                 r'(?:(?:killed|undef|renamable) )*\$r(\d+), (?:(?:killed|undef|renamable) )*\$r(\d+)(?:,| ::|$)', line)
+@@ -638,7 +643,7 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
+                 r'\s*J[US](?:LT|LE|GT|GE)_rr(?:_32)? '
+                 r'(?:(?:killed|undef|renamable) )*\$[rw](\d+), '
+                 r'(?:(?:killed|undef|renamable) )*\$[rw](\d+),', line)
+-            if ord_rr:
++            if ord_rr and preserve_ordered_comparisons:
+                 offset_seeds[position] = (offset_seeds.get(position, 0) |
+                                           (1 << int(ord_rr[1])) | (1 << int(ord_rr[2])))
+         for blk, pos, a_reg, req_a, b_reg, req_b in add_rr_sites:
+@@ -655,6 +660,9 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
+                           for es in events.values() for e in es
+                           if not e['store'] and e['position'] in discriminator_loads}
+         discriminators &= selected
++        narrow_discriminators = {key for key in discriminators
++                                 if preserve_discriminator_widths and
++                                 all(e['width'] == 4 for e in components[key])}
+         selected -= discriminators
+         # Direct BPF memory offsets are signed 16-bit immediates.
+         selected = set(sorted(selected)[:max(0, 4096-word_count)])
+@@ -714,14 +722,19 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
+                 for e in es:
+                     m = e['match']
+                     if e['store']:
+-                        src = int(m[2])
++                        immediate = m[1].endswith('_imm')
++                        src = None if immediate else int(m[2])
+                         free = [r for r in range(10) if r != src and
+                                 not live_after[e['position']] & (1 << r)]
+                         tmp = free[0] if free else (0 if src != 0 else 1)
++                        if immediate:
++                            stored = ('STD_imm ' if e['width'] == 8 else 'STW_imm ') + m[2]
++                        else:
++                            stored = ('STD $r' if e['width'] == 8 else 'STW32 $w') + str(src)
+                         rewritten[e['position']] = ([] if free else [
+                             f'    STD $r{tmp}, %stack.{nextslot}, 0']) + [
+                             f'    $r{tmp} = LD_imm64 {symbol}',
+-                            f"    {'STD $r' if e['width'] == 8 else 'STW32 $w'}{src}, killed $r{tmp}, {offsets[key]}"] + ([] if free else [
++                            f"    {stored}, killed $r{tmp}, {offsets[key]}"] + ([] if free else [
+                             f'    $r{tmp} = LDD %stack.{nextslot}, 0'])
+                     else:
+                         dst = int(m[4])
+@@ -734,14 +747,15 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
+                 original = original.replace('id: '+str(key[0])+',',
+                                             'id: '+str(storage)+',', 1)
+                 if key in discriminators:
++                    width = 4 if key in narrow_discriminators else 8
+                     original = re.sub(r'size: [48], alignment: [48],',
+-                                      'size: 8, alignment: 8,', original)
++                                      f'size: {width}, alignment: {width},', original)
+                 extra.append(original)
+                 for e in es:
+-                    if key in discriminators:
++                    if key in discriminators and key not in narrow_discriminators:
+                         m = e['match']
+                         if e['store']:
+-                            replacement = [f'    STD $r{m[2]}, %stack.{storage}, 0']
++                            replacement = [f"    {'STD_imm ' if m[1].endswith('_imm') else 'STD $r'}{m[2]}, %stack.{storage}, 0"]
+                         else:
+                             replacement = [f'    $r{m[4]} = LDD %stack.{storage}, 0']
+                             if e['width'] == 4:
+@@ -771,12 +785,13 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
+                             accesses=len(rewritten), scratch=nextslot))
+     if word_count:
+         for i, d in enumerate(documents):
+-            marker = '  @__x86_sim_stack_arena ='
+-            if marker in d:
+-                documents[i] = d.replace(marker,
++            m = re.search(r'^  @[^\n]*section "\.bss\.kprog_stack"', d, re.M)
++            if m is not None:
++                documents[i] = d[:m.start()] + (
+                     f'  {symbol} = internal global [{word_count} x i64] zeroinitializer, '
+-                    'section ".bss.kprog_stack", align 8\n' + marker, 1)
++                    'section ".bss.kprog_stack", align 8\n'
++                ) + d[m.start():]
+                 break
+         else:
+-            raise ValueError('Missing x86 private stack arena declaration')
++            raise ValueError('Missing private stack arena declaration')
+     return documents, reports
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index db77f7dd0c..d4284369e7 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -199,6 +199,9 @@ typedef __u64 x86_sim_saved_tag_word;
+ #define KPROG_ARM64_RANGE_SHAPING_H
+ 
+ #if defined(__bpf__) || defined(__BPF__)
++/* Eight four-bit tags occupy the low 32 bits; each update preserves sibling tags. */
++typedef __u32 kprog_arm64_tag_word __attribute__((may_alias));
++#define KPROG_ARM64_TAG_WORD_BYTES 4U
+ /* Keep the saved return and word-9 tags independent; group the other tags in eight-slot words.
+  * The map-value spill in word 9 updates independently of copy-buffer tags.
+  * The saved frame-address and context tags in slots 4 and 5 each have their own word.
+@@ -212,9 +215,9 @@ typedef __u64 x86_sim_saved_tag_word;
+ #define ARM64_SIM_L_TAG_SAVED_ADDRESS_WORD(CAPACITY) (ARM64_SIM_L_TAG_EXTRA_WORD(CAPACITY)+(KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)>20U))
+ #define ARM64_SIM_L_TAG_SAVED_CONTEXT_WORD(CAPACITY) (ARM64_SIM_L_TAG_SAVED_ADDRESS_WORD(CAPACITY)+(KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)>4U))
+ #define ARM64_SIM_L_TAG_SAVED_LINK_WORD(CAPACITY) (ARM64_SIM_L_TAG_SAVED_CONTEXT_WORD(CAPACITY)+(KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)>5U))
+-#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) ((ARM64_SIM_L_TAG_SAVED_LINK_WORD(CAPACITY)+(KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)>22U))*8U)
++#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) ((ARM64_SIM_L_TAG_SAVED_LINK_WORD(CAPACITY)+(KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)>22U))*KPROG_ARM64_TAG_WORD_BYTES)
+ #define ARM64_SIM_L_TAG_WORD_NUMBER(INDEX) ((__u64)(INDEX)==24ULL ? 0ULL : (__u64)(INDEX)==9ULL ? 1ULL : (__u64)(INDEX)==4ULL ? ARM64_SIM_L_TAG_SAVED_ADDRESS_WORD(ARM64_SIM_STACK_BYTES) : (__u64)(INDEX)==5ULL ? ARM64_SIM_L_TAG_SAVED_CONTEXT_WORD(ARM64_SIM_STACK_BYTES) : (__u64)(INDEX)==22ULL ? ARM64_SIM_L_TAG_SAVED_LINK_WORD(ARM64_SIM_STACK_BYTES) : ((__u64)(INDEX)>>2)==5ULL ? ARM64_SIM_L_TAG_EXTRA_WORD(ARM64_SIM_STACK_BYTES) : 2ULL+((__u64)(INDEX)>>3))
+-#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[ARM64_SIM_L_TAG_WORD_NUMBER(INDEX)*8U])
++#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((kprog_arm64_tag_word *)(void *)&__a64_stack_tag[ARM64_SIM_L_TAG_WORD_NUMBER(INDEX)*KPROG_ARM64_TAG_WORD_BYTES])
+ #define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); __u32 __ts=(__ti==24ULL || __ti==9ULL || __ti==4ULL || __ti==5ULL || __ti==22ULL) ? 0U : (__ti & ((__ti>>3)==2ULL ? 3U : 7U))*4U; (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti)>>__ts)&15U); } while (0)
+ /* Constant tag-word indexes use one fixed access. Dynamic indexes select
+  * one fixed-offset word before reading it; unrelated words are untouched.
+@@ -240,13 +243,13 @@ typedef __u64 x86_sim_saved_tag_word;
+ #define ARM64_SIM_L_TAG_SET(INDEX, TAG) \
+     do { __u64 __ti=(INDEX); \
+          if (__ti == 4ULL) { \
+-             volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(4ULL); \
++             volatile kprog_arm64_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(4ULL); \
+              *__tp=(*__tp & ~15ULL) | (__u64)(__u8)(TAG); \
+          } else if (__ti == 5ULL) { \
+-             volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(5ULL); \
++             volatile kprog_arm64_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(5ULL); \
+              *__tp=(*__tp & ~15ULL) | (__u64)(__u8)(TAG); \
+          } else if (__ti == 22ULL) { \
+-             volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(22ULL); \
++             volatile kprog_arm64_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(22ULL); \
+              *__tp=(*__tp & ~15ULL) | (__u64)(__u8)(TAG); \
+          } else { \
+          __u64 __t9=ARM64_SIM_L_TAG_ZERO_MASK(__ti ^ 9ULL); \
+@@ -263,15 +266,15 @@ typedef __u64 x86_sim_saved_tag_word;
+          __u64 __tb=(__u64)(__u8)(TAG)<<__ts; \
+          __u64 __tc=ARM64_SIM_L_TAG_LANE_MASK(__tl); \
+          if (__builtin_constant_p(__tn) && \
+-             __tn < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)/8U) { \
+-             volatile arm64_sim_tag_word *__tp=(arm64_sim_tag_word *)(void *)&__a64_stack_tag[__tn*8U]; \
++             __tn < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)/KPROG_ARM64_TAG_WORD_BYTES) { \
++             volatile kprog_arm64_tag_word *__tp=(kprog_arm64_tag_word *)(void *)&__a64_stack_tag[__tn*KPROG_ARM64_TAG_WORD_BYTES]; \
+              __u64 __tv=*__tp; \
+              *__tp=(__tv & ~__tc) | __tb; \
+          } else { \
+          _Pragma("unroll") \
+-         for (__u32 __tw=0; __tw<ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)/8U; ++__tw) { \
++         for (__u32 __tw=0; __tw<ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)/KPROG_ARM64_TAG_WORD_BYTES; ++__tw) { \
+              if (__tw != ARM64_SIM_L_TAG_SAVED_ADDRESS_WORD(ARM64_SIM_STACK_BYTES) && __tw != ARM64_SIM_L_TAG_SAVED_CONTEXT_WORD(ARM64_SIM_STACK_BYTES) && __tw != ARM64_SIM_L_TAG_SAVED_LINK_WORD(ARM64_SIM_STACK_BYTES) && __tn == __tw) { \
+-                 volatile arm64_sim_tag_word *__tp=(arm64_sim_tag_word *)(void *)&__a64_stack_tag[__tw*8U]; \
++                 volatile kprog_arm64_tag_word *__tp=(kprog_arm64_tag_word *)(void *)&__a64_stack_tag[__tw*KPROG_ARM64_TAG_WORD_BYTES]; \
+                  __u64 __tv=*__tp; \
+                  *__tp=(__tv & ~__tc) | __tb; \
+              } \
+@@ -395,8 +398,8 @@ static volatile union {
+  * Architectural bytes and representatives remain intact. */
+ #define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() \
+     do { _Pragma("unroll") \
+-         for (__u32 __a64_sc_i = 0; __a64_sc_i < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES); __a64_sc_i += 8) { \
+-             volatile arm64_sim_tag_word *__a64_sc_p = ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[__a64_sc_i]); \
++         for (__u32 __a64_sc_i = 0; __a64_sc_i < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES); __a64_sc_i += KPROG_ARM64_TAG_WORD_BYTES) { \
++             volatile kprog_arm64_tag_word *__a64_sc_p = ((kprog_arm64_tag_word *)(void *)&__a64_stack_tag[__a64_sc_i]); \
+              __u64 __a64_sc_v = *__a64_sc_p; \
+              __u64 __a64_sc_x = __a64_sc_v ^ (0x1111111111111111ULL * ARM64_SIM_STACK_SAVED_SCALAR); \
+              __u64 __a64_sc_z = ~(((__a64_sc_x & 0x7777777777777777ULL) + 0x7777777777777777ULL) | __a64_sc_x | 0x7777777777777777ULL); \
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 7b5d287514..e744baca4c 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -1068,7 +1068,7 @@ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False,
+     return output, changes
+ 
+ 
+-def local_u32_stores(body, *, individual=False):
++def local_u32_stores(body, *, individual=False, scalar_loads=True, known_u32_cells=()):
+     """Prove zero upper halves from local machine definitions, never live-ins."""
+     known = set()
+     stores = {}
+@@ -1109,6 +1109,13 @@ def local_u32_stores(body, *, individual=False):
+         known.discard(register)
+         sources = [int(n) for n in re.findall(r'\$[rw](\d+)', operands.split(', debug-location')[0])]
+         scalar = lane == 'w' and (operation.endswith('_32') or operation in {'LDW32','LDH','LDB'})
++        if not scalar_loads and operation.startswith('LD'):
++            scalar = False
++            private = re.match(r'%stack\.(\d+)(?:\.[\w.]+)?, (\d+)(?:,|\s*$)', operands)
++            if private:
++                scalar = operation in {'LDW32', 'LDH32', 'LDB32', 'LDH', 'LDB'} or (
++                    operation == 'LDD' and int(private[2]) == 0 and
++                    int(private[1]) in known_u32_cells)
+         if operation in {'COPY', 'MOV_rr'} and sources:
+             scalar = sources[0] in before or (individual and lane == 'w' and operation == 'COPY')
+         elif operation in {'MOV_ri', 'LD_imm64'}:
+@@ -1131,7 +1138,7 @@ def local_u32_stores(body, *, individual=False):
+     return proved if individual else {slot for slot, scalar in stores.items() if scalar}
+ 
+ 
+-def narrow_scalar_storage(document):
++def narrow_scalar_storage(document, *, indexed_uses=False):
+     """Discard unobserved or locally proven-zero upper scalar halves.
+ 
+     Unknown full-width, partial-offset and address-taking slots stay intact.
+@@ -1146,13 +1153,20 @@ def narrow_scalar_storage(document):
+                  if position in protected_loads}
+     slots = {int(i) for i in re.findall(
+         r'  - \{ id: (\d+),[^\n]*type: spill-slot,[^\n]*size: 8, alignment: 8,', head)}
++    uses_by_slot = None
++    if indexed_uses:
++        uses_by_slot = {}
++        for line in body.splitlines():
++            for slot in set(map(int, re.findall(r'%stack\.(\d+)', line))):
++                uses_by_slot.setdefault(slot, []).append(line)
+     narrowed = []
+     for slot in sorted(slots - protected):
+         declaration = r'^  - \{ id: '+str(slot)+r','
+         if len(re.findall(declaration, head, re.M)) != 1:
+             continue
+         operand = re.compile(r'%stack\.'+str(slot)+r'(?!\d)')
+-        uses = [line for line in body.splitlines() if operand.search(line)]
++        uses = (uses_by_slot.get(slot, []) if uses_by_slot is not None else
++                [line for line in body.splitlines() if operand.search(line)])
+         direct = (r'\s*(?:STW32 (?:killed )?\$w\d+, '
+                   r'|(?:dead )?\$w\d+ = LDW32 )%stack\.'+str(slot)+
+                   r', 0(?:, debug-location !\d+)?')
+@@ -1362,7 +1376,7 @@ def split_local_word_lifetimes(document):
+     return head + 'body:             |' + body, changes
+ 
+ 
+-def split_word_lifetime_webs(document):
++def split_word_lifetime_webs(document, *, live_byte_ranges=False):
+     """Separate complete definitions whose contents never meet at an access.
+ 
+     Each store defines only its written bytes. Reads at joins unite every
+@@ -1372,7 +1386,8 @@ def split_word_lifetime_webs(document):
+     head, body = document.split('body:             |', 1)
+     declarations = {int(m[1]): m[0] for m in re.finditer(
+         r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: 8, alignment: 8,[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n', head, re.M)}
+-    access = re.compile(r'\s*(?:((?:STD|STW32|STH32|STB32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm|STH_imm|STB_imm) -?\d+), %stack\.(\d+), ([0-7])|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32|LDH32|LDB32) %stack\.(\d+), ([0-7]))(?:, debug-location !\d+)?(?: :: .*)?')
++    byte_load = '|LDB' if live_byte_ranges else ''
++    access = re.compile(r'\s*(?:((?:STD|STW32|STH32|STB32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm|STH_imm|STB_imm) -?\d+), %stack\.(\d+), ([0-7])|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32|LDH32|LDB32' + byte_load + r') %stack\.(\d+), ([0-7]))(?:, debug-location !\d+)?(?: :: .*)?')
+     blocks = machine_blocks(body)
+     parents = {n: set() for n in blocks}
+     for n, block in blocks.items():
+@@ -1428,6 +1443,45 @@ def split_word_lifetime_webs(document):
+                 generated = (generated & ~mask) | value
+             if killed:
+                 last[n] = killed, generated
++        live_after = None
++        if live_byte_ranges:
++            # Reaching definitions are observed only at reads. Keep each byte
++            # until its next read or complete overwrite, including backedges.
++            used, written = {}, {}
++            for n, seq in references[slot].items():
++                reads = stores = 0
++                for _, store, offset, width in seq:
++                    lanes = ((1 << width) - 1) << offset
++                    if store:
++                        stores |= lanes
++                    else:
++                        reads |= lanes & ~stores
++                used[n], written[n] = reads, stores
++            live_before = dict.fromkeys(blocks, 0)
++            pending = deque(n for n, mask in used.items() if mask)
++            scheduled = set(pending)
++            while pending:
++                n = pending.popleft()
++                scheduled.remove(n)
++                after = 0
++                for target in blocks[n]['successors']:
++                    after |= live_before[target]
++                value = used.get(n, 0) | (after & ~written.get(n, 0))
++                if value != live_before[n]:
++                    live_before[n] = value
++                    for parent in parents[n] - scheduled:
++                        pending.append(parent)
++                        scheduled.add(parent)
++            live_after = {}
++            expanded = {}
++            for n in blocks:
++                lanes = 0
++                for target in blocks[n]['successors']:
++                    lanes |= live_before[target]
++                if lanes not in expanded:
++                    expanded[lanes] = sum(lane_mask << (lane * stride)
++                                          for lane in range(8) if lanes & (1 << lane))
++                live_after[n] = expanded[lanes]
+         outgoing = dict.fromkeys(blocks, 0)
+         queue = deque(roots | last.keys())
+         queued = set(queue)
+@@ -1439,6 +1493,8 @@ def split_word_lifetime_webs(document):
+                 incoming |= outgoing[parent]
+             killed, generated = last.get(n, (0, 0))
+             value = (incoming & ~killed) | generated
++            if live_after is not None:
++                value &= live_after[n]
+             if value != outgoing[n]:
+                 outgoing[n] = value
+                 for target in blocks[n]['successors']:
+@@ -1503,15 +1559,16 @@ def split_word_lifetime_webs(document):
+     return head + 'body:             |' + body, changes
+ 
+ 
+-def reuse_frame_storage(document):
++def reuse_frame_storage(document, *, full_width_bytes=False):
+     """Reuse private words and bytes while preserving each initialized lifetime."""
+     head, body = document.split('body:             |', 1)
+     declarations = {int(m[1]): m[0] for m in re.finditer(
+         r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: [148], alignment: [148],[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n',head,re.M)}
+-    access = re.compile(r'\s*(?:(?:(?:STD|STW32|STB32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm|STB_imm) -?\d+), %stack\.(\d+), ([04])|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32|LDB32) %stack\.(\d+), ([04]))(?:, debug-location !\d+)?(?: :: .*)?')
++    byte_load = '|LDB' if full_width_bytes else ''
++    access = re.compile(r'\s*(?:(?:(?:STD|STW32|STB32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm|STB_imm) -?\d+), %stack\.(\d+), ([04])|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32|LDB32' + byte_load + r') %stack\.(\d+), ([04]))(?:, debug-location !\d+)?(?: :: .*)?')
+     def access_width(line):
+         if re.search(r'\b(?:STD|STD_imm|LDD)\b', line):return 8
+-        if re.search(r'\b(?:STB32|STB_imm|LDB32)\b', line):return 1
++        if re.search(r'\b(?:STB32|STB_imm|LDB32)\b', line) or full_width_bytes and re.search(r'\bLDB\b', line):return 1
+         return 4
+     eligible = set(declarations)
+     observed = set()
+@@ -1718,11 +1775,12 @@ def pack_byte_frame_storage(document):
+     return document,[]
+ 
+ 
+-def narrow_byte_frame_lifetimes(document):
++def narrow_byte_frame_lifetimes(document, *, full_width=False):
+     """Give independently initialized byte-valued low-word lifetimes a byte cell.
+ 
+-    Full-width stores and other lifetimes retain their original storage. Every
+-    affected read must be a low-word read reached only by selected stores.
++    Other lifetimes retain their original storage. Every affected read is
++    reached only by selected stores. full_width also admits complete scalar
++    words proved to contain a byte, with zero-extending full-register reloads.
+     """
+     head, body = document.split('body:             |', 1)
+     declarations = {int(m[1]): m[0] for m in re.finditer(
+@@ -1745,7 +1803,7 @@ def narrow_byte_frame_lifetimes(document):
+                 else:
+                     slot = int(match[3] or match[5])
+                     refs.setdefault(slot, []).append((n, i, match))
+-                    if match[1] == 'STW32' and int(match[2]) in known:
++                    if (match[1] == 'STW32' or full_width and match[1] == 'STD') and int(match[2]) in known:
+                         candidates.setdefault(slot, set()).add((n, i))
+             # Facts are local scalar bounds; incoming registers and unknown
+             # definitions never establish a byte value.
+@@ -1762,6 +1820,8 @@ def narrow_byte_frame_lifetimes(document):
+             immediate = re.fullmatch(r'(-?\d+)', args)
+             mask = re.fullmatch(r'(?:killed )?\$[rw]\d+, (-?\d+)', args)
+             byte = op in {'MOV_ri', 'MOV_ri_32', 'LD_imm64'} and immediate is not None and 0 <= int(immediate[1]) <= 255
++            if full_width and op in {'LDB', 'LDB32'}:
++                byte = True
+             if op in {'COPY', 'MOV_rr'} and sources:
+                 byte = sources[0] in before
+             elif op in {'AND_ri', 'AND_ri_32'} and mask:
+@@ -1776,7 +1836,7 @@ def narrow_byte_frame_lifetimes(document):
+     entry = next(iter(blocks))
+     for slot in sorted(eligible & candidates.keys()):
+         uses = refs[slot]
+-        if not any(m[4] == 'LDW32' for _, _, m in uses):
++        if not any(m[4] == 'LDW32' or full_width and m[4] == 'LDD' for _, _, m in uses):
+             continue
+         stores = {(n, i): 1 << (j + 1) for j, (n, i, m) in enumerate(uses) if m[1]}
+         selected = sum(stores[site] for site in candidates[slot])
+@@ -1814,7 +1874,7 @@ def narrow_byte_frame_lifetimes(document):
+         while True:
+             retained = selected
+             for _, _, opcode, reaching in reads:
+-                if opcode != 'LDW32' or reaching & ~selected:
++                if (opcode != 'LDW32' and not (full_width and opcode == 'LDD')) or reaching & ~selected:
+                     retained &= ~reaching
+             if retained == selected:
+                 break
+@@ -1847,6 +1907,8 @@ def narrow_byte_frame_lifetimes(document):
+                 sites.append(dict(block=n, index=i))
+             else:
+                 line = line.replace('LDW32', 'LDB32')
++                if full_width:
++                    line = line.replace('LDD', 'LDB')
+                 reloads.append(dict(block=n, index=i))
+             replacements[n, i] = line
+         changes.append(dict(slot=slot, byte_storage=target, stores=sites, reloads=reloads))
+@@ -1856,7 +1918,8 @@ def narrow_byte_frame_lifetimes(document):
+     return head + 'body:             |\n' + body + '\n', changes
+ 
+ 
+-def automatic(path, normalizations=None, *, comparison_spills=False):
++def automatic(path, normalizations=None, *, comparison_spills=False,
++              preserve_access_widths=False, live_byte_ranges=False, byte_roots=False):
+     documents = path.read_text().split('\n---\n')
+     records = []
+     for index, document in enumerate(documents):
+@@ -1875,10 +1938,10 @@ def automatic(path, normalizations=None, *, comparison_spills=False):
+             document, comparisons = rematerialize_comparison_spills(document)
+             if normalizations is not None and comparisons:
+                 normalizations.append(dict(document=index, comparison_spills=comparisons))
+-            document, lifetimes = rematerialize_frame_values(document, lifetimes=True)
++            document, lifetimes = rematerialize_frame_values(document, lifetimes=True, byte_roots=byte_roots)
+             if normalizations is not None and lifetimes:
+                 normalizations.append(dict(document=index, frame_lifetimes=lifetimes))
+-            document, addresses = rematerialize_frame_values(document, lifetimes=True, global_addresses=True)
++            document, addresses = rematerialize_frame_values(document, lifetimes=True, global_addresses=True, byte_roots=byte_roots)
+             if normalizations is not None and addresses:
+                 normalizations.append(dict(document=index, frame_addresses=addresses))
+             if lifetimes or addresses:
+@@ -1904,7 +1967,7 @@ def automatic(path, normalizations=None, *, comparison_spills=False):
+             document, local_lifetimes = split_local_word_lifetimes(document)
+             if normalizations is not None and local_lifetimes:
+                 normalizations.append(dict(document=index, local_word_lifetimes=local_lifetimes))
+-            document, webs = split_word_lifetime_webs(document)
++            document, webs = split_word_lifetime_webs(document, live_byte_ranges=live_byte_ranges)
+             if normalizations is not None and webs:
+                 normalizations.append(dict(document=index, word_lifetime_webs=webs))
+             document, reused = reuse_frame_storage(document)
+@@ -1913,7 +1976,9 @@ def automatic(path, normalizations=None, *, comparison_spills=False):
+ 
+ 
+         from frame_webs import pack_frame_webs
+-        document, web_layout = pack_frame_webs(document)
++        document, web_layout = pack_frame_webs(
++            document, preserve_access_widths=preserve_access_widths,
++            live_byte_ranges=live_byte_ranges)
+         if normalizations is not None and web_layout:
+             normalizations.append(dict(document=index, frame_value_webs=web_layout))
+         documents[index] = document
+@@ -2638,7 +2703,7 @@ def rematerialize_comparison_spills(document):
+ 
+ 
+ 
+-def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, store, *, symbols_only=False):
++def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, store, *, symbols_only=False, byte_root_slots=()):
+     """Reconstruct full-width lifetimes without changing other cell contents."""
+     parents = {n: set() for n in blocks}
+     for n, block in blocks.items():
+@@ -2819,6 +2884,8 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+                 debug = re.search(r', debug-location !\d+', text)
+                 suffix = debug[0] if debug else ''
+                 lane, opcode = ('w', 'LDW32') if bits == 32 else ('r', 'LDD')
++                if root in byte_root_slots:
++                    opcode = 'LDB32' if bits == 32 else 'LDB'
+                 operand = reg
+                 if symbol:
+                     live = set().union(*(blocks[t]['liveins'] for t in blocks[a]['successors']))
+@@ -2848,6 +2915,7 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+                     change = dict(slot=slot, root=root, offset=offset, bits=bits,
+                                         store=dict(block=n, index=i), reloads=len(pending),
+                                         **({'symbol': symbol} if symbol else {}),
++                                        **({'root_bytes': 1} if root in byte_root_slots else {}),
+                                         **({"mask": expression_mask} if expression_mask is not None else {}))
+                     plans.append((change, pending))
+     # Retain the original contents of every reconstruction root. A dependent
+@@ -2868,11 +2936,14 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
+     return head + 'body:             |\n' + body + '\n', changes
+ 
+ 
+-def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=False):
++def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=False,
++                               sparse_root_walk=False, byte_roots=False):
+     """Rebuild a private spill from an unchanged root, offset and optional symbol.
+ 
+     Symbol recipes run after scalar lifetimes so their roots already use the
+     retained snapshots. They keep a full-width scalar and a constant address.
++    byte_roots additionally permits complete zero-extended values from private
++    byte cells while retaining the arithmetic width and root write checks.
+     """
+     head, body = document.split('body:             |', 1)
+     blocks = machine_blocks(body)
+@@ -2888,6 +2959,23 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
+     private = {s for s, uses in refs.items() if all(direct.fullmatch(l) for _, _, l in uses)}
+     load = re.compile(r'\s*(?:dead )?\$r(\d+) = LDD %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+     store = re.compile(r'\s*STD (?:killed )?\$r(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
++    byte_load = re.compile(r'\s*(?:dead )?\$([rw])(\d+) = (LDB32|LDB) %stack\.(\d+), 0(?:, implicit-def \$r(\d+))?(?:, debug-location !\d+)?')
++    byte_store = re.compile(r'\s*(?:STB32 (?:killed )?\$w\d+|STB_imm -?\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?')
++    byte_root_slots = set()
++    if byte_roots:
++        declared_bytes = set(map(int, re.findall(
++            r'^  - \{ id: (\d+),[^\n]*type: spill-slot, offset: 0, size: 1, alignment: 1,', head, re.M)))
++        def byte_access(text, slot):
++            written = byte_store.fullmatch(text)
++            if written:
++                return int(written[1]) == slot
++            read = byte_load.fullmatch(text)
++            return (read is not None and int(read[4]) == slot and
++                    (read[1], read[3]) in {('r', 'LDB'), ('w', 'LDB32')} and
++                    (read[5] is None or read[5] == read[2]))
++        byte_root_slots = {slot for slot in declared_bytes & refs.keys()
++                           if all(byte_access(text, slot) for _, _, text in refs[slot])}
++        private |= byte_root_slots
+ 
+     def global_operand(n, end, reg):
+         # Restrict symbol recovery to a local, full-width definition. The
+@@ -2914,12 +3002,18 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
+             if reg not in register_effects(line)[1]:
+                 continue
+             match = load.fullmatch(line)
++            byte_match = byte_load.fullmatch(line) if byte_root_slots else None
+             copy = re.match(r'\s*\$([rw])(\d+) = (?:COPY|MOV_rr) (?:killed )?\$([rw])(\d+)\b', line)
+             add = re.fullmatch(r'\s*\$([rw])(\d+) = ADD_ri(_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:, debug-location !\d+)?', line)
+             joined = re.fullmatch(r'\s*\$r\d+ = ADD_rr (?:killed )?\$r(\d+), (?:killed )?\$r(\d+)(?:, debug-location !\d+)?', line)
+             masked = re.fullmatch(r'\s*\$([rw])(\d+) = AND_ri(_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:, debug-location !\d+)?', line)
+             if match and int(match[2]) in private:
+                 result = int(match[2]), 0, 64
++            elif (byte_match and int(byte_match[2]) == reg and
++                  int(byte_match[4]) in byte_root_slots):
++                # A complete private byte load zero-extends to the full value.
++                # Keep arithmetic width separate from the root's storage width.
++                result = int(byte_match[4]), 0, 64
+             elif copy:
+                 result = yield n, i, int(copy[4])
+                 if result and (copy[1] == 'w' or copy[3] == 'w'):
+@@ -3009,7 +3103,7 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
+ 
+     if lifetimes:
+         return rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, store,
+-                                            symbols_only=global_addresses)
++                                            symbols_only=global_addresses, byte_root_slots=byte_root_slots)
+ 
+     changes, replacements, removed = [], {}, set()
+     for slot in sorted(private):
+@@ -3026,24 +3120,29 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
+         if root == slot or not -(1 << 31) <= offset < (1 << 31):
+             continue
+         # Every path to a reload must pass the spill and retain its frame root.
+-        entry = next(iter(blocks))
+-        queue, seen, valid = deque([(entry, 0)]), set(), True
+         reloads = {(n, i) for n, i, _ in loads}
+-        while queue and valid:
+-            block, state = queue.popleft()
+-            if (block, state) in seen:
+-                continue
+-            seen.add((block, state))
+-            for j, text in enumerate(blocks[block]['lines']):
+-                if (block, j) == (n, i):
+-                    state = 1
+-                elif text.lstrip().startswith('ST') and re.search(r'%stack\.' + str(root) + r'(?!\d)', text):
+-                    if state:
+-                        state = 2
+-                if (block, j) in reloads and state != 1:
+-                    valid = False
+-                    break
+-            queue.extend((target, state) for target in blocks[block]['successors'])
++        if sparse_root_walk:
++            from arm64_frame_layout import frame_root_lifetime_valid
++            valid = frame_root_lifetime_valid(blocks, (n, i), root, refs[root], reloads)
++        else:
++            entry = next(iter(blocks))
++            queue, seen, valid = deque([(entry, 0)]), set(), True
++            reloads = {(n, i) for n, i, _ in loads}
++            while queue and valid:
++                block, state = queue.popleft()
++                if (block, state) in seen:
++                    continue
++                seen.add((block, state))
++                for j, text in enumerate(blocks[block]['lines']):
++                    if (block, j) == (n, i):
++                        state = 1
++                    elif text.lstrip().startswith('ST') and re.search(r'%stack\.' + str(root) + r'(?!\d)', text):
++                        if state:
++                            state = 2
++                    if (block, j) in reloads and state != 1:
++                        valid = False
++                        break
++                queue.extend((target, state) for target in blocks[block]['successors'])
+         if not valid:
+             continue
+         removed.add((n, i))
+@@ -3053,12 +3152,15 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
+             suffix = debug[0] if debug else ''
+             width = 'w' if bits == 32 else 'r'
+             opcode = 'LDW32' if bits == 32 else 'LDD'
++            if root in byte_root_slots:
++                opcode = 'LDB32' if bits == 32 else 'LDB'
+             replacement = [f'    ${width}{reg} = {opcode} %stack.{root}, 0{suffix}']
+             if offset:
+                 opcode = 'ADD_ri_32' if bits == 32 else 'ADD_ri'
+                 replacement.append(f'    ${width}{reg} = {opcode} killed ${width}{reg}, {offset}{suffix}')
+             replacements[block, j] = '\n'.join(replacement)
+-        changes.append(dict(slot=slot, root=root, offset=offset, bits=bits))
++        changes.append(dict(slot=slot, root=root, offset=offset, bits=bits,
++                            **({'root_bytes': 1} if root in byte_root_slots else {})))
+     # Keep declarations until after rewriting: other reconstructed values may
+     # use a retained cell as their root.
+     roots = {c['root'] for c in changes}
+@@ -3444,6 +3546,7 @@ def clear_dead_iter_next_state(document):
+         out_lines.append(line)
+     return head + 'body:             |' + '\n'.join(out_lines) + '\n', changes
+ 
++
+ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
+                      compiler_state=None):
+     def tool(command, output):
+@@ -3507,7 +3610,7 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
+             document, narrowed = narrow_scalar_storage(document)
+             if narrowed:
+                 changes.append(dict(document=index, narrowed_frame_cells=narrowed))
+-            document, rematerialized = rematerialize_frame_values(document)
++            document, rematerialized = rematerialize_frame_values(document, sparse_root_walk=True)
+             if rematerialized:
+                 changes.append(dict(document=index, rematerialized_frame_cells=rematerialized))
+             document, reused = reuse_frame_storage(document)
+@@ -3537,6 +3640,8 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
+         # Preserve the full local names when parsing it back.
+         command.extend(['-basic-block-sections=labels',
+                         '-non-global-value-max-name-size=4294967295'])
++        from arm64_frame_layout import compact_large_frame
++        compact_large_frame(source, before, shaped, command, tool, changes)
+     tool([*command, '-start-before=prologepilog', '-filetype=obj', shaped, '-o', obj], obj)
+     return changes
+ 
+diff --git a/kprog/verify/arm64_tag_word_contract.c b/kprog/verify/arm64_tag_word_contract.c
+new file mode 100644
+index 0000000000..3622d28e80
+--- /dev/null
++++ b/kprog/verify/arm64_tag_word_contract.c
+@@ -0,0 +1,56 @@
++#include <stdint.h>
++#include <assert.h>
++#include <string.h>
++typedef uint8_t __u8;
++typedef uint32_t __u32;
++typedef uint64_t __u64;
++typedef int64_t __s64;
++typedef __u64 arm64_sim_tag_word __attribute__((may_alias));
++#define ARM64_SIM_LOCAL_BPF_H
++#define ARM64_SIM_ENABLE_STACK
++#define __bpf__
++#define ARM64_SIM_STACK_BYTES CAPACITY
++#define KPROG_ARM64_STACK_WORDS(N) (((N)+7U)/8U)
++#define KPROG_ARM64_STACK_TAG_SLOTS(N) KPROG_ARM64_STACK_WORDS(N)
++#define SEC(X)
++#include "verifier_range_shaping.h"
++#undef ARM64_SIM_L_TAG_ZERO_MASK
++#define ARM64_SIM_L_TAG_ZERO_MASK(V) ((__u64)((V)==0 ? ~0ULL : 0ULL))
++struct guarded_tags { uint64_t before; __u8 tags[ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY)]; uint64_t after; };
++static struct guarded_tags storage;
++#define __a64_stack_tag storage.tags
++static __u8 expected[KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)];
++static void check(void) {
++ assert(storage.before==0x123456789abcdef0ULL);
++ assert(storage.after==0xfedcba9876543210ULL);
++ for(unsigned i=0;i<KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY);++i) {
++  __u8 got; ARM64_SIM_L_TAG_GET_INTO(got,i); assert(got==expected[i]);
++ }
++}
++static void set_constant(unsigned i, unsigned tag) {
++ switch(i) {
++ case 4: ARM64_SIM_L_TAG_SET(4,tag); break;
++ case 5: ARM64_SIM_L_TAG_SET(5,tag); break;
++ case 9: ARM64_SIM_L_TAG_SET(9,tag); break;
++ case 22: ARM64_SIM_L_TAG_SET(22,tag); break;
++ case 24: ARM64_SIM_L_TAG_SET(24,tag); break;
++ default: ARM64_SIM_L_TAG_SET(i,tag); break;
++ }
++}
++int main(void) {
++ assert(sizeof(*ARM64_SIM_L_TAG_WORD_PTR(0))==EXPECTED_WORD_BYTES);
++ assert(sizeof(storage.tags)==(ARM64_SIM_L_TAG_SAVED_LINK_WORD(CAPACITY)+(KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)>22U))*EXPECTED_WORD_BYTES);
++ storage.before=0x123456789abcdef0ULL; storage.after=0xfedcba9876543210ULL;
++ for(unsigned tag=0;tag<16;++tag) {
++  for(unsigned i=0;i<KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY);++i) {
++   volatile unsigned index=i;
++   ARM64_SIM_L_TAG_SET(index,tag);expected[i]=tag;check();
++   set_constant(i,15-tag);expected[i]=15-tag;check();
++  }
++  ARM64_SIM_L_SCALAR_STACK_INVALIDATE();
++  for(unsigned i=0;i<KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY);++i)
++   if(expected[i]==ARM64_SIM_STACK_SAVED_SCALAR || expected[i]==ARM64_SIM_STACK_SAVED_SCALAR32)expected[i]=0;
++  check();
++ }
++ return 0;
++}
+diff --git a/kprog/verify/fixtures/arm64_scalar_index.json b/kprog/verify/fixtures/arm64_scalar_index.json
+new file mode 100644
+index 0000000000..bd8e07bc7a
+--- /dev/null
++++ b/kprog/verify/fixtures/arm64_scalar_index.json
+@@ -0,0 +1,46 @@
++{
++  "source_commit": "d059c53c7d",
++  "mode": "existing default",
++  "cases": [
++    {
++      "name": "decimal-prefix-unknown-high-half",
++      "input": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0\n    $r8 = LDD %stack.10, 0\n    RET\n",
++      "expected": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 4, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STW32 $w2, %stack.10, 0\n    $w8 = LDW32 %stack.10, 0\n    RET\n",
++      "changes": [
++        10
++      ],
++      "output_sha256": "0826bbd6ef7c184ff34a3acaa0f712e55e62e8d96824b0415ba0f9473fc1b579"
++    },
++    {
++      "name": "two-complete-u32-cells",
++      "input": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 7\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0\n    $r8 = LDD %stack.10, 0\n    RET\n",
++      "expected": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 4, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 4, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 7\n    STW32 $w1, %stack.1, 0\n    $w7 = LDW32 %stack.1, 0\n    $r2 = MOV_ri 9\n    STW32 $w2, %stack.10, 0\n    $w8 = LDW32 %stack.10, 0\n    RET\n",
++      "changes": [
++        1,
++        10
++      ],
++      "output_sha256": "bf5426ae434169851652e45fbe7a1036bc53fb24a1e37f0986cbb823a4eb95d2"
++    },
++    {
++      "name": "address-observed-cell",
++      "input": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0\n    $r8 = LDD %stack.10, 0\n    $r3 = FI_ri %stack.10, 0\n    RET\n",
++      "expected": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0\n    $r8 = LDD %stack.10, 0\n    $r3 = FI_ri %stack.10, 0\n    RET\n",
++      "changes": [],
++      "output_sha256": "99642f97a296e65487785ac555b9b0d04459e343c8f54bf17afdc452ac5f703c"
++    },
++    {
++      "name": "partial-high-word-write",
++      "input": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0\n    STW32 $w3, %stack.10, 4\n    $r8 = LDD %stack.10, 0\n    RET\n",
++      "expected": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0\n    STW32 $w3, %stack.10, 4\n    $r8 = LDD %stack.10, 0\n    RET\n",
++      "changes": [],
++      "output_sha256": "485a5707a8febd45d6904b0b4d228c12c633f78e257c9bba3fdc5a61d533301b"
++    },
++    {
++      "name": "annotation-mentions-neighbor",
++      "input": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0 :: (store (s64) into %stack.1)\n    $r8 = LDD %stack.10, 0\n    RET\n",
++      "expected": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0 :: (store (s64) into %stack.1)\n    $r8 = LDD %stack.10, 0\n    RET\n",
++      "changes": [],
++      "output_sha256": "1057e065c39fb921a758bfd7cdae9e7f67588dcd9c7da99f78bd5277b9033c1e"
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/kprog/verify/test_arm64_byte_roots.py b/kprog/verify/test_arm64_byte_roots.py
+new file mode 100644
+index 0000000000..57cdc36da3
+--- /dev/null
++++ b/kprog/verify/test_arm64_byte_roots.py
+@@ -0,0 +1,129 @@
++"""Detect wide replay of byte roots, stale snapshots and changed scalar indexing."""
++from pathlib import Path
++import json
++import re
++import sys
++import pytest
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++import verifier_shaping as shaping
++
++
++def source(bits=64):
++    load = '$w2 = LDB32 %stack.0, 0, implicit-def $r2' if bits == 64 else '$r2 = LDB %stack.0, 0'
++    lane, op, offset = ('r', 'ADD_ri', 1) if bits == 64 else ('w', 'ADD_ri_32', -256)
++    return f'''---
++name: byte_root
++stack:
++  - {{ id: 0, name: '', type: spill-slot, offset: 0, size: 1, alignment: 1,
++      stack-id: default }}
++  - {{ id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,
++      stack-id: default }}
++body:             |
++  bb.0:
++    $r1 = MOV_ri 255
++    STB32 $w1, %stack.0, 0
++    {load}
++    ${lane}2 = {op} ${lane}2, {offset}
++    STD $r2, %stack.1, 0
++    $r7 = LDD %stack.1, 0
++    RET
++'''
++
++
++def execute(document):
++    head, body = document.split('body:             |', 1)
++    cells = {int(m[1]): [None] * int(m[2]) for m in re.finditer(r'id: (\d+),[^\n]*size: (\d+),', head)}
++    registers = {}
++    for line in body.splitlines():
++        line = line.strip().split(', implicit-def')[0]
++        if not line or line.startswith(('bb.', 'successors:', 'liveins:')) or line == 'RET':
++            continue
++        immediate = re.fullmatch(r'\$r(\d+) = MOV_ri (-?\d+)', line)
++        store = re.fullmatch(r'(STB32|STD) \$[rw](\d+), %stack\.(\d+), 0', line)
++        load = re.fullmatch(r'\$[rw](\d+) = (LDB32|LDB|LDD) %stack\.(\d+), 0', line)
++        add = re.fullmatch(r'\$[rw](\d+) = (ADD_ri_32|ADD_ri) (?:killed )?\$[rw](\d+), (-?\d+)', line)
++        if immediate:
++            registers[int(immediate[1])] = int(immediate[2]) & ((1 << 64) - 1)
++        elif store:
++            width = 1 if store[1] == 'STB32' else 8
++            cell = cells[int(store[3])]
++            assert len(cell) >= width
++            cell[:width] = list((registers[int(store[2])] & ((1 << (8 * width)) - 1)).to_bytes(width, 'little'))
++        elif load:
++            width = 8 if load[2] == 'LDD' else 1
++            value = cells[int(load[3])][:width]
++            assert len(value) == width and None not in value
++            registers[int(load[1])] = int.from_bytes(value, 'little')
++        elif add:
++            bits = 32 if add[2].endswith('_32') else 64
++            registers[int(add[1])] = (registers[int(add[3])] + int(add[4])) & ((1 << bits) - 1)
++        else:
++            raise AssertionError(line)
++    return registers
++
++
++@pytest.mark.parametrize('bits', [32, 64])
++@pytest.mark.parametrize('lifetimes', [False, True])
++def test_replayed_byte_keeps_full_arithmetic_width(bits, lifetimes):
++    before = source(bits)
++    after, changes = shaping.rematerialize_frame_values(before, lifetimes=lifetimes, byte_roots=True)
++    assert changes and all(c['root_bytes'] == 1 for c in changes)
++    assert 'STD $r2, %stack.1' not in after
++    expected = (255 - 256) & 0xffffffff if bits == 32 else 256
++    assert execute(before)[7] == execute(after)[7] == expected
++    _, ordinary = shaping.rematerialize_frame_values(before, lifetimes=lifetimes)
++    assert ordinary == []
++
++
++def test_changed_addressed_partial_and_volatile_byte_roots_keep_snapshot():
++    original = source()
++    for before in [original.replace('    $r7 = LDD', '    STB_imm 7, %stack.0, 0\n    $r7 = LDD'),
++                   original.replace('    RET', '    $r3 = FI_ri %stack.0, 0\n    RET'),
++                   original.replace('STB32 $w1, %stack.0, 0', 'STH32 $w1, %stack.0, 0'),
++                   original.replace('STB32 $w1, %stack.0, 0', 'STB32 $w1, %stack.0, 0 :: (volatile store (s8))'),
++                   original.replace('    $r7 = LDD', '    STW32 $w3, %stack.1, 4\n    $r7 = LDD')]:
++        for lifetimes in [False, True]:
++            after, changes = shaping.rematerialize_frame_values(before, lifetimes=lifetimes, byte_roots=True)
++            assert changes == []
++            assert 'STD $r2, %stack.1, 0' in after
++
++
++def test_wide_read_of_byte_storage_is_not_changed_to_a_byte_read():
++    before = source().replace('$w2 = LDB32 %stack.0, 0, implicit-def $r2', '$r2 = LDD %stack.0, 0')
++    after, changes = shaping.rematerialize_frame_values(before, byte_roots=True)
++    assert '$r7 = LDD %stack.0, 0' in after
++    assert all('root_bytes' not in c for c in changes)
++
++
++def test_two_byte_snapshots_follow_their_own_stores():
++    before = source().replace('    $r7 = LDD', '    $r3 = LDD', 1).replace('    RET', '''    $r1 = MOV_ri 7
++    STB32 $w1, %stack.0, 0
++    $r2 = LDB %stack.0, 0
++    STD $r2, %stack.1, 0
++    $r7 = LDD %stack.1, 0
++    RET''')
++    after, changes = shaping.rematerialize_frame_values(before, lifetimes=True, byte_roots=True)
++    assert len(changes) == 2
++    assert execute(before)[3] == execute(after)[3] == 256
++    assert execute(before)[7] == execute(after)[7] == 7
++
++
++def test_arm_reference_index_keeps_prefix_ids_and_observed_halves():
++    data = json.loads((Path(__file__).parent / 'fixtures/arm64_scalar_index.json').read_text())
++    for case in data['cases']:
++        ordinary = shaping.narrow_scalar_storage(case['input'])
++        indexed = shaping.narrow_scalar_storage(case['input'], indexed_uses=True)
++        assert ordinary == indexed == (case['expected'], case['changes']), case['name']
++
++
++def test_symbol_recipe_reads_only_the_byte_root():
++    before = source().replace('    $r2 = ADD_ri $r2, 1',
++                              '    $r3 = LD_imm64 @lookup_base\n    $r2 = ADD_rr $r3, $r2')
++    after, changes = shaping.rematerialize_frame_values(
++        before, lifetimes=True, global_addresses=True, byte_roots=True)
++    assert len(changes) == 1 and changes[0]['root_bytes'] == 1
++    assert changes[0]['symbol'] == '@lookup_base'
++    assert 'STD $r2, %stack.1, 0' not in after
++    assert '= LDD %stack.0, 0' not in after
++    assert after.count('= LDB %stack.0, 0') == 1
++    assert '$r7 = LD_imm64 @lookup_base' in after
+diff --git a/kprog/verify/test_arm64_frame_layout.py b/kprog/verify/test_arm64_frame_layout.py
+new file mode 100644
+index 0000000000..b8eab46ae3
+--- /dev/null
++++ b/kprog/verify/test_arm64_frame_layout.py
+@@ -0,0 +1,565 @@
++"""Catch compare redirection after a changed operand or caller-saved clobber."""
++from pathlib import Path
++import sys
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'arm64/micro-prog'))
++from arm64_frame_layout import redirect_zext32_compare
++from arm64_frame_layout import narrow_u32_frame_cells
++from verifier_shaping import narrow_byte_frame_lifetimes, reuse_frame_storage
++import verifier_shaping as shaping
++from scalar_payload_layout import layout_scalar_payloads
++
++
++def document(extra='', op='JUGT', imm=4095):
++    return f'''---
++name: compare
++body:             |
++  bb.0:
++    successors: %bb.1
++    $r7 = MOV_rr $r2
++    $r7 = SLL_ri $r7, 32
++    $r7 = SRL_ri $r7, 32
++{extra}    {op}_ri_32 $w2, {imm}, %bb.1, implicit $r2
++  bb.1:
++    RET
++'''
++
++
++def test_redirect_unsigned_compare_preserves_branch_and_bound():
++    source = document()
++    result, changes = redirect_zext32_compare(source)
++    assert 'JUGT_ri $r7, 4095, %bb.1' in result
++    assert len(changes) == 1
++    assert 'implicit $r2' not in result
++
++
++def test_keep_signed_and_high_unsigned_comparisons_in_low_word():
++    for op, imm in [('JSGT', -1), ('JULT', 2147483648), ('JEQ', -1)]:
++        result, changes = redirect_zext32_compare(document(op=op, imm=imm))
++        assert f'{op}_ri_32 $w7, {imm}, %bb.1' in result
++        assert len(changes) == 1
++
++
++def test_changes_to_either_operand_and_call_clobbers_stop_redirection():
++    for extra in ['    $w2 = MOV_ri_32 4\n', '    $r7 = ADD_ri $r7, 1\n',
++                  '    JAL 1, csr_64, implicit-def $r0\n']:
++        source = document(extra)
++        result, changes = redirect_zext32_compare(source)
++        assert result == source
++        assert changes == []
++
++
++def test_incomplete_or_other_shift_pair_keeps_original_compare():
++    for source in [document().replace('SRL_ri $r7, 32', 'SRL_ri $r7, 31'),
++                   document().replace('    $r7 = SRL_ri $r7, 32\n', '')]:
++        result, changes = redirect_zext32_compare(source)
++        assert result == source
++        assert changes == []
++
++
++def byte_document(value=7, extra='', load='LDD', offset=0):
++    return f'''---
++name: byte_cell
++stack:
++  - {{ id: 0, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,
++      stack-id: default }}
++body:             |
++  bb.0:
++    $r1 = MOV_ri {value}
++{extra}    STD $r1, %stack.0, 0
++    $r7 = {load} %stack.0, {offset}
++    RET
++'''
++
++
++def test_full_scalar_byte_lifetime_keeps_zero_extended_word():
++    for value in (0, 7, 255):
++        original = byte_document(value)
++        result, changes = narrow_byte_frame_lifetimes(original, full_width=True)
++        assert len(changes) == 1
++        assert 'STB32 $w1, %stack.1, 0' in result
++        assert '$r7 = LDB %stack.1, 0' in result
++        assert 'size: 1, alignment: 1' in result
++        assert narrow_byte_frame_lifetimes(original) == (original, [])
++
++
++def test_u32_cell_keeps_full_value_and_discriminator_comparison_operand():
++    source = byte_document(7).replace(
++        '    RET', '    JNE_ri $r7, 4, %bb.1\n  bb.1:\n    RET')
++    result, changes = narrow_u32_frame_cells(source)
++    assert changes == [0]
++    assert 'size: 4, alignment: 4' in result
++    assert 'STW32 $w1, %stack.0, 0' in result
++    assert '$w7 = LDW32 %stack.0, 0' in result
++    assert 'JNE_ri $r7, 4, %bb.1' in result
++
++
++def test_u32_cell_preserves_high_bits_unknowns_partial_and_address_uses():
++    sources = [byte_document(1 << 32), byte_document(-1),
++               byte_document(extra='    $r1 = MOV_rr $r2\n'),
++               byte_document(extra='    JAL 1, csr_64, implicit-def $r1\n'),
++               byte_document(load='LDW32'),
++               byte_document().replace('    RET', '    $r2 = FI_ri %stack.0, 0\n    RET'),
++               byte_document().replace(
++                   'STD $r1, %stack.0, 0', 'STD $r1, %stack.0, 0 :: (volatile store (s64))'),
++               byte_document().replace('type: spill-slot', 'type: default')]
++    for source in sources:
++        assert narrow_u32_frame_cells(source) == (source, [])
++
++
++def test_u32_cell_keeps_explicit_access_metadata_and_mixed_initialization_unchanged():
++    source = byte_document().replace('STD $r1, %stack.0, 0',
++                                     'STD $r1, %stack.0, 0 :: (store (s64))')
++    assert narrow_u32_frame_cells(source) == (source, [])
++    partial = byte_document().replace('    $r7 = LDD',
++        '    STW32 $w2, %stack.0, 0\n    $r7 = LDD')
++    assert narrow_u32_frame_cells(partial) == (partial, [])
++
++
++def test_u32_cell_does_not_truncate_a_pointer_typed_context_field_load():
++    source = byte_document(extra='    $w1 = LDW32 $r2, 0\n')
++    assert narrow_u32_frame_cells(source) == (source, [])
++
++
++def test_u32_cell_keeps_the_mask_that_proves_its_stored_numeric_value():
++    source = byte_document(extra='    $r1 = LDD $r2, 0\n    $r1 = AND_ri $r1, 15\n')
++    result, changes = narrow_u32_frame_cells(source)
++    assert changes == [0]
++    assert '$r1 = AND_ri $r1, 15' in result
++    assert 'STW32 $w1, %stack.0, 0' in result
++
++
++def test_u32_cell_requires_every_branch_store_to_preserve_the_upper_half():
++    for definition, narrow in [('$r1 = MOV_ri 2147483647', True),
++                               ('$r1 = LD_imm64 4294967296', False),
++                               ('$r1 = MOV_rr $r2', False)]:
++        source = byte_document().replace(
++            '    $r7 = LDD',
++            '    successors: %bb.1, %bb.2\n'
++            '  bb.1:\n    successors: %bb.2\n'
++            f'    {definition}\n    STD $r1, %stack.0, 0\n'
++            '  bb.2:\n    $r7 = LDD')
++        result, changes = narrow_u32_frame_cells(source)
++        if narrow:
++            assert changes == [0]
++            assert result.count('STW32 ') == 2
++            assert '$w7 = LDW32 %stack.0, 0' in result
++        else:
++            assert (result, changes) == (source, [])
++
++
++def u32_chain(extra=''):
++    source = byte_document(extra=extra)
++    source = source.replace('body:             |',
++        "  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n"
++        "      stack-id: default }\nbody:             |")
++    return source.replace('    $r7 = LDD %stack.0, 0',
++        '    $r2 = LDD %stack.0, 0\n'
++        '    STD $r2, %stack.1, 0\n'
++        '    $r7 = LDD %stack.1, 0')
++
++
++def test_u32_proof_follows_private_cells_from_a_scalar_initializer():
++    result, changes = narrow_u32_frame_cells(u32_chain())
++    assert changes == [0, 1]
++    assert result.count('size: 4, alignment: 4') == 2
++    assert '$w2 = LDW32 %stack.0, 0' in result
++    assert 'STW32 $w2, %stack.1, 0' in result
++    assert '$w7 = LDW32 %stack.1, 0' in result
++
++
++def test_u32_proof_does_not_seed_copies_from_pointer_fields_or_unknowns():
++    for extra in ['    $w1 = LDW32 $r3, 0\n', '    $r1 = MOV_rr $r3\n']:
++        source = u32_chain(extra)
++        assert narrow_u32_frame_cells(source) == (source, [])
++
++
++def test_u32_copy_cycle_without_initializer_stays_unproved():
++    source = u32_chain().replace('    $r1 = MOV_ri 7',
++                                 '    $r1 = LDD %stack.1, 0')
++    assert narrow_u32_frame_cells(source) == (source, [])
++
++
++def test_u32_proof_retains_address_observed_roots_and_dependent_cells():
++    source = u32_chain().replace('    RET', '    $r3 = FI_ri %stack.0, 0\n    RET')
++    assert narrow_u32_frame_cells(source) == (source, [])
++
++
++def test_u32_proof_keeps_loads_before_initialization_full_width():
++    source = byte_document().replace('  bb.0:\n',
++                                    '  bb.0:\n    $r8 = LDD %stack.0, 0\n')
++    assert narrow_u32_frame_cells(source) == (source, [])
++
++
++def test_u32_proof_keeps_a_join_path_without_complete_initialization():
++    source = byte_document().replace(
++        '    $r1 = MOV_ri 7\n    STD $r1, %stack.0, 0',
++        '    successors: %bb.1, %bb.2\n'
++        '  bb.1:\n    successors: %bb.2\n'
++        '    $r1 = MOV_ri 7\n    STD $r1, %stack.0, 0\n'
++        '  bb.2:')
++    assert narrow_u32_frame_cells(source) == (source, [])
++
++
++def test_byte_compaction_keeps_high_bits_clobbers_and_partial_reads():
++    for source in (byte_document(256), byte_document(-1),
++                   byte_document(extra='    JAL 1, csr_64, implicit-def $r1\n'),
++                   byte_document(offset=4)):
++        assert narrow_byte_frame_lifetimes(source, full_width=True) == (source, [])
++
++
++def test_unsigned_byte_load_spills_keep_exact_zero_extended_values():
++    for lane, opcode in [('r', 'LDB'), ('w', 'LDB32')]:
++        source = byte_document(extra=f'    ${lane}1 = {opcode} $r2, 0\n')
++        result, changes = narrow_byte_frame_lifetimes(source, full_width=True)
++        assert len(changes) == 1
++        assert f'${lane}1 = {opcode} $r2, 0' in result
++        assert 'STB32 $w1, %stack.1, 0' in result
++        assert '$r7 = LDB %stack.1, 0' in result
++        assert narrow_byte_frame_lifetimes(source) == (source, [])
++
++
++def test_byte_load_fact_does_not_narrow_signed_wider_or_clobbered_values():
++    for extra in ['    $r1 = LDSB $r2, 0\n',
++                  '    $w1 = LDH32 $r2, 0\n',
++                  '    $w1 = LDB32 $r2, 0\n    JAL 1, csr_64, implicit-def $r1\n',
++                  '    $w1 = LDB32 $r2, 0\n    $r1 = MOV_rr $r3\n']:
++        source = byte_document(extra=extra)
++        assert narrow_byte_frame_lifetimes(source, full_width=True) == (source, [])
++
++
++def test_byte_compaction_rejects_unknown_store_reaching_join():
++    source = byte_document().replace(
++        '    STD $r1, %stack.0, 0\n',
++        '    STD $r1, %stack.0, 0\n'
++        '    successors: %bb.1, %bb.2\n'
++        '  bb.1:\n'
++        '    successors: %bb.2\n'
++        '    STD $r2, %stack.0, 0\n'
++        '  bb.2:\n')
++    assert narrow_byte_frame_lifetimes(source, full_width=True) == (source, [])
++
++
++def test_full_register_byte_reloads_pack_without_overlapping_live_bytes():
++    source = '''---
++name: byte_cells
++stack:
++  - { id: 0, name: '', type: spill-slot, offset: 0, size: 1, alignment: 1,
++      stack-id: default }
++  - { id: 1, name: '', type: spill-slot, offset: 0, size: 1, alignment: 1,
++      stack-id: default }
++body:             |
++  bb.0:
++    STB32 $w1, %stack.0, 0
++    STB32 $w2, %stack.1, 0
++    $r7 = LDB %stack.0, 0
++    $r8 = LDB %stack.1, 0
++    RET
++'''
++    assert reuse_frame_storage(source) == (source, [])
++    result, changes = reuse_frame_storage(source, full_width_bytes=True)
++    assert changes
++    assert 'size: 2, alignment: 1' in result
++    assert '$r7 = LDB %stack.0, 0' in result
++    assert '$r8 = LDB %stack.0, 1' in result
++    assert 'STB32 $w2, %stack.0, 1' in result
++
++
++def test_arm_scalar_comparison_storage_keeps_default_and_pointer_components():
++    source = byte_document().replace('  bb.0:\n', '  bb.0:\n    successors: %bb.1\n').replace(
++        '    RET\n', '    JUGT_rr $r7, $r2, %bb.1\n  bb.1:\n    RET\n')
++    module = ('--- |\n  @arena = internal global [8 x i8] zeroinitializer, '
++              'section ".bss.kprog_stack", align 8\n')
++    default, _ = layout_scalar_payloads([module, source], shaping.machine_blocks, shaping.register_effects)
++    assert not any('@__kprog_scalar_spills' in d for d in default)
++    relocated, _ = layout_scalar_payloads([module, source], shaping.machine_blocks,
++                                         shaping.register_effects, preserve_ordered_comparisons=False)
++    assert any('@__kprog_scalar_spills' in d for d in relocated)
++    assert 'JUGT_rr $r7, $r2, %bb.1' in relocated[1]
++    pointer_source = source.replace('$r1 = MOV_ri 7', '$r1 = MOV_rr $r2')
++    retained, _ = layout_scalar_payloads([module, pointer_source], shaping.machine_blocks,
++                                        shaping.register_effects, preserve_ordered_comparisons=False)
++    assert not any('@__kprog_scalar_spills' in d for d in retained)
++
++
++def test_private_scalar_cells_move_only_with_explicit_layout_selection():
++    source = byte_document().replace('type: spill-slot', 'type: default')
++    module = ('--- |\n  @arena = internal global [8 x i8] zeroinitializer, '
++              'section ".bss.kprog_stack", align 8\n')
++    original, _ = layout_scalar_payloads([module, source], shaping.machine_blocks,
++                                         shaping.register_effects)
++    assert original == [module, source]
++    relocated, changes = layout_scalar_payloads([module, source], shaping.machine_blocks,
++        shaping.register_effects, include_private_cells=True)
++    assert changes
++    assert '@__kprog_scalar_spills' in relocated[0]
++    assert 'STD $r1, %stack.0, 0' not in relocated[1]
++    assert '$r7 = LDD %stack.0, 0' not in relocated[1]
++
++
++def test_address_observed_and_pointer_private_cells_keep_frame_representation():
++    source = byte_document().replace('type: spill-slot', 'type: default')
++    module = ('--- |\n  @arena = internal global [8 x i8] zeroinitializer, '
++              'section ".bss.kprog_stack", align 8\n')
++    for retained in (source.replace('$r1 = MOV_ri 7', '$r1 = MOV_rr $r2'),
++                     source.replace('    RET', '    $r2 = FI_ri %stack.0, 0\n    RET')):
++        result, changes = layout_scalar_payloads([module, retained], shaping.machine_blocks,
++            shaping.register_effects, include_private_cells=True)
++        assert result == [module, retained]
++        assert not changes
++
++
++def test_private_immediate_initialization_keeps_exact_bits_and_scalar_type():
++    module = ('--- |\n  @arena = internal global [8 x i8] zeroinitializer, '
++              'section ".bss.kprog_stack", align 8\n')
++    for immediate in (0, 255, -1, -2147483648):
++        source = byte_document().replace('type: spill-slot', 'type: default').replace(
++            '    STD $r1, %stack.0, 0', f'    STD_imm {immediate}, %stack.0, 0')
++        original, _ = layout_scalar_payloads([module, source], shaping.machine_blocks,
++                                             shaping.register_effects)
++        assert original == [module, source]
++        result, changes = layout_scalar_payloads([module, source], shaping.machine_blocks,
++            shaping.register_effects, include_private_cells=True)
++        assert changes
++        assert '@__kprog_scalar_spills' in result[0]
++        assert f'STD_imm {immediate}, killed $r' in result[1]
++        assert '%stack.0' not in result[1].split('body:             |')[1]
++
++
++def test_immediate_initialization_does_not_scalarize_later_pointer_store():
++    source = byte_document().replace('type: spill-slot', 'type: default').replace(
++        '    $r1 = MOV_ri 7', '    STD_imm 0, %stack.0, 0\n    $r1 = MOV_rr $r2')
++    module = ('--- |\n  @arena = internal global [8 x i8] zeroinitializer, '
++              'section ".bss.kprog_stack", align 8\n')
++    result, changes = layout_scalar_payloads([module, source], shaping.machine_blocks,
++        shaping.register_effects, include_private_cells=True)
++    # The unobserved initial zero may move; the actual pointer store and load
++    # remain connected through a frame cell.
++    assert 'STD $r1, %stack.' in result[1]
++    assert '$r7 = LDD %stack.' in result[1]
++
++
++def test_private_immediate_store_keeps_address_observed_cell():
++    source = byte_document().replace('type: spill-slot', 'type: default').replace(
++        '    STD $r1, %stack.0, 0', '    STD_imm 0, %stack.0, 0').replace(
++        '    RET', '    $r2 = FI_ri %stack.0, 0\n    RET')
++    module = ('--- |\n  @arena = internal global [8 x i8] zeroinitializer, '
++              'section ".bss.kprog_stack", align 8\n')
++    result, changes = layout_scalar_payloads([module, source], shaping.machine_blocks,
++        shaping.register_effects, include_private_cells=True)
++    assert result == [module, source]
++    assert not changes
++
++
++def test_arm_width_preservation_keeps_live_u32_cells_disjoint():
++    # Three live four-byte values must fit three distinct aligned lanes.
++    # Widening them would undo ARM64 frame compaction before allocation.
++    from frame_webs import pack_frame_webs
++    declarations = ''.join(
++        f"  - {{ id: {i}, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n"
++        "      stack-id: default }\n" for i in range(3))
++    source = '---\nname: narrow_cells\nstack:\n' + declarations + """body:             |
++  bb.0:
++    $w1 = LDW32 $r6, 0
++    $w2 = LDW32 $r6, 4
++    $w3 = LDW32 $r6, 8
++    STW32 $w1, %stack.0, 0
++    STW32 $w2, %stack.1, 0
++    STW32 $w3, %stack.2, 0
++    $w7 = LDW32 %stack.0, 0
++    $w8 = LDW32 %stack.1, 0
++    $w9 = LDW32 %stack.2, 0
++    RET
++"""
++    _, ordinary = pack_frame_webs(source)
++    result, compact = pack_frame_webs(source, preserve_access_widths=True)
++    assert len(ordinary['widened']) == 3
++    assert compact['widened'] == []
++    assert compact['extent'] == 12
++    assert 'size: 16, alignment: 8' in result
++    offsets = [entry['offset'] for entry in compact['placement']]
++    assert sorted(offsets) == [0, 4, 8]
++    assert result.count('STW32 ') == 3
++    assert result.count('LDW32 %stack.') == 3
++    assert 'STD ' not in result
++    assert ' = LDD ' not in result
++
++
++def test_root_event_walk_preserves_spill_overwrite_and_reload_order():
++    from arm64_frame_layout import frame_root_lifetime_valid
++    for lines, spill, reloads, expected in [
++        (['STD $r1, %stack.0, 0', 'STD $r2, %stack.1, 0', '$r3 = LDD %stack.1, 0'], (0, 1), {(0, 2)}, True),
++        (['STD $r2, %stack.1, 0', 'STD $r1, %stack.0, 0', '$r3 = LDD %stack.1, 0'], (0, 0), {(0, 2)}, False),
++        (['$r3 = LDD %stack.1, 0', 'STD $r2, %stack.1, 0'], (0, 1), {(0, 0)}, False),
++        (['STD $r2, %stack.1, 0', 'STD $r1, %stack.10, 0', '$r3 = LDD %stack.1, 0'], (0, 0), {(0, 2)}, True),
++    ]:
++        blocks = {0: dict(lines=lines, successors=[])}
++        refs = [(0, i, line) for i, line in enumerate(lines) if '%stack.0' in line or '%stack.10' in line]
++        assert frame_root_lifetime_valid(blocks, spill, 0, refs, reloads) is expected
++
++
++def test_root_event_walk_rejects_missing_spill_on_one_join_path():
++    from arm64_frame_layout import frame_root_lifetime_valid
++    blocks = {0: dict(successors=[1, 2]), 1: dict(successors=[3]),
++              2: dict(successors=[3]), 3: dict(successors=[])}
++    assert not frame_root_lifetime_valid(blocks, (1, 0), 0, [], {(3, 0)})
++    assert frame_root_lifetime_valid(blocks, (0, 0), 0, [], {(3, 0)})
++
++
++def test_root_event_walk_keeps_root_changes_across_backedges():
++    from arm64_frame_layout import frame_root_lifetime_valid
++    blocks = {0: dict(successors=[1]), 1: dict(successors=[2, 3]),
++              2: dict(successors=[1]), 3: dict(successors=[])}
++    assert not frame_root_lifetime_valid(
++        blocks, (0, 0), 0, [(2, 0, 'STD $r1, %stack.0, 0')], {(1, 0)})
++    # Each visit to the spill refreshes the snapshot after the root changes.
++    assert frame_root_lifetime_valid(
++        blocks, (1, 1), 0, [(1, 0, 'STD $r1, %stack.0, 0')], {(1, 2)})
++
++
++def test_root_event_walk_ignores_unreachable_root_changes():
++    from arm64_frame_layout import frame_root_lifetime_valid
++    blocks = {0: dict(successors=[1]), 1: dict(successors=[]),
++              2: dict(successors=[1])}
++    assert frame_root_lifetime_valid(
++        blocks, (0, 0), 0, [(2, 0, 'STD $r1, %stack.0, 0')], {(1, 0)})
++
++
++def root_reconstruction_document(overwrite=''):
++    return '''---
++name: reconstruct
++stack:
++  - { id: 0, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,
++      stack-id: default }
++  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,
++      stack-id: default }
++body:             |
++  bb.0:
++    STD $r1, %stack.0, 0
++    $r2 = LDD %stack.0, 0
++    $r2 = ADD_ri $r2, 8
++    STD $r2, %stack.1, 0
++''' + overwrite + '''    $r3 = LDD %stack.1, 0
++    RET
++'''
++
++
++def test_sparse_arm_frame_walk_matches_existing_reconstruction_output():
++    for overwrite, expected_count in [('', 1), ('    STD $r4, %stack.0, 0\n', 0)]:
++        source = root_reconstruction_document(overwrite)
++        prior = shaping.rematerialize_frame_values(source)
++        current = shaping.rematerialize_frame_values(source, sparse_root_walk=True)
++        assert current == prior
++        assert len(current[1]) == expected_count
++
++
++def test_live_byte_webs_keep_partial_join_loop_and_dead_store_rewrites():
++    # Dropping a byte before its next read would separate definitions which
++    # must share storage. Dead bytes must not change component numbering.
++    bodies = [
++        '''  bb.0:
++    STD_imm 1, %stack.0, 0
++    $r1 = LDD %stack.0, 0
++    STD_imm 2, %stack.0, 0
++    $r2 = LDD %stack.0, 0
++    RET
++''',
++        '''  bb.0:
++    successors: %bb.1, %bb.2
++    STD_imm 0, %stack.0, 0
++  bb.1:
++    successors: %bb.3
++    STB_imm 1, %stack.0, 0
++  bb.2:
++    successors: %bb.3
++    STH_imm 2, %stack.0, 2
++  bb.3:
++    $r1 = LDD %stack.0, 0
++    RET
++''',
++        '''  bb.0:
++    successors: %bb.1, %bb.2
++  bb.1:
++    successors: %bb.3
++    STD_imm 1, %stack.0, 0
++  bb.2:
++    successors: %bb.3
++  bb.3:
++    $r1 = LDD %stack.0, 0
++    STD_imm 2, %stack.0, 0
++    $r2 = LDD %stack.0, 0
++    RET
++''',
++        '''  bb.0:
++    successors: %bb.1
++  bb.1:
++    successors: %bb.2, %bb.3
++    $r1 = LDD %stack.0, 0
++  bb.2:
++    successors: %bb.1
++    STW_imm 7, %stack.0, 4
++  bb.3:
++    RET
++''',
++        '''  bb.0:
++    successors: %bb.1
++    STD_imm 1, %stack.0, 0
++    STD_imm 2, %stack.0, 0
++  bb.1:
++    STB_imm 3, %stack.0, 7
++    RET
++''',
++        '''  bb.0:
++    successors: %bb.1
++    STB_imm 1, %stack.0, 0
++  bb.1:
++    successors: %bb.2
++    $r1 = LDH32 %stack.0, 0
++  bb.2:
++    STD_imm 2, %stack.0, 0
++    $r2 = LDD %stack.0, 0
++    RET
++''',
++    ]
++    header = '''---
++name: byte_webs
++stack:
++  - { id: 0, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,
++      stack-id: default }
++body:             |
++'''
++    for index, body in enumerate(bodies):
++        source = header + body
++        assert shaping.split_word_lifetime_webs(source, live_byte_ranges=True) == shaping.split_word_lifetime_webs(source), index
++
++
++def test_arm_discriminator_compaction_keeps_u32_store_and_zero_extension():
++    module = ('--- |\n  @arena = internal global [8 x i8] zeroinitializer, '
++              'section ".bss.kprog_stack", align 8\n')
++    source = byte_document().replace('    STD $r1, %stack.0, 0', '    STW32 $w1, %stack.0, 0').replace(
++        '$r7 = LDD', '$w7 = LDW32').replace('    RET', '    JNE_ri_32 $w7, 13, %bb.1\n  bb.1:\n    RET')
++    options = dict(preserve_ordered_comparisons=False, include_private_cells=True)
++    wide, report = layout_scalar_payloads([module, source], shaping.machine_blocks,
++        shaping.register_effects, **options)
++    narrow, report2 = layout_scalar_payloads([module, source], shaping.machine_blocks,
++        shaping.register_effects, preserve_discriminator_widths=True, **options)
++    assert report[0]['discriminator_components'] == 1
++    assert report2[0]['discriminator_components'] == 1
++    assert 'STD $r1' in wide[1] and '$r7 = LDD' in wide[1]
++    assert 'STW32 $w1' in narrow[1] and '$w7 = LDW32' in narrow[1]
++    assert 'size: 4, alignment: 4' in narrow[1]
++    assert 'MOV_rr_32 $w7' not in narrow[1]
++
++
++def test_arm_discriminator_compaction_retains_full_or_mixed_word_accesses():
++    module = ('--- |\n  @arena = internal global [8 x i8] zeroinitializer, '
++              'section ".bss.kprog_stack", align 8\n')
++    source = byte_document().replace('    RET', '    JNE_ri $r7, 13, %bb.1\n  bb.1:\n    RET')
++    options = dict(preserve_ordered_comparisons=False, include_private_cells=True)
++    for source in [source, source.replace('    $r7 = LDD', '    $w6 = LDW32 %stack.0, 0\n    $r7 = LDD')]:
++        prior = layout_scalar_payloads([module, source], shaping.machine_blocks,
++            shaping.register_effects, **options)
++        current = layout_scalar_payloads([module, source], shaping.machine_blocks,
++            shaping.register_effects, preserve_discriminator_widths=True, **options)
++        assert current == prior
+diff --git a/kprog/verify/test_arm64_frame_web_liveness.py b/kprog/verify/test_arm64_frame_web_liveness.py
+new file mode 100644
+index 0000000000..4673077c7e
+--- /dev/null
++++ b/kprog/verify/test_arm64_frame_web_liveness.py
+@@ -0,0 +1,128 @@
++"""Keep every observed byte definition when trimming AArch64 frame dataflow."""
++from pathlib import Path
++import random
++import sys
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from frame_webs import pack_frame_webs
++from frame_webs import _live_byte_definition_states
++
++
++def document(blocks):
++    header = '''---
++name: byte_definitions
++stack:
++  - { id: 0, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,
++      stack-id: default }
++  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,
++      stack-id: default }
++body:             |
++'''
++    return header + ''.join(
++        f'  bb.{n}:\n' +
++        ('    successors: ' + ', '.join(f'%bb.{t}' for t in targets) + '\n' if targets else '') +
++        ''.join('    ' + line + '\n' for line in lines)
++        for n, (targets, lines) in enumerate(blocks))
++
++
++def same_layout(blocks):
++    source = document(blocks)
++    for preserve_widths in (False, True):
++        reference = pack_frame_webs(source, preserve_access_widths=preserve_widths)
++        actual = pack_frame_webs(source, preserve_access_widths=preserve_widths,
++                                 live_byte_ranges=True)
++        assert actual == reference
++
++
++def test_byte_reaching_definitions_preserve_joins_overwrites_and_incoming_bytes():
++    cases = [
++        [([1, 2], ['STD $r1, %stack.0, 0']),
++         ([3], ['STW32 $w2, %stack.0, 4']),
++         ([3], ['STB32 $w3, %stack.0, 1']),
++         ([], ['$r7 = LDD %stack.0, 0'])],
++        [([1], ['STD $r1, %stack.0, 0']),
++         ([1, 2], ['STB32 $w2, %stack.0, 0', '$r7 = LDD %stack.0, 0']),
++         ([], ['$w8 = LDW32 %stack.0, 4'])],
++        [([1, 2], []), ([3], ['STW32 $w1, %stack.0, 0']),
++         ([3], []), ([], ['$w7 = LDW32 %stack.0, 0'])],
++        [([1], ['STD $r1, %stack.0, 0']),
++         ([], ['$w7 = LDB32 %stack.0, 0', 'STW32 $w2, %stack.0, 4']),
++         ([2], ['STB32 $w3, %stack.0, 1', '$r8 = LDD %stack.0, 0'])],
++    ]
++    for blocks in cases:
++        same_layout(blocks)
++
++
++def test_byte_dataflow_keeps_exact_layout_across_mixed_width_cfgs():
++    rng = random.Random(47912)
++    widths = [(1, 'STB32', 'LDB32'), (1, 'STB32', 'LDB'), (2, 'STH32', 'LDH32'),
++              (4, 'STW32', 'LDW32'), (8, 'STD', 'LDD')]
++    for _ in range(96):
++        blocks = []
++        for n in range(6):
++            targets = sorted({rng.randrange(6) for _ in range(rng.randrange(3))})
++            lines = []
++            for _ in range(rng.randrange(1, 6)):
++                width, store, load = rng.choice(widths)
++                slot = rng.randrange(2)
++                offset = rng.randrange(8 // width) * width
++                lane = 'r' if width == 8 or load == 'LDB' else 'w'
++                if rng.randrange(2):
++                    lines.append(f'{store} ${"r" if width == 8 else "w"}1, %stack.{slot}, {offset}')
++                else:
++                    lines.append(f'${lane}7 = {load} %stack.{slot}, {offset}')
++            blocks.append((targets, lines))
++        same_layout(blocks)
++
++
++def test_byte_component_solver_keeps_root_unknowns_and_independent_overwrites():
++    edges = {0: [1], 1: [2], 2: [1, 3], 3: [4], 4: [3, 5], 5: []}
++    blocks = {n: dict(successors=targets) for n, targets in edges.items()}
++    parents = {n: set() for n in edges}
++    for n, targets in edges.items():
++        for target in targets:
++            parents[target].add(n)
++    ops = {0: [(0, True, 0, 1)], 2: [(0, True, 1, 1)],
++           4: [(0, True, 0, 1)]}
++    definitions = {(0, 0): 1, (2, 0): 2, (4, 0): 3}
++    live_after = {n: 3 if n != 5 else 0 for n in edges}
++    result = _live_byte_definition_states(
++        blocks, parents, ops, definitions, {0}, live_after, 2)
++    assert result == {0: (2, 1), 1: (2, 5), 2: (2, 4),
++                      3: (10, 4), 4: (8, 4), 5: (0, 0)}
++
++
++def test_full_register_byte_reads_pack_disjoint_live_lanes():
++    source = document([([], ['STB32 $w1, %stack.0, 0',
++                             'STB32 $w2, %stack.1, 0',
++                             '$r7 = LDB %stack.0, 0',
++                             '$r8 = LDB %stack.1, 0'])])
++    assert pack_frame_webs(source)[0] == source
++    result, report = pack_frame_webs(source, preserve_access_widths=True,
++                                     live_byte_ranges=True)
++    assert report['extent'] == 2
++    assert result.count(' = LDB ') == 2
++    assert result.count('STB32 ') == 2
++    assert 'size: 8, alignment: 8' in result
++
++
++def test_byte_read_with_later_full_read_keeps_high_word_bytes():
++    source = document([([], ['STD $r1, %stack.0, 0',
++                             'STB32 $w2, %stack.0, 0',
++                             '$r7 = LDB %stack.0, 0',
++                             '$r8 = LDD %stack.0, 0'])])
++    result, report = pack_frame_webs(source, preserve_access_widths=True,
++                                     live_byte_ranges=True)
++    assert report['extent'] == 8
++    for opcode in ['STD ', 'STB32 ', ' = LDB ', ' = LDD ']:
++        assert opcode in result
++
++
++def test_full_cell_cycles_preserve_reaching_values_and_exact_packing():
++    same_layout([
++        ([1], ['STD $r1, %stack.0, 0']),
++        ([1, 2], ['$r7 = LDD %stack.0, 0', 'STD $r2, %stack.1, 0']),
++        ([3], ['STD $r3, %stack.0, 0']),
++        ([1, 4], ['$r8 = LDD %stack.0, 0', '$r9 = LDD %stack.1, 0']),
++        ([], ['$r7 = LDD %stack.1, 0']),
++    ])
+diff --git a/kprog/verify/test_arm64_tag_word.py b/kprog/verify/test_arm64_tag_word.py
+new file mode 100644
+index 0000000000..c525c99e1f
+--- /dev/null
++++ b/kprog/verify/test_arm64_tag_word.py
+@@ -0,0 +1,14 @@
++"""Detect tag-word stride, sibling-lane and invalidation regressions."""
++import pathlib
++import subprocess
++import pytest
++
++@pytest.mark.parametrize("capacity", [64, 192, 320, 512])
++def test_tag_word_layout_preserves_all_nibbles_and_guard_bytes(tmp_path, capacity):
++    root = pathlib.Path(__file__).resolve().parents[1]
++    binary = tmp_path / "tag-word-contract"
++    subprocess.run(["cc", "-O2", f"-DCAPACITY={capacity}",
++                    "-DEXPECTED_WORD_BYTES=4", "-I", str(root),
++                    str(root / "verify/arm64_tag_word_contract.c"),
++                    "-o", str(binary)], check=True, capture_output=True)
++    subprocess.run([str(binary)], check=True, capture_output=True)
