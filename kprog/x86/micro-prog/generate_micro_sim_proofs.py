@@ -1730,12 +1730,13 @@ def render_program(name: str, insns: list[NativeInsn],
     stack_value_offsets = set()
     stack_value_reads = set()
     pure_scalar_probe_offsets = set()
+    scalar_cell_offsets = set()
     source_states = {}
     stack_bytes = check_definedness(all_insns, targets, exit_addr,
         sys.modules[__name__], return_sites=native_return_sites,
         stack_value_offsets=stack_value_offsets, return_sites_by_pc=return_sites_by_pc,
         packet_abi=kind != "raw", stack_value_reads=stack_value_reads, incoming_states=source_states,
-        pure_scalar_probe_offsets=pure_scalar_probe_offsets)
+        pure_scalar_probe_offsets=pure_scalar_probe_offsets, scalar_cell_offsets=scalar_cell_offsets)
     if kind == "raw":
         if not program_section:
             raise ValueError("raw context requires its real BPF program section")
@@ -1807,8 +1808,18 @@ def render_program(name: str, insns: list[NativeInsn],
         stack_value_words = [i for i in stack_value_words if i * 8 - stack_storage in stack_value_reads]
     if pure_scalar_probe_offsets:
         stack_value_words = [i for i in stack_value_words if i * 8 - stack_storage not in pure_scalar_probe_offsets]
+    # Alternative storage layout for B whose frame exceeds the BPF stack:
+    # cells holding only scalars live in private stack storage.
+    scalar_value_words = [i for i in stack_value_words if i * 8 - stack_storage not in scalar_cell_offsets]
+    if scalar_value_words != list(stack_value_words):
+        lines.append('#ifdef KPROG_X86_SCALAR_CELL_STORAGE')
+        lines.append('#define X86_SIM_STACK_VALUE_WORDS(M) ' +
+                     ' '.join(f'M({i})' for i in scalar_value_words))
+        lines.append('#else')
     lines.append('#define X86_SIM_STACK_VALUE_WORDS(M) ' +
                  ' '.join(f'M({i})' for i in stack_value_words))
+    if scalar_value_words != list(stack_value_words):
+        lines.append('#endif')
     if original_source is not None:
         lines.extend(['#define LICENSE __x86_original_license',
                       f'#include {json.dumps(str(original_source.resolve()))}',
@@ -2086,6 +2097,12 @@ def render_program(name: str, insns: list[NativeInsn],
                 lines.append(f"\tcase 0x{addr:x}ULL: goto x86_l_{addr:x};")
             lines.extend(["\tdefault: __x86_sim_unresolved_indirect_target();", "\t}", ""])
     lines.extend(["}", "", "X86_SIM_LICENSE();", ""])
+    if scalar_value_words != list(stack_value_words):
+        # Words the body names directly stay declared in the alternative layout.
+        named = {int(i) for i in re.findall(r"\bX86_SIM_L_SV_(?:TAG_GET|TAG|PTR)\((\d+)\)", "\n".join(lines))}
+        kept = sorted(set(scalar_value_words) | (named & set(stack_value_words)))
+        at = lines.index('#ifdef KPROG_X86_SCALAR_CELL_STORAGE') + 1
+        lines[at] = '#define X86_SIM_STACK_VALUE_WORDS(M) ' + ' '.join(f'M({i})' for i in kept)
     opcodes = sorted(set(re.findall(r"\bX86_SIM_RUN_OP(?:_SUB)?\(\s*(X86_OP_\w+)", "\n".join(lines))))
     lines[instruction_declarations:instruction_declarations] = [
         f"X86_SIM_DECLARE_INSTRUCTION(__x86_instruction_{op}, {op})" for op in opcodes

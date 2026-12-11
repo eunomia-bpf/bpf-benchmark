@@ -86,14 +86,16 @@ class CellTags:
 
 def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stack_value_offsets=None,
                       return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True, stack_value_reads=None,
-                      pure_scalar_probe_offsets=None):
+                      pure_scalar_probe_offsets=None, scalar_cell_offsets=None):
     # The tags a stack cell may hold are a property of the whole program; rerun
     # the dataflow until the tags stored anywhere stop growing.
     stored = CellTags()
     while True:
         grown = CellTags(stored.by_offset, stored.unknown)
+        narrow_offsets = set()
         extent = _check_definedness(insns, targets, exit_addr, decode, stored, grown, return_sites,
-                                    stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads)
+                                    stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads,
+                                    narrow_offsets=narrow_offsets)
         if grown.key() == stored.key():
             if pure_scalar_probe_offsets is not None and incoming_states is not None:
                 regs_all = (*dict.fromkeys((r[0] for r in decode.REGS.values())), 'X86_XMM0')
@@ -135,11 +137,24 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                     for off in probe_dsts:
                         if off not in narrow_imm and stored.read(off) in (0, TAG_SCALAR):
                             pure_scalar_probe_offsets.add(off)
+            # Cells whose resolved stores are all scalar and hold no narrow
+            # constant: the alternative layout keeps them in private stack
+            # storage. Storage placement does not change B's values; the
+            # checker decides whether it still proves B.
+            if scalar_cell_offsets is not None:
+                for off in stored.by_offset:
+                    exact = 0
+                    for other, tags in stored.by_offset.items():
+                        if type(other) is int and abs(other - off) < 8:
+                            exact |= tags
+                    if type(off) is int and off % 8 == 0 and off not in narrow_offsets and exact in (0, TAG_SCALAR):
+                        scalar_cell_offsets.add(off)
             return extent
         stored = grown
 
 def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_out, return_sites, stack_value_offsets,
-                       return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads):
+                       return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads,
+                       narrow_offsets=None):
     regs = (*dict.fromkeys((r[0] for r in decode.REGS.values())), 'X86_XMM0')
     index = {reg: i for i, reg in enumerate(regs)}
 
@@ -415,6 +430,11 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                     stack_value_offsets.add(location)
                 elif isinstance(location, PointerAlternatives):
                     stack_value_offsets.update(location.offsets)
+                if narrow_offsets is not None:
+                    if type(location) is int:
+                        narrow_offsets.add(location & ~7)
+                    elif isinstance(location, PointerAlternatives):
+                        narrow_offsets.update(o & ~7 for o in location.offsets)
             if stack_value_offsets is not None and width == 64 and not immediate_store:
                 if type(location) is int:
                     stack_value_offsets.add(location)
