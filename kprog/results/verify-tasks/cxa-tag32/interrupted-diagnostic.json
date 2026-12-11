@@ -1,0 +1,30 @@
+{
+  "status": "interrupted",
+  "candidate": "0da57987aac4bf8a99e5d2ec356d6773034cc955",
+  "reason": "Retain unfinished initial diagnostic compilation of uncondensed MIR; proceed with combined early byte and 32-bit tag storage generation.",
+  "stopped": [
+    {
+      "pid": 31700,
+      "script": "early-byte-driver.py"
+    },
+    {
+      "pid": 31957,
+      "script": "generate-if-fit.py"
+    },
+    {
+      "pid": 33047,
+      "script": "tag32-driver.py"
+    },
+    {
+      "pid": 31949,
+      "script": "early-byte-trial.py"
+    },
+    {
+      "pid": 31950,
+      "program": "unfinished initial diagnostic compilation"
+    }
+  ],
+  "time": "2026-12-11T17:29:31.549006+00:00",
+  "checker_verdict": "none",
+  "workers": 1
+}

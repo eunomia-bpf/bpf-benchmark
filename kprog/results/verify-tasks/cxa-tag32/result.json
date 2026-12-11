@@ -1,0 +1,102 @@
+{
+  "recorded_at": "2026-12-11T17:41:04.541047+00:00",
+  "candidate": "d059c53c7d3a30cb59fc9d5c72c8371bea387613",
+  "parent": "0da57987aac4bf8a99e5d2ec356d6773034cc955",
+  "production_lines": {
+    "added": 14,
+    "removed": 11
+  },
+  "test_lines": 70,
+  "freeze_rows": 3,
+  "unit_tests": 67,
+  "tag_invariant": {
+    "register_tags": "0..10",
+    "saved_scalar_tags": [
+      11,
+      12
+    ],
+    "lanes_per_word": 8,
+    "maximum_shift": 28,
+    "word_bits_before": 64,
+    "word_bits_after": 32,
+    "native_frame_bytes": 288,
+    "metadata_bytes_before": 88,
+    "metadata_bytes_after": 44
+  },
+  "mixed_contract": {
+    "source_commit": "d059c53c7d",
+    "cases": [
+      {
+        "capacity": 64,
+        "status": "passed",
+        "mixed_updates": 257
+      },
+      {
+        "capacity": 192,
+        "status": "passed",
+        "mixed_updates": 257
+      },
+      {
+        "capacity": 320,
+        "status": "passed",
+        "mixed_updates": 257
+      },
+      {
+        "capacity": 512,
+        "status": "passed",
+        "mixed_updates": 257
+      }
+    ]
+  },
+  "initial_byte_trial": {
+    "status": "interrupted",
+    "candidate": "0da57987aac4bf8a99e5d2ec356d6773034cc955",
+    "reason": "Retain unfinished initial diagnostic compilation of uncondensed MIR; proceed with combined early byte and 32-bit tag storage generation.",
+    "stopped": [
+      {
+        "pid": 31700,
+        "script": "early-byte-driver.py"
+      },
+      {
+        "pid": 31957,
+        "script": "generate-if-fit.py"
+      },
+      {
+        "pid": 33047,
+        "script": "tag32-driver.py"
+      },
+      {
+        "pid": 31949,
+        "script": "early-byte-trial.py"
+      },
+      {
+        "pid": 31950,
+        "program": "unfinished initial diagnostic compilation"
+      }
+    ],
+    "time": "2026-12-11T17:29:31.549006+00:00",
+    "checker_verdict": "none",
+    "workers": 1
+  },
+  "generation": {
+    "status": "generating",
+    "candidate": "d059c53c7d3a30cb59fc9d5c72c8371bea387613",
+    "parent": "0da57987aac4bf8a99e5d2ec356d6773034cc955",
+    "workers": 1
+  },
+  "verification": {
+    "workers": 1,
+    "kernel_release": "7.0.0-rc2+",
+    "requested_kernel_check": "Linux 6.19.6 unperformed",
+    "status": "queued",
+    "after": "tag32-state.json"
+  },
+  "kernel_release": "7.0.0-rc2+",
+  "requested_kernel_check": "Linux 6.19.6 unperformed",
+  "accepted": 277,
+  "total": 349,
+  "verifiable": 326,
+  "workers": 1,
+  "raw": "/workspaces/kprog-raw/cxa-recover8",
+  "next_step": "Read gen-tag32.log and tag32-verification.json. After both fixed-source generations, measure exact rounded call-chain frames, claim each fitting B once, load serially after the filter guest, retain observations, land any named gain and associate exact twins. Keep generation source fixed."
+}
