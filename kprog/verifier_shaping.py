@@ -4434,6 +4434,15 @@ def x86_copy_offset_induction(text, bodies, *, isa, incoming):
                 continue
             offset = isa.reg_info(zero.operands[0])
             count = isa.reg_info(compare.operands[0])
+            # The count may also be one fixed DWORD stack slot, read by both
+            # compares. The loop writes no register used in its address.
+            count_slot = None
+            if (count is None and compare.operands[0].startswith('DWORD PTR [') and
+                    bound.operands[1] == compare.operands[0]):
+                slot = isa.parse_mem_terms(compare.operands[0])
+                if slot[0] == 'X86_RSP' and slot[1] == 'X86_REG_NONE':
+                    count_slot = slot[3]
+                    count = ('X86_RSP', 32, 0)
             cur = isa.reg_info(reset.operands[0])
             value = isa.reg_info(load.operands[0])
             if (None in (offset, count, cur, value) or
@@ -4452,7 +4461,7 @@ def x86_copy_offset_induction(text, bodies, *, isa, incoming):
                     isa.reg_info(step.operands[0]) != offset or
                     isa.reg_info(ahead.operands[0]) != cur or
                     isa.reg_info(bound.operands[0]) != cur or
-                    isa.reg_info(bound.operands[1]) != count or
+                    (count_slot is None and isa.reg_info(bound.operands[1]) != count) or
                     isa.reg_info(reload_.operands[0]) != cur or
                     isa.reg_info(reload_.operands[1]) != offset or
                     not isa.is_int(compare.operands[1]) or
@@ -4472,7 +4481,8 @@ def x86_copy_offset_induction(text, bodies, *, isa, incoming):
             if (source[1:] != (offset[0], 0, 0) or
                     dest[1:] != (offset[0], 0, 0) or
                     source[0] == 'X86_REG_NONE' or dest[0] == 'X86_REG_NONE' or
-                    source[0] in written or dest[0] in written):
+                    source[0] in written or dest[0] in written or
+                    (count_slot is not None and 'X86_RSP' in (source[0], dest[0]))):
                 continue
             protected = {i.addr for i in window[1:]}
             if any(any(src_a not in (small.addr, back.addr) for src_a in branch_sources.get(addr, ())) for addr in protected):
@@ -4500,10 +4510,32 @@ def x86_copy_offset_induction(text, bodies, *, isa, incoming):
             # Strip internal x86_l_ labels in the duplicated bpf_for fast-path body
             # (verified no external jumps target any label in protected).
             clean_body = re.sub(r'^x86_l_[0-9a-f]+:\n?', '', body_txt, flags=re.M)
-            capture = (f'\n\t;\n\t__u32 {name} = '
-                       f'(__u32)X86_SIM_L_READ_REG({count[0]});')
+            # A stack-slot count is read by the native 32-bit stack load into
+            # the offset register, which the entry XOR then clears. The exit
+            # restores hold only while the slot is unchanged: a map-value
+            # destination cannot alias the stack.
+            exact = ''
+            if count_slot is None:
+                capture = (f'\n\t;\n\t__u32 {name} = '
+                           f'(__u32)X86_SIM_L_READ_REG({count[0]});')
+                count_compare = f'X86_SIM_RUN_OP(X86_OP_CMP_REG, {cur[0]}, {count[0]}, X86_WIDTH_32, 0, 0);'
+            else:
+                capture = (f'\n\t;\n\tX86_SIM_RUN_OP(X86_OP_MOV_LOAD, {offset[0]}, X86_RSP, X86_WIDTH_32, '
+                           f'X86_MEM_AUX(X86_REG_NONE, 0), {count_slot}ULL);'
+                           f'\n\t__u32 {name} = (__u32)X86_SIM_L_READ_REG({offset[0]});')
+                count_compare = (f'X86_SIM_RUN_OP(X86_OP_CMP_REG_MEM, {cur[0]}, X86_RSP, X86_WIDTH_32, '
+                                 f'X86_MEM_AUX_FULL(X86_REG_NONE, 0, X86_WIDTH_32), {count_slot}ULL);')
+                exact = f' && X86_SIM_L_REG_TAG({dest[0]}) == X86_SIM_TAG_MAP_VALUE'
+                # The native JB tests the same slot with nothing stored in
+                # between; take its branch on the captured count as well, so
+                # the checker keeps count >= 8 on the loop path.
+                small_label = f'x86_l_{small.addr:x}:'
+                if text.count(small_label) != 1:
+                    continue
+                text = text.replace(small_label, small_label +
+                                    f'\n\tif ({name} < 8U) goto x86_l_{end.addr:x};', 1)
             text = text.replace(entry_label, entry_label + capture, 1)
-            restore = (f'\n\tif ({name} <= 0xffffffefU) '
+            restore = (f'\n\tif ({name} <= 0xffffffefU{exact}) '
                        f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, '
                        f'{name} & 4294967288U, X86_WIDTH_32, 0);')
             text = text.replace(exit_label, exit_label + restore, 1)
@@ -4517,12 +4549,12 @@ def x86_copy_offset_induction(text, bodies, *, isa, incoming):
                                     f'((__u32)X86_SIM_L_READ_REG({bits}) & 6U);')
                     text = text.replace(entry_label + capture,
                                         entry_label + capture + capture_tail, 1)
-                    restore_word = (f'\n\tif ({name} <= 0xffffffefU) '
+                    restore_word = (f'\n\tif ({name} <= 0xffffffefU{exact}) '
                                     f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, '
                                     f'{tail_name} & 4294967293U, X86_WIDTH_32, 0);')
                     text = text.replace(f'x86_l_{word_address:x}:',
                                         f'x86_l_{word_address:x}:' + restore_word, 1)
-                    restore_tail = (f'\n\tif ({name} <= 0xffffffefU) '
+                    restore_tail = (f'\n\tif ({name} <= 0xffffffefU{exact}) '
                                     f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, '
                                     f'{tail_name}, X86_WIDTH_32, 0);')
                     text = text.replace(f'x86_l_{address:x}:',
@@ -4549,12 +4581,13 @@ def x86_copy_offset_induction(text, bodies, *, isa, incoming):
                     f'\t\t__u32 {dn} = {nr} << 3;\n'
                     f'\t\t__u64 {lo} = (__u64)({nr} - 1U) << 3;\n'
                     f'\t\tvoid *{ds} = X86_SIM_L_REG_VALUE({dest[0]});\n'
+                    + (f'\t\tX86_SIM_L_BARRIER_VAR({ds});\n' if count_slot is not None else '') +
                     f'\t\tbpf_probe_read_kernel({ds}, {dn}, X86_SIM_L_REG_VALUE({source[0]}));\n'
                     f'\t\tX86_SIM_L_WRITE_REG_WIDTH({value[0]}, '
                     f'*(const volatile __u64 *)((const __u8 *){ds} + {lo}), X86_WIDTH_64);\n'
                     f'\t\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, {dn}, X86_WIDTH_32, 0);\n'
                     f'\t\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({cur[0]}, {dn} + 8U, X86_WIDTH_32, 0);\n'
-                    f'\t\tX86_SIM_RUN_OP(X86_OP_CMP_REG, {cur[0]}, {count[0]}, X86_WIDTH_32, 0, 0);\n'
+                    f'\t\t{count_compare}\n'
                     f'\t\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({cur[0]}, {dn}, X86_WIDTH_32, 0);\n'
                     f'\t\tgoto x86_l_{end.addr:x};\n'
                     '\t}\n'
