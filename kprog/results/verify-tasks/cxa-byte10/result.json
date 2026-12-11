@@ -1,0 +1,23 @@
+{
+  "status": "queued",
+  "baseline": "2b8a5c4dc4",
+  "production_change": "Apply the existing complete-value byte-lifetime proof immediately after scalar-payload separation, before u32 narrowing and rematerialization.",
+  "named_requests": [
+    "post-7Jk1zZ",
+    "post-JJoagQ"
+  ],
+  "workers": 1,
+  "sequence": [
+    "Complete fixed-source generation",
+    "Capture final MIR and measure frame/live-byte pressure",
+    "Apply early byte proof and run all verification unit tests",
+    "Commit candidate in cxa-u32copy8",
+    "Measure the retained pre-allocation MIR",
+    "Generate both named requests when the measured frame fits 512 bytes"
+  ],
+  "state": "/workspaces/kprog-raw/cxa-recover8/early-byte-state.json",
+  "generation": "/workspaces/kprog-raw/cxa-recover8/early-byte-generation.json",
+  "accepted": 277,
+  "total": 349,
+  "verifiable": 326
+}

@@ -76,5 +76,12 @@
   "next_step": "Read measurement-state.json and measured-pressure.json after serial generation and frame measurement. Reduce the observed live storage or packing extent. Keep both frame requests unloaded until their combined frames fit.",
   "raw": "/workspaces/kprog-raw/cxa-recover8",
   "kernel_release": "7.0.0-rc2+",
-  "requested_kernel_check": "Linux 6.19.6 unperformed"
+  "requested_kernel_check": "Linux 6.19.6 unperformed",
+  "stage_label_correction": {
+    "field": "cross_block_payload_analysis.input_stage",
+    "previous_label": "intermediate scalar-payload MIR",
+    "correct_stage": "initial packed MIR before scalar-payload separation",
+    "evidence": "/workspaces/kprog-raw/cxa-recover8/prepack-pressure.json",
+    "note": "The 680-byte packed object and 784 declared bytes identify the initial packing stage. The later separated stage was analyzed separately; no production width change follows from these exploratory results."
+  }
 }
