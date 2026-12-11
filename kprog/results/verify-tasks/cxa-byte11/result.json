@@ -1,0 +1,116 @@
+{
+  "recorded_at": "2026-12-11T17:27:20.728648+00:00",
+  "master": "d8681b0817bda76913e755e3b3552b9a30833be0",
+  "candidate": "0da57987aac4bf8a99e5d2ec356d6773034cc955",
+  "production_lines": 3,
+  "unit_tests": 63,
+  "frame_measurement": {
+    "status": "completed",
+    "records": [
+      {
+        "request": "arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ",
+        "status": "generated",
+        "maximum_direct_frame_access": 579,
+        "source_commit": "2b8a5c4dc4"
+      },
+      {
+        "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+        "status": "generated",
+        "maximum_direct_frame_access": 579,
+        "source_commit": "2b8a5c4dc4"
+      }
+    ],
+    "stack_sizes": [
+      584
+    ],
+    "pressure_exit": 0,
+    "source_commit": "2b8a5c4dc4",
+    "workers": 1
+  },
+  "final_live_storage": {
+    "input": "/var/tmp/kprog-tmp/cxa-u32copy8/cache/arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ/trusted_arm64.bpf.ordered.mir",
+    "declared_bytes": 579,
+    "cfg_live_byte_peak": 579,
+    "point": [
+      11583,
+      7,
+      2382
+    ],
+    "fixed_objects": [
+      18,
+      19
+    ],
+    "live_objects": [
+      {
+        "slot": 2382,
+        "size": 472,
+        "live_bytes": 472
+      },
+      {
+        "slot": 17,
+        "size": 8,
+        "live_bytes": 8
+      },
+      {
+        "slot": 18,
+        "size": 88,
+        "live_bytes": 88
+      },
+      {
+        "slot": 19,
+        "size": 8,
+        "live_bytes": 8
+      },
+      {
+        "slot": 1981,
+        "size": 3,
+        "live_bytes": 3
+      }
+    ]
+  },
+  "byte_trial": {
+    "status": "measuring",
+    "candidate": "0da57987aac4bf8a99e5d2ec356d6773034cc955",
+    "workers": 1
+  },
+  "metadata_trial": {
+    "status": "queued",
+    "after": "early-byte-state.json",
+    "workers": 1
+  },
+  "metadata_contract": {
+    "baseline_exit": 0,
+    "capacity": 320,
+    "word_bytes": 8,
+    "tag_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "coverage": [
+      "fixed and dynamic indexing",
+      "all sibling lanes",
+      "scalar-tag invalidation",
+      "surrounding guard bytes"
+    ]
+  },
+  "accepted": 277,
+  "total": 349,
+  "verifiable": 326,
+  "workers": 1,
+  "raw": "/workspaces/kprog-raw/cxa-recover8",
+  "next_step": "Read early-byte-state.json and tag32-state.json. A fitting byte frame starts serial generation. Otherwise the tag-word representation is changed to 32-bit storage, checked over four capacities, committed and generated serially. No frame-family load is started by these continuations."
+}
