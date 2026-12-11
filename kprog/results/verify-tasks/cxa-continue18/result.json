@@ -1,0 +1,52 @@
+{
+  "time": "2026-12-11T20:34:28.781661+00:00",
+  "master": "6d280b6aa3f99fcc7cb093304a9ad635b77e3322",
+  "accepted": 277,
+  "requests": 349,
+  "verifiable": 326,
+  "new_acceptances": 0,
+  "workers": 1,
+  "filter": {
+    "candidate": "e4c7e798775616d9c0f7219ffb7ef91da899ecec",
+    "state": {
+      "workers": 1,
+      "kernel_release": "7.0.0-rc2+",
+      "requested_kernel_check": "Linux 6.19.6 unperformed",
+      "status": "loading",
+      "candidate": "e4c7e798775616d9c0f7219ffb7ef91da899ecec",
+      "verify_source_commit": "3e1f6d49e3c0ce53ab85f9cab28d5fb61228bd59",
+      "frames": [
+        {
+          "request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+          "status": "measured",
+          "stack_sizes": [
+            328
+          ],
+          "combined_call_chain_bytes": 352,
+          "source_commit": "e4c7e798775616d9c0f7219ffb7ef91da899ecec"
+        }
+      ],
+      "requests": [
+        "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2"
+      ]
+    },
+    "driver_pid": 53658,
+    "guest_pid": 53874,
+    "state_file": "/workspaces/kprog-raw/cxa-loop14/stride/verification.json",
+    "worktree_deadline": "2026-12-11T21:00:07Z"
+  },
+  "frame": {
+    "candidate": "46c3df1fa1",
+    "state": "MIR iteration running",
+    "driver_pid": 64888,
+    "early_lifetime_reconstructions": 28,
+    "early_address_reconstructions": 49,
+    "result_file": "/workspaces/kprog-raw/cxa-frame17/byte-root-frame.json",
+    "log": "/workspaces/kprog-raw/cxa-frame17/trial.log",
+    "worktree_deadline": "2026-12-11T23:13:05Z",
+    "input_layout": "32-bit tag words with four-byte physical stride; isolated eight-byte stride needs fresh generation"
+  },
+  "kernel_release": "7.0.0-rc2+",
+  "requested_linux_6_19_6": "unperformed",
+  "scratch": "Only cxa-loop14 and cxa-frame17 remain; both are in use. Completed earlier scratch was removed."
+}
