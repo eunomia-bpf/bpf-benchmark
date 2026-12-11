@@ -108,9 +108,9 @@ cleanup=dict(time=datetime.datetime.now(datetime.timezone.utc).isoformat(),remov
 shutil.rmtree(cleanup_root);(raw/'tag32-cleanup.json').write_text(json.dumps(cleanup,indent=2))
 cleanup_doc=repo/'kprog/docs/cleanup-log.md';doc_changed=False
 if subprocess.run(['git','-C',str(repo),'diff','--quiet','--','kprog/docs/cleanup-log.md']).returncode==0:
- with cleanup_doc.open('a')as stream:stream.write('\n'+cleanup['time']+' — cxa-cpp26: removed '+str(cleanup['bytes'])+' bytes of completed frame, test and generation intermediates from /var/tmp/kprog-tmp/cxa-send31 after acceptance and landing. Exact paths are retained in kprog/results/verify-tasks/cxa-send31-land/cleanup.json; raw captures, B and checker logs remain.\n')
+ with cleanup_doc.open('a')as stream:stream.write('\n'+cleanup['time']+' — cxa-send31: removed '+str(cleanup['bytes'])+' bytes of completed frame, test and generation intermediates from /var/tmp/kprog-tmp/cxa-send31 after acceptance and landing. Exact paths are retained in kprog/results/verify-tasks/cxa-send31-land/cleanup.json; raw captures, B and checker logs remain.\n')
  doc_changed=True
 record(status='landed',candidate=candidate,landed=landed,frames=measurements,observations=retained,twins=twins,cleanup_bytes=cleanup['bytes'])
-receipt=repo/'kprog/results/verify-tasks/cxa-cpp26-land';receipt.mkdir(parents=True,exist_ok=True);(receipt/'result.json').write_bytes(state.read_bytes());(receipt/'cleanup.json').write_bytes((raw/'tag32-cleanup.json').read_bytes())
+receipt=repo/'kprog/results/verify-tasks/cxa-send31-land';receipt.mkdir(parents=True,exist_ok=True);(receipt/'result.json').write_bytes(state.read_bytes());(receipt/'cleanup.json').write_bytes((raw/'tag32-cleanup.json').read_bytes())
 message=raw/'tag32-land-message.txt';message.write_text('Record AArch64 compact-frame acceptance and exact twin associations\n\nRetain per-program frames and first checker observations, landed source and exact native-byte/context twin associations.\n')
 with(raw/'tag32-land-receipt.log').open('x')as log:subprocess.run(['/workspaces/.agent-state/kprog-lanes/coordinator/csub/commit.sh','cxa-send31-land',str(message),str(receipt/'result.json'),str(receipt/'cleanup.json'),*([str(cleanup_doc)]if doc_changed else[])],stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,check=True)

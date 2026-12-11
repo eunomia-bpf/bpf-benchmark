@@ -1,0 +1,117 @@
+{
+  "time": "2026-12-11T23:50:53.723681+00:00",
+  "master": "c80e565addaf3554c51f6965bfba4566d9c507a9",
+  "retained_accepted": 277,
+  "total": 349,
+  "verifiable": 326,
+  "new_acceptances": 0,
+  "workers": 1,
+  "candidate": {
+    "candidate": "0135cb3576112cb4fb5303d078323aff5975ca8d",
+    "source_worktree": "/var/tmp/kprog-worktrees/kprog-cxa-cpp26",
+    "source_deadline": "2026-12-12T01:23:00Z",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-fSeJSO",
+    "twin_multiplier": 2,
+    "workers": 1,
+    "created": "2026-12-11T23:49:37.220159+00:00"
+  },
+  "controller": {
+    "pid": 141727,
+    "started": "2026-12-11T23:49:37.257787+00:00",
+    "workers": 1
+  },
+  "status": "queued",
+  "upstream": {
+    "cxa-copy23": {
+      "workers": 1,
+      "kernel_release": "7.0.0-rc2+",
+      "requested_kernel_check": "Linux 6.19.6 unperformed",
+      "status": "loading",
+      "candidate": "eabbbd789d7761fbc3cc506521090acfee886f02",
+      "verify_source_commit": "0c9c06704b0b90489197d9f4f514b12cae5bbe57",
+      "frames": [
+        {
+          "request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+          "status": "measured",
+          "stack_sizes": [
+            328
+          ],
+          "combined_call_chain_bytes": 352,
+          "source_commit": "eabbbd789d7761fbc3cc506521090acfee886f02"
+        },
+        {
+          "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+          "status": "generation-error"
+        }
+      ],
+      "requests": [
+        "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2"
+      ]
+    },
+    "cxa-tagpack24": {
+      "workers": 1,
+      "kernel_release": "7.0.0-rc2+",
+      "requested_kernel_check": "Linux 6.19.6 unperformed",
+      "status": "measured",
+      "candidate": "2568f124256110faf1b05521d313dea2f20952aa",
+      "frames": [
+        {
+          "request": "arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ",
+          "status": "measured",
+          "stack_sizes": [
+            464
+          ],
+          "combined_call_chain_bytes": 480,
+          "source_commit": "2568f124256110faf1b05521d313dea2f20952aa"
+        },
+        {
+          "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+          "status": "measured",
+          "stack_sizes": [
+            464
+          ],
+          "combined_call_chain_bytes": 480,
+          "source_commit": "2568f124256110faf1b05521d313dea2f20952aa"
+        }
+      ]
+    },
+    "cxa-cpp26/packed": {
+      "candidate": "0135cb3576112cb4fb5303d078323aff5975ca8d",
+      "workers": 1,
+      "time": "2026-12-11T23:04:31.395188+00:00",
+      "status": "generating",
+      "requests": [
+        "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR"
+      ]
+    },
+    "cxa-send31": {
+      "candidate": "0135cb3576112cb4fb5303d078323aff5975ca8d",
+      "workers": 1,
+      "time": "2026-12-11T23:37:24.556214+00:00",
+      "status": "queued",
+      "after": [
+        "/workspaces/kprog-raw/cxa-cpp26/packed/tag32-frames.json"
+      ]
+    },
+    "cxa-retevent32": {
+      "candidate": "0135cb3576112cb4fb5303d078323aff5975ca8d",
+      "workers": 1,
+      "time": "2026-12-11T23:49:37.261202+00:00",
+      "status": "queued",
+      "after": [
+        "/workspaces/kprog-raw/cxa-cpp26/packed/tag32-frames.json",
+        "/workspaces/kprog-raw/cxa-send31/tag32-frames.json"
+      ]
+    }
+  },
+  "checks": [
+    "AST parse of all continuation scripts",
+    "Distinct landing receipt directories for execve_send and generic_retkprobe_event",
+    "Generation follows prior frame measurements; guest follows prior controllers",
+    "Retained-bytecode and canonical load-context comparison precede shared first-load claim"
+  ],
+  "source_tests": "53 retained passing tests for candidate 0135cb3576",
+  "scratch_removed_bytes": 40208220,
+  "kernel_release": "7.0.0-rc2+",
+  "requested_linux_6_19_6": "unperformed"
+}
