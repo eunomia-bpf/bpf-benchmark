@@ -1,0 +1,243 @@
+diff --git a/kprog/arm64/micro-prog/arm64_tag_layout.py b/kprog/arm64/micro-prog/arm64_tag_layout.py
+index b2c6a1dce5..879480d919 100644
+--- a/kprog/arm64/micro-prog/arm64_tag_layout.py
++++ b/kprog/arm64/micro-prog/arm64_tag_layout.py
+@@ -1,7 +1,7 @@
+ """Place only tag groups observed by the native stack-read analysis."""
+ 
+ 
+-def live_tag_word_definitions(capacity, bias, reads):
++def live_tag_word_definitions(capacity, bias, reads, *, packed=False):
+     if None in reads:
+         return []
+     slots = (capacity + 7) // 8
+@@ -25,6 +25,11 @@ def live_tag_word_definitions(capacity, bias, reads):
+ 
+     indexes = {(offset + bias) // 8 for offset in reads
+                if 0 <= offset + bias < capacity and (offset + bias) % 8 == 0}
++    if packed:
++        bindings = ' '.join(f'M({index}U, {rank // 16}U, {4 * (rank % 16)}U)'
++                            for rank, index in enumerate(sorted(indexes)))
++        return [f'#define ARM64_SIM_TAG_PACKED_WORDS {max(1, (len(indexes) + 15) // 16)}U',
++                f'#define ARM64_SIM_TAG_PACKED_BINDINGS(M) {bindings}']
+     groups = sorted({group(index) for index in indexes})
+     present = ' || '.join(f'(__a64_tag_live_word == {word}ULL)' for word in groups) or '0'
+     rank = ' + '.join(f'(__a64_tag_rank_word > {word}ULL)' for word in groups) or '0ULL'
+diff --git a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+index c470791806..b619e5f5dc 100644
+--- a/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
++++ b/kprog/arm64/micro-prog/generate_micro_sim_proofs.py
+@@ -700,7 +700,7 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
+     if uses_stack:
+         stack_bias = ((-min(0, stack_min) + 7) // 8) * 8
+         stack_bytes = max(8, ((stack_bias + max(0, stack_max) + 7) // 8) * 8)
+-        lines.extend(live_tag_word_definitions(stack_bytes, stack_bias, stack_reads))
++        lines.extend(live_tag_word_definitions(stack_bytes, stack_bias, stack_reads, packed=True))
+         read_offsets = {i * 8 - stack_bias for i in range((stack_bytes + 7) // 8)
+                         if None in stack_reads or i * 8 - stack_bias in stack_reads}
+         stack_live_after = {}
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index 5cd5c91391..4cb90641be 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -469,3 +469,8 @@ kprog/arm64/micro-prog/arm64_tag_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-
+ kprog/arm64/micro-prog/generate_micro_sim_proofs.py	2026-12-12	/workspaces/kprog-raw/cxa-frame17/tag-liveness-study.json: both native frames have 17 read words of 36, no unknown reads; omit unobserved tag groups	verify-arm64
+ kprog/verify/arm64_tag_word_contract.c	2026-12-12	/workspaces/kprog-raw/cxa-frame17/tag-liveness-study.json: both native frames have 17 read words of 36, no unknown reads; omit unobserved tag groups	verify-arm64
+ kprog/verify/test_arm64_tag_liveness.py	2026-12-12	/workspaces/kprog-raw/cxa-frame17/tag-liveness-study.json: both native frames have 17 read words of 36, no unknown reads; omit unobserved tag groups	verify-arm64
++kprog/arm64/micro-prog/arm64_tag_layout.py	2026-12-12	/workspaces/kprog-raw/cxa-frame17/tag-liveness-study.json: 17 observed native tags fit two complete u64 words; preserve native values and full-slot scalar tracking	verify-arm64
++kprog/arm64/micro-prog/generate_micro_sim_proofs.py	2026-12-12	/workspaces/kprog-raw/cxa-frame17/tag-liveness-study.json: 17 observed native tags fit two complete u64 words; preserve native values and full-slot scalar tracking	verify-arm64
++kprog/verifier_range_shaping.h	2026-12-12	/workspaces/kprog-raw/cxa-frame17/tag-liveness-study.json: 17 observed native tags fit two complete u64 words; preserve native values and full-slot scalar tracking	verify-arm64
++kprog/verify/arm64_tag_word_contract.c	2026-12-12	/workspaces/kprog-raw/cxa-frame17/tag-liveness-study.json: 17 observed native tags fit two complete u64 words; preserve native values and full-slot scalar tracking	verify-arm64
++kprog/verify/test_arm64_packed_tags.py	2026-12-12	/workspaces/kprog-raw/cxa-frame17/tag-liveness-study.json: 17 observed native tags fit two complete u64 words; preserve native values and full-slot scalar tracking	verify-arm64
+diff --git a/kprog/verifier_range_shaping.h b/kprog/verifier_range_shaping.h
+index 47494387b5..2966fe8074 100644
+--- a/kprog/verifier_range_shaping.h
++++ b/kprog/verifier_range_shaping.h
+@@ -199,9 +199,15 @@ typedef __u64 x86_sim_saved_tag_word;
+ #define KPROG_ARM64_RANGE_SHAPING_H
+ 
+ #if defined(__bpf__) || defined(__BPF__)
++/* Complete packed words keep every sibling tag in one tracked scalar store. */
++#ifdef ARM64_SIM_TAG_PACKED_BINDINGS
++typedef __u64 kprog_arm64_tag_word __attribute__((may_alias));
++#define KPROG_ARM64_TAG_WORD_BYTES 8U
++#else
+ /* Eight four-bit tags occupy the low 32 bits; each update preserves sibling tags. */
+ typedef __u32 kprog_arm64_tag_word __attribute__((may_alias));
+ #define KPROG_ARM64_TAG_WORD_BYTES 4U
++#endif
+ /* Keep the saved return and word-9 tags independent; group the other tags in eight-slot words.
+  * The map-value spill in word 9 updates independently of copy-buffer tags.
+  * The saved frame-address and context tags in slots 4 and 5 each have their own word.
+@@ -290,6 +296,42 @@ typedef __u32 kprog_arm64_tag_word __attribute__((may_alias));
+          } \
+          } \
+     } while (0)
++#ifdef ARM64_SIM_TAG_PACKED_BINDINGS
++#undef ARM64_SIM_TAG_STORAGE_BYTES
++#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) (ARM64_SIM_TAG_PACKED_WORDS*8U)
++#define KPROG_ARM64_PACKED_TAG_READ_AT(N, W, S) \
++    if (index == (N)) return (__u8)((*(kprog_arm64_tag_word *)(void *)&tags[(W)*8U] >> (S)) & 15ULL);
++static inline __attribute__((always_inline)) __u8
++kprog_arm64_packed_tag_read(__u8 *tags, __u64 index)
++{
++    ARM64_SIM_TAG_PACKED_BINDINGS(KPROG_ARM64_PACKED_TAG_READ_AT)
++    return 0;
++}
++#define KPROG_ARM64_PACKED_TAG_WRITE_AT(N, W, S) \
++    if (index == (N)) { \
++        volatile kprog_arm64_tag_word *word=(kprog_arm64_tag_word *)(void *)&tags[(W)*8U]; \
++        *word=(*word & ~(15ULL << (S))) | ((__u64)(tag & 15U) << (S)); \
++        return; \
++    }
++static inline __attribute__((always_inline)) void
++kprog_arm64_packed_tag_write(__u8 *tags, __u64 index, __u8 tag)
++{
++    ARM64_SIM_TAG_PACKED_BINDINGS(KPROG_ARM64_PACKED_TAG_WRITE_AT)
++}
++#define KPROG_ARM64_PACKED_TAG_WORD_AT(N, W, S) if (__pt_i == (N)) __pt_w=(W);
++#undef ARM64_SIM_L_TAG_WORD_PTR
++#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) \
++    ({ __u64 __pt_i=(INDEX), __pt_w=0; \
++       ARM64_SIM_TAG_PACKED_BINDINGS(KPROG_ARM64_PACKED_TAG_WORD_AT) \
++       (kprog_arm64_tag_word *)(void *)&__a64_stack_tag[__pt_w*8U]; })
++#undef ARM64_SIM_L_TAG_GET_INTO
++#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) \
++    do { (OUTPUT)=kprog_arm64_packed_tag_read(__a64_stack_tag, (INDEX)); } while (0)
++#undef ARM64_SIM_L_TAG_SET
++#define ARM64_SIM_L_TAG_SET(INDEX, TAG) \
++    do { __u64 __pt_index=(INDEX); __u8 __pt_tag=(TAG); \
++         kprog_arm64_packed_tag_write(__a64_stack_tag, __pt_index, __pt_tag); } while (0)
++#endif
+ /* Architectural bytes live in a private verification map. Typed pointer
+  * representatives remain local so the stock verifier retains their types.
+  * Code addresses (saved link registers) keep a local representative too, so
+@@ -416,6 +458,22 @@ static volatile union {
+              __a64_sc_z = (__a64_sc_z >> 3) * 15ULL; \
+              *__a64_sc_p = __a64_sc_v & ~__a64_sc_z; \
+          } } while (0)
++#ifdef ARM64_SIM_TAG_PACKED_BINDINGS
++/* Fixed masks retain the known bits of unrelated native tags. */
++#define KPROG_ARM64_PACKED_TAG_INVALIDATE_AT(N, W, S) \
++    do { volatile kprog_arm64_tag_word *word=(kprog_arm64_tag_word *)(void *)&tags[(W)*8U]; \
++         __u64 value=*word; __u8 tag=(__u8)((value >> (S)) & 15ULL); \
++         if (tag == ARM64_SIM_STACK_SAVED_SCALAR || tag == ARM64_SIM_STACK_SAVED_SCALAR32) \
++             *word=value & ~(15ULL << (S)); } while (0);
++static inline __attribute__((always_inline)) void
++kprog_arm64_packed_tag_invalidate(__u8 *tags)
++{
++    ARM64_SIM_TAG_PACKED_BINDINGS(KPROG_ARM64_PACKED_TAG_INVALIDATE_AT)
++}
++#undef ARM64_SIM_L_SCALAR_STACK_INVALIDATE
++#define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() \
++    kprog_arm64_packed_tag_invalidate(__a64_stack_tag)
++#endif
+ #else
+ #define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() ((void)0)
+ #endif
+diff --git a/kprog/verify/arm64_tag_word_contract.c b/kprog/verify/arm64_tag_word_contract.c
+index f058262894..8cf28820e6 100644
+--- a/kprog/verify/arm64_tag_word_contract.c
++++ b/kprog/verify/arm64_tag_word_contract.c
+@@ -19,6 +19,9 @@ typedef __u64 arm64_sim_tag_word __attribute__((may_alias));
+ struct guarded_tags { uint64_t before; __u8 tags[ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY)]; uint64_t after; };
+ static struct guarded_tags storage;
+ #define __a64_stack_tag storage.tags
++#ifndef EXPECTED_TAG_INDEX_PRESENT
++#define EXPECTED_TAG_INDEX_PRESENT(INDEX) ARM64_SIM_TAG_LIVE_WORD_PRESENT(ARM64_SIM_L_TAG_LOGICAL_WORD(INDEX))
++#endif
+ static __u8 expected[KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)];
+ static void check(void) {
+  assert(storage.before==0x123456789abcdef0ULL);
+@@ -48,8 +51,8 @@ int main(void) {
+  for(unsigned tag=0;tag<16;++tag) {
+   for(unsigned i=0;i<KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY);++i) {
+    volatile unsigned index=i;
+-   ARM64_SIM_L_TAG_SET(index,tag);expected[i]=ARM64_SIM_TAG_LIVE_WORD_PRESENT(ARM64_SIM_L_TAG_LOGICAL_WORD(i)) ? tag : 0;check();
+-   set_constant(i,15-tag);expected[i]=ARM64_SIM_TAG_LIVE_WORD_PRESENT(ARM64_SIM_L_TAG_LOGICAL_WORD(i)) ? 15-tag : 0;check();
++   ARM64_SIM_L_TAG_SET(index,tag);expected[i]=EXPECTED_TAG_INDEX_PRESENT(i) ? tag : 0;check();
++   set_constant(i,15-tag);expected[i]=EXPECTED_TAG_INDEX_PRESENT(i) ? 15-tag : 0;check();
+   }
+   ARM64_SIM_L_SCALAR_STACK_INVALIDATE();
+   for(unsigned i=0;i<KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY);++i)
+diff --git a/kprog/verify/test_arm64_packed_tags.py b/kprog/verify/test_arm64_packed_tags.py
+new file mode 100644
+index 0000000000..e06b1856fb
+--- /dev/null
++++ b/kprog/verify/test_arm64_packed_tags.py
+@@ -0,0 +1,75 @@
++"""Detect lost high-half tags, word-boundary aliasing and invalidation errors."""
++import pathlib
++import re
++import subprocess
++import sys
++import pytest
++ROOT = pathlib.Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'arm64/micro-prog'))
++from arm64_tag_layout import live_tag_word_definitions
++
++
++@pytest.mark.parametrize('capacity,indexes,expected_bytes', [
++    (64, set(range(8)), 8),
++    (288, {2, 4, 5, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 26}, 16),
++    (288, {4, 5, 9, 22, 24}, 8),
++    (288, set(), 8),
++    (512, set(range(16)), 8),
++    (512, set(range(17)), 16),
++    (512, set(range(64)), 32),
++])
++def test_packed_tags_keep_every_live_nibble_and_full_word_invalidation(
++        tmp_path, capacity, indexes, expected_bytes):
++    definitions = live_tag_word_definitions(
++        capacity, capacity, {index * 8 - capacity for index in indexes}, packed=True)
++    expected = ' || '.join(f'((INDEX) == {i}U)' for i in sorted(indexes)) or '0'
++    header = tmp_path / 'packed.h'
++    header.write_text('\n'.join(definitions) + '\n#define EXPECTED_TAG_INDEX_PRESENT(INDEX) (' + expected + ')\n')
++    binary = tmp_path / 'tag-contract'
++    subprocess.run(['cc', '-O2', f'-DCAPACITY={capacity}',
++                    '-DEXPECTED_WORD_BYTES=8', f'-DEXPECTED_TAG_STORAGE_BYTES={expected_bytes}',
++                    '-include', str(header), '-I', str(ROOT),
++                    str(ROOT / 'verify/arm64_tag_word_contract.c'), '-o', str(binary)],
++                   check=True, capture_output=True)
++    subprocess.run([str(binary)], check=True, capture_output=True)
++
++
++def test_packed_tags_keep_complete_layout_for_unknown_reads():
++    assert live_tag_word_definitions(288, 288, {None, -256}, packed=True) == []
++
++
++def test_bpf_packed_updates_use_full_scalar_stores_and_inline_accessors(tmp_path):
++    indexes = {2, 4, 5, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 26}
++    definitions = live_tag_word_definitions(
++        288, 288, {index * 8 - 288 for index in indexes}, packed=True)
++    source = tmp_path / 'tag-storage.c'
++    source.write_text('\n'.join(definitions) + r'''
++typedef unsigned char __u8;
++typedef unsigned int __u32;
++typedef unsigned long long __u64;
++typedef long long __s64;
++typedef __u64 arm64_sim_tag_word __attribute__((may_alias));
++#define ARM64_SIM_LOCAL_BPF_H
++#define ARM64_SIM_ENABLE_STACK
++#define __bpf__
++#define ARM64_SIM_STACK_BYTES 288U
++#define KPROG_ARM64_STACK_WORDS(N) (((N)+7U)/8U)
++#define KPROG_ARM64_STACK_TAG_SLOTS(N) KPROG_ARM64_STACK_WORDS(N)
++#define SEC(X)
++#include "verifier_range_shaping.h"
++int tag_storage(__u64 index, __u8 tag) {
++ __u8 __a64_stack_tag[ARM64_SIM_TAG_STORAGE_BYTES(288U)] __attribute__((aligned(8)))={0};
++ ARM64_SIM_L_TAG_SET(4U,2U);
++ ARM64_SIM_L_TAG_SET(index,tag);
++ ARM64_SIM_L_SCALAR_STACK_INVALIDATE();
++ __u8 result; ARM64_SIM_L_TAG_GET_INTO(result,4U); return result;
++}
++''')
++    output = tmp_path / 'tag-storage.ll'
++    subprocess.run(['clang-18', '-O2', '-target', 'bpf', '-S', '-emit-llvm',
++                    '-I', str(ROOT), str(source), '-o', str(output)],
++                   check=True, capture_output=True)
++    text = output.read_text()
++    assert re.search(r'\bstore volatile i64\b', text)
++    assert not re.search(r'\bstore volatile i(?:8|16|32)\b', text)
++    assert len(re.findall(r'^define ', text, re.M)) == 1
