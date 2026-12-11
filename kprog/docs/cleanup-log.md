@@ -797,3 +797,5 @@ Removed /var/tmp/kprog-tmp/xframe69/reused.mir (199127732 bytes) and layout.mir 
 2026-12-07 xtetlimit193: saved/dropped the completed xtetlimit192 worktree through wt.sh at 16:35:34Z; removed /var/tmp/kprog-tmp/xtetlimit192 compiler intermediates after representative comparison and publication-loss diagnosis. Retained B objects, indexed refusals, logs, instruction evidence and candidate patches under /workspaces/kprog-raw/.
 
 2026-12-07 xsweeprest5: extracted source-mapped inventories, saved and removed task worktree xsweeprest4, then removed compiler intermediates and diagnostic build products under /var/tmp/kprog-tmp/xsweeprest4 and /var/tmp/kprog-tmp/xsweeprest5. Raw logs, predecessor B, comparisons and instruction evidence remain under /workspaces/kprog-raw/xsweeprest4 and xsweeprest5; receipts are in kprog/results/verify-tasks/xsweeprest5.
+
+- 2026-12-11T13:15Z cxa-counted2: removed completed compiler and test dependency scratch `/var/tmp/kprog-tmp/cxa-counted2`; saved and removed task worktrees cxa-counted1 and cxa-counted2 through wt.sh. Raw logs, B, source commits and patch series remain under `/workspaces/kprog-raw/`.
