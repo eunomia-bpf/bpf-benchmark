@@ -1,0 +1,67 @@
+{
+  "time": "2026-12-11T15:45:52.826089+00:00",
+  "accepted": 277,
+  "total": 349,
+  "verifiable": 326,
+  "counted_source": "f79ed8cff9",
+  "frame_source": "c034e206f1",
+  "counted_unit_tests": 37,
+  "frame_unit_tests": 51,
+  "production_landed": false,
+  "workers": 1,
+  "active": [
+    {
+      "pid": 22813,
+      "command": "python3 /workspaces/kprog-raw/cxa-counted4/resume-family.py"
+    },
+    {
+      "pid": 35048,
+      "command": "python3 /workspaces/kprog-raw/cxa-counted4/two-latch3-driver.py"
+    },
+    {
+      "pid": 36211,
+      "command": "python3 /workspaces/kprog-raw/cxa-spill5/byte-web-resume.py"
+    },
+    {
+      "pid": 36498,
+      "command": "python3 /workspaces/kprog-raw/cxa-spill5/byte-web-family-driver.py"
+    },
+    {
+      "pid": 37173,
+      "command": "python3 /workspaces/kprog-raw/cxa-counted4/ttl-cleanup.py"
+    }
+  ],
+  "observations": [
+    {
+      "path": "/workspaces/kprog-raw/cxa-counted4/two-latch3-state.json",
+      "state": {
+        "workers": 1,
+        "source_commit": "f79ed8cff9",
+        "status": "queued-load",
+        "after_family_pid": 22813
+      }
+    },
+    {
+      "path": "/workspaces/kprog-raw/cxa-counted4/family-state.json",
+      "state": {
+        "status": "running",
+        "requests": [
+          "arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU",
+          "arm64_qemu_corpus_19700101_000003_665543-post-fayuJ6"
+        ],
+        "workers": 1
+      }
+    },
+    {
+      "path": "/workspaces/kprog-raw/cxa-spill5/byte-web-family-state.json",
+      "state": {
+        "workers": 1,
+        "status": "queued",
+        "after_mir_pid": 36211
+      }
+    }
+  ],
+  "kernel_release": "7.0.0-rc2+",
+  "requested_kernel_release": "6.19.6",
+  "requested_kernel_check": "unperformed"
+}

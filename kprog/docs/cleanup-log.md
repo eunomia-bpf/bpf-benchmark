@@ -803,3 +803,5 @@ Removed /var/tmp/kprog-tmp/xframe69/reused.mir (199127732 bytes) and layout.mir 
 - 2026-12-11T14:35:06.686413+00:00 cxa-counted4: pruned two absent worktree registrations. Removed the interrupted ordered MIR, completed profiling dependency directory and diagnostic bytecode caches named in `/workspaces/kprog-raw/cxa-counted4/cleanup.json`. The before MIR and current frame iteration remain under `/var/tmp/kprog-tmp/cxa-spill5`; raw logs, observations, source commits and patch series remain on persistent storage.
 
 2026-12-11T15:16Z — cxa-continue6: removed 676,187,998 bytes of completed MIR products and temporary test dependencies from /var/tmp/kprog-tmp/cxa-spill5; exact paths and sizes in kprog/results/verify-tasks/cxa-continue6/cleanup.json. Retained cached before MIR, active iterations and all raw observations.
+
+2026-12-11T15:46Z — cxa-continue7: removed 258,246,659 bytes of completed or interrupted MIR products and temporary diagnostic dependencies from /var/tmp/kprog-tmp/cxa-spill5; exact paths in kprog/results/verify-tasks/cxa-continue7/cleanup.json. Cached before MIR, staged inputs, active products and all raw observations remain.
