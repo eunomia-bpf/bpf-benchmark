@@ -1,0 +1,17 @@
+diff --git a/kprog/arm64/micro-prog/arm64_tag_layout.py b/kprog/arm64/micro-prog/arm64_tag_layout.py
+index b13b9b563d..b2c6a1dce5 100644
+--- a/kprog/arm64/micro-prog/arm64_tag_layout.py
++++ b/kprog/arm64/micro-prog/arm64_tag_layout.py
+@@ -26,8 +26,8 @@ def live_tag_word_definitions(capacity, bias, reads):
+     indexes = {(offset + bias) // 8 for offset in reads
+                if 0 <= offset + bias < capacity and (offset + bias) % 8 == 0}
+     groups = sorted({group(index) for index in indexes})
+-    present = ' || '.join(f'((WORD) == {word}ULL)' for word in groups) or '0'
+-    rank = ' + '.join(f'((WORD) > {word}ULL)' for word in groups) or '0ULL'
++    present = ' || '.join(f'(__a64_tag_live_word == {word}ULL)' for word in groups) or '0'
++    rank = ' + '.join(f'(__a64_tag_rank_word > {word}ULL)' for word in groups) or '0ULL'
+     return [f'#define ARM64_SIM_TAG_LIVE_WORD_COUNT(CAPACITY) {max(1, len(groups))}U',
+-            f'#define ARM64_SIM_TAG_LIVE_WORD_PRESENT(WORD) ({present})',
+-            f'#define ARM64_SIM_TAG_LIVE_WORD_RANK(WORD) ({rank})']
++            f'#define ARM64_SIM_TAG_LIVE_WORD_PRESENT(WORD) ({{ __u64 __a64_tag_live_word=(WORD); {present}; }})',
++            f'#define ARM64_SIM_TAG_LIVE_WORD_RANK(WORD) ({{ __u64 __a64_tag_rank_word=(WORD); {rank}; }})']

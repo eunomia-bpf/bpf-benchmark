@@ -1,0 +1,9 @@
+AArch64 remains at 277/349 accepted, or 277/326 verifiable. No new acceptance completed. The completed filter refusal at e4c7e79877 and all 14 exact-twin associations are recorded in cxa-taglive20.
+
+Candidate 2a348ca850 failed both Clang frontend compilations at the generation-only 6 GB limit before producing B. Complete command/diagnostic logs are retained here; the four diagnostic C/script inputs were compressed under /workspaces/kprog-raw/cxa-frame17/tag-live/frontend-captures/. Failed compiler scratch was removed. These are generation errors, with no checker verdict.
+
+Candidate cf548d771a evaluates the logical tag-word operand once in presence/rank expansions. The layout values and dense offsets are unchanged. All 90 unit tests passed after this edit. Fresh generation for post-7Jk1zZ and post-JJoagQ is running at the same limit and workers=1, controller PID 89389 and generation PID 89392. Read /workspaces/kprog-raw/cxa-frame17/tag-live-once/generation-state.json next, then verification.json. The source is fixed at cf548d771a. Whole-program frames for this candidate have not yet been measured; the previous b9ae5ce8d8 MIR result remains 544 bytes and unloaded.
+
+The serial controller measures actual rounded call chains, retains oversized B unloaded, reuses indexed verdicts and loads eligible unseen B once with real recorded context. A named gain triggers wt.sh land and exact native-byte/context twin harvesting. All generation uses ARCH=arm64 and the current ARM64 KERNEL_BTF; the guest is outside the 6 GB generation limit and receives closed stdin. The complete source patch is retained for recovery. The worktree save/drop deadline remains 23:13:05Z.
+
+Completed filter scratch, old MIR products and superseded dependencies have been cleaned; active generation scratch is retained. The current guest kernel is 7.0.0-rc2+; Linux 6.19.6 verification remains unperformed. No native P, kernel, paper, x86-only source, or verify-b edit was made.
