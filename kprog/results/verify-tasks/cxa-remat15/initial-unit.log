@@ -1,0 +1,49 @@
+.F.F..F................................................................. [ 96%]
+...                                                                      [100%]
+=================================== FAILURES ===================================
+___________ test_replayed_byte_keeps_full_arithmetic_width[False-64] ___________
+
+bits = 64, lifetimes = False
+
+    @pytest.mark.parametrize('bits', [32, 64])
+    @pytest.mark.parametrize('lifetimes', [False, True])
+    def test_replayed_byte_keeps_full_arithmetic_width(bits, lifetimes):
+        before = source(bits)
+        after, changes = shaping.rematerialize_frame_values(before, lifetimes=lifetimes, byte_roots=True)
+>       assert changes and all(c['root_bytes'] == 1 for c in changes)
+E       assert ([])
+
+kprog/verify/test_arm64_byte_roots.py:70: AssertionError
+___________ test_replayed_byte_keeps_full_arithmetic_width[True-64] ____________
+
+bits = 64, lifetimes = True
+
+    @pytest.mark.parametrize('bits', [32, 64])
+    @pytest.mark.parametrize('lifetimes', [False, True])
+    def test_replayed_byte_keeps_full_arithmetic_width(bits, lifetimes):
+        before = source(bits)
+        after, changes = shaping.rematerialize_frame_values(before, lifetimes=lifetimes, byte_roots=True)
+>       assert changes and all(c['root_bytes'] == 1 for c in changes)
+E       assert ([])
+
+kprog/verify/test_arm64_byte_roots.py:70: AssertionError
+_______________ test_two_byte_snapshots_follow_their_own_stores ________________
+
+    def test_two_byte_snapshots_follow_their_own_stores():
+        before = source().replace('    $r7 = LDD', '    $r3 = LDD', 1).replace('    RET', '''    $r1 = MOV_ri 7
+        STB32 $w1, %stack.0, 0
+        $r2 = LDB %stack.0, 0
+        STD $r2, %stack.1, 0
+        $r7 = LDD %stack.1, 0
+        RET''')
+        after, changes = shaping.rematerialize_frame_values(before, lifetimes=True, byte_roots=True)
+>       assert len(changes) == 2
+E       assert 0 == 2
+E        +  where 0 = len([])
+
+kprog/verify/test_arm64_byte_roots.py:106: AssertionError
+=========================== short test summary info ============================
+FAILED kprog/verify/test_arm64_byte_roots.py::test_replayed_byte_keeps_full_arithmetic_width[False-64]
+FAILED kprog/verify/test_arm64_byte_roots.py::test_replayed_byte_keeps_full_arithmetic_width[True-64]
+FAILED kprog/verify/test_arm64_byte_roots.py::test_two_byte_snapshots_follow_their_own_stores
+3 failed, 72 passed in 1.00s

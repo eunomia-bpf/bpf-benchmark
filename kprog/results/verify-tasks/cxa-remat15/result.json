@@ -1,0 +1,69 @@
+{
+  "time": "2026-12-11T18:49:18.632395+00:00",
+  "candidate": "d77e9c589581a459fff19f65229ab4c77af11ce5",
+  "source_base": "50070965d0dd3e4b2905a38c0324f8cfcd7119fb",
+  "unit_tests": 76,
+  "frame_predecessor": {
+    "workers": 1,
+    "kernel_release": "7.0.0-rc2+",
+    "requested_kernel_check": "Linux 6.19.6 unperformed",
+    "status": "frame-remaining",
+    "candidate": "d059c53c7d3a30cb59fc9d5c72c8371bea387613",
+    "frames": [
+      {
+        "request": "arm64_qemu_corpus_19700101_000003_665543-post-7Jk1zZ",
+        "status": "measured",
+        "stack_sizes": [
+          584
+        ],
+        "combined_call_chain_bytes": 608,
+        "source_commit": "d059c53c7d3a30cb59fc9d5c72c8371bea387613"
+      },
+      {
+        "request": "arm64_qemu_corpus_19700101_000003_665543-post-JJoagQ",
+        "status": "measured",
+        "stack_sizes": [
+          584
+        ],
+        "combined_call_chain_bytes": 608,
+        "source_commit": "d059c53c7d3a30cb59fc9d5c72c8371bea387613"
+      }
+    ]
+  },
+  "filter_observation": {
+    "workers": 1,
+    "kernel_release": "7.0.0-rc2+",
+    "requested_kernel_check": "Linux 6.19.6 unperformed",
+    "status": "observed",
+    "candidate": "d155a80a343dcd34e47c457f58a1e1494a0fdb27",
+    "frames": [
+      {
+        "request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+        "status": "measured",
+        "stack_sizes": [
+          288
+        ],
+        "combined_call_chain_bytes": 288,
+        "source_commit": "d155a80a343dcd34e47c457f58a1e1494a0fdb27"
+      }
+    ],
+    "observations": [
+      {
+        "request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+        "verdict": "refused",
+        "log": "/workspaces/kprog-raw/cxa-loop14/verdicts-tag32/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz"
+      }
+    ]
+  },
+  "filter_error": "R1 type=map_value expected=ctx",
+  "filter_processed_instructions": 5660,
+  "filter_stack_depth": 288,
+  "accepted": 277,
+  "total": 349,
+  "verifiable": 326,
+  "workers": 1,
+  "trial": "/workspaces/kprog-raw/cxa-recover8/byte-root-trial.log",
+  "next_step": "Read byte-root-frame.json. If it fits, prepare fixed-source generation and first verification with a fresh short-lived worktree when the remaining TTL is insufficient. If it exceeds512, inspect byte-root reconstruction counts and packing. Trace the refused tail-call context argument against native P; keep its verdict.",
+  "kernel_release": "7.0.0-rc2+",
+  "requested_kernel_check": "Linux 6.19.6 unperformed"
+}
