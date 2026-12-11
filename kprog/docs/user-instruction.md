@@ -540,3 +540,7 @@ Performance stays frozen; the x86 performance version stays d29537538491.
 - 2026-12-05T07:0xZ (operator): "停掉, 交给 gemini 协调."
 - 2026-12-05T07:0xZ (operator, right after, replacing the line above): "没事, 你负责只 verifiy 的, 性能和别的论文 gemini 会帮助接手"
 - 2026-12-05T20:2xZ (operator, after the coordinator reported that the laptop Codex hit its usage limit and that yusen356 was recorded at 100% until 12-10): "yusen356 有 token 啊"
+
+## 2026-12-11 — AArch64 continuation (recorded during restart recovery)
+
+> Continue fixing the remaining AArch64 BPF static-verification rejections in priority order (highest twin multiplier first). Check `git -C /workspaces/repository log -n 5 --oneline`, active worktrees (`git -C /workspaces/repository worktree list`), and current AArch64 counts in `/workspaces/kprog-raw/coordinator/vindex.tsv`. Land verified gains cleanly via `wt.sh land`, harvest twins into `vindex.tsv`, clean `/var/tmp/kprog-tmp/` scratch, keep `workers=1`, and keep pushing toward 100% of verifiable AArch64 programs.
