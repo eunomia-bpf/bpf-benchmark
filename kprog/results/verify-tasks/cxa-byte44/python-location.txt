@@ -1,0 +1,15 @@
+Process 181625: python3 /var/tmp/kprog-worktrees/kprog-cxa-event35/kprog/trusted_service.py generate-post 2 /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-7d0EC6/generated/request.native.o generic_kprobe_process_event /workspaces/repository/corpus/results/arm64_qemu_corpus_19700101_000003_665543/details/shim-logs/kprog-verdicts/post-7d0EC6/metadata.json /var/tmp/kprog-tmp/cxa-event35/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/generated /var/tmp/kprog-worktrees/kprog-cxa-event35/.cache/qemu-arm64-root/usr/local/bin/native-link /var/tmp/kprog-tmp/cxa-event35/gen/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6/cache
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 181625 (active+gil): "MainThread"
+    match (re/__init__.py:167)
+    machine_blocks (verifier_shaping.py:720)
+    pack_frame_webs (frame_webs.py:84)
+    automatic (verifier_shaping.py:1980)
+    compact_large_frame (arm64_frame_layout.py:314)
+    frame_allocation (verifier_shaping.py:3675)
+    shape_program (verifier_shaping.py:3688)
+    specialize (trusted_specializer.py:107)
+    cached_post (trusted_service.py:425)
+    generate_post (trusted_service.py:469)
+    <module> (trusted_service.py:493)
