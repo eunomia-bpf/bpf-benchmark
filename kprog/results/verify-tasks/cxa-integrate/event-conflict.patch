@@ -1,0 +1,41 @@
+diff --cc kprog/arm64/arm64_sim_local_bpf.h
+index 795e116ce1,07917fc970..0000000000
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@@ -2179,7 -2179,7 +2179,11 @@@ do { 
+  			ARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_l_result, __a64_l_width);\
+  		} else if (KPROG_ARM64_ADDS_HANDLED(OP)) {                          \
+  			__u64 __a64_l_lhs = ARM64_SIM_L_READ_REG(SRC);      \
+++<<<<<<< ours
+ +			if (ARM64_SIM_L_REG_TAG(SRC) == ARM64_SIM_TAG_MAP_VALUE) __a64_l_lhs = ARM64_SIM_L_XDP_NUMERIC(__a64_l_lhs); \
+++=======
++ if (ARM64_SIM_L_REG_TAG(SRC) == ARM64_SIM_TAG_MAP_VALUE) __a64_l_lhs = ARM64_SIM_L_XDP_NUMERIC(__a64_l_lhs); \
+++>>>>>>> theirs
+  			ARM64_SIM_L_VALUE(__u64, __a64_l_rhs, KPROG_ARM64_FLAG_RHS, (OP), (IMM),\
+  				ARM64_SIM_L_MOD_VALUE((SRC2), ARM64_SIM_L_MOD(AUX), ARM64_SIM_L_SHIFT(AUX), __a64_l_width));\
+  			__u64 __a64_l_result = 0;                         \
+diff --cc kprog/verifier_shaping.py
+index 6bdaa8a22d,eb347eb2db..0000000000
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@@ -11891,10 -11891,13 +11891,20 @@@ def _arm64_literal_countdowns(plan, ins
+  
+  def arm64_counted_region_plan(insns, *, isa, incoming, predecessors,
+                                _skip_reverse=False, _skip_byte=False):
+++<<<<<<< ours
+ +    from arm64_counted_copy import lower_qword_regions, lower_countdown_regions
+ +    plan = _arm64_counted_region_plan(
+ +        insns, isa=isa, incoming=incoming, predecessors=predecessors,
+ +        _skip_reverse=_skip_reverse, _skip_byte=_skip_byte)
+++=======
++     from arm64_path_loops import lower_path_loops
++ 
++     plan = _arm64_counted_region_plan(
++         insns, isa=isa, incoming=incoming, predecessors=predecessors,
++         _skip_reverse=_skip_reverse, _skip_byte=_skip_byte)
++     plan = lower_path_loops(plan, insns, isa=isa, incoming=incoming,
++                             predecessors=predecessors)
+++>>>>>>> theirs
+      plan = _arm64_indexed_qword_loops(plan, insns, isa=isa, incoming=incoming,
+                                      predecessors=predecessors)
+      plan = _arm64_literal_countdowns(plan, insns, isa=isa, incoming=incoming,

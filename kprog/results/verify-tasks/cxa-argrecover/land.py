@@ -27,6 +27,7 @@ def main():
             for path in paths:
                 stream.write(path + '\t' + until + '\t' + str(RAW) + '/source-identities.json: recover preserved source ' + producer + ' for its accepted named B\t' + TASK + '\n')
         scratch = Path('/var/tmp/kprog-tmp') / TASK / 'recovery-unit'
+        scratch.parent.mkdir(parents=True, exist_ok=True)
         stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
         with (RAW / ('recovery-unit-' + stamp + '.txt')).open('w') as output:
             tests = sorted(str(p) for p in (WORK / 'kprog/verify').glob('test_*.py'))

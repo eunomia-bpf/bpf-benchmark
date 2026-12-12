@@ -1,0 +1,20 @@
+* Unmerged path kprog/arm64/arm64_sim_local_bpf.h
+* Unmerged path kprog/verifier_shaping.py
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index 6bdaa8a22d..061770e395 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -11892,9 +11892,13 @@ def _arm64_literal_countdowns(plan, insns, *, isa, incoming, predecessors):
+ def arm64_counted_region_plan(insns, *, isa, incoming, predecessors,
+                               _skip_reverse=False, _skip_byte=False):
+     from arm64_counted_copy import lower_qword_regions, lower_countdown_regions
++    from arm64_path_loops import lower_path_loops
++
+     plan = _arm64_counted_region_plan(
+         insns, isa=isa, incoming=incoming, predecessors=predecessors,
+         _skip_reverse=_skip_reverse, _skip_byte=_skip_byte)
++    plan = lower_path_loops(plan, insns, isa=isa, incoming=incoming,
++                            predecessors=predecessors)
+     plan = _arm64_indexed_qword_loops(plan, insns, isa=isa, incoming=incoming,
+                                     predecessors=predecessors)
+     plan = _arm64_literal_countdowns(plan, insns, isa=isa, incoming=incoming,

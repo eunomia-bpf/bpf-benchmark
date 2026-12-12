@@ -1,0 +1,14 @@
+* Unmerged path kprog/arm64/arm64_sim_local_bpf.h
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 07917fc970..795e116ce1 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -2179,7 +2179,7 @@ do { \
+ 			ARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_l_result, __a64_l_width);\
+ 		} else if (KPROG_ARM64_ADDS_HANDLED(OP)) {                          \
+ 			__u64 __a64_l_lhs = ARM64_SIM_L_READ_REG(SRC);      \
+-if (ARM64_SIM_L_REG_TAG(SRC) == ARM64_SIM_TAG_MAP_VALUE) __a64_l_lhs = ARM64_SIM_L_XDP_NUMERIC(__a64_l_lhs); \
++			if (ARM64_SIM_L_REG_TAG(SRC) == ARM64_SIM_TAG_MAP_VALUE) __a64_l_lhs = ARM64_SIM_L_XDP_NUMERIC(__a64_l_lhs); \
+ 			ARM64_SIM_L_VALUE(__u64, __a64_l_rhs, KPROG_ARM64_FLAG_RHS, (OP), (IMM),\
+ 				ARM64_SIM_L_MOD_VALUE((SRC2), ARM64_SIM_L_MOD(AUX), ARM64_SIM_L_SHIFT(AUX), __a64_l_width));\
+ 			__u64 __a64_l_result = 0;                         \

@@ -1,0 +1,778 @@
+E...........................EE.......................................... [ 34%]
+EEEEE.E.......................E.E..................E..........EEEEEEE.E. [ 69%]
+...EE..........EE.....EEEEEE.EEEE...E..........................          [100%]
+==================================== ERRORS ====================================
+_________ ERROR at setup of test_map_value_adds_keeps_result_and_nzcv __________
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_all_byte_lengths_keep_overlap_order_registers_and_flags _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), _trace=<pluggy._tracing.TagTracerSub object at 0x75ada86acda0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def copies(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('arm64-counted-copy')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_counted_copy.py:197: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_______ ERROR at setup of test_countdown_zero_and_terminal_register_wrap _______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), _trace=<pluggy._tracing.TagTracerSub object at 0x75ada86acda0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def copies(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('arm64-counted-copy')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_counted_copy.py:197: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_measurement_keeps_stack_sizes_and_executable_instructions _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), _trace=<pluggy._tracing.TagTracerSub object at 0x75ada86acda0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('frame-debug')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_frame_measurement_debug.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_measurement_keeps_machine_operands_and_memory_annotations _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), _trace=<pluggy._tracing.TagTracerSub object at 0x75ada86acda0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('frame-debug')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_frame_measurement_debug.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+____ ERROR at setup of test_measurement_preserves_quoted_metadata_spelling _____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), _trace=<pluggy._tracing.TagTracerSub object at 0x75ada86acda0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('frame-debug')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_frame_measurement_debug.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_final_emission_retains_outer_file_line_column_and_scope _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), _trace=<pluggy._tracing.TagTracerSub object at 0x75ada86acda0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('frame-debug')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_frame_measurement_debug.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_measurement_removes_tracking_without_changing_final_locations _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), _trace=<pluggy._tracing.TagTracerSub object at 0x75ada86acda0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('frame-debug')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_frame_measurement_debug.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_measurement_removes_nested_inline_locations_and_keeps_memory_operands _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), _trace=<pluggy._tracing.TagTracerSub object at 0x75ada86acda0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('frame-debug')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_frame_measurement_debug.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_joined_guard_preserves_branch_flags_and_full_register _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), _trace=<pluggy._tracing.TagTracerSub object at 0x75ada86acda0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compare(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('joined-unsigned')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_joined_unsigned.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_rendered_masked_add_retains_all_registers_tags_flags_and_wrap _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_compiled_read_scope_keeps_both_inputs_and_restores_default _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_packed_tags_keep_every_live_nibble_and_full_word_invalidation[64-indexes0-8] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_packed_tags_keep_every_live_nibble_and_full_word_invalidation[288-indexes1-16] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_packed_tags_keep_every_live_nibble_and_full_word_invalidation[288-indexes2-8] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_packed_tags_keep_every_live_nibble_and_full_word_invalidation[288-indexes3-8] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_packed_tags_keep_every_live_nibble_and_full_word_invalidation[512-indexes4-8] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_packed_tags_keep_every_live_nibble_and_full_word_invalidation[512-indexes5-16] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_packed_tags_keep_every_live_nibble_and_full_word_invalidation[512-indexes6-32] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_bpf_packed_updates_use_full_scalar_stores_and_inline_accessors _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_native_condition_exit_compiles_with_iterator_cleanup __
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_shared_count_preserves_final_registers_flags_and_early_exits _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), _trace=<pluggy._tracing.TagTracerSub object at 0x75ada86acda0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('path-loops')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_path_loops.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_signed_select_retains_values_flags_and_zero_extension _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), _trace=<pluggy._tracing.TagTracerSub object at 0x75ada86acda0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def select(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('signed-select')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_signed_select.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_signed_select_does_not_establish_a_nonnegative_interval _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), _trace=<pluggy._tracing.TagTracerSub object at 0x75ada86acda0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def select(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('signed-select')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_signed_select.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_sparse_tag_groups_keep_live_nibbles_and_separate_saved_tags[64-indexes0-12] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_sparse_tag_groups_keep_live_nibbles_and_separate_saved_tags[288-indexes1-32] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_sparse_tag_groups_keep_live_nibbles_and_separate_saved_tags[288-indexes2-4] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_sparse_tag_groups_keep_live_nibbles_and_separate_saved_tags[288-indexes3-8] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_sparse_tag_groups_keep_live_nibbles_and_separate_saved_tags[288-indexes4-12] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_sparse_tag_groups_keep_live_nibbles_and_separate_saved_tags[288-indexes5-4] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_tag_word_layout_preserves_all_nibbles_and_guard_bytes[64] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_tag_word_layout_preserves_all_nibbles_and_guard_bytes[192] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_tag_word_layout_preserves_all_nibbles_and_guard_bytes[320] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_tag_word_layout_preserves_all_nibbles_and_guard_bytes[512] _
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_word_copy_matches_native_bytes_registers_and_exit_flags _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), _trace=<pluggy._tracing.TagTracerSub object at 0x75ada86acda0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('word-copy')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_word_index_loops.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-integrate/unit'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-integrate/unit'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+=========================== short test summary info ============================
+ERROR kprog/verify/test_arm64_adds_bits.py::test_map_value_adds_keeps_result_and_nzcv
+ERROR kprog/verify/test_arm64_counted_copy.py::test_all_byte_lengths_keep_overlap_order_registers_and_flags
+ERROR kprog/verify/test_arm64_counted_copy.py::test_countdown_zero_and_terminal_register_wrap
+ERROR kprog/verify/test_arm64_frame_measurement_debug.py::test_measurement_keeps_stack_sizes_and_executable_instructions
+ERROR kprog/verify/test_arm64_frame_measurement_debug.py::test_measurement_keeps_machine_operands_and_memory_annotations
+ERROR kprog/verify/test_arm64_frame_measurement_debug.py::test_measurement_preserves_quoted_metadata_spelling
+ERROR kprog/verify/test_arm64_frame_measurement_debug.py::test_final_emission_retains_outer_file_line_column_and_scope
+ERROR kprog/verify/test_arm64_frame_measurement_debug.py::test_measurement_removes_tracking_without_changing_final_locations
+ERROR kprog/verify/test_arm64_frame_measurement_debug.py::test_measurement_removes_nested_inline_locations_and_keeps_memory_operands
+ERROR kprog/verify/test_arm64_joined_unsigned.py::test_joined_guard_preserves_branch_flags_and_full_register
+ERROR kprog/verify/test_arm64_masked_add.py::test_rendered_masked_add_retains_all_registers_tags_flags_and_wrap
+ERROR kprog/verify/test_arm64_nonstack_alu.py::test_compiled_read_scope_keeps_both_inputs_and_restores_default
+ERROR kprog/verify/test_arm64_packed_tags.py::test_packed_tags_keep_every_live_nibble_and_full_word_invalidation[64-indexes0-8]
+ERROR kprog/verify/test_arm64_packed_tags.py::test_packed_tags_keep_every_live_nibble_and_full_word_invalidation[288-indexes1-16]
+ERROR kprog/verify/test_arm64_packed_tags.py::test_packed_tags_keep_every_live_nibble_and_full_word_invalidation[288-indexes2-8]
+ERROR kprog/verify/test_arm64_packed_tags.py::test_packed_tags_keep_every_live_nibble_and_full_word_invalidation[288-indexes3-8]
+ERROR kprog/verify/test_arm64_packed_tags.py::test_packed_tags_keep_every_live_nibble_and_full_word_invalidation[512-indexes4-8]
+ERROR kprog/verify/test_arm64_packed_tags.py::test_packed_tags_keep_every_live_nibble_and_full_word_invalidation[512-indexes5-16]
+ERROR kprog/verify/test_arm64_packed_tags.py::test_packed_tags_keep_every_live_nibble_and_full_word_invalidation[512-indexes6-32]
+ERROR kprog/verify/test_arm64_packed_tags.py::test_bpf_packed_updates_use_full_scalar_stores_and_inline_accessors
+ERROR kprog/verify/test_arm64_path_loops.py::test_native_condition_exit_compiles_with_iterator_cleanup
+ERROR kprog/verify/test_arm64_path_loops.py::test_shared_count_preserves_final_registers_flags_and_early_exits
+ERROR kprog/verify/test_arm64_signed_select.py::test_signed_select_retains_values_flags_and_zero_extension
+ERROR kprog/verify/test_arm64_signed_select.py::test_signed_select_does_not_establish_a_nonnegative_interval
+ERROR kprog/verify/test_arm64_tag_liveness.py::test_sparse_tag_groups_keep_live_nibbles_and_separate_saved_tags[64-indexes0-12]
+ERROR kprog/verify/test_arm64_tag_liveness.py::test_sparse_tag_groups_keep_live_nibbles_and_separate_saved_tags[288-indexes1-32]
+ERROR kprog/verify/test_arm64_tag_liveness.py::test_sparse_tag_groups_keep_live_nibbles_and_separate_saved_tags[288-indexes2-4]
+ERROR kprog/verify/test_arm64_tag_liveness.py::test_sparse_tag_groups_keep_live_nibbles_and_separate_saved_tags[288-indexes3-8]
+ERROR kprog/verify/test_arm64_tag_liveness.py::test_sparse_tag_groups_keep_live_nibbles_and_separate_saved_tags[288-indexes4-12]
+ERROR kprog/verify/test_arm64_tag_liveness.py::test_sparse_tag_groups_keep_live_nibbles_and_separate_saved_tags[288-indexes5-4]
+ERROR kprog/verify/test_arm64_tag_word.py::test_tag_word_layout_preserves_all_nibbles_and_guard_bytes[64]
+ERROR kprog/verify/test_arm64_tag_word.py::test_tag_word_layout_preserves_all_nibbles_and_guard_bytes[192]
+ERROR kprog/verify/test_arm64_tag_word.py::test_tag_word_layout_preserves_all_nibbles_and_guard_bytes[320]
+ERROR kprog/verify/test_arm64_tag_word.py::test_tag_word_layout_preserves_all_nibbles_and_guard_bytes[512]
+ERROR kprog/verify/test_arm64_word_index_loops.py::test_word_copy_matches_native_bytes_registers_and_exit_flags
+172 passed, 35 errors in 1.46s
