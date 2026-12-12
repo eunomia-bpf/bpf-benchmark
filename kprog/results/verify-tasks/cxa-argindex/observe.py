@@ -7,7 +7,6 @@ RAW=Path('/workspaces/kprog-raw/cxa-argindex');ROOT=Path('/workspaces/repository
 def record(stage,**data):
     with (RAW/'observations.jsonl').open('a') as stream:stream.write(json.dumps(dict(stage=stage,time=datetime.datetime.now(datetime.timezone.utc).isoformat(),**data))+'\n')
 def main():
-    if not (RAW/'generation-complete.json').exists():record('generation completion pending');return
     spec=importlib.util.spec_from_file_location('serial_arm64_observation','/workspaces/kprog-raw/cxa-loop76/finish.py')
     previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous)
     if previous.guest_running():record('existing serial guest continues');return
@@ -17,12 +16,9 @@ def main():
     binary=Path('/workspaces/kprog-raw/verify-arm64-20261202/bin/verify-b')
     for row in rows:
         key=row[0]+'-'+row[2];directory=RAW/'gen'/key
+        if not (directory/'gen.json').exists():record('generation pending',request=key);continue
         generation=json.loads((directory/'gen.json').read_text())
         if generation['status']!='generated':record('generation outcome',request=key,detail=generation);continue
-        frame=RAW/(key+'.frame.json')
-        if not frame.exists():record('frame measurement pending',request=key);continue
-        measurement=json.loads(frame.read_text())
-        if measurement['combined_bytes']>512:record('frame above 512 bytes',request=key,measurement=measurement);continue
         prior=[r for r in index if r['request']==key]
         reference=json.loads(prior[-1]['context']);artifact=json.loads((directory/'artifacts.json').read_text());obj=directory/'trusted_arm64.bpf.o'
         context=vindex.request_context(row,artifact,hashlib.sha256(binary.read_bytes()).hexdigest(),reference['inner_shapes'],reference['globals'])
@@ -30,6 +26,12 @@ def main():
         comparison=subprocess.run(['python3','/workspaces/.agent-state/kprog-lanes/coordinator/tools/bsame.py',prior[-1]['object'],str(obj)],stdin=subprocess.DEVNULL,capture_output=True,text=True,check=True)
         (RAW/(key+'.comparison.txt')).write_text(comparison.stdout)
         if comparison.stdout.startswith('same '):record('same retained B',request=key,verdict=prior[-1]['verdict'],log=prior[-1]['log']);continue
+        retained=vindex.lookup(obj,context)
+        if retained.get('match'):record('retained observation',request=key,verdict=retained['verdict'],log=retained['log']);continue
+        frame=RAW/(key+'.frame.json')
+        if not frame.exists():record('frame measurement pending',request=key);continue
+        measurement=json.loads(frame.read_text())
+        if measurement['combined_bytes']>512:record('frame above 512 bytes',request=key,measurement=measurement);continue
         claim=vindex.claim(obj,context,TASK)
         record('claim',request=key,detail=claim)
         if claim.get('match'):record('retained observation',request=key,verdict=claim['verdict'],log=claim['log']);continue

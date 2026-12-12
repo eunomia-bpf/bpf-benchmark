@@ -1,0 +1,18 @@
+--- /workspaces/kprog-raw/cxa-argindex/observe.py
++++ /workspaces/kprog-raw/cxa-argindex/observe.py
+@@ -7,7 +7,6 @@
+ def record(stage,**data):
+     with (RAW/'observations.jsonl').open('a') as stream:stream.write(json.dumps(dict(stage=stage,time=datetime.datetime.now(datetime.timezone.utc).isoformat(),**data))+'\n')
+ def main():
+-    if not (RAW/'generation-complete.json').exists():record('generation completion pending');return
+     spec=importlib.util.spec_from_file_location('serial_arm64_observation','/workspaces/kprog-raw/cxa-loop76/finish.py')
+     previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous)
+     if previous.guest_running():record('existing serial guest continues');return
+@@ -17,6 +16,7 @@
+     binary=Path('/workspaces/kprog-raw/verify-arm64-20261202/bin/verify-b')
+     for row in rows:
+         key=row[0]+'-'+row[2];directory=RAW/'gen'/key
++        if not (directory/'gen.json').exists():record('generation pending',request=key);continue
+         generation=json.loads((directory/'gen.json').read_text())
+         if generation['status']!='generated':record('generation outcome',request=key,detail=generation);continue
+         frame=RAW/(key+'.frame.json')

@@ -1,0 +1,11 @@
+--- /workspaces/kprog-raw/cxa-exec-next/observe.py
++++ /workspaces/kprog-raw/cxa-exec-next/observe.py
+@@ -33,6 +33,7 @@
+  spec=importlib.util.spec_from_file_location('arm64_fill_observation','/workspaces/kprog-raw/cxa-ucmp-observe/observe.py');source=importlib.util.module_from_spec(spec);spec.loader.exec_module(source)
+  source.RAW=RAW;source.OUT=RAW;source.TASK='cxa-fillscope';source.TARGET_POST=row[2];source.TARGET_GEN=RAW/'gen-root';source.LAND_RECOVERY=str(RAW/'land.py');source.main()
+ if __name__=='__main__':
+- main()
+  import runpy
+  runpy.run_path('/workspaces/kprog-raw/cxa-argindex/observe.py',run_name='__main__')
++ main()
++ runpy.run_path('/workspaces/kprog-raw/cxa-argindex/observe.py',run_name='__main__')
